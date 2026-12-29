@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CRedenkiSwarmControllerComponent's unit (977): the attack state's step. Every member still flying is moved along the
 // node path; one that gets to its end goes into formation (its offsets to its parts are stored), the first one that
 // gets to a node before that sends the swarm along the path instead.
@@ -9,6 +10,7 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/math/Vector3.h"
+#include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/CSwarmControllerComponent.h"
 #include "game/UnkTU1159.h"
@@ -50,8 +52,6 @@ struct UnkNodeKey_l651168 {
     u32 group;
     u32 index;
 };
-void fn_71007390d0(UnkRedenkiAttackStep_l651168* self, UnkRedenkiMember_l651168* member,
-                   const UnkNodeKey_l651168* key);
 
 // A node of the swarm's graph; its position comes from vf_0x18.
 struct UnkNode_l651168 {
@@ -374,7 +374,8 @@ static void Move_l651168(UnkRedenkiAttackStep_l651168* self, UnkRedenkiMember_l6
         } while (advanced && same);
 
         if (advanced) {
-            fn_71007390d0(self, member, &last);
+            fn_71007390d0(reinterpret_cast<UnkController_l6504c0*>(self), reinterpret_cast<UnkMember_l6504c0*>(member),
+                          reinterpret_cast<const UnkNodeKey_l6504c0*>(&last));
             member->next = key;
             member->changing_group = member->node.group != key.group;
             node = FindNode_l651168(self, &key);

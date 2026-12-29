@@ -206,7 +206,7 @@ static inline f32 DistanceToGoal(const UnkGoals_l550644* goals, const UnkMovemen
     return -1.0f;
 }
 
-bool fn_7100550644(UnkEmmyAI_l550644* self, f32* distance) {
+bool fn_7100550644(UnkEmmyAI_l550644* self, f32* distance, bool) {
     *distance = 200.0f;
     UnkMovement_l550644* movement = self->owner->movement;
     if (!movement || fn_71010cc3a4(movement) != 1)

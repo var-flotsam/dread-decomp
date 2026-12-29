@@ -188,11 +188,11 @@ struct UnkSweepHit_l656f3c {
 class UnkDaivoSwarm_b0012;
 struct UnkSwarmPath_b0012;
 struct UnkZeroVec_b0012;
-struct UnkFlockingSwarm_fsc;
-struct UnkSwarmList_fsc;
+struct UnkRedenkiSwarm_ovb0084;
 
 // As src/game/CFlockingSwarmControllerComponent/CFlockingSwarmControllerComponent_b39.cpp defines it.
-void CFlockingSwarmControllerComponent_ComputePathPointValueIfUnset(UnkFlockingSwarm_fsc* self, u32 index, UnkSwarmList_fsc* list);
+void CFlockingSwarmControllerComponent_ComputePathPointValueIfUnset(UnkRedenkiSwarm_ovb0084* self, u32 index,
+                                                                    UnkRedenkiPath_ovb0084* path);
 
 inline Vector3 operator+(const Vector3& a, const Vector3& b) {
     return Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
@@ -222,8 +222,8 @@ inline bool Sweep_l656f3c(UnkDaivoSwarm_b0012* self, const Vector3& from, const 
 
 inline void AddPoint_l656f3c(UnkDaivoSwarm_b0012* self, UnkRedenkiPath_ovb0084* path, const Vector3& point) {
     fn_71010592b0(reinterpret_cast<UnkMinimapPath_CMinimapData*>(path), reinterpret_cast<const CVector3D*>(&point));
-    CFlockingSwarmControllerComponent_ComputePathPointValueIfUnset(reinterpret_cast<UnkFlockingSwarm_fsc*>(self), path->Count() - 1,
-                                                                   reinterpret_cast<UnkSwarmList_fsc*>(path));
+    CFlockingSwarmControllerComponent_ComputePathPointValueIfUnset(reinterpret_cast<UnkRedenkiSwarm_ovb0084*>(self),
+                                                                   path->Count() - 1, path);
 }
 
 // `speed` is the distance left (consumed) and `offset` receives the sweep's offset; the declaration

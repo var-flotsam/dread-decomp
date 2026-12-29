@@ -415,7 +415,8 @@ void fn_7101104f9c(u8* raw) {
 }
 
 // ---- n ----
-f32 fn_71002b27d4(void* e, u32 a, u8 b, f32* value);
+struct UnkTable_2b27d4;
+f32 fn_71002b27d4(UnkTable_2b27d4* e, u32 a, u8 b, f32* value);
 void fn_71002b2c80(void* e, u32 a, u8 b, f32* value);
 
 struct UnkSlot_n {
@@ -457,7 +458,7 @@ f32 fn_710110f4f4(UnkSelf_n* self, UnkOther_n* other, u32 a, u8 b, f32* pair, Un
     base::global::CRntVector<void*>* v1 = &self->field_0x14520;
     base::global::CRntVector<void*>* v2 = &self->field_0x14548;
     for (void **it = v1->data, **end = it + v1->count; it != end; ++it)
-        fn_71002b27d4(*it, a, b, &value);
+        fn_71002b27d4(reinterpret_cast<UnkTable_2b27d4*>(*it), a, b, &value);
     for (void **it = v2->data, **end = it + v2->count; it != end; ++it)
         fn_71002b2c80(*it, a, b, &value);
     if (other && !reinterpret_cast<UnkOtherH_n*>(other)->field_0x120) {

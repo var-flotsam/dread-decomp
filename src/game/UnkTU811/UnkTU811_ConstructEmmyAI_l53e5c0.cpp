@@ -42,12 +42,13 @@ void fn_710055ff54(void* self, u32 flags, u32 a, u32 b, void* c);
 void fn_71005725f8(void* self, void* owner);
 void fn_71005732dc(UnkComponent_5732dc* self, void* arg, const CFilePathStrId* path);
 void fn_710070519c(void* self);
-void fn_71002b22ac(UnkEntry_2b22ac* self, const CStrId* name, f32 value, f32 scale);
+void fn_71002b22ac(void* self, const base::global::CStrId* name, f32 value, f32 scale);
 char* fn_7100287904(char* p0, char* p1);
 void fn_7100148128(UnkSceneObject* self, u32 mode, u32 count, const UnkSceneSpan& positions,
                    const UnkSceneSpan& colors, const UnkSceneSpan& indices);
-void MoveConstructFloatCallbackSet(base::DeferredSet<base::DeferredCallback<f32>>* self,
-                                   base::DeferredSet<base::DeferredCallback<f32>>* other);
+using base::DeferredCallback;
+using base::DeferredSet;
+void MoveConstructFloatCallbackSet(DeferredSet<DeferredCallback<f32>>* self, DeferredSet<DeferredCallback<f32>>* other);
 
 // The callbacks the component registers.
 u32 fn_7100565c90(char* p0, char* p1);
@@ -168,8 +169,8 @@ struct UnkFloatCallbacks_l53e5c0 {
 
     UnkFloatCallbacks_l53e5c0() {}
     UnkFloatCallbacks_l53e5c0(UnkFloatCallbacks_l53e5c0&& other) {
-        MoveConstructFloatCallbackSet(reinterpret_cast<base::DeferredSet<base::DeferredCallback<f32>>*>(this),
-                                      reinterpret_cast<base::DeferredSet<base::DeferredCallback<f32>>*>(&other));
+        MoveConstructFloatCallbackSet(reinterpret_cast<DeferredSet<DeferredCallback<f32>>*>(this),
+                                      reinterpret_cast<DeferredSet<DeferredCallback<f32>>*>(&other));
     }
 };
 
@@ -411,7 +412,7 @@ struct UnkRefArray_l53e5c0 {
 struct UnkRange_l53e5c0 {
     u64 raw[13];
     UnkRange_l53e5c0(const CStrId& name, f32 value, f32 scale) {
-        fn_71002b22ac(reinterpret_cast<UnkEntry_2b22ac*>(this), &name, value, scale);
+        fn_71002b22ac(this, &name, value, scale);
     }
 };
 

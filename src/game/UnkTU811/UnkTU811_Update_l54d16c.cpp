@@ -92,10 +92,12 @@ void fn_71005006c0(UnkUnit794_A3_b70* self, f32 value);
 void fn_7100540ad4(UnkEmmyAI_l540ad4* self);
 bool fn_71005416bc(UnkStepper* self, bool flag);
 void fn_710054b5f4(UnkEmmyAI_l54b5f4* self, f32 dt);
-void fn_710054f8e8(UnkEmmyAI_l54d16c* self);
+struct UnkEmmyAI_l54f8e8;
+struct UnkEmmyAI_l550644;
+void fn_710054f8e8(UnkEmmyAI_l54f8e8* self);
 void fn_710054fa58(UnkEmmyAI_l54fa58* self, f32 dt);
 void fn_710054fcd4(UnkEmmyAI_l54fcd4* self);
-bool fn_7100550644(UnkEmmyAI_l54d16c* self, f32* distance, bool flag);
+bool fn_7100550644(UnkEmmyAI_l550644* self, f32* distance, bool flag);
 void fn_7100566480(base::DeferredSet<base::DeferredCallback<u32>>* s, const u32* arg);
 void fn_710117a110(UnkMovementTarget_c4* target, const base::global::CStrId* id);
 
@@ -715,7 +717,7 @@ inline PropertyBag* ParametersOf(UnkAnimationComponent* animation) {
 static inline void UpdateLookDistance(UnkEmmyAI_l54d16c* self, UnkAnimationComponent* animation, f32 dt) {
     f32 play_rate;
     f32 distance = -1.0f;
-    if (fn_7100550644(self, &distance, false)) {
+    if (fn_7100550644(reinterpret_cast<UnkEmmyAI_l550644*>(self), &distance, false)) {
         const f32 wanted = !(distance <= 200.0f) ? (!(distance >= 400.0f) ? distance : 400.0f) : 200.0f;
         const f32 current = self->look_distance;
         if (wanted != current && self->actor->movement && self->actor->movement->speed > 10.0f) {
@@ -866,7 +868,7 @@ void fn_710054d16c(UnkEmmyAI_l54d16c* self, f32 dt) {
             !fn_710113d83c(self->actor->grab) && !self->actor->IsInTunnel())
             fn_710054efb0(reinterpret_cast<UnkEmmyMsgAI_A3_b64*>(self), self->stagger_kind, self->stagger_value);
     }
-    fn_710054f8e8(self);
+    fn_710054f8e8(reinterpret_cast<UnkEmmyAI_l54f8e8*>(self));
     if (self->actor->life && self->actor->life->state == 2)
         return;
 

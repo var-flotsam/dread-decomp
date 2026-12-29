@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // UnkTU811 (CEmmyAIComponent's unit): works out where the E.M.M.I. goes for the target it tracks: the ground
 // below it or, when the target's part of the navigation mesh cannot be reached, a point in front of the nearest
 // side that leads there.
@@ -23,7 +24,7 @@ using base::global::CRntVector;
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkMsg_b0194;
+struct UnkCandidate_ec1710;
 struct UnkModel;
 struct UnkCharacterMovement_b45a2;
 struct UnkCandidates_ec1710;
@@ -31,7 +32,7 @@ u64 fn_7100979ecc(UnkCharacterMovement_b45a2* self);
 bool fn_7100ec1454(UnkNavMeshManager* manager, UnkModel* a, UnkModel* b, u32 flags, bool flag_b);
 void fn_7100ec1710(UnkNavMeshManager* self, const CVector2D* start, const CVector2D* goal, u16 cell, u32* best_index,
                    UnkCandidates_ec1710* candidates);
-UnkMsg_b0194* fn_710054cdac(CRntVector<UnkMsg_b0194>* self, u32 index);
+UnkCandidate_ec1710* fn_710054cdac(UnkCandidates_ec1710* self, u32 index);
 // Whether two places are on the same side of the same cell, and whether they are not.
 bool fn_7100287958(const UnkMsg_b152* a, const UnkMsg_b152* b);
 bool fn_710028795c(const UnkMsg_b152* a, const UnkMsg_b152* b);
@@ -263,7 +264,6 @@ static inline bool Sweep(UnkNavMeshManager* manager, const UnkSweep_l5479a0& swe
                          -1.0f);
 }
 
-// NON_MATCHING(minor): one spill and one float temporary in another order; matches with -g
 void fn_71005479a0(UnkEmmyRelaxAI_b59* component) {
     UnkEmmyAI_l5479a0* self = reinterpret_cast<UnkEmmyAI_l5479a0*>(component);
     UnkTrack_l5479a0& track = reinterpret_cast<UnkTrack_l5479a0&>(component->field_0x14b40);
@@ -296,7 +296,7 @@ void fn_71005479a0(UnkEmmyRelaxAI_b59* component) {
                           reinterpret_cast<UnkCandidates_ec1710*>(&places));
             if (index != 0xffffffff && index < places.count) {
                 UnkPlace_l5479a0 place = *reinterpret_cast<UnkPlace_l5479a0*>(
-                    fn_710054cdac(reinterpret_cast<CRntVector<UnkMsg_b0194>*>(&places), index));
+                    fn_710054cdac(reinterpret_cast<UnkCandidates_ec1710*>(&places), index));
                 f32 distance = FLT_MAX;
                 if (self->entry.IsValid()) {
                     for (UnkPlace_l5479a0 other : places) {

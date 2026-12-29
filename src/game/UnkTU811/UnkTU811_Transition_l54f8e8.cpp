@@ -50,7 +50,8 @@ struct UnkEmmyAI_l54f8e8 {
     UnkTransition_l54f8e8 transition;  // 0x29ec8
 };
 
-void fn_710055aaa0(UnkEmmyAI_l54f8e8* self, u32 mode, void* arg);
+struct UnkEmmyAI_l55aaa0;
+void fn_710055aaa0(UnkEmmyAI_l55aaa0* self, bool mode, u32* arg);
 
 inline bool IsNear_l54f8e8(f32 a, f32 b) {
     return b - 0.1f <= a && b + 0.1f >= a;
@@ -92,5 +93,5 @@ void fn_710054f8e8(UnkEmmyAI_l54f8e8* self) {
     transition.pending = false;
     transition.previous = transition.state;
     transition.state = transition.next;
-    fn_710055aaa0(self, mode, nullptr);
+    fn_710055aaa0(reinterpret_cast<UnkEmmyAI_l55aaa0*>(self), mode, nullptr);
 }
