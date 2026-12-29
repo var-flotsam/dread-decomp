@@ -9,6 +9,7 @@
 #include "base/math/CVector4D.h"
 #include "game/CCentralUnitCannonBeamMovementComponent.h"
 #include "game/CShockWaveComponent.h"
+#include "game/UnkSpitVec3_3f3e04.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -48,16 +49,6 @@ struct UnkShockWaveColor_l9f3bf8 {
     }
 };
 
-struct UnkShockWaveVec3_l9f3bf8 {
-    f32 x, y, z;
-    UnkShockWaveVec3_l9f3bf8& operator=(const UnkShockWaveVec3_l9f3bf8& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        return *this;
-    }
-};
-
 struct UnkShockWaveVec4_l9f3bf8 {
     f32 x, y, z, w;
     UnkShockWaveVec4_l9f3bf8& operator=(const UnkShockWaveVec4_l9f3bf8& other) {
@@ -74,7 +65,7 @@ struct UnkShockWaveData_l9f3bf8 {
     UnkShockWaveDamage_l9f3bf8 field_0x8;
     u64 field_0x108;
     bool field_0x110;
-    UnkShockWaveVec3_l9f3bf8 field_0x114;
+    UnkSpitVec3_3f3e04 field_0x114;
     u64 field_0x120;
     u64 field_0x128;
     u64 field_0x130;
@@ -95,7 +86,7 @@ struct UnkShockWaveData_l9f3bf8 {
     u64 field_0x1c8;
     u64 field_0x1d0;
     CFilePathStrId field_0x1d8;
-    UnkShockWaveVec3_l9f3bf8 field_0x1e0;
+    UnkSpitVec3_3f3e04 field_0x1e0;
     UnkShockWaveVec4_l9f3bf8 field_0x1ec;
     f32 field_0x1fc;
     f32 field_0x200;

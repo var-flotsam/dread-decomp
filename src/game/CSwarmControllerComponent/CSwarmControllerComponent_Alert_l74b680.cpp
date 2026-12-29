@@ -5,6 +5,7 @@
 // (fn_7100748234 once the group is empty).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -125,17 +126,11 @@ struct UnkSwarmAlert_l74b680 {
 };
 static_assert(__builtin_offsetof(UnkSwarmAlert_l74b680, flags) == 0xb4, "layout");
 
-struct UnkSwarmSum_l74b680 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
 struct UnkSwarmController_l74b680 {
     u8 pad_0x0[0xe8];
     UnkSwarmDef_l74b680* def;  // 0xe8
     u8 pad_0xf0[0xa0];
-    UnkSwarmSum_l74b680 left_positions;  // 0x190
+    base::math::CVector3D left_positions;  // 0x190
     u8 pad_0x19c[0x44];
     UnkSwarmTunables_l74b680* tunables;  // 0x1e0
     u8 pad_0x1e8[0x70];

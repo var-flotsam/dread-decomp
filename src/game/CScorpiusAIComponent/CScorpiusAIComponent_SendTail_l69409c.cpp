@@ -6,6 +6,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
+#include "game/AnimTime.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkScorpiusAIVtbl_b59a4.h"
@@ -25,13 +26,6 @@ struct UnkScorpiusKey_b59a4 {
         ++data->reads;
         return data->String();
     }
-};
-
-// The value descriptor of a send (the default one is g_anim_time_ref_start).
-struct UnkSendValue_l69409c {
-    u32 field_0x0;
-    u32 field_0x4;
-    f32 value;
 };
 
 // A typed value: a 4-byte payload and its kind (1: float).
@@ -58,7 +52,7 @@ struct UnkSendRange_l69409c {
 // Sends `hash` under `kind` with the mode, the range of `a` and the value descriptor given; the mode and the mask
 // are filled in the caller's.
 static inline bool Send(void* target, u64 hash, u64 kind, base::reflection::UnkReflTypeIdArg* mode,
-                        u32 modeId, f32 a, const UnkSendValue_l69409c* desc,
+                        u32 modeId, f32 a, const AnimTimeRef* desc,
                         base::reflection::UnkReflTypeIdArg* mask) {
     mode->id = modeId;
     UnkSendRange_l69409c range(MakeSendFloat_l69409c(a));
@@ -74,12 +68,12 @@ bool fn_710069409c(UnkScorpiusAI_b59a4* self, const UnkScorpiusKey_b59a4* id, bo
     // Every send's mode and mask at function scope: none of their stack slots is shared, as in the
     // original.
     base::reflection::UnkReflTypeIdArg mode;
-    UnkSendValue_l69409c desc;
+    AnimTimeRef desc;
     if (b == -1.0f) {
-        desc = reinterpret_cast<const UnkSendValue_l69409c&>(g_anim_time_ref_start);
+        desc = g_anim_time_ref_start;
     } else {
-        desc.field_0x0 = 0;
-        desc.field_0x4 = 0;
+        desc.origin = kAnimTimeAbsolute;
+        desc.unit = kAnimTimeFrames;
         desc.value = b;
     }
     base::reflection::UnkReflTypeIdArg mask;

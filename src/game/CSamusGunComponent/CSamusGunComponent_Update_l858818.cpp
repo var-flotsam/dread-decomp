@@ -3,6 +3,7 @@
 // listeners in reverse or is applied; last it keeps the animation in step with two states and a timer.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -49,12 +50,6 @@ void fn_710083db50(UnkGun_ovb0091* self, f32 dt);
 void fn_7100859544(UnkSamusGun_b52* self);
 u64 CSamusGunComponent_GetSecondaryWeaponSelectKey(UnkEnergyGun_b52* self);
 u64 fn_7100859a20(UnkEnergyGun_A4_b76* self);
-
-struct UnkVec3_l858818 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
 
 // What a contact touched: its +0x10 is the reflected component it belongs to.
 struct UnkContactShape_l858818;
@@ -143,9 +138,9 @@ static_assert(sizeof(UnkContact_l858818) == 0x48, "UnkContact_l858818 layout");
 struct UnkContactList_l858818 {
     void** vtable;
     base::FixedVector<UnkContact_l858818, 10> contacts;
-    UnkVec3_l858818 origin;
+    base::math::CVector3D origin;
 
-    explicit UnkContactList_l858818(const UnkVec3_l858818& from) : vtable(g_unk_7101a795e0 + 2), origin(from) {}
+    explicit UnkContactList_l858818(const base::math::CVector3D& from) : vtable(g_unk_7101a795e0 + 2), origin(from) {}
     ~UnkContactList_l858818() { vtable = g_unk_7101a6ba70 + 2; }
 };
 static_assert(__builtin_offsetof(UnkContactList_l858818, origin) == 0x2dc, "layout");
@@ -297,7 +292,7 @@ static inline void SendContacts_l858818(UnkSamusGun_l858818* self) {
     const f32(*transform)[4] = reinterpret_cast<UnkCollisionShape_l858818*>(object)->vtable->vf_0x70(
         reinterpret_cast<UnkCollisionShape_l858818*>(object));
 
-    UnkVec3_l858818 position = {transform[0][3], transform[1][3], transform[2][3]};
+    base::math::CVector3D position = {transform[0][3], transform[1][3], transform[2][3]};
     UnkContactList_l858818 list(position);
     if (!fn_7100d5bfbc(tree, 0x1080, reinterpret_cast<UnkBvhCollider*>(object), &list, 0))
         return;

@@ -17,6 +17,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/CSamusAirMovementState/CParams.h"
 #include "game/CSamusMovementState/CParams.h"
+#include "game/UnkAirMoveState_B71a6.h"
 #include "game/UnkDesc16_ovb0004.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -47,17 +48,11 @@ struct UnkAimParams_l98e81c {
 };
 static_assert(sizeof(UnkAimParams_l98e81c) == 0x48, "layout");
 
-struct UnkAimMoveState_l98e81c {
-    void* vtable;
-    u8 pad_0x8[0x8];
-    s32 id;  // 0x10
-};
-
 struct UnkAimMovement_l98e81c {
     u8 pad_0x0[0xf9];
     bool moving;  // 0xf9
     u8 pad_0xfa[0x2d18 - 0xfa];
-    base::UnkCountedArray<UnkAimMoveState_l98e81c*, 15> states;  // 0x2d18
+    base::UnkCountedArray<UnkAirMoveState_B71a6*, 15> states;  // 0x2d18
 };
 
 struct UnkAimTarget_l98e81c {
@@ -106,7 +101,7 @@ void fn_710098e81c(UnkAimState_l98e81c* self, void* arg) {
     UnkAimMovement_l98e81c* movement = self->movement;
     if (!movement->moving)
         return;
-    UnkAimMoveState_l98e81c* state = base::FindState(movement->states, 1);
+    UnkAirMoveState_B71a6* state = base::FindState(movement->states, 1);
     UnkAirState_l989278* air_state = reinterpret_cast<UnkAirState_l989278*>(state);
     const f32* dt = static_cast<const f32*>(arg);
     if (self->target->state != 15)

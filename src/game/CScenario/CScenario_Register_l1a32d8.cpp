@@ -12,31 +12,6 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-// A string id's pool entry, its hash read as two words.
-struct UnkScenarioKey_l1a32d8 {
-    u8 pad_0x0[0x30];
-    u32 lo;  // 0x30
-    u32 hi;  // 0x34
-};
-
-struct UnkScenarioEntry_l1a32d8 {
-    UnkScenarioKey_l1a32d8* key;
-    u8 links[8];  // 0x8
-    u32 count;  // 0x10
-    u8 pad_0x14[0x2c];
-    UnkScenarioEntry_l1a32d8* next;  // 0x40
-};
-
-struct UnkScenarioLayer_l1a32d8 {
-    u8 pad_0x0[0x20];
-    u8 field_0x20[0x90];
-    UnkScenarioEntry_l1a32d8** buckets;  // 0xb0
-    u32 modulus;  // 0xb8
-    u32 divisor;  // 0xbc
-    u8 pad_0xc0[8];
-};
-static_assert(sizeof(UnkScenarioLayer_l1a32d8) == 0xc8, "UnkScenarioLayer layout");
-
 struct UnkCaterzillaLink_ovb0054;
 struct UnkCaterzillaLinks_ovb0054;
 void fn_7100dea774(UnkGameManager* manager, void* actor);
@@ -60,18 +35,19 @@ static UnkScenarioActor_l1a3574* ResolveActor_l1a32d8(UnkScenarioLink_l1a3574* l
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 u64 fn_71011a32d8(UnkGameManagerSub_0x608* self, u32 index, const base::global::CStrId& name, bool flag) {
-    UnkScenarioLayer_l1a32d8* layers = reinterpret_cast<UnkScenarioLayer_l1a32d8*>(self);
+    UnkScenarioLayer_l1a3574* layers = reinterpret_cast<UnkScenarioLayer_l1a3574*>(self);
     UnkGameManager* manager = g_unk_7101d47310;
     fn_710025bda0(reinterpret_cast<UnkLinkSets_l25bda0*>(layers[index].field_0x20));
     if (layers[index].modulus == 0)
         return 1;
-    UnkScenarioKey_l1a32d8* k = reinterpret_cast<UnkScenarioKey_l1a32d8*>(name.data);
+    // The string id's pool entry, its hash read as two words.
+    UnkScenarioKey_l1a3574* k = reinterpret_cast<UnkScenarioKey_l1a3574*>(name.data);
     u32 hash = k->lo ^ k->hi;
     u32 slot = hash % layers[index].divisor;
-    UnkScenarioEntry_l1a32d8** bucket = &layers[index].buckets[slot];
+    UnkScenarioEntry_l1a3574** bucket = &layers[index].buckets[slot];
     if (!bucket)
         return 1;
-    UnkScenarioEntry_l1a32d8* entry = *bucket;
+    UnkScenarioEntry_l1a3574* entry = *bucket;
     if (!entry)
         return 1;
     while (entry->key != k) {

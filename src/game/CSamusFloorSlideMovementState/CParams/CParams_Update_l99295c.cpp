@@ -2,6 +2,7 @@
 // (state 2): adds up the distance and time slid and, past the settings' limit, ends the slide.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
+#include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CMovementComponent.h"
 #include "game/CPlayerInfo.h"
@@ -13,12 +14,6 @@
 #include "game/UnkTU2553.h"
 #include "types.h"
 
-struct UnkSlidePos_l99295c {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
 struct UnkSlideOwner_l99295c {
     u8 pad_0x0[0x44];
     f32 x;  // 0x44
@@ -29,8 +24,8 @@ struct UnkSlideOwner_l99295c {
     u8 pad_0x68[0x220 - 0x68];
     UnkAnimationComponent* animation;  // 0x220
 
-    UnkSlidePos_l99295c Pos() const {
-        UnkSlidePos_l99295c pos;
+    base::math::CVector3D Pos() const {
+        base::math::CVector3D pos;
         pos.x = x;
         pos.y = y;
         pos.z = z;
@@ -48,9 +43,9 @@ struct UnkSlideUpdate_l99295c {
     f32 distance;       // 0x19c
     f32 time;           // 0x1a0
     f32 max_time;       // 0x1a4
-    UnkSlidePos_l99295c last_pos;  // 0x1a8
+    base::math::CVector3D last_pos;  // 0x1a8
     f32 field_0x1b4;
-    UnkSlidePos_l99295c start_pos;  // 0x1b8
+    base::math::CVector3D start_pos;  // 0x1b8
     bool ended;         // 0x1c4
     u8 pad_0x1c5[0x3];
     f32 field_0x1c8;

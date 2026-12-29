@@ -9,6 +9,7 @@
 #include "base/CountedRef.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "game/CBossAIComponent.h"
 #include "game/CTriggerLogicAction.h"
 #include "game/UnkGameManager.h"
@@ -22,23 +23,15 @@ using base::global::CRntString;
 
 struct UnkTutoExitAction_b47;
 
-// A string-id entry as read here: the text pointer at +0x10, a use count at +0x44.
-struct UnkSaveGameStrEntry_b54 {
-    u8 pad_0x0[0x10];
-    const char* text;
-    u8 pad_0x18[0x2c];
-    u32 uses;
-};
-
-static inline const char* Text(UnkSaveGameStrEntry_b54* const& id) {
-    ++id->uses;
-    const char* t = id->text;
+static inline const char* Text(base::global::StringPoolEntry* const& id) {
+    ++id->reads;
+    const char* t = id->string.data;
     return t ? t : "";
 }
 
 struct UnkSaveGameActor_b54 {
     u8 pad_0x0[0x30];
-    UnkSaveGameStrEntry_b54* name;
+    base::global::StringPoolEntry* name;
 };
 
 struct UnkSaveGameAction_b54 {
@@ -46,7 +39,7 @@ struct UnkSaveGameAction_b54 {
     u8 pad_0x8[0x8];
     u32 mode;                        // 0x10
     u8 pad_0x14[4];
-    UnkSaveGameStrEntry_b54* id;     // 0x18
+    base::global::StringPoolEntry* id;     // 0x18
     void* list_vtable;               // 0x20
     u8 source[0x28];                 // 0x28
     u32 state;                       // 0x50
@@ -75,7 +68,7 @@ void CSaveGameLogicAction_SaveCheckpointForDestination(UnkSaveGameAction_b54* se
     fn_7100a55ac8(reinterpret_cast<UnkTutoExitAction_b47*>(self));
     if (g_unk_71726bc570->field_0xb8)
         return;
-    if (reinterpret_cast<base::global::StringPoolEntry*>(self->id) == &g_string_pool->empty)
+    if (self->id == &g_string_pool->empty)
         return;
     if (!fn_7100dfbe3c(g_unk_7101d47310))
         return;

@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
@@ -20,17 +21,9 @@ using base::global::CStrId;
 
 // As src/game/CAIComponent/CAIComponent_StoreFloat_b49.cpp declares them.
 
-struct UnkSabotoruSpawnComp_A3_b75 {
-    void** vtable;
-
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkSabotoruSpawnComp_A3_b75*)>(vtable[0])(this);
-    }
-};
-
 struct UnkSabotoruSpawnHolder_A3_b75 {
     u8 pad_0x0[0x10];
-    UnkSabotoruSpawnComp_A3_b75* component;
+    base::reflection::ReflectedObject* component;
 };
 
 struct UnkSabotoruActor_A3_b75 {
@@ -51,8 +44,8 @@ bool fn_71006799dc(UnkSabotoruAI_A3_b75* self);
 
 bool fn_71006798b8(UnkSabotoruAI_A3_b75* self) {
     if (UnkSabotoruSpawnHolder_A3_b75* spawn = self->actor->spawn) {
-        if (UnkSabotoruSpawnComp_A3_b75* point = spawn->component) {
-            if (fn_710009d50c(point->vf_0x0(), fn_7100a1b7b4()))
+        if (base::reflection::ReflectedObject* point = spawn->component) {
+            if (fn_710009d50c(point->refl_GetDynamicClass(), fn_7100a1b7b4()))
                 return false;
         }
     }

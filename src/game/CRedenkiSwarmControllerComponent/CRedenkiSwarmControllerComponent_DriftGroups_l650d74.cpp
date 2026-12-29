@@ -17,25 +17,19 @@ struct UnkBillboardEntry_be;
 struct UnkRedenkiController_b55;
 struct UnkTarget;
 
-struct UnkDriftVec_l650d74 {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
-static inline UnkDriftVec_l650d74 operator-(const UnkDriftVec_l650d74& a, const UnkDriftVec_l650d74& b) {
+static inline CVector3D operator-(const CVector3D& a, const CVector3D& b) {
     return {a.x - b.x, a.y - b.y, a.z - b.z};
 }
-static inline UnkDriftVec_l650d74 operator+(const UnkDriftVec_l650d74& a, const UnkDriftVec_l650d74& b) {
+static inline CVector3D operator+(const CVector3D& a, const CVector3D& b) {
     return {a.x + b.x, a.y + b.y, a.z + b.z};
 }
-static inline UnkDriftVec_l650d74 operator*(const UnkDriftVec_l650d74& v, f32 s) {
+static inline CVector3D operator*(const CVector3D& v, f32 s) {
     return {v.x * s, v.y * s, v.z * s};
 }
-static inline UnkDriftVec_l650d74 Scaled_l650d74(UnkDriftVec_l650d74 v, f32 s) {
+static inline CVector3D Scaled_l650d74(CVector3D v, f32 s) {
     return {v.x * s, v.y * s, v.z * s};
 }
-static inline f32 Dot(const UnkDriftVec_l650d74& a, const UnkDriftVec_l650d74& b) {
+static inline f32 Dot(const CVector3D& a, const CVector3D& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
@@ -90,9 +84,9 @@ struct UnkRedenkiController_l650d74 {
     u8 pad_0x395[0x468 - 0x395];
     s32 limit;  // 0x468
     u8 pad_0x46c[0x4b0 - 0x46c];
-    UnkDriftVec_l650d74 direction;  // 0x4b0
-    UnkDriftVec_l650d74 from;  // 0x4bc
-    UnkDriftVec_l650d74 to;  // 0x4c8
+    CVector3D direction;  // 0x4b0
+    CVector3D from;  // 0x4bc
+    CVector3D to;  // 0x4c8
     u8 pad_0x4d4[0x55c - 0x4d4];
     f32 timer;  // 0x55c
     UnkRedenkiTuning_l650d74* tuning;  // 0x560
@@ -119,31 +113,31 @@ void fn_7100650d74(UnkRedenkiController_l650d74* self, f32 dt) {
         for (s32 i = 0; i < n; i++) {
             UnkRedenkiGroup_l650d74* group = self->data->list->At(i);
             UnkVec3Result p = fn_7100745e24(reinterpret_cast<UnkParent_71007455dc*>(group));
-            UnkDriftVec_l650d74 velocity;
+            CVector3D velocity;
             f32 gap = __builtin_fabsf(self->to.x - self->from.x);
             gap += __builtin_fabsf(self->to.y - self->from.y);
             gap += __builtin_fabsf(self->to.z - self->from.z);
             if (!(gap <= 0.1f)) {
-                UnkDriftVec_l650d74 axis = self->to - self->from;
+                CVector3D axis = self->to - self->from;
                 f32 lengthSq = Dot(axis, axis);
-                UnkDriftVec_l650d74 rel = {p.x - self->from.x, p.y - self->from.y, p.z - self->from.z};
+                CVector3D rel = {p.x - self->from.x, p.y - self->from.y, p.z - self->from.z};
                 f32 alongDot = Dot(axis, rel);
                 f32 along = alongDot / lengthSq;
-                UnkDriftVec_l650d74 alongPart = axis * along;
+                CVector3D alongPart = axis * along;
                 f32 alongScale = self->tuning->alongScale - 1.0f;
-                UnkDriftVec_l650d74 side = {-axis.y, axis.x, 0.0f};
-                UnkDriftVec_l650d74 alongMove = alongPart * alongScale;
+                CVector3D side = {-axis.y, axis.x, 0.0f};
+                CVector3D alongMove = alongPart * alongScale;
                 f32 acrossScale = self->tuning->acrossScale - 1.0f;
                 f32 sideSq = Dot(side, side);
                 f32 acrossDot = Dot(side, rel);
                 f32 across = acrossDot / sideSq;
-                UnkDriftVec_l650d74 acrossPart = side * across;
-                UnkDriftVec_l650d74 acrossMove = acrossPart * acrossScale;
+                CVector3D acrossPart = side * across;
+                CVector3D acrossMove = acrossPart * acrossScale;
                 velocity = acrossMove + alongMove;
             } else {
                 velocity = Scaled_l650d74(self->direction, g_unk_7101a5aee0) * (self->tuning->alongScale - 1.0f) * -3.0f;
             }
-            UnkDriftVec_l650d74 step = velocity * dt;
+            CVector3D step = velocity * dt;
             CVector3D target;
             target.x = step.x + p.x;
             target.y = step.y + p.y;

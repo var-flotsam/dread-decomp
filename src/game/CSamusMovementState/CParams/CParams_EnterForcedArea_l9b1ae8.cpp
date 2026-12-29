@@ -10,6 +10,7 @@
 #include "game/CActorComponent.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkBvhBox.h"
 #include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTU437.h"
@@ -20,22 +21,15 @@ using base::global::CRntVector;
 using base::reflection::ReflectedObject;
 
 // As src/game/CForcedMovementAreaComponent/CForcedMovementAreaComponent_Area_ovb0124.cpp declares them.
-struct UnkAreaBox_ovb0124 {
-    f32 min_x;
-    f32 min_y;
-    f32 max_x;
-    f32 max_y;
-};
-
 // A collider whose bounds (+0x40) are refreshed through slot 0x98 while its flag at +0x60 is set.
 struct UnkAreaCollider_ovb0124 {
     void** vtable;
     u8 pad_0x8[0x38];
-    UnkAreaBox_ovb0124 bounds;  // 0x40
+    UnkBvhBox bounds;  // 0x40
     u8 pad_0x50[0x10];
     bool dirty;  // 0x60
 
-    const UnkAreaBox_ovb0124& Bounds() {
+    const UnkBvhBox& Bounds() {
         if (dirty)
             reinterpret_cast<void (*)(UnkAreaCollider_ovb0124*)>(vtable[0x98 / 8])(this);
         return bounds;
@@ -43,6 +37,7 @@ struct UnkAreaCollider_ovb0124 {
 };
 
 struct UnkForcedAreaBounds_ovb0124;
+struct UnkAreaBox_ovb0124;
 bool fn_71007ecc08(UnkForcedAreaBounds_ovb0124* self, const UnkAreaBox_ovb0124* box);
 CRntVector<WeakHandle*>* fn_71007ecbf0();
 void fn_71007e9a18(UnkWeakTarget* self, bool enable);
@@ -113,15 +108,15 @@ void fn_71009b1ae8(UnkSlideState_ovb0004* state, const u64*) {
     if (!shape)
         return;
     // The shape's bounds, centred on the moved position.
-    const UnkAreaBox_ovb0124& bounds = shape->Bounds();
-    f32 min_x = bounds.min_x, min_y = bounds.min_y, max_x = bounds.max_x, max_y = bounds.max_y;
+    const UnkBvhBox& bounds = shape->Bounds();
+    f32 min_x = bounds.minX, min_y = bounds.minY, max_x = bounds.maxX, max_y = bounds.maxY;
     f32 dx = x - (min_x + max_x) * 0.5f;
     f32 dy = y - (min_y + max_y) * 0.5f;
-    UnkAreaBox_ovb0124 box;
-    box.min_x = min_x + dx;
-    box.min_y = min_y + dy;
-    box.max_x = max_x + dx;
-    box.max_y = max_y + dy;
+    UnkBvhBox box;
+    box.minX = min_x + dx;
+    box.minY = min_y + dy;
+    box.maxX = max_x + dx;
+    box.maxY = max_y + dy;
 
     CRntVector<WeakHandle*>* areas = fn_71007ecbf0();
     WeakHandle** end = areas->data + areas->count;
@@ -130,7 +125,8 @@ void fn_71009b1ae8(UnkSlideState_ovb0004* state, const u64*) {
         if (!area || !fn_710009d50c(reinterpret_cast<ReflectedObject*>(area)->refl_GetDynamicClass(), fn_71007e8fb0()))
             continue;
         if (!fn_710024fbc8(Target(*it)) ||
-            !fn_71007ecc08(reinterpret_cast<UnkForcedAreaBounds_ovb0124*>(area), &box))
+            !fn_71007ecc08(reinterpret_cast<UnkForcedAreaBounds_ovb0124*>(area),
+                            reinterpret_cast<const UnkAreaBox_ovb0124*>(&box)))
             continue;
 
         fn_71007e9a18(area, true);

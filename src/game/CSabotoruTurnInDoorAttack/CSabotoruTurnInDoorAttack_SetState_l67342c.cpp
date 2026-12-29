@@ -37,15 +37,9 @@ static inline bool IsKindOf(UnkObject_l67342c* object) {
     return fn_710009d50c(object->GetClass(), Class());
 }
 
-struct UnkVec3_l67342c {
-    f32 x;
-    f32 y;
-    f32 z;
-};
-
 struct UnkSabotoruAI_l67342c : UnkObject_l67342c {
     u8 pad_0x8[0x146e4];
-    UnkVec3_l67342c point;  // 0x146ec
+    base::math::CVector3D point;  // 0x146ec
 };
 
 struct UnkSpawnPoint_l67342c : UnkObject_l67342c {
@@ -139,7 +133,7 @@ void fn_710067342c(UnkSabotoruAttack_A3_b73* attack, s32 state) {
     case 1: {
         UnkSabotoruAI_l67342c* owned_ai = self->owner->ai;
         UnkSabotoruAI_l67342c* ai = IsKindOf<fn_7100677dd4>(owned_ai) ? owned_ai : nullptr;
-        UnkVec3_l67342c point = ai->point;
+        base::math::CVector3D point = ai->point;
         f32 pos_x = self->owner->transform.m[3];
         f32 pos_y = self->owner->transform.m[7];
         f32 pos_z = self->owner->transform.m[11];

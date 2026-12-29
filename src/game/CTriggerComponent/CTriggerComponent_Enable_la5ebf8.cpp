@@ -10,6 +10,7 @@
 #include "game/CAbilityEnergyWave.h"
 #include "game/CPickableComponent.h"
 #include "game/CTriggerComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU57.h"
@@ -45,15 +46,6 @@ struct UnkTriggerOwner_la5ebf8 {
 struct UnkTriggerScenario_la5ebf8 {
     u8 pad_0x0[0x18];
     UnkTriggerName_la5ebf8* name;  // 0x18
-};
-
-struct UnkTriggerPlayer_la5ebf8 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
 };
 
 struct UnkTriggerTimer_la5ebf8 {
@@ -136,10 +128,10 @@ void fn_7100a5ebf8(UnkTrigger_la5ebf8* self) {
         }
     }
     fn_7100a5e8a4(reinterpret_cast<UnkTriggerUpdate_ovb0067*>(self));
-    UnkTriggerPlayer_la5ebf8* player = reinterpret_cast<UnkTriggerPlayer_la5ebf8*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (player) {
         self->has_player = true;
-        self->player_pos = base::math::Vector3(player->x, player->y, player->z);
+        self->player_pos = base::math::Vector3(player->field_0x44, player->field_0x54, player->field_0x64);
     } else {
         self->has_player = false;
     }

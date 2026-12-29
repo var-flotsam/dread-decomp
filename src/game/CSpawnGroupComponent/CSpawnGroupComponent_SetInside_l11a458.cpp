@@ -6,6 +6,7 @@
 #include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "game/CPickableComponent.h"
 #include "game/UnkCollectList_ovb0065.h"
 #include "game/UnkCollectList_ovb0065Node.h"
@@ -34,15 +35,9 @@ struct UnkSpawnObject_l11a458 {
     UnkSpawnController_l11a458* controller;  // 0x1b8
 };
 
-struct UnkSpawnActorName_l11a458 {
-    u8 pad_0x0[0x10];
-    const char* name;  // 0x10
-    u8 pad_0x18[0x2c];
-    u32 uses;  // 0x44
-};
 struct UnkSpawnActor_l11a458 {
     u8 pad_0x0[0x30];
-    UnkSpawnActorName_l11a458* name;  // 0x30
+    base::global::StringPoolEntry* name;  // 0x30
     u8 pad_0x38[0x1a8];
     void* script;  // 0x1e0
 };
@@ -126,8 +121,8 @@ void fn_710111a458(UnkSpawnGroupUpdate_ovb0065* group, bool inside) {
     if (void* script = actor->script) {
         const char* on_leave = self->on_leave;
         if (on_leave && on_leave[0] && self->call_on_leave) {
-            ++actor->name->uses;
-            const char* text = actor->name->name;
+            ++actor->name->reads;
+            const char* text = actor->name->string.data;
             fn_71009cde54(script, on_leave, "s", text ? text : g_empty_text);
         }
     }

@@ -3,6 +3,7 @@
 // the drop and find ground below it.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2510.h"
@@ -80,18 +81,9 @@ struct UnkGroundMovement_l99ea80 {
 };
 static_assert(__builtin_offsetof(UnkGroundMovement_l99ea80, mask) == 0x3cc, "layout");
 
-struct UnkGroundOwner_l99ea80 {
-    u8 pad_0x0[0x44];
-    f32 x;
-    u8 pad_0x48[0xc];
-    f32 y;
-    u8 pad_0x58[0xc];
-    f32 z;
-};
-
 struct UnkGroundState_l99ea80 {
     u8 pad_0x0[0x30];
-    UnkGroundOwner_l99ea80* owner;
+    UnkActor* owner;
     UnkGroundMovement_l99ea80* movement;
 };
 
@@ -143,8 +135,9 @@ bool fn_710099ea80(UnkGroundState_l99ea80* self) {
     capsule.vtbl->vf_0x80(&capsule);
     fn_7100d60184(&capsule, 0.999f);
 
-    UnkGroundOwner_l99ea80* owner = self->owner;
-    base::math::Vector3 origin = base::math::Vector3(owner->x, owner->y, owner->z) + shape->vtbl->vf_0x68(shape);
+    UnkActor* owner = self->owner;
+    base::math::Vector3 origin =
+        base::math::Vector3(owner->field_0x44, owner->field_0x54, owner->field_0x64) + shape->vtbl->vf_0x68(shape);
     f32 step = tunable.field_0x48;
     {
         // Clear ahead at the movement's height.
