@@ -2,8 +2,8 @@
 """The README's status card: a slim version of the project dashboard, from tracked files only.
 
 The card leads with the project's two headline figures for the whole binary: matched (`O` code bytes,
-counted like tools/progress.py) and matched, clean code (byte-matching with no steering form, hand-written
-or from a generated family whose sampled read passed; owner, 2026-11-23), from the quality line under
+counted like tools/progress.py) and matched, clean code (byte-matching with no steering form, hand-written,
+a generated class description or a generated family whose sampled read passed; owner, 2026-11-23, 2026-12-28), from the quality line under
 docs/HANDOFF.md's table, written by tools/progress.py --handoff (the line's older names are read the same way),
 with "read and right" (progress.READ_RIGHT) and untouched (`U`) bytes. Below them,
 the boot path's matched share (HANDOFF's generated table, since the boot slice needs the Ghidra export)
@@ -128,8 +128,8 @@ def markdown(c: dict, image: bool) -> list[str]:
                + "".join(f"; {x['label']}: {x['state']}" for x in c["port"]))
         return [f'<p align="center"><img src="docs/status.svg" alt="{escape(alt)}" width="760"></p>', "",
                 "**Matched**: code bytes that compile to the original's (the game's own code; libraries excluded). "
-                "**Matched, clean code**: matched, and hand-written with nothing in it only to steer the compiler, or "
-                "a generated class description; it doesn't say that names and comments are right. "
+                "**Matched, clean code**: matched, with nothing in it only to steer the compiler, and hand-written, a "
+                "generated class description or a generated family whose sampled read passed; it doesn't say that names and comments are right. "
                 "**Read and right**: code whose names and comments someone other than its writer read against the "
                 "original and found right; not counted yet, because no record says which functions were. "
                 "**Untouched**: not decompiled at all. The boot path is everything `nnMain` reaches by direct calls. "

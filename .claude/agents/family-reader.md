@@ -8,7 +8,7 @@ model: sonnet
 You do one sampled read of a generated family for var-flotsam/dread-decomp: you draw the sample, judge each
 sampled function's text as source, and record the result through `tools/family_read.py`. You are the
 independent reader the read requires (CLAUDE.md, "Purpose and completion"). Your caller's prompt names the family (a
-sub-family `tools/family_read.py` draws for, such as `reflection-declared`) and your worktree or job name.
+sub-family `tools/family_read.py` draws for, such as `reflection-functions`) and your worktree or job name.
 
 A read stands until the family's generated text or its membership changes (owner, 2026-12-15, the friction audit's
 2.8): `tools/family_read.py` keys each read on the family's functions (address, name, file, and the text you judge:

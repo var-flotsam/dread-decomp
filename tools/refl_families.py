@@ -34,7 +34,8 @@ classes of different shapes and a class's `refl_AddFields` can register function
                          base::reflection::AddFunction or AddAccessors).
                          Until 2026-12-23 this rule came before the two above, so registrations with a placeholder
                          in reach were read with the others (the owner: "Review the 127").
-  reflection-declared    the rest: the class is declared, nothing in reach is a placeholder, and every pointer in
+  reflection-declared    the rest: the class is declared, nothing in reach is a placeholder but
+                         `field_0x<offset>` members, and every pointer in
                          its class reach whose pointee's class is not known yet is a recorded unknown pointee.
 
 A recorded unknown pointee (owner, 2026-12-11: "recorded unknown pointees count as readable") is a member with a
@@ -141,11 +142,11 @@ from dread import documented_unknowns as du  # noqa: E402
 
 DIR = "reflection"
 SUBFAMILIES = {
-    "reflection-declared": "class declared to its source, no function registration, no placeholder in reach",
+    "reflection-declared": "class declared to its source, no function registration, no placeholder in reach but field_0x<offset> members",
     "reflection-open": "class declared, a placeholder in the function's text or in a declaration it uses",
-    "reflection-untyped-pointee": "class declared, no placeholder in reach, but a class in its reach holds a pointer "
+    "reflection-untyped-pointee": "class declared, no placeholder in reach but field_0x<offset> members, but a class in its reach holds a pointer "
                                   "whose pointee's class is not known yet and not recorded",
-    "reflection-functions": "class declared, registers reflected functions or properties, no placeholder in reach",
+    "reflection-functions": "class declared, registers reflected functions or properties, no placeholder in reach but field_0x<offset> members",
     "reflection-undeclared": "class not declared to its source (namespace form, fields at bare offsets)",
     "reflection-other": "not a described class's function (type getters and descriptors, names by address)",
 }
@@ -1312,7 +1313,7 @@ def is_pointee(d: str) -> bool:
 
 def census_documented(mine: list, sizes: dict[int, int]) -> str:
     """The census's lines on documented unknowns and, apart, on recorded unknown pointees: of `mine` (classified()
-    rows), those whose reach takes one in (with the rule's `first`: up to the step that decides), by sub-family, and
+    rows), those whose reach takes one in, by sub-family, and
     which members."""
     out = []
     for what, kind, test in (("Documented unknowns", "a documented unknown", lambda d: not is_pointee(d)),
@@ -1328,7 +1329,7 @@ def census_documented(mine: list, sizes: dict[int, int]) -> str:
                 parts.append(f"{len(rs):,} {fam} ({sum(sizes.get(r[1], 0) for r in rs):,} bytes)")
         members = sorted({d.removesuffix(POINTEE) for r in hit for d in r[5] if test(d)})
         out.append(f"\n{what} in reach (data/documented_unknowns.csv; not placeholders): {len(hit):,} functions, "
-                   f"{' and '.join(parts)}; for reflection-open, up to the step that decides. Members: "
+                   f"{' and '.join(parts)}. Members: "
                    f"{', '.join(members)}.")
     return "".join(out)
 

@@ -378,6 +378,7 @@ def quality_by_address(version: str, rows: list[dict], verified: frozenset[int] 
     by_addr = {int(r["address"], 16): r for r in rows}
     hand: set[int] = set()
     steered: set[int] = set()
+    generated: set[int] = set()   # steered in a generated source: for a function no hand-written source has
     seen: set[int] = set()
     for rel, entries in cache_objects(version):
         if not isinstance(entries, list):
@@ -400,9 +401,11 @@ def quality_by_address(version: str, rows: list[dict], verified: frozenset[int] 
         if not flagged:
             continue
         target = alias_names(text)   # a function the cache knows by an alias (fn_<addr>) the source sets
-        steered.update(e["address"] for e in mine
+        (generated if rel.parts[0] in SPLIT else steered).update(
+                       e["address"] for e in mine
                        if (e.get("name", "") if e.get("name", "") not in target else target[e["name"]]).split("::")[-1]
                        in flagged)
+    steered |= generated - hand
     out: dict[int, tuple[str, bool]] = {}
     for a, r in by_addr.items():
         k = quality(r["status"], a in hand, a in steered, a in verified, a in FUNCTIONAL, a in TESTED)
@@ -424,7 +427,7 @@ def quality_report(version: str, rows: list[dict], verified: frozenset[int] | No
     to the function they sit in, or for a union in a type of the file, the functions that reach it, and for a form
     in an inline function of the file or of a header beside it under src/, the functions of the file that call
     it), and a function whose definition carries the cleanup mark (`// CLEANUP(steering): ...`; fakematch.py,
-    "The cleanup mark") wherever its form sits; generated code is clean in form once its family's sampled read
+    "The cleanup mark") wherever its form sits; a generated class description is held to the same (COUNTED_BY_CHECKS), other generated code is clean in form once its family's sampled read
     passed (names_report). It cannot see a wrong comment, a meaningless name, a struct private to one file or an
     unmarked form inside a shared inline helper or a layout under include/: reading does (tools/sample_review.py).
     Needs check.py's diff cache for where each function is defined."""
@@ -1362,7 +1365,7 @@ def summary_lines(overall: dict, h: dict | None, why_not: str = "", n: dict | No
         out.append(f"headline: not computed ({why_not})")
     if n is not None:
         strict = n["strict"]["bytes"] + n["by_checks_strict"]["bytes"]
-        out.append(f"of it, fully named (no placeholder in the function's own text; a guessed name counts as one): "
+        out.append(f"of it, no placeholder in the function's own text (a guessed name is not told apart): "
                    f"{100 * strict / total:.4f}% of code")
     out.append(READ_RIGHT)
     out.append(f"U left (not decompiled): {u['functions']:,} functions, {u['bytes']:,} bytes, "

@@ -18,8 +18,9 @@ is its `--help`. Once per clone: `git config core.hooksPath tools/hooks && git s
   is frozen unless a counted row is shown wrong.
 - **Readable:** no `fn_<addr>` or `Unk` name, no offset cast, typed members, no steering form, whoever wrote it; a
   template family once its template reads so; a transliterated lift of a large function never. **Headline,
-  "matched, clean code":** no steering form, and hand-written or a generated class description
-  (`reflection-declared`); names and comments are not looked at. **Read and right:** names and comments
+  "matched, clean code":** no steering form, and hand-written, a generated class description
+  (`reflection-declared`) or another generated family whose sampled read passed (`tools/family_read.py`); names and
+  comments are not looked at in the first two. **Read and right:** names and comments
   read against the original by someone other than the writer; not counted yet, for want of a record.
 - **Order: behaviour, then readability, then bytes.** Never keep a text that behaves otherwise. Of texts that behave
   alike keep the readable one, except that a byte match needing a steering form lands, marked.
