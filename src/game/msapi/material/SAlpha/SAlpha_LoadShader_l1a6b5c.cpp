@@ -7,6 +7,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/StringPool.h"
 #include "game/UnkTU204.h"
 #include "game/UnkTU57.h"
 #include "game/msapi/res/CRenderRes.h"
@@ -24,17 +25,9 @@ extern UnkRegistry_710014c790* unk_710b372d68;
 // Writes a resource key's path into a string (src/lifted/lifted_001.cpp).
 char* fn_710001a838(char* p0, char* p1);
 
-// What the material loads its resource from.
-struct UnkShaderSource_l1a6b5c {
-    u8 pad_0x0[0x10];
-    CRntString name;  // 0x10
-    u8 pad_0x40[0x4];
-    u32 use_count;  // 0x44
-};
-
 struct UnkAlpha_l1a6b5c {
     u8 pad_0x0[0x20];
-    UnkShaderSource_l1a6b5c* source;  // 0x20
+    base::global::StringPoolEntry* source;  // 0x20: what the material loads its resource from
     u8 pad_0x28[0x360];
     UnkResRef resource;  // 0x388
     void* program;       // 0x390
@@ -74,8 +67,8 @@ struct UnkMaterial;
 
 void fn_71001a6b5c(UnkMaterial* material) {
     UnkAlpha_l1a6b5c* self = reinterpret_cast<UnkAlpha_l1a6b5c*>(material);
-    ++self->source->use_count;
-    UnkResKey key(g_unk_716e453ef8.name, UnkPathFromString_l1a6b5c(self->source->name).Id());
+    ++self->source->reads;
+    UnkResKey key(g_unk_716e453ef8.name, UnkPathFromString_l1a6b5c(self->source->string).Id());
     UnkResKey found = fn_71000ea448(g_unk_7101d472f8, &key, nullptr);
     if (found.type.data == &g_string_pool->empty || found.path.data == &g_file_path_pool->empty)
         return;

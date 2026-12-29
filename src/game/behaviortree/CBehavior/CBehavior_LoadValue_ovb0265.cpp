@@ -15,6 +15,7 @@
 #include "game/UnkTU500.h"
 #include "game/UnkTU85.h"
 #include "game/UnkTUProperty.h"
+#include "game/UnkTypedValue.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
 
@@ -58,11 +59,6 @@ struct UnkBehaviorObject_ovb0265 {
     virtual UnkBehaviorClass_ovb0265* GetClass();
 };
 
-struct UnkBehaviorValue_ovb0265 {
-    const CType* type;
-    void* value;
-};
-
 // A string's data: its key (CRC-64) at +0x30.
 struct UnkBehaviorStrData_ovb0265 {
     u8 pad_0x0[0x30];
@@ -96,7 +92,7 @@ static inline bool Get(UnkBehaviorObject_ovb0265* obj, u64 key, void* out) {
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(obj->GetClass());
     typed.ptr = obj;
-    UnkBehaviorValue_ovb0265 value = {reinterpret_cast<const CType*>(Type()), out};
+    UnkTypedValue value = {reinterpret_cast<const CType*>(Type()), out};
     if (UnkBehaviorField_ovb0265* field = cls->FindField(key))
         return ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                              reinterpret_cast<UnkReflValueArg*>(&value));

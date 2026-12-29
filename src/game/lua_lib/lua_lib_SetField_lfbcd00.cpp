@@ -4,6 +4,7 @@
 #include <string.h>
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"
+#include "base/UnkCloneHelpers.h"
 #include "base/global/CStrId.h"
 #include "base/reflection.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -25,12 +26,6 @@ using base::reflection::UnkReflValue;
 struct UnkGameObjectRef_lfbcd00 {
     u8 pad_0x0[0x10];
     UnkCameraCtrl* object;  // 0x10
-};
-
-// A typed pointer: an object with its type.
-struct UnkTyped_lfbcd00 {
-    const void* type;
-    void* ptr;
 };
 
 // Where a reflected value's data is: inline when small, else behind its pointer.
@@ -65,9 +60,9 @@ int fn_7100fbcd00(lua_State* L) {
         return 0;
 
     char* type = fn_710009dcd8(reinterpret_cast<char*>(const_cast<CClass*>(object->vf_0x0())), object);
-    UnkTyped_lfbcd00 obj = {type, object};
+    base::reflection::UnkTypedRef obj = {reinterpret_cast<const base::reflection::CType*>(type), object};
     UnkReflValue value = fn_7100fbdfd0(L, -1);
-    UnkTyped_lfbcd00 typed = {value.type, value.type ? ValueAddress_lfbcd00(value) : nullptr};
+    base::reflection::UnkTypedRef typed = {value.type, value.type ? ValueAddress_lfbcd00(value) : nullptr};
     u64 key = StringCrc64(name, strlen(name));
     base::reflection::UnkTypedRef ref;
     fn_71000a174c(&ref, &typed);

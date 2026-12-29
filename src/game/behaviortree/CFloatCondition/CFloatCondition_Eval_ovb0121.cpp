@@ -83,19 +83,11 @@ bool CFloatCondition_EvaluateComparison(UnkFloatCondition_ovb0121c* self) {
 
 using base::global::CRntString;
 
-// A blackboard property name: its text at +0x10 and a use count at +0x44.
-struct UnkNamedString_ovb0121 {
-    u8 unk_0x0[0x10];
-    CRntString text;
-    u8 unk_0x40[0x4];
-    u32 uses;
-};
-
 // An operand: a constant, overridden by a blackboard property when its name is set.
 struct UnkFloatOperand_ovb0121 {
     f32 value;
     u8 unk_0x4[0x4];
-    UnkNamedString_ovb0121* property;
+    base::global::StringPoolEntry* property;  // a blackboard property name
     u8 unk_0x10[0x10];
 };
 
@@ -115,9 +107,9 @@ struct UnkText_ovb0121 {
 };
 
 static inline void AppendOperand(UnkText_ovb0121* out, const UnkFloatOperand_ovb0121& operand) {
-    if (operand.property != reinterpret_cast<UnkNamedString_ovb0121*>(&g_string_pool->empty)) {
-        ++operand.property->uses;
-        CRntString_Append(reinterpret_cast<CRntString*>(out), &operand.property->text);
+    if (operand.property != &g_string_pool->empty) {
+        ++operand.property->reads;
+        CRntString_Append(reinterpret_cast<CRntString*>(out), &operand.property->string);
     } else {
         CRntString_AppendFloat(out, operand.value);
     }

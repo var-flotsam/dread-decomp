@@ -7,6 +7,7 @@
 #include "base/math/Matrix44.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkAIPathSearch.h"
+#include "game/behaviortree/UnkSabotoruSearchOut_l675d54.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -39,15 +40,6 @@ struct UnkFleeOwner_l385db4 {
 struct UnkFleeAI_l385db4 {
     u8 pad_0x0[0x68];
     u8 follower[0x30];  // 0x68, the path follower
-};
-
-// The side search's result as this function holds it: 0x14 bytes.
-struct UnkFleeSearchOut_l385db4 {
-    CVector2D a;
-    CVector2D b;
-    f32 distance;
-
-    UnkFleeSearchOut_l385db4() : a{0.0f, 0.0f}, b{0.0f, 0.0f}, distance(-1.0f) {}
 };
 
 struct UnkFleeAction_l385db4 {
@@ -90,7 +82,7 @@ void fn_7100385db4(UnkFleeAction_l385db4* self, CVector2D* point, const CVector3
     s32 edge_from = -1;
     s32 edge_to = -1;
     f32 distance = -1.0f;
-    UnkFleeSearchOut_l385db4 out;
+    UnkSabotoruSearchOut_l675d54 out;
 
     CVector2D from;
     CVector3D pos = UnkTranslation(self->owner);

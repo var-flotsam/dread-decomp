@@ -7,6 +7,7 @@
 
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
+#include "base/global/StringPool.h"
 #include "base/reflection/CEnumType.h"
 #include "base/reflection/CFlagsetType.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -25,18 +26,11 @@ struct UnkTypedValue_b0166 {
 
 CStrId CEnumType_GetNameOfValue(const base::reflection::CEnumType* self, s32 value);
 
-struct UnkCountedStrData_b0166 {
-    u8 pad_0x0[0x10];
-    const char* str;
-    u8 pad_0x18[0x2c];
-    s32 field_0x44;
-};
-
 // Reading the string bumps the data's use count (as in src/game/lua_bind/lua_lib_PushTyped_b49a6.cpp).
 static inline const char* CStr(const CStrId& id) {
-    auto* data = reinterpret_cast<UnkCountedStrData_b0166*>(id.data);
-    ++data->field_0x44;
-    return data->str ? data->str : g_empty_text;
+    auto* data = id.data;
+    ++data->reads;
+    return data->string.data ? data->string.data : g_empty_text;
 }
 
 bool fn_71000efb88(UnkTextWriter_b0166* self, UnkTypedValue_b0166* value) {
@@ -91,10 +85,10 @@ bool WriteFlagsetValueAsBitNamesText(UnkTextWriter_b0166* self, UnkTypedValue_b0
             continue;
         if (any)
             CRntString_AppendCString(&text, ", ");
-        auto* data = reinterpret_cast<UnkCountedStrData_b0166*>(it->name.data);
-        ++data->field_0x44;
-        auto* again = reinterpret_cast<UnkCountedStrData_b0166*>(it->name.data);
-        CRntString_AppendCString(&text, again->str ? again->str : g_empty_text);
+        auto* data = it->name.data;
+        ++data->reads;
+        auto* again = it->name.data;
+        CRntString_AppendCString(&text, again->string.data ? again->string.data : g_empty_text);
         any = true;
     }
     if (text.length == 0)
