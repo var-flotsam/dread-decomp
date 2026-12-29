@@ -9,6 +9,7 @@
 #include "base/reflection/CCollectionType.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/UnkFreedIdList.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -28,12 +29,6 @@ using unk_static_init::UnkEnumType;
 struct UnkEndingRewards_lb1db14 {
     u8 pad_0x0[0x2b8];
     CRntVector<bool> hidden;  // 0x2b8: one flag per memory, then the secret's
-};
-
-// A list of rewards; freed on destruction.
-struct UnkRewardList_lb1db14 : CRntVector<CStrId> {
-    UnkRewardList_lb1db14() : CRntVector<CStrId>(0xf) {}
-    ~UnkRewardList_lb1db14() { Free(); }
 };
 
 // The property's qualified id, built on first use.
@@ -67,7 +62,7 @@ void CEndingRewardsComposition_ClearRewardsAndStoreHiddenFlags(UnkEndingRewards_
     {
         const CStrId& section = RewardsSectionId();
         const CGameBBPropID& name = Qid(g_unk_717275ae78);
-        UnkRewardList_lb1db14 none;
+        UnkFreedIdList none;
         SetValue(profile, section, name, &g_type_CRntVector_CStrId, &none);
     }
     SetValue(profile, RewardsSectionId(), Qid(g_unk_717275aeb8),

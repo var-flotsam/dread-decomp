@@ -15,6 +15,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CCharClassKraidAttack.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkBehaviorNodeMap.h"
 #include "game/UnkBox3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSlots.h"
@@ -110,24 +111,9 @@ static inline void Refresh(UnkKraidLink_l5fc028* link, UnkKraidCorners_l5fc028* 
     out->max.y = corners.max.y;
 }
 
-struct UnkKraidNodeMap_l5fc028 {
-    u8 pad_0x0[0x78];
-    ReflectedObject** values;  // 0x78
-    u64* keys;                 // 0x80
-    u32 count;                 // 0x88
-
-    ReflectedObject** Find(const u64& key) {
-        for (u64 i = 0; i != count; ++i) {
-            if (keys[i] == key)
-                return &values[i];
-        }
-        return values + count;
-    }
-};
-
 struct UnkKraidTree_l5fc028 {
     u8 pad_0x0[0x40];
-    UnkKraidNodeMap_l5fc028* map;  // 0x40
+    UnkBehaviorNodeMap* map;       // 0x40
 };
 
 // The scene object's slots: the table that finds one by its key is at +0x78.
@@ -243,7 +229,7 @@ static_assert(__builtin_offsetof(UnkKraidAI_l5fc028, first) == 0x14ce0, "layout"
 static_assert(__builtin_offsetof(UnkKraidAI_l5fc028, listener) == 0x14e08, "layout");
 
 static inline UnkLayerNode* FindLayer(UnkKraidTree_l5fc028* tree) {
-    UnkKraidNodeMap_l5fc028* map = tree->map;
+    UnkBehaviorNodeMap* map = tree->map;
     ReflectedObject** it = map->Find(g_unk_71726f3798);
     ReflectedObject* layer = nullptr;
     if (it != map->values + map->count) {

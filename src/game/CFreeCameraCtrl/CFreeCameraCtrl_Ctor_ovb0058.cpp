@@ -15,6 +15,7 @@
 #include "game/CInputComponent.h"
 #include "game/CPhotoModeCameraCtrl.h"
 #include "game/UnkCameraEvent_b0058.h"
+#include "game/UnkFreeCameraCallback_b0058.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
@@ -35,12 +36,6 @@ extern void* g_unk_7101cb1860[];
 extern CStrId g_unk_7172a04a30 __attribute__((visibility("hidden")));
 void fn_7100219dbc(UnkRenderManager* manager, const CStrId* key, bool on);
 void fn_71010ed260(UnkFreeCameraCtrl_b0058* self);
-
-// What the array at +0x1d8 holds: callbacks run (and dropped when empty) on deactivation.
-struct UnkFreeCameraCallback_b0058 {
-    void* context;
-    void (*fn)(void* context);
-};
 
 struct UnkFreeCameraOwner_b0058 {
     u8 pad_0x0[0x10];
@@ -87,6 +82,7 @@ struct UnkFreeCameraCtrl_b0058 {
     u8 pad_0x35[0xb0 - 0x35];
     UnkFreeCameraOwner_b0058* owner;  // 0xb0
     u8 pad_0xb8[0x1d8 - 0xb8];
+    // Callbacks run (and dropped when empty) on deactivation.
     base::global::CRntVector<UnkFreeCameraCallback_b0058*> list;  // 0x1d8
     bool field_0x200;
     f32 field_0x204;

@@ -2,6 +2,7 @@
 // effect of kind 4 is attached to or detached from the owner's scene according to vf_0x58, and entries with
 // the flag at +0xa get vf_0x40(false). Then the two scene nodes (+0xe0, +0xe8) go to layer +0x40.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkFXKindEffect.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU132.h"
 #include "types.h"
@@ -15,16 +16,10 @@ static inline void Detach_l14fa60(void* effect, void* scene) {
     reinterpret_cast<void (*)(void*, void*)>(fn_710014580c)(effect, scene);
 }
 
-struct UnkFXEffect_l14fa60 {
-    void** vtable;
-    u8 pad_0x8[3];
-    u8 kind;  // 0xb
-};
-
-static inline bool IsKind4(const UnkFXEffect_l14fa60& e, const UnkFXEffect_l14fa60* p) { return e.kind == 4 && p != nullptr; }
+static inline bool IsKind4(const UnkFXKindEffect& e, const UnkFXKindEffect* p) { return e.kind == 4 && p != nullptr; }
 
 struct UnkFXEntry_l14fa60 {
-    UnkFXEffect_l14fa60* effect;
+    UnkFXKindEffect* effect;
     u8 pad_0x8[2];
     bool refresh;  // 0xa
     u8 pad_0xb[0x15];
@@ -63,7 +58,7 @@ struct UnkFXComponent_l14fa60 {
 void fn_710114fa60(UnkFXComponent_l14fa60* self) {
     for (UnkFXEntry_l14fa60* it = self->entries; it != self->entries + self->count; ++it) {
         VCall_l14fa60<0x160>(it->effect);
-        UnkFXEffect_l14fa60* effect = it->effect;
+        UnkFXKindEffect* effect = it->effect;
         if (IsKind4(*effect, effect)) {
             void* scene = self->owner->holder->scene;
             bool on = VCall_l14fa60<0x58, bool>(effect);

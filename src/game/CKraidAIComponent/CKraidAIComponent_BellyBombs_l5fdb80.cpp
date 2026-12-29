@@ -15,6 +15,7 @@
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkBehaviorNodeMap.h"
 #include "game/UnkFanBombList_ovb0122.h"
 #include "game/UnkFlagListS7.h"
 #include "game/UnkGameManager.h"
@@ -55,24 +56,9 @@ struct UnkKraidBombMovement_l5fdb80 {
     UnkKraidBombOwner_l5fdb80* owner;  // 0x18
 };
 
-struct UnkKraidNodeMap_l5fdb80 {
-    u8 pad_0x0[0x78];
-    ReflectedObject** values;  // 0x78
-    u64* keys;                 // 0x80
-    u32 count;                 // 0x88
-
-    ReflectedObject** Find(const u64& key) {
-        for (u64 i = 0; i != count; ++i) {
-            if (keys[i] == key)
-                return &values[i];
-        }
-        return values + count;
-    }
-};
-
 struct UnkKraidTree_l5fdb80 {
     u8 pad_0x0[0x40];
-    UnkKraidNodeMap_l5fdb80* map;  // 0x40
+    UnkBehaviorNodeMap* map;       // 0x40
 };
 
 struct UnkKraidDamageRequest_l5fdb80 {
@@ -171,7 +157,7 @@ static inline UnkKraidBombTimer_l5fdb80* Erase(CRntVector<UnkKraidBombTimer_l5fd
 
 // The layer node under g_unk_71726f3798 in the tree, when it is a CLayerNode.
 static inline UnkLayerNode* FindLayer(UnkKraidTree_l5fdb80* tree) {
-    UnkKraidNodeMap_l5fdb80* map = tree->map;
+    UnkBehaviorNodeMap* map = tree->map;
     ReflectedObject** it = map->Find(g_unk_71726f3798);
     ReflectedObject* layer = nullptr;
     if (it != map->values + map->count) {

@@ -9,14 +9,12 @@
 
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CRntVector.h"
-#include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/UnkMoveBuiltString.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkTU2566.h"
 #include "types.h"
-
-using base::global::CRntString;
 
 // As src/game/logic/collision/CCollider/fn_7100d3d424.cpp declares it.
 struct UnkRecord118;
@@ -27,15 +25,6 @@ struct UnkBlock118 {
     u8 data[N];
 
     UnkBlock118(const UnkBlock118& other) { __builtin_memcpy(this, &other, N); }
-};
-
-// A string moved by its move constructor (fn_710007eab4).
-struct UnkMovedString118 {
-    u8 data[0x30];
-
-    UnkMovedString118(UnkMovedString118&& other) {
-        CRntString_MoveConstruct(reinterpret_cast<CRntString*>(this), reinterpret_cast<CRntString*>(&other));
-    }
 };
 
 // Padding a move leaves alone.
@@ -56,7 +45,7 @@ struct UnkRecord118_b49 {
     UnkPad118 pad_0x3c;
     UnkBlock118<0x14> field_0x40;
     UnkPad118 pad_0x54;
-    UnkMovedString118 field_0x58;
+    UnkMoveBuiltString field_0x58;
     UnkBlock118<4> field_0x88;
     UnkPad118 pad_0x8c;
     UnkBlock118<0xc> field_0x90;

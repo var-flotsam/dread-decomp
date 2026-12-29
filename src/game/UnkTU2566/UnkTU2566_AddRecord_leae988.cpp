@@ -4,26 +4,15 @@
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"
-#include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/UnkMoveBuiltString.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkTU2566.h"
 #include "types.h"
 
-using base::global::CRntString;
-
 // As src/game/CMinimapManager/CTunableMinimapManager_Reserve118_b49.cpp defines it.
 struct UnkKeyed118Array_b49;
-
-// A string moved by its move constructor (fn_710007eab4).
-struct UnkMovedString_leae988 {
-    u8 data[0x30];
-
-    UnkMovedString_leae988(UnkMovedString_leae988&& other) {
-        CRntString_MoveConstruct(reinterpret_cast<CRntString*>(this), reinterpret_cast<CRntString*>(&other));
-    }
-};
 
 struct UnkWords5_leae988 {
     u32 field_0x0[5];
@@ -39,7 +28,7 @@ struct UnkHalves3_leae988 {
 struct UnkRecordTail_leae988 {
     UnkWords5_leae988 field_0x0;
     u32 unk_0x14;
-    UnkMovedString_leae988 field_0x18;
+    UnkMoveBuiltString field_0x18;
     u32 field_0x48;
     u32 unk_0x4c;
     UnkWords3_leae988 field_0x50;
@@ -49,7 +38,7 @@ struct UnkRecordTail_leae988 {
     UnkHalves3_leae988 field_0xd0;
 
     UnkRecordTail_leae988(UnkRecordTail_leae988&& other)
-        : field_0x0(other.field_0x0), field_0x18(static_cast<UnkMovedString_leae988&&>(other.field_0x18)),
+        : field_0x0(other.field_0x0), field_0x18(static_cast<UnkMoveBuiltString&&>(other.field_0x18)),
           field_0x48(other.field_0x48), field_0x50(other.field_0x50), field_0x60(other.field_0x60),
           field_0xc8(other.field_0xc8), field_0xd0(other.field_0xd0) {}
 };
