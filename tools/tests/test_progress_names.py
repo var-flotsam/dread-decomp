@@ -267,7 +267,8 @@ class Report(unittest.TestCase):
         self.assertIn("Names are a floor a tool can see, not a reading.", line)
         self.assertIn("**8.33%** (2 functions) = from a source 4.17% (1) + inferred 4.17% (1)",
                       progress.named_line(n, {"bytes": 384}))
-        self.assertIn("generated, clean, not yet read 4.17% (1); generated, read and passed 0.00% (0).", line)
+        self.assertIn("generated, clean, not yet read 4.17% (1); generated, counted by the same checks 0.00% (0); "
+                      "generated, read and passed 0.00% (0).", line)
 
     def test_documented_unknowns(self):
         """A member data/documented_unknowns.csv lists for its class is not a placeholder (owner, 2026-12-05), and

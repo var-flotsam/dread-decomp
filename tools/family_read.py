@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Draw, record and check the sampled reads of the generated sub-families (data/family_reads.csv).
 
-A generated sub-family (tools/refl_families.py) counts toward the headline once a sampled read of it passes
+A generated sub-family (tools/refl_families.py) other than reflection-declared (progress.COUNTED_BY_CHECKS) counts
+toward the headline once a sampled read of it passes
 (CLAUDE.md, "Purpose and completion"). The owner's decision of 2026-12-15 (the friction audit's 2.8): a family's read
 stands until the family's generated text or its membership changes. Each read records the sub-family's key
 (refl_families.family_keys: the SHA-256 of each member's address, name, file and the text a reader judges, as
@@ -54,10 +55,10 @@ What this does not stop: a merged change to the family's text or membership (a r
 function to another sub-family) gives a new key and so a new sample, even when the change is trivial. A read is about
 the text it read, so that is the rule working; but it is also the only way to draw again, and it takes a merge.
 
-Usage: python tools/family_read.py draw reflection-declared [--count 20 | --count N>20 --size-why "..."] [--json PATH]
-       python tools/family_read.py record reflection-declared --seed SEED --failed 0 --reader "independent subagent" \
+Usage: python tools/family_read.py draw reflection-functions [--count 20 | --count N>20 --size-why "..."] [--json PATH]
+       python tools/family_read.py record reflection-functions --seed SEED --failed 0 --reader "independent subagent" \
            --notes "..."
-       python tools/family_read.py record reflection-declared --seed SEED --failed 1 --reader "..." --notes "..." \
+       python tools/family_read.py record reflection-functions --seed SEED --failed 1 --reader "..." --notes "..." \
            --failed-function GUI::CCreditsButton::refl_GetClass
        python tools/family_read.py check [--base origin/main]
        python tools/family_read.py status
@@ -289,6 +290,8 @@ def prepare(family: str, path: Path, count: int, version: str, size_why: str = "
         raise SystemExit(f"{family} is not a family this tool draws for: {', '.join(sorted(subs))}")
     if family in progress.UNCOUNTED_SUBFAMILIES:
         raise SystemExit(f"{family} never counts, whatever its reads say: {progress.UNCOUNTED_SUBFAMILIES[family]}")
+    if family in progress.COUNTED_BY_CHECKS:
+        raise SystemExit(f"{family} counts by the script checks hand-written code must pass, not by a read")
     if count < STANDARD_SIZE:
         raise SystemExit(f"a sample of {count}, fewer than {STANDARD_SIZE}, never counts: a family of fewer than "
                          f"{STANDARD_SIZE} functions is read whole by the standard draw (--count {STANDARD_SIZE})")
