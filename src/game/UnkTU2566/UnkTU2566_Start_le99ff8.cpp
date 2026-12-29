@@ -311,8 +311,8 @@ static inline void HideEveryKind_le99ff8(base::UnkStrIdVec& hidden) {
     for (u64 i = 0; i < hidden.count; ++i)
         hidden.data[i].Reset();
     hidden.count = 0;
-    UnkIdRegistry_b0234& registry = KindRegistry_b0234();
-    for (CStrId **it = registry.kinds, **end = it + registry.count; it != end; ++it)
+    UnkIdRegistry_b0234& registry = IdRegistry_b0234();
+    for (CStrId **it = registry.pointers, **end = it + registry.count; it != end; ++it)
         hidden.PushBack(**it);
 }
 
