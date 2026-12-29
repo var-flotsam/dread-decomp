@@ -24,8 +24,10 @@
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkCommanderAI_l42c1f0.h"
+#include "game/UnkPlanarPoint.h"
 #include "game/UnkTU2702.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/behaviortree/UnkOptVec3_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -44,11 +46,6 @@ extern base::global::CStrId g_unk_71726c7f78 __attribute__((visibility("hidden")
 // The directions to the right and to the left.
 extern const CVector3D g_unk_71016494f8 __attribute__((visibility("hidden")));
 extern const CVector3D g_unk_7101649504 __attribute__((visibility("hidden")));
-
-// A point's projection on the plane.
-struct UnkPlanePoint_l43559c : CVector2D {
-    explicit UnkPlanePoint_l43559c(const Vector3& v) { fn_710007b430(this, reinterpret_cast<const CVector3D*>(&v)); }
-};
 
 struct UnkPlaneBox_l43559c {
     CVector2D min;
@@ -105,15 +102,9 @@ struct UnkKiStrikeTurn_l43559c {
     }
 };
 
-// A direction that may be unset: its value and flag.
-struct UnkOptVec3Data_l43559c {
-    Vector3 value;
-    bool set;
-};
-
 // The optional wrapper; clearing it zeroes the value and the flag.
-struct UnkOptVec3_l43559c : UnkOptVec3Data_l43559c {
-    UnkOptVec3_l43559c() : UnkOptVec3Data_l43559c() {}
+struct UnkOptVec3_l43559c : UnkOptVec3_l5a5b98 {
+    UnkOptVec3_l43559c() : UnkOptVec3_l5a5b98() {}
     void Clear() { new (this) UnkOptVec3_l43559c(); }
 };
 
@@ -208,7 +199,7 @@ void fn_710043559c(CChozoCommanderKiStrikeAttack* self, f32 dt) {
                     UnkKiStrikeZone_l43559c* zone;
                     if (Dot(Direction(position, Position(OwnerActor(self))), Forward(OwnerActor(self))) > 0.7f ||
                         ((zone = StrikeZone(OwnerActor(self))) && zone->shape &&
-                         zone->Bounds().Contains(UnkPlanePoint_l43559c(position))) ||
+                         zone->Bounds().Contains(UnkPlanarPoint(position))) ||
                         strike) {
                         auto* melee = static_cast<UnkMeleeComponent*>(target->field_0x2f8);
                         if (melee && fn_710092b604(melee) &&

@@ -5,20 +5,9 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkBox3.h"
+#include "game/UnkMinMaxBox2D.h"
 #include "types.h"
-
-using base::math::CVector2D;
-using base::math::CVector3D;
-
-struct UnkBox3D_b42 {
-    CVector3D min;
-    CVector3D max;
-};
-
-struct UnkBox2D_b42 {
-    CVector2D min;
-    CVector2D max;
-};
 
 struct UnkCollider_b42 {
     virtual void vf_0x0();
@@ -26,7 +15,7 @@ struct UnkCollider_b42 {
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual UnkBox3D_b42 vf_0x28(const void* data) const;
+    virtual UnkBox3 vf_0x28(const void* data) const;
     u8 data[8];  // 0x8
 };
 
@@ -56,8 +45,8 @@ f32 fn_7100977bec(UnkFlagged* flagged) {
     if (!shape && !(shape = self->shape_b) && !(shape = self->GetShapeFromSlot()))
         return 0.0f;
     UnkCollider_b42* collider = shape->collider;
-    UnkBox2D_b42 box2;
-    UnkBox3D_b42 box = collider->vf_0x28(collider->data);
+    UnkMinMaxBox2D box2;
+    UnkBox3 box = collider->vf_0x28(collider->data);
     fn_710007b430(&box2.min, &box.min);
     fn_710007b430(&box2.max, &box.max);
     return 0.0f - box2.min.y;

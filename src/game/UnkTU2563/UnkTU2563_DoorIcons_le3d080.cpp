@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
+#include "game/UnkMinMaxBox2D.h"
 #include "game/UnkTU2564.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU55.h"
@@ -29,17 +30,12 @@ struct UnkDoorActor_le3d080 {
     const CStrId& Kind() { return fn_7100232fcc(this)->id; }
 };
 
-struct UnkDoorBox_le3d080 {
-    CVector2D min;
-    CVector2D max;
-};
-
 struct UnkDoorRecord_le3d080 {
-    CVector2D position;            // 0x0
-    UnkDoorBox_le3d080 leftBox;    // 0x8
-    UnkDoorBox_le3d080 rightBox;   // 0x18
-    CStrId leftIcon;               // 0x28
-    CStrId rightIcon;              // 0x30
+    CVector2D position;       // 0x0
+    UnkMinMaxBox2D leftBox;   // 0x8
+    UnkMinMaxBox2D rightBox;  // 0x18
+    CStrId leftIcon;          // 0x28
+    CStrId rightIcon;         // 0x30
 
     void SetIcons(const CStrId& left, const CStrId& right) {
         leftIcon = left;

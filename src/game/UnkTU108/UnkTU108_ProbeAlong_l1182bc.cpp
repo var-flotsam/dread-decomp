@@ -7,6 +7,7 @@
 #include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkMat4f.h"
 #include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkPlanarPoint.h"
 #include "game/UnkPolygonEdgeQuery.h"
 #include "game/UnkPolygonEdges.h"
 #include "game/UnkTU108.h"
@@ -18,13 +19,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Matrix44;
 using base::math::Vector3;
-
-// The x and y of a point.
-struct UnkPlanePoint_l1182bc : CVector2D {
-    explicit UnkPlanePoint_l1182bc(const Vector3& v) {
-        fn_710007b430(this, reinterpret_cast<const CVector3D*>(&v));
-    }
-};
 
 // An empty callback in std::function's layout. The query is in this unit, so the original knows that it leaves
 // its empty callbacks empty and destroys none after the call.
@@ -98,7 +92,7 @@ UnkProbePoint_l9e6684 fn_71001182bc(UnkStruct_0x48* object, f32 step, const CVec
     s32 nearest = -1;
     f32 t = -1.0f;
     CVector2D closest = {0.0f, 0.0f};
-    reinterpret_cast<UnkEdgeQuery_l1182bc>(&fn_7100117ba0)(polygon, AddressOf(UnkPlanePoint_l1182bc(local)), &nearest,
+    reinterpret_cast<UnkEdgeQuery_l1182bc>(&fn_7100117ba0)(polygon, AddressOf(UnkPlanarPoint(local)), &nearest,
                                                            &t, &closest, nullptr, false, UnkNoCallback_l1182bc(),
                                                            UnkNoCallback_l1182bc());
 

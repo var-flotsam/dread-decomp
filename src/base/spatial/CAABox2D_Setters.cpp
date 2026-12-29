@@ -6,14 +6,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/CTypedValue.h"
+#include "game/UnkMinMaxBox2D.h"
 #include "types.h"
 
 using base::math::CVector2D;
-
-struct UnkAABox2D106 {
-    CVector2D min;  // 0x0
-    CVector2D max;  // 0x8
-};
 
 struct UnkValueType106 {
     u8 pad_0x0[0x18];
@@ -32,7 +28,7 @@ struct UnkValue106 {
 
 struct UnkOwner106 {
     u8 pad_0x0[0x8];
-    UnkAABox2D106* box;  // 0x8
+    UnkMinMaxBox2D* box;  // 0x8
 };
 
 static inline const u8* ValueData106(const UnkValue106* v) {
@@ -50,7 +46,7 @@ static inline base::reflection::CTypedValue Done106() {
 
 base::reflection::CTypedValue fn_710010d464(void* context, UnkOwner106* owner, UnkValue106* const* value) {
     UnkValue106* v = *value;
-    UnkAABox2D106* self = owner->box;
+    UnkMinMaxBox2D* self = owner->box;
     const CVector2D* corner = reinterpret_cast<const CVector2D*>(ValueData106(v));
     f32 x = corner->x;
     f32 y = corner->y;
@@ -61,7 +57,7 @@ base::reflection::CTypedValue fn_710010d464(void* context, UnkOwner106* owner, U
 
 base::reflection::CTypedValue fn_710010d4f4(void* context, UnkOwner106* owner, UnkValue106* const* value) {
     UnkValue106* v = *value;
-    UnkAABox2D106* self = owner->box;
+    UnkMinMaxBox2D* self = owner->box;
     const CVector2D* corner = reinterpret_cast<const CVector2D*>(ValueData106(v));
     f32 x = corner->x;
     f32 y = corner->y;

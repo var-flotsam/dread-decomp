@@ -19,6 +19,7 @@
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRecord_7101147868.h"
+#include "game/UnkReportBoard.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2569.h"
@@ -137,12 +138,6 @@ struct UnkBossPlayer_l3aea40 {
     char* gun;  // 0x2a8
 };
 
-// The report board (0x30 bytes): the records and a flag.
-struct UnkReportBoard_l3aea40 {
-    CRntVector<UnkRecord_7101147868> records{0xf};
-    bool flag_0x28 = true;
-};
-
 // ---- the singletons, created on first use ----
 
 static inline UnkCounters_b0166* Counters() {
@@ -158,7 +153,7 @@ static inline UnkCounters_b0166* Counters() {
 static inline UnkSettings_b0158* Board() {
     UnkSettings_b0158* board = g_unk_71726bc568;
     if (!board) {
-        board = reinterpret_cast<UnkSettings_b0158*>(new (AllocateObject(0x30, 0x3f)) UnkReportBoard_l3aea40());
+        board = reinterpret_cast<UnkSettings_b0158*>(new (AllocateObject(0x30, 0x3f)) UnkReportBoard());
         g_unk_71726bc568 = board;
     }
     return board;

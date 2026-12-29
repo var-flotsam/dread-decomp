@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "base/math/IsNear.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSoldierList.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU362.h"
 #include "types.h"
@@ -93,19 +94,6 @@ struct UnkSoldierAI_l474048 {
 static_assert(__builtin_offsetof(UnkSoldierAI_l474048, path) == 0x19c8, "layout");
 static_assert(__builtin_offsetof(UnkSoldierAI_l474048, facing) == 0x27618, "layout");
 
-struct UnkSoldierEntry_l474048 {
-    u8 pad_0x0[0x10];
-    UnkSoldierAI_l474048* ai;  // 0x10
-};
-
-struct UnkSoldierList_l474048 {
-    UnkSoldierEntry_l474048** data;
-    u32 count;
-
-    UnkSoldierEntry_l474048** begin() { return data; }
-    UnkSoldierEntry_l474048** end() { return data + count; }
-};
-
 struct UnkCostTarget_l474048 {
     u8 pad_0x0[0x10c];
     f32 x;  // 0x10c
@@ -128,14 +116,14 @@ f32 fn_7100474048(UnkSoldierAI_l474048* self, UnkCostTarget_l474048* target, u32
                   UnkSlot_n* slot, f32 value) {
     f32 cost = fn_710110f4f4(reinterpret_cast<UnkSelf_n*>(self), reinterpret_cast<UnkOther_n*>(target), cell,
                              side, pair, slot, value);
-    UnkSoldierList_l474048* list = reinterpret_cast<UnkSoldierList_l474048*>(
+    UnkSoldierList* list = reinterpret_cast<UnkSoldierList*>(
         fn_7100de94cc(g_unk_7101d47310, reinterpret_cast<const u64*>(g_unk_71726cca00)));
     if (list->count != 0) {
         bool occupied = false;
         bool mine = false;
         bool passed = false;
-        for (UnkSoldierEntry_l474048* entry : *list) {
-            UnkSoldierAI_l474048* ai = entry ? entry->ai : nullptr;
+        for (UnkSoldierEntry* entry : *list) {
+            UnkSoldierAI_l474048* ai = entry ? static_cast<UnkSoldierAI_l474048*>(entry->ai) : nullptr;
             if (!ai)
                 continue;
             if (ai != self && fn_71011057fc(reinterpret_cast<UnkRobotSoldierAI_A2_b69*>(ai)) &&

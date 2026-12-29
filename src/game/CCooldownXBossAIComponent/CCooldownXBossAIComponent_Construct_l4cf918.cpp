@@ -4,14 +4,14 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/ErasedValueVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CCooldownXBossAIComponent.h"
+#include "game/UnkCallbackLink.h"
+#include "game/UnkCallbackSetGrow.h"
 #include "game/UnkCallback_kr.h"
 #include "game/UnkTU1370.h"
-#include "game/UnkTU341.h"
 #include "types.h"
 
 struct UnkNode_71004c3590;
@@ -25,15 +25,7 @@ void fn_71004cb480(UnkWindTunnelNode* self);
 void fn_71004c2698(char* p0);
 u32 fn_71004d5584(char* p0);
 
-struct UnkCooldownXCallbackSetBase_l4cf918 {
-    void** vtable;
-    OwnedErasedValueVector callables;
-    u32 field_0x30;
-
-    UnkCooldownXCallbackSetBase_l4cf918() : vtable(g_unk_7101a20998 + 2), field_0x30(0) {}
-};
-
-struct UnkCooldownXCallbackSet_l4cf918 : UnkCooldownXCallbackSetBase_l4cf918 {
+struct UnkCooldownXCallbackSet_l4cf918 : UnkGrownSetBase {
     void* owner;
 
     explicit UnkCooldownXCallbackSet_l4cf918(void** derived_vtable) {
@@ -42,14 +34,6 @@ struct UnkCooldownXCallbackSet_l4cf918 : UnkCooldownXCallbackSetBase_l4cf918 {
     }
 };
 static_assert(sizeof(UnkCooldownXCallbackSet_l4cf918) == 0x40, "layout");
-
-// A link in a navigation list, with the object it is for and the function it calls.
-struct UnkCooldownXNavLink_l4cf918 {
-    void* list;
-    UnkCallback_kr callback;
-
-    explicit UnkCooldownXNavLink_l4cf918(const UnkCallback_kr& callback) : list(nullptr), callback(callback) {}
-};
 
 // A listener not yet registered with anything.
 struct UnkCooldownXListener_l4cf918 {
@@ -89,7 +73,8 @@ struct UnkCooldownXBossAIComponent_l4cf918 {
     UnkCooldownXCallbackSet_l4cf918 callbacks_c;  // 0x15710
     u32 field_0x15750;
     bool field_0x15754;
-    UnkCooldownXNavLink_l4cf918 nav;              // 0x15758
+    // The boss's link in a navigation list, with the object it is for and the function it calls.
+    UnkCallbackLink nav;                          // 0x15758
     UnkCooldownXListener_l4cf918 listener;        // 0x15770
     UnkCooldownXCallbackSet_l4cf918 callbacks_d;  // 0x15790
     UnkCooldownXCallbackSet_l4cf918 callbacks_e;  // 0x157d0
@@ -135,8 +120,7 @@ void fn_71004cf918(UnkCooldownXBossAIComponent_l4cf918* self) {
     new (&self->callbacks_c) UnkCooldownXCallbackSet_l4cf918(g_unk_7101a33fa0);
     self->field_0x15750 = 0;
     self->field_0x15754 = false;
-    new (&self->nav) UnkCooldownXNavLink_l4cf918(
-        UnkCallback_kr{self, reinterpret_cast<void (*)()>(fn_71004d5584)});
+    new (&self->nav) UnkCallbackLink(UnkCallback_kr{self, reinterpret_cast<void (*)()>(fn_71004d5584)});
     new (&self->listener) UnkCooldownXListener_l4cf918();
     new (&self->callbacks_d) UnkCooldownXCallbackSet_l4cf918(g_unk_7101a33fa0);
     new (&self->callbacks_e) UnkCooldownXCallbackSet_l4cf918(g_unk_7101a33fa0);

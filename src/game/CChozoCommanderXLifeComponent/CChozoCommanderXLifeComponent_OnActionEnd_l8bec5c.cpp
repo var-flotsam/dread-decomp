@@ -22,9 +22,11 @@
 #include "game/CInputComponent.h"
 #include "game/CInventoryComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMlogMessage_b42a1.h"
 #include "game/UnkRecord_7101147868.h"
+#include "game/UnkReportBoard.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2566.h"
@@ -126,16 +128,11 @@ struct UnkLazyLink_l8bec5c {
     }
 };
 
-struct UnkSavedValue_l8bec5c {
-    CStrId id;
-    u64 field_0x8;
-};
-
 struct UnkCommanderXLife_l8bec5c {
     u8 pad_0x0[0x30];
     void* owner;  // 0x30
     u8 pad_0x38[0x250];
-    UnkSavedValue_l8bec5c* values;  // 0x288: the saved properties' ids, by name
+    CGameBBPropID* values;          // 0x288: the saved properties' ids, by name
     u64* keys;                      // 0x290
     u32 count;                      // 0x298
     u8 pad_0x29c[0x2f0 - 0x29c];
@@ -179,16 +176,10 @@ static inline void StoreFlag(CBlackboard* blackboard, CBlackboard::CSection* sec
 // The message by a text id taken by value.
 static inline UnkMlogMessage_b42a1 MlogMessage(CStrId text) { return UnkMlogMessage_b42a1(text); }
 
-// The report board (0x30 bytes): the records and a flag.
-struct UnkReportBoard_l8bec5c {
-    CRntVector<UnkRecord_7101147868> records{0xf};
-    bool flag_0x28 = true;
-};
-
 static inline UnkSettings_b0158* Board() {
     UnkSettings_b0158* board = g_unk_71726bc568;
     if (!board) {
-        board = reinterpret_cast<UnkSettings_b0158*>(new (AllocateObject(0x30, 0x3f)) UnkReportBoard_l8bec5c());
+        board = reinterpret_cast<UnkSettings_b0158*>(new (AllocateObject(0x30, 0x3f)) UnkReportBoard());
         g_unk_71726bc568 = board;
     }
     return board;

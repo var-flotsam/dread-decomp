@@ -4,14 +4,14 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/ErasedValueVector.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCentralUnitAIComponent.h"
+#include "game/UnkCallbackLink.h"
+#include "game/UnkCallbackSetGrow.h"
 #include "game/UnkCallback_kr.h"
-#include "game/UnkTU341.h"
 #include "game/UnkTU883.h"
 #include "types.h"
 
@@ -84,15 +84,7 @@ struct UnkHydrogigaState_l5ba470 {
 };
 static_assert(sizeof(UnkHydrogigaState_l5ba470) == 0xb0, "layout");
 
-struct UnkHydrogigaCallbackSetBase_l5ba470 {
-    void** vtable;
-    OwnedErasedValueVector callables;
-    u32 field_0x30;
-
-    UnkHydrogigaCallbackSetBase_l5ba470() : vtable(g_unk_7101a20998 + 2), field_0x30(0) {}
-};
-
-struct UnkHydrogigaCallbackSet_l5ba470 : UnkHydrogigaCallbackSetBase_l5ba470 {
+struct UnkHydrogigaCallbackSet_l5ba470 : UnkGrownSetBase {
     void* owner;
 
     UnkHydrogigaCallbackSet_l5ba470() {
@@ -101,14 +93,6 @@ struct UnkHydrogigaCallbackSet_l5ba470 : UnkHydrogigaCallbackSetBase_l5ba470 {
     }
 };
 static_assert(sizeof(UnkHydrogigaCallbackSet_l5ba470) == 0x40, "layout");
-
-// A link in a list, with the object it is for and the function it calls.
-struct UnkHydrogigaLink_l5ba470 {
-    void* list;
-    UnkCallback_kr callback;
-
-    explicit UnkHydrogigaLink_l5ba470(const UnkCallback_kr& callback) : list(nullptr), callback(callback) {}
-};
 
 struct UnkHydrogigaListener_l5ba470 {
     void** vtable;
@@ -142,7 +126,7 @@ struct UnkHydrogigaAIComponent_l5ba470 {
     UnkHydrogigaState_l5ba470 state;               // 0x14ca8
     UnkHydrogigaCallbackSet_l5ba470 callbacks_a;   // 0x14d58
     UnkHydrogigaCallbackSet_l5ba470 callbacks_b;   // 0x14d98
-    UnkHydrogigaLink_l5ba470 registration;         // 0x14dd8
+    UnkCallbackLink registration;                  // 0x14dd8
     f32 min_x;
     f32 min_y;
     f32 max_x;
@@ -153,7 +137,7 @@ struct UnkHydrogigaAIComponent_l5ba470 {
     u8 part_d[0x14fd8 - 0x14f70];
     u8 part_e[0x15040 - 0x14fd8];
     UnkHydrogigaListener_l5ba470 listener;  // 0x15040
-    UnkHydrogigaLink_l5ba470 nav;           // 0x15060
+    UnkCallbackLink nav;                    // 0x15060
 };
 static_assert(__builtin_offsetof(UnkHydrogigaAIComponent_l5ba470, entries) == 0x149e0, "layout");
 static_assert(__builtin_offsetof(UnkHydrogigaAIComponent_l5ba470, state) == 0x14ca8, "layout");
@@ -184,7 +168,7 @@ void fn_71005ba470(UnkHydrogigaAIComponent_l5ba470* self) {
     new (&self->callbacks_a) UnkHydrogigaCallbackSet_l5ba470;
     new (&self->callbacks_b) UnkHydrogigaCallbackSet_l5ba470;
     new (&self->registration)
-        UnkHydrogigaLink_l5ba470(UnkCallback_kr{self, reinterpret_cast<void (*)()>(fn_71005c417c)});
+        UnkCallbackLink(UnkCallback_kr{self, reinterpret_cast<void (*)()>(fn_71005c417c)});
     self->min_x = 3.4028235e38f;
     self->min_y = 3.4028235e38f;
     self->max_x = -3.4028235e38f;
@@ -195,5 +179,5 @@ void fn_71005ba470(UnkHydrogigaAIComponent_l5ba470* self) {
     fn_71005b6e10(reinterpret_cast<char*>(self->part_d));
     fn_71005b78e0(reinterpret_cast<char*>(self->part_e));
     new (&self->listener) UnkHydrogigaListener_l5ba470;
-    new (&self->nav) UnkHydrogigaLink_l5ba470(UnkCallback_kr{self, reinterpret_cast<void (*)()>(fn_71005c4188)});
+    new (&self->nav) UnkCallbackLink(UnkCallback_kr{self, reinterpret_cast<void (*)()>(fn_71005c4188)});
 }
