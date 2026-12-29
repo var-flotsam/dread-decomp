@@ -12,6 +12,7 @@
 #include "game/UnkActionSend.h"
 #include "game/UnkChozoXAbility_l48e3e4.h"
 #include "game/UnkCooldownXTunable.h"
+#include "game/UnkCoreXQuery.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2702.h"
@@ -40,12 +41,6 @@ struct UnkCoreXSource_A2_b73 {
     f32 field_0x4c;
     u8 pad_0x50[0x10];
     bool field_0x60;
-};
-
-struct UnkCoreXQuery_A2_b73 {
-    u8 pad_0x0[0x8];
-    WeakHandle** field_0x8;
-    u32 field_0x10;
 };
 
 void fn_71004d1b38(UnkCooldownXMsgAI_ovb0088* self, bool flag);

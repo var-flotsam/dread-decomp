@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "game/CCharClassBaseTriggerComponent.h"
+#include "game/UnkBaseTriggerWeakRecord.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -18,19 +19,6 @@ struct UnkBaseTrigger_la46b64;
 struct UnkTriggerEntry_la46b64;
 
 void fn_7100a4734c(UnkTriggerComponent_la4734c* self, UnkTriggerArg_la4734c* arg);
-
-// A weak reference and three words after it (the same record as CTriggerComponent's, in
-// src/game/CTriggerComponent/CTriggerComponent_WeakRecord_ovb0067.cpp).
-struct UnkBaseTriggerWeakRecord {
-    WeakHandle* handle;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-
-    // The copy-assignment, out of line (fn_7100a495e4): the handle of the other's target is taken
-    // (created on first use) unless both are the same record.
-    UnkBaseTriggerWeakRecord& operator=(const UnkBaseTriggerWeakRecord& other) asm("fn_7100a495e4");
-};
 
 // An entry for an entity inside the trigger: a counted reference to its weak handle and where it touches.
 struct UnkTriggerRecord_la47560 : UnkBaseTriggerWeakRecord {

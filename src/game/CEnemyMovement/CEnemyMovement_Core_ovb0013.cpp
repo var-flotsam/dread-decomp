@@ -16,13 +16,13 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkEnemyMovement_9a50.h"
+#include "game/UnkSinkStateParams.h"
 #include "game/UnkTU1442.h"
 #include "game/UnkTU1444.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVec2f_A5.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
-#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -302,15 +302,6 @@ void fn_71010c7b70(UnkEnemyMovement_s* self) {
 // fn_71010c7de4: after fn_7100979854, sends itself (fn_71010c7e6c) a parameter block with the direction
 // from virtual slot 0x370 set.
 
-struct UnkSinkParams_7de4 {
-    void** vtable;
-    UnkOpt_l5a5b98<u32> field_0x8;
-    UnkOpt_l5a5b98<f32> field_0x10;
-    UnkOpt_l5a5b98<CVector3D> field_0x18;
-    UnkOpt_l5a5b98<CVector3D> field_0x28;
-    u32 kind;  // 0x38
-};
-
 struct UnkEffectSink;
 
 struct UnkEnemyMovement_7de4 {
@@ -323,7 +314,7 @@ void fn_7100979854(void* self, void* xform, const u32* changed);
 
 void fn_71010c7de4(UnkEnemyMovement_7de4* self, void* xform, const u32* changed) {
     fn_7100979854(self, xform, changed);
-    UnkSinkParams_7de4 params;
+    UnkSinkStateParams params;
     params.vtable = g_unk_7101a24b80 + 2;
     params.field_0x8.has = false;
     params.field_0x10.has = false;

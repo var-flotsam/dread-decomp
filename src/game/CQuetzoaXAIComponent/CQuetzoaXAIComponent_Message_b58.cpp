@@ -12,22 +12,12 @@
 #include "game/CBossAIComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkSinkStateParams.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
-#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "reflected/CQuetzoaXAIComponent.h"
 #include "types.h"
 
 using base::math::CVector3D;
-
-// The block sent to the effect sink (vtable g_unk_7101a24b80, kind 0).
-struct UnkSinkParams_b58a4 {
-    void** vtable;
-    UnkOpt_l5a5b98<u32> field_0x8;
-    UnkOpt_l5a5b98<f32> field_0x10;
-    UnkOpt_l5a5b98<CVector3D> field_0x18;
-    UnkOpt_l5a5b98<CVector3D> field_0x28;
-    u32 kind;  // 0x38
-};
 
 struct UnkEffectSink;
 
@@ -55,7 +45,7 @@ u32 fn_710063f944(UnkQuetzoaXAI_b58* component, UnkQuetzoaXMessage_b58* msg) {
         UnkEffectSink* sink = static_cast<UnkEffectSink*>(owner->field_0x218);
         UnkActor* other = fn_7100d7c990(owner);
         if (anim && sink && other) {
-            UnkSinkParams_b58a4 params;
+            UnkSinkStateParams params;
             params.vtable = g_unk_7101a24b80 + 2;
             params.field_0x8.has = false;
             params.field_0x10.has = false;

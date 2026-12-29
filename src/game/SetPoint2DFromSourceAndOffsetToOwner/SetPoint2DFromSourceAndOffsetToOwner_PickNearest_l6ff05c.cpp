@@ -2,6 +2,7 @@
 // along x, by the facing angle's y), falling back to the other side.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
+#include "game/UnkFacingSource.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -27,20 +28,11 @@ struct UnkPickList_l6ff05c {
     UnkPickItem_l6ff05c* Item(s32 index) { return reinterpret_cast<UnkPickItem_l6ff05c*>(vf_0x30(index)); }
 };
 
-// A component of the owner that knows the direction it faces.
-struct UnkFacingSource_l6ff05c {
-    void** vtable;
-
-    base::math::Vector3 vf_0x370() {
-        return reinterpret_cast<base::math::Vector3 (*)(UnkFacingSource_l6ff05c*)>(vtable[0x370 / 8])(this);
-    }
-};
-
 struct UnkPickOwner_l6ff05c {
     u8 pad_0x0[0x38];
     Transform xform;                       // 0x38
     u8 pad_0x94[0x184];
-    UnkFacingSource_l6ff05c* facing;      // 0x218
+    UnkFacingSource* facing;  // 0x218
 
 };
 static_assert(__builtin_offsetof(UnkPickOwner_l6ff05c, facing) == 0x218, "facing");
