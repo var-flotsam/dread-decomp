@@ -54,7 +54,7 @@ void SetUpFileMenuListComposition(UnkListOwner_b0249* owner, UnkListScreen_b0249
         CRntString str;
         Holder(const CRntString& s) : str(s) {}
         ~Holder() {}
-    } copy(*reinterpret_cast<const CRntString*>(reinterpret_cast<const char*>(g_unk_7101d47310) + 0x7f0));
+    } copy(g_unk_7101d47310->field_0x7f0);
     CRntString_Assign(&screen->text, &copy.str);
     copy.str.~CRntString();
     if (screen->mode == 8)

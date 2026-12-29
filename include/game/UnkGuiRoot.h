@@ -38,13 +38,16 @@ struct UnkGuiRoot {
     u8 field_0x1b8[0x78];  // the focusable objects' handles, by FocusIdx (fn_71011b7514 adds)
     WeakHandle* field_0x230;  // the focus: the weak handle of the focused object (its target is at +0x10)
     WeakHandle* field_0x238;  // the handle of the object fn_71011b6bbc checks the new focus against
-    u8 unk_0x240[0xa68];
+    u8 unk_0x240[0x18];
+    bool field_0x258;
+    u8 unk_0x259[0xa4f];
     UnkGuiKeyList field_0xca8;
 };
 static_assert(sizeof(UnkGuiKeyList) == 0x30, "UnkGuiKeyList layout");
 static_assert(__builtin_offsetof(UnkGuiRoot, root_object) == 0x68, "UnkGuiRoot placeholder layout");
 static_assert(__builtin_offsetof(UnkGuiRoot, field_0x230) == 0x230, "UnkGuiRoot placeholder layout");
 static_assert(__builtin_offsetof(UnkGuiRoot, field_0x238) == 0x238, "UnkGuiRoot placeholder layout");
+static_assert(__builtin_offsetof(UnkGuiRoot, field_0x258) == 0x258, "UnkGuiRoot placeholder layout");
 static_assert(__builtin_offsetof(UnkGuiRoot, field_0xca8) == 0xca8, "UnkGuiRoot placeholder layout");
 
 extern UnkGuiRoot* g_unk_717271e8f8;

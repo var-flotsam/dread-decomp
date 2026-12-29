@@ -240,7 +240,7 @@ void fn_71011b732c(UnkGuiRoot* root, UnkGuiDisplayObject* object, bool notify) {
     }
     WeakHandle* handle = object ? GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(object)) : nullptr;
     AssignRef(&ref, handle);
-    if (notify && handle && TargetOf(handle) && !*(reinterpret_cast<bool*>(root) + 0x258)) {
+    if (notify && handle && TargetOf(handle) && !root->field_0x258) {
         s32 kind = 0x19;
         UnkGuiEvent ev;
         fn_710120235c(&ev, TargetOf(handle), &kind, nullptr);
