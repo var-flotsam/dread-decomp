@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkKeyRefNodeOf.h"
 #include "game/UnkPathKey.h"
 #include "game/msapi/res/CRenderRes.h"
 #include "types.h"
@@ -11,21 +12,16 @@
 #include "game/UnkRef.h"
 #include "game/UnkTU322.h"
 
-struct UnkListNode_f00af4 {
-    u32 key;
-    UnkRef ref;
-    UnkListNode_f00af4* next;
-};
-
-struct UnkList_f00af4 : base::UnkLinkedList<UnkListNode_f00af4> {
-    UnkListNode_f00af4* Find(u32 key) {
-        for (UnkListNode_f00af4* n = head; n; n = n->next)
+struct UnkList_f00af4 : base::UnkLinkedList<UnkKeyRefNodeOf<UnkRef>> {
+    UnkKeyRefNodeOf<UnkRef>* Find(u32 key) {
+        for (UnkKeyRefNodeOf<UnkRef>* n = head; n; n = n->next)
             if (n->key == key)
                 return n;
         return nullptr;
     }
     void PushBack(u32 key, const UnkRef& value) {
-        UnkListNode_f00af4* n = static_cast<UnkListNode_f00af4*>(allocator->Allocate(sizeof(UnkListNode_f00af4), 8, flags));
+        UnkKeyRefNodeOf<UnkRef>* n = static_cast<UnkKeyRefNodeOf<UnkRef>*>(
+            allocator->Allocate(sizeof(UnkKeyRefNodeOf<UnkRef>), 8, flags));
         if (n) {
             n->key = key;
             n->ref.ptr = nullptr;
@@ -108,7 +104,7 @@ struct UnkVideoManager_f00af4 {
     }
 
     bool IsActive(u32 id) {
-        UnkListNode_f00af4* n = field_0x80.Find(id);
+        UnkKeyRefNodeOf<UnkRef>* n = field_0x80.Find(id);
         if (!n)
             return false;
         UnkRef ref = n->ref;

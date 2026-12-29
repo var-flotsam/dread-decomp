@@ -11,6 +11,7 @@
 #include "base/global/CRntVector.h"
 #include "game/behaviortree/CBehaviorTree.h"
 #include "game/behaviortree/CParallel.h"
+#include "game/behaviortree/UnkParallelEntry.h"
 #include "types.h"
 
 struct UnkClone_fn_710039657c;
@@ -20,11 +21,6 @@ extern template UnkParallelChild_ovb0116& base::global::CRntVector<UnkParallelCh
 struct UnkSelectorTree_A2_b68;
 struct UnkSelectorNode_A2_b68;
 
-struct UnkParallelEntry_ovb0116 {
-    UnkSelectorNode_A2_b68* node;
-    UnkParallelEntry_ovb0116* next;
-};
-
 struct UnkParallel_ovb0116 {
     u8 pad_0x0[0x10];
     UnkSelectorTree_A2_b68* tree;  // 0x10
@@ -33,11 +29,11 @@ struct UnkParallel_ovb0116 {
     u8 pad_0x58[0x8];
     s32 state;  // 0x60
     u8 pad_0x64[0xc];
-    u32 running_count;                  // 0x70
-    UnkParallelEntry_ovb0116* head;     // 0x78
-    UnkParallelEntry_ovb0116* tail;     // 0x80
-    base::IAllocator* allocator;      // 0x88
-    u32 flags;                          // 0x90
+    u32 running_count;            // 0x70
+    UnkParallelEntry* head;       // 0x78
+    UnkParallelEntry* tail;       // 0x80
+    base::IAllocator* allocator;  // 0x88
+    u32 flags;                    // 0x90
     u8 pad_0x94[0x44];
     u32 field_0xd8;
     u32 field_0xdc;
@@ -60,8 +56,8 @@ s32 fn_71003a8044(UnkParallel_ovb0116* self) {
             continue;
         if (!Start_ovb0116(self->tree, child))
             continue;
-        UnkParallelEntry_ovb0116* entry = static_cast<UnkParallelEntry_ovb0116*>(
-            self->allocator->Allocate(sizeof(UnkParallelEntry_ovb0116), 8, self->flags));
+        UnkParallelEntry* entry = static_cast<UnkParallelEntry*>(
+            self->allocator->Allocate(sizeof(UnkParallelEntry), 8, self->flags));
         if (!entry)
             continue;
         entry->node = child;
