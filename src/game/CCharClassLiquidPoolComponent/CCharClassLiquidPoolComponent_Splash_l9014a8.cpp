@@ -7,7 +7,7 @@
 #include "game/UnkFxObjectVtable_ovb0041.h"
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkLiquidPoolEnter_ovb0075.h"
+#include "game/UnkLiquidPoolComponent_ovb0075.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU134.h"
@@ -47,7 +47,7 @@ static inline void PlayFx(UnkModelManager* manager, const void* path, base::math
     }
 }
 
-void fn_71009014a8(UnkLiquidPoolEnter_ovb0075* self, base::math::Vector3 pos) {
+void fn_71009014a8(UnkLiquidPoolComponent_ovb0075* self, base::math::Vector3 pos) {
     fn_7100dec788(g_unk_7101d47310);
     switch (self->vf_0x258()) {
     case 1:

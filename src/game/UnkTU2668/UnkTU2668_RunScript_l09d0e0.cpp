@@ -1,5 +1,5 @@
 // Unit 2668 (as src/game/UnkTU2668/UnkTU2668_Lua_ovb0211.cpp): runs a script file. The file is read and
-// loaded as a chunk named after its path, with a scratch array pushed for the run; optionally the named
+// loaded as a chunk named after its path, with an array pushed for the run; optionally the named
 // global table is created first, and its "main" function called after.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
@@ -11,7 +11,7 @@
 #include "base/file/CThreadSafeDevice.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
-#include "game/UnkLuaScratchStack.h"
+#include "game/UnkLuaArrayStack.h"
 #include "game/UnkTU2668.h"
 #include "game/UnkTU56.h"
 #include "types.h"
@@ -21,7 +21,7 @@ using base::global::CRntString;
 struct UnkFileReader;
 int fn_71010a58e0(lua_State* L, const char* buff, size_t size, const char* name);
 
-// Pushes a fresh scratch array of 0x190 elements for a script run.
+// Pushes a fresh array of 0x190 elements for a script run.
 static inline void PushScratch() {
     base::IAllocator* allocator = GetDefaultAllocator();
     u32 flags = 6;

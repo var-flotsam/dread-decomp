@@ -79,7 +79,7 @@ void fn_7100a238f4(UnkFreezeRoom_ovb0106* self) {
 }
 
 struct UnkEnvironmentManager;
-struct UnkLiquidPoolEnter_ovb0075;
+struct UnkLiquidPoolComponent_ovb0075;
 struct UnkLiquidPoolActor_ovb0075;
 
 // The environment manager, created on first use.
@@ -119,7 +119,7 @@ struct UnkFreezeActor_ovb0106 {
 // environment, switches the manager back to the kept environment while the room's is current; a
 // tracked actor (fn_7100df5c38) is also handed to fn_7100f0e98c with the owner's character class.
 void fn_7100a23fd0(UnkFreezeRoomEnter_ovb0106* self, UnkFreezeActor_ovb0106* actor, const base::math::Vector3* pos) {
-    fn_7100a45f08(reinterpret_cast<UnkLiquidPoolEnter_ovb0075*>(self),
+    fn_7100a45f08(reinterpret_cast<UnkLiquidPoolComponent_ovb0075*>(self),
                   reinterpret_cast<UnkLiquidPoolActor_ovb0075*>(actor), pos);
     if (self->field_0x9b8 == 0 && self->sets_environment &&
         self->previous_environment.data != &g_string_pool->empty) {
