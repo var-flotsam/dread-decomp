@@ -1,7 +1,7 @@
 // Unit 83: the "insert by key" function (slot 0x120 of the reflected collection type) of a keyed
 // array of reflected functions (0xb8 bytes each, CFunction) and their names: the inlined
 // append of fn_7100097550 (src/base/reflection/fn_7100097550.cpp), with the function moved in from
-// the argument. The types are local views of that file's; names are placeholders.
+// the argument. The function's type is a local view of that file's; names are placeholders.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "base/reflection/UnkReflFunctionVtable.h"
+#include "base/reflection/UnkReflKeyedArray.h"
 #include "base/reflection/UnkVectorView.h"
 #include "types.h"
 
@@ -18,19 +19,7 @@ using base::global::StringPoolEntry;
 namespace refl_function_insert_b62a1 {
 
 template <class T>
-struct UnkKeyedArray {
-    T* data;
-    CStrId* keys;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    u32 field_0x1c;
-    base::IAllocator* allocator;
-
-    UnkKeyedArray(const UnkKeyedArray& other)
-        : data(other.data), keys(other.keys), count(other.count), capacity(other.capacity), step(other.step),
-          field_0x1c(other.field_0x1c), allocator(other.allocator) {}
-};
+struct UnkKeyedArray;
 
 struct UnkReflFunctionData {
     struct Pair {
@@ -54,7 +43,7 @@ struct UnkReflFunctionData {
     const void* return_type;
     void* field_0x40;
     void* invoker;
-    UnkKeyedArray<void> field_0x50;
+    UnkReflKeyedArray<void> field_0x50;
     Pair field_0x78;
     UnkVectorView<void*> param_attrs;
     u32 field_0xb0_w;
@@ -74,9 +63,10 @@ using namespace refl_function_insert_b62a1;
 // Grow the keyed array to `capacity` (signature as src/clones/clones_00.cpp declares it).
 void fn_7100097f80(UnkKeyedArray<UnkReflFunctionData>*, u32);  // as fn_7100097550.cpp declares it
 
-void fn_71000dd958(UnkKeyedArray<UnkReflFunctionData>* self, const CStrId* name, UnkReflFunctionData* value) {
+void fn_71000dd958(UnkKeyedArray<UnkReflFunctionData>* array, const CStrId* name, UnkReflFunctionData* value) {
+    auto* self = reinterpret_cast<UnkReflKeyedArray<UnkReflFunctionData>*>(array);
     if (self->count == self->capacity)
-        fn_7100097f80(self, self->step + self->count);
+        fn_7100097f80(array, self->step + self->count);
     CStrId* key = &self->keys[self->count];
     StringPoolEntry* data = name->data;
     key->data = data;

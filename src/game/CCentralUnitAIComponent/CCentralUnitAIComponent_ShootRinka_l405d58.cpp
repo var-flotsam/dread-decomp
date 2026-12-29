@@ -3,12 +3,12 @@
 // simultaneous Rinkas; whether it did.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
-#include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAISmartObjectComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkAIComponent.h"
+#include "game/UnkLinkBase_7101a20998.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -41,16 +41,7 @@ struct UnkLinkHandle_l405d58 : base::CountedRef {
     }
 };
 
-struct UnkLinkBase_l405d58 {
-    void** vtable;
-    OwnedErasedValueVector key;  // 0x8
-    u32 state;                   // 0x30
-
-    UnkLinkBase_l405d58() : state(0) {}
-    ~UnkLinkBase_l405d58() { vtable = &g_unk_7101a20998[2]; }
-};
-
-struct UnkLink_l405d58 : UnkLinkBase_l405d58 {
+struct UnkLink_l405d58 : UnkLinkBase_7101a20998 {
     UnkLinkHandle_l405d58 handle;  // 0x38
 
     UnkLink_l405d58(const UnkLink_l405d58& other) {

@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "game/CCharClassComponent.h"
 #include "game/CCharClassFXComponent.h"
+#include "game/UnkFxEntry_l78f700.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkTU2739.h"
 #include "types.h"
@@ -15,12 +16,6 @@
 using base::global::CFilePathStrId;
 
 extern void* g_unk_7101a6f4b8[];  // the component's vtable
-
-// An effect path and a word that starts at zero.
-struct UnkFxEntry_l78f700 {
-    CFilePathStrId path;
-    u64 field_0x8;
-};
 
 // Grows the paths' array to hold `capacity` entries.
 
@@ -39,7 +34,8 @@ static inline UnkFxCache* GetCache() {
     return reinterpret_cast<UnkFxCache*>(g_unk_71726b0cd8);
 }
 
-// The entry at `index`, growing the paths to hold it (new entries get the empty path) when they may grow.
+// The entry at `index`, growing the paths to hold it (new entries get the empty path
+// and a word that starts at zero) when they may grow.
 static inline UnkFxEntry_l78f700& GrowAt(base::global::CRntVector<UnkFxEntry_l78f700>& v, u32 index) {
     if (v.grow_on_access && v.count <= index) {
         u32 cap = v.capacity;

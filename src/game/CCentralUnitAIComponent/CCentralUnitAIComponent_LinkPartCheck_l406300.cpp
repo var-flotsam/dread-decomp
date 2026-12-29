@@ -3,10 +3,10 @@
 // fn_71003fc1e4, or a Rinka unit.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
-#include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "game/CAISmartObjectComponent.h"
 #include "game/CCentralUnitAIComponent.h"
+#include "game/UnkLinkBase_7101a20998.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -40,27 +40,18 @@ struct UnkCentralUnitLinkHandle_l406300 : base::CountedRef {
     }
 };
 
-struct UnkCentralUnitLinkBase_l406300 {
-    char* vtable;
-    OwnedErasedValueVector key;  // 0x8
-    u32 state;                   // 0x30: 1 not resolved yet, 2 resolved
-
-    UnkCentralUnitLinkBase_l406300() : state(0) {}
-    ~UnkCentralUnitLinkBase_l406300() { vtable = reinterpret_cast<char*>(g_unk_7101a20998 + 2); }
-};
-
 // A link to an actor (the 0x40-byte callback set of vtable g_unk_7101a20950).
-struct UnkCentralUnitLink_l406300 : UnkCentralUnitLinkBase_l406300 {
+struct UnkCentralUnitLink_l406300 : UnkLinkBase_7101a20998 {
     UnkCentralUnitLinkHandle_l406300 handle;  // 0x38
 
     UnkCentralUnitLink_l406300(const UnkCentralUnitLink_l406300& other) {
-        vtable = reinterpret_cast<char*>(g_unk_7101a20950 + 2);
+        vtable = &g_unk_7101a20950[2];
         handle.ptr = nullptr;
         handle.Set(other.handle.ptr);
         state = other.state;
         fn_710023b29c(&key, &other.key);
     }
-    ~UnkCentralUnitLink_l406300() { vtable = reinterpret_cast<char*>(g_unk_7101a20950 + 2); }
+    ~UnkCentralUnitLink_l406300() { vtable = &g_unk_7101a20950[2]; }
 
     // Resolves the link once and returns its target, or null.
     UnkCentralUnitActor_l406300* Target() {

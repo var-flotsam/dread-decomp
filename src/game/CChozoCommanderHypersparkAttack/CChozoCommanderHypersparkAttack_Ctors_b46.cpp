@@ -5,14 +5,8 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/CChozoCommanderHypersparkAttack.h"
+#include "game/UnkListener_7101a22d48.h"
 #include "types.h"
-
-struct UnkHypersparkListener_b46a1 {
-    void** vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    u64 field_0x18;
-};
 
 struct UnkHypersparkAttack_b46a1 {
     void** vtable;
@@ -21,7 +15,7 @@ struct UnkHypersparkAttack_b46a1 {
     u8 pad_0x69[3];
     u32 field_0x6c;
     u8 pad_0x70[8];
-    UnkHypersparkListener_b46a1 listener;
+    UnkListener_7101a22d48 listener;
 };
 
 static inline void Construct(UnkHypersparkAttack_b46a1* self) {

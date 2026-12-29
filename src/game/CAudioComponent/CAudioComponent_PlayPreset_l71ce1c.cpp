@@ -15,6 +15,7 @@
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "game/CAudioComponent.h"
+#include "game/UnkFadeRamp.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHandle.h"
 #include "game/UnkHandleTarget.h"
@@ -186,21 +187,11 @@ struct UnkAudioSlots_l71ce1c {
     }
 };
 
-// A ramp from one volume to another over a duration, and the time spent on it so far.
-struct UnkFadeRamp_l71ce1c {
-    f32 from;
-    f32 to;
-    f32 duration;
-    f32 elapsed;
-
-    UnkFadeRamp_l71ce1c(f32 from, f32 to, f32 duration) : from(from), to(to), duration(duration), elapsed(0.0f) {}
-};
-
 // A preset's volume fade: the time since it last played, the volume and the ramp the volume follows.
 struct UnkFade_l71ce1c {
     f32 field_0x0;
     f32 volume;
-    UnkFadeRamp_l71ce1c ramp;
+    UnkFadeRamp ramp;
 
     UnkFade_l71ce1c() : field_0x0(0.0f), volume(1.0f), ramp(1.0f, 1.0f, 0.0f) {}
 };
@@ -407,7 +398,7 @@ base::snd::SoundHandle fn_710071ce1c(UnkEntitySoundComponent* component, void* a
                     f32 part = (start - target) / (1.0f - target);
                     f32 time = preset->fDimFadeTime * part;
                     if (start < fade->ramp.to)
-                        fade->ramp = UnkFadeRamp_l71ce1c(start, target, time);
+                        fade->ramp = UnkFadeRamp(start, target, time);
                     fn_71001060e8(GetSound_l71ce1c<char>(handle), fade->ramp.to, time, start);
                 }
             }
