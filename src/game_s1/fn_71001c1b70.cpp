@@ -3,12 +3,11 @@
 // bones (0x98-byte entries keyed by u64 ids, in the skeleton reached through +0x78 and +0x80) are
 // updated first (fn_710019b9c8). By index (fn_71001c1b70) or by id (fn_71001c1694).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkCloneCalls.h"
 #include "base/math/Matrix44.h"
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
+#include "game/UnkBoneArray.h"
 #include "game/UnkBoneArrayHolder.h"
-#include "game/UnkBone_0x98.h"
 #include "game/UnkSlotBlend.h"
 #include "game/UnkSlots.h"
 #include "game/UnkSphere.h"
@@ -20,18 +19,6 @@
 
 using base::color::CColor4F;
 using base::math::CVector4D;
-
-struct UnkBoneArrayTag;
-
-struct UnkBoneArray {
-    u8 pad_0x0[0x8];
-    union {
-        UnkBone_0x98* bones;
-        base::UnkKeyedArray<UnkBoneArrayTag, u64, UnkBone_0x98> by_id;
-    };
-    u8 pad_0x20[0x10];
-    bool field_0x30;
-};
 
 struct UnkBoneOwner {
     u8 pad_0x0[0x20];
@@ -75,8 +62,8 @@ bool GetBoneWorldMatrixByIndex(UnkBoneOwner* self, u32 index, base::math::Matrix
 
 // The bone with an id, or null (the lookup is written as a null-or-pointer result).
 static inline UnkBone_0x98* FindBone(UnkBoneArray* bones, const u64& id) {
-    UnkBone_0x98* p = bones->by_id.Find(id);
-    return p == bones->by_id.End() ? nullptr : p;
+    UnkBone_0x98* p = bones->by_key.Find(id);
+    return p == bones->by_key.End() ? nullptr : p;
 }
 
 bool fn_71001c1694(UnkBoneOwner* self, const u64* id, base::math::Matrix44* out) {

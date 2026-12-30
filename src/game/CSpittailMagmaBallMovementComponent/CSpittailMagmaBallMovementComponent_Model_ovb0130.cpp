@@ -11,6 +11,7 @@
 #include "game/CSpittailMagmaBallMovementComponent.h"
 #include "game/UnkHandleRef_ea584.h"
 #include "game/UnkModel.h"
+#include "game/UnkObject_7100339900.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU127.h"
 #include "game/UnkTU2523.h"
@@ -36,11 +37,6 @@ struct UnkModel;
 // The render pool's objects, by their base.
 using UnkPoolMap_ovb0130 = base::global::CRntDictionary<void*, void*>;
 
-struct UnkDeletable_ovb0130 {
-    void** vtable;
-    void Delete() { reinterpret_cast<void (*)(UnkDeletable_ovb0130*)>(vtable[1])(this); }
-};
-
 // fn_71006cae2c: the pool's factory for the magma ball's model (0x218 bytes), loaded from `path` unless it
 // is empty and filed in the pool's map under its scene node (+0x8). The original calls it.
 void* fn_71006cae2c(UnkRenderPool* pool, const CFilePathStrId& path, UnkModel** out, CStrId* name) {
@@ -51,7 +47,7 @@ void* fn_71006cae2c(UnkRenderPool* pool, const CFilePathStrId& path, UnkModel** 
         fn_710020d32c(object->field_0x20);
         if (path.data != &g_file_path_pool->empty &&
             !fn_71006caf80(reinterpret_cast<UnkSpittailModelHolder*>(object), path)) {
-            reinterpret_cast<UnkDeletable_ovb0130*>(object)->Delete();
+            reinterpret_cast<UnkObject_7100339900*>(object)->vf_0x8();
             return nullptr;
         }
         node = &object->field_0x8;

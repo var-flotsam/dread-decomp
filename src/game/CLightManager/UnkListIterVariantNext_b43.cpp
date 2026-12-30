@@ -3,6 +3,7 @@
 // (two in CLightManager's unit, four in unit 2640 of tools/tu_map.py).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CLightManager.h"
+#include "game/UnkObjectOrPair_71002454ac.h"
 #include "game/UnkTU2640.h"
 #include "types.h"
 
@@ -21,49 +22,9 @@ struct UnkListNode_b43a3 {
 };
 
 template <void (*Destroy)(char*), u32 N>
-struct UnkListVariant_b43a3 {
-    union {
-        char object[N];
-        struct {
-            void* first;
-            void* second;
-        } pair;
-    };
-    s32 state;
-
-    inline void Reset() {
-        switch (state) {
-        case 1:
-            Destroy(object);
-            state = 0;
-            break;
-        case 2:
-            state = 0;
-            break;
-        }
-    }
-
-    inline void SetPair(void* first, void* second) {
-        s32* p = &state;
-        switch (*p) {
-        case 1:
-            Destroy(object);
-            state = 0;
-            break;
-        case 2:
-            state = 0;
-            break;
-        }
-        state = 2;
-        pair.first = first;
-        pair.second = second;
-    }
-};
-
-template <void (*Destroy)(char*), u32 N>
 struct UnkListIter_b43a3 {
     UnkListNode_b43a3<N>* node;
-    UnkListVariant_b43a3<Destroy, N> variant;
+    UnkObjectOrPair_71002454ac<Destroy, N> variant;
 
     inline void Next() {
         UnkListNode_b43a3<N>* n = node->next;

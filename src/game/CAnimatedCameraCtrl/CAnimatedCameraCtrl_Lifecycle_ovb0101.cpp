@@ -17,6 +17,7 @@
 #include "game/CInputComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkMask.h"
+#include "game/UnkCamVec3Pair_71010ea3e4.h"
 #include "game/UnkCamVec3_b0101.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
@@ -50,17 +51,6 @@ s32 fn_71010ec868(const char* name) {
 
 // ----
 
-// A camera placement: a position and a direction.
-struct UnkCamPlacement_b0101 {
-    UnkCamVec3_b0101 pos;
-    UnkCamVec3_b0101 dir;
-    UnkCamPlacement_b0101& operator=(const UnkCamPlacement_b0101& o) {
-        pos = o.pos;
-        dir = o.dir;
-        return *this;
-    }
-};
-
 struct UnkCamTargetActor_b0101 {
     u8 pad_0x0[0x220];
     UnkAnimationComponent* animation;  // 0x220
@@ -73,9 +63,9 @@ struct UnkCamTargetHandle_b0101 {
 
 struct UnkAnimatedCameraCtrl_b0101 {
     u8 pad_0x0[0x38];
-    UnkCamPlacement_b0101 field_0x38;
+    UnkCamVec3Pair_71010ea3e4 field_0x38;  // a camera placement: a position and a direction
     u8 pad_0x50[0x18];
-    UnkCamPlacement_b0101 field_0x68;
+    UnkCamVec3Pair_71010ea3e4 field_0x68;  // another
     u8 pad_0x80[0x1b8];
     UnkCamVec3_b0101 field_0x238;
     u8 pad_0x244[0x20];
@@ -100,9 +90,9 @@ void fn_71010ea3e4(UnkAnimatedCameraCtrl_b0101* self, bool reset) {
     if (self->field_0x265)
         return;
     UnkCamVec3_b0101 from = self->field_0x238;
-    f32 y = self->field_0x68.pos.y;
-    f32 x = self->field_0x68.pos.x;
-    f32 z = self->field_0x68.pos.z;
+    f32 y = self->field_0x68.field_0x0.y;
+    f32 x = self->field_0x68.field_0x0.x;
+    f32 z = self->field_0x68.field_0x0.z;
     if (reset)
         self->field_0x38 = self->field_0x68;
     if (self->field_0x264 && !IgnoresBoundaries(self)) {
@@ -111,7 +101,7 @@ void fn_71010ea3e4(UnkAnimatedCameraCtrl_b0101* self, bool reset) {
     }
     if (reset)
         self->field_0x38 = self->field_0x68;
-    self->field_0x270 = self->field_0x68.pos;
+    self->field_0x270 = self->field_0x68.field_0x0;
 }
 
 // ----
