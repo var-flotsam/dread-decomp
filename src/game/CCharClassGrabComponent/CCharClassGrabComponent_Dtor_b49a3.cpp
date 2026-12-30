@@ -1,12 +1,13 @@
 // CCharClassGrabComponent unit (tools/tu_map.py, reflection hint). fn_7100790e78: the deleting
 // destructor; the body of fn_7100790da8 (CCharClassGrabComponent_b43.cpp) followed by operator delete.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkNodeOwner.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassComponent.h"
 #include "game/CCharClassGrabComponent.h"
 #include "game/CChozoCommanderKiGrabAttack.h"
-#include "types.h"
+#include "game/UnkCharClassGrabComponent_7100790da8.h"
 #include "base/UnkVtableList.h"
 
 using base::global::StringPoolEntry;
@@ -16,20 +17,9 @@ using base::global::StringPool;
 // src/game/CUsableComponent/fn_7100a9e6bc.cpp declare them.
 struct UnkIdObject_8da5c0;
 
-struct UnkListNode_grab_b49a3 {
-    u8 pad_0x0[0x88];
-    UnkListNode_grab_b49a3* next;  // 0x88
-};
-
-struct UnkGrabComponent_b49a3 {
-    void** vtable;
-    u8 pad_0x8[0x50];
-    base::UnkVtableList<UnkListNode_grab_b49a3> list;  // 0x58
-    StringPoolEntry* id;  // 0x88, a CStrId
-};
-static_assert(__builtin_offsetof(UnkGrabComponent_b49a3, id) == 0x88, "UnkGrabComponent_b49a3 layout");
-
-void CCharClassGrabComponent_DestroyAndDelete(UnkGrabComponent_b49a3* self) {
+struct UnkGrabComponent_b49a3;
+void CCharClassGrabComponent_DestroyAndDelete(UnkGrabComponent_b49a3* component) {
+    auto* self = reinterpret_cast<UnkCharClassGrabComponent_7100790da8*>(component);
     self->vtable = &g_unk_7101a6f508[2];
     if (StringPool* pool = g_string_pool) {
         StringPoolEntry** id = &self->id;
@@ -42,10 +32,10 @@ void CCharClassGrabComponent_DestroyAndDelete(UnkGrabComponent_b49a3* self) {
         }
         *id = &pool->empty;
     }
-    base::UnkVtableList<UnkListNode_grab_b49a3>* list = &self->list;
+    base::UnkVtableList<UnkListNode<0x88>>* list = &self->list;
     list->vtable = &g_unk_7101a6f558[2];
-    for (UnkListNode_grab_b49a3* node = list->head; node;) {
-        UnkListNode_grab_b49a3* next = node->next;
+    for (UnkListNode<0x88>* node = list->head; node;) {
+        UnkListNode<0x88>* next = node->next;
         fn_7100431cec(node);
         list->allocator->Free(node);
         node = next;

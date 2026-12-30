@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"
 #include "game/UnkBehaviorTree.h"
+#include "game/UnkElement_71003ad278.h"
 #include "game/UnkSlots.h"
 #include "types.h"
 
@@ -43,12 +44,6 @@ struct UnkFlags_71003ad278 {
     bool field_0x510;
 };
 
-struct UnkEntry_71003ad278 {
-    u32 field_0x0;
-    u32 id;
-    CVector4D value;
-};
-
 struct UnkObject_71003ad278 : UnkBehaviorTreeAI {
     UnkLink_71003ad278* Link() const { return static_cast<UnkLink_71003ad278*>(field_0x30); }
     u8 pad_0x38[0x146c8 - 0x38];
@@ -67,7 +62,7 @@ struct UnkObject_71003ad278 : UnkBehaviorTreeAI {
     f32 field_0x1480c;
     u32 field_0x14810;
     u32 entry_count;                   // 0x14814
-    UnkEntry_71003ad278 entries[8];    // 0x14818
+    UnkElement_71003ad278 entries[8];  // 0x14818
     bool field_0x148d8;
     u8 pad_0x148d9[0x3];
     u32 field_0x148dc;
@@ -111,7 +106,7 @@ void fn_71003ad278(UnkObject_71003ad278* self) {
                     self->field_0x1480c = -1.0f;
                     self->field_0x14810 = 0;
                     for (u32 i = 0; i < self->entry_count;) {
-                        UnkEntry_71003ad278* e = &self->entries[i++];
+                        UnkElement_71003ad278* e = &self->entries[i++];
                         Apply(target, e->id, 2, &e->value);
                         Apply(target, e->id, 1, &unk_71016491b0);
                     }

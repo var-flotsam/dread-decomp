@@ -8,11 +8,11 @@
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/CBlackboard.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkAIPathSearch.h"
 #include "game/UnkBigFistKind_ovb0050.h"
 #include "game/UnkBigFistLimit_ovb0050.h"
+#include "game/UnkSabotoruAI_A3_b75.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkVec2f_A5.h"
 #include "game/behaviortree/UnkSabotoruSearchOut_l675d54.h"
@@ -23,16 +23,6 @@ using base::math::CVector3D;
 using base::reflection::ReflectedObject;
 
 struct UnkAIPathFollower;
-struct UnkSabotoruActor_A3_b75;
-
-struct UnkSabotoruAI_A3_b75 {
-    u8 pad_0x0[0x30];
-    UnkSabotoruActor_A3_b75* actor;
-    u8 pad_0x38[0x1260 - 0x38];
-    CBlackboard blackboard;  // 0x1260
-    u8 pad_0x1350[0x14704 - 0x1260 - sizeof(CBlackboard)];
-    base::math::CVector3D home;  // 0x14704
-};
 
 struct UnkSabotoruRange_l6799dc {
     u8 pad_0x0[0x498];

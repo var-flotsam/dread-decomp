@@ -8,33 +8,12 @@
 #include "base/UnkCloneCalls.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkObject_71002ec674.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-// An object owned through a pointer and destroyed through its vtable (slot 0x10).
-struct UnkOwnedObj_l2ec674 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-};
-
-struct UnkRecord_l2ec674 {
-    u64 field_0x0;
-    CStrId name;
-    u8 pad_0x10[0x20];
-    UnkOwnedObj_l2ec674* owned;
-
-    ~UnkRecord_l2ec674() {
-        UnkOwnedObj_l2ec674* old = owned;
-        owned = nullptr;
-        if (old)
-            old->vf_0x10();
-    }
-};
-static_assert(__builtin_offsetof(UnkRecord_l2ec674, owned) == 0x30, "UnkRecord_l2ec674 layout");
-
-using UnkRecordPtr_l2ec674 = std::unique_ptr<UnkRecord_l2ec674>;
+using UnkRecordPtr_l2ec674 = std::unique_ptr<UnkObject_71002ec674>;
 
 struct UnkRecordArrays_l2ec674 {
     UnkRecordPtr_l2ec674* records;

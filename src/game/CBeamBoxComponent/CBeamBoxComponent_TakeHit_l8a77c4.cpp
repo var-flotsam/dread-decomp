@@ -18,6 +18,7 @@
 #include "game/CCollisionComponent.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/UnkBallHitRef_l5cf2e8.h"
+#include "game/UnkBeamBoxTU_l8ac5f0.h"
 #include "game/UnkBox2D.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
@@ -26,7 +27,6 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU372.h"
 #include "game/UnkTU54.h"
-#include "game/UnkTUInit.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
@@ -41,15 +41,6 @@ using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// The unit's data (its statics, merged into one block).
-struct UnkBeamBoxTU_l8ac5f0 {
-    UnkTUHeader header;
-    u64 field_0x18;
-    CStrId light;       // 0x20
-    CStrId collision;   // 0x28
-    UnkReflType type;   // 0x30, the component's class
-};
 
 // Timeline effects: the hit (one per kind of beam), the start of the slide and the break.
 extern u64 g_unk_710164afa8;

@@ -9,21 +9,12 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
+#include "game/UnkGoliathAI_b58a3.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 #include "game/CAttack.h"
 
 using base::global::CStrId;
-
-struct UnkGoliathAI_b58a3 {
-    void** vtable;
-    u8 pad_0x8[0x14a28 - 0x8];
-    f32 field_0x14a28;
-
-    const base::reflection::CType* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CType* (*)(UnkGoliathAI_b58a3*)>(vtable[0])(this);
-    }
-};
 
 struct UnkGoliathIdSource_b58a3 {
     void** vtable;

@@ -14,6 +14,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCameraCtrl.h"
+#include "game/UnkElement_71003ad278.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkIdTextData.h"
 #include "game/UnkModeFlags.h"
@@ -153,19 +154,13 @@ struct UnkBossFlags_ovb0102 {
     bool field_0x510;
 };
 
-struct UnkBossSlotEntry_ovb0102 {
-    u32 field_0x0;
-    u32 id;
-    CVector4D value;
-};
-
 struct UnkBossAI_ovb0102 {
     void** vtable;
     u8 pad_0x8[0x28];
     UnkBossLink_ovb0102* link;  // +0x30
     u8 pad_0x38[0x147dc];
-    u32 entry_count;                      // +0x14814
-    UnkBossSlotEntry_ovb0102 entries[8];  // +0x14818
+    u32 entry_count;                   // +0x14814
+    UnkElement_71003ad278 entries[8];  // +0x14818
     u8 pad_0x148d8[0xc];
     f32 field_0x148e4;
     u32 field_0x148e8;
@@ -191,7 +186,7 @@ bool CBossAIComponent_StartDamageFX(UnkBossAI_ovb0102* self, f32 value) {
         if (UnkBossLinkSub_ovb0102* sub = self->link->field_0x228) {
             if (UnkBossSlotTarget_ovb0102* target = sub->target) {
                 for (u32 i = 0; i < self->entry_count;) {
-                    UnkBossSlotEntry_ovb0102* e = &self->entries[i++];
+                    UnkElement_71003ad278* e = &self->entries[i++];
                     Apply(target, e->id, 1, &g_unk_71016491c0);
                 }
             }
@@ -336,19 +331,13 @@ struct UnkBossBlinkLink_ovb0102 {
     UnkBossBlinkLinkSub_ovb0102* field_0x228;
 };
 
-struct UnkBossBlinkEntry_ovb0102 {
-    u32 field_0x0;
-    u32 id;
-    CVector4D value;
-};
-
 struct UnkBossBlinkAI_ovb0102 {
     void** vtable;
     u8 pad_0x8[0x28];
     UnkBossBlinkLink_ovb0102* link;  // +0x30
     u8 pad_0x38[0x147dc];
-    u32 entry_count;                       // +0x14814
-    UnkBossBlinkEntry_ovb0102 entries[8];  // +0x14818
+    u32 entry_count;                   // +0x14814
+    UnkElement_71003ad278 entries[8];  // +0x14818
     u8 pad_0x148d8[0xc];
     f32 timer;    // +0x148e4
     f32 elapsed;  // +0x148e8
@@ -366,7 +355,7 @@ static inline void ApplyAll(UnkBossBlinkAI_ovb0102* self, UnkBossBlinkLinkSub_ov
     if (sub) {
         if (UnkBossBlinkTarget_ovb0102* target = sub->target) {
             for (u32 i = 0; i < self->entry_count;) {
-                UnkBossBlinkEntry_ovb0102* e = &self->entries[i++];
+                UnkElement_71003ad278* e = &self->entries[i++];
                 Apply(target, e->id, 1, value);
             }
         }
