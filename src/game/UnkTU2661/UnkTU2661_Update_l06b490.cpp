@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 2661 (CCutscene::CTunableCutscene): the step of a playing cutscene: starts or ends it when its last frame
 // is reached, moves it on by the time step, steps its actors, puts the sound listener between the camera and
 // what it looks at, steps the positional sounds and the camera, and ends a skipped cutscene once its delay has
@@ -5,7 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
-#include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "base/math/IsNear.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkReflCast.h"
@@ -31,6 +32,7 @@ struct UnkCutscene_l0694f4;
 struct UnkCutscene_l06a57c;
 struct UnkSampler_71001b46ec;
 struct UnkTunable;
+struct UnkModelUpdater_l1729b4;
 
 extern UnkTunable g_tunable_cutscene;
 
@@ -38,8 +40,8 @@ void fn_71001b46ec(UnkSampler_71001b46ec* self, u32 index, base::math::Vector3* 
                    f32* b, f32 t);
 void fn_7100d7b1c0(void* entity, bool flag, f32 dt);
 void fn_71010694f4(UnkCutscene_l0694f4* self);
-UnkGameManagerIdList* fn_710114bbb8();
-void fn_71011729b4(void* model, u32 index, f32 dt);
+char* fn_710114bbb8();
+void fn_71011729b4(UnkModelUpdater_l1729b4* self, f32 dt, bool changed);
 
 // An object stepped through its slots 0x98 and 0xa8.
 struct UnkStepped_l06b490 {
@@ -155,53 +157,12 @@ inline void End_l06b490(UnkCutscene_l06b490* self) {
     }
 }
 
-inline void SetListener_l06b490(UnkSoundMgr* sounds, const Vector3& position, const Vector3& ahead, const Vector3& up) {
-    fn_710010807c(sounds, reinterpret_cast<const CVector3D*>(&position), reinterpret_cast<const CVector3D*>(&ahead),
-                  reinterpret_cast<const CVector3D*>(&up));
+inline const CVector3D& AsCVector3D_l06b490(const Vector3& v) {
+    return reinterpret_cast<const CVector3D&>(v);
 }
 
-// Puts the sound listener on the line from the camera to what it looks at, unless the camera track points at the
-// origin.
-static inline void PlaceListener_l06b490(UnkCutscene_l06b490* self) {
-    UnkCameraController_l06b490* controller = self->Controller();
-    if (!controller->track)
-        return;
-    const Vector3 origin = controller->origin;
-    Vector3 position(0.0f, 0.0f, 0.0f);
-    Vector3 direction(0.0f, 0.0f, 0.0f);
-    const UnkCamera_l06b490* camera = self->Camera();
-    f32 a = camera->field_0xe4;
-    UnkSampler_71001b46ec* sampler = reinterpret_cast<UnkSampler_71001b46ec*>(controller->track->sampler);
-    f32 b = camera->field_0xe8;
-    fn_71001b46ec(sampler, controller->track_index, &position, &direction, &a, &b, controller->track_time);
-    if (IsNear(origin.x + position.x, 0.0f) && IsNear(origin.y + position.y, 0.0f) &&
-        IsNear(origin.z + position.z, 0.0f))
-        return;
-
-    controller = self->Controller();
-    const Vector3 target = controller->target;
-    const Vector3 from = controller->position;
-    const Vector3 way = target - from;
-    const f32 inverse = 1.0f / Length(way);
-    if (!self->has_listener_ratio) {
-        const f32 ratio = 1.0f - inverse * self->listener_distance;
-        self->has_listener_ratio = true;
-        self->listener_ratio = !(ratio >= 1.0f) ? ratio : 1.0f;
-    }
-    const Vector3 forward = way * inverse;
-    Vector3 listener = Along_l06b490(from, way, self->listener_ratio);
-    f32 distance_sq = DistanceSq(target, listener);
-    const f32 min_distance = self->min_listener_distance;
-    if (min_distance >= 0.0f && distance_sq < min_distance * min_distance) {
-        listener = Along_l06b490(from, forward, min_distance);
-        distance_sq = DistanceSq(target, listener);
-    }
-    const f32 max_distance = self->max_listener_distance;
-    if (max_distance >= 0.0f && distance_sq > max_distance * max_distance)
-        listener = Along_l06b490(from, forward, max_distance);
-    SetListener_l06b490(g_unk_7101d4d820, listener,
-                        Along_l06b490(listener, forward, Tunable_l06b490().fDistanceListenerToTarget),
-                        Vector3(0.0f, 1.0f, 0.0f));
+inline void SetListener_l06b490(UnkSoundMgr* sounds, const Vector3& position, const Vector3& ahead, const Vector3& up) {
+    fn_710010807c(sounds, &AsCVector3D_l06b490(position), &AsCVector3D_l06b490(ahead), &AsCVector3D_l06b490(up));
 }
 
 inline bool IsPositionalSound_l06b490(ReflectedObject* object) {
@@ -209,7 +170,7 @@ inline bool IsPositionalSound_l06b490(ReflectedObject* object) {
 }
 
 static inline void StepSounds_l06b490(f32 dt) {
-    const UnkGameManagerIdList* list = fn_710114bbb8();
+    const UnkGameManagerIdList* list = reinterpret_cast<const UnkGameManagerIdList*>(fn_710114bbb8());
     for (void **it = list->data, **end = it + list->count; it != end; ++it) {
         const WeakHandle* handle = static_cast<const WeakHandle*>(*it);
         UnkStepped_l06b490* sound = reinterpret_cast<UnkStepped_l06b490*>(handle ? handle->target : nullptr);
@@ -219,6 +180,18 @@ static inline void StepSounds_l06b490(f32 dt) {
         sound->LateUpdate(dt);
     }
 }
+
+// Walks the actor slots.
+struct UnkActorIter_l06b490 {
+    UnkActorSlot_l06b490* p;
+    UnkActorSlot_l06b490& operator*() const { return *p; }
+    UnkActorSlot_l06b490* operator->() const { return p; }
+    UnkActorIter_l06b490& operator++() {
+        ++p;
+        return *this;
+    }
+    bool operator!=(const UnkActorIter_l06b490& o) const { return p != o.p; }
+};
 
 void fn_710106b490(UnkPlayer_l197e90* player, f32 dt) {
     UnkCutscene_l06b490* self = reinterpret_cast<UnkCutscene_l06b490*>(player);
@@ -241,7 +214,8 @@ void fn_710106b490(UnkPlayer_l197e90* player, f32 dt) {
             return;
         if (self->state == 6 || self->state == 2) {
             fn_7101069a6c(reinterpret_cast<UnkCutscene_l0694f4*>(self), self->time + dt, false, true);
-            for (UnkActorSlot_l06b490 *slot = self->actors, *end = slot + self->actor_count; slot != end; ++slot) {
+            const UnkActorIter_l06b490 last{self->actors + self->actor_count};
+            for (UnkActorIter_l06b490 slot{self->actors}; slot != last; ++slot) {
                 if (dt > 0.0f && slot->game_actor && slot->steps_game_actor) {
                     if (UnkStepped_l06b490* animation = slot->game_actor->animation) {
                         animation->Update(dt);
@@ -249,16 +223,54 @@ void fn_710106b490(UnkPlayer_l197e90* player, f32 dt) {
                     }
                     if (UnkStepped_l06b490* model = slot->game_actor->model) {
                         model->Update(dt);
-                        fn_71011729b4(model, 0, dt);
+                        fn_71011729b4(reinterpret_cast<UnkModelUpdater_l1729b4*>(model), dt, false);
                     }
                 }
                 fn_7100d7b068(dt, reinterpret_cast<UnkEntityUpd_b0220*>(slot->actor), true);
                 if (slot->actor->model)
-                    fn_71011729b4(slot->actor->model, 0, dt);
+                    fn_71011729b4(reinterpret_cast<UnkModelUpdater_l1729b4*>(slot->actor->model), dt, false);
                 fn_7100d7b1c0(slot->actor, true, dt);
             }
             self->Controller()->time += dt;
-            PlaceListener_l06b490(self);
+            // Put the sound listener on the line from the camera to what it looks at, unless the camera track points
+            // at the origin.
+            UnkCameraController_l06b490* controller = self->Controller();
+            if (controller->track) {
+                const Vector3 origin = controller->origin;
+                Vector3 position(0.0f, 0.0f, 0.0f);
+                Vector3 direction(0.0f, 0.0f, 0.0f);
+                f32 a = self->Camera()->field_0xe4;
+                f32 b = self->Camera()->field_0xe8;
+                fn_71001b46ec(reinterpret_cast<UnkSampler_71001b46ec*>(controller->track->sampler),
+                              controller->track_index, &position, &direction, &a, &b, controller->track_time);
+                if (!(IsNear(origin.x + position.x, 0.0f) && IsNear(origin.y + position.y, 0.0f) &&
+                    IsNear(origin.z + position.z, 0.0f))) {
+                    controller = self->Controller();
+                    const Vector3 target = controller->target;
+                    const Vector3 from = controller->position;
+                    const Vector3 way = target - from;
+                    const f32 inverse = 1.0f / Length(way);
+                    if (!self->has_listener_ratio) {
+                        const f32 ratio = 1.0f - inverse * self->listener_distance;
+                        self->has_listener_ratio = true;
+                        self->listener_ratio = !(ratio >= 1.0f) ? ratio : 1.0f;
+                    }
+                    const Vector3 forward = way * inverse;
+                    Vector3 listener = Along_l06b490(from, way, self->listener_ratio);
+                    f32 distance_sq = DistanceSq(target, listener);
+                    const f32 min_distance = self->min_listener_distance;
+                    if (min_distance >= 0.0f && distance_sq < min_distance * min_distance) {
+                        listener = Along_l06b490(from, forward, min_distance);
+                        distance_sq = DistanceSq(AsCVector3D_l06b490(target), AsCVector3D_l06b490(listener));
+                    }
+                    const f32 max_distance = self->max_listener_distance;
+                    if (max_distance >= 0.0f && distance_sq > max_distance * max_distance)
+                        listener = Along_l06b490(from, forward, max_distance);
+                    SetListener_l06b490(g_unk_7101d4d820, listener,
+                                        listener + forward * Tunable_l06b490().fDistanceListenerToTarget,
+                                        Vector3(0.0f, 1.0f, 0.0f));
+                }
+            }
             StepSounds_l06b490(dt);
         }
     }

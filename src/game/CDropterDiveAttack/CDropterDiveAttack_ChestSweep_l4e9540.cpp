@@ -144,7 +144,8 @@ bool fn_71004e9540(UnkDropterDive_ovb0132* self) {
         f32 distance = Length(delta);
         delta.z = 0.0f;
         Vector3 dir = Normalized(delta);
-        if (void* body = fn_71010d7a6c(target->field_0x200)) {
+        void* body = fn_71010d7a6c(target->field_0x200);
+        if (body) {
             distance += 50.0f;
             CVector2D start;
             Flatten_l4e9540(&start, from);

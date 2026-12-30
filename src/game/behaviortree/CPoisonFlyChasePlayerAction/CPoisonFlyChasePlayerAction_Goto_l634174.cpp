@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // behaviortree::CPoisonFlyChasePlayerAction's unit: sends the owner's navigation towards the place it keeps beside
 // its AI's target. The place is taken from the registry's path: some way along it, up to its first sharp turn, and
 // moved a random way aside when that is far enough from the target; close by or without a path, the AI is told
@@ -263,6 +264,11 @@ static inline f32 Sign_l634174(f32 v) {
     return (f32)((v > 0.0f) - (v < 0.0f));
 }
 
+static inline f32 Squared_l634174(f32 v) {
+    const f32 squared = v * v;
+    return squared;
+}
+
 void fn_7100634174(UnkPoisonFlyChase_b57a4* action) {
     auto* self = reinterpret_cast<UnkChase_l634174*>(action);
     if (!fn_710063b1b0(Manager_l634174()->field_0x80, self->owner, 1,
@@ -273,7 +279,7 @@ void fn_7100634174(UnkPoisonFlyChase_b57a4* action) {
         return;
     }
     SetSum_l634174(&self->place, TargetOf_l634174(self->owner->ai), self->offset);
-    if (DistanceSq(self->place, self->owner->Pos()) < self->distance * self->distance) {
+    if (DistanceSq(self->place, self->owner->Pos()) < Squared_l634174(self->distance)) {
         fn_710111094c(AsPoisonFlyAI_l634174(self->owner->ai), 1);
         return;
     }
@@ -354,7 +360,8 @@ void fn_7100634174(UnkPoisonFlyChase_b57a4* action) {
     UnkPointTarget_l634174 point(reinterpret_cast<const CVector3D&>(goal));
     params.field_0x3d = true;
     params.field_0x3e = true;
-    params.speed = factor * tunable.speed;
+    const f32 speed = factor * tunable.speed;
+    params.speed = speed;
     params.has_speed = true;
     params.has_value = true;
     params.SetValue(fn_7100701c54(), &point);

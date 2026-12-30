@@ -151,6 +151,7 @@ static inline bool Sweep(UnkTree* tree, UnkLavaDropsShape_A2_b71& circle, const 
                                           &query, false);
 }
 
+// NON_MATCHING(minor): two instructions of the sweeps' set-up in another order, one product in another float register.
 bool fn_71004e8f84(UnkDropterDive_ovb0132* self) {
     if (UnkActor* target = fn_7100d7c990(self->owner)) {
         UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
@@ -172,7 +173,8 @@ bool fn_71004e8f84(UnkDropterDive_ovb0132* self) {
         f32 distance = Length(*Point(offset));
         CVector3D dir = Normalized(CVector3D{offset.x, offset.y, 0.0f});
 
-        if (void* body = fn_71010d7a6c(target->field_0x200)) {
+        void* body = fn_71010d7a6c(target->field_0x200);
+        if (body) {
             distance += 50.0f;
             CVector3D ahead = Scaled_l4e8f84(12.0f, dir) + *Point(from);
             CVector2D start;

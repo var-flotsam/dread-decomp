@@ -8,6 +8,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkTunableRegistry.h"
 #include "game/CHeatableShieldComponent.h"
+#include "reflected/CHeatableShieldComponent/CTunableHeatableShield.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -16,11 +17,7 @@ using base::reflection::UnkTunableRegistry;
 void fn_710013c7e0(UnkTunableRegistry* registry, const char* group, const char* name, f32* value);
 void fn_710013c78c(UnkTunableRegistry* registry, const char* group, const char* name, bool* value);
 
-struct UnkHeatDefaults_l86bf60 {
-    u8 pad_0x0[0x60];
-    f32 factor;  // +0x60
-};
-extern UnkHeatDefaults_l86bf60 g_tunable_heatable_shield;
+extern CHeatableShieldComponent::CTunableHeatableShield g_tunable_heatable_shield;
 
 struct UnkHeatTarget_l86bf60 {
     u8 pad_0x0[0x30];
@@ -148,7 +145,7 @@ u32 fn_710086bf60(UnkDoorLifePart_b56* shield, UnkDoorHit_l8ca3f8* heat_hit) {
         f32 max_heat = hit->max_heat;
         if (max_heat > heat) {
             f32 rate = hit->rate;
-            f32 factor = g_tunable_heatable_shield.factor;
+            f32 factor = g_tunable_heatable_shield.fHeatIncrementFactor;
             if (IsSet_l86bf60(e->group) && IsSet_l86bf60(e->name)) {
                 UnkTunableRegistry* registry = Registry_l86bf60();
                 const char* group = e->group.Text();

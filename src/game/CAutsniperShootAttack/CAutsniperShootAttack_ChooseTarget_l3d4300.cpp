@@ -10,6 +10,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkPoint2D_l35f248.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU55.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
@@ -22,14 +23,6 @@ using base::math::Vector3;
 struct UnkAutsniperShootAttack_ovb0122;
 struct UnkArcCache;
 struct UnkPath_l35f248;
-
-// A 2D point returned in memory: its copy constructor is user-written.
-struct UnkPoint2D_l35f248 : CVector2D {
-    UnkPoint2D_l35f248(const UnkPoint2D_l35f248& o) {
-        x = o.x;
-        y = o.y;
-    }
-};
 
 // Where path `a` meets `b` nearest to `pos`; writes the leg of `a` it lies on.
 UnkPoint2D_l35f248 fn_710035f248(const UnkPath_l35f248* a, const UnkPath_l35f248* b, const CVector3D* pos,
@@ -92,6 +85,12 @@ static inline Vector3 Position(const UnkActor* actor) {
     return Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
+// The owner's AI component, as far as it is read here.
+struct UnkAI_l3d4300 {
+    u8 pad_0x0[0x68];
+    u8 path[1];  // 0x68, an UnkPath_l35f248
+};
+
 // A position without its height.
 struct UnkFlat_l3d4300 : CVector2D {
     explicit UnkFlat_l3d4300(const Vector3& v) { fn_710007b430(this, reinterpret_cast<const CVector3D*>(&v)); }
@@ -119,11 +118,11 @@ static inline bool IsWithin(f32 center, f32 value, f32 range) {
     return center - range <= value && center + range >= value;
 }
 
-static inline bool IsWithin(const CVector2D& center, const CVector2D& value, f32 range) {
+inline bool IsWithin(const CVector2D& center, const CVector2D& value, f32 range) {
     return IsWithin(center.x, value.x, range) && IsWithin(center.y, value.y, range);
 }
 
-static inline bool IsWithin(const Vector3& center, const Vector3& value, f32 range) {
+static inline bool IsWithin(const Vector3& center, Vector3 value, f32 range) {
     return IsWithin(center.x, value.x, range) && IsWithin(center.y, value.y, range) &&
            IsWithin(center.z, value.z, range);
 }
@@ -161,7 +160,7 @@ Vector3 fn_71003d4300(UnkAutsniperShootAttack_ovb0122* attack, bool* wait, bool*
     UnkPoint_l3d4300 b;
     UnkEdge_l3d4300 edge;
     const UnkPath_l35f248* path =
-        reinterpret_cast<const UnkPath_l35f248*>(static_cast<u8*>(self->owner->field_0x240) + 0x68);
+        reinterpret_cast<const UnkPath_l35f248*>(static_cast<UnkAI_l3d4300*>(self->owner->field_0x240)->path);
     UnkCrossingFn_l3d4300 find_crossing = reinterpret_cast<UnkCrossingFn_l3d4300>(fn_710035f248);
     bool found_a = false;
     if (right.count != 0) {
@@ -197,12 +196,12 @@ Vector3 fn_71003d4300(UnkAutsniperShootAttack_ovb0122* attack, bool* wait, bool*
     f32 distance = fn_7100977b20(self->owner->field_0x218);
     place = Sum(place, Scaled(normal, distance));
 
-    if (!IsWithin(self->last, place, 10.0f) && (IsWithin(self->last, Vector3(a.x, a.y, 0.0f), 5.0f) ||
-                                                IsWithin(self->last, Vector3(b.x, b.y, 0.0f), 5.0f))) {
+    if (IsWithin(self->last, place, 10.0f) || (!IsWithin(self->last, Vector3(a.x, a.y, 0.0f), 5.0f) &&
+                                               !IsWithin(self->last, Vector3(b.x, b.y, 0.0f), 5.0f))) {
+        self->last = place;
+    } else {
         *wait = true;
         place = self->last;
-    } else {
-        self->last = place;
     }
     return place;
 }
