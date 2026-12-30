@@ -20,10 +20,9 @@
 #include "game/UnkPair_l01a39c.h"
 #include "types.h"
 
+using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::FilePathStrIdBase;
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 
 struct UnkRegistry_7100d92158;
 extern char g_unk_7101d4e578[] __attribute__((visibility("hidden")));
@@ -51,23 +50,6 @@ struct UnkSearchEntry_l01a39c {
     UnkNames_l01a39c* names;
     u8 pad_0x8[0x18];
     base::UnkPooledString directory;  // 0x20, a file-path id
-};
-
-// A file-path id built from a string (fn_710001a270).
-struct UnkBuiltPath_l01a39c : FilePathStrIdBase {
-    explicit UnkBuiltPath_l01a39c(const CRntString& str) { fn_710001a270(this, str, true); }
-    ~UnkBuiltPath_l01a39c() {
-        if (StringPool* pool = g_file_path_pool) {
-            StringPoolEntry* d = data;
-            if (d && d != &pool->empty) {
-                if (--d->ref_count == 0) {
-                    StringPool_Release(pool, d);
-                    pool = g_file_path_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
 };
 
 struct UnkFileQuery_l01a39c {
@@ -118,7 +100,7 @@ UnkPair_l01a39c fn_710001a39c(const UnkKey_l01a39c* key) {
     s64 newest = 0;
     names = entry->names;
     for (base::UnkPooledString *p = names->names, *e = p + names->name_count; p != e; ++p) {
-        UnkPair_l01a39c candidate(g_unk_7101d4e578, UnkBuiltPath_l01a39c(CRntString_Concat(dir.Str(), &IdString(*p))));
+        UnkPair_l01a39c candidate(g_unk_7101d4e578, CFilePathStrId(CRntString_Concat(dir.Str(), &IdString(*p)), true));
         UnkFileInfo_l01a39c info;
         UnkRegistry_0x70* reg = g_unk_7101d4b5a0;
         if (!reg) {

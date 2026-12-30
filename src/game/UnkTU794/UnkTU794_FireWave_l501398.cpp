@@ -102,14 +102,6 @@ struct UnkHitQuery_l501398 {
     ~UnkHitQuery_l501398() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
-struct UnkHitExtra_l501398 {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-
-    UnkHitExtra_l501398() : field_0x0(0), field_0x4(0), field_0x8(0) {}
-};
-
 struct UnkWaveCollider_l501398 {
     void** vtable;
     u8 pad_0x8[0x150];
@@ -134,9 +126,9 @@ struct UnkWaveMovement_l501398 {
         reinterpret_cast<void (*)(UnkWaveMovement_l501398*, UnkActor*)>(vtable[0x290 / 8])(this, shooter);
     }
     void vf_0x2c0() { reinterpret_cast<void (*)(UnkWaveMovement_l501398*)>(vtable[0x2c0 / 8])(this); }
-    void vf_0x330(UnkActor* target, const Vector3* at, const UnkHitExtra_l501398* extra, UnkHit_l501398* hit,
+    void vf_0x330(UnkActor* target, const Vector3* at, const Vector3* extra, UnkHit_l501398* hit,
                   UnkWaveCollider_l501398* collider) {
-        reinterpret_cast<void (*)(UnkWaveMovement_l501398*, UnkActor*, const Vector3*, const UnkHitExtra_l501398*,
+        reinterpret_cast<void (*)(UnkWaveMovement_l501398*, UnkActor*, const Vector3*, const Vector3*,
                                   UnkHit_l501398*, UnkWaveCollider_l501398*)>(vtable[0x330 / 8])(this, target, at,
                                                                                                  extra, hit, collider);
     }
@@ -282,7 +274,7 @@ void fn_7100501398(UnkWaveShooter* self) {
     if (query.found) {
         UnkActor* to = fn_7100d7c990(self->actor);
         const Vector3 position = Position(fn_7100d7c990(self->actor));
-        const UnkHitExtra_l501398 extra;
+        const Vector3 extra(0.0f, 0.0f, 0.0f);
         movement->vf_0x330(to, &position, &extra, &query.hit, collider);
     }
 }

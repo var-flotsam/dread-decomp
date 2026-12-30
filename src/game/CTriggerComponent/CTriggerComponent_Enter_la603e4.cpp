@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "game/CPlayerInfo.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkRefWordsPair_7100a4734c.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game_s2/WeakHandle.h"
@@ -42,43 +43,9 @@ struct UnkTriggerActor_la603e4 {
 };
 static_assert(__builtin_offsetof(UnkTriggerActor_la603e4, triggers) == 0x320, "layout");
 
-struct UnkTriggerInfo_la603e4 {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-
-    UnkTriggerInfo_la603e4(const UnkTriggerInfo_la603e4& other)
-        : field_0x0(other.field_0x0), field_0x4(other.field_0x4), field_0x8(other.field_0x8) {}
-};
-
 struct UnkTriggerArg_la603e4 {
     UnkTriggerActor_la603e4* actor;
-    UnkTriggerInfo_la603e4 info;  // 0x8
-};
-
-// A counted reference to a weak handle.
-struct UnkHandleRef_la603e4 {
-    WeakHandle* handle;
-
-    explicit UnkHandleRef_la603e4(WeakHandle* p) : handle(p) {
-        if (handle)
-            ++handle->ref_count;
-    }
-    UnkHandleRef_la603e4(const UnkHandleRef_la603e4& other) : handle(nullptr) {
-        AssignRef(&handle, other.handle);
-    }
-    ~UnkHandleRef_la603e4() {
-        if (handle && --handle->ref_count == 0)
-            handle->vf_0x10();
-    }
-};
-
-struct UnkTriggerEntry_la603e4 {
-    UnkHandleRef_la603e4 ref;
-    UnkTriggerInfo_la603e4 info;
-
-    // The info comes by value: it is read before the reference is taken.
-    UnkTriggerEntry_la603e4(const UnkHandleRef_la603e4& r, UnkTriggerInfo_la603e4 i) : ref(r), info(i) {}
+    UnkWords_7100a4734c info;  // 0x8
 };
 
 struct UnkTriggerComponent_la603e4;
@@ -86,7 +53,7 @@ struct UnkTriggerComponent_la603e4;
 struct UnkTriggerComponentVtbl_la603e4 {
     void* pad_0x0[0x180 / 8];
     void (*vf_0x180)(UnkTriggerComponent_la603e4* self, UnkTriggerActor_la603e4* actor,
-                     UnkTriggerInfo_la603e4* info);
+                     UnkWords_7100a4734c* info);
 };
 
 struct UnkTriggerComponent_la603e4 {
@@ -94,17 +61,17 @@ struct UnkTriggerComponent_la603e4 {
     u8 pad_0x8[0x28];
     UnkTriggerActor_la603e4* owner;  // 0x30
     u8 pad_0x38[0x28];
-    u32 count;                                             // 0x60
-    u8 storage[16 * sizeof(UnkTriggerEntry_la603e4)];      // 0x64
+    u32 count;  // 0x60
+    u8 storage[16 * sizeof(UnkRefWordsPair_7100a4734c)];  // 0x64
     u8 pad_0x1e4[4];
     CStrId player_name;  // 0x1e8
 
-    UnkTriggerEntry_la603e4* items() { return reinterpret_cast<UnkTriggerEntry_la603e4*>(storage); }
-    void Add(const UnkHandleRef_la603e4& ref, UnkTriggerInfo_la603e4 info) {
-        new (&items()[count]) UnkTriggerEntry_la603e4(ref, info);
+    UnkRefWordsPair_7100a4734c* items() { return reinterpret_cast<UnkRefWordsPair_7100a4734c*>(storage); }
+    void Add(const UnkRefPtr& ref, UnkWords_7100a4734c info) {
+        new (&items()[count]) UnkRefWordsPair_7100a4734c(ref, info);
         ++count;
     }
-    void vf_0x180(UnkTriggerActor_la603e4* actor, UnkTriggerInfo_la603e4* info) {
+    void vf_0x180(UnkTriggerActor_la603e4* actor, UnkWords_7100a4734c* info) {
         vtable->vf_0x180(this, actor, info);
     }
 };
@@ -133,7 +100,7 @@ static inline char* TriggerState() {
 void fn_7100a603e4(UnkTriggerComponent_la603e4* self, UnkTriggerArg_la603e4* arg) {
     if (arg->actor == Player())
         self->player_name = arg->actor->name;
-    UnkHandleRef_la603e4 ref(fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(arg->actor)));
+    UnkRefPtr ref = RefTo_7100a4734c(fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(arg->actor)));
     self->Add(ref, arg->info);
 
     UnkTriggerActor_la603e4* actor = arg->actor;

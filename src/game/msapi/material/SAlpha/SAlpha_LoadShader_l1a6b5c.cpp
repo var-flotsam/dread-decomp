@@ -4,7 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkResKey.h"
 #include "base/core/CAsset.h"
-#include "base/global/CFilePathStrId.h"
+#include "base/file/UnkPathId_ovb0109.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"
@@ -13,10 +13,8 @@
 #include "game/msapi/res/CRenderRes.h"
 #include "types.h"
 
-using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::FilePathStrIdBase;
 
 // The program registry (reached through the GOT; src/game_lo/fn_710014c790.cpp).
 struct UnkRegistry_710014c790;
@@ -34,13 +32,6 @@ struct UnkAlpha_l1a6b5c {
     CStrId program_name;  // 0x398
 };
 static_assert(__builtin_offsetof(UnkAlpha_l1a6b5c, program_name) == 0x398, "UnkAlpha_l1a6b5c layout");
-
-// A file-path id built from a string, released as CFilePathStrId is.
-struct UnkPathFromString_l1a6b5c : FilePathStrIdBase {
-    explicit UnkPathFromString_l1a6b5c(const CRntString& str) { fn_710001a270(this, str, true); }
-    ~UnkPathFromString_l1a6b5c() { Id().~CFilePathStrId(); }
-    CFilePathStrId& Id() { return static_cast<CFilePathStrId&>(static_cast<FilePathStrIdBase&>(*this)); }
-};
 
 // An empty string built and destroyed out of line.
 struct UnkEmptyString_l1a6b5c {
@@ -68,7 +59,7 @@ struct UnkMaterial;
 void fn_71001a6b5c(UnkMaterial* material) {
     UnkAlpha_l1a6b5c* self = reinterpret_cast<UnkAlpha_l1a6b5c*>(material);
     ++self->source->reads;
-    UnkResKey key(g_unk_716e453ef8.name, UnkPathFromString_l1a6b5c(self->source->string).Id());
+    UnkResKey key(g_unk_716e453ef8.name, UnkPathId_ovb0109(self->source->string).id);
     UnkResKey found = fn_71000ea448(g_unk_7101d472f8, &key, nullptr);
     if (found.type.data == &g_string_pool->empty || found.path.data == &g_file_path_pool->empty)
         return;

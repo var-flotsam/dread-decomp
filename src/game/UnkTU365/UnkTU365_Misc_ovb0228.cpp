@@ -13,6 +13,7 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/CGameObject.h"
+#include "game/UnkBoundFunction.h"
 #include "game/UnkPoint_ovb0229.h"
 #include "game/UnkSortedList_ovb0229.h"
 #include "game/UnkTU361.h"
@@ -397,20 +398,11 @@ u64 fn_71002a6bdc(u32 kind) {
 }
 
 // ---- fn_71002a7bfc ----
-// std::function's callable holder: slot 0x18 clones it into the given buffer, slot 0x20 destroys it in place.
-struct UnkCallable_b0228 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(UnkCallable_b0228* dst);
-    virtual void vf_0x20();
-};
-
 struct UnkFunction_b0228 {
     alignas(16) u8 buffer[0x20];
-    UnkCallable_b0228* callable;  // 0x20
+    UnkBoundCallableBase* callable;  // 0x20: slot 0x18 clones it into the given buffer
 
-    UnkCallable_b0228* Local() { return reinterpret_cast<UnkCallable_b0228*>(this); }
+    UnkBoundCallableBase* Local() { return reinterpret_cast<UnkBoundCallableBase*>(this); }
 };
 
 static inline void Swap(UnkFunction_b0228& self_ref, UnkFunction_b0228& f) {
@@ -420,29 +412,29 @@ static inline void Swap(UnkFunction_b0228& self_ref, UnkFunction_b0228& f) {
         return;
     if ((void*)self->callable == self->buffer && (void*)other->callable == other->buffer) {
         alignas(16) u8 temp[0x20];
-        UnkCallable_b0228* t = reinterpret_cast<UnkCallable_b0228*>(temp);
+        UnkBoundCallableBase* t = reinterpret_cast<UnkBoundCallableBase*>(temp);
         self->callable->vf_0x18(t);
-        self->callable->vf_0x20();
+        self->callable->Destroy();
         self->callable = nullptr;
         other->callable->vf_0x18(self->Local());
-        other->callable->vf_0x20();
+        other->callable->Destroy();
         other->callable = nullptr;
         self->callable = self->Local();
         t->vf_0x18(other->Local());
-        t->vf_0x20();
+        t->Destroy();
         other->callable = other->Local();
     } else if ((void*)self->callable == self->buffer) {
         self->callable->vf_0x18(other->Local());
-        self->callable->vf_0x20();
+        self->callable->Destroy();
         self->callable = other->callable;
         other->callable = other->Local();
     } else if ((void*)other->callable == other->buffer) {
         other->callable->vf_0x18(self->Local());
-        other->callable->vf_0x20();
+        other->callable->Destroy();
         other->callable = self->callable;
         self->callable = self->Local();
     } else {
-        UnkCallable_b0228* tmp = self->callable;
+        UnkBoundCallableBase* tmp = self->callable;
         self->callable = other->callable;
         other->callable = tmp;
     }

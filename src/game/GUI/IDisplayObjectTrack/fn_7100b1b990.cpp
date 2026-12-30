@@ -7,22 +7,12 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypeDtors.h"
 #include "base/reflection/UnkReflTypeGlobals.h"
+#include "game/UnkStatics_71004b3200.h"
 #include "game/UnkTUInit.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_7100b1b990 {
-    HeaderIds ids;
-    u8 pad_0x18[0x20];
-    u8 field_0x38[8];
-    u8 pad_0x40[0x130];
-    u8 field_0x170[8];
-    u8 pad_0x178[0x130];
-    u8 field_0x2a8[8];
-    u8 pad_0x2b0[0x130];
-    u8 field_0x3e0[8];
-};
-extern UnkStatics_7100b1b990 g_unk_7172761e98 __attribute__((visibility("hidden")));
+extern UnkStatics_71004b3200 g_unk_7172761e98 __attribute__((visibility("hidden")));
 extern char g_unk_717275f8e0[];
 extern char g_unk_717275f8e1[];
 UnkEnumType* fn_7100b0dcb4();

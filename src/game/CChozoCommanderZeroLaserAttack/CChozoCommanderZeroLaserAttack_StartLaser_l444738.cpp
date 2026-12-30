@@ -5,7 +5,6 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
-#include "base/RefCounted.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -13,7 +12,6 @@
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkReflStatics.h"
-#include "game/CAbilityShinespark.h"
 #include "game/CAutclastChargeAttack.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
@@ -24,6 +22,8 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkModelManager.h"
+#include "game/UnkOBoxShape_71004c19d0.h"
+#include "game/UnkSweepHitQuery.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU2510.h"
@@ -45,48 +45,6 @@ __attribute__((visibility("hidden"))) extern base::UnkStrIdMemberOf<g_file_path_
 __attribute__((visibility("hidden"))) extern base::UnkStrIdMemberOf<g_file_path_pool> g_unk_71726c8ae0;
 extern const u64 g_unk_7101649680;  // the node the laser starts from
 
-// A counted reference, released when the count drops to zero.
-struct UnkLaserRef_l444738 {
-    base::RefCounted* ptr;
-
-    UnkLaserRef_l444738() : ptr(nullptr) {}
-    ~UnkLaserRef_l444738() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkLaserHit_l444738 {
-    UnkLaserRef_l444738 object;
-    UnkLaserRef_l444738 field_0x8;
-    s32 id;
-    Vector3 point;
-    Vector3 field_0x20;
-    Vector3 normal;
-    f32 fraction;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkLaserHit_l444738()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), fraction(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkLaserHit_l444738) == 0x48, "UnkLaserHit_l444738 layout");
-
-struct UnkLaserQuery_l444738 {
-    void** vtable;
-    UnkLaserHit_l444738 hit;
-    bool field_0x50;
-
-    UnkLaserQuery_l444738() {
-        vtable = g_unk_7101a23590 + 2;
-        field_0x50 = false;
-    }
-    ~UnkLaserQuery_l444738() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
 // The segment the collision tree is probed with: its two ends and the vector between them.
 struct UnkLaserSegment_l444738 {
     CVector2D start;
@@ -102,74 +60,6 @@ struct UnkLaserSegment_l444738 {
     }
 };
 
-// An oriented box in the plane: its centre, its two axes, its size and its angle.
-struct UnkBox_l444738 {
-    f32 center_x;  // 0x0
-    f32 center_y;
-    f32 axis_x[2];  // 0x8
-    f32 axis_y[2];  // 0x10
-    f32 length;     // 0x18
-    f32 width;      // 0x1c
-    f32 angle;      // 0x20
-    u32 field_0x24;
-
-    // A box of the given size, centred on the origin and turned by `angle_`.
-    UnkBox_l444738(f32 length_, f32 width_, f32 angle_)
-        : center_x(0.0f), center_y(0.0f), axis_x{cosf(angle_), sinf(angle_)}, axis_y{-sinf(angle_), cosf(angle_)},
-          length(length_), width(width_), angle(angle_), field_0x24(0) {}
-
-    UnkBox_l444738& operator=(const UnkBox_l444738& o) {
-        center_x = o.center_x;
-        center_y = o.center_y;
-        axis_x[0] = o.axis_x[0];
-        axis_x[1] = o.axis_x[1];
-        axis_y[0] = o.axis_y[0];
-        axis_y[1] = o.axis_y[1];
-        length = o.length;
-        width = o.width;
-        field_0x24 = o.field_0x24;
-        angle = o.angle;
-        return *this;
-    }
-};
-
-// A collider's shape; kind 0x40 is the box.
-struct UnkShape_l444738 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 vf_0x18();  // the shape's kind
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual void vf_0x68();
-    virtual void vf_0x70(const Vector3* center);
-    virtual void vf_0x78();
-    virtual void vf_0x80();
-    u8 pad_0x8[0xa0];
-};
-
-struct UnkBoxShape_l444738 : UnkShape_l444738 {
-    UnkBox_l444738 box;  // 0xa8
-
-    void SetBox(const UnkBox_l444738& new_box) {
-        box = new_box;
-        vf_0x80();
-    }
-};
-static_assert(__builtin_offsetof(UnkBoxShape_l444738, box) == 0xa8, "layout");
-
-// The shape when it is a box.
-static inline UnkBoxShape_l444738* AsBox(UnkShape_l444738* shape) {
-    return shape && shape->vf_0x18() == 0x40 ? static_cast<UnkBoxShape_l444738*>(shape) : nullptr;
-}
-
 struct UnkCollider_l444738 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -182,7 +72,7 @@ struct UnkCollider_l444738 {
     virtual void vf_0x40();
     virtual void vf_0x48();
     u8 pad_0x8[0x150];
-    UnkShape_l444738* shape;  // 0x158
+    UnkShape_71004c19d0* shape;  // 0x158
 };
 
 using UnkCreateCollider_l444738 = UnkCollider_l444738* (*)(UnkCollisionContainer*, const CStrId*, const CStrId*,
@@ -255,7 +145,7 @@ inline Vector3 AxisX_l444738(const Matrix44& m) { return Vector3(m.m[0], m.m[4],
 inline Vector3 Translation(const Matrix44& m) { return Vector3(m.m[3], m.m[7], m.m[11]); }
 
 // Probes the collision tree from `from` along `dir`.
-inline bool Probe(UnkTree* tree, u32 mask, const Vector3& from, const Vector3& dir, UnkLaserQuery_l444738& query) {
+static inline bool Probe(UnkTree* tree, u32 mask, const Vector3& from, const Vector3& dir, UnkSweepHitQuery& query) {
     UnkLaserSegment_l444738 segment(from, dir * 5000.0f + from);
     return fn_7100d5c518(tree, mask, reinterpret_cast<const UnkBox*>(&segment), &query, 2);
 }
@@ -309,37 +199,37 @@ void fn_7100444738(UnkLaserStart_l444738* self) {
         return;
     u32 mask = movement->mask;
 
-    UnkLaserQuery_l444738 top_query;
+    UnkSweepHitQuery top_query;
     Vector3 top_hit = top;
     if (Probe(tree, mask, top, dir, top_query)) {
-        top_hit = top_query.hit.point;
+        top_hit = reinterpret_cast<const Vector3&>(top_query.hit.point);
         top_hit.z = pos.z;
     }
-    UnkLaserQuery_l444738 bottom_query;
+    UnkSweepHitQuery bottom_query;
     Vector3 bottom_hit = bottom;
     if (Probe(tree, mask, bottom, dir, bottom_query)) {
-        bottom_hit = bottom_query.hit.point;
+        bottom_hit = reinterpret_cast<const Vector3&>(bottom_query.hit.point);
         bottom_hit.z = pos.z;
     }
-    UnkLaserQuery_l444738 inner_top_query;
+    UnkSweepHitQuery inner_top_query;
     Vector3 inner_top_hit = inner_top;
     if (Probe(tree, mask, inner_top, dir, inner_top_query)) {
-        inner_top_hit = inner_top_query.hit.point;
+        inner_top_hit = reinterpret_cast<const Vector3&>(inner_top_query.hit.point);
         inner_top_hit.z = pos.z;
     }
-    UnkLaserQuery_l444738 inner_bottom_query;
+    UnkSweepHitQuery inner_bottom_query;
     Vector3 inner_bottom_hit = inner_bottom;
     if (Probe(tree, mask, inner_bottom, dir, inner_bottom_query)) {
-        inner_bottom_hit = inner_bottom_query.hit.point;
+        inner_bottom_hit = reinterpret_cast<const Vector3&>(inner_bottom_query.hit.point);
         inner_bottom_hit.z = pos.z;
     }
 
     f32 length = DistanceSq(top, top_hit) >= DistanceSq(bottom, bottom_hit) ? Length(top_hit - top)
                                                                             : Length(bottom_hit - bottom);
     Vector3 center = pos + dir * length * 0.5f;
-    UnkBox_l444738 box(length, width, angle);
+    UnkCooldownXBossAttackBox box = OBox_71004c19d0(length, width, angle);
     AsBox(collider->shape)->SetBox(box);
-    UnkBoxShape_l444738* shape = AsBox(collider->shape);
+    UnkOBoxShape_71004c19d0* shape = AsBox(collider->shape);
     // The centre in the owner's own space.
     Vector3 local = Transformed(
         fn_7100078314(&fn_710002614c(reinterpret_cast<const Matrix44*>(self->owner->field_0x38))), center);

@@ -3,17 +3,10 @@
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"
+#include "game/UnkStatics_710058f690.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_710058f690 {
-    HeaderIds ids;
-    u8 pad_0x18[0x8];
-    StrIdBase field_0x20;
-    StrIdBase field_0x28;
-    StrIdBase field_0x30;
-    u8 field_0x38[8];
-};
 extern UnkStatics_710058f690 g_unk_71726e62c0 __attribute__((visibility("hidden")));
 namespace CGoliathAttack { enum class EGoliathAttackState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CGoliathAttack::EGoliathAttackState, UnkEnumType>::object asm("g_unk_71726e6158");
