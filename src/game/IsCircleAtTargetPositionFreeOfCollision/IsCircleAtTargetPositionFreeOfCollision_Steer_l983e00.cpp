@@ -146,10 +146,10 @@ void fn_710098475c(UnkTurnSelf_l98475c* self, void*, void*, UnkTurnTarget_l98397
 static inline UnkStickState_l983e00 ReadStick(const CInputComponent* stick) {
     UnkStickState_l983e00 state = {0, 0.0f, 0};
     if (stick) {
-        state.x = stick->move.direction.x;
-        if (stick->move.direction.y < -0.5f)
+        state.x = stick->move.x;
+        if (stick->move.y < -0.5f)
             state.direction = 2;
-        else if (stick->move.direction.y > 0.5f)
+        else if (stick->move.y > 0.5f)
             state.direction = 1;
     }
     return state;

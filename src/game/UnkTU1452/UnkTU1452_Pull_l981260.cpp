@@ -103,7 +103,7 @@ static inline UnkGrapplePoint_l981260* GrapplePoint(UnkUnit1452_b56* self) {
 
 static inline base::math::CVector2D PullDirection(const UnkOwner_l981260* owner) {
     if (const CInputComponent* direction = owner->direction)
-        return {direction->move.direction.x, direction->move.direction.y};
+        return {direction->move.x, direction->move.y};
     return {0.0f, 0.0f};
 }
 

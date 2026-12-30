@@ -274,8 +274,8 @@ void fn_71009a1558(UnkHangState_l9a1558* self) {
     }
 
     if (CInputComponent* input = self->owner->input) {
-        self->start_x = input->move.direction.x;
-        self->start_y = input->move.direction.y;
+        self->start_x = input->move.x;
+        self->start_y = input->move.y;
     }
     self->moved_x = false;
     self->moved_y = false;
