@@ -8,25 +8,12 @@
 #include "game/CAutsharpAIComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkParams_7101a2e208.h"
 #include "game/UnkTU1124.h"
-#include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// The block sent to the effect sink (vtable g_unk_7101a2e208, kind 3).
-struct UnkSinkParams_l6fbcb0 {
-    void** vtable;
-    UnkOpt_l5a5b98<u32> field_0x8;
-    UnkOpt_l5a5b98<u32> field_0x10;
-    UnkOpt_l5a5b98<CVector3D> field_0x18;
-    UnkOpt_l5a5b98<CVector3D> dir;  // 0x28
-    u32 kind;                       // 0x38
-    u8 field_0x3c;
-    bool field_0x3d;
-};
-static_assert(__builtin_offsetof(UnkSinkParams_l6fbcb0, kind) == 0x38, "layout");
 
 struct UnkTU1123_b257c;
 
@@ -88,14 +75,14 @@ void fn_71006fbcb0(UnkTU1117_l6fbcb0* self) {
         y *= inv;
     }
 
-    UnkSinkParams_l6fbcb0 params;
+    UnkParams_7101a2e208 params;
     params.vtable = g_unk_7101a2e208 + 2;
     params.field_0x3d = false;
-    params.dir.value.x = x;
-    params.dir.value.y = y;
-    params.kind = 3;
-    params.dir.value.z = 0.0f;
-    params.dir.has = true;
+    params.field_0x28.value.x = x;
+    params.field_0x28.value.y = y;
+    params.field_0x38 = 3;
+    params.field_0x28.value.z = 0.0f;
+    params.field_0x28.has = true;
     params.field_0x18.value.x = self->field_0x44.x;
     params.field_0x18.value.y = self->field_0x44.y;
     params.field_0x18.value.z = self->field_0x44.z;

@@ -9,6 +9,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
+#include "base/reflection/UnkReflValueFields.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -30,24 +31,12 @@ struct UnkGameBlackboards_l198e88 {
     UnkBlackboardSlot_l198e88 slots[1];  // 0x968
 };
 
-// A section's property value (a reflected value's fields), released by its destructor. The fields are its own,
-// not a base or a member of type UnkReflValue: the iterator's element then has one address expression.
-struct UnkPropertyValue_l198e88 {
-    void* data;
-    const base::reflection::CType* type;
-    u32 kind;
-    u32 by_reference;
-
-    ~UnkPropertyValue_l198e88() { fn_71000a1c60(reinterpret_cast<UnkReflValue*>(this)); }
-};
-static_assert(sizeof(UnkPropertyValue_l198e88) == sizeof(UnkReflValue), "layout");
-
 // An iterator over a section's properties: the current name and value.
 struct UnkPropertyIter_l198e88 {
     UnkSectionData* data;
-    base::UnkIterValue<UnkPropertyValue_l198e88, base::UnkStrIdMember> current;
+    base::UnkIterValue<UnkReflValueFields, base::UnkStrIdMember> current;
 
-    UnkPropertyIter_l198e88(UnkSectionData* data, const base::UnkStrIdMember* name, UnkPropertyValue_l198e88* value)
+    UnkPropertyIter_l198e88(UnkSectionData* data, const base::UnkStrIdMember* name, UnkReflValueFields* value)
         : data(data) {
         current.state = 2;
         SetValue(value);
@@ -56,9 +45,9 @@ struct UnkPropertyIter_l198e88 {
     // Delegates so that both arrays are read before the pair is initialised.
     explicit UnkPropertyIter_l198e88(UnkSectionData* data)
         : UnkPropertyIter_l198e88(data, reinterpret_cast<const base::UnkStrIdMember*>(data->properties.ids),
-                                  static_cast<UnkPropertyValue_l198e88*>(data->properties.values)) {}
+                                  static_cast<UnkReflValueFields*>(data->properties.values)) {}
 
-    void SetValue(UnkPropertyValue_l198e88* value) { current.ref.element = value; }
+    void SetValue(UnkReflValueFields* value) { current.ref.element = value; }
     void SetName(const base::UnkStrIdMember* name) { current.ref.index = name; }
 
     // The value stored under the current name (the one past the end when there is none).

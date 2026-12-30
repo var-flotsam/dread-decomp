@@ -2,36 +2,13 @@
 // or refers to into another, for an array of callback sets each with a string id.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
-#include "base/global/CStrId.h"
+#include "base/global/UnkTakenStrId_71008aa374.h"
 #include "game/UnkMovedCallbackEntry.h"
 #include "types.h"
 
-using base::global::CStrId;
-using base::global::StringPool;
-
-// A string id whose move releases the old string, then takes the other's and leaves it the empty
-// string of the pool it last loaded.
-struct UnkMovedStrId_l8aa374 : CStrId {
-    void Take(UnkMovedStrId_l8aa374& other) {
-        StringPool* pool = g_string_pool;
-        if (pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-        data = other.data;
-        other.data = &pool->empty;
-    }
-};
-
 struct UnkEntry_l8aa374 {
     UnkMovedCallbackSet set;
-    UnkMovedStrId_l8aa374 id;
+    UnkTakenStrId_71008aa374 id;
 };
 
 using UnkEntryValue_l8aa374 = base::UnkIterValue<UnkEntry_l8aa374, u32>;

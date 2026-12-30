@@ -13,6 +13,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/CSabotoruTurnInDoorAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkParams_7101a2e208.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU367.h"
@@ -99,24 +100,6 @@ struct UnkDoorLockFlags_l67342c {
     u8 flag;
 };
 
-struct UnkMovementParams_l67342c {
-    void** vtable;
-    u8 pad_0x8[4];
-    u8 field_0xc;
-    u8 pad_0xd[7];
-    u8 field_0x14;
-    u8 pad_0x15[3];
-    base::math::CVector3D field_0x18;
-    bool field_0x24;
-    u8 pad_0x25[3];
-    base::math::CVector3D field_0x28;
-    bool field_0x34;
-    u8 pad_0x35[3];
-    u32 field_0x38;
-    u8 field_0x3c;
-    u8 field_0x3d;
-};
-
 // The door the spawn point's link holds, if any.
 static inline UnkWeakTarget* LinkedDoor(UnkSpawnPoint_l67342c* spawn_point) {
     UnkLinkTarget_l67342c* target = *reinterpret_cast<UnkLinkTarget_l67342c**>(
@@ -180,17 +163,17 @@ void fn_710067342c(UnkSabotoruAttack_A3_b73* attack, s32 state) {
                 params.field_0x34 = 5;
                 fn_71006f4b0c(nav, &params, 1);
             }
-            UnkMovementParams_l67342c params;
-            params.field_0xc = 0;
-            params.field_0x14 = 0;
-            params.field_0x18 = {};
-            params.field_0x24 = false;
-            params.field_0x28 = {};
-            params.field_0x34 = false;
+            UnkParams_7101a2e208 params;
+            params.field_0x8.has = false;
+            params.field_0x10.has = false;
+            params.field_0x18.value = {};
+            params.field_0x18.has = false;
+            params.field_0x28.value = {};
+            params.field_0x28.has = false;
             params.vtable = g_unk_7101a2e208 + 2;
             params.field_0x38 = 3;
             params.field_0x3c = 0;
-            params.field_0x3d = 1;
+            params.field_0x3d = true;
             fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(movement), &params, 1);
             movement->SetField_0xf9(true);
         }

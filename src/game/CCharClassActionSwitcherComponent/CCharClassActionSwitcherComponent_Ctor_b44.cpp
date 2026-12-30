@@ -7,22 +7,14 @@
 #include <new>
 
 #include "base/global/CStrId.h"
-#include "game/CCharClassComponent.h"
+#include "game/UnkCharClassComponent_71011acd10.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
 
-struct UnkStruct_71008bca30;
 extern void* g_unk_7101a7aa50[];  // the class's vtable
 
-struct UnkComponentDef_b44a2 {
-    void** vtable;
-    u8 pad_0x8[0x50];
-
-    UnkComponentDef_b44a2() { fn_71011acd10(reinterpret_cast<UnkStruct_71008bca30*>(this)); }
-};
-
-struct UnkActivatableDef_b44a2 : UnkComponentDef_b44a2 {};
+struct UnkActivatableDef_b44a2 : UnkCharClassComponent_71011acd10 {};
 
 struct UnkActionSwitcherDef_b44a2 : UnkActivatableDef_b44a2 {
     StringPoolEntry* field_0x58;  // CStrId

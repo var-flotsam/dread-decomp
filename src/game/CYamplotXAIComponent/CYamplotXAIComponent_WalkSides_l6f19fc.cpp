@@ -9,7 +9,7 @@
 #include "game/CCharClassAIComponent.h"
 #include "game/UnkNavMeshCallback.h"
 #include "game/UnkNavMeshCell.h"
-#include "game/UnkNavMeshHits.h"
+#include "game/UnkNavMeshHits16.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkVec2f_A5.h"
 #include "game/navmesh/CNavMesh.h"
@@ -22,15 +22,6 @@ UnkVec2f_A5 fn_71010c9a1c(UnkEnemyMovement_A5* self);
 
 using UnkNavSideFilter = UnkNavMeshCallback<bool, u16, u8, void*, void*, u64, u32, u32>;
 using UnkNavSideVerdict = UnkNavMeshCallback<s32, UnkNavMeshSideSegment*>;
-
-// The sides near a point: up to 16.
-struct UnkSides_l6f19fc {
-    UnkNavMeshHits hits;
-    u8 storage[0xc0];
-
-    UnkSides_l6f19fc() { hits.count = 0; }
-    ~UnkSides_l6f19fc() { hits.Clear(); }
-};
 
 // The ways a side may face, as fn_710027b780 takes them: from straight down to straight up.
 struct UnkFacing_l6f19fc {
@@ -60,7 +51,7 @@ struct UnkSideVerdictArg_l6f19fc : UnkNavSideVerdict {
 };
 
 static inline bool FindSides(UnkNavMesh* mesh, const UnkVec2Result& at, UnkFacing_l6f19fc&& facing,
-                             UnkSides_l6f19fc& sides, UnkSideFilterArg_l6f19fc filter,
+                             UnkNavMeshHits16& sides, UnkSideFilterArg_l6f19fc filter,
                              UnkSideVerdictArg_l6f19fc verdict) {
     return fn_710027b780(mesh, reinterpret_cast<const CVector2D*>(&at), 0, 0, 0, 0,
                          reinterpret_cast<UnkDirectionFilter*>(&facing), &sides.hits, filter, verdict);
@@ -102,7 +93,8 @@ bool fn_71006f19fc(UnkYamplotXAI_l6f19fc* self, u32 direction, UnkVec2Result pla
     UnkVec2f_A5 up = fn_71010c9a1c(movement);
     UnkNavMesh* mesh = NavMeshManager()->navmesh;
     u16 cell = CNavMesh_FindCellIndexAtPoint(mesh, reinterpret_cast<const CVector2D*>(&start), 0);
-    UnkSides_l6f19fc sides;
+    // The sides near a point: up to 16.
+    UnkNavMeshHits16 sides;
     if (!FindSides(mesh, start, UnkFacing_l6f19fc(0.0f, -1.0f, 0.0f, 1.0f), sides,
                    UnkSideFilterArg_l6f19fc(), UnkSideVerdictArg_l6f19fc()))
         return false;
