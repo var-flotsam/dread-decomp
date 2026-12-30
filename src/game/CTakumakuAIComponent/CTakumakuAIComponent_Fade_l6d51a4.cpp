@@ -5,16 +5,10 @@
 #include "game/CAnimationComponent.h"
 #include "game/CFrozenComponent.h"
 #include "game/CTakumakuAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 
 extern "C" float sinf(float);
-
-struct UnkTakumakuOwner_l6d51a4 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;
-    u8 pad_0x228[0x2c8 - 0x228];
-    UnkFrostbiteComponent* frozen;
-};
 
 struct UnkTakumakuParams_l6d51a4 {
     u8 pad_0x0[0x624];
@@ -40,17 +34,17 @@ struct UnkTakumakuBlend_l6d51a4 {
 
 struct UnkTakumakuAI_l6d51a4 {
     u8 pad_0x0[0x30];
-    UnkTakumakuOwner_l6d51a4* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x146c8 - 0x38];
     UnkTakumakuBlend_l6d51a4 blend;
 };
 
 void fn_71006d51a4(UnkTakumakuAI_l6d51a4* self, f32 dt) {
     UnkAnimationComponent* animation;
-    UnkTakumakuOwner_l6d51a4* owner = self->owner;
+    UnkActor* owner = self->owner;
     if (owner) {
-        animation = owner->animation;
-        UnkFrostbiteComponent* frozen = owner->frozen;
+        animation = static_cast<UnkAnimationComponent*>(owner->field_0x220);
+        UnkFrostbiteComponent* frozen = static_cast<UnkFrostbiteComponent*>(owner->field_0x2c8);
         if (frozen && fn_71007f9f20(frozen) && !fn_71007f9fd0(frozen)) {
             return;
         }

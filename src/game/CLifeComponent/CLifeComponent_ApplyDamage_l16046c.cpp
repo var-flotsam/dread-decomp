@@ -4,6 +4,7 @@
 // or enemies' life is locked; then the death handling (slot 0x1b8).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "reflected/CCharClassIgnoreDamageTrack.h"
 #include "reflected/CCharClassIgnoreDeathTrack.h"
@@ -31,17 +32,10 @@ struct UnkLifeAI_l16046c {
     bool IgnoresDeath() { return reinterpret_cast<bool (***)(UnkLifeAI_l16046c*)>(this)[0][0x2d8 / 8](this); }
 };
 
-struct UnkLifeOwner_l16046c {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x18];
-    UnkLifeAI_l16046c* ai;  // 0x240
-};
-
 struct UnkLife_l16046c {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkLifeOwner_l16046c* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x1c];
     f32 life;              // 0x54
     f32 invulnerable_time;  // 0x58
@@ -55,14 +49,14 @@ struct UnkLife_l16046c {
                                                                                                     request);
     }
     bool IgnoresDamage() {
-        UnkAnimationComponent* animation = owner->animation;
+        UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(owner->field_0x220);
         return animation && fn_710117b348(animation, CCharClassIgnoreDamageTrack::refl_GetClass());
     }
     bool IgnoresDeath() {
-        UnkAnimationComponent* animation = owner->animation;
+        UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(owner->field_0x220);
         if (animation && fn_710117b348(animation, CCharClassIgnoreDeathTrack::refl_GetClass()))
             return true;
-        return owner->ai && owner->ai->IgnoresDeath();
+        return owner->field_0x240 && static_cast<UnkLifeAI_l16046c*>(owner->field_0x240)->IgnoresDeath();
     }
 };
 

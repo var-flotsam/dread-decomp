@@ -4,12 +4,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharacterMovement.h"
 #include "game/UnkAIReach.h"
+#include "game/UnkActor.h"
 #include "types.h"
-
-struct UnkAIReachOwner {
-    u8 unk_0x0[0x1f8];
-    void* tracked;
-};
 
 struct UnkAIReachTunable {
     u8 unk_0x0[0xf4];
@@ -19,7 +15,7 @@ struct UnkAIReachTunable {
 
 struct UnkAIReachComponent {
     u8 unk_0x0[0x30];
-    UnkAIReachOwner* owner;
+    UnkActor* owner;
     u8 unk_0x38[0x1610 - 0x38];
     UnkAIReachTunable* tunable;
 };
@@ -32,7 +28,7 @@ static inline f32 PickNonNegative(f32 fallback, f32 value) {
 }
 
 f32 fn_71010faa5c(UnkAIReachComponent* self) {
-    UnkAIReach reach = fn_7100977b90(self->owner->tracked);
+    UnkAIReach reach = fn_7100977b90(self->owner->field_0x1f8);
     UnkAIReachTunable* t = self->tunable;
     if (t->reach >= 0.0f)
         reach.radius = t->reach;

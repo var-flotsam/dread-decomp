@@ -10,6 +10,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CFXComponent.h"
 #include "game/CGrappleBeamComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGrappleAnswer_b50.h"
 #include "game/UnkSlots.h"
 #include "game/UnkTU133.h"
@@ -35,19 +36,9 @@ struct UnkGrapplePart_l8194e8 {
 };
 static_assert(__builtin_offsetof(UnkGrapplePart_l8194e8, slots) == 0x160, "layout");
 
-struct UnkGrappleOwner_l8194e8 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0x228];
-    UnkWorld* world;  // 0x280
-};
-static_assert(__builtin_offsetof(UnkGrappleOwner_l8194e8, world) == 0x280, "layout");
-
 struct UnkGrappleBeam_l8194e8 {
     u8 pad_0x0[0x30];
-    UnkGrappleOwner_l8194e8* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x8];
     f32 dir_x;  // 0x40
     f32 dir_y;  // 0x44
@@ -90,8 +81,8 @@ static inline void SetAlpha(UnkGrapplePart_l8194e8* part, const char* name, f32 
 void fn_71008194e8(UnkGrappleBeam_l8194e8* self) {
     UnkGrappleAnswer_b50 answer = fn_710081b920(reinterpret_cast<UnkGrappleBeam_b50*>(self));
     const base::math::Vector3& start = reinterpret_cast<const base::math::Vector3&>(answer);
-    f32 end_x = self->owner->x + self->length * self->dir_x;
-    f32 end_y = self->owner->y + self->length * self->dir_y;
+    f32 end_x = self->owner->field_0x44 + self->length * self->dir_x;
+    f32 end_y = self->owner->field_0x54 + self->length * self->dir_y;
     f32 run = end_x - start.x;
     f32 rise = end_y - start.y;
     base::math::Vector3 end(start);
@@ -104,17 +95,17 @@ void fn_71008194e8(UnkGrappleBeam_l8194e8* self) {
     f32 scale = sqrtf(dx * dx + dy * dy + dz * dz) /
                 reinterpret_cast<UnkGrappleTunable_l8194e8*>(&g_tunable_grapple_beam_component)->max_length;
 
-    UnkGrapplePart_l8194e8* beam = SwitchPart(self->owner->world, self->beam_part);
+    UnkGrapplePart_l8194e8* beam = SwitchPart(static_cast<UnkWorld*>(self->owner->field_0x280), self->beam_part);
     fn_7100145f28(reinterpret_cast<UnkSwitchObject*>(beam), &start);
     fn_7100145f3c(reinterpret_cast<UnkSwitchObject*>(beam), &angles);
     SetAlpha(beam, "init", scale);
     SetAlpha(beam, "core", scale);
     SetAlpha(beam, "edge", scale);
 
-    UnkGrapplePart_l8194e8* first = FxPart(self->owner->world, self->end_part);
+    UnkGrapplePart_l8194e8* first = FxPart(static_cast<UnkWorld*>(self->owner->field_0x280), self->end_part);
     fn_7100146d84(reinterpret_cast<UnkFxObject_ovb0041*>(first), &start);
     fn_7100146d98(reinterpret_cast<UnkFxObject_ovb0041*>(first), &angles);
-    UnkGrapplePart_l8194e8* last = FxPart(self->owner->world, self->start_part);
+    UnkGrapplePart_l8194e8* last = FxPart(static_cast<UnkWorld*>(self->owner->field_0x280), self->start_part);
     fn_7100146d84(reinterpret_cast<UnkFxObject_ovb0041*>(last), &end);
     fn_7100146d98(reinterpret_cast<UnkFxObject_ovb0041*>(last), &angles);
 }
