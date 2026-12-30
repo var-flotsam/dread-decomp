@@ -11,6 +11,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CFootstepPlatformComponent.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
+#include "game/UnkActor.h"
 #include "game/UnkFootstepMovement.h"
 #include "game/UnkFootstepStatic_b45a2.h"
 #include "game/UnkGameManager.h"
@@ -23,13 +24,6 @@ using base::reflection::ReflectedObject;
 struct UnkPlayer;
 struct UnkAbility;
 struct UnkAbilitySet;
-
-struct UnkStepPlayer_ovb0138 {
-    u8 pad_0x0[0x208];
-    UnkFootstepMovement* movement;
-    u8 pad_0x210[0x2e0 - 0x210];
-    UnkAbilitySet* abilities;
-};
 
 struct UnkStepShinesparkState_ovb0138 {
     u8 pad_0x0[0x10];
@@ -63,14 +57,14 @@ struct UnkFootstepPlatform_ovb0138 {
 
 void fn_71007e8374(UnkFootstepPlatform_ovb0138* self);
 
-static inline UnkStepPlayer_ovb0138* Player() {
-    return reinterpret_cast<UnkStepPlayer_ovb0138*>(fn_7100dec788(g_unk_7101d47310));
+static inline UnkActor* Player() {
+    return reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
 }
 
 static inline ReflectedObject* PlayerAbility(const base::global::CStrId& (*id)()) {
-    if (!Player()->abilities)
+    if (!Player()->field_0x2e0)
         return nullptr;
-    UnkAbilitySet* abilities = Player()->abilities;
+    UnkAbilitySet* abilities = static_cast<UnkAbilitySet*>(Player()->field_0x2e0);
     return reinterpret_cast<ReflectedObject*>(fn_71003012f8(abilities, id()));
 }
 
@@ -104,7 +98,7 @@ u32 fn_71007e81a0(UnkFootstepPlatform_ovb0138* self, UnkStepEvent_ovb0138* event
         if (charge && charge->state == 4)
             return 0;
     }
-    if (UnkFootstepMovement* movement = Player()->movement) {
+    if (UnkFootstepMovement* movement = static_cast<UnkFootstepMovement*>(Player()->field_0x208)) {
         u32 kind = fn_71009a60fc();
         if (kind <= 14) {
             UnkFootstepMode* mode = FindMode(movement, kind);

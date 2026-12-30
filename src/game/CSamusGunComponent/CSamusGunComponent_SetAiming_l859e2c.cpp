@@ -12,6 +12,7 @@
 #include "game/CCameraComponent.h"
 #include "game/CInventoryComponent.h"
 #include "game/CSamusGunComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -24,16 +25,9 @@ using base::DeferredCallback;
 using base::DeferredSet;
 using base::reflection::ReflectedObject;
 
-struct UnkSamusGunOwner_l859e2c {
-    u8 pad_0x0[0x220];
-    ReflectedObject* animation;  // 0x220
-    u8 pad_0x228[0x48];
-    UnkInventory* inventory;  // 0x270
-};
-
 struct UnkSamusGun_l859e2c {
     u8 pad_0x0[0x30];
-    UnkSamusGunOwner_l859e2c* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x160];
     DeferredSet<DeferredCallback<bool>> field_0x198;
     u8 pad_0x198[0x384 - 0x198 - sizeof(DeferredSet<DeferredCallback<bool>>)];
@@ -74,13 +68,13 @@ static const u64 kGunTrack = 0x5d523009b8f43e5f;
 void fn_7100859e2c(UnkSamusGun_l859e2c* self, bool primary) {
     bool arg = true;
     fn_71000303c0(&self->field_0x198, &arg);
-    ReflectedObject* animation = self->owner->animation;
+    ReflectedObject* animation = static_cast<ReflectedObject*>(self->owner->field_0x220);
     if (!animation || !fn_710009d50c(animation->refl_GetDynamicClass(), fn_7100713bb0()))
         return;
     UnkEnergyGun_A4_b76* gun = reinterpret_cast<UnkEnergyGun_A4_b76*>(self);
     if (primary) {
         self->field_0x384 = 0.0f;
-        if (AutofocusFree(self->owner->inventory))
+        if (AutofocusFree(self->owner->field_0x270))
             UnkSendAction(animation, fn_710085a1e8(gun), kGunTrack, 0x80, base::global::timeline::AllLayers().bits);
         else
             UnkSendAction(animation,

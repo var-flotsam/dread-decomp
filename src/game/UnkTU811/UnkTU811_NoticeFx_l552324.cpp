@@ -14,6 +14,7 @@
 #include "game/CBlackboard.h"
 #include "game/CFXComponent.h"
 #include "game/CMaterialFXComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBlock_7100546a30.h"
 #include "game/UnkEmmyScaledPoint.h"
 #include "game/UnkFxObjectVtable_ovb0041.h"
@@ -97,11 +98,6 @@ struct UnkNotice_l552324 {
 };
 static_assert(__builtin_offsetof(UnkNotice_l552324, last_position) == 0x5c, "UnkNotice_l552324 layout");
 
-struct UnkOwner_l552324 {
-    u8 pad_0x0[0x280];
-    UnkWorld* world;
-};
-
 struct UnkQuietAI_l552324 {
     u8 pad_0x0[0x29f25];
     bool quiet;  // 0x29f25
@@ -177,7 +173,8 @@ static inline void Remember(UnkEmmyRelaxAI_b59* self, UnkNotice_l552324& notice)
 
 void fn_7100552324(UnkEmmyRelaxAI_b59* self) {
     UnkNotice_l552324& notice = reinterpret_cast<UnkNotice_l552324&>(self->field_0x14b40);
-    fn_710114fe8c(reinterpret_cast<UnkOwner_l552324*>(self->owner)->world, 0xb0e46785072be2e2ULL, 0, 0);
+    fn_710114fe8c(static_cast<UnkWorld*>(reinterpret_cast<UnkActor*>(self->owner)->field_0x280), 0xb0e46785072be2e2ULL,
+                  0, 0);
 
     if ((fn_710054ad2c(reinterpret_cast<UnkEmmyAIView*>(self)) ||
          fn_710054aecc(reinterpret_cast<UnkEmmyAI2_b62a3*>(self))) &&

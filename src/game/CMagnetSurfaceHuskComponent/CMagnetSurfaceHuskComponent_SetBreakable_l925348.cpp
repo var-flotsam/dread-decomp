@@ -11,6 +11,7 @@
 #include "game/CMagnetSurfaceHuskComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkActor.h"
 #include "game/UnkCollisionNode.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
@@ -36,18 +37,11 @@ struct UnkHuskModelFlags_SetBreakable {
     UnkHuskModelFlag_SetBreakable* off;
 };
 
-struct UnkHuskOwner_SetBreakable {
-    u8 pad_0x0[0x228];
-    UnkFlagTarget* model;
-    u8 pad_0x230[0x2e8 - 0x230];
-    UnkTimelineComponent* timeline;
-};
-
 struct UnkMagnetSurfaceHusk_SetBreakable {
     u8 pad_0x0[0x18];
     void* field_0x18;
     u8 pad_0x20[0x30 - 0x20];
-    UnkHuskOwner_SetBreakable* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x50 - 0x38];
     bool field_0x50;
     bool breakable;
@@ -75,7 +69,7 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
 void fn_7100925348(UnkMagnetSurfaceHusk_b48* husk, bool breakable) {
     auto* self = reinterpret_cast<UnkMagnetSurfaceHusk_SetBreakable*>(husk);
     self->breakable = breakable;
-    UnkFlagTarget* model = self->owner->model;
+    UnkFlagTarget* model = static_cast<UnkFlagTarget*>(self->owner->field_0x228);
     if (breakable) {
         {
             u64 id = self->flags->on->id;
@@ -84,7 +78,7 @@ void fn_7100925348(UnkMagnetSurfaceHusk_b48* husk, bool breakable) {
             fn_7101172764(model, reinterpret_cast<const char*>(&id));
         }
         self->field_0x50 = false;
-        UnkTimelineComponent* timeline = self->owner->timeline;
+        UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
         fn_7100a2b7b8(timeline, &g_unk_710164b258);
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = base::global::timeline::AllLayers().bits;

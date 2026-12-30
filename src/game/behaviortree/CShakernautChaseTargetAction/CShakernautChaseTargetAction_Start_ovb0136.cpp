@@ -7,6 +7,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
 
@@ -45,14 +46,9 @@ struct UnkShakernautAI_ovb0136 : base::reflection::ReflectedObject {
     bool field_0x148a1;
 };
 
-struct UnkShakernautOwner_ovb0136 {
-    u8 pad_0x0[0x240];
-    UnkShakernautAI_ovb0136* ai;
-};
-
 struct UnkShakernautChase_ovb0136 {
     u8 pad_0x0[0x18];
-    UnkShakernautOwner_ovb0136* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0xc];
     u32 field_0x2c[7];  // 0x2c
     u32 field_0x48;
@@ -72,8 +68,8 @@ void CShakernautChaseTargetAction_StartAndSetChaseRange(UnkShakernautChase_ovb01
     if (__builtin_expect(self->field_0x50 != 2, 1)) {
         self->field_0x4c = 0;
         self->field_0x50 = 2;
-        if (UnkShakernautOwner_ovb0136* owner = self->owner) {
-            if (UnkShakernautAI_ovb0136* ai = owner->ai) {
+        if (UnkActor* owner = self->owner) {
+            if (auto* ai = static_cast<UnkShakernautAI_ovb0136*>(owner->field_0x240)) {
                 // Stored untyped: the original reloads the owner afterwards.
                 s32 state = 2;
                 ai->field_0x14518 = state;
@@ -84,14 +80,15 @@ void CShakernautChaseTargetAction_StartAndSetChaseRange(UnkShakernautChase_ovb01
         self->field_0x2c[i] = 0;
     if (!self->owner)
         return;
-    UnkShakernautAI_ovb0136* ai = self->owner->ai;
+    auto* ai = static_cast<UnkShakernautAI_ovb0136*>(self->owner->field_0x240);
     if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ad0a4()))
         return;
     ai->field_0x148a1 = true;
-    UnkShakernautOwner_ovb0136* owner = self->owner;
-    if (!owner || !owner->ai)
+    UnkActor* owner = self->owner;
+    if (!owner || !owner->field_0x240)
         return;
-    UnkShakernautPathSource_ovb0136* source = owner->ai->field_0x1610;
+    UnkShakernautPathSource_ovb0136* source =
+        static_cast<UnkShakernautAI_ovb0136*>(owner->field_0x240)->field_0x1610;
     if (!source)
         return;
     UnkShakernautRange_ovb0136* range = ai->field_0x1148;

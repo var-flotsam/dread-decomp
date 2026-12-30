@@ -17,6 +17,7 @@
 #include "game/CCameraComponent.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
@@ -83,16 +84,11 @@ struct UnkTarget_l06838c {
 };
 static_assert(__builtin_offsetof(UnkTarget_l06838c, component_b) == 0x240, "layout");
 
-struct UnkActor_l06838c {
-    u8 pad_0x0[0x220];
-    UnkAnimArrayOwner_b48a3* animation;
-};
-
 struct UnkActorSlot_l06838c {
     u8 pad_0x0[8];
     bool field_0x8;
     u8 pad_0x9[0x18 - 0x9];
-    UnkActor_l06838c* actor;
+    UnkActor* actor;
     UnkTarget_l06838c* target;
     bool disabled_b;
     bool disabled_a;
@@ -238,7 +234,7 @@ static inline bool ReleaseActor(UnkActorSlot_l06838c* slot) {
     fn_7100d7820c(reinterpret_cast<char*>(slot->actor), 0, 0, 1, 1);
     if (!fn_7100deabe4(g_unk_7101d47310))
         fn_7100232864(reinterpret_cast<UnkEntityState*>(slot->actor), false);
-    UnkAnimArrayOwner_b48a3* animation = slot->actor->animation;
+    UnkAnimArrayOwner_b48a3* animation = static_cast<UnkAnimArrayOwner_b48a3*>(slot->actor->field_0x220);
     bool leaving = fn_7100deabe4(g_unk_7101d47310);
     if (animation && !leaving)
         fn_7101176b98(animation);
