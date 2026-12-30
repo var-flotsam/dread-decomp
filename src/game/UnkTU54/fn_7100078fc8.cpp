@@ -6,11 +6,10 @@
 #include "game/UnkTU54.h"
 #include "types.h"
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 base::math::Matrix44 fn_7100078fc8(const base::math::Vector3& angles) {
     base::math::Matrix44 r;
     f32 a = angles.x, b = angles.y, c = angles.z;
-    f32 m0, m1, m2, m4, m5, m6, m8, m9, m10;
+    f32 rot[3][3];
     if (fabsf(a) > 0.0001f || fabsf(b) > 0.0001f || fabsf(c) > 0.0001f) {
         f32 sc = sinf(c);
         f32 cc = cosf(c);
@@ -19,35 +18,36 @@ base::math::Matrix44 fn_7100078fc8(const base::math::Vector3& angles) {
         f32 sa = sinf(a);
         f32 ca = cosf(a);
         f32 sbsa = sb * sa;
-        m1 = cc * sbsa - sc * ca;
-        m6 = sc * (sb * ca) - cc * sa;
-        m0 = cc * cb;
-        m2 = sc * sa + cc * (sb * ca);
-        m4 = sc * cb;
-        m5 = sc * sbsa + cc * ca;
-        m8 = -sb;
-        m9 = cb * sa;
-        m10 = cb * ca;
+        rot[0][0] = cc * cb;
+        rot[0][1] = cc * sbsa - sc * ca;
+        f32 sbca = sb * ca;
+        rot[0][2] = cc * sbca + sc * sa;
+        rot[1][0] = sc * cb;
+        rot[1][1] = sc * sbsa + cc * ca;
+        rot[1][2] = sc * sbca - cc * sa;
+        rot[2][0] = -sb;
+        rot[2][1] = cb * sa;
+        rot[2][2] = cb * ca;
     } else {
-        m0 = 1.0f;
-        m1 = 0.0f;
-        m2 = 0.0f;
-        m4 = 0.0f;
-        m5 = 1.0f;
-        m6 = 0.0f;
-        m8 = 0.0f;
-        m9 = 0.0f;
-        m10 = 1.0f;
+        rot[0][0] = 1.0f;
+        rot[0][1] = 0.0f;
+        rot[0][2] = 0.0f;
+        rot[1][0] = 0.0f;
+        rot[1][1] = 1.0f;
+        rot[1][2] = 0.0f;
+        rot[2][0] = 0.0f;
+        rot[2][1] = 0.0f;
+        rot[2][2] = 1.0f;
     }
-    r.m[0] = m0;
-    r.m[1] = m1;
-    r.m[2] = m2;
-    r.m[4] = m4;
-    r.m[5] = m5;
-    r.m[6] = m6;
-    r.m[8] = m8;
-    r.m[9] = m9;
-    r.m[10] = m10;
+    r.m[0] = rot[0][0];
+    r.m[1] = rot[0][1];
+    r.m[2] = rot[0][2];
+    r.m[4] = rot[1][0];
+    r.m[5] = rot[1][1];
+    r.m[6] = rot[1][2];
+    r.m[8] = rot[2][0];
+    r.m[9] = rot[2][1];
+    r.m[10] = rot[2][2];
     r.m[3] = 0.0f;
     r.m[7] = 0.0f;
     r.m[11] = 0.0f;
