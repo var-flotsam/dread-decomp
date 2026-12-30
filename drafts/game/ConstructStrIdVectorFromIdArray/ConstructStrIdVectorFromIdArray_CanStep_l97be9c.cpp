@@ -2,7 +2,6 @@
 // when the surface direction is not level, or when the target is behind the surface or the surface
 // faces up; otherwise when the navigation mesh has a walkable cell behind the surface's point (or above
 // or below it, on the target's side), which it then remembers.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
@@ -131,52 +130,57 @@ static inline bool IsWalkable(UnkNavMesh* mesh, const CVector2D& p) {
     return cell != 0xffff && fn_71002b005c(fn_710027a328(mesh, cell));
 }
 
+// Whether the navigation mesh has a walkable cell behind the surface's point, or above or below that.
+static inline bool HasGround_l97be9c(UnkUnit1452_b56* unit, const UnkSurface_l97be9c* surface, const CVector3D& to_target) {
+    const CVector3D& along = surface->dir;
+    const CVector3D up = {0.0f, 1.0f, 0.0f};
+    CVector2D dir;
+    fn_710007b430(&dir, &along);
+    if (!IsAbout(__builtin_fabsf(along.x), 1.0f))
+        return false;
+    UnkUnit1452Owner_b56* owner = fn_710097f1b8(unit);
+    UnkNavMeshManager* manager = NavManager();
+    if (!owner)
+        return false;
+    UnkNavMesh* mesh = manager->navmesh;
+    if (!mesh)
+        return false;
+
+    CVector2D behind;
+    fn_710007b430(&behind, &surface->point);
+    behind = behind - dir * 50.0f;
+    bool walkable = IsWalkable(mesh, behind);
+    u32 blocked = !walkable;
+    if (!walkable) {
+        f32 rise = Dot(to_target, up);
+        if (rise >= 0.0f && IsWalkable(mesh, Offset(behind, 0.0f, 100.0f)))
+            blocked = false;
+        if (rise <= 0.0f && blocked && IsWalkable(mesh, Offset(behind, 0.0f, -100.0f)))
+            blocked = false;
+    }
+    if (blocked)
+        return false;
+    return true;
+}
+
 bool fn_710097be9c(UnkSelf_l97be9c* self, const UnkSurface_l97be9c* surface) {
     if (self->state && self->state->id == 3)
         return false;
     const CVector3D& along = surface->dir;
-    if (IsAbout(__builtin_fabsf(along.x), 1.0f) || IsAbout(__builtin_fabsf(along.y), 1.0f)) {
-        UnkUnit1452_b56* unit = reinterpret_cast<UnkUnit1452_b56*>(self);
-        const CVector3D up = {0.0f, 1.0f, 0.0f};
-        CVector3D to_target = ToTarget(unit);
-        if (Dot(to_target, surface->normal) > 0.0f && !(Dot(along, up) > 0.0f)) {
-            CVector2D dir;
-            fn_710007b430(&dir, &along);
-            if (!IsAbout(__builtin_fabsf(along.x), 1.0f))
-                return false;
-            UnkUnit1452Owner_b56* owner = fn_710097f1b8(unit);
-            UnkNavMeshManager* manager = NavManager();
-            if (!owner)
-                return false;
-            UnkNavMesh* mesh = manager->navmesh;
-            if (!mesh)
-                return false;
-
-            // Whether there is ground behind the surface's point, or above or below that, on the target's side.
-            CVector2D behind;
-            fn_710007b430(&behind, &surface->point);
-            behind = behind - dir * 50.0f;
-            bool walkable = IsWalkable(mesh, behind);
-            u32 blocked = !walkable;
-            if (!walkable) {
-                f32 rise = Dot(to_target, up);
-                if (rise >= 0.0f) {
-                    CVector2D above = Offset(behind, 0.0f, 100.0f);
-                    u16 cell = CNavMesh_FindCellIndexAtPoint(mesh, &above, 0);
-                    if (cell != 0xffff && fn_71002b005c(fn_710027a328(mesh, cell)))
-                        blocked = false;
-                }
-                if (rise <= 0.0f && blocked) {
-                    CVector2D below = Offset(behind, 0.0f, -100.0f);
-                    u16 cell = CNavMesh_FindCellIndexAtPoint(mesh, &below, 0);
-                    if (cell != 0xffff && fn_71002b005c(fn_710027a328(mesh, cell)))
-                        blocked = false;
-                }
-            }
-            if (blocked)
-                return false;
-            self->stepped = true;
-        }
+    if (!IsAbout(__builtin_fabsf(along.x), 1.0f) && !IsAbout(__builtin_fabsf(along.y), 1.0f))
+        return true;
+    UnkUnit1452_b56* unit = reinterpret_cast<UnkUnit1452_b56*>(self);
+    const CVector3D up = {0.0f, 1.0f, 0.0f};
+    CVector3D to_target = ToTarget(unit);
+    const f32 facing = Dot(to_target, surface->normal);
+    const f32 slope = Dot(along, up);
+    if (facing > 0.0f && !(slope > 0.0f)) {
+        if (!HasGround_l97be9c(unit, surface, to_target))
+            return false;
+        self->stepped = true;
+        return true;
     }
     return true;
 }
+
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

@@ -36,7 +36,8 @@ struct UnkHyperDashAttack_l449944 {
     f32 target_x;  // 0x74
 };
 
-bool fn_710044aae8(UnkHyperDashAttack_l449944* self);
+struct UnkHyperDashAim_l44aae8;
+bool fn_710044aae8(UnkHyperDashAim_l44aae8* self);
 
 struct UnkDashTarget_l449944 {
     void** vtable;
@@ -71,7 +72,6 @@ static inline f32 Sign(f32 x) {
     return static_cast<f32>((x > 0.0f) - (x < 0.0f));
 }
 
-
 static inline f32 Facing(UnkDashOwner_l449944* owner) {
     return owner->xform.GetMatrix().m[2];
 }
@@ -91,32 +91,31 @@ bool fn_7100449944(UnkHyperDashAttackAction_l4496a8* action, void* target) {
     if (!other)
         return false;
     UnkTargetPath_l449944* path = static_cast<UnkTargetPath_l449944*>(other->field_0x1f0);
-    if (!tunable || !path)
-        return false;
-
-    // The dash's end, kept between the two ends of the AI's path.
-    bool found = static_cast<UnkDashTarget_l449944*>(target)->vf_0xe8(&self->target_x);
-    f32 first = position.x;
-    CAIComponent_GetPathFirstLegStartX(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai), &first);
-    f32 last = position.x;
-    fn_71010fc284(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai), &last);
-    self->target_x = self->target_x <= first ? first : (self->target_x >= last ? last : self->target_x);
-    if (!found || !(__builtin_fabsf(position.x - self->target_x) > tunable->field_0x15b8))
-        return false;
-
-    f32 to_target = self->target_x - position.x;
-    f32 to_other = other->field_0x44 - position.x;
-    f32 facing = Sign(Facing(self->owner));
-    f32 side = Sign(to_target);
-    if (!(side == Sign(to_other) && __builtin_fabsf(to_other) < __builtin_fabsf(to_target)))
-        return fn_710044aae8(self);
-    if (facing != side || path->field_0xf9)
-        return false;
-    const UnkKraidCreatureVec offset = fn_7100d7be08(other);
-    if (__builtin_fabsf(offset.x) > 500.0f) {
-        const UnkKraidCreatureVec again = fn_7100d7be08(other);
-        if (Sign(again.x) == Sign(Facing(self->owner)))
-            return false;
+    if (tunable && path) {
+        // The dash's end, kept between the two ends of the AI's path.
+        bool found = static_cast<UnkDashTarget_l449944*>(target)->vf_0xe8(&self->target_x);
+        f32 first = position.x;
+        CAIComponent_GetPathFirstLegStartX(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai), &first);
+        f32 last = position.x;
+        fn_71010fc284(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai), &last);
+        self->target_x = self->target_x <= first ? first : (self->target_x >= last ? last : self->target_x);
+        if (found && __builtin_fabsf(position.x - self->target_x) > tunable->field_0x15b8) {
+            f32 to_target = self->target_x - position.x;
+            f32 to_other = other->field_0x44 - position.x;
+            f32 facing = Sign(Facing(self->owner));
+            f32 side = Sign(to_target);
+            if (!(side == Sign(to_other) && __builtin_fabsf(to_other) < __builtin_fabsf(to_target)))
+                return fn_710044aae8(reinterpret_cast<UnkHyperDashAim_l44aae8*>(self));
+            if (facing != side || path->field_0xf9)
+                return false;
+            const UnkKraidCreatureVec offset = fn_7100d7be08(other);
+            if (__builtin_fabsf(offset.x) > 500.0f) {
+                const UnkKraidCreatureVec again = fn_7100d7be08(other);
+                if (Sign(again.x) == Sign(Facing(self->owner)))
+                    return false;
+            }
+            return fn_710044a790(reinterpret_cast<UnkHyperDashAction_l44a790*>(self));
+        }
     }
-    return fn_710044a790(reinterpret_cast<UnkHyperDashAction_l44a790*>(self));
+    return false;
 }

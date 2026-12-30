@@ -15,7 +15,7 @@
 
 using base::global::CStrId;
 
-void* fn_71001d086c(UnkGraphicsSystem* self, const base::global::CStrId* key);
+void* fn_71001d086c(UnkGraphicsSystem* self, const CStrId* key);
 void fn_7100160b30(u32 a, u32 color, u32 c);
 void fn_7100160c90(u32 a, f32 value, u32 c);
 void fn_7100160bd0(u32 a, f32 value, u32 c);
@@ -50,17 +50,17 @@ struct UnkMatTextureStages_l1a80b4 {
 
 // The list of ids, which grows with empty ones when an element past its end is asked for.
 struct UnkNameList_l1a80b4 : base::UnkStrIdVec {
+    bool GrowsOnAccess() const { return field_0x14; }
     inline CStrId& operator[](u32 index) {
-        if (count <= index && field_0x14) {
+        if ((count <= index) & GrowsOnAccess()) {
             u32 cap = capacity;
             if (cap <= index && step != 0)
                 cap = (index / step + 1) * step;
             Reserve(cap);
-            const u32 n = index + 1;
+            u32 n = index + 1;
             Reserve(n);
-            u32 i = count;
-            while (i < n) {
-                CStrId& id = data[i++];
+            for (u32 i = count; i < n; ++i) {
+                CStrId& id = data[i];
                 id.data = nullptr;
                 if (!g_string_pool)
                     base::global::EnsureStringPool();
@@ -106,8 +106,10 @@ void fn_71001a80b4(UnkMatStateOwner_ovb0098* owner, u32 id, void* stageList) {
         fn_7100160c90(s->slot, s->field_0x4c, id);
         fn_7100160bd0(s->slot, s->field_0x50, id);
         fn_7100160e50(s->slot, (s32)s->field_0x58, id);
-        f32 max = reinterpret_cast<UnkDecalLimits_l1a80b4*>(g_unk_716e352450)->max_scale;
+        const f32 max = reinterpret_cast<UnkDecalLimits_l1a80b4*>(g_unk_716e352450)->max_scale;
         f32 scale = s->field_0x54 >= max ? max : s->field_0x54;
-        fn_7100160c30(s->slot, id, !(s->field_0x54 <= 1.0f) ? scale : 1.0f);
+        if (s->field_0x54 <= 1.0f)
+            scale = 1.0f;
+        fn_7100160c30(s->slot, id, scale);
     }
 }

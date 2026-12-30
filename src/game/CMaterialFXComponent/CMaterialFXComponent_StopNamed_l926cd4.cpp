@@ -4,13 +4,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CMaterialFXComponent.h"
+#include "game/UnkTU1273.h"
 #include "game/UnkTU218.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkMaterialFX_b49a4;
-bool fn_710080fb08(struct UnkKey* key);
 
 struct UnkMaterialFXEntry_l926cd4 {
     u32 field_0x0;
@@ -63,7 +63,6 @@ struct UnkMaterialFXRequest_l926cd4 {
     u32 kind;   // 0x1c
 };
 
-// Removes the first kind-1 entry for this index, slot and kind, if its key is still live.
 static inline void RemoveFirst(UnkMaterialFXComponent_l926cd4* self, u32 index, u32 slot, u32 kind) {
     for (u32 i = 0; i < self->count; ++i) {
         UnkMaterialFXEntry_l926cd4* e = self->entries[i];
@@ -75,7 +74,8 @@ static inline void RemoveFirst(UnkMaterialFXComponent_l926cd4* self, u32 index, 
     }
 }
 
-void fn_7100926cd4(UnkMaterialFXComponent_l926cd4* self, const UnkMaterialFXRequest_l926cd4* request) {
+void fn_7100926cd4(UnkMaterialFX_b49a4* fx, const UnkMaterialFXRequest_l926cd4* request) {
+    UnkMaterialFXComponent_l926cd4* self = reinterpret_cast<UnkMaterialFXComponent_l926cd4*>(fx);
     u32 slot = request->slot;
     u32 kind = request->kind;
     CStrId id = request->id;

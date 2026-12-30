@@ -68,13 +68,27 @@ struct UnkQueryShape_ld53a50 {
 };
 static_assert(__builtin_offsetof(UnkQueryShape_ld53a50, handler) == 0x20, "UnkQueryShape_ld53a50 layout");
 
+static inline void Swap_ld53a50(UnkQueryDesc_ld53a50& desc) {
+    const UnkContactGroup_ld53a50 own = desc.own;
+    desc.own = desc.other;
+    desc.other = own;
+}
+
+static inline void Swap2_ld53a50(UnkContactGroup_ld53a50& a, UnkContactGroup_ld53a50& b) {
+    const UnkContactGroup_ld53a50 c = a;
+    a = b;
+    b = c;
+}
+
 UnkQueryResult_ld53a50 fn_7100d53a50(UnkQueryShape_ld53a50* shape, const UnkQuery_ld53a50* query) {
     if (UnkQueryHandler_ld53a50* handler = shape->handler) {
+        const UnkQueryBody_ld53a50* body = query->body;
+        CVector3D position = query->desc.position;
+        position = position + shape->offset;
         UnkQueryDesc_ld53a50 desc = query->desc;
-        desc.position = desc.position + shape->offset;
-        desc.position = desc.position + CVector3D{0.0f, 0.0f, query->body->height * 0.5f};
         if (shape->flags & 2)
             std::swap(desc.own, desc.other);
+        desc.position = position + CVector3D{0.0f, 0.0f, body->height * 0.5f};
         desc.flags |= 9;
         return handler->Query(desc);
     }

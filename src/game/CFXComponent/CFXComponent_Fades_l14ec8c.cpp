@@ -29,19 +29,20 @@ struct UnkFadeComponent_l14ec8c {
     base::UnkLinkedList<UnkFadeNode_l14ec8c> fades;  // 0x180
 
     UnkFadeEntry_l14ec8c* End() { return &values[count]; }
-    UnkFadeEntry_l14ec8c* Find(u64 key) {
+    // The entry under `key`, or End(); `size` gets the number of entries.
+    UnkFadeEntry_l14ec8c* Find(u64 key, u64& size) {
         for (u64 i = 0; i < count; ++i)
-            if (names[i].data->Key() == key)
+            if (names[i].data->Key() == key) {
+                size = count;
                 return &values[i];
+            }
+        size = count;
         return End();
     }
     UnkFadeEntry_l14ec8c* Get(u64 key) {
-        UnkFadeEntry_l14ec8c* p = Find(key);
-        return p == End() ? nullptr : p;
-    }
-    bool Has(u64 key) {
-        UnkFadeEntry_l14ec8c* p = Find(key);
-        return p && p != End();
+        u64 size;
+        UnkFadeEntry_l14ec8c* p = Find(key, size);
+        return p == &values[size] ? nullptr : p;
     }
     void* EffectNamed(u64 key) {
         UnkFadeEntry_l14ec8c* p = Get(key);
@@ -57,13 +58,16 @@ void fn_710114ec8c(UnkFXComponent_b0052* component, f32 dt) {
     while (node) {
         node->value -= dt;
         u64 key = node->id.data->Key();
-        UnkFadeEntry_l14ec8c* entry = self->Find(key);
-        bool expired = node->value <= 0.0f;
-        if (!expired && entry && entry != self->End()) {
+        u64 size;
+        UnkFadeEntry_l14ec8c* entry = self->Find(key, size);
+        const bool expired = node->value <= 0.0f;
+        const UnkFadeEntry_l14ec8c* end = &self->values[size];
+        const bool has = entry != end && entry;
+        if (!expired && has) {
             node = node->next;
             continue;
         }
-        if (entry && entry != self->End())
+        if (has)
             fn_7101153c6c(self, self->EffectNamed(key));
 
         UnkFadeNode_l14ec8c* prev = nullptr;

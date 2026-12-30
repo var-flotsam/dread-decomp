@@ -1,7 +1,6 @@
 // CAbilityMultiLockon's unit (431): keeps the lock-on marks on their targets. Each mark is moved to its
 // target's collider; the marks whose target is gone, inactive or off the screen are collected and released
 // afterwards.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
@@ -19,8 +18,7 @@
 using base::math::Matrix44;
 using base::math::Vector3;
 
-struct UnkMultiLockon_l31a29c;
-void fn_710031a460(UnkMultiLockon_l31a29c* self, UnkActor* actor, bool flag);
+void fn_710031a460(UnkMultiLockon_ovb0092* self, UnkActor* actor, bool flag);
 
 // An object seen through its weak handle.
 template <class T>
@@ -124,6 +122,13 @@ struct UnkMultiLockon_l31c208 {
     base::UnkCountedArray<UnkAimPair_l31c208, 5> pairs;  // 0x60c
 };
 
+struct UnkLostMarks_l31c208 : base::UnkCountedArray<UnkMarkActor_l31c208*, 5> {
+    void Add(UnkMarkActor_l31c208* mark) {
+        *end() = mark;
+        ++count;
+    }
+};
+
 static inline Vector3 ToScreen(const UnkMat4f& world, const Vector3& point) {
     return TransformPointByMatrixWithPerspectiveDivide(&world, &point);
 }
@@ -132,29 +137,29 @@ static inline bool IsOnScreen(const Vector3& point) {
     return IsPositionOnScreen(g_unk_7101d47300, &point, 0, 0);
 }
 
-void fn_710031c208(UnkSmLockon_A1_b64* ability) {
+void fn_710031c208(UnkMultiLockon_ovb0092* ability) {
     auto* self = reinterpret_cast<UnkMultiLockon_l31c208*>(ability);
-    base::UnkCountedArray<UnkMarkActor_l31c208*, 6> lost;
+    UnkLostMarks_l31c208 lost;
     lost.count = 0;
     for (UnkAimPair_l31c208& pair : self->pairs) {
         UnkTargetActor_l31c208* target = pair.target.Get();
         if (!target) {
-            lost.begin()[lost.count++] = pair.mark;
+            lost.Add(pair.mark);
             continue;
         }
         if (target->field_0x230) {
             if (!target->IsActive()) {
-                lost.begin()[lost.count++] = pair.mark;
+                lost.Add(pair.mark);
                 continue;
             }
             UnkTargetCollider_l31c208* collider = pair.collider.Get();
             if (!collider)
                 continue;
             if (!collider->enabled) {
-                lost.begin()[lost.count++] = pair.mark;
+                lost.Add(pair.mark);
                 continue;
             }
-            u32 released = 0;  // an integer: a bool leaves the corner tests without their common end
+            u32 released = 0;
             UnkTargetShape_l31c208* shape = collider->shape;
             if (shape && shape->GetKind() == 2) {
                 Vector3 position = ToScreen(pair.collider->GetWorldMatrix(), pair.collider->shape->GetPosition());
@@ -167,7 +172,7 @@ void fn_710031c208(UnkSmLockon_A1_b64* ability) {
                         if (!IsOnScreen(bottom_right)) {
                             Vector3 bottom_left(position.x - radius, position.y - radius, position.z);
                             if (!IsOnScreen(bottom_left)) {
-                                lost.begin()[lost.count++] = pair.mark;
+                                lost.Add(pair.mark);
                                 released = 1;
                             }
                         }
@@ -179,12 +184,12 @@ void fn_710031c208(UnkSmLockon_A1_b64* ability) {
         } else {
             bool hidden = target->state && target->state->state == 2;
             if (!target->IsActive() || !pair.collider.Get() || !pair.collider->enabled) {
-                lost.begin()[lost.count++] = pair.mark;
+                lost.Add(pair.mark);
                 continue;
             }
             bool visible = fn_7100d7bea0(reinterpret_cast<UnkActor*>(target), 1);
             if (hidden || !visible) {
-                lost.begin()[lost.count++] = pair.mark;
+                lost.Add(pair.mark);
                 continue;
             }
         }
@@ -195,6 +200,8 @@ void fn_710031c208(UnkSmLockon_A1_b64* ability) {
             fn_71011729a8(pair.mark->model_updater);
     }
     for (u64 i = 0; i < lost.count;)
-        fn_710031a460(reinterpret_cast<UnkMultiLockon_l31a29c*>(self), reinterpret_cast<UnkActor*>(lost.begin()[i++]),
+        fn_710031a460(ability, reinterpret_cast<UnkActor*>(lost.begin()[i++]),
                       false);
 }
+
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

@@ -133,16 +133,6 @@ static inline f32 Below(const UnkContact_l33d6e8& contact) { return Dot(contact.
 
 static inline bool IsNearZero(f32 value) { return value - 0.001f <= 0.0f && value + 0.001f >= 0.0f; }
 
-static inline bool IsNegative(f32 value) {
-    bool near_zero = IsNearZero(value);
-    return value < 0.0f && !near_zero;
-}
-
-static inline bool IsPositive(f32 value) {
-    bool near_zero = IsNearZero(value);
-    return value > 0.0f && !near_zero;
-}
-
 static inline UnkContactObject_l33d6e8* ObjectOf(const UnkContact_l33d6e8& contact) {
     return contact.holder->inner->object;
 }
@@ -200,28 +190,32 @@ void fn_710033d6e8(UnkSpeedBoosterContacts_l33d6e8* self, UnkContactList_l33d6e8
             continue;
         if (mode == 2) {
             f32 along = Along(*it);
-            if ((self->facing_back && along < -0.85f) || (!self->facing_back && along > 0.85f)) {
+            if (!((self->facing_back && along < -0.85f) || (!self->facing_back && along > 0.85f))) {
+                if (mover && fn_71010d1598(reinterpret_cast<UnkGroundPlayer_b52*>(mover)) &&
+                    IsNearZero(mover->field_0x118)) {
+                    UnkStruct_7101176ea8* animation = reinterpret_cast<UnkStruct_7101176ea8*>(actor->animation);
+                    ActionInsertRequest request = fn_71009767f4(reinterpret_cast<UnkTrackMovement_ovb0021*>(mover), true);
+                    CAnimationComponent_SendActionRequestRecordToTrack(
+                        animation, reinterpret_cast<const UnkRequest_7101176ea8*>(&request), 0xf4061ff25a2163d6);
+                    break;
+                }
+            } else {
                 if (IsObstacle(*it))
                     ends = true;
-                break;
-            }
-            if (mover && fn_71010d1598(reinterpret_cast<UnkGroundPlayer_b52*>(mover)) &&
-                IsNearZero(mover->field_0x118)) {
-                UnkStruct_7101176ea8* animation = reinterpret_cast<UnkStruct_7101176ea8*>(actor->animation);
-                ActionInsertRequest request = fn_71009767f4(reinterpret_cast<UnkTrackMovement_ovb0021*>(mover), true);
-                CAnimationComponent_SendActionRequestRecordToTrack(
-                    animation, reinterpret_cast<const UnkRequest_7101176ea8*>(&request), 0xf4061ff25a2163d6);
                 break;
             }
         }
         if ((mode == 2 && mover && mover->field_0xf9) || mode == 3) {
             f32 along = Along(*it);
-            bool hit = self->facing_back ? IsNegative(along) : IsPositive(along);
-            if (hit && mover)
-                fn_71010d08d4(reinterpret_cast<UnkMovement_71010d08d4*>(mover), &g_unk_7101649038, true);
-            ends |= hit;
-            if (hit)
+            const bool back = self->facing_back;
+            const bool near_zero = IsNearZero(along);
+            bool hit = (back && (!near_zero && along < 0.0f)) || (!self->facing_back && (!near_zero && along > 0.0f));
+            if (hit) {
+                if (mover)
+                    fn_71010d08d4(reinterpret_cast<UnkMovement_71010d08d4*>(mover), &g_unk_7101649038, true);
+                ends = true;
                 break;
+            }
         }
     }
 

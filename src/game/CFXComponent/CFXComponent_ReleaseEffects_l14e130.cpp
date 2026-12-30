@@ -78,16 +78,15 @@ struct UnkEffectList_l14e130 : base::global::CRntVector<void*> {
         data[count] = effect;
         ++count;
     }
-
-    // Frees the array.
-    void Release() {
-        if (void* old = data)
-            allocator->Free(old);
-    }
 };
 
-void fn_710114e130(UnkFXComponent_l14e130* self) {
+struct UnkFXComponent_l14debc;
+
+// CLEANUP(steering): a Reserve that does nothing: keeps the address of the list's array in memory for one more pass
+void fn_710114e130(UnkFXComponent_l14debc* component) {
+    UnkFXComponent_l14e130* self = reinterpret_cast<UnkFXComponent_l14e130*>(component);
     UnkEffectList_l14e130 stopped(0x1a);
+    stopped.Reserve(stopped.count);
     for (UnkFXEntry_l14e130* e = self->values; e != self->End(); ++e)
         stopped.Add(e->effect);
     for (void* effect : stopped)
@@ -102,5 +101,5 @@ void fn_710114e130(UnkFXComponent_l14e130* self) {
     ReleaseModel(self, self->model_a);
     ReleaseModel(self, self->model_b);
     ReleaseModel(self, self->model_c);
-    stopped.Release();
+    stopped.Free();
 }

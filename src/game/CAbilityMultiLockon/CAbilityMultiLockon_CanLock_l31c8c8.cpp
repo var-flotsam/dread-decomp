@@ -1,7 +1,7 @@
-// CAbilityMultiLockon unit: whether the ability may lock on to a target entity: the target's lock-on
-// state allows it, fewer than five locks are held, and the entity is not already taken or held by its life.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+// CAbilityMultiLockon unit: whether the ability may lock on to a target: its parts allow it and fewer than five
+// locks are held.
 #include "base/reflection/UnkReflStatics.h"
+#include "game_s2/UnkRefPtr.h"
 #include "types.h"
 
 struct UnkRefl_fn_710031ca1c;
@@ -36,7 +36,7 @@ struct UnkLockOnState_l31c8c8 {
 struct UnkTargetAI_l31c8c8;
 struct UnkTargetAIVtbl_l31c8c8 {
     void* pad_0x0[0x6c8 / 8];
-    bool (*CanBeLocked)(UnkTargetAI_l31c8c8* self);
+    bool (*vf_0x6c8)(UnkTargetAI_l31c8c8* self);
 };
 struct UnkTargetAI_l31c8c8 {
     UnkTargetAIVtbl_l31c8c8* vtbl;
@@ -60,12 +60,11 @@ struct UnkTargetRef_l31c8c8 {
     UnkEntity_l31c8c8* Get() const { return holder ? holder->entity : nullptr; }
 };
 
-inline bool IsHeld(UnkEntity_l31c8c8* entity, UnkTargetRef_l31c8c8* target) {
+inline bool IsHeld_l31c8c8(UnkEntity_l31c8c8* entity, const UnkTargetRef_l31c8c8* target) {
     using namespace base::reflection;
     if (entity->field_0x240 || entity->field_0x230)
         return false;
-    if (refl_FindTyped<UnkRefl_fn_710031cbd4>(entity) &&
-        !refl_FindTyped<UnkRefl_fn_710031ccb0>(target->Get()))
+    if (refl_FindTyped<UnkRefl_fn_710031cbd4>(entity) && !refl_FindTyped<UnkRefl_fn_710031ccb0>(target->Get()))
         return false;
     if (!refl_FindTyped<UnkRefl_fn_710031cd8c>(target->Get()))
         return true;
@@ -75,12 +74,16 @@ inline bool IsHeld(UnkEntity_l31c8c8* entity, UnkTargetRef_l31c8c8* target) {
 
 struct UnkAbilityMultiLockon_l31c8c8 {
     u8 pad_0x0[0x390];
-    s32 lockCount;
+    s32 field_0x390;
 };
 
-bool fn_710031c8c8(UnkAbilityMultiLockon_l31c8c8* self, UnkTargetRef_l31c8c8* target) {
+struct UnkMultiLockon_l31a958;
+
+bool fn_710031c8c8(UnkMultiLockon_l31a958* ability, const UnkRefPtr* ref) {
     using namespace base::reflection;
 
+    auto* self = reinterpret_cast<UnkAbilityMultiLockon_l31c8c8*>(ability);
+    auto* target = reinterpret_cast<const UnkTargetRef_l31c8c8*>(ref);
     bool canLock;
     if (!target->holder->entity) {
         canLock = true;
@@ -89,16 +92,19 @@ bool fn_710031c8c8(UnkAbilityMultiLockon_l31c8c8* self, UnkTargetRef_l31c8c8* ta
         canLock = !state->field_0x3d;
     } else if (auto* ai = reinterpret_cast<UnkTargetAI_l31c8c8*>(
                    refl_FindTyped<UnkRefl_fn_710031caf8>(target->Get()))) {
-        canLock = ai->vtbl->CanBeLocked(ai);
+        canLock = ai->vtbl->vf_0x6c8(ai);
     } else {
         canLock = true;
     }
 
     UnkEntity_l31c8c8* entity = target->holder->entity;
-    s32 count = self->lockCount;
-
-    bool held = IsHeld(entity, target);
+    s32 count = self->field_0x390;
+    bool held = IsHeld_l31c8c8(entity, target);
     if (!canLock)
         return false;
-    return count < 5 && entity != nullptr && !held;
+    if (count >= 5 || held || entity == nullptr)
+        return false;
+    return true;
 }
+
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

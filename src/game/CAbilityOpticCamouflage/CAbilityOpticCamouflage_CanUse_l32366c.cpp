@@ -1,7 +1,6 @@
 // CAbilityOpticCamouflage (unit 432): whether the cloak can be used now: not during an animation that ignores
 // it, a grab, a near EMMY, a blocked game state, a charged hyper beam, an active lava pool or the autofocus aim
 // camera.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -111,11 +110,6 @@ static inline ReflectedObject* Component(UnkListEntry_l32366c* entry) {
     return entry ? entry->component : nullptr;
 }
 
-// Whether the EMMYs still decide: the cloak is allowed so far and the tunable does not ignore them.
-static inline bool MustCheckEmmys(const bool& allowed, bool ignored) {
-    return allowed && !ignored;
-}
-
 static inline bool Allowed(UnkAbility_l32366c* self, UnkOwner_l32366c* owner) {
     if (UnkAnimationComponent* animation = owner->animation)
         if (fn_710117b348(animation, CCharClassIgnoreOpticCamouflageTrack::refl_GetClass()))
@@ -126,9 +120,11 @@ static inline bool Allowed(UnkAbility_l32366c* self, UnkOwner_l32366c* owner) {
         if (fall && surface && surface->field_0x44 <= 0.0f && !(fall->field_0x54 > 1.0f))
             return false;
     }
-    bool ok = owner->grab ? !fn_710113d83c(owner->grab) : true;
+    u8 ok = true;
+    if (void* grab = owner->grab)
+        ok = !fn_710113d83c(grab);
     const auto& tunable = reinterpret_cast<const UnkOpticTunable_l32366c&>(g_tunable_ability_optic_camouflage);
-    if (MustCheckEmmys(ok, tunable.field_0x3c)) {
+    if (!tunable.field_0x3c && ok) {
         for (UnkListedItem* item : *fn_7100552d7c()) {
             auto* emmy = Cast<UnkEmmyAIComponent_b46a1>(Component(reinterpret_cast<UnkListEntry_l32366c*>(item)),
                                                         fn_710053b934);
@@ -136,7 +132,9 @@ static inline bool Allowed(UnkAbility_l32366c* self, UnkOwner_l32366c* owner) {
                 return false;
         }
     }
-    return ok && !fn_7100df5a4c(g_unk_7101d47310);
+    if (ok)
+        ok = !fn_7100df5a4c(g_unk_7101d47310);
+    return ok;
 }
 
 bool fn_710032366c(UnkAbility_l32366c* self) {
@@ -165,3 +163,5 @@ bool fn_710032366c(UnkAbility_l32366c* self) {
         return true;
     return !fn_710009d50c(ctrl->vf_0x0(), fn_7100720464());
 }
+
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

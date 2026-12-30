@@ -1,6 +1,5 @@
 // behaviortree::CInPathPatrolAction's unit: sends the navigation on the patrol's next step: along the path when it
 // can be followed and the character class is in mode 2, otherwise to a point of the path.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -8,6 +7,8 @@
 #include "base/reflection/UnkReflValue.h"
 #include "base/spatial/UnkPolygon2D.h"
 #include "game/CEnemyMovement.h"
+#include "game/GetPathSegmentEntryOrFallback.h"
+#include "game/UnkPointTarget.h"
 #include "game/UnkPolygonEdges.h"
 #include "game/behaviortree/CGoToSideAction.h"
 #include "game_s2/UnkParams.h"
@@ -18,11 +19,8 @@ using base::reflection::CType;
 using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
-extern void* g_unk_7101a25b60[];
-
 struct UnkPatrolAI_l388fac;
-u8 fn_71010fcd04(UnkPatrolAI_l388fac* ai, s32* state, const u32* flags, Vector3* point, f32 radius);
-u8 fn_710035e53c(char* p0);
+bool fn_71010fcd04(UnkPatrolAI_l388fac* ai, s32* state, const u32* flags, Vector3* point, f32 radius);
 
 struct UnkPatrolClass_l38b6ec {
     u8 pad_0x0[0xc5];
@@ -101,11 +99,11 @@ struct UnkPatrolSideParams_l38b6ec {
     UnkPatrolSideParams_l38b6ec() {
         has_speed = false;
         __builtin_memset(field_0x20, 0, 16);
-        vtable = g_unk_7101a25fb0 + 2;
         __builtin_memset(field_0x8, 0, 13);
         field_0x30 = false;
-        has_side = false;
         kind = 6;
+        has_side = false;
+        vtable = g_unk_7101a25fb0 + 2;
     }
 };
 
@@ -181,22 +179,26 @@ struct UnkPatrolGotoParams_l38b6ec {
     }
 };
 
-// The class when it is a CCharClassAIComponent, otherwise null.
-static inline UnkPatrolClass_l38b6ec* ClassOf(ReflectedObject* object) {
-    return object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100408b2c())
-               ? reinterpret_cast<UnkPatrolClass_l38b6ec*>(object)
-               : nullptr;
-}
+struct UnkPatrol_l38bca4;
 
-bool fn_710038b6ec(UnkInPathPatrol_l38b6ec* self, s32* state) {
-    UnkPatrolClass_l38b6ec* charClass = self->ai ? ClassOf(self->ai->char_class) : nullptr;
-    if (!charClass || !self->ai)
+bool fn_710038b6ec(UnkPatrol_l38bca4* patrol, s32* state) {
+    auto* self = reinterpret_cast<UnkInPathPatrol_l38b6ec*>(patrol);
+    if (!self->ai)
+        return false;
+    ReflectedObject* object = self->ai->char_class;
+    if (!object)
+        return false;
+    UnkPatrolClass_l38b6ec* charClass = fn_710009d50c(object->refl_GetDynamicClass(), fn_7100408b2c())
+                                            ? reinterpret_cast<UnkPatrolClass_l38b6ec*>(object)
+                                            : nullptr;
+    UnkPatrolAI_l38b6ec* ai = self->ai;
+    if (!charClass || !ai)
         return false;
     if (!self->navigation)
         return false;
 
-    u8 followable = fn_710035e53c(reinterpret_cast<char*>(&self->ai->path));
-    if (charClass->mode == 2 && (followable & 1)) {
+    const bool followable = fn_710035e53c(reinterpret_cast<char*>(&self->ai->path));
+    if (charClass->mode == 2 && followable) {
         UnkPatrolSideParams_l38b6ec params;
         UnkPatrolMovement_l38b6ec* movement = self->owner->movement;
         u8 side = movement->field_0x1c08;
@@ -212,14 +214,14 @@ bool fn_710038b6ec(UnkInPathPatrol_l38b6ec* self, s32* state) {
         if (polygon_edges::EdgeCount(&self->ai->path) == 0)
             return false;
         u32 flags = 1;
-        u8 found =
-            fn_71010fcd04(reinterpret_cast<UnkPatrolAI_l388fac*>(self->ai), state, &flags, &self->point, 0.0f);
-        if (!(found & 1) && *state != 1) {
+        bool found = fn_71010fcd04(reinterpret_cast<UnkPatrolAI_l388fac*>(self->ai), state, &flags, &self->point, 0.0f);
+        const s32 current = *state;
+        if (current != 1 && !found) {
+            auto* target_ai = reinterpret_cast<UnkPatrolAI_l388fac*>(self->ai);
             s32 first = 1;
-            found =
-                fn_71010fcd04(reinterpret_cast<UnkPatrolAI_l388fac*>(self->ai), &first, &flags, &self->point, 0.0f);
+            found = fn_71010fcd04(target_ai, &first, &flags, &self->point, 0.0f);
         }
-        if (!(found & 1))
+        if (!found)
             return false;
 
         UnkPatrolGotoParams_l38b6ec params;
@@ -249,3 +251,5 @@ bool fn_710038b6ec(UnkInPathPatrol_l38b6ec* self, s32* state) {
     self->step.state = 2;
     return true;
 }
+
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
