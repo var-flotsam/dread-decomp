@@ -10,6 +10,7 @@
 #include "game/CCharClassCooldownXBossHideDeathArmsInDeathCutsceneEvent.h"
 #include "game/CDroppableLifeComponent.h"
 #include "game/CLifeComponent.h"
+#include "game/UnkDamageRequest_71008c0c74.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerMembers.h"
 #include "game/UnkManager_71726af468.h"
@@ -19,7 +20,6 @@
 #include "../../game_s7/PropertyBagS7.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1176.h"
-#include "game/UnkTU1370.h"
 #include "game/UnkTU2677.h"
 #include "game/UnkTU2730.h"
 #include "types.h"
@@ -43,8 +43,6 @@ s32 GetSetSurroundPan(lua_State* L) {
 
 // ---- a pass over the game manager's entities ----
 
-struct UnkStruct_71008c0c74;
-struct UnkBase_71003cc474;
 struct UnkCharacterLife_b0050;
 
 struct UnkEntity_b0165;
@@ -98,14 +96,9 @@ struct UnkEntityTarget_b0165 {
     void** vtable;
 };
 
-struct UnkRequest_b0165 {
-    u8 pad_0x0[0x100];
-    UnkRequest_b0165() { fn_71008c0c74(reinterpret_cast<UnkStruct_71008c0c74*>(this)); }
-    ~UnkRequest_b0165() { fn_71008c1558(reinterpret_cast<UnkBase_71003cc474*>(this)); }
-};
-
-static inline void Send_b0165(UnkEntityTarget_b0165* target, UnkRequest_b0165* request) {
-    reinterpret_cast<void (*)(UnkEntityTarget_b0165*, UnkRequest_b0165*)>(target->vtable[0x2e0 / 8])(target, request);
+static inline void Send_b0165(UnkEntityTarget_b0165* target, UnkDamageRequest_71008c0c74* request) {
+    reinterpret_cast<void (*)(UnkEntityTarget_b0165*, UnkDamageRequest_71008c0c74*)>(target->vtable[0x2e0 / 8])(
+        target, request);
 }
 
 namespace lua_bind {
@@ -143,7 +136,7 @@ s32 KillCurrentBoss(lua_State* L) {
         }
         life->vf_0x168(0.0f, true);
         if (UnkEntityTarget_b0165* target = static_cast<UnkEntityTarget_b0165*>(fn_710031caf8(entity))) {
-            UnkRequest_b0165 request;
+            UnkDamageRequest_71008c0c74 request;
             Send_b0165(target, &request);
         }
     }

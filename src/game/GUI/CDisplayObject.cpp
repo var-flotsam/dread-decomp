@@ -7,6 +7,7 @@
 #include "base/math/UnkScaleTolerance.h"
 #include "game/CGameObject.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkGuiItemState.h"
 #include "game/UnkGuiPos.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTU57.h"
@@ -210,20 +211,9 @@ void fn_71011cce1c(UnkGuiDisplayObject* object) {
 
 #include "base/math/CVector.h"
 
-// The placement as the setter sees it: the two modes and the position, and the scale after them.
-struct UnkGuiPlacement {
-    u8 pad_0x0[0x78];
-    u32 h_mode;  // 0x78
-    u32 v_mode;  // 0x7c
-    base::math::CVector2D position;  // 0x80
-    u8 pad_0x88[0xc];
-    f32 scale_x;  // 0x94
-    f32 scale_y;  // 0x98
-};
-
 // Marks the object changed: a unit scale (within the tolerance) changes only the position (bit 0),
 // any other also the size (bit 4); the first change runs vf_0xa0.
-static inline void MarkPlaced(UnkGuiDisplayObject* self, const UnkGuiPlacement* p) {
+static inline void MarkPlaced(UnkGuiDisplayObject* self, const UnkGuiItemState* p) {
     f32 sx = p->scale_x;
     f32 eps = g_unk_7101647774;
     u32 bits;
@@ -246,14 +236,14 @@ static inline void MarkPlaced(UnkGuiDisplayObject* self, const UnkGuiPlacement* 
 
 // NON_MATCHING(minor): the first-change call laid out in other blocks; same behaviour.
 void fn_71011cde64(UnkGuiDisplayObject* self, const base::math::CVector2D* position, u32 h_mode, u32 v_mode) {
-    UnkGuiPlacement* p = reinterpret_cast<UnkGuiPlacement*>(self);
-    if (p->h_mode == h_mode && p->v_mode == v_mode && position->x - p->position.x == 0.0f &&
-        position->y - p->position.y == 0.0f)
+    UnkGuiItemState* p = &self->field_0x78;
+    if (p->anchor.horizontal == h_mode && p->anchor.vertical == v_mode && position->x - p->anchor.offset.x == 0.0f &&
+        position->y - p->anchor.offset.y == 0.0f)
         return;
-    p->position.x = position->x;
-    p->position.y = position->y;
-    p->h_mode = h_mode;
-    p->v_mode = v_mode;
+    p->anchor.offset.x = position->x;
+    p->anchor.offset.y = position->y;
+    p->anchor.horizontal = h_mode;
+    p->anchor.vertical = v_mode;
     MarkPlaced(self, p);
 }
 
@@ -261,21 +251,23 @@ void fn_71011cde64(UnkGuiDisplayObject* self, const base::math::CVector2D* posit
 // unchanged test compares it with itself, so a NaN there always counts as a change).
 template <u32 Mode>
 inline void SetX(f32 x, UnkGuiDisplayObject* self) {
-    UnkGuiPlacement* p = reinterpret_cast<UnkGuiPlacement*>(self);
-    if (p->h_mode == Mode && p->position.y - p->position.y == 0.0f && x - p->position.x == 0.0f)
+    UnkGuiItemState* p = &self->field_0x78;
+    if (p->anchor.horizontal == Mode && p->anchor.offset.y - p->anchor.offset.y == 0.0f &&
+        x - p->anchor.offset.x == 0.0f)
         return;
-    p->position.x = x;
-    p->h_mode = Mode;
+    p->anchor.offset.x = x;
+    p->anchor.horizontal = Mode;
     MarkPlaced(self, p);
 }
 
 template <u32 Mode>
 inline void SetY(f32 y, UnkGuiDisplayObject* self) {
-    UnkGuiPlacement* p = reinterpret_cast<UnkGuiPlacement*>(self);
-    if (p->v_mode == Mode && p->position.x - p->position.x == 0.0f && y - p->position.y == 0.0f)
+    UnkGuiItemState* p = &self->field_0x78;
+    if (p->anchor.vertical == Mode && p->anchor.offset.x - p->anchor.offset.x == 0.0f &&
+        y - p->anchor.offset.y == 0.0f)
         return;
-    p->position.y = y;
-    p->v_mode = Mode;
+    p->anchor.offset.y = y;
+    p->anchor.vertical = Mode;
     MarkPlaced(self, p);
 }
 

@@ -9,6 +9,7 @@
 // manager told) and the destructor.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
+#include "base/UnkDeferredSetEntry.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "base/reflection.h"
@@ -288,21 +289,6 @@ bool fn_7100b64290(UnkPowerDescCompositionClose* self) {
 
 extern void* g_unk_7101a9df38[];
 
-struct UnkPowerDescWatch {
-    base::DeferredSet<void>* set;
-    u64 field_0x8;
-    u64 field_0x10;
-
-    void Destroy() {
-        if (set) {
-            fn_71004f3ea4(set, &set);
-            set = nullptr;
-        }
-        field_0x10 = 0;
-        field_0x8 = 0;
-    }
-};
-
 struct UnkPowerDescPtrVector {
     void*** data;
     u32 count;
@@ -330,15 +316,15 @@ struct UnkPowerDescCompositionDtor {
     u8 pad_0x2a8[0x10];
     UnkRefObject* field_0x2b8;
     u8 pad_0x2c0[0x38];
-    UnkPowerDescWatch watch_0x2f8;
-    UnkPowerDescWatch watch_0x310;
+    UnkDeferredSetEntry watch_0x2f8;
+    UnkDeferredSetEntry watch_0x310;
 };
 static_assert(__builtin_offsetof(UnkPowerDescCompositionDtor, watch_0x310) == 0x310, "layout");
 
 void fn_7100b63694(UnkPowerDescCompositionDtor* self) {
     self->vtable = &g_unk_7101a9df38[2];
-    self->watch_0x310.Destroy();
-    self->watch_0x2f8.Destroy();
+    self->watch_0x310.~UnkDeferredSetEntry();
+    self->watch_0x2f8.~UnkDeferredSetEntry();
     if (UnkRefObject* p = self->field_0x2b8) {
         if (--p->ref_count == 0)
             p->vf_0x10();

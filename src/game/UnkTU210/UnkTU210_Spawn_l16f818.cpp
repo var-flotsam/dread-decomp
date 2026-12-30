@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkMat4f.h"
 #include "game/UnkParticleEmitter.h"
+#include "game/UnkPlayerMovementD_b0204.h"
 #include "game/UnkSpawnVolume.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
@@ -11,16 +12,6 @@
 static_assert(__builtin_offsetof(UnkSpawnVolume, shape) == 0x8c, "UnkSpawnVolume placeholder layout");
 
 base::math::Vector3 fn_710016e468(const UnkSpawnVolume* self);
-
-// Two floats, copied field by field.
-struct UnkVec2f_l16f818 {
-    f32 x, y;
-    UnkVec2f_l16f818& operator=(const UnkVec2f_l16f818& o) {
-        x = o.x;
-        y = o.y;
-        return *this;
-    }
-};
 
 template <class T>
 static inline void Set(UnkParticleAttr<T>& attr, u32 particle, const T& v) {
@@ -51,9 +42,9 @@ struct UnkEmitter_l16f818 {
     UnkParticleAttr<base::math::Vector3> field_0x108;  // transformed by the volume's matrix
     UnkParticleAttr<base::math::Vector3> field_0x130;
     UnkParticleAttr<f32> field_0x158;
-    UnkParticleAttr<UnkVec2f_l16f818> field_0x178;
+    UnkParticleAttr<UnkVector2_l0da220> field_0x178;
     UnkParticleAttr<f32> field_0x198;
-    UnkParticleAttr<UnkVec2f_l16f818> field_0x1b8;
+    UnkParticleAttr<UnkVector2_l0da220> field_0x1b8;
     UnkParticleAttr<base::math::Vector3> field_0x1d8;  // starts at zero
     UnkParticleListener_l16f818** listeners;         // 0x200
     u8 pad_0x208[4];

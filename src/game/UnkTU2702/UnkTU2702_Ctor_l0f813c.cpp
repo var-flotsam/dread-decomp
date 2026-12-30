@@ -15,6 +15,7 @@
 #include "game/UnkTU2702.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU39.h"
+#include "game/UnkZeroVec_b0012.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
 
@@ -65,20 +66,11 @@ struct UnkPoint_l0f813c {
     f32 y = 0.0f;
 };
 
-// A position at the origin.
-struct UnkPosition_l0f813c {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    UnkPosition_l0f813c() : x(0.0f), y(0.0f), z(0.0f) {}
-};
-
 // A flag and the position it goes with.
 struct UnkFlaggedPosition_l0f813c {
     bool field_0x0 = false;
     u8 pad_0x1[0x23];
-    UnkPosition_l0f813c position;  // 0x24
+    UnkZeroVec_b0012 position;  // 0x24
 };
 static_assert(sizeof(UnkFlaggedPosition_l0f813c) == 0x30, "");
 
@@ -247,7 +239,7 @@ struct UnkAIComponent_l0f813c : UnkComponentPart_l0f813c {
     u8 pad_0x1164[4];
     UnkSmallPool_l0f813c pool_0x1168;
     UnkFlaggedPosition_l0f813c field_0x11e0;
-    UnkPosition_l0f813c field_0x1210;
+    UnkZeroVec_b0012 field_0x1210;
     bool field_0x121c = false;
     bool field_0x121d = true;
     bool field_0x121e = false;
