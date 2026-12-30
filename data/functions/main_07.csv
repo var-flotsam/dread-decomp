@@ -186,7 +186,7 @@ address,size,name,name_source,subsystem,status
 0x7100709c8c,528,fn_7100709c8c,unknown,game/ai?,O
 0x7100709e9c,32,fn_7100709e9c,unknown,game/ai?,O
 0x7100709ebc,100,fn_7100709ebc,unknown,game/ai?,O
-0x7100709f20,1752,fn_7100709f20,unknown,unknown,U
+0x7100709f20,1752,fn_7100709f20,unknown,unknown,O
 0x710070a5f8,356,fn_710070a5f8,unknown,unknown,O
 0x710070a75c,56,fn_710070a75c,unknown,unknown,O
 0x710070a794,28,CTentacle::refl_GetDynamicClass,reflection,game,O
@@ -818,7 +818,7 @@ address,size,name,name_source,subsystem,status
 0x71007253b8,600,fn_71007253b8,unknown,game/components?,O
 0x7100725610,436,CBillboardCollisionComponent_RemoveEntry,inferred,game/components?,O
 0x71007257c4,740,fn_71007257c4,unknown,game/components?,O
-0x7100725aa8,536,fn_7100725aa8,unknown,game/components?,U
+0x7100725aa8,536,fn_7100725aa8,unknown,game/components?,O
 0x7100725cc0,180,CBillboardCollisionComponent_MoveMappedKeyCountToId,inferred,game/components?,O
 0x7100725d74,952,fn_7100725d74,unknown,game/components?,O
 0x710072612c,704,fn_710072612c,unknown,game/components?,m
@@ -4383,7 +4383,7 @@ address,size,name,name_source,subsystem,status
 0x71007d21f0,172,fn_71007d21f0,unknown,game/components?,O
 0x71007d229c,220,fn_71007d229c,unknown,game/components?,O
 0x71007d2378,340,CElectrifyingAreaComponent_TestPositionAgainstAreaShape,inferred,game/components?,O
-0x71007d24cc,1288,fn_71007d24cc,unknown,game/components?,U
+0x71007d24cc,1288,fn_71007d24cc,unknown,game/components?,O
 0x71007d29d4,360,fn_71007d29d4,unknown,game/components?,O
 0x71007d2b3c,296,fn_71007d2b3c,unknown,game/components?,O
 0x71007d2c64,68,fn_71007d2c64,unknown,game/components?,O

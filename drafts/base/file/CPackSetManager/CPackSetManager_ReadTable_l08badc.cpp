@@ -93,7 +93,11 @@ struct UnkPathSetTable {
 
     // Adds a node for `name` at the front of its bucket and the end of the node list.
     UnkPathSetNode* Insert(const CFilePathStrId& name) {
-        UnkPathSetNode** bucket = bucket_count ? &buckets[name.Hash() % bucket_capacity] : nullptr;
+        UnkPathSetNode** bucket = nullptr;
+        if (bucket_count) {
+            u32 index = name.Hash() % bucket_capacity;
+            bucket = &buckets[index];
+        }
         UnkPathSetNode* chain = *bucket;
         void* memory = allocator->Allocate(sizeof(UnkPathSetNode), 8, flags);
         if (memory)
@@ -117,16 +121,19 @@ struct UnkPathSetTable {
         s32 n = paths.count;
         s32 i = 0;
         bool found = false;
-        while (i < n && !found) {
+        s32 index = 0;
+        while (!found && i < n) {
             found = fn_710008c174(reinterpret_cast<CRntVector<UnkPathIdMember>*>(&paths), i)->data == path.data;
-            if (!found)
+            if (found)
+                index = i;
+            else
                 ++i;
         }
         if (!found) {
-            i = n;
+            index = n;
             paths.Append(path);
         }
-        return i;
+        return index;
     }
 };
 
@@ -135,10 +142,9 @@ bool fn_710008badc(void* base_object, UnkOpenedFile* opened) {
     UnkPackSetTableFile* file = reinterpret_cast<UnkPackSetTableFile*>(opened);
     UnkTableReader reader;
     reader.file = file;
-    const u8* data = file->Data();
-    s64 size = file->Size();
-    reader.end = data + size;
-    reader.cur = data + 8;  // past the header
+    reader.cur = file->Data();
+    reader.end = reader.cur + file->Size();
+    reader.cur += 8;  // past the header
     s32 set_count;
     bool ok = reader.ReadS32(set_count);
     fn_710008c020(reinterpret_cast<char*>(self), set_count, set_count);

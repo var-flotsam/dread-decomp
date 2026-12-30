@@ -1580,8 +1580,8 @@ address,size,name,name_source,subsystem,status
 0x710006e588,8,fn_710006e588,unknown,unknown,O
 0x710006e590,532,fn_710006e590,unknown,unknown,O
 0x710006e7a4,348,fn_710006e7a4,unknown,unknown,O
-0x710006e900,852,fn_710006e900,unknown,unknown,U
-0x710006ec54,892,fn_710006ec54,unknown,unknown,U
+0x710006e900,852,fn_710006e900,unknown,unknown,O
+0x710006ec54,892,fn_710006ec54,unknown,unknown,O
 0x710006efd0,56,fn_710006efd0,unknown,unknown,O
 0x710006f008,56,fn_710006f008,unknown,unknown,O
 0x710006f040,4,fn_710006f040,unknown,unknown,O

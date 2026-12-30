@@ -32,12 +32,12 @@ struct UnkSinkParams_l6ff9c4 {
 };
 static_assert(__builtin_offsetof(UnkSinkParams_l6ff9c4, kind) == 0x38, "layout");
 
-struct UnkAIState_l6fe894;
 struct UnkReadyObject_l6fe894;
 struct UnkTU1118Stepper;
 struct UnkNavPath_b66a4;
 struct UnkNavKind2_b66a4;
-void fn_71006ffce4(UnkTU1119_l6ff9c4* self, f32 dt, CVector2D* pos);
+struct UnkMover_l6ffce4;
+void fn_71006ffce4(UnkMover_l6ffce4* self, f32 dt, CVector2D* pos);
 
 void fn_71006ff9c4(UnkTU1119_l6ff9c4* self, f32 dt) {
     UnkOverrides_l6ff9c4& overrides = self->overrides;
@@ -61,7 +61,7 @@ void fn_71006ff9c4(UnkTU1119_l6ff9c4* self, f32 dt) {
     }
     if (following) {
         if (self->field_0xac < 0 && !self->field_0x210)
-            fn_71006fc7c4(reinterpret_cast<UnkAIState_l6fe894*>(self),
+            fn_71006fc7c4(reinterpret_cast<UnkStartState_l6fc7c4*>(self),
                           reinterpret_cast<UnkReadyObject_l6fe894*>(fn_71006fce10(reinterpret_cast<UnkNavKind2_b66a4*>(self))));
         if (stop && !self->field_0xc8 && fn_71006fda48(self)) {
             self->field_0xf8 = 0;
@@ -93,7 +93,7 @@ void fn_71006ff9c4(UnkTU1119_l6ff9c4* self, f32 dt) {
             f32 dy = self->field_0xd4.y - now.y;
             self->field_0xe4.x = dx;
             self->field_0xe4.y = dy;
-            fn_71006ffce4(self, dt, &pos);
+            fn_71006ffce4(reinterpret_cast<UnkMover_l6ffce4*>(self), dt, &pos);
             fn_71007003b4(self, &pos);
         }
     } else {

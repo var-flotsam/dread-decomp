@@ -928,7 +928,7 @@ void fn_710031c530(UnkSmLockon_A1_b64* self) {
         if (!(*reinterpret_cast<BusyFn**>(ctrl))[0x60 / 8](ctrl))
             RequestState_A1_b64<7, 0x7fffffff>(&self->machine, 1);
     }
-    fn_710031c208(self);
+    fn_710031c208(reinterpret_cast<UnkMultiLockon_ovb0092*>(self));
 }
 
 // The same unit: the stop, after the base step: state 1, the gun kept at the start selected again (and

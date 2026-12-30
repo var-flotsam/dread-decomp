@@ -40,7 +40,7 @@ struct UnkFieldTable_l043a04 {
 
     UnkField_l043a04* End() { return fields + count; }
     UnkField_l043a04* Find(u64 key) {
-        for (u64 i = 0; i < count; ++i)
+        for (u32 i = 0; i < count; ++i)
             if (keys[i] == key)
                 return &fields[i];
         return End();
