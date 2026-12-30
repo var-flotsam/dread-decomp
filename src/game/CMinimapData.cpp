@@ -21,10 +21,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// The entry's out-of-line special members (declared as the generated src/clones/ ones are): the
-// move constructor, the destructor and the implicit default constructor run after zeroing.
-void fn_7100e50c98(void* self);
-
 // An entry of the array: a moving magnet surface (include/game/CMinimapData.h).
 using UnkMinimapEntry_0x138 = CMinimapData::SMovingMagnetSurfaceData;
 
@@ -36,7 +32,7 @@ void fn_7100e62e24(base::global::CRntVector<UnkMinimapEntry_0x138>* self, u32 n)
     for (u32 i = self->count; i < n; ++i) {
         UnkMinimapEntry_0x138* entry = &self->data[i];
         memset(entry, 0, sizeof(*entry));
-        fn_7100e50c98(entry);
+        new (entry) UnkMinimapEntry_0x138();
     }
     self->count = n;
 }

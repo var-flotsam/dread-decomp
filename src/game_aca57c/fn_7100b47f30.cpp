@@ -1,35 +1,41 @@
 // Deleting destructor of an object (vtable 0x7101a9cb48) holding a reference at 0xf0, over a
 // base (vtable 0x7101a9c8e0) with two strings (at 0x28, and one with inline storage at 0x70).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "UnkBufferString.h"
 #include "base/global/CRntString.h"
+#include "game/UnkBufferStringPool.h"
 #include "game/UnkTU1689.h"
 #include "game_s2/UnkRefObject.h"
 #include "types.h"
 
-struct UnkString {
-    u8 unk_0x0[0x48];
-
-    ~UnkString();
+// Laid out as src/game/UnkTU1689/UnkTU1689_Ctor_lb37c90.cpp has it.
+struct UnkNamedText_b47f30 {
+    u64 field_0x0;
+    u64 field_0x8;
+    u32 field_0x10;
+    base::global::CRntString name;  // 0x18
+    u32 field_0x48;
+    alignas(8) f32 scale[3];                        // 0x50
+    UnkBufferString<0x20, g_unk_7101a1b5a0> label;  // 0x60
+    u32 field_0xc8;
+    alignas(8) u32 field_0xd0;
+    bool field_0xd4;
+    bool field_0xd5;
 };
-inline UnkString::~UnkString() { CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(this)); }
+static_assert(sizeof(UnkNamedText_b47f30) == 0xd8, "UnkNamedText_b47f30 layout");
 
-struct UnkInlineString_b47f30 {
-    UnkString str;
-    u8 buffer[0x38];
-
-    ~UnkInlineString_b47f30() { CRntString_Clear(reinterpret_cast<base::global::CRntString*>(&str)); }
-};
-
-struct UnkStringBase {
+struct UnkNamedBase_b47f30 {
     void** vtable;
-    u8 unk_0x8[0x20];
-    UnkString field_0x28;
-    UnkInlineString_b47f30 field_0x70;
+    bool field_0x8;
+    UnkNamedText_b47f30 text;  // 0x10
+    u32 field_0xe8;
+    bool field_0xec;
 
-    ~UnkStringBase() { vtable = g_unk_7101a9c8e0 + 2; }
+    ~UnkNamedBase_b47f30() { vtable = g_unk_7101a9c8e0 + 2; }
 };
+static_assert(sizeof(UnkNamedBase_b47f30) == 0xf0, "UnkNamedBase_b47f30 layout");
 
-struct UnkStringHolder : UnkStringBase {
+struct UnkStringHolder : UnkNamedBase_b47f30 {
     UnkRefObject* field_0xf0;
 
     ~UnkStringHolder() {
@@ -42,8 +48,6 @@ struct UnkStringHolder : UnkStringBase {
 };
 static_assert(__builtin_offsetof(UnkStringHolder, field_0xf0) == 0xf0, "UnkStringHolder layout");
 
-// NON_MATCHING(minor): ours keeps the address of the string at 0x28 in a register across the
-// calls; the original keeps the one at 0x70 and recomputes the other.
 void fn_7100b47f30(UnkStringHolder* self) {
     self->~UnkStringHolder();
     operator delete(self);

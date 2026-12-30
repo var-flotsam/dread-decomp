@@ -36,26 +36,29 @@ struct UnkRecordIdArray {
     u32 count;
 };
 
-template <class Record>
-static inline void Clear(UnkRecordIdArray<Record>* self) {
+void fn_7100e4ed10(UnkRecordIdArray<UnkRecordA8_e4ed10>* self) {
     if (self->ids) {
-        for (u64 i = 0; i < self->count; ++i)
+        for (u32 i = 0; i < self->count; ++i)
             self->ids[i].~UnkStrIdTwoStep();
     }
     if (self->records) {
-        for (u64 i = 0; i < self->count; ++i)
-            self->records[i].~Record();
+        for (u32 i = 0; i < self->count; ++i)
+            self->records[i].~UnkRecordA8_e4ed10();
     }
     self->count = 0;
 }
 
-// NON_MATCHING(minor): in the records loop the original addresses the record's fields from
-// its last array's allocator (record + 0x90); ours from the record itself, which takes one more
-// register.
-void fn_7100e4ed10(UnkRecordIdArray<UnkRecordA8_e4ed10>* self) { Clear(self); }
-// NON_MATCHING(minor): as fn_7100e4ed10 (the original's base is record + 0x60, ours
-// record + 0x38).
-void fn_7100e4eb8c(UnkRecordIdArray<UnkRecord80_7100e4ed10>* self) { Clear(self); }
+void fn_7100e4eb8c(UnkRecordIdArray<UnkRecord80_7100e4ed10>* self) {
+    if (self->ids) {
+        for (u32 i = 0; i < self->count; ++i)
+            self->ids[i].~UnkStrIdTwoStep();
+    }
+    if (self->records) {
+        for (u32 i = 0; i < self->count; ++i)
+            self->records[i].~UnkRecord80_7100e4ed10();
+    }
+    self->count = 0;
+}
 
 // Destructor of a record of two string ids (0x0, 0x18) and two arrays (0x20, 0x48).
 struct UnkIdsArraysRecord {
