@@ -9,17 +9,8 @@
 #include "game/UnkTU109.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "game/logic/collision/CShape.h"
+#include "game/logic/collision/UnkPolygonCollectionShape_b42a3.h"
 #include "types.h"
-
-struct UnkPolygonElem_b42a3;
-
-struct UnkPolygonCollectionShape_b42a3 {
-    void* vtable;
-    u8 unk_0x8[0xa0];
-    u8 field_0xa8[0x40];
-    bool field_0xe8;
-    base::global::CRntVector<UnkPolygonElem_b42a3*> field_0xf0;
-};
 
 // Signatures as src/reflection/game_logic_collision_CPolygonCollectionShape.cpp declares them.
 void fn_7100d665c8(void* dst, const void* src) {

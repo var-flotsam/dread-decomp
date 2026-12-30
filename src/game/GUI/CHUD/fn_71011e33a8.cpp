@@ -15,7 +15,7 @@ struct UnkHudOwned_33a8 {
     virtual void vf_0x10();
 };
 
-// An owning pointer, as src/game/GUI/CHUD/CHUD_PushOwned.cpp spells it.
+// An owning pointer, as UnkHudOwnedPtr of game/GUI/UnkHudOwnedPtr.h.
 struct UnkHudOwnedRef_33a8 {
     UnkHudOwned_33a8* ptr;
     explicit UnkHudOwnedRef_33a8(UnkHudOwned_33a8* p) : ptr(p) {}

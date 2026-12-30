@@ -14,6 +14,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkGuiValue_71011bd280.h"
 #include "game/UnkTU2732.h"
 #include "game/UnkTU2754.h"
 #include "game/UnkTU39.h"
@@ -23,7 +24,6 @@
 using base::global::CRntSmallDictionary;
 using base::global::CRntString;
 using base::global::CStrId;
-using FilePathId = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 extern void* g_unk_7101cb5868[];  // the root's vtable
 extern char g_unk_7101cb5888[];
@@ -41,16 +41,8 @@ void fn_71011b2e44(char* self);
 struct UnkRefList_l1b2cf0;
 void fn_71011b2cf0(UnkRefList_l1b2cf0* self);
 
-// The entry a node takes over.
-struct UnkGuiEntry_b0209 {
-    FilePathId path;
-    base::global::CRntString text;  // 0x8
-    u32 field_0x38;
-    u8 field_0x3c;
-};
-
 // The text entries by name.
-using UnkGuiTextMap_b0209 = base::global::CRntDictionary<CStrId, UnkGuiEntry_b0209>;
+using UnkGuiTextMap_b0209 = base::global::CRntDictionary<CStrId, UnkGuiValue_71011bd280>;
 using UnkGuiTextNode_b0209 = UnkGuiTextMap_b0209::TNode;
 void fn_71011bbe4c(UnkGuiTextNode_b0209* self);
 

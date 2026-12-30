@@ -11,7 +11,7 @@ using base::global::StringPoolEntry;
 using base::global::StringPool;
 
 // A file-path id copied in: `data` is read before `other.data`, and the released id is reloaded
-// for the release call (as CBlendSpaceResource_Assign.cpp's UnkBlendPathId).
+// for the release call (as UnkFilePathId_710000e1b8 of base/animation/UnkBlendTarget_710000e1b8.h).
 struct UnkStandaloneFxPath {
     StringPoolEntry* data;
 

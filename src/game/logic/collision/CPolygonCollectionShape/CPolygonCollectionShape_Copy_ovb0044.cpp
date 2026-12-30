@@ -6,28 +6,21 @@
 #include "game/UnkTU109.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "game/logic/collision/CShape.h"
+#include "game/logic/collision/UnkPolygonCollectionShape_b42a3.h"
 #include "types.h"
 
-struct UnkPolygonElem_ovb0044;
-struct UnkPolygonCollectionShape_b42a3;  // CPolygonCollectionShape_b42.cpp
-
-struct UnkPolygonShape_ovb0044 {
-    void* vtable;
-    u8 unk_0x8[0xa0];
-    u8 field_0xa8[0x40];
-    bool field_0xe8;
-    base::global::CRntVector<UnkPolygonElem_ovb0044*> field_0xf0;
-};
+struct UnkPolygonShape_ovb0044;
 
 // The copy constructor: the base shape copied, the vtable, the polygon list at +0xa8 copied, the
 // flag at +0xe8, and an empty array (allocator flags 7) at +0xf0.
-void CPolygonCollectionShape_CopyConstruct(UnkPolygonShape_ovb0044* self, const UnkPolygonShape_ovb0044* other) {
-    fn_7100d6c0e4(reinterpret_cast<UnkPolygonCollectionShape_b42a3*>(self),
-                  reinterpret_cast<const UnkPolygonCollectionShape_b42a3*>(other));
+void CPolygonCollectionShape_CopyConstruct(UnkPolygonShape_ovb0044* self_, const UnkPolygonShape_ovb0044* other_) {
+    auto* self = reinterpret_cast<UnkPolygonCollectionShape_b42a3*>(self_);
+    auto* other = reinterpret_cast<const UnkPolygonCollectionShape_b42a3*>(other_);
+    fn_7100d6c0e4(self, other);
     self->vtable = g_unk_7101aa8b80 + 0x10;
     fn_7100123f1c(self->field_0xa8, other->field_0xa8);
     self->field_0xe8 = other->field_0xe8;
-    new (&self->field_0xf0) base::global::CRntVector<UnkPolygonElem_ovb0044*>(7);
+    new (&self->field_0xf0) base::global::CRntVector<UnkPolygonElem_b42a3*>(7);
 }
 
 // A polygon: its point array (data, count, capacity, ..., allocator at +0x20) and the rest.

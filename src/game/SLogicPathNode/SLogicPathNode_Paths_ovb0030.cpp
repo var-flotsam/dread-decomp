@@ -20,6 +20,7 @@
 #include "game/SLogicPathNode.h"
 #include "game/UnkPathBox.h"
 #include "game/UnkPathLink.h"
+#include "game/UnkPathPoints.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU2563.h"
 #include "game_s2/UnkItem50.h"
@@ -39,31 +40,6 @@ extern void* g_unk_7101cac898[];
 
 using base::math::CVector3D;
 
-// A point of a list: polymorphic, 0x20 bytes.
-struct UnkPathNodePoint {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual const CVector3D* GetPos();
-    u8 pad_0x8[0x18];
-};
-
-// A list of points with cached bounds (slot 7 returns them).
-struct UnkPathPoints {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual const UnkPathBox* GetBounds();
-    base::global::CRntVector<UnkPathNodePoint> points;
-    bool dirty;  // 0x30
-    UnkPathBox bounds;  // 0x34
-};
-static_assert(sizeof(UnkPathPoints) == 0x50, "UnkPathPoints layout");
-
 struct UnkPathShapes {
     u64 field_0x0;
     u64 field_0x8;
@@ -78,7 +54,7 @@ const UnkPathBox* fn_710105a460(UnkPathShapes* self) {
     if (self->dirty) {
         self->bounds.Reset();
         for (UnkPathPoints* it = self->shapes.data; it != self->shapes.data + self->shapes.count; ++it) {
-            const UnkPathBox* b = it->GetBounds();
+            const UnkPathBox* b = it->vf_0x38();
             self->bounds.Add(b->min, b->max);
         }
         self->dirty = false;
@@ -92,8 +68,8 @@ f32 fn_71010598e0(UnkPathPoints* self, u32 a, u32 b) {
     u32 lo = b < a ? b : a;
     f32 length = 0.0f;
     for (u32 i = lo; i < hi; ++i) {
-        const CVector3D* p = self->points.data[i].GetPos();
-        const CVector3D* q = self->points.data[i + 1].GetPos();
+        const CVector3D* p = self->points.data[i].vf_0x18();
+        const CVector3D* q = self->points.data[i + 1].vf_0x18();
         f32 dx = p->x - q->x;
         f32 dy = p->y - q->y;
         f32 dz = p->z - q->z;

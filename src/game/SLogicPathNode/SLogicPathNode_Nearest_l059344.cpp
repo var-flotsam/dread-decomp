@@ -1,39 +1,13 @@
 // SLogicPathNode unit (2657): the nearest point to p on one point list: the segment it lies on, the
 // parameter along that segment and (optionally) the distance.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
-#include "game/UnkPathBox.h"
+#include "game/UnkPathPoints.h"
 #include "game/UnkTU53.h"
 #include "types.h"
 
 using base::math::CVector3D;
-
-// A point of a list: polymorphic, 0x20 bytes.
-struct UnkPathNodePoint {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual const CVector3D* GetPos();
-    u8 pad_0x8[0x18];
-};
-
-// A list of points with cached bounds (slot 7 returns them).
-struct UnkPathPoints {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual const UnkPathBox* GetBounds();
-    base::global::CRntVector<UnkPathNodePoint> points;
-    bool dirty;  // 0x30
-    UnkPathBox bounds;  // 0x34
-};
-static_assert(sizeof(UnkPathPoints) == 0x50, "UnkPathPoints layout");
 
 struct UnkVec3_71001262e0;
 
@@ -45,8 +19,8 @@ void fn_7101059344(UnkPathPoints* self, const CVector3D* p, s32* segment, f32* t
     s32 last = self->points.count - 1;
     f32 best = 3.4028235e38f;
     for (s32 i = 0; i < last; ++i) {
-        const CVector3D* a = self->points.data[i].GetPos();
-        const CVector3D* b = self->points.data[i + 1].GetPos();
+        const CVector3D* a = self->points.data[i].vf_0x18();
+        const CVector3D* b = self->points.data[i + 1].vf_0x18();
         CVector3D closest;
         closest.x = 0.0f;
         closest.y = 0.0f;
