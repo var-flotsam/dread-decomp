@@ -2,6 +2,7 @@
 // then by the object's frame, or (-1, -1) when there is none.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "game/GUI/UnkGridSize_ovb0043.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiFrames.h"
 #include "game/UnkGuiRoot.h"
@@ -30,24 +31,6 @@ struct UnkSpriteGrid_ovb0043 {
     u8 pad_0x1a8[0x2c];
     u32 columns;  // 0x1d4
     u32 rows;  // 0x1d8
-};
-
-// A size whose assignment copies the two components one by one.
-struct UnkGridSize_ovb0043 {
-    f32 x;
-    f32 y;
-    UnkGridSize_ovb0043(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkGridSize_ovb0043(const UnkGridSize_ovb0043& other) : x(other.x), y(other.y) {}
-    UnkGridSize_ovb0043& operator=(const UnkGridSize_ovb0043& other) {
-        x = other.x;
-        y = other.y;
-        return *this;
-    }
-    UnkGridSize_ovb0043& operator=(const UnkLabelVec2& other) {
-        x = other.x;
-        y = other.y;
-        return *this;
-    }
 };
 
 // The model's texture size (width and height), scaled by the model and then by the frame `frame`.

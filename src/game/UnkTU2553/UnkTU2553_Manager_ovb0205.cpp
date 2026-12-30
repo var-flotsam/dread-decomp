@@ -39,6 +39,7 @@
 #include "game/UnkItemProperties.h"
 #include "game/UnkModel.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkSmallFunction_b205.h"
 #include "game/UnkSubAreaGuiCache.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1102.h"
@@ -147,34 +148,15 @@ void fn_7100df2acc(UnkGameManager* manager) {
 }
 
 // ---- fn_7100dec69c
-struct UnkSmallFunction_b205 {
-    struct Callable {
-        char* vtable;
-        u64 a;
-        u64 b;
-    };
-    union {
-        Callable buf;
-        u8 raw[0x20];
-    };
-    UnkBoundCallableBase* target;
-    u64 field_0x28;
-    ~UnkSmallFunction_b205() {
-        if (reinterpret_cast<void*>(this) == reinterpret_cast<void*>(target))
-            target->Destroy();
-        else if (target)
-            target->DestroyDeallocate();
-    }
-};
 void fn_7100d8be38(void* self, f32 t);
 
 void fn_7100dec69c(UnkGameManager* self, f32 value, bool flag) {
     {
         UnkSmallFunction_b205 f;
         f.buf.vtable = g_unk_7101aa87e8 + 0x10;
-        f.buf.a = 0xa0;
-        f.buf.b = 1;
-        f.target = reinterpret_cast<UnkBoundCallableBase*>(&f);
+        f.buf.field_0x8 = 0xa0;
+        f.buf.field_0x10 = 1;
+        f.callable = reinterpret_cast<UnkBoundCallableBase*>(&f);
         fn_7100dec38c(self, &f, value, flag, true, true);
     }
     fn_7100d8be38(self->field_0x2848, value);

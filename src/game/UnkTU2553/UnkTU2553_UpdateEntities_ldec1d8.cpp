@@ -7,31 +7,11 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkBoundFunction.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSmallFunction_b205.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
-
-// A std::function-like holder of a virtual member function pointer, kept in its small buffer.
-struct UnkSmallFunction_b205 {
-    struct Callable {
-        char* vtable;
-        u64 a;
-        u64 b;
-    };
-    union {
-        Callable buf;
-        u8 raw[0x20];
-    };
-    UnkBoundCallableBase* target;
-    u64 field_0x28;
-    ~UnkSmallFunction_b205() {
-        if (reinterpret_cast<void*>(this) == reinterpret_cast<void*>(target))
-            target->Destroy();
-        else if (target)
-            target->DestroyDeallocate();
-    }
-};
 
 // An entity as far as this reads it: its +0xa8 virtual says whether it is stepped.
 struct UnkEntity_ldec1d8 : base::reflection::ReflectedObject {
@@ -96,17 +76,17 @@ void fn_7100dec1d8(UnkGameManager* self, f32 value, bool flag) {
     {
         UnkSmallFunction_b205 f;
         f.buf.vtable = g_unk_7101aa87e8 + 0x10;
-        f.buf.a = 0x98;
-        f.buf.b = 1;
-        f.target = reinterpret_cast<UnkBoundCallableBase*>(&f);
+        f.buf.field_0x8 = 0x98;
+        f.buf.field_0x10 = 1;
+        f.callable = reinterpret_cast<UnkBoundCallableBase*>(&f);
         fn_7100dec38c(self, &f, value, flag, false, false);
     }
     {
         UnkSmallFunction_b205 f;
         f.buf.vtable = g_unk_7101aa87e8 + 0x10;
-        f.buf.a = 0x98;
-        f.buf.b = 1;
-        f.target = reinterpret_cast<UnkBoundCallableBase*>(&f);
+        f.buf.field_0x8 = 0x98;
+        f.buf.field_0x10 = 1;
+        f.callable = reinterpret_cast<UnkBoundCallableBase*>(&f);
         fn_7100d8bbac(self->field_0x2848, &f, value);
     }
     UnkEntityOwner_ldec1d8* owner = reinterpret_cast<UnkEntityOwner_ldec1d8*>(self);

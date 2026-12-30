@@ -2,27 +2,12 @@
 // (once, back and forth, or looping), copies the new frame's three words and updates the path query at
 // +0x150.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkObject_7100701560.h"
 #include "game/UnkTU1130.h"
 #include "types.h"
 
+struct UnkFrameSource_l701560;
 struct UnkSelf_nq41;
-
-struct UnkFrameWords_l701560 {
-    u32 x;
-    u32 y;
-    u32 z;
-};
-
-// A frame source: its frame lists, their lengths and each frame's words.
-struct UnkFrameSource_l701560 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual const UnkFrameWords_l701560* GetWords();          // 0x18
-    virtual void vf_0x20();
-    virtual u32 GetCount();                                   // 0x28
-    virtual UnkFrameSource_l701560* GetChild(u32 index);      // 0x30
-};
 
 // A callback with its context, cleared once it has run.
 struct UnkCallback_l701560 {
@@ -46,7 +31,7 @@ enum UnkStepMode_l701560 : s32 {
 struct UnkUnit1120Object_l701560 {
     u8 pad_0x0[0x30];
     void* field_0x30;
-    UnkFrameWords_l701560 words;  // 0x38
+    UnkWords_7100701560 words;  // 0x38
     u8 pad_0x44[0x14];
     UnkCallback_l701560 finished;                      // 0x58
     u8 pad_0x68[0x9c];
@@ -62,11 +47,12 @@ static_assert(__builtin_offsetof(UnkUnit1120Object_l701560, mode) == 0x104, "lay
 static_assert(__builtin_offsetof(UnkUnit1120Object_l701560, frame) == 0x38190, "layout");
 static_assert(__builtin_offsetof(UnkUnit1120Object_l701560, reverse) == 0x381b8, "layout");
 
-static inline u32 FrameCount(UnkFrameSource_l701560* source) {
-    return source->GetChild(0)->GetCount();
+static inline u32 FrameCount(UnkObject_7100701560* source) {
+    return source->vf_0x30(0)->vf_0x28();
 }
 
-bool fn_7100701560(UnkUnit1120Object_l701560* self, UnkFrameSource_l701560* source) {
+bool fn_7100701560(UnkUnit1120Object_l701560* self, UnkFrameSource_l701560* source_) {
+    auto* source = reinterpret_cast<UnkObject_7100701560*>(source_);
     if (!source)
         return false;
     if (!self->playing || self->mode == kStepOnce) {
@@ -89,10 +75,10 @@ bool fn_7100701560(UnkUnit1120Object_l701560* self, UnkFrameSource_l701560* sour
         if (next >= FrameCount(source))
             self->frame = 0;
     }
-    const UnkFrameWords_l701560* words = source->GetChild(0)->GetChild(self->frame)->GetWords();
-    self->words.x = words->x;
-    self->words.y = words->y;
-    self->words.z = words->z;
+    const UnkWords_7100701560* words = source->vf_0x30(0)->vf_0x30(self->frame)->vf_0x18();
+    self->words.field_0x0 = words->field_0x0;
+    self->words.field_0x4 = words->field_0x4;
+    self->words.field_0x8 = words->field_0x8;
     fn_71007071e0(reinterpret_cast<UnkSelf_nq41*>(self->query));
     return true;
 }

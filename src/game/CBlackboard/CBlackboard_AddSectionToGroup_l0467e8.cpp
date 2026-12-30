@@ -7,6 +7,7 @@
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
+#include "game/UnkSectionGroup_b0026.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -21,25 +22,7 @@ struct UnkMovedId_b62a1;
 using UnkMovedStrId_b62a1 = UnkMovedId_b62a1<g_string_pool>;
 void fn_71000d97fc(UnkKeyedArray_b62a1<UnkMovedStrId_b62a1>* self, u32 capacity);
 
-using UnkNameSet_b0026 = base::global::CRntSmallDictionary<CStrId, CStrId>;
-
-// A named group of sections (created by fn_71010486bc): the names it takes sections under and
-// the sections it holds; a section's field_0x10 points at its group.
-struct UnkSectionGroup_b0026 {
-    CBlackboard* owner;
-    CStrId name;
-    UnkNameSet_b0026 names;          // 0x10
-    UnkSectionArray_b0026 sections;  // 0x38
-    bool field_0x60;
-
-    UnkSectionGroup_b0026(CBlackboard* owner_, const CStrId& name_)
-        : owner(owner_), name(name_), names(0xe), sections(0x15) {
-        field_0x60 = false;
-    }
-};
-static_assert(sizeof(UnkSectionGroup_b0026) == 0x68, "layout");
-
-static inline void Reserve(UnkNameSet_b0026& names, u32 capacity) {
+static inline void Reserve(base::global::CRntSmallDictionary<CStrId, CStrId>& names, u32 capacity) {
     fn_71000d97fc(reinterpret_cast<UnkKeyedArray_b62a1<UnkMovedStrId_b62a1>*>(&names), capacity);
 }
 
@@ -47,7 +30,7 @@ static inline void Reserve(UnkSectionArray_b0026& sections, u32 capacity) {
     reinterpret_cast<base::UnkCloneKeyedArray<UnkClone_fn_710104afb4>&>(sections).Reserve(capacity);
 }
 
-inline bool HasKey_l0467e8(const UnkNameSet_b0026& map, const CStrId& key) {
+inline bool HasKey_l0467e8(const base::global::CRntSmallDictionary<CStrId, CStrId>& map, const CStrId& key) {
     return map.Find(key) != map.End();
 }
 
