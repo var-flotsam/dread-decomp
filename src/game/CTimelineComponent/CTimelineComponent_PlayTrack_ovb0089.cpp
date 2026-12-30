@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
@@ -22,19 +23,14 @@ struct UnkPlayTimelineTrack_ovb0089 {
     UnkTimelineNameData_ovb0089* timeline;
 };
 
-struct UnkTimelineOwnerActor_ovb0089 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;
-};
-
 struct UnkTimelinePlayer_ovb0089 {
     u8 pad_0x0[0x30];
-    UnkTimelineOwnerActor_ovb0089* owner;
+    UnkActor* owner;
     u8 pad_0x38[0xe8 - 0x38];
     UnkPlayTimelineTrack_ovb0089* current;  // 0xe8
 };
 
-bool fn_7100c45dc8(UnkPlayTimelineTrack_ovb0089* track, UnkTimelineOwnerActor_ovb0089* owner);
+bool fn_7100c45dc8(UnkPlayTimelineTrack_ovb0089* track, UnkActor* owner);
 
 static inline void Play(UnkTimelinePlayer_ovb0089* self, u64* key, u32* mask, u64 id) {
     *key = id;
@@ -43,7 +39,7 @@ static inline void Play(UnkTimelinePlayer_ovb0089* self, u64* key, u32* mask, u6
 }
 
 void fn_7100a2b564(UnkTimelinePlayer_ovb0089* self) {
-    UnkAnimationComponent* animation = self->owner->animation;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!animation)
         return;
     alignas(8) u32 mask;
