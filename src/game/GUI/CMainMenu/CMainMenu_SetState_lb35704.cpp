@@ -9,7 +9,7 @@
 #include "game/GUI/CMainMenu.h"
 #include "game/GUI/CMainMenuComposition.h"
 #include "game/GUI/CSlotSelectedComposition.h"
-#include "game/GUI/UnkGuiObjectSub_0x118.h"
+#include "game/GUI/UnkGuiObject_7100b364dc.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "types.h"
@@ -27,27 +27,6 @@ struct UnkMenuState_lb35704 {
     virtual void OnEnter(void* menu);
     virtual void vf_0x20();
     virtual void OnExit(void* menu);
-};
-
-struct UnkMenuPanelInfo_lb35704 {
-    s32 count;
-};
-
-struct UnkMenuPanelHandle_lb35704 {
-    UnkMenuPanelInfo_lb35704* info;
-    u8 pad_0x8[9];
-    bool field_0x11;
-};
-
-struct UnkMenuPanel_lb35704 {
-    virtual const base::reflection::CClass* GetClass();
-    u8 pad_0x8[0x28];
-    UnkMenuPanelHandle_lb35704* handle;  // 0x30
-
-    UnkGuiObjectSub_0x118* GetFocusTarget() {
-        using Fn = UnkGuiObjectSub_0x118* (*)(UnkMenuPanel_lb35704*);
-        return (*reinterpret_cast<Fn**>(this))[0x1f8 / 8](this);
-    }
 };
 
 struct UnkMenuAnimated_lb35704 {
@@ -95,10 +74,11 @@ static inline UnkGuiDisplayObject* As(UnkGuiDisplayObject* obj) {
 }
 
 // Takes the panel's focus set when the panel is usable and no set is held yet; returns whether it did.
-static inline bool TakeFocus(UnkMainMenu_lb35704* self, UnkMenuPanel_lb35704* panel) {
-    if (panel && panel->handle && panel->handle->info->count >= 2 && !panel->handle->field_0x11 && !self->focus_in) {
+static inline bool TakeFocus(UnkMainMenu_lb35704* self, UnkGuiObject_7100b364dc* panel) {
+    if (panel && panel->field_0x30 && panel->field_0x30->field_0x0->field_0x0 >= 2 &&
+        !panel->field_0x30->field_0x11 && !self->focus_in) {
         fn_710002fd10(&g_unk_717271e8f8->field_0xca8, &g_unk_7172763718);
-        UnkGuiObjectSub_0x118* focus_target = panel->GetFocusTarget();
+        UnkGuiObjectSub_0x118* focus_target = panel->vf_0x1f8();
         if (self->focus_in) {
             fn_71004f3ea4(self->focus_in, &self->focus_in);
             self->focus_in = nullptr;
@@ -138,7 +118,7 @@ static inline void EnterNext(UnkMainMenu_lb35704* self) {
                 panel = fn_71011d94d4(self->display, CStrId("Logo", true));
         }
         fn_71011cdce8(self->display, true);
-        if (TakeFocus(self, reinterpret_cast<UnkMenuPanel_lb35704*>(panel)))
+        if (TakeFocus(self, reinterpret_cast<UnkGuiObject_7100b364dc*>(panel)))
             return;
     }
     fn_71011cf2a4(self->display, true);

@@ -23,6 +23,7 @@
 #include "game/CScenario.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkDemolitionBlockLifeTU.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1730.h"
@@ -39,26 +40,11 @@
 #include "game/UnkActionSend.h"
 #include "types.h"
 
-using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
 using base::global::StrIdBase;
 using base::global::StringPoolEntry;
 using base::math::CVector4D;
-
-// The unit's data (its statics, merged into one block).
-struct UnkDemolitionBlockLifeTU {
-    UnkTUHeader header;
-    CStrId destroyed;               // 0x18
-    CStrId explosion;               // 0x20
-    CStrId material;                // 0x28
-    CFilePathStrId dissolve_fx;     // 0x30
-    u64 field_0x38;
-    CRntString phase_one_two_sound;  // 0x40
-    CRntString phase_one_one_sound;  // 0x70
-    CRntString phase_two_one_sound;  // 0xa0
-    UnkReflType type;  // 0xd0
-};
 
 extern const u64 g_unk_710164b010;
 extern const u64 g_unk_710164b018;

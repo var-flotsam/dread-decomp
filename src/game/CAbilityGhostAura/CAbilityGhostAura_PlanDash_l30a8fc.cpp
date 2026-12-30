@@ -24,6 +24,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkGhostAuraPoint_l308a90.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkMoveSpeedParams.h"
 #include "game/UnkTU1501.h"
@@ -45,23 +46,10 @@ struct UnkGhostAura_l30c1c0;
 struct UnkGloveState_l9a9784;
 struct UnkGrappleComponent;
 
-// One recorded position, with the distance walked when it was recorded.
-struct UnkGhostAuraTrailPoint_l308a90 {
-    base::math::Vector3 pos;
-    f32 walked;
-    bool field_0x10;
-    bool field_0x11;
-
-    UnkGhostAuraTrailPoint_l308a90(const base::math::Vector3& pos, f32 walked, bool flag)
-        : pos(pos), walked(walked), field_0x10(flag), field_0x11(false) {}
-};
-
-using UnkGhostAuraTrail_l308a90 = base::global::CRntVector<UnkGhostAuraTrailPoint_l308a90>;
-
 f32 fn_7100f0e4cc(char* p0);
 void fn_7100314c88(base::global::CRntVector<UnkGhostAuraEntry_b0040>* self, u32 n);
 void fn_710030c1c0(UnkGhostAura_l30c1c0* self, s32* side, base::math::Vector3* out);
-void fn_710030c340(UnkSelf_710030c0c0* self, u32 a1, void* a2, f32 f, void* a3, UnkGhostAuraTrail_l308a90* trail);
+void fn_710030c340(UnkSelf_710030c0c0* self, u32 a1, void* a2, f32 f, void* a3, UnkGhostAuraPoints_l308a90* trail);
 void fn_710030c7a8(UnkDash_l30c7a8* self);
 bool fn_710081b434(UnkGrappleComponent* self);
 bool fn_710098abc0(UnkAirState_l989278* self, const UnkAirWords_B71a6* words, UnkAirRequest_B71a6* req, bool a,
@@ -183,7 +171,7 @@ struct UnkAura_l30a8fc {
     u8 pad_0x0[0xc0];
     UnkAuraLink_l30a8fc* link;  // 0xc0
     u8 pad_0xc8[0x3c8 - 0xc8];
-    UnkGhostAuraTrail_l308a90 trail;  // 0x3c8
+    UnkGhostAuraPoints_l308a90 trail;  // 0x3c8
     u8 pad_0x3f0[0x408 - 0x3f0];
     Vector3 direction;  // 0x408
     u8 pad_0x414[0x438 - 0x414];
@@ -224,7 +212,7 @@ static inline const UnkGhostAuraTunables_l30a8fc& Tunables() {
 }
 
 // CRntVector's append, growing to the next multiple of the step when full.
-static inline void Append(UnkGhostAuraTrail_l308a90* trail, const UnkGhostAuraTrailPoint_l308a90& value) {
+static inline void Append(UnkGhostAuraPoints_l308a90* trail, const UnkGhostAuraPoint_l308a90& value) {
     u32 n = trail->count;
     u32 cap = trail->capacity;
     u32 new_capacity = cap;
@@ -233,41 +221,41 @@ static inline void Append(UnkGhostAuraTrail_l308a90* trail, const UnkGhostAuraTr
     if ((s32)n >= (s32)new_capacity)
         for (;;) {
         }
-    UnkGhostAuraTrailPoint_l308a90* p;
+    UnkGhostAuraPoint_l308a90* p;
     if (cap >= new_capacity) {
         p = trail->data;
     } else {
-        p = static_cast<UnkGhostAuraTrailPoint_l308a90*>(
-            trail->allocator->Allocate((u64)new_capacity * sizeof(UnkGhostAuraTrailPoint_l308a90), 8, trail->flags));
+        p = static_cast<UnkGhostAuraPoint_l308a90*>(
+            trail->allocator->Allocate((u64)new_capacity * sizeof(UnkGhostAuraPoint_l308a90), 8, trail->flags));
         if (trail->data) {
-            UnkGhostAuraTrailPoint_l308a90* src = trail->data;
-            UnkGhostAuraTrailPoint_l308a90* dst = p;
+            UnkGhostAuraPoint_l308a90* src = trail->data;
+            UnkGhostAuraPoint_l308a90* dst = p;
             for (u32 i = 0; i < trail->count; ++i, ++dst, ++src)
-                new (dst) UnkGhostAuraTrailPoint_l308a90(*src);
+                new (dst) UnkGhostAuraPoint_l308a90(*src);
             trail->allocator->Free(trail->data);
         }
         n = trail->count;
         trail->data = p;
         trail->capacity = new_capacity;
     }
-    new (&p[n]) UnkGhostAuraTrailPoint_l308a90(value);
+    new (&p[n]) UnkGhostAuraPoint_l308a90(value);
     ++trail->count;
 }
 
 // The trail's element at `index`, growing the trail to hold it when it grows on access.
-static inline UnkGhostAuraTrailPoint_l308a90& At(UnkGhostAuraTrail_l308a90* trail, u32 index) {
+static inline UnkGhostAuraPoint_l308a90& At(UnkGhostAuraPoints_l308a90* trail, u32 index) {
     if (trail->grow_on_access && index >= trail->count) {
         u32 cap = trail->capacity;
         if (cap <= index && trail->step != 0) {
             u32 new_capacity = trail->GrownCapacity(index);
             if (cap < new_capacity) {
-                auto* p = static_cast<UnkGhostAuraTrailPoint_l308a90*>(trail->allocator->Allocate(
-                    (u64)new_capacity * sizeof(UnkGhostAuraTrailPoint_l308a90), 8, trail->flags));
+                auto* p = static_cast<UnkGhostAuraPoint_l308a90*>(trail->allocator->Allocate(
+                    (u64)new_capacity * sizeof(UnkGhostAuraPoint_l308a90), 8, trail->flags));
                 if (trail->data) {
-                    UnkGhostAuraTrailPoint_l308a90* src = trail->data;
-                    UnkGhostAuraTrailPoint_l308a90* dst = p;
+                    UnkGhostAuraPoint_l308a90* src = trail->data;
+                    UnkGhostAuraPoint_l308a90* dst = p;
                     for (u32 i = 0; i < trail->count; ++i, ++dst, ++src)
-                        new (dst) UnkGhostAuraTrailPoint_l308a90(*src);
+                        new (dst) UnkGhostAuraPoint_l308a90(*src);
                     trail->allocator->Free(trail->data);
                 }
                 trail->data = p;
@@ -279,7 +267,7 @@ static inline UnkGhostAuraTrailPoint_l308a90& At(UnkGhostAuraTrail_l308a90* trai
     return trail->data[index];
 }
 
-static inline u32 Count(const UnkGhostAuraTrail_l308a90* trail) {
+static inline u32 Count(const UnkGhostAuraPoints_l308a90* trail) {
     return trail->count;
 }
 
@@ -369,7 +357,7 @@ void fn_710030a8fc(UnkGhostAura_l30ba88* aura) {
     self->field_0x458 = 0.0f;
     self->field_0x4a0 = false;
     self->field_0x4a1 = false;
-    UnkGhostAuraTrail_l308a90* trail = &self->trail;
+    UnkGhostAuraPoints_l308a90* trail = &self->trail;
     trail->Clear();
     if (back)
         self->dashes = 0;
@@ -390,8 +378,8 @@ void fn_710030a8fc(UnkGhostAura_l30ba88* aura) {
         self->length = 0.0f;
         self->dashes = 0;
         self->field_0x494 = self->field_0x495 = probed;
-        Append(trail, UnkGhostAuraTrailPoint_l308a90(pos, 0.0f, probed));
-        Append(trail, UnkGhostAuraTrailPoint_l308a90(pos, self->length, probed));
+        Append(trail, UnkGhostAuraPoint_l308a90(pos, 0.0f, probed));
+        Append(trail, UnkGhostAuraPoint_l308a90(pos, self->length, probed));
         self->is_short = true;
     }
 
@@ -409,13 +397,13 @@ void fn_710030a8fc(UnkGhostAura_l30ba88* aura) {
     self->to_edge = false;
     self->to_magnet = false;
     if (UnkAuraMoveState_l30a8fc* air = base::FindState(movement->states, 1)) {
-        UnkGhostAuraTrailPoint_l308a90& end = At(trail, Count(trail) - 1);
-        UnkGhostAuraTrailPoint_l308a90& before = At(trail, Count(trail) > 1 ? Count(trail) - 2 : 0);
+        UnkGhostAuraPoint_l308a90& end = At(trail, Count(trail) - 1);
+        UnkGhostAuraPoint_l308a90& before = At(trail, Count(trail) > 1 ? Count(trail) - 2 : 0);
         UnkHangParams_l30a8fc params;
         if (fn_710098afac(reinterpret_cast<UnkGloveState_l9a9784*>(air), &end.pos, &self->direction, &params)) {
             self->to_edge = true;
             end.pos = params.position;
-            end.walked = before.walked + Distance(end.pos, before.pos);
+            end.distance = before.distance + Distance(end.pos, before.pos);
         }
         UnkAirRequest_B71a6 request;
         if (fn_710098abc0(reinterpret_cast<UnkAirState_l989278*>(air), reinterpret_cast<const UnkAirWords_B71a6*>(&end),

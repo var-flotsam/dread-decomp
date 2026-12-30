@@ -4,6 +4,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkPackRef_b0163.h"
+#include "game/UnkRefPtr_b0188.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2668.h"
 #include "game/UnkTU2730.h"
@@ -11,41 +12,9 @@
 
 using base::global::CFilePathStrId;
 
-struct UnkRefObj_b0188 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;  // 0x8
-};
-
-static inline void Release(UnkRefObj_b0188* o) {
-    __atomic_fetch_sub(&o->ref_count, 1, __ATOMIC_SEQ_CST);
-    if (__atomic_load_n(&o->ref_count, __ATOMIC_SEQ_CST) == 0)
-        o->vf_0x10();
-}
-
 static inline void Retain(UnkRefObj_b0188* o) {
     __atomic_fetch_add(&o->ref_count, 1, __ATOMIC_SEQ_CST);
 }
-
-struct UnkRefPtr_b0188 {
-    UnkRefObj_b0188* ref;
-
-    UnkRefPtr_b0188(UnkRefPtr_b0188&& o) {
-        ref = nullptr;
-        if (UnkRefObj_b0188* p = o.ref) {
-            __atomic_fetch_add(&p->ref_count, 1, __ATOMIC_SEQ_CST);
-            if (UnkRefObj_b0188* old = ref)
-                Release(old);
-            ref = p;
-        }
-    }
-    // CLEANUP(steering): fixed-store: through UnkRefPtr_b0188, whose move clears the reference first
-    ~UnkRefPtr_b0188() {
-        if (UnkRefObj_b0188* p = ref)
-            Release(p);
-    }
-};
 
 void fn_710119a9bc(base::global::CRntVector<UnkRefPtr_b0188>* v, u32 n);
 
@@ -119,6 +88,7 @@ static inline void Append(base::global::CRntVector<UnkRefPtr_b0188>* v, UnkRefOb
         for (;;) {
         }
     fn_710119a9bc(v, new_capacity);
+    // CLEANUP(steering): fixed-store: through UnkRefPtr_b0188, whose move clears the reference first
     UnkRefPtr_b0188& slot = v->data[v->count];
     slot.ref = nullptr;
     if (p) {

@@ -7,28 +7,13 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CDemolitionBlockLifeComponent.h"
+#include "game/UnkDemolitionBlockLifeTU.h"
 #include "game/UnkTUInit.h"
 #include "game/UnkTUProperty.h"
 #include "base/reflection/TypeObject.h"
 
 using base::global::CFilePathStrId;
 using base::global::CRntString;
-
-// The unit's data (its statics, merged into one block).
-struct UnkDemolitionBlockLifeTU {
-    UnkTUHeader header;
-    CStrId destroyed;               // 0x18
-    CStrId explosion;               // 0x20
-    CStrId material;                // 0x28
-    CFilePathStrId dissolve_fx;     // 0x30
-    u64 field_0x38;
-    CRntString phase_one_two_sound;  // 0x40
-    CRntString phase_one_one_sound;  // 0x70
-    CRntString phase_two_one_sound;  // 0xa0
-    UnkReflType type;  // 0xd0
-};
-static_assert(__builtin_offsetof(UnkDemolitionBlockLifeTU, phase_one_two_sound) == 0x40, "layout");
-static_assert(__builtin_offsetof(UnkDemolitionBlockLifeTU, type) == 0xd0, "layout");
 
 enum class EDemolitionPhase : s32;
 template <> base::reflection::CType base::reflection::TypeObject<EDemolitionPhase>::object asm("g_type_EDemolitionPhase");
