@@ -7,6 +7,7 @@
 
 #include "base/global/CRntVector.h"
 #include "game/UnkKeyRequest_b0197.h"
+#include "game/UnkNestedKeyRequest_71001922b0.h"
 #include "game/UnkTU208.h"
 #include "game/UnkTU211.h"
 #include "types.h"
@@ -57,11 +58,6 @@ struct UnkDescWrap_l191d40 {
 struct UnkDescEight_l191d40 {
     UnkKeyRequest_b0197 header;
     u32 values[8];  // 0x8
-};
-struct UnkDescLabel_l191d40 {
-    UnkKeyRequest_b0197 header;
-    u32 label;  // 0x8
-    UnkKeyRequest_b0197 inner;  // 0xc, the nested description
 };
 struct UnkArgValue_l191d40 {
     u32 value;
@@ -249,10 +245,10 @@ u64 fn_7100191d40(UnkKeyPlayer_b0197* self, const UnkKeyRequest_b0197* request, 
         return reinterpret_cast<u64>(emitter);
     }
     case 13: {
-        const UnkDescLabel_l191d40* desc = reinterpret_cast<const UnkDescLabel_l191d40*>(request);
+        const auto* desc = reinterpret_cast<const UnkNestedKeyRequest_71001922b0*>(request);
         u64 inner = fn_7100191d40(self, &desc->inner, track);
         UnkNodeLabel_l191d40* node = Alloc<UnkNodeLabel_l191d40>();
-        u32 label = desc->label;
+        u32 label = desc->field_0x8;
         InitNode(node, track);
         node->vtable = g_unk_7101a1d908 + 0x10;
         node->inner = inner;

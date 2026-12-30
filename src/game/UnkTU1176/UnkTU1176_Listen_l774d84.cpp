@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/StateMachine.h"
+#include "game/UnkCountedObject_7100774318.h"
 #include "game/UnkGameManager.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkObject_7100774b24.h"
@@ -15,13 +16,6 @@
 #include "game/UnkTU437.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
-
-#include <atomic>
-
-struct UnkUnitTarget_l774d84 : base::RefCounted {
-    std::atomic<UnkWeakTarget*> entity;
-    UnkWeakTarget* Get() const { return entity.load(std::memory_order_relaxed); }
-};
 
 struct UnkUnitLock_l774d84 {
     u8 pad_0x0[0x7c8];
@@ -71,7 +65,7 @@ void fn_7100774d84(UnkUnit_l774d84* self_) {
         }
         self->field_0x528 = 2;
     }
-    auto* target = static_cast<UnkUnitTarget_l774d84*>(self->field_0x530.ptr);
+    auto* target = static_cast<UnkCountedObject_7100774318<UnkWeakTarget>*>(self->field_0x530.ptr);
     if (!target || !target->Get())
         return;
     auto* lock = reinterpret_cast<UnkUnitLock_l774d84*>(fn_71002af860(target->Get()));

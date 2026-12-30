@@ -8,8 +8,9 @@
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkTwoStepStrId.h"
+#include "game/UnkBlock_7100f8dca0.h"
 #include "game/UnkRenderPassSlots.h"
+#include "game/UnkSSound_7100f91fe4.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -19,30 +20,12 @@ using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-struct UnkTU2604Sound {  // CEnvironmentSoundData::SSound
-    UnkMovedStrId id;
-    u64 field_0x8;
-    u64 field_0x10;
-    u32 field_0x18;
-
-    UnkTU2604Sound(UnkTU2604Sound&& other) = default;
-};
-
-// The plain values after the ids; left unset by the constructor.
-struct UnkTU2604Settings {
-    u64 field_0x0;
-    u64 field_0x8;
-    u32 field_0x10;
-
-    UnkTU2604Settings() {}
-};
-
 struct UnkTU2604SoundData {  // CEnvironmentSoundData
     CStrId name;
     CFilePathStrId path;  // 0x8
     CStrId field_0x10;
-    UnkTU2604Settings settings;  // 0x18
-    CRntDictionary<CStrId, UnkTU2604Sound> sounds;    // 0x30
+    UnkBlock_7100f8dca0 settings;  // 0x18: the plain values after the ids
+    CRntDictionary<CStrId, UnkSSound_7100f91fe4> sounds;    // 0x30
 };
 static_assert(__builtin_offsetof(UnkTU2604SoundData, sounds) == 0x30, "layout");
 
@@ -73,11 +56,11 @@ static inline void TakeId(Id* dst, Id* src, StringPool* const& pool_global) {
 }
 
 // The map's constructor: allocation flags 0xe and 11 empty buckets.
-static void InitSoundMap(CRntDictionary<CStrId, UnkTU2604Sound>* map) {
+static void InitSoundMap(CRntDictionary<CStrId, UnkSSound_7100f91fe4>* map) {
     map->allocator = GetDefaultAllocator();
     map->flags = 0xe;
     map->count = 0;
-    new (&map->buckets) CRntVector<CRntDictionary<CStrId, UnkTU2604Sound>::TNode*>(0xe);
+    new (&map->buckets) CRntVector<CRntDictionary<CStrId, UnkSSound_7100f91fe4>::TNode*>(0xe);
     map->last = nullptr;
     map->first = nullptr;
     UnkResizeSlots(reinterpret_cast<CRntVector<void*>&>(map->buckets), 11);
@@ -92,6 +75,6 @@ void fn_7100f8e1ac(UnkTU2604SoundData* self, UnkTU2604SoundData* other) {
     TakeId(&self->path, &other->path, g_file_path_pool);
     TakeId(&self->field_0x10, &other->field_0x10, g_string_pool);
     self->settings = other->settings;
-    for (CRntDictionary<CStrId, UnkTU2604Sound>::TNode* node = other->sounds.first; node; node = node->next)
-        self->sounds.Insert(node->key, static_cast<UnkTU2604Sound&&>(node->value));
+    for (CRntDictionary<CStrId, UnkSSound_7100f91fe4>::TNode* node = other->sounds.first; node; node = node->next)
+        self->sounds.Insert(node->key, static_cast<UnkSSound_7100f91fe4&&>(node->value));
 }

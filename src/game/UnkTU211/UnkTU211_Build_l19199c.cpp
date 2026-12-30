@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkKeyRequest_b0197.h"
+#include "game/UnkNestedKeyRequest_71001922b0.h"
 #include "game/UnkTU208.h"
 #include "game/UnkTU211.h"
 #include "types.h"
@@ -48,11 +49,6 @@ struct UnkDescWrap_l19199c {
 struct UnkDescFive_l19199c {
     UnkKeyRequest_b0197 header;
     u32 values[5];  // 0x8
-};
-struct UnkDescLabel_l19199c {
-    UnkKeyRequest_b0197 header;
-    u32 label;  // 0x8
-    UnkKeyRequest_b0197 inner;  // 0xc, the nested description
 };
 struct UnkArgValue_l19199c {
     u32 value;
@@ -202,10 +198,10 @@ u64 fn_710019199c(UnkKeyPlayer_b0197* self, const UnkKeyRequest_b0197* request, 
         return reinterpret_cast<u64>(node);
     }
     case 13: {
-        const UnkDescLabel_l19199c* desc = reinterpret_cast<const UnkDescLabel_l19199c*>(request);
+        const auto* desc = reinterpret_cast<const UnkNestedKeyRequest_71001922b0*>(request);
         u64 inner = fn_710019199c(self, &desc->inner, track);
         UnkNodeLabel_l19199c* node = Alloc<UnkNodeLabel_l19199c>();
-        u32 label = desc->label;
+        u32 label = desc->field_0x8;
         InitNode(node, track);
         node->vtable = g_unk_7101a1d8d8 + 0x10;
         node->inner = inner;

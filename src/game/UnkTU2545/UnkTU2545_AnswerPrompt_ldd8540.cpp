@@ -6,20 +6,18 @@
 #include "base/UnkStrIdPathRecord_b48.h"
 #include "base/global/CStrId.h"
 #include "game/GUI/CPopUpComposition.h"
+#include "game/UnkAssetLink_7100027464.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkObject_7100dd8540.h"
 #include "game/UnkStateMachine_7100dd6990.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2747.h"
-#include "game/UnkTU32.h"
 #include "game/nn/time.h"
 #include "game/sound/CSoundManager.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkIdPair;
 
 template <u32 Offset>
 struct UnkSmOwner_b61;
@@ -34,15 +32,9 @@ extern UnkStrIdPathRecord_b48 g_unk_71727bdfc0 __attribute__((visibility("hidden
 // The pop-up's accept, back and question texts.
 extern CStrId g_unk_71727bdfc8[3] __attribute__((visibility("hidden")));  // accept, back, question
 
-struct UnkCopiedIds_ldd8540 {
-    UnkStrIdPathRecord_b48 record;
-    UnkCopiedIds_ldd8540(const UnkStrIdPathRecord_b48* src) { fn_7100027464(&record, src); }
-    ~UnkCopiedIds_ldd8540() { fn_7100026f70(reinterpret_cast<UnkIdPair*>(this)); }
-};
-
 static inline void PlaySound(const UnkStrIdPathRecord_b48* sound) {
     UnkDropTarget* target = g_unk_7101d47318;
-    UnkCopiedIds_ldd8540 ids(sound);
+    UnkAssetLink_7100027464 ids(sound);
     CSoundManager_PlayPresetFromIdPath(target, reinterpret_cast<const UnkStrIdPathPair*>(&ids), nullptr, false);
 }
 

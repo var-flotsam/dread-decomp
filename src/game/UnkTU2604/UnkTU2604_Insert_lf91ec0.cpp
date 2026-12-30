@@ -5,22 +5,15 @@
 
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
-#include "types.h"
+#include "game/UnkSSound_7100f91ec0.h"
 
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 
-struct UnkTU2604InsBRecord {
-    CStrId id;
-    u64 field_0x8;
-    u64 field_0x10;
-    u32 field_0x18;
-
-    UnkTU2604InsBRecord(const UnkTU2604InsBRecord& other) = default;
-};
-
+struct UnkTU2604InsBRecord;
 using UnkTU2604InsBMap = base::global::CRntDictionary<CStrId, UnkTU2604InsBRecord>;
 
 void fn_7100f91ec0(UnkTU2604InsBMap* map, const CStrId* key, const UnkTU2604InsBRecord* record) {
-    map->Insert(*key, *record);
+    auto* self = reinterpret_cast<base::global::CRntDictionary<CStrId, UnkSSound_7100f91ec0>*>(map);
+    self->Insert(*key, *reinterpret_cast<const UnkSSound_7100f91ec0*>(record));
 }

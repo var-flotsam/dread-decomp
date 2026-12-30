@@ -4,27 +4,20 @@
 #include <stdio.h>
 #include "base/UnkStrIdPathRecord_b48.h"
 
+#include "game/UnkAssetLink_7100027464.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
 #include "game/UnkGuiTextFromString.h"
 #include "game/UnkTU0.h"
-#include "game/UnkTU32.h"
 #include "game/sound/CSoundManager.h"
 #include "game/UnkTU2747.h"
 #include "types.h"
 
-struct UnkIdPair;
 struct UnkDropTarget;
 namespace base::snd { struct SoundSlot; }
 
 extern UnkStrIdPathRecord_b48 g_unk_71727bdfb0 __attribute__((visibility("hidden")));
 using UnkGuiObj = UnkGuiDisplayObject;
-
-struct UnkCopiedIds_b0232 {
-    UnkStrIdPathRecord_b48 record;
-    UnkCopiedIds_b0232(const UnkStrIdPathRecord_b48* src) { fn_7100027464(&record, src); }
-    ~UnkCopiedIds_b0232() { fn_7100026f70(reinterpret_cast<UnkIdPair*>(this)); }
-};
 
 struct UnkCounterPanel_b0232 {
     u8 pad_0x0[0xbc];
@@ -54,7 +47,7 @@ void fn_7100dd686c(UnkCounterPanel_b0232* self) {
             fn_71011cdc30(self->field_0x140, true);
             if (self->count) {
                 UnkDropTarget* target = g_unk_7101d47318;
-                UnkCopiedIds_b0232 ids(&g_unk_71727bdfb0);
+                UnkAssetLink_7100027464 ids(&g_unk_71727bdfb0);
                 CSoundManager_PlayPresetFromIdPath(target, reinterpret_cast<const UnkStrIdPathPair*>(&ids), nullptr, false);
             }
         }
