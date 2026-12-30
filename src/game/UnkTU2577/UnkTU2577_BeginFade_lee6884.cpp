@@ -14,6 +14,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
@@ -27,20 +28,6 @@
 
 struct CSubAreaManager;
 struct UnkSubArea;
-
-struct UnkMgr_lee6884 {
-    u8 pad_0x0[0x110];
-    u32 field_0x110;
-    u8 pad_0x114[0x2c];
-    u32 field_0x140;
-    u8 pad_0x144[0x2ac];
-    UnkSubArea* field_0x3f0;
-    u8 pad_0x3f8[0x6e8];
-    bool field_0xae0;
-};
-static_assert(__builtin_offsetof(UnkMgr_lee6884, field_0x140) == 0x140, "layout");
-static_assert(__builtin_offsetof(UnkMgr_lee6884, field_0x3f0) == 0x3f0, "layout");
-static_assert(__builtin_offsetof(UnkMgr_lee6884, field_0xae0) == 0xae0, "layout");
 
 struct UnkEnvMgr_lee6884 {
     u8 pad_0x0[0x4a5];
@@ -80,7 +67,7 @@ static inline UnkMgr_0xf18* MusicManager() {
 }
 
 void fn_7100ee6884(CSubAreaManager* manager) {
-    UnkMgr_lee6884* self = reinterpret_cast<UnkMgr_lee6884*>(manager);
+    UnkSubAreaMgr_b190* self = reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
     self->field_0x110 = 2;
     if (!EnvManager()->field_0x4a5) {
         const base::global::CStrId* music_id = fn_7100fac818(self->field_0x3f0, 8);

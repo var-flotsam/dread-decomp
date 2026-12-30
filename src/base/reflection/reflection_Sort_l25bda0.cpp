@@ -9,6 +9,7 @@
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkLinkSets_l25bda0.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -105,19 +106,12 @@ static inline void Clear(UnkLinkMap_l25bda0* map) {
     }
 }
 
-struct UnkLinkSets_l25bda0 {
-    u8 pad_0x0[0x30];
-    UnkLinkMap_l25bda0 links;   // 0x30
-    bool dirty;                 // 0x78
-    UnkLinkMap_l25bda0 sorted;  // 0x80
-};
-
 void fn_710025bda0(UnkLinkSets_l25bda0* self) {
-    if (!self->dirty)
+    if (!self->field_0x78)
         return;
-    Clear(&self->sorted);
-    for (UnkLinkMap_l25bda0::TNode* src = self->links.first; src; src = src->next) {
-        UnkLinkSet_l25bda0& set = self->sorted.Insert(src->key, UnkLinkSet_l25bda0(0xf))->value;
+    Clear(&self->field_0x80);
+    for (UnkLinkMap_l25bda0::TNode* src = self->field_0x30.first; src; src = src->next) {
+        UnkLinkSet_l25bda0& set = self->field_0x80.Insert(src->key, UnkLinkSet_l25bda0(0xf))->value;
         u32 count = src->value.count;
         Reserve(&set, count);
         for (u32 i = 0; i < count; ++i) {
@@ -134,5 +128,5 @@ void fn_710025bda0(UnkLinkSets_l25bda0* self) {
                           reinterpret_cast<const UnkCallbackSet_7101a20950*>(link), index);
         }
     }
-    self->dirty = false;
+    self->field_0x78 = false;
 }

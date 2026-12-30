@@ -5726,6 +5726,7 @@ generated:0x71012040c8,unresolved,3,
 0x71001d2148,unresolved,8,"classes: inline-static-dtor 8; by: Claude; on: 2026-12-24; why: claude/lanec10-20261224: every instruction matches; EnsureStringPool's s_holder and its guard, as in 0x7100197ef0; for 0x7100e10150 UnkMaskOf<UnkMusicMaskTag>'s All and None and refl_GetEnumZero's value with their guards, as in 0x7100fd0998 and 0x710032995c"
 0x71001d54e0,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/lanec11-20261224: every instruction matches: EnsureStringPool's and EnsureFilePathPool's s_holder and guards, as in 0x7100197ef0, for 0x7100e1a27c the function's own six guarded statics and GameManagerIdTable's, as in 0x7100e68f44, and its own switch table, as in 0x71001421e0"
 0x71001d6e00,unresolved,4,classes: inline-static-dtor 4; by: Claude; on: 2026-12-23; why: cloud4: byte matches whose only unchecked references are header inline helpers' statics and their guards (the string pool's holder with its destructor registration; the channel masks AllChannels and NoChannels)
+0x71001dc608,unresolved,7,classes: own-static 7; by: Claude; on: 2026-12-30; why: close1: a byte match whose only unchecked references are its own (two statics and their guards; one switch jump table whose address is taken before the loop)
 0x71001e193c,unresolved,21,classes: own-static 21; by: Claude; on: 2026-12-24; why: lanec5: a byte match whose only unchecked references are the function's own statics and their guards
 0x7100213380,unresolved,42,
 0x7100214230,unresolved,11,
@@ -5973,6 +5974,7 @@ generated:0x71012040c8,unresolved,3,
 0x71007fcae4,unresolved,3,
 0x71007fd04c,unresolved,2,
 0x71007fe1e4,unresolved,4,
+0x71008008b0,section,1,"classes: own-table 1; own-table compared: 0x71008008b0: all 8 one-byte entries of its two switch jump tables equal the original's at 0x710164abb4, from the same bases, and each leads inside the function; by: Claude; on: 2026-12-30; why: close1: a byte match whose only unchecked references are its own (two statics and their guards; one switch jump table whose address is taken before the loop)"
 0x710080f4c8,unresolved,2,
 0x7100817c94,unresolved,10,
 0x7100836908,unresolved,9,"classes: own-static 9; by: var-flotsam; on: 2026-12-23; why: claude/lowhalf-20261222: a registered static's guard and description; every page load and low half of the static compared with the original (tools/dread/shared_page.py), reviewed"
@@ -6038,6 +6040,7 @@ generated:0x71012040c8,unresolved,3,
 0x71009e2c34,unresolved,4,"classes: inline-static 4; by: Claude; on: 2026-12-23; why: byte match of #1347: every reference counted is a function-local static of the function or of its inline helper, that static's guard, or the function's own jump table"
 0x71009e76f4,unresolved,3,
 0x71009ecd98,unresolved,3,
+0x71009ed53c,unresolved,4,"classes: inline-static 4; by: Claude; on: 2026-12-30; why: every instruction matches; the shared zero's s_value and its guard, as in 0x71009e2c34"
 0x71009f2814,unresolved,8,
 0x71009fa164,unresolved,4,"classes: inline-static 4; by: Claude; on: 2026-12-29; why: rewrites 2, round 2: the shared zero 0x71726b5354 and its guard in 0x71009fa164, as in 0x71003f1594; UnkCount_710016e75c's default and guard, and the index-size switch's own table, in 0x71001acd88"
 0x7100a028c4,unresolved,17,

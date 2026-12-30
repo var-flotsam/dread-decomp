@@ -20,9 +20,10 @@
 #include "game/UnkCameraEvent_b0058.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkIdSet.h"
+#include "game/UnkObjBRefArray_7100ee29a0.h"
 #include "game/UnkObjB_b189.h"
 #include "game/UnkSubArea.h"
-#include "game/UnkSubAreaCallbackSets.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkSubAreaRecord_0x188.h"
 #include "game/UnkSubAreaRequestFlags.h"
 #include "game/UnkTU0.h"
@@ -68,17 +69,9 @@ struct UnkReqSlot_b189 {
     }
 };
 
-struct UnkReqQueue_b189 {
-    u8 pad_0x0[0x8];
-    UnkReqSlot_b189* read;
-    u8 pad_0x10[8];
-    u64 count;
-    UnkReqSlot_b189 storage[64];
-};
-
 UnkReqSlot_b189 fn_7100ee448c(UnkReqQueue_b189* self) {
-    UnkReqSlot_b189 r(static_cast<UnkReqSlot_b189&&>(*self->read));
-    self->read->ResetId();
+    UnkReqSlot_b189 r(reinterpret_cast<UnkReqSlot_b189&&>(*self->read));
+    self->read->id.Reset();
     ++self->read;
     if (self->read == self->storage + 64)
         self->read = self->storage;
@@ -86,20 +79,12 @@ UnkReqSlot_b189 fn_7100ee448c(UnkReqQueue_b189* self) {
     return r;
 }
 
-// ---- the two id slots ----
-struct UnkMgrIds_b189 {
-    u8 pad_0x0[0x9c0];
-    CStrId field_0x9c0;
-    CStrId field_0x9c8;
-    CStrId field_0x9d0;
-};
-
-void fn_7100eeb24c(UnkMgrIds_b189* self) {
+void fn_7100eeb24c(UnkSubAreaMgr_b190* self) {
     self->field_0x9c0 = base::global::CStrId::Empty();
     self->field_0x9c8 = self->field_0x9d0;
 }
 
-void fn_7100eeb15c(UnkMgrIds_b189* self, const CStrId* id) {
+void fn_7100eeb15c(UnkSubAreaMgr_b190* self, const CStrId* id) {
     self->field_0x9c8 = base::global::CStrId::Empty();
     self->field_0x9c0 = *id;
 }
@@ -120,45 +105,30 @@ __attribute__((noinline)) void fn_7100eeac18(UnkFourIds_b189* self) {
 }
 
 // ---- fn_7100eecd08 ----
-struct CSubAreaManager;
+struct UnkMgrReset_b189;
 void fn_7100ef1c10(void* list, u32 count);
 
-struct UnkMgrReset_b189 {
-    u8 pad_0x0[0x990];
-    u8 field_0x990[0x28];
-    u8 field_0x9b8;
-    u8 pad_0x9b9[7];
-    CStrId field_0x9c0;
-    CStrId field_0x9c8;
-    CStrId field_0x9d0;
-};
-
-void fn_7100eecd08(UnkMgrReset_b189* self) {
+void fn_7100eecd08(UnkMgrReset_b189* mgr) {
+    auto* self = reinterpret_cast<UnkSubAreaMgr_b190*>(mgr);
     CSubAreaManager_Reset(reinterpret_cast<CSubAreaManager*>(self));
     self->field_0x9b8 = 0;
     self->field_0x9c0.Reset();
     self->field_0x9c8.Reset();
     self->field_0x9d0.Reset();
-    fn_7100ef1c10(self->field_0x990, 0);
+    fn_7100ef1c10(&self->field_0x990, 0);
 }
 
 // ---- fn_7100ee48ec ----
-using UnkPathIdMember_b189 = base::UnkStrIdMemberOf<g_file_path_pool>;
-
-struct UnkMgrPaths_b189 {
-    u8 pad_0x0[0x3b8];
-    base::global::CRntVector<UnkPathIdMember_b189> field_0x3b8;
-};
-
-void fn_7100ee48ec(UnkMgrPaths_b189* self) {
+void fn_7100ee48ec(CSubAreaManager* manager) {
+    auto* self = reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
     base::file::UnkFileDevice* device = g_unk_7101d4d828;
     if (!device) {
         device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
         fn_71000893a8(device);
         g_unk_7101d4d828 = device;
     }
-    for (UnkPathIdMember_b189 *it = self->field_0x3b8.data, *end = it + self->field_0x3b8.count; it != end; ++it)
-        fn_710008987c(device, reinterpret_cast<const CFilePathStrId*>(it), 0);
+    for (CFilePathStrId *it = self->field_0x3b8.data, *end = it + self->field_0x3b8.count; it != end; ++it)
+        fn_710008987c(device, it, 0);
     self->field_0x3b8.Clear();
 }
 
@@ -189,11 +159,6 @@ struct UnkOwnedObjectPtr_b189 {
     }
 };
 
-struct UnkOwnerA_b189 {
-    u8 pad_0x0[0x830];
-    base::global::CRntVector<UnkOwnedObjectPtr_b189> field_0x830;
-};
-
 static inline void EraseAtA(base::global::CRntVector<UnkOwnedObjectPtr_b189>* self, u32 index) {
     if (index < self->count) {
         u64 i = index;
@@ -209,11 +174,11 @@ static inline void EraseAtA(base::global::CRntVector<UnkOwnedObjectPtr_b189>* se
 
 UnkReflValue fn_7100ef0cdc(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    UnkOwnerA_b189* owner = reinterpret_cast<UnkArgument<UnkOwnerA_b189>*>(obj)->field_0x8;
+    UnkSubAreaMgr_b190* owner = reinterpret_cast<UnkArgument<UnkSubAreaMgr_b190>*>(obj)->field_0x8;
     u32 index = *static_cast<const u32*>(ArgPtr_b189(a));
     bool found;
-    if (owner->field_0x830.count > index) {
-        EraseAtA(&owner->field_0x830, index);
+    if (owner->vSubareaSetups.count > index) {
+        EraseAtA(reinterpret_cast<base::global::CRntVector<UnkOwnedObjectPtr_b189>*>(&owner->vSubareaSetups), index);
         found = true;
     } else {
         found = false;
@@ -246,11 +211,6 @@ struct UnkNamedIdsPtr_b189 {
     }
 };
 
-struct UnkOwnerB_b189 {
-    u8 pad_0x0[0x888];
-    base::global::CRntVector<UnkNamedIdsPtr_b189> field_0x888;
-};
-
 static inline void EraseAtB(base::global::CRntVector<UnkNamedIdsPtr_b189>* self, u32 index) {
     if (index < self->count) {
         u64 i = index;
@@ -266,11 +226,11 @@ static inline void EraseAtB(base::global::CRntVector<UnkNamedIdsPtr_b189>* self,
 
 UnkReflValue fn_7100ef11f4(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* a = args[0];
-    UnkOwnerB_b189* owner = reinterpret_cast<UnkArgument<UnkOwnerB_b189>*>(obj)->field_0x8;
+    UnkSubAreaMgr_b190* owner = reinterpret_cast<UnkArgument<UnkSubAreaMgr_b190>*>(obj)->field_0x8;
     u32 index = *static_cast<const u32*>(ArgPtr_b189(a));
     bool found;
-    if (owner->field_0x888.count > index) {
-        EraseAtB(&owner->field_0x888, index);
+    if (owner->vCharclassGroups.count > index) {
+        EraseAtB(reinterpret_cast<base::global::CRntVector<UnkNamedIdsPtr_b189>*>(&owner->vCharclassGroups), index);
         found = true;
     } else {
         found = false;
@@ -294,60 +254,28 @@ void fn_7100ef1d24(base::global::CRntVector<UnkSubAreaRecord_0x188>* self, u32 n
 
 // ---- the sub-areas' mask updates ----
 
-struct UnkSubAreaRec_b189 {
-    u8 pad_0x0[0x188];
-};
-struct UnkMaskMgr_b189 {
-    u8 pad_0x0[0x110];
-    u32 field_0x110;
-    u8 pad_0x114[0x2dc];
-    UnkSubAreaRec_b189* field_0x3f0;
-    UnkSubAreaRec_b189* field_0x3f8;
-    u8 pad_0x400[0x460];
-    UnkSubAreaRec_b189* recs;
-    u32 count;
-    u8 pad_0x86c[0x16c];
-    u32 field_0x9d8;
-};
-
 void fn_7100eecf7c(void* manager, bool on, const UnkCameraEvent_b0058* event) {
-    UnkMaskMgr_b189* self = static_cast<UnkMaskMgr_b189*>(manager);
-    u32 current = self->field_0x9d8;
+    UnkSubAreaMgr_b190* self = static_cast<UnkSubAreaMgr_b190*>(manager);
+    u32 current = self->field_0x9d8.bits;
     u32 bits = event->kind;
-    self->field_0x9d8 = !on ? (current & ~bits) : (bits | current);
-    if (self->count == 0)
+    self->field_0x9d8.bits = !on ? (current & ~bits) : (bits | current);
+    if (self->field_0x860.count == 0)
         return;
-    for (UnkSubAreaRec_b189* rec = self->recs; rec != self->recs + self->count; ++rec) {
+    for (UnkSubArea* rec = self->field_0x860.data; rec != self->field_0x860.data + self->field_0x860.count; ++rec) {
         if (rec != self->field_0x3f0 && (self->field_0x110 == 0 || rec != self->field_0x3f8))
-            fn_7100fac120(reinterpret_cast<UnkSubArea*>(rec), UnkMask(event->kind), on, true, self->field_0x3f0,
+            fn_7100fac120(rec, UnkMask(event->kind), on, true, self->field_0x3f0,
                           false);
-        fn_7100facf04(reinterpret_cast<UnkSubArea*>(rec), UnkMask(event->kind), on);
+        fn_7100facf04(rec, UnkMask(event->kind), on);
     }
 }
 
 // ---- the object table and its lookups ----
 struct UnkTracker_71008618cc;
 
-struct UnkAreaKey_b189 {
-    u8 pad_0x0[0x30];
-    u32 lo;
-    u32 hi;
-};
 struct UnkAreaObject_b189 {
     u8 pad_0x0[0x158];
     UnkShape_ee29a0* field_0x158;
 };
-struct UnkAreaValue_b189 {
-    u8 pad_0x0[0x10];
-    UnkAreaObject_b189* field_0x10;
-};
-struct UnkAreaNode_b189 {
-    UnkAreaKey_b189* key;
-    UnkAreaValue_b189* value;
-    u8 pad_0x10[0x10];
-    UnkAreaNode_b189* next;
-};
-
 
 struct UnkAreaTracker_b189 {
     u8 pad_0x0[8];
@@ -355,73 +283,57 @@ struct UnkAreaTracker_b189 {
     u32 count;
 };
 
-struct UnkAreaMgr_b189 {
-    u8 pad_0x0[0x8e8];
-    UnkAreaNode_b189** buckets;  // 0x8e8
-    u32 size;                    // 0x8f0
-    u32 capacity;                // 0x8f4
-    u8 pad_0x8f8[0x38];
-    UnkAreaTracker_b189* field_0x930;
-};
-
-static inline UnkAreaObject_b189* LookupObject(UnkAreaMgr_b189* self, UnkAreaKey_b189* key) {
-    if (self->size == 0)
+static inline UnkAreaObject_b189* LookupObject(UnkSubAreaMgr_b190* self, const StringPoolEntry* key) {
+    using Map = decltype(UnkSubAreaMgr_b190::field_0x8d8);
+    Map& map = self->field_0x8d8;
+    if (map.buckets.count == 0)
         return nullptr;
-    u32 index = (key->lo ^ key->hi) % self->capacity;
-    UnkAreaNode_b189** bucket = self->buckets + index;
+    u32 index = key->Hash() % map.buckets.capacity;
+    Map::TNode** bucket = map.buckets.data + index;
     if (!bucket)
         return nullptr;
-    UnkAreaNode_b189* n = *bucket;
+    Map::TNode* n = *bucket;
     if (!n)
         return nullptr;
     // Contains(), then Get(): two walks of the chain.
-    UnkAreaNode_b189* probe = n;
-    for (; probe; probe = probe->next)
-        if (probe->key == key)
+    Map::TNode* probe = n;
+    for (; probe; probe = probe->bucket_next)
+        if (probe->key.data == key)
             break;
     if (!probe)
         return nullptr;
-    while (n->key != key)
-        n = n->next;
-    UnkAreaValue_b189* v = n->value;
-    return v ? v->field_0x10 : nullptr;
+    while (n->key.data != key)
+        n = n->bucket_next;
+    WeakHandle* v = static_cast<WeakHandle*>(n->value.ptr);
+    return v ? reinterpret_cast<UnkAreaObject_b189*>(v->target) : nullptr;
 }
 
 // ---- fn_7100ee2864 ----
 struct UnkAreaEntry_b189 {
-    UnkAreaKey_b189* value;
+    StringPoolEntry* value;
 };
 UnkAreaObject_b189** fn_7100d5a990(UnkAreaTracker_b189* tracker, UnkAreaObject_b189* object);
 
-void fn_7100ee2864(UnkAreaMgr_b189* self, UnkAreaEntry_b189* entry) {
+void fn_7100ee2864(UnkSubAreaMgr_b190* self, UnkAreaEntry_b189* entry) {
     UnkAreaObject_b189* object = LookupObject(self, entry->value);
     if (!object)
         return;
-    UnkAreaObject_b189** it = fn_7100d5a990(self->field_0x930, object);
-    if (self->field_0x930->data + self->field_0x930->count == it)
+    UnkAreaObject_b189** it = fn_7100d5a990(reinterpret_cast<UnkAreaTracker_b189*>(self->field_0x930), object);
+    if (reinterpret_cast<UnkAreaObject_b189**>(self->field_0x930->data) + self->field_0x930->count == it)
         fn_7100d59994(reinterpret_cast<UnkTracker_71008618cc*>(self->field_0x930),
                       reinterpret_cast<base::reflection::ReflectedObject*>(object));
 }
 
 // ---- fn_7100eeb730 ----
-struct UnkAreaCur_b189 {
-    u8 pad_0x0[0xb0];
-    UnkAreaKey_b189** keys;
-    u32 count;
-};
-struct UnkAreaMgr2_b189 : UnkAreaMgr_b189 {};
+struct UnkAreaMgr_b189;
 
-struct UnkAreaMgrB_b189 {
-    u8 pad_0x0[0x3f0];
-    UnkAreaCur_b189* current;
-};
-
-UnkAreaObject_b189* fn_7100eeb730(UnkAreaMgr_b189* self, const base::math::CVector2D* pos) {
-    UnkAreaCur_b189* cur = reinterpret_cast<UnkAreaMgrB_b189*>(self)->current;
-    if (!cur || cur->count == 0)
+UnkAreaObject_b189* fn_7100eeb730(UnkAreaMgr_b189* mgr, const base::math::CVector2D* pos) {
+    auto* self = reinterpret_cast<UnkSubAreaMgr_b190*>(mgr);
+    UnkSubArea* cur = self->field_0x3f0;
+    if (!cur || cur->field_0xb0.count == 0)
         return nullptr;
-    for (UnkAreaKey_b189 **it = cur->keys, **end = it + cur->count; it != end; ++it) {
-        UnkAreaObject_b189* object = LookupObject(self, *it);
+    for (CStrId *it = cur->field_0xb0.data, *end = it + cur->field_0xb0.count; it != end; ++it) {
+        UnkAreaObject_b189* object = LookupObject(self, it->data);
         if (!object)
             continue;
         UnkShape_ee29a0* cls = object->field_0x158;
@@ -522,14 +434,13 @@ void fn_7100eead58(CSubAreaManager* self, const CStrId& prev_a, const CStrId& pr
     fn_7100000790("CurrentScenario.SubAreaChangeRequest", "ssss", TextOf(prev_a), TextOf(prev_b), TextOf(cur_a),
                   TextOf(cur_b));
     UnkChangeEvent_b189 event(prev_a, prev_b, cur_a, cur_b);
-    fn_7100ef1608(&reinterpret_cast<UnkSubAreaCallbackSets*>(self)->field_0x9e0,
+    fn_7100ef1608(&reinterpret_cast<UnkSubAreaMgr_b190*>(self)->field_0x9e0,
                   reinterpret_cast<const UnkSubAreaChange_b190*>(&event));
     fn_7100eeac18(reinterpret_cast<UnkFourIds_b189*>(&event));
 }
 
 // ---- fn_7100ee4550 ----
 struct UnkPoppedRequest;
-
 
 // What the request id's lookup hands back (+0x38 holds the previous state's data).
 struct UnkSubareaNamedEntry;
@@ -568,23 +479,8 @@ struct UnkSetCounts_b189 {
     u32 field_0x60;
 };
 
-struct UnkMgr4550_b189 {
-    u8 pad_0x0[0x110];
-    u32 field_0x110;
-    u8 pad_0x114[0x44];
-    UnkIdSet field_0x158;  // the id set (+0x158)
-    u8 pad_0x248[0x1a8];
-    UnkSubArea* field_0x3f0;
-    UnkSubArea* field_0x3f8;
-    UnkSubArea* field_0x400;
-    bool field_0x408;
-    bool field_0x409;
-    u8 pad_0x40a[0x426];
-    UnkGroupVector_b189 field_0x830;
-};
-
 void fn_7100ee4550(CSubAreaManager* manager, const UnkPoppedRequest* request, bool a, bool b) {
-    UnkMgr4550_b189* self = reinterpret_cast<UnkMgr4550_b189*>(manager);
+    UnkSubAreaMgr_b190* self = reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
     if (self->field_0x3f0) {
         UnkSubArea* found = reinterpret_cast<UnkSubArea*>(
             fn_7100fab838(reinterpret_cast<UnkSubareaNamedList*>(self->field_0x3f0), reinterpret_cast<const CStrId*>(request)));
@@ -592,7 +488,7 @@ void fn_7100ee4550(CSubAreaManager* manager, const UnkPoppedRequest* request, bo
             fn_7100ee8044(manager, self->field_0x3f0->field_0x38, found, &self->field_0x158);
             if (!self->field_0x158.IsEmpty()) {
                 UnkSubArea* cur = self->field_0x3f0;
-                self->field_0x400 = found;
+                self->field_0x400 = reinterpret_cast<UnkSubareaNamedEntry*>(found);
                 self->field_0x408 = a;
                 self->field_0x409 = b;
                 self->field_0x3f8 = cur;
@@ -601,11 +497,11 @@ void fn_7100ee4550(CSubAreaManager* manager, const UnkPoppedRequest* request, bo
             }
         }
     }
-    if (self->field_0x830.count) {
+    if (self->vSubareaSetups.count) {
         const CStrId* id = reinterpret_cast<const CStrId*>(request);
-        for (u32 i = 0; i < self->field_0x830.count; ++i) {
+        for (u32 i = 0; i < self->vSubareaSetups.count; ++i) {
             UnkGroup_b189* group = *reinterpret_cast<UnkGroup_b189**>(
-                fn_7100eee97c(reinterpret_cast<base::global::CRntVector<UnkNamedObjectPtr_b190>*>(&self->field_0x830), i));
+                fn_7100eee97c(&self->vSubareaSetups, i));
             if (group->field_0x8 == reinterpret_cast<const u64&>(*id)) {
                 for (u64 j = 0; j < group->field_0x18; ++j)
                     fn_7100eee1f8(manager, reinterpret_cast<CStrId*>(group->field_0x10[j]->field_0x10), id, a, b);
@@ -640,33 +536,12 @@ void fn_7100eecca0(void*, bool enable) {
 }
 
 // ---- fn_7100ee2bd8: collects the sub-area records of the objects at a position ----
-struct UnkRecB_b189 {
-    u8 pad_0x0[0x105];
-    u8 field_0x105;
-};
-
-struct UnkObjEntryB_b189 {
-    u8 pad_0x0[0x10];
-    UnkObjB_b189* object;
-};
-
-struct UnkObjListB_b189 {
-    u8 pad_0x0[8];
-    UnkObjEntryB_b189** data;
-    u32 count;
-};
-
-struct UnkObjMgrB_b189 {
-    u8 pad_0x0[0x930];
-    UnkObjListB_b189* field_0x930;
-};
-
-bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*>* out, const base::math::CVector2D* pos,
+bool fn_7100ee2bd8(UnkObjMgrB_b189* mgr, base::global::CRntVector<UnkRecB_b189*>* out, const base::math::CVector2D* pos,
                    u32 mask, UnkObjB_b189* skip) {
     bool any = false;
-    UnkObjListB_b189* list = self->field_0x930;
-    for (UnkObjEntryB_b189 **it = list->data, **end = it + list->count; it != end; ++it) {
-        UnkObjEntryB_b189* e = *it;
+    UnkObjBRefArray_7100ee29a0* list = reinterpret_cast<UnkSubAreaMgr_b190*>(mgr)->field_0x930;
+    for (UnkObjBRef_7100ee29a0 **it = list->data, **end = it + list->count; it != end; ++it) {
+        UnkObjBRef_7100ee29a0* e = *it;
         UnkObjB_b189* o = e->object;
         u32 flags = o->vf_0x58() & mask;
         if (o == skip || flags == 0)
@@ -675,8 +550,8 @@ bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*
         auto* c = cls->Kind() == 0x10 ? static_cast<UnkPolygonShape_ee29a0*>(cls) : nullptr;
         if (!fn_7100d65fb0(&c->field_0xa8, pos))
             continue;
-        UnkRecB_b189* r = fn_7100ee2d84(self, &o->field_0x20);
-        if (r && r->field_0x105 == 0) {
+        UnkRecB_b189* r = fn_7100ee2d84(mgr, &o->field_0x20);
+        if (r && !reinterpret_cast<UnkSubArea*>(r)->field_0x105) {
             out->PushBack(r);
             any = true;
         }

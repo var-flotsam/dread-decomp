@@ -163,11 +163,11 @@ struct UnkSamusMovement_l99df18 : UnkMovement_l99df18 {
 };
 
 // Casts the capsule from `from` along `dir`.
-struct UnkSamusMovement_l9ea3e4;
-struct UnkCapsule_l9ea3e4;
-struct UnkCastHit_l9ea3e4;
-bool fn_71009ed53c(UnkSamusMovement_l9ea3e4* self, const base::math::Vector3* from, const base::math::Vector3* dir,
-                   UnkCapsule_l9ea3e4* capsule, UnkCastHit_l9ea3e4* hit, f32 distance);
+struct UnkSamusMovement_l9ed53c;
+struct UnkShape;
+struct UnkWallHit_l9ed53c;
+bool fn_71009ed53c(UnkSamusMovement_l9ed53c* self, const base::math::Vector3* pos, const base::math::Vector3* dir,
+                   UnkShape* shape, UnkWallHit_l9ed53c* out, f32 distance);
 
 struct UnkGroundParams_l99df18 {
     u8 pad_0x0[0x30];
@@ -252,8 +252,8 @@ bool fn_710099df18(UnkGroundParams_l99df18* self, f32* distance) {
     Vector3 from = self->actor->Position() + shape->GetOffset();
     f32 reach = tunable.Reach(fn_7100df5874(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310)));
     UnkCastHit_l99df18 hit;
-    if (!fn_71009ed53c(reinterpret_cast<UnkSamusMovement_l9ea3e4*>(self->SamusMovement()), &from, &direction,
-                        reinterpret_cast<UnkCapsule_l9ea3e4*>(&capsule), reinterpret_cast<UnkCastHit_l9ea3e4*>(&hit),
+    if (!fn_71009ed53c(reinterpret_cast<UnkSamusMovement_l9ed53c*>(self->SamusMovement()), &from, &direction,
+                        reinterpret_cast<UnkShape*>(&capsule), reinterpret_cast<UnkWallHit_l9ed53c*>(&hit),
                         reach))
         return false;
     if (IsBreakableTile(self, hit))

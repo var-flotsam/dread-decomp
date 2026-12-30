@@ -162,7 +162,14 @@ struct UnkTrackResult_b152 {
     }
 };
 
-void fn_71009e5330(UnkMove_b152* self, char* a1, char* a2, char* a3, char* a4, char* a5);
+struct UnkMovement_l9e5330;
+struct UnkHitList_l9e5330;
+struct UnkContext_l9e5330;
+struct UnkStart_l9e5330;
+struct UnkMotion_l9e5330;
+struct UnkStep_l9e5330;
+void fn_71009e5330(UnkMovement_l9e5330* self, UnkHitList_l9e5330* hits, UnkContext_l9e5330* context,
+                   UnkStart_l9e5330* start, UnkMotion_l9e5330* motion, UnkStep_l9e5330* step);
 f32 fn_71007965a8(UnkRunInfo_b152* info);
 f32 fn_71007965c0(UnkRunInfo_b152* info);
 void fn_7100976940(UnkMove_b152* self);
@@ -319,7 +326,9 @@ void fn_71009e51dc(UnkMove_b152* self, void* a1, void* a2, UnkInput_b152* input)
 void fn_71009e5314(UnkMove_b152* self, char* a1, char* a2, char* a3, char* a4, char* a5) {
     if (UnkMode_b152* mode = self->mode)
         return CallVf<void>(mode, 0x88, a1, a2, a3, a4, a5);
-    fn_71009e5330(self, a1, a2, a3, a4, a5);
+    fn_71009e5330(reinterpret_cast<UnkMovement_l9e5330*>(self), reinterpret_cast<UnkHitList_l9e5330*>(a1),
+                  reinterpret_cast<UnkContext_l9e5330*>(a2), reinterpret_cast<UnkStart_l9e5330*>(a3),
+                  reinterpret_cast<UnkMotion_l9e5330*>(a4), reinterpret_cast<UnkStep_l9e5330*>(a5));
 }
 
 bool fn_71009e69c4(UnkMove_b152* self) {

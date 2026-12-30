@@ -83,21 +83,19 @@ static inline CVector2D Sub(const CVector2D& a, const CVector2D& b) {
     return CVector2D{a.x - b.x, a.y - b.y};
 }
 
+static inline CVector2D Plus(const CVector2D& a, const CVector2D& b) {
+    return CVector2D{a.x + b.x, a.y + b.y};
+}
+
 static inline f32 SquaredLength(const CVector2D& v) {
     return v.x * v.x + v.y * v.y;
 }
 
 static inline CVector2D Normalized(CVector2D v) {
     f32 length = sqrtf(SquaredLength(v));
-    if (length != 0.0f) {
-        v.x /= length;
-        v.y /= length;
-    }
+    if (length != 0.0f)
+        return CVector2D{v.x / length, v.y / length};
     return v;
-}
-
-static inline CVector2D Scaled(const CVector2D& v, f32 s) {
-    return CVector2D{v.x * s, v.y * s};
 }
 
 // Whether two points are the same within the game's tolerance.
@@ -126,15 +124,6 @@ static inline f32 TileMiddle(f32 x) {
     if (static_cast<f32>(left) != x && tile < 0)
         left -= 100;
     return left + 50;
-}
-
-// Hides the points past an emitter's count.
-static inline void HidePoints(UnkPlanktonEmitter_l808234* emitter) {
-    for (u32 i = emitter->field_0x1c4; i < 17; ++i) {
-        fn_7100219e58(g_unk_7101d47300, emitter->points.At(i).handle, false);
-        emitter->points.At(i).active = false;
-        emitter->points.At(i).field_0x8 = 0;
-    }
 }
 
 // Gives an emitter its segment and the number of its points.
@@ -177,18 +166,19 @@ void fn_7100808598(UnkPlanktonFX_l808234* self, UnkPlanktonPolygons_l808598* pol
         // The emitter whose segment shares more than an end with the edge, else the first free one.
         s32 free = -1;
         s32 found = -1;
-        for (u32 j = 0; j < 10; ++j) {
+        s32 index = 0;
+        for (u32 j = 0; j < 10; ++j, ++index) {
             u32 overlaps = fn_710012be70(&self->emitters.At(j).segment, &seg, nullptr, true, 0.0f);
             if (overlaps && (SamePoint_l808598(&self->emitters.At(j).segment.start, &seg.end) ||
                              SamePoint_l808598(&self->emitters.At(j).segment.end, &seg.start)))
                 overlaps = 0;
             bool used = self->emitters.At(j).field_0x1c8;
             if (overlaps) {
-                found = j;
+                found = index;
                 break;
             }
             if (!used && free == -1)
-                free = j;
+                free = index;
         }
         UnkPlanktonEmitter_l808234* emitter = nullptr;
         if (found != -1)
@@ -196,17 +186,25 @@ void fn_7100808598(UnkPlanktonFX_l808234* self, UnkPlanktonPolygons_l808598* pol
         else if (free != -1)
             emitter = &self->emitters.At(free);
         f32 length = SquaredLength(Sub(seg.end, seg.start));
-        CVector2D step = Scaled(Normalized(Sub(seg.end, seg.start)), 100.0f);
-        CVector2D half = Scaled(Normalized(Sub(seg.end, seg.start)), 50.0f);
+        CVector2D step = Normalized(Sub(seg.end, seg.start));
+        step.x *= 100.0f;
+        step.y *= 100.0f;
+        CVector2D half = Normalized(Sub(seg.end, seg.start));
+        half.x *= 50.0f;
+        half.y *= 50.0f;
         UnkVec2Result first(reinterpret_cast<const UnkVec2Result&>(seg.start));
         first.x = TileMiddle(first.x);
-        CVector2D next = {step.x + first.x, step.y + first.y};
+        CVector2D next = Plus(step, reinterpret_cast<const CVector2D&>(first));
         if (SquaredLength(Sub(CVector2D{half.x + next.x, half.y + next.y}, seg.start)) > length) {
             if (emitter) {
                 SetEmitter(emitter, seg, 1);
                 emitter->points.At(0).active = true;
                 Place(emitter->points.At(0)) = first;
-                HidePoints(emitter);
+                for (u32 i = 1; i < 17; ++i) {
+                    fn_7100219e58(g_unk_7101d47300, emitter->points.At(i).handle, false);
+                    emitter->points.At(i).active = false;
+                    emitter->points.At(i).field_0x8 = 0;
+                }
             }
         } else {
             if (emitter) {
@@ -229,7 +227,11 @@ void fn_7100808598(UnkPlanktonFX_l808234* self, UnkPlanktonPolygons_l808598* pol
                 SetEmitter(emitter, seg, count + 1);
                 emitter->points.At(0).active = true;
                 Place(emitter->points.At(0)) = first;
-                HidePoints(emitter);
+                for (u32 i = count + 1; i < 17; ++i) {
+                    fn_7100219e58(g_unk_7101d47300, emitter->points.At(i).handle, false);
+                    emitter->points.At(i).active = false;
+                    emitter->points.At(i).field_0x8 = 0;
+                }
             }
         }
     }
@@ -252,8 +254,10 @@ void fn_7100808598(UnkPlanktonFX_l808234* self, UnkPlanktonPolygons_l808598* pol
         }
         if (!unused)
             continue;
-        UnkEmptySegment_l808234 empty;
-        fn_7100125b44(&self->emitters.At(i).segment, &empty);
+        {
+            UnkEmptySegment_l808234 empty;
+            fn_7100125b44(&self->emitters.At(i).segment, &empty);
+        }
         self->emitters.At(i).field_0x1c4 = 0;
         self->emitters.At(i).field_0x1c8 = false;
         self->emitters.At(i).field_0x20 = 0;
@@ -278,7 +282,8 @@ void fn_7100808598(UnkPlanktonFX_l808234* self, UnkPlanktonPolygons_l808598* pol
             outline.PushBackCopy(corner);
     }
 
-    UnkSegment2D base(UnkFlatPoint_l808598(Corner(outline, 0)), UnkFlatPoint_l808598(Corner(outline, outline.count - 1)));
+    UnkSegment2D base(UnkFlatPoint_l808598(Corner(outline, 0)),
+                      UnkFlatPoint_l808598(Corner(outline, outline.count - 1)));
     for (u32 i = 0; i < outline.count - 1; ++i) {
         UnkSegment2D ray((UnkFlatPoint_l808598(position)), UnkFlatPoint_l808598(Corner(outline, i)));
         UnkContactPoint contact = {};

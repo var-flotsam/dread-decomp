@@ -8,7 +8,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkScenarioLinks_l1a3a5c.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
@@ -47,13 +47,8 @@ static inline void SetAbilitiesFlag(CAbilityComponent* self, bool value, bool no
     }
 }
 
-// The manager's state read as a signed word.
-struct UnkManagerState_l2fe5f8 {
-    u8 pad_0x0[0x110];
-    s32 ready;
-};
 static inline bool IsReady(const UnkManager* manager) {
-    return reinterpret_cast<const UnkManagerState_l2fe5f8*>(manager)->ready != 0;
+    return reinterpret_cast<const UnkSubAreaMgr_b190*>(manager)->field_0x110 != 0;
 }
 
 // Whether the player may use its abilities now.
@@ -72,7 +67,7 @@ static inline bool PlayerAbilitiesAllowed() {
             g_unk_7101d47360 = manager;
         }
         u32 ready = IsReady(manager);
-        if (!manager->ready) {
+        if (!reinterpret_cast<UnkSubAreaMgr_b190*>(manager)->field_0x110) {
             UnkTracked* tracked = static_cast<UnkTracked*>(player->field_0x1f8);
             if (!tracked)
                 return false;

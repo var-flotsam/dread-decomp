@@ -31,7 +31,7 @@
 #include "game/UnkEntityPositionWords.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
-#include "game/UnkSubAreaListenerSets.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU2509.h"
@@ -412,7 +412,7 @@ void fn_71007ec21c(UnkForcedAreaEmmy_ovb0124* self) {
         fn_71004f3ea4(r->set, r);
         r->set = nullptr;
     }
-    r->set = &static_cast<UnkSubAreaListenerSets*>(manager)->field_0x8;
+    r->set = reinterpret_cast<base::DeferredSet<void>*>(&static_cast<UnkSubAreaMgr_b190*>(manager)->field_0x8);
     fn_71004f3cf0(r->set, r);
     if (fn_7100eea7b0(Manager_ovb0124()))
         return;

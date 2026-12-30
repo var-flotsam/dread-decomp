@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71001c7830,1348,drafts/game/UnkTU259/UnkTU259_LightReachesView_l1c7830.cpp,registers or order,95.3,16,lanec5,two register swaps: pos.y/pos.z (w22/w23) and delta.y/delta.z (s13/s15)

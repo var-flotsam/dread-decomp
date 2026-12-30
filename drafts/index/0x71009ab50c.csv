@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71009ab50c,4000,drafts/game/CSamusMagnetGloveMovementState/CParams/CParams_StepOnSurface_l9ab50c.cpp,registers or order,99.6,4,laneb11,4 instructions; one register: in Along's dot product (climb; end of TurnToNext) the original has s7 for direct

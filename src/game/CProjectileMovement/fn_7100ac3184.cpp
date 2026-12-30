@@ -11,7 +11,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkStaticZero_71726b5354.h"
-#include "game/UnkSubAreaCallbackSets.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU883.h"
@@ -52,7 +52,7 @@ struct UnkCallback_ac3184 {
             fn_71005c4828(dispatcher, reinterpret_cast<void**>(this));
             dispatcher = nullptr;
         }
-        void* to = &static_cast<UnkSubAreaCallbackSets*>(manager)->field_0xa60;
+        void* to = &static_cast<UnkSubAreaMgr_b190*>(manager)->field_0xa60;
         dispatcher = to;
         fn_71005c41bc(to, this);
     }

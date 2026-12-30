@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710098b7e8,4804,drafts/game/CSamusAirMovementState/CParams/CParams_JumpInAir_l98b7e8.cpp,registers or order,98.2,22,laneb12,two spots; order and registers only: (1) at 0x710098c5e4 the rotation's x; y; z phis get w9; w10; w8; ours w8;

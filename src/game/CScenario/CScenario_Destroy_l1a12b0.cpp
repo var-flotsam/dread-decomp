@@ -15,6 +15,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkPoolList_deb914.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2506.h"
@@ -59,14 +60,6 @@ static inline T* Instance(T*& slot, u32 size) {
     return m;
 }
 
-struct UnkTag_l1a12b0;
-template <>
-struct base::UnkPoolListTraits<UnkTag_l1a12b0> {
-    static char* vtable() { return g_unk_7101a20a30; }
-    static char* base_vtable() { return g_unk_7101a20a50; }
-};
-using UnkScenarioPoolList_l1a12b0 = base::UnkPoolList<UnkTag_l1a12b0, 8, 0x10>;
-
 struct UnkScenarioPaths_l1a12b0 : base::UnkVtableList<UnkListedPath> {
     ~UnkScenarioPaths_l1a12b0() {
         vtable = &g_unk_7101a1b030[2];
@@ -91,9 +84,9 @@ struct UnkScenario_l1a12b0 {
     UnkStrIdMember field_0x18;
     UnkScenarioLayers_l1a12b0 field_0x20;
     CRntVector<UnkStrIdMember> field_0x278;
-    UnkScenarioPoolList_l1a12b0 field_0x2a0;
-    UnkScenarioPoolList_l1a12b0 field_0x310;
-    UnkScenarioPoolList_l1a12b0 field_0x380;
+    UnkPoolList_deb914 field_0x2a0;
+    UnkPoolList_deb914 field_0x310;
+    UnkPoolList_deb914 field_0x380;
     u8 pad_0x3f0[0x8];
     u8 field_0x3f8[0x428];
     void* registered;  // 0x820
@@ -146,9 +139,9 @@ void fn_71011a12b0(UnkScenario_l1a12b0* self) {
     self->field_0x850.~UnkRefPtrMember();
     self->field_0x828.Free();
     fn_7100274b48(reinterpret_cast<UnkNavMesh_l274b48*>(self->field_0x3f8));
-    self->field_0x380.~UnkScenarioPoolList_l1a12b0();
-    self->field_0x310.~UnkScenarioPoolList_l1a12b0();
-    self->field_0x2a0.~UnkScenarioPoolList_l1a12b0();
+    self->field_0x380.~UnkPoolList();
+    self->field_0x310.~UnkPoolList();
+    self->field_0x2a0.~UnkPoolList();
     self->field_0x278.Free();
     self->field_0x20.~UnkScenarioLayers_l1a12b0();
     self->field_0x18.~UnkStrIdMember();

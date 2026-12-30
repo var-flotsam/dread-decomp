@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71007fe49c,540,drafts/game/CAreaFXComponent/CAreaFXComponent_Refresh_l7fe49c.cpp,registers or order,92.6,10,lanea7,same instructions: the zero offset's load sits before the four float moves; and the new centre's two multiplie

@@ -281,18 +281,6 @@ struct UnkObjectRef_le41f80 {
     UnkComponent_le41f80* object;  // 0x10
 };
 
-struct UnkActorNode_le41f80 {
-    void* previous;
-    UnkActor_le41f80* actor;     // 0x8
-    UnkActorNode_le41f80* next;  // 0x10
-};
-
-struct UnkActorGroup_le41f80 {
-    u8 pad_0x0[0x50];
-    UnkActorNode_le41f80* first;  // 0x50
-    u8 pad_0x58[0x8];
-};
-static_assert(sizeof(UnkActorGroup_le41f80) == 0x60, "UnkActorGroup_le41f80 layout");
 
 struct UnkDoorEntries_dae8a4;
 UnkDoorEntries_dae8a4* fn_71008cdf6c();
@@ -433,11 +421,11 @@ void fn_7100e41f80(UnkMinimapData_le41f80* self) {
     }
 
     auto* scenario = reinterpret_cast<UnkScenario*>(g_unk_7101d47310->field_0x608);
-    for (UnkActorGroup_le41f80 *group = *reinterpret_cast<UnkActorGroup_le41f80**>(&scenario->field_0x20[8]),
-                               *end = group + *reinterpret_cast<u32*>(&scenario->field_0x20[0x18]);
+    for (UnkBoundMap_b260 *group = scenario->field_0x20[0].field_0x8.values,
+                          *end = group + scenario->field_0x20[0].field_0x8.count;
          group != end; ++group) {
-        for (UnkActorNode_le41f80* node = group->first; node; node = node->next) {
-            UnkActor_le41f80* actor = node->actor;
+        for (auto* node = group->map.first; node; node = node->next) {
+            UnkActor_le41f80* actor = reinterpret_cast<UnkActor_le41f80*>(node->value);
             if (auto* unit = reinterpret_cast<UnkCentralUnit_le41f80*>(fn_71007d74b0(actor))) {
                 auto* ref = *reinterpret_cast<UnkObjectRef_le41f80**>(
                     fn_71003b0c4c(reinterpret_cast<UnkZiplineLink_b49*>(unit->link)));

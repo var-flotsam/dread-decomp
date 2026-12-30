@@ -23,6 +23,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGroundRequestBase_l99db00.h"
 #include "game/UnkRefObj_b257a.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1428.h"
 #include "game/UnkTU1501.h"
@@ -450,11 +451,6 @@ void fn_7100df3984(UnkGameManager* self, const UnkSwapPosition* position, bool* 
     actors->swapping = false;
 }
 
-struct UnkSubAreaState_ldec7a0 {
-    u8 pad_0x0[0x110];
-    s32 state;
-};
-
 struct UnkSwapMovement_ldec7a0 {
     u8 pad_0x0[0x3a8];
     bool on_ground;
@@ -511,20 +507,20 @@ static_assert(__builtin_offsetof(UnkSwapManager_ldec7a0, flags) == 0x2338, "layo
 static_assert(__builtin_offsetof(UnkSwapManager_ldec7a0, field_0x29a0) == 0x29a0, "layout");
 static_assert(__builtin_offsetof(UnkSwapManager_ldec7a0, field_0x29b8) == 0x29b8, "layout");
 
-static inline UnkSubAreaState_ldec7a0* SubAreaManager() {
+static inline UnkSubAreaMgr_b190* SubAreaManager() {
     UnkManager* manager = g_unk_7101d47360;
     if (!manager) {
         manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = manager;
     }
-    return reinterpret_cast<UnkSubAreaState_ldec7a0*>(manager);
+    return reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 void* fn_7100dec7a0(void* game_manager) {
     auto* manager = static_cast<UnkGameManager*>(game_manager);
     auto* self = static_cast<UnkSwapManager_ldec7a0*>(game_manager);
-    if (SubAreaManager()->state == 2)
+    if (SubAreaManager()->field_0x110 == 2)
         return self->Player();
 
     switch (self->request) {

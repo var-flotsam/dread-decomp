@@ -11,3 +11,8 @@ struct UnkAreaFXResult_A5_b66 {
     UnkAreaFXResult_A5_b66(f32 x_, f32 y_) : x(x_), y(y_) {}
     UnkAreaFXResult_A5_b66(const UnkAreaFXResult_A5_b66& other) : x(other.x), y(other.y) {}
 };
+
+struct UnkAreaFXResultPair_A5_b66 {
+    UnkAreaFXResult_A5_b66 first;
+    UnkAreaFXResult_A5_b66 second;
+};

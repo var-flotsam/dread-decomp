@@ -216,49 +216,6 @@ char* fn_71001d1ed8(char* p0, u32 p1) {
     return callee::fn_7100066920(r22_0);
 }
 
-namespace callee { char* fn_71001bb1cc(char*, char*, char*, char*, char*); }
-namespace h4 { extern HIDDEN char g_unk_7101a1e75c[] __attribute__((aligned(4))); }
-char* fn_71001d1f54(char* p0, char* p1, char* p2, char* p3, char* p4, char* p5, u32 p6) {
-    alignas(8) char stk[0x18];
-    char* r0_8 = p2;
-    char* r1_2 = p3;
-    u32 r2_9 = (u32)*(u32*)((char*)(r0_8) + 0);
-    *(u32*)(stk + 0x0) = (u32)(u64)(r2_9);
-    char* a4 = ((char*)(r0_8) + 4);
-    u32 r5_9 = *(u32*)(a4 + 0);
-    u32 r6_10 = *(u32*)(a4 + 4);
-    *(u32*)((stk + 0x4) + 0) = (u32)(u64)(r5_9);
-    *(u32*)((stk + 0x4) + 4) = (u32)(u64)(r6_10);
-    char* a9 = ((char*)(r0_8) + 12);
-    u32 r10_9 = *(u32*)(a9 + 0);
-    u32 r11_11 = *(u32*)(a9 + 4);
-    *(u32*)((stk + 0xc) + 0) = (u32)(u64)(r10_9);
-    *(u32*)((stk + 0xc) + 4) = (u32)(u64)(r11_11);
-    u32 r14_8 = (u32)*(u32*)((char*)(r0_8) + 20);
-    char* r15_0 = p1;
-    *(u32*)(stk + 0x14) = (u32)(u64)(r14_8);
-    u32 m0 = r14_8;
-    u32 m1 = r10_9;
-    if (((u64)(p6) >> 0 & 1) != 0) {
-        f32 r18_100 = (f32)(u32)(u64)(r6_10);
-        f32 r19_101 = *(f32*)(char*)h4::g_unk_7101a1e75c;
-        f32 r20_100 = r19_101 * r18_100;
-        u32 r21_8 = (u32)(u32)(r20_100);
-        f32 r22_100 = (f32)(u32)(u64)(r10_9);
-        f32 r23_103 = r19_101 * r22_100;
-        u32 r24_9 = (u32)(u32)(r23_103);
-        *(u32*)((stk + 0x8) + 0) = (u32)(u64)(r21_8);
-        *(u32*)((stk + 0x8) + 4) = (u32)(u64)(r24_9);
-        m0 = r21_8;
-        m1 = r24_9;
-    }
-    char* r32_1 = (stk + 0x0);
-    char* r33_3 = p4;
-    char* r34_4 = p5;
-    char* r35_0 = callee::fn_71001bb1cc(r15_0, r32_1, r1_2, r33_3, r34_4);
-    return r35_0;
-}
-
 namespace callee { char* fn_710006691c(char*); }
 namespace h { extern HIDDEN char g_unk_716e595cb8[]; }
 char* fn_71001d2054() {

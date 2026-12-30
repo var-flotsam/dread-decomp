@@ -6,6 +6,7 @@
 // Holds fn_7100e2d39c (the update) and fn_7100e2d93c (a segment test against the collision
 // world).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkNoArg.h"
 #include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
@@ -110,7 +111,7 @@ static inline void SetIdentity(base::math::Matrix44* m) {
 
 // Queries layer 1 of the collision world along the segment from `a` to `b` (false for a
 // degenerate one). The result is the low bit of the hit count, as the original computes it.
-bool fn_7100e2d93c(void* self, const base::math::CVector2D* a, const base::math::CVector2D* b) {
+bool fn_7100e2d93c(UnkNoArg, const base::math::CVector2D* a, const base::math::CVector2D* b) {
     if (a->x == b->x && a->y == b->y)
         return false;
     UnkSegmentShape shape;

@@ -15,28 +15,29 @@ struct UnkCaterzillaLink_ovb0054;
 struct UnkCaterzillaLinks_ovb0054;
 void fn_7100e02498(UnkGameManager* manager, void* actor);
 
-u64 fn_71011a3574(UnkScenarioLayer_l1a3574* layers, u32 index, UnkScenarioKey_l1a3574* const* key) {
-    fn_710025bda0(reinterpret_cast<UnkLinkSets_l25bda0*>(layers[index].field_0x20));
-    if (layers[index].modulus == 0)
+u64 fn_71011a3574(UnkGameManagerSub_0x608* self, u32 index, const base::global::CStrId& key) {
+    UnkScenario* scenario = reinterpret_cast<UnkScenario*>(self);
+    fn_710025bda0(&LinkSets_l25bda0(scenario, index));
+    if (LinkSets_l25bda0(scenario, index).field_0x80.buckets.count == 0)
         return 1;
-    UnkScenarioKey_l1a3574* k = *key;
-    u32 hash = k->lo ^ k->hi;
-    u32 slot = hash % layers[index].divisor;
-    UnkScenarioEntry_l1a3574** bucket = &layers[index].buckets[slot];
+    base::global::StringPoolEntry* k = key.data;
+    u32 hash = k->Hash();
+    u32 slot = hash % LinkSets_l25bda0(scenario, index).field_0x80.buckets.capacity;
+    UnkScenarioEntry_l1a3574** bucket = &LinkSets_l25bda0(scenario, index).field_0x80.buckets.data[slot];
     if (!bucket)
         return 1;
     UnkScenarioEntry_l1a3574* entry = *bucket;
     if (!entry)
         return 1;
     UnkGameManager* manager = g_unk_7101d47310;
-    while (entry->key != k) {
-        entry = entry->next;
+    while (entry->key.data != k) {
+        entry = entry->bucket_next;
         if (!entry)
             return 1;
     }
-    for (s32 i = (s32)entry->count - 1; i != -1; --i) {
+    for (s32 i = (s32)entry->value.count - 1; i != -1; --i) {
         UnkScenarioLink_l1a3574* link = reinterpret_cast<UnkScenarioLink_l1a3574*>(
-            fn_7100247340(reinterpret_cast<UnkCaterzillaLinks_ovb0054*>(entry->links), i));
+            fn_7100247340(LinksOf_l1a3a5c(entry), i));
         if (link->state == 1) {
             {
                 UnkRefPtr ref = fn_710023b580(link->member);
@@ -51,7 +52,7 @@ u64 fn_71011a3574(UnkScenarioLayer_l1a3574* layers, u32 index, UnkScenarioKey_l1
         if (!actor || actor->field_0x1b5)
             continue;
         if (actor->field_0x1a8)
-            fn_71011a2a24(reinterpret_cast<UnkGameManagerSub_0x608*>(layers), actor);
+            fn_71011a2a24(self, actor);
         u64 id = actor->name->id;
         alignas(8) u32 flags = 4;
         if (fn_7100deba8c(manager, &id, &flags))

@@ -23,7 +23,9 @@ struct UnkSlotElem_b0248 {
 
 struct UnkSlotArray_b0248 {
     u32 count;
-    UnkSlotElem_b0248 items[16];
+    u8 storage[16 * sizeof(UnkSlotElem_b0248)];
+
+    UnkSlotElem_b0248* begin() { return reinterpret_cast<UnkSlotElem_b0248*>(storage); }
 };
 
 struct UnkSlotList_b0248 {
@@ -40,16 +42,18 @@ struct UnkDir_b0248 {
     f32 x, y, z;
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 UnkVisitResult_b0040 fn_71009881b0(UnkSlotList_b0248* self, UnkDir_b0248* dir) {
     if (!(dir->x * self->plane_x + dir->y * self->plane_y + dir->z * self->plane_z >= self->plane_d))
         return Skip_b0248();
     s32 room = 16 - self->slots.count;
     if (room > 0) {
         // The record visited is copied into the free slot.
-        fn_7100331c7c(&self->slots.items[self->slots.count], dir);
-        self->slots.count++;
-        return UnkVisitResult_b0040(room == 1 ? 3 : 1);
+        fn_7100331c7c(&self->slots.begin()[self->slots.count], dir);
+        ++self->slots.count;
+        UnkVisitResult_b0040 result(1);
+        if (room == 1)
+            result.value |= 2;
+        return result;
     }
     return UnkVisitResult_b0040(2);
 }

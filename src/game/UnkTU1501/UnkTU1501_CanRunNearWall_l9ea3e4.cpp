@@ -133,8 +133,11 @@ inline base::math::Vector3 Position(const UnkActor* actor) {
     return base::math::Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
-bool fn_71009ed53c(UnkSamusMovement_l9ea3e4* self, const base::math::Vector3* from, const base::math::Vector3* dir,
-                   UnkCapsule_l9ea3e4* capsule, UnkCastHit_l9ea3e4* hit, f32 distance);
+struct UnkSamusMovement_l9ed53c;
+struct UnkShape;
+struct UnkWallHit_l9ed53c;
+bool fn_71009ed53c(UnkSamusMovement_l9ed53c* self, const base::math::Vector3* pos, const base::math::Vector3* dir,
+                   UnkShape* shape, UnkWallHit_l9ed53c* out, f32 distance);
 
 bool fn_71009ea3e4(UnkSamusMovement* move) {
     UnkSamusMovement_l9ea3e4* self = reinterpret_cast<UnkSamusMovement_l9ea3e4*>(move);
@@ -169,7 +172,8 @@ bool fn_71009ea3e4(UnkSamusMovement* move) {
     base::math::Vector3 dir(sign, sign * 0.0f, sign * 0.0f);
 
     bool free = false;
-    if (fn_71009ed53c(self, &from, &dir, &capsule, &hit, distance))
+    if (fn_71009ed53c(reinterpret_cast<UnkSamusMovement_l9ed53c*>(self), &from, &dir,
+                      reinterpret_cast<UnkShape*>(&capsule), reinterpret_cast<UnkWallHit_l9ed53c*>(&hit), distance))
         free = !fn_71010dca80(reinterpret_cast<UnkMovementOwner_b45a3*>(self), &hit);
     return free;
 }

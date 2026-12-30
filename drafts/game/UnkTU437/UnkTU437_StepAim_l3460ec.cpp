@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 437 (CAimComponent): steps the aim record for the stick's direction: the direction and angle, eased back
 // towards the plain angle or snapped, and the first thing the aim hits. Returns the angle, up from the way the
 // owner faces. The bits of `mode` choose the steps.
@@ -284,11 +285,12 @@ static inline void Snap_l3460ec(UnkAngle_l3460ec& angle) {
         f32 eased;
         if (part < 0.5f)
             eased = (fn_7100076020(part * 2.0f * 0.96f + 0.04f, "q") - base) / (1.0f - base) * 0.5f;
-        else
-            eased = (1.0f - (fn_7100076020((1.0f - (part - 0.5f) * 2.0f) * 0.96f + 0.04f, "q") - base) /
-                                (1.0f - base)) *
-                        0.5f +
-                    0.5f;
+        else {
+            const f32 upper = (1.0f - (fn_7100076020((1.0f - (part - 0.5f) * 2.0f) * 0.96f + 0.04f, "q") - base) /
+                                          (1.0f - base)) *
+                              0.5f;
+            eased = upper + 0.5f;
+        }
         f32 up = (eased - 0.5f) * kHalfPi_l3460ec;
         angle = UnkAngle_l3460ec(eased >= 0.5f ? up : (0.5f - eased) * -kHalfPi_l3460ec + kTwoPi_l3460ec);
     }
@@ -301,6 +303,7 @@ static inline UnkAimActor_l3460ec* OwnerOf_l3460ec(UnkAimCollider_l3460ec* colli
     return nullptr;
 }
 
+// NON_MATCHING(minor): the two instructions that zero the angle when there is no input are in the other order
 f32 fn_71003460ec(UnkAimUpdate_b49* self_, void* aim, u32 mode, f32 dt) {
     UnkAim_l3460ec* self = reinterpret_cast<UnkAim_l3460ec*>(self_);
     UnkAimFrame_l3460ec* frame = static_cast<UnkAimFrame_l3460ec*>(aim);
@@ -341,7 +344,11 @@ f32 fn_71003460ec(UnkAimUpdate_b49* self_, void* aim, u32 mode, f32 dt) {
         }
     }
 
-    if (idle || !(mode & 1)) {
+    if (!idle && (mode & 1)) {
+        LeaveBand_l3460ec(self, angle);
+        frame->direction = RotateVec3AboutZ(forward, angle.radians * Sign_l3460ec(forward.x));
+        fn_7100347a70(reinterpret_cast<UnkAimTurn_ovb0198g*>(self), &frame->offset, -1.0f, angle.radians, flag);
+    } else {
         f32 offset = frame->offset;
         f32 target = angle.radians + offset;
         f32 last = frame->angle.radians;
@@ -402,10 +409,6 @@ f32 fn_71003460ec(UnkAimUpdate_b49* self_, void* aim, u32 mode, f32 dt) {
                 }
             }
         }
-    } else {
-        LeaveBand_l3460ec(self, angle);
-        frame->direction = RotateVec3AboutZ(forward, angle.radians * Sign_l3460ec(forward.x));
-        fn_7100347a70(reinterpret_cast<UnkAimTurn_ovb0198g*>(self), &frame->offset, -1.0f, angle.radians, flag);
     }
 
     UnkAngle_l3460ec result(angle.radians + frame->offset);
