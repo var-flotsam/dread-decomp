@@ -15,6 +15,7 @@
 #include "game/CPickableComponent.h"
 #include "game/CTriggerComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkScenario.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU57.h"
 #include "game/UnkVec3fOps.h"
@@ -55,11 +56,6 @@ struct UnkTriggerActor_ovb0067 {
     UnkScriptCaller* script;  // 0x1e0
     u8 pad_0x1e8[8];
     UnkTriggerTarget_ovb0067* target;  // 0x1f0
-};
-
-struct UnkTriggerScenario_ovb0067 {
-    u8 pad_0x0[0x18];
-    UnkTriggerName_ovb0067* name;  // 0x18
 };
 
 struct UnkTriggerEntry_ovb0067 {
@@ -131,9 +127,8 @@ void CTriggerComponent_SendOnEnterEvent(UnkTriggerComponent_ovb0067* self, UnkTr
     fn_7100a5ee80(self, 0, actor, &dir);
     if (self->field_0x205 && fn_7100dfbe3c(g_unk_7101d47310)) {
         CRntString name(g_empty_text);
-        UnkTriggerScenario_ovb0067* scenario =
-            reinterpret_cast<UnkTriggerScenario_ovb0067*>(g_unk_7101d47310->field_0x608);
-        CRntString_Assign(&name, UseText(scenario->name));
+        UnkScenario* scenario = reinterpret_cast<UnkScenario*>(g_unk_7101d47310->field_0x608);
+        CRntString_Assign(&name, UseText(reinterpret_cast<UnkTriggerName_ovb0067*&>(scenario->sScenarioID)));
         CRntString_Append(&name, UseText(self->owner->name));
         fn_7100dfaf88(g_unk_7101d47310, &name, self->field_0x208, false);
     }
@@ -173,11 +168,12 @@ void fn_7100a5f210(UnkTriggerComponent_ovb0067* self) {
                 fn_7100305088(script, "OnDisable", g_empty_text);
         }
         if (reinterpret_cast<base::global::StringPoolEntry*>(self->name) != &g_string_pool->empty) {
-            UnkTriggerScenario_ovb0067* scenario =
-                reinterpret_cast<UnkTriggerScenario_ovb0067*>(g_unk_7101d47310->field_0x608);
+            UnkScenario* scenario = reinterpret_cast<UnkScenario*>(g_unk_7101d47310->field_0x608);
             // "<scenario>.<name>"
             CRntString full =
-                CRntString_Concat(Addr(CRntString_ConcatCString(UseText(scenario->name), ".")), UseText(self->name));
+                CRntString_Concat(Addr(CRntString_ConcatCString(
+                                      UseText(reinterpret_cast<UnkTriggerName_ovb0067*&>(scenario->sScenarioID)), ".")),
+                                  UseText(self->name));
             fn_71009cde54(script, CStr(full.data), "s", CStr(UseText(self->owner->name)->data));
         }
     }

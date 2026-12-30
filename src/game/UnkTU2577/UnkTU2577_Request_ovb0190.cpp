@@ -6,6 +6,7 @@
 #include "game/UnkIdSet.h"
 #include "game/UnkNamedObjectPtr_b190.h"
 #include "game/UnkNamedObject_b190.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
 #include "types.h"
@@ -30,23 +31,6 @@ struct UnkItem_b190 {
     CStrId id;  // 0x10
 };
 
-struct UnkSubAreaMgr_b190_ee4704 {
-    u8 pad_0x0[0x110];
-    u32 field_0x110;
-    u8 pad_0x114[0x44];
-    UnkIdSet field_0x158;
-    u8 pad_0x248[0x1a8];
-    UnkSubArea* field_0x3f0;
-    UnkSubArea* field_0x3f8;
-    UnkSubareaNamedEntry* field_0x400;
-    bool field_0x408;
-    bool field_0x409;
-    u8 pad_0x40a[0x426];
-    base::global::CRntVector<UnkNamedObjectPtr_b190> field_0x830;
-};
-static_assert(__builtin_offsetof(UnkSubAreaMgr_b190_ee4704, field_0x3f0) == 0x3f0, "layout");
-static_assert(__builtin_offsetof(UnkSubAreaMgr_b190_ee4704, field_0x830) == 0x830, "layout");
-
 struct UnkSubAreaEntity_b190 {
     u8 pad_0x0[0x10];
     void* field_0x10;
@@ -60,7 +44,7 @@ bool fn_7100fad994(UnkSubareaIdLists* self, const CStrId* id);
 void fn_7100faa9ec(UnkSubAreaRecord_0x188* self, UnkSubArea* area);
 
 void fn_7100ee4704(CSubAreaManager* self_, const UnkPoppedRequest* request_, bool a, bool b) {
-    UnkSubAreaMgr_b190_ee4704* self = reinterpret_cast<UnkSubAreaMgr_b190_ee4704*>(self_);
+    UnkSubAreaMgr_b190* self = reinterpret_cast<UnkSubAreaMgr_b190*>(self_);
     const CStrId* request = reinterpret_cast<const CStrId*>(request_);
     if (self->field_0x3f0) {
         UnkSubareaNamedEntry* entry = fn_7100fab838(reinterpret_cast<UnkSubareaNamedList*>(self->field_0x3f0), request);
@@ -80,8 +64,8 @@ void fn_7100ee4704(CSubAreaManager* self_, const UnkPoppedRequest* request_, boo
             }
         }
     }
-    for (u32 i = 0; i < self->field_0x830.count; ++i) {
-        UnkNamedObject_b190* object = fn_7100eee97c(&self->field_0x830, i)->ptr;
+    for (u32 i = 0; i < self->vSubareaSetups.count; ++i) {
+        UnkNamedObject_b190* object = fn_7100eee97c(&self->vSubareaSetups, i)->ptr;
         if (object->name.data == request->data) {
             for (u64 j = 0; j < object->count; ++j)
                 fn_7100eee61c(self, &object->items[j]->id, const_cast<CStrId*>(request), a, b);

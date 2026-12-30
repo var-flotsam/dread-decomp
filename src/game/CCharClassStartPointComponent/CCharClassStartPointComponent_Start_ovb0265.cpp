@@ -14,6 +14,7 @@
 #include "game/CElectricReactionComponent.h"
 #include "game/CElevatorUsableComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkScenario.h"
 #include "game/UnkTU2547.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2668.h"
@@ -54,11 +55,6 @@ struct UnkPlayer;
 struct UnkDoorRegistry_b61;
 void fn_7100ddb9a4(UnkDoorRegistry_b61* self, UnkStartPointSelf* component);
 
-struct UnkScenarioInfo {
-    u8 pad_0x0[0x18];
-    base::global::StringPoolEntry* name;  // 0x18
-};
-
 static inline const CRntString* ScenarioName(base::global::StringPoolEntry* const& id) {
     ++id->reads;
     return &id->string;
@@ -88,9 +84,11 @@ void fn_710116c644(UnkStartPointSelf* self, UnkPlayer* player) {
             lua_State* L = g_unk_7172a01d18;
             found = CallNamed(
                 L,
-                Concat(CRntString_ConcatCString(
-                           ScenarioName(reinterpret_cast<UnkScenarioInfo*>(g_unk_7101d47310->field_0x608)->name), "."),
-                       self->name));
+                Concat(
+                    CRntString_ConcatCString(
+                        ScenarioName(reinterpret_cast<UnkScenario*>(g_unk_7101d47310->field_0x608)->sScenarioID.data),
+                        "."),
+                    self->name));
         }
         if (found) {
             fn_7100fbc4e0(g_unk_7172a01d18, self->actor);

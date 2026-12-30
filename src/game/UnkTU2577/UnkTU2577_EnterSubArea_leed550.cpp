@@ -9,6 +9,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkMask.h"
 #include "game/UnkObjB_b189.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
@@ -25,7 +26,6 @@ struct ReflectedObject;
 
 struct CSubAreaManager;
 struct UnkSubAreaEntry_lee2aa0;
-struct UnkSubAreaMgr_lee2aa0;
 struct UnkObjMgrB_b189;
 struct UnkRecB_b189;
 
@@ -54,14 +54,6 @@ struct UnkSubAreaEntry_leed550 {
     bool field_0x105;
 };
 
-struct UnkSubAreaMgr_leed550 {
-    u8 pad_0x0[0x3f0];
-    UnkSubArea* field_0x3f0;  // the current sub-area
-    u8 pad_0x3f8[0x538];
-    UnkActorList_leed550* field_0x930;
-};
-static_assert(__builtin_offsetof(UnkSubAreaMgr_leed550, field_0x930) == 0x930, "UnkSubAreaMgr_leed550 layout");
-
 
 // The main camera entity, or null.
 static inline void* MainCamera() {
@@ -75,7 +67,7 @@ static inline void* MainCamera() {
 // CLEANUP(steering): barrier: keeps the null test of an empty slot before the virtual call
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100eed550(void* manager, UnkSubArea* area, UnkMask mask, bool a, bool b) {
-    UnkSubAreaMgr_leed550* self = static_cast<UnkSubAreaMgr_leed550*>(manager);
+    UnkSubAreaMgr_b190* self = static_cast<UnkSubAreaMgr_b190*>(manager);
     if (self->field_0x3f0 == area) {
         if (a) {
             fn_7100fac120(area, mask, true, b, nullptr, false);
@@ -107,7 +99,7 @@ void fn_7100eed550(void* manager, UnkSubArea* area, UnkMask mask, bool a, bool b
     fn_710007b430(&pos, &static_cast<UnkBoundaryCtrl_leed550*>(ctrl)->field_0x238);
 
     UnkObjB_b189* found = nullptr;
-    UnkActorList_leed550* list = self->field_0x930;
+    UnkActorList_leed550* list = reinterpret_cast<UnkActorList_leed550*>(self->field_0x930);
     for (UnkActorRef_leed550 **it = list->items, **end = it + list->count; it != end; ++it) {
         UnkObjB_b189* actor = *it ? (*it)->actor : nullptr;
         // Keeps the null path of the empty slot, which the virtual call would otherwise let the compiler drop.
@@ -121,7 +113,7 @@ void fn_7100eed550(void* manager, UnkSubArea* area, UnkMask mask, bool a, bool b
         if (!fn_7100d65fb0(&polygon->field_0xa8, &pos))
             continue;
         UnkSubAreaEntry_lee2aa0* entry =
-            fn_7100ee2aa0(reinterpret_cast<UnkSubAreaMgr_lee2aa0*>(self), &actor->field_0x20);
+            fn_7100ee2aa0(self, &actor->field_0x20);
         if (entry && !reinterpret_cast<UnkSubAreaEntry_leed550*>(entry)->field_0x105)
             found = actor;
     }

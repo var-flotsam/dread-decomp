@@ -12,6 +12,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkShakernautAI_l6a6eac.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2577.h"
@@ -127,27 +128,21 @@ struct UnkSubArea_l6aeff0 {
     void* id;
 };
 
-// The sub-area manager: the current sub-area at 0x3f0.
-struct UnkSubAreaManager_l6aeff0 {
-    u8 pad_0x0[0x3f0];
-    UnkSubArea_l6aeff0* current;
-};
-
 struct UnkShakernautAI_l6aeff0 : UnkShakernautAI_l6a6eac {};
 
 // The sub-area manager, created on first use.
-static inline UnkSubAreaManager_l6aeff0* SubAreaManager() {
+static inline UnkSubAreaMgr_b190* SubAreaManager() {
     UnkManager* manager = g_unk_7101d47360;
     if (!manager) {
         manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = manager;
     }
-    return reinterpret_cast<UnkSubAreaManager_l6aeff0*>(manager);
+    return reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 static inline bool IsCurrent(const UnkRecB_b189* area) {
-    const UnkSubArea_l6aeff0* current = SubAreaManager()->current;
+    const UnkSubArea_l6aeff0* current = reinterpret_cast<UnkSubArea_l6aeff0*>(SubAreaManager()->field_0x3f0);
     return reinterpret_cast<const UnkSubArea_l6aeff0*>(area)->id == current->id;
 }
 
@@ -180,9 +175,9 @@ void fn_71006aeff0(UnkShakernautAI_l6aeff0* self, f32 dt, bool flag) {
 
     // The owner has to stand in the manager's current sub-area.
     bool inside = false;
-    if (SubAreaManager()->current) {
+    if (SubAreaManager()->field_0x3f0) {
         base::global::CRntVector<UnkRecB_b189*> found(0xf);
-        UnkSubAreaManager_l6aeff0* manager = SubAreaManager();
+        UnkSubAreaMgr_b190* manager = SubAreaManager();
         Vector3 position = PositionOf(self->owner);
         CVector2D position2d;
         fn_710007b430(&position2d, reinterpret_cast<const CVector3D*>(&position));

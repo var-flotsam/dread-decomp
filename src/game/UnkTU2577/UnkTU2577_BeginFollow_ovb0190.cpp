@@ -10,6 +10,7 @@
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSubArea.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkXformNode.h"
@@ -45,37 +46,21 @@ static_assert(__builtin_offsetof(UnkFollowPlayer_b190, xform) == 0x38, "layout")
 static_assert(__builtin_offsetof(UnkFollowPlayer_b190, field_0x1d8) == 0x1d8, "layout");
 static_assert(__builtin_offsetof(UnkFollowPlayer_b190, abilities) == 0x2e0, "layout");
 
-struct UnkSubAreaMgr_b190_ovb0190 {
-    u8 pad_0x0[0x11c];
-    base::math::Vector3 field_0x11c;
-    base::math::Vector3 field_0x128;
-    base::math::Vector3 field_0x134;
-    u8 pad_0x140[4];
-    u32 field_0x144;
-    UnkFollowPlayer_b190* actor;  // 0x148
-    bool active;                  // 0x150
-    u8 pad_0x151[0x29f];
-    UnkSubArea* field_0x3f0;
-    UnkSubArea* field_0x3f8;
-};
-static_assert(__builtin_offsetof(UnkSubAreaMgr_b190_ovb0190, actor) == 0x148, "layout");
-static_assert(__builtin_offsetof(UnkSubAreaMgr_b190_ovb0190, field_0x3f0) == 0x3f0, "layout");
-
 // The forced movement target as far as it is read here.
 struct UnkForcedMovementView_b190 {
     u8 pad_0x0[0x7bb];
     u8 field_0x7bb;  // 0x7bb
 };
 
-void fn_7100ee6ae4(UnkSubAreaMgr_b190_ovb0190* self) {
+void fn_7100ee6ae4(UnkSubAreaMgr_b190* self) {
     UnkFollowPlayer_b190* player = reinterpret_cast<UnkFollowPlayer_b190*>(fn_7100dec788(g_unk_7101d47310));
     if (player) {
         UnkAnimationComponent* character = player->field_0x220;
         if (character && fn_710117b348(character, fn_7100c4041c()))
             return;
     }
-    self->actor = player;
-    self->active = true;
+    self->field_0x148 = reinterpret_cast<UnkActor*>(player);
+    self->field_0x150 = true;
     const CStrId& prev = FirstId(self->field_0x3f8);
     const CStrId& cur = FirstId(self->field_0x3f0);
     a_u32 oz = 0, oy = 0, ox = 0;
@@ -83,7 +68,7 @@ void fn_7100ee6ae4(UnkSubAreaMgr_b190_ovb0190* self) {
         if (UnkAbilitySet* abilities = player->abilities) {
             UnkAbility* ability = fn_71003013ec(abilities, fn_7100308c74());
             if (ability && fn_710009d50c(ability->vf_0x0(), fn_7100306914()) && fn_710030a7b8(ability))
-                self->active = false;
+                self->field_0x150 = false;
         }
         UnkForcedMovementTarget_A5_b68* movement = player->field_0x200;
         void* target = player->field_0x1d8;

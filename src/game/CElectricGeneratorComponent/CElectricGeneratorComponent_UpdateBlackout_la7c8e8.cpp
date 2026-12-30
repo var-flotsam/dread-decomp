@@ -16,9 +16,8 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkPartList_la7d13c.h"
 #include "game/UnkPart_la7d13c.h"
-#include "game/UnkRecordArray_la7d13c.h"
 #include "game/UnkRenderManager.h"
-#include "game/UnkSubAreaManager_la7d13c.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkSwitchable_la7d13c.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
@@ -76,14 +75,14 @@ static_assert(__builtin_offsetof(UnkElectricGenerator_la7c8e8, ids) == 0x540, "l
 static_assert(__builtin_offsetof(UnkElectricGenerator_la7c8e8, blackout) == 0x57c, "layout");
 
 // The sub-area manager, created on first use.
-static inline UnkSubAreaManager_la7d13c* SubAreaManager_la7c8e8() {
+static inline UnkSubAreaMgr_b190* SubAreaManager_la7c8e8() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
         manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
-    return static_cast<UnkSubAreaManager_la7d13c*>(manager);
+    return static_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 static inline UnkPartList_la7d13c* Parts_la7c8e8(UnkGeneratorRecord_ovb0120* record, u32 layer, u32 kind) {
@@ -120,11 +119,11 @@ void fn_7100a7c8e8(UnkElectricGenerator_la7c8e8* self) {
     bool used = false;
     ReadUsed_la7c8e8(self, &used);
 
-    UnkSubAreaManager_la7d13c* manager = SubAreaManager_la7c8e8();
-    auto* records = reinterpret_cast<base::global::CRntVector<UnkGeneratorRecord_ovb0120>*>(&manager->records);
+    UnkSubAreaMgr_b190* manager = SubAreaManager_la7c8e8();
+    auto* records = reinterpret_cast<base::global::CRntVector<UnkGeneratorRecord_ovb0120>*>(&manager->field_0x860);
     base::global::CRntVector<base::UnkStrIdMember>* ids = &self->ids;
     for (u32 i = 0; i < self->ids.count; ++i) {
-        for (u32 j = 0; j < manager->records.count; ++j) {
+        for (u32 j = 0; j < manager->field_0x860.count; ++j) {
             UnkGeneratorRecord_ovb0120* record = fn_7100a7cd10(records, j);
             CStrId id = reinterpret_cast<UnkGeneratorRecordView_la7d13c*>(record)->id;
             if (fn_71000ce740(ids, i)->data != id.data)

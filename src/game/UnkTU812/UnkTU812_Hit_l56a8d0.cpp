@@ -17,6 +17,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkObject_71002c6f80.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2656.h"
@@ -90,20 +91,15 @@ struct UnkTarget_l56a8d0 {
     UnkPlayerState_l56a8d0* player;  // 0x200
 };
 
-struct UnkSubAreaManager_l56a8d0 {
-    u8 pad_0x0[0x148];
-    UnkTarget_l56a8d0* target;  // 0x148
-};
-
 // The sub-area manager, created on first use.
-static inline UnkSubAreaManager_l56a8d0* SubAreaManager() {
+static inline UnkSubAreaMgr_b190* SubAreaManager() {
     UnkManager* manager = g_unk_7101d47360;
     if (!manager) {
         manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = manager;
     }
-    return reinterpret_cast<UnkSubAreaManager_l56a8d0*>(manager);
+    return reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 // Whether the object is of the class `Class` returns (or derives from it).
@@ -143,7 +139,7 @@ s32 fn_710056a8d0(UnkEmmyAttack_l56a8d0* self, UnkTarget_l56a8d0* target, UnkHit
         return 6;
     if (fn_7100eef674(SubAreaManager()) && fn_7101053a98(g_unk_7101d47310->field_0x1040))
         return 6;
-    if (SubAreaManager()->target == target)
+    if (reinterpret_cast<UnkTarget_l56a8d0*>(SubAreaManager()->field_0x148) == target)
         return 6;
     fn_7100547428(reinterpret_cast<UnkEmmyActor_b55*>(ai), 2, reinterpret_cast<UnkActor*>(target), false);
     auto* attack = static_cast<CAttack*>(

@@ -12,6 +12,7 @@
 #include "game/CTriggerComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkScenario.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU57.h"
 #include "game/UnkXformNode.h"
@@ -41,11 +42,6 @@ struct UnkTriggerOwner_la5ebf8 {
     UnkTriggerName_la5ebf8* name;  // 0x30
     u8 pad_0x38[0x1e0 - 0x38];
     UnkTriggerScript_la5ebf8* script;  // 0x1e0
-};
-
-struct UnkTriggerScenario_la5ebf8 {
-    u8 pad_0x0[0x18];
-    UnkTriggerName_la5ebf8* name;  // 0x18
 };
 
 struct UnkTriggerTimer_la5ebf8 {
@@ -119,11 +115,12 @@ void fn_7100a5ebf8(UnkTrigger_la5ebf8* self) {
                 fn_7100305088(reinterpret_cast<UnkScriptCaller*>(script), "OnEnable", g_empty_text);
         }
         if (reinterpret_cast<base::global::StringPoolEntry*>(self->enable_name) != &g_string_pool->empty) {
-            UnkTriggerScenario_la5ebf8* scenario =
-                reinterpret_cast<UnkTriggerScenario_la5ebf8*>(g_unk_7101d47310->field_0x608);
+            UnkScenario* scenario = reinterpret_cast<UnkScenario*>(g_unk_7101d47310->field_0x608);
             // "<scenario>.<name>"
             CRntString full =
-                CRntString_Concat(Addr(CRntString_ConcatCString(UseText(scenario->name), ".")), UseText(self->enable_name));
+                CRntString_Concat(Addr(CRntString_ConcatCString(
+                                      UseText(reinterpret_cast<UnkTriggerName_la5ebf8*&>(scenario->sScenarioID)), ".")),
+                                  UseText(self->enable_name));
             fn_71009cde54(script, CStr(full.data), "s", CStr(UseText(self->owner->name)->data));
         }
     }

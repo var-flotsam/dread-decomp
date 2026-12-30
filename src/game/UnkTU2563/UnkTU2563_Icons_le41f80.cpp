@@ -23,6 +23,7 @@
 #include "game/UnkCentralUnitList.h"
 #include "game/UnkCentralUnitListRange.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkScenario.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2563.h"
 #include "game/UnkTU2564.h"
@@ -293,13 +294,6 @@ struct UnkActorGroup_le41f80 {
 };
 static_assert(sizeof(UnkActorGroup_le41f80) == 0x60, "UnkActorGroup_le41f80 layout");
 
-struct UnkScenario_le41f80 {
-    u8 pad_0x0[0x28];
-    UnkActorGroup_le41f80* groups;  // 0x28
-    void* field_0x30;
-    u32 group_count;  // 0x38
-};
-
 struct UnkDoorEntries_dae8a4;
 UnkDoorEntries_dae8a4* fn_71008cdf6c();
 struct UnkSpawnGroupHolders_ovb0065;
@@ -438,8 +432,10 @@ void fn_7100e41f80(UnkMinimapData_le41f80* self) {
         }
     }
 
-    auto* scenario = reinterpret_cast<UnkScenario_le41f80*>(g_unk_7101d47310->field_0x608);
-    for (UnkActorGroup_le41f80 *group = scenario->groups, *end = group + scenario->group_count; group != end; ++group) {
+    auto* scenario = reinterpret_cast<UnkScenario*>(g_unk_7101d47310->field_0x608);
+    for (UnkActorGroup_le41f80 *group = *reinterpret_cast<UnkActorGroup_le41f80**>(&scenario->field_0x20[8]),
+                               *end = group + *reinterpret_cast<u32*>(&scenario->field_0x20[0x18]);
+         group != end; ++group) {
         for (UnkActorNode_le41f80* node = group->first; node; node = node->next) {
             UnkActor_le41f80* actor = node->actor;
             if (auto* unit = reinterpret_cast<UnkCentralUnit_le41f80*>(fn_71007d74b0(actor))) {

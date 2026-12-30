@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
@@ -14,11 +15,6 @@ using base::global::CStrId;
 
 struct UnkManager;
 extern CStrId g_unk_717279de58 __attribute__((visibility("hidden")));
-
-struct UnkSubAreaManager_ovb0136 {
-    u8 pad_0x0[0x3f0];
-    CStrId* field_0x3f0;
-};
 
 struct UnkSetSubAreaSetupEvent_ovb0136 {
     void** vtable;
@@ -47,7 +43,7 @@ void CCharClassSetSubAreaSetupEvent_Apply(UnkSetSubAreaSetupEvent_ovb0136* self)
     }
     const CStrId* source = &self->subArea;
     if (self->subArea.data == g_unk_717279de58.data) {
-        CStrId* current = static_cast<UnkSubAreaManager_ovb0136*>(SubAreaManager())->field_0x3f0;
+        CStrId* current = reinterpret_cast<CStrId*>(static_cast<UnkSubAreaMgr_b190*>(SubAreaManager())->field_0x3f0);
         source = current ? current : &base::global::CStrId::Empty();
     }
     CStrId subArea(*source);

@@ -1,6 +1,5 @@
 // CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100ee4d34: steps the sub-area change by its state: state 1 fades the two render item lists by the elapsed time, state 2 waits for the effect player.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkPtrArrayHead.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkPlayerSub.h"
 #include "game/UnkRenderManager.h"
@@ -9,6 +8,7 @@
 #include "game/UnkTU2656.h"
 #include "types.h"
 #include "game/UnkPlayer.h"
+#include "game/UnkSubAreaMgr_b190.h"
 
 struct CSubAreaManager;
 struct UnkSubArea;
@@ -24,28 +24,6 @@ struct UnkTunable {
 void fn_7100ee5bc4(CSubAreaManager* self);
 void fn_7100219560(UnkRenderManager* self, void* item, f32 value, bool flag);
 
-struct UnkSubAreaMgr_b190_ee4d34 {
-    u8 pad_0x0[0x108];
-    u32 field_0x108;
-    u8 pad_0x10c[4];
-    u32 field_0x110;
-    u8 pad_0x114[0x2c];
-    u32 field_0x140;
-    u8 pad_0x144[0x2ac];
-    UnkSubArea* field_0x3f0;
-    u8 pad_0x3f8[0x540];
-    UnkPtrArrayHead field_0x938;
-    u8 pad_0x948[0x18];
-    UnkPtrArrayHead field_0x960;
-    u8 pad_0x970[0x18];
-    f32 field_0x988;
-};
-static_assert(__builtin_offsetof(UnkSubAreaMgr_b190_ee4d34, field_0x140) == 0x140, "layout");
-static_assert(__builtin_offsetof(UnkSubAreaMgr_b190_ee4d34, field_0x3f0) == 0x3f0, "layout");
-static_assert(__builtin_offsetof(UnkSubAreaMgr_b190_ee4d34, field_0x938) == 0x938, "layout");
-static_assert(__builtin_offsetof(UnkSubAreaMgr_b190_ee4d34, field_0x960) == 0x960, "layout");
-static_assert(__builtin_offsetof(UnkSubAreaMgr_b190_ee4d34, field_0x988) == 0x988, "layout");
-
 static inline f32 Lerp(f32 a, f32 b, f32 t) {
     f32 rest = 1.0f - t;
     return t * b + rest * a;
@@ -58,12 +36,12 @@ static inline f32 LerpClamped(f32 a, f32 b, f32 t) {
     return Lerp(a, b, t);
 }
 
-static inline void ApplyAll(UnkPtrArrayHead* items, f32 value) {
-    for (void** it = items->data; it != items->data + items->count; ++it)
+static inline void ApplyAll(const base::global::CRntVector<void*>& items, f32 value) {
+    for (void** it = items.data; it != items.data + items.count; ++it)
         fn_7100219560(g_unk_7101d47300, *it, value, false);
 }
 
-void fn_7100ee4d34(UnkSubAreaMgr_b190_ee4d34* self, f32 dt) {
+void fn_7100ee4d34(UnkSubAreaMgr_b190* self, f32 dt) {
     CSubAreaManager* manager = reinterpret_cast<CSubAreaManager*>(self);
     switch (self->field_0x110) {
     case 2: {
@@ -98,8 +76,8 @@ void fn_7100ee4d34(UnkSubAreaMgr_b190_ee4d34* self, f32 dt) {
         f32 elapsed = self->field_0x988;
         f32 out_alpha = LerpClamped(1.0f, 0.0f, elapsed / g_tunable_sub_area_manager.field_0x28);
         f32 in_alpha = LerpClamped(0.0f, 1.0f, elapsed / g_tunable_sub_area_manager.field_0x24);
-        ApplyAll(&self->field_0x960, out_alpha);
-        ApplyAll(&self->field_0x938, in_alpha);
+        ApplyAll(self->field_0x960, out_alpha);
+        ApplyAll(self->field_0x938, in_alpha);
         break;
     }
     }

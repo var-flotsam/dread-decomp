@@ -12,6 +12,7 @@
 #include "game/CScenario.h"
 #include "game/UnkCallbackSet_7101a20950.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -65,12 +66,6 @@ struct UnkSubArea_leebbd4 {
     u8 pad_0x1c[0x188 - 0x1c];
 };
 static_assert(sizeof(UnkSubArea_leebbd4) == 0x188, "layout");
-
-struct UnkSubAreaManager_leebbd4 {
-    u8 pad_0x0[0x860];
-    UnkSubArea_leebbd4* areas;  // 0x860
-    u32 area_count;             // 0x868
-};
 
 // The weak handle a resolved link holds.
 struct UnkLinkTarget_leebbd4 : base::RefCounted {
@@ -279,7 +274,7 @@ static inline UnkLinkSet_leebbd4* OrphanLinks(UnkScenarioLayer_ovb0032* layers, 
     }
 }
 
-void fn_7100eebbd4(UnkSubAreaManager_leebbd4* self) {
+void fn_7100eebbd4(UnkSubAreaMgr_b190* self) {
     auto* layers = reinterpret_cast<UnkScenarioLayer_ovb0032*>(g_unk_7101d47310->field_0x608);
     for (u32 kind : g_unk_710164bf1c) {
         UnkGroupObjects_leebbd4 orphans;
@@ -294,7 +289,9 @@ void fn_7100eebbd4(UnkSubAreaManager_leebbd4* self) {
                 objects.PushBack(object);
             }
 
-            for (UnkSubArea_leebbd4 *area = self->areas, *last = area + self->area_count; area != last; ++area) {
+            for (UnkSubArea_leebbd4 *area = reinterpret_cast<UnkSubArea_leebbd4*>(self->field_0x860.data),
+                                    *last = area + self->field_0x860.count;
+                 area != last; ++area) {
                 for (UnkSubAreaSetup_leebbd4 **it = area->setups, **stop = it + area->setup_count; it != stop; ++it) {
                     UnkSubAreaSetup_leebbd4* setup = *it;
                     CStrId id(setup->groups[fn_7100faf7d0(kind)]);

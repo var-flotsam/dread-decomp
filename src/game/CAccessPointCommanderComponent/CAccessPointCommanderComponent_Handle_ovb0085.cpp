@@ -17,6 +17,7 @@
 #include "game/UnkGfxFrameSource.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkIngameMenu_ovb0168.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
@@ -46,19 +47,14 @@ struct UnkAccessPointTarget_ovb0085;
 extern void* g_unk_717274eaa8 __attribute__((visibility("hidden")));  // the event kind handled
 extern CStrId g_unk_717274eab8 __attribute__((visibility("hidden")));
 
-struct UnkSubAreaManager_ovb0085 {
-    u8 pad_0x0[0xae0];
-    bool field_0xae0;
-};
-
-static inline UnkSubAreaManager_ovb0085* SubAreaManager() {
+static inline UnkSubAreaMgr_b190* SubAreaManager() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
         manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
-    return static_cast<UnkSubAreaManager_ovb0085*>(manager);
+    return static_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 struct UnkAccessPointSource_ovb0085 {

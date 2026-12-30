@@ -30,7 +30,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerMembers.h"
 #include "game/UnkItemProperties.h"
-#include "game/UnkScenario_l19fe50.h"
+#include "game/UnkScenario.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU23.h"
@@ -251,7 +251,7 @@ s32 fn_7101084070(lua_State* L) {
     if (fn_71010c0270(L, "ss", &first, &second)) {
         if (void* arena = g_unk_7101d47310->field_0x608) {
             UnkArenaEntries_ovb0108* entries =
-                reinterpret_cast<UnkArenaEntries_ovb0108*>(static_cast<UnkScenario_l19fe50*>(arena)->field_0x858);
+                reinterpret_cast<UnkArenaEntries_ovb0108*>(static_cast<UnkScenario*>(arena)->field_0x858);
             CStrId a(first, true);
             CStrId b(second, true);
             fn_7100e1593c(entries, a, b);
@@ -266,7 +266,7 @@ s32 fn_7101084170(lua_State* L) {
     if (fn_71010c0270(L, "ss", &first, &second)) {
         if (void* arena = g_unk_7101d47310->field_0x608) {
             UnkArenaEntries_ovb0108* entries =
-                reinterpret_cast<UnkArenaEntries_ovb0108*>(static_cast<UnkScenario_l19fe50*>(arena)->field_0x858);
+                reinterpret_cast<UnkArenaEntries_ovb0108*>(static_cast<UnkScenario*>(arena)->field_0x858);
             CStrId a(first, true);
             CStrId b(second, true);
             fn_7100e15a84(entries, a, b);

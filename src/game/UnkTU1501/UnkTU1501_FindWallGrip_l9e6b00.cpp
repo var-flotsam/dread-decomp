@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkBox3.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkScenario.h"
 #include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTimeline.h"
 #include "game/UnkTU1141.h"
@@ -141,10 +142,6 @@ struct UnkTileMap_l9e6b00 {
     u8 pad_0x0[0x10];
     UnkHitCollider_l9e6b00* collider;  // 0x10
 };
-struct UnkScenario_l9e6b00 {
-    u8 pad_0x0[0x850];
-    UnkTileMap_l9e6b00* tiles;  // 0x850
-};
 
 extern const u64 g_unk_710164b488;
 
@@ -203,13 +200,12 @@ bool fn_71009e6b00(UnkMovement_l9e6b00* self, UnkStep_l9e6b00* step) {
     UnkHitCollider_l9e6b00* collider = object->collider;
     if (!collider)
         return false;
-    const UnkScenario_l9e6b00* scenario =
-        reinterpret_cast<const UnkScenario_l9e6b00*>(g_unk_7101d47310->field_0x608);
+    const UnkScenario* scenario = reinterpret_cast<const UnkScenario*>(g_unk_7101d47310->field_0x608);
     if (!scenario)
         return false;
 
     UnkGrip_l9e6b00& grip = self->grip;
-    const UnkTileMap_l9e6b00* tiles = scenario->tiles;
+    const UnkTileMap_l9e6b00* tiles = reinterpret_cast<UnkTileMap_l9e6b00*>(scenario->field_0x850);
     const bool holds = (tiles && collider == tiles->collider) ||
                        fn_7100023d00(reinterpret_cast<const UnkCameraCtrl*>(collider->component), fn_7100ca0484()) ||
                        IsMovablePlatform(collider);

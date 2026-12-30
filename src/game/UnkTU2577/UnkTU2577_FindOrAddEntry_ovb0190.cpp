@@ -2,6 +2,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkOwnedEntry_b190.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
 
@@ -20,21 +21,15 @@ struct UnkEntry_b190 {
     u8 pad_0x8[0x28];
 };
 
-struct UnkSubAreaMgr_b190_eef488 {
-    u8 pad_0x0[0x888];
-    base::global::CRntVector<UnkOwnedEntry_b190> entries;  // 0x888
-};
-static_assert(__builtin_offsetof(UnkSubAreaMgr_b190_eef488, entries) == 0x888, "layout");
-
 UnkOwnedEntry_b190& fn_7100eef244(base::global::CRntVector<UnkOwnedEntry_b190>* v, u32 index);
 void fn_7100f9e7fc(UnkEntry_b190* self, const UnkKeyRef_b190* key);
 void fn_7100ef1f24(base::global::CRntVector<UnkOwnedEntry_b190>* v, UnkOwnedEntry_b190&& value, u32 index);
 
 void* fn_7100eef488(char* self, u32 index, void* arg) {
-    UnkSubAreaMgr_b190_eef488* mgr = reinterpret_cast<UnkSubAreaMgr_b190_eef488*>(self);
+    UnkSubAreaMgr_b190* mgr = reinterpret_cast<UnkSubAreaMgr_b190*>(self);
     const UnkKeyRef_b190* key = static_cast<const UnkKeyRef_b190*>(arg);
-    for (u32 i = 0; i < mgr->entries.count; ++i) {
-        UnkEntry_b190* e = reinterpret_cast<UnkEntry_b190*>(fn_7100eef244(&mgr->entries, i).ptr);
+    for (u32 i = 0; i < mgr->vCharclassGroups.count; ++i) {
+        UnkEntry_b190* e = reinterpret_cast<UnkEntry_b190*>(fn_7100eef244(&mgr->vCharclassGroups, i).ptr);
         if (e->key == key->data)
             return e;
     }
@@ -43,12 +38,12 @@ void* fn_7100eef488(char* self, u32 index, void* arg) {
     if (!e)
         return e;
     UnkKeyData_b190* data = key->data;
-    u32 n = mgr->entries.count;
+    u32 n = mgr->vCharclassGroups.count;
     if (data->index != n) {
         UnkOwnedEntry_b190 owned(reinterpret_cast<UnkNamedIds*>(e));
-        fn_7100ef1f24(&mgr->entries, static_cast<UnkOwnedEntry_b190&&>(owned), index);
+        fn_7100ef1f24(&mgr->vCharclassGroups, static_cast<UnkOwnedEntry_b190&&>(owned), index);
     } else {
-        mgr->entries.EmplaceBack(UnkOwnedEntry_b190(reinterpret_cast<UnkNamedIds*>(e)));
+        mgr->vCharclassGroups.EmplaceBack(UnkOwnedEntry_b190(reinterpret_cast<UnkNamedIds*>(e)));
     }
     return e;
 }
