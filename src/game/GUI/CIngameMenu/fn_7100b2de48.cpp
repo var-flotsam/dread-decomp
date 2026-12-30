@@ -399,30 +399,27 @@ struct UnkText : UnkGuiText {
 };
 
 struct UnkLanguage;
+__attribute__((visibility("hidden"))) extern const char32_t g_unk_71016485b4[];  // U"#GUI_BOSSRUSH_CONTROLS_LABEL_PLUS"
+__attribute__((visibility("hidden"))) extern const char32_t g_unk_71016484c0[];  // U"#GUI_CONTROLS_LABEL_PLUS"
 
 // Start of the controls menu: mode 2 (boss rush, the global flag at 0xb8) or 4; the controls
 // menu (0x2b0, created when missing) becomes current, its "Label-Plus" label gets the plus
 // button text, and it is switched to Japanese or the default language. Unless the menu's 0xb4
 // is set it is handed on; the settings are reset.
-// NON_MATCHING(minor): the original tests the menu again after storing it on the path where it
-// already exists (Clang folds that test).
 void fn_7100b2d868(UnkStateOwner* self) {
     self->field_0x2e4 = g_unk_71726bc570->field_0xb8 ? 2 : 4;
-    if (UnkComposition* menu = self->field_0x2b0) {
-        self->current = menu;
-    } else {
+    if (!self->field_0x2b0)
         fn_7100b2cb44(self);
-        self->current = self->field_0x2b0;
-    }
-    if (UnkComposition* label = FindLabel(self->current, "Label-Plus")) {
+    self->current = self->field_0x2b0;
+    if (UnkComposition* label = FindLabel(self->field_0x2b0, "Label-Plus")) {
         {
             fn_71011cdce8(reinterpret_cast<UnkGuiDisplayObject*>(label), false);
             fn_71011cdc30(AsDisplayObject(label), false);
             if (g_unk_71726bc570->field_0xb8) {
-                UnkText text(U"#GUI_BOSSRUSH_CONTROLS_LABEL_PLUS");
+                UnkText text(g_unk_71016485b4);
                 fn_71011ec468(static_cast<UnkGuiLabel*>(AsDisplayObject(label)), text, false);
             } else {
-                UnkText text(U"#GUI_CONTROLS_LABEL_PLUS");
+                UnkText text(g_unk_71016484c0);
                 fn_71011ec468(static_cast<UnkGuiLabel*>(AsDisplayObject(label)), text, false);
             }
             fn_71011cdc30(AsDisplayObject(label), true);
@@ -804,7 +801,6 @@ struct UnkHighlight {
 // coming from the game) unless 0xb4 is set. A "Content" child holding at least two entries
 // is then watched at 0x260 if nothing is; otherwise the menu is activated and handed to
 // fn_71011b6bbc unless the highlight's 0x2e1 is clear.
-// NON_MATCHING(minor): register allocation around the "OnShow" event call (x8/x10 swapped).
 void fn_7100b2eaac(UnkStateOwner* self, s32 state, bool from_game, bool now) {
     self->field_0x2e8 = state;
     if (!now)
@@ -827,10 +823,10 @@ void fn_7100b2eaac(UnkStateOwner* self, s32 state, bool from_game, bool now) {
     if (self->field_0x2e0 == 7)
         return;
     if (!self->current->field_0xb4) {
-        UnkComposition* menu = self->current;
-        void** vtable = menu->vtable;
-        const char* name = !self->field_0x279 ? "OnShow" : "OnShowFromGame";
-        reinterpret_cast<void (*)(UnkComposition*, const char*, bool)>(vtable[0x1e8 / 8])(menu, name, false);
+        if (self->field_0x279)
+            self->current->SendEvent("OnShowFromGame", false);
+        else
+            self->current->SendEvent("OnShow", false);
         fn_71011cdce8(reinterpret_cast<UnkGuiDisplayObject*>(self->current), true);
         UnkGuiChild* content = reinterpret_cast<UnkGuiChild*>(
         fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObjectContainer*>(self->current), CStrId("Content", true)));

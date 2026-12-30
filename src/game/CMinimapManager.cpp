@@ -17,6 +17,7 @@
 #include "base/global/UnkTwoStepStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
+#include "base/math/CVectorOps.h"
 #include "base/tunable/CTunable.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/UnkBufferStringPool.h"
@@ -169,10 +170,11 @@ struct UnkMinimapShape {
     u8 unk_0x40[0x10];
 };
 static_assert(sizeof(UnkMinimapShape) == 0x50, "UnkMinimapShape layout");
-// A point the region draws at its position.
+// A point the region draws, by its box.
 struct UnkMinimapPoint {
     u8 unk_0x0[0x8];
-    u8 pos[0x18];
+    UnkMinimapRect box;
+    u8 unk_0x18[0x8];
 };
 struct UnkMinimapRegion {
     UnkMinimapArray<UnkMinimapShape> shapes;
@@ -574,40 +576,31 @@ void fn_7100ea3f7c(UnkMinimapOwner* self) {
 
 // Draws every region's points, then the outline segments that overlap the view (kind 2 dimmed to
 // three quarters, the others at 5% opacity).
-// NON_MATCHING(minor): loop strength reduction bases the segment pointer at +0x18 (the original at
-// +0xc, so other load offsets), the colour's address is formed after the branch and the points
-// loop's first two instructions are swapped. The asm keeps the box address live across the colour
-// assignment as the original does.
 void fn_7100ea4504(UnkMinimapOwner* self) {
     const UnkMinimapRect& view = self->view;
     for (UnkMinimapRegion& region : self->regions) {
-        for (UnkMinimapPoint& point : region.points) {
+        UnkMinimapPoint* it = region.points.begin();
+        UnkMinimapPoint* end = region.points.end();
+        while (it != end) {
+            const UnkMinimapPoint& point = *it++;
             UnkMinimapDrawList* lists = g_unk_71729cdaa0.lists;
-            fn_7100eb8cf0(&lists[0], &lists[3], &lists[1], point.pos, UnkMinimapColor(), true, 500.0f);
+            fn_7100eb8cf0(&lists[0], &lists[3], &lists[1], &point.box, UnkMinimapColor(), true, 500.0f);
         }
         for (UnkMinimapShape& shape : region.shapes) {
             UnkMinimapVec3 color = shape.color;
             for (UnkMinimapSegment& segment : shape.segments) {
-                if (segment.box.max_x >= view.min_x && segment.box.min_x <= view.max_x &&
-                    segment.box.max_y >= view.min_y && segment.box.min_y <= view.max_y) {
-                    const UnkMinimapRect* box = &segment.box;
-                    asm("" : "+r"(box));
+                const u32& kind = segment.kind;
+                const UnkMinimapRect& box = segment.box;
+                if (box.max_x >= view.min_x && box.min_x <= view.max_x && box.max_y >= view.min_y &&
+                    box.min_y <= view.max_y) {
+                    const void* drawn = &box;
                     UnkMinimapColor c;
-                    base::math::CVector4D value;  // uninitialised
-                    if (segment.kind == 2) {
-                        value.x = color.x * 0.75f;
-                        value.y = color.y * 0.75f;
-                        value.z = color.z * 0.75f;
-                        value.w = 0.75f;
-                    } else {
-                        value.w = 0.05f;
-                        value.x = color.x;
-                        value.y = color.y;
-                        value.z = color.z;
-                    }
-                    fn_710007b518(&c, &value);
+                    if (kind == 2)
+                        base::math::Assign(c, UnkMinimapColor(color * 0.75f, 0.75f));
+                    else
+                        base::math::Assign(c, UnkMinimapColor(color, 0.05f));
                     UnkMinimapDrawList* lists = g_unk_71729cdaa0.lists;
-                    fn_7100eb8cf0(&lists[0], &lists[3], &lists[1], box, c, true, 500.0f);
+                    fn_7100eb8cf0(&lists[0], &lists[3], &lists[1], drawn, c, true, 500.0f);
                 }
             }
         }
@@ -616,58 +609,54 @@ void fn_7100ea4504(UnkMinimapOwner* self) {
 
 // The ids of the icon kinds that fn_7100e9d1f8 can show again are game/UnkMinimapIconKinds.h's.
 
-// Removes a kind from the hidden ones (`count` ids at `data`) and refreshes the map when it was
-// there.
-inline void UnkMinimapShowKind(UnkMinimapOwner* self,
-                                                             base::global::CRntVector<base::global::CStrId>* kinds,
-                                                             base::global::CStrId* data, u32 count,
-                                                             const base::global::CStrId& kind) {
-    base::global::CStrId* it = data;
-    for (u64 left = count; left != 0; --left, ++it) {
-        if (it->data == kind.data)
-            break;
+// The first of `count` ids at `data` equal to `kind`, or their end.
+static inline base::global::CStrId* FindKind_le9d1f8(base::global::CStrId* data, u32 count, const base::global::CStrId& kind) {
+    for (u64 i = 0; i < count; ++i) {
+        if (data[i] == kind)
+            return &data[i];
     }
-    if (it != data + count) {
-        fn_71000ce604(kinds, it);
-        fn_7100e957a8(self);
-    }
+    return data + count;
 }
 
-// Shows an icon kind again (by its number, 1 to 9; 8 has none) while an area is loaded.
-// NON_MATCHING(minor): block layout: the original sends an empty or exhausted search straight to
-// the return; ours sends it through the found-position check (which then fails), and the loop
-// setup's two copies swap places.
+// Shows an icon kind again (by its number, 1 to 9; 8 has none) while an area is loaded: takes it off the
+// hidden ones and refreshes the map when it was there.
 void fn_7100e9d1f8(UnkMinimapOwner* self, s32 kind) {
     if (self->field_0x110.data == &g_string_pool->empty)
         return;
     base::global::CRntVector<base::global::CStrId>* kinds = &self->hidden_kinds;
     base::global::CStrId* data = kinds->data;
     u32 count = kinds->count;
+    base::global::CStrId* end = data + count;
+    base::global::CStrId* it = end;
     switch (kind) {
     case 1:
-        UnkMinimapShowKind(self, kinds, data, count, g_unk_71727c80b0);
+        it = FindKind_le9d1f8(data, count, g_unk_71727c80b0);
         break;
     case 2:
-        UnkMinimapShowKind(self, kinds, data, count, g_unk_71727c80b8);
+        it = FindKind_le9d1f8(data, count, g_unk_71727c80b8);
         break;
     case 3:
-        UnkMinimapShowKind(self, kinds, data, count, g_unk_71727c80c0);
+        it = FindKind_le9d1f8(data, count, g_unk_71727c80c0);
         break;
     case 4:
-        UnkMinimapShowKind(self, kinds, data, count, g_unk_71727c80c8);
+        it = FindKind_le9d1f8(data, count, g_unk_71727c80c8);
         break;
     case 5:
-        UnkMinimapShowKind(self, kinds, data, count, g_unk_71727c80d0);
+        it = FindKind_le9d1f8(data, count, g_unk_71727c80d0);
         break;
     case 6:
-        UnkMinimapShowKind(self, kinds, data, count, g_unk_71727c80d8);
+        it = FindKind_le9d1f8(data, count, g_unk_71727c80d8);
         break;
     case 7:
-        UnkMinimapShowKind(self, kinds, data, count, g_unk_71727c80e0);
+        it = FindKind_le9d1f8(data, count, g_unk_71727c80e0);
         break;
     case 9:
-        UnkMinimapShowKind(self, kinds, data, count, g_unk_71727c80e8);
+        it = FindKind_le9d1f8(data, count, g_unk_71727c80e8);
         break;
+    }
+    if (it != end) {
+        fn_71000ce604(kinds, it);
+        fn_7100e957a8(self);
     }
 }
 
@@ -742,22 +731,43 @@ static_assert(sizeof(UnkMinimapSettings_CMinimapManager) == 0x38, "UnkMinimapSet
 
 // One map cell (0x48 bytes; 195000 of them).
 struct UnkMinimapCell {
-    u64 field_0x0 = 0;
-    bool field_0x8 = false;
-    u32 field_0xc = 0;
-    u32 field_0x10 = 0;
-    u64 field_0x18 = 0;
-    u64 field_0x20 = 0;
-    u64 field_0x28 = 0;
-    u64 field_0x30 = 0;
-    u16 field_0x38 = 0;
+    u64 field_0x0;
+    bool field_0x8;
+    u32 field_0xc;
+    u32 field_0x10;
+    u64 field_0x18;
+    u64 field_0x20;
+    u64 field_0x28;
+    u64 field_0x30;
+    u16 field_0x38;
     u8 unk_0x3a[0x5];
-    bool field_0x3f = false;
-    bool field_0x40 = false;
-    bool field_0x41 = true;
-    bool field_0x42 = true;
+    bool field_0x3f;
+    bool field_0x40;
+    bool field_0x41;
+    bool field_0x42;
+
+    UnkMinimapCell() {
+        field_0xc = 0;
+        field_0x10 = 0;
+        field_0x3f = false;
+        field_0x40 = false;
+        field_0x41 = true;
+        field_0x42 = true;
+        field_0x0 = 0;
+        field_0x8 = false;
+        field_0x18 = 0;
+        field_0x20 = 0;
+        field_0x28 = 0;
+        field_0x30 = 0;
+        field_0x38 = 0;
+    }
 };
 static_assert(sizeof(UnkMinimapCell) == 0x48, "UnkMinimapCell layout");
+
+// The cells as one member; fn_7100e796c4 takes it.
+struct UnkMinimapGrid {
+    UnkMinimapCell cells[195000];
+};
 
 // A rectangle that holds nothing yet (min at FLT_MAX, max at -FLT_MAX).
 struct UnkMinimapEmptyRect {
@@ -767,17 +777,52 @@ struct UnkMinimapEmptyRect {
     f32 max_y = -3.40282347e+38f;
 };
 
-// The named table at 0xd63ef0: a name and twenty 0x1c-byte entries allocated with a count.
+// The owner's input listener (as UnkAbilityInputListener, game/CAbilityLayout.h): a name and twenty
+// 0x1c-byte entries allocated with their count.
 struct UnkMinimapEntry_0x1c {
     u8 unk_0x0[0x1c];
 };
-struct UnkMinimapTable {
-    void** vtable;
-    UnkMinimapName name;  // 0x8 (built from "MINIMAP")
-    u64 count;            // 0x38
-    UnkMinimapEntry_0x1c* entries;
+static inline UnkMinimapEntry_0x1c* NewEntries_le8c114(u64 count) {
+    u64* block = static_cast<u64*>(AllocateArray(8 + count * sizeof(UnkMinimapEntry_0x1c), 5));
+    *block = count;
+    return reinterpret_cast<UnkMinimapEntry_0x1c*>(block + 1);
+}
+struct UnkMinimapListenerName {
+    u8 unk_0x0[0x30];
+
+    explicit UnkMinimapListenerName(const char* text) {
+        CRntString_ConstructFromCString(reinterpret_cast<base::UnkNamedEntry*>(this), text);
+    }
 };
-static_assert(sizeof(UnkMinimapTable) == 0x48, "UnkMinimapTable layout");
+struct UnkMinimapListenerBase {  // vtable g_unk_7101a22878
+    UnkMinimapListenerName name;  // 0x8
+    u64 count;                    // 0x38
+    UnkMinimapEntry_0x1c* entries;
+
+    explicit UnkMinimapListenerBase(const char* text) : name(text), count(20), entries(NewEntries_le8c114(20)) {}
+    virtual void vf_0x0();
+};
+struct UnkMinimapListener : UnkMinimapListenerBase {  // vtable g_unk_7101a22858
+    void* field_0x48 = nullptr;
+
+    explicit UnkMinimapListener(const char* text) : UnkMinimapListenerBase(text) {}
+    void vf_0x0() override;
+};
+static_assert(sizeof(UnkMinimapListener) == 0x50, "UnkMinimapListener layout");
+
+// A callback of the owner (game/UnkMinimapCallback.h's layout): the set it was added to, then the object
+// and the function together.
+struct UnkMinimapDelegate {
+    void* object;
+    void (*fn)(void*);
+};
+struct UnkMinimapOwnerCallback {
+    void* set;
+    UnkMinimapDelegate delegate;
+
+    UnkMinimapOwnerCallback(const UnkMinimapDelegate& delegate_) : set(nullptr), delegate(delegate_) {}
+};
+static_assert(sizeof(UnkMinimapOwnerCallback) == 0x18, "UnkMinimapOwnerCallback layout");
 
 // The first 0x50 bytes of a modifier (UnkMinimapModifier above) on their own.
 struct UnkMinimapModifierHead {
@@ -816,10 +861,11 @@ struct UnkMinimapManager {
     u64 field_0x68;
     u64 field_0x70;
     UnkMinimapBuffer field_0x78;
-    UnkMinimapSettings_CMinimapManager settings[2];  // 0x98, 0xd0
+    UnkMinimapSettings_CMinimapManager settings;  // 0x98
+    UnkMinimapSettings_CMinimapManager field_0xd0;
     u32 field_0x108;
     UnkMinimapEmptyId field_0x110;
-    UnkMinimapCell cells[195000];  // 0x118
+    UnkMinimapGrid grid;  // 0x118
     u64 field_0xd63cd8;
     UnkMinimapEmptyId field_0xd63ce0;
     UnkMinimapEmptyRect field_0xd63ce8;
@@ -836,8 +882,7 @@ struct UnkMinimapManager {
     u64 field_0xd63d88;
     u8 timer_0xd63d90[0xb0];
     u8 timer[0xb0];  // 0xd63e40
-    UnkMinimapTable table;  // 0xd63ef0
-    u64 field_0xd63f38;
+    UnkMinimapListener input;  // 0xd63ef0, "MINIMAP"
     void* field_0xd63f40;
     void* camera;
     void* viewport;
@@ -846,7 +891,7 @@ struct UnkMinimapManager {
     u32 field_0xd63fc8;
     u32 pass_layer;
     u64 field_0xd63fd0;
-    UnkMinimapCallback callbacks[20];  // 0xd63fd8
+    UnkMinimapOwnerCallback callbacks[20];  // 0xd63fd8
     u32 field_0xd641b8;
     f32 field_0xd641bc;
     f32 field_0xd641c0;
@@ -864,7 +909,8 @@ struct UnkMinimapManager {
     UnkMinimapBuffer field_0xd642a8;
     base::global::CRntVector<void*> hidden_kinds;  // 0xd642c8, flags 0xf
     base::global::CRntVector<void*> field_0xd642f0;
-    base::global::CRntVector<void*> pass_items[2];  // 0xd64318
+    base::global::CRntVector<void*> pass_items;  // 0xd64318
+    base::global::CRntVector<void*> field_0xd64340;
     u64 field_0xd64368;
     UnkMinimapBuffer field_0xd64370;
     base::global::CRntVector<void*> field_0xd64390;
@@ -886,11 +932,11 @@ struct UnkMinimapManager {
     u32 field_0xd64750;
     UnkMinimapEmptyId field_0xd64758;
 };
-static_assert(__builtin_offsetof(UnkMinimapManager, cells) == 0x118, "UnkMinimapManager layout");
+static_assert(__builtin_offsetof(UnkMinimapManager, grid) == 0x118, "UnkMinimapManager layout");
 static_assert(__builtin_offsetof(UnkMinimapManager, field_0xd63ce0) == 0xd63ce0, "UnkMinimapManager layout");
 static_assert(__builtin_offsetof(UnkMinimapManager, view) == 0xd63d30, "UnkMinimapManager layout");
 static_assert(__builtin_offsetof(UnkMinimapManager, timer) == 0xd63e40, "UnkMinimapManager layout");
-static_assert(__builtin_offsetof(UnkMinimapManager, table) == 0xd63ef0, "UnkMinimapManager layout");
+static_assert(__builtin_offsetof(UnkMinimapManager, input) == 0xd63ef0, "UnkMinimapManager layout");
 static_assert(__builtin_offsetof(UnkMinimapManager, camera) == 0xd63f48, "UnkMinimapManager layout");
 static_assert(__builtin_offsetof(UnkMinimapManager, pass_layer) == 0xd63fcc, "UnkMinimapManager layout");
 static_assert(__builtin_offsetof(UnkMinimapManager, callbacks) == 0xd63fd8, "UnkMinimapManager layout");
@@ -907,11 +953,8 @@ static_assert(__builtin_offsetof(UnkMinimapManager, field_0xd64758) == 0xd64758,
 
 // The owner's constructor: the base class (its vtable, the member at +8 and five cleared words),
 // then the arrays, settings and map cells, the empty rectangles, the two timers, the "MINIMAP"
-// table, the callbacks bound to the owner, the pooled set (125, 500), the modifiers and the
+// listener, the callbacks bound to the owner, the pooled set (125, 500), the modifiers and the
 // owner's two global callbacks.
-// NON_MATCHING(minor): register allocation and scheduling differ throughout (the same 1861 bytes
-// are stored with the same values between the same 51 calls, compared store by store), and the
-// cell loop steps a pointer where the original steps a byte offset.
 void fn_7100e8c114(UnkMinimapManager* self) {
     self->vtable = g_unk_7101a22398 + 2;
     fn_71002f75ac(self->field_0x8, nullptr, 0xe);
@@ -921,12 +964,11 @@ void fn_7100e8c114(UnkMinimapManager* self) {
     self->field_0x70 = 0;
     self->vtable = g_unk_7101ca9e38 + 2;
     new (&self->field_0x78) UnkMinimapBuffer;
-    new (&self->settings[0]) UnkMinimapSettings_CMinimapManager;
-    new (&self->settings[1]) UnkMinimapSettings_CMinimapManager;
+    new (&self->settings) UnkMinimapSettings_CMinimapManager;
+    new (&self->field_0xd0) UnkMinimapSettings_CMinimapManager;
     self->field_0x108 = 0;
     new (&self->field_0x110) UnkMinimapEmptyId;
-    for (UnkMinimapCell& c : self->cells)
-        new (&c) UnkMinimapCell;
+    new (&self->grid) UnkMinimapGrid;
     self->field_0xd63cd8 = 0;
     new (&self->field_0xd63ce0) UnkMinimapEmptyId;
     new (&self->field_0xd63ce8) UnkMinimapEmptyRect;
@@ -946,16 +988,7 @@ void fn_7100e8c114(UnkMinimapManager* self) {
     fn_710002f4e4(self->timer_0xd63d90);
     fn_710002f4e4(self->timer);
 
-    UnkMinimapTable& table = self->table;
-    table.vtable = g_unk_7101a22878 + 2;
-    CRntString_ConstructFromCString(reinterpret_cast<base::UnkNamedEntry*>(&table.name), "MINIMAP");
-    table.count = 20;
-    u64* block = static_cast<u64*>(AllocateArray(8 + 20 * sizeof(UnkMinimapEntry_0x1c), 5));
-    *block = 20;
-    table.entries = reinterpret_cast<UnkMinimapEntry_0x1c*>(block + 1);
-    table.vtable = g_unk_7101a22858 + 2;
-
-    self->field_0xd63f38 = 0;
+    new (&self->input) UnkMinimapListener("MINIMAP");
     self->field_0xd63f40 = nullptr;
     self->camera = nullptr;
     self->viewport = nullptr;
@@ -964,27 +997,26 @@ void fn_7100e8c114(UnkMinimapManager* self) {
     for (u64& v : self->field_0xd63f80)
         v = 0;
     self->field_0xd63fc8 = 0;
-    UnkMinimapCallback* cb = self->callbacks;
-    cb[0] = {0, self, fn_7100eb30b0};
-    cb[1] = {0, self, fn_7100eb30c8};
-    cb[2] = {0, self, fn_7100eb2fd0};
-    cb[3] = {0, self, fn_7100eb2fe8};
-    cb[4] = {0, self, fn_7100eb30e0};
-    cb[5] = {0, self, fn_7100eb30e8};
-    cb[6] = {0, self, fn_7100eb3100};
-    cb[7] = {0, self, fn_7100eb3108};
-    cb[8] = {0, self, fn_7100eb310c};
-    cb[9] = {0, self, fn_7100eb3124};
-    cb[10] = {0, self, fn_7100eb31c0};
-    cb[11] = {0, self, fn_7100eb31d8};
-    cb[12] = {0, self, reinterpret_cast<void (*)(void*)>(&fn_7100eb31f0)};
-    cb[13] = {0, self, reinterpret_cast<void (*)(void*)>(&fn_7100eb3278)};
-    cb[14] = {0, self, reinterpret_cast<void (*)(void*)>(&fn_7100eb331c)};
-    cb[15] = {0, self, fn_7100eb2e8c};
-    cb[16] = {0, self, fn_7100eb2ea4};
-    cb[17] = {0, self, reinterpret_cast<void (*)(void*)>(&fn_7100eb2eac)};
-    cb[18] = {0, self, reinterpret_cast<void (*)(void*)>(&fn_7100eb33c8)};
-    cb[19] = {0, self, fn_7100eb33a4};
+    new (&self->callbacks[0]) UnkMinimapOwnerCallback({self, fn_7100eb30b0});
+    new (&self->callbacks[1]) UnkMinimapOwnerCallback({self, fn_7100eb30c8});
+    new (&self->callbacks[2]) UnkMinimapOwnerCallback({self, fn_7100eb2fd0});
+    new (&self->callbacks[3]) UnkMinimapOwnerCallback({self, fn_7100eb2fe8});
+    new (&self->callbacks[4]) UnkMinimapOwnerCallback({self, fn_7100eb30e0});
+    new (&self->callbacks[5]) UnkMinimapOwnerCallback({self, fn_7100eb30e8});
+    new (&self->callbacks[6]) UnkMinimapOwnerCallback({self, fn_7100eb3100});
+    new (&self->callbacks[7]) UnkMinimapOwnerCallback({self, fn_7100eb3108});
+    new (&self->callbacks[8]) UnkMinimapOwnerCallback({self, fn_7100eb310c});
+    new (&self->callbacks[9]) UnkMinimapOwnerCallback({self, fn_7100eb3124});
+    new (&self->callbacks[10]) UnkMinimapOwnerCallback({self, fn_7100eb31c0});
+    new (&self->callbacks[11]) UnkMinimapOwnerCallback({self, fn_7100eb31d8});
+    new (&self->callbacks[12]) UnkMinimapOwnerCallback({self, reinterpret_cast<void (*)(void*)>(&fn_7100eb31f0)});
+    new (&self->callbacks[13]) UnkMinimapOwnerCallback({self, reinterpret_cast<void (*)(void*)>(&fn_7100eb3278)});
+    new (&self->callbacks[14]) UnkMinimapOwnerCallback({self, reinterpret_cast<void (*)(void*)>(&fn_7100eb331c)});
+    new (&self->callbacks[15]) UnkMinimapOwnerCallback({self, fn_7100eb2e8c});
+    new (&self->callbacks[16]) UnkMinimapOwnerCallback({self, fn_7100eb2ea4});
+    new (&self->callbacks[17]) UnkMinimapOwnerCallback({self, reinterpret_cast<void (*)(void*)>(&fn_7100eb2eac)});
+    new (&self->callbacks[18]) UnkMinimapOwnerCallback({self, reinterpret_cast<void (*)(void*)>(&fn_7100eb33c8)});
+    new (&self->callbacks[19]) UnkMinimapOwnerCallback({self, fn_7100eb33a4});
     self->field_0xd641b8 = 0;
     self->field_0xd641bc = 1.0f;
     self->field_0xd641c0 = 1.0f;
@@ -1016,8 +1048,8 @@ void fn_7100e8c114(UnkMinimapManager* self) {
     new (&self->field_0xd642a8) UnkMinimapBuffer;
     new (&self->hidden_kinds) base::global::CRntVector<void*>(0xf);
     new (&self->field_0xd642f0) base::global::CRntVector<void*>(0xf);
-    new (&self->pass_items[0]) base::global::CRntVector<void*>(0xf);
-    new (&self->pass_items[1]) base::global::CRntVector<void*>(0xf);
+    new (&self->pass_items) base::global::CRntVector<void*>(0xf);
+    new (&self->field_0xd64340) base::global::CRntVector<void*>(0xf);
     self->field_0xd64368 = 0;
     new (&self->field_0xd64370) UnkMinimapBuffer;
     new (&self->field_0xd64390) base::global::CRntVector<void*>(0xf);

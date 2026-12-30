@@ -1239,10 +1239,10 @@ address,size,name,name_source,subsystem,status
 0x7100b2c58c,276,CIngameMenu_SetUpIconsHudComposition,inferred,gui?,O
 0x7100b2c6a0,228,fn_7100b2c6a0,unknown,gui?,O
 0x7100b2c784,228,fn_7100b2c784,unknown,gui?,O
-0x7100b2c868,252,fn_7100b2c868,unknown,gui?,m
+0x7100b2c868,252,fn_7100b2c868,unknown,gui?,O
 0x7100b2c964,228,fn_7100b2c964,unknown,gui?,O
-0x7100b2ca48,252,fn_7100b2ca48,unknown,gui?,m
-0x7100b2cb44,252,fn_7100b2cb44,unknown,gui?,m
+0x7100b2ca48,252,fn_7100b2ca48,unknown,gui?,O
+0x7100b2cb44,252,fn_7100b2cb44,unknown,gui?,O
 0x7100b2cc40,228,fn_7100b2cc40,unknown,gui?,O
 0x7100b2cd24,396,CIngameMenu_SetUpMissionMenuComposition,inferred,gui?,O
 0x7100b2ceb0,4,fn_7100b2ceb0,unknown,gui?,O
@@ -1264,7 +1264,7 @@ address,size,name,name_source,subsystem,status
 0x7100b2d754,164,CIngameMenu_EnterAmiiboMenuState,inferred,gui?,O
 0x7100b2d7f8,108,fn_7100b2d7f8,unknown,gui?,O
 0x7100b2d864,4,fn_7100b2d864,unknown,gui?,O
-0x7100b2d868,504,fn_7100b2d868,unknown,gui?,m
+0x7100b2d868,504,fn_7100b2d868,unknown,gui?,O
 0x7100b2da60,108,fn_7100b2da60,unknown,gui?,O
 0x7100b2dacc,4,fn_7100b2dacc,unknown,gui?,O
 0x7100b2dad0,476,fn_7100b2dad0,unknown,gui?,O
@@ -1281,7 +1281,7 @@ address,size,name,name_source,subsystem,status
 0x7100b2e7c4,400,fn_7100b2e7c4,unknown,gui?,O
 0x7100b2e954,36,fn_7100b2e954,unknown,gui?,O
 0x7100b2e978,308,fn_7100b2e978,unknown,gui?,O
-0x7100b2eaac,604,fn_7100b2eaac,unknown,gui?,m
+0x7100b2eaac,604,fn_7100b2eaac,unknown,gui?,O
 0x7100b2ed08,124,CIngameMenu_ToggleConfigMenuOnInput,inferred,gui?,O
 0x7100b2ed84,260,CIngameMenu_StepPageTowardSamusMenu,inferred,gui?,O
 0x7100b2ee88,260,fn_7100b2ee88,unknown,gui?,O
@@ -1292,7 +1292,7 @@ address,size,name,name_source,subsystem,status
 0x7100b30198,496,CIngameMenu_DispatchGuiEvent,inferred,gui?,O
 0x7100b30388,204,fn_7100b30388,unknown,gui?,O
 0x7100b30454,1236,fn_7100b30454,unknown,gui?,O
-0x7100b30928,984,fn_7100b30928,unknown,gui?,M
+0x7100b30928,984,fn_7100b30928,unknown,gui?,O
 0x7100b30d00,112,fn_7100b30d00,unknown,gui?,O
 0x7100b30d70,560,fn_7100b30d70,unknown,gui?,O
 0x7100b30fa0,884,fn_7100b30fa0,unknown,gui?,O

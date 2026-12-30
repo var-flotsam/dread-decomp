@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/SLogicPathNode.h"
+#include "game/UnkArray_untyped.h"
 #include "types.h"
 
 struct UnkPathPoint_l05de5c {
@@ -41,10 +42,9 @@ static inline void EraseAt_l05de5c(base::global::CRntVector<UnkPathPoint_l05de5c
     self->count = self->count - 1;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+// The index is taken again from the element's address and the array's, held without a type.
 void fn_710105de5c(base::global::CRntVector<UnkPathPoint_l05de5c>* self, const u32* it) {
-    UnkPathPoint_l05de5c* base = reinterpret_cast<UnkPathPoint_l05de5c*>(self);
-    u64 offset = (u64)*it * sizeof(UnkPathPoint_l05de5c);
-    UnkPathPoint_l05de5c* p = reinterpret_cast<UnkPathPoint_l05de5c*>(reinterpret_cast<char*>(base) + offset);
-    EraseAt_l05de5c(self, (u32)(p - base));
+    const u8* begin = static_cast<const u8*>(reinterpret_cast<const UnkArray*>(self)->data);
+    const UnkPathPoint_l05de5c* element = reinterpret_cast<const UnkPathPoint_l05de5c*>(begin) + *it;
+    EraseAt_l05de5c(self, static_cast<u32>((reinterpret_cast<const u8*>(element) - begin) / sizeof(UnkPathPoint_l05de5c)));
 }

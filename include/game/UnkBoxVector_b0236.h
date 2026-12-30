@@ -7,17 +7,50 @@
 #include "game/UnkTU107.h"
 #include "types.h"
 
-typedef u32 a_u32_b0236;
+struct UnkVec2_b0236 {
+    f32 v[2];
 
-// A 2D box and a word, copied word by word through an aliasing type (not trivially copyable).
-struct UnkBox_b0236 {
-    u32 words[5];
-
-    UnkBox_b0236(const UnkBox_b0236& o) {
-        for (u32 i = 0; i < 5; ++i)
-            reinterpret_cast<a_u32_b0236*>(words)[i] = reinterpret_cast<const a_u32_b0236*>(o.words)[i];
+    UnkVec2_b0236(f32 x, f32 y) {
+        v[0] = x;
+        v[1] = y;
     }
-    f32 Float(u32 i) const { return reinterpret_cast<const f32*>(words)[i]; }
+    UnkVec2_b0236(const UnkVec2_b0236& o) {
+        v[0] = o.v[0];
+        v[1] = o.v[1];
+    }
+    f32 operator[](u32 i) const { return v[i]; }
+};
+
+struct UnkRect_b0236 {
+    f32 min_x, min_y, max_x, max_y;
+    UnkRect_b0236(f32 a, f32 b, f32 c, f32 d) : min_x(a), min_y(b), max_x(c), max_y(d) {}
+};
+
+void fn_710010d61c(UnkBox_b0236* box, const UnkRect_b0236& rect);
+
+// A 2D box and a word, copied member by member (not trivially copyable).
+struct UnkBox_b0236 {
+    f32 min_x;
+    f32 min_y;
+    f32 max_x;
+    f32 max_y;
+    u32 field_0x10;
+
+    explicit UnkBox_b0236(const UnkRect_b0236& rect) { fn_710010d61c(this, rect); }
+    UnkBox_b0236(const UnkBox_b0236& o)
+        : min_x(o.min_x), min_y(o.min_y), max_x(o.max_x), max_y(o.max_y), field_0x10(o.field_0x10) {}
+    UnkBox_b0236& operator=(const UnkBox_b0236& o) {
+        min_x = o.min_x;
+        min_y = o.min_y;
+        max_x = o.max_x;
+        max_y = o.max_y;
+        field_0x10 = o.field_0x10;
+        return *this;
+    }
+    UnkVec2_b0236 Center() const {
+        const UnkVec2_b0236 sum(min_x + max_x, min_y + max_y);
+        return UnkVec2_b0236(sum.v[0] * 0.5f, sum.v[1] * 0.5f);
+    }
 };
 
 // The boxes' array, with the layout of base::global::CRntVector.
