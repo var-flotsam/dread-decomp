@@ -25,6 +25,7 @@
 #include "game/UnkItemProperties.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkModelManager.h"
+#include "game/UnkObject_71005452b4.h"
 #include "game/UnkTU1444.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU2553.h"
@@ -90,12 +91,6 @@ struct UnkEnemyMovement_l557ae4 : UnkMovement_l557ae4 {
     u8 event[0x8];  // 0x17a0
 };
 
-struct UnkSwitch_l557ae4 {
-    void** vtable;
-
-    void vf_0x20(bool on) { reinterpret_cast<void (*)(UnkSwitch_l557ae4*, bool)>(vtable[0x20 / 8])(this, on); }
-};
-
 // What the alerts remember of a sighting.
 struct UnkSighting_l557ae4 {
     void* object;
@@ -104,7 +99,7 @@ struct UnkSighting_l557ae4 {
 };
 
 struct UnkAlerts_l557ae4 {
-    UnkSwitch_l557ae4 first;
+    UnkObject_71005452b4 first;
     u8 pad_0x8[0x3b8];
     UnkSighting_l557ae4 sighting;  // 0x3c0
     UnkSighting_l557ae4 saved;     // 0x3e0

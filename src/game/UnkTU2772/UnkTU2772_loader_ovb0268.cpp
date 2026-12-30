@@ -4,6 +4,7 @@
 #include <stddef.h>
 
 #include <nn/audio.h>
+#include "game/UnkAllocator_7101211fc8.h"
 #include "game/UnkAtkEntryIndex_b0148.h"
 #include "game/UnkAtkInfo_b0150.h"
 #include "game/UnkAtkLoader.h"
@@ -73,12 +74,6 @@ void* fn_71012128f0(UnkAtkLoaderFind_b0268* self, u32 id) {
 }
 
 // ---- 710121279c ----
-struct UnkAtkHeap_b0268 {
-    virtual void vf_0x0() = 0;
-    virtual void vf_0x8() = 0;
-    virtual void* Alloc(u64 size) = 0;  // 0x10
-};
-
 bool fn_7101213100(char* p0);
 
 void fn_710121279c(UnkAtkLoaderObject_b0148* object, u32 id, void* arg) {
@@ -95,7 +90,7 @@ void fn_710121279c(UnkAtkLoaderObject_b0148* object, u32 id, void* arg) {
     if (fn_7101213100((char*)&source))
         return;
     u32 head = fn_7101212f5c((UnkAtkInfo_b0150*)data);
-    u8* copy = (u8*)((UnkAtkHeap_b0268*)arg)->Alloc(head + info.count * 4 + 4);
+    u8* copy = (u8*)((UnkAllocator_7101211fc8*)arg)->Alloc(head + info.count * 4 + 4);
     if (!copy)
         return;
     __builtin_memcpy(copy, data, head);

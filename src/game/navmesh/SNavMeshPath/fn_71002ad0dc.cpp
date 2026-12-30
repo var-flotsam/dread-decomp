@@ -3,6 +3,7 @@
 // secondary base at +0x10, which clears its inline array of 0x120-byte polymorphic elements.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
+#include "base/UnkRefPtr_71002ac36c.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
 
@@ -28,19 +29,6 @@ struct UnkRegistration_71002ad0dc {
     }
 };
 
-// A refcounted pointer that is cleared after the release.
-struct UnkRefPtr_71002ad0dc {
-    base::RefCounted* ptr;
-
-    ~UnkRefPtr_71002ad0dc() {
-        if (base::RefCounted* held = ptr) {
-            if (--held->ref_count == 0)
-                held->Delete();
-            ptr = nullptr;
-        }
-    }
-};
-
 class UnkElem_71002ad0dc {
 public:
     virtual void vf_0x0();
@@ -53,7 +41,7 @@ struct UnkObject_71002ad0dc {
     char* base_vtable;                  // 0x10
     u32 count;                          // 0x18
     u8 elems[0x11978 - 0x1c];           // 0x1c, stride 0x120
-    UnkRefPtr_71002ad0dc field_0x11978;
+    UnkRefPtr_71002ac36c field_0x11978;
     u32 field_0x11980;
     u8 pad_0x11984[0x12988 - 0x11984];
     UnkRegistration_71002ad0dc<void, void, fn_71002ae87c> field_0x12988;
@@ -92,6 +80,6 @@ void fn_71002ad0dc(UnkObject_71002ad0dc* self) {
     self->field_0x11980 = 0;
     self->base_vtable = g_unk_7101a21168 + 0x10;
     self->ClearElems();
-    self->field_0x11978.~UnkRefPtr_71002ad0dc();
+    self->field_0x11978.~UnkRefPtr_71002ac36c();
     self->ClearElems();
 }
