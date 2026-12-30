@@ -75,14 +75,9 @@ static inline void RequestState_A5m_b64(UnkSmMachine_b60* self, u32 id) {
     SwitchState_A5m_b64<None>(self, id, self->current);
 }
 
-struct UnkLauncherTarget_A5_b64 {
-    u8 pad_0x0[0x210];
-    void* field_0x210;
-};
-
 struct UnkLauncherCollision_A5_b64 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x28];
-    UnkLauncherTarget_A5_b64* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 struct UnkLauncherMessageBody_A5_b64 {
@@ -100,14 +95,9 @@ struct UnkLauncherMessage_A5_b64 {
     UnkLauncherMessageData_A5_b64* data;
 };
 
-struct UnkLauncherOwner_A5_b64 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;  // what the request goes to
-};
-
 struct UnkLauncher_A5_b64 {
     u8 pad_0x0[0x30];
-    UnkLauncherOwner_A5_b64* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x208 - 0x38];
     UnkSmMachine_b60 machine;
     u8 pad_0x2b8[0x2f8 - 0x2b8];
@@ -131,7 +121,7 @@ bool fn_71008888d8(UnkLauncher_A5_b64* self, UnkLauncherMessage_A5_b64* message)
     UnkLauncherCollision_A5_b64* object = message->data->body->object;
     if (!object || !fn_710009d50c(object->refl_GetDynamicClass(), fn_710085fc44()))
         return false;
-    UnkLauncherTarget_A5_b64* owner = object->owner;
+    UnkActor* owner = object->owner;
     if (!owner || !owner->field_0x210)
         return false;
     UnkSmState_b60* current = self->machine.current;

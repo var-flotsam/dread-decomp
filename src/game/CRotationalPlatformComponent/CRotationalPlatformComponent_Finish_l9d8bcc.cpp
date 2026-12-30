@@ -14,6 +14,7 @@
 #include "game/CNavMeshItemComponent.h"
 #include "game/CRotationalPlatformComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkActor.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
@@ -32,14 +33,9 @@ struct UnkWeakTarget;
 extern const u64 g_unk_710164b458;
 extern const u64 g_unk_710164b460;
 
-struct UnkRotationalPlatformOwner_l9d8bcc {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
-
 struct UnkRotationalPlatform_l9d8bcc {
     u8 pad_0x0[0x30];
-    UnkRotationalPlatformOwner_l9d8bcc* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x50];
     bool field_0x88;
     bool field_0x89;
@@ -74,7 +70,7 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
 void fn_71009d8bcc(void* object) {
     auto* self = static_cast<UnkRotationalPlatform_l9d8bcc*>(object);
     UnkRotationalPlatformTU& tu = g_unk_7172740970;
-    UnkCollisionContainer* collision = self->owner->collision;
+    UnkCollisionContainer* collision = self->owner->field_0x2a0;
     if (self->direction == 1)
         SetSwitchedOn(fn_71008640a4(collision, &tu.player_detector_left), false);
     else

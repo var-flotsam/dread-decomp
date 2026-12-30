@@ -17,6 +17,7 @@
 #include "game/CCameraComponent.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
@@ -73,27 +74,12 @@ struct UnkSkeleton_l06838c {
     bool field_0x1c09;
 };
 
-struct UnkTarget_l06838c {
-    u8 pad_0x0[0x1f0];
-    UnkStruct_710024fa0c* component_a;
-    u8 pad_0x1f8[0x218 - 0x1f8];
-    UnkSkeleton_l06838c* field_0x218;
-    u8 pad_0x220[0x240 - 0x220];
-    UnkStruct_710024fa0c* component_b;
-};
-static_assert(__builtin_offsetof(UnkTarget_l06838c, component_b) == 0x240, "layout");
-
-struct UnkActor_l06838c {
-    u8 pad_0x0[0x220];
-    UnkAnimArrayOwner_b48a3* animation;
-};
-
 struct UnkActorSlot_l06838c {
     u8 pad_0x0[8];
     bool field_0x8;
     u8 pad_0x9[0x18 - 0x9];
-    UnkActor_l06838c* actor;
-    UnkTarget_l06838c* target;
+    UnkActor* actor;
+    UnkActor* target;
     bool disabled_b;
     bool disabled_a;
 
@@ -111,15 +97,15 @@ struct UnkActorSlot_l06838c {
         if (!target)
             return;
         if (disabled_b) {
-            if (target->component_b)
-                fn_710024fa0c(target->component_b, true);
+            if (target->field_0x240)
+                fn_710024fa0c(static_cast<UnkStruct_710024fa0c*>(target->field_0x240), true);
             disabled_b = false;
         }
         if (disabled_a) {
             if (target->field_0x218)
-                target->field_0x218->field_0x1c09 = false;
-            if (target->component_a)
-                fn_710024fa0c(target->component_a, true);
+                static_cast<UnkSkeleton_l06838c*>(target->field_0x218)->field_0x1c09 = false;
+            if (target->field_0x1f0)
+                fn_710024fa0c(static_cast<UnkStruct_710024fa0c*>(target->field_0x1f0), true);
             disabled_a = false;
         }
     }
@@ -238,7 +224,7 @@ static inline bool ReleaseActor(UnkActorSlot_l06838c* slot) {
     fn_7100d7820c(reinterpret_cast<char*>(slot->actor), 0, 0, 1, 1);
     if (!fn_7100deabe4(g_unk_7101d47310))
         fn_7100232864(reinterpret_cast<UnkEntityState*>(slot->actor), false);
-    UnkAnimArrayOwner_b48a3* animation = slot->actor->animation;
+    UnkAnimArrayOwner_b48a3* animation = static_cast<UnkAnimArrayOwner_b48a3*>(slot->actor->field_0x220);
     bool leaving = fn_7100deabe4(g_unk_7101d47310);
     if (animation && !leaving)
         fn_7101176b98(animation);

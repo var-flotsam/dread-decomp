@@ -5,6 +5,7 @@
 #include "base/math/CVector.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkActor.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -16,12 +17,6 @@ struct UnkFleeMovement_l385fc8 {
     u8 pad_0x0[0x974];
     f32 x;  // 0x974
     f32 y;  // 0x978
-};
-
-struct UnkFleeOwner_l385fc8 {
-    u8 pad_0x0[0x218];
-    UnkFleeMovement_l385fc8* movement;  // 0x218
-    void* animation;  // 0x220
 };
 
 struct UnkFleeStateKind_l385fc8 {
@@ -47,7 +42,7 @@ struct UnkFleeNavigation_l385fc8 {
 
 struct UnkFleeInPathAction_l385fc8 {
     u8 pad_0x0[0x18];
-    UnkFleeOwner_l385fc8* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x20];
     void* field_0x40;  // 0x40
     UnkFleeNavigation_l385fc8* navigation;  // 0x48
@@ -109,7 +104,7 @@ u32 fn_7100385fc8(UnkFleeInPathAction_l385fc8* self) {
     if (!self->field_0x40 || !self->navigation)
         return 6;
     self->reached = false;
-    UnkFleeMovement_l385fc8* movement = self->owner->movement;
+    auto* movement = static_cast<UnkFleeMovement_l385fc8*>(self->owner->field_0x218);
     if (movement && fn_71010cc3a4(movement) != 4)
         fn_7100385798(self);
     if (self->stopped)
@@ -125,8 +120,8 @@ u32 fn_7100385fc8(UnkFleeInPathAction_l385fc8* self) {
             if (!InKind5(navigation)) {
                 Stop(navigation);
                 if (self->send_name && self->name.data != &g_string_pool->empty) {
-                    if (UnkFleeOwner_l385fc8* owner = self->owner) {
-                        if (void* animation = owner->animation)
+                    if (UnkActor* owner = self->owner) {
+                        if (void* animation = owner->field_0x220)
                             UnkSendAction(animation, self->name.data->Key(), 0xf4061ff25a2163d6, 1,
                                           base::global::timeline::AllLayers().bits);
                     }

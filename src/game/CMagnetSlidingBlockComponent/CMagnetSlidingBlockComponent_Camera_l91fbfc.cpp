@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CComponent.h"
 #include "game/CInputComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -22,11 +23,6 @@ using base::global::StringPool;
 struct UnkMagnetAnimatedCamera_l91fbfc {
     u8 pad_0x0[0x2b0];
     CStrId animation;  // 0x2b0
-};
-
-struct UnkMagnetPlayer_l91fbfc {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* input;  // 0x1d8
 };
 
 struct UnkMagnetBlockCamera_l91fbfc {
@@ -93,14 +89,14 @@ void CMagnetSlidingBlockComponent_SyncPlayerInputWithAnimatedCamera(UnkMagnetBlo
             UnkMagnetBuiltId_l91fbfc name(Name(camera->animation));
             MoveId(&self->camera_id, &name);
         }
-        if (auto* player = reinterpret_cast<UnkMagnetPlayer_l91fbfc*>(fn_7100dec788(g_unk_7101d47310)))
-            fn_7100872460(player->input, true, false, &self->camera_id);
+        if (auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310)))
+            fn_7100872460(static_cast<UnkInputComponent*>(player->field_0x1d8), true, false, &self->camera_id);
         return;
     }
     if (self->camera_id.data == &g_string_pool->empty)
         return;
-    if (auto* player = reinterpret_cast<UnkMagnetPlayer_l91fbfc*>(fn_7100dec788(g_unk_7101d47310)))
-        fn_7100872460(player->input, false, false, &self->camera_id);
+    if (auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310)))
+        fn_7100872460(static_cast<UnkInputComponent*>(player->field_0x1d8), false, false, &self->camera_id);
     self->camera_id.Reset();
     self->follow_camera = false;
 }

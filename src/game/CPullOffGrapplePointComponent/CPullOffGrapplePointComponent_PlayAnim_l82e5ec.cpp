@@ -9,6 +9,7 @@
 #include "game/CBlackboard.h"
 #include "game/CGrapplePointComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU437.h"
@@ -21,14 +22,9 @@ using base::global::CStrId;
 
 struct UnkGrappleUsed_A4_b76;
 
-struct UnkPullOffTarget_l82e5ec {
-    u8 pad_0x0[0x220];
-    void* animation;
-};
-
 struct UnkPullOffHandle_l82e5ec {
     u8 pad_0x0[0x10];
-    UnkPullOffTarget_l82e5ec* target;
+    UnkActor* target;
 };
 
 struct UnkPullOff_l82e5ec {
@@ -70,7 +66,7 @@ void fn_710082e5ec(void* component, CStrId* anim, CStrId* last) {
     UnkPullOffHandle_l82e5ec* handle = self->Handle();
     if (!handle || !handle->target)
         return;
-    void* animation = handle->target->animation;
+    void* animation = handle->target->field_0x220;
     if (!animation)
         return;
 
