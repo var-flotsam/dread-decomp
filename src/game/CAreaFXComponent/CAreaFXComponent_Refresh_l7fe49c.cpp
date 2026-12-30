@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CAreaFXComponent unit (tools/tu_map.py unit 1263): refreshes the area effect. Enables the owner's
 // effect (or its shape), takes the area's centre (the owner's position or the saved one), builds the
 // area's rectangle around it, fits it (fn_71007fefc4, which also gives an offset the owner is moved by
@@ -14,6 +15,7 @@
 #include "types.h"
 
 using base::math::CVector2D;
+using base::math::CVector3D;
 using base::math::Vector3;
 
 struct UnkAreaFXColl_ovb0081;
@@ -69,11 +71,14 @@ struct UnkAreaFXComponent_l7fe49c {
 };
 static_assert(__builtin_offsetof(UnkAreaFXComponent_l7fe49c, centre) == 0x3e8, "");
 
+struct UnkAreaFX_e794;
+struct UnkAreaFXAnchor_l7feb70;
+struct UnkAreaFX_l7fefc4;
 void* fn_71007fe6b8(void* object);
 void fn_710088c098(char* self);
-void fn_71007fe794(UnkAreaFXComponent_l7fe49c* self);
-void fn_71007feb70(UnkAreaFXComponent_l7fe49c* self, Vector3* centre);
-UnkAreaFXRecord_A5_b66 fn_71007fefc4(UnkAreaFXComponent_l7fe49c* self, UnkAreaFXRecord_A5_b66 rect, CVector2D* offset);
+void fn_71007fe794(UnkAreaFX_e794* self);
+void fn_71007feb70(UnkAreaFXAnchor_l7feb70* self, CVector3D* pos);
+UnkAreaFXRecord_A5_b66 fn_71007fefc4(UnkAreaFX_l7fefc4* self, UnkAreaFXRecord_A5_b66 rect, CVector2D* offset);
 struct UnkAreaFXSelf_l7ff358;
 struct UnkAreaFXRect_l7ff358;
 void fn_71007ff358(UnkAreaFXSelf_l7ff358* self, const UnkAreaFXRect_l7ff358* rect);
@@ -95,7 +100,7 @@ void fn_71007fe49c(UnkAreaFXComponent_l7fe49c* self, u32 mode) {
     else if (void* shape = self->owner->shape)
         fn_71009f19b0(shape, false);
     if (mode == 1)
-        fn_71007fe794(self);
+        fn_71007fe794(reinterpret_cast<UnkAreaFX_e794*>(self));
     void* movement = self->owner->movement;
     Vector3 centre = self->owner->Position();
     if (self->use_centre) {
@@ -103,21 +108,22 @@ void fn_71007fe49c(UnkAreaFXComponent_l7fe49c* self, u32 mode) {
             centre = self->centre;
         self->use_centre = false;
     } else {
-        fn_71007feb70(self, &centre);
+        fn_71007feb70(reinterpret_cast<UnkAreaFXAnchor_l7feb70*>(self), reinterpret_cast<CVector3D*>(&centre));
     }
     CAreaFXComponent_CollectOwnerColliders(reinterpret_cast<UnkAreaFXColl_ovb0081*>(self));
     UnkAreaRect_l7fe49c area(centre.x - self->def->size.x * 0.5f, centre.y - self->def->size.y * 0.5f,
                              centre.x + self->def->size.x * 0.5f, centre.y + self->def->size.y * 0.5f);
     CVector2D offset = {0.0f, 0.0f};
-    UnkAreaRect_l7fe49c fitted(fn_71007fefc4(self, area.Record(), &offset));
+    UnkAreaRect_l7fe49c fitted(fn_71007fefc4(reinterpret_cast<UnkAreaFX_l7fefc4*>(self), area.Record(), &offset));
     Create(self, fitted.Record());
     f32 dx = offset.x;
     f32 dy = offset.y;
+    const bool near_x = IsNear(dx, g_unk_7101647778.x);
     f32 left = fitted.left;
     f32 right = fitted.right;
     f32 bottom = fitted.bottom;
     f32 top = fitted.top;
-    if (!(IsNear(dx, g_unk_7101647778.x) && IsNear(dy, g_unk_7101647778.y))) {
+    if (!(near_x && IsNear(dy, g_unk_7101647778.y))) {
         UnkAreaFXOwner_l7fe49c* o = self->owner;
         o->moved = true;
         f32 x = o->x;
@@ -126,10 +132,7 @@ void fn_71007fe49c(UnkAreaFXComponent_l7fe49c* self, u32 mode) {
         o->y = dy + y;
     }
     fn_71007ff358(reinterpret_cast<UnkAreaFXSelf_l7ff358*>(self), reinterpret_cast<const UnkAreaFXRect_l7ff358*>(&fitted));
-    f32 centre_x = left + right;
-    f32 centre_y = bottom + top;
-    self->centre.z = 0.0f;
-    self->centre.x = centre_x * 0.5f;
-    self->centre.y = centre_y * 0.5f;
+    const CVector2D sum = {left + right, bottom + top};
+    self->centre = Vector3(sum.x * 0.5f, sum.y * 0.5f, 0.0f);
     CFrozenComponent_BeginFreeze(reinterpret_cast<UnkFrozenAsFrostbite_l7f48d8*>(self), mode);
 }

@@ -1,5 +1,5 @@
 // CAreaFXComponent unit (tools/tu_map.py unit 1263). fn_71007fe794: captures the owner's state: the
-// playing track's time and action id when its movement is in state 4, else the facing built from the
+// action_track track's time and action id when its movement is in state 4, else the facing built from the
 // movement's direction, the owner's angles and position, then sets three components' vf_0x98 to zero.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
@@ -15,7 +15,10 @@
 using base::global::CStrId;
 
 // Builds a matrix from its three axes and its translation.
-void fn_71000769f0(base::math::Matrix44* m, const base::math::Vector3& x, const base::math::Vector3& y, const base::math::Vector3& z, const base::math::Vector3& t);
+static inline void BuildFrame(base::math::Matrix44* m, const base::math::Vector3& x, const base::math::Vector3& y,
+                              const base::math::Vector3& z, const base::math::Vector3& t) {
+    fn_71000769f0(m, &x, &y, &z, &t);
+}
 
 struct UnkComponent_e794 {
     virtual void vf_0x0();
@@ -81,6 +84,7 @@ static inline base::math::Vector3 Up(UnkOwner_e794* owner) {
     return base::math::Vector3(m.m[1], m.m[5], m.m[9]);
 }
 
+// CLEANUP(steering): barrier: keeps the owner's load after GetAngle's two ways have joined
 void fn_71007fe794(UnkAreaFX_e794* self) {
     UnkOwner_e794* owner = self->owner;
     UnkMovement_e794* movement = owner ? owner->movement : nullptr;
@@ -92,21 +96,32 @@ void fn_71007fe794(UnkAreaFX_e794* self) {
     self->action = g_empty_str_id;
     self->time = -1.0f;
     self->has_angle = false;
-    self->angle = self->owner->xform.GetAngle();
+    {
+        const base::math::Vector3 angle = self->owner->xform.GetAngle();
+        // keeps the owner's load below in the block where GetAngle's two ways join
+        asm("" : "+r"(self));
+        self->angle = angle;
+    }
     self->has_pos = false;
     self->pos = self->owner->xform.GetTranslation();
 
     if (movement) {
-        if (fn_71010cc3a4(movement) == 4 && track && movement->field_0x199e) {
-            self->field_0x400 = true;
-            self->time = fn_710070d89c(track);
-            self->action = *reinterpret_cast<CStrId*>(fn_710070d7f8(reinterpret_cast<UnkObj_710117af10*>(track)));
-        } else if (fn_71010cab0c(movement)) {
+        bool saved = false;
+        if (fn_71010cc3a4(movement) == 4) {
+            UnkObj_710117af10* action_track = reinterpret_cast<UnkObj_710117af10*>(track);
+            if (action_track && movement->field_0x199e) {
+                self->field_0x400 = true;
+                self->time = fn_710070d89c(reinterpret_cast<UnkTrack*>(action_track));
+                self->action = *reinterpret_cast<CStrId*>(fn_710070d7f8(action_track));
+                saved = true;
+            }
+        }
+        if (!saved && fn_71010cab0c(movement)) {
             self->has_angle = true;
             base::math::Vector3 direction = movement->direction;
             base::math::Matrix44 frame;
-            fn_71000769f0(&frame, -Cross(direction, Up(self->owner)), Up(self->owner), direction,
-                          self->owner->xform.GetTranslation());
+            BuildFrame(&frame, -Cross(direction, Up(self->owner)), Up(self->owner), direction,
+                       self->owner->xform.GetTranslation());
             self->angle = fn_7100076acc(reinterpret_cast<const Transform*>(&frame));
         }
         switch (fn_71010cc3a4(movement)) {

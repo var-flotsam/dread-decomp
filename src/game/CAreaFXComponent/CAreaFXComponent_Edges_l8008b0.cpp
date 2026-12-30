@@ -1,6 +1,7 @@
 // CAreaFXComponent unit (tools/tu_map.py unit 1263): for each of the four strips around a rectangle, queries
 // the collision tree for what overlaps the strip and spawns an effect over each pair of hits found there.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CAreaFXComponent.h"
 #include "game/UnkBox2D.h"
@@ -10,6 +11,8 @@
 #include "game/logic/collision/CAABoxShape2D.h"
 #include "game_s2/UnkRefObject.h"
 #include "types.h"
+
+using base::math::CVector2D;
 
 struct UnkAreaFXSpawner;
 struct UnkAreaFXResultPair_A5_b66;
@@ -75,46 +78,43 @@ struct UnkAreaFXSpan_l8008b0 {
 typedef UnkAreaFXSpan_l8008b0 (*UnkAreaFXSpanFn_l8008b0)(UnkAreaFXRecord_A5_b66 rect, void* tree, void* first,
                                                          void* second, bool* hit);
 
-void fn_71008008b0(UnkAreaFXSpawner* self, const UnkAreaFXRecord_A5_b66* rect, UnkTree* tree) {
+void fn_71008008b0(UnkAreaFXSpawner* self, UnkAreaFXRecord_A5_b66 rect, UnkTree* tree) {
     for (u32 side = 0; side < 4; side++) {
-        f32 x0 = 0.0f;
-        f32 x1 = 0.0f;
-        f32 y1 = 0.0f;
-        f32 y0 = 0.0f;
+        CVector2D low = {0.0f, 0.0f};
+        CVector2D high = {0.0f, 0.0f};
         switch (side) {
         case 0:
-            x0 = rect->field_0x0;
-            x1 = rect->field_0x8;
-            y0 = rect->field_0xc;
-            y1 = y0 + 90.0f;
+            low.x = rect.field_0x0;
+            low.y = rect.field_0xc;
+            high.y = low.y + 90.0f;
+            high.x = rect.field_0x8;
             break;
         case 1:
-            x1 = rect->field_0x0;
-            x0 = x1 + -90.0f;
-            y0 = rect->field_0x4;
-            y1 = rect->field_0xc;
+            high.x = rect.field_0x0;
+            low.x = high.x + -90.0f;
+            low.y = rect.field_0x4;
+            high.y = rect.field_0xc;
             break;
         case 2:
-            y1 = rect->field_0x4;
-            y0 = y1 + -90.0f;
-            x0 = rect->field_0x0;
-            x1 = rect->field_0x8;
+            high.y = rect.field_0x4;
+            low.y = high.y + -90.0f;
+            low.x = rect.field_0x0;
+            high.x = rect.field_0x8;
             break;
         case 3:
-            x0 = rect->field_0x8;
-            x1 = x0 + 90.0f;
-            y0 = rect->field_0x4;
-            y1 = rect->field_0xc;
+            low.x = rect.field_0x8;
+            high.x = low.x + 90.0f;
+            low.y = rect.field_0x4;
+            high.y = rect.field_0xc;
             break;
         }
-
         UnkCollisionShape shape;
         {
             UnkBox2D box;
-            box.x0 = x0 + -0.001f;
-            box.y0 = y0 + -0.001f;
-            box.x1 = x1 + 0.001f;
-            box.y1 = y1 + 0.001f;
+            box.x0 = low.x + -0.001f;
+            box.y0 = low.y + -0.001f;
+            box.x1 = high.x + 0.001f;
+            box.y1 = high.y + 0.001f;
             fn_7100d5e1f8(&shape, &box);
         }
         {
@@ -129,8 +129,8 @@ void fn_71008008b0(UnkAreaFXSpawner* self, const UnkAreaFXRecord_A5_b66* rect, U
                 span_of = reinterpret_cast<UnkAreaFXSpanFn_l8008b0>(fn_71007fdff0);
                 break;
             }
-            f32 mid_y = y0 + (y1 - y0) / 3.0f;
-            f32 mid_x = x0 + (x1 - x0) * 0.5f;
+            f32 mid_y = low.y + (high.y - low.y) / 3.0f;
+            f32 mid_x = low.x + (high.x - low.x) * 0.5f;
             UnkAreaFXHit_l8008b0* first = nullptr;
             UnkAreaFXHit_l8008b0* begin = hits.items();
             UnkAreaFXHit_l8008b0* end = begin + hits.count;
@@ -140,7 +140,7 @@ void fn_71008008b0(UnkAreaFXSpawner* self, const UnkAreaFXRecord_A5_b66* rect, U
                     continue;
                 }
                 bool hit = false;
-                UnkAreaFXSpan_l8008b0 span = span_of(*rect, tree, first, it, &hit);
+                UnkAreaFXSpan_l8008b0 span = span_of(rect, tree, first, it, &hit);
                 f32 top = 0.0f;
                 f32 right = 0.0f;
                 f32 left = 0.0f;
@@ -150,37 +150,37 @@ void fn_71008008b0(UnkAreaFXSpawner* self, const UnkAreaFXRecord_A5_b66* rect, U
                     left = span.MinX();
                     right = span.MaxX();
                     top = span.MaxY();
-                    bottom = y0;
+                    bottom = low.y;
                     break;
                 case 1:
                     if (hit) {
-                        bottom = y0;
+                        bottom = low.y;
                         top = Max(span.MaxY(), mid_y);
                         left = mid_x;
                     } else {
                         left = span.MinX();
-                        bottom = Max(span.MinY(), y0);
-                        top = Min(span.MaxY(), y1);
+                        bottom = Max(span.MinY(), low.y);
+                        top = Min(span.MaxY(), high.y);
                     }
-                    right = x1;
+                    right = high.x;
                     break;
                 case 2:
                     left = span.MinX();
                     bottom = span.MinY();
                     right = span.MaxX();
-                    top = y1;
+                    top = high.y;
                     break;
                 case 3:
                     if (hit) {
-                        bottom = y0;
+                        bottom = low.y;
                         top = Max(span.MaxY(), mid_y);
                         right = mid_x;
                     } else {
-                        bottom = Max(span.MinY(), y0);
+                        bottom = Max(span.MinY(), low.y);
                         right = span.MaxX();
-                        top = Min(span.MaxY(), y1);
+                        top = Min(span.MaxY(), high.y);
                     }
-                    left = x0;
+                    left = low.x;
                     break;
                 }
                 if (left <= right && bottom <= top) {

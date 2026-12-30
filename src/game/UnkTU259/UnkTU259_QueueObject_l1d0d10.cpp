@@ -6,14 +6,12 @@
 #include "game/UnkTU259.h"
 #include "types.h"
 
-struct UnkArg_71001931dc;
 struct UnkBillboardDrawable;
 struct UnkFlagOwner;
 struct UnkGfxSubmit;
 struct UnkGfxSubmitIdentity;
-struct Unk_71001931dc;
 
-void fn_71001931dc(Unk_71001931dc* self, UnkArg_71001931dc* arg);
+void fn_71001931dc(UnkFlagOwner* self, const void* matrix);
 bool fn_71001932dc(UnkFlagOwner* self);
 bool fn_710019b534(UnkBillboardDrawable* self, u32 index);
 
@@ -284,8 +282,7 @@ void fn_71001d0d10(void* system, UnkMaskedEntry_b67a1* masked) {
                         if (!fn_71001932dc(reinterpret_cast<UnkFlagOwner*>(effect)) || !effect->field_0x259)
                             break;
                         if (!object->field_0xe0)
-                            fn_71001931dc(reinterpret_cast<Unk_71001931dc*>(effect),
-                                          reinterpret_cast<UnkArg_71001931dc*>(self->camera->position));
+                            fn_71001931dc(reinterpret_cast<UnkFlagOwner*>(effect), self->camera->position);
                         u32 count = effect->part_count;
                         u32 passes = effect->passes;
                         for (u32 i = 0; i < count; ++i) {
@@ -313,8 +310,11 @@ void fn_71001d0d10(void* system, UnkMaskedEntry_b67a1* masked) {
                         if ((u32)object->part.field_0x18 == 0)
                             break;
                         UnkQueuedMaterial_l1d0d10* material = object->part.material;
-                        if (material->color[0] > 0.001f || material->color[1] > 0.001f || material->color[2] > 0.001f ||
-                            material->color[3] > 0.001f) {
+                        const f32 r = material->color[0];
+                        const f32 g = material->color[1];
+                        const f32 b = material->color[2];
+                        const f32 a = material->color[3];
+                        if (r > 0.001f || g > 0.001f || b > 0.001f || a > 0.001f) {
                             UnkQueuedPart_l1d0d10* part = &object->part;
                             u32 passes = material->passes;
                             u32 index = self->entry_count++;

@@ -1,4 +1,4 @@
-// UnkTU259: whether a light's volume (cone, sphere or capsule; the other kinds reach everything) may touch
+// UnkTU259: whether a light's volume (cone, sphere or capsule; the first kind reaches everything) may touch
 // what a view sees.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
@@ -57,16 +57,15 @@ inline f32 DistancePast(const Vector3& axis, const Vector3& point, const Vector3
 }
 
 bool fn_71001c7830(UnkLightOwner_l1c7830* owner, UnkView_l1c7830* view) {
-    UnkLight_l1c7830* light = owner->light;
     const Vector3 pos = view->pos;
+    UnkLight_l1c7830* light = owner->light;
     switch (light->kind) {
     case 1:
-    case 4:
         return true;
     case 2: {
         const Vector3 tip = pos + view->dir * view->reach * 1.206f;
+        const Vector3 delta = tip - light->pos;
         const Vector3 center = light->pos;
-        const Vector3 delta = tip - center;
         const f32 radius = light->Radius();
         const Vector3 axis = light->axis;
         const f32 distance = Length(delta);

@@ -190,27 +190,27 @@ static inline UnkAreaFXCorner_l800d78 TopRight_l800d78(const UnkAreaFXRecord_A5_
     return UnkAreaFXCorner_l800d78(rect->field_0x8, rect->field_0xc);
 }
 
-void fn_7100800d78(UnkAreaFX_l80151c* self, const UnkAreaFXRecord_A5_b66* rect, UnkTree* tree) {
+void fn_7100800d78(UnkAreaFX_l80151c* self, UnkAreaFXRecord_A5_b66 rect, UnkTree* tree) {
     for (u32 side = 0; side < 4; side++) {
         // The 90-unit square outside this corner of the rectangle.
         UnkAreaFXCorner_l800d78 low;
         UnkAreaFXCorner_l800d78 high;
         switch (side) {
         case 0:
-            low = MakeCorner_l800d78(TopLeft_l800d78(rect).x - 90.0f, TopLeft_l800d78(rect).y);
-            high = MakeCorner_l800d78(TopLeft_l800d78(rect).x, TopLeft_l800d78(rect).y + 90.0f);
+            low = MakeCorner_l800d78(TopLeft_l800d78(&rect).x - 90.0f, TopLeft_l800d78(&rect).y);
+            high = MakeCorner_l800d78(TopLeft_l800d78(&rect).x, TopLeft_l800d78(&rect).y + 90.0f);
             break;
         case 1:
-            low = MakeCorner_l800d78(BottomLeft_l800d78(rect).x - 90.0f, BottomLeft_l800d78(rect).y - 90.0f);
-            high = MakeCorner_l800d78(BottomLeft_l800d78(rect).x, BottomLeft_l800d78(rect).y);
+            low = MakeCorner_l800d78(BottomLeft_l800d78(&rect).x - 90.0f, BottomLeft_l800d78(&rect).y - 90.0f);
+            high = MakeCorner_l800d78(BottomLeft_l800d78(&rect).x, BottomLeft_l800d78(&rect).y);
             break;
         case 2:
-            low = MakeCorner_l800d78(BottomRight_l800d78(rect).x, BottomRight_l800d78(rect).y - 90.0f);
-            high = MakeCorner_l800d78(BottomRight_l800d78(rect).x + 90.0f, BottomRight_l800d78(rect).y);
+            low = MakeCorner_l800d78(BottomRight_l800d78(&rect).x, BottomRight_l800d78(&rect).y - 90.0f);
+            high = MakeCorner_l800d78(BottomRight_l800d78(&rect).x + 90.0f, BottomRight_l800d78(&rect).y);
             break;
         case 3:
-            low = MakeCorner_l800d78(TopRight_l800d78(rect).x, TopRight_l800d78(rect).y);
-            high = MakeCorner_l800d78(TopRight_l800d78(rect).x + 90.0f, TopRight_l800d78(rect).y + 90.0f);
+            low = MakeCorner_l800d78(TopRight_l800d78(&rect).x, TopRight_l800d78(&rect).y);
+            high = MakeCorner_l800d78(TopRight_l800d78(&rect).x + 90.0f, TopRight_l800d78(&rect).y + 90.0f);
             break;
         }
 
@@ -227,24 +227,24 @@ void fn_7100800d78(UnkAreaFX_l80151c* self, const UnkAreaFXRecord_A5_b66* rect, 
                 } else {
                     bool flag = false;
                     UnkAreaFXPair_l800d78 pair =
-                        reinterpret_cast<UnkAreaFXPairFn_l800d78>(fn_71007fe090)(*rect, tree, first, hit, &flag);
+                        reinterpret_cast<UnkAreaFXPairFn_l800d78>(fn_71007fe090)(rect, tree, first, hit, &flag);
                     pair.first = Clamped_l800d78(low, high, pair.first);
                     pair.second = Clamped_l800d78(low, high, pair.second);
 
                     UnkAreaFXCorner_l800d78 corner;
                     switch (side) {
                     case 0:
-                        corner = TopLeft_l800d78(rect);
+                        corner = TopLeft_l800d78(&rect);
                         flag = false;
                         break;
                     case 1:
-                        corner = BottomLeft_l800d78(rect);
+                        corner = BottomLeft_l800d78(&rect);
                         break;
                     case 2:
-                        corner = BottomRight_l800d78(rect);
+                        corner = BottomRight_l800d78(&rect);
                         break;
                     case 3:
-                        corner = TopRight_l800d78(rect);
+                        corner = TopRight_l800d78(&rect);
                         flag = false;
                         break;
                     }

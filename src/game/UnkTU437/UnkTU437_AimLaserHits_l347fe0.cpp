@@ -451,6 +451,7 @@ static inline UnkShapeTester_A5_b68* Tester() {
     return tester;
 }
 
+// NON_MATCHING(minor): one load on entry (the owner's transform flags) stands two register copies later
 void fn_7100347fe0(UnkAimTurn_ovb0198g* turn, f32* frame, bool flag, f32 angle) {
     auto* self = reinterpret_cast<UnkAimSelf_l347fe0*>(turn);
     auto* out = reinterpret_cast<UnkAimFrame_l347fe0*>(frame);
@@ -532,18 +533,25 @@ void fn_7100347fe0(UnkAimTurn_ovb0198g* turn, f32* frame, bool flag, f32 angle) 
             f32 past_left = Dot(left_normal, to_hit);
             f32 past_right = Dot(right_normal, to_hit);
             if (!(past_left <= 0.0f) || !(past_right <= 0.0f)) {
-                UnkEdgeTest_l347fe0 on_edge;
                 if (past_left > 0.0f) {
-                    UnkAimQuery_l347fe0 query(out->origin);
-                    UnkAimSegment_l347fe0 edge(UnkAimPoint_l347fe0{out->origin}, UnkAimPoint_l347fe0{out->left_near});
-                    on_edge = TestEdge(edge, entity, &query, &hit);
+                    UnkEdgeTest_l347fe0 on_edge;
+                    {
+                        UnkAimQuery_l347fe0 query(out->origin);
+                        UnkAimSegment_l347fe0 edge(UnkAimPoint_l347fe0{out->origin}, UnkAimPoint_l347fe0{out->left_near});
+                        on_edge = TestEdge(edge, entity, &query, &hit);
+                    }
+                    if (on_edge == kEdgeMissed)
+                        continue;
                 } else {
-                    UnkAimQuery_l347fe0 query(out->origin);
-                    UnkAimSegment_l347fe0 edge(UnkAimPoint_l347fe0{out->origin}, UnkAimPoint_l347fe0{out->right_near});
-                    on_edge = TestEdge(edge, entity, &query, &hit);
+                    UnkEdgeTest_l347fe0 on_edge;
+                    {
+                        UnkAimQuery_l347fe0 query(out->origin);
+                        UnkAimSegment_l347fe0 edge(UnkAimPoint_l347fe0{out->origin}, UnkAimPoint_l347fe0{out->right_near});
+                        on_edge = TestEdge(edge, entity, &query, &hit);
+                    }
+                    if (on_edge == kEdgeMissed)
+                        continue;
                 }
-                if (on_edge == kEdgeMissed)
-                    continue;
             }
 
             out->name = ColliderOf(hit)->name;
@@ -556,8 +564,8 @@ void fn_7100347fe0(UnkAimTurn_ovb0198g* turn, f32* frame, bool flag, f32 angle) 
             Vector3 center = collider->GetCenter();
             Vector3 aim = ClosestOnLine(UnkAimLine_l347fe0(out->origin, out->direction), center);
             Vector3 mirrored = center + (aim - center) * 2.0f;
-            UnkAimShapeQuery_l347fe0 query(center);
             UnkAimSegment_l347fe0 segment(CVector2D{mirrored.x, mirrored.y}, CVector2D{center.x, center.y});
+            UnkAimShapeQuery_l347fe0 query(center);
             UnkShapeTester_A5_b68* tester = Tester();
             collider = hit.object.ptr ? hit.object.ptr->target : nullptr;
             UnkFlags_d56604 result = fn_7100d56604(

@@ -10,6 +10,7 @@
 #include "game/UnkTU178.h"
 #include "game/UnkTU311.h"
 #include "game/UnkTU54.h"
+#include "game/UnkViewport_l1bb1cc.h"
 #include "types.h"
 
 using base::math::Matrix44;
@@ -49,19 +50,6 @@ struct UnkCamera_l1bb1cc {
     }
 };
 static_assert(__builtin_offsetof(UnkCamera_l1bb1cc, field_0x170) == 0x170, "layout");
-
-struct UnkViewport_l1bb1cc {
-    s32 x;
-    s32 y;
-    u32 width;
-    u32 height;
-
-    // The pixel of a point in clip space (y grows upwards there, downwards here).
-    void ToPixel(const Vector3& clip, s32* out_x, s32* out_y) const {
-        *out_x = x + (s32)((clip.x + 1.0f) * width * 0.5f);
-        *out_y = y + (s32)((1.0f - clip.y) * height * 0.5f);
-    }
-};
 
 // A matrix that starts as zero but for its last element.
 struct UnkProjection_l1bb1cc {

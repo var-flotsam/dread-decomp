@@ -11,6 +11,7 @@
 #include "base/tunable/CTunable.h"
 #include "engine/UnkGfxResolutionScale.h"
 #include "game/SetGraphicsSlotPointer.h"
+#include "game/UnkLightGroups_l1cef80.h"
 #include "game/UnkMat4f.h"
 #include "game/UnkSphere.h"
 #include "game/UnkTU174.h"
@@ -62,10 +63,6 @@ bool fn_71001c7830(UnkLightOwner_l1c7830* owner, UnkView_l1c7830* view);
 void fn_71001cd3a0(UnkPassSystem_l1cd3a0* self);
 void fn_71001cef80(UnkGfx_l1cef80* self, const UnkLightList_l1cef80* lights);
 
-static inline f32 ToRadians(f32 degrees) {
-    return degrees * 3.141592653589793 / 180.0;
-}
-
 struct UnkViewport_l1d54e0 {
     u32 x;
     u32 y;
@@ -73,42 +70,6 @@ struct UnkViewport_l1d54e0 {
     u32 height;
     f32 min_depth;
     f32 max_depth;
-};
-
-struct UnkLight_l1d54e0 {
-    u8 pad_0x0[0x20];
-    u32 kind;           // 0x20
-    Vector3 position;   // 0x24
-    Vector3 direction;  // 0x30
-    u8 pad_0x3c[0x7c - 0x3c];
-    f32 range_near;   // 0x7c
-    f32 range_far;    // 0x80
-    f32 angle_inner;  // 0x84
-    f32 angle_outer;  // 0x88
-    u8 pad_0x8c[0x130 - 0x8c];
-    void* shadow_map;        // 0x130
-    Matrix44 shadow_matrix;  // 0x138
-
-    // The far end of the range and the outer angle, each kept above the other.
-    f32 Range() const { return range_near < range_far ? range_far : range_near + 0.001f; }
-    f32 Angle() const { return angle_inner < angle_outer ? angle_outer : angle_inner + 0.001f; }
-    // The radius of a cone light's rim, at the far end of its range.
-    f32 RimRadius() const { return Range() * tanf(ToRadians(Angle()) * 0.5f); }
-};
-static_assert(__builtin_offsetof(UnkLight_l1d54e0, shadow_matrix) == 0x138, "layout");
-
-struct UnkLightEntry_l1d54e0 {
-    u8 pad_0x0[0x20];
-    UnkSphere sphere;  // 0x20
-    u8 pad_0x70[0x8];
-    UnkLight_l1d54e0* light;  // 0x78
-    u8 pad_0x80[0xd8 - 0x80];
-    void* projected_texture;  // 0xd8
-};
-static_assert(__builtin_offsetof(UnkLightEntry_l1d54e0, light) == 0x78, "layout");
-
-struct UnkLightData_l1d54e0 {
-    f32 rows[8][4];
 };
 
 // The flat quad: two index buffers, the one in use and the vertex layout.
@@ -160,13 +121,10 @@ struct UnkGfx_l1d54e0 {
 static_assert(__builtin_offsetof(UnkGfx_l1d54e0, capsule) == 0x3183710, "layout");
 
 extern UnkRegistry_710014c790* g_unk_710b372d68;
-extern u32 g_unk_716e5548d0[16];
 extern bool g_unk_7101a1e608;
 extern bool g_unk_7101a1e609;
 extern bool g_unk_7101a1e60a;
 extern bool g_unk_7101a1e60b;
-extern UnkLightEntry_l1d54e0* g_unk_716e586940[16][100] __attribute__((visibility("hidden")));
-extern UnkLightData_l1d54e0 g_unk_716e55493c[16][100] __attribute__((visibility("hidden")));
 // The programs' names: eight for the lights with a shadow, then the same eight without.
 extern CStrId g_unk_716e595c20[16] __attribute__((visibility("hidden")));
 // The light block's handle, looked up on first use.
@@ -244,20 +202,22 @@ static inline void SetSize(const UnkGfx_l1d54e0* self, u32 id, f32 width, f32 he
     }
 }
 
-// Limits drawing to the square around a disc on the screen.
-inline void ClipToDisc_l1d54e0(const f32* center, f32 radius) {
-    f32 left = center[0] - radius;
-    f32 top = center[1] - radius;
-    f32 right = radius + center[0];
-    f32 bottom = radius + center[1];
-    left *= g_unk_7101a1e75c.y;
-    right *= g_unk_7101a1e75c.y;
-    top *= g_unk_7101a1e75c.y;
-    bottom *= g_unk_7101a1e75c.y;
+// Limits drawing to a rectangle.
+inline void ClipToRect_l1d54e0(const f32& left, const f32& top, const f32& right, const f32& bottom) {
     const f32 width = right - left;
     const f32 height = bottom - top;
     fn_710015a090((u32)left, (u32)top, (u32)(left >= 0.0f ? width : left + width),
                   (u32)(top >= 0.0f ? height : top + height));
+}
+
+// Limits drawing to the square around a disc on the screen.
+inline void ClipToDisc_l1d54e0(const f32* center, f32 radius) {
+    const f32 left = center[0] - radius;
+    const f32 top = center[1] - radius;
+    const f32 right = radius + center[0];
+    const f32 bottom = radius + center[1];
+    ClipToRect_l1d54e0(left * g_unk_7101a1e75c.y, top * g_unk_7101a1e75c.y, right * g_unk_7101a1e75c.y,
+                       bottom * g_unk_7101a1e75c.y);
 }
 
 void fn_71001d54e0(UnkGfx_l1d54e0* self, void* a, void* b, void** textures, u32 textureCount) {
@@ -492,7 +452,7 @@ void fn_71001d54e0(UnkGfx_l1d54e0* self, void* a, void* b, void** textures, u32 
                 fn_710015db90(reinterpret_cast<UnkUnit180Tables*>(self->tables), 1, &g_unk_716e595ca0,
                               "PS_RAWCB_LIGHT");
             fn_710015dd00(self->tables, 1, g_unk_716e595ca0, &g_unk_716e55493c[group][i],
-                          sizeof(UnkLightData_l1d54e0));
+                          sizeof(UnkLightData_l1cef80));
 
             switch (group) {
             case 2:

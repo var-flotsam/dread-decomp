@@ -220,7 +220,7 @@ static inline f32 Square(f32 v) {
     return v * v;
 }
 
-inline CVector3D Position(const UnkActor* actor) {
+inline CVector3D Position_l6b4b88(const UnkActor* actor) {
     CVector3D pos = {actor->field_0x44, actor->field_0x54, actor->field_0x64};
     return pos;
 }
@@ -269,7 +269,7 @@ void fn_71006b4b88(UnkRayUpdate_l6b4b88* self, f32 dt) {
             self->state = 2;
         break;
     case 2: {
-        CVector3D d = Position(target) - Position(self->owner);
+        CVector3D d = Position_l6b4b88(target) - Position_l6b4b88(self->owner);
         f32 range = self->data->range;
         if (IsAimedAt(self, target))
             range = self->data->range_aimed_at;
@@ -349,7 +349,7 @@ void fn_71006b4b88(UnkRayUpdate_l6b4b88* self, f32 dt) {
             break;
         if (self->stay_time > 0.001f) {
             self->stay_time -= dt;
-            const f32 distance_sq = base::math::LengthSq(Position(target) - self->target_pos);
+            const f32 distance_sq = base::math::LengthSq(Position_l6b4b88(target) - self->target_pos);
             const f32 limit = Square(self->data->leave_distance);
             if (!(distance_sq > limit))
                 break;

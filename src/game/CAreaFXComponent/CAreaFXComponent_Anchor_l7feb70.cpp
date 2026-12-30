@@ -147,8 +147,12 @@ void fn_71007feb70(UnkAreaFXAnchor_l7feb70* self, CVector3D* pos) {
     }
 
     UnkActor* owner = self->owner;
-    if (IsNear(owner->field_0x44, pos->x) && IsNear(owner->field_0x54, pos->y) && IsNear(owner->field_0x64, pos->z))
-        return;
+    if (IsNear(owner->field_0x44, pos->x)) {
+        const f32 y = owner->field_0x54;
+        const f32 z = owner->field_0x64;
+        if (IsNear(y, pos->y) && IsNear(z, pos->z))
+            return;
+    }
     if (UnkAreaFXAI_l7feb70* ai = static_cast<UnkAreaFXAI_l7feb70*>(owner->field_0x240))
         ai->moved = true;
     self->owner->vf_0xd0(reinterpret_cast<const base::math::Vector3*>(pos), true);

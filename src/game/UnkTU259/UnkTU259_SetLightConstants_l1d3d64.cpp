@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 259 (the graphics system's unit): sets one light's shader constants (kind, range, cone,
 // position, direction and colour) on the overlay program, by the light's kind.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -71,7 +72,8 @@ struct UnkInterval_l1d3d64 {
 };
 
 static inline f32 CosHalfAngle(f32 degrees) {
-    return cosf(degrees * 0.5f * kDegToRad);
+    const f32 half = degrees * 0.5f;
+    return cosf(half * kDegToRad);
 }
 
 void fn_71001d3d64(UnkGfx_l1d3d64* self, u32 index, const UnkLightEntry_l1d3d64* entry,

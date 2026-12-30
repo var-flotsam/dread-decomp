@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 260 (render passes): the final combine pass. It binds the frame, the dirt mask and the bloom textures, then
 // hands the pass its colour settings, the noise flicker, the vignette and the scan lines.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -31,141 +32,139 @@ extern u8 g_unk_7101a1e96c __attribute__((visibility("hidden")));    // whether 
 extern f32 g_unk_7101a1e988 __attribute__((visibility("hidden")));   // the time left to the next flicker
 extern const CVector4D g_unk_7101647c4c __attribute__((visibility("hidden")));
 
-
 // The settings of the unit this pass reads. Its other statics are stood in for, so that these lie together as the
 // original has them.
 struct UnkSwitch_l1dc608 {
     bool on;
     u8 pad_0x1[3];
 };
-namespace {
-alignas(4) char unk_statics_0[4];
-UnkSwitch_l1dc608 g_unk_716e59602c;  // whether the scan lines are on
-UnkSwitch_l1dc608 g_unk_716e596030;  // asks for another flicker at once
-alignas(4) char unk_statics_1[4];
-alignas(4) char unk_statics_2[4];
-alignas(4) char unk_statics_3[4];
-f32 g_unk_716e596040;  // the noise
-alignas(4) char unk_statics_4[4];
-f32 g_unk_716e59604c;  // the wave's phase
-alignas(8) char g_unk_716e596068[8];  // the names of the two size parameters
-alignas(8) char g_unk_716e596070[8];
-alignas(8) char unk_statics_5[8];
-alignas(8) char unk_statics_6[8];
-alignas(8) char unk_statics_7[8];
-alignas(8) char unk_statics_8[8];
-alignas(8) char unk_statics_9[8];
-alignas(8) char unk_statics_10[8];
-alignas(8) char unk_statics_11[8];
-alignas(8) char unk_statics_12[8];
-alignas(8) char unk_statics_13[8];
-alignas(8) char unk_statics_14[8];
-alignas(8) char unk_statics_15[8];
-alignas(8) char unk_statics_16[8];
-alignas(8) char unk_statics_17[8];
-alignas(8) char unk_statics_18[8];
-alignas(8) char unk_statics_19[8];
-alignas(8) char unk_statics_20[8];
-alignas(8) char unk_statics_21[8];
-alignas(8) char unk_statics_22[8];
-alignas(8) char unk_statics_23[8];
-alignas(8) char unk_statics_24[8];
-alignas(8) char unk_statics_25[8];
-alignas(8) char unk_statics_26[8];
-alignas(8) char unk_statics_27[8];
-alignas(8) char unk_statics_28[8];
-alignas(8) char unk_statics_29[8];
-alignas(8) char unk_statics_30[8];
-alignas(8) char unk_statics_31[8];
-alignas(8) char unk_statics_32[8];
-alignas(8) char unk_statics_33[8];
-alignas(8) char unk_statics_34[8];
-alignas(8) char unk_statics_35[8];
-alignas(8) char unk_statics_36[8];
-alignas(8) char unk_statics_37[8];
-alignas(8) char unk_statics_38[8];
-alignas(8) char unk_statics_39[8];
-alignas(8) char unk_statics_40[8];
-alignas(8) char unk_statics_41[8];
-alignas(8) char unk_statics_42[8];
-alignas(8) char unk_statics_43[8];
-alignas(8) char unk_statics_44[8];
-alignas(8) char unk_statics_45[8];
-alignas(8) char unk_statics_46[8];
-alignas(8) char unk_statics_47[8];
-alignas(8) char unk_statics_48[8];
-alignas(8) char unk_statics_49[8];
-alignas(8) char unk_statics_50[8];
-alignas(8) char unk_statics_51[8];
-alignas(8) char unk_statics_52[8];
-alignas(8) char unk_statics_53[8];
-alignas(8) char unk_statics_54[8];
-alignas(8) char unk_statics_55[8];
-alignas(8) char unk_statics_56[8];
-alignas(8) char unk_statics_57[8];
-alignas(8) char unk_statics_58[8];
-alignas(8) char unk_statics_59[8];
-alignas(8) char unk_statics_60[8];
-alignas(8) char unk_statics_61[8];
-alignas(8) char unk_statics_62[8];
-alignas(8) char unk_statics_63[8];
-alignas(8) char unk_statics_64[8];
-alignas(8) char unk_statics_65[8];
-alignas(8) char unk_statics_66[8];
-alignas(8) char unk_statics_67[8];
-alignas(8) char unk_statics_68[8];
-alignas(8) char unk_statics_69[8];
-alignas(8) char unk_statics_70[8];
-alignas(8) char unk_statics_71[8];
-alignas(8) char unk_statics_72[8];
-alignas(8) char unk_statics_73[8];
-alignas(8) char unk_statics_74[8];
-alignas(8) char unk_statics_75[8];
-alignas(8) char unk_statics_76[8];
-alignas(8) char unk_statics_77[8];
-alignas(8) char unk_statics_78[8];
-alignas(8) char unk_statics_79[8];
-alignas(8) char unk_statics_80[8];
-alignas(8) char unk_statics_81[8];
-alignas(8) char unk_statics_82[8];
-alignas(8) char unk_statics_83[8];
-alignas(8) char unk_statics_84[8];
-alignas(8) char unk_statics_85[8];
-alignas(8) char unk_statics_86[8];
-alignas(8) char unk_statics_87[8];
-alignas(8) char unk_statics_88[8];
-alignas(8) char unk_statics_89[8];
-alignas(8) char unk_statics_90[8];
-alignas(8) char unk_statics_91[8];
-alignas(8) char unk_statics_92[8];
-alignas(8) char unk_statics_93[8];
-alignas(8) char unk_statics_94[8];
-alignas(8) char unk_statics_95[8];
-alignas(8) char unk_statics_96[8];
-alignas(8) char unk_statics_97[8];
-alignas(8) char unk_statics_98[8];
-alignas(8) char unk_statics_99[8];
-alignas(8) char unk_statics_100[8];
-alignas(8) char unk_statics_101[8];
-alignas(8) char unk_statics_102[8];
-alignas(8) char unk_statics_103[8];
-alignas(8) char unk_statics_104[8];
-alignas(8) char unk_statics_105[8];
-alignas(8) char unk_statics_106[8];
-alignas(8) char unk_statics_107[8];
-alignas(8) char unk_statics_108[8];
-alignas(8) char unk_statics_109[8];
-alignas(8) char unk_statics_110[8];
-alignas(8) char unk_statics_111[8];
-alignas(8) char unk_statics_112[8];
-alignas(8) char unk_statics_113[8];
-alignas(8) char unk_statics_114[8];
-alignas(8) char unk_statics_115[8];
-alignas(8) char unk_statics_116[8];
-alignas(8) char unk_statics_117[8];
-alignas(8) char unk_statics_118[8];
-alignas(8) char unk_statics_119[8];
-}  // namespace
+alignas(4) static char unk_statics_0[4];
+static UnkSwitch_l1dc608 g_unk_716e59602c;  // whether the scan lines are on
+static UnkSwitch_l1dc608 g_unk_716e596030;  // asks for another flicker at once
+alignas(4) static char unk_statics_1[4];
+alignas(4) static char unk_statics_2[4];
+alignas(4) static char unk_statics_3[4];
+static f32 g_unk_716e596040;  // the noise
+alignas(4) static char unk_statics_4[4];
+static f32 g_unk_716e59604c;  // the wave's phase
+alignas(8) static char g_unk_716e596068[8];  // the names of the two size parameters
+alignas(8) static char g_unk_716e596070[8];
+alignas(8) static char unk_statics_5[8];
+alignas(8) static char unk_statics_6[8];
+alignas(8) static char unk_statics_7[8];
+alignas(8) static char unk_statics_8[8];
+alignas(8) static char unk_statics_9[8];
+alignas(8) static char unk_statics_10[8];
+alignas(8) static char unk_statics_11[8];
+alignas(8) static char unk_statics_12[8];
+alignas(8) static char unk_statics_13[8];
+alignas(8) static char unk_statics_14[8];
+alignas(8) static char unk_statics_15[8];
+alignas(8) static char unk_statics_16[8];
+alignas(8) static char unk_statics_17[8];
+alignas(8) static char unk_statics_18[8];
+alignas(8) static char unk_statics_19[8];
+alignas(8) static char unk_statics_20[8];
+alignas(8) static char unk_statics_21[8];
+alignas(8) static char unk_statics_22[8];
+alignas(8) static char unk_statics_23[8];
+alignas(8) static char unk_statics_24[8];
+alignas(8) static char unk_statics_25[8];
+alignas(8) static char unk_statics_26[8];
+alignas(8) static char unk_statics_27[8];
+alignas(8) static char unk_statics_28[8];
+alignas(8) static char unk_statics_29[8];
+alignas(8) static char unk_statics_30[8];
+alignas(8) static char unk_statics_31[8];
+alignas(8) static char unk_statics_32[8];
+alignas(8) static char unk_statics_33[8];
+alignas(8) static char unk_statics_34[8];
+alignas(8) static char unk_statics_35[8];
+alignas(8) static char unk_statics_36[8];
+alignas(8) static char unk_statics_37[8];
+alignas(8) static char unk_statics_38[8];
+alignas(8) static char unk_statics_39[8];
+alignas(8) static char unk_statics_40[8];
+alignas(8) static char unk_statics_41[8];
+alignas(8) static char unk_statics_42[8];
+alignas(8) static char unk_statics_43[8];
+alignas(8) static char unk_statics_44[8];
+alignas(8) static char unk_statics_45[8];
+alignas(8) static char unk_statics_46[8];
+alignas(8) static char unk_statics_47[8];
+alignas(8) static char unk_statics_48[8];
+alignas(8) static char unk_statics_49[8];
+alignas(8) static char unk_statics_50[8];
+alignas(8) static char unk_statics_51[8];
+alignas(8) static char unk_statics_52[8];
+alignas(8) static char unk_statics_53[8];
+alignas(8) static char unk_statics_54[8];
+alignas(8) static char unk_statics_55[8];
+alignas(8) static char unk_statics_56[8];
+alignas(8) static char unk_statics_57[8];
+alignas(8) static char unk_statics_58[8];
+alignas(8) static char unk_statics_59[8];
+alignas(8) static char unk_statics_60[8];
+alignas(8) static char unk_statics_61[8];
+alignas(8) static char unk_statics_62[8];
+alignas(8) static char unk_statics_63[8];
+alignas(8) static char unk_statics_64[8];
+alignas(8) static char unk_statics_65[8];
+alignas(8) static char unk_statics_66[8];
+alignas(8) static char unk_statics_67[8];
+alignas(8) static char unk_statics_68[8];
+alignas(8) static char unk_statics_69[8];
+alignas(8) static char unk_statics_70[8];
+alignas(8) static char unk_statics_71[8];
+alignas(8) static char unk_statics_72[8];
+alignas(8) static char unk_statics_73[8];
+alignas(8) static char unk_statics_74[8];
+alignas(8) static char unk_statics_75[8];
+alignas(8) static char unk_statics_76[8];
+alignas(8) static char unk_statics_77[8];
+alignas(8) static char unk_statics_78[8];
+alignas(8) static char unk_statics_79[8];
+alignas(8) static char unk_statics_80[8];
+alignas(8) static char unk_statics_81[8];
+alignas(8) static char unk_statics_82[8];
+alignas(8) static char unk_statics_83[8];
+alignas(8) static char unk_statics_84[8];
+alignas(8) static char unk_statics_85[8];
+alignas(8) static char unk_statics_86[8];
+alignas(8) static char unk_statics_87[8];
+alignas(8) static char unk_statics_88[8];
+alignas(8) static char unk_statics_89[8];
+alignas(8) static char unk_statics_90[8];
+alignas(8) static char unk_statics_91[8];
+alignas(8) static char unk_statics_92[8];
+alignas(8) static char unk_statics_93[8];
+alignas(8) static char unk_statics_94[8];
+alignas(8) static char unk_statics_95[8];
+alignas(8) static char unk_statics_96[8];
+alignas(8) static char unk_statics_97[8];
+alignas(8) static char unk_statics_98[8];
+alignas(8) static char unk_statics_99[8];
+alignas(8) static char unk_statics_100[8];
+alignas(8) static char unk_statics_101[8];
+alignas(8) static char unk_statics_102[8];
+alignas(8) static char unk_statics_103[8];
+alignas(8) static char unk_statics_104[8];
+alignas(8) static char unk_statics_105[8];
+alignas(8) static char unk_statics_106[8];
+alignas(8) static char unk_statics_107[8];
+alignas(8) static char unk_statics_108[8];
+alignas(8) static char unk_statics_109[8];
+alignas(8) static char unk_statics_110[8];
+alignas(8) static char unk_statics_111[8];
+alignas(8) static char unk_statics_112[8];
+alignas(8) static char unk_statics_113[8];
+alignas(8) static char unk_statics_114[8];
+alignas(8) static char unk_statics_115[8];
+alignas(8) static char unk_statics_116[8];
+alignas(8) static char unk_statics_117[8];
+alignas(8) static char unk_statics_118[8];
+alignas(8) static char unk_statics_119[8];
+// CLEANUP(steering): padding: the unit's other statics, which the compiler merges into one block with these by size
 void refl_UnkStaticsUse_71001dc608(void** out) {
     out[0] = unk_statics_0;
     out[1] = &g_unk_716e59602c;
@@ -406,6 +405,7 @@ static inline f32 Advance(f32& phase, f32 step) {
 // The noise's strength with up to 3% added at random.
 static inline f32 Flicker(f32 strength) { return Clamp01(strength * (Random01() * 0.3f * 0.1f + 1.0f)); }
 
+// CLEANUP(steering): padding: the unit's other statics, which the compiler merges into one block with these by size
 u64 fn_71001dc608(UnkRenderOwner_l1dc608* self) {
     fn_71001cdd6c(self->target, g_unk_716e5961e0);
     UnkSetupSub_b0237* sub = &self->sub_0x4110;
@@ -467,8 +467,11 @@ u64 fn_71001dc608(UnkRenderOwner_l1dc608* self) {
         s_flicker = flicker;
     }
 
-    f32 phase = Advance(g_unk_716e59604c, dt * (g_unk_7101a1e974 * 2.857f));
-    f32 darkness = flicker + fabsf(amount * 0.052f * sinf(phase));
+    const f32 speed = g_unk_7101a1e974 * 2.857f;
+    f32 phase = Advance(g_unk_716e59604c, dt * speed);
+    const f32 amplitude = amount * 0.052f;
+    const f32 wave = amplitude * sinf(phase);
+    f32 darkness = flicker + fabsf(wave);
     f32 darkness_level[4] = {darkness, darkness * 1.381f, 0.0f, 0.0f};
     fn_710014cff0(sub, &s_darkness_level, darkness_level, 1);
 

@@ -4,6 +4,7 @@
 #include <math.h>
 
 #include "base/RefCounted.h"
+#include "base/UnkNoArg.h"
 #include "base/math/CVector.h"
 #include "base/math/IsNear.h"
 #include "base/math/Matrix44.h"
@@ -20,12 +21,7 @@
 
 using base::math::CVector2D;
 
-struct UnkAreaFXPointPair_l7fdee0 {
-    UnkAreaFXPoint_ovb0081 first;
-    UnkAreaFXPoint_ovb0081 second;
-};
-
-UnkAreaFXPointPair_l7fdee0 fn_71007fdee0(const UnkAreaFXRecord_A5_b66& rect, void* a, void* b, void* c);
+UnkAreaFXPointPair_ovb0081 fn_71007fdee0(const UnkAreaFXRecord_A5_b66& rect, void* a, void* b, void* c);
 
 struct UnkAreaFXResultPair_A5_b66 {
     UnkAreaFXResult_A5_b66 first;
@@ -184,7 +180,7 @@ static inline UnkAreaFXRecord_A5_b66 Above(UnkAreaFXRecord_A5_b66 box) {
 }
 
 // Where the effect meets two hits beside the rectangle.
-static inline UnkAreaFXPointPair_l7fdee0 Meet(UnkAreaFXRecord_A5_b66 area, void* tree, void* a, void* b) {
+static inline UnkAreaFXPointPair_ovb0081 Meet(UnkAreaFXRecord_A5_b66 area, void* tree, void* a, void* b) {
     return fn_71007fdee0(area, tree, a, b);
 }
 
@@ -193,32 +189,33 @@ static inline UnkAreaFXResultPair_A5_b66 Reach(UnkAreaFXRecord_A5_b66 area, void
     return {fn_71007fdc30(area, tree, a), fn_71007fdc30(area, tree, b)};
 }
 
-UnkAreaFXRecord_A5_b66 fn_71007ffce8(void* self, UnkAreaFXRecord_A5_b66& area, UnkTree* tree, CVector2D& offset) {
+UnkAreaFXRecord_A5_b66 fn_71007ffce8(UnkNoArg self, UnkAreaFXRecord_A5_b66 area, UnkTree* tree, CVector2D* offset) {
     {
         // A wall edge on the tile line next to either side: open just before the line, solid just past it.
         const UnkAreaFXRecord_A5_b66 rect(area);
-        UnkHitQuery_l7ffce8 query;
         f32 left_line = ceilf(rect.field_0x0 / 100.0f) * 100.0f;
-        f32 bottom = rect.field_0xc;
-        f32 top = bottom + 180.0f;
-        f32 above = top + 0.001f;
-        f32 right_line = floorf(rect.field_0x8 / 100.0f) * 100.0f;
-        f32 outside = left_line - 0.001f;
-        f32 to_left = left_line - rect.field_0x0;
         f32 width = rect.field_0x8 - rect.field_0x0;
+        f32 top = rect.field_0xc + 180.0f;
+        f32 right_line = floorf(rect.field_0x8 / 100.0f) * 100.0f;
+        f32 to_left = left_line - rect.field_0x0;
+        f32 above = top + 0.001f;
         f32 reach = !(width >= 90.0f) ? width : 90.0f;
-        UnkHitSegment_l7ffce8 segment(UnkVec2Result(outside, bottom), UnkVec2Result(outside, above));
+        f32 outside = left_line - 0.001f;
         f32 to_right = rect.field_0x8 - right_line;
+        UnkVec2Result end(outside, above);
+        UnkVec2Result start(outside, rect.field_0xc);
+        UnkHitSegment_l7ffce8 segment(start, end);
+        UnkHitQuery_l7ffce8 query;
 
         bool left = false;
         if (to_left > 0.0f && to_left < reach && !Hits(tree, segment, query)) {
-            segment = UnkHitSegment_l7ffce8(UnkVec2Result(left_line + 0.001f, bottom), UnkVec2Result(left_line + 0.001f, top));
+            segment = UnkHitSegment_l7ffce8(UnkVec2Result(left_line + 0.001f, rect.field_0xc), UnkVec2Result(left_line + 0.001f, top));
             left = Hits(tree, segment, query);
         }
-        segment = UnkHitSegment_l7ffce8(UnkVec2Result(right_line + 0.001f, bottom), UnkVec2Result(right_line + 0.001f, above));
+        segment = UnkHitSegment_l7ffce8(UnkVec2Result(right_line + 0.001f, rect.field_0xc), UnkVec2Result(right_line + 0.001f, above));
         bool right = false;
         if (to_right > 0.0f && to_right < reach && !Hits(tree, segment, query)) {
-            segment = UnkHitSegment_l7ffce8(UnkVec2Result(right_line - 0.001f, bottom), UnkVec2Result(right_line - 0.001f, top));
+            segment = UnkHitSegment_l7ffce8(UnkVec2Result(right_line - 0.001f, rect.field_0xc), UnkVec2Result(right_line - 0.001f, top));
             right = Hits(tree, segment, query);
         }
 
@@ -230,7 +227,7 @@ UnkAreaFXRecord_A5_b66 fn_71007ffce8(void* self, UnkAreaFXRecord_A5_b66& area, U
         f32 forward = fabsf(left_forward) > fabsf(right_forward) ? left_forward : right_forward;
         f32 shift = fabsf(back) < fabsf(forward) ? back : forward;
         if (shift != 0.0f)
-            Move(area, offset, shift, 0.0f);
+            Move(area, *offset, shift, 0.0f);
     }
 
     bool fitted;
@@ -247,6 +244,7 @@ UnkAreaFXRecord_A5_b66 fn_71007ffce8(void* self, UnkAreaFXRecord_A5_b66& area, U
             f32 high = area.field_0xc + 45.0f;
             UnkCollisionHit_l7ffce8* first = nullptr;
             for (UnkCollisionHit_l7ffce8 *it = hits.begin(), *end = hits.end(); it != end; ++it) {
+                void* hit = it;
                 if (!first) {
                     first = it;
                     continue;
@@ -255,7 +253,7 @@ UnkAreaFXRecord_A5_b66 fn_71007ffce8(void* self, UnkAreaFXRecord_A5_b66& area, U
                     continue;
                 if (!IsClose(fabsf(it->normal.x) + fabsf(it->normal.y), 1.0f))
                     continue;
-                UnkAreaFXPointPair_l7fdee0 points = Meet(area, tree, first, it);
+                UnkAreaFXPointPair_ovb0081 points = Meet(area, tree, first, hit);
                 if (!IsNear(points.first.x, points.second.x))
                     continue;
                 if (IsNear(points.first.y, points.second.y))
@@ -278,7 +276,7 @@ UnkAreaFXRecord_A5_b66 fn_71007ffce8(void* self, UnkAreaFXRecord_A5_b66& area, U
                 else if (!(y < high))
                     y -= 90.0f;
                 if (!(bottom + 90.0f <= y))
-                    Move(area, offset, 0.0f, Top(area) - y);
+                    Move(area, *offset, 0.0f, Top(area) - y);
                 else
                     area.field_0xc = y;
                 fitted = true;
@@ -316,7 +314,7 @@ UnkAreaFXRecord_A5_b66 fn_71007ffce8(void* self, UnkAreaFXRecord_A5_b66& area, U
                     continue;
                 if (shift > 45.0f)
                     shift -= 90.0f;
-                Move(area, offset, 0.0f, shift);
+                Move(area, *offset, 0.0f, shift);
             }
         }
     }
