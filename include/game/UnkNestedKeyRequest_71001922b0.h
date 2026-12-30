@@ -8,5 +8,5 @@
 struct UnkNestedKeyRequest_71001922b0 {
     UnkKeyRequest_b0197 field_0x0;
     u32 field_0x8;
-    UnkKeyRequest_b0197 inner;  // 0xc, the nested description
+    UnkKeyRequest_b0197 inner;  // 0xc, the nested request
 };

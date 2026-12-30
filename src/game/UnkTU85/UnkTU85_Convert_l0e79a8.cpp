@@ -17,7 +17,7 @@
 using namespace base::reflection;
 
 bool fn_71000e79a8(::UnkReflField* field, const UnkReflFieldObject* obj, UnkReflValueArg* dst) {
-    UnkFunction_71000e78e0* accessor = field->accessor;
+    UnkFunction_71000e78e0* accessor = field->getter;
     if (accessor) {
         UnkReflValueArg arg;
         UnkReflValue value;

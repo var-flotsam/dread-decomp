@@ -18,5 +18,5 @@ struct UnkReflField {
     u8 pad_0x0[8];
     u32 offset;
     const base::reflection::CType* type;
-    UnkFunction_71000e78e0* accessor;
+    UnkFunction_71000e78e0* getter;
 };
