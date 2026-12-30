@@ -2,6 +2,7 @@
 // forwards the time step to it unless the frozen owner's attack still holds.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFrozenComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 struct UnkAttackInner_l133efc {
@@ -33,11 +34,6 @@ struct UnkAttackObject_l133efc {
     virtual bool vf_0x68();
     u8 pad_0x8[0x18];
     UnkAttackInner_l133efc* inner;
-};
-
-struct UnkOwner_l133efc {
-    u8 pad_0x0[0x2c8];
-    void* frostbite;
 };
 
 struct UnkAttackAI_l133efc {
@@ -90,7 +86,7 @@ struct UnkAttackAI_l133efc {
     virtual void vf_0x170();
     virtual void vf_0x178();
     u8 pad_0x8[0x28];
-    UnkOwner_l133efc* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x168];
     UnkAttackObject_l133efc* attack;
     u8 pad_0x1a8[4];
@@ -106,7 +102,7 @@ void fn_7101136310(UnkAttackAI_l133efc* self);
 
 // Whether the owner is frozen while the attack is still going on.
 static inline bool IsAttackHeld(UnkAttackAI_l133efc* self) {
-    void* frostbite = self->owner->frostbite;
+    void* frostbite = self->owner->field_0x2c8;
     return frostbite && fn_71007f9f20(frostbite) && self->attack && !self->attack->inner->vf_0x40();
 }
 

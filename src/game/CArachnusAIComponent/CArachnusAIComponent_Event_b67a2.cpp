@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCollisionComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
@@ -18,14 +19,9 @@ struct UnkCollisionContainer;
 
 extern CStrId g_unk_71726bca40 __attribute__((visibility("hidden")));
 
-struct UnkArachnusOwner_b67a2 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* collision;
-};
-
 struct UnkArachnusAI_b67a2 {
     u8 pad_0x0[0x30];
-    UnkArachnusOwner_b67a2* owner;
+    UnkActor* owner;
 };
 
 struct UnkArachnusEvent_b67a2 {
@@ -41,7 +37,7 @@ u32 fn_71003b2090(UnkArachnusAI_b67a2* self, UnkArachnusEvent_b67a2* event) {
         return result;
     if ((event->flags & 0xe) == 0)
         return 2;
-    UnkCollisionContainer* collision = self->owner->collision;
+    UnkCollisionContainer* collision = self->owner->field_0x2a0;
     if (collision == nullptr)
         return result;
     CStrId* id = fn_7100864018(collision, event->field_0x60);

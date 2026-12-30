@@ -15,6 +15,7 @@
 #include "game_s2/WeakHandle.h"
 #include "game/UnkUsableKeys.h"
 #include "game/CSamusInteractMovementState/CParams.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 struct UnkTeleporterActor_b0233;
@@ -32,14 +33,9 @@ struct UnkApUser_la6e8a4 {
     bool field_0x3c0;
 };
 
-struct UnkApOwner_la6e8a4 {
-    u8 pad_0x0[0x260];
-    void* field_0x260;
-};
-
 struct UnkAp_la6e8a4 {
     u8 pad_0x0[0x30];
-    UnkApOwner_la6e8a4* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0xe8 - 0x38];
     WeakHandle* user;  // 0xe8
     u8 pad_0xf0[0x100 - 0xf0];
@@ -50,7 +46,7 @@ static_assert(__builtin_offsetof(UnkAp_la6e8a4, machine) == 0x100, "layout");
 bool fn_7100a6e8a4(UnkAp_la6e8a4* self, UnkApUser_la6e8a4* user, const char* const*) {
     if (!user)
         return false;
-    UnkApOwner_la6e8a4* owner = self->owner;
+    UnkActor* owner = self->owner;
     if (void* component = owner->field_0x260) {
         UnkMatrix4_b0233 matrix;
         matrix = {};

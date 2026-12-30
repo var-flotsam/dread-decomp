@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkUpdatedStateMachine.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game_s2/UnkParams.h"
 #include "reflected/CCharClassIgnoreGotoSideNavigationStateTrack.h"
@@ -54,16 +55,9 @@ struct UnkNavAI_l6f4b0c {
     }
 };
 
-struct UnkNavOwner_l6f4b0c {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x240 - 0x228];
-    UnkNavAI_l6f4b0c* ai;  // 0x240
-};
-
 struct UnkNavigation_l6f4b0c {
     u8 pad_0x0[0x30];
-    UnkNavOwner_l6f4b0c* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x4c - 0x38];
     bool requested;  // 0x4c
     u8 pad_0x4d[0xb0 - 0x4d];
@@ -85,14 +79,14 @@ void fn_71006f4b0c(void* target, void* params, u32 flag) {
     UnkNavigation_l6f4b0c* self = static_cast<UnkNavigation_l6f4b0c*>(target);
     UnkNavRequest_l6f4b0c* request = static_cast<UnkNavRequest_l6f4b0c*>(params);
     if (request->kind == 6) {
-        UnkAnimationComponent* animation = self->owner->animation;
+        UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
         if (animation && fn_710117b348(animation, CCharClassIgnoreGotoSideNavigationStateTrack::refl_GetClass()))
             return;
     }
     self->requested = true;
     u32 kind = request->kind;
     if (kind != 0 && kind != kNoNavState) {
-        if (UnkNavAI_l6f4b0c* ai = self->owner->ai)
+        if (UnkNavAI_l6f4b0c* ai = static_cast<UnkNavAI_l6f4b0c*>(self->owner->field_0x240))
             ai->vf_0x428(self->CurrentId(), kind);
         if (!self->states)
             return;

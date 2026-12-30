@@ -7,6 +7,7 @@
 #include "game/CAutofocusAimCameraCtrl.h"
 #include "game/CCameraComponent.h"
 #include "game/CInputComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkFlagListS7.h"
 #include "game/UnkGameManager.h"
@@ -23,11 +24,6 @@ void fn_7100723408(UnkAutofocusCtrl_b54* self);
 char* fn_7100723464(char* p0);
 
 extern UnkFlagListKey g_unk_71727bc7d0 __attribute__((visibility("hidden")));
-
-struct UnkAimPlayer_ldae000 {
-    u8 pad_0x0[0x1d8];
-    void* input;  // 0x1d8
-};
 
 struct UnkAimMode_ldae000 {
     u8 pad_0x0[0x47];
@@ -71,8 +67,8 @@ void fn_7100dae000(UnkAimFocus_ldad7d4* focus, bool enable) {
     if (enable == self->enabled)
         return;
     self->enabled = enable;
-    UnkAimPlayer_ldae000* player = reinterpret_cast<UnkAimPlayer_ldae000*>(fn_7100dec788(g_unk_7101d47310));
-    void* input = player ? player->input : nullptr;
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    void* input = player ? player->field_0x1d8 : nullptr;
     CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
     if (self->enabled) {
         if (input) {

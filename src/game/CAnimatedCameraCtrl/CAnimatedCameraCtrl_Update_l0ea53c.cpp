@@ -13,6 +13,7 @@
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2730.h"
 #include "game/CCameraCtrl.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -38,13 +39,6 @@ struct CSynchronizedBlockCameraCtrl;
 void fn_71007642d4(CSynchronizedBlockCameraCtrl* self, f32 t, bool flag);
 
 struct UnkAnimatedCameraUpdate_l0ea53c;
-
-struct UnkPlayer_l0ea53c {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* input;  // 0x1d8
-    u8 pad_0x1e0[0x80];
-    void* grab;  // 0x260
-};
 
 // The game state singleton as this function sees it.
 struct UnkGameState_l0ea53c {
@@ -81,12 +75,12 @@ void fn_71010ea53c(UnkAnimatedCameraUpdate_l0ea53c* self, bool flag, f32 dt) {
         f32 stop = self->field_0x4a0;
         f32 limit = stop != -1.0f && stop < end ? stop : end;
         if (self->field_0x2c4 >= limit - blend) {
-            auto* player = reinterpret_cast<UnkPlayer_l0ea53c*>(fn_7100dec788(g_unk_7101d47310));
-            if (player && player->input && fn_710087238c(player->input))
-                fn_7100872460(player->input, true, false, g_unk_7172a04768);
+            auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+            if (player && player->field_0x1d8 && fn_710087238c(static_cast<UnkInputComponent*>(player->field_0x1d8)))
+                fn_7100872460(static_cast<UnkInputComponent*>(player->field_0x1d8), true, false, g_unk_7172a04768);
             if (self->field_0x5a0.data != &g_string_pool->empty && !fn_7101196fd8(g_unk_7101d47330) &&
                 !static_cast<UnkGameState_l0ea53c*>(g_unk_7101d47330)->field_0xb14 &&
-                !(player && player->grab && fn_710113d83c(player->grab))) {
+                !(player && player->field_0x260 && fn_710113d83c(player->field_0x260))) {
                 fn_7100eed3a4(CameraManager(), &self->field_0x5a0, UnkMaskOf<UnkSubAreaMaskTag>::All(), false);
                 self->field_0x5a0 = g_empty_str_id;
             }
