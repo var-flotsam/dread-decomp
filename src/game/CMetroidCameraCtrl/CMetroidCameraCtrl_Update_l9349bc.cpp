@@ -1,6 +1,5 @@
 // CMetroidCameraCtrl unit: the camera controller's update. Follows the player (or the morph ball), offsets
 // the camera by the player's aim, grab and track state, eases its zoom and pulls back near an Emmy.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkAtExit.h"
@@ -31,9 +30,7 @@
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
-struct UnkCameraCtrl_ovb0049;
-f32 fn_71010ee560(UnkCameraCtrl_ovb0049* self);
-bool fn_71009e8524(UnkFlagged*);
+f32 fn_71010ee560(UnkPureFollowCameraCtrl* self);
 bool fn_71009ae85c(UnkFootstepMode* mode);
 bool fn_71009ae888(UnkFootstepMode* mode);
 
@@ -186,9 +183,14 @@ struct UnkCameraTunables_l9349bc {
 };
 extern UnkCameraTunables_l9349bc g_tunable_metroid_camera_ctrl;
 
+// The id table names its track 0x12f0 ("hangclimb") inside a gap of its placeholder layout.
+struct UnkCamIds_l9349bc {
+    u8 pad_0x0[0x12f0];
+    CStrId field_0x12f0;
+};
+
 inline const CStrId& GrabTrackId_l9349bc() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return *reinterpret_cast<const CStrId*>(reinterpret_cast<const u8*>(&s_table) + 0x12f0);
+    return reinterpret_cast<const UnkCamIds_l9349bc&>(GameManagerIdTable()).field_0x12f0;
 }
 
 template <const base::reflection::CClass* (*GetClass)()>
@@ -238,7 +240,7 @@ inline UnkGrabItem_l9349bc* FindItem_l9349bc(UnkGrab_l9349bc* grab, u32 id) {
 }
 
 // The offset to the side the player faces.
-static inline f32 SideOffset_l9349bc(UnkCamPlayer_l9349bc* player) {
+inline f32 SideOffset_l9349bc(UnkCamPlayer_l9349bc* player) {
     return Sign_l9349bc(player->node.GetAngle().y) * 150.0f;
 }
 
@@ -249,9 +251,8 @@ static inline f32 AheadOffset_l9349bc(UnkCamPlayer_l9349bc* player, UnkAnimation
         if (!grabHanging) {
             if (state == 2 || state == 4)
                 return SideOffset_l9349bc(player);
-            const f32 heading = player->node.Xform()->GetAngle().y;
-            if (state != 1 && state != 5 && fabsf(heading) - 0.1f <= 1.5707964f &&
-                fabsf(heading) + 0.1f >= 1.5707964f)
+            const bool sideways = IsNear_l9349bc(fabsf(player->node.Xform()->GetAngle().y), 1.5707964f, 0.1f);
+            if (state != 1 && state != 5 && sideways)
                 return SideOffset_l9349bc(player);
             return 0.0f;
         }
@@ -264,6 +265,7 @@ static inline f32 AheadOffset_l9349bc(UnkCamPlayer_l9349bc* player, UnkAnimation
     return 0.0f;
 }
 
+// CLEANUP(steering): barrier: keeps the case without an animation (state 0) a block of its own, one for both tests
 void fn_71009349bc(UnkMetroidCameraCtrl_l9349bc* self) {
     fn_7100764388(reinterpret_cast<UnkPureFollowCameraCtrl*>(self));
     if (!self->field_0xb0 || !self->field_0xb0->field_0x10)
@@ -304,7 +306,7 @@ void fn_71009349bc(UnkMetroidCameraCtrl_l9349bc* self) {
         bool grabD = false;
         if (grab) {
             grabA = fn_71009e75e8(reinterpret_cast<UnkFlagged*>(grab));
-            grabB = fn_71009e8524(reinterpret_cast<UnkFlagged*>(grab));
+            grabB = fn_71009e8524(grab);
             grabHanging = fn_71009e6434(reinterpret_cast<UnkHelper*>(grab));
             grabD = fn_71009e12d0(grab) & !grabHanging;
         }
@@ -375,15 +377,24 @@ void fn_71009349bc(UnkMetroidCameraCtrl_l9349bc* self) {
                                 reinterpret_cast<UnkCls_710117af10**>(const_cast<CStrId*>(&GrabTrackId_l9349bc())),
                                 false))
                             leaving = true;
+                    } else {
+                        // Keeps the case without an animation in a block of its own.
+                        asm volatile("");
+                    }
+                    f32 target = AheadOffset_l9349bc(player, animation, grab, state, grabHanging, leaving);
+                    if (target > 0.0f) {
+                        if (push > 0.0f && push > target)
+                            self->field_0x2c4 = push;
+                        else
+                            self->field_0x2c4 = target;
+                    } else if (push < 0.0f && push < target) {
+                        self->field_0x2c4 = push;
+                    } else {
+                        self->field_0x2c4 = target;
                     }
 
-                    f32 target = AheadOffset_l9349bc(player, animation, grab, state, grabHanging, leaving);
-                    if (target > 0.0f ? push > 0.0f && push > target : push < 0.0f && push < target)
-                        target = push;
-                    self->field_0x2c4 = target;
-
                     if (!grabD) {
-                        if (!(grab == nullptr || grabA)) {
+                        if (grab && !grabA) {
                             if (state == 1 || state == 2) {
                                 f32 height = self->field_0x2e0;
                                 if (state == 2)
@@ -476,9 +487,8 @@ void fn_71009349bc(UnkMetroidCameraCtrl_l9349bc* self) {
     const f32 step = dt != 0.0f ? dt * 1.1f * 30.0f : 1.1f;
     const f32 zoom = self->field_0x25c * step;
     self->field_0x25c = zoom < 1.0f ? zoom : 1.0f;
-    f32 factor = fn_71010ee560(reinterpret_cast<UnkCameraCtrl_ovb0049*>(self));
+    self->field_0x94 = fn_71010ee560(reinterpret_cast<UnkPureFollowCameraCtrl*>(self));
     self->field_0x2a0 = self->field_0x68;
-    self->field_0x94 = factor;
     self->field_0x2ac = self->field_0x74;
 
     if (!player || !player->field_0x200)
@@ -511,3 +521,5 @@ void fn_71009349bc(UnkMetroidCameraCtrl_l9349bc* self) {
         value = self->field_0x3c0 > 0.0f ? self->field_0x3c0 : tunable.field_0x64;
     self->field_0x258 = value;
 }
+
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
