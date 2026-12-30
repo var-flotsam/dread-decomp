@@ -39,25 +39,19 @@ inline bool Near_l641b5c(const f32& a, const f32& b) {
     return Between_l641b5c(b, a + 0.001f, a - 0.001f);
 }
 
-// Each turns from `from` towards `to` by `weight` (all the way from 1 up).
+// Turns from `from` towards `to` by `weight` (all the way from 1 up).
 static inline Vector3 Blend_l641b5c(const Vector3& from, const Vector3& to, f32 weight) {
     if (weight >= 1.0f)
         return to;
     return from * (1.0f - weight) + to * weight;
 }
 
-static inline Vector3 BlendScaled_l641b5c(const Vector3& from, const Vector3& to, f32 weight) {
-    if (weight >= 1.0f)
-        return to;
-    return Scale_l641b5c(1.0f - weight, from) + Scale_l641b5c(weight, to);
-}
-
+// NON_MATCHING(minor): two float moves in the other order (0x144, 0x148)
 void fn_7100641b5c(UnkQuetzoaPathMovement_l641b5c* self, f32 dt, Vector3* pos, Vector3* vel, u32* index) {
     void* points = self->points;
     if (*index < self->point_count) {
         Vector3 next = OnPlane_l641b5c(*pos + *vel * dt);
-        f32 speed = Length(*vel);
-        Vector3 heading = *vel;
+        Vector3 heading = Normalized(*vel);
         const Vector3 first = *reinterpret_cast<const Vector3*>(fn_71000cc374(points, *index - 1));
         const Vector3 second = *reinterpret_cast<const Vector3*>(fn_71000cc374(points, *index));
         if (Near_l641b5c(first.x, second.x) && Near_l641b5c(first.y, second.y)) {
@@ -79,7 +73,8 @@ void fn_7100641b5c(UnkQuetzoaPathMovement_l641b5c* self, f32 dt, Vector3* pos, V
             Vector3 to_path = from + segment * t - next;
             const Vector3 steer = Normalized(to_path);
             const f32 distance = Length(to_path);
-            const Vector3 moved = steer * dt * (distance / self->params->range);
+            const f32 fraction = distance / self->params->range;
+            const Vector3 moved = steer * dt * fraction;
             Vector3 corrected = next + Scale_l641b5c(self->params->gain, moved);
             Vector3 away = Normalized(corrected - *pos);
             Vector3 ahead = OnPlane_l641b5c(*reinterpret_cast<const Vector3*>(fn_71000cc374(points, *index))) -
@@ -87,7 +82,7 @@ void fn_7100641b5c(UnkQuetzoaPathMovement_l641b5c* self, f32 dt, Vector3* pos, V
             dir = Blend_l641b5c(away, Normalized(ahead), self->params->gain * dt);
         } else {
             Vector3 along = segment * (1.0f / (length + 0.0001f));
-            dir = BlendScaled_l641b5c(heading * (1.0f / (speed + 0.0001f)), along, dt * 10.0f);
+            dir = Blend_l641b5c(heading, along, dt * 10.0f);
         }
         f32 new_speed = Length(*vel);
         *vel = Normalized(dir) * new_speed;

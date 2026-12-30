@@ -2,7 +2,7 @@
 // through the scared animations, counts the time left to stay scared down, and returns 2 (running), 5 (done) or
 // 6 (the scared track is lost).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "../../../../src/game_s2/UnkSpitSend.h"
+#include "../../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
@@ -23,7 +23,7 @@ struct UnkScaredAction_l3901c4 {
     u8 pad_0x0[0x18];
     UnkScaredOwner_l3901c4* owner;
     u8 pad_0x20[0xc];
-    f32 max_time_scared;
+    f32 fMaxTimeScared;
     u32 state;
     f32 time_scared_left;
 };
@@ -54,19 +54,22 @@ u32 fn_71003901c4(UnkScaredAction_l3901c4* self, f32 dt) {
             self->state = 2;
         break;
     case 4:
-        if (ai && ((ai->field_0x1128 < 0.5f) & has_animation)) {
-            mode4.id = 0;
-            mask4.id = base::global::timeline::AllLayers().bits;
-            if (CAnimationComponent_SendActionToTrack(animation, 0x14d8371df8520610, 0xf4061ff25a2163d6, &mode4, &g_action_blend_time_default,
-                              &g_anim_time_ref_start, &mask4)) {
-                self->state = 3;
-                self->time_scared_left = self->max_time_scared;
+        if (ai) {
+            const f32 value = ai->field_0x1128;
+            if (has_animation && value < 0.5f) {
+                mode4.id = 0;
+                mask4.id = base::global::timeline::AllLayers().bits;
+                if (CAnimationComponent_SendActionToTrack(animation, 0x14d8371df8520610, 0xf4061ff25a2163d6, &mode4, &g_action_blend_time_default,
+                                  &g_anim_time_ref_start, &mask4)) {
+                    self->state = 3;
+                    self->time_scared_left = self->fMaxTimeScared;
+                }
             }
         }
         break;
     case 3:
         if (ai && ai->field_0x1128 < 0.5f)
-            self->time_scared_left = self->max_time_scared;
+            self->time_scared_left = self->fMaxTimeScared;
         if (self->time_scared_left > 0.001f)
             self->time_scared_left -= dt;
         if (self->time_scared_left <= 0.001f) {
@@ -85,7 +88,8 @@ u32 fn_71003901c4(UnkScaredAction_l3901c4* self, f32 dt) {
         break;
     }
 
-    if (!has_animation | (self->state == 5))
-        return result;
-    return fn_710117b348(animation, fn_7100c49938()) ? result : 6;
+    const u32 state = self->state;
+    if (has_animation && state != 5 && !fn_710117b348(animation, fn_7100c49938()))
+        result = 6;
+    return result;
 }

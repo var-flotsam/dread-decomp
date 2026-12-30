@@ -16,6 +16,7 @@
 #include "game/UnkDoorList_b0193.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerNamedDef.h"
 #include "game/UnkSubId_7100fc4b34.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU2553.h"
@@ -27,12 +28,7 @@
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
-struct UnkSetFlagDef_b0200 : GameBBPropDef {
-    u64 field_0x8;
-    UnkQualifiedName name;
-};
-
-static inline UnkSubId_7100fc4b34 SubId(UnkSetFlagDef_b0200& def, const CStrId& name) {
+static inline UnkSubId_7100fc4b34 SubId(UnkGameManagerNamedDef& def, const CStrId& name) {
     if (!def.name.str || !def.name.str[0])
         fn_7100ae9d7c(&def.name, &def, base::global::CStrId::Empty());
     return fn_71003327a4(&def.name, &name);
@@ -68,9 +64,9 @@ struct UnkCentralUnit_le9d7fc : ReflectedObject {
     u8 part[0x8];    // 0x5a8
 };
 
-struct UnkCentralUnitEntry {
+struct UnkCentralUnitEntry_le9d7fc {
     u8 pad_0x0[0x10];
-    ReflectedObject* object;  // 0x10
+    UnkCentralUnit_le9d7fc* object;  // 0x10
 };
 
 struct UnkDoor_le9d7fc {
@@ -109,6 +105,8 @@ struct UnkPlayerPosition_le9d7fc {
     f32 y;  // 0x54
     u8 pad_0x58[0xc];
     f32 z;  // 0x64
+
+    base::math::CVector3D Position() const { return {x, y, z}; }
 };
 
 // What a handle leads to (nothing for no handle).
@@ -119,7 +117,7 @@ static inline auto TargetOf_le9d7fc(UnkBreakableTarget* handle) -> decltype(hand
 // Whether the player is inside the shape, seen from above.
 static inline bool HoldsPlayer(UnkView_le9d7fc* view) {
     UnkPlayerPosition_le9d7fc* player = reinterpret_cast<UnkPlayerPosition_le9d7fc*>(fn_7100dec788(g_unk_7101d47310));
-    base::math::CVector3D position3d = {player->x, player->y, player->z};
+    base::math::CVector3D position3d = player->Position();
     base::math::CVector2D position;
     fn_710007b430(&position, &position3d);
     return view->vf_0x50(&position);
@@ -128,10 +126,10 @@ static inline bool HoldsPlayer(UnkView_le9d7fc* view) {
 void fn_7100e9d7fc(UnkMapData* map) {
     UnkMinimapSelf_le9d7fc* self = reinterpret_cast<UnkMinimapSelf_le9d7fc*>(map);
     UnkGameManager* manager = g_unk_7101d47310;
-    CBlackboard* blackboard = &manager->field_0x968;
     CStrId section_id = fn_7100dfbda4(manager, self->name);
     UnkCentralUnitList* units = fn_7100772c98();
-    for (UnkCentralUnitEntry **it = units->data, **end = units->data + units->count; it != end; ++it) {
+    UnkCentralUnitEntry_le9d7fc** it = reinterpret_cast<UnkCentralUnitEntry_le9d7fc**>(units->data);
+    for (UnkCentralUnitEntry_le9d7fc** end = it + units->count; it != end; ++it) {
         ReflectedObject* object = *it ? (*it)->object : nullptr;
         UnkCentralUnit_le9d7fc* unit =
             object == nullptr || !fn_710009d50c(object->refl_GetDynamicClass(), fn_710076cf58())
@@ -151,8 +149,8 @@ void fn_7100e9d7fc(UnkMapData* map) {
         // The unit's own flag, when its link holds a target.
         if (TargetOf_le9d7fc(*reinterpret_cast<UnkBreakableTarget**>(
                 fn_71003b0c4c(reinterpret_cast<UnkZiplineLink_b49*>(unit->link))))) {
-            UnkSubId_7100fc4b34 key = SubId(g_unk_71727c9968, unit->def->name);
-            SetBool(blackboard, section_id, key, true);
+            UnkSubId_7100fc4b34 key = SubId(reinterpret_cast<UnkGameManagerNamedDef&>(g_unk_71727c9968), unit->def->name);
+            SetBool(&manager->field_0x968, section_id, key, true);
         }
 
         // Every door's flag.
@@ -160,8 +158,8 @@ void fn_7100e9d7fc(UnkMapData* map) {
         UnkDoorEntry_le9d7fc** door_it = reinterpret_cast<UnkDoorEntry_le9d7fc**>(doors->items);
         for (UnkDoorEntry_le9d7fc** door_end = door_it + doors->count; door_it != door_end; ++door_it) {
             UnkDoor_le9d7fc* door = *door_it ? (*door_it)->object : nullptr;
-            UnkSubId_7100fc4b34 key = SubId(g_unk_71727c9968, door->def->name);
-            SetBool(blackboard, section_id, key, true);
+            UnkSubId_7100fc4b34 key = SubId(reinterpret_cast<UnkGameManagerNamedDef&>(g_unk_71727c9968), door->def->name);
+            SetBool(&manager->field_0x968, section_id, key, true);
         }
     }
 }

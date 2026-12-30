@@ -15,7 +15,7 @@ using base::reflection::CType;
 
 struct UnkAreaFXEntries_ovb0081;
 
-// A registered collider or collider group, as far as this needs it.
+// What a registered collider and a collider group share, as far as this needs it.
 struct UnkCollisionTarget_l86493c {
     virtual const CType* vf_0x0();
     virtual void vf_0x8();
@@ -31,16 +31,19 @@ struct UnkCollisionTarget_l86493c {
     virtual u32 vf_0x58();
 };
 
+// A registered collider or collider group.
+struct UnkCollisionObject_l86493c : UnkCollisionTarget_l86493c {};
+
 // A game::logic::collision::CColliderGroup: its colliders in an inline array.
-struct UnkColliderGroup_l86493c : UnkCollisionTarget_l86493c {
+struct UnkColliderGroup_l86493c : UnkCollisionObject_l86493c {
     u8 unk_0x8[0x11c];
     u32 count;                                  // 0x124
-    UnkCollisionTarget_l86493c* colliders[7];  // 0x128
+    UnkCollisionTarget_l86493c* colliders[8];  // 0x128
 };
 
 struct UnkCollisionTargets_l86493c {
     u8 unk_0x0[0x98];
-    base::global::CRntVector<UnkCollisionTarget_l86493c*> objects;  // 0x98
+    base::global::CRntVector<UnkCollisionObject_l86493c*> objects;  // 0x98
 };
 
 // A counted reference to a weak handle, held while it is appended.
@@ -109,7 +112,7 @@ void fn_710086493c(void* container, u32 mask, UnkAreaFXEntries_ovb0081* out) {
     base::global::CRntVector<WeakHandle*>& list = *reinterpret_cast<base::global::CRntVector<WeakHandle*>*>(out);
     fn_7100864cec(&list, self->objects.count);
     for (u64 i = 0; i < self->objects.count; ++i) {
-        UnkCollisionTarget_l86493c* object = self->objects.data[i];
+        UnkCollisionObject_l86493c* object = self->objects.data[i];
         if (!object)
             continue;
         if (fn_710009d50c(object->vf_0x0(), fn_7100d361c0()) && (object->vf_0x58() & mask)) {

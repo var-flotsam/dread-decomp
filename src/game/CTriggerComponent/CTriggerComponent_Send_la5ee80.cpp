@@ -16,32 +16,18 @@
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/CCutsceneComponent.h"
+#include "game/CTriggerComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSubId_7100fc4b34.h"
 #include "game/UnkTU2553.h"
-#include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
 
-struct UnkTriggerComponent_ovb0067;
-struct UnkTriggerActor_ovb0067;
-
-
-// As src/game/CTriggerComponent/CTriggerComponent_b47.cpp declares them.
-struct UnkTriggerListElement {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(void* owner);
-};
-UnkTriggerListElement** fn_71007a804c(void* list, u32 index);
-
-// As src/game/CTriggerComponent/fn_7100a64bb0.cpp declares it: the "ConditionDone" property.
-extern UnkProperty g_unk_717274d6f0;
 // The script function of each event kind.
 extern const char* g_unk_7101a8f598[];
 
@@ -131,8 +117,10 @@ static inline f32 GameTime() {
 // Whether `condition` answers an event of `kind`: one of kind 3 with a delay only once the delay and
 // the two times after it have passed.
 static inline bool Answers(const UnkTriggerCondition_la5ee80* condition, s32 kind) {
-    if (condition->kind == 3 && condition->delay >= 0.0f)
-        return kind == 3 && !(condition->delay + condition->field_0x24 + condition->field_0x28 >= GameTime());
+    if (condition->kind == 3 && condition->delay >= 0.0f) {
+        const bool passed = !(condition->delay + condition->field_0x24 + condition->field_0x28 >= GameTime());
+        return kind == 3 && passed;
+    }
     return condition->kind == kind;
 }
 
@@ -173,8 +161,8 @@ void fn_7100a5ee80(UnkTriggerComponent_ovb0067* component, s32 kind, UnkTriggerA
                 continue;
         }
         for (u32 i = 0; i < condition->handler_count; ++i) {
-            UnkTriggerListElement* element = *fn_71007a804c(condition->handlers, i);
-            reinterpret_cast<UnkTriggerHandler_la5ee80*>(element)->vf_0x20(actor);
+            UnkTriggerListElement* handler = *fn_71007a804c(condition->handlers, i);
+            reinterpret_cast<UnkTriggerHandler_la5ee80*>(handler)->vf_0x20(actor);
         }
         if (condition->repeat)
             continue;

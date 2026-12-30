@@ -58,6 +58,30 @@ struct UnkGunAbility_l83f7b0 {
 // Resizes the group vector to `n` groups (out of line).
 void fn_71008419cc(CRntVector<UnkGunWeaponGroup_l83f7b0>* groups, u32 n);
 
+template <class T>
+struct UnkIter_l83f7b0 {
+    T* ptr;
+
+    T& operator*() const { return *ptr; }
+    T* operator->() const { return ptr; }
+    UnkIter_l83f7b0& operator++() {
+        ++ptr;
+        return *this;
+    }
+    bool operator==(const UnkIter_l83f7b0& other) const { return ptr == other.ptr; }
+    bool operator!=(const UnkIter_l83f7b0& other) const { return ptr != other.ptr; }
+};
+
+template <class T>
+static inline UnkIter_l83f7b0<T> Begin(CRntVector<T>& list) {
+    return {list.data};
+}
+
+template <class T>
+static inline UnkIter_l83f7b0<T> End(CRntVector<T>& list) {
+    return {list.data + list.count};
+}
+
 // Makes sure group `index` exists, growing the vector by its step first.
 static inline void GrowGroupsTo(CRntVector<UnkGunWeaponGroup_l83f7b0>& groups, u32 index) {
     if (groups.grow_on_access && groups.count <= index) {
@@ -76,20 +100,26 @@ bool fn_710083f7b0(UnkSamusGunComponent_b50* gun) {
         return false;
 
     if (!self->use_alt) {
-        if (self->main || self->secondary.count < 2)
+        UnkGunWeapon_l83f7b0* main = self->main;
+        const u32 count = self->secondary.count;
+        if (main || count < 2)
             return false;
-        UnkGunWeaponGroup_l83f7b0* first = self->secondary.data;
-        UnkGunWeaponGroup_l83f7b0* group = first + 1;
-        do {
+        UnkIter_l83f7b0<UnkGunWeaponGroup_l83f7b0> first = Begin(self->secondary);
+        UnkIter_l83f7b0<UnkGunWeaponGroup_l83f7b0> group = first;
+        ++group;
+        if (group == End(self->secondary))
+            group = Begin(self->secondary);
+        while (group != first) {
             if (group->data[0]->IsSelectable()) {
                 UnkGunWeapon_l83f7b0* weapon = group->data[0];
                 if (!weapon)
                     return false;
                 return fn_710083f32c(gun, &weapon->id, false, false, false);
             }
-            UnkGunWeaponGroup_l83f7b0* next = group + 1;
-            group = next == self->secondary.data + self->secondary.count ? self->secondary.data : next;
-        } while (group != first);
+            ++group;
+            if (group == End(self->secondary))
+                group = Begin(self->secondary);
+        }
         return false;
     }
 
@@ -105,24 +135,24 @@ bool fn_710083f7b0(UnkSamusGunComponent_b50* gun) {
         }
     }
 
-    UnkGunWeaponGroup_l83f7b0* begin = self->primary.data;
-    UnkGunWeaponGroup_l83f7b0* end = begin + self->primary.count;
-    UnkGunWeaponGroup_l83f7b0* current = end;
+    UnkIter_l83f7b0<UnkGunWeaponGroup_l83f7b0> current = End(self->primary);
     if (UnkGunWeapon_l83f7b0* alt = self->alt) {
-        for (UnkGunWeaponGroup_l83f7b0* group = begin; group != end; ++group) {
-            UnkGunWeapon_l83f7b0** last = group->end();
-            for (UnkGunWeapon_l83f7b0** it = group->begin(); it != last; ++it)
+        for (UnkIter_l83f7b0<UnkGunWeaponGroup_l83f7b0> group = Begin(self->primary); group != End(self->primary); ++group) {
+            for (UnkIter_l83f7b0<UnkGunWeapon_l83f7b0*> it = Begin(*group); it != End(*group); ++it)
                 if (*it == alt)
                     current = group;
         }
     } else {
-        current = begin;
+        current = Begin(self->primary);
     }
-    if (current == end)
+    if (current == End(self->primary))
         return false;
 
-    UnkGunWeaponGroup_l83f7b0* group = current + 1 == end ? begin : current + 1;
-    for (; group != current;) {
+    UnkIter_l83f7b0<UnkGunWeaponGroup_l83f7b0> group = current;
+    ++group;
+    if (group == End(self->primary))
+        group = Begin(self->primary);
+    while (group != current) {
         if (group->data[0]->IsSelectable()) {
             bool skip = false;
             if (charged) {
@@ -137,8 +167,9 @@ bool fn_710083f7b0(UnkSamusGunComponent_b50* gun) {
                 return fn_710083f32c(gun, &weapon->id, true, false, false);
             }
         }
-        UnkGunWeaponGroup_l83f7b0* next = group + 1;
-        group = next == self->primary.data + self->primary.count ? self->primary.data : next;
+        ++group;
+        if (group == End(self->primary))
+            group = Begin(self->primary);
     }
     return false;
 }

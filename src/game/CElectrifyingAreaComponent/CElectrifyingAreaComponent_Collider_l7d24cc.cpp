@@ -1,7 +1,8 @@
 // CElectrifyingAreaComponent's unit (tools/tu_map.py unit 1236): gives the area its collider: works the area's
 // shape out if that has not been done, hands a copy of it to the collider (created when there is none) and
-// has the owner's area effect outline it.
+// has the owner's area effect lay its path.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/FixedVector.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -14,7 +15,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::math::CVector2D;
 using base::math::CVector3D;
 using base::reflection::ReflectedObject;
 
@@ -85,17 +85,27 @@ struct UnkElectrifyingArea_l7d24cc {
 };
 static_assert(__builtin_offsetof(UnkElectrifyingArea_l7d24cc, shape) == 0x80, "UnkElectrifyingArea_l7d24cc layout");
 
-// An outline the area effect fills in: a count and room for the points.
-struct UnkAreaOutline_l7d24cc {
-    u32 count;
-    alignas(8) u8 points[0x12c0];
+struct UnkPathSelf_l802df0;
+struct UnkPathPoints_l802df0;
+struct UnkAreaFXComponent_ovb0081;
+struct UnkVector3List_l803044;
 
-    UnkAreaOutline_l7d24cc() : count(0) {}
+// A position or a rotation of the lists, zero until it is set.
+struct UnkPathVec_l802df0 {
+    f32 x;
+    f32 y;
+    f32 z;
+
+    UnkPathVec_l802df0() : x(0.0f), y(0.0f), z(0.0f) {}
+    UnkPathVec_l802df0(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
 };
 
-void fn_7100802df0(ReflectedObject* effect, const base::global::CRntVector<CVector3D>* vertices, UnkAreaOutline_l7d24cc* outer,
-                   UnkAreaOutline_l7d24cc* inner, u32 kind, f32 z, f32 scale);
-void fn_7100803044(ReflectedObject* effect, UnkAreaOutline_l7d24cc* outer, UnkAreaOutline_l7d24cc* inner, f32 scale);
+using UnkPathList_l802df0 = base::FixedVector<UnkPathVec_l802df0, 400>;
+
+void fn_7100802df0(UnkPathSelf_l802df0* self, UnkPathPoints_l802df0* points, UnkPathList_l802df0* positions,
+                   UnkPathList_l802df0* rotations, u32 count, f32 z, f32 scale);
+void fn_7100803044(UnkAreaFXComponent_ovb0081* self, const UnkVector3List_l803044* positions,
+                   const UnkVector3List_l803044* rotations, f32 scale);
 
 static inline void CopyPolygon_l7d24cc(UnkAreaPolygon_ov110& to, const UnkAreaPolygon_ov110& from) {
     to.field_0x28 = from.field_0x28;
@@ -147,9 +157,13 @@ void fn_71007d24cc(char* component) {
     fn_7100d35a98(reinterpret_cast<UnkEntry*>(collider), true);
 
     if (ReflectedObject* effect = base::reflection::refl_FindTyped<UnkRefl_fn_71007d229c>(self->owner)) {
-        UnkAreaOutline_l7d24cc outer;
-        UnkAreaOutline_l7d24cc inner;
-        fn_7100802df0(effect, reinterpret_cast<const base::global::CRntVector<CVector3D>*>(&shape.inner), &outer, &inner, shape.field_0x90, self->owner->z, 1.0f);
-        fn_7100803044(effect, &outer, &inner, 1.0f);
+        UnkPathList_l802df0 positions;
+        UnkPathList_l802df0 rotations;
+        fn_7100802df0(reinterpret_cast<UnkPathSelf_l802df0*>(effect),
+                      reinterpret_cast<UnkPathPoints_l802df0*>(&shape.inner),
+                      &positions, &rotations, shape.field_0x90, self->owner->z, 1.0f);
+        fn_7100803044(reinterpret_cast<UnkAreaFXComponent_ovb0081*>(effect),
+                      reinterpret_cast<const UnkVector3List_l803044*>(&positions),
+                      reinterpret_cast<const UnkVector3List_l803044*>(&rotations), 1.0f);
     }
 }
