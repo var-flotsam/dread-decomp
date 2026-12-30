@@ -31,10 +31,10 @@ struct UnkMagnetFallState_ovb0082 {
 };
 
 void fn_71009a9434(UnkMagnetFallState_ovb0082* self) {
-    UnkTrackId_ovb0082 ceiling(0x519ba7a1e35e9102);
-    UnkTrackId_ovb0082 wall(0xbf7cd046ae83b513);
+    UnkTrackId_ovb0082 wall(0x519ba7a1e35e9102);
+    UnkTrackId_ovb0082 ceiling(0xbf7cd046ae83b513);
     UnkStateParams req(g_unk_7101a22ce8 + 0x10);
-    req.request.action = (self->surface == 0 ? ceiling : wall).hash;
+    req.request.action = (self->surface == 0 ? wall : ceiling).hash;
     UnkTrackQuery query = {fn_7100d2fa08(), nullptr, -1.0f};
     fn_710117b08c(self->owner->animation, &query);
     u32 flags;

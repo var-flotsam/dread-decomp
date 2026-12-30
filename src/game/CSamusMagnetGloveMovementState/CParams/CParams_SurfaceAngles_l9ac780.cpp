@@ -45,7 +45,7 @@ struct UnkMagnetAngles_l9ac780 {
     f32 end_angle;    // 0x19c
     bool field_0x1a0;
     u8 pad_0x1a1[0x1f];
-    u32 kind;  // 0x1c0: 0 for a wall, 1 and 2 for a floor or a ceiling
+    u32 kind;  // 0x1c0: 0 for a wall, 1 for a ceiling, 2 for a 45-degree ceiling
     u8 pad_0x1c4[0xc];
     UnkSegment2D surface;  // 0x1d0
 };
