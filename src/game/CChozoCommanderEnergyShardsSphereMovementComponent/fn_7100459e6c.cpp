@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CProjectileMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/logic/collision/UnkPolygonShape_ee29a0.h"
@@ -24,15 +25,9 @@ struct UnkSubObject {
     u8 unk_0x0[0x64];
     u8 field_0x64;
 };
-struct UnkOwner_459e6c {
-    u8 unk_0x0[0x1b8];
-    UnkSubObject* field_0x1b8;
-    u8 unk_0x1c0[0xe0];
-    UnkCollisionContainer* field_0x2a0;
-};
 struct UnkSelf {
     u8 unk_0x0[0x30];
-    UnkOwner_459e6c* owner;
+    UnkActor* owner;
     u8 unk_0x38[0x5b8];
     u32 field_0x5f0;
     u8 unk_0x5f4[0xc];
@@ -53,6 +48,6 @@ void fn_7100459e6c(UnkSelf* self) {
         self->field_0x5f0 = component->field_0xa8;
     }
     self->field_0x600 = 0;
-    if (UnkSubObject* sub = self->owner->field_0x1b8)
+    if (UnkSubObject* sub = static_cast<UnkSubObject*>(self->owner->field_0x1b8))
         sub->field_0x64 = 1;
 }

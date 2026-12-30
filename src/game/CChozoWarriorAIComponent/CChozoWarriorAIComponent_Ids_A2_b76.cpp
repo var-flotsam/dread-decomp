@@ -5,21 +5,16 @@
 #include "game/CAnimationComponent.h"
 #include "game/CChozoWarriorAIComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 #include "game/UnkShakernautId.h"
 
 // As src/game/CShakernautAIComponent/CShakernautAIComponent_Flip_b53.cpp declares them.
 struct UnkShakernautCtrl_b53;
 
-struct UnkCwOwner_A2_b76 {
-    u8 pad_0x0[0x220];
-    UnkShakernautCtrl_b53* ctrl;  // 0x220
-    char* other;                  // 0x228
-};
-
 struct UnkCwAI_A2_b76 {
     u8 pad_0x0[0x30];
-    UnkCwOwner_A2_b76* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14999 - 0x38];
     u8 flag;  // 0x14999
 };
@@ -32,11 +27,11 @@ void fn_710049d094(UnkCwAI_A2_b76* self) {
     UnkShakernautId_b53 b2;
     UnkShakernautId_b53 b3;
 start:
-    UnkCwOwner_A2_b76* owner = self->owner;
+    UnkActor* owner = self->owner;
     if (!owner)
         return;
-    UnkShakernautCtrl_b53* ctrl = owner->ctrl;
-    char* other = owner->other;
+    UnkShakernautCtrl_b53* ctrl = static_cast<UnkShakernautCtrl_b53*>(owner->field_0x220);
+    char* other = static_cast<char*>(owner->field_0x228);
     if (!ctrl || !other)
         return;
     if (self->flag && fn_7101173914(other, g_unk_71016499d8)) {

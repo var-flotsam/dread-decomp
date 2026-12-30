@@ -3,17 +3,13 @@
 // descriptor (refl_SendActionToTrack written out, base/reflection/UnkReflStatics.h).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
-struct UnkCrsSendOwner_b57 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
-
 struct UnkCrsSend_b57 {
     u8 pad_0x0[0x8];
-    UnkCrsSendOwner_b57* owner;
+    UnkActor* owner;
 };
 
 struct UnkCrsParams_b57 {
@@ -44,12 +40,12 @@ struct UnkCrsProvider_b57 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual UnkCrsHashed_b57** vf_0x18(UnkCrsSendOwner_b57* owner);
+    virtual UnkCrsHashed_b57** vf_0x18(UnkActor* owner);
 };
 
 struct UnkCrsOnce_b57 {
     u8 pad_0x0[0x8];
-    UnkCrsSendOwner_b57* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x18];
     UnkCrsProvider_b57* field_0x28;
     u8 pad_0x30[0x10];
@@ -62,7 +58,7 @@ void fn_710046aa10(UnkCrsOnce_b57* self) {
     if (self->field_0x40) {
         return;
     }
-    UnkCrsSendOwner_b57* owner = self->owner;
+    UnkActor* owner = self->owner;
     UnkAnimationComponent* target = static_cast<UnkAnimationComponent*>(owner->field_0x220);
     if (!target) {
         return;

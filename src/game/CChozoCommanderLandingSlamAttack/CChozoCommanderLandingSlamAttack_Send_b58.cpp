@@ -5,6 +5,7 @@
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CChozoCommanderLandingSlamAttack.h"
+#include "game/UnkActor.h"
 #include "game_s2/UnkParams.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
@@ -31,16 +32,9 @@ struct UnkParams5Rate_b58 {
     u8 field_0x3d;
 };
 
-struct UnkLandingSlamOwner_b58 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-    u8 pad_0x228[0x70];
-    void* field_0x298;
-};
-
 struct UnkLandingSlam_b58 {
     u8 pad_0x0[0x8];
-    UnkLandingSlamOwner_b58* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x4];
     u8 field_0x14;
     u8 pad_0x15[0x43];

@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharClassChozoRobotSoldierAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkString80_l471920.h"
 #include "game/UnkTU57.h"
 #include "types.h"
@@ -15,11 +16,6 @@ using base::global::CStrId;
 
 // A copy of `text` with every `from` replaced by `to`.
 UnkString80_l471920 fn_7100471920(const CRntString* text, const char* from, const char* to);
-
-struct UnkJumpActor_l4716e0 {
-    u8 pad_0x0[0x220];
-    UnkStruct_7101176ea8* animations;  // 0x220
-};
 
 struct UnkJumpInfo_l4716e0 {
     u8 pad_0x0[0x2];
@@ -34,7 +30,7 @@ struct UnkJumpInfo_l4716e0 {
 
 struct UnkRobotSoldierAI_l4716e0 {
     u8 pad_0x0[0x30];
-    UnkJumpActor_l4716e0* actor;  // 0x30
+    UnkActor* actor;  // 0x30
     u8 pad_0x38[0x11e6];
     bool field_0x121e;
     u8 pad_0x121f[0x138fd];
@@ -58,7 +54,7 @@ void fn_71004716e0(UnkRobotSoldierAI_l4716e0* self, UnkJumpInfo_l4716e0* info, C
         const CRntString& name = anim->data->String();
         if (CRntString_Find(&name, "_spinjump", 0) >= 0) {
             CStrId jump(*fn_7100471920(&name, "_spinjump", "_jump").Str(), true);
-            UnkStruct_7101176ea8* animations = self->actor->animations;
+            UnkStruct_7101176ea8* animations = static_cast<UnkStruct_7101176ea8*>(self->actor->field_0x220);
             if (animations && fn_7101176e78(animations, reinterpret_cast<void*>(jump.data->Key()), nullptr)) {
                 *anim = jump;
                 replaced = true;
