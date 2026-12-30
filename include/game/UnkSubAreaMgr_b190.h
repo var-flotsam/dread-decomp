@@ -47,10 +47,10 @@ struct UnkSubAreaMgr_b190 {
     bool field_0x408;
     bool field_0x409;
     u8 pad_0x40a[0x426];
-    base::global::CRntVector<UnkNamedObjectPtr_b190> field_0x830;
+    base::global::CRntVector<UnkNamedObjectPtr_b190> vSubareaSetups;
     UnkSubArea* field_0x858;
     base::global::CRntVector<UnkSubArea> field_0x860;
-    base::global::CRntVector<UnkOwnedEntry_b190> field_0x888;
+    base::global::CRntVector<UnkOwnedEntry_b190> vCharclassGroups;
     u8 pad_0x8b0[0x38];
     base::global::CRntVector<void*> field_0x8e8;
     u8 pad_0x910[0x20];

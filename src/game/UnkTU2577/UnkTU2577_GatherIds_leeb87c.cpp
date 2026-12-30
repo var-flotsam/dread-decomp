@@ -52,8 +52,8 @@ struct UnkIdEntry_leeb87c {
 
 // The ids kept under `id`, or null.
 static inline const UnkIds_leeb87c* Find(UnkSubAreaMgr_b190* self, StringPoolEntry* id) {
-    UnkIdEntry_leeb87c** data = reinterpret_cast<UnkIdEntry_leeb87c**>(self->field_0x888.data);
-    for (UnkIdEntry_leeb87c **it = data, **end = data + self->field_0x888.count; it != end; ++it) {
+    UnkIdEntry_leeb87c** data = reinterpret_cast<UnkIdEntry_leeb87c**>(self->vCharclassGroups.data);
+    for (UnkIdEntry_leeb87c **it = data, **end = data + self->vCharclassGroups.count; it != end; ++it) {
         if ((*it)->key == id)
             return &(*it)->ids;
     }

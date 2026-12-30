@@ -64,8 +64,8 @@ void fn_7100ee4704(CSubAreaManager* self_, const UnkPoppedRequest* request_, boo
             }
         }
     }
-    for (u32 i = 0; i < self->field_0x830.count; ++i) {
-        UnkNamedObject_b190* object = fn_7100eee97c(&self->field_0x830, i)->ptr;
+    for (u32 i = 0; i < self->vSubareaSetups.count; ++i) {
+        UnkNamedObject_b190* object = fn_7100eee97c(&self->vSubareaSetups, i)->ptr;
         if (object->name.data == request->data) {
             for (u64 j = 0; j < object->count; ++j)
                 fn_7100eee61c(self, &object->items[j]->id, const_cast<CStrId*>(request), a, b);

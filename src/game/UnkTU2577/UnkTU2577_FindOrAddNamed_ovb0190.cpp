@@ -13,8 +13,8 @@ using base::global::CStrId;
 void fn_7100fb4b4c(UnkNamedObject_b190* self);
 
 UnkNamedObject_b190* fn_7100eeebb0(UnkSubAreaMgr_b190* self, const CStrId* id) {
-    for (u32 i = 0; i < self->field_0x830.count; ++i) {
-        UnkNamedObject_b190* o = fn_7100eee97c(&self->field_0x830, i)->ptr;
+    for (u32 i = 0; i < self->vSubareaSetups.count; ++i) {
+        UnkNamedObject_b190* o = fn_7100eee97c(&self->vSubareaSetups, i)->ptr;
         if (o->name.data == id->data)
             return o;
     }
@@ -23,6 +23,6 @@ UnkNamedObject_b190* fn_7100eeebb0(UnkSubAreaMgr_b190* self, const CStrId* id) {
     if (!o)
         return o;
     o->name = *id;
-    self->field_0x830.EmplaceBack(UnkNamedObjectPtr_b190(o));
+    self->vSubareaSetups.EmplaceBack(UnkNamedObjectPtr_b190(o));
     return o;
 }

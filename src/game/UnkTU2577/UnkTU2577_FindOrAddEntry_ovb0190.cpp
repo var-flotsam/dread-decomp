@@ -28,8 +28,8 @@ void fn_7100ef1f24(base::global::CRntVector<UnkOwnedEntry_b190>* v, UnkOwnedEntr
 void* fn_7100eef488(char* self, u32 index, void* arg) {
     UnkSubAreaMgr_b190* mgr = reinterpret_cast<UnkSubAreaMgr_b190*>(self);
     const UnkKeyRef_b190* key = static_cast<const UnkKeyRef_b190*>(arg);
-    for (u32 i = 0; i < mgr->field_0x888.count; ++i) {
-        UnkEntry_b190* e = reinterpret_cast<UnkEntry_b190*>(fn_7100eef244(&mgr->field_0x888, i).ptr);
+    for (u32 i = 0; i < mgr->vCharclassGroups.count; ++i) {
+        UnkEntry_b190* e = reinterpret_cast<UnkEntry_b190*>(fn_7100eef244(&mgr->vCharclassGroups, i).ptr);
         if (e->key == key->data)
             return e;
     }
@@ -38,12 +38,12 @@ void* fn_7100eef488(char* self, u32 index, void* arg) {
     if (!e)
         return e;
     UnkKeyData_b190* data = key->data;
-    u32 n = mgr->field_0x888.count;
+    u32 n = mgr->vCharclassGroups.count;
     if (data->index != n) {
         UnkOwnedEntry_b190 owned(reinterpret_cast<UnkNamedIds*>(e));
-        fn_7100ef1f24(&mgr->field_0x888, static_cast<UnkOwnedEntry_b190&&>(owned), index);
+        fn_7100ef1f24(&mgr->vCharclassGroups, static_cast<UnkOwnedEntry_b190&&>(owned), index);
     } else {
-        mgr->field_0x888.EmplaceBack(UnkOwnedEntry_b190(reinterpret_cast<UnkNamedIds*>(e)));
+        mgr->vCharclassGroups.EmplaceBack(UnkOwnedEntry_b190(reinterpret_cast<UnkNamedIds*>(e)));
     }
     return e;
 }
