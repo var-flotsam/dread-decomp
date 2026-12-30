@@ -7,7 +7,6 @@
 #include "base/math/Vector3.h"
 #include "game/UnkTU253.h"
 #include "game/UnkTU54.h"
-#include "game/UnkVec3fOps.h"
 #include "types.h"
 
 struct UnkBoneOwner;
@@ -26,11 +25,13 @@ struct UnkFadeNode_l1732a8 {
 struct UnkFadeIterator_l1732a8 {
     UnkFadeNode_l1732a8* node;
 
-    UnkFadeNode_l1732a8* operator->() const { return node; }
-    UnkFadeIterator_l1732a8& operator++() {
-        node = node->next;
+    UnkFadeIterator_l1732a8(UnkFadeNode_l1732a8* n) : node(n) {}
+    UnkFadeIterator_l1732a8(const UnkFadeIterator_l1732a8& other) : node(other.node) {}
+    UnkFadeIterator_l1732a8& operator=(const UnkFadeIterator_l1732a8& other) {
+        node = other.node;
         return *this;
     }
+    UnkFadeNode_l1732a8* operator->() const { return node; }
 };
 
 struct UnkFadeList_l1732a8 {
@@ -92,11 +93,16 @@ static inline void SetIdentity(base::math::Matrix44& m) {
 }
 
 static inline base::math::Vector3 GetBonePosition(UnkModelUpdater_l1732a8* self, const u64& id, base::math::Matrix44& bone) {
-    if (self->model) {
+    base::math::Vector3 pos;
+    if (!self->model) {
+        pos = base::math::Vector3(0.0f, 0.0f, 0.0f);
+    } else {
         fn_71001c1694(self->model->bones, &id, bone.m);
-        return base::math::Vector3(bone.m[3], bone.m[7], bone.m[11]);
+        pos.x = bone.m[3];
+        pos.y = bone.m[7];
+        pos.z = bone.m[11];
     }
-    return base::math::Vector3(0.0f, 0.0f, 0.0f);
+    return pos;
 }
 
 static inline void SetBoneTransform(UnkModelUpdater_l1732a8* self, const u64& id, const base::math::Matrix44& m) {
@@ -104,19 +110,16 @@ static inline void SetBoneTransform(UnkModelUpdater_l1732a8* self, const u64& id
         fn_71001c1514(reinterpret_cast<UnkBoneOwner*>(self->model->bones), &id, &m);
 }
 
-// The point `t` of the way from `a` to `b`.
-static inline base::math::Vector3 Lerp(base::math::Vector3 a, const base::math::Vector3& b, f32 t) {
-    return a + (b - a) * t;
-}
-
+// NON_MATCHING(minor): the three register copies of zero for a bone that is not there are in the opposite order (z, y, x in the original).
 void fn_71011732a8(UnkModelUpdater_l1732a8* self, f32 dt) {
-    UnkFadeIterator_l1732a8 it = {self->fades.head};
-    while (it.node) {
+    UnkFadeNode_l1732a8* node = self->fades.head;
+    while (node) {
+        UnkFadeIterator_l1732a8 it = {node};
         f32 old_time = it->time;
         it->time = old_time + dt;
         f32 fade_end = it->fade_in + it->hold;
         if (it->time > fade_end + it->fade_out) {
-            it = self->fades.Erase(it);
+            node = self->fades.Erase(it).node;
         } else {
             // Up to one while it fades in, one while it holds, back to zero while it fades out.
             f32 weight = 1.0f;
@@ -129,13 +132,17 @@ void fn_71011732a8(UnkModelUpdater_l1732a8* self, f32 dt) {
 
             base::math::Matrix44 bone;
             SetIdentity(bone);
-            base::math::Vector3 pos = GetBonePosition(self, it->name.data->string.key, bone);
-            pos = Lerp(pos, it->target, weight);
+            const base::math::Vector3 current = GetBonePosition(self, it->name.data->string.key, bone);
+            const base::math::Vector3 from = current;
+            const base::math::Vector3 start = from;
+            base::math::Vector3 pos = start;
+            pos = base::math::Vector3(from.x + (it->target.x - from.x) * weight, from.y + (it->target.y - from.y) * weight,
+                                      from.z + (it->target.z - from.z) * weight);
 
             base::math::Vector3 angle = fn_7100076acc(reinterpret_cast<const Transform*>(&bone));
             base::math::Matrix44 m = fn_71000791a8(pos, angle, base::math::Vector3(1.0f, 1.0f, 1.0f));
             SetBoneTransform(self, it->name.data->string.key, m);
-            ++it;
+            node = node->next;
         }
     }
 }

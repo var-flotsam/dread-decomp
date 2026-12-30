@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CGoliathXBurstProjectionBombMovement's unit (tools/tu_map.py unit 840): the bomb's update. It eases the bomb
 // to its place, runs the delays before the launch and the detonation, makes a tracker chase the player, turns the
 // bomb with the rotating floor it lies on, and once it has gone off grows its blast and the trail of smaller ones
@@ -165,6 +166,14 @@ static_assert(__builtin_offsetof(UnkBurstBombMovement_l58a9fc, def) == 0x4e0, "U
 static_assert(__builtin_offsetof(UnkBurstBombMovement_l58a9fc, trail) == 0xd20, "UnkBurstBombMovement_l58a9fc layout");
 static_assert(__builtin_offsetof(UnkBurstBombMovement_l58a9fc, chasing) == 0xda9, "UnkBurstBombMovement_l58a9fc layout");
 
+// `v` with each component times `s`.
+static inline CVector3D Scaled_l58a9fc(CVector3D v, f32 s) {
+    v.x *= s;
+    v.y *= s;
+    v.z *= s;
+    return v;
+}
+
 namespace {
 
 inline f32 Clamp01(f32 v) { return v <= 0.0f ? 0.0f : (v >= 1.0f ? 1.0f : v); }
@@ -251,7 +260,7 @@ void fn_710058a9fc(UnkBurstBombMovement_l58a9fc* self, f32 dt) {
                 CVector3D heading = Normalized(way);
                 CVector3D at = PositionOf(self->owner);
                 f32 speed = self->def->fSpeed;
-                CVector3D step{heading.x * speed * dt, heading.y * speed * dt, heading.z * speed * dt};
+                CVector3D step = Scaled_l58a9fc(heading * speed, dt);
                 Vector3 next(at.x + step.x, at.y + step.y, at.z + step.z);
                 self->owner->vf_0xd0(&next, true);
                 chasing = true;

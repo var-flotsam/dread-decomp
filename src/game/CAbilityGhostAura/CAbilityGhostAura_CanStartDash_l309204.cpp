@@ -155,10 +155,18 @@ bool fn_7100309204(UnkGhostAura_b0040* aura) {
     int can_start = true;
     if (self->link && self->link->actor && self->link->actor->movement) {
         UnkStartMovement_l309204* movement = self->link->actor->movement;
-        UnkStartPose_l309204* pose = base::FindState(movement->poses, 3);
-        if (pose && movement->current == pose)
-            can_start = !(pose->field_0x1b4 >= 0.0f);
+        bool found = false;
+        for (UnkStartPose_l309204** it = movement->poses.begin(); it != movement->poses.end() && !found; ++it) {
+            UnkStartPose_l309204* pose = *it;
+            if (pose->id == 3) {
+                found = true;
+                if ((pose != nullptr) & (movement->current == pose))
+                    can_start = !(pose->field_0x1b4 >= 0.0f);
+            }
+        }
     }
+    if (can_start == 0)
+        return can_start;
     if (can_start && self->delay > 0.0f) {
         if (fn_7101053a0c(g_unk_7101d47310->field_0x1040))
             return false;
@@ -167,5 +175,5 @@ bool fn_7100309204(UnkGhostAura_b0040* aura) {
         if (fn_7101053a1c(reinterpret_cast<UnkScreenFadeState_b48a3*>(g_unk_7101d47310->field_0x1040), 0.06f))
             return false;
     }
-    return can_start;
+    return true;
 }

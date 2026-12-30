@@ -1,5 +1,6 @@
-// CAbilityGhostAura unit: extends the trail over a step and up a wall (fn_710030dff4). In one
-// file with fn_7100308a90, since the original's code shows that the compiler saw that
+// build-flags: debug-info
+// CAbilityGhostAura unit: extends the trail over flat ground or through the air (fn_710030ed9c) or over a step and up
+// a wall (fn_710030dff4). In one file with fn_7100308a90, since the original's code shows that the compiler saw that
 // both callees only read the position they are given.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
@@ -16,6 +17,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGhostAuraPoint_l308a90.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshManager.h"
@@ -48,21 +50,8 @@ struct UnkDoorEmmyFX;
 base::reflection::ReflectedObject* fn_7100311f08(void* entity);
 bool fn_71007b5da8(UnkDoorEmmyFX* self);
 
-// One recorded position, with the distance walked when it was recorded.
-struct UnkGhostAuraTrailPoint_l308a90 {
-    base::math::Vector3 pos;
-    f32 walked;
-    bool field_0x10;
-    bool field_0x11;
-
-    UnkGhostAuraTrailPoint_l308a90(const base::math::Vector3& pos, f32 walked, bool flag)
-        : pos(pos), walked(walked), field_0x10(flag), field_0x11(false) {}
-};
-
-using UnkGhostAuraTrail_l308a90 = base::global::CRntVector<UnkGhostAuraTrailPoint_l308a90>;
-
 // CRntVector's append, growing to the next multiple of the step when full.
-static void Append(UnkGhostAuraTrail_l308a90* trail, const UnkGhostAuraTrailPoint_l308a90& value) {
+static void Append(UnkGhostAuraPoints_l308a90* trail, const UnkGhostAuraPoint_l308a90& value) {
     u32 n = trail->count;
     u32 cap = trail->capacity;
     u32 new_capacity = cap;
@@ -71,15 +60,15 @@ static void Append(UnkGhostAuraTrail_l308a90* trail, const UnkGhostAuraTrailPoin
     if ((s32)n >= (s32)new_capacity)
         for (;;) {
         }
-    UnkGhostAuraTrailPoint_l308a90* p;
+    UnkGhostAuraPoint_l308a90* p;
     if (cap < new_capacity) {
-        p = static_cast<UnkGhostAuraTrailPoint_l308a90*>(
-            trail->allocator->Allocate((u64)new_capacity * sizeof(UnkGhostAuraTrailPoint_l308a90), 8, trail->flags));
+        p = static_cast<UnkGhostAuraPoint_l308a90*>(
+            trail->allocator->Allocate((u64)new_capacity * sizeof(UnkGhostAuraPoint_l308a90), 8, trail->flags));
         if (trail->data) {
-            UnkGhostAuraTrailPoint_l308a90* src = trail->data;
-            UnkGhostAuraTrailPoint_l308a90* dst = p;
+            UnkGhostAuraPoint_l308a90* src = trail->data;
+            UnkGhostAuraPoint_l308a90* dst = p;
             for (u32 i = 0; i < trail->count; ++i, ++dst, ++src)
-                new (dst) UnkGhostAuraTrailPoint_l308a90(*src);
+                new (dst) UnkGhostAuraPoint_l308a90(*src);
             trail->allocator->Free(trail->data);
         }
         n = trail->count;
@@ -88,20 +77,20 @@ static void Append(UnkGhostAuraTrail_l308a90* trail, const UnkGhostAuraTrailPoin
     } else {
         p = trail->data;
     }
-    new (&p[n]) UnkGhostAuraTrailPoint_l308a90(value);
+    new (&p[n]) UnkGhostAuraPoint_l308a90(value);
     ++trail->count;
 }
 
 // Appends a position to the trail when it lies more than 0.1 from the last one, adding the step to the distance
 // walked.
-bool fn_7100308a90(const base::math::Vector3* pos, bool flag, f32* walked, UnkGhostAuraTrail_l308a90* trail) {
+bool fn_7100308a90(const base::math::Vector3* pos, bool flag, f32* walked, UnkGhostAuraPoints_l308a90* trail) {
     if (trail->count == 0)
         return false;
     f32 step = Distance(trail->data[trail->count - 1].pos, *pos);
     if (!(step > 0.1f))
         return false;
     *walked += step;
-    UnkGhostAuraTrailPoint_l308a90 point(*pos, *walked, flag);
+    UnkGhostAuraPoint_l308a90 point(*pos, *walked, flag);
     Append(trail, point);
     return true;
 }
@@ -332,11 +321,11 @@ static inline UnkDoorEmmyFX* DoorOf(WeakHandle* handle) {
 struct UnkNavMeshPoint_b0252;
 f32 fn_7100287748(UnkNavMeshPoint_b0252* self, UnkNavMesh* mesh);
 
-
 // A recorded point of the climb, and whether it is on top of a wall.
 struct UnkClimbPoint_l315a18 {
     bool after_wall;
     UnkVec2Result pos;
+    UnkClimbPoint_l315a18(bool after_wall_, const UnkVec2Result& pos_) : after_wall(after_wall_), pos(pos_) {}
 };
 
 // The callback's captures, all by reference.
@@ -365,80 +354,6 @@ struct UnkAuraRecord_l311fe4;
 UnkAuraRecord_l311fe4* fn_7100311fe4(CRntVector<UnkAuraRecord_l311fe4>* self, u32 index);
 
 void fn_710030ed9c(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, f32 f, u32 a4, void* a5, void* a6);
-
-struct UnkClimbAura_l30dff4 {
-    u8 pad_0x0[0x488];
-    f32 height_offset;  // 0x488
-    u8 pad_0x48c[4];
-    f32 half_width;  // 0x490
-};
-
-struct UnkClimbComponent_l30dff4 : base::reflection::ReflectedObject {
-    u8 pad_0x8[0x28];
-    void* entity;  // 0x30
-};
-
-// A collider, which a hit's handle refers to.
-struct UnkClimbCollider_l30dff4 {
-    u8 pad_0x0[0x10];
-    UnkClimbComponent_l30dff4* component;  // 0x10
-};
-
-struct UnkClimbHitRef_l30dff4 {
-    WeakHandle* ptr;
-
-    UnkClimbHitRef_l30dff4() : ptr(nullptr) {}
-    ~UnkClimbHitRef_l30dff4() {
-        if (WeakHandle* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
-struct UnkClimbHit_l30dff4 {
-    UnkClimbHitRef_l30dff4 object;
-    UnkClimbHitRef_l30dff4 field_0x8;
-    s32 id;
-    Vector3 point;
-    Vector3 field_0x20;
-    Vector3 normal;
-    f32 fraction;  // 0x38
-    u32 flags;
-    u32 field_0x40;
-
-    UnkClimbHit_l30dff4()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), fraction(0.0f),
-          flags(0), field_0x40(0) {}
-};
-
-struct UnkClimbRay_l30dff4 {
-    bool field_0x0;
-    u8 pad_0x1[7];
-    Vector3 origin;      // 0x8
-    const Vector3* dir;  // 0x18
-    u32 mask;            // 0x20
-
-    UnkClimbRay_l30dff4(const Vector3& o, const Vector3* d) : field_0x0(false), origin(o), dir(d), mask(0x20000000) {}
-};
-
-// A query's nearest hit, and the ray it is cast along.
-struct UnkClimbRayHit_l30dff4 {
-    void** vtable;
-    UnkClimbHit_l30dff4 hit;  // 0x8
-    UnkClimbRay_l30dff4 ray;  // 0x50
-
-    UnkClimbRayHit_l30dff4(const Vector3& from, const Vector3* dir) : ray(from, dir) { vtable = g_unk_7101a22d68 + 2; }
-    ~UnkClimbRayHit_l30dff4() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-// The query, with a second copy of the ray.
-struct UnkClimbQuery_l30dff4 : UnkClimbRayHit_l30dff4 {
-    UnkClimbRay_l30dff4 field_0x78;
-
-    UnkClimbQuery_l30dff4(Vector3 from, const Vector3* dir) : UnkClimbRayHit_l30dff4(from, dir), field_0x78(from, dir) {}
-};
-static_assert(sizeof(UnkClimbQuery_l30dff4) == 0xa0, "layout");
 
 // The probe's result: no cell (0xffff), no side (0xff), the rest cleared.
 struct UnkGhostAuraProbe_l311210 {
@@ -616,10 +531,18 @@ static inline void NormalizeByReciprocal(CVector2D& v) {
     }
 }
 
+// `v` with each component times `s`.
+static inline Vector3 Scaled_l30dff4(Vector3 v, f32 s) {
+    v.x *= s;
+    v.y *= s;
+    v.z *= s;
+    return v;
+}
+
 // Adds the climb's points to the trail, going from one to the next, and returns whether the trail grew.
-static inline bool FollowClimb(const UnkClimbAura_l30dff4* aura, CRntVector<UnkClimbPoint_l315a18>& points,
+static inline bool FollowClimb(const UnkFlyAura_l30ed9c* aura, CRntVector<UnkClimbPoint_l315a18>& points,
                                 const Vector3& dir, const CVector3D& from, f32 f, f32 start_walked, const f32& height,
-                                Vector3& at, f32* walked, UnkGhostAuraTrail_l308a90* trail) {
+                                Vector3& at, f32* walked, UnkGhostAuraPoints_l308a90* trail) {
     bool moved = false;
     UnkGhostAuraFlat_l311210 heading(reinterpret_cast<const CVector3D&>(dir));
     UnkGhostAuraFlat_l311210 last(from);
@@ -634,10 +557,10 @@ static inline bool FollowClimb(const UnkClimbAura_l30dff4* aura, CRntVector<UnkC
         if (Length(way) < remaining)
             at = target;
         else
-            at = at + Normalized(way) * remaining;
+            at = at + Scaled_l30dff4(Normalized(way), remaining);
         if (PointAt(points, i).after_wall && trail->count >= 2) {
             at = at - dir * height * 2.0f;
-            *walked = trail->data[trail->count - 2].walked;
+            *walked = trail->data[trail->count - 2].distance;
             --trail->count;
         }
         moved |= fn_7100308a90(&at, !PointAt(points, i).after_wall, walked, trail);
@@ -652,11 +575,11 @@ static inline bool FollowClimb(const UnkClimbAura_l30dff4* aura, CRntVector<UnkC
 }
 
 void fn_710030dff4(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, f32 f, u32 a4, void* a5, void* a6) {
-    auto* aura = reinterpret_cast<UnkClimbAura_l30dff4*>(self);
+    auto* aura = reinterpret_cast<UnkFlyAura_l30ed9c*>(self);
     const auto* pos = static_cast<const Vector3*>(a2);
     const auto* dir = static_cast<const Vector3*>(a3);
     auto* walked = static_cast<f32*>(a5);
-    auto* trail = static_cast<UnkGhostAuraTrail_l308a90*>(a6);
+    auto* trail = static_cast<UnkGhostAuraPoints_l308a90*>(a6);
     if (f <= 0.0f)
         return;
     if (*walked > f || f - *walked <= 0.1f)
@@ -740,7 +663,7 @@ void fn_710030dff4(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, f32 f
         const Vector3 from = at - *dir * 100.0f;
         const Vector3 to = *dir * 300.0f + at;
         SetSegment(segment, {from.x, from.y}, {to.x, to.y});
-        UnkClimbQuery_l30dff4 query(*pos, &back);
+        UnkFlyQuery_l30ed9c query(*pos, &back);
         UnkDoorEmmyFX* door = nullptr;
         if (fn_7100d5c518(CollisionTree(), 0x409, reinterpret_cast<const UnkBox*>(&segment), &query, 2))
             door = DoorOf(query.hit.object.ptr);
@@ -764,5 +687,179 @@ void fn_710030dff4(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, f32 f
     } else if (rest > 0.0f) {
         const Vector3 to = *dir * rest + at;
         fn_7100308a90(&to, true, walked, trail);
+    }
+}
+
+void fn_710030ed9c(UnkSelf_710030c0c0* self, void* a1, void* a2, void* a3, f32 f, u32 a4, void* a5, void* a6) {
+    auto* aura = reinterpret_cast<UnkFlyAura_l30ed9c*>(self);
+    auto* shape = static_cast<UnkFlyShape_l30ed9c*>(a1);
+    const auto* pos = static_cast<const Vector3*>(a2);
+    const auto* dir = static_cast<const Vector3*>(a3);
+    auto* walked = static_cast<f32*>(a5);
+    auto* trail = static_cast<UnkGhostAuraPoints_l308a90*>(a6);
+    if (f <= 0.0f)
+        return;
+    if (*walked > f || f - *walked <= 0.1f)
+        return;
+    UnkTree* tree = CollisionTree();
+    if (!tree)
+        return;
+
+    auto* player = reinterpret_cast<UnkFlyPlayer_l30ed9c*>(fn_7100dec788(g_unk_7101d47310));
+    const f32 remaining = f - *walked;
+    const u32 mask = player->movement->mask;
+    UnkGhostAuraFlat_l311210 ahead(reinterpret_cast<const CVector3D&>(static_cast<const Vector3&>(*dir * remaining)));
+    const f32 radius = fn_7100d60230(a1);
+    const f32 margin = radius + fn_7100d60238(a1) + 0.1f;
+    Matrix44 transform = {};
+    transform.m[15] = 1.0f;
+    transform.m[10] = 1.0f;
+    transform.m[5] = 1.0f;
+    transform.m[0] = 1.0f;
+    MoveTo(transform, *pos);
+    const Vector3 back = -*dir;
+    UnkFlyQuery_l30ed9c query(*pos, &back);
+    if (SweepShapeAgainstCollisionTree(tree, mask, static_cast<UnkShape*>(a1),
+                                       reinterpret_cast<const UnkMtx44*>(&transform),
+                                       reinterpret_cast<const Vec2*>(&ahead), &query, false)) {
+        // Something is in the way: up to it, then past it on the side that is nearer.
+        const Vector3 way = query.hit.point - *pos;
+        const f32 distance = Length(way);
+        const f32 width = radius * 2.0f;
+        const Vector3 toward = Normalized(way);
+        Vector3 at = *pos + *dir * (distance * Dot(toward, *dir)) + *dir * -fn_7100d60230(a1);
+        fn_710030dda8(self, a2);  // called, and its result not used
+        const Vector3 offset(shape->transform.m[3], shape->transform.m[7], shape->transform.m[11]);
+        const CVector2D up = CVector2D{0.0f, 1.0f} * margin;
+        UnkGhostAuraFlat_l311210 base(reinterpret_cast<const CVector3D&>(static_cast<const Vector3&>(offset + *pos)));
+        UnkSweep2D high_sweep;
+        SetSegment(high_sweep, up + InPlane(base), up + InPlane(base) + InPlane(ahead));
+        UnkSweep2D middle_sweep;
+        SetSegment(middle_sweep, InPlane(base), InPlane(base) + InPlane(ahead));
+        UnkSweep2D low_sweep;
+        SetSegment(low_sweep, InPlane(base) - up, InPlane(base) - up + InPlane(ahead));
+        UnkFlyWalk_l30ed9c high_walk;
+        UnkFlyWalk_l30ed9c low_walk;
+        const f32 high = WalkSides(high_sweep, remaining + radius, radius, margin, nullptr, &high_walk);
+        const f32 blocked = WalkSides(middle_sweep, remaining + radius, radius, margin, nullptr, nullptr);
+        const f32 low = WalkSides(low_sweep, remaining + radius, radius, margin, &low_walk, nullptr);
+
+        CVector2D start;
+        UnkFlyWalk_l30ed9c* walk;
+        UnkFlySide_l30ed9c side;
+        if (low < blocked && low < high) {
+            if (remaining > width) {
+                at = Vector3(ahead.x * low, ahead.y * low, 0.0f) + *pos - *dir * width;
+                fn_7100308a90(&at, false, walked, trail);
+            }
+            start = up + Along(low_sweep, low);
+            walk = &low_walk;
+            side = kLowSide;
+        } else if (high < blocked && high < low) {
+            if (remaining > width) {
+                at = Vector3(ahead.x * high, ahead.y * high, 0.0f) + *pos - *dir * width;
+                fn_7100308a90(&at, false, walked, trail);
+            }
+            start = Along(high_sweep, high) - up;
+            const UnkFlyPoint_l30ed9c& normal = high_walk.normals.GrowAt(0);
+            const f32 clearance =
+                reinterpret_cast<const UnkFlyTunables_l30ed9c&>(g_tunable_ability_ghost_aura).clearance;
+            start = start + CVector2D{normal.x, normal.y} * clearance;
+            walk = &high_walk;
+            side = kHighSide;
+        } else {
+            fn_7100308a90(&at, false, walked, trail);
+            return;
+        }
+
+        at = InSpace(start);
+        if (walk->points.count == 0)
+            return;
+        const CVector2D* previous = &PointAt(walk->points, 0);
+        for (u32 i = 1; i < walk->points.count; ++i) {
+            const CVector2D from = *previous;
+            const CVector2D& point = PointAt(walk->points, i);
+            const CVector2D delta = point - from;
+            previous = &point;
+            const f32 rise = Rise(delta);
+            switch (side) {
+            case kLowSide:
+                if (rise < 0.6f) {
+                    fn_7100308a90(&at, true, walked, trail);
+                    fn_710030dff4(self, a1, &at, a3, f, a4, a5, a6);
+                    return;
+                }
+                break;
+            case kHighSide:
+                if (fabsf(rise) < 0.999f) {
+                    at = InSpace(delta) + at;
+                    const Vector3 below = at - Vector3(0.0f, 1.0f, 0.0f) * aura->height_offset;
+                    UnkSweep2D down;
+                    SetSegment(down, {at.x, at.y}, {below.x, below.y});
+                    UnkFlyProbe_l30ed9c probe(at);
+                    if (fn_7100d5c518(tree, mask, reinterpret_cast<const UnkBox*>(&down), &probe, 2)) {
+                        at = probe.hit.point + Vector3(0.0f, 1.0f, 0.0f) * aura->height_offset;
+                        fn_7100308a90(&at, false, walked, trail);
+                        fn_710030dff4(self, a1, &at, a3, f, a4, a5, a6);
+                        return;
+                    }
+                    fn_7100308a90(&at, false, walked, trail);
+                }
+                break;
+            }
+        }
+    } else {
+        // Nothing in the way: along the ground, until it rises.
+        UnkFlyWalk_l30ed9c walk;
+        const Vector3 lift = Vector3(0.0f, 1.0f, 0.0f) * aura->height_offset * 1.2f;
+        UnkGhostAuraFlat_l311210 base(reinterpret_cast<const CVector3D&>(static_cast<const Vector3&>(*pos - lift)));
+        UnkSweep2D sweep;
+        SetSegment(sweep, InPlane(base), InPlane(base) + InPlane(ahead));
+        const f32 reach = WalkSides(sweep, remaining + radius, radius, margin, &walk, nullptr);
+        if (reach < 3.40282347e+38f) {
+            const UnkFlyPoint_l30ed9c& first = walk.points.GrowAt(0);
+            CVector2D previous = {first.x, first.y};
+            Vector3 at = lift + InSpace(Along(sweep, reach));
+            for (u32 i = 1; i < walk.points.count; ++i) {
+                const CVector2D& point = PointAt(walk.points, i);
+                if (Rise(point - previous) < 0.6f) {
+                    // The top of the rise: is there ground to stand on?
+                    const Vector3 top = *dir * fn_7100d60230(a1) + at;
+                    const Vector3 bottom = *dir * fn_7100d60230(a1) + at - lift;
+                    UnkSweep2D down;
+                    SetSegment(down, {top.x, top.y}, {bottom.x, bottom.y});
+                    UnkFlyProbe_l30ed9c probe(at);
+                    if (fn_7100d5c518(tree, mask, reinterpret_cast<const UnkBox*>(&down), &probe, 2)) {
+                        at = probe.hit.point + Vector3(0.0f, 1.0f, 0.0f) * aura->height_offset;
+                        fn_7100308a90(&at, true, walked, trail);
+                        fn_710030dff4(self, a1, &at, a3, f, a4, a5, a6);
+                        return;
+                    }
+                }
+                previous = point;
+            }
+
+            at = *dir * remaining * reach + *pos - *dir * aura->half_width;
+            fn_7100308a90(&at, false, walked, trail);
+            const Vector3 from = at - *dir * 100.0f;
+            const Vector3 to = *dir * 300.0f + at;
+            UnkSweep2D segment;
+            SetSegment(segment, {from.x, from.y}, {to.x, to.y});
+            UnkFlyQuery_l30ed9c door_query(*pos, &back);
+            UnkDoorEmmyFX* door = nullptr;
+            if (fn_7100d5c518(tree, 0x409, reinterpret_cast<const UnkBox*>(&segment), &door_query, 2))
+                door = DoorOf(door_query.hit.object.ptr);
+            if (door && !fn_71007b5da8(door)) {
+                // An open way through: go on from behind it.
+                const f32 fraction = door_query.hit.fraction;
+                const CVector2D point =
+                    CVector2D{fraction * segment.delta.x, fraction * segment.delta.y} + segment.start;
+                at = InSpace(point) + *dir * 200.0f;
+                fn_710030ed9c(self, a1, &at, a3, f, a4, a5, a6);
+            }
+        } else {
+            const Vector3 to = *dir * remaining + *pos;
+            fn_7100308a90(&to, false, walked, trail);
+        }
     }
 }

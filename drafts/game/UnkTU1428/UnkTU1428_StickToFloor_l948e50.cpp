@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CMorphBallMovement's unit: keeps the ball on what it stands on while that moves: on the edges of a moving
 // platform, on a round collider, or on the nearest corner of a box; it is placed one radius off and its floor
 // contact is kept up to date.
@@ -330,7 +331,9 @@ void fn_7100948e50(UnkFloorMovement_l948e50* self) {
             contact.SetInto(-out * inv);
             self->SetContact(contact, self->floor.id);
 
-            out = out * inv;
+            out.x *= inv;
+            out.y *= inv;
+            out.z *= inv;
             UnkFloorVec_l948e50 position = out * ball->radius + contact.point;
             position.z = Translation_l948e50(fn_7100d36a2c(self->floor.Shape())).z + self->platform->z;
             self->actor->SetPosition(position);
@@ -396,9 +399,7 @@ void fn_7100948e50(UnkFloorMovement_l948e50* self) {
     f32 best = FLT_MAX;
     for (s32 i = 0; i < 4; i++) {
         UnkVec2Result corner = box->bounds.Corner(i);
-        CVector2D p = center;
-        p.x += corner.x;
-        p.y += corner.y;
+        const CVector2D p = center + reinterpret_cast<const CVector2D&>(corner);
         f32 distance = DistanceSq_l948e50(pos, p);
         if (distance < best) {
             nearest = p;

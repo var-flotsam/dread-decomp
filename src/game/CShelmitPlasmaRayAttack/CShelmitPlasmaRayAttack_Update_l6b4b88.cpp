@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CShelmitPlasmaRayAttack's unit: the attack's update. Walks its states: waiting (1), choosing the moment to fire by
 // the target's distance and aim (2, 3), firing the ray and ending it when its time is up (4 to 6), and, for the
 // sheltered Shelmit, keeping the aim and the looping actions going (7 to 9).
@@ -29,17 +30,17 @@ using base::reflection::ReflectedObject;
 // The other functions of the attack, as their files define them.
 struct UnkPlasmaRayAttack_ovb0126;
 struct UnkPlasmaRayNav_ovb0126;
-struct UnkPlasmaRayAttack_b60a4;
+struct CShelmitPlasmaRayAttack_b34;
 struct UnkRayStart_l6b56a0;
 bool fn_71006b5c00(UnkPlasmaRayAttack_ovb0126* self);
 void fn_71006b430c(UnkPlasmaRayAttack_ovb0126* self);
 void CShelmitPlasmaRayAttack_SendNavigationParamsByTargetXDistance(UnkPlasmaRayNav_ovb0126* self, bool flag);
-void CShelmitPlasmaRayAttack_RemovePlasmaRayColliderAndEffects(UnkPlasmaRayAttack_b60a4* self);
+void CShelmitPlasmaRayAttack_RemovePlasmaRayColliderAndEffects(CShelmitPlasmaRayAttack_b34* self);
 void fn_71006b56a0(UnkRayStart_l6b56a0* self);
 
-struct UnkShelmitAI_l6b4b88;
-void fn_71006ba61c(UnkShelmitAI_l6b4b88* self);
-bool fn_71006bd1e0(void* self, UnkActor* actor);
+struct UnkActorTracker_l6bd1e0;
+void fn_71006ba61c(void* self);
+bool fn_71006bd1e0(UnkActorTracker_l6bd1e0* self, UnkActor* actor);
 
 // The two firing actions, reached through the GOT.
 extern const u64 g_unk_710164a6e8;
@@ -230,9 +231,7 @@ inline CVector3D Forward(UnkActor* actor) {
     return forward;
 }
 
-// Sends the action `id` to the main track with the default blend, from the action's start.
-static inline void PlayOnMainTrack(UnkAnimationComponent* animation, UnkFlags_7101176ea8 mode, u64 id,
-                                   UnkFlags_7101176ea8 layers) {
+static inline void PlayOnMainTrack(UnkAnimationComponent* animation, UnkFlags_7101176ea8 mode, u64 id, UnkFlags_7101176ea8 layers) {
     CAnimationComponent_SendActionToTrack(animation, id, kMainTrack,
                                           reinterpret_cast<base::reflection::UnkReflTypeIdArg*>(&mode),
                                           &g_action_blend_time_default, &g_anim_time_ref_start,
@@ -276,11 +275,13 @@ void fn_71006b4b88(UnkRayUpdate_l6b4b88* self, f32 dt) {
             range = self->data->range_aimed_at;
         if ((!(__builtin_fabsf(d.x) > range) && !fn_710117b348(animation, fn_7100d2b3a8()) &&
              !(base::math::Dot(d, Forward(self->owner)) < -0.001f) &&
-             fn_71006bd1e0(&Manager()->field_0x470, self->owner)) ||
+             fn_71006bd1e0(reinterpret_cast<UnkActorTracker_l6bd1e0*>(&Manager()->field_0x470), self->owner)) ||
             (self->target_close && !fn_710117b348(animation, fn_7100d2b3a8()))) {
             self->state = 3;
-            bool close = self->target_close;
-            PlayOnMainTrack(animation, 0, close ? g_unk_710164a6e8 : g_unk_710164a6f0, AllLayers().bits);
+            const bool close = self->target_close;
+            const u64 close_action = g_unk_710164a6e8;
+            const u64 action = g_unk_710164a6f0;
+            PlayOnMainTrack(animation, 0, close ? close_action : action, AllLayers().bits);
             self->fire_ready = false;
         }
         CShelmitPlasmaRayAttack_SendNavigationParamsByTargetXDistance(reinterpret_cast<UnkPlasmaRayNav_ovb0126*>(self), true);
@@ -310,7 +311,7 @@ void fn_71006b4b88(UnkRayUpdate_l6b4b88* self, f32 dt) {
         }
         break;
     case 6: {
-        CShelmitPlasmaRayAttack_RemovePlasmaRayColliderAndEffects(reinterpret_cast<UnkPlasmaRayAttack_b60a4*>(self));
+        CShelmitPlasmaRayAttack_RemovePlasmaRayColliderAndEffects(reinterpret_cast<CShelmitPlasmaRayAttack_b34*>(self));
         fn_7101178e08(AsTarget(animation), 0xb, true, false, -1.0f);
         fn_7101178e08(AsTarget(animation), 0xc, true, false, -1.0f);
         fn_710117662c(AsTarget(animation), 8, 1, false, false, -1.0f);
@@ -348,7 +349,9 @@ void fn_71006b4b88(UnkRayUpdate_l6b4b88* self, f32 dt) {
             break;
         if (self->stay_time > 0.001f) {
             self->stay_time -= dt;
-            if (!(base::math::LengthSq(Position(target) - self->target_pos) > Square(self->data->leave_distance)))
+            const f32 distance_sq = base::math::LengthSq(Position(target) - self->target_pos);
+            const f32 limit = Square(self->data->leave_distance);
+            if (!(distance_sq > limit))
                 break;
         }
         fn_71006bd4f0(&Manager()->field_0x3f0, self->owner);

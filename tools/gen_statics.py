@@ -647,6 +647,17 @@ def own_statics(orig: asmdiff.Original, addrs: set[int]) -> tuple[list[tuple[str
     return [chosen[a] for a in keep], len(cands), sum(orig.sizes[a] for a in keep)
 
 
+HAND_DEFINED = re.compile(r"^(?! )(?!extern\b)[\w:<>&* ]+\bfn_([0-9a-f]{10})\([^;{]*\)(?: const)? \{$", re.M)
+
+
+def hand_written() -> set[int]:
+    """Functions a source outside the generated folders defines: such a file keeps its own copy of a getter that
+    the original inlines there."""
+    return {int(a, 16) for f in (ROOT / "src").rglob("*.cpp")
+            if f.relative_to(ROOT / "src").parts[0] not in ("reflection_statics", "lifted")
+            for a in HAND_DEFINED.findall(f.read_text(encoding="utf-8"))}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", required=True)
@@ -662,6 +673,8 @@ def main() -> int:
                     rows.append(int(r["address"], 16))
                 if r["status"] == "U":
                     u_rows.append(int(r["address"], 16))
+    by_hand = hand_written()
+    rows = [a for a in rows if a not in by_hand]
     shapes = {kind: shape(orig, ref) for kind, ref in REFERENCES.items()}
     sizes = {kind: len(s) * 4 for kind, s in shapes.items()}
     blocks: dict[int, list[str]] = {}

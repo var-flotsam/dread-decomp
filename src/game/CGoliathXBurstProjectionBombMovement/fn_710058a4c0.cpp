@@ -17,32 +17,37 @@ using base::global::CFilePathStrId;
 // The two effect paths the objects are created from.
 __attribute__((visibility("hidden"))) extern CFilePathStrId g_unk_71726e5ce8[2];
 
-struct UnkGoliathXBombFx_l58a4c0 {
-    u8 pad_0x0[0x520];
-    UnkSwitchObject* fx[2][128];  // 0x520: one set per effect path
+// An effect object, held by address and copied whole.
+struct UnkBombFxRef_l58a4c0 {
+    UnkSwitchObject* object;
 };
 
-// A switch object created from `path` by the render manager's pool and put on layer 0.
-static inline UnkSwitchObject* CreateOnLayer0(const CFilePathStrId* path) {
+struct UnkGoliathXBombFx_l58a4c0 {
+    u8 pad_0x0[0x520];
+    UnkBombFxRef_l58a4c0 models_a[128];  // 0x520
+    UnkBombFxRef_l58a4c0 models_b[128];  // 0x920
+};
+
+// Creates an object from `path` by the render manager's pool, puts it on layer 0 and keeps it in `slot`.
+static inline void CreateOnLayer0(UnkBombFxRef_l58a4c0& slot, const CFilePathStrId* path) {
     UnkRenderManager* render = g_unk_7101d47300;
-    UnkSwitchObject* object = nullptr;
-    fn_7100339d48(render->field_0x218, path, &object, &g_empty_str_id);
-    fn_7100219ae0(render, object ? reinterpret_cast<UnkSceneNode*>(reinterpret_cast<u8*>(object) + 8) : nullptr,
-                  0);
-    return object;
+    UnkBombFxRef_l58a4c0 fx = {nullptr};
+    fn_7100339d48(render->field_0x218, path, &fx.object, &g_empty_str_id);
+    fn_7100219ae0(render, fx.object ? &fx.object->field_0x8 : nullptr, 0);
+    slot = fx;
 }
 
-static inline void CreateHalfSizeOff(UnkSwitchObject** slot, const CFilePathStrId* path) {
-    UnkSwitchObject* object = CreateOnLayer0(path);
-    *slot = object;
+static inline void CreateHalfSizeOff(UnkBombFxRef_l58a4c0& slot, const CFilePathStrId* path) {
+    UnkSwitchObject*& object = slot.object;
+    CreateOnLayer0(slot, path);
     base::math::Vector3 scale(0.5f, 0.5f, 0.5f);
     fn_7100208fa4(reinterpret_cast<UnkXformNode*>(object->field_0x28), &scale);
-    fn_7100146dac(*slot, false);
+    fn_7100146dac(object, false);
 }
 
 void fn_710058a4c0(UnkGoliathXBombFx_l58a4c0* self) {
     for (u32 i = 0; i < 128; ++i) {
-        CreateHalfSizeOff(&self->fx[0][i], &g_unk_71726e5ce8[0]);
-        CreateHalfSizeOff(&self->fx[1][i], &g_unk_71726e5ce8[1]);
+        CreateHalfSizeOff(self->models_a[i], &g_unk_71726e5ce8[0]);
+        CreateHalfSizeOff(self->models_b[i], &g_unk_71726e5ce8[1]);
     }
 }

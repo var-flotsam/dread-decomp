@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CRodotukSuckAttack's unit (990): one frame of the sucking. Catches the target when it is close enough, else pulls it
 // (the player falls, the player info's effect runs over the cone in front of the owner); without a target in reach it
 // stops pulling. Then the bombs: each one in reach is linked to the attack and drawn in, and goes off when it arrives,
@@ -251,7 +252,7 @@ struct UnkSuckBombList_l66b638 {
 // The bombs the attack draws in.
 struct UnkSuckedList_l66b638 : UnkRefList_l59cecc {
     // Where the reference to `key`'s object is, or -1; `empty` says whether `key` has no handle.
-    s32 IndexOf(const UnkSuckBombRef_l66b638& key, bool empty) const {
+    s32 IndexOf(const UnkSuckBombRef_l66b638 key, bool empty) const {
         u32 i = 0;
         for (UnkRefNode_l59cecc* n = head; n; n = n->next, ++i) {
             if (reinterpret_cast<const UnkSuckBombRef_l66b638&>(n->ref).Get() == (empty ? nullptr : key.Target()))
@@ -453,11 +454,10 @@ void fn_710066b638(UnkSuck_l66b638* self) {
 
     for (UnkSuckBombRef_l66b638& ref : *reinterpret_cast<UnkSuckBombList_l66b638*>(fn_7100aa9ecc())) {
         UnkSuckBomb_l66b638* held = ref.Get();
-        UnkSuckBomb_l66b638* bomb = held ? CastExisting(held, fn_7100aa9174) : nullptr;
+        const bool is_bomb = held && fn_710009d50c(held->refl_GetDynamicClass(), fn_7100aa9174());
         const bool empty = ref.IsEmpty();
-        UnkActor* actor = nullptr;
-        if (!empty && held)
-            actor = ActorOf(ref.Target());
+        UnkSuckBomb_l66b638* bomb = is_bomb ? held : nullptr;
+        UnkActor* actor = ActorOf(ref.Get());
         if (actor && bomb && !self->caught && !bomb->exploded && IsFree(self, bomb)) {
             if (!(fn_710066b560(reinterpret_cast<char*>(self), reinterpret_cast<char*>(actor)) & 1))
                 continue;

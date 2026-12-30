@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // UnkTU1428 (CMorphBallMovement's unit): the ball's contact handler (the base one is fn_71009778e8). Runs
 // the contact query and tells the owner's ability part; then, unless the contact is let through, tests the
 // ball's box ahead along its move and removes from the velocity (at +0x2c) its component into the contact
@@ -111,9 +112,8 @@ struct UnkSlideTunable_l94d310 {
     f32 edge_reach;  // 0x54
 };
 
-// Tests a box moved along `direction`; fills `hits`.
-bool fn_71010d8854(const CVector2D* centre, const CVector2D* half, const CVector2D* direction,
-                   UnkSlideContact_l94d310* contact, UnkSlideHits_l94d310* hits, u64* out, f32 reach, f32 scale);
+bool fn_71010d8854(const CVector2D* centre, const CVector2D* half, const CVector2D* start, const void* hit,
+                   const void* hits, void* out, f32 margin, f32 limit);
 
 u32 fn_710094d310(UnkSlideMovement_l94d310* self, UnkSlideContact_l94d310* contact, UnkSlideHits_l94d310* hits, void* b,
                   UnkSlideFrom_l94d310* from, UnkSlidePath_l94d310* path, UnkSlideState_l94d310* state) {
@@ -129,18 +129,18 @@ u32 fn_710094d310(UnkSlideMovement_l94d310* self, UnkSlideContact_l94d310* conta
     {
         CVector2D position;
         fn_710007b430(&position, &state->position);
-        const CVector2D middle = {(bounds.min.x + bounds.max.x) * 0.5f, (bounds.min.y + bounds.max.y) * 0.5f};
-        centre = position + middle;
+        const CVector3D middle = (bounds.min + bounds.max) * 0.5f;
+        centre = position + CVector2D{middle.x, middle.y};
     }
     const CVector3D extent = (bounds.max - bounds.min) * 0.5f;
     CVector2D half = {extent.x, extent.y};
 
     const UnkSlideTunable_l94d310& tunable = reinterpret_cast<const UnkSlideTunable_l94d310&>(g_tunable_morph_ball_movement);
     const f32 radius = self->owner->radius;
-    const f32 fast_reach = tunable.fast_reach;
+    const f32 slow_reach = tunable.slow_reach;
     const f32 speed = fabsf(from->speed);
     const f32 fast_speed = tunable.fast_speed;
-    const f32 slow_reach = tunable.slow_reach;
+    const f32 fast_reach = tunable.fast_reach;
     const f32 reach = radius * (speed > fast_speed ? fast_reach : slow_reach);
     u64 unused = 0;
     if (passes)
@@ -167,8 +167,6 @@ u32 fn_710094d310(UnkSlideMovement_l94d310* self, UnkSlideContact_l94d310* conta
     f32 into = base::math::Dot(state->velocity, contact->normal);
     into = !(into < 0.0f) ? into : 0.0f;
     const CVector3D push = contact->normal * into;
-    state->velocity.x -= push.x;
-    state->velocity.y -= push.y;
-    state->velocity.z -= push.z;
+    state->velocity = state->velocity - push;
     return 1;
 }

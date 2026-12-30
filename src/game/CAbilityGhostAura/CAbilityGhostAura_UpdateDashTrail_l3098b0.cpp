@@ -279,7 +279,7 @@ static inline UnkColliderResult TestShapes(UnkShapeTester_A5_b68* tester, void* 
                          reinterpret_cast<UnkShapeFilter_ovb0107*>(contact), 0);
 }
 
-static inline UnkVec2Result Flat(Vector3 v) {
+inline UnkVec2Result Flat_l3098b0(const Vector3& v) {
     return UnkVec2Result(v.x, v.y);
 }
 
@@ -292,6 +292,7 @@ static inline bool IsInDoor(UnkTrailShapeOwner_l3098b0* owner, UnkTrailCollider_
     return owner->vf_0x50(offset);
 }
 
+// NON_MATCHING(minor): the x and y of `moved` are kept in each other's callee-saved float register.
 void fn_71003098b0(UnkTrailAura_l3098b0* self, f32 dt) {
     fn_71002f9254(reinterpret_cast<UnkAbilityShinespark_l328f58*>(self));
     if (self->state != self->next_state)
@@ -339,8 +340,8 @@ void fn_71003098b0(UnkTrailAura_l3098b0* self, f32 dt) {
                     self->door_open = false;
                 }
             } else {
+                UnkTrailSegment_l3098b0 segment(Flat_l3098b0(self->last), Flat_l3098b0(pos));
                 const Vector3 back = -(moved * (1.0f / (distance + 0.0001f)));
-                UnkTrailSegment_l3098b0 segment(Flat(self->last), Flat(pos));
                 UnkTrailQuery_l3098b0 query(self->last, &back);
                 if (tree && fn_7100d5c518(tree, 0x409, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
                     if (UnkTrailCollider_l3098b0* collider = Target(query.hit.object.ptr)) {

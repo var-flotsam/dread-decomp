@@ -48,14 +48,14 @@ struct UnkTU2508Vec3 {
 
 void fn_7100977974(UnkCharacterMovementHit_ovb0021* self, UnkMoveHitList_ovb0021* hits, void*, void*, void*,
                    UnkMoveContactState_ovb0021* state);
-Vector3 fn_7100949b7c(UnkMorphBallMovement_l949b7c* self);
-Vector3 fn_71010d252c(bool flag, const UnkContact_ovb0048* contact);
+base::math::Vector3 fn_7100949b7c(UnkMorphBallMovement_l949b7c* self);
+base::math::Vector3 fn_71010d252c(bool flag, const UnkContact_ovb0048* contact);
 void fn_7100872690(UnkInputComponent_l872690* self, f32 dt, void* arg, const UnkInputValueList_l872690* values,
                    bool a, bool b, bool reset, bool clear);
 void fn_710094de1c(UnkMorphBall_l94de1c* self, UnkBallHit_l94de1c* hit);
 bool fn_71010d9774(UnkRefHolder_l0d9774* self, UnkHolderArg_l0d9774* arg, bool flag);
 UnkTU2508Vec3 fn_7100d4ddb0(f32 target, const UnkTU2508Vec3* a, const UnkTU2508Vec3* b);
-void fn_71010db764(UnkBallMovement_l94e2f0* self);
+void fn_71010db764(char* p0);
 
 __attribute__((visibility("hidden"))) extern char g_unk_71727394b8[];
 
@@ -335,8 +335,8 @@ struct UnkBallMovement_l94e2f0 {
     }
 
     // Where the ground is looked for: into the floor while on a wall or ceiling, else down.
-    inline Vector3 ProbeDirection() const {
-        if (((IsAirMode_l94e2f0(mode) && !IsSticking()) || mode == 3) && floor.HasTarget())
+    inline Vector3 ProbeDirection(s32 current_mode) const {
+        if (((IsAirMode_l94e2f0(current_mode) && !IsSticking()) || mode == 3) && floor.HasTarget())
             return floor.into;
         return Vector3(0.0f, -1.0f, 0.0f);
     }
@@ -453,10 +453,11 @@ void fn_710094e2f0(UnkBallMovement_l94e2f0* self, UnkMoveHitList_ovb0021* hits, 
         UnkBallContact_l94e2f0 ground;
         bool found = self->field_0x2518 && !self->IsSticking();
         if (!found) {
+            UnkCharacterMovement* movement = context->movement;
+            const s32 mode = self->mode;
             u32 probe_mask = self->mask;
             const Vector3* position = &step->position;
-            UnkCharacterMovement* movement = context->movement;
-            Vector3 direction = self->ProbeDirection();
+            Vector3 direction = self->ProbeDirection(mode);
             found = fn_7100977e50(movement, self->vf_0x290(), 20.0f, FLT_MAX, 0.0f, probe_mask,
                                   reinterpret_cast<const base::math::CVector3D*>(position), nullptr,
                                   reinterpret_cast<UnkCollisionHit*>(&ground),
@@ -547,5 +548,5 @@ contact_done:
         }
     }
     if (self->mode != 5)
-        fn_71010db764(self);
+        fn_71010db764(reinterpret_cast<char*>(self));
 }

@@ -12,6 +12,7 @@
 #include "game/UnkShapeHit_A5_b68.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2577.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/UnkColliderResult.h"
 #include "types.h"
@@ -151,8 +152,8 @@ static inline void* FindObject_leea7b0(UnkGameManager* gm, const char* name, u64
     return fn_7100deba8c(gm, &id, &flags);
 }
 
-bool fn_7100eea7b0(UnkSubAreaMgr_leea7b0* self) {
-
+bool fn_7100eea7b0(void* manager) {
+    auto* self = static_cast<UnkSubAreaMgr_leea7b0*>(manager);
     void* zone = FindObject_leea7b0(g_unk_7101d47310, "LS_EmmyZone", 11, g_unk_71727bebb8);
     if (!zone || !self->field_0x3f0)
         return false;
@@ -172,9 +173,9 @@ bool fn_7100eea7b0(UnkSubAreaMgr_leea7b0* self) {
         if (result.bits & 1) {
             base::math::CVector2D centre = MakePoint_leea7b0(owner->Bounds().CentreX(), owner->Bounds().CentreY());
             UnkShapeHit_A5_b68 hit = fn_7100d572f8(tester, zone_shape, &centre, &g_unk_710164779c, 0);
-            inside = hit.flags & 1;
+            inside = (hit.flags & 1) != 0;
             if (inside)
-                return inside & 1;
+                return inside;
         }
     }
     return inside & 1;

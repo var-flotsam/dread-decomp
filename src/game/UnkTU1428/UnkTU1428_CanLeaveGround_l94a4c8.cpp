@@ -124,7 +124,7 @@ bool fn_710094a4c8(UnkJumpBall_l94a4c8* self) {
         return false;
     if (HasContact(self) && self->contact.values[4] < -0.98f && Accepts(self, &self->contact))
         return false;
-    if (fn_71009438e8(reinterpret_cast<UnkMorphBallDamp*>(self)) && self->field_0x2650 != 0.0f)
+    if (fn_71009438e8(reinterpret_cast<UnkMorphBallDamp*>(self)) && !(self->field_0x2650 == 0.0f))
         return false;
 
     return (HasContact(self) || self->mode != 1 || IsFloorClear(self)) && !fn_7100df5a4c(g_unk_7101d47310);
