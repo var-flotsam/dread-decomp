@@ -11,7 +11,9 @@ struct UnkGrappleRecord_l81cc58 {
 
 struct UnkRecords_l81cc58 {
     u32 count;
-    UnkGrappleRecord_l81cc58 items[16];
+    u8 storage[16 * sizeof(UnkGrappleRecord_l81cc58)];
+
+    UnkGrappleRecord_l81cc58* begin() { return reinterpret_cast<UnkGrappleRecord_l81cc58*>(storage); }
     s32 Remaining() const { return 16 - count; }
 };
 
@@ -26,14 +28,16 @@ struct UnkAddResult_l81cc58 {
     explicit UnkAddResult_l81cc58(u32 s) : status(s) {}
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 UnkAddResult_l81cc58 fn_710081cc58(UnkGrappleRecordList_l81cc58* self) {
-    UnkRecords_l81cc58& records = self->records;
-    s32 room = records.Remaining();
-    if (room < 1)
-        return UnkAddResult_l81cc58(2);
-    const void* source;  // unset in the original: the copy's source register is never loaded
-    fn_7100331c7c(&records.items[records.count], source);
-    records.count++;
-    return UnkAddResult_l81cc58(room == 1 ? 3 : 1);
+    s32 room = 16 - self->records.count;
+    if (room > 0) {
+        const void* source;  // unset in the original: the copy's source register is never loaded
+        fn_7100331c7c(&self->records.begin()[self->records.count], source);
+        ++self->records.count;
+        UnkAddResult_l81cc58 result(1);
+        if (room == 1)
+            result.status |= 2;
+        return result;
+    }
+    return UnkAddResult_l81cc58(2);
 }

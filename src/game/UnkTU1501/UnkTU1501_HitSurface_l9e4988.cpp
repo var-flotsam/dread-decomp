@@ -175,7 +175,12 @@ struct UnkGrappleTunable_l9e4988 {
 bool fn_71009790e8(UnkCharacterMovementSlots_b45a2* self, UnkMovementLinkTarget_b45a2** link);
 bool fn_71010dcab0(void*, UnkArg_l0dcab0* arg);
 bool fn_71010dca80(UnkMovementOwner_b45a3* self, const void* arg);
-void fn_71009e4f1c(void* movement, void* hits, void* step, void* state);
+struct UnkMovement_l9e4f1c;
+struct UnkContactList_l9e4f1c;
+struct UnkVelocity_l9e4f1c;
+struct UnkInput_l9e4f1c;
+void fn_71009e4f1c(UnkMovement_l9e4f1c* self, const UnkContactList_l9e4f1c* contacts,
+                   const UnkVelocity_l9e4f1c* velocity, const UnkInput_l9e4f1c* input);
 UnkAbility* fn_7100df5308(UnkPlayer* self);
 void fn_71002fded4(CAbilityComponent* self, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6);
 bool fn_71010d87a0(const f32* a, const f32* b, const UnkSizes_b0204* c, f32 t);
@@ -235,7 +240,9 @@ bool fn_71009e4988(UnkMovement_l9e4988* self, UnkHit_l9e4988* hit, UnkHitGroup_l
     if (surface.ignored || fn_71010dcab0(self, reinterpret_cast<UnkArg_l0dcab0*>(hit)))
         return false;
 
-    fn_71009e4f1c(self, hits, step, state);
+    fn_71009e4f1c(reinterpret_cast<UnkMovement_l9e4f1c*>(self), reinterpret_cast<const UnkContactList_l9e4f1c*>(hits),
+                  reinterpret_cast<const UnkVelocity_l9e4f1c*>(step),
+                  reinterpret_cast<const UnkInput_l9e4f1c*>(state));
     bool solid = fn_71010dca80(reinterpret_cast<UnkMovementOwner_b45a3*>(self), hit);
     UnkAbilityState_l9e4988* ability =
         reinterpret_cast<UnkAbilityOwner_l9e4988*>(fn_7100df5308(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310)))

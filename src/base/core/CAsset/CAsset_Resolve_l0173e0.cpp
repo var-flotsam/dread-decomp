@@ -64,8 +64,10 @@ struct UnkPathTable_l0173e0 {
     u8 data[0x30];
 };
 
+struct UnkResKey;
+
 // The path the table holds for the key's string id, or `fallback` when it has none.
-AssetID fn_710001b870(UnkPathTable_l0173e0* table, const AssetID* key, const CFilePathStrId* fallback);
+AssetID fn_710001b870(UnkPathTable_l0173e0* table, const UnkResKey* key, const CFilePathStrId* fallback);
 
 struct UnkAssetResolver_l0173e0 {
     u8 pad_0x0[0x18];
@@ -103,10 +105,10 @@ UnkAssetResRef fn_71000173e0(UnkAssetResolver_l0173e0* self, const AssetID* key)
     if (known) {
         ids.path = key->path;
     } else {
-        ids = fn_710001b870(&self->table, key, &g_empty_file_path_id);
+        ids = fn_710001b870(&self->table, reinterpret_cast<const UnkResKey*>(key), &g_empty_file_path_id);
         if (!(ids.id.data != &g_string_pool->empty && ids.path.data != &g_file_path_pool->empty)) {
             if (self->fallback_table)
-                ids = fn_710001b870(self->fallback_table, key, &g_empty_file_path_id);
+                ids = fn_710001b870(self->fallback_table, reinterpret_cast<const UnkResKey*>(key), &g_empty_file_path_id);
         }
     }
     if (ids.id.data != &g_string_pool->empty && ids.path.data != &g_file_path_pool->empty)

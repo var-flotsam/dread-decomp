@@ -243,8 +243,14 @@ static_assert(__builtin_offsetof(UnkMorphMovement_l94cad8, field_0x25f4) == 0x25
 
 u32 fn_71010da6c0(UnkMorphMovement_l94cad8* self, UnkHit_l94cad8* hit, void* hits, void* b, void* step, void* start,
                   UnkMoveState_l94cad8* state);
-void fn_710094d310(UnkMorphMovement_l94cad8* self, UnkHit_l94cad8* hit, void* hits, void* b, void* step, void* start,
-                   UnkMoveState_l94cad8* state);
+struct UnkSlideMovement_l94d310;
+struct UnkSlideContact_l94d310;
+struct UnkSlideHits_l94d310;
+struct UnkSlideFrom_l94d310;
+struct UnkSlidePath_l94d310;
+struct UnkSlideState_l94d310;
+u32 fn_710094d310(UnkSlideMovement_l94d310* self, UnkSlideContact_l94d310* contact, UnkSlideHits_l94d310* hits, void* b,
+                  UnkSlideFrom_l94d310* from, UnkSlidePath_l94d310* path, UnkSlideState_l94d310* state);
 bool fn_71009790e8(UnkCharacterMovementSlots_b45a2* self, UnkMovementLinkTarget_b45a2** link);
 bool fn_71010dcab0(void*, UnkArg_l0dcab0* arg);
 bool fn_710094d5b4(UnkMorphBall_d5b4* self, UnkMorphBallHit_d5b4* hit);
@@ -374,7 +380,9 @@ bool fn_710094cad8(UnkMorphMovement_l94cad8* self, UnkHit_l94cad8* hit, void* hi
     }
 
     self->field_0x25f4 = state->field_0x2c;
-    fn_710094d310(self, hit, hits, b, step, start, state);
+    fn_710094d310(reinterpret_cast<UnkSlideMovement_l94d310*>(self), reinterpret_cast<UnkSlideContact_l94d310*>(hit),
+                  static_cast<UnkSlideHits_l94d310*>(hits), b, static_cast<UnkSlideFrom_l94d310*>(step),
+                  static_cast<UnkSlidePath_l94d310*>(start), reinterpret_cast<UnkSlideState_l94d310*>(state));
 
     ReflectedObject* group = hit->object.ptr->thing->component;
     if (IsKindOf<fn_7100ca0484>(group)) {

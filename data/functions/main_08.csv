@@ -1,5 +1,5 @@
 address,size,name,name_source,subsystem,status
-0x71008008b0,1224,fn_71008008b0,unknown,game/components?,U
+0x71008008b0,1224,fn_71008008b0,unknown,game/components?,O
 0x7100800d78,1484,fn_7100800d78,unknown,game/components?,O
 0x7100801344,472,fn_7100801344,unknown,game/components?,O
 0x710080151c,1520,fn_710080151c,unknown,game/components?,O
@@ -509,7 +509,7 @@ address,size,name,name_source,subsystem,status
 0x710081c834,676,fn_710081c834,unknown,game/components?,m
 0x710081cad8,192,fn_710081cad8,unknown,game/components?,O
 0x710081cb98,192,fn_710081cb98,unknown,game/components?,O
-0x710081cc58,116,fn_710081cc58,unknown,game/components?,m
+0x710081cc58,116,fn_710081cc58,unknown,game/components?,O
 0x710081ccd0,6468,fn_710081ccd0,unknown,game/components?,m
 0x710081e620,3788,fn_710081e620,unknown,game/components?,m
 0x710081f4f0,2508,fn_710081f4f0,unknown,game/components?,m
@@ -4436,7 +4436,7 @@ address,size,name,name_source,subsystem,status
 0x71008dbbb8,36,fn_71008dbbb8,unknown,game/components?,O
 0x71008dbbdc,204,fn_71008dbbdc,unknown,game/components?,O
 0x71008dbca8,192,fn_71008dbca8,unknown,game/components?,O
-0x71008dbd68,116,fn_71008dbd68,unknown,game/components?,m
+0x71008dbd68,116,fn_71008dbd68,unknown,game/components?,O
 0x71008dbddc,348,fn_71008dbddc,unknown,game/components?,O
 0x71008dbf38,20,base::reflection::ValueOps<CDoorLifeComponent::SState>::Equals,reflection,engine/reflection,O
 0x71008dbf4c,8,base::reflection::ValueOps<CDoorLifeComponent::SState>::Hash,reflection,engine/reflection,O

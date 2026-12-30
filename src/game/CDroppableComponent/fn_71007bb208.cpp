@@ -16,17 +16,9 @@ struct UnkDropEntry_l7bb208 {
 
 struct UnkDropArray_l7bb208 {
     u32 count;
-    UnkDropEntry_l7bb208 items[32];
+    u8 storage[32 * sizeof(UnkDropEntry_l7bb208)];
 
-    UnkVisitResult_b0040 Add(const UnkDropEntry_l7bb208& entry) {
-        s32 free = (s32)(32 - count);
-        if (free > 0) {
-            new (&items[count]) UnkDropEntry_l7bb208(entry);
-            ++count;
-            return UnkVisitResult_b0040(free == 1 ? 3 : 1);
-        }
-        return UnkVisitResult_b0040(2);
-    }
+    UnkDropEntry_l7bb208* begin() { return reinterpret_cast<UnkDropEntry_l7bb208*>(storage); }
 };
 
 struct UnkDropList_l7bb208 {
@@ -36,7 +28,15 @@ struct UnkDropList_l7bb208 {
 #pragma pack(pop)
 static_assert(sizeof(UnkDropEntry_l7bb208) == 0x48, "entry");
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 UnkVisitResult_b0040 fn_71007bb208(UnkDropList_l7bb208* self, const UnkDropEntry_l7bb208& entry) {
-    return self->array.Add(entry);
+    s32 free = 32 - self->array.count;
+    if (free > 0) {
+        new (&self->array.begin()[self->array.count]) UnkDropEntry_l7bb208(entry);
+        ++self->array.count;
+        UnkVisitResult_b0040 result(1);
+        if (free == 1)
+            result.value |= 2;
+        return result;
+    }
+    return UnkVisitResult_b0040(2);
 }

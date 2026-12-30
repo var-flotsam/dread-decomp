@@ -2,6 +2,7 @@
 // every shared constant that the program has: the texture count, the tints, the fog, the depth bias, the decal
 // fades and the four nearest lights.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/Matrix44.h"
 #include "game/UnkDecalFades_l1d36bc.h"
 #include "game/UnkDepthBias_l1d36bc.h"
 #include "game/UnkTU180.h"
@@ -78,7 +79,10 @@ static inline const UnkDecalFades_l1d36bc* DecalFades() {
     return reinterpret_cast<const UnkDecalFades_l1d36bc*>(g_unk_716e352450);
 }
 
-void fn_71001d3d64(UnkGfx_l1d36bc* self, u32 slot, UnkTexture_l1d36bc* texture, const void* sampler);
+struct UnkGfx_l1d3d64;
+struct UnkLightEntry_l1d3d64;
+void fn_71001d3d64(UnkGfx_l1d3d64* self, u32 index, const UnkLightEntry_l1d3d64* entry,
+                   const base::math::Matrix44* matrix);
 
 static inline f32 Max(f32 a, f32 b) { return a > b ? a : b; }
 
@@ -86,7 +90,9 @@ void fn_71001d36bc(UnkGfx_l1d36bc* self, UnkObject_l1d36bc* object) {
     UnkShadeState_l1d36bc& shade = self->shade;
     shade.slot = 0;
     for (u32 i = 0; i < shade.texture_count && shade.slot < 7; ++i) {
-        fn_71001d3d64(self, shade.slot, &shade.textures[i], object->field_0x20);
+        fn_71001d3d64(reinterpret_cast<UnkGfx_l1d3d64*>(self), shade.slot,
+                      reinterpret_cast<const UnkLightEntry_l1d3d64*>(&shade.textures[i]),
+                      reinterpret_cast<const base::math::Matrix44*>(object->field_0x20));
         ++shade.slot;
     }
     if (!shade.program)

@@ -134,7 +134,6 @@ static inline const char* Text_l0988a0(const CRntString* string) {
     return text ? text : g_empty_text;
 }
 
-// NON_MATCHING(minor): the second list's counter and node are in each other's registers.
 int fn_71010988a0(lua_State* L) {
     UnkLuaNameList_l0988a0 names;
     UnkLuaNameList_l0988a0 tunables;

@@ -1282,7 +1282,7 @@ address,size,name,name_source,subsystem,status
 0x7101156238,292,fn_7101156238,unknown,game/components?,O
 0x710115635c,316,CFXComponent_ShowRandomNodeOfNamedEffect,inferred,game/components?,O
 0x7101156498,4,fn_7101156498,unknown,game/components?,O
-0x710115649c,876,fn_710115649c,unknown,game/components?,U
+0x710115649c,876,fn_710115649c,unknown,game/components?,O
 0x7101156808,508,CFXComponent_SwitchMaterialEffectsOnMaterialChange,inferred,game/components?,O
 0x7101156a04,36,fn_7101156a04,unknown,game/components?,O
 0x7101156a28,156,fn_7101156a28,unknown,game/components?,O
@@ -1696,7 +1696,7 @@ address,size,name,name_source,subsystem,status
 0x7101172de0,336,fn_7101172de0,unknown,game/components?,O
 0x7101172f30,16,fn_7101172f30,unknown,game/components?,O
 0x7101172f40,872,fn_7101172f40,unknown,game/components?,O
-0x71011732a8,708,fn_71011732a8,unknown,game/components?,U
+0x71011732a8,708,fn_71011732a8,unknown,game/components?,m
 0x710117356c,24,fn_710117356c,unknown,game/components?,O
 0x7101173584,28,fn_7101173584,unknown,game/components?,O
 0x71011735a0,24,fn_71011735a0,unknown,game/components?,O
@@ -3523,7 +3523,7 @@ address,size,name,name_source,subsystem,status
 0x71011e2cac,308,fn_71011e2cac,unknown,game/components?,O
 0x71011e2de0,640,fn_71011e2de0,unknown,unknown,U
 0x71011e3060,420,fn_71011e3060,unknown,unknown,m
-0x71011e3204,420,fn_71011e3204,unknown,unknown,U
+0x71011e3204,420,fn_71011e3204,unknown,unknown,O
 0x71011e33a8,188,fn_71011e33a8,unknown,game/components?,m
 0x71011e3464,1728,fn_71011e3464,unknown,game/player?,U
 0x71011e3b24,1228,fn_71011e3b24,unknown,gui?,O

@@ -19,7 +19,8 @@ struct UnkUnit32Object_b65a1;
 struct UnkModelUpdater_l1729b4;
 struct UnkAnimationComponent;
 
-void fn_71011732a8(UnkModelUpdater_l1729b4* self);
+struct UnkModelUpdater_l1732a8;
+void fn_71011732a8(UnkModelUpdater_l1732a8* self, f32 dt);
 void fn_71011727e8(UnkModelUpdater_l1729b4* self);
 void fn_7101172f40(UnkWobble_l172f40* self, f32 dt);
 void fn_7100025cf0(UnkUnit32Object_b65a1* self, bool flag);
@@ -97,7 +98,7 @@ static inline void Add_l1729b4(Vector3& to, const Vector3& v) {
 }
 
 void fn_71011729b4(UnkModelUpdater_l1729b4* self, f32 dt, bool changed) {
-    fn_71011732a8(self);
+    fn_71011732a8(reinterpret_cast<UnkModelUpdater_l1732a8*>(self), dt);
     fn_71011727e8(self);
     Vector3 position(0.0f, 0.0f, 0.0f);
     Vector3 angle(0.0f, 0.0f, 0.0f);

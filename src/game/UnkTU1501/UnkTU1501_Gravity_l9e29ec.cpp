@@ -25,6 +25,14 @@ static inline bool InGrappleTrack(UnkSamusMovement_l9e13b4* self) {
     return anim && fn_710117b348(anim, fn_7100d001f8());
 }
 
+static inline base::math::Vector3 Scaled_l9e29ec(const base::math::Vector3& v, f32 scale) {
+    base::math::Vector3 out;
+    out.x = v.x * scale;
+    out.y = v.y * scale;
+    out.z = v.z * scale;
+    return out;
+}
+
 static const f32 kGravity = 3700.0f;
 
 void fn_71009e29ec(UnkSamusMovement_l9e13b4* self, const base::math::Vector3* normal) {
@@ -69,12 +77,10 @@ void fn_71009e29ec(UnkSamusMovement_l9e13b4* self, const base::math::Vector3* no
     f32 dx = dz;
     if (self->sliding && !self->field_0x6f4) {
         f32 dot = dx * normal->x + normal->y * dy + dx * normal->z;
-        f32 px = normal->x * dot;
-        f32 py = normal->y * dot;
-        f32 pz = normal->z * dot;
-        dz = dz - pz;
-        dx = dx - px;
-        dy = dy - py;
+        const base::math::Vector3 along = Scaled_l9e29ec(*normal, dot);
+        dz = dz - along.z;
+        dx = dx - along.x;
+        dy = dy - along.y;
     }
     UnkVec3_l9e29ec v = self->velocity;
     self->velocity = {dx + v.x, dy + v.y, dz + v.z};

@@ -9,7 +9,9 @@ struct UnkElem_0x30 {
 
 struct UnkFixedList_l2a7298 {
     u32 count;
-    UnkElem_0x30 items[128];
+    u8 storage[128 * sizeof(UnkElem_0x30)];
+
+    UnkElem_0x30* begin() { return reinterpret_cast<UnkElem_0x30*>(storage); }
 };
 
 struct UnkOwner_l2a7298 {
@@ -24,15 +26,17 @@ struct UnkAppendResult_l2a7298 {
     UnkAppendResult_l2a7298(const UnkAppendResult_l2a7298& o) : code(o.code) {}
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 UnkAppendResult_l2a7298 fn_71002a7298(UnkOwner_l2a7298* self, const UnkElem_0x30* e) {
-    UnkFixedList_l2a7298* l = &self->list;
-    s32 room = (s32)(128u - l->count);
-    if (room < 1)
-        return UnkAppendResult_l2a7298(2);
-    UnkElem_0x30* d = &l->items[l->count];
-    for (int i = 0; i < 12; ++i)
-        d->words[i] = e->words[i];
-    l->count += 1;
-    return UnkAppendResult_l2a7298(room == 1 ? 3 : 1);
+    s32 room = 128 - self->list.count;
+    if (room > 0) {
+        UnkElem_0x30* d = &self->list.begin()[self->list.count];
+        for (int i = 0; i < 12; ++i)
+            d->words[i] = e->words[i];
+        ++self->list.count;
+        UnkAppendResult_l2a7298 result(1);
+        if (room == 1)
+            result.code |= 2;
+        return result;
+    }
+    return UnkAppendResult_l2a7298(2);
 }

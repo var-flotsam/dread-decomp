@@ -48,8 +48,10 @@ struct UnkMinimapLayers_e9336c {
     u8 field_0x6230[0x28];
 };
 
-void fn_7100e9e164(UnkMinimapManager_e9336c* self, void* layer, u32 kind);
-void fn_7100ea1d78(UnkMinimapManager_e9336c* self);
+struct UnkMinimapManager_le9e164;
+struct UnkMinimapManager_lea1d78;
+void fn_7100e9e164(UnkMinimapManager_le9e164* self, void* layer, u32 kind);
+void fn_7100ea1d78(UnkMinimapManager_lea1d78* self);
 void fn_7100ea10f0(UnkMinimapManager_e9336c* self);
 void fn_7100ea03d0(UnkMinimapManager_e9336c* self);
 void fn_7100e95f60(UnkMinimapManager_e9336c* self);
@@ -112,13 +114,13 @@ void fn_7100e9336c(UnkMinimapManager_e9336c* self) {
     self->scale = alpha;
     self->alpha = !(alpha <= 0.5f) ? (!(alpha >= 3.3f) ? alpha : 3.3f) : 0.5f;
 
-    fn_7100e9e164(self, Layers(self)->field_0x61e0, 8);
-    fn_7100ea1d78(self);
-    fn_7100e9e164(self, Layers(self)->field_0x6168, 5);
-    fn_7100e9e164(self, Layers(self)->field_0x6190, 6);
-    fn_7100e9e164(self, Layers(self)->field_0x61b8, 7);
-    fn_7100e9e164(self, Layers(self)->field_0x6208, 2);
-    fn_7100e9e164(self, Layers(self)->field_0x6230, 3);
+    fn_7100e9e164(reinterpret_cast<UnkMinimapManager_le9e164*>(self), Layers(self)->field_0x61e0, 8);
+    fn_7100ea1d78(reinterpret_cast<UnkMinimapManager_lea1d78*>(self));
+    fn_7100e9e164(reinterpret_cast<UnkMinimapManager_le9e164*>(self), Layers(self)->field_0x6168, 5);
+    fn_7100e9e164(reinterpret_cast<UnkMinimapManager_le9e164*>(self), Layers(self)->field_0x6190, 6);
+    fn_7100e9e164(reinterpret_cast<UnkMinimapManager_le9e164*>(self), Layers(self)->field_0x61b8, 7);
+    fn_7100e9e164(reinterpret_cast<UnkMinimapManager_le9e164*>(self), Layers(self)->field_0x6208, 2);
+    fn_7100e9e164(reinterpret_cast<UnkMinimapManager_le9e164*>(self), Layers(self)->field_0x6230, 3);
     fn_7100ea10f0(self);
     fn_7100ea03d0(self);
 

@@ -761,10 +761,6 @@ const base::global::CStrId& fn_7100304140() {
     static base::global::CStrId s_id("EnergyWave", true);
     return s_id;
 }
-const base::global::CStrId& fn_7100308c74() {
-    static base::global::CStrId s_id("GhostAura", true);
-    return s_id;
-}
 struct UnkRefl_fn_710030a820;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_710030a820> {
@@ -3297,6 +3293,11 @@ struct base::reflection::UnkReflStatic<UnkRefl_fn_710089a1b0> {
     static const CClass* type() { return fn_71007e6074(); }
     static bool is_a(const CClass* c, const CClass* b) { return fn_710009d50c(c, b); }
 };
+struct UnkRefl_fn_710089af3c;
+template <>
+struct base::reflection::UnkReflStatic<UnkRefl_fn_710089af3c> {
+    static constexpr const char* name = "ACTIVATABLE_BY_PROJECTILE";
+};
 template const base::reflection::AttributeKey& base::reflection::refl_GetHashedAttrKey<UnkRefl_fn_7100005070>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetAttrKey<UnkRefl_fn_7100007e80>();
 template const base::reflection::AttributeKey& base::reflection::refl_GetHashedAttrKey<UnkRefl_fn_710000bf80>();
@@ -3780,3 +3781,4 @@ template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<Unk
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100898550>();
 template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100899610>(void*);
 template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710089a1b0>(void*);
+template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710089af3c>();

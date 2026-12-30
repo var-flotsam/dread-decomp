@@ -12,8 +12,6 @@ struct UnkObj_7100b34b44 {
     void* At(u32 offset) { return reinterpret_cast<u8*>(this) + offset; }
 };
 
-// NON_MATCHING(minor): from the second push on, the pushed address and the new capacity swap
-// registers (x21 and x22).
 void fn_7100b34b44(UnkObj_7100b34b44* self) {
     self->list.count = 0;
     self->list.PushBack(self->At(0x2e0));

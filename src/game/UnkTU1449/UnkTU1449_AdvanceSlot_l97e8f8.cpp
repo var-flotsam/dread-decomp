@@ -16,16 +16,9 @@ struct UnkStatus_l97e8f8 {
 
 struct UnkSlotList_l97e8f8 {
     u32 used;
-    UnkTarget_l9f0c34 slots[4];
+    u8 storage[4 * sizeof(UnkTarget_l9f0c34)];
 
-    UnkStatus_l97e8f8 Add(const UnkTarget_l9f0c34& slot) {
-        s32 remaining = 4 - used;
-        if (remaining < 1)
-            return UnkStatus_l97e8f8(2);
-        new (&slots[used]) UnkTarget_l9f0c34(slot);
-        ++used;
-        return UnkStatus_l97e8f8(remaining == 1 ? 3 : 1);
-    }
+    UnkTarget_l9f0c34* begin() { return reinterpret_cast<UnkTarget_l9f0c34*>(storage); }
 };
 
 struct UnkSlotTable_l97e8f8 {
@@ -33,7 +26,15 @@ struct UnkSlotTable_l97e8f8 {
     UnkSlotList_l97e8f8 list;
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 UnkStatus_l97e8f8 fn_710097e8f8(UnkSlotTable_l97e8f8* self, const UnkSlot_l97e8f8& slot) {
-    return self->list.Add(reinterpret_cast<const UnkTarget_l9f0c34&>(slot));
+    s32 remaining = 4 - self->list.used;
+    if (remaining > 0) {
+        new (&self->list.begin()[self->list.used]) UnkTarget_l9f0c34(reinterpret_cast<const UnkTarget_l9f0c34&>(slot));
+        ++self->list.used;
+        UnkStatus_l97e8f8 result(1);
+        if (remaining == 1)
+            result.value |= 2;
+        return result;
+    }
+    return UnkStatus_l97e8f8(2);
 }

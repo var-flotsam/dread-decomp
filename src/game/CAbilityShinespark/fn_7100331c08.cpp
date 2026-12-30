@@ -21,13 +21,15 @@ struct UnkTargetList_l331c08 {
     UnkFixedList_l331c08<UnkAimTarget, 8> targets;  // 0x8
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 UnkVisitResult_b0040 fn_7100331c08(UnkTargetList_l331c08* self, const UnkAimTarget& target) {
-    u32 count = self->targets.count;
-    s32 free = 8 - count;
-    if (free <= 0)
-        return 2;
-    new (&self->targets.begin()[count]) UnkAimTarget(target);
-    self->targets.count++;
-    return free == 1 ? 3 : 1;
+    s32 free = 8 - self->targets.count;
+    if (free > 0) {
+        new (&self->targets.begin()[self->targets.count]) UnkAimTarget(target);
+        ++self->targets.count;
+        UnkVisitResult_b0040 result(1);
+        if (free == 1)
+            result.value |= 2;
+        return result;
+    }
+    return UnkVisitResult_b0040(2);
 }

@@ -30,7 +30,6 @@ struct UnkMarkerShape_eb8a20 {
     CRntVector<u16> indices;        // 0x28
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100eb8a20(UnkMinimapDrawList* lists0, UnkMinimapDrawList* lists3, UnkMinimapDrawList* lists1,
                    const void* shape, const UnkMinimapMarkerColor& color, const UnkMinimapMarkerArg& arg) {
     if (!shape)

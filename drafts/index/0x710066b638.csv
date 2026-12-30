@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710066b638,4096,drafts/game/CRodotukSuckAttack/CRodotukSuckAttack_Update_l66b638.cpp,registers or order,99.5,5,laneb12,99.5%; same size; opcodes 100% in order. Two spots left: the release radius (original fmul s1;s1;s9 / fmul s2;

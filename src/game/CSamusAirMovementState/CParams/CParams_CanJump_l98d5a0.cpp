@@ -1,6 +1,6 @@
 // CSamusAirMovementState::CParams's unit (tools/tu_map.py unit 1455): whether another jump may start in the
 // air. The movement (+0x38) must allow it (fn_71009e75e8) with nothing left at +0x51ac, and the game manager
-// must not block it. With the tunable's flag (+0x23) it may; otherwise, with ITEM_DOUBLE_JUMP (and the
+// must not block it. With the tunable's bAllowKickJumpWithSpaceJump it may; otherwise, with ITEM_DOUBLE_JUMP (and the
 // manager's byte at +0x430 clear) or ITEM_SPACE_JUMP in the owner's (+0x30) inventory (+0x270), the player's
 // state fn_7100df5874 decides.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -10,18 +10,14 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1501.h"
+#include "reflected/CSamusAirMovementState/CTunableSamusAirMovementState.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
 
 struct UnkInventory;
 struct UnkPlayer;
 
-// The air movement state's tunable.
-struct UnkAirTunable_l98d5a0 {
-    u8 pad_0x0[0x23];
-    bool free_jumps;  // 0x23
-};
-extern UnkAirTunable_l98d5a0 g_tunable_samus_air_movement_state;
+extern CSamusAirMovementState::CTunableSamusAirMovementState g_tunable_samus_air_movement_state;
 
 // The game manager's bytes that this function reads.
 struct UnkManagerFlags_l98d5a0 {
@@ -81,7 +77,7 @@ bool fn_710098d5a0(UnkAirParams_l98d5a0* self) {
     if (!self->MovementAllowsJump())
         return false;
     bool allowed = ManagerFlags()->AllowsJump();
-    if (!allowed || g_tunable_samus_air_movement_state.free_jumps)
+    if (!allowed || g_tunable_samus_air_movement_state.bAllowKickJumpWithSpaceJump)
         return allowed;
     if (fn_71011428bc(self->owner->inventory, Qid_l98d5a0(g_unk_717275a898)) && !ManagerFlags()->field_0x430)
         return fn_7100df5874(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310));
