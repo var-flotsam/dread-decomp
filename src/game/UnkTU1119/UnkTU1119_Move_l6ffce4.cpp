@@ -6,6 +6,7 @@
 
 #include "base/math/CVector.h"
 #include "game/UnkTU1118.h"
+#include "game/UnkXformNode.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -18,7 +19,8 @@ struct UnkEntryList_b69a4;
 
 bool fn_7100700594(UnkAimOwner_b0197* self, f32 threshold);
 UnkEntryList_b69a4* fn_71006fe07c(UnkUnit1118Object_b69a4* self, UnkEntryList_b69a4* from, s32 index);
-void fn_7100700734(UnkTU1119_l6ff9c4* self, f32 dt, CVector2D* pos, f32 strength, u32 mask);
+struct UnkSelf_l700734;
+void fn_7100700734(UnkSelf_l700734* self, const CVector2D* pos, u32 mask, f32 scale, f32 strength);
 
 // An entry of a path: slot 3 gives its position.
 struct UnkPathEntry_l6ffce4 {
@@ -34,13 +36,9 @@ struct UnkOwnerCollider_l6ffce4 {
 };
 
 struct UnkOwnerActor_l6ffce4 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-    u8 pad_0x68[0x1b0];
+    u8 pad_0x0[0x38];
+    Transform transform;  // 0x38
+    u8 pad_0x94[0x218 - 0x94];
     UnkOwnerCollider_l6ffce4* collider;  // 0x218
 };
 
@@ -126,15 +124,17 @@ static_assert(__builtin_offsetof(UnkMover_l6ffce4, max_speed) == 0x12cc0, "layou
 static_assert(__builtin_offsetof(UnkMover_l6ffce4, turn_steers) == 0x12dbd, "layout");
 static_assert(__builtin_offsetof(UnkMover_l6ffce4, velocity_x) == 0x12e20, "layout");
 
+// Takes the value of an override that is set.
+static inline void Override(bool has, const f32& value, f32& out) {
+    if (has)
+        out = value;
+}
+
 // How fast the object may go and how hard it may speed up.
 struct UnkLimits_l6ffce4 {
     f32 speed;
     f32 acceleration;
 };
-
-static inline void CopyLimits(UnkLimits_l6ffce4& to, const UnkLimits_l6ffce4& from) {
-    to = from;
-}
 
 static inline f32 LengthSq(f32 x, f32 y) {
     return x * x + y * y;
@@ -182,20 +182,23 @@ void fn_71006ffce4(UnkMover_l6ffce4* self, f32 dt, CVector2D* pos) {
         dir = Vec2(dir.x / dist, dir.y / dist);
 
     UnkLimits_l6ffce4 limits;
-    limits.speed = (self->has_max_speed ? self->max_speed : 0.0f);
-    self->desired_x = dir.x * limits.speed;
-    self->desired_y = dir.y * limits.speed;
-    limits.acceleration = (self->has_acceleration ? self->acceleration : 0.0f);
+    limits.speed = 0.0f;
+    Override(self->has_max_speed, self->max_speed, limits.speed);
+    const f32 max_speed = limits.speed;
+    self->desired_x = dir.x * max_speed;
+    self->desired_y = dir.y * max_speed;
+    limits.acceleration = 0.0f;
+    Override(self->has_acceleration, self->acceleration, limits.acceleration);
+    f32 acceleration = limits.acceleration;
     f32 turn_factor = (self->has_turn_factor ? self->turn_factor : 1.0f);
     f32 turn_threshold = (self->has_turn_threshold ? self->turn_threshold : 0.0f);
     u8 turn_steers = (self->has_turn_steers ? self->turn_steers : 0);
 
-    UnkLimits_l6ffce4 applied;
     CVector2D change;
     if (fn_7100700594(reinterpret_cast<UnkAimOwner_b0197*>(self), turn_threshold)) {
         // Turning: steers on or brakes.
-        limits.acceleration *= turn_factor;
-        CopyLimits(applied, limits);
+        acceleration *= turn_factor;
+        limits.acceleration = acceleration;
         if (turn_steers) {
             change = ToDesired(self, dt);
         } else {
@@ -203,31 +206,34 @@ void fn_71006ffce4(UnkMover_l6ffce4* self, f32 dt, CVector2D* pos) {
             f32 speed = Length(self->velocity_x, self->velocity_y);
             if (speed != 0.0f)
                 brake = Vec2(brake.x / speed, brake.y / speed);
-            change = Vec2(limits.acceleration * brake.x, limits.acceleration * brake.y);
+            change = Vec2(acceleration * brake.x, acceleration * brake.y);
         }
     } else {
         change = ToDesired(self, dt);
         u8 slows_near = (self->has_slows_near ? self->slows_near : 0);
         u8 slows_waiting = (self->has_slows_waiting ? self->slows_waiting : 0);
         if (slows_near) {
-            f32 slow_dist_sq = (self->has_slow_dist_sq ? self->slow_dist_sq : 0.0f);
-            if (dist_sq < slow_dist_sq && dir.x * self->velocity_x + dir.y * self->velocity_y < 0.95f) {
-                limits.acceleration *= (self->has_slow_factor ? self->slow_factor : 0.0f);
+            const f32 along = dir.x * self->velocity_x + dir.y * self->velocity_y;
+            f32 slow_dist_sq = 0.0f;
+            Override(self->has_slow_dist_sq, self->slow_dist_sq, slow_dist_sq);
+            if (along < 0.95f && dist_sq < slow_dist_sq) {
+                acceleration *= (self->has_slow_factor ? self->slow_factor : 0.0f);
+                limits.acceleration = acceleration;
             } else if (slows_waiting && LengthSq(self->field_0xe4.x, self->field_0xe4.y) < slow_dist_sq) {
-                limits.speed *= 0.5f;
-                limits.acceleration *= (self->has_slow_factor ? self->slow_factor : 0.0f);
+                limits.speed = max_speed * 0.5f;
+                acceleration *= (self->has_slow_factor ? self->slow_factor : 0.0f);
+                limits.acceleration = acceleration;
             }
         }
 
-        CopyLimits(applied, limits);
         if ((self->has_circles ? self->circles : 0)) {
             f32 circle_acceleration = (self->has_circle_acceleration ? self->circle_acceleration : 1.0f);
             f32 circle_speed = (self->has_circle_speed ? self->circle_speed : 1.0f);
             if (self->item_ready && self->entry_index != static_cast<s32>(0x80000001)) {
                 CVector2D from;
                 {
-                    CVector3D position = {self->owner->x, self->owner->y, self->owner->z};
-                    fn_710007b430(&from, &position);
+                    base::math::Vector3 position = self->owner->transform.GetTranslation();
+                    fn_710007b430(&from, reinterpret_cast<const CVector3D*>(&position));
                 }
                 UnkPathEntry_l6ffce4* entry = reinterpret_cast<UnkPathEntry_l6ffce4*>(fn_71006fe07c(
                     reinterpret_cast<UnkUnit1118Object_b69a4*>(self),
@@ -235,11 +241,14 @@ void fn_71006ffce4(UnkMover_l6ffce4* self, f32 dt, CVector2D* pos) {
                     self->entry_index));
                 CVector2D center;
                 fn_710007b430(&center, entry->vf_0x18());
-                f32 dx = self->point.x - center.x;
-                f32 dy = self->point.y - center.y;
+                const f32 px = self->point.x;
+                const f32 py = self->point.y;
+                f32 dy = py - center.y;
+                f32 dx = px - center.x;
                 f32 cross = dy * (from.x - center.x) - dx * (from.y - center.y);
                 if (!IsNearZero(cross, 0.1f)) {
                     // Pushes sideways, to the side of the entry it is already on.
+                    const f32 speed = limits.speed;
                     CVector2D side;
                     if (cross > 0.0f)
                         side = Vec2(-dy, dx);
@@ -247,8 +256,8 @@ void fn_71006ffce4(UnkMover_l6ffce4* self, f32 dt, CVector2D* pos) {
                         side = Vec2(dy, -dx);
                     else
                         side = Vec2(0.0f, 0.0f);
-                    applied.speed = circle_speed * applied.speed;
-                    applied.acceleration = limits.acceleration * circle_acceleration;
+                    limits.acceleration = acceleration * circle_acceleration;
+                    limits.speed = circle_speed * speed;
                     Normalize(side.x, side.y);
                     change.x += circle_acceleration * side.x;
                     change.y += circle_acceleration * side.y;
@@ -258,45 +267,54 @@ void fn_71006ffce4(UnkMover_l6ffce4* self, f32 dt, CVector2D* pos) {
     }
 
     f32 amount = Length(change.x, change.y);
-    if (amount > applied.acceleration && amount != 0.0f) {
-        f32 scale = applied.acceleration / amount;
+    if (amount > limits.acceleration && amount != 0.0f) {
+        f32 scale = limits.acceleration / amount;
         change = Vec2(change.x * scale, change.y * scale);
     }
-    self->velocity_x += change.x * dt;
-    self->velocity_y += change.y * dt;
+    const CVector2D step = Vec2(change.x * dt, change.y * dt);
+    self->velocity_x += step.x;
+    self->velocity_y += step.y;
 
     u8 collides = (self->has_collides ? self->collides : 0);
     f32 collide_dist_sq = (self->has_collide_dist_sq ? self->collide_dist_sq : 0.0f);
     if (collides && dist_sq > collide_dist_sq) {
         UnkOwnerCollider_l6ffce4* collider = self->owner->collider;
-        if (collider)
-            fn_7100700734(reinterpret_cast<UnkTU1119_l6ff9c4*>(self), dt, pos, limits.acceleration * (self->has_collide_factor ? self->collide_factor : 0.0f), collider->mask);
+        if (collider) {
+            const f32 strength = acceleration * (self->has_collide_factor ? self->collide_factor : 0.0f);
+            fn_7100700734(reinterpret_cast<UnkSelf_l700734*>(self), pos, collider->mask, dt, strength);
+        }
     }
     if ((self->has_avoids ? self->avoids : 0)) {
         f32 avoid_factor = (self->has_avoid_factor ? self->avoid_factor : 0.0f);
-        fn_7100700734(reinterpret_cast<UnkTU1119_l6ff9c4*>(self), dt, pos, limits.acceleration * avoid_factor, (self->has_avoid_mask ? self->avoid_mask : 0));
+        u32 avoid_mask = (self->has_avoid_mask ? self->avoid_mask : 0);
+        fn_7100700734(reinterpret_cast<UnkSelf_l700734*>(self), pos, avoid_mask, dt, acceleration * avoid_factor);
     }
 
     f32 speed = Length(self->velocity_x, self->velocity_y);
-    self->speed = speed > applied.speed ? applied.speed : speed;
-    if (Length(self->velocity_x, self->velocity_y) > applied.speed) {
-        Normalize(self->velocity_x, self->velocity_y);
-        self->velocity_x = self->speed * self->velocity_x;
-        self->velocity_y = self->speed * self->velocity_y;
+    self->speed = speed > limits.speed ? limits.speed : speed;
+    if (Length(self->velocity_x, self->velocity_y) > limits.speed) {
+        f32 length = Length(self->velocity_x, self->velocity_y);
+        if (length != 0.0f) {
+            self->velocity_x /= length;
+            self->velocity_y /= length;
+        }
+        self->velocity_x *= self->speed;
+        self->velocity_y *= self->speed;
     }
 
     // The point to move to: its own while it holds, else ahead of `pos` along the velocity.
     bool goes_ahead = self->has_holds ? !self->holds : false;
-    if (!goes_ahead && !self->field_0xc8) {
+    const u8 field_0xc8 = self->field_0xc8;
+    if (!goes_ahead && !field_0xc8) {
         self->goal.x = self->point.x;
         self->goal.y = self->point.y;
     } else {
-        f32 reach;
+        f32 reach;  // unset in the original when has_reach is false
         if (self->has_reach)
             reach = self->reach;
         f32 ahead = reach > 0.0f ? reach : 500.0f;
-        CVector2D step = Vec2(self->velocity_x * ahead, self->velocity_y * ahead);
-        CVector2D goal = Vec2(pos->x + step.x, pos->y + step.y);
+        CVector2D reached = Vec2(self->velocity_x * ahead, self->velocity_y * ahead);
+        CVector2D goal = Vec2(pos->x + reached.x, pos->y + reached.y);
         self->goal.x = goal.x;
         self->goal.y = goal.y;
     }

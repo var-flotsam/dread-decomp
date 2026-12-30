@@ -3,8 +3,9 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "../../../src/game_aca57c/UnkBufferString.h"
-#include "base/UnkLinkedList.h"
+#include "../../game_aca57c/UnkBufferString.h"
+#include "base/UnkCloneHelpers.h"
+#include "base/UnkSList.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -46,7 +47,7 @@ struct UnkFieldTable_l043a04 {
 
     UnkField_l043a04* End() { return fields + count; }
     UnkField_l043a04* Find(u64 key) {
-        for (u64 i = 0; i < count; ++i)
+        for (u32 i = 0; i < count; ++i)
             if (keys[i] == key)
                 return &fields[i];
         return End();
@@ -58,19 +59,9 @@ struct UnkFieldTable_l043a04 {
     }
 };
 
-// A typed pointer: the object with its class, or a value with its type.
-struct UnkTyped_l043a04 {
-    const void* type;
-    void* ptr;
-};
-
-struct UnkKeyNode_l04418c {
-    u64 value;
-    UnkKeyNode_l04418c* next;
-};
-
 // A list of keys, nodes from the default allocator.
-struct UnkKeyList_l04418c : base::UnkLinkedList<UnkKeyNode_l04418c> {
+struct UnkKeyListTag_l04418c;
+struct UnkKeyList_l04418c : base::UnkSList<UnkKeyListTag_l04418c> {
     UnkKeyList_l04418c() {
         count = 0;
         head = nullptr;
@@ -79,12 +70,6 @@ struct UnkKeyList_l04418c : base::UnkLinkedList<UnkKeyNode_l04418c> {
         flags = 0x13;
     }
     ~UnkKeyList_l04418c() { Clear(); }
-
-    void PushKey(const u64& value) {
-        void* memory = allocator->Allocate(sizeof(UnkKeyNode_l04418c), 8, flags);
-        if (memory)
-            PushBack(new (memory) UnkKeyNode_l04418c{value, nullptr});
-    }
 };
 
 static inline RecordIter FindRecord(PropertyRecords& records, const u64& key) {
@@ -143,8 +128,8 @@ template <const CType* (*Type)()>
 static inline bool Set(UnkCameraCtrl* self, u64 key, void* in) {
     UnkFieldTable_l043a04* table =
         reinterpret_cast<UnkFieldTable_l043a04*>(const_cast<base::reflection::CClass*>(self->vf_0x0()));
-    UnkTyped_l043a04 obj = {self->vf_0x0(), self};
-    UnkTyped_l043a04 value = {Type(), in};
+    base::reflection::UnkTypedRef obj = {self->vf_0x0(), self};
+    base::reflection::UnkTypedRef value = {Type(), in};
     if (UnkField_l043a04* field = table->FindField(key))
         return SetReflectedFieldValue(reinterpret_cast<UnkReflField*>(field),
                                       reinterpret_cast<const UnkReflFieldObject*>(&obj),
@@ -159,14 +144,15 @@ static inline void SetFromBag(UnkCameraCtrl* self, PropertyBag* bag, u64 key, T*
     Set<Type>(self, key, value);
 }
 
-void fn_710104418c(UnkCameraCtrl* self, PropertyBag* bag) {
-    PropertyRecords& records = bag->records;
-
-    UnkKeyList_l04418c keys;
+static inline void CollectKeys(PropertyRecords& records, UnkKeyList_l04418c& keys) {
     for (const PropertyRecord& record : records)
-        keys.PushKey(record.key);
+        keys.PushBack(record.key);
+}
 
-    for (UnkKeyNode_l04418c* n = keys.head; n; n = n->next) {
+// Sets the field of each of the keys, by the kind of its value.
+static inline void SetFields(UnkCameraCtrl* self, PropertyBag* bag, const UnkKeyList_l04418c& keys) {
+    PropertyRecords& records = bag->records;
+    for (UnkKeyList_l04418c::Node* n = keys.head; n; n = n->next) {
         const u64 key = n->value;
         RecordIter record = FindRecord(records, key);
         if (record == RecordIter{records.end()})
@@ -194,4 +180,10 @@ void fn_710104418c(UnkCameraCtrl* self, PropertyBag* bag) {
         }
         }
     }
+}
+
+void fn_710104418c(UnkCameraCtrl* self, PropertyBag* bag) {
+    UnkKeyList_l04418c keys;
+    CollectKeys(bag->records, keys);
+    SetFields(self, bag, keys);
 }

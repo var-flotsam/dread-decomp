@@ -2,6 +2,7 @@
 // enough to it, plans a way there over the navigation mesh into the state's own path, which is followed
 // first.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkCountedArray.h"
 #include "base/math/CVector.h"
 #include "base/math/IsNear.h"
 #include "game/CCharacterMovement.h"
@@ -68,8 +69,8 @@ struct UnkPointPlace_l6fc7c4 {
     UnkPointPlace_l6fc7c4(const UnkPointPlace_l6fc7c4& other) { __builtin_memcpy(this, &other, 3); }
 };
 
-// A point of a navigation mesh path (vtable g_unk_7101a21120), 4 bytes off its alignment in the path.
-struct __attribute__((packed, aligned(4))) UnkPathPoint_l6fc7c4 {
+// A point of a navigation mesh path (vtable g_unk_7101a21120); the list holds them unaligned.
+struct UnkPathPoint_l6fc7c4 {
     void** vtable;
     UnkPointPlace_l6fc7c4 place;  // 0x8
     Vector3 position;             // 0xc
@@ -85,17 +86,22 @@ struct __attribute__((packed, aligned(4))) UnkPathPoint_l6fc7c4 {
 static_assert(sizeof(UnkPathPoint_l6fc7c4) == 0x120, "UnkPathPoint_l6fc7c4 layout");
 static_assert(__builtin_offsetof(UnkPathPoint_l6fc7c4, data) == 0x18, "UnkPathPoint_l6fc7c4 layout");
 
-struct UnkPathPoints_l6fc7c4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual u32 Count();  // 0x28
+// What a path's list of points starts with. Slot 5 of the table counts the points.
+struct UnkPathList_l6fc7c4 {
+    void** vtable;
 
-    u32 count;                          // 0x8
-    UnkPathPoint_l6fc7c4 points[0x108];  // 0xc
+    template <class List>
+    static u32 CountOf(List* list) {
+        return reinterpret_cast<u32 (*)(List*)>(list->vtable[0x28 / 8])(list);
+    }
+    bool IsEmpty() { return CountOf(this) == 0; }
+};
 
+struct UnkPathPoints_l6fc7c4 : UnkPathList_l6fc7c4 {
+    base::UnkCountedArray<UnkPathPoint_l6fc7c4, 0x108> points;  // 0x8
+
+    u32 Count() { return CountOf(this); }
+    UnkPathPoint_l6fc7c4& operator[](u64 i) { return points.begin()[i]; }
 };
 
 // A navigation mesh path (navmesh::SNavMeshPath).
@@ -124,11 +130,14 @@ static_assert(sizeof(UnkPath_l6fc7c4) == 0x12a88, "UnkPath_l6fc7c4 layout");
 
 // The way the navigation mesh plans.
 struct UnkPlan_l6fc7c4 {
-    u8 storage[sizeof(UnkPath_l6fc7c4)];
+    u8 pad_0x0[0x10];
+    UnkPathPoints_l6fc7c4 points;
+    u8 pad[0x12a88 - 0x10 - sizeof(UnkPathPoints_l6fc7c4)];
 
     UnkPlan_l6fc7c4() { fn_71002acfe4(this); }
     ~UnkPlan_l6fc7c4() { fn_71002ad0dc(reinterpret_cast<UnkObject_71002ad0dc*>(this)); }
-    UnkPathPoints_l6fc7c4& Points() { return reinterpret_cast<UnkPath_l6fc7c4*>(storage)->points; }
+    bool IsEmpty() { return points.IsEmpty(); }
+    UnkPath_l6fc7c4& Path() { return *reinterpret_cast<UnkPath_l6fc7c4*>(this); }
 };
 
 struct UnkPlanQuery_l6fc7c4 {
@@ -220,7 +229,8 @@ static inline bool SelectPart_l6fc7c4(UnkStartState_l6fc7c4* self, s32 part) {
     return fn_71006fe16c(reinterpret_cast<UnkAIStateSelect_b0169*>(self), part);
 }
 
-void fn_71006fc7c4(UnkStartState_l6fc7c4* self, UnkFollowedPath_l6fc7c4* path) {
+void fn_71006fc7c4(UnkStartState_l6fc7c4* self, UnkReadyObject_l6fe894* ready) {
+    auto* path = reinterpret_cast<UnkFollowedPath_l6fc7c4*>(ready);
     if (!path || !path->IsActive())
         return;
     UnkOffset_l6fc7c4& offset = self->offset;
@@ -260,22 +270,17 @@ void fn_71006fc7c4(UnkStartState_l6fc7c4* self, UnkFollowedPath_l6fc7c4* path) {
                 fn_71002adc8c(&ownPath);
                 fn_71002ad978(ownPath.Get(), self->owner);
                 fn_71002ad688(ownPath.Get(), reinterpret_cast<UnkWeakTarget*>(NavMeshManager_l6fc7c4()->navmesh));
-                if (plan.Points().Count() != 0) {
+                if (!plan.IsEmpty()) {
                     if (!IsNearZero_l6fc7c4(offset.value))
                         ownPath.Add(PositionOf_l6fc7c4(self->owner));
-                    for (u64 i = 0; i < plan.Points().Count(); ++i) {
-                        const UnkPathPoint_l6fc7c4* from;
-                        if (i != 0) {
-                            from = &plan.Points().points[i];
-                        } else if (IsNearZero_l6fc7c4(offset.value)) {
-                            from = &plan.Points().points[0];
-                        } else {
+                    for (u64 i = 0; i < plan.Path().Points().Count(); ++i) {
+                        if (i == 0 && !IsNearZero_l6fc7c4(offset.value)) {
                             // The first point is where the owner is: moved by the offset.
                             ownPath.Add(PositionOf_l6fc7c4(self->owner) + offset.value * self->params->offsetScale);
-                            continue;
+                        } else {
+                            const UnkPathPoint_l6fc7c4 point(plan.Path().Points()[i]);
+                            ownPath.Add(point.place.cell, point.place.side, point.position, point.data);
                         }
-                        const UnkPathPoint_l6fc7c4 point(*from);
-                        ownPath.Add(point.place.cell, point.place.side, point.position, point.data);
                     }
                 }
                 // Go to the own path's first part, and on to the picked one from there.

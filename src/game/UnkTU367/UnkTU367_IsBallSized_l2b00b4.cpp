@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkSweep2D.h"
@@ -82,6 +83,22 @@ static inline UnkNavMeshEdge* FindEdge_71002b00b4(UnkNavMeshCell* cell, const u8
     return &g_unk_71726a4ae8;
 }
 
+// The mean of the vertices of the cell.
+static inline CVector2D Center_71002b00b4(UnkNavMesh* mesh, const UnkCellSides_l2b00b4* sides) {
+    CVector2D center;
+    center.x = 0.0f;
+    center.y = 0.0f;
+    for (u8 i = 0; i < sides->SideCount(); ++i) {
+        const CVector2D* vertex = reinterpret_cast<const CVector2D*>(CNavMesh_GetVertex(mesh, sides->VertexId(i)));
+        center.x += vertex->x;
+        center.y += vertex->y;
+    }
+    const f32 n = sides->SideCount();
+    center.x /= n;
+    center.y /= n;
+    return center;
+}
+
 static inline UnkNavMeshManager* GetManager_71002b00b4() {
     if (!g_unk_71726a4510) {
         UnkNavMeshManager* manager = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
@@ -101,19 +118,11 @@ static inline bool Probe_71002b00b4(UnkNavMeshManager* manager, const UnkCellSid
                          flags, 0.0f, -1.0f);
 }
 
-static inline f32 DistanceSq_71002b00b4(const CVector3D& a, const CVector3D& b) {
-    const f32* from = &a.x;
-    const f32* to = &b.x;
-    f32 delta[3];
-    for (u32 i = 0; i < 3; ++i)
-        delta[i] = from[i] - to[i];
-    return delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2];
-}
-
 // Keeps each test of the result where it stands in the original; what does it there is not known.
 #define KEEP_TEST_71002b00b4() asm volatile(""); asm volatile(""); asm volatile("")
 
 // CLEANUP(steering): barrier: keeps the tests of `narrow` between the probes
+// NON_MATCHING(minor): the registers of the empty sum when the cell has no side
 bool fn_71002b00b4(UnkNavMeshCell* cell, UnkNavMesh* mesh, u32 flags) {
     if (!mesh)
         return false;
@@ -139,16 +148,7 @@ bool fn_71002b00b4(UnkNavMeshCell* cell, UnkNavMesh* mesh, u32 flags) {
 
     if (!narrow) {
         const UnkCellSides_l2b00b4* sides = reinterpret_cast<const UnkCellSides_l2b00b4*>(cell);
-        CVector2D center = {0.0f, 0.0f};
-        u32 count;
-        for (u64 i = 0; i < (count = sides->SideCount()); ++i) {
-            const CVector2D* vertex = reinterpret_cast<const CVector2D*>(CNavMesh_GetVertex(mesh, sides->VertexId(i)));
-            center.x += vertex->x;
-            center.y += vertex->y;
-        }
-        center.x /= count;
-        center.y /= count;
-
+        CVector2D center = Center_71002b00b4(mesh, sides);
         UnkNavMeshManager* manager = GetManager_71002b00b4();
         const UnkProbeRay_l2b00b4 ray(center, 1.0f, 0.0f, 106.0f);
         UnkProbeHit_l2b00b4 hit;
@@ -185,7 +185,7 @@ bool fn_71002b00b4(UnkNavMeshCell* cell, UnkNavMesh* mesh, u32 flags) {
                         CVector2D back_normal;
                         fn_710007b430(&back_normal, &back_hit.normal);
                         if (back_normal.x * 0.70710677f + back_normal.y * 0.70710677f > 0.72f)
-                            narrow = DistanceSq_71002b00b4(hit.point, back_hit.point) < 21439.213f ? 1 : narrow;
+                            narrow = DistanceSq(hit.point, back_hit.point) < 21439.213f ? 1 : narrow;
                     }
                 }
             }
@@ -205,7 +205,7 @@ bool fn_71002b00b4(UnkNavMeshCell* cell, UnkNavMesh* mesh, u32 flags) {
                         CVector2D back_normal;
                         fn_710007b430(&back_normal, &back_hit.normal);
                         if (back_normal.x * 0.70710677f + back_normal.y * -0.70710677f > 0.72f)
-                            narrow = DistanceSq_71002b00b4(hit.point, back_hit.point) < 21439.213f ? 1 : narrow;
+                            narrow = DistanceSq(hit.point, back_hit.point) < 21439.213f ? 1 : narrow;
                     }
                 }
             }

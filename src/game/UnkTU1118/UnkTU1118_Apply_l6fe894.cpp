@@ -86,6 +86,6 @@ void fn_71006fe894(char* state, UnkUnit1119Event_b54* event, bool reset) {
             if (ready && !ready->vf_0x20())
                 ready = nullptr;
         }
-        fn_71006fc7c4(self, ready);
+        fn_71006fc7c4(reinterpret_cast<UnkStartState_l6fc7c4*>(self), ready);
     }
 }

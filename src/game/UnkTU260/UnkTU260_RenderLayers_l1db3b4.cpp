@@ -28,37 +28,33 @@ void fn_71001de664(UnkRenderPass_1de664* self, bool first_extra, bool second_ext
 void fn_71001dea8c(UnkRenderOwner_b0237* self);
 void fn_71001debe8(UnkRenderOwner_b0237* self);
 
-struct UnkFlags_b0237 {
-    u64 a, b, c;
-    u16 flags;
-    UnkFlags_b0237(u8 x, u8 y) {
-        b = 0;
-        c = 0;
-        a = 0;
-        flags = static_cast<u16>(x | (y << 8));
-    }
-};
-
-// A stencil state: what to compare and write, and whether the test is on.
-struct UnkStencilState_l1db3b4 {
+struct UnkStencilOps_l1db3b4 {
     u32 field_0x0;
     u32 field_0x4;
     u32 field_0x8;
     u32 field_0xc;
     u32 field_0x10;
     u32 field_0x14;
+};
+
+// A stencil state: what to compare and write, and whether the test is on.
+struct UnkStencilState_l1db3b4 {
+    UnkStencilOps_l1db3b4 ops;
     u8 enabled;
     u8 field_0x19;
 
-    UnkStencilState_l1db3b4(u32 compare, u32 mask, u32 pass, u32 fail)
-        : field_0x0(0),
-          field_0x4(0),
-          field_0x8(compare),
-          field_0xc(mask),
-          field_0x10(pass),
-          field_0x14(fail),
-          enabled(1),
-          field_0x19(0) {}
+    UnkStencilState_l1db3b4() {}
+
+    UnkStencilState_l1db3b4(u32 compare, u32 mask, u32 pass, u32 fail) {
+        ops.field_0x0 = 0;
+        ops.field_0x4 = 0;
+        enabled = 1;
+        field_0x19 = 0;
+        ops.field_0x10 = pass;
+        ops.field_0x14 = fail;
+        ops.field_0x8 = compare;
+        ops.field_0xc = mask;
+    }
 };
 
 // A bind list that keeps its entries in raw storage and grows with empty ones.
@@ -77,9 +73,8 @@ struct UnkGrowingList_l1db3b4 {
     }
 
     UnkBoundTarget*& At(u32 index) {
-        UnkBoundTarget** entries = Entries();
         Resize(index + 1);
-        return entries[index];
+        return Entries()[index];
     }
 };
 
@@ -135,8 +130,8 @@ static_assert(__builtin_offsetof(UnkRenderOwner_l1db3b4, slot_0x260) == 0x260, "
 static_assert(__builtin_offsetof(UnkRenderOwner_l1db3b4, slot_0x498) == 0x498, "layout");
 static_assert(__builtin_offsetof(UnkRenderOwner_l1db3b4, flag_0xae51) == 0xae51, "layout");
 
-void fn_71001db3b4(UnkRenderOwner_b0237* owner, bool a, bool b) {
-    UnkRenderOwner_l1db3b4* self = reinterpret_cast<UnkRenderOwner_l1db3b4*>(owner);
+void fn_71001db3b4(UnkRenderOwner_l1db3b4* self, bool a, bool b) {
+    UnkRenderOwner_b0237* owner = reinterpret_cast<UnkRenderOwner_b0237*>(self);
     const u8& flag = self->flag_0xae51;
 
     // First pass: the current ring slot, with the slot of 0x498 behind it.
@@ -189,8 +184,11 @@ void fn_71001db3b4(UnkRenderOwner_b0237* owner, bool a, bool b) {
     fn_71001de664(reinterpret_cast<UnkRenderPass_1de664*>(self), false, true);
     fn_71001dea8c(owner);
     {
-        UnkFlags_b0237 no_stencil(0, 0);
-        PushStencilStateAndApply(&no_stencil);
+        UnkStencilState_l1db3b4 no_stencil;
+        no_stencil.ops = UnkStencilOps_l1db3b4();
+        no_stencil.enabled = 0;
+        no_stencil.field_0x19 = 0;
+        PushStencil(no_stencil);
         fn_71001d0ae4(self->target);
         fn_71001d0c84(self->target, self->field_0x58, self->field_0x60, -1, -1);
         fn_71001de554(owner);

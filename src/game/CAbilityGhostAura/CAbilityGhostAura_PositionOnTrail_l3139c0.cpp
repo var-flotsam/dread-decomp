@@ -52,29 +52,45 @@ static_assert(__builtin_offsetof(UnkTrailWalker_l3139c0, field_0x496) == 0x496, 
 struct UnkGhostAura_b0040;
 struct UnkGhostAuraPos_b0040;
 
+// Makes room for the element at `index` and sets the count to hold it.
+static inline void GrowTo(UnkGhostAuraTrail_l310164* trail, u32 index) {
+    u32 cap = trail->capacity;
+    if (cap <= index && trail->step != 0) {
+        u32 new_capacity = trail->GrownCapacity(index);
+        if (cap < new_capacity) {
+            auto* p = static_cast<UnkGhostAuraTrailPoint_l310164*>(trail->allocator->Allocate(
+                (u64)new_capacity * sizeof(UnkGhostAuraTrailPoint_l310164), 8, trail->flags));
+            if (trail->data) {
+                UnkGhostAuraTrailPoint_l310164* src = trail->data;
+                UnkGhostAuraTrailPoint_l310164* dst = p;
+                for (u32 i = 0; i < trail->count; ++i, ++dst, ++src)
+                    new (dst) UnkGhostAuraTrailPoint_l310164(*src);
+                trail->allocator->Free(trail->data);
+            }
+            trail->data = p;
+            trail->capacity = new_capacity;
+        }
+    }
+    fn_7100314c88(reinterpret_cast<base::global::CRntVector<UnkGhostAuraEntry_b0040>*>(trail), index + 1);
+}
+
 // The trail's element at `index`, growing the trail to hold it when it grows on access.
 static inline UnkGhostAuraTrailPoint_l310164& At(UnkGhostAuraTrail_l310164* trail, u32 index) {
-    if (trail->grow_on_access && index >= trail->count) {
-        u32 cap = trail->capacity;
-        if (cap <= index && trail->step != 0) {
-            u32 new_capacity = trail->GrownCapacity(index);
-            if (cap < new_capacity) {
-                auto* p = static_cast<UnkGhostAuraTrailPoint_l310164*>(trail->allocator->Allocate(
-                    (u64)new_capacity * sizeof(UnkGhostAuraTrailPoint_l310164), 8, trail->flags));
-                if (trail->data) {
-                    UnkGhostAuraTrailPoint_l310164* src = trail->data;
-                    UnkGhostAuraTrailPoint_l310164* dst = p;
-                    for (u32 i = 0; i < trail->count; ++i, ++dst, ++src)
-                        new (dst) UnkGhostAuraTrailPoint_l310164(*src);
-                    trail->allocator->Free(trail->data);
-                }
-                trail->data = p;
-                trail->capacity = new_capacity;
-            }
-        }
-        fn_7100314c88(reinterpret_cast<base::global::CRntVector<UnkGhostAuraEntry_b0040>*>(trail), index + 1);
-    }
+    if (trail->grow_on_access && index >= trail->count)
+        GrowTo(trail, index);
     return trail->data[index];
+}
+
+// The same, with the two tests the other way round.
+static inline UnkGhostAuraTrailPoint_l310164& AtRangeFirst(UnkGhostAuraTrail_l310164* trail, u32 index) {
+    if (index >= trail->count && trail->grow_on_access)
+        GrowTo(trail, index);
+    return trail->data[index];
+}
+
+// The last element.
+static inline UnkGhostAuraTrailPoint_l310164& Last(UnkGhostAuraTrail_l310164* trail) {
+    return At(trail, trail->count - 1);
 }
 
 // The point at `distance` along the trail, between two of its points; false when they coincide.
@@ -99,13 +115,13 @@ static inline bool PositionBehindCursor(UnkTrailWalker_l3139c0* self, Vector3* o
                                         Vector3* mark_pos, f32 distance) {
     UnkGhostAuraTrail_l310164* trail = &self->trail;
     if (self->cursor == 0 || self->cursor >= trail->count) {
-        *out = At(trail, trail->count - 1).pos;
+        *out = Last(trail).pos;
         return true;
     }
     const UnkGhostAuraTrailPoint_l310164& prev = At(trail, self->cursor - 1);
     const UnkGhostAuraTrailPoint_l310164& next = At(trail, self->cursor);
     self->field_0x496 = next.field_0x10;
-    if (mark_pos != nullptr && passed_mark != nullptr && prev.field_0x10) {
+    if (prev.field_0x10 && passed_mark && mark_pos) {
         *passed_mark = true;
         *mark_pos = prev.pos;
     }
@@ -134,20 +150,21 @@ static inline void AdvanceCursor(UnkTrailWalker_l3139c0* self, f32 distance) {
     }
 }
 
+// NON_MATCHING(minor): the order of the two moves that save the first two arguments
 bool fn_71003139c0(UnkGhostAura_b0040* aura, UnkGhostAuraPos_b0040* pos, void* passed_mark, void* mark_pos, f32 time) {
     UnkTrailWalker_l3139c0* self = reinterpret_cast<UnkTrailWalker_l3139c0*>(aura);
     Vector3* out = reinterpret_cast<Vector3*>(pos);
     UnkGhostAuraTrail_l310164* trail = &self->trail;
     if (self->cursor >= trail->count) {
         if (trail->count != 0)
-            *out = At(trail, trail->count - 1).pos;
+            *out = Last(trail).pos;
         else
             *out = self->owner->actor->transform.GetTranslation();
         return true;
     }
 
     f32 distance = self->speed * time;
-    if (!(distance <= At(trail, self->cursor).walked)) {
+    if (!(distance <= AtRangeFirst(trail, self->cursor).walked)) {
         AdvanceCursor(self, distance);
         return PositionBehindCursor(self, out, static_cast<bool*>(passed_mark), static_cast<Vector3*>(mark_pos),
                                     distance);
