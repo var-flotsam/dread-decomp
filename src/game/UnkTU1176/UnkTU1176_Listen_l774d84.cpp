@@ -6,6 +6,7 @@
 #include "base/StateMachine.h"
 #include "game/UnkGameManager.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkObject_7100774b24.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU2553.h"
@@ -38,26 +39,6 @@ struct UnkPlayerView_l774d84 {
     UnkPlayerInfo_l774d84* info;
 };
 
-struct UnkUnit_l774d84 {
-    u8 pad_0x0[0x30];
-    base::StateMachine machine;
-    u8 pad_0xe0[0x3f0 - 0xe0];
-    s32 mode;
-    u8 pad_0x3f4[0x500 - 0x3f4];
-    u8 field_0x500[0x28];
-    u32 state;
-    u8 pad_0x52c[4];
-    base::CountedRef target;
-    u8 pad_0x538[0x720 - 0x538];
-    UnkLinkList* listening;
-    u8 pad_0x728[0x738 - 0x728];
-    UnkLinkList* doorListening;
-};
-static_assert(__builtin_offsetof(UnkUnit_l774d84, machine) == 0x30, "layout");
-static_assert(__builtin_offsetof(UnkUnit_l774d84, state) == 0x528, "layout");
-static_assert(__builtin_offsetof(UnkUnit_l774d84, listening) == 0x720, "layout");
-static_assert(__builtin_offsetof(UnkUnit_l774d84, doorListening) == 0x738, "layout");
-
 static inline void RequestState_l774d84(base::StateMachine* self, s32 id) {
     self->pending = id;
     if (self->updating)
@@ -79,27 +60,30 @@ static inline void RequestState_l774d84(base::StateMachine* self, s32 id) {
     self->pending = 8;
 }
 
-void fn_7100774d84(UnkUnit_l774d84* self) {
-    if (self->state == 1) {
+struct UnkUnit_l774d84;
+
+void fn_7100774d84(UnkUnit_l774d84* self_) {
+    auto* self = reinterpret_cast<UnkObject_7100774b24*>(self_);
+    if (self->field_0x528 == 1) {
         {
             base::UnkRefPtrMember handle = fn_7100353be8(self->field_0x500);
-            fn_710031d208(&self->target, reinterpret_cast<base::CountedRef*>(&handle));
+            fn_710031d208(&self->field_0x530, reinterpret_cast<base::CountedRef*>(&handle));
         }
-        self->state = 2;
+        self->field_0x528 = 2;
     }
-    auto* target = static_cast<UnkUnitTarget_l774d84*>(self->target.ptr);
+    auto* target = static_cast<UnkUnitTarget_l774d84*>(self->field_0x530.ptr);
     if (!target || !target->Get())
         return;
     auto* lock = reinterpret_cast<UnkUnitLock_l774d84*>(fn_71002af860(target->Get()));
     if (!lock)
         return;
-    if (self->mode == 2) {
-        if (self->doorListening) {
-            fn_71002aeb9c(self->doorListening, &self->doorListening);
-            self->doorListening = nullptr;
+    if (self->field_0x3f0 == 2) {
+        if (self->field_0x738) {
+            fn_71002aeb9c(self->field_0x738, &self->field_0x738);
+            self->field_0x738 = nullptr;
         }
-        self->doorListening = reinterpret_cast<UnkLinkList*>(lock->doorListeners);
-        fn_71002af070(self->doorListening, &self->doorListening);
+        self->field_0x738 = reinterpret_cast<UnkLinkList*>(lock->doorListeners);
+        fn_71002af070(self->field_0x738, &self->field_0x738);
         if (!IsPlayerOutsideDoorBounds(reinterpret_cast<UnkDoorLife*>(lock)))
             return;
         UnkManager* manager = g_unk_7101d47360;
@@ -117,10 +101,10 @@ void fn_7100774d84(UnkUnit_l774d84* self) {
     if (!player || !player->info || player->info->flag)
         return;
     RequestState_l774d84(&self->machine, 4);
-    if (self->listening) {
-        fn_71002aeb9c(self->listening, &self->listening);
-        self->listening = nullptr;
+    if (self->field_0x720) {
+        fn_71002aeb9c(self->field_0x720, &self->field_0x720);
+        self->field_0x720 = nullptr;
     }
-    self->listening = reinterpret_cast<UnkLinkList*>(lock->listeners);
-    fn_71002af070(self->listening, &self->listening);
+    self->field_0x720 = reinterpret_cast<UnkLinkList*>(lock->listeners);
+    fn_71002af070(self->field_0x720, &self->field_0x720);
 }

@@ -15,6 +15,7 @@
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU367.h"
+#include "game/UnkWeakHandleRef_7100705a64.h"
 #include "game/malloc.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -151,29 +152,17 @@ inline bool Touches(const UnkLock_l7053a0* lock, const UnkBox2D& bounds) {
     return fn_710012b330(&box, &bounds, &contacts, true);
 }
 
-struct UnkHandleRef_l7053a0 {
-    WeakHandle* handle;
-
-    UnkHandleRef_l7053a0(const UnkHandleRef_l7053a0& other) : handle(nullptr) { AssignRef(&handle, other.handle); }
-    ~UnkHandleRef_l7053a0() {
-        if (WeakHandle* h = handle) {
-            if (--h->ref_count == 0)
-                h->vf_0x10();
-        }
-    }
-};
-
-using UnkHandleRefs_l7053a0 = base::global::CRntVector<UnkHandleRef_l7053a0>;
+using UnkHandleRefs_l7053a0 = base::global::CRntVector<UnkWeakHandleRef_7100705a64>;
 
 inline void MoveNextDown(UnkHandleRefs_l7053a0& handles, u64 index) {
-    UnkHandleRef_l7053a0* at = &handles.data[index];
-    new (at) UnkHandleRef_l7053a0(at[1]);
-    (&handles.data[index])[1].~UnkHandleRef_l7053a0();
+    UnkWeakHandleRef_7100705a64* at = &handles.data[index];
+    new (at) UnkWeakHandleRef_7100705a64(at[1]);
+    (&handles.data[index])[1].~UnkWeakHandleRef_7100705a64();
 }
 
 inline void EraseAt(UnkHandleRefs_l7053a0& handles, u32 index) {
     if (index < handles.count) {
-        handles.data[index].~UnkHandleRef_l7053a0();
+        handles.data[index].~UnkWeakHandleRef_7100705a64();
         for (u32 i = index; i < handles.count - 1; ++i)
             MoveNextDown(handles, i);
         handles.count = handles.count - 1;
@@ -246,7 +235,7 @@ void fn_71007053a0(UnkPartC_l5421d8* part, f32) {
 
     UnkHandleRefs_l7053a0& handles = reinterpret_cast<UnkHandleRefs_l7053a0&>(self->handles);
     if (handles.count != 0) {
-        for (UnkHandleRef_l7053a0* it = handles.data; handles.data + handles.count != it;) {
+        for (UnkWeakHandleRef_7100705a64* it = handles.data; handles.data + handles.count != it;) {
             WeakHandle* handle = it->handle;
             if (handle && handle->target) {
                 if (UnkDoorLock* door = fn_71002af860(handle->target)) {
