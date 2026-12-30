@@ -26,6 +26,7 @@
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2577.h"
@@ -219,11 +220,6 @@ struct UnkSubAreaRec_l360b84 {
     CStrId id;
 };
 
-struct UnkSubAreaMgr_l360b84 {
-    u8 pad_0x0[0x3f0];
-    UnkSubAreaRec_l360b84* current;  // 0x3f0
-};
-
 // The sub-areas around a point, freed at the end of the scope.
 struct UnkAreaList_l360b84 : base::global::CRntVector<UnkRecB_b189*> {
     UnkAreaList_l360b84() : CRntVector(0xf) {}
@@ -258,14 +254,14 @@ static inline UnkTeamManagerView_l360b84* TeamManager() {
     return reinterpret_cast<UnkTeamManagerView_l360b84*>(manager);
 }
 
-static inline UnkSubAreaMgr_l360b84* SubAreaManager() {
+static inline UnkSubAreaMgr_b190* SubAreaManager() {
     UnkManager* manager = g_unk_7101d47360;
     if (!manager) {
         manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = manager;
     }
-    return reinterpret_cast<UnkSubAreaMgr_l360b84*>(manager);
+    return reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 template <const CClass* (*GetClass)(), class T>
@@ -521,13 +517,14 @@ inline bool IsInRange_l360b84(const UnkAttackQuery_l360b84* query, const f32& mi
 static inline u8 IsInCurrentSubArea(CAttack* self) {
     bool found = false;
     UnkAreaList_l360b84 areas;
-    UnkSubAreaMgr_l360b84* manager = SubAreaManager();
+    UnkSubAreaMgr_b190* manager = SubAreaManager();
     Vector3 position = Owner(self)->xform.GetTranslation();
     CVector2D position2d;
     fn_710007b430(&position2d, reinterpret_cast<CVector3D*>(&position));
     if (fn_7100ee2bd8(reinterpret_cast<UnkObjMgrB_b189*>(manager), &areas, &position2d, 4, nullptr)) {
         for (UnkRecB_b189* area : areas) {
-            if (reinterpret_cast<UnkSubAreaRec_l360b84*>(area)->id == SubAreaManager()->current->id)
+            if (reinterpret_cast<UnkSubAreaRec_l360b84*>(area)->id ==
+                reinterpret_cast<UnkSubAreaRec_l360b84*>(SubAreaManager()->field_0x3f0)->id)
                 found = true;
         }
     }
@@ -762,7 +759,7 @@ bool fn_7100360b84(CAttack* self, void* arg, u32 mode) {
         return true;
 
     // The owner has to be in the current sub-area.
-    if (!SubAreaManager()->current)
+    if (!SubAreaManager()->field_0x3f0)
         return false;
     return IsInCurrentSubArea(self);
 }

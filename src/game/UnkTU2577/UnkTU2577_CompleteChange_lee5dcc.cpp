@@ -3,7 +3,6 @@
 // render items, music, environment and camera, runs the listeners, tells everyone and fades back in.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
-#include "base/UnkPtrArrayHead.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CActorComponent.h"
@@ -16,6 +15,7 @@
 #include "game/UnkScenario.h"
 #include "game/UnkScenarioSub.h"
 #include "game/UnkSubArea.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2553.h"
@@ -30,41 +30,11 @@
 
 using base::global::CStrId;
 
-using UnkBoolListeners_lee5dcc = base::DeferredSet<base::DeferredCallback<bool>>;
-
 // The setup asked for with the change, by its id.
 struct UnkSetupEntry_lee5dcc {
     u8 pad_0x0[0x18];
     CStrId id;  // 0x18
 };
-
-struct UnkSubAreaMgr_lee5dcc {
-    u8 pad_0x0[0x8];
-    UnkBoolListeners_lee5dcc field_0x8;
-    UnkBoolListeners_lee5dcc field_0x88;
-    u32 field_0x108;
-    u32 field_0x10c;
-    u32 field_0x110;
-    u8 pad_0x114[0x44];
-    UnkIdSet field_0x158;
-    u8 pad_0x248[0x1a8];
-    UnkSubArea* field_0x3f0;  // the current sub-area
-    UnkSubArea* field_0x3f8;  // the previous one
-    UnkSetupEntry_lee5dcc* field_0x400;
-    bool field_0x408;
-    bool field_0x409;
-    u8 pad_0x40a[0x52e];
-    UnkPtrArrayHead field_0x938;  // the render items fading in
-    u8 pad_0x948[0x198];
-    bool field_0xae0;
-
-    bool HasStateListeners() const { return field_0x8.items.count != 0; }
-    bool HasEndListeners() const { return field_0x88.items.count != 0; }
-};
-static_assert(__builtin_offsetof(UnkSubAreaMgr_lee5dcc, field_0x158) == 0x158, "layout");
-static_assert(__builtin_offsetof(UnkSubAreaMgr_lee5dcc, field_0x3f0) == 0x3f0, "layout");
-static_assert(__builtin_offsetof(UnkSubAreaMgr_lee5dcc, field_0x938) == 0x938, "layout");
-static_assert(__builtin_offsetof(UnkSubAreaMgr_lee5dcc, field_0xae0) == 0xae0, "layout");
 
 struct UnkPlayerPart_lee5dcc {
     u8 pad_0x0[0x6c];
@@ -92,6 +62,9 @@ void fn_7100219560(UnkRenderManager* self, void* item, f32 value, bool flag);
 void fn_7100ee8ea4(CSubAreaManager* self, UnkIdSet* set);
 void fn_7100eea25c(char* p0);
 
+static inline bool HasStateListeners(const UnkSubAreaMgr_b190* self) { return self->field_0x8.items.count != 0; }
+static inline bool HasEndListeners(const UnkSubAreaMgr_b190* self) { return self->field_0x88.items.count != 0; }
+
 static inline const CStrId& FirstId(const UnkSubArea* area) { return area ? area->field_0x0 : CStrId::Empty(); }
 static inline const CStrId& SecondId(const UnkSubArea* area) { return area ? area->field_0x50 : CStrId::Empty(); }
 
@@ -111,7 +84,7 @@ static inline void Place(UnkCameraCtrl* camera, f32 time, bool flag) {
 }
 
 void fn_7100ee5dcc(CSubAreaManager* manager) {
-    UnkSubAreaMgr_lee5dcc* self = reinterpret_cast<UnkSubAreaMgr_lee5dcc*>(manager);
+    UnkSubAreaMgr_b190* self = reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
     const UnkSubArea* previous = self->field_0x3f8;
     const UnkSubArea* current = self->field_0x3f0;
     const CStrId& previous_a = FirstId(previous);
@@ -131,10 +104,13 @@ void fn_7100ee5dcc(CSubAreaManager* manager) {
     if (!self->field_0x158.IsEmpty())
         fn_7100ee8ea4(manager, &self->field_0x158);
     if (self->field_0x400) {
-        if (fn_7100fad994(reinterpret_cast<UnkSubareaIdLists*>(self->field_0x3f0), &self->field_0x400->id))
-            fn_7100eea334(self, &self->field_0x400->id, self->field_0x408, self->field_0x409);
+        if (fn_7100fad994(reinterpret_cast<UnkSubareaIdLists*>(self->field_0x3f0),
+                          &reinterpret_cast<UnkSetupEntry_lee5dcc*>(self->field_0x400)->id))
+            fn_7100eea334(self, &reinterpret_cast<UnkSetupEntry_lee5dcc*>(self->field_0x400)->id, self->field_0x408,
+                          self->field_0x409);
         else
-            fn_7100eea3fc(self, &self->field_0x400->id, self->field_0x408, self->field_0x409);
+            fn_7100eea3fc(self, &reinterpret_cast<UnkSetupEntry_lee5dcc*>(self->field_0x400)->id, self->field_0x408,
+                          self->field_0x409);
         self->field_0x400 = nullptr;
     }
     fn_7100fac120(self->field_0x3f0, UnkMaskOf<UnkSubAreaMaskTag>::All(), true, true, nullptr, false);
@@ -152,11 +128,11 @@ void fn_7100ee5dcc(CSubAreaManager* manager) {
     SubArea_ApplyEnvironmentSettings(UnkSubAreaTag(), self->field_0x3f0, false, true, UnkMask(0x1c0));
     SubArea_ApplyCameraSettings(UnkSubAreaTag(), self->field_0x3f0, true);
 
-    if (self->HasStateListeners()) {
+    if (HasStateListeners(self)) {
         bool value = fn_7100eea7b0(self);
         fn_71000303c0(&self->field_0x8, &value);
     }
-    if (self->HasEndListeners()) {
+    if (HasEndListeners(self)) {
         bool value = true;
         fn_71000303c0(&self->field_0x88, &value);
     }

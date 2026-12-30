@@ -11,6 +11,7 @@
 #include "base/math/Vector3.h"
 #include "game/CGoliathXBurstProjectionBombMovement.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkScenario.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2563.h"
 #include "game/UnkTU2566.h"
@@ -107,13 +108,6 @@ struct UnkCollisionEntry_le3ec2c {
     u8 pad_0x0[0x208];
 };
 
-struct UnkScenario_le3ec2c {
-    u8 pad_0x0[0x3f8];
-    u8 field_0x3f8[0x7d0 - 0x3f8];
-    UnkCollisionEntry_le3ec2c* entries;  // 0x7d0
-    u32 entry_count;                     // 0x7d8
-};
-
 struct UnkNavCellSet_l2b3ccc;
 struct UnkNavMesh;
 bool fn_71002b3ccc(UnkNavCellSet_l2b3ccc* self, UnkNavMesh* mesh, u32 max_vertices, CVector2D* min,
@@ -201,8 +195,8 @@ void refl_UnkStaticsUse_7100e3ec2c(void** out) {
 void fn_7100e3ec2c(UnkMinimapData_le3ec2c* self) {
     constexpr u32 kMaxVertices = 60000;
 
-    UnkScenario_le3ec2c* scenario = reinterpret_cast<UnkScenario_le3ec2c*>(g_unk_7101d47310->field_0x608);
-    u32 entry_count = scenario->entry_count;
+    UnkScenario* scenario = reinterpret_cast<UnkScenario*>(g_unk_7101d47310->field_0x608);
+    u32 entry_count = *reinterpret_cast<u32*>(&scenario->field_0x3f8[0x3e0]);
     void* collision = scenario->field_0x3f8;
 
     UnkVertices_le3ec2c vertices(0xf);
@@ -217,8 +211,8 @@ void fn_7100e3ec2c(UnkMinimapData_le3ec2c* self) {
     for (u32 i = 0; i < entry_count; ++i) {
         CVector2D entry_min = {0.0f, 0.0f};
         CVector2D entry_max = {0.0f, 0.0f};
-        if (!AppendEntry(&scenario->entries[i], collision, kMaxVertices, &entry_min, &entry_max, &vertices,
-                         &indices)) {
+        if (!AppendEntry(&(*reinterpret_cast<UnkCollisionEntry_le3ec2c**>(&scenario->field_0x3f8[0x3d8]))[i], collision,
+                         kMaxVertices, &entry_min, &entry_max, &vertices, &indices)) {
             self->geometries.Resize(self->geometries.count + 1);
             UnkGeometry_le3ec2c& geometry = self->geometries.Last();
             geometry.vertices = vertices;
@@ -227,8 +221,8 @@ void fn_7100e3ec2c(UnkMinimapData_le3ec2c* self) {
             geometry.UpdateBounds();
             vertices.Clear();
             indices.Clear();
-            AppendEntry(&scenario->entries[i], collision, kMaxVertices, &entry_min, &entry_max, &vertices,
-                        &indices);
+            AppendEntry(&(*reinterpret_cast<UnkCollisionEntry_le3ec2c**>(&scenario->field_0x3f8[0x3d8]))[i], collision,
+                        kMaxVertices, &entry_min, &entry_max, &vertices, &indices);
         }
         if (entry_min.x < min.x)
             min.x = entry_min.x;

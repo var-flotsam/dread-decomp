@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "game/CBTObserverComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
 
@@ -43,13 +44,7 @@ struct UnkGroup_eec7d4 {
 };
 static_assert(sizeof(UnkGroup_eec7d4) == 0x188, "UnkGroup_eec7d4 layout");
 
-struct UnkSubAreaMgr_eec7d4 {
-    u8 pad_0x0[0x860];
-    UnkGroup_eec7d4* groups;  // 0x860
-    u32 group_count;  // 0x868
-};
-
-void fn_7100eec7d4(UnkSubAreaMgr_eec7d4* self) {
+void fn_7100eec7d4(UnkSubAreaMgr_b190* self) {
     UnkGameManagerSub_0x1af8* table = g_unk_7101d47310->field_0x1af8;
     UnkTableView_eec7d4* view = reinterpret_cast<UnkTableView_eec7d4*>(table);
 
@@ -60,7 +55,8 @@ void fn_7100eec7d4(UnkSubAreaMgr_eec7d4* self) {
             entries.PushBack(entry);
     }
 
-    for (UnkGroup_eec7d4* group = self->groups; group != self->groups + self->group_count; ++group) {
+    for (UnkGroup_eec7d4* group = reinterpret_cast<UnkGroup_eec7d4*>(self->field_0x860.data);
+         group != reinterpret_cast<UnkGroup_eec7d4*>(self->field_0x860.data) + self->field_0x860.count; ++group) {
         UnkGroupMember_eec7d4** end = group->members + group->member_count;
         for (UnkGroupMember_eec7d4** member = group->members; member != end; ++member) {
             auto* list = static_cast<UnkEntryList_eec7d4*>(

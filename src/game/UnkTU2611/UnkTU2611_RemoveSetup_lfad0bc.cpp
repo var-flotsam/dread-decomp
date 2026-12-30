@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
@@ -41,21 +42,18 @@ struct UnkSetupState_lfad0bc {
 static_assert(__builtin_offsetof(UnkSetupState_lfad0bc, sub) == 0x38, "sub");
 static_assert(__builtin_offsetof(UnkSetupState_lfad0bc, ids) == 0x150, "ids");
 
-struct UnkSubAreaManager_lfad0bc {
-    u8 pad_0x0[0x3f0];
-    CStrId* current;  // 0x3f0
-
-    const CStrId& Current() const { return current ? *current : g_empty_str_id; }
-};
-
-static inline UnkSubAreaManager_lfad0bc* SubAreaManager() {
+static inline UnkSubAreaMgr_b190* SubAreaManager() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
         manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
-    return static_cast<UnkSubAreaManager_lfad0bc*>(manager);
+    return static_cast<UnkSubAreaMgr_b190*>(manager);
+}
+
+static inline const CStrId& CurrentId(UnkSubAreaMgr_b190* manager) {
+    return manager->field_0x3f0 ? manager->field_0x3f0->field_0x0 : g_empty_str_id;
 }
 
 // The first setup named `id`, or null; empty slots are skipped.
@@ -108,7 +106,7 @@ bool fn_7100fad0bc(UnkSubAreaRecord_0x188* record, const CStrId* id, bool refres
     for (u32 i = 0; i < self->ids.count; ++i) {
         UnkSetupEntry_lfad0bc* setup = FindSetup_lfad0bc(self, *fn_71000ce740(&self->ids, i));
         if (handOver && (setup->target == GameManagerIdTable().field_0x11a8 ||
-                         setup->target == SubAreaManager()->Current())) {
+                         setup->target == CurrentId(SubAreaManager()))) {
             for (u32 kind = 0; kind < 9; ++kind) {
                 fn_7100facbe8(reinterpret_cast<UnkSubareaSetupState*>(self), kind,
                               reinterpret_cast<const UnkSubareaSetup*>(self->sub),

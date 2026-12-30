@@ -10,6 +10,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkPlayer.h"
 #include "game/UnkRedenkiGameFlags.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
@@ -28,19 +29,14 @@ bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*
 struct UnkRedenkiCheck_ovb0084;
 bool fn_7100655390(UnkRedenkiCheck_ovb0084* self, CVector2D* point, bool flag);
 
-struct UnkSubAreaManager_l655b6c {
-    u8 pad_0x0[0x3f0];
-    UnkRecB_b189* current;  // 0x3f0
-};
-
-static inline UnkSubAreaManager_l655b6c* SubAreaManager_l655b6c() {
+static inline UnkSubAreaMgr_b190* SubAreaManager_l655b6c() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
         manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
-    return static_cast<UnkSubAreaManager_l655b6c*>(manager);
+    return static_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 struct UnkRedenkiTransform_l655b6c {
@@ -63,13 +59,13 @@ struct UnkRedenkiSwarm_l655b6c {
 };
 
 bool fn_7100655b6c(UnkRedenkiSwarm_l655b6c* self) {
-    UnkRecB_b189* current = SubAreaManager_l655b6c()->current;
+    UnkRecB_b189* current = reinterpret_cast<UnkRecB_b189*>(SubAreaManager_l655b6c()->field_0x3f0);
     if (!current)
         return false;
 
     CVector2D position2;
     base::global::CRntVector<UnkRecB_b189*> records(0xf);
-    UnkSubAreaManager_l655b6c* manager = SubAreaManager_l655b6c();
+    UnkSubAreaMgr_b190* manager = SubAreaManager_l655b6c();
     {
         base::math::Vector3 position = self->transform->Translation();
         fn_710007b430(&position2, reinterpret_cast<const CVector3D*>(&position));

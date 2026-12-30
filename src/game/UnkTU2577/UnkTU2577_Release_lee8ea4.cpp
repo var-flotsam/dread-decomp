@@ -23,6 +23,7 @@
 #include "game/UnkSubAreaEntity.h"
 #include "game/UnkSubAreaEntityList.h"
 #include "game/UnkSubAreaGuiCache.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
@@ -37,13 +38,6 @@ using base::global::CStrId;
 using base::input::UnkRumbleManager;
 using base::reflection::ReflectedObject;
 
-struct UnkSubAreaMgr_lee8ea4 {
-    u8 pad_0x0[0x338];
-    CRntVector<CStrId> field_0x338;
-    CRntVector<CFilePathStrId> field_0x360;
-};
-static_assert(__builtin_offsetof(UnkSubAreaMgr_lee8ea4, field_0x360) == 0x360, "layout");
-
 struct UnkIdSet_lee8ea4 {
     CRntVector<CStrId> field_0x0;
     u8 pad_0x28[0x50];
@@ -51,11 +45,8 @@ struct UnkIdSet_lee8ea4 {
 };
 static_assert(__builtin_offsetof(UnkIdSet_lee8ea4, field_0x78) == 0x78, "layout");
 
-struct UnkSubAreaMgrPaths_lee9488;
 struct UnkSubAreaSetup_lee9488;
-struct UnkSubAreaMgr_b190_ee96f0;
 struct UnkIdSource_b190;
-struct UnkSubAreaMgrPaths_lee98d4;
 struct UnkSubAreaSetup_lee98d4;
 struct UnkGameManagerSub_0x608;
 
@@ -63,9 +54,9 @@ bool fn_710119e684(UnkSubAreaGuiCache* self, const base::UnkStrIdMember* id, boo
 bool fn_710119d9b8(UnkSubAreaGuiCache* self, const base::UnkStrIdMember* id, bool flag);
 void fn_710111b138(base::reflection::ReflectedObject* component, const base::UnkStrIdMember* id);
 void fn_71011a2e1c(UnkGameManagerSub_0x608* env);
-void fn_7100ee9488(UnkSubAreaMgrPaths_lee9488* self, UnkSubAreaSetup_lee9488* setup);
-void fn_7100ee96f0(UnkSubAreaMgr_b190_ee96f0* self, UnkIdSource_b190* source);
-void fn_7100ee98d4(UnkSubAreaMgrPaths_lee98d4* self, UnkSubAreaSetup_lee98d4* setup);
+void fn_7100ee9488(UnkSubAreaMgr_b190* self, UnkSubAreaSetup_lee9488* setup);
+void fn_7100ee96f0(UnkSubAreaMgr_b190* self, UnkIdSource_b190* source);
+void fn_7100ee98d4(UnkSubAreaMgr_b190* self, UnkSubAreaSetup_lee98d4* setup);
 void fn_7100ee7134(UnkIdSet* self);
 void fn_7100ee8ea4(CSubAreaManager* self, UnkIdSet* set);
 
@@ -120,7 +111,7 @@ static inline void ResetCamera(CCameraComponent* camera) {
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100ee8ea4(CSubAreaManager* manager, UnkIdSet* change) {
-    UnkSubAreaMgr_lee8ea4* self = reinterpret_cast<UnkSubAreaMgr_lee8ea4*>(manager);
+    UnkSubAreaMgr_b190* self = reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
     UnkIdSet_lee8ea4* set = reinterpret_cast<UnkIdSet_lee8ea4*>(change);
     UnkGameManager* gm = g_unk_7101d47310;
     UnkSubAreaGuiCache* cache = Instance(g_unk_71727254f8, fn_710119d484);
@@ -162,8 +153,8 @@ void fn_7100ee8ea4(CSubAreaManager* manager, UnkIdSet* change) {
     fn_7100219210(reinterpret_cast<char*>(render));
     fn_71002191a4(render, 4);
 
-    fn_7100ee9488(reinterpret_cast<UnkSubAreaMgrPaths_lee9488*>(self), reinterpret_cast<UnkSubAreaSetup_lee9488*>(set));
-    fn_7100ee96f0(reinterpret_cast<UnkSubAreaMgr_b190_ee96f0*>(self), reinterpret_cast<UnkIdSource_b190*>(set));
-    fn_7100ee98d4(reinterpret_cast<UnkSubAreaMgrPaths_lee98d4*>(self), reinterpret_cast<UnkSubAreaSetup_lee98d4*>(set));
+    fn_7100ee9488(self, reinterpret_cast<UnkSubAreaSetup_lee9488*>(set));
+    fn_7100ee96f0(self, reinterpret_cast<UnkIdSource_b190*>(set));
+    fn_7100ee98d4(self, reinterpret_cast<UnkSubAreaSetup_lee98d4*>(set));
     fn_7100ee7134(change);
 }

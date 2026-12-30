@@ -14,6 +14,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
@@ -60,11 +61,6 @@ struct UnkActorManager_l4eddc8 {
 // A sub-area as this function reads one: its id.
 struct UnkSubAreaId_l4eddc8 {
     CStrId id;
-};
-
-struct UnkSubAreaManager_l4eddc8 {
-    u8 pad_0x0[0x3f0];
-    UnkSubAreaId_l4eddc8* current;
 };
 
 struct UnkDropterCharClass_l4eddc8 {
@@ -173,7 +169,8 @@ static inline UnkManager* SubAreaManager() {
 }
 
 static inline UnkSubAreaId_l4eddc8* CurrentSubArea() {
-    return reinterpret_cast<UnkSubAreaManager_l4eddc8*>(SubAreaManager())->current;
+    return reinterpret_cast<UnkSubAreaId_l4eddc8*>(
+        reinterpret_cast<UnkSubAreaMgr_b190*>(SubAreaManager())->field_0x3f0);
 }
 
 // An actor's position.

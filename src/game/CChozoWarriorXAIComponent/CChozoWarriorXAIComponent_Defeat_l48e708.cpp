@@ -13,18 +13,13 @@
 #include "game/UnkGameManagerLog_l48e708.h"
 #include "game/UnkMlogBlock_l4720d8.h"
 #include "game/UnkModeFlags.h"
+#include "game/UnkScenario.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
-
-// The object behind the game manager's +0x608, as the scenario name is read from it.
-struct UnkScenario_l48e708 {
-    u8 pad_0x0[0x18];
-    CStrId name;  // 0x18
-};
 
 struct UnkMissionLog_b2de48;
 struct UnkMissionLogEntries;
@@ -61,9 +56,9 @@ void fn_710048e708(void* self, void* arg) {
         if (log)
             elite_beaten = HasEntry(log, CStrId("#MLOG_DEFEAT_BOSS_CWXE_SHIP", true));
         if (!elite_beaten) {
-            if (auto* scenario = reinterpret_cast<UnkScenario_l48e708*>(g_unk_7101d47310->field_0x608)) {
+            if (auto* scenario = reinterpret_cast<UnkScenario*>(g_unk_7101d47310->field_0x608)) {
                 CStrId text;
-                CStrId name = scenario->name;
+                CStrId name = scenario->sScenarioID;
                 if (NameIs(name, CRntString("s060_quarantine")))
                     text = CStrId("#MLOG_DEFEAT_BOSS_CWX_QUARANTINE", true);
                 else if (NameIs(name, CRntString("s050_forest")))

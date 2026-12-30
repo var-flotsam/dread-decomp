@@ -6,6 +6,7 @@
 #include "game/CScenario.h"
 #include "game/UnkBreakableTarget.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
@@ -24,12 +25,6 @@ struct UnkUsableEntryList_la9f33c {
 struct UnkUsableKeyed_la9f33c {
     u8 pad_0x0[0x30];
     void* key;
-};
-
-struct UnkSubAreaManager_la9f33c {
-    u8 pad_0x0[0x860];
-    u8 areas[8];
-    u32 area_count;
 };
 
 struct UnkUsableComponent_la9f33c {
@@ -52,23 +47,23 @@ static inline UnkUsableEntryList_la9f33c* AreaEntries(UnkGameManagerSub_0x608* p
                       reinterpret_cast<UnkScenarioKey_ovb0032* const*>(id)));
 }
 
-static inline UnkSubArea* AreaAt(UnkSubAreaManager_la9f33c* manager, u32 index) {
+static inline UnkSubArea* AreaAt(UnkSubAreaMgr_b190* manager, u32 index) {
     return reinterpret_cast<UnkSubArea*>(fn_7100a7cd10(
-        reinterpret_cast<base::global::CRntVector<UnkGeneratorRecord_ovb0120>*>(manager->areas), index));
+        reinterpret_cast<base::global::CRntVector<UnkGeneratorRecord_ovb0120>*>(&manager->field_0x860), index));
 }
 
 static inline UnkWeakTarget* TargetObject(void* object) {
     return reinterpret_cast<UnkWeakTarget*>(fn_7100a7cfc4(object));
 }
 
-static inline UnkSubAreaManager_la9f33c* SubAreaManager() {
+static inline UnkSubAreaMgr_b190* SubAreaManager() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
         manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
-    return static_cast<UnkSubAreaManager_la9f33c*>(manager);
+    return static_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 static inline UnkBreakableTarget* EntryTarget(UnkUsableEntry_la9f33c* entry) {
@@ -78,13 +73,13 @@ static inline UnkBreakableTarget* EntryTarget(UnkUsableEntry_la9f33c* entry) {
 void fn_7100a9f33c(UnkUsableComponent_la9f33c* self) {
     if (!self->enabled)
         return;
-    UnkSubAreaManager_la9f33c* manager = SubAreaManager();
-    if (manager->area_count == 0)
+    UnkSubAreaMgr_b190* manager = SubAreaManager();
+    if (manager->field_0x860.count == 0)
         return;
 
     UnkSubArea* found = nullptr;
     u16 matches = 0;
-    for (u32 i = 0; i < manager->area_count; i++) {
+    for (u32 i = 0; i < manager->field_0x860.count; i++) {
         UnkSubArea* area = AreaAt(manager, i);
         UnkUsableEntryList_la9f33c* list = AreaEntries(g_unk_7101d47310->field_0x608, 0, fn_7100fac818(area, 4));
         if (!list)

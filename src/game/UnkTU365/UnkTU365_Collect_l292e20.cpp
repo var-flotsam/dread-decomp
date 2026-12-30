@@ -8,6 +8,7 @@
 #include "game/CScenario.h"
 #include "game/UnkBreakableTarget.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU365.h"
@@ -51,12 +52,6 @@ struct UnkArea_l292e20 {
     u8 pad_0x1c[0x188 - 0x1c];
 };
 
-struct UnkSubAreaManager_l292e20 {
-    u8 pad_0x0[0x860];
-    UnkArea_l292e20* areas;
-    u32 area_count;
-};
-
 struct UnkEntry_l292e20 {
     u8 pad_0x0[0x40];
 };
@@ -81,14 +76,14 @@ struct UnkSecondComponent_l292e20 {
     void* key;
 };
 
-static inline UnkSubAreaManager_l292e20* SubAreaManager() {
+static inline UnkSubAreaMgr_b190* SubAreaManager() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
         manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
-    return static_cast<UnkSubAreaManager_l292e20*>(manager);
+    return static_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 static inline UnkEntryList_l292e20* AreaEntries(UnkGameManagerSub_0x608* points, u32 kind,
@@ -146,13 +141,13 @@ void fn_7100292e20(UnkNoArg, UnkKeyList_l292e20* out) {
     out->head = nullptr;
     out->tail = nullptr;
 
-    UnkSubAreaManager_l292e20* manager = SubAreaManager();
-    if (manager->area_count == 0)
+    UnkSubAreaMgr_b190* manager = SubAreaManager();
+    if (manager->field_0x860.count == 0)
         return;
 
     UnkGameManagerSub_0x608* points = g_unk_7101d47310->field_0x608;
-    UnkArea_l292e20* end = manager->areas + manager->area_count;
-    for (UnkArea_l292e20* area = manager->areas; area != end; ++area) {
+    UnkArea_l292e20* end = reinterpret_cast<UnkArea_l292e20*>(manager->field_0x860.data) + manager->field_0x860.count;
+    for (UnkArea_l292e20* area = reinterpret_cast<UnkArea_l292e20*>(manager->field_0x860.data); area != end; ++area) {
         UnkAreaObject_l292e20** objects_end = area->objects + area->object_count;
         for (UnkAreaObject_l292e20** it = area->objects; it != objects_end; ++it) {
             if (!*it)

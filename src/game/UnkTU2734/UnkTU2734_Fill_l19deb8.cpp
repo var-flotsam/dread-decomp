@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkScenario.h"
 #include "game/UnkSubAreaGuiCache.h"
 #include "game/UnkTU2668.h"
 #include "game/UnkTU2734.h"
@@ -68,30 +69,26 @@ struct UnkFillKeyNode_l19deb8 {
     UnkFillKeyNode_l19deb8* next;
 };
 
-struct UnkFillScenario_l19deb8 {
-    u8 pad_0x0[0x8c8];
-    UnkFillKeyNode_l19deb8* skipped;  // 0x8c8
-
-    s32 IndexOf(u64 key) const {
-        u32 index = 0;
-        for (UnkFillKeyNode_l19deb8* it = skipped; it; it = it->next, ++index) {
-            if (it->key == key)
-                return index;
-        }
-        return -1;
+static inline s32 IndexOf(const UnkScenario* scenario, u64 key) {
+    u32 index = 0;
+    for (UnkFillKeyNode_l19deb8* it = *reinterpret_cast<UnkFillKeyNode_l19deb8* const*>(&scenario->field_0x8b8[0x10]);
+         it; it = it->next, ++index) {
+        if (it->key == key)
+            return index;
     }
-};
+    return -1;
+}
 
 // CLEANUP(steering): barrier: keeps the load of the table's version after every definition, not only after the call
 void fn_710119deb8(UnkSubAreaGuiCache* cache) {
     UnkGameManager* manager = g_unk_7101d47310;
     if (manager->field_0x1aa8)
         return;
-    auto* scenario = reinterpret_cast<UnkFillScenario_l19deb8*>(manager->field_0x608);
+    auto* scenario = reinterpret_cast<UnkScenario*>(manager->field_0x608);
     auto* table = reinterpret_cast<UnkFillDefTable_l19deb8*>(g_unk_71726a0220);
     for (UnkFillDefIter_l19deb8 it(table); it.node; it.Next()) {
         UnkFillDef_l19deb8* def = it.node->def;
-        if (!scenario || scenario->IndexOf(def->key) < 0)
+        if (!scenario || IndexOf(scenario, def->key) < 0)
             fn_710119dff8(cache, reinterpret_cast<base::core::CAsset*>(def), false);
     }
     fn_710109d0a0();

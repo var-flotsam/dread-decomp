@@ -4,6 +4,7 @@
 // through fn_7100ee2864, then runs fn_7100d59dd8 on the manager's object at +0x930.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2577.h"
@@ -12,13 +13,8 @@
 struct UnkScenarioSub;
 struct UnkManager;
 
-struct UnkSubAreaManager_b51 {
-    u8 unk_0x0[0x930];
-    UnkScenarioSub* field_0x930;
-};
-
 struct UnkSubAreaEntry_b51;
-void fn_7100ee2864(UnkSubAreaManager_b51* self, UnkSubAreaEntry_b51* entry);
+void fn_7100ee2864(UnkSubAreaMgr_b190* self, UnkSubAreaEntry_b51* entry);
 
 struct UnkSubAreaEntry_b51 {
     void* value;
@@ -36,10 +32,10 @@ static inline void ApplySubAreaEntries(const UnkSubAreaList_b51* list) {
         fn_7100ee1f34(instance);
         g_unk_7101d47360 = static_cast<UnkManager*>(instance);
     }
-    UnkSubAreaManager_b51* manager = static_cast<UnkSubAreaManager_b51*>(instance);
+    UnkSubAreaMgr_b190* manager = static_cast<UnkSubAreaMgr_b190*>(instance);
     for (UnkSubAreaEntry_b51 *it = list->entries, *end = it + list->count; it != end; ++it)
         fn_7100ee2864(manager, it);
-    fn_7100d59dd8(manager->field_0x930);
+    fn_7100d59dd8(reinterpret_cast<UnkScenarioSub*>(manager->field_0x930));
 }
 
 struct UnkSubAreaOwner_7100faca00 {

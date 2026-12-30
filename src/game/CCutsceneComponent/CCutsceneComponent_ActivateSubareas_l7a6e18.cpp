@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/global/StrIdInline.h"
 #include "game/UnkMask.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
@@ -23,11 +24,6 @@ struct UnkSubareaEntry_l7a6e18 {
     u8 pad_0x8[0x180];
 };
 static_assert(sizeof(UnkSubareaEntry_l7a6e18) == 0x188, "layout");
-
-struct UnkSubareaManager_l7a6e18 {
-    u8 pad_0x0[0x860];
-    base::global::CRntVector<UnkSubareaEntry_l7a6e18> entries;  // 0x860
-};
 
 static inline void* SubareaManager() {
     void* manager = g_unk_7101d47360;
@@ -51,10 +47,11 @@ void fn_71007a6e18(UnkCutsceneComponent_l7a6e18* self) {
     for (u32 i = 0; i < self->subareas.count; ++i)
         fn_7100eed7b0(manager, fn_71000ce740(&self->subareas, i), UnkMask(0x1fd), true, true, true);
     if (self->subareas.count && !self->active_subareas.count) {
-        UnkSubareaManager_l7a6e18* sub = static_cast<UnkSubareaManager_l7a6e18*>(SubareaManager());
+        UnkSubAreaMgr_b190* sub = static_cast<UnkSubAreaMgr_b190*>(SubareaManager());
         // An empty id the original builds and drops around the search without reading it.
         CStrId none(base::global::StrIdInline(), nullptr, false);
-        for (UnkSubareaEntry_l7a6e18& entry : sub->entries) {
+        for (UnkSubareaEntry_l7a6e18& entry :
+             reinterpret_cast<base::global::CRntVector<UnkSubareaEntry_l7a6e18>&>(sub->field_0x860)) {
             for (base::UnkStrIdMember* name = self->subareas.begin(); name != self->subareas.end(); ++name) {
                 if (entry.name.data == name->data) {
                     self->active_subareas.PushBack(&entry);

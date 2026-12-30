@@ -20,6 +20,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGameManagerNamedDef.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkSubareaRenderOut.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1176NamedList.h"
@@ -71,22 +72,15 @@ void fn_71011a4944(UnkGameManagerSub_0x608* self);
 void fn_71011a4954(UnkGameManagerSub_0x608* self);
 void fn_7100ca76a0(UnkGameManagerSub_0x1af8* self, const CStrId& id, bool enable);
 
-// The sub-area manager singleton (created on first use; 0xae8 bytes, constructor fn_7100ee1f34):
-// only its current and previous sub-areas are read here.
-struct UnkSubAreaManagerView_UnkSubareaSetupState {
-    u8 pad_0x0[0x3f0];
-    UnkSubareaSetupState* current;
-    UnkSubareaSetupState* previous;
-};
 struct UnkManager;
-static inline UnkSubAreaManagerView_UnkSubareaSetupState* SubAreaManager() {
+static inline UnkSubAreaMgr_b190* SubAreaManager() {
     void* instance = g_unk_7101d47360;
     if (!instance) {
         instance = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(instance);
         g_unk_7101d47360 = static_cast<UnkManager*>(instance);
     }
-    return static_cast<UnkSubAreaManagerView_UnkSubareaSetupState*>(instance);
+    return static_cast<UnkSubAreaMgr_b190*>(instance);
 }
 
 // The kind's current id becomes `id` (the source is picked before the destination is formed).
@@ -170,8 +164,9 @@ void fn_7100fac2d4(UnkSubareaSetupState* self, u32 index, bool enable, bool forc
     case 4: {
         UnkGameManagerSub_0x608* p = g_unk_7101d47310->field_0x608;
         if (other) {
-            UnkSubAreaManagerView_UnkSubareaSetupState* manager = SubAreaManager();
-            bool swap = manager->previous == manager->current && manager->current == self;
+            UnkSubAreaMgr_b190* manager = SubAreaManager();
+            bool swap = manager->field_0x3f8 == manager->field_0x3f0 &&
+                        reinterpret_cast<UnkSubareaSetupState*>(manager->field_0x3f0) == self;
             if (enable) {
                 if (swap)
                     fn_71011a3714(p, 0, mine, theirs, arg5);

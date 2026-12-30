@@ -12,6 +12,7 @@
 #include "base/global/CRntVector.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkFileRequestArgs.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU23.h"
 #include "game/operator_new.h"
 #include "types.h"
@@ -21,20 +22,12 @@ using base::global::CRntVector;
 
 CFilePathStrId* fn_71000d0dc0(CRntVector<CFilePathStrId>* self, CFilePathStrId* it);
 
-struct UnkSubAreaMgrPaths_lee98d4 {
-    u8 pad_0x0[0x388];
-    CRntVector<CFilePathStrId> loaded;    // 0x388
-    u8 pad_0x3b0[8];
-    CRntVector<CFilePathStrId> resident;  // 0x3b8
-};
-
 struct UnkSubAreaSetup_lee98d4 {
     u8 pad_0x0[0xc8];
     CRntVector<CFilePathStrId> pending;  // 0xc8
 };
 
 // The manager and the setup as the caller passes them (UnkTU2577_ReleaseFiles_lee9488.cpp).
-struct UnkSubAreaMgrPaths_lee9488;
 struct UnkSubAreaSetup_lee9488;
 
 // Whether the path contains `text` (an empty path contains nothing).
@@ -82,8 +75,8 @@ static inline void ErasePath(CRntVector<CFilePathStrId>& paths, u32 index) {
     }
 }
 
-void fn_7100ee9f1c(UnkSubAreaMgrPaths_lee9488* manager, UnkSubAreaSetup_lee9488* list) {
-    UnkSubAreaMgrPaths_lee98d4* self = reinterpret_cast<UnkSubAreaMgrPaths_lee98d4*>(manager);
+void fn_7100ee9f1c(UnkSubAreaMgr_b190* manager, UnkSubAreaSetup_lee9488* list) {
+    UnkSubAreaMgr_b190* self = manager;
     UnkSubAreaSetup_lee98d4* setup = reinterpret_cast<UnkSubAreaSetup_lee98d4*>(list);
     base::file::UnkFileDevice* device = g_unk_7101d4d828;
     if (!device) {
@@ -100,10 +93,10 @@ void fn_7100ee9f1c(UnkSubAreaMgrPaths_lee9488* manager, UnkSubAreaSetup_lee9488*
             ++it;
             continue;
         }
-        CFilePathStrId* found = FindPath(self->resident, *it);
+        CFilePathStrId* found = FindPath(self->field_0x3b8, *it);
         bool loaded;
-        if (found != self->resident.data + self->resident.count) {
-            fn_71000d0dc0(&self->resident, found);
+        if (found != self->field_0x3b8.data + self->field_0x3b8.count) {
+            fn_71000d0dc0(&self->field_0x3b8, found);
             fn_7100089850(device, it, 0);
             loaded = true;
         } else {
@@ -113,7 +106,7 @@ void fn_7100ee9f1c(UnkSubAreaMgrPaths_lee9488* manager, UnkSubAreaSetup_lee9488*
         bool sound_loaded = LoadOnSound(it);
 
         if (loaded && sound_loaded) {
-            AppendPath(self->loaded, *it);
+            AppendPath(self->field_0x388, *it);
             u32 count = pending.count;
             for (u64 i = 0; i != count; ++i) {
                 if (pending.data[i] == *it) {

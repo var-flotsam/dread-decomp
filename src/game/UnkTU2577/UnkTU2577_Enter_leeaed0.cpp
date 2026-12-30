@@ -13,6 +13,7 @@
 #include "game/UnkScenario.h"
 #include "game/UnkScenarioSub.h"
 #include "game/UnkSubArea.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkSubareaRenderOut.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
@@ -30,30 +31,7 @@ struct UnkSubareaRenderSetup;
 void fn_7100facb08(UnkSubareaRenderOwner* self, s32 kind, UnkSubareaRenderSetup* setup, bool flag,
                    UnkSubareaRenderOut* out);
 
-struct UnkSubAreaMgr_b190_leeaed0 {
-    u8 pad_0x0[0x108];
-    u32 field_0x108;
-    u8 pad_0x10c[4];
-    u32 field_0x110;
-    u8 pad_0x114[0x2dc];
-    UnkSubArea* field_0x3f0;
-    UnkSubArea* field_0x3f8;
-    u8 pad_0x400[0x538];
-    UnkSubareaRenderOut field_0x938;
-    u8 pad_0x948[0x18];
-    UnkSubareaRenderOut field_0x960;
-    u8 pad_0x970[0x18];
-    f32 field_0x988;
-    u8 pad_0x98c[0x154];
-    bool field_0xae0;
-};
-static_assert(__builtin_offsetof(UnkSubAreaMgr_b190_leeaed0, field_0x3f0) == 0x3f0, "layout");
-static_assert(__builtin_offsetof(UnkSubAreaMgr_b190_leeaed0, field_0x938) == 0x938, "layout");
-static_assert(__builtin_offsetof(UnkSubAreaMgr_b190_leeaed0, field_0x960) == 0x960, "layout");
-static_assert(__builtin_offsetof(UnkSubAreaMgr_b190_leeaed0, field_0x988) == 0x988, "layout");
-static_assert(__builtin_offsetof(UnkSubAreaMgr_b190_leeaed0, field_0xae0) == 0xae0, "layout");
-
-void fn_7100eeaed0(UnkSubAreaMgr_b190_leeaed0* self) {
+void fn_7100eeaed0(UnkSubAreaMgr_b190* self) {
     self->field_0x110 = 1;
     UnkGameManager* gm = g_unk_7101d47310;
     reinterpret_cast<UnkScenario*>(gm->field_0x608)->field_0x820->field_0x58 = false;
@@ -77,9 +55,11 @@ void fn_7100eeaed0(UnkSubAreaMgr_b190_leeaed0* self) {
     self->field_0x938.count = 0;
     if (self->field_0x3f0) {
         fn_7100facb08(reinterpret_cast<UnkSubareaRenderOwner*>(self->field_0x3f0), 1,
-                      reinterpret_cast<UnkSubareaRenderSetup*>(self->field_0x3f8), false, &self->field_0x960);
+                      reinterpret_cast<UnkSubareaRenderSetup*>(self->field_0x3f8), false,
+                      reinterpret_cast<UnkSubareaRenderOut*>(&self->field_0x960));
         fn_7100facb08(reinterpret_cast<UnkSubareaRenderOwner*>(self->field_0x3f0), 1,
-                      reinterpret_cast<UnkSubareaRenderSetup*>(self->field_0x3f8), true, &self->field_0x938);
+                      reinterpret_cast<UnkSubareaRenderSetup*>(self->field_0x3f8), true,
+                      reinterpret_cast<UnkSubareaRenderOut*>(&self->field_0x938));
     }
     self->field_0x988 = 0.0f;
     fn_7100ee4d34(reinterpret_cast<CSubAreaManager*>(self), 0.0f);

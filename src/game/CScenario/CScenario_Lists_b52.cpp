@@ -2,17 +2,11 @@
 // scenario's lists (base/UnkSList.h).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkSList.h"
+#include "game/UnkScenario.h"
 #include "types.h"
 
 struct UnkScenarioListTag_b52;
 using UnkScenarioList_b52 = base::UnkSList<UnkScenarioListTag_b52>;
-
-struct UnkScenarioLists_b52 {
-    u8 pad_0x0[0x310];
-    UnkScenarioList_b52 list_0x310;
-    u8 pad_0x340[0x40];
-    UnkScenarioList_b52 list_0x380;
-};
 
 // Removes the first node holding `value` (as src/game_lo/fn_710070f240.cpp) and frees it.
 static inline void Remove(UnkScenarioList_b52& list, u64 value) {
@@ -66,11 +60,13 @@ static inline void Move(UnkScenarioList_b52& from, UnkScenarioList_b52& to, u64 
 }
 
 // Moves `object` from the list at +0x380 to the one at +0x310 (once).
-void CScenario_MoveObjectFromList380ToList310(UnkScenarioLists_b52* self, void* object) {
-    Move(self->list_0x380, self->list_0x310, reinterpret_cast<u64>(object));
+void CScenario_MoveObjectFromList380ToList310(UnkScenario* self, void* object) {
+    Move(reinterpret_cast<UnkScenarioList_b52&>(self->field_0x380),
+         reinterpret_cast<UnkScenarioList_b52&>(self->field_0x310), reinterpret_cast<u64>(object));
 }
 
 // Moves `object` from the list at +0x310 to the one at +0x380 (once).
-void fn_71011a2c40(UnkScenarioLists_b52* self, void* object) {
-    Move(self->list_0x310, self->list_0x380, reinterpret_cast<u64>(object));
+void fn_71011a2c40(UnkScenario* self, void* object) {
+    Move(reinterpret_cast<UnkScenarioList_b52&>(self->field_0x310),
+         reinterpret_cast<UnkScenarioList_b52&>(self->field_0x380), reinterpret_cast<u64>(object));
 }

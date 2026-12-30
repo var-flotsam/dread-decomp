@@ -24,7 +24,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerDef.h"
 #include "game/UnkGameManagerIdTable.h"
-#include "game/UnkScenario_l19fe50.h"
+#include "game/UnkScenario.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU2505.h"
@@ -39,8 +39,8 @@
 
 using base::global::CStrId;
 
-static inline UnkScenario_l19fe50* Ids(UnkGameManagerSub_0x608* self) {
-    return reinterpret_cast<UnkScenario_l19fe50*>(self);
+static inline UnkScenario* Ids(UnkGameManagerSub_0x608* self) {
+    return reinterpret_cast<UnkScenario*>(self);
 }
 
 // The scenario's blackboard section id: sScenarioID mapped through the game manager.
@@ -130,20 +130,6 @@ struct UnkScenarioGroups {
     u8 pad_0x14[0xb4];
 };
 static_assert(sizeof(UnkScenarioGroups) == 0xc8, "UnkScenarioGroups placeholder layout");
-struct UnkScenarioView {
-    u8 pad_0x0[0x10];
-    CStrId sLevelID;
-    CStrId sScenarioID;
-    u8 pad_0x20[0x8];
-    UnkScenarioGroups groups[3];
-    u8 pad_0x280[0x5d8];
-    u8 field_0x858[0xc0];
-    UnkGuiDisplayObject* level_label;
-    UnkGuiDisplayObject* level_sprite;
-};
-static_assert(__builtin_offsetof(UnkScenarioView, field_0x858) == 0x858, "UnkScenarioView placeholder layout");
-static_assert(__builtin_offsetof(UnkScenarioView, level_sprite) == 0x920, "UnkScenarioView placeholder layout");
-
 // "NumTanksPickedUpMax", a property of type s32 (src/game_s7/fn_7100ae39e0.cpp builds it).
 
 // The language singleton (as src/game/UnkAdamDialog.cpp declares it): created on first use, it
@@ -228,7 +214,7 @@ void fn_7100e148a0(void* self);
 void fn_71002326d0(void* object);
 
 void fn_71011a4050(UnkGameManagerSub_0x608* scenario) {
-    UnkScenarioView* self = reinterpret_cast<UnkScenarioView*>(scenario);
+    UnkScenario* self = reinterpret_cast<UnkScenario*>(scenario);
     s32 tanks = -1;
     UnkGameManager* gm = g_unk_7101d47310;
     CBlackboard* blackboard = &gm->field_0x968;
@@ -255,58 +241,58 @@ void fn_71011a4050(UnkGameManagerSub_0x608* scenario) {
     if (UnkGuiDisplayObject* root_object = root->root_object) {
         bool shown = fn_710119c9fc(Language()) || fn_710119c9f4(Language()) == 0xe;
         UnkGameManagerIdMap* labels = &g_unk_7172a0bf10;
-        if (!self->level_label && shown && labels->Find(self->sScenarioID) != labels->values + labels->count) {
+        if (!self->field_0x918 && shown && labels->Find(self->sScenarioID) != labels->values + labels->count) {
             {
                 CStrId name("LevelNameLabel", true);
                 UnkGuiDisplayObject* label = static_cast<UnkGuiDisplayObject*>(AllocateObject(0x340, 0xc));
                 fn_71011ebdb4(reinterpret_cast<UnkStruct_71011ebdb4*>(label));
                 if (label)
                     Setup(root, label, name);
-                self->level_label = label;
+                self->field_0x918 = label;
             }
-            if (UnkGuiDisplayObject* label = self->level_label) {
+            if (UnkGuiDisplayObject* label = self->field_0x918) {
                 fn_71011d968c(root_object, label);
                 {
-                    UnkGuiDisplayObject* l = self->level_label;
+                    UnkGuiDisplayObject* l = self->field_0x918;
                     CStrId font("digital_big", true);
                     CLabel_SetFont(static_cast<UnkGuiLabel*>(l), font);
                 }
                 {
-                    UnkGuiDisplayObject* l = self->level_label;
+                    UnkGuiDisplayObject* l = self->field_0x918;
                     UnkLanguage* language = Language();
                     UnkDialogText text = fn_710119d040(language, *labels->Find(self->sScenarioID));
                     fn_71011ec468(static_cast<UnkGuiLabel*>(l), text, false);
                 }
-                fn_71011cde64(self->level_label, Addr(UnkVec2f_CScenario(ScenarioTunable().label_pos)), 1, 1);
-                fn_71011cde44(self->level_label, 2);
-                Vf78(self->level_label, -2000, 0);
-                fn_71011d0088(self->level_label, 0);
-                fn_71011ed018(static_cast<UnkGuiLabel*>(self->level_label), 1);
-                View(self->level_label)->field_0x2f8 = 3;
-                fn_71011ef0c8(self->level_label, true);
-                fn_71011cdce8(self->level_label, false);
+                fn_71011cde64(self->field_0x918, Addr(UnkVec2f_CScenario(ScenarioTunable().label_pos)), 1, 1);
+                fn_71011cde44(self->field_0x918, 2);
+                Vf78(self->field_0x918, -2000, 0);
+                fn_71011d0088(self->field_0x918, 0);
+                fn_71011ed018(static_cast<UnkGuiLabel*>(self->field_0x918), 1);
+                View(self->field_0x918)->field_0x2f8 = 3;
+                fn_71011ef0c8(self->field_0x918, true);
+                fn_71011cdce8(self->field_0x918, false);
             }
         }
-        if (!self->level_sprite) {
+        if (!self->field_0x920) {
             {
                 CStrId name("LevelNameSprite", true);
                 UnkGuiDisplayObject* sprite = static_cast<UnkGuiDisplayObject*>(AllocateObject(0x1f0, 0xc));
                 fn_71011f890c(sprite);
                 if (sprite)
                     Setup(root, sprite, name);
-                self->level_sprite = sprite;
+                self->field_0x920 = sprite;
             }
             UnkGameManagerIdMap* sprites = &g_unk_7172a0bee8;
-            if (UnkGuiDisplayObject* sprite = self->level_sprite) {
+            if (UnkGuiDisplayObject* sprite = self->field_0x920) {
                 if (sprites->Find(self->sScenarioID) != sprites->values + sprites->count) {
                     fn_71011d968c(root_object, sprite);
-                    fn_71011cde44(self->level_sprite, 2);
-                    Vf78(self->level_sprite, -2000, 0);
-                    fn_71011f8bdc(static_cast<UnkGuiSprite*>(self->level_sprite), *sprites->Find(self->sScenarioID));
-                    fn_71011cdc30(self->level_sprite, true);
-                    fn_71011cde64(self->level_sprite, Addr(UnkVec2f_CScenario(ScenarioTunable().sprite_pos)), 1, 1);
-                    fn_71011f9878(self->level_sprite);
-                    fn_71011cdce8(self->level_sprite, false);
+                    fn_71011cde44(self->field_0x920, 2);
+                    Vf78(self->field_0x920, -2000, 0);
+                    fn_71011f8bdc(static_cast<UnkGuiSprite*>(self->field_0x920), *sprites->Find(self->sScenarioID));
+                    fn_71011cdc30(self->field_0x920, true);
+                    fn_71011cde64(self->field_0x920, Addr(UnkVec2f_CScenario(ScenarioTunable().sprite_pos)), 1, 1);
+                    fn_71011f9878(self->field_0x920);
+                    fn_71011cdce8(self->field_0x920, false);
                 }
             }
         }
@@ -320,7 +306,7 @@ void fn_71011a4050(UnkGameManagerSub_0x608* scenario) {
     }
     if (nav->navmesh)
         fn_710027a24c(nav->navmesh);
-    for (UnkScenarioGroups& groups : self->groups) {
+    for (UnkScenarioGroups& groups : reinterpret_cast<UnkScenarioGroups(&)[3]>(self->field_0x20[8])) {
         UnkScenarioGroup* end = groups.data + groups.count;
         for (UnkScenarioGroup* g = groups.data; g != end; ++g) {
             for (UnkScenarioNode* n = g->nodes; n;) {

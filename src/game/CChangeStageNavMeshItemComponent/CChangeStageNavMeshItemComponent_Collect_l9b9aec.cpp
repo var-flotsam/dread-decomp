@@ -12,6 +12,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkBreakableTarget.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU365.h"
@@ -24,12 +25,6 @@ using base::global::CStrId;
 struct UnkObjMgrB_b189;
 struct UnkRecB_b189;
 struct UnkObjB_b189;
-
-// The sub-area manager's list of records it starts a search from.
-struct UnkSubAreaMgr_l9b9aec {
-    u8 pad_0x0[0x858];
-    UnkRecB_b189* field_0x858;
-};
 
 // A scenario object listed by a record: its id at 0x50.
 struct UnkNavObject_l9b9aec {
@@ -122,7 +117,7 @@ void fn_71009b9aec(UnkNavItemComponent_l9b9aec* self) {
     }
 
     CRntVector<UnkRecB_b189*> records(0xf);
-    UnkRecB_b189* first = reinterpret_cast<UnkSubAreaMgr_l9b9aec*>(manager)->field_0x858;
+    UnkRecB_b189* first = reinterpret_cast<UnkRecB_b189*>(reinterpret_cast<UnkSubAreaMgr_b190*>(manager)->field_0x858);
     records.PushBack(first);
     base::math::CVector2D pos;
     {
