@@ -10,7 +10,10 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitVec_l64b884.h"
+#include "game/UnkMarkArray_b256.h"
 #include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkPlasmaRef_l6b5c00.h"
 #include "game/UnkShape.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2553.h"
@@ -41,16 +44,6 @@ struct UnkMark_b256 {
         if (handle && --handle->ref_count == 0)
             handle->vf_0x10();
     }
-};
-
-struct UnkMarkArray_b256 {
-    UnkMark_b256* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
 };
 
 struct UnkNearSelf_l63ab04;
@@ -90,31 +83,13 @@ struct UnkHitObject_l63b7ac : base::RefCounted {
     UnkHitNode_l63b7ac* node;  // 0x10
 };
 
-template <class T>
-struct UnkHitRef_l63b7ac {
-    T* ptr;
-
-    UnkHitRef_l63b7ac() : ptr(nullptr) {}
-    ~UnkHitRef_l63b7ac() {
-        if (T* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-struct UnkHitVec_l63b7ac {
-    f32 x, y, z;
-    UnkHitVec_l63b7ac(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
 struct UnkCollisionHit_l63b7ac {
-    UnkHitRef_l63b7ac<UnkHitObject_l63b7ac> object;
-    UnkHitRef_l63b7ac<base::RefCounted> field_0x8;
+    UnkPlasmaRef_l6b5c00<UnkHitObject_l63b7ac> object;
+    UnkPlasmaRef_l6b5c00<base::RefCounted> field_0x8;
     s32 id;
-    UnkHitVec_l63b7ac point;
-    UnkHitVec_l63b7ac field_0x20;
-    UnkHitVec_l63b7ac normal;
+    UnkHitVec_l64b884 point;
+    UnkHitVec_l64b884 field_0x20;
+    UnkHitVec_l64b884 normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;
@@ -167,7 +142,11 @@ struct UnkMarkChooser_l63b1b0 {
 
     // The mark the actor holds, or null.
     UnkMark_b256* FindMarkOf(const UnkActor* actor) const {
-for (UnkMark_b256* m = marks.data; m != marks.data + marks.count; ++m) { if (TargetOf(m) == actor) return m; } return nullptr;
+        for (u64 i = 0; i < marks.count; ++i) {
+            if (TargetOf(&marks.data[i]) == actor)
+                return &marks.data[i];
+        }
+        return nullptr;
     }
     // Whether no actor holds a mark.
     bool AreAllFree() const {
@@ -207,7 +186,7 @@ struct UnkHitSegment_l63b1b0 {
     }
 };
 
-static inline Vector3 Translation(const UnkActor* actor) {
+inline Vector3 Translation_l63b1b0(const UnkActor* actor) {
     return Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
@@ -218,11 +197,29 @@ static inline CVector3D PositionOf(const UnkActor* actor) {
     return CVector3D{x, y, z};
 }
 
-inline CVector3D PositionOf(const UnkMark_b256* mark) {
-    return CVector3D{mark->x, mark->y, mark->z};
+static inline const CVector3D& PositionOf(const UnkMark_b256* mark) {
+    return reinterpret_cast<const CVector3D&>(mark->x);
 }
 
-inline CVector3D ToCVector3D(const Vector3& v) {
+static inline void Normalize_l63b1b0(CVector3D& v) {
+    const f32 scale = InvLengthEps(v);
+    v.x *= scale;
+    v.y *= scale;
+    v.z *= scale;
+}
+
+inline Vector3 Sum_l63b1b0(const Vector3& a, const CVector3D& b) {
+    return Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
+}
+
+static inline Vector3& Add_l63b1b0(Vector3& a, const CVector3D& b) {
+    a.x += b.x;
+    a.y += b.y;
+    a.z += b.z;
+    return a;
+}
+
+static inline CVector3D ToCVector3D(const Vector3& v) {
     return CVector3D{v.x, v.y, v.z};
 }
 
@@ -232,15 +229,8 @@ static inline bool HasPath(UnkMarkChooser_l63b1b0* self, Vector3 goal, UnkActor*
                          static_cast<UnkPath_l63b7ac*>(path));
 }
 
-inline Vector3 ToVector3(const CVector3D& v) {
+static inline Vector3 ToVector3(const CVector3D& v) {
     return Vector3(v.x, v.y, v.z);
-}
-
-// Whether the area holds a position, seen in its plane.
-inline bool Contains(UnkAreaOfInterest_b67a2* area, const CVector3D& position) {
-    CVector2D point;
-    fn_710007b430(&point, &position);
-    return area->vf_0x50(&point);
 }
 
 // A point projected on the plane.
@@ -264,51 +254,62 @@ bool fn_710063b1b0(u8* registry, void* owner, u32 flags, UnkOffsetVec_b65a4* pos
     UnkMarkChooser_l63b1b0* self = reinterpret_cast<UnkMarkChooser_l63b1b0*>(registry);
     UnkActor* actor = static_cast<UnkActor*>(owner);
 
+    bool taken = false;
     if (UnkMark_b256* mark = self->FindMarkOf(actor)) {
-        const Vector3 target = Translation(fn_7100d7c990(actor));
-        const f32 height = static_cast<const UnkPoisonFlyTunable_l63b1b0&>(g_tunable_char_class_poison_fly_ai_component).field_0x50;
-        const CVector3D way = PositionOf(mark) + ToCVector3D(target) - PositionOf(actor);
+        const Vector3 target = Translation_l63b1b0(fn_7100d7c990(actor));
+        const CVector3D way = ToCVector3D(Sum_l63b1b0(target, PositionOf(mark))) - PositionOf(actor);
+        const f32 height =
+            static_cast<const UnkPoisonFlyTunable_l63b1b0&>(g_tunable_char_class_poison_fly_ai_component).field_0x50;
         const f32 distance = Length(way);
-        const CVector3D direction = Normalized(way);
+        CVector3D direction = way;
+        Normalize_l63b1b0(direction);
 
         UnkMover_l63b1b0* mover = self->component->owner->movement;
-        UnkOverlapQuery_l63b7ac query(Translation(actor));
-        Vector3 goal = target;
-        goal.y += height;
+        UnkOverlapQuery_l63b7ac query(Translation_l63b1b0(actor));
+        const Vector3 above(target.x, target.y + height, target.z);
+        Vector3 goal = above;
         UnkShape* shape = fn_7100976588(reinterpret_cast<UnkFlagged*>(mover));
         UnkTree* tree = CollisionTree();
-        const UnkMatrix44_7100078c9c transform = BuildTranslationMatrixFromVec3(Translation(actor));
+        const UnkMatrix44_7100078c9c transform = BuildTranslationMatrixFromVec3(Translation_l63b1b0(actor));
+        UnkShape* geometry = reinterpret_cast<UnkShape*>(shape->field_0x158);
         bool hit;
         {
             const CVector2D sweep = UnkFlatPoint_l63b1b0(direction) * distance;
-            hit = SweepShapeAgainstCollisionTree(tree, 0x20, reinterpret_cast<UnkShape*>(shape->field_0x158),
-                                                 reinterpret_cast<const UnkMtx44*>(&transform),
+            hit = SweepShapeAgainstCollisionTree(tree, 0x20, geometry, reinterpret_cast<const UnkMtx44*>(&transform),
                                                  reinterpret_cast<const Vec2*>(&sweep), &query, false);
         }
         bool blocked;
         {
-            const UnkHitSegment_l63b1b0 segment(CVector2D{target.x, target.y}, CVector2D{goal.x, goal.y});
-            blocked = fn_7100d5c518(tree, mover->mask, reinterpret_cast<const UnkBox*>(&segment), nullptr, 2);
+            const u32 mask = mover->mask;
+            const UnkHitSegment_l63b1b0 segment(CVector2D{target.x, target.y}, CVector2D{target.x, above.y});
+            blocked = fn_7100d5c518(tree, mask, reinterpret_cast<const UnkBox*>(&segment), nullptr, 2);
         }
         // Nothing in the way, or no room above the target: straight to the mark.
-        if (blocked || !hit)
-            goal = ToVector3(PositionOf(mark) + ToCVector3D(target));
+        if (blocked || !hit) {
+            goal = target;
+            Add_l63b1b0(goal, PositionOf(mark));
+        }
 
         const UnkActor* player = reinterpret_cast<const UnkActor*>(fn_7100dec788(g_unk_7101d47310));
-        const bool near = fn_710063ab04(reinterpret_cast<UnkNearSelf_l63ab04*>(self),
+        bool valid = !fn_710063ab04(reinterpret_cast<UnkNearSelf_l63ab04*>(self),
                                     ToVector3(PositionOf(player) + PositionOf(mark)),
                                     reinterpret_cast<UnkNearEntity_l63ab04*>(actor));
         UnkAreaOfInterest_b67a2* area = actor->field_0x240 ? fn_7101102f3c(actor->field_0x240) : nullptr;
-        bool valid = !near;
-        if (area && valid)
-            valid = Contains(area, PositionOf(fn_7100d7c990(actor)) + PositionOf(mark));
+        const bool check_area = area && valid;
+        if (check_area) {
+            const UnkFlatPoint_l63b1b0 point(PositionOf(fn_7100d7c990(actor)) + PositionOf(mark));
+            valid = area->vf_0x50(&point);
+        }
         if (valid && fn_710063ae24(reinterpret_cast<UnkMarkRegistry_ae24*>(self), mark) &&
             (!(flags & 1) || HasPath(self, goal, actor, scratch))) {
             SetOffset(pos, mark);
-            return true;
+            taken = true;
+        } else {
+            ResetRef(&mark->handle);
         }
-        ResetRef(&mark->handle);
     }
+    if (taken)
+        return true;
 
     for (UnkMark_b256* mark = self->marks.data; mark != self->marks.data + self->marks.count; ++mark)
         fn_710063ae24(reinterpret_cast<UnkMarkRegistry_ae24*>(self), mark);

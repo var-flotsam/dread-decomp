@@ -86,8 +86,10 @@ static inline f32 LengthSquared_l9fa164(const Vector3& v) { return v.x * v.x + v
 static inline void Normalize_l9fa164(CVector2D& v) {
     f32 length = sqrtf(v.x * v.x + v.y * v.y);
     if (length != 0.0f) {
-        v.y /= length;
-        v.x /= length;
+        const f32 y = v.y / length;
+        const f32 x = v.x / length;
+        v.x = x;
+        v.y = y;
     }
 }
 
@@ -98,10 +100,12 @@ static inline void AddPoint_l9fa164(UnkTileOutline& outline, const CVector2D& p)
 }
 
 // The point `distance` to the right or to the left of `p`, seen along `dir`.
-static inline CVector2D RightOf_l9fa164(const CVector2D& p, const CVector2D& dir, f32 distance) {
-    return CVector2D{distance * dir.y + p.x, p.y - distance * dir.x};
+inline CVector2D RightOf_l9fa164(const CVector2D& p, const CVector2D& dir, f32 distance) {
+    const f32 x = distance * dir.y;
+    const f32 y = distance * dir.x;
+    return CVector2D{x + p.x, p.y - y};
 }
-static inline CVector2D LeftOf_l9fa164(const CVector2D& p, const CVector2D& dir, f32 distance) {
+inline CVector2D LeftOf_l9fa164(const CVector2D& p, const CVector2D& dir, f32 distance) {
     return CVector2D{p.x - distance * dir.y, distance * dir.x + p.y};
 }
 
@@ -109,9 +113,9 @@ inline Vector3 operator-(const Vector3& a, const Vector3& b) {
     return Vector3(a.x - b.x, a.y - b.y, a.z - b.z);
 }
 
-bool fn_71009fa164(const CShotLaunchConfig* self, const Vector3* angles, const Vector3* origin,
-                   const Vector3* target, bool must_hit_player, bool checks_radius, UnkLaunchHit_l9fa164* out_hit, f32 angle,
-                   f32 speed, f32 gravity, f32 radius, f32 max_rise) {
+bool fn_71009fa164(const CShotLaunchConfig* self, const Vector3* angles, const Vector3* origin, const Vector3* target,
+                   bool must_hit_player, bool checks_radius, UnkLaunchHit_l9fa164* out_hit, bool,
+                   f32 angle, f32 speed, f32 gravity, f32 radius, f32 max_rise) {
     CollisionHit* hit = reinterpret_cast<CollisionHit*>(out_hit);
     UnkHit_ld5b268* swept_hit = reinterpret_cast<UnkHit_ld5b268*>(out_hit);
     ResetRef(&hit->object);
@@ -134,9 +138,12 @@ bool fn_71009fa164(const CShotLaunchConfig* self, const Vector3* angles, const V
     Vector3 current(0.0f, 0.0f, 0.0f);
     const f32 step = self->fTrajectorySampleTimeInterval;
     for (f32 t = step; t < kLongest; t += fminf(step, kLongest - t)) {
+        f32 along = advance * t;
+        f32 up = rise * t;
         f32 fall = t * gravity;
-        f32 height = rise * t - t * fall * 0.5f;
-        current.x = origin->x + advance * t * Sign_l9fa164(angles->y);
+        f32 height = up - t * fall * 0.5f;
+        f32 across = along * Sign_l9fa164(angles->y);
+        current.x = origin->x + across;
         current.y = height + origin->y;
         current.z = origin->z + 0.0f;
 

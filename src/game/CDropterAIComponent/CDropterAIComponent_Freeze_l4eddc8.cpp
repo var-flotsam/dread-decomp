@@ -1,7 +1,6 @@
 // CDropterAIComponent's unit (tools/tu_map.py): the freezing impact. Every registered actor of the current
 // sub-area inside the impact's region freezes, or is stunned when it cannot; the player there, unless
 // boosting, takes a frozen-impact hit and is slowed.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -70,7 +69,7 @@ struct UnkSubAreaManager_l4eddc8 {
 
 struct UnkDropterCharClass_l4eddc8 {
     u8 pad_0x0[0x50c];
-    bool field_0x50c;
+    u8 field_0x50c;
 };
 
 struct UnkDropterComponent_l4eddc8 {
@@ -182,22 +181,9 @@ static inline CVector3D Pos(const UnkActor* actor) {
     return CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 
-// Whether one of the sub-areas the actor is in is the current one.
-static inline bool TouchesCurrentSubArea(const UnkActor* actor) {
-    base::global::CRntVector<UnkRecB_b189*> areas(0xf);
-    UnkManager* manager = SubAreaManager();
-    CVector2D point;
-    CVector3D position = Pos(actor);
-    fn_710007b430(&point, &position);
-    bool found = false;
-    if (fn_7100ee2bd8(reinterpret_cast<UnkObjMgrB_b189*>(manager), &areas, &point, 4, nullptr)) {
-        for (UnkRecB_b189 **it = areas.data, **end = it + areas.count; !found && it != end; ++it) {
-            if (reinterpret_cast<UnkSubAreaId_l4eddc8*>(*it)->id == CurrentSubArea()->id)
-                found = true;
-        }
-    }
-    areas.Free();
-    return found;
+// Whether the sub-area is the current one.
+static inline bool IsCurrent(UnkRecB_b189* area) {
+    return reinterpret_cast<UnkSubAreaId_l4eddc8*>(area)->id == CurrentSubArea()->id;
 }
 
 static inline bool InRegion(UnkImpactRegion_l4eddc8* region, const UnkActor* actor) {
@@ -236,19 +222,50 @@ static inline bool IsBoosting(UnkActor* player) {
     return InState6(boost) || InState6(spark);
 }
 
+// CLEANUP(steering): barrier: keeps the tests of the two components as separate branches
 void fn_71004eddc8(UnkDropterSelf_l4ec714* dropter) {
     UnkDropterAI_l4eddc8* self = reinterpret_cast<UnkDropterAI_l4eddc8*>(dropter);
     for (auto* node = reinterpret_cast<UnkActorManager_l4eddc8*>(ActorManager())->first; node; node = node->next) {
         UnkActor* actor = node->actor;
         ReflectedObject* ai = fn_71004ee92c(actor);
         UnkXParasiteAI* parasite = fn_71004daf78(actor);
-        bool spared = false;  // a Dropter whose class has the flag set
+        bool spared = false;
         if (auto* component = reinterpret_cast<UnkDropterComponent_l4eddc8*>(fn_71004eea08(actor)))
-            spared = CharClass(component)->field_0x50c;
+            spared = CharClass(component)->field_0x50c != 0;
         bool here = false;
-        if (CurrentSubArea())
-            here = TouchesCurrentSubArea(actor);
-        if (!ai && !parasite && !spared && here && InRegion(self->Region(), actor)) {
+        if (CurrentSubArea()) {
+            base::global::CRntVector<UnkRecB_b189*> areas(0xf);
+            UnkManager* manager = SubAreaManager();
+            CVector2D point;
+            {
+                CVector3D position = Pos(actor);
+                fn_710007b430(&point, &position);
+            }
+            if (fn_7100ee2bd8(reinterpret_cast<UnkObjMgrB_b189*>(manager), &areas, &point, 4, nullptr)) {
+                bool done = false;
+                for (UnkRecB_b189 **it = areas.data, **end = it + areas.count; !done && it != end; ++it) {
+                    done = IsCurrent(*it);
+                    if (done)
+                        here = true;
+                }
+            }
+            areas.Free();
+        }
+        if (ai)
+            continue;
+        // Keeps the two component tests as two branches.
+        asm volatile("" ::: "memory");
+        if (parasite)
+            continue;
+        CVector2D point;
+        if (spared)
+            continue;
+        CVector3D position;
+        if (!here)
+            continue;
+        position = Pos(actor);
+        fn_710007b430(&point, &position);
+        if (fn_7100d635b8(self->Region(), &point)) {
             if (actor->field_0x2c8)
                 fn_71007f9428(static_cast<UnkFrostbiteComponent*>(actor->field_0x2c8), 2);
             else if (actor->field_0x1d0)
@@ -279,3 +296,5 @@ void fn_71004eddc8(UnkDropterSelf_l4ec714* dropter) {
     fn_71010da220(reinterpret_cast<UnkPlayerMovementD_b0204*>(player->field_0x200), tunable->field_0x510,
                   tunable->field_0x514, fn_71004ebbf0(tunable));
 }
+
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

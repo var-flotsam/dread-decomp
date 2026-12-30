@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71004da0a0,1852,drafts/game/CCoreXAIComponent/CCoreXAIComponent_Steer_l4da0a0.cpp,control flow,32.4,302,laneb15,the null checks at the start (`bool ready = movement && life && enemy;`) and the turn flags (`bool limits_turn

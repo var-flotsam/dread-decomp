@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100158130,1708,drafts/game/UnkTU176/UnkTU176_InitStatics_l158130.cpp,operations,14.9,359,lanec5,the unit's own merged statics (11 arrays of 6 slots; each separately built): with one extern struct the compil
+0x7100158130,1708,drafts/game/UnkTU176/UnkTU176_InitStatics_l158130.cpp,match,100.0,0,rewrites2,Every byte matches with the unit's statics as file-local objects that the compiler merges into one block. Held: unit 177's files read the same objects as g_unk_716e29c6d0 (game/UnkBlendStack.h); so this file on its own would initialise a second copy that nothing reads. It can land once the functions that use the block are in one file with it; then its padding mark goes too

@@ -13,6 +13,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
+#include "game/UnkCount_710016e75c.h"
 #include "game/UnkStaticZero_ovb0224.h"
 #include "game/UnkTU174.h"
 #include "game/UnkTU182.h"
@@ -28,10 +29,10 @@ using base::math::Matrix44;
 using base::math::Vector3;
 
 struct UnkHolder_b0231;
-struct UnkHolderSource_b0231;
+struct UnkRenderResState_l1b27ac;
 struct UnkAssetResolver_l0173e0;
 
-void fn_71001ad4fc(UnkHolder_b0231* self, UnkHolderSource_b0231* source, void* arg);
+bool fn_71001ad4fc(UnkHolder_b0231* self, u8* from, u8* to);
 UnkAssetResRef fn_71000173e0(UnkAssetResolver_l0173e0* self, const AssetID* key);
 bool fn_71001409f0(const u16* data);  // whether the data is packed (gzip)
 u64 fn_7100140990(u64 size, const void* data);  // the size it unpacks to
@@ -45,19 +46,6 @@ inline const UnkStaticZero_ovb0224& FirstZero_ovb0224() {
     static UnkStaticZero_ovb0224 s_value asm("g_unk_716e34ae30");
     return s_value;
 }
-
-// The value fn_7100154020 takes by pointer: one u32 that starts at zero. The default one is a
-// function-local static (g_unk_716e34c2a0, guard g_unk_716e34c2a8).
-struct UnkCount_710016e75c {
-    u32 field_0x0;  // 0x0
-
-    UnkCount_710016e75c() { field_0x0 = 0; }
-
-    static UnkCount_710016e75c GetDefault() {
-        static UnkCount_710016e75c s_default;
-        return s_default;
-    }
-};
 
 struct UnkVertexAttribute_l1acd88 {
     u32 slot;
@@ -167,31 +155,24 @@ static inline void CreateIndexBuffer_l1acd88(UnkObj_71001541a0** out, u32 size, 
     fn_7100154020(out, size, &usage.bits, data, primitive, type);
 }
 
-// A file path's id built from a string.
-struct UnkBuiltPath_l1acd88 {
-    union {
-        CFilePathStrId id;
-    };
-
-    explicit UnkBuiltPath_l1acd88(const CRntString& text) { fn_710001a270(&id, text, true); }
-    ~UnkBuiltPath_l1acd88() { id.~CFilePathStrId(); }
-};
-
 static inline CRntString Concat_l1acd88(const UnkTunableLine& line, const CStrId& id) {
     ++id.data->reads;
     return CRntString_Concat(line.Str(), &id.data->String());
 }
 
-void fn_71001acd88(UnkModel_l1acd88* self, const CFilePathStrId* path) {
+void fn_71001acd88(void* model, UnkRenderResState_l1b27ac* state) {
+    auto* self = static_cast<UnkModel_l1acd88*>(model);
+    const CFilePathStrId* path = reinterpret_cast<const CFilePathStrId*>(state);
     if (!self->source || self->active)
         return;
     self->packed_total = 0;
     self->unpacked_total = 0;
-    fn_71001ad4fc(reinterpret_cast<UnkHolder_b0231*>(self), nullptr, self->source);
+    fn_71001ad4fc(reinterpret_cast<UnkHolder_b0231*>(self), nullptr, reinterpret_cast<u8*>(self->source));
 
-    for (auto* link = self->source->vertices; link;) {
-        UnkVertexData_l1acd88* vertices = link->object;
-        link = link->next;
+    auto* vertex_link = self->source->vertices;
+    while (vertex_link) {
+        UnkVertexData_l1acd88* vertices = vertex_link->object;
+        vertex_link = vertex_link->next;
         const bool planar = vertices->IsPlanar();
         const u32 total_size = vertices->size;
         const u32 count = vertices->count;
@@ -228,9 +209,10 @@ void fn_71001acd88(UnkModel_l1acd88* self, const CFilePathStrId* path) {
         self->FreeUnpacked();
     }
 
-    for (auto* link = self->source->indices; link;) {
-        UnkIndexData_l1acd88* indices = link->object;
-        link = link->next;
+    auto* index_link = self->source->indices;
+    while (index_link) {
+        UnkIndexData_l1acd88* indices = index_link->object;
+        index_link = index_link->next;
         const u32 kind = indices->kind;
         const u32 count = indices->count;
         const u32 buffer_size = IndexSize_l1acd88(kind) * count;
@@ -294,7 +276,7 @@ void fn_71001acd88(UnkModel_l1acd88* self, const CFilePathStrId* path) {
     const u32 length = dot == -1 ? text.Length() : dot;
     const UnkResType* animation = reinterpret_cast<const UnkResType*>(g_unk_7101d4b418);
     text = Concat_l1acd88(UnkTunableLine(text.Data(), length), animation->extensions.data[0]);
-    const AssetID key(animation->name, UnkBuiltPath_l1acd88(*text.Str()).id);
+    const AssetID key(animation->name, CFilePathStrId(*text.Str(), true));
     self->animation = fn_71000173e0(self->resolver, &key);
     self->active = true;
 }

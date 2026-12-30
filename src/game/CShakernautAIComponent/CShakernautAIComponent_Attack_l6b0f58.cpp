@@ -106,33 +106,31 @@ struct UnkShakernautAttack_l6b0f58 {
 // An AI component that attacks, the base of the Shakernaut's.
 struct UnkAttackingAI_l6b0f58 {
     void** vtable;
-
-    void vf_0x220(bool value) {
-        reinterpret_cast<void (*)(UnkAttackingAI_l6b0f58*, bool)>(vtable[0x220 / 8])(this, value);
-    }
-};
-
-// The actor's AI component, as far as this reads it.
-struct UnkShakernautOwnAI_l6b0f58 : UnkAttackingAI_l6b0f58 {
     u8 pad_0x8[0x1138];
     u32 mode;  // 0x1140
     u8 pad_0x1144[0x24];
     u8 params[8];  // 0x1168, the attack parameters
     u8 pad_0x1170[0xae];
     bool can_attack;  // 0x121e
-    u8 pad_0x121f[0x146d0 - 0x121f];
-    UnkShakernautAttack_l6b0f58 attacks[2];  // 0x146d0, one for each attack mode
 
-    // Starts the attack when its check holds on the query.
-    bool TryAttack(UnkShakernautAttack_l6b0f58* attack, UnkShakernautQuery_l6b0f58* query) {
-        if (!attack->vf_0x58(query, mode))
-            return false;
-        fn_710110592c(reinterpret_cast<char*>(this), reinterpret_cast<char*>(attack));
-        return true;
+    void vf_0x220(bool value) {
+        reinterpret_cast<void (*)(UnkAttackingAI_l6b0f58*, bool)>(vtable[0x220 / 8])(this, value);
     }
 };
-static_assert(__builtin_offsetof(UnkShakernautOwnAI_l6b0f58, can_attack) == 0x121e, "layout");
-static_assert(__builtin_offsetof(UnkShakernautOwnAI_l6b0f58, attacks) == 0x146d0, "layout");
+static_assert(__builtin_offsetof(UnkAttackingAI_l6b0f58, can_attack) == 0x121e, "layout");
+
+// The Shakernaut's, as far as this reads it.
+struct UnkShakernautOwnAI_l6b0f58 : UnkAttackingAI_l6b0f58 {
+    u8 pad_0x1220[0x146d0 - 0x1220];
+    UnkShakernautAttack_l6b0f58 attack_0x146d0;
+    UnkShakernautAttack_l6b0f58 attack_0x14738;
+
+    void Start(UnkShakernautAttack_l6b0f58* attack) {
+        fn_710110592c(reinterpret_cast<char*>(this), reinterpret_cast<char*>(attack));
+    }
+};
+static_assert(__builtin_offsetof(UnkShakernautOwnAI_l6b0f58, attack_0x146d0) == 0x146d0, "layout");
+static_assert(__builtin_offsetof(UnkShakernautOwnAI_l6b0f58, attack_0x14738) == 0x14738, "layout");
 
 // The object when it is a Shakernaut's AI component.
 static inline ReflectedObject* AsShakernautAI(ReflectedObject* object) {
@@ -144,14 +142,15 @@ static inline ReflectedObject* AsShakernautAI(ReflectedObject* object) {
 }
 
 // The actor's AI component when it is a Shakernaut's.
-static inline UnkShakernautOwnAI_l6b0f58* GetShakernautAI(UnkShakernautActor_sna* actor) {
-    return reinterpret_cast<UnkShakernautOwnAI_l6b0f58*>(
+static inline UnkAttackingAI_l6b0f58* GetShakernautAI(UnkShakernautActor_sna* actor) {
+    return reinterpret_cast<UnkAttackingAI_l6b0f58*>(
         AsShakernautAI(static_cast<ReflectedObject*>(reinterpret_cast<UnkActor*>(actor)->field_0x240)));
 }
 
 // Starts the mode's attack on the target when its check holds on a query for the actor. Non-zero: it did.
 static inline u32 StartAttack(UnkShakernautAI_sna* self, UnkShakernautOwnAI_l6b0f58* ai, UnkActor* target) {
-    UnkShakernautAttack_l6b0f58* attacks = ai->attacks;
+    UnkShakernautAttack_l6b0f58* first = &ai->attack_0x146d0;
+    UnkShakernautAttack_l6b0f58* second = &ai->attack_0x14738;
     UnkShakernautQuery_l6b0f58 query(reinterpret_cast<UnkActor*>(self->actor), ai->params);
     query.field_0x19 = true;
     f32 distance = __builtin_fabsf(self->actor->x - target->field_0x44);
@@ -159,22 +158,28 @@ static inline u32 StartAttack(UnkShakernautAI_sna* self, UnkShakernautOwnAI_l6b0
     query.distance_max = distance;
     switch (self->state.mode) {
     case 1:
-        return ai->TryAttack(&attacks[0], &query);
+        if (first->vf_0x58(&query, ai->mode)) {
+            ai->Start(first);
+            return true;
+        }
+        break;
     case 2:
-        return ai->TryAttack(&attacks[1], &query);
-    default:
-        return false;
+        if (second->vf_0x58(&query, ai->mode)) {
+            ai->Start(second);
+            return true;
+        }
+        break;
     }
+    return false;
 }
 
 bool fn_71006b0f58(UnkShakernautAI_sna* self) {
     UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->actor));
-    UnkShakernautOwnAI_l6b0f58* ai = GetShakernautAI(self->actor);
-    UnkAttackingAI_l6b0f58* attacker = ai;
+    UnkAttackingAI_l6b0f58* ai = GetShakernautAI(self->actor);
     if (target && ai && ai->can_attack && !fn_71011057fc(reinterpret_cast<UnkRobotSoldierAI_A2_b69*>(ai))) {
-        if (StartAttack(self, ai, target))
+        if (StartAttack(self, static_cast<UnkShakernautOwnAI_l6b0f58*>(ai), target))
             return true;
     }
-    attacker->vf_0x220(true);
+    ai->vf_0x220(true);
     return false;
 }

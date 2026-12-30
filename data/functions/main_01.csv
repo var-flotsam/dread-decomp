@@ -3608,7 +3608,7 @@ address,size,name,name_source,subsystem,status
 0x71001acd88,1908,fn_71001acd88,unknown,msapi?,U
 0x71001ad4fc,3612,fn_71001ad4fc,unknown,msapi?,O
 0x71001ae318,92,fn_71001ae318,unknown,msapi?,O
-0x71001ae374,1120,fn_71001ae374,unknown,msapi?,U
+0x71001ae374,1120,fn_71001ae374,unknown,msapi?,O
 0x71001ae7d4,12,msapi::res::CModelResource::refl_Equals,reflection,msapi,O
 0x71001ae7e0,8,msapi::res::CModelResource::refl_Hash,reflection,msapi,O
 0x71001ae7e8,12,msapi::res::CModelResource::refl_TypeOf,reflection,msapi,O

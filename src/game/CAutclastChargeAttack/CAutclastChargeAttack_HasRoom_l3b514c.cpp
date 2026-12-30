@@ -1,6 +1,7 @@
-// CAutclastChargeAttack unit: whether an autclast has room to charge from `from` along `dir`. It finds
-// the navigation-mesh wall behind the start, then walks both ways along the wall, testing its body shape
-// at each step, until a spot is found and tells whether the way forward is clear there.
+// CAutclastChargeAttack unit: finds the navigation-mesh wall behind `from`, then goes both ways along the
+// walls, one explosion width at a time and at most iMaxExplosions times, with a box of an explosion's size
+// turned along `dir`. False if no box touches the shape fn_71010d7a6c gives; else whether the free height at
+// the first that does is not below the greatest explosion height.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
@@ -23,50 +24,18 @@
 #include "game/UnkTU55.h"
 #include "game/logic/collision/COBoxShape2D.h"
 #include "game/navmesh/CNavMesh.h"
+#include "reflected/CCharClassAutclastAIComponent/CTunableCharClassAutclastAIComponent.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::reflection::ReflectedObject;
-
-// CTunableCharClassAutclastAIComponent's values read here.
-struct UnkAutclastTunable_l3b514c {
-    u8 pad_0x0[0x24];
-    u32 field_0x24;  // attempts along the wall
-    u8 pad_0x28[0x4];
-    f32 field_0x2c;      // body depth, and the distance walked per attempt
-    f32 reach_forward;   // 0x30
-    f32 reach_sideways;  // 0x34
-    f32 reach_down;      // 0x38
-    f32 min_reach;       // 0x3c
-    u8 pad_0x40[0x14];
-    f32 field_0x54;  // how far round a corner the walk may go
-
-    const f32& Reach(const CVector2D& direction) const {
-        if (fabsf(direction.x) > 0.9f)
-            return reach_sideways;
-        if (direction.y < -0.9f)
-            return reach_down;
-        return reach_forward;
-    }
-};
-static_assert(__builtin_offsetof(UnkAutclastTunable_l3b514c, field_0x54) == 0x54, "layout");
+using Tunable = CCharClassAutclastAIComponent::CTunableCharClassAutclastAIComponent;
 
 // The object at the actor's +0x240, holding its AI component at +0x10.
 struct UnkAutclastAISlot_l3b514c {
     u8 pad_0x0[0x10];
     ReflectedObject* component;
-};
-
-// The body's size along the wall, copied word by word.
-struct UnkWidths_l3b514c {
-    f32 depth;
-    f32 reach;
-    UnkWidths_l3b514c(f32 depth_, f32 reach_) : depth(depth_), reach(reach_) {}
-    UnkWidths_l3b514c(const UnkWidths_l3b514c& o) {
-        reinterpret_cast<u32&>(depth) = reinterpret_cast<const u32&>(o.depth);
-        reinterpret_cast<u32&>(reach) = reinterpret_cast<const u32&>(o.reach);
-    }
 };
 
 struct UnkSweepPoint_l3b514c {
@@ -96,21 +65,15 @@ struct UnkSweepResult_l3b514c {
 
 // A box around `pos`, turned by `turn`.
 struct UnkBoxDesc_l3b514c : UnkRotatedShapeDesc_a48fe0 {
-    UnkBoxDesc_l3b514c(const CVector2D& pos, f32 turn, f32 length, f32 depth) {
+    UnkBoxDesc_l3b514c(const CVector2D& pos, f32 turn, f32 height, f32 width) {
         center.x = pos.x;
         center.y = pos.y;
         axis_x = CVector2D{cosf(turn), sinf(turn)};
         axis_y = CVector2D{-sinf(turn), cosf(turn)};
-        size = CVector2D{length, depth};
+        size = CVector2D{height, width};
         angle = turn;
         field_0x24 = 0;
     }
-};
-
-// Where the two walks along the wall stand: the cell and the side of each.
-struct UnkWalkPlaces_l3b514c {
-    u16 cells[2];
-    u8 sides[2];
 };
 
 struct UnkBox_l3b514c {
@@ -144,23 +107,28 @@ static inline const CVector2D& Vertex(UnkNavMesh* mesh, u16 index) {
     return *reinterpret_cast<const CVector2D*>(CNavMesh_GetVertex(mesh, index));
 }
 
-// The side after `side` of `cell`, forward or back, for a body of these widths; false when there is none.
-static inline bool NextSide(UnkNavMesh* mesh, u16 cell, u8 side, bool forward, UnkWidths_l3b514c widths, u32 flags,
-                            u16* next_cell, u8* next_side) {
-    return fn_710027c460(mesh, cell, side, forward, reinterpret_cast<const CVector2D*>(&widths), flags, next_cell,
-                         next_side);
+// The greatest height of an explosion that goes off along `direction`.
+inline const f32& MaxHeight_l3b514c(const Tunable& tunable, const CVector2D& direction) {
+    if (fabsf(direction.x) > 0.9f)
+        return tunable.fMaxExplosionHeightOnWall;
+    if (direction.y < -0.9f)
+        return tunable.fMaxExplosionHeightOnCeilling;
+    return tunable.fMaxExplosionHeightOnGround;
+}
+
+inline const f32& Max_l3b514c(const f32& a, const f32& b) {
+    return a > b ? a : b;
 }
 
 bool fn_71003b514c(UnkAutclastBody_ovb0088* body, const CVector2D* from, const CVector2D* dir) {
     UnkActor* actor = reinterpret_cast<UnkActor*>(body);
     UnkNavMesh* mesh = NavMeshManager()->navmesh;
-    void* target = fn_71010d7a6c(fn_7100d7c990(actor)->field_0x200);
-    if (!target)
+    void* shape = fn_71010d7a6c(fn_7100d7c990(actor)->field_0x200);
+    if (!shape)
         return false;
 
-    const auto& tunable =
-        reinterpret_cast<const UnkAutclastTunable_l3b514c&>(g_tunable_char_class_autclast_ai_component);
-    u32 attempts = tunable.field_0x24;
+    const auto& tunable = reinterpret_cast<const Tunable&>(g_tunable_char_class_autclast_ai_component);
+    u32 max_explosions = tunable.iMaxExplosions;
     CVector2D origin;
     origin.x = from->x;
     origin.y = from->y;
@@ -174,11 +142,12 @@ bool fn_71003b514c(UnkAutclastBody_ovb0088* body, const CVector2D* from, const C
     u16 cell = hit.cell;
     fn_710007b444(&origin, reinterpret_cast<const UnkVec3*>(&hit.points[0]));
     bool active[2] = {true, true};
-    UnkWalkPlaces_l3b514c at = {{cell, cell}, {side, side}};
-    f32 depth = tunable.field_0x2c;
+    u8 sides[2] = {side, side};
+    u16 cells[2] = {cell, cell};
+    f32 width = tunable.fExplosionWidth;
     CVector2D points[2] = {{origin.x, origin.y}, {origin.x, origin.y}};
-    f32 length = tunable.Reach(*dir);
-    UnkWidths_l3b514c widths(depth, tunable.min_reach);
+    f32 height = MaxHeight_l3b514c(tunable, *dir);
+    f32 min_height = tunable.fMinExplosionHeight;
 
     f32 angle = 0.0f;
     if (dir->x < -0.5f)
@@ -188,23 +157,22 @@ bool fn_71003b514c(UnkAutclastBody_ovb0088* body, const CVector2D* from, const C
     else if (dir->y < -0.5f)
         angle = 4.712389f;
 
-    UnkBoxDesc_l3b514c start_desc(origin, angle, length, depth);
+    UnkBoxDesc_l3b514c start_desc(origin, angle, height, width);
     UnkBox_l3b514c start_box(start_desc);
-    base::math::Vector3 offset(length * dir->x * 0.5f, length * dir->y * 0.5f, 0.0f);
+    base::math::Vector3 offset(height * dir->x * 0.5f, height * dir->y * 0.5f, 0.0f);
     UnkMatrix44_7100078c9c transform = BuildTranslationMatrixFromVec3(offset);
 
     for (u32 i = 0; i < 2; i++) {
-        f32 sign = i == 0 ? -1.0f : 1.0f;
-        for (u32 attempt = 0; attempt < attempts; attempt++) {
+        for (u32 explosion = 0; explosion < max_explosions; explosion++) {
             if (!active[i])
                 continue;
-            f32 remaining = depth;
+            f32 remaining = width;
             while (remaining > 0.0f) {
-                u16 current = at.cells[i];
-                UnkNavMeshSidePair ends = fn_71002afe60(fn_710027a33c(mesh, current), &at.sides[i]);
+                UnkNavMeshSidePair ends = fn_71002afe60(fn_710027a33c(mesh, cells[i]), &sides[i]);
                 UnkSegment2D wall(Vertex(mesh, ends.a), Vertex(mesh, ends.b));
-                const CVector2D& corner = i == 0 ? wall.start : wall.end;
                 CVector2D& point = points[i];
+                f32 sign = i == 0 ? -1.0f : 1.0f;
+                const CVector2D& corner = i == 0 ? wall.start : wall.end;
                 f32 to_corner = base::math::Length(CVector2D{corner.x - point.x, corner.y - point.y});
 
                 if (to_corner >= remaining) {
@@ -220,27 +188,25 @@ bool fn_71003b514c(UnkAutclastBody_ovb0088* body, const CVector2D* from, const C
                     point.y += sign * step.y;
 
                     CVector2D probe = point;
-                    if (attempt == 0) {
-                        CVector2D lead = i == 1 ? CVector2D{along.x * 20.0f, along.y * 20.0f}
-                                                : CVector2D{along.x * -20.0f, along.y * -20.0f};
-                        probe = CVector2D{lead.x + point.x, lead.y + point.y};
+                    if (explosion == 0) {
+                        CVector2D lead = along * 20.0f;
+                        probe = (i == 1 ? lead : CVector2D{-lead.x, -lead.y}) + point;
                     }
-                    UnkBoxDesc_l3b514c probe_desc(probe, angle, length, depth);
+                    UnkBoxDesc_l3b514c probe_desc(probe, angle, height, width);
                     UnkBox_l3b514c probe_box(probe_desc);
-                    if (!fn_7100d57ca0(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(&probe_box), &transform, target,
+                    if (!fn_7100d57ca0(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(&probe_box), &transform, shape,
                                        nullptr, 0))
                         break;
 
-                    // Clear unless a wall stops the charge short.
+                    // The free height there: a wall ahead cuts it short.
                     UnkSweep_l3b514c ahead({point.x, point.y},
-                                           {point.x + length * dir->x, point.y + length * dir->y});
+                                           {point.x + height * dir->x, point.y + height * dir->y});
                     UnkSweepResult_l3b514c wall_hit;
                     if (Sweep(ahead, &wall_hit, 50.0f)) {
                         CVector2D reached;
                         fn_710007b430(&reached, reinterpret_cast<const CVector3D*>(&wall_hit.points[0]));
                         f32 distance = base::math::Length(CVector2D{reached.x - origin.x, reached.y - origin.y});
-                        distance = distance > widths.reach ? distance : widths.reach;
-                        if (distance < length)
+                        if (Max_l3b514c(distance, min_height) < height)
                             return false;
                     }
                     return true;
@@ -249,32 +215,30 @@ bool fn_71003b514c(UnkAutclastBody_ovb0088* body, const CVector2D* from, const C
                     ReflectedObject* ai =
                         CastTo(static_cast<UnkAutclastAISlot_l3b514c*>(actor->field_0x240)->component, fn_7100408b2c);
                     u32 flags = fn_7100413fd0(reinterpret_cast<UnkSource_7100286798*>(ai));
-                    bool blocked = true;
-                    f32 turning = tunable.field_0x54;
+                    bool found = false;
+                    f32 climb_left = tunable.fMaxPropagationHeight;
                     u8 next_side;
                     u16 next_cell;
-                    if (turning > 0.0f) {
-                        do {
-                            if (!NextSide(mesh, current, at.sides[i], i == 1, widths, flags, &next_cell, &next_side))
-                                break;
-                            current = next_cell;
-                            at.sides[i] = next_side;
-                            UnkNavMeshSidePair next_ends = fn_71002afe60(fn_710027a33c(mesh, current), &at.sides[i]);
-                            UnkSegment2D next(Vertex(mesh, next_ends.a), Vertex(mesh, next_ends.b));
-                            const CVector2D& near_end = i == 1 ? next.start : next.end;
-                            point.x = near_end.x;
-                            point.y = near_end.y;
-                            UnkVec2Result normal = fn_7100125e78(&next);
-                            if (normal.x * dir->x + normal.y * dir->y > 0.01f) {
-                                blocked = false;
-                                break;
-                            }
-                            turning -= fn_7100125fbc(&next);
-                        } while (turning > 0.0f);
-                        at.cells[i] = current;
+                    while (climb_left > 0.0f &&
+                           fn_710027c460(mesh, cells[i], sides[i], i == 1,
+                                         &static_cast<const CVector2D&>(CVector2D{width, min_height}), flags,
+                                         &next_cell, &next_side)) {
+                        cells[i] = next_cell;
+                        sides[i] = next_side;
+                        UnkNavMeshSidePair next_ends = fn_71002afe60(fn_710027a33c(mesh, cells[i]), &sides[i]);
+                        UnkSegment2D next(Vertex(mesh, next_ends.a), Vertex(mesh, next_ends.b));
+                        const CVector2D& near_end = i == 1 ? next.start : next.end;
+                        point.x = near_end.x;
+                        point.y = near_end.y;
+                        UnkVec2Result normal = fn_7100125e78(&next);
+                        if (normal.x * dir->x + normal.y * dir->y > 0.01f) {
+                            found = true;
+                            break;
+                        }
+                        climb_left -= fn_7100125fbc(&next);
                     }
                     remaining -= to_corner;
-                    if (blocked) {
+                    if (!found) {
                         active[i] = false;
                         break;
                     }

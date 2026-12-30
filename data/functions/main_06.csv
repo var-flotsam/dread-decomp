@@ -1583,7 +1583,7 @@ address,size,name,name_source,subsystem,status
 0x710063acc4,352,fn_710063acc4,unknown,game/components?,O
 0x710063ae24,432,fn_710063ae24,unknown,unknown,O
 0x710063afd4,476,fn_710063afd4,unknown,ai/navmesh?,O
-0x710063b1b0,1472,fn_710063b1b0,unknown,unknown,U
+0x710063b1b0,1472,fn_710063b1b0,unknown,unknown,O
 0x710063b770,60,fn_710063b770,unknown,game/ai?,O
 0x710063b7ac,1136,fn_710063b7ac,unknown,unknown,O
 0x710063bc1c,880,fn_710063bc1c,unknown,unknown,O
@@ -1674,7 +1674,7 @@ address,size,name,name_source,subsystem,status
 0x710063fbac,56,fn_710063fbac,unknown,game/ai?,O
 0x710063fbe4,8,fn_710063fbe4,unknown,game/ai?,O
 0x710063fbec,756,fn_710063fbec,unknown,game/ai?,O
-0x710063fee0,1796,fn_710063fee0,unknown,game/ai?,U
+0x710063fee0,1796,fn_710063fee0,unknown,game/ai?,O
 0x71006405e4,40,fn_71006405e4,unknown,game/ai?,O
 0x710064060c,84,fn_710064060c,unknown,game/ai?,O
 0x7100640660,384,fn_7100640660,unknown,game/ai?,O
@@ -4333,7 +4333,7 @@ address,size,name,name_source,subsystem,status
 0x71006ae2dc,420,CShakernautAIComponent_UpdateTimersAndRepeatedActions,inferred,game/ai?,O
 0x71006ae480,928,fn_71006ae480,unknown,game/ai?,O
 0x71006ae820,296,fn_71006ae820,unknown,game/ai?,O
-0x71006ae948,1704,fn_71006ae948,unknown,game/ai?,U
+0x71006ae948,1704,fn_71006ae948,unknown,game/ai?,O
 0x71006aeff0,1096,fn_71006aeff0,unknown,game/ai?,m
 0x71006af438,1040,fn_71006af438,unknown,game/ai?,O
 0x71006af848,164,fn_71006af848,unknown,game/ai?,O
@@ -4347,7 +4347,7 @@ address,size,name,name_source,subsystem,status
 0x71006b0d44,204,CShakernautAIComponent_FlipDirectionAndSide,inferred,game/ai?,O
 0x71006b0e10,136,CShakernautAIComponent_ResetTimerForGivenMember,inferred,game/ai?,O
 0x71006b0e98,192,fn_71006b0e98,unknown,game/ai?,O
-0x71006b0f58,484,fn_71006b0f58,unknown,game/ai?,U
+0x71006b0f58,484,fn_71006b0f58,unknown,game/ai?,O
 0x71006b113c,236,CShakernautAIComponent_TurnDirectionTowardTarget,inferred,game/ai?,O
 0x71006b1228,708,fn_71006b1228,unknown,game/ai?,O
 0x71006b14ec,452,fn_71006b14ec,unknown,game/ai?,O

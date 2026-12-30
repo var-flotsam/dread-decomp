@@ -110,7 +110,7 @@ struct UnkShakernautAI_sna {
     UnkShakernautState_sna state;  // 0x147f8
 };
 
-void fn_71006b0f58(UnkShakernautAI_sna* self);
+bool fn_71006b0f58(UnkShakernautAI_sna* self);
 void fn_71006ae948(UnkShakernautAI_sna* self);
 
 void fn_71006b0e98(UnkShakernautAI_sna* self) {

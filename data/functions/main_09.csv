@@ -4617,7 +4617,7 @@ address,size,name,name_source,subsystem,status
 0x71009f9dc0,232,fn_71009f9dc0,unknown,game/components?,O
 0x71009f9ea8,496,fn_71009f9ea8,unknown,game/components?,O
 0x71009fa098,204,CShotLaunchConfig_SetUpLaunch,inferred,game?,O
-0x71009fa164,1944,fn_71009fa164,unknown,game?,U
+0x71009fa164,1944,fn_71009fa164,unknown,game?,O
 0x71009fa8fc,48,fn_71009fa8fc,unknown,game?,O
 0x71009fa92c,220,base::reflection::refl_GetType<CShotLaunchConfig*>,reflection,engine/reflection,O
 0x71009faa08,220,base::reflection::refl_GetType<CShotLaunchConfig const*>,reflection,engine/reflection,O

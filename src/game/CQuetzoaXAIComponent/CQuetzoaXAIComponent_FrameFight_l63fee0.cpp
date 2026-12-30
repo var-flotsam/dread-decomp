@@ -134,6 +134,12 @@ struct UnkQuetzoaXAI_l63fee0 {
 };
 static_assert(__builtin_offsetof(UnkQuetzoaXAI_l63fee0, view) == 0x14bd0, "layout");
 
+// Offsets from the actor to the corners the box takes in.
+static UnkVector3_l63fee0 offset_200_l63fee0(200.0f, 200.0f, 0.0f);
+static UnkVector3_l63fee0 offset_m200_l63fee0(-200.0f, -50.0f, 0.0f);
+static UnkVector3_l63fee0 offset_500_l63fee0(500.0f, 400.0f, 0.0f);
+static UnkVector3_l63fee0 offset_m500_l63fee0(-500.0f, 0.0f, 0.0f);
+
 void fn_710063fee0(UnkQuetzoaXAI_l63fee0* self, UnkBox_l63fee0* limits) {
     UnkFightView_l63fee0* view = &self->view;
     if (view->limits.IsZero())
@@ -146,8 +152,8 @@ void fn_710063fee0(UnkQuetzoaXAI_l63fee0* self, UnkBox_l63fee0* limits) {
     if (UnkActor* target = fn_7100d7c990(self->actor)) {
         box->min = position;
         box->max = position;
-        box->Extend(position + UnkVector3_l63fee0(200.0f, 200.0f, 0.0f),
-                    position + UnkVector3_l63fee0(-200.0f, -50.0f, 0.0f));
+        box->Extend(position + offset_200_l63fee0);
+        box->Extend(position + offset_m200_l63fee0);
         if (target->field_0x208) {
             box->Extend(PositionOf_l63fee0(target) + UnkVector3_l63fee0(250.0f, 250.0f, 0.0f));
             box->Extend(PositionOf_l63fee0(target) - UnkVector3_l63fee0(250.0f, 250.0f, 0.0f));
@@ -166,8 +172,8 @@ void fn_710063fee0(UnkQuetzoaXAI_l63fee0* self, UnkBox_l63fee0* limits) {
 
     UnkAttacks_l63fee0* attacks = reinterpret_cast<UnkOwner_l63fee0*>(self->actor)->attacks;
     if (attacks && attacks->current && attacks->current == self->attack_0x14b28) {
-        goal.Extend(PositionOf_l63fee0(self->actor) + UnkVector3_l63fee0(500.0f, 400.0f, 0.0f),
-                    PositionOf_l63fee0(self->actor) + UnkVector3_l63fee0(-500.0f, 0.0f, 0.0f));
+        goal.Extend(PositionOf_l63fee0(self->actor) + offset_500_l63fee0);
+        goal.Extend(PositionOf_l63fee0(self->actor) + offset_m500_l63fee0);
     }
 
     const f32 speed = g_unk_7101a58f70;

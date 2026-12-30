@@ -1,6 +1,7 @@
 // GUI::CGlobalMapComposition's unit (tools/tu_map.py unit 1680): shows on the map what the world keeps for each
 // scenario: the current area, the teleporters that cannot be used yet, the item sphere nearest to a kept point and
-// the two item cubes.
+// the two item cubes. fn_7100b29ed0, which it calls, maps a point inside a rectangle onto a view's frame and into its
+// local space, in units of the frame's size.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
@@ -54,27 +55,7 @@ static inline UnkMapFrame_ovb0109* Frame(UnkGuiDisplayObject* view) {
 
 // A point of a scenario as a point of its view on the map.
 UnkVec2Result fn_7100b29ed0(void* self, const UnkVec2Result& point, UnkGuiDisplayObject* view,
-                            const UnkMapRect_ovb0109& rect) {
-    UnkVec2Result result(0.0f, 0.0f);
-    if (!view)
-        return result;
-    f32 left = rect.x0;
-    f32 top = rect.y0;
-    f32 u = (point.x - left) / (rect.x1 - left);
-    f32 v = (point.y - top) / (rect.y1 - top);
-    u = u > 0.0f ? u : 0.0f;
-    v = v > 0.0f ? v : 0.0f;
-    UnkMapFrame_ovb0109* frame = Frame(view);
-    UnkGuiPos origin = fn_71011f6240(reinterpret_cast<UnkGuiItemState*>(frame), 2, 3);
-    f32 w = frame->width * frame->scale_x;
-    f32 h = frame->height * frame->scale_y;
-    UnkVec2Result local = fn_71011cf12c(view, UnkVec2Result(u * w + origin.x, origin.y - v * h));
-    f32 x = local.x;
-    f32 y = local.y;
-    frame = Frame(view);
-    result = UnkVec2Result(x / (frame->width * frame->scale_x), y / (frame->height * frame->scale_y));
-    return result;
-}
+                            const UnkMapRect_ovb0109& rect);
 
 // A mark the world keeps for a scenario: what it is and where.
 struct UnkMapMark_lb27160 {
@@ -186,7 +167,7 @@ static inline const CRntString& TextOf(const CStrId& id) {
     return id.data->String();
 }
 
-static inline const char* CStr(const CRntString& text) { return text.data ? text.data : g_empty_text; }
+static inline const char* CStr(const CRntString& text) { return text.data ? text.data : ""; }
 
 // The text of a string id, as a string of its own.
 struct UnkMapIdText_lb27160 {
@@ -270,7 +251,7 @@ void fn_7100b27160(UnkGlobalMapComposition_b2b868* composition) {
                 }
             } else if (NameHas(mark->name, "ItemSphere")) {
                 UnkMinimapRect bounds = BoundsOf(world, scenario);
-                ShowNearestSphere(region, fn_7100b29ed0(self,mark->Position(), region->marker,
+                ShowNearestSphere(region, fn_7100b29ed0(self, mark->Position(), region->marker,
                                                         reinterpret_cast<const UnkMapRect_ovb0109&>(bounds)));
             } else if (NameHas(mark->name, "ItemCube")) {
                 fn_71011cdc30(self->item_cube_a, true);
@@ -280,4 +261,27 @@ void fn_7100b27160(UnkGlobalMapComposition_b2b868* composition) {
             }
         }
     }
+}
+
+UnkVec2Result fn_7100b29ed0(void* self, const UnkVec2Result& point, UnkGuiDisplayObject* view,
+                            const UnkMapRect_ovb0109& rect) {
+    UnkVec2Result result(0.0f, 0.0f);
+    if (!view)
+        return result;
+    f32 left = rect.x0;
+    f32 top = rect.y0;
+    f32 u = (point.x - left) / (rect.x1 - left);
+    f32 v = (point.y - top) / (rect.y1 - top);
+    u = u > 0.0f ? u : 0.0f;
+    v = v > 0.0f ? v : 0.0f;
+    UnkMapFrame_ovb0109* frame = Frame(view);
+    UnkGuiPos origin = fn_71011f6240(reinterpret_cast<UnkGuiItemState*>(frame), 2, 3);
+    f32 w = frame->width * frame->scale_x;
+    f32 h = frame->height * frame->scale_y;
+    UnkVec2Result local = fn_71011cf12c(view, UnkVec2Result(u * w + origin.x, origin.y - v * h));
+    f32 x = local.x;
+    f32 y = local.y;
+    frame = Frame(view);
+    result = UnkVec2Result(x / (frame->width * frame->scale_x), y / (frame->height * frame->scale_y));
+    return result;
 }

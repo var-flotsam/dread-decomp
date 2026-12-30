@@ -13,6 +13,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkMotionRule.h"
+#include "game/UnkStoredReflValue.h"
 #include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTU1134.h"
 #include "game/UnkTU1141.h"
@@ -105,72 +106,80 @@ struct UnkMoveParams_l6ae948 : UnkMoveParamsHead_l6ae948, UnkOptVec3Data_l6ae948
 };
 static_assert(__builtin_offsetof(UnkMoveParams_l6ae948, field_0x52) == 0x52, "layout");
 
-struct UnkGotoPair_l6ae948 {
-    u64 first;
-    u64 second;
+// A request's option: a value and whether it was given.
+template <class T>
+struct UnkGotoOption_l6ae948 {
+    T value;
+    bool set;
+
+    void Clear() { set = false; }
+    void Set(const T& v) {
+        value = v;
+        set = true;
+    }
 };
 
-// The goto-point request block handed to fn_71006f4b0c (the vtable-0x7101a25b38 kind).
-struct UnkGotoParams_l6ae948 {
+struct UnkGotoDirection_l6ae948 {
+    f32 x;
+    f32 y;
+    f32 z;
+
+    void Clear() { x = y = z = 0.0f; }
+};
+
+struct UnkGotoCallback_l6ae948 {
+    void* context;
+    void* function;
+
+    UnkGotoCallback_l6ae948() : context(nullptr), function(nullptr) {}
+};
+
+struct UnkGotoRequestBase_l6ae948 {
     void** vtable;
-    UnkOptVec3_l6ae948 dir;  // 0x8
-    f32 radius;              // 0x18
-    bool has_radius;         // 0x1c
-    u8 pad_0x1d[3];
-    void* context;      // 0x20
-    void* callback;     // 0x28
-    bool has_callback;  // 0x30
-    u8 pad_0x31[3];
-    u32 kind;  // 0x34
-    u8 pad_0x38[4];
-    bool field_0x3c;
-    bool field_0x3d;
-    bool field_0x3e;
-    u8 pad_0x3f;
-    bool field_0x40;
-    u8 pad_0x41[7];
-    UnkGotoPair_l6ae948 field_0x48;
-    bool field_0x58;
-    u8 pad_0x59[0xf];
-    bool field_0x68;
-    u8 pad_0x69;
-    bool field_0x6a;
-    u8 pad_0x6b[5];
-    UnkReflValue value;  // 0x70
-    bool has_value;      // 0x88
+    UnkGotoOption_l6ae948<UnkGotoDirection_l6ae948> direction;  // 0x8
+    UnkGotoOption_l6ae948<f32> field_0x18;
+    UnkGotoCallback_l6ae948 callback;  // 0x20
+    bool has_callback;                 // 0x30
+    u32 kind;                          // 0x34
 
-    UnkGotoParams_l6ae948()
-        : vtable(g_unk_7101a25b38 + 2), dir(), has_radius(false), context(nullptr), callback(nullptr),
-          has_callback(false) {
-        field_0x3c = false;
-        field_0x3e = false;
-        field_0x40 = false;
-        field_0x68 = false;
-        field_0x6a = false;
-        value = base::reflection::refl_EmptyValue();
-        field_0x58 = false;
-        has_value = false;
-        kind = 1;
-        field_0x48 = UnkGotoPair_l6ae948();
-    }
-    ~UnkGotoParams_l6ae948() {
-        vtable = g_unk_7101a25b38 + 2;
-        fn_71000a1c60(&value);
-    }
-
-    // Stores the object as the value: in place when the value already holds a compatible type.
-    void SetValue(const CType* type, const void* object) {
-        const CType* current = value.type;
-        if (current && value.by_reference == 0 &&
-            (current == type ? type->m_copyAssign != nullptr : fn_710009d52c(type, current))) {
-            fn_71000a1cc8(&value, type, object);
-        } else {
-            fn_71000a1c60(&value);
-            fn_71000a18d4(&value, type, object, false);
-        }
+    explicit UnkGotoRequestBase_l6ae948(void** vtable_) {
+        field_0x18.Clear();
+        direction.value.Clear();
+        direction.Clear();
+        callback = UnkGotoCallback_l6ae948();
+        has_callback = false;
+        vtable = vtable_;
     }
 };
-static_assert(__builtin_offsetof(UnkGotoParams_l6ae948, value) == 0x70, "layout");
+
+// The request to go to a point (kind 1), handed to fn_71006f4b0c.
+struct UnkGotoRequest_l6ae948 : UnkGotoRequestBase_l6ae948 {
+    f32 field_0x38;
+    bool has_field_0x38;  // 0x3c
+    bool field_0x3d;
+    bool has_field_0x3d;
+    bool field_0x3f;
+    bool has_field_0x3f;
+    UnkGotoCallback_l6ae948 field_0x48;
+    bool has_field_0x48;  // 0x58
+    u8 pad_0x59[0xf];
+    bool has_field_0x60;  // 0x68
+    bool field_0x69;
+    bool has_field_0x69;
+    UnkGotoOption_l6ae948<UnkStoredReflValue> target;  // 0x70
+
+    UnkGotoRequest_l6ae948()
+        : UnkGotoRequestBase_l6ae948(g_unk_7101a25b38 + 2), has_field_0x38(false), has_field_0x3d(false),
+          has_field_0x3f(false), has_field_0x48(false), has_field_0x60(false), has_field_0x69(false) {
+        target.Clear();
+        kind = 1;
+    }
+    ~UnkGotoRequest_l6ae948() {
+        vtable = g_unk_7101a25b38 + 2;
+        fn_71000a1c60(&target.value);
+    }
+};
+static_assert(sizeof(UnkGotoRequest_l6ae948) == 0x90, "layout");
 
 // CAIGotoPointNavigationState::SPointTarget: a point to go to.
 struct UnkPointTarget_l6ae948 {
@@ -250,8 +259,9 @@ static inline Vector3 operator-(const Vector3& v) {
 static inline f32 DistanceSquared(const Vector3& a, const UnkPathPoint_l6ae948& b) {
     f32 dx = a.x - b.x;
     f32 dy = a.y - b.y;
+    f32 planar = dx * dx + dy * dy;
     f32 dz = a.z - b.z;
-    return dx * dx + dy * dy + dz * dz;
+    return planar + dz * dz;
 }
 
 static inline bool IsNear(f32 a, f32 b, f32 eps) {
@@ -260,6 +270,10 @@ static inline bool IsNear(f32 a, f32 b, f32 eps) {
 
 static inline UnkTrackSpan_l6ae948* const* FirstSpan(const UnkTimelineRun_ovb0044& run) {
     return reinterpret_cast<UnkTrackSpan_l6ae948* const*>(run.first);
+}
+
+static inline bool Reaches(f32 to, f32 time) {
+    return !(to < time);
 }
 
 // Whether `time` is inside one of the spans.
@@ -275,7 +289,7 @@ static inline bool IsInsideSpan(const UnkTimelineRun_ovb0044& run, f32 time) {
     f32 to = span->end;
     if (from < time && to > time)
         return true;
-    if (!(to < time))
+    if (Reaches(to, time))
         return false;
     do {
         span = *++it;
@@ -283,7 +297,7 @@ static inline bool IsInsideSpan(const UnkTimelineRun_ovb0044& run, f32 time) {
         to = span->end;
         if (from < time && to > time)
             return true;
-    } while (it != end && to < time);
+    } while (it != end && !Reaches(to, time));
     return false;
 }
 
@@ -296,6 +310,13 @@ static inline f32 NextSpanEnd(const UnkTimelineRun_ovb0044& run, f32 time) {
     while (span->start < time && it != FirstSpan(run) + run.count)
         span = *++it;
     return span->end;
+}
+
+static inline void SetDirection(UnkGotoRequest_l6ae948* request, const Vector3& v) {
+    request->direction.value.x = v.x;
+    request->direction.value.y = v.y;
+    request->direction.value.z = v.z;
+    request->direction.set = true;
 }
 
 void fn_71006ae948(UnkShakernautAI_sna* ai) {
@@ -348,8 +369,9 @@ void fn_71006ae948(UnkShakernautAI_sna* ai) {
         UnkFlags_71007142e8 parts(UnkFlagsAll_71007142e8());
         fn_7100b8b3bc(timeline, &motion, tracks, &parts.bits, time, motion_end);
     }
-    f32 reach = motion.xform.m[2][3] * motion.xform.m[2][3];
+    f32 forward = motion.xform.m[2][3];
     f32 distance = DistanceSquared(Vector3(movement->x, movement->y, 0.0f), near_end);
+    f32 reach = forward * forward;
     if (!(distance < reach) && !IsNear(distance, reach, 10000.0f))
         return;
     if (!static_cast<UnkNavigation_l6ae948*>(self->owner->field_0x298)->IsFollowing())
@@ -360,12 +382,12 @@ void fn_71006ae948(UnkShakernautAI_sna* ai) {
     move.dir.Set(-movement->Direction());
     fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(movement), &move, 0);
 
-    UnkGotoParams_l6ae948 params;
-    params.dir.Set(-movement->Direction());
+    UnkGotoRequest_l6ae948 params;
+    SetDirection(&params, -movement->Direction());
     {
         UnkPointTarget_l6ae948 target(far_end);
-        params.has_value = true;
-        params.SetValue(fn_7100701c54(), &target);
+        params.target.set = true;
+        params.target.value.Store(fn_7100701c54(), &target);
     }
     fn_71006f4b0c(self->owner->field_0x298, &params, 0);
     movement->SetLastDirection(-movement->Direction());

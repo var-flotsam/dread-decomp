@@ -1,7 +1,7 @@
+// build-flags: debug-info
 // CCoreXAIComponent unit (tools/tu_map.py unit 759): steers the movement towards the target at the AI's speed,
 // turning by at most the turn limit once the turn delay has passed, and slows down along each axis near the bounds
-// of the area; it also plays the volley's timeline on a timer.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+// of the area; it also plays a timeline on a timer.
 #include <math.h>
 
 #include "base/global/CStrId.h"
@@ -19,15 +19,14 @@
 #include "game/UnkTU53.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
+#include "game/UnkVec3fOps.h"
 #include "types.h"
 
 using base::math::Vector3;
 using base::reflection::CClass;
 using base::reflection::ReflectedObject;
 
-Vector3 RotateVec3AboutZ(const Vector3& v, f32 angle);
-
-extern const u64 g_unk_7101649bd8;  // the timeline id of the volley
+extern const u64 g_unk_7101649bd8;  // a timeline id
 
 // A component slot: the reflected component at +0x10.
 struct UnkCoreXSlot_l4da0a0 {
@@ -51,19 +50,6 @@ struct UnkCoreXLife_l4da0a0 {
     s32 state;  // 0x70
 };
 
-struct UnkCoreXCurve_l4da0a0 {
-    u8 pad_0x0[0x10];
-    const char* modifiers;  // 0x10
-    u8 pad_0x18[0x2c];
-    s32 uses;  // 0x44
-
-    // The curve's text, counting the use.
-    const char* Text() {
-        ++uses;
-        return modifiers ? modifiers : g_empty_text;
-    }
-};
-
 struct UnkCoreXOwner_l4da0a0;
 
 struct UnkCoreXParams_l4da0a0 {
@@ -74,17 +60,17 @@ struct UnkCoreXParams_l4da0a0 {
     f32 max_turn;                       // 0x52c, degrees
     f32 slow_distance;                  // 0x530
     f32 slow_speed;                     // 0x534
-    UnkCoreXCurve_l4da0a0* slow_curve;  // 0x538
+    base::global::CStrId slow_curve;    // 0x538
     u8 pad_0x540[0x4];
     f32 turn_delay;   // 0x544
-    f32 volley_time;  // 0x548
+    f32 field_0x548;  // 0x548
 
     f32 vf_0xb0(UnkCoreXOwner_l4da0a0* owner) {
         return reinterpret_cast<f32 (*)(UnkCoreXParams_l4da0a0*, UnkCoreXOwner_l4da0a0*)>(vtable[0xb0 / 8])(this,
                                                                                                          owner);
     }
 };
-static_assert(__builtin_offsetof(UnkCoreXParams_l4da0a0, volley_time) == 0x548, "layout");
+static_assert(__builtin_offsetof(UnkCoreXParams_l4da0a0, field_0x548) == 0x548, "layout");
 
 struct UnkCoreXMovement_l4da0a0 {
     u8 pad_0x0[0x1d8];
@@ -111,17 +97,17 @@ struct UnkCoreXOwner_l4da0a0 {
 };
 static_assert(__builtin_offsetof(UnkCoreXOwner_l4da0a0, timeline) == 0x2e8, "layout");
 
-// Two floats copied word by word.
 struct UnkCoreXPoint_l4da0a0 {
-    f32 x, y;
+    u32 x, y;
 
-    UnkCoreXPoint_l4da0a0(const UnkCoreXPoint_l4da0a0& o) {
-        reinterpret_cast<a_u32*>(this)[0] = reinterpret_cast<const a_u32*>(&o)[0];
-        reinterpret_cast<a_u32*>(this)[1] = reinterpret_cast<const a_u32*>(&o)[1];
+    UnkCoreXPoint_l4da0a0(const u32& x_, const u32& y_) {
+        x = x_;
+        y = y_;
     }
-
-    const f32& X() const { return x; }
-    const f32& Y() const { return y; }
+    UnkCoreXPoint_l4da0a0(const UnkCoreXPoint_l4da0a0& o) : x(o.x), y(o.y) {}
+    f32 X() const { return *reinterpret_cast<const f32*>(&x); }
+    f32 Y() const { return *reinterpret_cast<const f32*>(&y); }
+    const UnkCoreXPoint_l4da0a0& Self() const { return *this; }
 };
 
 struct UnkCoreXSteer_l4da0a0 {
@@ -129,13 +115,13 @@ struct UnkCoreXSteer_l4da0a0 {
     UnkCoreXPoint_l4da0a0 min;       // 0x8
     UnkCoreXPoint_l4da0a0 max;       // 0x10
     u8 pad_0x18[0xc];
-    s32 state;     // 0x24: 1 waiting to fire, 2 firing
+    s32 state;     // 0x24
     f32 timer;     // 0x28
-    f32 cooldown;  // 0x2c
+    f32 field_0x2c;  // 0x2c
 
     // The corners of the area.
-    UnkCoreXPoint_l4da0a0 Min() const { return min; }
-    UnkCoreXPoint_l4da0a0 Max() const { return max; }
+    UnkCoreXPoint_l4da0a0 Min() const { return UnkCoreXPoint_l4da0a0(min.x, min.y); }
+    UnkCoreXPoint_l4da0a0 Max() const { return UnkCoreXPoint_l4da0a0(max.x, max.y); }
 };
 
 struct UnkCoreXAI_l4da0a0 {
@@ -152,31 +138,37 @@ static inline bool Is_l4da0a0(ReflectedObject* object) {
     return object && fn_710009d50c(object->refl_GetDynamicClass(), Type());
 }
 
+static inline Vector3 Scaled(const Vector3& v, f32 s) {
+    Vector3 r;
+    r.x = v.x * s;
+    r.y = v.y * s;
+    r.z = v.z * s;
+    return r;
+}
+
+static inline Vector3 ScaledToUnit(const Vector3& v) {
+    return Scaled(v, InvLengthEps(v));
+}
+
 static inline f32 Clamp(f32 v, f32 lo, f32 hi) {
     return v <= lo ? lo : (!(v >= hi) ? v : hi);
 }
 
-static inline Vector3 Negated(const Vector3& v) {
-    return Vector3(-v.x, -v.y, -v.z);
+static inline Vector3 ActorPosition(const UnkActor* actor) {
+    return Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
-static inline Vector3 Cross(const Vector3& a, const Vector3& b) {
-    return Vector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+static inline f32 GapX(const UnkCoreXPoint_l4da0a0& a0, const f32& b) {
+    const UnkCoreXPoint_l4da0a0 a = a0;
+    return fabsf(a.X() - b);
 }
 
-static inline f32 Dot(const Vector3& a, const Vector3& b) {
-    return a.x * b.x + a.y * b.y + a.z * b.z;
+static inline f32 GapY(const UnkCoreXPoint_l4da0a0& a0, const f32& b) {
+    const UnkCoreXPoint_l4da0a0 a = a0;
+    return fabsf(a.Y() - b);
 }
 
-static inline f32 InvLength(const Vector3& v) {
-    return 1.0f / (sqrtf(v.x * v.x + v.y * v.y + v.z * v.z) + 0.0001f);
-}
-
-static inline f32 Gap(const f32& a, const f32& b) {
-    return fabsf(a - b);
-}
-
-static inline s32 Sign(f32 v) {
+static inline f32 Sign(f32 v) {
     return (v > 0.0f) - (v < 0.0f);
 }
 
@@ -192,8 +184,14 @@ static inline f32 Lerp(f32 a, f32 b, f32 t) {
 // at it, along the slow curve.
 static inline f32 SpeedNearBound(UnkCoreXSteer_l4da0a0* s, f32 speed, f32 radius, f32 distance) {
     f32 t = (distance - radius) / ((radius + s->params->slow_distance) - radius);
-    f32 w = fn_7100076020(1.0f - Clamp(t, 0.0f, 1.0f), s->params->slow_curve->Text());
+    f32 w = fn_7100076020(1.0f - Clamp(t, 0.0f, 1.0f), s->params->slow_curve.Text());
     return Lerp(speed, s->params->slow_speed, w);
+}
+
+// `v` with its size along `side` cut to `limit`.
+static inline f32 Limited(f32 v, f32 side, f32 limit) {
+    f32 along = v * side;
+    return (along < limit ? along : limit) * side;
 }
 
 // Whether a lock-on missile is still about.
@@ -209,16 +207,16 @@ void fn_71004da0a0(UnkCoreXAI_l4da0a0* self, f32 dt) {
     UnkCoreXMovement_l4da0a0* movement = self->owner->movement;
     UnkCoreXLife_l4da0a0* life = self->owner->life;
     bool enemy = life && Is_l4da0a0<fn_71008b3b04>(life->char_class);
-    void* effects = self->owner->field_0x280;
+    void* field_0x280 = self->owner->field_0x280;
     UnkTimelineComponent* timeline = self->owner->timeline;
     UnkCoreXSteer_l4da0a0* s = &self->steer;
     bool ready = movement && life && enemy;
-    if (!ready || !effects || !timeline || life->state == 2)
+    if (!ready || !field_0x280 || !timeline || life->state == 2)
         return;
 
     fn_71003ae15c(reinterpret_cast<UnkBossAI_l3ae15c*>(self), dt);
-    if (s->cooldown > 0.0f)
-        s->cooldown -= dt;
+    if (s->field_0x2c > 0.0f)
+        s->field_0x2c -= dt;
     bool can_turn = s->params->max_turn > 0.0f;
     s->timer += dt;
     bool turn_ready = !(s->timer < s->params->turn_delay);
@@ -232,7 +230,7 @@ void fn_71004da0a0(UnkCoreXAI_l4da0a0* self, f32 dt) {
         }
         break;
     case 2:
-        if (s->timer >= s->params->volley_time) {
+        if (s->timer >= s->params->field_0x548) {
             u64 id = 0x35870cc1063a1052;
             if (fn_7100a2be94(timeline, &id))
                 fn_7100a2b7b8(timeline, &g_unk_7101649bd8);
@@ -242,20 +240,11 @@ void fn_71004da0a0(UnkCoreXAI_l4da0a0* self, f32 dt) {
     }
 
     f32 speed = s->params->vf_0xb0(self->owner);
-    f32 vx = movement->velocity.x;
-    f32 vy = movement->velocity.y;
-    f32 vz = movement->velocity.z;
-    f32 inv = 1.0f / (sqrtf(vx * vx + vy * vy + vz * vz) + 0.0001f);
-    const Vector3 heading(vx * inv, vy * inv, vz * inv);
-    Vector3 turned = heading;
+    const Vector3 velocity = movement->velocity;
+    const Vector3 heading = Normalized(velocity);
 
-    UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
-    UnkCoreXOwner_l4da0a0* owner = self->owner;
-    Vector3 to(target->field_0x44 - owner->x, target->field_0x54 - owner->y, target->field_0x64 - owner->z);
-    inv = InvLength(to);
-    Vector3 change(speed * (to.x * inv) - vx, speed * (to.y * inv) - vy, speed * (to.z * inv) - vz);
-    inv = InvLength(change);
-    Vector3 dir(inv * change.x, inv * change.y, inv * change.z);
+    Vector3 to = ActorPosition(fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner))) - self->owner->Position();
+    Vector3 dir = Normalized(ScaledToUnit(to) * speed - velocity);
 
     f32 accel = s->params->accel;
     if (limits_turn) {
@@ -263,34 +252,28 @@ void fn_71004da0a0(UnkCoreXAI_l4da0a0* self, f32 dt) {
         f32 max_turn = s->params->max_turn * 3.141592653589793 / 180.0;
         if (angle > max_turn) {
             const Vector3 up(0.0f, 0.0f, 1.0f);
-            f32 turn = Dot(dir, Cross(heading, Negated(up))) < 0.0f ? -max_turn : max_turn;
-            Vector3 limited = RotateVec3AboutZ(turned, turn);
-            accel = s->params->turn_accel;
-            dir.x = limited.x;
-            dir.y = limited.y;
+            f32 turn = Dot(Cross(heading, -up), dir) < 0.0f ? -max_turn : max_turn;
+            dir = RotateVec3AboutZ(heading, turn);
             dir.z = 0.0f;
+            accel = s->params->turn_accel;
         }
     }
 
-    const Vector3 wanted(vx + dir.x * accel * dt, vy + dir.y * accel * dt, vz + dir.z * accel * dt);
-    Vector3 next = wanted;
+    Vector3 next = velocity + dir * accel * dt;
     f32 radius = fn_7100977b20(movement);
 
-    s32 side = Sign(wanted.x);
-    f32 gap = Gap(side > 0 ? UnkCoreXPoint_l4da0a0(s->max).x : UnkCoreXPoint_l4da0a0(s->min).x,
-self->owner->Position().x);
+    Vector3 limited(0.0f, 0.0f, 0.0f);
+    f32 side = Sign(next.x);
+    f32 gap = GapX(side > 0.0f ? s->Max().Self() : s->Min().Self(), self->owner->x);
     f32 limit = SpeedNearBound(s, speed, radius, gap);
-    f32 along = wanted.x * side;
-    next.x = (along < limit ? along : limit) * side;
-
-    side = Sign(wanted.y);
-    gap = Gap(side > 0 ? UnkCoreXPoint_l4da0a0(s->max).y : UnkCoreXPoint_l4da0a0(s->min).y,
-self->owner->Position().y);
+    limited.x = Limited(next.x, side, limit);
+    side = Sign(next.y);
+    gap = GapY(side > 0.0f ? s->Max().Self() : s->Min().Self(), self->owner->y);
     limit = SpeedNearBound(s, speed, radius, gap);
-    along = wanted.y * side;
-    next.y = (along < limit ? along : limit) * side;
-
-    next.z = 0.0f;
+    limited.y = Limited(next.y, side, limit);
+    next = limited;
     fn_71010d08d4(reinterpret_cast<UnkMovement_71010d08d4*>(movement),
                   reinterpret_cast<const UnkMovementVec_71010d08d4*>(&next), true);
 }
+
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
