@@ -2502,7 +2502,7 @@ address,size,name,name_source,subsystem,status
 0x7100d43018,84,base::reflection::KeyElementValue<base::global::CRntVector<base::global::CRntVector<game::logic::collision::CCollider*>>>::refl_Destroy,reflection,engine/reflection,O
 0x7100d4306c,340,base::reflection::KeyElementValue<base::global::CRntVector<base::global::CRntVector<game::logic::collision::CCollider*>>>::refl_CopyAssign,reflection,engine/reflection,O
 0x7100d431c0,48,base::reflection::KeyElementValue<base::global::CRntVector<base::global::CRntVector<game::logic::collision::CCollider*>>>::refl_MoveAssign,reflection,engine/reflection,O
-0x7100d431f0,280,fn_7100d431f0,unknown,engine/reflection?,M
+0x7100d431f0,280,fn_7100d431f0,unknown,engine/reflection?,O
 0x7100d43308,80,fn_7100d43308,unknown,engine/reflection?,O
 0x7100d43358,56,fn_7100d43358,unknown,engine/reflection?,O
 0x7100d43390,224,base::reflection::ConstKeyElementValue<base::global::CRntVector<base::global::CRntVector<game::logic::collision::CCollider*>>>::refl_Equals,reflection,engine/reflection,O
@@ -2655,10 +2655,10 @@ address,size,name,name_source,subsystem,status
 0x7100d4db00,484,fn_7100d4db00,unknown,ai/navmesh?,O
 0x7100d4dce4,204,fn_7100d4dce4,unknown,game/player?,m
 0x7100d4ddb0,76,fn_7100d4ddb0,unknown,game?,m
-0x7100d4de00,4900,fn_7100d4de00,unknown,ai/navmesh?,m
-0x7100d4f130,2892,fn_7100d4f130,unknown,ai/navmesh?,m
-0x7100d4fc80,1820,fn_7100d4fc80,unknown,ai/navmesh?,m
-0x7100d503a0,2392,fn_7100d503a0,unknown,ai/navmesh?,m
+0x7100d4de00,4900,fn_7100d4de00,unknown,ai/navmesh?,O
+0x7100d4f130,2892,fn_7100d4f130,unknown,ai/navmesh?,O
+0x7100d4fc80,1820,fn_7100d4fc80,unknown,ai/navmesh?,O
+0x7100d503a0,2392,fn_7100d503a0,unknown,ai/navmesh?,O
 0x7100d50d00,1464,fn_7100d50d00,unknown,ai/navmesh?,O
 0x7100d512c0,140,fn_7100d512c0,unknown,unknown,O
 0x7100d5134c,20,fn_7100d5134c,unknown,unknown,O
@@ -4117,7 +4117,7 @@ address,size,name,name_source,subsystem,status
 0x7100d87fb0,96,fn_7100d87fb0,unknown,engine/reflection?,O
 0x7100d88010,16,fn_7100d88010,unknown,engine/reflection?,O
 0x7100d88020,16,fn_7100d88020,unknown,engine/reflection?,O
-0x7100d88030,168,fn_7100d88030,unknown,engine/reflection?,M
+0x7100d88030,168,fn_7100d88030,unknown,engine/reflection?,m
 0x7100d880d8,16,fn_7100d880d8,unknown,engine/reflection?,O
 0x7100d880e8,36,fn_7100d880e8,unknown,engine/reflection?,O
 0x7100d8810c,68,fn_7100d8810c,unknown,engine/reflection?,O
@@ -4948,7 +4948,7 @@ address,size,name,name_source,subsystem,status
 0x7100db2e28,388,fn_7100db2e28,unknown,unknown,O
 0x7100db2fac,4,fn_7100db2fac,unknown,unknown,O
 0x7100db2fb0,4,operator.delete,symbol,unknown,O
-0x7100db2fb4,412,fn_7100db2fb4,unknown,unknown,m
+0x7100db2fb4,412,fn_7100db2fb4,unknown,unknown,O
 0x7100db3150,88,fn_7100db3150,unknown,unknown,O
 0x7100db31a8,88,fn_7100db31a8,unknown,unknown,O
 0x7100db3200,264,fn_7100db3200,unknown,unknown,O

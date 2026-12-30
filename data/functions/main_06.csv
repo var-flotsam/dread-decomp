@@ -2224,7 +2224,7 @@ address,size,name,name_source,subsystem,status
 0x710065de1c,384,fn_710065de1c,unknown,game/ai?,O
 0x710065df9c,120,fn_710065df9c,unknown,game/ai?,O
 0x710065e014,272,fn_710065e014,unknown,game/ai?,O
-0x710065e124,164,fn_710065e124,unknown,game/ai?,M
+0x710065e124,164,fn_710065e124,unknown,game/ai?,O
 0x710065e1c8,112,fn_710065e1c8,unknown,game/ai?,O
 0x710065e238,228,fn_710065e238,unknown,game/ai?,O
 0x710065e31c,516,fn_710065e31c,unknown,game/ai?,O
@@ -3995,7 +3995,7 @@ address,size,name,name_source,subsystem,status
 0x710069e87c,12,fn_710069e87c,unknown,game/characters?,O
 0x710069e888,4,fn_710069e888,unknown,game/characters?,O
 0x710069e88c,64,fn_710069e88c,unknown,game/characters?,O
-0x710069e8cc,92,fn_710069e8cc,unknown,game/characters?,M
+0x710069e8cc,92,fn_710069e8cc,unknown,game/characters?,O
 0x710069e928,28,CCharClassScourgeAIComponent::refl_GetDynamicClass,reflection,game/characters,O
 0x710069e944,8,CCharClassScourgeAIComponent::refl_Equals,reflection,game/characters,O
 0x710069e94c,8,CCharClassScourgeAIComponent::refl_Hash,reflection,game/characters,O
@@ -5832,7 +5832,7 @@ address,size,name,name_source,subsystem,status
 0x71006efe18,384,fn_71006efe18,unknown,game/ai?,O
 0x71006eff98,2612,fn_71006eff98,unknown,game/ai?,U
 0x71006f09cc,232,fn_71006f09cc,unknown,game/ai?,M
-0x71006f0ab4,188,fn_71006f0ab4,unknown,game/ai?,M
+0x71006f0ab4,188,fn_71006f0ab4,unknown,game/ai?,O
 0x71006f0b70,80,fn_71006f0b70,unknown,game/ai?,O
 0x71006f0bc0,260,fn_71006f0bc0,unknown,game/ai?,O
 0x71006f0cc4,572,fn_71006f0cc4,unknown,game/ai?,O

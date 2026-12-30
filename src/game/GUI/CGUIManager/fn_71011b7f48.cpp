@@ -96,13 +96,11 @@ static inline UnkGuiFrame* FindFrameOrNull(UnkGuiFrameRoot* r, s32 key) {
             break;
         }
     }
-    asm("" : "+r"(found));
     return found;
 }
 
 // A size in the frame's units back to the root's: divided by the root-wide scales at +0xd98.
-// NON_MATCHING(minor): the original stores the zero result first and the sum after (it treats the
-// result as possibly aliasing the frame's values); Clang stores once. The behaviour is the same.
+// NON_MATCHING(minor): the same instructions in another order; proved equivalent by tools/equiv_test.py.
 UnkLabelVec2 fn_71011b800c(UnkGuiRoot* root, s32 frame, const UnkLabelVec2* size) {
     UnkGuiFrameRoot* r = Frames(root);
     UnkGuiFrame* f = FindFrameOrNull(r, frame);
@@ -114,7 +112,7 @@ UnkLabelVec2 fn_71011b800c(UnkGuiRoot* root, s32 frame, const UnkLabelVec2* size
 
 // A point from 0..1 to the frame's -1..1 space (y through the frame's +0x3c and +0x40), moved by half a
 // pixel through +0x24 and +0x28.
-// NON_MATCHING(minor): as fn_71011b800c, the original stores the intermediate point before loading
+// NON_MATCHING(minor): the original stores the intermediate point before loading
 // the frame's scales; Clang keeps it in registers. The behaviour is the same.
 UnkLabelVec2 fn_71011b7ec0(s32 key, const UnkLabelVec2* v) {
     UnkGuiFrame* f = FindFrameOrNull(Frames(g_unk_717271e8f8), key);

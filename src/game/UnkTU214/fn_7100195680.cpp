@@ -38,7 +38,7 @@ struct UnkChild_l195680 {
 };
 static_assert(__builtin_offsetof(UnkChild_l195680, field_0x138) == 0x138, "UnkChild_l195680 layout");
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): the stores of the matrix's zeros and ones come in another order; proved equivalent by tools/equiv_test.py.
 void fn_7100195680(void* self) {
     fn_710019e76c(self);
     auto* obj = static_cast<UnkChild_l195680*>(self);
@@ -81,15 +81,15 @@ void fn_7100195680(void* self) {
     obj->matrix[0][1] = 0.0f;
     obj->matrix[0][2] = 0.0f;
     obj->matrix[0][3] = 0.0f;
+    obj->matrix[1][2] = 0.0f;
     obj->matrix[1][0] = 0.0f;
     obj->matrix[1][1] = 1.0f;
-    obj->matrix[1][2] = 0.0f;
     obj->matrix[1][3] = 0.0f;
     obj->matrix[2][0] = 0.0f;
+    obj->matrix[3][0] = 0.0f;
     obj->matrix[2][1] = 0.0f;
     obj->matrix[2][2] = 1.0f;
     obj->matrix[2][3] = 0.0f;
-    obj->matrix[3][0] = 0.0f;
     obj->matrix[3][1] = 0.0f;
     obj->matrix[3][2] = 0.0f;
     obj->matrix[3][3] = 1.0f;

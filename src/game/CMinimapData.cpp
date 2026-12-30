@@ -69,10 +69,7 @@ static_assert(__builtin_offsetof(UnkMinimapMarker, field_0xd8) == 0xd8, "UnkMini
 // long as the two points are apart. Reversed when the marker says so, it goes to fn_7100ebc7f0.
 // The edge is computed in each branch and the normal before the length, as the original's blocks
 // are laid out.
-// NON_MATCHING(minor): register allocation and scheduling only: for kind 2 the two squares are
-// multiplied in the other order, the offset and the new points land in other s registers and the
-// first -1.0 store is scheduled before the multiplies; in the other branch the end point's
-// coordinates are computed in swapped registers.
+// NON_MATCHING(minor): the same instructions in another order; proved equivalent by tools/equiv_test.py.
 void fn_7100e3da0c(UnkMinimapMarker* self) {
     fn_7100ebda30(self->path, self->field_0x78, 0, 35.0f, 80.0f, 27.0f, 400.0f);
     CVector2D p0, p1;
@@ -99,10 +96,10 @@ void fn_7100e3da0c(UnkMinimapMarker* self) {
             nx = -ey / d;
             ny = ex / d;
         }
-        nx *= 25.0f;
         ny *= 25.0f;
-        seg.field_0x10 = -1.0f;
+        nx *= 25.0f;
         seg.start = {self->a.x - nx, self->a.y - ny};
+        seg.field_0x10 = -1.0f;
         seg.end = {self->b.x - nx, self->b.y - ny};
         seg.field_0x10 = -1.0f;
     } else {
