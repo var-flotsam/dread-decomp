@@ -197,7 +197,8 @@ static inline void HandOver(UnkDeathAI_l10dba4* self, void* source, void* from, 
         return;
     }
     if (char* drop = fn_71004dad10(self->owner))
-        fn_71007c3a38(drop, source, from, offset, self->field_0x15d4, flag);
+        fn_71007c3a38(reinterpret_cast<CDropComponent*>(drop), static_cast<UnkActor*>(source),
+                      static_cast<const Vector3*>(from), static_cast<const Vector3*>(offset), self->field_0x15d4, flag);
 }
 
 bool fn_710110dba4(UnkDeathAI_l10dba4* self, const UnkDeathMessage_l10dba4* message) {

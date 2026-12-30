@@ -190,7 +190,7 @@ u32 fn_71004da7dc(UnkCoreXAI_l4da7dc* self, UnkCoreXHit_l4da7dc* hit) {
             UnkActor* from = self->owner;
             base::math::Vector3 position(from->field_0x44 + distance * dir.x, from->field_0x54 + distance * dir.y,
                               from->field_0x64 + distance * dir.z);
-            fn_71007c3a38(dropper, nullptr, &position, &velocity, kind, false);
+            fn_71007c3a38(reinterpret_cast<CDropComponent*>(dropper), nullptr, &position, &velocity, kind, false);
         }
     }
     return result;

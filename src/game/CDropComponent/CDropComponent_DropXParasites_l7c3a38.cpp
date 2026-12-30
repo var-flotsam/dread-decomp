@@ -1,6 +1,5 @@
 // CDropComponent (unit 1223): leaves the owner's X parasites: as many as the drop settings say, each made at a place
 // (the given one, or the owner's node), told its kind and what to do, then the drop settings' ordinary items.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
 #include "base/UnkMatrix44Words.h"
@@ -45,12 +44,11 @@ struct UnkDropActor_b46a2;
 struct UnkDrop_71007c4538;
 struct UnkObj_7101129240;
 struct UnkParasiteBehavior_b0282;
-struct UnkWeakRef398;
 struct UnkRefl_fn_71004daf78;
 struct UnkRefl_fn_71007c42d8;
 
 ReflectedObject* fn_7101193ee0(UnkActorDefFactory* self, const CStrId* id);
-void AssignWeakHandleAt0x398(UnkWeakRef398* self, UnkWeakTarget* other);
+void AssignWeakHandleAt0x398(void* self, void* other);
 s32 fn_71007c43b4(const char* text);
 void fn_71007c4538(UnkDrop_71007c4538* self);
 void fn_71006ea210(UnkXParasiteAI* self, UnkParasiteBehavior_b0282* behavior);
@@ -110,39 +108,26 @@ struct UnkDropListener_l7c3a38 {
     void** vtable;
 };
 
-// The drop settings, copied and released member by member.
+// SDropProbabilities as this function's copy: its constructor is not inlined (fn_71007c7ddc). The rest is copied and
+// released member by member.
 struct UnkDropName_l7c3a38 : CStrId {
     UnkDropName_l7c3a38() : CStrId(BuiltOutOfLine()) {}
 };
 
 struct UnkDropSettings_l7c3a38 {
-    s32 min_items;
-    s32 max_items;  // 0x4
-    u8 field_0x8[0x24];
-    s32 x_cells;  // 0x2c
-    s32 items_with_x_cells;  // 0x30
+    s32 iMinNumOfDroppedItems;
+    s32 iMaxNumOfDroppedItems;  // 0x4
+    u8 field_0x8[0x28];
+    s32 iNumOfItemsToDropWithXCells;  // 0x30
     u8 field_0x34[0x28];
-    UnkDropName_l7c3a38 name;  // 0x60
-    Vector3 field_0x68;
-    Vector3 field_0x74;
-    u32 field_0x80;
+    UnkDropName_l7c3a38 sNodeToDrop;  // 0x60
+    Vector3 vNodeOffset;
+    Vector3 vRawOffset;
+    u32 eDirToDrop;  // 0x80
     u8 field_0x84[7];
 
     UnkDropSettings_l7c3a38() { fn_71007c7ddc(this); }
 };
-
-// The component, as far as this function knows it.
-struct UnkDropComp_l7c3a38 {
-    u8 pad_0x0[0x30];
-    UnkDropEntity_l7c3a38* owner;  // 0x30
-    u8 pad_0x38[8];
-    UnkDropSettings_l7c3a38 normal;     // 0x40
-    UnkDropSettings_l7c3a38 alternate;  // 0xd0: for a melee or charged shot
-    u8 pad_0x160[8];
-    bool field_0x168;
-    CCharClassDropComponent* drop_def;  // 0x170
-};
-static_assert(__builtin_offsetof(UnkDropComp_l7c3a38, drop_def) == 0x170, "layout");
 
 template <const CClass* (*GetClass)()>
 static inline ReflectedObject* CastTo(ReflectedObject* object) {
@@ -190,21 +175,27 @@ static inline s32 BehaviorKind(CXParasiteBehavior* behavior) {
     return reinterpret_cast<s32 (*)(CXParasiteBehavior*)>(vtable[0x18 / 8])(behavior);
 }
 
-bool fn_71007c3a38(UnkDropComp_l7c3a38* component, UnkActor* prey, const Vector3* position, const Vector3* velocity, u32 kind, bool leave) {
-    UnkDropComp_l7c3a38* self = component;
+static inline UnkDropSpawner_l7c3a38* SpawnerOf(const UnkDropEntity_l7c3a38* entity) {
+    return entity->spawner ? reinterpret_cast<UnkDropSpawner_l7c3a38*>(entity->spawner->target) : nullptr;
+}
+
+static inline UnkDropEntity_l7c3a38* OwnerOf(const CDropComponent* self) {
+    return reinterpret_cast<UnkDropEntity_l7c3a38*>(self->entity);
+}
+
+bool fn_71007c3a38(CDropComponent* self, UnkActor* prey, const Vector3* position, const Vector3* velocity, u32 kind,
+                   bool leave) {
     CCharClassXParasiteAIComponent* parasite_def = XParasiteDef();
-    UnkDropEntity_l7c3a38* owner = self->owner;
-    UnkDropSpawner_l7c3a38* spawner =
-        owner->spawner ? reinterpret_cast<UnkDropSpawner_l7c3a38*>(owner->spawner->target) : nullptr;
+    UnkDropSpawner_l7c3a38* spawner = SpawnerOf(OwnerOf(self));
     CXParasiteDropComponent* drop = nullptr;
     if (spawner)
         drop = reinterpret_cast<CXParasiteDropComponent*>(
             base::reflection::refl_FindTyped<UnkRefl_fn_71007c42d8>(spawner->owner));
-    bool melee = HasLifeFlags(self->owner);
+    bool melee = HasLifeFlags(OwnerOf(self));
     if (!parasite_def || !spawner || !drop)
         return true;
 
-    s32 count = melee ? self->alternate.x_cells : self->normal.x_cells;
+    s32 count = melee ? self->oMeleeChargeShotDropProbabilities.iXCellsToDrop : self->oDropProbabilities.iXCellsToDrop;
     u32 first = rand() & 3;
     CXParasiteBehavior* shared = nullptr;
     for (s32 i = 0; i < count; ++i) {
@@ -221,11 +212,11 @@ bool fn_71007c3a38(UnkDropComp_l7c3a38* component, UnkActor* prey, const Vector3
 
         Vector3 pos = *position;
         if (pos.x == 0.0f && pos.y == 0.0f && pos.z == 0.0f) {
-            UnkActor* actor = self->owner;
+            UnkActor* actor = OwnerOf(self);
             pos = Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
             char* ai = static_cast<char*>(actor->field_0x240);
-            UnkEntity* model = ai ? static_cast<UnkEntity*>(actor->field_0x228) : nullptr;
-            if (model) {
+            UnkEntity* model = static_cast<UnkEntity*>(actor->field_0x228);
+            if (ai && model) {
                 base::math::Matrix44 m = {};
                 m.m[15] = 1.0f;
                 m.m[10] = 1.0f;
@@ -255,7 +246,7 @@ bool fn_71007c3a38(UnkDropComp_l7c3a38* component, UnkActor* prey, const Vector3
         entity->field_0x54 = pos.y;
         entity->field_0x64 = pos.z;
         entity->moved = true;
-        AssignWeakHandleAt0x398(reinterpret_cast<UnkWeakRef398*>(entity), reinterpret_cast<UnkWeakTarget*>(spawner));
+        AssignWeakHandleAt0x398(entity, spawner);
 
         auto* parasite = reinterpret_cast<UnkDropParasite_l7c3a38*>(
             base::reflection::refl_FindTyped<UnkRefl_fn_71004daf78>(entity));
@@ -318,20 +309,21 @@ bool fn_71007c3a38(UnkDropComp_l7c3a38* component, UnkActor* prey, const Vector3
             fn_71006eabe8(reinterpret_cast<char*>(parasite), (char*)(velocity));
     }
 
-    const UnkDropSettings_l7c3a38& normal = self->normal;
-    const UnkDropSettings_l7c3a38& alternate = self->alternate;
-    if (alternate.items_with_x_cells > 0 || normal.items_with_x_cells > 0) {
+    const auto& normal = reinterpret_cast<const UnkDropSettings_l7c3a38&>(self->oDropProbabilities);
+    const auto& melee_drops = reinterpret_cast<const UnkDropSettings_l7c3a38&>(self->oMeleeChargeShotDropProbabilities);
+    if (melee_drops.iNumOfItemsToDropWithXCells > 0 || normal.iNumOfItemsToDropWithXCells > 0) {
         UnkDropSettings_l7c3a38 settings;
         if (melee)
-            settings = alternate;
+            settings = melee_drops;
         else
             settings = normal;
         if (auto* listener = static_cast<UnkDropListener_l7c3a38*>(
-                self->owner->field_0x240))
+                OwnerOf(self)->field_0x240))
             reinterpret_cast<void (*)(UnkDropListener_l7c3a38*, UnkDropSettings_l7c3a38*)>(
                 listener->vtable[0x4d8 / 8])(listener, &settings);
-        settings.max_items = settings.items_with_x_cells;
+        settings.iMaxNumOfDroppedItems = settings.iNumOfItemsToDropWithXCells;
         fn_71007c21e8(reinterpret_cast<char*>(self), reinterpret_cast<char*>(&settings), nullptr);
     }
     return true;
 }
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
