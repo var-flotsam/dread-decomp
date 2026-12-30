@@ -15,6 +15,7 @@
 #include "game/CSabotoruAIComponent.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkEffectParams_b0117.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2702.h"
@@ -37,17 +38,6 @@ bool fn_7100ee2bd8(UnkObjMgrB_b189* self, base::global::CRntVector<UnkRecB_b189*
 
 extern char g_unk_710164a4e8[];
 extern char g_unk_710164a4f0[];
-
-// A sub-area record: its id comes first.
-struct UnkSabSubArea_l679410 {
-    base::global::CStrId id;
-};
-
-// The sub-area manager, seen through the member this function reads.
-struct UnkSabManager_l679410 {
-    u8 pad_0x0[0x3f0];
-    UnkSabSubArea_l679410* current;  // 0x3f0
-};
 
 struct UnkSabTunables_l679410 {
     u8 pad_0x0[0x1bc];
@@ -136,14 +126,14 @@ struct UnkSabotoruSelf_l679410 {
 };
 static_assert(__builtin_offsetof(UnkSabotoruSelf_l679410, state) == 0x14778, "layout");
 
-static inline UnkSabManager_l679410* GetSubAreaManager() {
+static inline UnkSubAreaMgr_b190* GetSubAreaManager() {
     UnkManager* manager = g_unk_7101d47360;
     if (!manager) {
         manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = manager;
     }
-    return reinterpret_cast<UnkSabManager_l679410*>(manager);
+    return reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 template <u32 N>
@@ -153,7 +143,7 @@ static inline void Clear(u8 (&bytes)[N]) {
 }
 
 static inline bool IsCurrent(const UnkRecB_b189* area) {
-    return reinterpret_cast<const UnkSabSubArea_l679410*>(area)->id == GetSubAreaManager()->current->id;
+    return reinterpret_cast<const UnkSubArea*>(area)->field_0x0 == GetSubAreaManager()->field_0x3f0->field_0x0;
 }
 
 void fn_7100679410(base::reflection::ReflectedObject* ai, bool force) {
@@ -164,9 +154,9 @@ void fn_7100679410(base::reflection::ReflectedObject* ai, bool force) {
     // Outside when none of the sub-areas at the owner's position is the current one.
     base::math::CVector3D position = self->owner->Position();
     bool outside = true;
-    if (GetSubAreaManager()->current) {
+    if (GetSubAreaManager()->field_0x3f0) {
         base::global::CRntVector<UnkRecB_b189*> records(0xf);
-        UnkSabManager_l679410* manager = GetSubAreaManager();
+        UnkSubAreaMgr_b190* manager = GetSubAreaManager();
         base::math::CVector2D point;
         fn_710007b430(&point, &position);
         if (fn_7100ee2bd8(reinterpret_cast<UnkObjMgrB_b189*>(manager), &records, &point, 4, nullptr)) {

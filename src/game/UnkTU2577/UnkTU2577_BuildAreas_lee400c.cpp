@@ -8,6 +8,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkSubAreaRecord_0x188.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
@@ -42,23 +43,21 @@ struct UnkPart_lee400c {
     }
 };
 
-struct UnkMgr_lee400c {
-    u8 pad_0x0[0x830];
-    CRntVector<UnkPart_lee400c*> parts;        // 0x830
-    UnkSubAreaRecord_0x188* mainArea;          // 0x858
-    CRntVector<UnkSubAreaRecord_0x188> areas;  // 0x860
+static inline const CRntVector<UnkPart_lee400c*>& Parts(const UnkSubAreaMgr_b190* self) {
+    return reinterpret_cast<const CRntVector<UnkPart_lee400c*>&>(self->vSubareaSetups);
+}
 
-    UnkPart_lee400c* FindPart(const CStrId& kind) const {
-        for (u32 i = 0; i < parts.count; ++i) {
-            if (parts.data[i]->kind == kind)
-                return parts.data[i];
-        }
-        return nullptr;
+static inline UnkPart_lee400c* FindPart(const CRntVector<UnkPart_lee400c*>& parts, const CStrId& kind) {
+    for (u32 i = 0; i < parts.count; ++i) {
+        if (parts.data[i]->kind == kind)
+            return parts.data[i];
     }
-};
-static_assert(__builtin_offsetof(UnkMgr_lee400c, parts) == 0x830, "layout");
-static_assert(__builtin_offsetof(UnkMgr_lee400c, mainArea) == 0x858, "layout");
-static_assert(__builtin_offsetof(UnkMgr_lee400c, areas) == 0x860, "layout");
+    return nullptr;
+}
+
+static inline CRntVector<UnkSubAreaRecord_0x188>& Records(UnkSubAreaMgr_b190* self) {
+    return reinterpret_cast<CRntVector<UnkSubAreaRecord_0x188>&>(self->field_0x860);
+}
 
 // Sets the number of records (the new ones are made out of line).
 static inline void Resize(CRntVector<UnkSubAreaRecord_0x188>& areas, u32 n) {
@@ -79,25 +78,25 @@ static inline UnkSubAreaRecord_0x188& RecordAt(CRntVector<UnkSubAreaRecord_0x188
 }
 
 void fn_7100ee400c(CSubAreaManager* manager) {
-    auto* self = reinterpret_cast<UnkMgr_lee400c*>(manager);
-    UnkPart_lee400c* part = self->FindPart(GameManagerIdTable().field_0xd80);
+    auto* self = reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
+    UnkPart_lee400c* part = FindPart(Parts(self), GameManagerIdTable().field_0xd80);
     if (!part)
         return;
     u32 n = part->count;
-    Resize(self->areas, n);
+    Resize(Records(self), n);
     for (u32 i = 0; i < n; ++i) {
-        UnkSubAreaRecord_0x188& record = RecordAt(self->areas, i);
+        UnkSubAreaRecord_0x188& record = RecordAt(Records(self), i);
         const UnkPartEntry_lee400c* source = part->entries[i];
         CRntVector<UnkEntry_lfab4a0*> entries(0xf);
         const CStrId& id = source->id;
-        for (u32 j = 0; j < self->parts.count; ++j) {
-            UnkEntry_lfab4a0* entry = self->parts.data[j]->Find(id);
+        for (u32 j = 0; j < Parts(self).count; ++j) {
+            UnkEntry_lfab4a0* entry = Parts(self).data[j]->Find(id);
             if (entry)
                 entries.PushBack(entry);
         }
         fn_7100fab4a0(reinterpret_cast<UnkSetup_lfab4a0*>(&record), &id, &entries);
         if (id == GameManagerIdTable().field_0x11a8)
-            self->mainArea = &record;
+            self->field_0x858 = reinterpret_cast<UnkSubArea*>(&record);
         entries.Free();
     }
 }

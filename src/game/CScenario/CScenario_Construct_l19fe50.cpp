@@ -24,7 +24,6 @@ using base::global::CStrId;
 extern char g_unk_7101cb5528[];
 
 struct UnkScenarioScript_ovb0032;
-struct UnkPoolList_deb914;
 struct UnkNavMesh47f8;
 template <class Tag>
 struct UnkSlotArray;
@@ -35,7 +34,6 @@ template <base::global::StringPool*& Pool>
 struct UnkMovedId_b62a1;
 using UnkMovedStrId_b62a1 = UnkMovedId_b62a1<g_string_pool>;
 
-void fn_7100de5f98(UnkPoolList_deb914* self, u32 n, u32 a, u32 flags, base::IAllocator* allocator);
 void fn_71002747f8(UnkNavMesh47f8* self);
 void fn_71007ed25c(UnkSlotArray<UnkTag_71007ed25c>* self, u32 capacity);
 void fn_7100e147cc(void* self);
@@ -126,14 +124,14 @@ void fn_710119fe50(UnkScenarioScript_ovb0032* scenario, const char* level, const
     self->vtable = reinterpret_cast<void**>(g_unk_7101cb5528 + 0x10);
     new (&self->sLevelID) CStrId(level, true);
     new (&self->sScenarioID) CStrId(name, true);
-    fn_710025b068(self->field_0x20);
-    fn_710025b068(self->field_0xe8);
-    fn_710025b068(self->field_0x1b0);
+    fn_710025b068(reinterpret_cast<char*>(&self->field_0x20[0]));
+    fn_710025b068(reinterpret_cast<char*>(&self->field_0x20[1]));
+    fn_710025b068(reinterpret_cast<char*>(&self->field_0x20[2]));
     new (&self->field_0x278) CRntVector<CStrId>(5);
     ReserveMoving(&self->field_0x278, 0x800);
-    fn_7100de5f98(reinterpret_cast<UnkPoolList_deb914*>(self->field_0x2a0), 0x400, 0, 5, nullptr);
-    fn_7100de5f98(reinterpret_cast<UnkPoolList_deb914*>(self->field_0x310), 0x400, 0, 5, nullptr);
-    fn_7100de5f98(reinterpret_cast<UnkPoolList_deb914*>(self->field_0x380), 0x400, 0, 5, nullptr);
+    new (&self->field_0x2a0) UnkPoolList_deb914(0x400, 0, 5, nullptr);
+    new (&self->field_0x310) UnkPoolList_deb914(0x400, 0, 5, nullptr);
+    new (&self->field_0x380) UnkPoolList_deb914(0x400, 0, 5, nullptr);
     self->field_0x3f0 = false;
     fn_71002747f8(reinterpret_cast<UnkNavMesh47f8*>(self->field_0x3f8));
     CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self->field_0x3f8));

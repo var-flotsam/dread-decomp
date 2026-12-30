@@ -9,7 +9,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
-#include "game/UnkScenarioLinks_l1a3a5c.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "reflected/CSpecialEnergyComponent.h"
@@ -112,14 +112,14 @@ static inline const CGameBBPropID& ItemId(UnkPropertyEx<>& item) {
     return qid;
 }
 
-static inline UnkManager* SubAreaManager() {
+static inline UnkSubAreaMgr_b190* SubAreaManager() {
     UnkManager* manager = g_unk_7101d47360;
     if (!manager) {
         manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = manager;
     }
-    return manager;
+    return reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 void fn_710030bcdc(UnkGhostAura_l30bcdc* self) {
@@ -131,7 +131,7 @@ void fn_710030bcdc(UnkGhostAura_l30bcdc* self) {
     }
     if (self->field_0x4a1)
         return;
-    if (SubAreaManager()->ready != 1 && SubAreaManager()->ready != 0)
+    if (SubAreaManager()->field_0x110 != 1 && SubAreaManager()->field_0x110 != 0)
         return;
 
     if (self->state == 0) {

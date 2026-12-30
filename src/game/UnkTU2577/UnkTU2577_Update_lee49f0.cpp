@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "game/CCameraComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkSubAreaRequestFlags.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2656.h"
@@ -27,33 +28,6 @@ struct UnkTunableView_lee49f0 {
 void CSubAreaManager_SetCurrentSubArea(CSubAreaManager* self, UnkSubArea* area, bool force, bool flag);
 void fn_7100ee5588(CSubAreaManager* self);
 
-// A queued request: an id and three flags.
-struct UnkReq_lee49f0 {
-    CStrId id;
-    UnkSubAreaRequestFlags flags;
-};
-
-struct UnkMgr_lee49f0 {
-    u8 pad_0x0[0x110];
-    u32 field_0x110;
-    u8 pad_0x114[0x2dc];
-    UnkSubArea* field_0x3f0;
-    u8 pad_0x3f8[0x20];
-    UnkReq_lee49f0* read;  // 0x418
-    UnkReq_lee49f0* write;
-    u64 count;
-    UnkReq_lee49f0 storage[64];
-    u8 pad_0x830[0x188];
-    bool field_0x9b8;
-    CStrId field_0x9c0;
-    CStrId field_0x9c8;
-    CStrId field_0x9d0;
-};
-static_assert(__builtin_offsetof(UnkMgr_lee49f0, read) == 0x418, "layout");
-static_assert(__builtin_offsetof(UnkMgr_lee49f0, storage) == 0x430, "layout");
-static_assert(__builtin_offsetof(UnkMgr_lee49f0, field_0x9b8) == 0x9b8, "layout");
-static_assert(__builtin_offsetof(UnkMgr_lee49f0, field_0x9d0) == 0x9d0, "layout");
-
 // An id moved out of another, which is left empty. Released as a CStrId.
 struct UnkMovedId_lee49f0 : base::global::StrIdBase {
     explicit UnkMovedId_lee49f0(CStrId& other) : StrIdBase(other) { other.data = &g_string_pool->empty; }
@@ -65,11 +39,11 @@ struct UnkPopped_lee49f0 {
     UnkMovedId_lee49f0 id;
     UnkSubAreaRequestFlags flags;
 
-    explicit UnkPopped_lee49f0(UnkReq_lee49f0& r) : id(r.id), flags(r.flags) {}
+    explicit UnkPopped_lee49f0(UnkElement_7100eea334& r) : id(r.id), flags(r.flags) {}
 };
 
 void fn_7100ee49f0(void* object, f32 dt) {
-    UnkMgr_lee49f0* self = static_cast<UnkMgr_lee49f0*>(object);
+    UnkSubAreaMgr_b190* self = static_cast<UnkSubAreaMgr_b190*>(object);
     CSubAreaManager* manager = reinterpret_cast<CSubAreaManager*>(self);
     fn_7100ee4d34(manager, dt);
     if (self->field_0x110 == 0) {
@@ -91,12 +65,12 @@ void fn_7100ee49f0(void* object, f32 dt) {
                 fn_7101053a1c(reinterpret_cast<UnkScreenFadeState_b48a3*>(g_unk_7101d47310->field_0x1040), 0.0f))
                 fn_71010e46cc(fn_7100defcec(g_unk_7101d47310), true);
         }
-        if (self->count != 0) {
-            UnkPopped_lee49f0 request(*self->read);
-            self->read->id.~CStrId();
-            UnkReq_lee49f0* next = self->read + 1;
-            self->read = next == self->storage + 64 ? self->storage : next;
-            --self->count;
+        if (self->field_0x410.count != 0) {
+            UnkPopped_lee49f0 request(*self->field_0x410.read);
+            self->field_0x410.read->id.~CStrId();
+            UnkElement_7100eea334* next = self->field_0x410.read + 1;
+            self->field_0x410.read = next == self->field_0x410.storage + 64 ? self->field_0x410.storage : next;
+            --self->field_0x410.count;
             const UnkPoppedRequest* popped = reinterpret_cast<const UnkPoppedRequest*>(&request);
             if (request.flags.field_0x0)
                 fn_7100ee4550(manager, popped, request.flags.field_0x1 != 0, request.flags.field_0x2 != 0);

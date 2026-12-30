@@ -11,6 +11,7 @@
 #include "game/CCameraComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkPlayerMovementD_b0204.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2656.h"
@@ -24,11 +25,9 @@ using base::math::Vector3;
 
 struct UnkCamTarget2_ovb5;
 struct UnkDropCameraCtrl_ovb0109;
-struct UnkPairTable_A6_b72;
-struct UnkSubAreaManagerView_l7643c0;
 
-bool fn_7100eeb244(UnkSubAreaManagerView_l7643c0* self);
-bool CSubAreaManager_GetPositiveValuesByKeyPair(UnkPairTable_A6_b72* self, const u64* key0, const u64* key1,
+bool fn_7100eeb244(UnkSubAreaMgr_b190* self);
+bool CSubAreaManager_GetPositiveValuesByKeyPair(UnkSubAreaMgr_b190* self, const u64* key0, const u64* key1,
                                                 f32* second, f32* first);
 
 struct UnkArea_l7643c0 {
@@ -48,11 +47,6 @@ struct UnkCameraOwner_l7643c0 {
 struct UnkPlacement_l7643c0 {
     Vector3 pos;
     Vector3 dir;
-};
-
-struct UnkAreaManager_l7643c0 {
-    u8 pad_0x0[0x110];
-    s32 state;  // 0x110
 };
 
 struct UnkCtrl_l7643c0 {
@@ -139,10 +133,10 @@ void fn_71007643c0(UnkDropCameraCtrl_ovb0109* ctrl, bool reset) {
         bool limits[4];
         CStrId name(AreaName_l7643c0(self));
         self->outside = self->IsOutside(self->field_0x238, limits);
-        const bool ready = fn_7100eeb244(reinterpret_cast<UnkSubAreaManagerView_l7643c0*>(SubAreaManager()));
+        const bool ready = fn_7100eeb244(reinterpret_cast<UnkSubAreaMgr_b190*>(SubAreaManager()));
         if (self->owner && self->owner->object) {
             if (self->area != AreaOf(self->owner->object) &&
-                reinterpret_cast<UnkAreaManager_l7643c0*>(SubAreaManager())->state != 2) {
+                reinterpret_cast<UnkSubAreaMgr_b190*>(SubAreaManager())->field_0x110 != 2) {
                 if (self->area && self->field_0x28c == ready)
                     self->outside = true;
                 self->area = AreaOf(self->owner->object);
@@ -171,7 +165,7 @@ void fn_71007643c0(UnkDropCameraCtrl_ovb0109* ctrl, bool reset) {
                 CStrId next(self->Area() ? self->Area()->name : CStrId::Empty());
                 f32 time = 8.0f;
                 f32 blend = 0.3f;
-                CSubAreaManager_GetPositiveValuesByKeyPair(reinterpret_cast<UnkPairTable_A6_b72*>(SubAreaManager()),
+                CSubAreaManager_GetPositiveValuesByKeyPair(reinterpret_cast<UnkSubAreaMgr_b190*>(SubAreaManager()),
                                                            reinterpret_cast<const u64*>(&name),
                                                            reinterpret_cast<const u64*>(&next), &time, &blend);
                 fn_71010e6278(self->Object(), target, 0.0f, -1.0f, 0.01f);

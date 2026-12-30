@@ -18,6 +18,7 @@
 #include "game/UnkCallback_kr.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2553.h"
@@ -44,11 +45,6 @@ void fn_71007aa7e4(void* target);
 void fn_71007aa7d0(void* target);
 void* fn_7100d78508(void* target);
 void fn_7100e0620c();
-
-struct UnkSubAreaState_lded93c {
-    u8 pad_0x0[0x10c];
-    s32 busy;
-};
 
 struct UnkFollowPlayer_lded93c;
 struct UnkFollowPlayerVtbl_lded93c {
@@ -135,14 +131,14 @@ static_assert(__builtin_offsetof(UnkFollowManager_lded93c, mode_change) == 0x5c8
 static_assert(__builtin_offsetof(UnkFollowManager_lded93c, effects) == 0x1040, "layout");
 static_assert(__builtin_offsetof(UnkFollowManager_lded93c, player) == 0x29b8, "layout");
 
-static inline UnkSubAreaState_lded93c* SubAreaManager() {
+static inline UnkSubAreaMgr_b190* SubAreaManager() {
     UnkManager* manager = g_unk_7101d47360;
     if (!manager) {
         manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = manager;
     }
-    return reinterpret_cast<UnkSubAreaState_lded93c*>(manager);
+    return reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 // The actor named `id`, looked up with the flags `value`.
@@ -177,7 +173,7 @@ void fn_7100ded93c(UnkGameManager* manager) {
         return;
     }
 
-    if (SubAreaManager()->busy)
+    if (SubAreaManager()->field_0x10c)
         return;
     void* found = FindActor(manager, self->actor, g_unk_71727bebb8);
     if (!found || !fn_710009d50c(static_cast<ReflectedObject*>(found)->refl_GetDynamicClass(), fn_7100d70c20()))

@@ -16,6 +16,7 @@
 #include "game/CShockWaveComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkShockWaveDesc_l4697e8.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
@@ -29,12 +30,6 @@ using base::reflection::ReflectedObject;
 
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726e62f0;
 extern const u64 g_unk_710164a028;
-
-// The sub-area manager, as far as this function reads it.
-struct UnkManagerView_l58ed04 {
-    u8 pad_0x0[0x3f0];
-    const CStrId* current_id;  // 0x3f0
-};
 
 struct UnkGoliathShockTunables_l58ed04 {
     u8 pad_0x0[0x34];
@@ -82,8 +77,8 @@ static inline f32 Facing(const CGoliathAttack* self) {
 void fn_710058ed04(CGoliathAttack* self) {
     ReflectedObject* ai = GoliathAI(self);
     void* model = OwnerActor(self)->field_0x228;
-    const CStrId* id = reinterpret_cast<const UnkManagerView_l58ed04*>(Manager())->current_id;
-    CStrId current(id ? *id : g_empty_str_id);
+    const UnkSubArea* area = reinterpret_cast<const UnkSubAreaMgr_b190*>(Manager())->field_0x3f0;
+    CStrId current(area ? area->field_0x0 : g_empty_str_id);
     if (current.data == &g_string_pool->empty || current.data != self->field_0x40.data)
         return;
 

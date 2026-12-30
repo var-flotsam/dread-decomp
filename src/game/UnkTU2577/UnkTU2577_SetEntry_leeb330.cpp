@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -10,39 +11,22 @@ using base::global::CStrId;
 struct UnkRecord_eb498;
 UnkRecord_eb498* fn_7100eeb498(base::global::CRntVector<UnkRecord_eb498>* self);
 
-struct UnkEntry_leeb330 {
-    CStrId first;
-    CStrId second;
-    f32 field_0x10;
-    f32 field_0x14;
-};
-
-struct UnkEntries_leeb330 {
-    UnkEntry_leeb330* data;
-    u32 count;
-    u32 capacity;
-
-    UnkEntry_leeb330* Find(const CStrId& first, const CStrId& second) {
-        UnkEntry_leeb330* it = data;
-        for (UnkEntry_leeb330* end = data + count; it != end; ++it) {
-            if (it->first == first && it->second == second)
-                break;
-        }
-        return it;
+static inline UnkEntry_leeb330* Find(base::global::CRntVector<UnkEntry_leeb330>& entries, const CStrId& first,
+                                     const CStrId& second) {
+    UnkEntry_leeb330* it = entries.data;
+    for (UnkEntry_leeb330* end = entries.data + entries.count; it != end; ++it) {
+        if (it->first == first && it->second == second)
+            break;
     }
-};
-
-struct UnkManager_leeb330 {
-    u8 pad_0x0[0x990];
-    UnkEntries_leeb330 entries;
-};
+    return it;
+}
 
 void fn_7100eeb330(void* manager, CStrId* a, CStrId* b, f32 x, f32 y) {
-    UnkManager_leeb330* self = static_cast<UnkManager_leeb330*>(manager);
-    UnkEntry_leeb330* it = self->entries.Find(*a, *b);
-    if (it == &self->entries.data[self->entries.count])
+    UnkSubAreaMgr_b190* self = static_cast<UnkSubAreaMgr_b190*>(manager);
+    UnkEntry_leeb330* it = Find(self->field_0x990, *a, *b);
+    if (it == &self->field_0x990.data[self->field_0x990.count])
         it = reinterpret_cast<UnkEntry_leeb330*>(
-            fn_7100eeb498(reinterpret_cast<base::global::CRntVector<UnkRecord_eb498>*>(&self->entries)));
+            fn_7100eeb498(reinterpret_cast<base::global::CRntVector<UnkRecord_eb498>*>(&self->field_0x990)));
     it->first = *a;
     it->second = *b;
     it->field_0x10 = y;

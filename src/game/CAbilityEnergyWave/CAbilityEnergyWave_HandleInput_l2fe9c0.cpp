@@ -22,6 +22,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
@@ -75,11 +76,6 @@ extern UnkEnergyWaveKey_b60a2 g_unk_7101648cf8;  // The timeline keys of the loc
 extern const u64 g_unk_7101648d00;
 extern const u64 g_unk_7101648d08;
 extern const u64 g_unk_7101648d10;
-
-struct UnkManager {
-    u8 unk_0x0[0x110];
-    u32 ready;
-};
 
 // A button event of the frame.
 struct UnkButtonEvent_l2fe9c0 {
@@ -177,14 +173,14 @@ struct UnkShinespark_l2fe9c0 : CAbility {
 
 static inline UnkActor* Owner(const CAbilityComponent* self) { return self->Owner<UnkActor>(); }
 
-static inline UnkManager* SubAreaManager() {
+static inline UnkSubAreaMgr_b190* SubAreaManager() {
     UnkManager* manager = g_unk_7101d47360;
     if (!manager) {
         manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = manager;
     }
-    return manager;
+    return reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 static inline const UnkGhostAuraTunable_l2fe9c0& GhostAuraTunable() {
@@ -309,7 +305,7 @@ void fn_71002fe9c0(CAbilityComponent* self, f32 dt) {
                 if (event.button == kButtonGhostAura) {
                     const bool ready = ghost && fn_71003091a0(reinterpret_cast<UnkGhostAura_b66a2*>(ghost));
                     if (ghost && GhostAuraTunable().field_0xa7 && ready &&
-                        (SubAreaManager()->ready == 1 || SubAreaManager()->ready == 0)) {
+                        (SubAreaManager()->field_0x110 == 1 || SubAreaManager()->field_0x110 == 0)) {
                         Start(ghost);
                         optic_on = false;
                     } else if (fn_710030968c(ghost) && (ghost->State() == 4 || ghost->State() == 3) && Owner(self) &&

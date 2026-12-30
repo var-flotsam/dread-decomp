@@ -6,6 +6,7 @@
 #include "base/file/UnkFileDevice.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU23.h"
 #include "types.h"
 
@@ -13,22 +14,14 @@ using base::global::CFilePathStrId;
 
 // As src/game/CSubAreaManager.cpp declares it.
 
-struct UnkSubAreaPaths_b49a6 {
-    u8 pad_0x0[0x3b0];
-    bool field_0x3b0;
-    u8 pad_0x3b1[7];
-    CFilePathStrId* paths;  // 0x3b8
-    u32 count;              // 0x3c0
-};
-
-void fn_7100ef1580(UnkSubAreaPaths_b49a6* self) {
+void fn_7100ef1580(UnkSubAreaMgr_b190* self) {
     base::file::UnkFileDevice* device = g_unk_7101d4d828;
     if (!device) {
         device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
         fn_71000893a8(device);
         g_unk_7101d4d828 = device;
     }
-    for (CFilePathStrId *it = self->paths, *end = self->paths + self->count; it != end; ++it)
+    for (CFilePathStrId *it = self->field_0x3b8.data, *end = it + self->field_0x3b8.count; it != end; ++it)
         fn_7100089850(device, it, 1);
     self->field_0x3b0 = false;
 }
