@@ -3,6 +3,7 @@
 // kind 0xf4061ff25a2163d6 (as UnkSpitSend, src/game_s2/UnkSpitSend.h).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 struct UnkBellyMineFlags_A3_b64 {
@@ -10,14 +11,9 @@ struct UnkBellyMineFlags_A3_b64 {
     bool field_0x54c;
 };
 
-struct UnkBellyMineOwner_A3_b64 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
-
 struct UnkBellyMineAI_A3_b64 {
     u8 pad_0x0[0x30];
-    UnkBellyMineOwner_A3_b64* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x146d0 - 0x38];
     UnkBellyMineFlags_A3_b64* field_0x146d0;
 };

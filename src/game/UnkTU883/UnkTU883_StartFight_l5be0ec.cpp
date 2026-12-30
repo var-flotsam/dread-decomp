@@ -7,6 +7,7 @@
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CCharClassShootActivatorHidrogigaComponent.h"
 #include "game/CCutsceneComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCallback_kr.h"
 #include "game/UnkCollisionRecord.h"
@@ -59,13 +60,6 @@ struct UnkHydrogigaSource_l5be0ec {
     void vf_0x98() { reinterpret_cast<void (*)(UnkHydrogigaSource_l5be0ec*)>(vtable[0x98 / 8])(this); }
 };
 
-struct UnkHydrogigaOwner_l5be0ec {
-    u8 pad_0x0[0x240];
-    void* field_0x240;
-    u8 pad_0x248[0x58];
-    UnkCollisionContainer* field_0x2a0;
-};
-
 struct UnkHydrogigaState_l5be0ec {
     UnkHydrogigaParts_l5be0ec* parts;  // +0x0
     WeakHandle* activator_a;           // +0x8
@@ -81,7 +75,7 @@ struct UnkHydrogigaState_l5be0ec {
 
 struct UnkHydrogigaAI_l5be0ec {
     u8 pad_0x0[0x30];
-    UnkHydrogigaOwner_l5be0ec* owner;  // +0x30
+    UnkActor* owner;  // +0x30
     u8 pad_0x38[0x149a0 - 0x38];
     UnkHydrogigaState_l5be0ec state;  // +0x149a0
 };

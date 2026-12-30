@@ -4,6 +4,7 @@
 
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2689.h"
@@ -12,11 +13,6 @@
 
 extern const char g_unk_7172739498[] __attribute__((visibility("hidden")));
 
-struct UnkBallWorldOwner_l947dc4 {
-    u8 pad_0x0[0x280];
-    UnkWorld* world;
-};
-
 struct UnkBallHash_l947dc4 {
     u8 pad_0x0[0x30];
     u64 hash;
@@ -24,7 +20,7 @@ struct UnkBallHash_l947dc4 {
 
 struct __attribute__((packed)) UnkBallMovement_l947dc4 {
     u8 pad_0x0[0x30];
-    UnkBallWorldOwner_l947dc4* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x8];
     u64 field_0x40;
     u32 field_0x48;
@@ -77,7 +73,7 @@ struct UnkMoveSource_b0204;
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100947dc4(UnkBallMovement_l947dc4* self, void* arg) {
-    fn_710114fe8c(self->owner->world, self->field_0x2588->hash, 0, 0);
+    fn_710114fe8c(static_cast<UnkWorld*>(self->owner->field_0x280), self->field_0x2588->hash, 0, 0);
     fn_7100d7c48c(self->owner, const_cast<char*>(g_unk_7172739498), 0.0f, 0.0f);
     self->field_0x2340 = g_unk_7108b6c460;
     fn_71010da468(reinterpret_cast<UnkMoveCopy_b0204*>(self), static_cast<UnkMoveSource_b0204*>(arg));

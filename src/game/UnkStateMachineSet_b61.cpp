@@ -13,6 +13,7 @@
 #include "game/CScenario.h"
 #include "game/CUsableComponent.h"
 #include "game/CWeightActivatedPlatformSmartObjectComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSmMachine_b61.h"
@@ -192,15 +193,11 @@ struct UnkSmIdHolder_b61 {
     u8 pad_0x0[0x30];
     CStrId id;
 };
-struct UnkSmObjOwner_b61 {
-    u8 pad_0x0[0x2a0];
-    void* object;
-};
 struct UnkSmIdUser_b61 {
     u8 pad_0x0[0x18];
     UnkSmIdHolder_b61* holder;
     u8 pad_0x20[0x30 - 0x20];
-    UnkSmObjOwner_b61* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x40 - 0x38];
     u8 field_0x40[0x10];
     u8 pad_0x50[0x130 - 0x50];
@@ -212,7 +209,7 @@ void fn_7100ac9530(void* self, CStrId id);
 
 void fn_7100ac939c(UnkSmIdUser_b61* self) {
     fn_71010c4228(reinterpret_cast<UnkParent*>(self));
-    void* object = self->owner->object;
+    void* object = self->owner->field_0x2a0;
     RequestState_b61<2, 3>(&self->machine, 1);
     fn_71008656d8(object, 0x10000, 0x10, self->field_0x40);
     fn_7100ac9530(self->field_0x200, self->holder->id);
