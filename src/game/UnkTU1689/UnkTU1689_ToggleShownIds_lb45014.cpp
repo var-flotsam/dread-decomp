@@ -19,8 +19,11 @@ struct UnkEnumType;
 extern UnkEnumType g_unk_71729f01b8;
 extern UnkEnumType g_unk_71729f01c0;
 
+struct UnkMapMenuController_lb41e84;
 struct UnkMapPage_lb45014;
-struct UnkMmIds_b0199;
+namespace base {
+struct UnkStrIdVec;
+}
 
 // A menu event: what happened and whether a handler took it.
 struct UnkMenuEvent_lb45014 {
@@ -76,10 +79,10 @@ static_assert(__builtin_offsetof(UnkMapPage_lb45014, pending) == 0x928, "UnkMapP
 static_assert(__builtin_offsetof(UnkMapPage_lb45014, close_entry) == 0x9bc, "UnkMapPage_lb45014 layout");
 
 void fn_71011cf758(UnkMapPage_lb45014* self, UnkMenuEvent_lb45014* event);
-bool fn_7100b41e84(UnkMapPage_lb45014* self);
+bool fn_7100b41e84(UnkMapMenuController_lb41e84* self);
 void fn_7100ea6304(UnkMapData* map, CStrId* id);
-void fn_7100ea6234(UnkMmIds_b0199* self, const CStrId* id);
-CStrId fn_7100e68f44(const CStrId* id, CRntVector<CStrId>* ids);
+void fn_7100ea6234(UnkMapData* self, const CStrId* id);
+CStrId fn_7100e68f44(const CStrId* kind, base::UnkStrIdVec* kinds);
 
 // A copy of the selected record's id, or the empty id when there are no records.
 inline CStrId SelectedId_lb45014(UnkMapPage_lb45014* self) {
@@ -90,16 +93,21 @@ inline CStrId SelectedId_lb45014(UnkMapPage_lb45014* self) {
     return CStrId::Empty();
 }
 
+// Ids are equal when they share the pooled string.
+static inline bool IsSameEntry_lb45014(const void* a, const void* b) {
+    return a == b;
+}
+
 inline bool Contains_lb45014(const CRntVector<CStrId>& ids, const CStrId& id) {
     for (u32 i = 0; i < ids.count; ++i)
-        if (ids[i] == id)
+        if (IsSameEntry_lb45014(ids[i].data, id.data))
             return true;
     return false;
 }
 
 // Takes every shown id off the map, then empties the list.
-inline void ClearIds_lb45014(CRntVector<CStrId>& ids) {
-    for (CStrId& e : ids)
+inline void ClearIds_lb45014(UnkMapPage_lb45014* self, CRntVector<CStrId>& ids) {
+    for (CStrId& e : self->ids)
         fn_7100ea6304(fn_7100e8d8b0(), &e);
     ids.Clear();
 }
@@ -123,21 +131,21 @@ void fn_7100b45014(UnkMapPage_lb45014* self, UnkMenuEvent_lb45014* event) {
         event->handled = true;
         return;
     }
-    if (fn_7100b41e84(self)) {
+    if (fn_7100b41e84(reinterpret_cast<UnkMapMenuController_lb41e84*>(self))) {
         const CStrId id = SelectedId_lb45014(self);
         if (Contains_lb45014(self->ids, id)) {
             self->shown.Reset();
-            ClearIds_lb45014(self->ids);
+            ClearIds_lb45014(self, self->ids);
         } else {
-            ClearIds_lb45014(self->ids);
-            self->shown.ReleaseAndTake(fn_7100e68f44(&id, &self->ids));
+            ClearIds_lb45014(self, self->ids);
+            self->shown.ReleaseAndTake(fn_7100e68f44(&id, reinterpret_cast<base::UnkStrIdVec*>(&self->ids)));
             for (CStrId& e : self->ids)
-                fn_7100ea6234(reinterpret_cast<UnkMmIds_b0199*>(fn_7100e8d8b0()), &e);
+                fn_7100ea6234(fn_7100e8d8b0(), &e);
             PlaySound_lb45014(self, &g_unk_71729f01b8);
         }
         event->handled = true;
     } else if (self->ids.count) {
-        ClearIds_lb45014(self->ids);
+        ClearIds_lb45014(self, self->ids);
         self->shown.Reset();
         CRntString_Assign(&self->title, &g_empty_rnt_string);
         PlaySound_lb45014(self, &g_unk_71729f01c0);

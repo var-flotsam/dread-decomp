@@ -2139,7 +2139,7 @@ address,size,name,name_source,subsystem,status
 0x710096daa8,76,fn_710096daa8,unknown,unknown,O
 0x710096daf4,48,fn_710096daf4,unknown,unknown,O
 0x710096db24,1172,fn_710096db24,unknown,engine/reflection?,O
-0x710096dfb8,1224,fn_710096dfb8,unknown,game/characters?,U
+0x710096dfb8,1224,fn_710096dfb8,unknown,game/characters?,O
 0x710096e480,680,fn_710096e480,unknown,engine/reflection?,O
 0x710096e728,348,fn_710096e728,unknown,unknown,O
 0x710096e884,1556,fn_710096e884,unknown,game/characters?,O

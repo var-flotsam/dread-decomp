@@ -183,7 +183,7 @@ void fn_7100ab81bc(char* movement) {
                     while (remaining > step) {
                         last = forward * tunable->fEdgeCrossingDistance + last;
                         remaining -= step;
-                        AddPosition_lab81bc(self->positions, last - side * offset);
+                        AddPosition_lab81bc(self->positions, last + side * -offset);
                         offset = -offset;
                     }
                 }

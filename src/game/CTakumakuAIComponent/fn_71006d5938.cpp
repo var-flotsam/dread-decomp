@@ -14,11 +14,11 @@ struct UnkTakumakuAI_l6d5938 {
     UnkActor* owner;
 };
 
-// NON_MATCHING(functional): Calls differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_71006d5938(UnkTakumakuAI_l6d5938* self) {
     bool result = fn_7101110cb0(reinterpret_cast<UnkMoveSelf_b0143*>(self));
     UnkActor* owner = self->owner;
-    if (owner && owner->field_0x218)
-        result = result || fn_71010cab0c(owner->field_0x218);
+    const bool asksMovement = owner && owner->field_0x218 && !result;
+    if (asksMovement && fn_71010cab0c(owner->field_0x218))
+        result = true;
     return result;
 }
