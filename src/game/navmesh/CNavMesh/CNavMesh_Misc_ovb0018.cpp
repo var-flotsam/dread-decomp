@@ -5,12 +5,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "UnkClone.h"
-#include "base/UnkEmptyDtorElem.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CGameObject.h"
 #include "game/CNavMeshItemComponent.h"
+#include "game/UnkElem.h"
+#include "game/UnkElement_71002874dc.h"
 #include "game/UnkNavEdgeRecord.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
@@ -252,14 +253,9 @@ void fn_710027e02c(UnkNavMesh* navmesh, UnkNode* link) {
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-struct UnkNavKeyE5a0 {
-    u32 field_0x0;
-    ~UnkNavKeyE5a0() { fn_71002874dc(this); }
-};
-
 // Two parallel tables of `count` entries: key lists and string ids.
 struct UnkNavTablesE5a0 {
-    base::global::CRntVector<UnkNavKeyE5a0>* lists;
+    base::global::CRntVector<UnkElem>* lists;
     StringPoolEntry** names;
     u32 count;
 };
@@ -472,17 +468,10 @@ void fn_710027ebe4(base::global::CRntVector<UnkNavMeshEdge>* self, const base::g
         dst->PushBackCopy(*e);
 }
 
-// A 4-byte key of a link's key array, copied member-wise and destroyed out of line.
-struct UnkNavLinkKeyE258 {
-    u32 value;
-    UnkNavLinkKeyE258(const UnkNavLinkKeyE258& o) { value = o.value; }
-    ~UnkNavLinkKeyE258() { fn_71002874dc(this); }
-};
-
 // The key array's copy constructor: the other's settings, its capacity, then its keys one by one.
 void fn_710027e258(void* self, const void* other) {
-    auto* dst = static_cast<base::global::CRntVector<UnkNavLinkKeyE258>*>(self);
-    auto* src = static_cast<const base::global::CRntVector<UnkNavLinkKeyE258>*>(other);
+    auto* dst = static_cast<base::global::CRntVector<UnkElement_71002874dc>*>(self);
+    auto* src = static_cast<const base::global::CRntVector<UnkElement_71002874dc>*>(other);
     dst->data = nullptr;
     dst->count = 0;
     dst->capacity = 0;
@@ -491,6 +480,6 @@ void fn_710027e258(void* self, const void* other) {
     dst->flags = src->flags;
     dst->allocator = src->allocator;
     dst->Reserve(src->capacity);
-    for (const UnkNavLinkKeyE258* e = src->data, *end = src->data + src->count; e != end; ++e)
+    for (const UnkElement_71002874dc* e = src->data, *end = src->data + src->count; e != end; ++e)
         dst->PushBackCopy(*e);
 }

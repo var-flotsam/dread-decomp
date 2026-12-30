@@ -9,20 +9,12 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CGameObject.h"
 #include "game/UnkAbilityMember.h"
+#include "game/UnkWordPairClear.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkCameraCtrl_ovb0049;
-
-struct UnkGhostAuraClearedPair_l314668 {
-    u64 a, b;
-
-    void Destroy() {
-        a = 0;
-        b = 0;
-    }
-};
 
 // A value holder: a reflected value and four pairs cleared on destruction.
 struct UnkGhostAuraValueHolder_l314668 {
@@ -30,11 +22,11 @@ struct UnkGhostAuraValueHolder_l314668 {
     u64 field_0x8;
     u64 field_0x10;
     base::reflection::UnkReflValue value;
-    UnkGhostAuraClearedPair_l314668 pairs[4];
+    UnkWordPair pairs[4];
 
     void Destroy() {
         for (int i = 3; i >= 0; --i)
-            pairs[i].Destroy();
+            ClearWordPair(&pairs[i]);
         vtable = &g_unk_7101a225f8[2];
         fn_71000a1c60(&value);
     }

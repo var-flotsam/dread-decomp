@@ -1,8 +1,9 @@
 // Unit 356: where the way from a search node to the next one crosses the side between their cells: the side
-// drawn in by the agent's size at a corner that isn't free, and the spans before, at and after the crossing.
+// drawn in by the agent's size at a corner that isn't free, and two copies of it in which an end may be moved.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavPathNode.h"
+#include "game/UnkPointPairs_71002853a4.h"
 #include "game/UnkSize2f.h"
 #include "game/UnkTU356.h"
 #include "game/navmesh/CNavMesh.h"
@@ -33,15 +34,6 @@ inline f32 Dot_l2853a4(const UnkPoint_l284cac& a, const UnkPoint_l284cac& b) {
 inline UnkPoint_l284cac Perp_l2853a4(const UnkPoint_l284cac& v) {
     return UnkPoint_l284cac(-v.y, v.x);
 }
-
-// The three spans of the side: before, at and after the crossing.
-struct UnkSpans_l2853a4 {
-    UnkPoint_l284cac before_left, before_right;
-    UnkPoint_l284cac at_left, at_right;        // 0x10
-    UnkPoint_l284cac after_left, after_right;  // 0x20
-    bool left_blocked;                         // 0x30
-    bool right_blocked;
-};
 
 // The edge of a cell: the cell and side on the other side, its length and its direction.
 struct UnkEdge_l2853a4 {
@@ -101,14 +93,14 @@ struct UnkLine_l2853a4 {
 void fn_71002853a4(UnkNavQueryState_b0202* self, UnkNavPathNode* node, UnkNavPathNode* next,
                    UnkNavPathNode* previous, UnkCrossing_l281a24* out) {
     UnkNavMeshQueryState* state = reinterpret_cast<UnkNavMeshQueryState*>(self);
-    UnkSpans_l2853a4* spans = reinterpret_cast<UnkSpans_l2853a4*>(out);
+    UnkPointPairs_71002853a4* spans = reinterpret_cast<UnkPointPairs_71002853a4*>(out);
 
     UnkNavMeshCell* cell = fn_710027a33c(state->mesh, node->cell);
     UnkEdge_l2853a4* edge = const_cast<UnkEdge_l2853a4*>(EdgeOf_l2853a4(cell, SideOf_l2853a4(node)));
     UnkNavMeshCell* neighbour = fn_710027a33c(state->mesh, edge->cell);
     UnkNavMeshSidePair ids = fn_71002afe60(neighbour, &edge->side);
-    spans->before_left = Vertex_l2853a4(state->mesh, ids.a);
-    spans->before_right = Vertex_l2853a4(state->mesh, ids.b);
+    spans->field_0x0 = Vertex_l2853a4(state->mesh, ids.a);
+    spans->field_0x8 = Vertex_l2853a4(state->mesh, ids.b);
 
     const bool left_corner =
         IsCorner_l2853a4(state->mesh, CellOf_l2853a4(node), SideOf_l2853a4(node), true, state->cell_flags);
@@ -160,62 +152,62 @@ void fn_71002853a4(UnkNavQueryState_b0202* self, UnkNavPathNode* node, UnkNavPat
     }
 
     // Draw the side in at the corners.
-    const UnkPoint_l284cac moved_left = left_way + spans->before_left;
-    const UnkPoint_l284cac moved_right = right_way + spans->before_right;
+    const UnkPoint_l284cac moved_left = left_way + spans->field_0x0;
+    const UnkPoint_l284cac moved_right = right_way + spans->field_0x8;
     const UnkPoint_l284cac dir_m = edge->direction;
     f32 half_m = size.y;
     if (dir_m.y < -0.70710677f || dir_m.y > 0.70710677f)
         half_m = size.x;
     half_m *= 0.5f;
     if (left_corner)
-        spans->before_left = spans->before_left - half_m * edge->direction;
+        spans->field_0x0 = spans->field_0x0 - half_m * edge->direction;
     if (right_corner)
-        spans->before_right = spans->before_right + half_m * edge->direction;
+        spans->field_0x8 = spans->field_0x8 + half_m * edge->direction;
 
     // A way that leads back over the side is blocked before the crossing, the other after it.
     const f32 left_side = Dot_l2853a4(left_way, Perp_l2853a4(edge->direction));
     const f32 right_side = Dot_l2853a4(right_way, Perp_l2853a4(edge->direction));
-    spans->left_blocked = left_side >= 0.0f;
-    spans->right_blocked = right_side >= 0.0f;
+    spans->field_0x30 = left_side >= 0.0f;
+    spans->field_0x31 = right_side >= 0.0f;
     bool keep_right = true;
     bool keep_left = true;
-    if (next && !(spans->left_blocked && spans->right_blocked) && next->side != 0xff) {
+    if (next && !(spans->field_0x30 && spans->field_0x31) && next->side != 0xff) {
         UnkNavMeshCell* line_cell = fn_710027a33c(state->mesh, next->cell);
         const UnkEdge_l2853a4* line_edge = EdgeOf_l2853a4(line_cell, SideOf_l2853a4(next));
         UnkNavMeshSidePair line_ids = VerticesOf_l2853a4(line_cell, SideOf_l2853a4(next));
         const UnkLine_l2853a4 line = {Vertex_l2853a4(state->mesh, line_ids.b), Vertex_l2853a4(state->mesh, line_ids.a),
                                       Perp_l2853a4(line_edge->direction)};
-        if (!spans->left_blocked)
+        if (!spans->field_0x30)
             keep_left = Dot_l2853a4(left_way, line.normal) >= 0.0f;
-        if (!spans->right_blocked)
+        if (!spans->field_0x31)
             keep_right = Dot_l2853a4(right_way, line.normal) >= 0.0f;
     }
-    if (previous && (spans->left_blocked | spans->right_blocked) && previous->side != 0xff) {
+    if (previous && (spans->field_0x30 | spans->field_0x31) && previous->side != 0xff) {
         UnkNavMeshCell* line_cell = fn_710027a33c(state->mesh, previous->cell);
         const UnkEdge_l2853a4* line_edge = EdgeOf_l2853a4(line_cell, SideOf_l2853a4(previous));
         UnkNavMeshSidePair line_ids = VerticesOf_l2853a4(line_cell, SideOf_l2853a4(previous));
         const UnkLine_l2853a4 line = {Vertex_l2853a4(state->mesh, line_ids.b), Vertex_l2853a4(state->mesh, line_ids.a),
                                       Perp_l2853a4(line_edge->direction)};
-        if (spans->left_blocked)
+        if (spans->field_0x30)
             keep_left = Dot_l2853a4(left_way, line.normal) <= 0.0f;
-        if (spans->right_blocked)
+        if (spans->field_0x31)
             keep_right = Dot_l2853a4(right_way, line.normal) <= 0.0f;
     }
 
-    spans->at_left = spans->before_left;
-    spans->after_left = spans->before_left;
+    spans->field_0x10 = spans->field_0x0;
+    spans->field_0x20 = spans->field_0x0;
     if (keep_left) {
-        if (spans->left_blocked)
-            spans->at_left = moved_left;
+        if (spans->field_0x30)
+            spans->field_0x10 = moved_left;
         else
-            spans->after_left = moved_left;
+            spans->field_0x20 = moved_left;
     }
-    spans->at_right = spans->before_right;
-    spans->after_right = spans->before_right;
+    spans->field_0x18 = spans->field_0x8;
+    spans->field_0x28 = spans->field_0x8;
     if (keep_right) {
-        if (spans->right_blocked)
-            spans->at_right = moved_right;
+        if (spans->field_0x31)
+            spans->field_0x18 = moved_right;
         else
-            spans->after_right = moved_right;
+            spans->field_0x28 = moved_right;
     }
 }

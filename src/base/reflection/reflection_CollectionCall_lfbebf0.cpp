@@ -12,6 +12,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "base/reflection/UnkReflValueObject_71000a179c.h"
 #include "game/UnkGameObjectTyped_ovb0115.h"
 #include "game/UnkLuaVisitor_ovb0016.h"
 #include "game/UnkReflValueArg.h"
@@ -39,33 +40,20 @@ extern CStrId g_unk_71729eff10 __attribute__((visibility("hidden")));  // clear
 extern CStrId g_unk_71729eff18 __attribute__((visibility("hidden")));  // the first iterator
 extern CStrId g_unk_71729eff20 __attribute__((visibility("hidden")));  // the last iterator
 
-// A reflected value that is destroyed with its scope.
-struct UnkValue_lfbebf0 : UnkReflValue {
-    // Empty until a type is set.
-    UnkValue_lfbebf0() {
-        data = nullptr;
-        type = nullptr;
-        alloc_flags = 2;
-        by_reference = 1;
-    }
-    UnkValue_lfbebf0(const UnkValue_lfbebf0& other) { fn_71000a179c(this, &other); }
-    ~UnkValue_lfbebf0() { fn_71000a1c60(this); }
-};
-
 struct UnkLuaArgs_ovb0109;
 UnkLuaArgs_ovb0109* fn_710109ead0(lua_State* L, int first);
 
 // The call's arguments read from the Lua stack.
 struct UnkCallArgs_lfbebf0 {
     u8 pad_0x0[0x38];
-    CRntVector<UnkValue_lfbebf0> values;  // 0x38
+    CRntVector<UnkReflValueObject_71000a179c> values;  // 0x38
 };
 
 struct Unk1_7100095ff4;
 void fn_7100095ff4(Unk1_7100095ff4* self, u32 count);  // resizes the array
 
 // The value at `index`, the array grown to hold it when it may grow.
-static inline UnkValue_lfbebf0& ValueAt(CRntVector<UnkValue_lfbebf0>& values, u32 index) {
+static inline UnkReflValueObject_71000a179c& ValueAt(CRntVector<UnkReflValueObject_71000a179c>& values, u32 index) {
     if (values.grow_on_access && values.count <= index) {
         if (values.capacity <= index && values.step != 0)
             values.Reserve((index / values.step + 1) * values.step);
@@ -144,8 +132,9 @@ inline void Clear_lfbebf0(const CCollectionType* collection, const UnkGameObject
         reinterpret_cast<ClearFn_lfbebf0>(collection->m_clear)(object->obj);
 }
 
-inline UnkValue_lfbebf0 ConstBegin_lfbebf0(const CCollectionType* collection, const UnkGameObjectTyped_ovb0115* object) {
-    UnkValue_lfbebf0 result;
+inline UnkReflValueObject_71000a179c ConstBegin_lfbebf0(const CCollectionType* collection,
+                                                        const UnkGameObjectTyped_ovb0115* object) {
+    UnkReflValueObject_71000a179c result;
     if (collection->m_const_iterator && collection->m_const_begin && IsOf(object, collection)) {
         fn_71000a2014(&result, collection->m_const_iterator);
         reinterpret_cast<IteratorFn_lfbebf0>(collection->m_const_begin)(object->obj, ValueAddress(&result));
@@ -153,8 +142,9 @@ inline UnkValue_lfbebf0 ConstBegin_lfbebf0(const CCollectionType* collection, co
     return result;
 }
 
-inline UnkValue_lfbebf0 ConstEnd_lfbebf0(const CCollectionType* collection, const UnkGameObjectTyped_ovb0115* object) {
-    UnkValue_lfbebf0 result;
+inline UnkReflValueObject_71000a179c ConstEnd_lfbebf0(const CCollectionType* collection,
+                                                      const UnkGameObjectTyped_ovb0115* object) {
+    UnkReflValueObject_71000a179c result;
     if (collection->m_const_iterator && collection->m_const_end && IsOf(object, collection)) {
         fn_71000a2014(&result, collection->m_const_iterator);
         reinterpret_cast<IteratorFn_lfbebf0>(collection->m_const_end)(object->obj, ValueAddress(&result));
@@ -205,7 +195,7 @@ int fn_7100fbebf0(lua_State* L, UnkGameObjectTyped_ovb0115* value, CStrId* name)
     }
     if (*name == g_unk_71729efef8) {
         if (args && args->values.count == 1) {
-            UnkValue_lfbebf0& index = ValueAt(args->values, 0);
+            UnkReflValueObject_71000a179c& index = ValueAt(args->values, 0);
             if (index.type && fn_710009d50c(index.type, &fn_710000abbc())) {
                 f32 position = *static_cast<const f32*>(ValueData(&index));
                 const CCollectionType* collection = AsCollection(value->type);
@@ -240,12 +230,12 @@ int fn_7100fbebf0(lua_State* L, UnkGameObjectTyped_ovb0115* value, CStrId* name)
             Clear_lfbebf0(AsCollection(value->type), value);
     } else if (*name == g_unk_71729eff18) {
         if (args && args->values.count == 0) {
-            UnkValue_lfbebf0 iterator = ConstBegin_lfbebf0(AsCollection(value->type), value);
+            UnkReflValueObject_71000a179c iterator = ConstBegin_lfbebf0(AsCollection(value->type), value);
             PushValue(L, &iterator, 0, 0);
         }
     } else if (*name == g_unk_71729eff20) {
         if (args && args->values.count == 0) {
-            UnkValue_lfbebf0 iterator = ConstEnd_lfbebf0(AsCollection(value->type), value);
+            UnkReflValueObject_71000a179c iterator = ConstEnd_lfbebf0(AsCollection(value->type), value);
             PushValue(L, &iterator, 0, 0);
         }
     }

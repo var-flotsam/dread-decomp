@@ -6,6 +6,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/input/UnkBlock_710119ad3c.h"
 #include "game/CInputComponent.h"
 #include "game/UnkRefListOwner.h"
 #include "game/UnkRef_011a78a8.h"
@@ -79,12 +80,6 @@ struct UnkOwnedQuad_l1966cc {
     }
 };
 
-struct UnkManagerItem_l1966cc {
-    u64 data[0x9a0 / 8];
-
-    ~UnkManagerItem_l1966cc() { fn_710119ad3c(this); }
-};
-
 struct UnkCutsceneManager_l1966cc {
     void** vtable;
     UnkOwnedVector<CFilePathStrId> paths;           // 0x8
@@ -98,7 +93,7 @@ struct UnkCutsceneManager_l1966cc {
     UnkOwnedQuad_l1966cc white;                         // 0x108
     u32 item_listed;                                    // 0x110
     CRntString name;                                    // 0x118
-    UnkManagerItem_l1966cc item;                        // 0x148
+    UnkBlock_710119ad3c item;                           // 0x148
     UnkOwnedVector<CStrId> unplayed;                    // 0xae8
     u8 pad_0xb10[0xb18 - 0xb10];
     CStrId section;                                        // 0xb18

@@ -7,6 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection.h"
+#include "base/reflection/UnkStrIdArray_7100fa4b64.h"
 #include "game/UnkTU83.h"
 #include "types.h"
 
@@ -15,33 +16,18 @@ using base::global::CStrId;
 
 struct UnkObject_lfa45a4;
 struct UnkRecord_lfa579c;
-struct UnkStrIdRecord_lfa4b64;
 struct UnkSubAreaRecord_0x188;
 struct UnkSubArea;
 // As src/base/reflection/reflection_Construct_lfa45a4.cpp defines it.
 // As src/base/reflection/reflection_Assign_lfa579c.cpp defines it.
 UnkRecord_lfa579c* fn_7100fa579c(UnkRecord_lfa579c* self, const UnkRecord_lfa579c* other);
-// As src/base/reflection/reflection_Assign_lfa4b64.cpp defines it.
-
-// Nine ids, assigned together (fn_7100fa4b64).
-struct UnkSubAreaIds_lfaa9ec {
-    CStrId field_0x0;
-    CStrId field_0x8;
-    CStrId field_0x10;
-    CStrId field_0x18;
-    CStrId field_0x20;
-    CStrId field_0x28;
-    CStrId field_0x30;
-    CStrId field_0x38;
-    CStrId field_0x40;
-};
 
 struct UnkSubAreaData_lfaa9ec {
     CStrId name;
     u64 field_0x8;
     CRntVector<void*> field_0x10;
     u8 field_0x38[0xd0];  // constructed by fn_7100fa45a4, assigned by fn_7100fa579c
-    UnkSubAreaIds_lfaa9ec field_0x108;
+    UnkStrIdArray_7100fa4b64 field_0x108;
     CRntVector<void*> field_0x150;  // assigned by fn_71000ce19c
     u32 field_0x178;
     u32 field_0x17c;
