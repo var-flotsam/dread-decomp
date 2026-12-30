@@ -1,6 +1,6 @@
-// CScorpiusAIComponent unit: the component's update. After the base and own steps it enters or leaves the stage as a
-// tunable says, times the regenerating mask track or starts the mask step while the owner faces its target, updates
-// the body's collider and orders the owner's and the target's layers by which stands to the right.
+// CScorpiusAIComponent unit: the component's update. After the base and own steps it turns the camouflage on or off
+// as a tunable says, times the regenerating mask track or starts the mask step while the owner faces its target,
+// updates the weak point's collider and orders the owner's and the target's layers by which stands to the right.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
@@ -31,11 +31,11 @@ bool fn_7100696088(UnkScorpiusAI* ai);
 void fn_7100695900(CScorpiusAIComponent* self);
 void fn_7100695d78(CScorpiusAIComponent* self, f32 dt);
 
-extern CStrId g_unk_71727041f0 __attribute__((visibility("hidden")));  // the body's collider name
+extern CStrId g_unk_71727041f0 __attribute__((visibility("hidden")));  // "weakpoint"
 
 struct UnkScorpiusTunables_l69554c {
     u8 pad_0x0[0x5c];
-    s32 stage_mode;  // 0x5c: 0 by the started flag, 1 always entered, 2 always left
+    s32 stage_mode;  // 0x5c: iForceOpticCamouflageDisabledMode
 };
 
 struct UnkVec3_l69554c {

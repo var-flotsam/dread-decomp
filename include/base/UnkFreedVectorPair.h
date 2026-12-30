@@ -72,6 +72,9 @@ struct UnkFreedVector {
     u32 flags;
     base::IAllocator* allocator;
 
+    explicit UnkFreedVector(u32 flags)
+        : data(nullptr), count(0), capacity(0), step(10), field_0x14(true), flags(flags),
+          allocator(GetDefaultAllocator()) {}
     // Takes over the other's array, leaving it empty.
     UnkFreedVector(UnkFreedVector&& other)
         : data(other.data), count(other.count), capacity(other.capacity), step(other.step),
@@ -92,11 +95,15 @@ struct UnkFreedVector {
 struct UnkFreedVectorPair {
     UnkFreedVector<u32> first;
     UnkFreedVector<u32> second;
-    u32 field_0x50;
-    u32 field_0x54;
-    u32 field_0x58;
-    u32 field_0x5c;
+    f32 field_0x50;
+    f32 field_0x54;
+    f32 field_0x58;
+    f32 field_0x5c;
 
+    // Two empty arrays and an empty box.
+    UnkFreedVectorPair()
+        : first(0xf), second(0xf), field_0x50(3.4028235e38f), field_0x54(3.4028235e38f), field_0x58(-3.4028235e38f),
+          field_0x5c(-3.4028235e38f) {}
     UnkFreedVectorPair(UnkFreedVectorPair&& other)
         : first(static_cast<UnkFreedVector<u32>&&>(other.first)),
           second(static_cast<UnkFreedVector<u32>&&>(other.second)), field_0x50(other.field_0x50),

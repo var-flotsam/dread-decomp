@@ -326,11 +326,9 @@ static inline void ShrinkToFit(UnkIdMap<V>* self) {
         self->allocator->Free(self->values);
     }
     if (UnkReleasedStrId* src = self->keys) {
-        for (u32 i = 0; i < self->count; ++i, ++src) {
-            StringPoolEntry* data = src->data;
-            keys[i].data = data;
-            if (&g_string_pool->empty != data)
-                ++data->ref_count;
+        CStrId* dst = reinterpret_cast<CStrId*>(keys);
+        for (u32 i = 0; i < self->count; ++i, ++src, ++dst) {
+            new (dst) CStrId(reinterpret_cast<const CStrId&>(*src));
             src->~UnkReleasedStrId();
         }
         self->allocator->Free(self->keys);
@@ -377,8 +375,6 @@ void fn_7100e5493c(UnkPairArrayValue* self, const UnkPairArrayValue* other);
 void fn_7100e5854c(UnkIdPairArrayMap* self, u32 capacity);
 void fn_7100e588d0(UnkIdPairArrayMap* self);
 
-// NON_MATCHING(minor): in the key loop the original steps the old key with its own pointer;
-// ours addresses it from the shared index.
 void fn_7100e588d0(UnkIdPairArrayMap* self) { ShrinkToFit<UnkPairArrayValue, fn_7100e493f4>(self); }
 
 void fn_7100e5854c(UnkIdPairArrayMap* self, u32 capacity) {
