@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -106,24 +107,13 @@ struct UnkFollower_b0197 {
 UnkPositioned_b0197* fn_710097e23c(UnkOwnerPart_b0197* owner);
 UnkPositioned_b0197* fn_710097e318(UnkOwnerPart_b0197* owner);
 
-struct UnkGameManagerIdTable_b0197 {
-    u8 pad_0x0[0x2578];
-    UnkGameManagerIdTable_b0197() asm("fn_7100031894");
-    ~UnkGameManagerIdTable_b0197() asm("fn_71000407f0");
-};
-
-inline const CStrId* ColliderId_b0197() {
-    static UnkGameManagerIdTable_b0197 s_table asm("g_unk_7101d552d0");
-    return reinterpret_cast<const CStrId*>(s_table.pad_0x0 + 0x1310);
-}
-
 base::math::Vector3 fn_710097c53c(UnkFollower_b0197* self, const UnkFollowTarget_b0197* target) {
     UnkOwnerPart_b0197* owner = self->owner_0x30;
     f32 reach;
     UnkCollisionContainer* container = owner->collision_0x2a0;
     UnkBoundsObject_b0197* object = nullptr;
     if (container)
-        object = reinterpret_cast<UnkBoundsObject_b0197*>(fn_71008640a4(container, ColliderId_b0197()));
+        object = reinterpret_cast<UnkBoundsObject_b0197*>(fn_71008640a4(container, reinterpret_cast<const CStrId*>(GameManagerIdTable().pad_0x12c8) + 9));
     if (object) {
         UnkBoundsSource_b0197* source = object->source_0x158;
         UnkBounds_b0197 bounds = source->vf_0x28(reinterpret_cast<u8*>(source) + 8);

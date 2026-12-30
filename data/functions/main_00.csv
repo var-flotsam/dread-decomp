@@ -5541,7 +5541,7 @@ address,size,name,name_source,subsystem,status
 0x71000ea29c,216,fn_71000ea29c,unknown,unknown,O
 0x71000ea374,116,fn_71000ea374,unknown,game/components?,O
 0x71000ea3e8,96,fn_71000ea3e8,unknown,game/components?,O
-0x71000ea448,2032,fn_71000ea448,unknown,unknown,U
+0x71000ea448,2032,fn_71000ea448,unknown,unknown,O
 0x71000eac38,320,fn_71000eac38,unknown,unknown,O
 0x71000ead78,8,fn_71000ead78,unknown,unknown,O
 0x71000ead80,416,fn_71000ead80,unknown,unknown,m
@@ -5664,7 +5664,7 @@ address,size,name,name_source,subsystem,status
 0x71000f1520,680,fn_71000f1520,unknown,engine/base?,O
 0x71000f17c8,1204,fn_71000f17c8,unknown,engine/base?,O
 0x71000f1c7c,24,fn_71000f1c7c,unknown,engine/base?,O
-0x71000f1c94,1320,fn_71000f1c94,unknown,engine/base?,U
+0x71000f1c94,1320,fn_71000f1c94,unknown,engine/base?,O
 0x71000f21bc,648,fn_71000f21bc,unknown,engine/base?,O
 0x71000f2444,1372,fn_71000f2444,unknown,engine/base?,U
 0x71000f29a0,224,fn_71000f29a0,unknown,engine/base?,O
@@ -5827,7 +5827,7 @@ address,size,name,name_source,subsystem,status
 0x71000fe9a0,212,fn_71000fe9a0,unknown,engine/base?,O
 0x71000fea74,200,fn_71000fea74,unknown,engine/base?,O
 0x71000feb3c,256,fn_71000feb3c,unknown,engine/base?,O
-0x71000fec3c,480,fn_71000fec3c,unknown,engine/base?,U
+0x71000fec3c,480,fn_71000fec3c,unknown,engine/base?,O
 0x71000fee1c,252,fn_71000fee1c,unknown,engine/base?,O
 0x71000fef18,224,fn_71000fef18,unknown,engine/base?,O
 0x71000feff8,536,SetSoundChannelLevelsByMask,inferred,engine/base?,O

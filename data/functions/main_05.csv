@@ -1878,7 +1878,7 @@ address,size,name,name_source,subsystem,status
 0x71005794cc,352,CFingSwarmControllerComponent::refl_InitClass,reflection,game/components,O
 0x710057962c,112,fn_710057962c,unknown,game/components?,O
 0x710057969c,4,fn_710057969c,unknown,game/components?,O
-0x71005796a0,1640,fn_71005796a0,unknown,game/components?,U
+0x71005796a0,1640,fn_71005796a0,unknown,game/components?,O
 0x7100579d08,300,fn_7100579d08,unknown,game/components?,O
 0x7100579e34,28,CFingSwarmControllerComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100579e50,36,fn_7100579e50,unknown,game/components?,O
