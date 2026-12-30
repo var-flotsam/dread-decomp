@@ -145,9 +145,10 @@ struct UnkEntityState;
 struct UnkStruct_71002334fc;
 struct UnkSpawnGroupKey;
 
+class CPickableItemComponent;
 struct UnkPickTimed_ovb0094;
 void fn_71009cd8e0(UnkPickTimed_ovb0094* self, f32 dt);
-void fn_71009d0644(UnkPickTimed_ovb0094* self);
+void fn_71009d0644(CPickableItemComponent* self);
 
 struct UnkPickTimed_ovb0094 {
     u8 unk_0x0[0x30];
@@ -176,7 +177,7 @@ void CPickableItemComponent_TickTimeToCanBePicked(UnkPickTimed_ovb0094* self, f3
         return;
     }
     if (!self->field_0x1b2)
-        fn_71009d0644(self);
+        fn_71009d0644(reinterpret_cast<CPickableItemComponent*>(self));
     if (!self->field_0x130) {
         fn_7100232864(static_cast<UnkEntityState*>(self->entity), false);
         fn_7100232c68(self->entity);

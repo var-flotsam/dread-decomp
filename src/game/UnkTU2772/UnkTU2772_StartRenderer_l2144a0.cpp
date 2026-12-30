@@ -3,7 +3,6 @@
 // mixes to the final one.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/audio.h>
-#include <nn/nn_Result.h>
 #include <nn/os.h>
 
 #include <atomic>
@@ -13,8 +12,8 @@
 #include "types.h"
 
 namespace nn::audio {
-Result OpenAudioRenderer(AudioRendererHandle* handle, nn::os::SystemEvent* event, const AudioRendererParameter& parameter,
-                         void* buffer, size_t buffer_size);
+Result OpenAudioRenderer(AudioRendererHandle* handle, nn::os::SystemEvent* event,
+                         const AudioRendererParameter& parameter, void* buffer, size_t buffer_size);
 void SetDownMixParameter(DeviceSinkType* sink, const DeviceSinkType::DownMixParameter* parameter);
 void SetDownMixParameterEnabled(DeviceSinkType* sink, bool enabled);
 }  // namespace nn::audio
@@ -144,47 +143,6 @@ static inline u64 AlignUp(u64 size, u64 alignment) {
     return (size + alignment - 1) & ~(alignment - 1);
 }
 
-// Builds the sub mix banks in what is left of the buffer and routes each to the final mix.
-static inline void InitSubMixes(UnkAtkSystem_l2144a0* self, const UnkAtkSettings_l2144a0* settings, bool has_effects,
-                                u8* cur) {
-    const u32 bank_a_buses = settings->has_effects ? 4 : 1;
-    const s32 channel_count = self->ChannelCount();
-    const bool field_0x24 = settings->field_0x24;
-    const bool has_bank_c = settings->has_bank_c;
-
-    const u64 bank_a_size = fn_710123733c(bank_a_buses, channel_count, 1, channel_count, has_effects, 1);
-    fn_71012373ac(self->bank_a, bank_a_buses, channel_count, 1, channel_count, has_effects, 1, cur, bank_a_size);
-    fn_71012383e4(self->bank_a, field_0x24);
-    cur += bank_a_size;
-
-    if (has_bank_c) {
-        cur = AlignUp(cur, 8);
-        const u64 bank_c_size = fn_710123733c(1, channel_count, 1, channel_count, has_effects, 1);
-        fn_71012373ac(self->bank_c, 1, channel_count, 1, channel_count, has_effects, 1, cur, bank_c_size);
-        fn_71012383e4(self->bank_c, field_0x24);
-        cur += bank_c_size;
-        fn_7101237f3c(self->bank_a, self->bank_c);
-        fn_7101237f3c(self->bank_c, self->final_mix);
-        for (u32 i = 0; i < bank_a_buses; ++i)
-            fn_7101238154(self->bank_a, 1.0f, i, 0);
-        fn_7101238154(self->bank_c, 1.0f, 0, 0);
-    } else {
-        fn_7101237f3c(self->bank_a, self->final_mix);
-        for (u32 i = 0; i < bank_a_buses; ++i)
-            fn_7101238154(self->bank_a, 1.0f, i, 0);
-    }
-
-    if (settings->has_bank_b) {
-        cur = AlignUp(cur, 8);
-        const u64 bank_b_size = fn_710123733c(3, 2, 1, channel_count, has_effects, 1);
-        fn_71012373ac(self->bank_b, 3, 2, 1, channel_count, has_effects, 1, cur, bank_b_size);
-        fn_71012383e4(self->bank_b, field_0x24);
-        fn_7101237f3c(self->bank_b, self->final_mix);
-        for (s32 i = 0; i < 3; ++i)
-            fn_7101238154(self->bank_b, 1.0f, i, 0);
-    }
-}
-
 nn::Result fn_71012144a0(UnkAtkSystem_l2144a0* self, void* renderer_buffer, size_t renderer_buffer_size,
                          void* voice_buffer, size_t voice_buffer_size, void* output_buffer, size_t output_buffer_size,
                          const UnkAtkSettings_l2144a0* settings) {
@@ -229,8 +187,8 @@ nn::Result fn_71012144a0(UnkAtkSystem_l2144a0* self, void* renderer_buffer, size
 
     const size_t work_size = nn::audio::GetAudioRendererWorkBufferSize(parameter);
     self->renderer_buffer = renderer_buffer;
-    nn::Result result = nn::audio::OpenAudioRenderer(&self->renderer, reinterpret_cast<nn::os::SystemEvent*>(self->event),
-                                                     parameter, renderer_buffer, work_size);
+    nn::Result result = nn::audio::OpenAudioRenderer(
+        &self->renderer, reinterpret_cast<nn::os::SystemEvent*>(self->event), parameter, renderer_buffer, work_size);
     if (result.IsFailure()) {
         self->renderer_buffer = nullptr;
         return result;
@@ -250,7 +208,9 @@ nn::Result fn_71012144a0(UnkAtkSystem_l2144a0* self, void* renderer_buffer, size
         nn::audio::AddDeviceSink(&self->config, &self->device_sink, &self->final_mix_handle, g_unk_710164d63a,
                                  self->ChannelCount(), "MainAudioOut");
         if (settings->down_mixes) {
-            const nn::audio::DeviceSinkType::DownMixParameter down_mix = {{1.0f, 0.0f, 0.0f, 1.0f}};
+            nn::audio::DeviceSinkType::DownMixParameter down_mix;
+            for (s32 i = 0; i < 16; ++i)
+                down_mix.coeff[i] = i == 0 || i == 3 ? 1.0f : 0.0f;
             nn::audio::SetDownMixParameter(&self->device_sink, &down_mix);
             nn::audio::SetDownMixParameterEnabled(&self->device_sink, true);
         } else {
@@ -266,8 +226,8 @@ nn::Result fn_71012144a0(UnkAtkSystem_l2144a0* self, void* renderer_buffer, size
         const size_t aligned_size = AlignUp(size, 0x1000);
         self->record_size = size;
         self->record_buffer = buffer;
-        fn_7101213f20(reinterpret_cast<UnkAtkTaskManager*>(self), reinterpret_cast<UnkAtkTask*>(self->record_task), buffer,
-                      reinterpret_cast<void*>(aligned_size), 0);
+        fn_7101213f20(reinterpret_cast<UnkAtkTaskManager*>(self), reinterpret_cast<UnkAtkTask*>(self->record_task),
+                      buffer, reinterpret_cast<void*>(aligned_size), 0);
         fn_7101213dd8(reinterpret_cast<UnkAtkRenderer_b0148*>(self));
         cur = buffer + aligned_size;
         self->record_end = cur;
@@ -280,8 +240,8 @@ nn::Result fn_71012144a0(UnkAtkSystem_l2144a0* self, void* renderer_buffer, size
         const size_t aligned_size = AlignUp(size, 0x1000);
         self->output_size = size;
         self->output_buffer = buffer;
-        fn_7101213f20(reinterpret_cast<UnkAtkTaskManager*>(self), reinterpret_cast<UnkAtkTask*>(self->output_task), buffer,
-                      reinterpret_cast<void*>(aligned_size), 0);
+        fn_7101213f20(reinterpret_cast<UnkAtkTaskManager*>(self), reinterpret_cast<UnkAtkTask*>(self->output_task),
+                      buffer, reinterpret_cast<void*>(aligned_size), 0);
         fn_7101213e74(reinterpret_cast<UnkAtkRenderer_b0148*>(self), 1);
     }
 
@@ -293,7 +253,7 @@ nn::Result fn_71012144a0(UnkAtkSystem_l2144a0* self, void* renderer_buffer, size
     self->field_0x958 = settings->field_0x2a;
 
     {
-        alignas(8) u32 update_result = fn_7101214040(reinterpret_cast<UnkAtkTaskManager*>(self));
+        u32 update_result = fn_7101214040(reinterpret_cast<UnkAtkTaskManager*>(self));
         if (update_result != 0)
             nn::diag::detail::AbortImpl(g_empty_text, g_empty_text, g_empty_text, 0,
                                         reinterpret_cast<const nn::Result*>(&update_result), g_empty_text);
@@ -318,7 +278,45 @@ nn::Result fn_71012144a0(UnkAtkSystem_l2144a0* self, void* renderer_buffer, size
         self->line_devices[i] = 0;
     self->is_running = true;
 
-    if (self->has_sub_mixes)
-        InitSubMixes(self, settings, has_effects, cur);
+    if (self->has_sub_mixes) {
+        const bool field_0x24 = settings->field_0x24;
+        const u32 bank_a_buses = settings->has_effects ? 4 : 1;
+        const s32 channel_count = self->ChannelCount();
+        const bool has_bank_c = settings->has_bank_c;
+        const u64 bank_a_size = fn_710123733c(bank_a_buses, channel_count, 1, channel_count, has_effects, 1);
+        fn_71012373ac(self->bank_a, bank_a_buses, channel_count, 1, channel_count, has_effects, 1, cur, bank_a_size);
+        fn_71012383e4(self->bank_a, field_0x24);
+        cur += bank_a_size;
+        u8* destination = self->final_mix;
+        if (has_bank_c) {
+            cur = AlignUp(cur, 8);
+            const u64 bank_c_size = fn_710123733c(1, channel_count, 1, channel_count, has_effects, 1);
+            fn_71012373ac(self->bank_c, 1, channel_count, 1, channel_count, has_effects, 1, cur, bank_c_size);
+            fn_71012383e4(self->bank_c, field_0x24);
+            cur += bank_c_size;
+            destination = self->bank_c;
+            fn_7101237f3c(self->bank_a, destination);
+            fn_7101237f3c(destination, self->final_mix);
+        } else {
+            fn_7101237f3c(self->bank_a, destination);
+        }
+        if (has_bank_c) {
+            for (u32 i = 0; i < bank_a_buses; ++i)
+                fn_7101238154(self->bank_a, 1.0f, i, 0);
+            fn_7101238154(destination, 1.0f, 0, 0);
+        } else {
+            for (u32 i = 0; i < bank_a_buses; ++i)
+                fn_7101238154(self->bank_a, 1.0f, i, 0);
+        }
+        if (settings->has_bank_b) {
+            cur = AlignUp(cur, 8);
+            const u64 bank_b_size = fn_710123733c(3, 2, 1, channel_count, has_effects, 1);
+            fn_71012373ac(self->bank_b, 3, 2, 1, channel_count, has_effects, 1, cur, bank_b_size);
+            fn_71012383e4(self->bank_b, field_0x24);
+            fn_7101237f3c(self->bank_b, self->final_mix);
+            for (u32 i = 0; i < 3; ++i)
+                fn_7101238154(self->bank_b, 1.0f, i, 0);
+        }
+    }
     return nn::ResultSuccess();
 }

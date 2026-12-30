@@ -809,8 +809,8 @@ void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
     bool moving = false;
     const bool blocked = animation && fn_710117b348(animation, fn_7100cf0d38());
     bool shown;
-    if (locking && blocked && IsInState(self, 1))
-        shown = TrackOf(ignore_aim) && TrackOf(ignore_aim)->while_locking;
+    if (locking && blocked && IsInState(self, 1) && TrackOf(ignore_aim))
+        shown = TrackOf(ignore_aim)->while_locking;
     else
         shown = !blocked;
     if (shown && CurrentShot(self))

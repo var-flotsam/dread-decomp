@@ -1,7 +1,6 @@
-// CItemLifeComponent unit (tools/tu_map.py unit 1379): the item takes a hit. A "HUSK" hit hides the model parts
+// CItemLifeComponent unit (tools/tu_map.py unit 1379): takes a hit. A "HUSK" hit hides the model parts
 // named for the husk collider's suffix; a "HIT" hit counts only when it lands on a matching enabled collider; any
 // other hit takes damage. A counted hit tints the item, or kills it on the last one.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
@@ -15,6 +14,7 @@
 #include "game/CCollisionComponent.h"
 #include "game/CDamageSourceFactor.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/DamageRequest.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU1370.h"
@@ -29,43 +29,11 @@ using base::global::StringPoolEntry;
 using base::global::StringPool;
 using base::math::CVector2D;
 
-struct UnkStruct_71008651c8;
-struct UnkStruct_71008651c8_Entry;
-using UnkOut_71008651c8 = base::global::CRntVector<UnkStruct_71008651c8_Entry*>;
-void CCollisionComponent_CollectRecordsBySecondaryId(UnkStruct_71008651c8* self, void* const* key, UnkOut_71008651c8* out);
+// The records found; an index past the end grows the list, as GrowAt does.
+struct UnkHusks_l8e12dc : base::global::CRntVector<UnkCollisionRecord*> {
+    using CRntVector::CRntVector;
 
-// The colliders found, read at an index that grows the array to hold it.
-struct UnkHusks_l8e12dc : UnkOut_71008651c8 {
-    explicit UnkHusks_l8e12dc(u32 flags) : UnkOut_71008651c8(flags) {}
-
-    // The elements in a new array of `n`.
-    UnkStruct_71008651c8_Entry** MoveTo(u64 n) {
-        auto** p = static_cast<UnkStruct_71008651c8_Entry**>(allocator->Allocate((u64)n * sizeof(*data), 8, flags));
-        if (data) {
-            __builtin_memcpy(p, data, (u64)count * sizeof(*data));
-            allocator->Free(data);
-        }
-        return p;
-    }
-    UnkStruct_71008651c8_Entry*& At(u64 index) {
-        if (index >= count && grow_on_access) {
-            if (index >= capacity && step != 0) {
-                u32 grown = (static_cast<u32>(index) / step + 1) * step;
-                if (capacity < grown) {
-                    data = MoveTo(grown);
-                    capacity = grown;
-                }
-            }
-            if (index >= capacity) {
-                data = MoveTo(index + 1);
-                capacity = static_cast<u32>(index) + 1;
-            }
-            u32 n = static_cast<u32>(index) + 1;
-            __builtin_memset(&data[count], 0, (u64)(n - count) * sizeof(*data));
-            count = n;
-        }
-        return data[index];
-    }
+    UnkCollisionRecord*& At(u32 index) { return index < count ? data[index] : GrowAt(index); }
 };
 
 // A colour (red and green are copied together), assigned out of line as a CVector4D is.
@@ -114,14 +82,10 @@ struct UnkHitSource_l8e12dc {
     CStrId name;  // 0x20
 };
 
-struct UnkHitInfo_l8e12dc {
-    u8 pad_0x0[0x60];
-    UnkHitSource_l8e12dc* source;  // 0x60
-    u8 pad_0x68[0xb4 - 0x68];
-    u32 flags;  // 0xb4
-    u8 pad_0xb8[0xf8 - 0xb8];
-    f32 factor;  // 0xf8
-};
+// The collider the hit struck.
+static inline UnkHitSource_l8e12dc* HitCollider(const DamageRequest* hit) {
+    return static_cast<UnkHitSource_l8e12dc*>(hit->field_0x60);
+}
 
 // A collider as the broadphase sees it (fn_7100d35a98 sets the flag).
 struct UnkItemLifeCollider_l8e12dc {
@@ -160,6 +124,8 @@ struct UnkItemLifeModel_l8e12dc {
     UnkItemLifeModelData_l8e12dc* data;  // 0x50
 };
 
+// The component (CItemLifeComponent of include/reflected). A struct of its own: with the class, and the colour members
+// cast to the colour type above, the addresses of the colours are computed in another order.
 struct UnkItemLife_l8e12dc {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -217,12 +183,12 @@ struct UnkItemLife_l8e12dc {
     virtual void vf_0x1a8();
     virtual void vf_0x1b0();
     virtual void vf_0x1b8();
-    virtual void vf_0x1c0(s32 reason, UnkHitInfo_l8e12dc* hit);  // the item dies
+    virtual void vf_0x1c0(s32 kind, DamageRequest* hit);  // fn_71008e1cbc
     virtual void vf_0x1c8();
     virtual void vf_0x1d0();
-    virtual bool vf_0x1d8(UnkHitInfo_l8e12dc* hit);  // whether the hit can harm it
-    virtual s32 vf_0x1e0(UnkHitInfo_l8e12dc* hit);  // takes the hit
-    virtual void vf_0x1e8(UnkHitInfo_l8e12dc* hit);  // lets the hit pass
+    virtual bool vf_0x1d8(DamageRequest* hit);  // fn_71008e22e4
+    virtual s32 vf_0x1e0(DamageRequest* hit);  // fn_71008e22c8
+    virtual void vf_0x1e8(DamageRequest* hit);
     u8 pad_0x8[0x28];
     UnkItemLifeOwner_l8e12dc* owner;  // 0x30
     u8 pad_0x38[0x54 - 0x38];
@@ -297,8 +263,8 @@ static inline UnkTunableLine UpperCase(const UnkTunableLine& text) {
 }
 
 // The husk collider goes off and the model parts named for its suffix (from its last '_' on) are hidden.
-static inline void HideHusk(UnkItemLife_l8e12dc* self, UnkHitInfo_l8e12dc* hit) {
-    CStrId name = hit->source->name;
+static inline void HideHusk(UnkItemLife_l8e12dc* self, DamageRequest* hit) {
+    CStrId name = HitCollider(hit)->name;
     if (UnkCollisionObject* collider = fn_71008640a4(self->owner->colliders, &name))
         fn_7100d35a98(reinterpret_cast<UnkEntry*>(collider), false);
     const CRntString& text = NameString(name);
@@ -323,61 +289,54 @@ static inline void HideHusk(UnkItemLife_l8e12dc* self, UnkHitInfo_l8e12dc* hit) 
     }
 }
 
-// Whether a "HIT" hit counts: when the collision component has no "HUSK" collider, or the one whose name has the
-// suffix (g_unk_710164b160 when the source names none) is disabled.
-static inline s32 HuskAllows(UnkHusks_l8e12dc& husks, UnkTunableLine& suffix) {
-    s32 allowed = 1;
-    if (husks.count != 0) {
-        if (suffix.IsEmpty())
-            CRntString_AssignCString(suffix.Str(), g_unk_710164b160);
-        allowed = 0;
-        for (u32 i = 0; i < husks.count; ++i) {
-            UnkCollisionObject* object = reinterpret_cast<UnkCollisionRecord*>(husks.data[i])->field_0x28;
-            auto* record = reinterpret_cast<UnkCollisionRecord*>(husks.At(i));
-            if (NameHas(record->field_0x0.data, suffix.Data())) {
-                if (!object || !reinterpret_cast<UnkItemLifeCollider_l8e12dc*>(object)->enabled)
-                    allowed = 1;
-                break;
-            }
-        }
-    }
-    return allowed;
-}
-
-s32 fn_71008e12dc(UnkItemLife_l8e12dc* self, UnkHitInfo_l8e12dc* hit) {
+s32 fn_71008e12dc(UnkItemLife_l8e12dc* self, DamageRequest* hit) {
     if (self->field_0x64 || self->field_0x70 == 2 || self->owner->field_0x1b5 || !fn_710024fbc8(self))
         return 0;
-    UnkHitComponent_l8e12dc* collision = hit->source->collision;
+    UnkHitComponent_l8e12dc* collision = HitCollider(hit)->collision;
     if (!collision)
         return 0;
     if (!fn_710009d50c(collision->vf_0x0(), fn_710085fc44()))
         return 0;
     s32 result;
     {
-        CStrId tag = *fn_7100864018(reinterpret_cast<UnkCollisionContainer*>(collision), hit->source);
-
+        CStrId tag = *fn_7100864018(reinterpret_cast<UnkCollisionContainer*>(collision), hit->field_0x60);
         if (tag == CStrId("HUSK", true)) {
             HideHusk(self, hit);
             result = 0;
         } else if (tag == CStrId("HIT", true) && self->vf_0x1d8(hit)) {
             // The source's name ends in "hit<suffix>": the hit counts unless it lands on an enabled "HUSK" collider
             // whose name has that suffix.
-            UnkTunableLine name(NameString(hit->source->name));
+            UnkTunableLine name(NameString(HitCollider(hit)->name));
             u32 start = CRntString_Find(name.Str(), "hit", 0) + 3;
             u32 length = name.Length() - start;
             UnkTunableLine suffix(name.Data() + start, length);
             UnkHusks_l8e12dc husks(0xf);
             {
                 CStrId husk("HUSK", true);
-                CCollisionComponent_CollectRecordsBySecondaryId(reinterpret_cast<UnkStruct_71008651c8*>(collision), reinterpret_cast<void* const*>(&husk),
-                              &husks);
+                CCollisionComponent_CollectRecordsBySecondaryId(reinterpret_cast<UnkStruct_71008651c8*>(collision),
+                                                                reinterpret_cast<void* const*>(&husk),
+                                                                reinterpret_cast<UnkOut_71008651c8*>(&husks));
             }
-            result = HuskAllows(husks, suffix);
+            result = 1;
+            if (husks.count != 0) {
+                if (suffix.IsEmpty())
+                    CRntString_AssignCString(suffix.Str(), g_unk_710164b160);
+                result = 0;
+                for (u32 i = 0; i < husks.count; ++i) {
+                    auto* husk = reinterpret_cast<UnkItemLifeCollider_l8e12dc*>(husks.At(i)->field_0x28);
+                    if (NameHas(husks.At(i)->field_0x0.data, suffix.Data())) {
+                        if (!husk || !husk->enabled)
+                            result = 1;
+                        break;
+                    }
+                }
+            }
             husks.Free();
         } else {
-            f32 factor = CDamageSourceFactor_GetFactorForDamageFlags(reinterpret_cast<UnkRobotSoldierTable_A2_b69*>(self->damage->factors), hit->flags);
-            fn_71008c1538(reinterpret_cast<UnkRequest*>(hit), factor * hit->factor);
-            if (hit->flags & 0x20)
+            f32 factor = CDamageSourceFactor_GetFactorForDamageFlags(
+                reinterpret_cast<UnkRobotSoldierTable_A2_b69*>(self->damage->factors), hit->field_0xb4);
+            fn_71008c1538(reinterpret_cast<UnkRequest*>(hit), factor * hit->amount);
+            if (hit->field_0xb4 & 0x20)
                 fn_71008c1538(reinterpret_cast<UnkRequest*>(hit), self->field_0x54);
             if (self->vf_0x1d8(hit)) {
                 result = self->vf_0x1e0(hit);
@@ -397,10 +356,11 @@ s32 fn_71008e12dc(UnkItemLife_l8e12dc* self, UnkHitInfo_l8e12dc* hit) {
             stage = stage > 2 ? stage : 2;
             u32 index = stage - 2;
             UnkItemLifeColour_l8e12dc& color = tint->color;
- CVector2D rg = color.rg;
- self->blend.Set(UnkItemLifeColour_l8e12dc(rg, color.b, color.a));
+            const CVector2D rg = color.rg;
+            self->blend.Set(UnkItemLifeColour_l8e12dc(rg, color.b, color.a));
             self->blend.GoTo(g_unk_710164b164[index], 0.5f);
         }
     }
     return result;
 }
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

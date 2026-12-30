@@ -1,7 +1,6 @@
 // CPickableItemComponent's unit (tools/tu_map.py unit 1493): gives the item to the player: raises its amount in the
 // inventory, or the field it names of the player's component, refills the current amount as its kind says, runs the
 // item's script and tells the listeners.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -20,6 +19,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU85.h"
+#include "reflected/CPickableItemComponent.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -36,14 +36,6 @@ void fn_71009d1b8c(UnkPickableItem_l9d1b8c* self, CBlackboard* board, bool found
 bool fn_71002fdbc0(CAbilityComponent* self, bool);
 // Calls the listeners of `set` with `arg`.
 void fn_71009d45d8(void* set, const void* arg);
-
-// How a picked item refills the current amount.
-enum UnkRefillKind_l9d0644 : s32 {
-    kRefillNone = 0,
-    kRefillTank = 1,
-    kRefillFull = 2,
-    kRefillCustom = 3,
-};
 
 // Anything with a name at 0x30 (the player, the item's owner).
 struct UnkNamed_l9d0644 {
@@ -62,30 +54,6 @@ struct UnkManager_l9d0644 {
     u8 on_item[0x8];  // 0x1d28
 };
 
-struct UnkPickableItem_l9d0644 {
-    u8 pad_0x0[0x30];
-    UnkNamed_l9d0644* owner;  // 0x30
-    u8 pad_0x38[0x98 - 0x38];
-    CStrId item_id;            // 0x98
-    CStrId current_amount_id;  // 0xa0
-    f32 quantity;              // 0xa8
-    f32 custom_refill;         // 0xac
-    s32 refill_kind;           // 0xb0
-    CStrId component_name;     // 0xb8
-    u8 pad_0xc0[0xf0 - 0xc0];
-    CRntString on_picked_script;  // 0xf0
-    CStrId tag;                   // 0x120
-    bool announced;               // 0x128
-    bool goes_to_inventory;       // 0x129
-    bool has_on_picked_script;    // 0x12a
-    u8 pad_0x12b[0x1b2 - 0x12b];
-    bool picked_up;  // 0x1b2
-    u8 pad_0x1b3[0x1d0 - 0x1b3];
-    u8 on_item_picked[0x8];  // 0x1d0
-};
-static_assert(__builtin_offsetof(UnkPickableItem_l9d0644, on_picked_script) == 0xf0, "layout");
-static_assert(__builtin_offsetof(UnkPickableItem_l9d0644, on_item_picked) == 0x1d0, "layout");
-
 // A reflected field (0xb0 bytes), and a class as the lookup sees it: its fields and their name hashes.
 struct UnkItemField_l9d0644 {
     u8 pad_0x0[0xb0];
@@ -99,7 +67,7 @@ struct UnkItemClass_l9d0644 {
 
     UnkItemField_l9d0644* End() { return fields + count; }
     UnkItemField_l9d0644* Find(u64 key) {
-        for (u64 i = 0; i < count; ++i)
+        for (u32 i = 0; i < count; ++i)
             if (keys[i] == key)
                 return &fields[i];
         return End();
@@ -117,7 +85,8 @@ struct UnkItemValue_l9d0644 {
 };
 
 static inline UnkItemClass_l9d0644* ClassOf_l9d0644(ReflectedObject* object) {
-    return const_cast<UnkItemClass_l9d0644*>(reinterpret_cast<const UnkItemClass_l9d0644*>(object->refl_GetDynamicClass()));
+    return const_cast<UnkItemClass_l9d0644*>(
+        reinterpret_cast<const UnkItemClass_l9d0644*>(object->refl_GetDynamicClass()));
 }
 
 // Reads the object's float field of that name.
@@ -162,60 +131,60 @@ static inline const CRntString& StringOf_l9d0644(const CStrId& id) {
     return id.data->String();
 }
 
-static inline bool IsEmpty_l9d0644(const CStrId& id) { return &g_string_pool->empty == id.data; }
+inline bool IsEmpty_l9d0644(const CStrId& id) { return id.data == &g_string_pool->empty; }
 
-void fn_71009d0644(UnkPickableItem_l9d0644* self) {
+void fn_71009d0644(CPickableItemComponent* self) {
     self->picked_up = true;
     UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
-    if (self->goes_to_inventory) {
-        if (!IsEmpty_l9d0644(self->item_id) && __builtin_fabsf(self->quantity) > 1.1920929e-07f) {
-            UnkStrIdHandle item(self->item_id);
+    if (self->field_0x129) {
+        if (!IsEmpty_l9d0644(self->field_0x98) && __builtin_fabsf(self->field_0xa8) > 1.1920929e-07f) {
+            UnkStrIdHandle item(self->field_0x98);
             if (UnkInventory* inventory = reinterpret_cast<UnkPlayer_l9d0644*>(player)->inventory) {
-                if (self->announced) {
+                if (self->field_0x128) {
                     fn_71009d45d8(reinterpret_cast<UnkManager_l9d0644*>(g_unk_7101d47310)->on_item, &item);
                     f32 owned = fn_7101142928(inventory, PropId_l9d0644(item));
-                    fn_7101142a28(inventory, PropId_l9d0644(item), self->quantity + __builtin_fabsf(owned), true, true,
-                                  true, 0.0f);
+                    fn_7101142a28(inventory, PropId_l9d0644(item), self->field_0xa8 + __builtin_fabsf(owned), true,
+                                  true, true, 0.0f);
                     fn_7100b30454(fn_7100deac84(g_unk_7101d47310), item);
                 } else {
-                    fn_7101144104(inventory, PropId_l9d0644(item), self->quantity, true);
+                    fn_7101144104(inventory, PropId_l9d0644(item), self->field_0xa8, true);
                 }
-                if (!IsEmpty_l9d0644(self->current_amount_id)) {
-                    UnkStrIdHandle current(self->current_amount_id);
-                    switch (self->refill_kind) {
-                    case kRefillFull: {
+                if (!IsEmpty_l9d0644(self->field_0xa0)) {
+                    UnkStrIdHandle current(self->field_0xa0);
+                    switch (self->field_0xb0) {
+                    case 2: {
                         // To the maximum: the item of the same name with "MAX" for "CURRENT".
                         UnkStrIdHandle max(CStrId(
                             *ReplaceAllSubstrings(&StringOf_l9d0644(current.id), "CURRENT", "MAX").Str(), true));
-                        fn_7101142a28(inventory, PropId_l9d0644(current), fn_7101142928(inventory, PropId_l9d0644(max)), true, true,
-                                      true, 0.0f);
+                        fn_7101142a28(inventory, PropId_l9d0644(current), fn_7101142928(inventory, PropId_l9d0644(max)),
+                                      true, true, true, 0.0f);
                         break;
                     }
-                    case kRefillTank:
-                        fn_7101144104(inventory, PropId_l9d0644(current), self->quantity, true);
+                    case 1:
+                        fn_7101144104(inventory, PropId_l9d0644(current), self->field_0xa8, true);
                         break;
-                    case kRefillCustom:
-                        fn_7101144104(inventory, PropId_l9d0644(current), self->custom_refill, true);
+                    case 3:
+                        fn_7101144104(inventory, PropId_l9d0644(current), self->field_0xac, true);
                         break;
                     }
                 }
             }
         }
     } else {
-        ReflectedObject* component = fn_710023341c(player, self->component_name);
+        ReflectedObject* component = fn_710023341c(player, self->field_0xb8);
         if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_71010c23d0())) {
             f32 most;
-            GetField_l9d0644(component, self->item_id.data->Key(), &most);
-            SetField_l9d0644(component, self->item_id.data->Key(), most + self->quantity);
-            switch (self->refill_kind) {
-            case kRefillFull:
-                SetField_l9d0644(component, self->current_amount_id.data->Key(), most + self->quantity);
+            GetField_l9d0644(component, self->field_0x98.data->Key(), &most);
+            SetField_l9d0644(component, self->field_0x98.data->Key(), most + self->field_0xa8);
+            switch (self->field_0xb0) {
+            case 2:
+                SetField_l9d0644(component, self->field_0xa0.data->Key(), most + self->field_0xa8);
                 break;
-            case kRefillTank: {
+            case 1: {
                 f32 current = 0.0f;
-                GetField_l9d0644(component, self->current_amount_id.data->Key(), &current);
-                current = self->quantity + current;
-                SetField_l9d0644(component, self->current_amount_id.data->Key(), current);
+                GetField_l9d0644(component, self->field_0xa0.data->Key(), &current);
+                current = self->field_0xa8 + current;
+                SetField_l9d0644(component, self->field_0xa0.data->Key(), current);
                 break;
             }
             }
@@ -223,16 +192,18 @@ void fn_71009d0644(UnkPickableItem_l9d0644* self) {
     }
 
     UnkNamed_l9d0644* actor = reinterpret_cast<UnkNamed_l9d0644*>(fn_7100dec788(g_unk_7101d47310));
-    if (self->has_on_picked_script && actor)
-        fn_7100000790(self->on_picked_script.data, "ss", actor->name.Text(), self->owner->name.Text());
+    if (self->field_0x12a && actor)
+        fn_7100000790(self->field_0xf0.data, "ss", actor->name.Text(),
+                      reinterpret_cast<UnkNamed_l9d0644*>(self->entity)->name.Text());
     if (void* ability = fn_7100df5440(g_unk_7101d47310))
         fn_71002fdbc0(static_cast<CAbilityComponent*>(ability), true);
     fn_71009d1b8c(reinterpret_cast<UnkPickableItem_l9d1b8c*>(self), &g_unk_7101d47310->field_0x968, true);
-    fn_710082d0ac(reinterpret_cast<UnkPickList_ovb0094*>(self->on_item_picked), self);
+    fn_710082d0ac(reinterpret_cast<UnkPickList_ovb0094*>(&self->field_0x1d0), self);
     fn_710082d0ac(reinterpret_cast<UnkPickList_ovb0094*>(g_unk_717273fe60), self);
-    if (self->announced && fn_7100dfbe3c(g_unk_7101d47310)) {
+    if (self->field_0x128 && fn_7100dfbe3c(g_unk_7101d47310)) {
         UnkGameManager* manager = g_unk_7101d47310;
         CRntString name("AfterNewAbilityAcquired");
-        fn_7100dfaf88(manager, &name, StringOf_l9d0644(self->tag), true);
+        fn_7100dfaf88(manager, &name, StringOf_l9d0644(self->sStartPoint), true);
     }
 }
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

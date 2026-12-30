@@ -19,6 +19,10 @@ struct Result {
 };
 
 constexpr Result ResultSuccess() { return Result{0}; }
+// A status code from its number, as the SDK headers spell it.
+namespace result::detail {
+constexpr Result ConstructResult(u32 value) { return Result{value}; }
+}  // namespace result::detail
 // The service exists on the console and is not implemented by the port yet.
 constexpr Result ResultNotPorted() { return Result{0xffffffffu}; }
 

@@ -44,8 +44,8 @@ void fn_7100293148(UnkNavGenerator_ovb0229*, const UnkPolygonCollection2D* outli
 void fn_710029567c(UnkNoArg, UnkCollisionObject* entry, UnkPolygon_l295550* polygon,
                    base::UnkVtableList<UnkNode30_l291390>* cuts);
 // Joins the polygons of the first set into the second; either pointer may come back with the other set.
-void fn_71002943b0(UnkNavGenerator_ovb0229* self, UnkPolygonSet_l294e9c** from, UnkPolygonSet_l294e9c** to,
-                   UnkPolygonSet_l294e9c* merged);
+bool fn_71002943b0(UnkNavGenerator_ovb0229* self, UnkPolygonArray_710028f12c** from, UnkPolygonArray_710028f12c** to,
+                   UnkPolygonArray_710028f12c* merged);
 
 // A set of polygons: an array in base::global::CRntVector's layout, then a changed flag.
 struct UnkPolygonSet_l294e9c {
@@ -213,7 +213,9 @@ bool fn_7100294e9c(UnkNavGenerator_ovb0229* self, UnkPart_l291390* part, UnkPart
     UnkCorners_l294e9c corners;
     fn_710028e928(self, reinterpret_cast<u8*>(&outlines), reinterpret_cast<u8*>(&corners),
                   reinterpret_cast<u8*>(&set_b));
-    fn_71002943b0(self, &from, &to, &kept);
+    fn_71002943b0(self, reinterpret_cast<UnkPolygonArray_710028f12c**>(&from),
+                  reinterpret_cast<UnkPolygonArray_710028f12c**>(&to),
+                  reinterpret_cast<UnkPolygonArray_710028f12c*>(&kept));
     for (UnkPolygon_710028f12c *polygon = to->data, *end = polygon + to->count; polygon != end; ++polygon) {
         UnkPolygon_710028f12c outline;
         for (u32 i = 0; i < polygon->EdgeCount(); ++i) {

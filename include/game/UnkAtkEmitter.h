@@ -6,6 +6,7 @@
 #include "game/UnkAtkListLink_b0148.h"
 #include "types.h"
 
+struct UnkAtkReceiver_l22e0c4;
 struct UnkAtkVoice_l22db9c;
 
 struct UnkAtkMixTable_l22d048 {
@@ -21,9 +22,24 @@ struct UnkAtkEmitterChannel_l22d048 {
 };
 static_assert(sizeof(UnkAtkEmitterChannel_l22d048) == 0xe0, "channel size");
 
-struct UnkAtkMixParams_l22d048 {
-    u8 pad_0x0[0x54];
+struct UnkAtkVolumes_l22e0c4 {
+    f32 field_0x0;
+    f32 field_0x4;
+    f32 field_0x8;
+    f32 field_0xc;
+    f32 field_0x10;
+    f32 field_0x14;
 };
+
+struct UnkAtkMixParams_l22d048 {
+    f32 field_0x0;
+    u32 field_0x4;
+    UnkAtkVolumes_l22e0c4 field_0x8[2];
+    f32 field_0x38;
+    f32 field_0x3c;
+    u8 pad_0x40[0x14];
+};
+static_assert(sizeof(UnkAtkMixParams_l22d048) == 0x54, "mix size");
 
 struct UnkAtkEmitter_b0147 {
     enum DirtyFlag {
@@ -35,7 +51,7 @@ struct UnkAtkEmitter_b0147 {
     };
 
     UnkAtkEmitterChannel_l22d048 channels[2];
-    u8 pad_0x1c0[0x4];
+    s32 field_0x1c0;
     s32 channel_count;  // 0x1c4
     u8 pad_0x1c8[0x11];
     bool active;  // 0x1d9
@@ -44,14 +60,16 @@ struct UnkAtkEmitter_b0147 {
     u8 pad_0x1ea[0x2];
     f32 pitch;     // 0x1ec
     s32 priority;  // 0x1f0
-    u8 pad_0x1f4[0x8];
+    s32 field_0x1f4;
+    u32 field_0x1f8;
     f32 low_pass;  // 0x1fc
     u8 pad_0x200[0xc];
     UnkAtkMixParams_l22d048 mix;  // 0x20c
     UnkAtkVoice_l22db9c* voice;   // 0x260
     u8 pad_0x268[0x10];
     u32 state;  // 0x278
-    u8 pad_0x27c[0xc];
+    u8 pad_0x27c[0x4];
+    UnkAtkReceiver_l22e0c4* field_0x280;
     UnkAtkListLink_b0148 link;  // 0x288
 };
 static_assert(__builtin_offsetof(UnkAtkEmitter_b0147, voice) == 0x260, "voice offset");

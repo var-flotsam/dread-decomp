@@ -447,7 +447,9 @@ void fn_710110e278(UnkSwarmSelf_b0143* self, void* a, void* b, void* c, bool fla
         return;
     }
     if (char* actor = fn_71004dad10(self->owner))
-        fn_71007c3a38(actor, a, b, c, self->field_0x15d4, flag);
+        fn_71007c3a38(reinterpret_cast<CDropComponent*>(actor), static_cast<UnkActor*>(a),
+                      static_cast<const base::math::Vector3*>(b), static_cast<const base::math::Vector3*>(c),
+                      self->field_0x15d4, flag);
 }
 
 

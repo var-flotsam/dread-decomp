@@ -1,7 +1,6 @@
 // CMorphBallMovement's unit: reads the player's input for this frame: the stick and the button events since the
 // last one. Then sets which way the ball rolls and how fast, on a wall or ceiling from the edge it is on and the
 // next one, starts a jump, and says when the ball is to be left.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/UnkDestructors.h"
@@ -259,7 +258,7 @@ struct UnkBallSegment_l940490 {
 
     UnkSegment2D* Segment() { return reinterpret_cast<UnkSegment2D*>(this); }
     // How far it goes along (x, y).
-    f32 Along(f32 x, f32 y) const { return x * (end.x - start.x) + y * (end.y - start.y); }
+    f32 Along(f32 x, f32 y) const { return Dot(CVector2D{x, y}, end - start); }
 };
 
 struct UnkBallActorMovement_l940490 {
@@ -305,9 +304,13 @@ struct UnkBallSpark_l940490 {
     s32 mode;  // 0xb4
 
     bool IsActive() const {
-        if (mode == 7)
-            return next && next->mode == 6;
-        return mode == 6;
+        s32 m = mode;
+        if (m == 7) {
+            if (!next)
+                return false;
+            m = next->mode;
+        }
+        return m == 6;
     }
 };
 
@@ -327,6 +330,11 @@ struct UnkBallPlayerTunables_l940490 {
 };
 
 enum { kPressed_l940490 = 1, kHeld_l940490 = 2, kLetGo_l940490 = 3 };  // an event's phase
+
+// A point projected into the plane.
+struct UnkBallPoint_l940490 : CVector2D {
+    explicit UnkBallPoint_l940490(const CVector3D& v) { fn_710007b430(this, &v); }
+};
 
 struct UnkInputBall_l940490 {
     void** vtable;
@@ -488,11 +496,6 @@ inline bool IsNearZero_l940490(const CVector2D& v, const f32& tolerance) {
     return !(v.y + tolerance < 0.0f || v.y - tolerance > 0.0f);
 }
 
-// A point projected into the plane.
-struct UnkBallPoint_l940490 : CVector2D {
-    explicit UnkBallPoint_l940490(const CVector3D& v) { fn_710007b430(this, &v); }
-};
-
 inline const UnkBallPlayerTunables_l940490& PlayerTunables_l940490() {
     return reinterpret_cast<const UnkBallPlayerTunables_l940490&>(g_tunable_player_movement);
 }
@@ -540,6 +543,8 @@ inline bool IsSame_l940490(const Vector3& a, const Vector3& b) {
     return fabsf(a.x - b.x) < 1e-5f && fabsf(a.y - b.y) < 1e-5f && fabsf(a.z - b.z) < 1e-5f;
 }
 
+// NON_MATCHING(minor): one absolute value (0x71009414dc) is taken before three stores, here after them.
+// CLEANUP(steering): barrier: two empty ones keep the test of `free` and `leave` in one block at the end
 void fn_7100940490(UnkInputBall_l940490* self, f32 dt) {
     if (self->boosting) {
         self->boosting = false;
@@ -572,7 +577,8 @@ void fn_7100940490(UnkInputBall_l940490* self, f32 dt) {
     }
     if (UnkBallSpark_l940490* spark = reinterpret_cast<UnkBallSpark_l940490*>(
             fn_7100df5308(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310)))) {
-        blocked |= spark->IsActive();
+        if (spark->IsActive())
+            blocked = true;
     }
     if (blocked) {
         stick = UnkBallStick_l940490(0.0f, 0.0f);
@@ -596,12 +602,13 @@ void fn_7100940490(UnkInputBall_l940490* self, f32 dt) {
         self->landed = false;
     fn_71010db858(reinterpret_cast<UnkStickOwner_l0db858*>(self), &events, self->raw_axis.x, self->raw_axis.y);
 
-    bool jump = false;
-    bool leave = false;
+    u64 i = 0;
     bool stop = false;
-    bool changed = false;
     bool jump_changed = false;
-    for (u64 i = 0; i < events.count; ++i) {
+    bool changed = false;
+    bool leave = false;
+    bool jump = false;
+    for (; i < events.count; ++i) {
         const ActionEvent& event = events.items[i];
         if (self->mode == 3 && event.action != EInputAction::Aim)
             continue;
@@ -821,32 +828,25 @@ void fn_7100940490(UnkInputBall_l940490* self, f32 dt) {
             UnkBallQuery_l940490 ahead(self->actor->Position());
             bool same_surface = true;
             if (!IsNearZero_l940490(UnkBallVec_l940490(way_x, way_y), g_unk_7101647774)) {
-                const f32 length = sqrtf(way_x * way_x + way_y * way_y);
-                f32 unit_x = way_x;
-                f32 unit_y = way_y;
-                if (length != 0.0f) {
-                    unit_x = way_x / length;
-                    unit_y = way_y / length;
-                }
-                UnkBallVec_l940490 offset(unit_x * 41.5f, unit_y * 41.5f);
+                CVector2D unit = {way_x, way_y};
+                Normalize(unit);
+                const UnkBallVec_l940490 offset(unit.x * 41.5f, unit.y * 41.5f);
                 UnkBallPoint_l940490 from(self->actor->Position());
                 from.x = offset.x + from.x;
                 from.y = offset.y + from.y;
                 if (self->Cast(tree,
                                UnkBallCast_l940490(
-                                   from, UnkBallVec_l940490(unit_x * 50.0f, unit_y * 50.0f) + from - offset),
-                               &ahead) &&
-                    !(self->floor.HasCollider() &&
-                      AsPolygons_l940490(self->floor.Shape()) == AsPolygons_l940490(ahead.hit.Shape()))) {
-                    if (!self->Ignores(&ahead.hit)) {
-                        tangent_x = -ahead.hit.into.y;
-                        tangent_y = ahead.hit.into.x;
-                        along = way_x * tangent_x + way_y * tangent_y;
-                        speed = self->AxisSpeed();
-                        self->TakeHit(&ahead.hit);
-                    }
-                    same_surface = false;
-                }
+                                   from, UnkBallVec_l940490(unit.x * 50.0f, unit.y * 50.0f) + from - offset),
+                               &ahead))
+                    same_surface = self->floor.HasCollider() &&
+                                   AsPolygons_l940490(self->floor.Shape()) == AsPolygons_l940490(ahead.hit.Shape());
+            }
+            if (!same_surface && !self->Ignores(&ahead.hit)) {
+                tangent_x = -ahead.hit.into.y;
+                tangent_y = ahead.hit.into.x;
+                along = way_x * tangent_x + way_y * tangent_y;
+                speed = self->AxisSpeed();
+                self->TakeHit(&ahead.hit);
             }
 
             if (fabsf(along) < 0.001f && speed != 0.0f) {
@@ -869,8 +869,9 @@ void fn_7100940490(UnkInputBall_l940490* self, f32 dt) {
                         UnkBallVec_l940490 reach(tangent_x * 50.0f, tangent_y * 50.0f);
                         UnkBallCast_l940490 to_front(from, reach + from - offset);
                         if (!self->Cast(tree, to_front, &side)) {
-                            from.x = from.x - (offset.x + offset.x);
-                            from.y = from.y - (offset.y + offset.y);
+                            const UnkBallVec_l940490 twice = offset + offset;
+                            from.x = from.x - twice.x;
+                            from.y = from.y - twice.y;
                             UnkBallCast_l940490 to_back(from, offset + (from - reach));
                             forward = self->Cast(tree, to_back, &side);
                         }
@@ -953,7 +954,7 @@ void fn_7100940490(UnkInputBall_l940490* self, f32 dt) {
                             along = -along;
                         if (along == 0.0f && !same_surface && forward)
                             along = self->segment.Along(way_x, way_y);
-                        speed = along != 0.0f ? self->AxisSpeed() : 0.0f;
+                        speed = along == 0.0f ? 0.0f : self->AxisSpeed();
                     }
                 } else {
                     UnkBallQuery_l940490 right(self->actor->Position());
@@ -994,19 +995,26 @@ void fn_7100940490(UnkInputBall_l940490* self, f32 dt) {
                             // On a box: towards the end of its side that is farther.
                             UnkBallPoint_l940490 origin(
                                 Translation_l940490(fn_7100d36a2c(reinterpret_cast<UnkShape*>(self->floor.Collider()))));
-                            const CVector2D high = {box->high.x + origin.x, box->high.y + origin.y};
-                            const CVector2D low = {origin.x + box->low.x, origin.y + box->low.y};
+                            CVector2D high = box->high;
+                            high.x += origin.x;
+                            high.y += origin.y;
+                            CVector2D low = box->low;
+                            low.x += origin.x;
+                            low.y += origin.y;
                             UnkBallPoint_l940490 n(reinterpret_cast<const CVector3D&>(self->floor.normal));
                             const f32 out = way_x * n.x + way_y * n.y;
                             const f32 side = Dot(n, CVector2D{-1.0f, 0.0f});
                             if (side > 0.8f || side < -0.8f) {
-                                along = out * Sign_l940490(side);
                                 if (fabsf(low.y - self->floor.point.y) < fabsf(high.y - self->floor.point.y))
-                                    along = -along;
+                                    along = -(out * Sign_l940490(Dot(n, CVector2D{-1.0f, 0.0f})));
+                                else
+                                    along = out * Sign_l940490(Dot(n, CVector2D{-1.0f, 0.0f}));
                             } else {
-                                along = out * Sign_l940490(Dot(n, CVector2D{0.0f, -1.0f}));
+                                const f32 up = Dot(n, CVector2D{0.0f, -1.0f});
                                 if (fabsf(low.x - self->floor.point.x) < fabsf(high.x - self->floor.point.x))
-                                    along = -along;
+                                    along = -(out * Sign_l940490(Dot(n, CVector2D{0.0f, -1.0f})));
+                                else
+                                    along = out * Sign_l940490(up);
                             }
                         } else {
                             along = self->segment.Along(way_x, way_y);
@@ -1037,7 +1045,10 @@ void fn_7100940490(UnkInputBall_l940490* self, f32 dt) {
     }
 
     const bool free = self->IsFree();
-    if (free && !leave)
+    // Keeps the two tests below in one block, as the original has them.
+    asm volatile("");
+    asm volatile("");
+    if (free & !leave)
         return;
 
     if (self->speed == 0.0f) {
@@ -1063,3 +1074,5 @@ void fn_7100940490(UnkInputBall_l940490* self, f32 dt) {
     if (self->mode != 3 && fn_710024fbc8(self))
         self->leave_state = 3;
 }
+
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
