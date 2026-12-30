@@ -9,7 +9,8 @@ to be purged from the history.
 1. **No game data, ever.** Never commit, paste into an issue or PR, or attach: game files or
    assets, executables (`.nso`, `.nro`, `.elf`), containers (`.nca`, `.nsp`, `.xci`, ...), keys,
    firmware, or dumps of any kind. Game data lives only in `orig/` and `build/`, which are
-   ignored by git.
+   ignored by git. The one exception is a single observed value on a page of `docs/systems/`,
+   within the limits its README sets.
 2. **No disassembly or decompiler output in tracked files.** `src/` and `include/` are our own
    C++. Don't paste Ghidra, IDA or other decompiler output into them, and don't commit assembly
    listings, diffs or `tools/ghidra/decompile.py` output. A few instructions quoted in a PR
