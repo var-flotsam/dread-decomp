@@ -6,28 +6,20 @@
 
 #include "base/global/CStrId.h"
 #include "game/CCharClassChozoRobotSoldierAIComponent.h"
+#include "reflected/CEnemyMovementWalkingAnims.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkEnemyMovementWalkingAnims_A5_b68 {
-    void** vtable;
-    CStrId field_0x8;
-    CStrId field_0x10;
-    CStrId field_0x18;
-    CStrId field_0x20;
-    CStrId field_0x28;
-    CStrId field_0x30;
-    CStrId field_0x38;
-};
-
-void fn_71009689cc(UnkEnemyMovementWalkingAnims_A5_b68* self) {
-    self->vtable = &g_unk_7101a38c40[2];
-    new (&self->field_0x8) CStrId("relax", true);
-    new (&self->field_0x10) CStrId("walk", true);
-    new (&self->field_0x18) CStrId("back", true);
-    new (&self->field_0x20) CStrId("walkinit", true);
-    new (&self->field_0x28) CStrId("backinit", true);
-    new (&self->field_0x30) CStrId("walkend", true);
-    new (&self->field_0x38) CStrId("backend", true);
+struct UnkEnemyMovementWalkingAnims_A5_b68;
+void fn_71009689cc(UnkEnemyMovementWalkingAnims_A5_b68* anims) {
+    auto* self = reinterpret_cast<CEnemyMovementWalkingAnims*>(anims);
+    *reinterpret_cast<void***>(self) = &g_unk_7101a38c40[2];
+    new (&self->sRelaxAnim) CStrId("relax", true);
+    new (&self->sFrontAnim) CStrId("walk", true);
+    new (&self->sBackAnim) CStrId("back", true);
+    new (&self->sFrontInitAnim) CStrId("walkinit", true);
+    new (&self->sBackInitAnim) CStrId("backinit", true);
+    new (&self->sFrontEndAnim) CStrId("walkend", true);
+    new (&self->sBackEndAnim) CStrId("backend", true);
 }

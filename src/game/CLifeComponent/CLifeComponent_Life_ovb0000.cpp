@@ -12,6 +12,7 @@
 #include "game/CLifeComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkLifeChange_ovb0000.h"
+#include "game/UnkLifeComponentSlot0x180.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
@@ -273,14 +274,8 @@ struct UnkLifeFlags_ovb0000 {
     bool field_0xd;
 };
 
-struct UnkLifeComponent_ovb0000 {
-    void** vtable;
-
-    void vf_0x180(bool a, bool b) {
-        reinterpret_cast<void (*)(UnkLifeComponent_ovb0000*, bool, bool)>(vtable[0x180 / 8])(this, a, b);
-    }
-};
+struct UnkLifeComponent_ovb0000;
 
 void fn_710116089c(UnkLifeComponent_ovb0000* self, const UnkLifeFlags_ovb0000* flags) {
-    self->vf_0x180(flags->field_0xc, flags->field_0xd);
+    CallLifeComponentSlot0x180(reinterpret_cast<CLifeComponent*>(self), flags->field_0xc, flags->field_0xd);
 }

@@ -4,30 +4,17 @@
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "game/ResizeStrIdEntryArray.h"
+#include "game/UnkElementArray_710014d930.h"
 #include "types.h"
-
-struct __attribute__((packed)) UnkEntry_l14cff0 {
-    base::UnkStrIdMember id;  // 0x0
-    f32* values;               // 0x8
-    u32 count;      // 0x10
-    s32 kind;       // 0x14
-    u64 location;   // 0x18
-};
-static_assert(sizeof(UnkEntry_l14cff0) == 0x20, "entry layout");
-
-struct __attribute__((packed)) UnkEntryArray_l14cff0 {
-    u32 count;
-    UnkEntry_l14cff0 items[1];
-};
 
 void ResizeStrIdEntryArray(void* block, u32 arg);
 
 // The array as its owner holds it: the count and raw storage for the entries.
 struct __attribute__((packed)) UnkEntryStorage_l14cff0 {
     u32 count;
-    u8 storage[sizeof(UnkEntry_l14cff0)];
+    u8 storage[sizeof(UnkElement_710014d930)];
 
-    UnkEntry_l14cff0* Entries() { return reinterpret_cast<UnkEntry_l14cff0*>(storage); }
+    UnkElement_710014d930* Entries() { return reinterpret_cast<UnkElement_710014d930*>(storage); }
 };
 
 struct UnkSetupData_l14cff0 {
@@ -49,18 +36,18 @@ static inline u32 EntryCount(const UnkSetupSub_b0237* sub) {
 static const s32 kAnyKind = 0x7fffffff;
 
 // Grows the array to hold an entry at `index`.
-static inline void Reach(UnkEntryArray_l14cff0* entries, u64 index) {
+static inline void Reach(UnkElementArray_710014d930* entries, u64 index) {
     if (index >= entries->count)
         ResizeStrIdEntryArray(entries, index + 1);
 }
 
 // The index of the entry with `key` (and `kind`, unless it is kAnyKind), or -1.
 static inline u32 FindEntry(UnkEntryStorage_l14cff0* storage, const base::UnkStrIdMember& key, s32 kind) {
-    auto* entries = reinterpret_cast<UnkEntryArray_l14cff0*>(storage);
+    auto* entries = reinterpret_cast<UnkElementArray_710014d930*>(storage);
     u64 count = entries->count;
     if (count == 0)
         return -1;
-    const UnkEntry_l14cff0* items = storage->Entries();
+    const UnkElement_710014d930* items = storage->Entries();
     if (kind == kAnyKind) {
         for (u64 i = 0; i < count; ++i) {
             Reach(entries, i);
@@ -70,7 +57,7 @@ static inline u32 FindEntry(UnkEntryStorage_l14cff0* storage, const base::UnkStr
     } else {
         for (u64 i = 0; i < count; ++i) {
             Reach(entries, i);
-            if (items[i].id == key && items[i].kind == kind)
+            if (items[i].id == key && items[i].field_0x14 == kind)
                 return i;
         }
     }
@@ -83,7 +70,7 @@ bool fn_710014cff0(UnkSetupSub_b0237* sub, void* a, void* b, u32 c) {
     if (i >= EntryCount(sub))
         return false;
 
-    const UnkEntry_l14cff0& entry = self->entries.Entries()[i];
-    __builtin_memcpy(entry.values, b, (u64)entry.count * sizeof(f32));
+    const UnkElement_710014d930& entry = self->entries.Entries()[i];
+    __builtin_memcpy(entry.field_0x8, b, (u64)entry.count * sizeof(f32));
     return true;
 }

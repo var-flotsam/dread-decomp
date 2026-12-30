@@ -1,12 +1,11 @@
 // Unit 239 (no reflected class): a render target's tracked memory block and its counters.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/UnkRenderTargetSlot.h"
 #include "game/UnkTU182.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkRenderTargetSlot;
 
 struct UnkTrackedBlock_ovb0176 {
     u8 pad_0x0[4];
@@ -22,13 +21,6 @@ struct UnkTrackedBlock_ovb0176 {
     u8 field_0x30[0x10];
 };
 
-struct UnkSlot_ovb0176 {
-    u64 field_0x0;
-    u32 width;
-    u32 height;
-    bool field_0x10;
-};
-
 struct UnkTrackedTarget_ovb0176 {
     u8 live;  // 0x0
     u8 pad_0x1[0xf];
@@ -40,7 +32,7 @@ struct UnkTrackedTarget_ovb0176 {
     u32 field_0x28;
     u8 pad_0x2c[4];
     CStrId name;  // 0x30
-    UnkSlot_ovb0176 slot;  // 0x38
+    UnkRenderTargetSlot slot;  // 0x38
 };
 static_assert(__builtin_offsetof(UnkTrackedTarget_ovb0176, slot) == 0x38, "layout");
 

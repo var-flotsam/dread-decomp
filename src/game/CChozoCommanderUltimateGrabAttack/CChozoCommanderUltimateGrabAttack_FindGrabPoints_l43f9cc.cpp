@@ -5,13 +5,15 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
-#include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
+#include "game/UnkBlock_7100ebfa7c.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkObject_7100977c88.h"
+#include "game/UnkSweep2D.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
 #include "types.h"
@@ -20,15 +22,9 @@ using base::math::Vector3;
 
 f32 fn_7100977c88(void*, char* owner);
 
-// A body: its vtable slot 0x2a8 gives what its height is measured from.
-struct UnkGrabBody_l43f9cc {
-    void** vtable;
-    char* vf_0x2a8() { return reinterpret_cast<char* (*)(UnkGrabBody_l43f9cc*)>(vtable[0x2a8 / 8])(this); }
-};
-
 struct UnkGrabPlayer_l43f9cc {
     u8 pad_0x0[0x208];
-    UnkGrabBody_l43f9cc* body;  // 0x208
+    UnkObject_7100977c88* body;  // 0x208
 };
 
 // What the commander's breakable part holds: the actor it grabbed, at +0x10.
@@ -74,26 +70,11 @@ struct UnkGrabPoints_l43f9cc {
 static_assert(__builtin_offsetof(UnkGrabPoints_l43f9cc, forward) == 0x58, "layout");
 
 // A sweep over the navigation mesh's plane: its ends and the step from one to the other.
-struct UnkGrabSweep_l43f9cc {
-    base::math::CVector2D from;
-    base::math::CVector2D to;
-    base::math::CVector2D step;
-
-    // Straight down from `start`, `depth` long.
-    UnkGrabSweep_l43f9cc(const Vector3& start, f32 depth)
-        : from{start.x, start.y}, to{start.x, start.y - depth}, step{to.x - from.x, to.y - from.y} {}
-};
-
-// Where a sweep meets the mesh: the cell and side crossed and the points.
-struct UnkGrabSweepHit_l43f9cc {
-    u16 cell;
-    u8 side;
-    Vector3 point;  // 0x4
-    f32 field_0x10[8];
-
-    UnkGrabSweepHit_l43f9cc() : cell(0xffff), side(0xff), point(0.0f, 0.0f, 0.0f), field_0x10{} {}
-};
-static_assert(sizeof(UnkGrabSweepHit_l43f9cc) == 0x30, "hit");
+// Straight down from `start`, `depth` long.
+static inline UnkSweep2D SweepDown_l43f9cc(const Vector3& start, f32 depth) {
+    const f32 end_y = start.y - depth;
+    return {{start.x, start.y}, {start.x, end_y}, {start.x - start.x, end_y - start.y}};
+}
 
 inline Vector3 Add(Vector3 a, Vector3 b) {
     return Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
@@ -126,7 +107,8 @@ static inline UnkNavMeshManager* NavMeshManager() {
     return manager;
 }
 
-// The attack and the points as the caller (CChozoCommanderUltimateGrabAttack_Begin_l43f048.cpp) lays them out.
+// The attack as the caller (CChozoCommanderUltimateGrabAttack_Begin_l43f048.cpp) lays it out, and the name it gives
+// the points (a UnkBlock_7100431de4, game/UnkBlock_7100431de4.h).
 struct UnkUltimateGrab_l43f048;
 struct UnkGrabPoints_l43f048;
 
@@ -138,11 +120,11 @@ void fn_710043f9cc(UnkUltimateGrab_l43f048* attack, UnkGrabPoints_l43f048* point
     UnkGrabAI_l43f9cc* ai = static_cast<UnkGrabAI_l43f9cc*>(self->owner->field_0x240);
     if (ai && !fn_710009d50c(ai->vf_0x0(), fn_710044e708()))
         ai = nullptr;
-    UnkGrabBody_l43f9cc* body = static_cast<UnkGrabBody_l43f9cc*>(self->owner->field_0x1f8);
+    UnkObject_7100977c88* body = static_cast<UnkObject_7100977c88*>(self->owner->field_0x1f8);
     char* own_base = body ? body->vf_0x2a8() : nullptr;
     UnkActor* target = fn_7100d7c990(self->owner);
     UnkGrabPlayer_l43f9cc* player = reinterpret_cast<UnkGrabPlayer_l43f9cc*>(fn_7100defcd4(g_unk_7101d47310));
-    UnkGrabBody_l43f9cc* player_body = player ? player->body : nullptr;
+    UnkObject_7100977c88* player_body = player ? player->body : nullptr;
     char* player_base = player_body ? player_body->vf_0x2a8() : nullptr;
     if (!ai || !own_base || !target || !player_base)
         return;
@@ -162,13 +144,12 @@ void fn_710043f9cc(UnkUltimateGrab_l43f048* attack, UnkGrabPoints_l43f048* point
     out->valid = true;
     out->forward = forward;
 
-    UnkGrabSweep_l43f9cc down(position, 10000.0f);
-    UnkGrabSweepHit_l43f9cc hit;
-    if (!fn_7100ebfa7c(NavMeshManager(), reinterpret_cast<const UnkSweep2D*>(&down), reinterpret_cast<Result*>(&hit),
-                       60.0f, 0, -1.0f))
+    const UnkSweep2D down = SweepDown_l43f9cc(position, 10000.0f);
+    UnkBlock_7100ebfa7c hit;
+    if (!fn_7100ebfa7c(NavMeshManager(), &down, reinterpret_cast<Result*>(&hit), 60.0f, 0, -1.0f))
         return;
-    out->ground = hit.point;
-    out->base = hit.point;
+    out->ground = reinterpret_cast<const Vector3&>(hit.point);
+    out->base = reinterpret_cast<const Vector3&>(hit.point);
     const Vector3 side(Sign(out->back.x) * 300.0f, 0.0f, 0.0f);
     const Vector3 own_lift = Add(side, Vector3(0.0f, fn_7100977c88(body, own_base), 0.0f));
     const Vector3 player_lift = Add(side, Vector3(0.0f, fn_7100977c88(player_body, player_base), 0.0f));

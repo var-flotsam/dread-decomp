@@ -4,20 +4,11 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
+#include "game/UnkObject_7101102f3c.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkAreaOfInterest_b67a2 {
-    void** vtable;
-
-    bool vf_0x50(const CVector2D* point) {
-        return reinterpret_cast<bool (*)(UnkAreaOfInterest_b67a2*, const CVector2D*)>(vtable[0x50 / 8])(this, point);
-    }
-};
-
-UnkAreaOfInterest_b67a2* fn_7101102f3c(void* ai);
 
 struct UnkAreaOfInterestCondition_b67a2 {
     u8 pad_0x0[0x18];
@@ -25,7 +16,7 @@ struct UnkAreaOfInterestCondition_b67a2 {
 };
 
 bool CIsTargetInsideAreaOfInterestCondition_CheckTargetInsideArea(UnkAreaOfInterestCondition_b67a2* self) {
-    UnkAreaOfInterest_b67a2* area = fn_7101102f3c(self->owner->field_0x240);
+    UnkObject_7101102f3c* area = fn_7101102f3c(self->owner->field_0x240);
     UnkActor* target = fn_7100d7c990(self->owner);
     CVector2D point;
     f32 x = target->field_0x44;

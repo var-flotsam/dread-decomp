@@ -10,20 +10,12 @@
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkSweep2D.h"
+#include "game/UnkSweep2DFromPoints.h"
 #include "game/UnkTU367.h"
 #include "types.h"
 
 using base::global::CRntVector;
 using base::math::CVector2D;
-
-// The sweep handed to the probe, with its direction (end - start).
-struct UnkClimbSweep_l315a18 {
-    UnkVec2Result start;
-    UnkVec2Result end;
-    UnkVec2Result delta;
-    UnkClimbSweep_l315a18(const UnkVec2Result& s, const UnkVec2Result& e)
-        : start(s), end(e), delta(e.x - s.x, e.y - s.y) {}
-};
 
 // The probe's result: no cell (0xffff), no side (0xff), points cleared.
 struct UnkClimbProbeResult_l315a18 {
@@ -142,9 +134,10 @@ bool fn_7100315a18(const UnkClimbStep_l315a18* self, const UnkNavMeshCell* cell,
         f32 reach = *self->rise * 2.0f + *self->height * 2.0f;
         const UnkVec2Result middle(sum.x * 0.5f, sum.y * 0.5f);
         const CVector2D up = {0.0f, 1.0f};
-        UnkClimbSweep_l315a18 sweep(middle, UnkVec2Result(middle.x + reach * up.x, middle.y + reach * up.y));
+        const UnkSweep2D sweep =
+            UnkSweep2DFromPoints(middle, UnkVec2Result(middle.x + reach * up.x, middle.y + reach * up.y));
         UnkClimbProbeResult_l315a18 result;
-        if (fn_7100ebfa7c(NavMeshManager(), reinterpret_cast<const UnkSweep2D*>(&sweep),
+        if (fn_7100ebfa7c(NavMeshManager(), &sweep,
                           reinterpret_cast<Result*>(&result), 0.0f, *self->flags, -1.0f))
             return false;
         *self->rise = 0.0f;

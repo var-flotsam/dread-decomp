@@ -21,7 +21,7 @@
 #include "game/CCollisionComponent.h"
 #include "game/CGunComponent.h"
 #include "game/UnkActor.h"
-#include "game/UnkHitWithoutRefs.h"
+#include "game/UnkHitObject_7101a23080.h"
 #include "game/UnkQueryBox.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2523.h"
@@ -262,24 +262,6 @@ struct UnkTempList_l31acdc : base::global::CRntVector<T*> {
     ~UnkTempList_l31acdc() { this->Free(); }
 };
 
-// The query's result: the nearest hit from the origin, when one is found.
-struct UnkSegmentHitQuery_l31acdc {
-    void** vtable;
-    UnkHitWithoutRefs hit;
-    bool found;  // 0x38
-    u32 field_0x3c;
-    Vector3 origin;  // 0x40
-    u64 field_0x50;
-
-    explicit UnkSegmentHitQuery_l31acdc(Vector3 from) {
-        vtable = g_unk_7101a23080 + 2;
-        found = false;
-        origin = from;
-        field_0x50 = 0;
-    }
-};
-static_assert(__builtin_offsetof(UnkSegmentHitQuery_l31acdc, origin) == 0x40, "layout");
-
 struct UnkHitSegment_l31acdc {
     CVector2D start;
     CVector2D end;
@@ -399,7 +381,8 @@ void fn_710031acdc(UnkMultiLockon_l31a958* ability, UnkRefPtr actor, f32 dt) {
                     for (UnkAimRecord_l31acdc*& record : records) {
                         if (!record || !record->collider || !record->collider->shape)
                             continue;
-                        UnkSegmentHitQuery_l31acdc query(Vector3(from.x, from.y, 0.0f));
+                        // The query's result: the nearest hit from the origin, when one is found.
+                        UnkHitObject_7101a23080 query(CVector3D{from.x, from.y, 0.0f});
                         fn_7100d56604(reinterpret_cast<UnkWorld*>(Tester_l31acdc()),
                                       reinterpret_cast<const UnkQueryBox*>(&segment),
                                       reinterpret_cast<UnkShape_7100d56604*>(record->collider->shape),
@@ -407,7 +390,7 @@ void fn_710031acdc(UnkMultiLockon_l31a958* ability, UnkRefPtr actor, f32 dt) {
                                           &static_cast<const Matrix44&>(fn_71000127c8(
                                               record->collider->vf_0x70(), record->collider->shape->transform)))),
                                       &query, 0);
-                        if (query.found) {
+                        if (query.field_0x38) {
                             UnkAimCollider_l31acdc* collider = record->collider;
                             hits.PushBack(collider);
                         }

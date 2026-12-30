@@ -8,19 +8,8 @@
 #include "UnkTempIterValue_b44.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
-#include "game/UnkTU85.h"
+#include "base/reflection/UnkRecordB0_b44a1.h"
 #include "types.h"
-
-struct UnkRecordB0_b44a1;
-// As src/game_s1/fn_71000dbc34.cpp declares it.
-void fn_7100097d18(void* self, void* other);
-
-struct UnkRecordB0_b44a1 {
-    u64 words[0xb0 / 8];
-
-    UnkRecordB0_b44a1(UnkRecordB0_b44a1&& other) { fn_7100097d18(this, &other); }
-    ~UnkRecordB0_b44a1() { fn_71000e70c4(this); }
-};
 
 using UnkKeyedB0Array_b44a1 = base::global::CRntSmallDictionary<u64, UnkRecordB0_b44a1>;
 

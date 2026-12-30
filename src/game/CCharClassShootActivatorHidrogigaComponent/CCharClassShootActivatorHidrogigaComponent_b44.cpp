@@ -7,6 +7,7 @@
 #include "base/CountedRef.h"
 #include "game/CCharClassShootActivatorHidrogigaComponent.h"
 #include "base/UnkDestructors.h"
+#include "game/UnkShootActivatorHidrogigaComponent_7100897458.h"
 #include "game/UnkTU437.h"
 #include "types.h"
 
@@ -21,23 +22,16 @@ using UnkRef = base::UnkRefPtrMember;
 struct UnkHidrogigaPart_b44a2;
 void fn_71008a1598(UnkHidrogigaPart_b44a2* part, bool on);
 
-struct UnkHidrogigaActivator_b44a2 {
-    u8 pad_0x0[0x5c8];
-    u8 source[0x28];
-    u32 state;
-    u32 pad_0x5f4;
-    base::CountedRef handle;
-};
-
-void fn_7100897458(UnkHidrogigaActivator_b44a2* self) {
+void fn_7100897458(UnkHidrogigaActivator_b44a2* object) {
+    auto* self = reinterpret_cast<UnkShootActivatorHidrogigaComponent_7100897458*>(object);
     if (self->state == 1) {
         {
-            UnkRef fresh = fn_7100353be8(self->source);
-            fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
+            UnkRef fresh = fn_7100353be8(self->field_0x5c8);
+            fn_710031d208(&self->field_0x5f8, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }
-    auto* c = static_cast<UnkCounted_b44a2*>(self->handle.ptr);
+    auto* c = static_cast<UnkCounted_b44a2*>(self->field_0x5f8.ptr);
     if (!c || !c->field_0x10)
         return;
     asm("" ::: "memory");  // the original reloads the object after the test

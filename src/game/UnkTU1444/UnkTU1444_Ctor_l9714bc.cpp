@@ -8,22 +8,8 @@
 #include "game/UnkTU1440.h"
 #include "game/UnkTU1444.h"
 #include "game/UnkTU376.h"
+#include "game/behaviortree/UnkOptVec3_l5a5b98.h"
 #include "types.h"
-
-// A point that may be unset.
-struct UnkOptionalPoint_l9714bc {
-    f32 x;
-    f32 y;
-    f32 z;
-    bool set;
-
-    void Clear() {
-        x = 0.0f;
-        y = 0.0f;
-        z = 0.0f;
-        set = false;
-    }
-};
 
 struct UnkEvent_l9714bc {
     void** vtable;
@@ -32,8 +18,8 @@ struct UnkEvent_l9714bc {
     u8 pad_0xd[7];
     bool field_0x14;
     u8 pad_0x15[3];
-    UnkOptionalPoint_l9714bc field_0x18;
-    UnkOptionalPoint_l9714bc field_0x28;
+    UnkOptVec3_l5a5b98 field_0x18;  // a point that may be unset
+    UnkOptVec3_l5a5b98 field_0x28;  // a point that may be unset
     u32 mode;  // 0x38
     u8 pad_0x3c[4];
     alignas(8) u8 payload[0x100];  // 0x40

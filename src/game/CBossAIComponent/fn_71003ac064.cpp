@@ -18,16 +18,6 @@
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 
-struct UnkBossGameLink_l3ac064 : UnkGrownSetBase {
-    void* owner;
-
-    UnkBossGameLink_l3ac064() {
-        vtable = g_unk_7101a20950 + 2;
-        owner = nullptr;
-    }
-};
-static_assert(sizeof(UnkBossGameLink_l3ac064) == 0x40, "layout");
-
 struct UnkBossAI_l3ac064 {
     void** vtable;
     u8 pad_0x8[0x146c8 - 0x8];
@@ -39,10 +29,10 @@ struct UnkBossAI_l3ac064 {
     base::math::CVector3D landmark_pos_0;
     bool landmark_found_1;
     base::math::CVector3D landmark_pos_1;
-    f32 near_limit_time;                          // 0x14724
-    UnkBossGameLink_l3ac064 wpBossCamera;         // 0x14728
-    UnkBossGameLink_l3ac064 wpBossCameraFloorLandmark;
-    UnkBossGameLink_l3ac064 wpBossCameraCeilingLandmark;
+    f32 near_limit_time;                         // 0x14724
+    UnkGrownSet<g_unk_7101a20950> wpBossCamera;  // 0x14728
+    UnkGrownSet<g_unk_7101a20950> wpBossCameraFloorLandmark;
+    UnkGrownSet<g_unk_7101a20950> wpBossCameraCeilingLandmark;
     bool field_0x147e8;
     bool field_0x147e9;
     f32 field_0x147ec;
@@ -64,9 +54,9 @@ struct UnkBossAI_l3ac064 {
     u8 pad_0x148ec[0x4];
     u8 life_bar[0x18];                         // 0x148f0
     void* field_0x14908;
-    UnkBossGameLink_l3ac064 wpStartCombatCheckpointStartPoint;    // 0x14910
-    UnkEmptyStrId id;                 // 0x14950
-    UnkBossGameLink_l3ac064 wpDeadCheckpointStartPoint;    // 0x14958
+    UnkGrownSet<g_unk_7101a20950> wpStartCombatCheckpointStartPoint;  // 0x14910
+    UnkEmptyStrId id;                                                 // 0x14950
+    UnkGrownSet<g_unk_7101a20950> wpDeadCheckpointStartPoint;         // 0x14958
     bool bSaveGameOnAfterDead;
 };
 static_assert(__builtin_offsetof(UnkBossAI_l3ac064, near_limit_time) == 0x14724, "layout");
@@ -86,9 +76,9 @@ void fn_71003ac064(UnkBossAI_l3ac064* self) {
     self->landmark_found_1 = false;
     self->landmark_pos_1 = {};
     self->near_limit_time = 0.0f;
-    new (&self->wpBossCamera) UnkBossGameLink_l3ac064;
-    new (&self->wpBossCameraFloorLandmark) UnkBossGameLink_l3ac064;
-    new (&self->wpBossCameraCeilingLandmark) UnkBossGameLink_l3ac064;
+    new (&self->wpBossCamera) UnkGrownSet<g_unk_7101a20950>;
+    new (&self->wpBossCameraFloorLandmark) UnkGrownSet<g_unk_7101a20950>;
+    new (&self->wpBossCameraCeilingLandmark) UnkGrownSet<g_unk_7101a20950>;
     self->field_0x147e8 = true;
     self->field_0x147e9 = false;
     self->field_0x147ec = 0.0f;
@@ -107,8 +97,8 @@ void fn_71003ac064(UnkBossAI_l3ac064* self) {
     self->field_0x148e8 = 0;
     fn_710035d4e0(self->life_bar);
     self->field_0x14908 = nullptr;
-    new (&self->wpStartCombatCheckpointStartPoint) UnkBossGameLink_l3ac064;
+    new (&self->wpStartCombatCheckpointStartPoint) UnkGrownSet<g_unk_7101a20950>;
     new (&self->id) UnkEmptyStrId;
-    new (&self->wpDeadCheckpointStartPoint) UnkBossGameLink_l3ac064;
+    new (&self->wpDeadCheckpointStartPoint) UnkGrownSet<g_unk_7101a20950>;
     self->bSaveGameOnAfterDead = true;
 }

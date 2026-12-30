@@ -31,6 +31,7 @@
 #include "game/UnkNamedObject.h"
 #include "game/UnkNamedObjectNode.h"
 #include "game/UnkNamedUser.h"
+#include "game/UnkObject_7101d4b5a0.h"
 #include "game/UnkPtrList.h"
 #include "game/UnkPtrListNode.h"
 #include "game/UnkScenario_l19fe50.h"
@@ -918,16 +919,6 @@ void fn_7100deac9c(UnkGameManager* manager, const CRntString& mode) {
 #include "base/UnkHashStream.h"
 #include "base/UnkRegistry.h"
 
-// The registry the operation reports an I/O error to (created on first use) and the empty id it
-// compares the current entry's name with (a static of the registry's unit, built from "").
-// The object at the registry's +0x50: its vf_0x18 gives the current entry's name.
-struct UnkRegistryCurrent {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual const CStrId& vf_0x18();
-};
-
 // A profile slot as the operation lists it (0x208 bytes).
 struct UnkProfileEntry {
     CRntString id;  // the profile id
@@ -1072,7 +1063,11 @@ void fn_7100dee46c(UnkGameManager* self) {
     s32 result = op->result;
     if (result == 5 || result == 2) {
         fn_7100000790("guicallbacks.OnASyncOpIOError", "ii", op->kind, result);
-        UnkRegistryCurrent* current = reinterpret_cast<UnkRegistryCurrent*>(Singleton<UnkRegistry_0x70, 0x70, fn_7100087388>(g_unk_7101d4b5a0)->field_0x50);
+        // The registry the operation reports an I/O error to (created on first use) and the empty id it
+        // compares the current entry's name with (a static of the registry's unit, built from "").
+        // The object at the registry's +0x50: its vf_0x18 gives the current entry's name.
+        auto* current = reinterpret_cast<UnkObject_7101d4b5a0*>(
+            Singleton<UnkRegistry_0x70, 0x70, fn_7100087388>(g_unk_7101d4b5a0)->field_0x50);
         CStrId name(current ? current->vf_0x18() : g_unk_7101d592c8);
         void* entry = name.data == g_unk_7101d592c8.data ? nullptr : fn_7100087740(Singleton<UnkRegistry_0x70, 0x70, fn_7100087388>(g_unk_7101d4b5a0), &name);
         fn_7100087dc8(Singleton<UnkRegistry_0x70, 0x70, fn_7100087388>(g_unk_7101d4b5a0), entry, 4);

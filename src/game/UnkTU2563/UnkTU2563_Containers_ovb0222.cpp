@@ -14,33 +14,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::StringPoolEntry;
-using base::global::StringPool;
-
-// A string id built empty and released like a destructor would, but in two steps (the original reloads the id
-// after the decrement).
-struct UnkReleasedStrId_ovb0222 {
-    StringPoolEntry* data;
-
-    UnkReleasedStrId_ovb0222() {
-        data = nullptr;
-        if (!g_string_pool)
-            base::global::EnsureStringPool();
-        data = &g_string_pool->empty;
-    }
-    ~UnkReleasedStrId_ovb0222() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
 
 struct UnkListPair_ovb0222;
 
@@ -134,7 +107,7 @@ void fn_7100e53520(UnkCollection_Minimap_A6_b67* self_, u32 index) {
 // built value-initialised on the stack and inserted under a key (the inserts of src/game/CMinimapData_3.cpp).
 struct UnkKeyedItem_ovb0222 {
     u32 field_0x0 = 0, field_0x4 = 0, field_0x8 = 0, field_0xc = 0;
-    UnkReleasedStrId_ovb0222 name;
+    CStrId name;
     base::global::CRntVector<void*> list0{0xf};
     base::global::CRntVector<void*> list1{0xf};
     f32 min[2] = {__FLT_MAX__, __FLT_MAX__};

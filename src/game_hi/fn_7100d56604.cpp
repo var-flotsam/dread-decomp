@@ -3,15 +3,9 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkLocalQuery.h"
 #include "game/UnkQueryBox.h"
+#include "game/logic/collision/UnkBvhTree.h"
 #include "game/logic/collision/UnkShapeQuery_d56604.h"
 #include "types.h"
-
-struct UnkShape_7100d56604 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual u32 GetType();
-};
 
 struct UnkShape1;
 struct UnkShape2;
@@ -24,7 +18,7 @@ struct UnkShape10_d56604 {
 };
 
 template <class T, u32 Type>
-static inline T* ShapeCast(UnkShape_7100d56604* s) {
+static inline T* ShapeCast(UnkShape* s) {
     return s->GetType() == Type ? reinterpret_cast<T*>(s) : nullptr;
 }
 
@@ -41,7 +35,9 @@ using UnkQueryShape10_d56604 = UnkFlags_d56604 (*)(UnkShape10_d56604* shape, con
 
 // NON_MATCHING(minor): in the inline type-0x10 case the local box translation, the query object's
 // field stores and the vtable load are scheduled in a different order; same instructions otherwise.
-UnkFlags_d56604 fn_7100d56604(UnkWorld* self, const UnkQueryBox* box, UnkShape_7100d56604* shape, const UnkMtx34* xf, void* arg, u32 arg2) {
+UnkFlags_d56604 fn_7100d56604(UnkWorld* self, const UnkQueryBox* box, UnkShape_7100d56604* shape_, const UnkMtx34* xf,
+                             void* arg, u32 arg2) {
+    UnkShape* shape = reinterpret_cast<UnkShape*>(shape_);
     switch (shape->GetType()) {
     case 1:
         return fn_7100d56cec(self, box, ShapeCast<UnkShape1, 1>(shape), xf, arg);

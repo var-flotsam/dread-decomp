@@ -7,6 +7,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/StrIdInline.h"
+#include "game/UnkIdString_710007eb20.h"
 #include "game/UnkTU112.h"
 #include "game/UnkTU57.h"
 #include "types.h"
@@ -33,17 +34,6 @@ UnkTunableWriteLine_l13d35c* fn_7100133194(UnkTunableWriteList_l13d35c* list);  
 
 // This unit's two fixed ids: the line end and the separator line.
 extern CStrId g_unk_710b3726f8[2] __attribute__((visibility("hidden")));
-
-// An id's text as a string (fn_710007eb20), destroyed as one.
-struct UnkIdText_l13d35c {
-    alignas(8) u8 storage[sizeof(CRntString)];
-
-    CRntString* Str() { return reinterpret_cast<CRntString*>(storage); }
-    explicit UnkIdText_l13d35c(const CStrId& id) {
-        CRntString_ConstructFromStrId(Str(), reinterpret_cast<const UnkPooledStrId*>(&id));
-    }
-    ~UnkIdText_l13d35c() { CRntString_Destroy(Str()); }
-};
 
 // Appends an id's text, counting the read.
 static inline void AppendId(CRntString* line, const CStrId& id) {
@@ -84,7 +74,7 @@ void WriteGroupedIdValueLinesToFile(UnkNoArg, UnkTunableWriteList_l13d35c* list,
             AppendId(&comment, newline);
             Write(file, comment);
         }
-        UnkIdText_l13d35c line(it->id);
+        UnkIdString_710007eb20 line(it->id);
         CRntString_AppendCString(line.Str(), " = ");
         CRntString_Append(line.Str(), &it->value);
         AppendId(line.Str(), newline);

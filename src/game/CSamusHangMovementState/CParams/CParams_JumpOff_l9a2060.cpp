@@ -126,7 +126,7 @@ struct UnkHangState_l9a2060 {
 };
 static_assert(__builtin_offsetof(UnkHangState_l9a2060, link) == 0x1b8, "layout");
 
-// The pose fn_71009788f4 sets up (an UnkMoveState_l9788f4).
+// The pose fn_71009788f4 sets up (a MovementStep, game/MovementStep.h).
 struct UnkHangPose_l9a2060 {
     u32 words[0x118 / 4];
 };

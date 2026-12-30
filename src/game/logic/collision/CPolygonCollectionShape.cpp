@@ -23,6 +23,7 @@
 #include "game/UnkTileOutlineList.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "game/logic/collision/CShape.h"
+#include "game/logic/collision/UnkPolygonCollectionShape_b42a3.h"
 #include "game/logic/collision/UnkPolygonTreeNode.h"
 #include "game/malloc.h"
 #include "game/logic/collision/UnkColliderResult.h"
@@ -475,21 +476,12 @@ UnkColliderResult fn_7100d658e0(UnkPolygonCollection2D* self, const UnkShape8Geo
 
 // ---- fn_7100d62b04: the shape's constructor ----
 
-struct UnkPolygonCollectionShapeView {
-    char* vtable;
-    u8 base_0x8[0xa0];  // the shape base, built by fn_7100d6bfd8
-    UnkTileOutlineList outlines;      // 0xa8
-    bool field_0xe8;
-    base::global::CRntVector<u64> field_0xf0;  // allocation flags 7
-};
-static_assert(__builtin_offsetof(UnkPolygonCollectionShapeView, field_0xf0) == 0xf0, "UnkPolygonCollectionShapeView layout");
-
 // NON_MATCHING(functional): Operations differ from the original (the same stores, paired and ordered differently: the original stores the array pointer alone and the flag at +0xe8 among the array's fields); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100d62b04(void* block) {
-    UnkPolygonCollectionShapeView* self = static_cast<UnkPolygonCollectionShapeView*>(block);
+    UnkPolygonCollectionShape_b42a3* self = static_cast<UnkPolygonCollectionShape_b42a3*>(block);
     fn_7100d6bfd8(self);
     self->vtable = g_unk_7101aa8b80 + 0x10;
-    fn_7100123eb4(&self->outlines);
+    fn_7100123eb4(reinterpret_cast<UnkTileOutlineList*>(self->field_0xa8));
     self->field_0xe8 = false;
-    new (&self->field_0xf0) base::global::CRntVector<u64>(7);
+    new (&self->field_0xf0) base::global::CRntVector<UnkPolygonElem_b42a3*>(7);
 }

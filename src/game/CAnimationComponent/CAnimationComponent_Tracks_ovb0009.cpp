@@ -21,6 +21,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CComponent.h"
 #include "game/AnimTime.h"
+#include "game/UnkAnimRequest.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCountedDeferredWalk_710117ecb0.h"
 #include "game/UnkFlags_7101176ea8.h"
@@ -111,24 +112,6 @@ static const u64 kMainTrack = 0xf4061ff25a2163d6;
 
 // ---- Requests -------------------------------------------------------------------------------
 
-// What fn_710070df40 and fn_710070dffc are given: the action, its mode, a blend time, a start,
-// a variant index and a mask of timeline layers; the defaults are the global time and start and all layers.
-struct UnkAnimRequest {
-    void* action;
-    UnkFlags_7101176ea8 flags;
-    ActionBlendTime time;
-    AnimTimeRef start;
-    s32 idx;
-    UnkFlags_7101176ea8 layers;
-
-    UnkAnimRequest()
-        : action(nullptr), flags(0), time(g_action_blend_time_zero), start(g_anim_time_ref_start), idx(-1),
-          layers(base::global::timeline::AllLayers().bits) {}
-    UnkAnimRequest(void* a, UnkFlags_7101176ea8 f)
-        : action(a), flags(f), time(g_action_blend_time_zero), start(g_anim_time_ref_start), idx(-1),
-          layers(base::global::timeline::AllLayers().bits) {}
-};
-
 bool CanAnimationTrackAcceptRequest(UnkTrack* track, UnkAnimRequest* request);
 bool fn_710070dffc(UnkTrack* track, UnkAnimRequest* request);
 
@@ -146,12 +129,13 @@ bool fn_7101177044(UnkStruct_7101176ea8* self, void* r, s32 idx, void* data, Unk
     UnkAnimComponent_ovb0009* component = reinterpret_cast<UnkAnimComponent_ovb0009*>(self);
     if (component->field_0x4ba)
         return false;
+    // The action, its mode, a blend time, a start, a variant index and a mask of timeline layers.
     UnkAnimRequest request;
-    request.action = r;
+    request.field_0x0 = r;
     request.flags = flags;
-    request.time = time;
-    request.start = start;
-    request.idx = idx;
+    request.field_0x10 = time;
+    request.field_0x20 = start;
+    request.field_0x2c = idx;
     request.layers = c;
     if (!fn_710024fbc8(component))
         request.flags.value |= 0x2000;
@@ -168,7 +152,7 @@ bool fn_7101178394(UnkAnimComponent_ovb0009* self, u64 key, void* id, const u32*
         return false;
     void* action = fn_7101176d34(reinterpret_cast<UnkStruct_7101176ea8*>(self), id);
     UnkAnimRequest request;
-    request.action = action;
+    request.field_0x0 = action;
     request.flags = *flags;
     return CanAnimationTrackAcceptRequest((*self->tracks->field_0xc8.Find(key))->field_0x70, &request);
 }

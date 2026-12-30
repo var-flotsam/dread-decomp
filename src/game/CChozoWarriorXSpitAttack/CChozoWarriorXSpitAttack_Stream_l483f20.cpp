@@ -8,6 +8,7 @@
 #include "base/core/CAsset.h"
 #include "base/UnkStrIdPathRecord_b48.h"
 #include "base/global/CStrId.h"
+#include "base/global/UnkOneStepStrIdMember.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Matrix44.h"
@@ -30,8 +31,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::StringPool;
-using base::global::StringPoolEntry;
 using base::math::Matrix44;
 using base::math::Vector3;
 
@@ -192,22 +191,6 @@ struct UnkSpit_l483f20 {
 };
 static_assert(__builtin_offsetof(UnkSpit_l483f20, sound) == 0x98, "layout");
 
-// A string id released in one step (decrement and test together).
-struct UnkSplashSoundId_l483f20 {
-    StringPoolEntry* data;
-
-    ~UnkSplashSoundId_l483f20() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                if (--data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
 struct UnkSplashSoundResource_l483f20 {
     base::core::CAsset* ptr;
 
@@ -220,7 +203,7 @@ struct UnkSplashSoundResource_l483f20 {
 };
 // The sound's name and path with the resource the path resolves to.
 struct UnkSplashSound_l483f20 {
-    UnkSplashSoundId_l483f20 id;
+    UnkOneStepStrIdMember id;
     UnkPathIdTwoStep path;
     UnkSplashSoundResource_l483f20 resource;
 

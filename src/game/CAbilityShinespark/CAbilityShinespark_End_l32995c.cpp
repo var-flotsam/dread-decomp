@@ -2,22 +2,18 @@
 // a request when the spark was in state 4 or 5, switches the state machine (+0x6a0) to state 1, resets the model
 // colours and restores the fade and the name of a cool shinespark.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/StateMachine.h"
 #include "base/global/CStrId.h"
-#include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/ActionInsertRequest.h"
-#include "game/AnimTime.h"
 #include "game/CAbility.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CSamusModelUpdaterComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkCoolShinesparkMask_ovb0137.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkGroundRequestBase_l99db00.h"
+#include "game/UnkStateParams.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
@@ -31,22 +27,6 @@ void fn_710032a3b4(ReflectedObject* ability, const UnkCoolShinesparkMask_ovb0137
 __attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_71726b09a8;
 extern const u8 g_unk_7101648f08[] __attribute__((visibility("hidden")));
 extern const u8 g_unk_7101648f18[] __attribute__((visibility("hidden")));
-
-// The request handed to the movement: which state it asks for is in its vtable.
-struct UnkRequest_l32995c : UnkGroundRequestBase_l99db00 {
-    ActionInsertRequest params;
-    u32 mode;
-    base::math::CVector2D speed;
-    u32 field_0x44;
-
-    UnkRequest_l32995c(const ActionBlendTime& time, const AnimTimeRef& start, void* state_vtable)
-        : params(time, start, base::global::timeline::AllLayers().bits) {
-        mode = 3;
-        speed = base::math::CVector2D();
-        field_0x44 = 0;
-        vtable = state_vtable;
-    }
-};
 
 struct UnkShinesparkMovement_l32995c;
 struct UnkShinesparkMovementVtable_l32995c {
@@ -224,12 +204,10 @@ void fn_710032995c(UnkShinesparkSelf_l32995c* self, s32 reason) {
         if (movement->field_0xf9) {
             if (UnkCollisionObject* object = fn_71008640a4(self->link->actor->collision, &g_unk_71726b09a8))
                 movement->vtable->vf_0x2b0(movement, object);
-            UnkRequest_l32995c request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                       g_unk_7101a22ce8 + 0x10);
+            UnkStateParams request(g_unk_7101a22ce8 + 0x10);
             fn_710031433c(reinterpret_cast<UnkAccessTarget_la70e48*>(movement), &request);
         } else {
-            UnkRequest_l32995c request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                       reinterpret_cast<char*>(g_unk_7101a22d18) + 0x10);
+            UnkStateParams request(reinterpret_cast<char*>(g_unk_7101a22d18) + 0x10);
             fn_710031433c(reinterpret_cast<UnkAccessTarget_la70e48*>(movement), &request);
         }
     }

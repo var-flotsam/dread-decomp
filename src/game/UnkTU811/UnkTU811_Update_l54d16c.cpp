@@ -50,6 +50,7 @@
 #include "game/behaviortree/CEmmySearchingAction.h"
 #include "game/navmesh/CNavMesh.h"
 #include "game/navmesh/UnkNavMeshIdList.h"
+#include "game/navmesh/UnkNavMeshValue_7100a4f1f0.h"
 #include "game_s2/UnkChargeComponent.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -110,7 +111,7 @@ extern CStrId g_unk_71726e2090 __attribute__((visibility("hidden")));           
 // The object a link leads to: a scene object with the key the navigation mesh files it under.
 struct UnkLinked_l54d16c {
     u8 pad_0x0[0x30];
-    void* key;  // 0x30
+    CStrId key;  // 0x30
 };
 
 struct UnkLinkHandle_l54d16c : base::RefCounted {
@@ -168,38 +169,6 @@ static_assert(__builtin_offsetof(UnkNavGroup_l54d16c, marks) == 0xb8, "UnkNavGro
 struct UnkNavGroupName_l54d16c {
     u8 pad_0x0[0x30];
     CStrId name;  // 0x30
-};
-
-// The mesh's edges by key: two arrays side by side.
-struct UnkNavEntry_l54d16c {
-    u8 pad_0x0[0x28];
-};
-
-struct UnkNavEntryMap_l54d16c {
-    UnkNavEntry_l54d16c* entries;  // 0x0
-    void** keys;                   // 0x8
-    u32 count;                     // 0x10
-
-    UnkNavEntry_l54d16c* End() { return &entries[count]; }
-
-    UnkNavEntry_l54d16c* Find(void* const& key) {
-        for (u64 i = 0; i < count; ++i) {
-            if (keys[i] == key)
-                return &entries[i];
-        }
-        return End();
-    }
-
-    // The entry of the key, or null.
-    UnkNavEntry_l54d16c* Get(void* const& key) {
-        UnkNavEntry_l54d16c* entry = Find(key);
-        return entry != End() ? entry : nullptr;
-    }
-};
-
-struct UnkNavMeshView_l54d16c {
-    u8 pad_0x0[0x310];
-    UnkNavEntryMap_l54d16c edges;  // 0x310
 };
 
 struct UnkLife_l54d16c {
@@ -751,7 +720,7 @@ void fn_710054d16c(UnkEmmyAI_l54d16c* self, f32 dt) {
         return;
     }
     // Open the zones the target enters and close those it leaves.
-    auto* mesh = reinterpret_cast<UnkNavMeshView_l54d16c*>(NavManager_l54d16c()->navmesh);
+    auto* mesh = reinterpret_cast<UnkNavMesh_7100771064*>(NavManager_l54d16c()->navmesh);
     UnkActor_l54d16c* visitor;
     if (mesh && (visitor = TargetOf(self->actor))) {
         UnkZone_l54d16c** end = self->zones.zones.data + self->zones.zones.count;
@@ -778,7 +747,9 @@ void fn_710054d16c(UnkEmmyAI_l54d16c* self, f32 dt) {
                     for (UnkLink_l54d16c* edge = zone->edges.data; edge != edges_end; ++edge) {
                         if (!edge->Get())
                             continue;
-                        UnkNavEntry_l54d16c* entry = mesh->edges.Get(edge->Get()->key);
+                        // The mesh's edges, by key.
+                        base::global::CRntVector<UnkIdKindKey>* entry =
+                            GetValue_7100a4f1f0(mesh, edge->Get()->key);
                         if (!entry)
                             continue;
                         if (!(*it)->active)

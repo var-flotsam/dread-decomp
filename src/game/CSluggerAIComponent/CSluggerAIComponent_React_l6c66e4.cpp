@@ -15,7 +15,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU2702.h"
-#include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/UnkTurnQueryClear.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -27,39 +27,6 @@ struct UnkWarLotusAI;
 // The two facings the query turns the owner to.
 __attribute__((visibility("hidden"))) extern const CVector3D g_unk_710164a768;
 __attribute__((visibility("hidden"))) extern const CVector3D g_unk_710164a774;
-
-// The block sent to the owner's +0x298 to turn it (vtable g_unk_7101a24b58).
-struct UnkSluggerTurnQuery_l6c66e4 {
-    void** vtable;
-    CVector3D field_0x8;
-    u8 field_0x14;
-    u8 pad_0x15[7];
-    u8 field_0x1c;
-    u8 pad_0x1d[3];
-    u64 field_0x20;
-    u64 field_0x28;
-    u8 field_0x30;
-    u8 pad_0x31[3];
-    u32 field_0x34;
-
-    UnkSluggerTurnQuery_l6c66e4() {
-        vtable = g_unk_7101a24b58 + 2;
-        field_0x1c = 0;
-        field_0x34 = 0;
-        field_0x20 = 0;
-        field_0x28 = 0;
-        field_0x30 = 0;
-        field_0x8.x = 0.0f;
-        field_0x8.y = 0.0f;
-        field_0x8.z = 0.0f;
-        field_0x14 = 0;
-    }
-    // Turns the actor the way `dir` points.
-    void Set(const CVector3D& dir) {
-        field_0x8 = dir;
-        field_0x14 = 1;
-    }
-};
 
 struct UnkSluggerAction_l6c66e4 {
     u8 pad_0x0[0x30];
@@ -165,9 +132,12 @@ void fn_71006c66e4(UnkSluggerAI_l6c66e4* self, UnkActor* actor) {
     if (behind && sent) {
         UnkSluggerOwner_l6c66e4* body = self->owner;
         if (void* facing = body->facing) {
-            UnkSluggerTurnQuery_l6c66e4 query;
+            // The block sent to the owner's +0x298 to turn it (vtable g_unk_7101a24b58).
+            UnkTurnQuery query;
+            ClearTurnQuery(&query);
             const base::math::Matrix44& n = fn_710002614c(&body->transform);
-            query.Set(n.m[2] >= 0.0f ? g_unk_710164a768 : g_unk_710164a774);
+            query.field_0x8 = n.m[2] >= 0.0f ? g_unk_710164a768 : g_unk_710164a774;
+            query.field_0x14 = 1;
             fn_71006f4b0c(facing, &query, 0);
         }
     }

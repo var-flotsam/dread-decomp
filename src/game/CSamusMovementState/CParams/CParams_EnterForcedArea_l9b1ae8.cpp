@@ -11,6 +11,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkAnimationLink.h"
 #include "game/UnkBvhBox.h"
+#include "game/UnkColliderBounds.h"
 #include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTU437.h"
@@ -19,22 +20,6 @@
 
 using base::global::CRntVector;
 using base::reflection::ReflectedObject;
-
-// As src/game/CForcedMovementAreaComponent/CForcedMovementAreaComponent_Area_ovb0124.cpp declares them.
-// A collider whose bounds (+0x40) are refreshed through slot 0x98 while its flag at +0x60 is set.
-struct UnkAreaCollider_ovb0124 {
-    void** vtable;
-    u8 pad_0x8[0x38];
-    UnkBvhBox bounds;  // 0x40
-    u8 pad_0x50[0x10];
-    bool dirty;  // 0x60
-
-    const UnkBvhBox& Bounds() {
-        if (dirty)
-            reinterpret_cast<void (*)(UnkAreaCollider_ovb0124*)>(vtable[0x98 / 8])(this);
-        return bounds;
-    }
-};
 
 struct UnkForcedAreaBounds_ovb0124;
 struct UnkAreaBox_ovb0124;
@@ -81,11 +66,11 @@ void fn_71009b1ae8(UnkSlideState_ovb0004* state, const u64*) {
     f32 x = world.m[3];
     f32 y = world.m[7];
 
-    auto* shape = reinterpret_cast<UnkAreaCollider_ovb0124*>(fn_7100976588(self->owner->movement));
+    auto* shape = reinterpret_cast<UnkCollider*>(fn_7100976588(self->owner->movement));
     if (!shape)
         return;
     // The shape's bounds, centred on the moved position.
-    const UnkBvhBox& bounds = shape->Bounds();
+    const UnkCollider& bounds = UnkColliderWithBounds(shape);
     f32 min_x = bounds.minX, min_y = bounds.minY, max_x = bounds.maxX, max_y = bounds.maxY;
     f32 dx = x - (min_x + max_x) * 0.5f;
     f32 dy = y - (min_y + max_y) * 0.5f;

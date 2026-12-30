@@ -131,18 +131,6 @@ static_assert(__builtin_offsetof(UnkMinimapItem, size_modifiers) == 0x2ec, "UnkM
 using UnkMinimapCamera = UnkSceneObject;
 using UnkMinimapCameraSub = UnkSceneObjectSub;
 
-// A vector of pointers (with a capacity and more after the count; 0x28 bytes).
-template <class T>
-struct UnkMinimapPtrVector {
-    T** data;
-    u32 count;
-    u8 unk_0xc[0x1c];
-
-    T* const* begin() const { return data; }
-    T* const* end() const { return data + count; }
-};
-using UnkMinimapItemList = UnkMinimapPtrVector<UnkMinimapItem>;
-
 // A marker the map draws where its box overlaps the view: a kind (0x10) that picks its colour, the
 // shape it draws (0x18), its box and a word passed along.
 struct UnkMinimapMarker_CMinimapManager {
@@ -262,11 +250,11 @@ struct UnkMinimapOwner {
     u8 unk_0xd63fd0[0x1f0];
     f32 field_0xd641c0;
     u8 unk_0xd641c4[0x1c];
-    UnkMinimapPtrVector<UnkMinimapMarker_CMinimapManager> markers;
+    base::global::CRntVector<UnkMinimapMarker_CMinimapManager*> markers;
     u8 unk_0xd64208[0xc0];
     base::global::CRntVector<base::global::CStrId> hidden_kinds;
     u8 unk_0xd642f0[0x28];
-    UnkMinimapItemList pass_items[2];
+    base::global::CRntVector<UnkMinimapItem*> pass_items[2];
     u8 unk_0xd64368[0x50];
     UnkMinimapArray<UnkMinimapRegion> regions;
     u8 unk_0xd643d0[0x14];

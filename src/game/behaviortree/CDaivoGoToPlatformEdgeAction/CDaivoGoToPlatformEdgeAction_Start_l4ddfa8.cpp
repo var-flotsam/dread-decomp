@@ -11,6 +11,7 @@
 #include "game/UnkTU2702.h"
 #include "game/UnkVec3fOps.h"
 #include "game_s2/UnkParams.h"
+#include "game_s2/UnkParamsBase_71006f4b0c.h"
 #include "reflected/CAIGotoPointNavigationState/SPointTarget.h"
 #include "types.h"
 
@@ -26,29 +27,9 @@ struct UnkPointTarget_l4ddfa8 {
     Vector3 pos;
 };
 
-// The parameter block's options: a value and whether it was given.
-template <class T>
-struct UnkOption_l4ddfa8 {
-    T value;
-    bool set;
-
-    UnkOption_l4ddfa8() : set(false) {}
-    void Set(T v) {
-        value = v;
-        set = true;
-    }
-};
-
 struct UnkOptionVec_l4ddfa8 : Vector3 {
     UnkOptionVec_l4ddfa8() : Vector3(0.0f, 0.0f, 0.0f) {}
     UnkOptionVec_l4ddfa8(const Vector3& o) : Vector3(o) {}
-};
-
-struct UnkOptionCallback_l4ddfa8 {
-    void* context;
-    void (*fn)();
-
-    UnkOptionCallback_l4ddfa8() : context(nullptr), fn(nullptr) {}
 };
 
 struct UnkOptionValue_l4ddfa8 : UnkReflValue {
@@ -75,9 +56,9 @@ struct UnkOptionValue_l4ddfa8 : UnkReflValue {
 // What every kind of block has.
 struct UnkParamsBase_l4ddfa8 {
     void** vtable;
-    UnkOption_l4ddfa8<UnkOptionVec_l4ddfa8> facing;  // 0x8
-    UnkOption_l4ddfa8<f32> field_0x18;
-    UnkOptionCallback_l4ddfa8 on_end;  // 0x20
+    UnkParamsOption_71006f4b0c<UnkOptionVec_l4ddfa8> facing;  // 0x8
+    UnkParamsOption_71006f4b0c<f32> field_0x18;
+    UnkParamsFunction_71006f4b0c on_end;  // 0x20
     bool has_on_end;                   // 0x30
     u32 kind;
 
@@ -92,13 +73,13 @@ struct UnkGotoParams_l4ddfa8 : UnkParamsBase_l4ddfa8 {
     bool has_field_0x3d;
     bool field_0x3f;
     bool has_field_0x3f;
-    UnkOptionCallback_l4ddfa8 field_0x48;
+    UnkParamsFunction_71006f4b0c field_0x48;
     bool has_field_0x48;  // 0x58
     u8 pad_0x59[0xf];
     bool has_field_0x60;  // 0x68
     bool field_0x69;
     bool has_field_0x69;
-    UnkOption_l4ddfa8<UnkOptionValue_l4ddfa8> target;  // 0x70
+    UnkParamsOption_71006f4b0c<UnkOptionValue_l4ddfa8> target;  // 0x70
 
     UnkGotoParams_l4ddfa8()
         : UnkParamsBase_l4ddfa8(g_unk_7101a25b38 + 2), has_field_0x38(false), has_field_0x3d(false),
@@ -149,7 +130,7 @@ struct UnkDaivoGoToPlatformEdgeAction_l4ddfa8 {
     Vector3 goal;    // 0x2c
     Vector3 facing;  // 0x38
     u8 pad_0x44[0x4];
-    UnkOptionCallback_l4ddfa8 on_end;  // 0x48
+    UnkParamsFunction_71006f4b0c on_end;  // 0x48
     Vector3 target_move;               // 0x58, how the target moved, kept while it can't be reached
 };
 

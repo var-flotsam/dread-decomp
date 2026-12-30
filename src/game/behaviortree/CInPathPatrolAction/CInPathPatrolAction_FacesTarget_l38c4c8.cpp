@@ -17,11 +17,12 @@
 #include "game/UnkFacingSource.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHitSegment2D.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU365.h"
 #include "game/UnkVec3fOps.h"
 #include "game/logic/collision/COBoxShape2D.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -29,38 +30,9 @@ using base::math::CVector3D;
 using base::math::Vector3;
 using base::spatial::COBox2D;
 
-// The segment query's callback object: the closest hit and the segment's origin.
-struct UnkPatrolSegmentQuery_l38c4c8 {
-    void** vtable;
-    UnkBallHit_l5cf2e8 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkPatrolSegmentQuery_l38c4c8(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkPatrolSegmentQuery_l38c4c8() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-// The shape that was hit: vf_0x18 gives its kind; kind 0x10 holds polygons at +0xa8.
-struct UnkPatrolShape_l38c4c8 {
-    void** vtable;
-    u8 pad_0x8[0xa0];
-    u8 polygons[0x10];  // 0xa8
-
-    s32 Kind() { return reinterpret_cast<s32 (*)(UnkPatrolShape_l38c4c8*)>(vtable[0x18 / 8])(this); }
-};
-
 struct UnkPatrolEntity_l38c4c8 {
     u8 pad_0x0[0x158];
-    UnkPatrolShape_l38c4c8* shape;
+    UnkShape_ee29a0* shape;
 };
 
 struct UnkPatrolCollider_l38c4c8 : base::RefCounted {
@@ -120,8 +92,8 @@ static inline f32 AngleBetween(const CVector3D& a, const CVector3D& b) {
 }
 
 // The shape that was hit when it is of `kind`, otherwise null.
-static inline UnkPatrolShape_l38c4c8* ShapeOfKind(const UnkBallHit_l5cf2e8& hit, s32 kind) {
-    UnkPatrolShape_l38c4c8* shape = static_cast<UnkPatrolCollider_l38c4c8*>(hit.object.ptr)->entity->shape;
+static inline UnkShape_ee29a0* ShapeOfKind(const UnkBallHit_l5cf2e8& hit, s32 kind) {
+    UnkShape_ee29a0* shape = static_cast<UnkPatrolCollider_l38c4c8*>(hit.object.ptr)->entity->shape;
     return shape->Kind() == kind ? shape : nullptr;
 }
 
@@ -152,12 +124,12 @@ bool fn_710038c4c8(UnkInPathPatrolAction_l38c4c8* self) {
             fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
         CVector2D up = {m.m[1], m.m[5]};
         UnkHitSegment2D segment(from, from - up * (self->owner->field_0x37c + 50.0f));
-        UnkPatrolSegmentQuery_l38c4c8 query(Position(self->owner));
+        UnkNearestHitQuery<UnkBallHit_l5cf2e8> query(Position(self->owner));
         UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
         if (fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
-            if (UnkPatrolShape_l38c4c8* shape = ShapeOfKind(query.hit, 0x10)) {
+            if (auto* shape = static_cast<UnkPolygonShape_ee29a0*>(ShapeOfKind(query.hit, 0x10))) {
                 UnkSegment2D edge =
-                    fn_710012436c(reinterpret_cast<const UnkPolygonCollection2D*>(shape->polygons), query.hit.id);
+                    fn_710012436c(reinterpret_cast<const UnkPolygonCollection2D*>(&shape->field_0xa8), query.hit.id);
                 UnkVec2Result normal = fn_7100125e78(&edge);
                 f32 slope = AngleBetween(CVector3D{normal.x, normal.y, 0.0f}, CVector3D{0.0f, 1.0f, 0.0f});
                 SetOBox2DAngleAndRebuildAxes(&box, slope + box.angle);

@@ -5,25 +5,16 @@
 // (fn_71007d7724).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCentralUnitAIComponent.h"
+#include "game/UnkLinkBlock_7101a33fa0.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
 #include "base/global/CRntVector.h"
 
-struct UnkThermalDeviceList {
-    void** vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    u32 field_0x18;
-    bool field_0x1c;
-    u32 field_0x20;
-    base::IAllocator* field_0x28;
-    u32 field_0x30;
-    u64 field_0x38;
-    u64 field_0x40;
-};
+struct UnkThermalDeviceList;
 
-void fn_7100a94384(UnkThermalDeviceList* self) {
+void fn_7100a94384(UnkThermalDeviceList* block) {
+    auto* self = reinterpret_cast<UnkLinkBlock_7101a33fa0*>(block);
     *self = {};
     self->vtable = g_unk_7101a20998 + 2;
     self->field_0x8 = 0;

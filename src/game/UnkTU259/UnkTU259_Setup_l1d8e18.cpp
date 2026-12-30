@@ -2,6 +2,7 @@
 // from the screen, the target sizes and the two given factors.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/tunable/CTunable.h"
+#include "game/UnkBlock_710014d150.h"
 #include "game/UnkTU151.h"
 #include "game/UnkTU179.h"
 #include "game/UnkTU259.h"
@@ -29,19 +30,10 @@ static_assert(__builtin_offsetof(UnkFilterPasses_l1d8e18, second_ready) == 0x182
 static_assert(__builtin_offsetof(UnkFilterPasses_l1d8e18, third) == 0x1830, "layout");
 static_assert(__builtin_offsetof(UnkFilterPasses_l1d8e18, third_ready) == 0x243d, "layout");
 
-struct UnkViewport_l1d8e18 {
-    u64 origin;
-    u32 width;
-    u32 height;
-    f32 min_depth;
-    f32 max_depth;
-    UnkViewport_l1d8e18() : origin(0), width(0), height(0), min_depth(0.0f), max_depth(1.0f) {}
-};
-
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 u64 fn_71001d8e18(UnkFilterPasses_l1d8e18* self, u64 id, f32 depth, f32 spread) {
-    UnkViewport_l1d8e18 viewport;
-    fn_710015c420(g_unk_716e595ed0, &viewport.width, &viewport.height);
+    UnkBlock_710014d150 viewport;
+    fn_710015c420(g_unk_716e595ed0, &viewport.field_0x8, &viewport.field_0xc);
 
     UnkSetupSub_b0237* first = &self->first;
     fn_710014d150(first, &viewport, 1);
@@ -56,8 +48,8 @@ u64 fn_71001d8e18(UnkFilterPasses_l1d8e18* self, u64 id, f32 depth, f32 spread) 
     f32 view_h = fn_71001d08f4(self->view) * screen_h;
     f32 view[4] = {view_w, view_h, 1.0f / view_w, 1.0f / view_h};
     f32 screen[4] = {screen_w, screen_h, 1.0f / screen_w, 1.0f / screen_h};
-    f32 target_w = static_cast<f32>(viewport.width);
-    f32 target_h = static_cast<f32>(viewport.height);
+    f32 target_w = static_cast<f32>(viewport.field_0x8);
+    f32 target_h = static_cast<f32>(viewport.field_0xc);
     f32 target[4] = {target_w, target_h, 1.0f / target_w, 1.0f / target_h};
     fn_710014cfb4(first, 0, zero);
     fn_710014cfb4(first, 1, view);
@@ -67,7 +59,7 @@ u64 fn_71001d8e18(UnkFilterPasses_l1d8e18* self, u64 id, f32 depth, f32 spread) 
 
     UnkHandle* second_source = g_unk_716e595ed8;
     UnkHandle* third_source = g_unk_716e595ee0;
-    fn_710015c420(second_source, &viewport.width, &viewport.height);
+    fn_710015c420(second_source, &viewport.field_0x8, &viewport.field_0xc);
     UnkSetupSub_b0237* second = &self->second;
     fn_710014d150(second, &viewport, 1);
     UnkSetupSub_b0237* third = &self->third;
@@ -76,15 +68,15 @@ u64 fn_71001d8e18(UnkFilterPasses_l1d8e18* self, u64 id, f32 depth, f32 spread) 
     fn_710014c864(third, third_source, 0);
 
     UnkSetupArg_b0237 arg;
-    arg.a = viewport.origin;
-    arg.b = viewport.width;
-    arg.c = viewport.height;
+    arg.a = viewport.field_0x0;
+    arg.b = viewport.field_0x8;
+    arg.c = viewport.field_0xc;
     fn_710014d17c(second, &arg);
     fn_710014d17c(third, &arg);
     self->second_ready = 1;
     self->third_ready = 1;
 
-    f32 params[4] = {spread / static_cast<f32>(viewport.width), spread / static_cast<f32>(viewport.height),
+    f32 params[4] = {spread / static_cast<f32>(viewport.field_0x8), spread / static_cast<f32>(viewport.field_0xc),
                      depth, 0.0f};
     fn_710014cfb4(second, 0, params);
     fn_710014cfb4(third, 0, params);

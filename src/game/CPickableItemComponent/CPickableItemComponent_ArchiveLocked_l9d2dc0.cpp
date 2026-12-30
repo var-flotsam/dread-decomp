@@ -4,10 +4,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/UnkCloneHelpers.h"
-#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBlackboard.h"
+#include "game/UnkBoolArray_71009d2dc0.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -18,7 +18,6 @@
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
-using base::global::CRntVector;
 using base::global::CStrId;
 using unk_static_init::UnkEnumType;
 
@@ -28,18 +27,6 @@ struct UnkArchiveFlagsTag;
 template <>
 struct base::reflection::UnkFieldTraits<UnkArchiveFlagsTag> {
     static const CType* type() { return reinterpret_cast<const CType*>(&g_type_CRntVector_bool); }
-};
-
-// One flag per scenario; freed on destruction.
-struct UnkFlagList_l9d2dc0 : CRntVector<bool> {
-    UnkFlagList_l9d2dc0() : CRntVector<bool>(0xf) {}
-    ~UnkFlagList_l9d2dc0() {
-        if (data) {
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
 };
 
 // The property's qualified id, built on first use.
@@ -81,7 +68,7 @@ static inline s32 ScenarioIndex(const CStrId& scenario) {
 
 bool fn_71009d2dc0(const CStrId& scenario) {
     CBlackboard* blackboard = &g_unk_7101d47310->field_0x820;
-    UnkFlagList_l9d2dc0 locked;
+    UnkBoolArray_71009d2dc0 locked;  // one flag per scenario
     const CStrId& section_id = FlagsSectionId();
     const CGameBBPropID& name = Qid(g_unk_717275adf0);
     if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id))

@@ -7,6 +7,7 @@
 #include "game/CAccessPointComponent.h"
 #include "game/CBlackboard.h"
 #include "game/CScenario.h"
+#include "game/UnkKeyedValsFindProperty.h"
 #include "game/UnkLink_71007b0e04.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkGameBlackboard.h"
@@ -44,28 +45,6 @@ static inline UnkAccessHandle_la6e354* LinkHandle_la6e354(UnkAccessLink_la6e354*
 }
 
 void CDoorLifeComponent_SetControlledByUsable(UnkDoorLife_b48* self, bool controlled);
-
-// A table of values keyed by property name.
-struct UnkAccessTable_la6e354 {
-    CGameBBPropID* values;
-    u64* keys;
-    u32 count;
-
-    // The value stored under `property`'s name (one past the end when there is none).
-    CGameBBPropID* Find(const UnkProperty& property) {
-        u64 index = 0;
-        u32 n = count;
-        if (n) {
-            u64* k = keys;
-            u64 key = (u64)property.name.data;
-            for (; index != n; ++index) {
-                if (k[index] == key)
-                    break;
-            }
-        }
-        return &values[index];
-    }
-};
 
 struct UnkAccessNode_la6e354 {
     CStrId key;
@@ -113,7 +92,7 @@ struct UnkDefaultIter_la6e354 {
 
 struct UnkAccessPoint_la6e354 {
     u8 pad_0x0[0x4d0];
-    UnkAccessTable_la6e354 used;  // 0x4d0
+    UnkKeyedVals<CGameBBPropID> used;  // 0x4d0
     u8 pad_0x4e8[0x590 - 0x4e8];
     bool unlocked;  // 0x590
     u8 pad_0x591[7];
@@ -128,7 +107,7 @@ struct UnkAccessPoint_la6e354 {
     u8 links[8];     // 0x898
     u32 link_count;  // 0x8a0
     u8 pad_0x8a4[0x938 - 0x8a4];
-    UnkAccessTable_la6e354 opened;  // 0x938
+    UnkKeyedVals<CGameBBPropID> opened;  // 0x938
 
     bool Contains(const CStrId& key) const {
         if (key.data != &g_string_pool->empty && table_count) {
@@ -147,12 +126,12 @@ struct UnkAccessPoint_la6e354 {
 static_assert(__builtin_offsetof(UnkAccessPoint_la6e354, opened) == 0x938, "layout");
 
 // Reads the flag stored under `property` in the current scenario's section; false without a scenario.
-static inline bool ReadSectionFlag(CBlackboard* blackboard, UnkGameManagerSub_0x608* sub, UnkAccessTable_la6e354& table,
-                                   const UnkProperty& property, bool* out) {
+static inline bool ReadSectionFlag(CBlackboard* blackboard, UnkGameManagerSub_0x608* sub,
+                                   UnkKeyedVals<CGameBBPropID>& table, const UnkProperty& property, bool* out) {
     if (!sub)
         return false;
     CStrId section_id = fn_71011a2fbc(sub);
-    CGameBBPropID* value = table.Find(property);
+    CGameBBPropID* value = FindByPropertyName(table, property);
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, section_id))
         fn_710006d11c(s, &value->id, out);
     return true;
@@ -167,7 +146,7 @@ void fn_7100a6e354(UnkAccessPoint_la6e354* self) {
     if (sub) {
         {
             CStrId section_id = fn_71011a2fbc(sub);
-            CGameBBPropID* value = self->used.Find(*reinterpret_cast<UnkProperty*>(g_unk_7172753148));
+            CGameBBPropID* value = FindByPropertyName(self->used, *reinterpret_cast<UnkProperty*>(g_unk_7172753148));
             if (CBlackboard::CSection* s = fn_7101047270(blackboard, section_id))
                 fn_710006d11c(s, &value->id, &self->unlocked);
         }

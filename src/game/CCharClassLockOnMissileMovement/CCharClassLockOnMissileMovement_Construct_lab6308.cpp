@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/StateMachine.h"
 #include "base/UnkCallbackStateFields.h"
 #include "base/UnkCountedArray.h"
 #include "base/global/CRntVector.h"
@@ -22,13 +23,6 @@ struct UnkLockOnMissileMovement;
 void fn_7100ab9218(UnkLockOnMissileMovement* self);
 void fn_7100ab929c(char* p0);
 void fn_7100ab9348();
-
-struct UnkLockOnStateCalls_lab6308 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Enter(u32 previous_id);
-    virtual void Exit(u32 next_id);
-};
 
 struct UnkLockOnMachineCalls_lab6308 {
     virtual void vf_0x0();
@@ -82,12 +76,12 @@ struct UnkLockOnMachine_lab6308 {
         if (!next)
             return;
         if (current) {
-            reinterpret_cast<UnkLockOnStateCalls_lab6308*>(current)->Exit(id);
+            reinterpret_cast<base::State*>(current)->OnLeave(id);
             reinterpret_cast<UnkLockOnMachineCalls_lab6308*>(this)->OnLeaving(current, next);
         }
         previous = current;
         current = next;
-        reinterpret_cast<UnkLockOnStateCalls_lab6308*>(next)->Enter(previous ? previous->id : kNoState);
+        reinterpret_cast<base::State*>(next)->OnEnter(previous ? previous->id : kNoState);
         reinterpret_cast<UnkLockOnMachineCalls_lab6308*>(this)->OnEntered(previous, next);
     }
 

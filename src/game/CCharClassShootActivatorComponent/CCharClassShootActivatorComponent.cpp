@@ -9,21 +9,7 @@
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkTU341.h"
 
-using base::global::StringPoolEntry;
-
-struct UnkCallbackIdList {
-    char* vtable;
-    void* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x1c;
-    u32 flags;
-    base::IAllocator* allocator;
-    u32 field_0x30;
-    void* field_0x38;
-    StringPoolEntry* id;
-};
+struct UnkCallbackIdList;
 
 struct UnkShootCallbackSet {
     char* vtable;
@@ -56,6 +42,6 @@ struct UnkShootCallbackIdSet : UnkShootCallbackSet {
     base::global::CStrId id;
 };
 
-static_assert(sizeof(UnkShootCallbackIdSet) == sizeof(UnkCallbackIdList), "layout");
+static_assert(sizeof(UnkShootCallbackIdSet) == 0x48, "layout");
 
 void fn_7100893dc8(UnkCallbackIdList* self) { new (self) UnkShootCallbackIdSet(); }

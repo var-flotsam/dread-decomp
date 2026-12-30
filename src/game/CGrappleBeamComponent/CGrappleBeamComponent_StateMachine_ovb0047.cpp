@@ -7,25 +7,10 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/CGrappleBeamComponent.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkStateMachine_710091ec2c.h"
 #include "types.h"
 
 using base::reflection::UnkTunable;
-
-struct UnkGrappleSm_ovb0047 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::State* previous, base::State* next);
-    virtual void vf_0x28(base::State* current, base::State* next);
-
-    u64 field_0x8;
-    base::State* current;
-    base::State* previous;
-    base::UnkCountedArray<base::State*, 16> states;
-    u32 pending;
-    bool busy;
-};
 
 struct UnkGrappleSmOwnerObj_ovb0047 {
     u8 pad_0x0[0x220];
@@ -41,7 +26,7 @@ struct UnkGrappleSmOwner_ovb0047 {
     u8 pad_0x0[0x230];
     UnkGrappleSmLink_ovb0047* link;  // 0x230
     u8 pad_0x238[0x480 - 0x238];
-    UnkGrappleSm_ovb0047 machine;
+    UnkStateMachine_710091ec2c machine;
     u8 pad_0x530[0x538 - 0x530];
     f32 length;  // 0x538
     u8 pad_0x53c[0x4];
@@ -52,13 +37,13 @@ struct UnkGrappleSmOwner_ovb0047 {
 };
 static_assert(__builtin_offsetof(UnkGrappleSmOwner_ovb0047, field_0x714) == 0x714, "layout");
 
-static inline bool FindState_ovb0047(UnkGrappleSm_ovb0047* self, u32 id, base::State*& out) {
+static inline bool FindState_ovb0047(UnkStateMachine_710091ec2c* self, u32 id, base::State*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 // Switches to state `id` and clears the pending id (5).
-static inline void SwitchState_ovb0047(UnkGrappleSm_ovb0047* self, u32 id, base::State* current) {
+static inline void SwitchState_ovb0047(UnkStateMachine_710091ec2c* self, u32 id, base::State* current) {
     if (!current || current->id != id) {
         base::State* found;
         base::State* next;
@@ -90,7 +75,7 @@ done:
     self->pending = 5;
 }
 
-static inline void RequestState_ovb0047(UnkGrappleSm_ovb0047* self, u32 id, base::State* current) {
+static inline void RequestState_ovb0047(UnkStateMachine_710091ec2c* self, u32 id, base::State* current) {
     // Stored through a plain u32 pointer: the original rereads the state id after this.
     u32* pending = &self->pending;
     *pending = id;
@@ -101,7 +86,7 @@ static inline void RequestState_ovb0047(UnkGrappleSm_ovb0047* self, u32 id, base
     SwitchState_ovb0047(self, id, current);
 }
 
-static inline void Request_ovb0047(UnkGrappleSm_ovb0047* self, u32 id) {
+static inline void Request_ovb0047(UnkStateMachine_710091ec2c* self, u32 id) {
     u32* pending = &self->pending;
     *pending = id;
     if (id > 4)

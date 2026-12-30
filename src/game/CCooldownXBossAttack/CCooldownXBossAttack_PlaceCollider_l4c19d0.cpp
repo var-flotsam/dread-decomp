@@ -11,6 +11,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkOBoxShape_71004c19d0.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -26,74 +27,6 @@ static inline Vector3 operator+(const Vector3& a, const Vector3& b) {
     return Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
-// An oriented box in the plane: its centre, its two axes, its size and its angle.
-struct UnkBox_l4c19d0 {
-    f32 center_x;  // 0x0
-    f32 center_y;
-    f32 axis_x[2];  // 0x8
-    f32 axis_y[2];  // 0x10
-    f32 length;     // 0x18
-    f32 width;      // 0x1c
-    f32 angle;      // 0x20
-    u32 field_0x24;
-
-    // A box of the given size, centred on the origin and turned by `angle_`.
-    UnkBox_l4c19d0(f32 length_, f32 width_, f32 angle_)
-        : center_x(0.0f), center_y(0.0f), axis_x{cosf(angle_), sinf(angle_)}, axis_y{-sinf(angle_), cosf(angle_)},
-          length(length_), width(width_), angle(angle_), field_0x24(0) {}
-
-    UnkBox_l4c19d0& operator=(const UnkBox_l4c19d0& o) {
-        center_x = o.center_x;
-        center_y = o.center_y;
-        axis_x[0] = o.axis_x[0];
-        axis_x[1] = o.axis_x[1];
-        axis_y[0] = o.axis_y[0];
-        axis_y[1] = o.axis_y[1];
-        length = o.length;
-        width = o.width;
-        field_0x24 = o.field_0x24;
-        angle = o.angle;
-        return *this;
-    }
-};
-
-// A collider's shape; kind 0x40 is the box.
-struct UnkShape_l4c19d0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual s32 vf_0x18();  // the shape's kind
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual void vf_0x68();
-    virtual void vf_0x70(const Vector3* center);
-    virtual void vf_0x78();
-    virtual void vf_0x80();
-    u8 pad_0x8[0xa0];
-};
-
-struct UnkBoxShape_l4c19d0 : UnkShape_l4c19d0 {
-    UnkBox_l4c19d0 box;  // 0xa8
-
-    void SetBox(const UnkBox_l4c19d0& new_box) {
-        box = new_box;
-        vf_0x80();
-    }
-};
-static_assert(__builtin_offsetof(UnkBoxShape_l4c19d0, box) == 0xa8, "layout");
-
-// The shape when it is a box.
-static inline UnkBoxShape_l4c19d0* AsBox_l4c19d0(UnkShape_l4c19d0* shape) {
-    return shape && shape->vf_0x18() == 0x40 ? static_cast<UnkBoxShape_l4c19d0*>(shape) : nullptr;
-}
-
 struct UnkCollider_l4c19d0 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -106,25 +39,12 @@ struct UnkCollider_l4c19d0 {
     virtual void vf_0x40();
     virtual void vf_0x48();
     u8 pad_0x8[0x150];
-    UnkShape_l4c19d0* shape;  // 0x158
+    UnkShape_71004c19d0* shape;  // 0x158
 };
 
 using UnkCreateCollider_l4c19d0 = UnkCollider_l4c19d0* (*)(UnkCollisionContainer*, const CStrId*, const CStrId*,
                                                            const CStrId*, const CStrId*, u32, u32, u32, void*, s32,
                                                            void*, s32, void*, s32, bool, bool, bool);
-
-// An empty string id: the pool's empty string, the pool created on first use.
-struct UnkEmptyId_l4c19d0 {
-    base::global::StringPoolEntry* data;
-
-    UnkEmptyId_l4c19d0() {
-        data = nullptr;
-        if (!g_string_pool)
-            base::global::EnsureStringPool();
-        data = &g_string_pool->empty;
-    }
-    ~UnkEmptyId_l4c19d0() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
-};
 
 struct UnkCooldownOwner_l4c19d0 {
     u8 pad_0x0[0x44];
@@ -149,7 +69,7 @@ struct UnkCooldownBeam_l4c19d0 {
     UnkCooldownOwner_l4c19d0* owner;  // 0x8
     u8 pad_0x10[0x18];
     UnkCooldownDef_l4c19d0* def;    // 0x28
-    UnkBox_l4c19d0 box;             // 0x30
+    UnkCooldownXBossAttackBox box;  // 0x30
     UnkCollider_l4c19d0* collider;  // 0x58
 };
 
@@ -157,11 +77,11 @@ void fn_71004c19d0(UnkCooldownBeam_l4c19d0* self) {
     if (!self->collider) {
         UnkCollisionContainer* collision = self->owner->collision;
         {
-            UnkEmptyId_l4c19d0 none;
+            CStrId none;
             const CStrId* type = &GameManagerIdTable().field_0x19d0;
             UnkCreateCollider_l4c19d0 create = (*reinterpret_cast<UnkCreateCollider_l4c19d0**>(collision))[0x168 / 8];
             self->collider = create(collision, &g_unk_71726d7890, &g_unk_71726d7890,
-                                    reinterpret_cast<const CStrId*>(&none), type, 0x100, 0, 1, nullptr, -1, nullptr,
+                                    &none, type, 0x100, 0, 1, nullptr, -1, nullptr,
                                     -1, nullptr, -1, false, false, true);
         }
         if (!self->collider)
@@ -187,10 +107,10 @@ void fn_71004c19d0(UnkCooldownBeam_l4c19d0* self) {
     f32 angle = atan2f(dir.y, dir.x);
     const f32 length = 2500.0f;
     Vector3 center = Scaled_l4c19d0(Scaled_l4c19d0(dir, length), 0.5f) + pos;
-    self->box = UnkBox_l4c19d0(length, self->def->width, angle);
+    self->box = OBox_71004c19d0(length, self->def->width, angle);
 
-    AsBox_l4c19d0(self->collider->shape)->SetBox(self->box);
-    AsBox_l4c19d0(self->collider->shape)->vf_0x70(&center);
+    AsBox(self->collider->shape)->SetBox(self->box);
+    AsBox(self->collider->shape)->vf_0x70(&center);
     self->collider->vf_0x48();
     fn_7100d35a98(reinterpret_cast<UnkEntry*>(self->collider), true);
 }

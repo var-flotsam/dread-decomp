@@ -18,6 +18,7 @@
 #include "game/UnkBaseTriggerRef.h"
 #include "game/UnkBaseTriggerWeakRecord.h"
 #include "game/UnkBroadphaseObject.h"
+#include "game/UnkCollider.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU341.h"
@@ -132,45 +133,13 @@ void fn_7100a46e9c(UnkBaseTrigger* self) {
         fn_7100a48c3c(self, shape->shape, &actor->transform, false, self->field_0x80);
 }
 
-// The collider (+0x88) as the bounds test reads it: a box (+0x40 min, +0x48 max) that vf_0x98
-// recomputes while +0x60 is set.
-struct UnkTriggerShape {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual void vf_0x68();
-    virtual void vf_0x70();
-    virtual void vf_0x78();
-    virtual void vf_0x80();
-    virtual void vf_0x88();
-    virtual void vf_0x90();
-    virtual void vf_0x98();
-    u8 pad_0x8[0x38];
-    f32 min_x;  // 0x40
-    f32 min_y;  // 0x44
-    f32 max_x;  // 0x48
-    f32 max_y;  // 0x4c
-    u8 pad_0x50[0x10];
-    bool dirty;  // 0x60
-};
-
 struct UnkTriggerPoint {
     f32 x, y;
 };
 
 struct UnkBaseTriggerBounds {
     u8 pad_0x0[0x88];
-    UnkTriggerShape* shape;  // 0x88
+    UnkCollider* shape;  // 0x88
 };
 
 static inline bool Near(f32 v, f32 limit) {
@@ -187,16 +156,16 @@ static inline bool BelowMax(f32 v, f32 max) {
 
 // Whether the point is inside the shape's box, with a margin of one unit.
 bool fn_7100a47e00(UnkBaseTriggerBounds* self, const UnkTriggerPoint* point) {
-    UnkTriggerShape* shape = self->shape;
+    UnkCollider* shape = self->shape;
     if (!shape)
         return false;
     if (shape->dirty)
-        shape->vf_0x98();
+        shape->UpdateBounds();
     f32 x = point->x;
-    if (!AboveMin(x, shape->min_x) || !BelowMax(x, shape->max_x))
+    if (!AboveMin(x, shape->minX) || !BelowMax(x, shape->maxX))
         return false;
     f32 y = point->y;
-    if (!AboveMin(y, shape->min_y) || !BelowMax(y, shape->max_y))
+    if (!AboveMin(y, shape->minY) || !BelowMax(y, shape->maxY))
         return false;
     return true;
 }

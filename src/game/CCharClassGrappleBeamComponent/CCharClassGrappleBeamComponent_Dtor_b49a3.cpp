@@ -7,35 +7,27 @@
 #include "base/global/CStrId.h"
 #include "game/CCharClassGoliathXBurstProjectionBombMovement.h"
 #include "game/CCharClassMovementComponent.h"
-#include "types.h"
+#include "reflected/CCharClassWeaponMovement.h"
 
-using base::global::CRntString;
-using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-struct UnkObject_710081622c {
-    void** vtable;
-    u8 unk_0x8[0x60];
-    CRntString name_0x68;
-    CRntString name_0x98;
-    u8 unk_0xc8[0x10];
-    StringPoolEntry* id;
-};
+struct UnkObject_710081622c;
 
-void fn_710081622c(UnkObject_710081622c* self) {
-    self->vtable = &g_unk_7101a4bcf8[2];
+void fn_710081622c(UnkObject_710081622c* object) {
+    auto* self = reinterpret_cast<CCharClassWeaponMovement*>(object);
+    *reinterpret_cast<void***>(self) = &g_unk_7101a4bcf8[2];
     if (StringPool* pool = g_string_pool) {
-        if (self->id && self->id != &pool->empty) {
-            --self->id->ref_count;
-            if (self->id->ref_count == 0) {
-                StringPool_Release(pool, self->id);
+        if (self->sCollisionMask.data && self->sCollisionMask.data != &pool->empty) {
+            --self->sCollisionMask.data->ref_count;
+            if (self->sCollisionMask.data->ref_count == 0) {
+                StringPool_Release(pool, self->sCollisionMask.data);
                 pool = g_string_pool;
             }
         }
-        self->id = &pool->empty;
+        self->sCollisionMask.data = &pool->empty;
     }
-    CRntString_Destroy(&self->name_0x98);
-    CRntString_Destroy(&self->name_0x68);
+    CRntString_Destroy(&self->sDamageSource);
+    CRntString_Destroy(&self->sDamageID);
     fn_710097b294(self);
-    operator delete(self);
+    operator delete(object);
 }

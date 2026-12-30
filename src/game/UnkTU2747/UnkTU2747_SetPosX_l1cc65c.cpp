@@ -1,27 +1,17 @@
 // GUI::CDisplayObject x setter, mode 0 (unit 2747): stores x and marks the object changed.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/math/CVector.h"
 #include "base/math/UnkScaleTolerance.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkGuiItemState.h"
 #include "types.h"
 
-struct UnkGuiPlacementX {
-    u8 pad_0x0[0x78];
-    u32 h_mode;  // 0x78
-    u32 v_mode;  // 0x7c
-    base::math::CVector2D position;  // 0x80
-    u8 pad_0x88[0xc];
-    f32 scale_x;  // 0x94
-    f32 scale_y;  // 0x98
-};
-
 void fn_71011cc65c(f32 x, UnkGuiDisplayObject* self) {
-    UnkGuiPlacementX* p = reinterpret_cast<UnkGuiPlacementX*>(self);
-    if (p->h_mode == 0 && p->position.y - p->position.y == 0.0f && x - p->position.x == 0.0f)
+    UnkGuiItemState* p = &self->field_0x78;
+    if (p->anchor.horizontal == 0 && p->anchor.offset.y - p->anchor.offset.y == 0.0f && x - p->anchor.offset.x == 0.0f)
         return;
-    p->position.x = x;
+    p->anchor.offset.x = x;
     f32 sx = p->scale_x;
-    p->h_mode = 0;
+    p->anchor.horizontal = 0;
     f32 eps = g_unk_7101647774;
     u32 bits;
     if (!(sx - eps > 1.0f || sx + eps < 1.0f || p->scale_y - eps > 1.0f || eps + p->scale_y < 1.0f)) {

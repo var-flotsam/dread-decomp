@@ -1,5 +1,6 @@
 // CAnimatedCameraCtrl's unit (tools/tu_map.py unit 2692): the constructor. It builds the empty ids, the two
-// script strings (assigned ""), the end callback, the timer and the state, then resets the blend values.
+// script strings (assigned ""), the end callback, the block fn_710002f4e4 builds and the state, then resets the blend
+// values.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CFilePathStrId.h"
@@ -8,19 +9,13 @@
 #include "game/CAnimatedCameraCtrl.h"
 #include "game/CCameraBoundaryCtrl.h"
 #include "game/UnkBufferStringPool.h"
-#include "game/UnkTU39.h"
+#include "game/UnkMetroidCameraCtrl_7101a83ad0.h"
 #include "types.h"
 #include <new>
 
 struct UnkStruct_7100763ed4;
 
 namespace {
-
-// The timer at +0x5a8, built by fn_710002f4e4.
-struct UnkTimer_l0e81e8 {
-    u8 data[0xb0];
-    UnkTimer_l0e81e8() { fn_710002f4e4(this); }
-};
 
 // A callback run once at the end: fn(arg).
 struct UnkCallback_l0e81e8 {
@@ -130,7 +125,7 @@ struct UnkAnimatedCameraCtrl_l0e81e8 : UnkAnimatedCameraBase_l0e81e8 {
     bool field_0x599 = false;
     bool field_0x59a = false;
     UnkEmptyStrId field_0x5a0;
-    UnkTimer_l0e81e8 field_0x5a8;
+    UnkBlock_710002f4e4 field_0x5a8;
     bool field_0x658;
 
     UnkAnimatedCameraCtrl_l0e81e8() {

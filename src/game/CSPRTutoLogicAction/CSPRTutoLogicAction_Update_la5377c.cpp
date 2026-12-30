@@ -20,6 +20,7 @@
 #include "game/GUI/CTutorialComposition.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkObject_7101d47340.h"
 #include "game/UnkSPRTutoLogicAction.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU367.h"
@@ -42,16 +43,6 @@ struct UnkSPBInner_b55;
 s32 fn_710050b910(UnkGrabAttack_b55* self);
 void fn_710090fa80(UnkLogicActionTrigger_b48* self);
 u32 fn_7100a53f68(char* p0);
-
-struct UnkInput_la5377c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual bool IsPressed(u32 button, u32 mask);
-};
 
 // The game manager's view holding the message log's callbacks.
 struct UnkGameManagerMlog_la5377c {
@@ -210,8 +201,8 @@ void fn_7100a5377c(UnkSPBInner_b55* action, void* arg) {
         self->shown = true;
     }
 
-    auto* input = *reinterpret_cast<UnkInput_la5377c**>(InputHolder());
-    if (!input->IsPressed(0x200, 0xfd)) {
+    auto* input = *reinterpret_cast<UnkObject_7101d47340**>(InputHolder());
+    if (!input->vf_0x30(0x200, 0xfd)) {
         self->step = -1;
         return;
     }

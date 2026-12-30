@@ -26,11 +26,6 @@ struct UnkFloatTunableObject_ovb0130 {
     virtual const void* vf_0x0();
 };
 
-struct UnkFloatTunableLabel_ovb0130 {
-    void** vtable;
-    void vf_0x88() { reinterpret_cast<void (*)(UnkFloatTunableLabel_ovb0130*)>(vtable[0x88 / 8])(this); }
-};
-
 struct UnkFloatTunableButton_ovb0130 {
     u8 pad_0x0[0x2a8];
     UnkGuiObj* label;  // 0x2a8
@@ -66,7 +61,7 @@ void CFloatTunableButton_StepTunableValue(UnkFloatTunableButton_ovb0130* self, s
     CRntString text(g_empty_text);
     CRntString_AppendFloat(&text, self->value);
     fn_71011ec424(self->label, text);
-    reinterpret_cast<UnkFloatTunableLabel_ovb0130*>(self->label)->vf_0x88();
+    self->label->vf_0x88();
     fn_71011cd5a0(self->label);
     if (UnkFloatTunableObject_ovb0130* object = self->object) {
         if (self->field) {

@@ -14,6 +14,7 @@
 #include "game/CTakumakuAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkRefSlot_b49a3.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2702.h"
 #include "game_s2/WeakHandle.h"
@@ -45,22 +46,10 @@ struct UnkTakumakuDamage_l6d49e4 {
 };
 static_assert(__builtin_offsetof(UnkTakumakuDamage_l6d49e4, kind) == 0xc8, "layout");
 
-// A counted reference to a weak handle, dropped when it goes out of scope.
-struct UnkTakumakuRef_l6d49e4 {
-    WeakHandle* handle;
-
-    ~UnkTakumakuRef_l6d49e4() {
-        if (WeakHandle* h = handle) {
-            if (--h->ref_count == 0)
-                h->vf_0x10();
-        }
-    }
-};
-
 // What fn_71006d4d4c builds: weak references to the collider and the other object, and the settings.
 struct UnkTakumakuRequest_l6d49e4 {
-    UnkTakumakuRef_l6d49e4 owner;
-    UnkTakumakuRef_l6d49e4 other;
+    UnkRefSlot_b49a3 owner;
+    UnkRefSlot_b49a3 other;
     u8 settings[0x38];
 };
 

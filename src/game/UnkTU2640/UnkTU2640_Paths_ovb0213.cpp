@@ -14,45 +14,16 @@
 #include "game/UnkElem78.h"
 #include "game/UnkHashView_b0213.h"
 #include "game/UnkIdMap_b0213.h"
+#include "game/UnkLinkPath.h"
 #include "game/UnkTU2640.h"
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 
 // ---- Path records
 
-// A file-path id, released in two steps.
-struct UnkRecPath_b0213 : base::global::FilePathStrIdBase {
-    // The empty path (as CFilePathStrId's default constructor).
-    UnkRecPath_b0213() {
-        data = nullptr;
-        if (!g_file_path_pool)
-            base::global::EnsureFilePathPool();
-        data = &g_file_path_pool->empty;
-    }
-    UnkRecPath_b0213(const UnkRecPath_b0213& other) : FilePathStrIdBase(other) {
-        if (&g_file_path_pool->empty != data)
-            ++data->ref_count;
-    }
-    UnkRecPath_b0213(UnkRecPath_b0213&& other) : FilePathStrIdBase(other) { other.data = &g_file_path_pool->empty; }
-    ~UnkRecPath_b0213() {
-        if (StringPool* pool = g_file_path_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_file_path_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 struct UnkPathRecord_b0213 {
-    UnkRecPath_b0213 id;
+    UnkLinkPath id;
     u64 field_0x8 = -1;
     u32 field_0x10 = 1;
 };
@@ -104,7 +75,7 @@ struct UnkPathRecordVec_b0213 {
 
     void Clear() {
         for (u32 i = 0; i < count; ++i)
-            data[i].id.~UnkRecPath_b0213();
+            data[i].id.~UnkLinkPath();
         count = 0;
     }
     void Free() {
@@ -126,7 +97,7 @@ UnkPartFfca00* fn_7100ffbad8(UnkPartFfca00* dst, const UnkPartFfca00* src) {
     auto* other = reinterpret_cast<const UnkPathRecordVec_b0213*>(src);
     if (self != other) {
         for (u32 i = 0; i < self->count; ++i)
-            self->data[i].id.~UnkRecPath_b0213();
+            self->data[i].id.~UnkLinkPath();
         self->count = 0;
         Reserve(self, other->capacity);
         for (const UnkPathRecord_b0213 *p = other->data, *e = p + other->count; p != e; ++p) {

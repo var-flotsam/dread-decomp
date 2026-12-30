@@ -9,25 +9,10 @@
 #include "base/global/CStrId.h"
 #include "game/CCharClassEmmyValveComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkCollisionNode.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
-
-struct UnkValveCollisionObject_b56 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60(u32 value);
-};
 
 struct UnkValveOwner_b56 {
     u8 pad_0x0[0x2a0];
@@ -57,7 +42,7 @@ static inline __attribute__((always_inline)) void SendAndNotify_b56(UnkEmmyValve
     }
     if (UnkCollisionContainer* collision = self->owner->collision) {
         if (UnkCollisionObject* object = fn_71008640a4(collision, &g_unk_717271a2c0))
-            reinterpret_cast<UnkValveCollisionObject_b56*>(object)->vf_0x60(value);
+            reinterpret_cast<UnkCollisionNode_ovb0107*>(object)->vf_0x60(value);
     }
 }
 

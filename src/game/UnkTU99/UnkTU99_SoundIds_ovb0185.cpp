@@ -13,10 +13,10 @@
 
 #include <nn/os.h>
 
-#include "base/UnkDefaultAllocator.h"
 #include "base/global/CRntDictionary.h"
 #include "base/snd/UnkSoundSystemATK.h"
 #include "base/tunable/CTunable.h"
+#include "game/UnkAtkHeapHooks_l102a40.h"
 #include "game/UnkKeyUseSystem_l103210.h"
 #include "game/UnkSndIdPayload_l102a40.h"
 #include "game/UnkTU101.h"
@@ -139,13 +139,6 @@ void fn_71001030d8(UnkSndSys_b0185* self, const UnkSndLevel_b0185* params) {
 
 // ---- removing a sound's id ----
 
-struct UnkFreeHookHost_b0185 {
-    u64 field_0x0;
-    u8 sub[0x58];  // a base::UnkSubAllocator
-    void (*on_free)(void* user, UnkFreeHookHost_b0185* self);
-    void* user;
-};
-
 struct UnkAtkHeap;
 
 // Takes the id out of the second map and frees its sound from the engine heap.
@@ -160,10 +153,10 @@ void fn_7100102310(UnkSndSys_b0185* self, const u32* id) {
     nn::os::GetCurrentThread();
     if (sound) {
         fn_71000f4414(sound);
-        UnkFreeHookHost_b0185* heap = reinterpret_cast<UnkFreeHookHost_b0185*>(&g_unk_7108b69038);
+        UnkAtkHeapHooks_l102a40* heap = reinterpret_cast<UnkAtkHeapHooks_l102a40*>(&g_unk_7108b69038);
         if (heap->on_free)
-            heap->on_free(heap->user, heap);
-        fn_7100081420(reinterpret_cast<base::UnkSubAllocator*>(heap->sub), sound);
+            heap->on_free(heap->on_free_arg, heap);
+        fn_7100081420(&heap->allocator, sound);
     }
     u32 key = *id;
     nn::os::GetCurrentThread();

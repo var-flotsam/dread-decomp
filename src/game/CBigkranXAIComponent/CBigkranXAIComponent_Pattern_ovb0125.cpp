@@ -10,6 +10,7 @@
 #include "base/global/CStrId.h"
 #include "game/CBigkranXAIComponent.h"
 #include "game/CBigkranXMagmaRainAttack.h"
+#include "game/UnkTU395.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -58,13 +59,6 @@ void fn_71003f46b0(UnkBigkranXAIComponent_ovb0125* self) {
 extern "C" float sqrtf(float);
 extern "C" float acosf(float);
 
-struct UnkBigkranXEntry_ovb0125 {
-    f32 angle;  // degrees
-    f32 field_0x4;
-    f32 field_0x8;
-    f32 field_0xc;
-};
-
 struct UnkBigkranXOwner_ovb0125 {
     u8 pad_0x0[0x38];
     union {
@@ -73,14 +67,9 @@ struct UnkBigkranXOwner_ovb0125 {
     };
 };
 
-// The entries' array, assigned out of line (fn_71002cbddc).
-struct UnkBigkranXEntries_ovb0125 : base::global::CRntVector<UnkBigkranXEntry_ovb0125> {
-    UnkBigkranXEntries_ovb0125& operator=(const UnkBigkranXEntries_ovb0125& other) asm("fn_71002cbddc");
-};
-
 // The pattern fn_71003f62a8 picks: its entries, its id and three more words.
 struct UnkBigkranXPattern_ovb0125 {
-    UnkBigkranXEntries_ovb0125 entries;
+    UnkEntryList16 entries;
     base::global::CStrId id;  // 0x28
     u64 field_0x30;
     u64 field_0x38;
@@ -117,13 +106,13 @@ bool CBigkranXAIComponent_GetNextPatternEntry(UnkBigkranXAI_ovb0125* self, u32* 
     if (!self->active)
         return false;
     u32 i = *index;
-    if (i >= self->pattern.entries.count) {
+    if (i >= self->pattern.entries.list.count) {
         i = 0;
         *index = 0;
     }
     *index = i + 1;
-    UnkBigkranXEntry_ovb0125* entry = &self->pattern.entries.data[i];
-    f32 base = entry->angle * 0.017453292f;
+    UnkEntry16_ovb0180* entry = &self->pattern.entries.list.data[i];
+    f32 base = entry->field_0x0 * 0.017453292f;  // field_0x0: the angle in degrees
     if (self->mirrored)
         base = -base;
     f32 c = (x + y * 0.0f + z * 0.0f) / sqrtf(x * x + y * y + z * z);
@@ -154,9 +143,9 @@ static inline void Advance(UnkBigkranXAI_ovb0125* self, f32 dt) {
                 UnkMagmaBall_l3f50d0* out = nullptr;
                 if (fn_71003f50d0(self, &out, b, angle, c)) {
                     if (self->active) {
-                        u32 last = self->pattern.entries.count - 1;
+                        u32 last = self->pattern.entries.list.count - 1;
                         u32 i = self->next < last ? self->next : last;
-                        timer = self->pattern.entries.data[i].field_0xc;
+                        timer = self->pattern.entries.list.data[i].field_0xc;
                     } else {
                         timer = -1.0f;
                     }

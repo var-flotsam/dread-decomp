@@ -13,10 +13,9 @@
 #include "game/UnkPair_l01a39c.h"
 #include "types.h"
 
+using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::FilePathStrIdBase;
-using base::global::StringPool;
-using base::global::StringPoolEntry;
 
 // The tag the built path is paired with.
 
@@ -32,23 +31,6 @@ struct UnkKey_l01a39c {
     FilePathStrIdBase path;  // 0x8
 };
 
-// A file-path id built from a string (fn_710001a270).
-struct UnkBuiltPath_l01a39c : FilePathStrIdBase {
-    explicit UnkBuiltPath_l01a39c(const CRntString& str) { fn_710001a270(this, str, true); }
-    ~UnkBuiltPath_l01a39c() {
-        if (StringPool* pool = g_file_path_pool) {
-            StringPoolEntry* d = data;
-            if (d && d != &pool->empty) {
-                if (--d->ref_count == 0) {
-                    StringPool_Release(pool, d);
-                    pool = g_file_path_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 UnkPair_l01a39c fn_71001b1a30(const UnkKey_l01a39c* key) {
     UnkPair_l01a39c resolved = fn_710001a39c(key);
     const UnkStrIdPathPair& ids = resolved.Ids();
@@ -56,7 +38,7 @@ UnkPair_l01a39c fn_71001b1a30(const UnkKey_l01a39c* key) {
     if (key->path.data != &g_file_path_pool->empty && CRntString_Contains(&source, "/nx/")) {
         UnkTunableLine text("../nx/");
         CRntString_Append(text.Str(), &IdString(ids.path));
-        return UnkPair_l01a39c(g_unk_716e554388, UnkBuiltPath_l01a39c(*text.Str()));
+        return UnkPair_l01a39c(g_unk_716e554388, CFilePathStrId(*text.Str(), true));
     }
     return UnkPair_l01a39c(ids);
 }

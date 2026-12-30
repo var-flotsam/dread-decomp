@@ -21,6 +21,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkObject_7100336474.h"
+#include "game/UnkObject_7100339900.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSonarModel_ovb0085.h"
 #include "game/UnkSoundHandle_A3_b70.h"
@@ -169,11 +170,6 @@ void fn_71002084a8(void* object);
 // The render pool's objects, by their base.
 using UnkPoolMap_ovb0085 = base::global::CRntDictionary<void*, void*>;
 
-struct UnkDeletable_ovb0085 {
-    void** vtable;
-    void Delete() { reinterpret_cast<void (*)(UnkDeletable_ovb0085*)>(vtable[1])(this); }
-};
-
 template <class T, void (*Ctor)(T*, const CStrId*), u32 Size, bool (*Load)(UnkResHolder*, const CFilePathStrId&)>
 inline void* Create(UnkRenderPool* pool, const CFilePathStrId* path, T** out,
                     const CStrId* name, void (*prepare)(T*)) {
@@ -183,7 +179,7 @@ inline void* Create(UnkRenderPool* pool, const CFilePathStrId* path, T** out,
     if (object) {
         prepare(object);
         if (path->data != &g_file_path_pool->empty && !Load(reinterpret_cast<UnkResHolder*>(object), *path)) {
-            reinterpret_cast<UnkDeletable_ovb0085*>(object)->Delete();
+            reinterpret_cast<UnkObject_7100339900*>(object)->vf_0x8();
             return nullptr;
         }
         node = &object->field_0x8;

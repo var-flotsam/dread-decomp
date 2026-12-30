@@ -2,7 +2,7 @@
 // - fn_71003dabd8: the update step: the behaviour tree's step (fn_7100369c44), then the blend at
 //   +0x27230 advances over the time its parameters give (+0x520): state 0 blends the layer weight
 //   down to 0 (fn_71003db3cc), state 1 up to 1 (fn_71003db2c4); then fn_71003dace0.
-// - fn_71003dace0: sets the mover's velocity along the owner's x axis.
+// - fn_71003dace0: writes the vector at +0x14c of a slot record along the owner's x axis.
 // - fn_71003db6e0: on a state change from 2 to 1, raises a flag of the owner's object at +0x240.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
@@ -10,6 +10,7 @@
 #include "base/math/CVectorOps.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkKraidCreatureVec.h"
+#include "game/UnkSlotRecord252.h"
 #include "game/UnkTU2523.h"
 #include "types.h"
 
@@ -27,19 +28,9 @@ struct UnkAutsniperBlend_ovb0003 {
     f32 elapsed;  // 0x24
 };
 
-struct UnkAutsniperMover_ovb0003 {
-    u8 pad_0x0[0x14c];
-    base::math::CVector4D velocity;  // 0x14c
-    u8 pad_0x15c[0x94];
-    struct {
-        u8 pad_0x0[0x30];
-        base::math::CVector4D* velocity;  // 0x30
-    }* mirror;  // 0x1f0
-};
-
 struct UnkAutsniperLink48_ovb0003 {
     u8 pad_0x0[0x48];
-    UnkAutsniperMover_ovb0003** mover;  // 0x48
+    UnkSlotRecord252** mover;  // 0x48
 };
 
 struct UnkAutsniperLink78_ovb0003 {
@@ -122,7 +113,7 @@ void CAutsniperAIComponent_UpdateLayerChangeAndMovement(UnkAutsniperAI_ovb0003* 
     fn_71003dace0(self);
 }
 
-// Sets the mover's velocity: along the owner's x axis at the parameters' speed, away from the
+// Writes the vector at +0x14c of a slot record: along the owner's x axis at the parameters' speed, away from the
 // target position fn_7100d7be08 gives (when it is more than 1 away), flipped by the side the owner
 // faces; zero otherwise.
 void fn_71003dace0(UnkAutsniperAI_ovb0003* self) {
@@ -130,7 +121,7 @@ void fn_71003dace0(UnkAutsniperAI_ovb0003* self) {
     UnkAutsniperTarget_ovb0003* target = owner->field_0x228;
     if (!target || !target->field_0x50)
         return;
-    UnkAutsniperMover_ovb0003* mover = *target->field_0x50->field_0x138->field_0x78->mover;
+    UnkSlotRecord252* mover = *target->field_0x50->field_0x138->field_0x78->mover;
     if (!mover)
         return;
     base::math::CVector4D velocity = {0.0f, 0.0f, 0.0f, 0.0f};
@@ -147,9 +138,9 @@ void fn_71003dace0(UnkAutsniperAI_ovb0003* self) {
         if (Dot(Column(m2, 0), {0.0f, 0.0f, 1.0f}) >= 0.0f)
             velocity.x = -velocity.x;
     }
-    Assign(mover->velocity, velocity);
-    if (mover->mirror)
-        *mover->mirror->velocity = velocity;
+    Assign(mover->field_0x14c[0], velocity);
+    if (mover->field_0x1f0[0])
+        *mover->field_0x1f0[0]->color = velocity;
 }
 
 void fn_71003db6e0(UnkAutsniperAI_ovb0003* self, s32 from, s32 to) {

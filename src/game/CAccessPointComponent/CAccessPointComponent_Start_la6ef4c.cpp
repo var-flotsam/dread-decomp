@@ -21,6 +21,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkKeyedValsFindProperty.h"
 #include "game/UnkLink_71007b0e04.h"
 #include "game/UnkSoundHandle_ovb0126.h"
 #include "game/UnkTU101.h"
@@ -85,28 +86,6 @@ struct UnkApTunable_la6ef4c {
     f32 field_0x44;
 };
 
-// A table of values keyed by property name.
-struct UnkApTable_la6ef4c {
-    UnkUsableValue_b48* values;
-    u64* keys;
-    u32 count;
-
-    // The value stored under `property`'s name (one past the end when there is none).
-    UnkUsableValue_b48* Find(const UnkProperty& property) {
-        u64 index = 0;
-        u32 n = count;
-        if (n) {
-            u64* k = keys;
-            u64 key = (u64)property.name.data;
-            for (; index != n; ++index) {
-                if (k[index] == key)
-                    break;
-            }
-        }
-        return &values[index];
-    }
-};
-
 struct UnkApDoor_la6ef4c {
     u8 pad_0x0[0x408];
     bool field_0x408;
@@ -130,7 +109,7 @@ struct UnkAccessPoint_la6ef4c {
     u8 pad_0x20[0x10];
     UnkEntityWithSound* entity;  // 0x30
     u8 pad_0x38[0x4d0 - 0x38];
-    UnkApTable_la6ef4c used_flags;  // 0x4d0
+    UnkKeyedVals<UnkUsableValue_b48> used_flags;  // 0x4d0
     u8 pad_0x4e8[0x540 - 0x4e8];
     UnkAccessLink_la6e354 device;  // 0x540
     u8 pad_0x580[0x10];
@@ -146,7 +125,7 @@ struct UnkAccessPoint_la6ef4c {
     u8 pad_0x908[0x91c - 0x908];
     bool waiting;  // 0x91c
     u8 pad_0x91d[0x938 - 0x91d];
-    UnkApTable_la6ef4c opened_flags;  // 0x938
+    UnkKeyedVals<UnkUsableValue_b48> opened_flags;  // 0x938
 
     // The scenario's blackboard section the component keeps its flags in (slot 0x2d8).
     CStrId Section() { return reinterpret_cast<CStrId (*)(UnkAccessPoint_la6ef4c*)>(vtable[0x2d8 / 8])(this); }
@@ -269,7 +248,7 @@ void fn_7100a6ef4c(UnkAccessPointPair_A6_b62* pair) {
             fn_71008db4e4(reinterpret_cast<UnkDoorShieldStore_A4_b76*>(door));
             if (scenario) {
                 CStrId section = self->Section();
-                UnkUsableValue_b48* flag = self->opened_flags.Find(g_unk_717274ec10);
+                UnkUsableValue_b48* flag = FindByPropertyName(self->opened_flags, g_unk_717274ec10);
                 bool opened = true;
                 SetSectionBool_la6ef4c(blackboard, section, &opened, &flag->name);
             }
@@ -285,7 +264,8 @@ void fn_7100a6ef4c(UnkAccessPointPair_A6_b62* pair) {
         return;
     {
         CStrId section = self->Section();
-        UnkUsableValue_b48* flag = self->used_flags.Find(*reinterpret_cast<UnkProperty*>(g_unk_7172753148));
+        UnkUsableValue_b48* flag =
+            FindByPropertyName(self->used_flags, *reinterpret_cast<UnkProperty*>(g_unk_7172753148));
         SetSectionBool_la6ef4c(blackboard, section, &self->used, &flag->name);
     }
     if (NameIs_la6ef4c(self->owner->name, CRntString("PRP_CV_AccessPoint001")))

@@ -3,6 +3,7 @@
 // reports whether the owner's shield currently absorbs it (2) or not (0).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/global/UnkCopiedStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharClassAIComponent.h"
 #include "game/CLifeComponent.h"
@@ -14,26 +15,6 @@
 #include "reflected/CCharClassDamageSourcesTrack.h"
 
 using base::global::CStrId;
-
-using base::global::StringPoolEntry;
-using base::global::StringPool;
-
-// A string id copied out of a track and released without a null check.
-struct UnkIdCopy_7101105e44 {
-    StringPoolEntry* data;
-    explicit UnkIdCopy_7101105e44(const CStrId& other) : data(other.data) {
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
-    }
-    ~UnkIdCopy_7101105e44() {
-        if (StringPool* pool = g_string_pool) {
-            if (data != &pool->empty) {
-                if (--data->ref_count == 0)
-                    StringPool_Release(pool, data);
-            }
-        }
-    }
-};
 
 struct UnkStrUse_7101105e44 {
     u8 unk_0x0[0x10];
@@ -83,7 +64,7 @@ struct UnkStruct_7101105e44 {
 
 struct UnkRequest;
 
-static inline const char* UseStr_7101105e44(const UnkIdCopy_7101105e44& id) {
+static inline const char* UseStr_7101105e44(const UnkCopiedStrId& id) {
     UnkStrUse_7101105e44* s = reinterpret_cast<UnkStrUse_7101105e44*>(id.data);
     ++s->use_count;
     return s->str ? s->str : "";
@@ -110,7 +91,8 @@ u32 fn_7101105e44(UnkStruct_7101105e44* self, UnkDamage_7101105e44* d) {
         if (q.result) {
             u32 mask;
             {
-                UnkIdCopy_7101105e44 id(static_cast<CCharClassDamageSourcesTrack*>(q.result)->sDamageSourcesMask);
+                // copied out of the track
+                UnkCopiedStrId id(static_cast<CCharClassDamageSourcesTrack*>(q.result)->sDamageSourcesMask);
                 mask = fn_7100414070(UseStr_7101105e44(id));
             }
             if (!(d->flags & mask))

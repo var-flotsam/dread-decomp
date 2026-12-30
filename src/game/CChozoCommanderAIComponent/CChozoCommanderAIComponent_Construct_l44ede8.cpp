@@ -11,6 +11,8 @@
 #include "game/UnkCallbackLink.h"
 #include "game/UnkCallbackSetGrow.h"
 #include "game/UnkCallback_kr.h"
+#include "game/UnkListenerBuild_7101a22d48.h"
+#include "game/UnkListener_7101a22d48.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
@@ -39,16 +41,6 @@ u32 fn_7100456760(char* p0, char* p1);
 u32 fn_7100456778(char* p0);
 u32 fn_71004567c4(char* p0, char* p1);
 
-struct UnkChozoCallbackSet_l44ede8 : UnkGrownSetBase {
-    void* owner;
-
-    explicit UnkChozoCallbackSet_l44ede8(void** derived_vtable) {
-        vtable = derived_vtable + 2;
-        owner = nullptr;
-    }
-};
-static_assert(sizeof(UnkChozoCallbackSet_l44ede8) == 0x40, "layout");
-
 struct UnkChozoFlaggedCallbackSet_l44ede8 : UnkGrownSetBase {
     void* owner;
     u16 field_0x40;
@@ -60,15 +52,6 @@ struct UnkChozoFlaggedCallbackSet_l44ede8 : UnkGrownSetBase {
     }
 };
 static_assert(sizeof(UnkChozoFlaggedCallbackSet_l44ede8) == 0x48, "layout");
-
-struct UnkChozoListener_l44ede8 {
-    void** vtable;
-    void* field_0x8;
-    void* field_0x10;
-    void* link;
-
-    UnkChozoListener_l44ede8() : vtable(g_unk_7101a22d48 + 2), field_0x8(nullptr), field_0x10(nullptr), link(nullptr) {}
-};
 
 struct UnkChozoListenerB_l44ede8 {
     void** vtable;
@@ -118,11 +101,11 @@ struct UnkChozoCommanderAIComponent_l44ede8 {
     f32 max_x;
     f32 max_y;
     UnkChozoFlaggedCallbackSet_l44ede8 callbacks_a;  // 0x15d30
-    UnkChozoCallbackSet_l44ede8 callbacks_b;         // 0x15d78
-    UnkChozoCallbackSet_l44ede8 callbacks_c;
-    UnkChozoCallbackSet_l44ede8 callbacks_d;
-    UnkChozoCallbackSet_l44ede8 callbacks_e;
-    UnkChozoCallbackSet_l44ede8 callbacks_f;
+    UnkGrownSet<g_unk_7101a33fa0> callbacks_b;       // 0x15d78
+    UnkGrownSet<g_unk_7101a33fa0> callbacks_c;
+    UnkGrownSet<g_unk_7101a33fa0> callbacks_d;
+    UnkGrownSet<g_unk_7101a33fa0> callbacks_e;
+    UnkGrownSet<g_unk_7101a33fa0> callbacks_f;
     u32 pad_0x1d8;
     u32 field_0x1dc;
     u32 field_0x1e0;
@@ -146,7 +129,7 @@ struct UnkChozoCommanderAIComponent_l44ede8 {
     u32 field_0x21c;
     u8 field_0x220;
     u8 pad_0x221[7];
-    UnkChozoListener_l44ede8 listener_a;   // 0x15f08
+    UnkListener_7101a22d48 listener_a;     // 0x15f08
     UnkChozoListenerB_l44ede8 listener_b;  // 0x15f28
     UnkCallbackLink nav_b;                 // 0x15f58
     UnkCallbackLink nav_c;                 // 0x15f70
@@ -195,11 +178,11 @@ void fn_710044ede8(UnkChozoCommanderAIComponent_l44ede8* self) {
     self->max_x = -3.40282347e+38f;
     self->max_y = -3.40282347e+38f;
     new (&self->callbacks_a) UnkChozoFlaggedCallbackSet_l44ede8;
-    new (&self->callbacks_b) UnkChozoCallbackSet_l44ede8(g_unk_7101a33fa0);
-    new (&self->callbacks_c) UnkChozoCallbackSet_l44ede8(g_unk_7101a33fa0);
-    new (&self->callbacks_d) UnkChozoCallbackSet_l44ede8(g_unk_7101a33fa0);
-    new (&self->callbacks_e) UnkChozoCallbackSet_l44ede8(g_unk_7101a33fa0);
-    new (&self->callbacks_f) UnkChozoCallbackSet_l44ede8(g_unk_7101a33fa0);
+    new (&self->callbacks_b) UnkGrownSet<g_unk_7101a33fa0>;
+    new (&self->callbacks_c) UnkGrownSet<g_unk_7101a33fa0>;
+    new (&self->callbacks_d) UnkGrownSet<g_unk_7101a33fa0>;
+    new (&self->callbacks_e) UnkGrownSet<g_unk_7101a33fa0>;
+    new (&self->callbacks_f) UnkGrownSet<g_unk_7101a33fa0>;
     self->field_0x1dc = 0;
     self->field_0x1e0 = 0;
     self->field_0x1e4 = 0;
@@ -220,7 +203,7 @@ void fn_710044ede8(UnkChozoCommanderAIComponent_l44ede8* self) {
     self->field_0x218 = 0;
     self->field_0x21c = 0;
     self->field_0x220 = 0;
-    new (&self->listener_a) UnkChozoListener_l44ede8;
+    BuildListener_7101a22d48(&self->listener_a);
     new (&self->listener_b) UnkChozoListenerB_l44ede8;
     new (&self->nav_b) UnkCallbackLink(UnkCallback_kr{self, reinterpret_cast<void (*)()>(fn_71004567c4)});
     new (&self->nav_c) UnkCallbackLink(UnkCallback_kr{self, reinterpret_cast<void (*)()>(fn_7100456778)});

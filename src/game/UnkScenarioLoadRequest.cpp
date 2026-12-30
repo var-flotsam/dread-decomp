@@ -6,6 +6,7 @@
 #include "base/global/CRntString.h"
 #include "game/UnkClearedPtrList.h"
 #include "game/UnkPtrListNode.h"
+#include "game/UnkScenarioLoadEntry.h"
 #include "game/UnkTU2622.h"
 #include "types.h"
 
@@ -13,22 +14,6 @@ using base::global::CRntString;
 
 // A list of pointers in allocated nodes (game/UnkPtrList.h), which this unit reads as an UnkClearedPtrList.
 struct UnkPtrList;
-
-// One request (0x208 bytes): the scenario's strings and the blackboards it is given.
-struct UnkScenarioLoadEntry {
-    CRntString scenario;  // 0x0
-    CRntString name;      // 0x30
-    CRntString project;   // 0x60
-    CRntString s2;        // 0x90
-    CRntString s3;        // 0xc0
-    UnkClearedPtrList blackboards;  // 0xf0
-    CRntString c;         // 0x120
-    u8 unk_0x150[0x88];
-    CRntString field_0x1d8;
-
-    inline ~UnkScenarioLoadEntry() {}
-};
-static_assert(sizeof(UnkScenarioLoadEntry) == 0x208, "UnkScenarioLoadEntry placeholder layout");
 
 struct UnkScenarioLoadRequest {
     u32 kind;
@@ -77,13 +62,13 @@ void fn_7100fc7920(void* loader, u32 kind, const CRntString* scenario, const CRn
         self->entries.data[i].~UnkScenarioLoadEntry();
     self->entries.count = 0;
     UnkScenarioLoadEntry* e = fn_7100fc77b0(&self->entries);
-    CRntString_Assign(&e->scenario, scenario);
-    CRntString_Assign(&e->name, name);
+    CRntString_Assign(&e->field_0x0, scenario);
+    CRntString_Assign(&e->field_0x30, name);
     CopyBlackboards(e, blackboards);
-    CRntString_Assign(&e->c, c);
-    CRntString_Assign(&e->project, project);
-    CRntString_Assign(&e->s2, s2);
-    CRntString_Assign(&e->s3, s3);
+    CRntString_Assign(&e->field_0x120, c);
+    CRntString_Assign(&e->field_0x60, project);
+    CRntString_Assign(&e->field_0x90, s2);
+    CRntString_Assign(&e->field_0xc0, s3);
     self->pending = true;
 }
 
@@ -100,22 +85,22 @@ void fn_7100fc7500(UnkScenarioLoadRequest* self, const CRntString* scenario, con
     self->entries.count = 0;
 
     UnkScenarioLoadEntry* e = fn_7100fc77b0(&self->entries);
-    CRntString_Assign(&e->scenario, scenario);
-    CRntString_Assign(&e->name, name);
+    CRntString_Assign(&e->field_0x0, scenario);
+    CRntString_Assign(&e->field_0x30, name);
     CopyBlackboards(e, blackboards);
-    CRntString_Assign(&e->c, &g_empty_rnt_string);
-    CRntString_Assign(&e->project, project);
-    CRntString_Assign(&e->s2, s2);
-    CRntString_Assign(&e->s3, s3);
+    CRntString_Assign(&e->field_0x120, &g_empty_rnt_string);
+    CRntString_Assign(&e->field_0x60, project);
+    CRntString_Assign(&e->field_0x90, s2);
+    CRntString_Assign(&e->field_0xc0, s3);
 
     UnkScenarioLoadEntry* second = fn_7100fc77b0(&self->entries);
-    CRntString_Assign(&second->scenario, scenario2);
-    CRntString_Assign(&second->name, name2);
+    CRntString_Assign(&second->field_0x0, scenario2);
+    CRntString_Assign(&second->field_0x30, name2);
     second->blackboards.Clear();
-    CRntString_Assign(&second->c, &g_empty_rnt_string);
-    CRntString_Assign(&second->project, &g_empty_rnt_string);
-    CRntString_Assign(&second->s2, &g_empty_rnt_string);
-    CRntString_Assign(&second->s3, &g_empty_rnt_string);
+    CRntString_Assign(&second->field_0x120, &g_empty_rnt_string);
+    CRntString_Assign(&second->field_0x60, &g_empty_rnt_string);
+    CRntString_Assign(&second->field_0x90, &g_empty_rnt_string);
+    CRntString_Assign(&second->field_0xc0, &g_empty_rnt_string);
 
     self->pending = true;
 }

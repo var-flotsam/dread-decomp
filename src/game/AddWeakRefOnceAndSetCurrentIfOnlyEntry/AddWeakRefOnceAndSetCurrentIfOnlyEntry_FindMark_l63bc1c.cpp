@@ -8,44 +8,17 @@
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMarkArray_b256.h"
+#include "game/UnkMark_b256.h"
+#include "game/UnkObject_7101102f3c.h"
 #include "game/UnkTU2553.h"
-#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
 
-struct UnkMark_b256 {
-    u32 field_0x8, field_0xc, field_0x10;
-    f32 x, y, z;
-    WeakHandle* handle;  // 0x20
-    u8 flag;                // 0x28
-
-    UnkMark_b256(const f32* v, bool f) : field_0x8(0), field_0xc(0), field_0x10(0), x(v[0]), y(v[1]), z(v[2]), handle(nullptr), flag(f) {}
-    UnkMark_b256(const UnkMark_b256& o)
-        : field_0x8(o.field_0x8), field_0xc(o.field_0xc), field_0x10(o.field_0x10), x(o.x), y(o.y), z(o.z), handle(nullptr) {
-        AssignRef(&handle, o.handle);
-        __builtin_memcpy(&flag, &o.flag, 1);
-    }
-    virtual ~UnkMark_b256() {
-        if (handle && --handle->ref_count == 0)
-            handle->vf_0x10();
-    }
-};
-
 struct UnkNearSelf_l63ab04;
 struct UnkNearEntity_l63ab04;
-
-struct UnkAreaOfInterest_b67a2 {
-    void** vtable;
-
-    bool vf_0x50(const CVector2D* point) {
-        return reinterpret_cast<bool (*)(UnkAreaOfInterest_b67a2*, const CVector2D*)>(vtable[0x50 / 8])(this, point);
-    }
-};
-
-UnkAreaOfInterest_b67a2* fn_7101102f3c(void* ai);
 
 bool fn_710063ab04(UnkNearSelf_l63ab04* self, base::math::Vector3 pos, UnkNearEntity_l63ab04* ignore);
 bool fn_710063afd4(UnkNoArg, base::math::Vector3 pos);
@@ -75,7 +48,7 @@ inline Vector3 ToVector3(const CVector3D& v) {
 }
 
 // Whether the area holds a position, seen in its plane.
-inline bool Contains(UnkAreaOfInterest_b67a2* area, const CVector3D& position) {
+inline bool Contains(UnkObject_7101102f3c* area, const CVector3D& position) {
     CVector2D point;
     fn_710007b430(&point, &position);
     return area->vf_0x50(&point);
@@ -93,7 +66,7 @@ UnkMark_b256* fn_710063bc1c(UnkMarkRegistry_l63bc1c* self, UnkActor* actor, bool
     const UnkActor* player = reinterpret_cast<const UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!actor || !player)
         return nullptr;
-    UnkAreaOfInterest_b67a2* area = actor->field_0x240 ? fn_7101102f3c(actor->field_0x240) : nullptr;
+    UnkObject_7101102f3c* area = actor->field_0x240 ? fn_7101102f3c(actor->field_0x240) : nullptr;
     if (area && !Contains(area, PositionOf(player)))
         return nullptr;
 
@@ -103,7 +76,7 @@ UnkMark_b256* fn_710063bc1c(UnkMarkRegistry_l63bc1c* self, UnkActor* actor, bool
             f32 wanted = Sign(actor->field_0x44 - fn_7100d7c990(actor)->field_0x44);
             side = IsNear(Sign(mark->x), wanted);
         }
-        if (!mark->flag || (mark->handle && mark->handle->target) || !side)
+        if (!mark->field_0x28 || (mark->handle && mark->handle->target) || !side)
             continue;
         if (fn_710063ab04(reinterpret_cast<UnkNearSelf_l63ab04*>(self), ToVector3(PointAroundPlayer(player, mark)),
                           reinterpret_cast<UnkNearEntity_l63ab04*>(actor)))

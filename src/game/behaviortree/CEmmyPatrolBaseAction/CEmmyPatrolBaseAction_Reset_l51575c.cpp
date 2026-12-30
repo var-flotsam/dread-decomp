@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <atomic>
 
+#include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/behaviortree/CEmmyPatrolAction.h"
@@ -12,25 +13,12 @@
 
 using base::reflection::ReflectedObject;
 
-struct UnkNodeAllocator_l51575c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void Free(void* node);
-};
-
 template <class Node>
 struct UnkNodeList_l51575c {
     u32 count;
     Node* head;
     Node* tail;
-    UnkNodeAllocator_l51575c* allocator;
+    base::IAllocator* allocator;
 
     void Clear() {
         for (Node* node = head; node;) {

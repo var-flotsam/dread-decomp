@@ -2,7 +2,7 @@
 // (0x48 bytes): each id starts empty, creating the pool first when there is none.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
-#include "types.h"
+#include "base/reflection/UnkStrIdArray_7100fa4b64.h"
 
 using base::global::CStrId;
 
@@ -14,21 +14,10 @@ static inline void MakeEmpty(CStrId* id) {
     id->data = &g_string_pool->empty;
 }
 
-// The nine ids.
-struct UnkStrIds_lfb1334 {
-    CStrId field_0x0;
-    CStrId field_0x8;
-    CStrId field_0x10;
-    CStrId field_0x18;
-    CStrId field_0x20;
-    CStrId field_0x28;
-    CStrId field_0x30;
-    CStrId field_0x38;
-    CStrId field_0x40;
-};
-static_assert(sizeof(UnkStrIds_lfb1334) == 0x48, "nine ids");
+struct UnkStrIds_lfb1334;
 
-void fn_7100fb1334(UnkStrIds_lfb1334* self) {
+void fn_7100fb1334(UnkStrIds_lfb1334* ids) {
+    auto* self = reinterpret_cast<UnkStrIdArray_7100fa4b64*>(ids);
     MakeEmpty(&self->field_0x0);
     MakeEmpty(&self->field_0x8);
     MakeEmpty(&self->field_0x10);

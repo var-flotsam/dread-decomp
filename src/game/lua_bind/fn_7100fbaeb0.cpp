@@ -3,15 +3,14 @@
 // second argument names (fn_71006fa84c).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
-#include "base/file/nx/CDeviceNX.h"
 #include "base/file/nx/UnkStrList_l02e468.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkStrList_7101a1a070.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2677.h"
-#include "base/UnkVtableList.h"
 #include "base/global/UnkOneStepBuiltStrId.h"
 #include "types.h"
 #include "game/UnkTU811.h"
@@ -40,22 +39,6 @@ static inline void* FindObject(UnkGameManager* manager, const CStrId& id, u32 fl
     flags = k;
     return fn_7100deba8c(manager, &hash, &flags);
 }
-
-// A list of strings filled by the argument reader's "S".
-struct UnkLuaNameList_lfbaeb0 : base::UnkVtableList<UnkStrNode_l02e468> {
-    UnkLuaNameList_lfbaeb0() {
-        vtable = g_unk_7101a1a070 + 2;
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-        allocator = GetDefaultAllocator();
-        flags = 0x13;
-    }
-    ~UnkLuaNameList_lfbaeb0() {
-        vtable = g_unk_7101a1a070 + 2;
-        ClearDestroying();
-    }
-};
 
 // A string id as the pairs hold it: built from a list node's string (fn_7100000850), copied with a
 // reference, moved by taking the string and released as CStrId is.
@@ -102,7 +85,7 @@ struct UnkIdPair_lfbaeb0 {
 int fn_7100fbaeb0(lua_State* L) {
     const char* name;
     const char* object_name;
-    UnkLuaNameList_lfbaeb0 names;
+    UnkStrList_7101a1a070 names;
     if (!fn_71010c0270(L, "ssS", &name, &object_name, &names) || !*name || !*object_name || names.count % 2 != 0)
         return 0;
     void* object;

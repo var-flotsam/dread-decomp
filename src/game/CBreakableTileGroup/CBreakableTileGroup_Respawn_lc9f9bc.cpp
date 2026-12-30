@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "game/CBreakableTileGroup.h"
+#include "game/UnkBlock_7100c9e6ac.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU315.h"
@@ -46,16 +47,6 @@ static const u64 kNoRenderObject = 0xffffffff;
 using UnkTileEventSet = base::DeferredSet<base::DeferredCallback<const void*>>;
 extern UnkTileEventSet g_unk_7172795e08;
 
-struct UnkTileStateEvent {
-    u32 group;
-    u32 tile;
-    s32 old_state;
-    s32 new_state;
-
-    UnkTileStateEvent(u32 group_, u32 tile_, s32 old_state_, s32 new_state_)
-        : group(group_), tile(tile_), old_state(old_state_), new_state(new_state_) {}
-};
-
 bool fn_7100c9e2a8(UnkQueryObj* self);
 void fn_7100c9ea2c(UnkQueryObj* self);
 f32 fn_7100ca6af8(u32 type);
@@ -81,8 +72,9 @@ void fn_7100c9f9bc(UnkQueryObj* tile) {
             self->state = 1;
             fn_7100ca1180(self->field_0x30);
             if (old_state != self->state) {
-                UnkTileStateEvent event(self->field_0x30->field_0x10, self->field_0x0, old_state,
-                                        self->state);
+                // The event: the group, the tile, the old state and the new one.
+                UnkBlock_7100c9e6ac event(self->field_0x30->field_0x10, self->field_0x0, old_state,
+                                          self->state);
                 fn_7100ca0118(&g_unk_7172795e08, &event);
             }
         } else {

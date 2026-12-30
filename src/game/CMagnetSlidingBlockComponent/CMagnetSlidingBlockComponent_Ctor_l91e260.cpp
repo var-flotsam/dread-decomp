@@ -3,6 +3,7 @@
 // +0x358, the tunables, an empty string id and the two callback lists.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCallbackStateFields.h"
+#include "base/UnkStateMachineFields.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -16,19 +17,6 @@ using base::global::CStrId;
 
 extern void* g_unk_7101a82ba8[];  // the states' vtable
 void fn_71009216d8(char* self);  // base::refl_StrIdListCtor<..>, instantiated in src/clones
-
-struct UnkMagnetMachine_l91e260 {
-    void** vtable;
-    void* owner;
-    UnkCallbackStateFields* current;
-    UnkCallbackStateFields* previous;
-    u32 count;
-    u32 states[0x20];  // UnkCallbackStateFields* entries, 4-byte aligned
-    u32 pending;
-    bool busy;
-    bool field_0xa9;
-};
-static_assert(sizeof(UnkMagnetMachine_l91e260) == 0xb0, "layout");
 
 // A list of callbacks (0x40 bytes) whose derived type also holds a ref-counted owner.
 struct UnkMagnetCallbackList_l91e260 {
@@ -65,7 +53,7 @@ struct UnkMagnetSlidingBlock_l91e260 {
     void* char_class;                        // 0x40
     bool field_0x48;                         // 0x48
     UnkCallbackStateFields states[5];        // 0x50
-    UnkMagnetMachine_l91e260 machine;        // 0x280
+    UnkStateMachineFields machine;           // 0x280
     u64 field_0x330;
     u32 field_0x338;
     u8 pad_0x33c[4];
@@ -121,14 +109,14 @@ void fn_710091e260(UnkMagnetSlidingBlock_l91e260* self) {
     InitState(&self->states[3], 4);
     InitState(&self->states[4], 5);
 
-    UnkMagnetMachine_l91e260& machine = self->machine;
+    UnkStateMachineFields& machine = self->machine;
     machine.vtable = g_unk_7101a82c58 + 2;
-    machine.owner = nullptr;
-    machine.current = nullptr;
-    machine.previous = nullptr;
-    machine.count = 0;
-    machine.pending = 6;
-    machine.busy = false;
+    machine.field_0x8 = nullptr;
+    machine.field_0x10 = nullptr;
+    machine.field_0x18 = nullptr;
+    machine.field_0x20 = 0;
+    machine.field_0xa4 = 6;
+    machine.field_0xa8 = false;
     machine.field_0xa9 = false;
 
     self->field_0x330 = 0;

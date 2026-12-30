@@ -4,14 +4,16 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
-#include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassChozoWarriorXUltimateGrabAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkBlock_7100ebfa7c.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGlaiveAI_A2_b70.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkObject_7100977c88.h"
+#include "game/UnkSweep2D.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkVec3fOps.h"
@@ -24,15 +26,9 @@ struct UnkWarriorAI;
 f32 CChozoWarriorAIComponent_GetOffsetPathEndX(UnkWarriorAI* self);
 f32 CChozoWarriorAIComponent_GetOffsetPathStartX(UnkWarriorAI* self);
 
-// A body: its vtable slot 0x2a8 gives what its height is measured from.
-struct UnkGrabBody_l4885b0 {
-    void** vtable;
-    char* vf_0x2a8() { return reinterpret_cast<char* (*)(UnkGrabBody_l4885b0*)>(vtable[0x2a8 / 8])(this); }
-};
-
 struct UnkGrabPlayer_l4885b0 {
     u8 pad_0x0[0x208];
-    UnkGrabBody_l4885b0* body;  // 0x208
+    UnkObject_7100977c88* body;  // 0x208
 };
 
 // The tunables of the attack, as read here.
@@ -62,26 +58,11 @@ struct UnkUltimateGrabPlace_l4885b0 {
 static_assert(__builtin_offsetof(UnkUltimateGrabPlace_l4885b0, right) == 0x58, "layout");
 
 // A sweep over the navigation mesh's plane: its ends and the step from one to the other.
-struct UnkGrabSweep_l4885b0 {
-    base::math::CVector2D from;
-    base::math::CVector2D to;
-    base::math::CVector2D step;
-
-    // Straight down from `start`, `depth` long.
-    UnkGrabSweep_l4885b0(const Vector3& start, f32 depth)
-        : from{start.x, start.y}, to{start.x, start.y - depth}, step{to.x - from.x, to.y - from.y} {}
-};
-
-// Where a sweep meets the mesh: the cell and side crossed and the points.
-struct UnkGrabSweepHit_l4885b0 {
-    u16 cell;
-    u8 side;
-    Vector3 point;  // 0x4
-    f32 field_0x10[8];
-
-    UnkGrabSweepHit_l4885b0() : cell(0xffff), side(0xff), point(0.0f, 0.0f, 0.0f), field_0x10{} {}
-};
-static_assert(sizeof(UnkGrabSweepHit_l4885b0) == 0x30, "hit");
+// Straight down from `start`, `depth` long.
+static inline UnkSweep2D SweepDown_l4885b0(const Vector3& start, f32 depth) {
+    const f32 end_y = start.y - depth;
+    return {{start.x, start.y}, {start.x, end_y}, {start.x - start.x, end_y - start.y}};
+}
 
 // The actor's position (the translation of its transform).
 inline Vector3 Position(const UnkActor* actor) {
@@ -109,11 +90,11 @@ void fn_71004885b0(UnkUltimateGrabAttack_l487bb0* attack, UnkUltimateGrabPlace_l
     UnkGlaiveAI_A2_b70* ai = static_cast<UnkGlaiveAI_A2_b70*>(self->owner->field_0x240);
     if (ai && !fn_710009d50c(ai->vf_0x0(), fn_710048db44()))
         ai = nullptr;
-    UnkGrabBody_l4885b0* body = static_cast<UnkGrabBody_l4885b0*>(self->owner->field_0x1f8);
+    UnkObject_7100977c88* body = static_cast<UnkObject_7100977c88*>(self->owner->field_0x1f8);
     char* own_base = body ? body->vf_0x2a8() : nullptr;
     UnkActor* target = fn_7100d7c990(self->owner);
     UnkGrabPlayer_l4885b0* player = reinterpret_cast<UnkGrabPlayer_l4885b0*>(fn_7100defcd4(g_unk_7101d47310));
-    UnkGrabBody_l4885b0* player_body = player ? player->body : nullptr;
+    UnkObject_7100977c88* player_body = player ? player->body : nullptr;
     char* player_base = player_body ? player_body->vf_0x2a8() : nullptr;
     if (!ai || !own_base || !target || !player_base)
         return;
@@ -164,13 +145,12 @@ void fn_71004885b0(UnkUltimateGrabAttack_l487bb0* attack, UnkUltimateGrabPlace_l
     out->active = true;
     out->base = origin;
 
-    UnkGrabSweep_l4885b0 down(origin, 10000.0f);
-    UnkGrabSweepHit_l4885b0 hit;
-    if (!fn_7100ebfa7c(NavMeshManager(), reinterpret_cast<const UnkSweep2D*>(&down), reinterpret_cast<Result*>(&hit),
-                       60.0f, 0, -1.0f))
+    const UnkSweep2D down = SweepDown_l4885b0(origin, 10000.0f);
+    UnkBlock_7100ebfa7c hit;
+    if (!fn_7100ebfa7c(NavMeshManager(), &down, reinterpret_cast<Result*>(&hit), 60.0f, 0, -1.0f))
         return;
-    out->ground = hit.point;
-    out->base = hit.point;
+    out->ground = reinterpret_cast<const Vector3&>(hit.point);
+    out->base = reinterpret_cast<const Vector3&>(hit.point);
     const Vector3 own_lift(0.0f, fn_7100977c88(body, own_base), 0.0f);
     const Vector3 player_lift(0.0f, fn_7100977c88(player_body, player_base), 0.0f);
     out->position = out->base + own_lift;

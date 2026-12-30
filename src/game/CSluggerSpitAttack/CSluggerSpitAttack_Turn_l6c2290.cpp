@@ -12,8 +12,8 @@
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTimeline.h"
+#include "game/UnkTurnQueryClear.h"
 #include "game/UnkXformNode.h"
-#include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game/nn/time.h"
 #include "game_s2/UnkParams.h"
 #include "game/UnkActionSend.h"
@@ -60,39 +60,6 @@ struct UnkSluggerAI_l6c2290 {
     UnkSluggerHelper_l6c2290* helper;
 };
 
-// The block sent to the owner's +0x298 to turn it (vtable g_unk_7101a24b58).
-struct UnkSluggerTurnQuery_l6c2290 {
-    void** vtable;
-    CVector3D field_0x8;
-    u8 field_0x14;
-    u8 pad_0x15[7];
-    u8 field_0x1c;
-    u8 pad_0x1d[3];
-    u64 field_0x20;
-    u64 field_0x28;
-    u8 field_0x30;
-    u8 pad_0x31[3];
-    u32 field_0x34;
-
-    UnkSluggerTurnQuery_l6c2290() {
-        vtable = g_unk_7101a24b58 + 2;
-        field_0x1c = 0;
-        field_0x34 = 0;
-        field_0x20 = 0;
-        field_0x28 = 0;
-        field_0x30 = 0;
-        field_0x8.x = 0.0f;
-        field_0x8.y = 0.0f;
-        field_0x8.z = 0.0f;
-        field_0x14 = 0;
-    }
-    // Turns the actor the way `dir` points.
-    void Set(const CVector3D& dir) {
-        field_0x8 = dir;
-        field_0x14 = 1;
-    }
-};
-
 inline UnkSluggerBody_l6c2290* Body(UnkSluggerSpitAttack_l6c2290* self) {
     return reinterpret_cast<UnkSluggerBody_l6c2290*>(self->owner);
 }
@@ -137,9 +104,12 @@ bool fn_71006c2290(UnkSluggerSpitAttack_l6c2290* self) {
         UnkSluggerBody_l6c2290* body = Body(self);
         void* facing = body->facing;
         if (facing) {
-            UnkSluggerTurnQuery_l6c2290 query;
+            // The block sent to the owner's +0x298 to turn it (vtable g_unk_7101a24b58).
+            UnkTurnQuery query;
+            ClearTurnQuery(&query);
             const base::math::Matrix44& m = body->xform.GetMatrix();
-            query.Set(m.m[2] >= 0.0f ? g_unk_710164a74c : g_unk_710164a740);
+            query.field_0x8 = m.m[2] >= 0.0f ? g_unk_710164a74c : g_unk_710164a740;
+            query.field_0x14 = 1;
             fn_71006f4b0c(facing, &query, 0);
         }
         fn_7101105e14(reinterpret_cast<UnkQuetzoaDodgeAI_A3_b76*>(ai), 0.0f);

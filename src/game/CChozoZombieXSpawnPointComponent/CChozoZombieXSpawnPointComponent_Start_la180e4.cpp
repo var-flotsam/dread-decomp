@@ -37,6 +37,7 @@
 #include "game/UnkTU308.h"
 #include "game/UnkTU365.h"
 #include "game/UnkXformNode.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "game/malloc.h"
 #include "types.h"
 
@@ -235,19 +236,9 @@ static inline UnkSmartLink_la180e4* FindSmartLink(UnkBreakablePart* part) {
 
 // ---- The collision query under the path ----
 
-// A shape in the collision tree; type 0x10 is a set of polygons.
-struct UnkHitShape_la180e4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual u32 GetType();
-    u8 pad_0x8[0xa0];
-    u8 polygons[0x8];  // 0xa8
-};
-
 struct UnkHitCollider_la180e4 {
     u8 pad_0x0[0x158];
-    UnkHitShape_la180e4* shape;
+    UnkPolygonShape_ee29a0* shape;
 };
 
 struct UnkHitObject_la180e4 : base::RefCounted {
@@ -385,11 +376,11 @@ void fn_7100a180e4(UnkSpawnPoint_la180e4* self) {
         UnkHitLine_la180e4 line(start + CVector2D{0.0f, 10.0f}, start - CVector2D{0.0f, 20.0f});
         UnkNearestHitQuery<UnkCollisionHit_la180e4> query(CVector3D{line.start.x, line.start.y, 0.0f});
         if (fn_7100d5c518(tree, 9, reinterpret_cast<const UnkBox*>(&line), &query, 2) && query.hit.Collider()) {
-            UnkHitShape_la180e4* shape = query.hit.Collider()->shape;
-            UnkHitShape_la180e4* polygons = shape->GetType() == 0x10 ? shape : nullptr;
+            UnkPolygonShape_ee29a0* shape = query.hit.Collider()->shape;
+            UnkPolygonShape_ee29a0* polygons = shape->Kind() == 0x10 ? shape : nullptr;
             if (polygons) {
                 self->polygon = reinterpret_cast<UnkPolygon2D*>(
-                    ResolveHandleToPoolSlot(reinterpret_cast<UnkPool_0x48*>(polygons->polygons), query.hit.id));
+                    ResolveHandleToPoolSlot(reinterpret_cast<UnkPool_0x48*>(&polygons->field_0xa8), query.hit.id));
                 u32 first = query.hit.id & 0xffff;
                 self->saved.EmplaceBack(UnkSavedEdge(first, EdgeMark(self->polygon, first)));
                 EdgeMark(self->polygon, first) = kSpawnMark;

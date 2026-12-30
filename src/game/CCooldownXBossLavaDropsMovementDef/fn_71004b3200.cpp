@@ -2,6 +2,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/reflection/UnkReflTypeGlobals.h"
+#include "game/UnkStatics_71004b3200.h"
 #include "../../game_s7/UnkStaticInitS7.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflTypeDtors.h"
@@ -11,17 +12,6 @@
 
 using namespace unk_static_init;
 
-struct UnkStatics_71004b3200 {
-    HeaderIds ids;
-    u8 pad_0x18[0x20];
-    u8 field_0x38[8];
-    u8 pad_0x40[0x130];
-    u8 field_0x170[8];
-    u8 pad_0x178[0x130];
-    u8 field_0x2a8[8];
-    u8 pad_0x2b0[0x130];
-    u8 field_0x3e0[8];
-};
 extern UnkStatics_71004b3200 g_unk_71726d4d68 __attribute__((visibility("hidden")));
 extern char g_unk_71726d37b0[];
 extern UnkTunable g_tunable_char_class_cooldown_x_boss_lava_drops_attack;

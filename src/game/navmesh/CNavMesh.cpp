@@ -15,6 +15,7 @@
 #include "base/file/CThreadSafeDevice.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkNavEdgeRecord.h"
 #include "game/UnkNavMeshCallback.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshHit.h"
@@ -73,17 +74,6 @@ struct UnkNavMeshLayout {
     u32 node_count;             // +0x408
 };
 
-// An edge record with the members the header leaves in its padding: the side of the neighbour
-// cell the edge is on (+0x4) and the width of the opening (+0x8).
-struct UnkNavMeshEdgeLayout {
-    u8 index;
-    u8 pad_0x1;
-    u16 neighbour;       // +0x2
-    u8 neighbour_side;   // +0x4
-    u8 pad_0x5[3];
-    f32 width;           // +0x8
-};
-
 // The cells a walk has passed through (passed by value).
 using UnkNavMeshVisited = UnkNavMeshIdList<32>;
 static_assert(sizeof(UnkNavMeshVisited) == 0x44, "UnkNavMeshVisited layout");
@@ -92,7 +82,9 @@ bool fn_710027c8c8(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVec
                    u16* out_cell, u8* out_side, UnkNavMeshVisited visited);
 
 static inline UnkNavMeshLayout* L(UnkNavMesh* self) { return reinterpret_cast<UnkNavMeshLayout*>(self); }
-static inline const UnkNavMeshEdgeLayout* L(const Edge* e) { return reinterpret_cast<const UnkNavMeshEdgeLayout*>(e); }
+// An edge record with the members the header leaves in its padding: the side of the neighbour
+// cell the edge is on (+0x4) and the width of the opening (+0x8).
+static inline const UnkNavEdgeRecord* L(const Edge* e) { return reinterpret_cast<const UnkNavEdgeRecord*>(e); }
 
 // The number of sides of a cell: the header's byte is the low byte of a word.
 static inline u8 SideCount(const Cell* c) { return (u8)*reinterpret_cast<const u32*>(&c->field_0x10); }
@@ -119,7 +111,7 @@ static inline bool Fits(UnkNavMesh* self, u32 index, u16 cell, const u16& key,
             if (IsZero(half))
                 return true;
             f32 full = half * 2.0f;
-            if (full <= L(e)->width)
+            if (full <= L(e)->field_0x8)
                 return true;
             if (full <= fn_710027d34c(self, &key, &side, flags, full))
                 return true;
@@ -153,9 +145,9 @@ bool fn_710027c460(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVec
         } else if (Fits(self, index, id, cell, next, widths->y * 0.5f, flags)) {
             u16 nb = L(e)->neighbour;
             Cell* n = &L(self)->cells[nb].cell;
-            u8 nb_next = StepSide(self, nb, L(e)->neighbour_side, forward);
+            u8 nb_next = StepSide(self, nb, L(e)->field_0x4, forward);
             if (fn_71002afcd8(n, const_cast<Edge*>(fn_71002afc34(n, &nb_next)), flags))
-                return fn_710027c8c8(self, L(e)->neighbour, L(e)->neighbour_side, forward, widths, flags, out_cell,
+                return fn_710027c8c8(self, L(e)->neighbour, L(e)->field_0x4, forward, widths, flags, out_cell,
                                      out_side, UnkNavMeshVisited());
             *out_cell = nb;
             *out_side = nb_next;
@@ -195,9 +187,9 @@ bool fn_710027c8c8(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVec
         } else if (Fits(self, index, id, cell, next, widths->y * 0.5f, flags)) {
             u16 nb = L(e)->neighbour;
             Cell* n = &L(self)->cells[nb].cell;
-            u8 nb_next = StepSide(self, nb, L(e)->neighbour_side, forward);
+            u8 nb_next = StepSide(self, nb, L(e)->field_0x4, forward);
             if (fn_71002afcd8(n, const_cast<Edge*>(fn_71002afc34(n, &nb_next)), flags))
-                return fn_710027c8c8(self, L(e)->neighbour, L(e)->neighbour_side, forward, widths, flags, out_cell,
+                return fn_710027c8c8(self, L(e)->neighbour, L(e)->field_0x4, forward, widths, flags, out_cell,
                                      out_side, visited);
             *out_cell = nb;
             *out_side = nb_next;
@@ -625,9 +617,9 @@ bool fn_710027bbf0(UnkNavMesh* mesh, const CVector2D* point, u32 flags, u64 filt
                 u8 sides = SideCount(c);
                 for (u8 side = 0; side < sides; ++side) {
                     fn_710027c298(&visitor, cell, side);
-                    const UnkNavMeshEdgeLayout* e = L(fn_71002afbe4(c, &side));
+                    const UnkNavEdgeRecord* e = L(fn_71002afbe4(c, &side));
                     u16 nb = e->neighbour;
-                    if (nb != 0xffff && e->neighbour_side != 0xff && candidates.Contains(nb) && !done.Contains(nb) &&
+                    if (nb != 0xffff && e->field_0x4 != 0xff && candidates.Contains(nb) && !done.Contains(nb) &&
                         !pending.Contains(nb))
                         pending.Push(nb);
                 }

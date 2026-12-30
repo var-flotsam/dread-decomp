@@ -1,4 +1,5 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 #include "base/UnkCallbackSet.h"
 #include "base/ErasedValueVector.h"
@@ -8,21 +9,14 @@
 #include "game/UnkCameraCallbackBase_ovb0070.h"
 #include "game/UnkCallbackSet_7101a33fa0.h"
 
-struct Unk0_710090d1bc {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 field_0x8;  // 0x8
-};
-
 // This array's element (UnkCallbackSetElem_7101a33fa0, game/UnkCallbackSet_7101a33fa0.h) as this function
 // builds it: an empty set first, then assigned; the value after the set is a float here.
 struct UnkSetElem_710090d1bc {
-    void* vtable;                         // 0x0
-    ErasedValueVector field_0x8;            // 0x8
-    u32 field_0x30;                       // 0x30
-    Unk0_710090d1bc* field_0x38;  // 0x38
-    f32 field_0x40;                       // 0x40
+    void* vtable;                 // 0x0
+    ErasedValueVector field_0x8;  // 0x8
+    u32 field_0x30;               // 0x30
+    UnkRefObject* field_0x38;     // 0x38
+    f32 field_0x40;               // 0x40
 };
 
 // An empty callback set with no owner.
@@ -41,15 +35,15 @@ static inline void ConstructEmpty(UnkSetElem_710090d1bc* e) {
 }
 
 // Reference-counted pointer assignment: takes a reference on the new object, drops the old one.
-static inline void AssignRef(Unk0_710090d1bc** dst, Unk0_710090d1bc* const* from) {
-    Unk0_710090d1bc* p = *from;
+static inline void AssignRef(UnkRefObject** dst, UnkRefObject* const* from) {
+    UnkRefObject* p = *from;
     if (*dst == p)
         return;
     if (p)
-        p->field_0x8++;
-    Unk0_710090d1bc* old = *dst;
+        p->ref_count++;
+    UnkRefObject* old = *dst;
     if (old) {
-        if (--old->field_0x8 == 0)
+        if (--old->ref_count == 0)
             old->vf_0x10();
     }
     *dst = p;

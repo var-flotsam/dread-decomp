@@ -83,7 +83,7 @@ struct UnkUniforms_l14d1a0 {
     }
 };
 
-// A named value set by the caller (as UnkTU151_Resize_ovb0249.cpp lays it out).
+// A named value set by the caller (UnkElement_710014d930, game/UnkElementArray_710014d930.h, is another view).
 struct UnkNamedValue_l14d1a0 {
     u64 id;         // 0x0
     f32* values;    // 0x8

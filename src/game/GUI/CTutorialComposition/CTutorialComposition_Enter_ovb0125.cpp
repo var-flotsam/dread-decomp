@@ -5,7 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
-#include "base/global/StringPool.h"
+#include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CAmiiboComposition.h"
@@ -22,18 +22,9 @@ using UnkGuiObj = UnkGuiDisplayObject;
 struct UnkStateSink;
 struct UnkStateKey;
 
-struct UnkTutoId_ovb0125 {
-    base::global::StringPoolEntry* data;
+extern base::global::StrIdBase g_unk_7172768b08 __attribute__((visibility("hidden")));
 
-    const char* Text() const {
-        ++data->reads;
-        return data->string.data ? data->string.data : g_empty_text;
-    }
-};
-
-extern UnkTutoId_ovb0125 g_unk_7172768b08 __attribute__((visibility("hidden")));
-
-static inline UnkGuiObj* FindLabel(void* self, const UnkTutoId_ovb0125& id) {
+static inline UnkGuiObj* FindLabel(void* self, const base::global::StrIdBase& id) {
     UnkGuiObj* obj;
     {
         CRntString path(id.Text());

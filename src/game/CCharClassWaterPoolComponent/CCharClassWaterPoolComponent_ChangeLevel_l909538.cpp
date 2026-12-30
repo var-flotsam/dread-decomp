@@ -1,9 +1,9 @@
 // CCharClassWaterPoolComponent (unit 1396): moves the pool `delta` levels up or down, plays the matching
 // "move" action on every entry's object and nav mesh item, and stores the level in the scenario's blackboard.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkStringKey_7100066630.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "base/global/timeline/CEvent.h"
 #include "base/global/timeline/TLayers.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
@@ -32,15 +32,9 @@ struct UnkWaterActor_l909538 {
     void* animation;  // 0x220
 };
 
-// An action's id, passed by value through memory as the flag sets are.
-struct UnkActionKey_l909538 {
-    u64 value;
-    UnkActionKey_l909538(const CRntString& name) { fn_7100066630(&value, &name); }
-    UnkActionKey_l909538(const UnkActionKey_l909538& other) : value(other.value) {}
-};
-
-// UnkSendAction (game/UnkActionSend.h) with the id still in its own type.
-static inline void SendAction_l909538(void* target, UnkActionKey_l909538 id, u64 track, UnkFlags_7101176ea8 flags,
+// UnkSendAction (game/UnkActionSend.h) with the id still in its own type, passed by value through memory as the flag
+// sets are.
+static inline void SendAction_l909538(void* target, UnkStringKey_7100066630 id, u64 track, UnkFlags_7101176ea8 flags,
                                       UnkFlags_7101176ea8 layers) {
     CAnimationComponent_SendActionToTrack(
         target, id.value, track, reinterpret_cast<base::reflection::UnkReflTypeIdArg*>(&flags),
@@ -81,7 +75,7 @@ void fn_7100909538(UnkWaterPool_l909538* pool, s32 delta) {
         void* animation =
             static_cast<UnkWaterActor_l909538*>(self->entries.GrowAt(i).set.Counted()->field_0x10)->animation;
         if (animation)
-            SendAction_l909538(animation, UnkActionKey_l909538(action), 0xf4061ff25a2163d6, 0,
+            SendAction_l909538(animation, UnkStringKey_7100066630(action), 0xf4061ff25a2163d6, 0,
                                base::global::timeline::AllLayers().bits);
 
         void* item = fn_71002b3b84(static_cast<UnkWeakTarget*>(self->entries.GrowAt(i).set.Object()));

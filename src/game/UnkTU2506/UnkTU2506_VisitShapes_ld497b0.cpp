@@ -12,9 +12,8 @@
 
 void fn_7100d498fc(UnkPairTest_ld497b0* test, UnkShape_ld47a40* other);
 
-void fn_7100d497b0(UnkWorld_ld47a40* self, UnkTracker_ld47a40* tracker, f32 time, UnkShape_ld47a40* shape, u16 flags,
+void fn_7100d497b0(UnkWorld_ld47a40* self, UnkShapeGroups_ld47a40* groups, f32 time, UnkShape_ld47a40* shape, u16 flags,
                    u32 layers, u32 value, const UnkBounds_ld47a40* bounds) {
-    UnkShapeGroups_ld47a40* groups = reinterpret_cast<UnkShapeGroups_ld47a40*>(tracker);
     UnkPairTest_ld497b0 test = {shape, value, layers, flags, time, *bounds, self};
 
     for (UnkShapeGroup_ld47a40& group : *groups) {

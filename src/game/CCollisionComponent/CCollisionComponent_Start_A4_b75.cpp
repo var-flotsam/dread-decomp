@@ -11,6 +11,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkCharClassCollision_ovb0107.h"
+#include "game/UnkCollisionNode.h"
 #include "game/UnkCollisionRecord.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -23,22 +24,6 @@ struct UnkCollisionTrackLink_A4_b75 {
     u8 pad_0x0[0x8];
     void* context;
     u32 (*callback)(char*, char*);
-};
-
-struct UnkCollisionNotified_A4_b75 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60(u32 value);
 };
 
 struct UnkCollisionStart_A4_b75 {
@@ -69,10 +54,10 @@ void fn_7100860ee0(UnkCollisionStart_A4_b75* self) {
     self->cast = cast;
     self->field_0xc9 = static_cast<UnkCharClassCollision_ovb0107*>(cast)->active;
     for (u32 i = 0; i < self->records.count; ++i)
-        reinterpret_cast<UnkCollisionNotified_A4_b75*>(fn_71007253b8(&self->records, i).field_0x28)
+        reinterpret_cast<UnkCollisionNode_ovb0107*>(fn_71007253b8(&self->records, i).field_0x28)
             ->vf_0x60(*reinterpret_cast<u32*>(&fn_71007253b8(&self->records, i).field_0x20));
-    if (UnkCollisionNotified_A4_b75* o = static_cast<UnkCollisionNotified_A4_b75*>(self->owner->field_0x1f0))
-        (*reinterpret_cast<void (***)(UnkCollisionNotified_A4_b75*)>(o))[0x258 / 8](o);
+    if (void* o = self->owner->field_0x1f0)
+        (*reinterpret_cast<void (***)(void*)>(o))[0x258 / 8](o);
     UnkCollisionTrackLink_A4_b75* link = &self->link;
     link->context = self;
     link->callback = fn_7100866c4c;

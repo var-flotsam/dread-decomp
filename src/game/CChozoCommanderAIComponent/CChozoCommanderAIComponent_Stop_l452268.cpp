@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CFXComponent.h"
 #include "game/CWeaponMovement.h"
+#include "game/UnkAttackComponent.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -17,17 +18,11 @@
 #include "game/UnkTU341.h"
 #include "types.h"
 
-struct UnkChozoStoppable_l452268 {
-    void** vtable;
-
-    void Stop() { reinterpret_cast<void (*)(UnkChozoStoppable_l452268*)>(vtable[0x178 / 8])(this); }
-};
-
 struct UnkChozoOwner_l452268 {
     u8 pad_0x0[0x220];
     void* animation;  // 0x220
     u8 pad_0x228[0x278 - 0x228];
-    UnkChozoStoppable_l452268* field_0x278;
+    UnkAttackComponent* field_0x278;
     void* field_0x280;
 };
 
@@ -42,8 +37,8 @@ struct UnkSphereComponent_l452268 {
 };
 
 void fn_7100452268(UnkChozoCommander_l452268* self) {
-    if (UnkChozoStoppable_l452268* stoppable = self->owner->field_0x278)
-        stoppable->Stop();
+    if (UnkAttackComponent* stoppable = self->owner->field_0x278)
+        stoppable->vf_0x178();
     if (void* other = self->owner->field_0x280)
         fn_710115649c(other);
 

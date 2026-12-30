@@ -12,7 +12,7 @@
 #include "game/UnkTU2510.h"
 #include "game/UnkTU54.h"
 #include "game/UnkTarget_b0248.h"
-#include "game/logic/collision/CCircleShape2D.h"
+#include "game/logic/collision/UnkCircleShape_7100d616fc.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -27,15 +27,6 @@ struct UnkGrappleTunable_l985a08 {
 static inline const UnkGrappleTunable_l985a08& GrappleTunable() {
     return reinterpret_cast<const UnkGrappleTunable_l985a08&>(g_tunable_samus_grapple_movement_state);
 }
-
-struct UnkCircleShape_l985a08 {
-    u8 body[0xb0];
-
-    explicit UnkCircleShape_l985a08(const UnkCircle2D& circle) {
-        fn_7100d616fc(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(this), &circle);
-    }
-    ~UnkCircleShape_l985a08() { fn_7100d61750(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(this)); }
-};
 
 static inline void ReleaseRef_l985a08(UnkRefObject* p) {
     if (p && --p->ref_count == 0)
@@ -92,7 +83,7 @@ bool IsCircleAtTargetPositionFreeOfCollision(UnkNpc_b0248* self, UnkTarget_b0248
     f32 radius = GrappleTunable().field_0x2c + 50.0f;
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
     UnkTree* tree = sub ? static_cast<UnkTree*>(sub->field_0x820) : nullptr;
-    UnkCircleShape_l985a08 shape(UnkCircle2D{0.0f, 0.0f, radius});
+    UnkCircleShape_7100d616fc shape(UnkCircle2D{0.0f, 0.0f, radius});
     UnkHitVisitor_l985a08 hits;
     UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(pos);
     bool hit = QueryCollisionTreeForTransformedShapeOverlaps(tree, 0x209, reinterpret_cast<UnkShape*>(&shape),

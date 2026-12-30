@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkIdListOwner.h"
 #include "game/UnkIdNodeList.h"
 #include "game/UnkTU39.h"
@@ -13,32 +14,12 @@
 #include "game/nn/time.h"
 #include "types.h"
 
-using base::global::StringPoolEntry;
 using base::global::StringPool;
-
-// A string id whose release decrements and tests the count in two steps.
-template <StringPool*& Pool>
-struct UnkNodeId {
-    StringPoolEntry* data;
-
-    ~UnkNodeId() {
-        if (StringPool* pool = Pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = Pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
 
 // Gap: the bytes between the id and the next pointer.
 template <StringPool*& Pool, u32 Gap>
 struct UnkIdNode {
-    UnkNodeId<Pool> id;
+    UnkTwoStepStrId<&Pool> id;
     u8 unk_0x8[Gap];
     UnkIdNode* next;
 };

@@ -222,21 +222,8 @@ struct UnkCountedCentral_b0230 : base::RefCounted {
 
 using UnkRef = base::UnkRefPtrMember;
 
-// A callable entry of the handle source: its storage and the table of operations (+0x40 destroys it).
-struct UnkCallable_b0230 {
-    u64 storage;
-    void (**ops)(UnkCallable_b0230* self);
-
-    ~UnkCallable_b0230() {
-        if (ops) {
-            ops[0x40 / 8](this);
-            ops = nullptr;
-        }
-    }
-};
-
 struct UnkItems_b0230 {
-    UnkCallable_b0230* data;
+    ErasedValue* data;
     u32 count;
     u32 capacity;
     u32 step;
@@ -244,11 +231,11 @@ struct UnkItems_b0230 {
     u32 flags;
     base::IAllocator* allocator;
 
-    // Destroys the callables and frees the array.
+    // Destroys the values and frees the array.
     void Free() {
         if (data) {
             for (u64 i = 0; i < count; ++i)
-                data[i].~UnkCallable_b0230();
+                data[i].~ErasedValue();
             count = 0;
             allocator->Free(data);
             capacity = 0;
@@ -463,8 +450,8 @@ void fn_71007749d4(UnkCentralUnit_b49* unit) {
     }
 }
 
-// Constructs the handle source of `target`: an empty callable array and the handle target's weak handle
-// (created on first use), in state 2.
+// Constructs the handle source of `target`: an empty array of type-erased values and the handle target's weak
+// handle (created on first use), in state 2.
 void fn_7100772eb0(UnkSource_b0230* self, UnkWeakTarget* target) {
     self->vtable = g_unk_7101a20998 + 2;
     self->items.data = nullptr;

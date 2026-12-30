@@ -23,11 +23,6 @@ struct UnkPortalList_l2a4e74 {
     UnkPortalNode_l2a4e74* head;  // 0x10
 };
 
-static inline bool PairsJoin_l2a4e74(const UnkEdgePair_l2a554c* a, const UnkEdgePair_l2a554c* b) {
-    return fn_71002a554c(reinterpret_cast<const UnkNavPortal_l2a554c*>(a),
-                         reinterpret_cast<const UnkNavPortal_l2a554c*>(b));
-}
-
 // Whether v lies within a unit of target.
 inline bool Within_l2a4e74(f32 v, f32 target) {
     return v - 1.0f <= target && v + 1.0f >= target;
@@ -95,7 +90,7 @@ UnkPortalNode_l2a4e74* fn_71002a4e74(UnkNoArg, const UnkPolygon_l2a554c* polygon
         UnkVec2Result normal = fn_7100125e78(&segment);
         f32 best_angle = TurnAngle_l2a4e74(segment, normal, [&] { return EndOf_l2a554c(polygon->Edge(next_edge)); });
         for (UnkPortalNode_l2a4e74* node = portals->head; node; node = node->next) {
-            if (exclude && PairsJoin_l2a4e74(exclude, node))
+            if (exclude && fn_71002a554c(exclude, node))
                 continue;
             if (node->polygon_a == polygon && node->edge_a == edge) {
                 UnkVec2Result normal = fn_7100125e78(&segment);
@@ -116,7 +111,7 @@ UnkPortalNode_l2a4e74* fn_71002a4e74(UnkNoArg, const UnkPolygon_l2a554c* polygon
     } else {
         f32 best_angle = 3.4028235e38f;
         for (UnkPortalNode_l2a4e74* node = portals->head; node; node = node->next) {
-            if (exclude && PairsJoin_l2a4e74(exclude, node))
+            if (exclude && fn_71002a554c(exclude, node))
                 continue;
             UnkSegment2D segment(*from, *to);
             if (IsNear_l2a4e74(node->PointA(), *to)) {

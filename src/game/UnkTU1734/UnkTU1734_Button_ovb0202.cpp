@@ -13,6 +13,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/GUI/CButton.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkBuiltId.h"
 #include "game/UnkButtonList_ovb0108.h"
 #include "game/UnkButtonScreen_ovb0108.h"
 #include "game/UnkButtonTemplate_ovb0108.h"
@@ -28,19 +29,8 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::StringPoolEntry;
 
 using UnkButtonName_ovb0108 = UnkBufferString<0x20, g_unk_7101a1b5a0>;
-
-// A string id built from a string (fn_7100000850).
-struct UnkButtonId_ovb0108 {
-    StringPoolEntry* data;
-
-    explicit UnkButtonId_ovb0108(const CRntString& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, true);
-    }
-    ~UnkButtonId_ovb0108() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
-};
 
 UnkGuiDisplayObject* AddButtonFromTemplateToList(void* unused, UnkButtonList_ovb0108* list, UnkButtonTemplate_ovb0108* def) {
     UnkGuiDisplayObject* obj = fn_71011b63c4(g_unk_717271e8f8, def);
@@ -56,8 +46,8 @@ UnkGuiDisplayObject* AddButtonFromTemplateToList(void* unused, UnkButtonList_ovb
     if (def->field_0x28)
         button->vf_0x1d8(def->field_0x28);
     {
-        UnkButtonId_ovb0108 id(*name.Str());
-        button->name = reinterpret_cast<const CStrId&>(id);
+        UnkBuiltId id(*name.Str());
+        button->name = id.id;
     }
     fn_71011cdce8(obj, true);
     fn_71011cc940(obj, 0.0f);

@@ -7,8 +7,8 @@
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActionBlendSeconds.h"
 #include "game/UnkAttack.h"
-#include "game/UnkSentFloat.h"
 #include "game/UnkTU57.h"
 #include "types.h"
 
@@ -32,20 +32,6 @@ struct UnkScorpiusAttack_l6865b0 : UnkAttackBase {
         return reinterpret_cast<const CStrId* (*)(UnkScorpiusAttack_l6865b0*)>(vtable[0xb0 / 8])(this);
     }
 };
-
-struct UnkScorpiusArg_l6865b0 {
-    s64 field_0x0;
-    UnkSentFloat value;
-
-    UnkScorpiusArg_l6865b0(UnkSentFloat v) : field_0x0(-1), value(v) {}
-};
-
-static inline UnkSentFloat MakeFloat_l6865b0(f32 value) {
-    UnkSentFloat v;
-    v.value = value;
-    v.kind = 1;
-    return v;
-}
 
 static const u64 kScorpiusKind = 0x722b01c64fe0ffe0;
 
@@ -80,13 +66,13 @@ send:
     if (hasTail) {
         u64 hash = tail;
         modeTail.id = 0;
-        UnkScorpiusArg_l6865b0 arg(MakeFloat_l6865b0(self->config->field_0xf0));
+        ActionBlendTime arg = UnkBlendSeconds(self->config->field_0xf0);
         maskTail.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, hash, kScorpiusKind, &modeTail, &arg, &g_anim_time_ref_start, &maskTail);
     } else {
         u64 hash = id->data->Key();
         mode.id = 0;
-        UnkScorpiusArg_l6865b0 arg(MakeFloat_l6865b0(self->config->field_0xf0));
+        ActionBlendTime arg = UnkBlendSeconds(self->config->field_0xf0);
         mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, hash, kScorpiusKind, &mode, &arg, &g_anim_time_ref_start, &mask);
     }

@@ -4,11 +4,9 @@
 #include <new>
 
 #include "base/UnkNamedRegistry.h"
-#include "base/global/CFilePathStrId.h"
+#include "base/core/CAssetLink.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
-#include "base/global/UnkPoolCopiedId.h"
 #include "game/CAbility.h"
 #include "game/CAbilitySonar.h"
 #include "types.h"
@@ -16,17 +14,6 @@
 using base::global::CRntVector;
 
 struct UnkGhostAuraBase_b0040;
-
-// A name and a file path, both empty, and a cleared word.
-struct UnkSonarRecord_l334be4 {
-    UnkPoolCopiedId name;
-    UnkPoolCopiedId path;
-    u64 field_0x10;
-
-    UnkSonarRecord_l334be4()
-        : name(base::global::CStrId::Empty(), g_string_pool), path(g_empty_file_path_id, g_file_path_pool),
-          field_0x10(0) {}
-};
 
 // The targets the sonar found (allocation flags 0xf), cleared.
 struct UnkSonarTargets_l334be4 {
@@ -58,7 +45,7 @@ struct UnkAbilitySonar_l334be4 {
     base::global::CRntString string_0x6f8;
     base::global::CRntString string_0x728;
     bool field_0x758;
-    UnkSonarRecord_l334be4 records[2];  // 0x760
+    base::core::CAssetLink records[2];  // 0x760
     u64 field_0x790;
     s64 field_0x798;
     u64 field_0x7a0;
@@ -87,8 +74,8 @@ void fn_7100334be4(UnkAbilitySonar_l334be4* self) {
     CRntString_ConstructFromCString(reinterpret_cast<base::UnkNamedEntry*>(&self->string_0x6f8), g_empty_text);
     CRntString_ConstructFromCString(reinterpret_cast<base::UnkNamedEntry*>(&self->string_0x728), g_empty_text);
     self->field_0x758 = false;
-    new (&self->records[0]) UnkSonarRecord_l334be4();
-    new (&self->records[1]) UnkSonarRecord_l334be4();
+    new (&self->records[0]) base::core::CAssetLink();
+    new (&self->records[1]) base::core::CAssetLink();
     self->field_0x790 = 0;
     self->field_0x798 = -1;
     self->field_0x7a0 = 0;

@@ -2,11 +2,13 @@
 // the AI to patrol and waits for its message.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkBlock_7101a25b10.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU2702.h"
 #include "game/behaviortree/CBigFistChangeToPatrolAction.h"
@@ -29,45 +31,9 @@ struct UnkInPathPatrolAI_l38ce9c;
 struct UnkAnimKey_l38ce9c;
 struct UnkAnimFlags_l38ce9c;
 
-// Three floats, copied as they lie.
-struct UnkFacing_l3e438c {
-    f32 x, y, z;
-};
-
 // The two facings along x.
-extern const UnkFacing_l3e438c g_unk_7101649320 __attribute__((visibility("hidden")));
-extern const UnkFacing_l3e438c g_unk_710164932c __attribute__((visibility("hidden")));
-
-// A direction that may be unset: three floats and a flag.
-struct UnkOptDir_l3e438c {
-    UnkFacing_l3e438c value;
-    bool set;
-
-    void Clear() {
-        value = {};
-        set = false;
-    }
-};
-
-// The kind-5 block with its direction at +0x8.
-struct UnkDirParams_l3e438c {
-    void** vtable;
-    UnkOptDir_l3e438c dir;
-    u32 field_0x18;
-    u8 field_0x1c;
-    u8 pad_0x1d[3];
-    void* field_0x20;
-    void* field_0x28;
-    u8 field_0x30;
-    u8 pad_0x31[3];
-    u32 field_0x34;
-    u8 pad_0x38;
-    u8 field_0x39;
-    u8 pad_0x3a;
-    u8 field_0x3b;
-    u8 pad_0x3c;
-    u8 field_0x3d;
-};
+extern const base::math::CVector3D g_unk_7101649320 __attribute__((visibility("hidden")));
+extern const base::math::CVector3D g_unk_710164932c __attribute__((visibility("hidden")));
 
 // An object and the function to call on it, as the animation calls back.
 struct UnkBigFistLink_l3e438c {
@@ -116,7 +82,7 @@ static inline void Unhook(UnkBigFistChangeToPatrol_l3e438c* self, UnkBigFistLink
     }
 }
 
-static inline UnkFacing_l3e438c Side_l3e438c(f32 z) {
+static inline base::math::CVector3D Side_l3e438c(f32 z) {
     return z > 0.0f ? g_unk_7101649320 : g_unk_710164932c;
 }
 
@@ -148,8 +114,9 @@ u32 fn_71003e438c(UnkBigFistChangeToPatrol_l3e438c* self) {
     }
 
     if (self->owner->field_0x298) {
-        UnkDirParams_l3e438c params;
-        params.dir.Clear();
+        UnkBlock_7101a25b10 params;
+        params.field_0x8.value = {};
+        params.field_0x8.has_value = false;
         params.field_0x30 = 0;
         params.field_0x20 = nullptr;
         params.field_0x28 = nullptr;
@@ -162,8 +129,8 @@ u32 fn_71003e438c(UnkBigFistChangeToPatrol_l3e438c* self) {
         params.field_0x1c = 1;
         const base::math::Matrix44& m = fn_710002614c(&self->owner->matrix);
         const f32 z = m.m[2];
-        params.dir.set = true;
-        params.dir.value = Side_l3e438c(z);
+        params.field_0x8.has_value = true;
+        params.field_0x8.value = Side_l3e438c(z);  // its direction
         fn_71006f4b0c(self->owner->field_0x298, &params, 1);
     }
     return 2;

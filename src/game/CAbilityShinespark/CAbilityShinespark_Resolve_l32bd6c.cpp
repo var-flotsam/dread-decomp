@@ -5,9 +5,8 @@
 #include "base/math/IsNear.h"
 #include "base/math/Vector3.h"
 #include "game/CAbilityShinespark.h"
+#include "game/UnkCollisionHit_7101a20ed8.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkHitRef_l64b884.h"
-#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
@@ -16,26 +15,10 @@
 #include "game/logic/collision/UnkBvhTreeSweep.h"
 #include "types.h"
 
-struct UnkCollisionHit_l32bd6c {
-    UnkHitRef_l64b884 object;
-    UnkHitRef_l64b884 field_0x8;
-    s32 id;
-    UnkHitVec_l64b884 point;
-    UnkHitVec_l64b884 field_0x20;
-    UnkHitVec_l64b884 normal;
-    f32 fraction;  // 0x38: how far along the sweep the hit is
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l32bd6c()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), fraction(0),
-          flags(0), field_0x40(0) {}
-};
-
 // The hit query the sweep fills.
 struct UnkSweepQuery_l32bd6c {
     void** vtable;
-    UnkCollisionHit_l32bd6c hit;
+    UnkCollisionHit_7101a20ed8 hit;
     bool field_0x50;
 
     UnkSweepQuery_l32bd6c() {

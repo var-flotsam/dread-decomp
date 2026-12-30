@@ -1,6 +1,7 @@
 // From unit 356: expands a search node, offering every link of its cell (first the extra links of the
 // state's table, then the mesh's own) to the open list when the link's test passes.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/global/CRntVector.h"
 #include "game/InitNavQueryFromActor.h"
 #include "game/UnkSize2f.h"
 #include "game/UnkTU356.h"
@@ -30,26 +31,17 @@ struct UnkNavMeshLink {
     UnkNavLink link;
 };
 
-template <class T>
-struct UnkNavLinkList {
-    T* data;
-    u32 count;
-
-    T* begin() const { return data; }
-    T* end() const { return data + count; }
-};
-
 struct UnkNavMeshLinks {
     u8 pad_0x0[0x3b0];
-    UnkNavLinkList<UnkNavMeshLink*>** lists;  // per cell
+    base::global::CRntVector<UnkNavMeshLink*>** lists;  // per cell
 
-    UnkNavLinkList<UnkNavMeshLink*>* Links(u16 cell) const { return lists[cell]; }
+    base::global::CRntVector<UnkNavMeshLink*>* Links(u16 cell) const { return lists[cell]; }
 };
 
 struct UnkNavExtraLinks {
-    UnkNavLinkList<UnkNavLink>** lists;  // per cell
+    base::global::CRntVector<UnkNavLink>** lists;  // per cell
 
-    UnkNavLinkList<UnkNavLink>* Links(u16 cell) const { return lists[cell]; }
+    base::global::CRntVector<UnkNavLink>* Links(u16 cell) const { return lists[cell]; }
 };
 
 bool fn_71002b63a0(UnkNavLink* link, UnkNavMeshLinks* mesh, const UnkSize2f& size, u32 a, u32 kind, void* b,
@@ -93,7 +85,7 @@ u32 fn_7100283204(UnkNavSearchState* self, UnkNavNodeHead* node) {
     UnkNavPathNode* parent = reinterpret_cast<UnkNavPathNode*>(node);
 
     if (self->extra != nullptr) {
-        UnkNavLinkList<UnkNavLink>* list = self->extra->Links(node->cell);
+        base::global::CRntVector<UnkNavLink>* list = self->extra->Links(node->cell);
         if (list != nullptr) {
             for (UnkNavLink* link = list->begin(); link != list->end(); ++link) {
                 if (node->kind == 1 || (link->cell == node->cell && link->side == node->side)) {
@@ -107,7 +99,7 @@ u32 fn_7100283204(UnkNavSearchState* self, UnkNavNodeHead* node) {
         }
     }
 
-    UnkNavLinkList<UnkNavMeshLink*>* list = self->mesh->Links(node->cell);
+    base::global::CRntVector<UnkNavMeshLink*>* list = self->mesh->Links(node->cell);
     if (list != nullptr) {
         for (UnkNavMeshLink** it = list->begin(); it != list->end(); ++it) {
             UnkNavMeshLink* link = *it;

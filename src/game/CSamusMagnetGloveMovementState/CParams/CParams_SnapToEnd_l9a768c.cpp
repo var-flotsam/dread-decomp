@@ -6,6 +6,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkContact2D.h"
 #include "game/UnkSweep2D.h"
+#include "game/UnkSweep2DFromPoints.h"
 #include "game/UnkTU110.h"
 #include "game/UnkTU55.h"
 #include "game/malloc.h"
@@ -48,16 +49,6 @@ inline UnkVec2Result Above_l9a768c(const UnkVec2Result& a, const CVector2D& b) {
     return UnkVec2Result(a.x + b.x, a.y + b.y);
 }
 
-// The sweep handed to the probe, with its direction (UnkSweep2D's layout).
-struct UnkMagnetSweep_l9a768c {
-    UnkVec2Result start;
-    UnkVec2Result end;
-    UnkVec2Result delta;
-
-    UnkMagnetSweep_l9a768c(const UnkVec2Result& s, const UnkVec2Result& e)
-        : start(s), end(e), delta(e.x - s.x, e.y - s.y) {}
-};
-
 // The point moved along x onto the segment's end it is next to, if any.
 inline UnkVec2Result SnapX_l9a768c(const UnkVec2Result& point, const UnkSegment2D* seg) {
     UnkVec2Result snapped(point);
@@ -98,10 +89,10 @@ UnkVec2Result fn_71009a768c(UnkMagnetState_l9a64cc*, const CVector2D* point, con
     if (*surface == 2) {
         // A ceiling: where the vertical line through the point meets the segment.
         const UnkVec2Result snapped = SnapX_l9a768c(from, seg);
-        const UnkMagnetSweep_l9a768c sweep(Below_l9a768c(snapped, CVector2D{0.0f, 200.0f}),
-                                           Above_l9a768c(snapped, CVector2D{0.0f, 200.0f}));
+        const UnkSweep2D sweep = UnkSweep2DFromPoints(Below_l9a768c(snapped, CVector2D{0.0f, 200.0f}),
+                                                      Above_l9a768c(snapped, CVector2D{0.0f, 200.0f}));
         UnkContact2D contact = {};
-        *found = fn_710012bcd0(reinterpret_cast<const UnkSweep2D*>(&sweep), seg, &contact);
+        *found = fn_710012bcd0(&sweep, seg, &contact);
         if (*found)
             fn_710007b444(&position, reinterpret_cast<const UnkVec3*>(&contact.point));
     }

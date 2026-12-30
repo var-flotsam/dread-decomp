@@ -13,6 +13,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkBox3.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkProjectedBox2D_710007b430.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU811.h"
@@ -21,7 +22,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::math::CVector2D;
 using base::math::CVector3D;
 
 extern void* g_unk_7101a48c48[];
@@ -40,19 +40,10 @@ inline const UnkSides_l54efb0& AllSides_l550f34() {
     return s_value;
 }
 
-struct UnkBox2D_l550f34 {
-    CVector2D min;
-    CVector2D max;
-    explicit UnkBox2D_l550f34(const UnkBox3& box) {
-        fn_710007b430(&min, &box.min);
-        fn_710007b430(&max, &box.max);
-    }
-};
-
 // A 2D box shape (CAABoxShape2D) over a box.
 struct UnkBoxShape2D_l550f34 {
     u8 body[0xc0];
-    explicit UnkBoxShape2D_l550f34(const UnkBox2D_l550f34& box) {
+    explicit UnkBoxShape2D_l550f34(const UnkProjectedBox2D_710007b430& box) {
         fn_7100d5e1f8(reinterpret_cast<UnkCollisionShape*>(this), reinterpret_cast<const UnkBox2D*>(&box));
     }
     ~UnkBoxShape2D_l550f34() { fn_7100d5e2c8(reinterpret_cast<UnkCollisionShape*>(this)); }
@@ -193,7 +184,7 @@ UnkSides_l54efb0 fn_7100550f34(UnkStaggerAI_l54efb0* stagger_ai) {
     base::math::Matrix44 xf;
     base::math::CopyMatrix(&xf, collider->vf_0x70());
     UnkBoundsShape_l550f34* bounds = collider->shape;
-    UnkBoxShape2D_l550f34 shape(UnkBox2D_l550f34(bounds->vf_0x28(bounds->transform)));
+    UnkBoxShape2D_l550f34 shape(UnkProjectedBox2D_710007b430(bounds->vf_0x28(bounds->transform)));
     f32 scale[2] = {2.0f, 0.9f};
     CAABoxShape2D_ScaleAboutCentreByVector2(reinterpret_cast<UnkScaledBoxShape2D*>(&shape), scale);
 

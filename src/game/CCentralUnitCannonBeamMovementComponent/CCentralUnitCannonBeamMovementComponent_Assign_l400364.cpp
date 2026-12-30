@@ -2,37 +2,18 @@
 // the 0x100-byte damage description (built by fn_71008c0c74, reset by fn_71008c0e30). The callers
 // declare it as a free function (game/CCentralUnitCannonBeamMovementComponent.h).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/CountedRef.h"
+#include "base/UnkAssignedFloats4.h"
+#include "base/UnkCountedRef_710031d208.h"
 #include "base/global/CStrId.h"
 #include "game/UnkSpitVec3_3f3e04.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-// A handle to the description's source, assigned out of line.
-struct UnkDamageHandle_l400364 {
-    base::CountedRef handle;
-    UnkDamageHandle_l400364& operator=(const UnkDamageHandle_l400364& other) {
-        fn_710031d208(&handle, &other.handle);
-        return *this;
-    }
-};
-
-struct UnkDamageVec4_l400364 {
-    f32 x, y, z, w;
-    UnkDamageVec4_l400364& operator=(const UnkDamageVec4_l400364& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        w = other.w;
-        return *this;
-    }
-};
-
 struct UnkDamageDesc_l400364 {
     virtual ~UnkDamageDesc_l400364();
-    UnkDamageHandle_l400364 field_0x8;
-    UnkDamageHandle_l400364 field_0x10;
+    UnkCountedRef_710031d208 field_0x8;
+    UnkCountedRef_710031d208 field_0x10;
     bool field_0x18;
     u32 field_0x1c;
     bool field_0x20[0xb];
@@ -42,7 +23,7 @@ struct UnkDamageDesc_l400364 {
     u64 field_0x40;
     bool field_0x48;
     bool field_0x49;
-    UnkDamageVec4_l400364 field_0x4c;
+    UnkAssignedFloats4 field_0x4c;
     u64 field_0x60;
     UnkSpitVec3_3f3e04 field_0x68;
     UnkSpitVec3_3f3e04 field_0x74;

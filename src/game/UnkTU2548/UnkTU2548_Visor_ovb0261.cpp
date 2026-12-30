@@ -12,6 +12,7 @@
 #include "game/UnkTU223.h"
 #include "game/UnkTU287.h"
 #include "game/UnkTU441.h"
+#include "game/UnkZeroVec_b0012.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -32,12 +33,6 @@ struct UnkVisorWidget_b0261 {
     u8 pad_0x0[0x18];
     u8 field_0x18[0x160];
     UnkVisorRender_b0261* render;  // 0x178
-};
-
-struct UnkVisorZero_b0261 {
-    u64 a;
-    u32 b;
-    UnkVisorZero_b0261() : a(0), b(0) {}
 };
 
 struct UnkVisorHud_b0261 {
@@ -70,7 +65,7 @@ void fn_7100ddbd18(UnkVisorHud_b0261* self) {
         fn_710020ad90(self->widget->field_0x18, -21);
         {
             void* node = self->widget->field_0x18;
-            UnkVisorZero_b0261 zero;
+            UnkZeroVec_b0012 zero;
             fn_710020a4c4(node, *reinterpret_cast<const UnkMinimapVec3*>(&zero));
         }
         {

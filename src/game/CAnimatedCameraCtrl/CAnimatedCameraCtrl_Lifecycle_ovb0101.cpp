@@ -16,7 +16,9 @@
 #include "game/CCameraCtrl.h"
 #include "game/CInputComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkBlock_71010ed98c.h"
 #include "game/UnkMask.h"
+#include "game/UnkCamVec3Pair_71010ea3e4.h"
 #include "game/UnkCamVec3_b0101.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
@@ -50,17 +52,6 @@ s32 fn_71010ec868(const char* name) {
 
 // ----
 
-// A camera placement: a position and a direction.
-struct UnkCamPlacement_b0101 {
-    UnkCamVec3_b0101 pos;
-    UnkCamVec3_b0101 dir;
-    UnkCamPlacement_b0101& operator=(const UnkCamPlacement_b0101& o) {
-        pos = o.pos;
-        dir = o.dir;
-        return *this;
-    }
-};
-
 struct UnkCamTargetActor_b0101 {
     u8 pad_0x0[0x220];
     UnkAnimationComponent* animation;  // 0x220
@@ -73,9 +64,9 @@ struct UnkCamTargetHandle_b0101 {
 
 struct UnkAnimatedCameraCtrl_b0101 {
     u8 pad_0x0[0x38];
-    UnkCamPlacement_b0101 field_0x38;
+    UnkCamVec3Pair_71010ea3e4 field_0x38;  // a camera placement: a position and a direction
     u8 pad_0x50[0x18];
-    UnkCamPlacement_b0101 field_0x68;
+    UnkCamVec3Pair_71010ea3e4 field_0x68;  // another
     u8 pad_0x80[0x1b8];
     UnkCamVec3_b0101 field_0x238;
     u8 pad_0x244[0x20];
@@ -100,9 +91,9 @@ void fn_71010ea3e4(UnkAnimatedCameraCtrl_b0101* self, bool reset) {
     if (self->field_0x265)
         return;
     UnkCamVec3_b0101 from = self->field_0x238;
-    f32 y = self->field_0x68.pos.y;
-    f32 x = self->field_0x68.pos.x;
-    f32 z = self->field_0x68.pos.z;
+    f32 y = self->field_0x68.field_0x0.y;
+    f32 x = self->field_0x68.field_0x0.x;
+    f32 z = self->field_0x68.field_0x0.z;
     if (reset)
         self->field_0x38 = self->field_0x68;
     if (self->field_0x264 && !IgnoresBoundaries(self)) {
@@ -111,7 +102,7 @@ void fn_71010ea3e4(UnkAnimatedCameraCtrl_b0101* self, bool reset) {
     }
     if (reset)
         self->field_0x38 = self->field_0x68;
-    self->field_0x270 = self->field_0x68.pos;
+    self->field_0x270 = self->field_0x68.field_0x0;
 }
 
 // ----
@@ -254,24 +245,10 @@ struct UnkDropCameraVec3;
 struct UnkFixedCamera_fc;
 struct UnkArg_fc;
 
-// The camera definition the argument points at (+0x130).
-struct UnkCamDef_b0101 {
-    u8 pad_0x0[0x74];
-    f32 field_0x74;
-    u8 pad_0x78[0x8];
-    f32 field_0x80;
-    u8 pad_0x84[0xc];
-    f32 field_0x90;
-    u8 pad_0x94[0x20];
-    base::math::Vector3 field_0xb4;
-    u8 pad_0xc0[0x5c];
-    base::math::Vector3 field_0x11c;
-};
-
 struct UnkCamArg_b0101 {
     u8 pad_0x0[0x20];
-    UnkXformNode node;      // 0x20
-    UnkCamDef_b0101* def;   // 0x130
+    UnkXformNode node;         // 0x20
+    UnkBlock_71010ed98c* def;  // 0x130: the scene camera's parameters
 };
 
 struct UnkCamStart_b0101 {

@@ -6,18 +6,8 @@
 #include "game/CSamusMovementState/CParams.h"
 #include "game/UnkBlock_71009a610c.h"
 #include "game/logic/collision/CCapsuleShape2D.h"
-#include "game_s2/WeakHandle.h"
+#include "game_s2/UnkRefPtr.h"
 #include "types.h"
-
-struct UnkMagnetRef_ovb0082 {
-    UnkRefObject* ptr = nullptr;
-    ~UnkMagnetRef_ovb0082() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
 
 struct UnkMagnetPlainVec3_ovb0082 {
     u32 x, y, z;
@@ -32,8 +22,8 @@ struct UnkMagnetTarget_ovb0082 {
     UnkMagnetPlainVec3_ovb0082 field_0x4;
     UnkBlock_71009a610c field_0x10;
     u32 field_0x24;
-    UnkMagnetRef_ovb0082 field_0x28;
-    UnkMagnetRef_ovb0082 field_0x30;
+    UnkRefPtr field_0x28;
+    UnkRefPtr field_0x30;
     UnkMagnetVec3_ovb0082 field_0x38;
 };
 static_assert(sizeof(UnkMagnetTarget_ovb0082) == 0x48, "layout");
@@ -59,7 +49,7 @@ struct UnkMovementStateBase_ovb0082 {
 struct UnkMagnetLink_ovb0082 {
     f32 field_0x0 = 0;
     f32 field_0x4 = 0;
-    UnkMagnetRef_ovb0082 field_0x8;
+    UnkRefPtr field_0x8;
     u32 field_0x10 = 0;
 };
 

@@ -21,6 +21,7 @@
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkParams.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -87,22 +88,13 @@ static_assert(__builtin_offsetof(UnkAreaFXOwner_l801b78, field_0x1b8) == 0x1b8, 
 static_assert(__builtin_offsetof(UnkAreaFXOwner_l801b78, field_0x240) == 0x240, "");
 static_assert(__builtin_offsetof(UnkAreaFXOwner_l801b78, field_0x2a0) == 0x2a0, "");
 
-// A counted link to the actor that plays the end key.
-struct UnkAreaFXLink_l801b78 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;
-    UnkActor* actor;  // 0x10
-};
-
 struct UnkAreaFXComponent_l801b78 {
     u8 pad_0x0[0x30];
     UnkAreaFXOwner_l801b78* owner;  // 0x30
     u8 pad_0x38[0x8];
     f32 field_0x40;
     u8 pad_0x44[0x3b0 - 0x44];
-    UnkAreaFXLink_l801b78* link;  // 0x3b0
+    WeakHandle* link;  // 0x3b0: a counted link to the actor that plays the end key
     u8 pad_0x3b8[0x3c4 - 0x3b8];
     s32 id_count;  // 0x3c4
     bool field_0x3c8;
@@ -154,12 +146,12 @@ void fn_7100801b78(UnkAreaFXComponent_l801b78* self, bool flag) {
         fn_71008659c4(collision, 0x10000, 0x10, self->field_0x3d0);
     }
 
-    if (self->link && self->link->actor) {
+    if (self->link && self->link->target) {
         if (self->field_0x40 > 0.0f && self->owner->field_0x1b8->field_0x70 != 2)
-            fn_7100d7c828(self->link->actor, &g_unk_710164abe0, false);
+            fn_7100d7c828(reinterpret_cast<UnkActor*>(self->link->target), &g_unk_710164abe0, false);
         else
-            fn_7100d7c828(self->link->actor, &g_unk_710164abe8, false);
-        if (UnkAreaFXLink_l801b78* link = self->link) {
+            fn_7100d7c828(reinterpret_cast<UnkActor*>(self->link->target), &g_unk_710164abe8, false);
+        if (WeakHandle* link = self->link) {
             if (--link->ref_count == 0)
                 link->vf_0x10();
             self->link = nullptr;

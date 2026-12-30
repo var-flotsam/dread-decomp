@@ -4,16 +4,10 @@
 // 0xc8-byte elements: fn_7100260bd0 (fn_710025b278), fn_7100260df8 (fn_7100260718).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
+#include "base/UnkMovedElem.h"
 #include "game/UnkTU2647.h"
 #include "game/UnkTU85.h"
 #include "types.h"
-
-template <void (*Move)(void*, void*), u64 Size>
-struct UnkMovedElem {
-    u64 words[Size / 8];
-
-    inline UnkMovedElem(UnkMovedElem&& other) { Move(this, &other); }
-};
 
 void fn_7100097d18(void* self, void* other);
 void fn_710025b278(void* self, void* other);

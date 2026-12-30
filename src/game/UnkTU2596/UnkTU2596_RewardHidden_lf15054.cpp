@@ -3,10 +3,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/UnkCloneHelpers.h"
-#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBlackboard.h"
+#include "game/UnkBoolArray_71009d2dc0.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -17,7 +17,6 @@
 #include "game/UnkTUProperty.h"
 #include "types.h"
 
-using base::global::CRntVector;
 using base::global::CStrId;
 using unk_static_init::UnkEnumType;
 
@@ -27,18 +26,6 @@ struct UnkRewardFlagsTag_lf15054;
 template <>
 struct base::reflection::UnkFieldTraits<UnkRewardFlagsTag_lf15054> {
     static const CType* type() { return reinterpret_cast<const CType*>(&g_type_CRntVector_bool); }
-};
-
-// One flag per reward; freed on destruction.
-struct UnkFlagList_lf15054 : CRntVector<bool> {
-    UnkFlagList_lf15054() : CRntVector<bool>(0xf) {}
-    ~UnkFlagList_lf15054() {
-        if (data) {
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
 };
 
 // The property's qualified id, built on first use.
@@ -72,7 +59,7 @@ static inline s32 RewardIndex(const CStrId& reward) {
 
 bool fn_7100f15054(CStrId* reward) {
     CBlackboard* profile = &g_unk_7101d47310->field_0x820;
-    UnkFlagList_lf15054 hidden;
+    UnkBoolArray_71009d2dc0 hidden;  // one flag per reward
     const CStrId& section_id = RewardsSectionId();
     const CGameBBPropID& name = Qid(g_unk_717275aeb8);
     if (CBlackboard::CSection* section = fn_7101047270(profile, section_id))

@@ -6,8 +6,8 @@
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkBoneConstantModel.h"
+#include "game/UnkBoneConstantModelData.h"
 #include "game/UnkBoneConstantOwner.h"
-#include "game/UnkBoneConstantResource.h"
 #include "game/UnkBoneConstantSlots.h"
 #include "game/UnkSlotRecord252.h"
 #include "game/UnkTU218.h"
@@ -17,13 +17,6 @@
 using base::color::CColor4F;
 using base::math::CVector4D;
 using base::math::UnkVector4D;
-
-struct UnkBoneConstantModelData {
-    u8 pad_0x0[0x138];
-    UnkBoneConstantResource* resource;  // 0x138
-
-    UnkSlotRecord252* Node(u32 index) const { return reinterpret_cast<UnkSlotRecord252*>(resource->slots->nodes[index]); }
-};
 
 struct UnkTU2193Light {
     f32 r;
@@ -84,8 +77,8 @@ void fn_7100c7edec(UnkSampleParams* params) {
     u32 slot = fn_7100c7b648(self->target->slot_name);
     s32 kind = KindOf(self->target->kind);
     if (self->target->node == ~0ull) {
-        for (u32 i = 0; i < data->resource->slots->count; ++i) {
-            UnkSlotRecord252* node = data->Node(i);
+        for (u32 i = 0; i < data->field_0x138->slots->count; ++i) {
+            UnkSlotRecord252* node = data->Element(i);
             if (kind == 0) {
                 UnkVector4D value = fn_7100030878(&color);
                 Assign(node->field_0x240[slot], value);
@@ -100,9 +93,9 @@ void fn_7100c7edec(UnkSampleParams* params) {
         }
     } else {
         u32 index = ~0u;
-        if (!fn_7100199d88(data->resource->slots, &self->target->node, &index))
+        if (!fn_7100199d88(data->field_0x138->slots, &self->target->node, &index))
             return;
-        UnkSlotRecord252* node = data->Node(index);
+        UnkSlotRecord252* node = data->Element(index);
         if (kind == 0) {
             UnkVector4D value = fn_7100030878(&color);
             Assign(node->field_0x240[slot], value);

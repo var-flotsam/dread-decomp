@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "../../../game_aca57c/UnkBufferString.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkBehaviorTree.h"
@@ -13,14 +14,6 @@
 
 using base::global::CStrId;
 using base::global::StrIdBase;
-
-struct UnkInlineStr {
-    u8 str[0x30];
-    void** vtable;
-    u8 buffer[0x100];
-    u64 field_0x138;
-    u32 field_0x140;
-};
 
 struct UnkNode_36f678 : UnkBehaviorTreeNodeBase {
     CStrId field_0x30;
@@ -41,7 +34,7 @@ struct UnkNode_36f678 : UnkBehaviorTreeNodeBase {
     bool bCheckInTurn;
     u8 pad_0x8d[3];
     StrIdBase field_0x90;
-    UnkInlineStr field_0x98;
+    UnkBufferString<0x100, g_inline_string_256_allocator_vtable> field_0x98;
 };
 
 void fn_710036f678(UnkNode_36f678* self) {
@@ -66,9 +59,5 @@ void fn_710036f678(UnkNode_36f678* self) {
     if (!g_string_pool)
         base::global::EnsureStringPool();
     self->field_0x90.data = &g_string_pool->empty;
-    CRntString_InitWithAllocator(reinterpret_cast<base::global::CRntString*>(&self->field_0x98),
-                  reinterpret_cast<base::IAllocator*>(&self->field_0x98.vtable));
-    self->field_0x98.vtable = &g_inline_string_256_allocator_vtable[2];
-    self->field_0x98.field_0x138 = 0;
-    self->field_0x98.field_0x140 = 0;
+    new (&self->field_0x98) UnkBufferString<0x100, g_inline_string_256_allocator_vtable>();
 }

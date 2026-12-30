@@ -9,10 +9,9 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkAIComponent.h"
-#include "game/UnkAIPathFollower.h"
+#include "game/UnkAIComponent_CAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/UnkNavMeshHit.h"
 #include "game/UnkPointTarget.h"
 #include "game/UnkTU2702.h"
 #include "game/navmesh/SNavMeshPath.h"
@@ -22,24 +21,6 @@
 using base::math::Vector3;
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
-
-struct UnkAIComponentVtbl;
-
-struct UnkAIPathFlags;
-
-// As src/game/CAIComponent.cpp declares it.
-struct UnkAIComponent_CAIComponent {
-    UnkAIComponentVtbl* vtable;
-    u8 pad_0x8[0x28];
-    UnkActor* owner;
-    u8 pad_0x38[0x30];
-    UnkAIPathFollower follower;
-    u8 pad_0x98[0x1568];
-    UnkNavMeshHit last_side;
-    u8 pad_0x160c[0x4];
-    UnkAIPathFlags* field_0x1610;
-};
-static_assert(__builtin_offsetof(UnkAIComponent_CAIComponent, field_0x1610) == 0x1610, "UnkAIComponent_CAIComponent placeholder layout");
 
 struct UnkAIPathPoint_CAIComponent;
 struct UnkAIPathCandidates;

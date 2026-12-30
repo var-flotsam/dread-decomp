@@ -1,10 +1,8 @@
 // CPlayerInfo's unit (the class name from reflection; the object is 0x400 bytes): its constructor.
 // Names and layouts are placeholders inferred from the constructor.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/core/CAssetLink.h"
 #include "base/global/CRntVector.h"
-#include "base/global/CFilePathStrId.h"
-#include "base/global/CStrId.h"
-#include "base/global/UnkPoolCopiedId.h"
 #include "game/CGameObject.h"
 #include "game/CPlayerInfo.h"
 #include "game/UnkTU39.h"
@@ -17,15 +15,6 @@ void fn_7100f10f20(void* self);
 struct UnkPlayerInfo_ovb0071;
 struct UnkPlayerInfoMsg_ovb0071;
 bool fn_7100f0f4d0(UnkPlayerInfo_ovb0071* self, const UnkPlayerInfoMsg_ovb0071& msg);
-
-struct UnkPlayerInfoRecord {
-    UnkPoolCopiedId name;
-    UnkPoolCopiedId path;
-    u64 field_0x10;
-
-    UnkPlayerInfoRecord()
-        : name(base::global::CStrId::Empty(), g_string_pool), path(g_empty_file_path_id, g_file_path_pool), field_0x10(0) {}
-};
 
 // A callback bound to its owner.
 struct UnkPlayerInfoCallback {
@@ -73,7 +62,7 @@ struct UnkPlayerInfo {
     u8 field_0x180[0x38];
     u8 field_0x1b8[0x30];
     UnkPlayerInfoCallback field_0x1e8;
-    UnkPlayerInfoRecord records[4];  // 0x200
+    base::core::CAssetLink records[4];  // 0x200
     u64 field_0x260;
     s64 field_0x268;
     u8 timer_0x270[0xb0];
@@ -131,10 +120,10 @@ void fn_7100f086c8(UnkPlayerInfo* self) {
     self->field_0x1e8.field_0x0 = nullptr;
     self->field_0x1e8.owner = self;
     self->field_0x1e8.function = reinterpret_cast<void (*)()>(&fn_7100f0f4d0);
-    new (&self->records[0]) UnkPlayerInfoRecord();
-    new (&self->records[1]) UnkPlayerInfoRecord();
-    new (&self->records[2]) UnkPlayerInfoRecord();
-    new (&self->records[3]) UnkPlayerInfoRecord();
+    new (&self->records[0]) base::core::CAssetLink();
+    new (&self->records[1]) base::core::CAssetLink();
+    new (&self->records[2]) base::core::CAssetLink();
+    new (&self->records[3]) base::core::CAssetLink();
     self->field_0x260 = 0;
     self->field_0x268 = -1;
     fn_710002f4e4(self->timer_0x270);

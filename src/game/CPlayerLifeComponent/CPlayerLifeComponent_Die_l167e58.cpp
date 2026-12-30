@@ -5,10 +5,10 @@
 #include <new>
 
 #include "base/UnkDestructors.h"
+#include "base/UnkStringKey_7100066630.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/timeline/CEvent.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -221,15 +221,9 @@ static inline void FadeSound(UnkSoundMgr* manager, UnkSoundId_l167e58 sound, f32
     fn_710010825c(manager, &sound.id, time);
 }
 
-// An action's id, passed by value through memory as the flag sets are.
-struct UnkActionKey_l167e58 {
-    u64 value;
-    UnkActionKey_l167e58(const CRntString& name) { fn_7100066630(&value, &name); }
-    UnkActionKey_l167e58(const UnkActionKey_l167e58& other) : value(other.value) {}
-};
-
-// UnkSendAction (game/UnkActionSend.h) with the id still in its own type.
-static inline void SendAction(void* target, UnkActionKey_l167e58 id, u64 track, UnkFlags_7101176ea8 flags,
+// UnkSendAction (game/UnkActionSend.h) with the id still in its own type, passed by value through memory as the flag
+// sets are.
+static inline void SendAction(void* target, UnkStringKey_7100066630 id, u64 track, UnkFlags_7101176ea8 flags,
                               UnkFlags_7101176ea8 layers) {
     CAnimationComponent_SendActionToTrack(
         target, id.value, track, reinterpret_cast<base::reflection::UnkReflTypeIdArg*>(&flags),

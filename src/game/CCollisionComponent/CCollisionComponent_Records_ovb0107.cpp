@@ -42,6 +42,7 @@
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CBroadphaseObject.h"
 #include "game/logic/collision/CCollider.h"
+#include "game/logic/collision/UnkColliderShape_vf_0x88.h"
 #include "game_s2/WeakHandle.h"
 #include "game/logic/collision/UnkColliderResult.h"
 #include "types.h"
@@ -716,31 +717,10 @@ done:
 
 // Loading the collision file the CCharClassCollisionComponent names.
 
-struct UnkLoadedShapeOwner_ovb0107 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual void vf_0x68();
-    virtual void vf_0x70();
-    virtual void vf_0x78();
-    virtual void vf_0x80();
-    virtual void vf_0x88(u32 value);
-};
-
 struct UnkLoadedShape_ovb0107 {
     u8 unk_0x0[0x20];
     u8 key[0x138];  // 0x20
-    UnkLoadedShapeOwner_ovb0107* owner;  // 0x158
+    UnkColliderShape_b46a3* owner;  // 0x158
 };
 
 struct UnkCollisionComponent_Load_ovb0107 {
@@ -769,8 +749,8 @@ bool fn_710086068c(UnkCollisionComponent_Load_ovb0107* self) {
         fn_7100860830(&reader, path.Str()->data, &self->records, charClass->field_0x89, self->groups);
         for (u32 i = 0; i < self->records.count; ++i) {
             auto* shape = reinterpret_cast<UnkLoadedShape_ovb0107*>(fn_71007253b8(&self->records, i).field_0x28);
-            UnkLoadedShapeOwner_ovb0107* owner = shape->owner;
-            owner->vf_0x88(fn_710079a8b8(charClass, shape->key));
+            UnkColliderShape_b46a3* owner = shape->owner;
+            UnkColliderShape_vf_0x88(owner, fn_710079a8b8(charClass, shape->key));
         }
         fn_7100d45fd4(&reader);
     }

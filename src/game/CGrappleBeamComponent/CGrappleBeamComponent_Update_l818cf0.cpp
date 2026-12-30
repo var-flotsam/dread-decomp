@@ -20,32 +20,15 @@ struct UnkGrappleBeamPos_ovb0047;
 struct UnkGrappleBeam_l8194e8;
 void fn_71008194e8(UnkGrappleBeam_l8194e8* self);
 
-// The beam's state machine: states 0 to 4, 5 for none.
-struct UnkGrappleMachine_l818cf0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::UnkUpdatedState* previous, base::UnkUpdatedState* next);
-    virtual void vf_0x28(base::UnkUpdatedState* current, base::UnkUpdatedState* next);
-
-    u64 field_0x8;
-    base::UnkUpdatedState* current;   // 0x10
-    base::UnkUpdatedState* previous;  // 0x18
-    base::UnkCountedArray<base::UnkUpdatedState*, 16> states;  // 0x20
-    u32 pending;  // 0xa4
-    bool busy;    // 0xa8
-};
-static_assert(__builtin_offsetof(UnkGrappleMachine_l818cf0, pending) == 0xa4, "layout");
-
-static inline bool FindState_l818cf0(UnkGrappleMachine_l818cf0* self, u32 id, base::UnkUpdatedState*& out) {
+static inline bool FindState_l818cf0(base::UnkUpdatedStateMachine<base::UnkUpdatedState, 4, 5>* self, u32 id,
+                                     base::UnkUpdatedState*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 // Moves to state `id` (none for id 0), then clears the request.
 // CLEANUP(steering): goto: one exit for the unknown id and the transition, as the original branches
-static inline void SwitchState_l818cf0(UnkGrappleMachine_l818cf0* self, u32 id) {
+static inline void SwitchState_l818cf0(base::UnkUpdatedStateMachine<base::UnkUpdatedState, 4, 5>* self, u32 id) {
     base::UnkUpdatedState* current = self->current;
     if (!current || current->id != id) {
         base::UnkUpdatedState* found;
@@ -80,21 +63,21 @@ done:
     self->pending = 5;
 }
 
-static inline void ApplyPending_l818cf0(UnkGrappleMachine_l818cf0* self) {
+static inline void ApplyPending_l818cf0(base::UnkUpdatedStateMachine<base::UnkUpdatedState, 4, 5>* self) {
     u32 id = self->pending;
     if (id > 4)
         return;
     SwitchState_l818cf0(self, id);
 }
 
-static inline void Request_l818cf0(UnkGrappleMachine_l818cf0* self, u32 id) {
+static inline void Request_l818cf0(base::UnkUpdatedStateMachine<base::UnkUpdatedState, 4, 5>* self, u32 id) {
     self->pending = id;
     if (id > 4 || self->busy)
         return;
     SwitchState_l818cf0(self, id);
 }
 
-static inline void Update_l818cf0(UnkGrappleMachine_l818cf0* self, f32 dt) {
+static inline void Update_l818cf0(base::UnkUpdatedStateMachine<base::UnkUpdatedState, 4, 5>* self, f32 dt) {
     self->busy = true;
     ApplyPending_l818cf0(self);
     u32 i = 0;
@@ -132,7 +115,8 @@ struct UnkGrappleBeam_l818cf0 {
     u8 pad_0x4c[0x230 - 0x4c];
     UnkGrappleLink_l818cf0* link;  // 0x230
     u8 pad_0x238[0x480 - 0x238];
-    UnkGrappleMachine_l818cf0 machine;  // 0x480
+    // The beam's state machine: states 0 to 4, 5 for none.
+    base::UnkUpdatedStateMachine<base::UnkUpdatedState, 4, 5> machine;  // 0x480
 };
 static_assert(__builtin_offsetof(UnkGrappleBeam_l818cf0, machine) == 0x480, "layout");
 

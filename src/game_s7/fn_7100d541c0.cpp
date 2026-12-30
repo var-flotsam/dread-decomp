@@ -3,16 +3,9 @@
 // result.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkNoContext.h"
+#include "game/logic/collision/UnkBvhTree.h"
 #include "game/logic/collision/UnkColliderResult.h"
-#include "types.h"
 #include "UnkLeftoverReg.h"
-
-struct UnkShape {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual u32 GetType();
-};
 
 // The empty result (game/logic/collision/UnkColliderResult.h).
 inline const UnkColliderResult& NoContact() {

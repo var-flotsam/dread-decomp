@@ -13,8 +13,8 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CPhotoModeCameraCtrl.h"
+#include "game/UnkMetroidCameraCtrl_7101a83ad0.h"
 #include "game/UnkTU2744.h"
-#include "game/UnkTU39.h"
 #include "types.h"
 
 using base::global::CRntSmallDictionary;
@@ -121,11 +121,6 @@ struct UnkGuiProfile_l1b1f30 {
     UnkGuiProfile_l1b1f30() { fn_71009ca9fc(this, "GUIManager", 0x3f73fff); }
 };
 
-struct UnkGuiKeyBlock_l1b1f30 {
-    u8 data[0xb0];
-    UnkGuiKeyBlock_l1b1f30() { fn_710002f4e4(this); }
-};
-
 struct UnkGuiManager_l1b1f30 {
     void** vtable = g_unk_7101cb5868 + 2;
     void* sprite_sheets = nullptr;
@@ -169,7 +164,7 @@ struct UnkGuiManager_l1b1f30 {
     u64 field_0xc98 = 0;
     f32 field_0xca0 = -1.0f;
     u32 field_0xca4 = 0;
-    UnkGuiKeyBlock_l1b1f30 keys;  // 0xca8
+    UnkBlock_710002f4e4 keys;  // 0xca8
     bool field_0xd58 = false;
     u32 field_0xd5c = 2;
     u32 field_0xd60 = 1;

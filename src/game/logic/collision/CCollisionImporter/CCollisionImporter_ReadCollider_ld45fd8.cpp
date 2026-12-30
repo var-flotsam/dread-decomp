@@ -7,6 +7,7 @@
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "game/UnkBlock_7100d45fd8.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU2507.h"
@@ -45,19 +46,6 @@ struct UnkCollider_ld45fd8 {
     virtual void vf_0x60(u32 mode);
 };
 
-struct UnkColliderRecord_ld45fd8 {
-    CStrId name;                    // 0x0
-    CStrId group;                   // 0x8
-    CStrId type;                    // 0x10
-    u16 field_0x18;                 // 0x18
-    u32 field_0x1c;                 // 0x1c
-    u32 kind;                       // 0x20
-    UnkCollider_ld45fd8* collider;  // 0x28
-
-    UnkColliderRecord_ld45fd8(const CStrId& n, const CStrId& g, const CStrId& t, u32 k, UnkCollider_ld45fd8* c)
-        : name(n), group(g), type(t), field_0x18(1), field_0x1c(0), kind(k), collider(c) {}
-};
-
 // The collision manager, created on first use.
 static inline UnkManager_7100863a8c* Manager() {
     UnkManager_7100863a8c* m = g_unk_71726a4788;
@@ -69,7 +57,7 @@ static inline UnkManager_7100863a8c* Manager() {
     return m;
 }
 
-UnkColliderRecord_ld45fd8 fn_7100d45fd8(UnkLoader_ld45fd8* self, base::global::CRntFile* stream, bool enabled) {
+UnkBlock_7100d45fd8 fn_7100d45fd8(UnkLoader_ld45fd8* self, base::global::CRntFile* stream, bool enabled) {
     const char* name;
     const char* group;
     const char* type_name;
@@ -105,5 +93,5 @@ UnkColliderRecord_ld45fd8 fn_7100d45fd8(UnkLoader_ld45fd8* self, base::global::C
     collider->vf_0x50(flag_b);
     CStrId type_id(type_name, true);
     fn_7100d462b4(UnkNoArg(), reinterpret_cast<UnkShapeOwner*>(collider), stream);
-    return UnkColliderRecord_ld45fd8(CStrId(name, true), CStrId(group, true), type_id, kind, collider);
+    return UnkBlock_7100d45fd8(CStrId(name, true), CStrId(group, true), type_id, kind, collider);
 }

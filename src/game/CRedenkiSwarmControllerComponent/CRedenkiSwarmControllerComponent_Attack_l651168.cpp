@@ -13,6 +13,7 @@
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/CSwarmControllerComponent.h"
+#include "game/UnkRedenkiPath_ovb0084.h"
 #include "game/UnkTU1159.h"
 #include "game/UnkTU1161.h"
 #include "game/UnkVec3Result.h"
@@ -62,13 +63,6 @@ struct UnkNode_l651168 {
 
     u8 pad_0x8[0xc];
     f32 speed;  // 0x14
-};
-
-// A group of nodes, as far as it is counted.
-struct UnkNodeGroup_l651168 {
-    void** vtable;
-
-    u32 Count() { return reinterpret_cast<u32 (*)(UnkNodeGroup_l651168*)>(vtable[0x28 / 8])(this); }
 };
 
 inline Vector3 OnCircle_l651168(f32 radius, f32 angle) {
@@ -174,8 +168,8 @@ struct UnkRedenkiAttackStep_l651168 {
     u8 pad_0x55c[0x4];
     UnkRedenkiTuning_l651168* tuning;  // 0x560
 
-    UnkNodeGroup_l651168* vf_0x1a8(u32 group) {
-        return reinterpret_cast<UnkNodeGroup_l651168* (*)(UnkRedenkiAttackStep_l651168*, u32)>(vtable[0x1a8 / 8])(
+    UnkRedenkiPath_ovb0084* vf_0x1a8(u32 group) {
+        return reinterpret_cast<UnkRedenkiPath_ovb0084* (*)(UnkRedenkiAttackStep_l651168*, u32)>(vtable[0x1a8 / 8])(
             this, group);
     }
     // The member makes a sharp turn.
@@ -295,7 +289,7 @@ static bool SweepPastEnd_l651168(UnkRedenkiAttackStep_l651168* self, UnkRedenkiM
 // has ended when nothing lies beyond (the first member to get there leaves its position as the goal).
 static bool Advance_l651168(UnkRedenkiAttackStep_l651168* self, UnkRedenkiMember_l651168* member,
                             UnkNodeKey_l651168* key, bool* passed, bool* ended) {
-    UnkNodeGroup_l651168* group = self->vf_0x1a8(key->group);
+    UnkRedenkiPath_ovb0084* group = self->vf_0x1a8(key->group);
     if (group && key->index < group->Count() - 1) {
         ++key->index;
         return true;

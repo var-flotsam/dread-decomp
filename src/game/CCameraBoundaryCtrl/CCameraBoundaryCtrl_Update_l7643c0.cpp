@@ -10,6 +10,7 @@
 #include "game/CCameraBoundaryCtrl.h"
 #include "game/CCameraComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPlayerMovementD_b0204.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2656.h"
@@ -49,16 +50,6 @@ struct UnkPlacement_l7643c0 {
     Vector3 dir;
 };
 
-struct UnkPush_l7643c0 {
-    f32 x;
-    f32 y;
-    UnkPush_l7643c0& operator=(const UnkPush_l7643c0& o) {
-        x = o.x;
-        y = o.y;
-        return *this;
-    }
-};
-
 struct UnkAreaManager_l7643c0 {
     u8 pad_0x0[0x110];
     s32 state;  // 0x110
@@ -80,8 +71,8 @@ struct UnkCtrl_l7643c0 {
     f32 field_0x268;
     f32 field_0x26c;
     Vector3 last_pos;  // 0x270
-    UnkPush_l7643c0 field_0x27c;
-    UnkPush_l7643c0 last_push;  // 0x284
+    UnkVector2_l0da220 field_0x27c;
+    UnkVector2_l0da220 last_push;  // 0x284
     bool field_0x28c;
     bool outside;  // 0x28d
     bool field_0x28e;

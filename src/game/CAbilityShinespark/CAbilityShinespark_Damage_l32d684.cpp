@@ -9,7 +9,6 @@
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CAnimationComponent.h"
@@ -22,6 +21,8 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkInsertFlags.h"
 #include "game/UnkMovementVec_71010d08d4.h"
+#include "game/UnkParams_710032d684.h"
+#include "game/UnkParams_7101a22cb8.h"
 #include "game/UnkSplitInsertRequest.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU1730.h"
@@ -192,32 +193,9 @@ struct UnkShinespark_l32d684 {
     UnkShinesparkLink_l32d684* link;  // 0xc0
 };
 
-// The default request: no action, the default time and start, no insert flags and all timeline layers.
-static inline UnkSplitInsertRequest DefaultRequest_l32d684() {
-    return UnkSplitInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                    base::global::timeline::AllLayers().bits);
-}
-
-// CSamusMovementState::CParams (vtable g_unk_7101a22cb8), then the vtable of the class built on it.
-struct UnkParams_l32d684 {
-    void* vtable;
-    UnkSplitInsertRequest request;     // 0x8
-    u32 field_0x38;
-    Vector3 field_0x3c;
-
-    explicit UnkParams_l32d684(void* state_vtable)
-        : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10),
-          request(DefaultRequest_l32d684()),
-          field_0x38(3),
-          field_0x3c(0.0f, 0.0f, 0.0f) {
-        vtable = state_vtable;
-    }
-};
-static_assert(sizeof(UnkParams_l32d684) == 0x48, "layout");
-
 // The params under `state_vtable` that ask for `request`.
-static inline UnkParams_l32d684 StateParams_l32d684(const UnkSplitInsertRequest& request, void* state_vtable) {
-    UnkParams_l32d684 params(state_vtable);
+static inline UnkParams_710032d684 StateParams_l32d684(const UnkSplitInsertRequest& request, void* state_vtable) {
+    UnkParams_710032d684 params(state_vtable);
     params.request = request;
     return params;
 }
@@ -330,14 +308,14 @@ s32 fn_710032d684(UnkHitAbility_l136bb4* ability, UnkHitInfo_l136bb4* hit_info) 
     own_movement:
         if (UnkOwnMovement_l32d684* movement = actor->movement) {
             UnkStruct_7101176ea8* track = actor->animation;
-            UnkSplitInsertRequest insert = DefaultRequest_l32d684();
+            UnkSplitInsertRequest insert = DefaultSplitInsertRequest();
             insert.insertFlags.bits |= 1;
             insert.action = 0xdef8e40da5acd4af;
             if (movement->state && movement->state->kind == 1) {
                 CAnimationComponent_SendActionRequestRecordToTrack(
                     track, reinterpret_cast<const UnkRequest_7101176ea8*>(&insert), 0xf4061ff25a2163d6);
             } else {
-                UnkParams_l32d684 enter = StateParams_l32d684(insert, g_unk_7101a22ce8 + 0x10);
+                UnkParams_710032d684 enter = StateParams_l32d684(insert, g_unk_7101a22ce8 + 0x10);
                 fn_710031433c(reinterpret_cast<UnkAccessTarget_la70e48*>(movement), &enter);
             }
             UnkMovementVec_71010d08d4 velocity = Scaled(0.0f, 1.0f, 0.0f, tunable->field_0x3c);

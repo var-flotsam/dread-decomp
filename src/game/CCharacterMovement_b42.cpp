@@ -7,21 +7,12 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkBox3.h"
 #include "game/UnkMinMaxBox2D.h"
+#include "game/logic/collision/UnkCollisionShape_71009e4988.h"
 #include "types.h"
-
-struct UnkCollider_b42 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual UnkBox3 vf_0x28(const void* data) const;
-    u8 data[8];  // 0x8
-};
 
 struct UnkShape_b42 {
     u8 pad_0x0[0x158];
-    UnkCollider_b42* collider;  // 0x158
+    UnkCollisionShape_71009e4988* collider;  // 0x158
 };
 
 struct UnkMovement_b42 {
@@ -44,9 +35,9 @@ f32 fn_7100977bec(UnkFlagged* flagged) {
     UnkShape_b42* shape = self->shape_a;
     if (!shape && !(shape = self->shape_b) && !(shape = self->GetShapeFromSlot()))
         return 0.0f;
-    UnkCollider_b42* collider = shape->collider;
+    UnkCollisionShape_71009e4988* collider = shape->collider;
     UnkMinMaxBox2D box2;
-    UnkBox3 box = collider->vf_0x28(collider->data);
+    UnkBox3 box = collider->GetBounds(collider->transform);
     fn_710007b430(&box2.min, &box.min);
     fn_710007b430(&box2.max, &box.max);
     return 0.0f - box2.min.y;

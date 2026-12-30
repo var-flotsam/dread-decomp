@@ -2,7 +2,7 @@
 // Unit 1452 of tools/tu_map.py (no name hint): the constructor of an event source with a state record that
 // holds three states (ids 1 to 3), each with up to four callbacks.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/reflection/UnkReflValue.h"
+#include "base/UnkStateFields_710097bcb8.h"
 #include "game/UnkTU1452.h"
 #include "types.h"
 
@@ -15,46 +15,14 @@ char* fn_71009825f8(char* p0);
 void fn_71009825fc();
 char* fn_7100982600(char* p0, char* p1);
 
-struct UnkCallback_l98008c {
-    void* object;
-    void* function;
-
-    void Init() {
-        object = nullptr;
-        function = nullptr;
-    }
-    void Bind(void* o, void* f) {
-        object = o;
-        function = f;
-    }
-};
-
-struct UnkStateRecord_l98008c;
-
-struct UnkEventBase_l98008c {
-    void** vtable;
-    UnkStateRecord_l98008c* owner;
-    u32 id;
-    base::reflection::UnkReflValue value;
-
-    void InitBase(u32 base_id) {
-        owner = nullptr;
-        id = base_id;
-        value.data = nullptr;
-        value.type = nullptr;
-        value.alloc_flags = 2;
-        value.by_reference = 1;
-    }
-};
-
-struct UnkState_l98008c : UnkEventBase_l98008c {
-    UnkCallback_l98008c callbacks[4];
+struct UnkState_l98008c : UnkStateFields_710097bcb8 {
+    base::StateCallback callbacks[4];
 
     void Init(u32 state_id) {
         InitBase(state_id);
         vtable = g_unk_7101a85f40 + 2;
-        for (UnkCallback_l98008c& c : callbacks)
-            c.Init();
+        for (base::StateCallback& c : callbacks)
+            SetStateCallback(&c, nullptr, nullptr);
     }
 };
 
@@ -87,14 +55,14 @@ struct UnkStateRecord_l98008c {
             if ((*it)->id == state->id)
                 return;
         }
-        state->owner = this;
+        state->machine = this;
         *end = state;
         ++count;
     }
 };
 static_assert(sizeof(UnkStateRecord_l98008c) == 0xb0, "layout");
 
-struct UnkEventSource_l98008c : UnkEventBase_l98008c {
+struct UnkEventSource_l98008c : UnkStateFields_710097bcb8 {
     UnkStateRecord_l98008c record;
     u32 field_0xe0;
     u32 field_0xe4;
@@ -117,11 +85,11 @@ void fn_710098008c(UnkEventSource_l98008c* self, u32 id) {
     self->record.owner = self;
     self->record.Add(&self->state_1);
     self->record.Add(&self->state_2);
-    self->state_2.callbacks[0].Bind(self, reinterpret_cast<void*>(&fn_71009825ec));
-    self->state_2.callbacks[1].Bind(self, reinterpret_cast<void*>(&fn_71009825f0));
-    self->state_2.callbacks[2].Bind(self, reinterpret_cast<void*>(&fn_71009825f4));
+    SetStateCallback(&self->state_2.callbacks[0], self, reinterpret_cast<void (*)()>(&fn_71009825ec));
+    SetStateCallback(&self->state_2.callbacks[1], self, reinterpret_cast<void (*)()>(&fn_71009825f0));
+    SetStateCallback(&self->state_2.callbacks[2], self, reinterpret_cast<void (*)()>(&fn_71009825f4));
     self->record.Add(&self->state_3);
-    self->state_3.callbacks[0].Bind(self, reinterpret_cast<void*>(&fn_71009825f8));
-    self->state_3.callbacks[1].Bind(self, reinterpret_cast<void*>(&fn_71009825fc));
-    self->state_3.callbacks[2].Bind(self, reinterpret_cast<void*>(&fn_7100982600));
+    SetStateCallback(&self->state_3.callbacks[0], self, reinterpret_cast<void (*)()>(&fn_71009825f8));
+    SetStateCallback(&self->state_3.callbacks[1], self, reinterpret_cast<void (*)()>(&fn_71009825fc));
+    SetStateCallback(&self->state_3.callbacks[2], self, reinterpret_cast<void (*)()>(&fn_7100982600));
 }

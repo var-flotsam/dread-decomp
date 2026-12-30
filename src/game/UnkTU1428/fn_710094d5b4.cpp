@@ -7,20 +7,14 @@
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU365_EdgePairs.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "types.h"
-
-struct UnkMorphBallCollider_d5b4 {
-    void** vtable;
-    s32 vf_0x18() {
-        return reinterpret_cast<s32 (*)(UnkMorphBallCollider_d5b4*)>(vtable[0x18 / 8])(this);
-    }
-};
 
 struct UnkMorphBallNode_d5b4 {
     u8 pad_0x0[0x10];
     UnkMorphBallNode_d5b4* field_0x10;
     u8 pad_0x18[0x158 - 0x18];
-    UnkMorphBallCollider_d5b4* field_0x158;
+    UnkShape_ee29a0* field_0x158;
 };
 
 struct UnkMorphBallHit_d5b4 {
@@ -62,9 +56,9 @@ static_assert(__builtin_offsetof(UnkMorphBall_d5b4, saved_flag) == 0x2518, "layo
 bool fn_710094d5b4(UnkMorphBall_d5b4* self, UnkMorphBallHit_d5b4* hit) {
     if (!self->saved_flag)
         self->saved = self->current;
-    UnkMorphBallCollider_d5b4* collider = self->current.ref->field_0x10->field_0x158;
+    UnkShape_ee29a0* collider = self->current.ref->field_0x10->field_0x158;
     if (collider == hit->ref->field_0x10->field_0x158) {
-        s32 kind = collider->vf_0x18();
+        s32 kind = collider->Kind();
         bool copy = true;
         if ((collider != nullptr) & (kind == 0x10)) {
             UnkShape_l2a3088* polygons = reinterpret_cast<UnkShape_l2a3088*>(collider);

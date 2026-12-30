@@ -11,6 +11,7 @@
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkPointNegate.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkXformNode.h"
 #include "game/malloc.h"
@@ -51,21 +52,6 @@ struct UnkInfesterBallBody_l5cf038 {
 struct UnkInfesterBallCallback_l5cf038 {
     void* object;
     void* function;
-};
-
-// A 2D vector copied component by component.
-struct UnkInfesterBallVec2_l5cf038 {
-    f32 x;
-    f32 y;
-
-    UnkInfesterBallVec2_l5cf038(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkInfesterBallVec2_l5cf038(const UnkInfesterBallVec2_l5cf038& o) : x(o.x), y(o.y) {}
-    UnkInfesterBallVec2_l5cf038& operator=(const UnkInfesterBallVec2_l5cf038& o) {
-        x = o.x;
-        y = o.y;
-        return *this;
-    }
-    UnkInfesterBallVec2_l5cf038 operator-() const { return UnkInfesterBallVec2_l5cf038(-x, -y); }
 };
 
 struct UnkInfesterBallOptVec_l5cf038 {
@@ -112,15 +98,15 @@ struct UnkInfesterBallAI_l5cf038 {
     u8 pad_0x14764[0x14770 - 0x14764];
     bool field_0x14770;
     f32 blend;                              // 0x14774
-    UnkInfesterBallVec2_l5cf038 direction;  // 0x14778
+    UnkPoint_l54a3a8 direction;  // 0x14778
     u64 field_0x14780;
 
     void UpdateDirection() {
-        const UnkInfesterBallVec2_l5cf038 right(1.0f, 0.0f);
+        const UnkPoint_l54a3a8 right(1.0f, 0.0f);
         if (backwards)
             direction = right;
         else
-            direction = -right;
+            direction = NegatePoint(right);
     }
 };
 static_assert(__builtin_offsetof(UnkInfesterBallAI_l5cf038, edge) == 0x14744, "layout");

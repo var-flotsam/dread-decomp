@@ -7,17 +7,12 @@
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU2545.h"
+#include "game/UnkUnit2545IdPair.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 // The row constructor (src/game/UnkUnit2545/UnkUnit2545_IdPairCtor_b49.cpp).
-struct UnkUnit2545IdPair {
-    u64 field_0x0;
-    u64 field_0x8;
-    CStrId id_0x10;
-    CStrId id_0x18;
-};
 void fn_7100dd26a0(UnkUnit2545IdPair* self);
 
 struct UnkBossResultMachine;

@@ -3,29 +3,14 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/global/CRntVector.h"
-#include "base/math/Vector3.h"
-#include "game/UnkPolygon_l124170.h"
+#include "game/UnkPolygonArray_710028f12c.h"
 #include "game/UnkTU108.h"
 #include "types.h"
 
-struct UnkPolygonArray_l124170 {
-    UnkPolygon_l124170* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool grow_on_access;  // 0x14
-    u32 flags;
-    base::IAllocator* allocator;
-    u8 pad_0x28[0x10];
-    bool field_0x38;
-
-    // Out of line: grows the array to at least n elements.
-    void Reserve(u32 n) asm("fn_710011f1ec");
-};
+struct UnkPolygonArray_l124170;
 
 // Grows the array to hold `index`, constructing the new polygons.
-static inline void Grow_l124170(UnkPolygonArray_l124170* self, u32 index) {
+static inline void Grow_l124170(UnkPolygonArray_710028f12c* self, u32 index) {
     u32 capacity = self->capacity;
     if (capacity <= index && self->step != 0)
         capacity = (index / self->step + 1) * self->step;
@@ -33,12 +18,13 @@ static inline void Grow_l124170(UnkPolygonArray_l124170* self, u32 index) {
     u32 n = index + 1;
     self->Reserve(n);
     for (u32 i = self->count; i < n; ++i)
-        new (&self->data[i]) UnkPolygon_l124170;
+        new (&self->data[i]) UnkPolygon_710028f12c;
     self->count = n;
 }
 
-UnkPolygon_l124170* fn_710011faa0(UnkPolygonArray_l124170* self, u32 index) {
-    if (self->grow_on_access && self->count <= index)
+UnkPolygon_710028f12c* fn_710011faa0(UnkPolygonArray_l124170* array, u32 index) {
+    auto* self = reinterpret_cast<UnkPolygonArray_710028f12c*>(array);
+    if (self->field_0x14 && self->count <= index)
         Grow_l124170(self, index);
     return &self->data[index];
 }

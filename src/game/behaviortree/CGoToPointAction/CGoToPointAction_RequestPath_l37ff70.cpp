@@ -13,6 +13,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkNavCallback.h"
 #include "game/UnkNavMeshHits.h"
+#include "game/UnkNavMeshHits16.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkPath442.h"
 #include "game/UnkPointTarget.h"
@@ -157,15 +158,6 @@ struct UnkGoToNavQuery_l37ff70 {
 };
 static_assert(sizeof(UnkGoToNavQuery_l37ff70) == 0x1b8, "layout");
 
-// The sides the path may end at (up to 16).
-struct UnkGoToNavHits_l37ff70 {
-    UnkNavMeshHits hits;
-    u8 items[0xc4];
-
-    UnkGoToNavHits_l37ff70() { hits.count = 0; }
-    ~UnkGoToNavHits_l37ff70() { hits.Clear(); }
-};
-
 // A request's option: a value and whether it was given.
 template <class T>
 struct UnkGoToOption_l37ff70 {
@@ -175,17 +167,9 @@ struct UnkGoToOption_l37ff70 {
     void Clear() { set = false; }
 };
 
-struct UnkGoToDirection_l37ff70 {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    void Clear() { x = y = z = 0.0f; }
-};
-
 struct UnkGoToRequestBase_l37ff70 {
     void** vtable;
-    UnkGoToOption_l37ff70<UnkGoToDirection_l37ff70> direction;  // 0x8
+    UnkGoToOption_l37ff70<CVector3D> direction;                 // 0x8
     UnkGoToOption_l37ff70<f32> speed;                           // 0x18
     UnkGoToCallback_l37ff70 callback;                           // 0x20
     bool has_callback;                                          // 0x30
@@ -193,7 +177,7 @@ struct UnkGoToRequestBase_l37ff70 {
 
     explicit UnkGoToRequestBase_l37ff70(void** vtable_) {
         speed.Clear();
-        direction.value.Clear();
+        direction.value.x = direction.value.y = direction.value.z = 0.0f;
         direction.Clear();
         callback = UnkGoToCallback_l37ff70();
         has_callback = false;
@@ -380,7 +364,7 @@ void fn_710037ff70(UnkGoToPointAction_l37ff70* self) {
                               reinterpret_cast<UnkActor_7100286798*>(self->owner));
         fn_7100286920(query.Query(), &static_cast<const CVector2D&>(UnkGoToFlat_l37ff70(from)), cell, side);
         BindFilters_l37ff70(query, self->owner->field_0x240);
-        UnkGoToNavHits_l37ff70 hits;
+        UnkNavMeshHits16 hits;  // the sides the path may end at
         source->CollectHits(query.field_0x60, &hits.hits);
         fn_7100286964(query.Query(), &static_cast<const CVector2D&>(UnkGoToFlat_l37ff70(goal)), 0xffff, &hits.hits);
     } else {

@@ -12,6 +12,7 @@
 #include "game/CCameraComponent.h"
 #include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitSegment2D.h"
 #include "game/UnkPlanarPoint.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -58,22 +59,6 @@ struct UnkClearanceQuery_l345464 : UnkClearanceQueryBase_l345464 {
     }
 };
 static_assert(sizeof(UnkClearanceQuery_l345464) == 0x90, "layout");
-
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkClearanceSegment_l345464 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkClearanceSegment_l345464(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = end.x - start.x;
-        delta.y = end.y - start.y;
-    }
-};
 
 struct UnkClearanceComponent_l345464 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x28];
@@ -149,7 +134,8 @@ f32 fn_7100345464(UnkAimCtrl_l3525a4* self_, bool backwards) {
         dir.x = sign * dir.x;
         dir.y = sign * dir.y;
         const CVector2D offset = {dir.x * reach, dir.y * 0.0f};
-        UnkClearanceSegment_l345464 segment(start, start - offset);
+        // The segment fn_7100d5c518 tests.
+        UnkHitSegment2D segment(start, start - offset);
         UnkClearanceQuery_l345464 query(CVector3D{start.x, start.y, 0.0f});
         f32 clearance;
         if (!fn_7100d5c518(tree, 9, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {

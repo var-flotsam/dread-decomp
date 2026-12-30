@@ -9,34 +9,29 @@
 #include "game/CComponent.h"
 #include "game/CEmmyWakeUpComponent.h"
 #include "game/UnkTU1246.h"
+#include "reflected/CEventPropComponent.h"
 #include "types.h"
 
 struct UnkStateObject;
 
-struct UnkEventPropComponent {
-    void** vtable;
-    u8 pad_0x8[0x38];
-    u8 field_0x40[0x38];
-    bool field_0x78;
-    bool field_0x79;
-    bool field_0x7a;
-};
-
-static inline void InitEventPropComponent(UnkEventPropComponent* self) {
+static inline void InitEventPropComponent(CEventPropComponent* self) {
     fn_71010c4148(reinterpret_cast<UnkStateObject*>(self));
-    self->vtable = g_unk_7101a72d70 + 2;
-    fn_71007d762c(reinterpret_cast<char*>(self->field_0x40));
-    self->field_0x78 = false;
-    self->field_0x79 = false;
-    self->field_0x7a = false;
+    *reinterpret_cast<void***>(self) = g_unk_7101a72d70 + 2;
+    fn_71007d762c(reinterpret_cast<char*>(&self->blackboard_ids));
+    self->event_pending = false;
+    self->event_launched = false;
+    self->event_finished = false;
 }
 
-void fn_71007dcc98(UnkEventPropComponent* self) {
+struct UnkEventPropComponent;
+
+void fn_71007dcc98(UnkEventPropComponent* component) {
+    auto* self = reinterpret_cast<CEventPropComponent*>(component);
     InitEventPropComponent(self);
-    reinterpret_cast<void (*)(UnkEventPropComponent*)>(self->vtable[3])(self);
+    reinterpret_cast<void (*)(CEventPropComponent*)>((*reinterpret_cast<void***>(self))[3])(self);
 }
 
-struct UnkEventPropDerived : UnkEventPropComponent {
+struct UnkEventPropDerived : CEventPropComponent {
     void* field_0x80;
     void* field_0x88;
     void* field_0x90;
@@ -62,7 +57,7 @@ struct UnkEventPropDerived : UnkEventPropComponent {
 
 void fn_71007db53c(UnkEventPropDerived* self) {
     InitEventPropComponent(self);
-    self->vtable = g_unk_7101a72ba8 + 2;
+    *reinterpret_cast<void***>(self) = g_unk_7101a72ba8 + 2;
     self->field_0x80 = nullptr;
     self->field_0x88 = nullptr;
     self->field_0x90 = nullptr;
@@ -84,5 +79,5 @@ void fn_71007db53c(UnkEventPropDerived* self) {
     self->field_0xe8 = GetDefaultAllocator();
     self->field_0xf0 = true;
     self->field_0xf1 = true;
-    reinterpret_cast<void (*)(UnkEventPropDerived*)>(self->vtable[3])(self);
+    reinterpret_cast<void (*)(UnkEventPropDerived*)>((*reinterpret_cast<void***>(self))[3])(self);
 }

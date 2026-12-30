@@ -15,6 +15,8 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkObject_710033003c.h"
+#include "game/UnkRefSlot_b49a3.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2523.h"
@@ -48,18 +50,6 @@ struct UnkShinesparkTunable_l33003c {
     f32 scale_grounded;  // 0x88
 };
 
-// A reference-counted handle released on destruction.
-template <class T>
-struct UnkHitRef_l33003c {
-    T* ptr;
-    ~UnkHitRef_l33003c() {
-        if (T* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 struct UnkHitTarget_l33003c {
     u8 pad_0x0[0x10];
     ReflectedObject* component;  // 0x10
@@ -72,8 +62,8 @@ struct UnkHitHandle_l33003c : UnkRefObject {
 #pragma pack(push, 4)
 // One overlap the query found.
 struct UnkHit_l33003c {
-    UnkHitRef_l33003c<UnkHitHandle_l33003c> object;
-    UnkHitRef_l33003c<UnkRefObject> field_0x8;
+    UnkRefSlot_b49a3 object;
+    UnkRefSlot_b49a3 field_0x8;
     s32 id;
     base::math::Vector3 point;  // 0x14
     u8 pad_0x20[0x28];
@@ -156,22 +146,9 @@ struct UnkVictim_l33003c {
     UnkDamageReceiver_l33003c* receiver;  // 0x1b8
 };
 
-struct UnkFilterVtbl_l33003c {
-    u8 pad_0x0[0x78];
-    s32 (*vf_0x78)(void* self, void* victim, void* attacker, UnkDamageRequest_l33003c* request);
-};
-
-struct UnkFilter_l33003c {
-    UnkFilterVtbl_l33003c* vtbl;
-
-    s32 vf_0x78(void* victim, void* attacker, UnkDamageRequest_l33003c* request) {
-        return vtbl->vf_0x78(this, victim, attacker, request);
-    }
-};
-
 struct UnkFilterHolder_l33003c {
     u8 pad_0x0[0x1610];
-    UnkFilter_l33003c* filter;  // 0x1610
+    UnkObject_710033003c* filter;  // 0x1610
 };
 
 struct UnkMovementVtbl_l33003c {
@@ -279,7 +256,7 @@ void fn_710033003c(UnkShinesparkUpdate_l332338* update) {
     if (found) {
         base::math::Vector3 origin = self->owner->actor->Position();
         for (UnkHit_l33003c* hit = query.hits.begin(); hit != query.hits.end(); ++hit) {
-            UnkHitHandle_l33003c* handle = hit->object.ptr;
+            UnkHitHandle_l33003c* handle = static_cast<UnkHitHandle_l33003c*>(hit->object.ptr);
             if (!handle || !handle->target)
                 continue;
             ReflectedObject* component = handle->target->component;
@@ -301,7 +278,7 @@ void fn_710033003c(UnkShinesparkUpdate_l332338* update) {
             request.field_0x84[2] = 0;
             request.field_0x84[3] = 0;
             request.field_0x94 = 0x28;
-            request.hit = hit->object.ptr ? hit->object.ptr->target : nullptr;
+            request.hit = hit->object.ptr ? static_cast<UnkHitHandle_l33003c*>(hit->object.ptr)->target : nullptr;
             AssignRef(&request.attacker, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(self->owner->actor)));
             request.collider = collider;
             AssignRef(&request.victim, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(victim)));
@@ -309,7 +286,7 @@ void fn_710033003c(UnkShinesparkUpdate_l332338* update) {
             request.flags = 0x8000;
 
             if (UnkFilterHolder_l33003c* holder = victim->field_0x240) {
-                UnkFilter_l33003c* filter = holder->filter;
+                UnkObject_710033003c* filter = holder->filter;
                 if (filter->vf_0x78(Target_l33003c(request.victim), Target_l33003c(request.attacker),
                                           &request) != 1)
                     continue;

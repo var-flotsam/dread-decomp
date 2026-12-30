@@ -20,7 +20,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
-#include "game/UnkBallHitRef_l5cf2e8.h"
+#include "game/UnkCollisionHit_7101a20ed8.h"
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkModelManager.h"
@@ -124,25 +124,9 @@ static inline void SetSquare(UnkRotatedShapeDesc_a48fe0& desc, const UnkPoint2D_
 
 // ---- the collision-tree segment query ----
 
-struct UnkLaserHit_l3d7348 {
-    UnkBallHitRef_l5cf2e8 object;
-    UnkBallHitRef_l5cf2e8 field_0x8;
-    s32 id;
-    Vector3 point;
-    Vector3 field_0x20;
-    Vector3 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkLaserHit_l3d7348()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-
 struct UnkLaserQuery_l3d7348 {
     void** vtable;
-    UnkLaserHit_l3d7348 hit;
+    UnkCollisionHit_7101a20ed8 hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;

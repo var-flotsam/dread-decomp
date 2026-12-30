@@ -3,11 +3,9 @@
 // flag bit 0 and the time descriptor g_action_blend_time_zero, and passes it to the target at +0x8 (fn_710098ae04).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
-#include "base/reflection/ReflectedAttributes.h"
-#include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/UnkGroundRequestBase_l99db00.h"
+#include "game/UnkStateParams.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTrackOwner_ovb0082.h"
@@ -17,34 +15,10 @@
 struct UnkAirTarget_B71a6;
 struct UnkAirRequest_B71a6;
 
-// The default request: no action, the default time and start, no insert flags and the mask of all timeline
-// layers.
-static inline ActionInsertRequest DefaultRequest_ovb0082() {
-    return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                               base::global::timeline::AllLayers().bits);
-}
-
 struct UnkTrackId_ovb0082 {
     u64 hash;
     UnkTrackId_ovb0082(u64 h) : hash(h) {}
     UnkTrackId_ovb0082(const UnkTrackId_ovb0082& other) : hash(other.hash) {}
-};
-
-// The request passed to the movement: the reflected params base (vtable g_unk_7101a22cb8) holding the action
-// insert request, then a derived part (vtable g_unk_7101a22ce8).
-struct UnkFallRequest_ovb0082 : UnkGroundRequestBase_l99db00 {
-    ActionInsertRequest params = DefaultRequest_ovb0082();  // 0x8
-    u32 field_0x38;
-    u32 field_0x3c;
-    u32 field_0x40;
-    u32 field_0x44;
-
-    UnkFallRequest_ovb0082() {
-        field_0x38 = 3;
-        __builtin_memset(&field_0x3c, 0, 8);
-        field_0x44 = 0;
-        vtable = g_unk_7101a22ce8 + 0x10;
-    }
 };
 
 struct UnkMagnetFallState_ovb0082 {
@@ -59,19 +33,19 @@ struct UnkMagnetFallState_ovb0082 {
 void fn_71009a9434(UnkMagnetFallState_ovb0082* self) {
     UnkTrackId_ovb0082 ceiling(0x519ba7a1e35e9102);
     UnkTrackId_ovb0082 wall(0xbf7cd046ae83b513);
-    UnkFallRequest_ovb0082 req;
-    req.params.action = (self->surface == 0 ? ceiling : wall).hash;
+    UnkStateParams req(g_unk_7101a22ce8 + 0x10);
+    req.request.action = (self->surface == 0 ? ceiling : wall).hash;
     UnkTrackQuery query = {fn_7100d2fa08(), nullptr, -1.0f};
     fn_710117b08c(self->owner->animation, &query);
     u32 flags;
     if (query.result) {
-        reinterpret_cast<UnkTrackRecord_ovb0082*>(query.result)->vf_0x18(&req.params);
-        flags = req.params.insertFlags.bits | 1;
+        reinterpret_cast<UnkTrackRecord_ovb0082*>(query.result)->vf_0x18(&req.request);
+        flags = req.request.insertFlags.bits | 1;
     } else {
         flags = 1;
     }
-    req.field_0x40 = 0;
-    req.params.time = g_action_blend_time_zero;
-    req.params.insertFlags.bits = flags;
+    reinterpret_cast<u32*>(&req.field_0x3c)[1] = 0;
+    req.request.time = g_action_blend_time_zero;
+    req.request.insertFlags.bits = flags;
     fn_710098ae04(self->target, reinterpret_cast<UnkAirRequest_B71a6*>(&req));
 }

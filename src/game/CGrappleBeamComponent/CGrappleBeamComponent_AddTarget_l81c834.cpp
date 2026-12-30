@@ -7,6 +7,7 @@
 #include "base/math/CVectorOps.h"
 #include "game/CAbilityShinespark.h"
 #include "game/UnkObj_710081ccd0.h"
+#include "game/UnkPlayerMovementD_b0204.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -19,23 +20,11 @@ struct UnkHandleA_l81c834 {
     UnkHandleA_l81c834& operator=(const UnkHandleA_l81c834& o) asm("fn_71002a5d1c");
 };
 
-// A position, copied member by member.
-struct UnkTargetPos_l81c834 {
-    f32 x;
-    f32 y;
-
-    UnkTargetPos_l81c834& operator=(const UnkTargetPos_l81c834& o) {
-        x = o.x;
-        y = o.y;
-        return *this;
-    }
-};
-
 struct UnkEntry_l81c834 {
     UnkHandleA_l81c834 a;
     UnkHandleA_l81c834 b;
     u32 field_0x10;
-    UnkTargetPos_l81c834 pos;
+    UnkVector2_l0da220 pos;  // a position, copied member by member
     u32 field_0x1c;
     u32 field_0x20;
     u32 field_0x24;

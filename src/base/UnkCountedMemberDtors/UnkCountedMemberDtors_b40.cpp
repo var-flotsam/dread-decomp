@@ -4,8 +4,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkOwnedVector.h"
-#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
+#include "game/UnkResourceHandle.h"
 #include "game/UnkTU216.h"
 #include "game/UnkTU221.h"
 #include "types.h"
@@ -16,35 +16,26 @@ struct UnkMember_b40 {
     ~UnkMember_b40() { fn_7100216934(storage); }
 };
 
-struct UnkCountedRef_b40 {
-    base::core::CAsset* counted;
-
-    ~UnkCountedRef_b40() {
-        if (base::core::CAsset* held = counted; held && --held->ref_count == 0)
-            fn_710001737c(held);
-    }
-};
-
 template <int Offset>
 struct UnkCountedObject_b40 {
     u8 pad_0x0[0x20];
     UnkMember_b40 member;
     u8 pad_0x78[Offset - 0x78];
-    UnkCountedRef_b40 counted;
+    UnkResourceHandle counted;
 };
 
 template <>
 struct UnkCountedObject_b40<0x78> {
     u8 pad_0x0[0x20];
     UnkMember_b40 member;
-    UnkCountedRef_b40 counted;
+    UnkResourceHandle counted;
 };
 
 // Unit 241: an array at 0x80.
 struct UnkObject241_b40 {
     u8 pad_0x0[0x20];
     UnkMember_b40 member;
-    UnkCountedRef_b40 counted;  // 0x78
+    UnkResourceHandle counted;  // 0x78
     UnkOwnedVector<u64> items;  // 0x80
 };
 
@@ -52,7 +43,7 @@ struct UnkObject241_b40 {
 struct UnkObject250_b40 {
     u8 pad_0x0[0x20];
     UnkMember_b40 member;
-    UnkCountedRef_b40 counted;  // 0x78
+    UnkResourceHandle counted;  // 0x78
     u8 pad_0x80[0x28];
     UnkOwnedVector<u64> items[4];  // 0xa8
 };
@@ -80,10 +71,10 @@ struct UnkSubB_b40 {
 struct UnkObject241b_b40 {
     u8 pad_0x0[0x20];
     UnkMember_b40 member;
-    UnkCountedRef_b40 counted;  // 0x78
-    UnkSubA_b40 sub_a;  // 0x80
-    UnkSubB_b40 sub_b;  // 0x1b0
-    base::UnkStrIdMember id;  // 0x2e8
+    UnkResourceHandle counted;  // 0x78
+    UnkSubA_b40 sub_a;          // 0x80
+    UnkSubB_b40 sub_b;          // 0x1b0
+    base::UnkStrIdMember id;    // 0x2e8
 };
 
 void fn_71001b4d40(UnkObject241b_b40* self) { self->~UnkObject241b_b40(); }

@@ -19,12 +19,13 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkAssignedSlot.h"
-#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkBox3.h"
+#include "game/UnkCollisionHit_7100977e50.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkSpitVec3_3f3e04.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU2508.h"
@@ -33,6 +34,7 @@
 #include "game/UnkTU58.h"
 #include "game/UnkVec3Bits.h"
 #include "game/UnkXformNode.h"
+#include "game/logic/collision/UnkCollisionShape_71009e4988.h"
 #include "game/navmesh/CNavMesh.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -411,17 +413,6 @@ struct UnkMovementComponent_c4;
 struct UnkHeightOut_c4;
 void fn_71010d1ca4(UnkMovementComponent_c4* self, UnkHeightOut_c4* out);
 
-// The collision hit fn_7100977e50 fills in (0x48 bytes, UnkCollisionHit_ovb0198u).
-struct UnkProbeHit_ovb0021 {
-    UnkBallHitRef_l5cf2e8 object;
-    UnkBallHitRef_l5cf2e8 field_0x8;
-    s32 id;
-    f32 values[12];
-
-    UnkProbeHit_ovb0021() : id(-1), values() {}
-};
-static_assert(sizeof(UnkProbeHit_ovb0021) == 0x48, "UnkProbeHit_ovb0021 layout");
-
 struct UnkProbeLink_ovb0021 {
     u8 unk_0x0[0x10];
     void* target;  // 0x10
@@ -437,8 +428,9 @@ struct UnkProbeMovement_ovb0021 {
     u32 mask;  // 0x3d0
 
     base::math::Vector3 vf_0x1a8() { return reinterpret_cast<base::math::Vector3 (*)(UnkProbeMovement_ovb0021*)>(vtable[0x1a8 / 8])(this); }
-    void vf_0x218(UnkProbeHit_ovb0021* hit) {
-        reinterpret_cast<void (*)(UnkProbeMovement_ovb0021*, UnkProbeHit_ovb0021*)>(vtable[0x218 / 8])(this, hit);
+    void vf_0x218(UnkCollisionHit_7100977e50* hit) {
+        reinterpret_cast<void (*)(UnkProbeMovement_ovb0021*, UnkCollisionHit_7100977e50*)>(vtable[0x218 / 8])(
+            this, hit);
     }
     UnkCharacterMovement* vf_0x2a8() {
         return reinterpret_cast<UnkCharacterMovement* (*)(UnkProbeMovement_ovb0021*)>(vtable[0x2a8 / 8])(this);
@@ -452,7 +444,7 @@ static inline base::math::Vector3 OwnerPosition(UnkActor* a) {
 void fn_7100977cec(UnkProbeMovement_ovb0021* self, UnkHeightOut_c4* out) {
     if (!(self->link && self->link->target) && fn_71010d0e38(reinterpret_cast<UnkMovement_71010d0e38*>(self))) {
         if (UnkCharacterMovement* movement = self->vf_0x2a8()) {
-            UnkProbeHit_ovb0021 hit;
+            UnkCollisionHit_7100977e50 hit;
             u32 mask = self->mask;
             base::math::Vector3 pos = OwnerPosition(self->owner);
             base::math::Vector3 dir = self->vf_0x1a8();
@@ -540,24 +532,14 @@ struct UnkHitRef_ovb0021 {
     }
 };
 
-struct UnkHitVec_ovb0021 {
-    f32 x, y, z;
-    UnkHitVec_ovb0021& operator=(const UnkHitVec_ovb0021& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-};
-
 // A collision hit (0x48 bytes, UnkCollisionHit_ovb0198u).
 struct UnkMoveHit_ovb0021 {
     UnkHitRef_ovb0021 object;
     UnkHitRef_ovb0021 field_0x8;
     s32 id;
-    UnkHitVec_ovb0021 point;
-    UnkHitVec_ovb0021 field_0x20;
-    UnkHitVec_ovb0021 normal;
+    UnkSpitVec3_3f3e04 point;
+    UnkSpitVec3_3f3e04 field_0x20;
+    UnkSpitVec3_3f3e04 normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;
@@ -618,19 +600,9 @@ void fn_7100977974(UnkCharacterMovementHit_ovb0021* self, UnkMoveHitList_ovb0021
 // ----
 struct UnkProbeResult;
 
-// The shape at +0x158 of the movement object: its vf_0x28 gives the bounding box of its +0x8.
-struct UnkMoveShape_ovb0021 {
-    void** vtable;
-    u8 field_0x8[1];
-
-    UnkBox3 GetBounds() {
-        return reinterpret_cast<UnkBox3 (*)(UnkMoveShape_ovb0021*, void*)>(vtable[0x28 / 8])(this, field_0x8);
-    }
-};
-
 struct UnkMoveBody_ovb0021 {
     u8 unk_0x0[0x158];
-    UnkMoveShape_ovb0021* shape;  // 0x158
+    UnkCollisionShape_71009e4988* shape;  // 0x158: its vf_0x28 gives its bounding box under the transform at its +0x8
 };
 
 struct UnkMoveActor_ovb0021 {
@@ -689,8 +661,8 @@ void CCharacterMovement_SetOwnerPositionDroppedToGround(char* self_, const void*
     bool falls = animation ? !fn_710117b348(animation, fn_7100d0c7a8()) : true;
     self->vf_0x288();
     if (UnkMoveBody_ovb0021* body = self->vf_0x2a8()) {
-        if (UnkMoveShape_ovb0021* shape = body->shape) {
-            UnkBox3 bounds = shape->GetBounds();
+        if (UnkCollisionShape_71009e4988* shape = body->shape) {
+            UnkBox3 bounds = shape->GetBounds(shape->transform);
             if (falls) {
                 f32 bottom = bounds.min.y;
                 if (!fn_71010d0e38(reinterpret_cast<UnkMovement_71010d0e38*>(self)) &&

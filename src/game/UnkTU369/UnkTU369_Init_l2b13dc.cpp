@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "game/navmesh/CNavMesh.h"
 #include "types.h"
@@ -11,18 +12,9 @@ using base::global::CRntVector;
 
 struct UnkNavMesh;
 
-struct UnkArrayGroup_l2b13dc {
-    CRntVector<void*> first;
-    CRntVector<void*> second;
-    CRntVector<void*> third;
-    bool flag;
-
-    UnkArrayGroup_l2b13dc() : first(0xf), second(0xf), third(0xf), flag(false) {}
-};
-
 struct UnkCellTable_l2b13dc {
     CRntVector<CRntVector<void*>> cells;  // 0x0
-    UnkArrayGroup_l2b13dc groups[2];      // 0x28
+    base::DeferredSet<void> sets[2];      // 0x28
 };
 static_assert(sizeof(UnkCellTable_l2b13dc) == 0x128, "layout");
 
@@ -48,8 +40,10 @@ void fn_71002b13dc(UnkCellTable_l2b13dc* self, UnkNavMesh* mesh) {
     u32 count = fn_710027a320(mesh);
     new (&self->cells) CRntVector<CRntVector<void*>>(0x57);
     self->cells.Reserve(count);
-    new (&self->groups[0]) UnkArrayGroup_l2b13dc();
-    new (&self->groups[1]) UnkArrayGroup_l2b13dc();
+    new (&self->sets[0]) base::DeferredSet<void>{CRntVector<void*>(0xf), CRntVector<void*>(0xf),
+                                                 CRntVector<void*>(0xf), false};
+    new (&self->sets[1]) base::DeferredSet<void>{CRntVector<void*>(0xf), CRntVector<void*>(0xf),
+                                                 CRntVector<void*>(0xf), false};
     for (u32 i = 0; i < fn_710027a320(mesh); ++i)
         AppendCell(&self->cells);
 }

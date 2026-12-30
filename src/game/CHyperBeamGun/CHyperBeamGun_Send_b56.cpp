@@ -11,6 +11,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CHyperBeamGun.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkObject_7101d47340.h"
 #include "game/UnkTU0.h"
 #include "game/nn/time.h"
 #include "types.h"
@@ -30,16 +31,6 @@ struct UnkHyperBeamGun_b56 {
 };
 
 struct UnkInputHolder;
-
-struct UnkInput_b56hb {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual bool IsPressed(u32 button, u32 mask);
-};
 
 static inline UnkInputHolder* InputHolder_b56() {
     if (!g_unk_7101d47340) {
@@ -87,8 +78,8 @@ void fn_7100846ca0(UnkHyperBeamGun_b56* self) {
     }
     if (flags == 0)
         return;
-    auto* input = *reinterpret_cast<UnkInput_b56hb**>(InputHolder_b56());
-    if (!input->IsPressed(0x800, 0xfd)) {
+    auto* input = *reinterpret_cast<UnkObject_7101d47340**>(InputHolder_b56());
+    if (!input->vf_0x30(0x800, 0xfd)) {
         self->field_0x18fa = 0;
         return;
     }

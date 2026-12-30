@@ -21,6 +21,7 @@
 #include "game/UnkGuiEvent_b49.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkGuiSprite.h"
+#include "game/UnkIdString_710007eb20.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkModeFlags.h"
 #include "game/UnkPlayer.h"
@@ -108,17 +109,6 @@ struct UnkNameParts_lb6d740 : UnkNamePartsBase_lb6d740 {
     }
 };
 static_assert(sizeof(UnkNameParts_lb6d740) == 0x78, "layout");
-
-// A string id as a string.
-struct UnkIdText_lb6d740 {
-    alignas(8) u8 storage[sizeof(CRntString)];
-
-    CRntString* Str() { return reinterpret_cast<CRntString*>(storage); }
-    explicit UnkIdText_lb6d740(const CStrId& id) {
-        CRntString_ConstructFromStrId(Str(), reinterpret_cast<const UnkPooledStrId*>(&id));
-    }
-    ~UnkIdText_lb6d740() { CRntString_Destroy(Str()); }
-};
 
 // The player's life, as the menu shows it.
 struct UnkPlayerLife_lb6d740 {
@@ -413,7 +403,7 @@ void fn_7100b6d740(UnkSamusMenu_lb6d740* self, UnkGuiEvent_b49* event) {
                     fn_710002fd10(&g_unk_717271e8f8->field_0xca8, &g_unk_7172765d08);
                     UnkNameParts_lb6d740 parts;
                     fn_7100b6f1a8(item->button_name.Text(), ".", reinterpret_cast<UnkStrList_b6f*>(&parts));
-                    CRntString_Assign(&focus_path, UnkIdText_lb6d740(category->name).Str());
+                    CRntString_Assign(&focus_path, UnkIdString_710007eb20(category->name).Str());
                     CRntString_AppendCString(&focus_path, ".");
                     CRntString_Append(&focus_path, parts.At(0));
                     CRntString_Assign(&focus_button, parts.At(1));

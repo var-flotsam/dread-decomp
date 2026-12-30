@@ -3,6 +3,7 @@
 // lightning slots sized from the beam's maximum length, and loads the lightning model (fn_7100817ffc).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCallbackStateFields.h"
+#include "base/UnkStateMachineFields.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CWeaponMovement.h"
@@ -22,23 +23,10 @@ struct UnkGrappleTunable_l817c94 {
     f32 max_length;  // 0x2c, fMaxLength
 };
 
-struct UnkGrappleMachine_l817c94 {
-    void** vtable;
-    void* owner;
-    UnkCallbackStateFields* current;
-    UnkCallbackStateFields* previous;
-    u32 count;
-    u32 states[0x20];  // UnkCallbackStateFields* entries, 4-byte aligned
-    u32 pending;
-    bool busy;
-    bool field_0xa9;
-};
-static_assert(sizeof(UnkGrappleMachine_l817c94) == 0xb0, "layout");
-
 struct UnkGrappleBeam_l817c94 {
     void** vtable;
     u8 pad_0x8[0x480 - 0x8];
-    UnkGrappleMachine_l817c94 machine;      // 0x480
+    UnkStateMachineFields machine;          // 0x480
     u64 field_0x530;
     u64 field_0x538;
     u32 field_0x540;
@@ -84,14 +72,14 @@ void fn_7100817c94(UnkGrappleBeam_l817c94* self) {
     CWeaponMovement_Construct(reinterpret_cast<UnkComponent_0x5b8*>(self));
     self->vtable = g_unk_7101a75230 + 2;
 
-    UnkGrappleMachine_l817c94& machine = self->machine;
-    machine.owner = nullptr;
+    UnkStateMachineFields& machine = self->machine;
+    machine.field_0x8 = nullptr;
     machine.vtable = g_unk_7101a75620 + 2;
-    machine.current = nullptr;
-    machine.previous = nullptr;
-    machine.count = 0;
-    machine.pending = 5;
-    machine.busy = false;
+    machine.field_0x10 = nullptr;
+    machine.field_0x18 = nullptr;
+    machine.field_0x20 = 0;
+    machine.field_0xa4 = 5;
+    machine.field_0xa8 = false;
     machine.field_0xa9 = false;
 
     self->field_0x530 = 0;

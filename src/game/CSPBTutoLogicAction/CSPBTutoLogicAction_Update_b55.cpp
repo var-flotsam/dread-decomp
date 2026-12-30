@@ -8,8 +8,6 @@
 // +0x2128. Then, with +0x190 set, runs the inner action at +0xa0 (fn_7100a5377c).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkAtExit.h"
-#include "base/UnkDestructors.h"
-#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -20,6 +18,8 @@
 #include "game/UnkAttackComponent.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMlogBlock_7100456b7c.h"
+#include "game/UnkObject_7101d47340.h"
 #include "game/UnkSPRTutoLogicAction.h"
 #include "game/UnkTU0.h"
 #include "game/nn/time.h"
@@ -42,29 +42,8 @@ s32 fn_710050b910(UnkGrabAttack_b55* self);
 
 struct UnkInputHolder;
 
-struct UnkInput_b55 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual bool IsPressed(u32 button, u32 mask);
-};
-
 struct UnkSPBInner_b55;
 void fn_7100a5377c(UnkSPBInner_b55* self, void* arg);
-
-struct UnkMlogMessage_b42a1;
-
-struct UnkMlogMessage_b55 {
-    u32 kind;
-    base::global::CStrId text;
-    base::global::CRntVector<base::UnkStrIdMember> args;
-
-    UnkMlogMessage_b55(u32 k, const CStrId& t) : kind(k), text(t), args(0xc) {}
-    inline ~UnkMlogMessage_b55() { args.Free(); }
-};
 
 struct UnkSPBTutoAction_b55 {
     u8 pad_0x0[0x10];
@@ -127,8 +106,8 @@ void CSPBTutoLogicAction_UpdateCentralUnitTutoPrompts(char* self_, void* arg) {
             g_unk_71726e1ee8 = 2;
             self->shown = true;
         }
-        auto* input = *reinterpret_cast<UnkInput_b55**>(InputHolder());
-        if (!input->IsPressed(0x200, 0xfd)) {
+        auto* input = *reinterpret_cast<UnkObject_7101d47340**>(InputHolder());
+        if (!input->vf_0x30(0x200, 0xfd)) {
             self->step = -1;
         } else {
             auto* ctrl = fn_71010e2080(fn_7100defcec(g_unk_7101d47310));
@@ -137,7 +116,7 @@ void CSPBTutoLogicAction_UpdateCentralUnitTutoPrompts(char* self_, void* arg) {
                 fn_7100b8903c(tuto, nullptr);
                 static CStrId s_heating("#CAVE_CENTRALUNIT_TUTO_HEATING", true);
                 fn_7100b88f10(tuto, &s_heating);
-                UnkMlogMessage_b55 message(2, CStrId("#MLOG_TUTO_OMEGA_STREAM", true));
+                UnkMlogBlock_7100456b7c message(2, CStrId("#MLOG_TUTO_OMEGA_STREAM", true));
                 fn_7100456b7c(g_unk_7101d47310->field_0x2128,
                               reinterpret_cast<const UnkMlogMessage_b42a1*>(&message));
                 self->shown = false;

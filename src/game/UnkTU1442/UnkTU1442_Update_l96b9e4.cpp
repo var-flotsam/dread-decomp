@@ -8,6 +8,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/CForcedMovementAreaComponent.h"
 #include "game/CMovementComponent.h"
+#include "game/MovementStep.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkTU1442.h"
@@ -23,20 +24,11 @@ struct UnkPathAI_ovb0146;
 struct UnkIdKindKey;
 struct UnkMovement3_ovb0048;
 struct UnkState_l96b9e4;
+struct UnkBody_l96b9e4;
 struct UnkMovement_l96b9e4;
 
 const base::reflection::CClass* fn_7100c308a8();  // CCharClassIgnoreInterpolationTurnTrack::refl_GetClass
 const base::reflection::CClass* fn_7100bfc078();  // CCharClassAllowInterpolationTurnTrack::refl_GetClass
-
-struct UnkBody_l96b9e4 {
-    u32 field_0x0;
-    Transform xform;  // 0x284
-    base::math::Vector3 offset;   // 0x2e0
-    base::math::Vector3 offset2;  // 0x2ec
-    base::math::Vector3 field_0x2f8;
-    u8 pad_0x304[0x34];
-    Transform xform2;  // 0x338
-};
 
 struct UnkQuad_l96b9e4 {
     f32 x, y, z, w;
@@ -54,7 +46,7 @@ struct UnkMovement_l96b9e4 {
     u8 pad_0xfa[0x12];
     UnkQuad_l96b9e4 field_0x10c;
     u8 pad_0x11c[0x164];
-    UnkBody_l96b9e4 body;  // 0x280
+    MovementStep body;  // 0x280
 
     void SetTranslation(const base::math::Vector3& t) { translation = t; }
     void SetAngle(const base::math::Vector3& a) { angle = a; }
@@ -146,16 +138,16 @@ void fn_710096b9e4(UnkState_l96b9e4* self, f32 dt) {
     if (self->owner->animation && fn_7101179c3c(self->owner->animation, 0xf4061ff25a2163d6))
         return;
 
-    UnkBody_l96b9e4* body = &self->movement->body;
+    MovementStep* body = &self->movement->body;
     fn_7100978aa8(reinterpret_cast<UnkBody_l9e13b4*>(body), reinterpret_cast<UnkOwner_l9e13b4*>(self->owner), dt);
-    self->movement->SetTranslation(body->xform.GetTranslation());
-    self->movement->SetAngle(body->xform.GetAngle());
+    self->movement->SetTranslation(body->start.GetTranslation());
+    self->movement->SetAngle(body->start.GetAngle());
 
     base::math::Vector3 pos(0.0f, 0.0f, 0.0f);
-    fn_71010d1e88(reinterpret_cast<UnkMovement3_ovb0048*>(self->movement), &body->xform2, &body->offset, dt,
-                  &body->offset2, &body->field_0x2f8, &pos);
-    fn_71010cc6bc(self->movement, body);
-    fn_710096c038(self, body);
+    fn_71010d1e88(reinterpret_cast<UnkMovement3_ovb0048*>(self->movement), &body->end, &body->full_displacement, dt,
+                  &body->displacement, &body->rotation, &pos);
+    fn_71010cc6bc(self->movement, reinterpret_cast<UnkBody_l96b9e4*>(body));
+    fn_710096c038(self, reinterpret_cast<UnkBody_l96b9e4*>(body));
 
     {
         base::math::Vector3 current = self->movement->GetPosition();
@@ -175,7 +167,7 @@ void fn_710096b9e4(UnkState_l96b9e4* self, f32 dt) {
     fn_710096b720(reinterpret_cast<UnkUnit1442Turn*>(self));
     if (!self->movement->IsTurning() || self->movement->CanTurn()) {
         UnkAnimationComponent* animation = self->owner->animation;
-        base::math::Vector3 angle = body->xform2.GetAngle();
+        base::math::Vector3 angle = body->end.GetAngle();
         if (!animation ||
             (!fn_710117b348(animation, fn_7100c308a8()) &&
              (!fn_710117b348(animation, fn_7100d2b3a8()) || fn_710117b348(animation, fn_7100bfc078())) &&
@@ -183,7 +175,7 @@ void fn_710096b9e4(UnkState_l96b9e4* self, f32 dt) {
             angle = self->movement->TurnToward(self->owner->xform.GetAngle(), dt);
         }
         self->movement->FollowAngle(&angle, dt);
-        body->xform2.SetAngle(angle);
+        body->end.SetAngle(angle);
 
         if (UnkSpeed_l96b9e4* speed = self->owner->speed) {
             if (fn_7101179870(reinterpret_cast<UnkStateSet_1441*>(self->owner->animation))) {
@@ -199,9 +191,9 @@ void fn_710096b9e4(UnkState_l96b9e4* self, f32 dt) {
             }
         }
     } else if (!self->config->field_0x1b1 && !fn_71010cab0c(self->movement)) {
-        base::math::Vector3 bodyAngle = body->xform.GetAngle();
-        base::math::Vector3 turnAngle = body->xform2.GetAngle();
-        body->xform2.SetAngle(base::math::Vector3(turnAngle.x, bodyAngle.y, bodyAngle.z));
+        base::math::Vector3 bodyAngle = body->start.GetAngle();
+        base::math::Vector3 turnAngle = body->end.GetAngle();
+        body->end.SetAngle(base::math::Vector3(turnAngle.x, bodyAngle.y, bodyAngle.z));
     }
 
     if (UnkAI_l96b9e4* ai = self->owner->ai) {

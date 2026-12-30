@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkTU364.h"
@@ -11,18 +12,9 @@
 
 using base::global::CRntVector;
 
-struct UnkArrayGroup_l2879ec {
-    CRntVector<void*> first;
-    CRntVector<void*> second;
-    CRntVector<void*> third;
-    bool flag;
-
-    UnkArrayGroup_l2879ec() : first(0xf), second(0xf), third(0xf), flag(false) {}
-};
-
 struct UnkSideTable_l2879ec {
     CRntVector<CRntVector<u8>> cells;  // 0x0, one flag per side of each cell
-    UnkArrayGroup_l2879ec groups[2];   // 0x28
+    base::DeferredSet<void> sets[2];   // 0x28
 
     // The flags of one cell, growing the table to reach it.
     CRntVector<u8>* Cell(u32 index) {
@@ -34,8 +26,10 @@ static_assert(sizeof(UnkSideTable_l2879ec) == 0x128, "layout");
 
 void fn_71002879ec(UnkSideTable_l2879ec* self, UnkNavMesh* mesh) {
     new (&self->cells) CRntVector<CRntVector<u8>>(0x57);
-    new (&self->groups[0]) UnkArrayGroup_l2879ec();
-    new (&self->groups[1]) UnkArrayGroup_l2879ec();
+    new (&self->sets[0]) base::DeferredSet<void>{CRntVector<void*>(0xf), CRntVector<void*>(0xf),
+                                                 CRntVector<void*>(0xf), false};
+    new (&self->sets[1]) base::DeferredSet<void>{CRntVector<void*>(0xf), CRntVector<void*>(0xf),
+                                                 CRntVector<void*>(0xf), false};
     self->cells.Reserve(fn_710027a320(mesh));
     for (u16 i = 0; i < fn_710027a320(mesh); ++i) {
         *self->Cell(i) = CRntVector<u8>(0x57);

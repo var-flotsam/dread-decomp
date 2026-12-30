@@ -5,6 +5,7 @@
 
 #include <new>
 
+#include "base/UnkArrayObject_71002f7850.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2542.h"
 #include "game/UnkTU426.h"
@@ -13,17 +14,11 @@
 
 extern char unk_7101a22398[];
 
-struct UnkSetHolder_71002f7850 {
-    char* vtable;
-    void* data;
-    u32 count;
-    u32 capacity;
-    u8 pad_0x18[0x10];
-    base::IAllocator* allocator;
-};
+struct UnkSetHolder_71002f7850;
 
 template <char* Vtable, class Set, void (*Clear)(Set*)>
-inline void Destroy(UnkSetHolder_71002f7850* self) {
+inline void Destroy(UnkSetHolder_71002f7850* holder) {
+    auto* self = reinterpret_cast<UnkArrayObject_71002f7850*>(holder);
     self->vtable = Vtable + 0x10;
     Clear((Set*)&self->data);
     if (self->data) {

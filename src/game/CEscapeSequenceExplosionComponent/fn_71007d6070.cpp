@@ -3,18 +3,11 @@
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"
+#include "game/UnkStatics_710058f690.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_71007d6070 {
-    HeaderIds ids;
-    u8 pad_0x18[0x8];
-    StrIdBase field_0x20;
-    StrIdBase field_0x28;
-    StrIdBase field_0x30;
-    u8 field_0x38[8];
-};
-extern UnkStatics_71007d6070 g_unk_717271e2b0 __attribute__((visibility("hidden")));
+extern UnkStatics_710058f690 g_unk_717271e2b0 __attribute__((visibility("hidden")));
 namespace CEscapeSequenceExplosionComponent { enum class EExplosionType : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CEscapeSequenceExplosionComponent::EExplosionType, UnkEnumType>::object asm("g_type_CEscapeSequenceExplosionComponent_EExplosionType");
 void fn_71007d573c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);

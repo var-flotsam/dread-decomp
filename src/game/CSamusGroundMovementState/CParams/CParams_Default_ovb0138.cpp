@@ -5,13 +5,11 @@
 // the request (fn_710098ae04), and the movement's flags at +0x2324/+0x2325 are set when fn_71010d1598
 // or fn_71010d15ac holds.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/reflection/ReflectedAttributes.h"
-#include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGroundMovement_ovb0138.h"
-#include "game/UnkGroundRequestBase_l99db00.h"
+#include "game/UnkStateParams.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU1730.h"
@@ -24,28 +22,6 @@ extern const u64 g_unk_710164b388;
 struct UnkAirTarget_B71a6;
 struct UnkAirRequest_B71a6;
 struct UnkPlayer;
-
-// The default request: no action, the default time and start, no insert flags and the mask of all timeline
-// layers.
-static inline ActionInsertRequest DefaultRequest_ovb0138() {
-    return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                               base::global::timeline::AllLayers().bits);
-}
-
-struct UnkGroundRequest_ovb0138 : UnkGroundRequestBase_l99db00 {
-    ActionInsertRequest params = DefaultRequest_ovb0138();  // 0x8
-    u32 field_0x38;
-    u32 field_0x3c;
-    u32 field_0x40;
-    u32 field_0x44;
-
-    UnkGroundRequest_ovb0138() {
-        field_0x38 = 3;
-        __builtin_memset(&field_0x3c, 0, 8);
-        field_0x44 = 0;
-        vtable = g_unk_7101a22ce8 + 0x10;
-    }
-};
 
 struct UnkGroundState_ovb0138 {
     u8 pad_0x0[0x8];
@@ -62,8 +38,8 @@ struct UnkStandState_ovb0103;
 // Declared as src/game/CSamusStandMovementState/CParams/CParams_Morph_ovb0103.cpp declares it.
 void fn_710099d8f4(UnkStandState_ovb0103* object) {
     UnkGroundState_ovb0138* self = reinterpret_cast<UnkGroundState_ovb0138*>(object);
-    UnkGroundRequest_ovb0138 req;
-    if (!fn_71009ed058(self->movement, &req))
+    UnkStateParams req(g_unk_7101a22ce8 + 0x10);
+    if (!fn_71009ed058(self->movement, reinterpret_cast<UnkGroundRequest_ovb0138*>(&req)))
         return;
     if (self->movement->field_0x3a8) {
         UnkActor* owner = self->owner;

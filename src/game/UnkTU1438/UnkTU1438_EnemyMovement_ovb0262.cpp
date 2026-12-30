@@ -8,22 +8,12 @@
 #include "base/global/CStrId.h"
 #include "game/CCharClassCharacterMovement.h"
 #include "game/CCharClassChozoRobotSoldierAIComponent.h"
+#include "reflected/CEnemyMovementWalkingAnims.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 extern void* g_unk_7101a84fc0[];
-
-struct UnkMovementWalkingAnims_ovb0262l {
-    void** vtable;
-    CStrId field_0x8;
-    CStrId field_0x10;
-    CStrId field_0x18;
-    CStrId field_0x20;
-    CStrId field_0x28;
-    CStrId field_0x30;
-    CStrId field_0x38;
-};
 
 struct UnkMovementIdRecord_ovb0262l;
 
@@ -36,7 +26,7 @@ struct UnkEnemyMovement_ovb0262l {
     f32 field_0x70;
     u8 pad_0x74[4];
     CStrId relax;  // 0x78
-    UnkMovementWalkingAnims_ovb0262l anims;  // 0x80
+    CEnemyMovementWalkingAnims anims;  // 0x80
     u8 record[0x68];  // 0xc0
     f32 field_0x128;
     f32 field_0x12c;
@@ -93,14 +83,14 @@ void fn_7100964670(UnkObj_710052d200* self_) {
     self->field_0x6c = 10.0f;
     self->field_0x70 = 0.0f;
     new (&self->relax) CStrId("relax", true);
-    self->anims.vtable = &g_unk_7101a38c40[2];
-    new (&self->anims.field_0x8) CStrId("relax", true);
-    new (&self->anims.field_0x10) CStrId("walk", true);
-    new (&self->anims.field_0x18) CStrId("back", true);
-    new (&self->anims.field_0x20) CStrId("walkinit", true);
-    new (&self->anims.field_0x28) CStrId("backinit", true);
-    new (&self->anims.field_0x30) CStrId("walkend", true);
-    new (&self->anims.field_0x38) CStrId("backend", true);
+    *reinterpret_cast<void***>(&self->anims) = &g_unk_7101a38c40[2];
+    new (&self->anims.sRelaxAnim) CStrId("relax", true);
+    new (&self->anims.sFrontAnim) CStrId("walk", true);
+    new (&self->anims.sBackAnim) CStrId("back", true);
+    new (&self->anims.sFrontInitAnim) CStrId("walkinit", true);
+    new (&self->anims.sBackInitAnim) CStrId("backinit", true);
+    new (&self->anims.sFrontEndAnim) CStrId("walkend", true);
+    new (&self->anims.sBackEndAnim) CStrId("backend", true);
     fn_710096485c(self->record);
     self->field_0x128 = -1.0f;
     self->field_0x12c = 0.5f;

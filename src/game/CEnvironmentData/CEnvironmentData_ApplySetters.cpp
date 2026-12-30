@@ -11,7 +11,9 @@
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection.h"
+#include "game/UnkPlayerMovementD_b0204.h"
 #include "game/UnkResult_0x18_gdo.h"
+#include "game/UnkSpitVec3_3f3e04.h"
 #include "game/UnkTU0.h"
 #include "reflected/CEnvironmentData/SFogTransition.h"
 #include "types.h"
@@ -38,25 +40,6 @@ struct UnkValueSource_eas {
 struct UnkEnvOwner_eas {
     u8 unk_0x0[8];
     char* target;
-};
-
-struct UnkFloat2_eas {
-    f32 x, y;
-    UnkFloat2_eas& operator=(const UnkFloat2_eas& o) {
-        x = o.x;
-        y = o.y;
-        return *this;
-    }
-};
-
-struct UnkFloat3_eas {
-    f32 x, y, z;
-    UnkFloat3_eas& operator=(const UnkFloat3_eas& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
 };
 
 template <class T>
@@ -131,22 +114,22 @@ UnkResult_0x18_gdo fn_7100f740d8(void*, UnkEnvOwner_eas* owner, UnkValueSource_e
     return SetVector4D_eas<0x18>(owner, source);
 }
 UnkResult_0x18_gdo fn_7100f5c004(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
-    return SetValue_eas<UnkFloat2_eas, 0x20>(owner, source);
+    return SetValue_eas<UnkVector2_l0da220, 0x20>(owner, source);
 }
 UnkResult_0x18_gdo fn_7100f65910(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
-    return SetValue_eas<UnkFloat2_eas, 0x38>(owner, source);
+    return SetValue_eas<UnkVector2_l0da220, 0x38>(owner, source);
 }
 UnkResult_0x18_gdo fn_7100f6c690(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
-    return SetValue_eas<UnkFloat2_eas, 0x20>(owner, source);
+    return SetValue_eas<UnkVector2_l0da220, 0x20>(owner, source);
 }
 UnkResult_0x18_gdo fn_7100f67ba8(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
-    return SetValue_eas<UnkFloat3_eas, 4>(owner, source);
+    return SetValue_eas<UnkSpitVec3_3f3e04, 4>(owner, source);
 }
 UnkResult_0x18_gdo fn_7100f67d88(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
-    return SetValue_eas<UnkFloat3_eas, 0x14>(owner, source);
+    return SetValue_eas<UnkSpitVec3_3f3e04, 0x14>(owner, source);
 }
 UnkResult_0x18_gdo fn_7100f69fa4(void*, UnkEnvOwner_eas* owner, UnkValueSource_eas** source) {
-    return SetValue_eas<UnkFloat3_eas, 4>(owner, source);
+    return SetValue_eas<UnkSpitVec3_3f3e04, 4>(owner, source);
 }
 
 // The file path at +8, a counted copy.

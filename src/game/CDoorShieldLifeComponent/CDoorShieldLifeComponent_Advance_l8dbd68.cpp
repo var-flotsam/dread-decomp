@@ -1,15 +1,12 @@
 // CDoorShieldLifeComponent unit: appends a copy of a 0x48-byte record (copied by fn_7100331c7c) to a fixed list
 // of one. Result code: 1 added, 2 full, 3 added and now full.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "game/CAbilityShinespark.h"
+#include "game/UnkTargetArray_l9f0c34.h"
 #include "types.h"
 
 #include <new>
 
-struct UnkSlot_l8dbd68 {
-    u8 bytes[0x48];
-    UnkSlot_l8dbd68(const UnkSlot_l8dbd68& other) { fn_7100331c7c(this, &other); }
-};
+struct UnkSlot_l8dbd68;
 
 struct UnkSlotResult_l8dbd68 {
     s32 status;
@@ -19,13 +16,13 @@ struct UnkSlotResult_l8dbd68 {
 
 struct UnkSlotList_l8dbd68 {
     u32 count;
-    UnkSlot_l8dbd68 slots[1];
+    UnkTarget_l9f0c34 slots[1];
 
-    UnkSlotResult_l8dbd68 Add(const UnkSlot_l8dbd68& slot) {
+    UnkSlotResult_l8dbd68 Add(const UnkTarget_l9f0c34& slot) {
         s32 room = 1 - count;
         if (room < 1)
             return UnkSlotResult_l8dbd68(2);
-        new (&slots[count]) UnkSlot_l8dbd68(slot);
+        new (&slots[count]) UnkTarget_l9f0c34(slot);
         ++count;
         return UnkSlotResult_l8dbd68(room == 1 ? 3 : 1);
     }
@@ -38,5 +35,5 @@ struct UnkSlotArray_l8dbd68 {
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 UnkSlotResult_l8dbd68 fn_71008dbd68(UnkSlotArray_l8dbd68* self, const UnkSlot_l8dbd68& slot) {
-    return self->list.Add(slot);
+    return self->list.Add(reinterpret_cast<const UnkTarget_l9f0c34&>(slot));
 }

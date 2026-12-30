@@ -9,6 +9,7 @@
 #include "base/file/CThreadSafeDevice.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "game/UnkMutexLock.h"
 #include "game/UnkPathKey.h"
 #include "game/UnkTU324.h"
 #include "game/UnkTU325.h"
@@ -37,13 +38,6 @@ struct UnkRegistryVtable_l21ecb4 {
                 base::IAllocator* allocator, s32 align, s32 flags);
 };
 
-// Holds a mutex for its scope.
-struct UnkScopedLock_l21ecb4 {
-    nn::os::MutexType* mutex;
-    explicit UnkScopedLock_l21ecb4(nn::os::MutexType* m) : mutex(m) { fn_710006691c(mutex); }
-    ~UnkScopedLock_l21ecb4() { fn_7100066920(mutex); }
-};
-
 // A path id's text, counting the read.
 inline const char* PathText(const base::global::CFilePathStrId& path) {
     ++path.data->reads;
@@ -53,7 +47,7 @@ inline const char* PathText(const base::global::CFilePathStrId& path) {
 s32 fn_710021ecb4(void* obj, const UnkPathKey& key_in, u32 mode, bool register_path) {
     UnkMediaOpen_l21ecb4* self = static_cast<UnkMediaOpen_l21ecb4*>(obj);
     const UnkStrIdPathPair* source = reinterpret_cast<const UnkStrIdPathPair*>(&key_in);
-    UnkScopedLock_l21ecb4 guard(&self->lock);
+    UnkMutexLock guard(&self->lock);
     switch (self->state) {
     case 0:
         self->kind = fn_7100220880(PathText(source->path));

@@ -5,7 +5,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkNavCallback.h"
 #include "game/UnkNavMeshHit.h"
-#include "game/UnkNavMeshHits.h"
+#include "game/UnkNavMeshHits16.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkSoldierAI.h"
 #include "game/UnkSoldierAIRef.h"
@@ -29,15 +29,6 @@ struct UnkSoldierNavQuery {
     u8 pad_0x50[0x168];
 };
 static_assert(sizeof(UnkSoldierNavQuery) == 0x1b8, "UnkSoldierNavQuery placeholder layout");
-
-// The sides the query starts from (up to 16).
-struct UnkSoldierNavHits {
-    UnkNavMeshHits hits;
-    u8 items[0xc4];
-
-    UnkSoldierNavHits() { hits.count = 0; }
-    ~UnkSoldierNavHits() { hits.Clear(); }
-};
 
 static inline void UnkBind(UnkNavCallback* cb, void* obj, void (*fn)()) {
     cb->ctx = obj;
@@ -85,7 +76,7 @@ bool fn_710047494c(UnkSoldierAIRef* self, UnkActor* from, const UnkNavMeshHit* g
         UnkBind(&query.field_0x30, component, reinterpret_cast<void (*)()>(&fn_7100380a10));
     }
     {
-        UnkSoldierNavHits hits;
+        UnkNavMeshHits16 hits;  // the hits given with the query's goal (fn_7100286964)
         fn_7100286964(q, &start, 0xffff, &hits.hits);
         if (fn_7100ebfa6c(UnkNavManager(), q, path))
             *found = 1;

@@ -5,19 +5,13 @@
 #include <utility>
 
 #include "base/global/CRntVector.h"
-#include "base/global/CRntString.h"
+#include "base/global/UnkRntString_710007ecd4.h"
 #include "types.h"
 
 void fn_71000e25b8(void* self, const void* other);  // the array's copy constructor
 
-struct UnkRntString_b61 {
-    u64 field_0x0[6];
-
-    ~UnkRntString_b61() { CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(this)); }
-};
-
 struct UnkRntStringVec_b61 {
-    UnkRntString_b61* data;
+    UnkRntString_710007ecd4* data;
     u32 count;
     u32 capacity;
     u32 step;
@@ -26,7 +20,7 @@ struct UnkRntStringVec_b61 {
     base::IAllocator* allocator;
 
     UnkRntStringVec_b61(const UnkRntStringVec_b61& other) { fn_71000e25b8(this, &other); }
-    ~UnkRntStringVec_b61() { reinterpret_cast<base::global::CRntVector<UnkRntString_b61>*>(this)->Free(); }
+    ~UnkRntStringVec_b61() { reinterpret_cast<base::global::CRntVector<UnkRntString_710007ecd4>*>(this)->Free(); }
 
     UnkRntStringVec_b61& operator=(const UnkRntStringVec_b61& other) {
         if (this != &other) {

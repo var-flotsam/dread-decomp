@@ -7,6 +7,7 @@
 #include "game/CCollisionComponent.h"
 #include "game/CFrozenAsPlatformComponent.h"
 #include "game/UnkAreaFXNames.h"
+#include "game/UnkBox2D.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTileOutline.h"
@@ -16,6 +17,7 @@
 
 using base::global::CStrId;
 
+struct UnkRect_l80151c;
 struct UnkTileOutlines;
 struct UnkVec3_71003e6530;
 
@@ -51,13 +53,6 @@ struct UnkAreaFX_l80151c {
     u8 field_0x3d0[8];
 };
 
-struct UnkRect_l80151c {
-    f32 x0;
-    f32 y0;
-    f32 x1;
-    f32 y1;
-};
-
 // A corner of the outline, on the z = 0 plane.
 struct UnkCorner_l80151c {
     f32 x, y, z;
@@ -86,7 +81,8 @@ static inline void Submit_l80151c(UnkShape_ee29a0* shape, UnkTileOutline* outlin
     fn_7100d62e04(reinterpret_cast<UnkTileOutlines*>(shape), outline);
 }
 
-void fn_710080151c(UnkAreaFX_l80151c* self, const UnkRect_l80151c* rect, bool flag) {
+void fn_710080151c(UnkAreaFX_l80151c* self, const UnkRect_l80151c* area, bool flag) {
+    const UnkBox2D* rect = reinterpret_cast<const UnkBox2D*>(area);
     UnkLayer_l80151c* layer = self->field_0x30->field_0x2a0;
     const f32 x0 = rect->x0;
     const f32 y0 = rect->y0;

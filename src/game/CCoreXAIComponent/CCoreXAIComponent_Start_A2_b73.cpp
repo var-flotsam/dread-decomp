@@ -13,23 +13,13 @@
 #include "game/UnkActor.h"
 #include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkCoreXQuery.h"
+#include "game/UnkObject_71004d1548.h"
 #include "game/UnkTU2702.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkCoreXAI_A2_b73;
 void fn_71004db7f8();
-
-struct UnkCoreXSource_A2_b73 {
-    virtual void vf_0x0();
-    u8 pad_0x8[0x38];
-    f32 field_0x40;
-    f32 field_0x44;
-    f32 field_0x48;
-    f32 field_0x4c;
-    u8 pad_0x50[0x10];
-    bool field_0x60;
-};
 
 struct UnkCoreXFlags_A2_b73 {
     u8 pad_0x0[0x114];
@@ -67,9 +57,9 @@ void fn_71004d99d4(UnkCoreXAI_A2_b73* self) {
     if (UnkCoreXQuery_A2_b73* query = fn_710110c438(self)) {
         if (query->field_0x10 == 1) {
             if (WeakHandle* handle = *query->field_0x8) {
-                if (auto* source = reinterpret_cast<UnkCoreXSource_A2_b73*>(handle->target)) {
+                if (auto* source = reinterpret_cast<UnkObject_71004d1548*>(handle->target)) {
                     if (source->field_0x60)
-                        (*reinterpret_cast<void (***)(UnkCoreXSource_A2_b73*)>(source))[0x98 / 8](source);
+                        (*reinterpret_cast<void (***)(UnkObject_71004d1548*)>(source))[0x98 / 8](source);
                     state->field_0x0[0] = source->field_0x40;
                     state->field_0x0[1] = source->field_0x44;
                     state->field_0x0[2] = source->field_0x48;

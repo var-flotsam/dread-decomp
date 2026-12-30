@@ -3,6 +3,7 @@
 // effects, hidden and with their first two parts switched off.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCallbackStateFields.h"
+#include "base/UnkStateMachineFields.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CAbilityGhostAura.h"
@@ -20,19 +21,6 @@ extern void* g_unk_7101a477e0[];  // the attack's vtable
 extern void* g_unk_7101a478d8[];  // the state machine's vtable
 extern void* g_unk_7101a47918[];  // the states' vtable
 
-struct UnkGrabMachine_l505190 {
-    void** vtable;
-    void* owner;
-    UnkCallbackStateFields* current;
-    UnkCallbackStateFields* previous;
-    u32 count;
-    u32 states[0x20];  // UnkCallbackStateFields* entries, 4-byte aligned
-    u32 pending;
-    bool busy;
-    bool field_0xa9;
-};
-static_assert(sizeof(UnkGrabMachine_l505190) == 0xb0, "layout");
-
 struct UnkGrabListener_l505190 {
     void** vtable;
     u64 field_0x8;
@@ -48,7 +36,7 @@ struct UnkGrabBlend_l505190 {
 struct UnkGrabAttack_l505190 {
     void** vtable;
     u8 pad_0x8[0x20];
-    UnkGrabMachine_l505190 machine;    // 0x28
+    UnkStateMachineFields machine;     // 0x28
     u64 field_0xd8;                    // 0xd8
     UnkGrabListener_l505190 listener;  // 0xe0
     UnkCallbackStateFields states[13];  // 0x100
@@ -122,14 +110,14 @@ void fn_7100505190(UnkGrabAttack_l505190* self) {
     fn_710036069c(self);
     self->vtable = g_unk_7101a477e0 + 2;
 
-    UnkGrabMachine_l505190& machine = self->machine;
-    machine.owner = nullptr;
+    UnkStateMachineFields& machine = self->machine;
+    machine.field_0x8 = nullptr;
     machine.vtable = g_unk_7101a478d8 + 2;
-    machine.current = nullptr;
-    machine.previous = nullptr;
-    machine.count = 0;
-    machine.pending = 14;
-    machine.busy = false;
+    machine.field_0x10 = nullptr;
+    machine.field_0x18 = nullptr;
+    machine.field_0x20 = 0;
+    machine.field_0xa4 = 14;
+    machine.field_0xa8 = false;
     machine.field_0xa9 = false;
 
     self->field_0xd8 = 0;

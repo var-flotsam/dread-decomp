@@ -38,17 +38,6 @@ using UnkMinimapCamera = UnkSceneObject;
 using UnkMinimapCameraSub = UnkSceneObjectSub;
 
 template <class T>
-struct UnkMinimapPtrVector {
-    T** data;
-    u32 count;
-    u8 unk_0xc[0x1c];
-
-    T* const* begin() const { return data; }
-    T* const* end() const { return data + count; }
-};
-using UnkMinimapItemList = UnkMinimapPtrVector<UnkMinimapItem>;
-
-template <class T>
 struct UnkMinimapArray {
     T* data;
     u64 field_0x8;
@@ -90,11 +79,11 @@ struct UnkMinimapOwner {
     u8 unk_0xd63fd0[0x1f0];
     f32 field_0xd641c0;
     u8 unk_0xd641c4[0x1c];
-    UnkMinimapPtrVector<UnkMinimapMarker_CMinimapManager> markers;
+    base::global::CRntVector<UnkMinimapMarker_CMinimapManager*> markers;
     u8 unk_0xd64208[0xc0];
     base::global::CRntVector<base::global::CStrId> hidden_kinds;
     u8 unk_0xd642f0[0x28];
-    UnkMinimapItemList pass_items[2];
+    base::global::CRntVector<UnkMinimapItem*> pass_items[2];
     u8 unk_0xd64368[0x50];
     UnkMinimapArray<UnkMinimapRegion> regions;
     u8 unk_0xd643d0[0x14];

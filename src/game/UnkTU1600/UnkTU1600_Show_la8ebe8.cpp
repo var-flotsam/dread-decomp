@@ -7,18 +7,16 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "game/CAbilityGhostAura.h"
-#include "game/CAnimationComponent.h"
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/CInputComponent.h"
 #include "game/CTeleporterUsableComponent.h"
 #include "game/CUsableComponent.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2557.h"
-#include "game_s2/UnkRefPtr.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -41,35 +39,6 @@ struct UnkTeleporterShowPlayer_la8ebe8 {
     UnkInputComponent* input;
 };
 
-// A callback registered with the animation track of the player, which it refers to weakly.
-struct UnkTeleporterLink_la8ebe8 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-    UnkRefPtr track;  // 0x18: the track's weak handle
-
-    void SetCallback(void* object, void (*function)()) {
-        context = object;
-        callback = function;
-    }
-
-    // Unregisters from the track the link follows now.
-    void Disconnect() {
-        if (UnkRefObject* handle = track.ptr) {
-            if (UnkWeakTarget* target = static_cast<WeakHandle*>(handle)->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&track.ptr);
-        }
-    }
-
-    // Follows `target` and registers with it.
-    void Connect(UnkWeakTarget* target) {
-        UnkWeakRef* ref = reinterpret_cast<UnkWeakRef*>(&track);
-        fn_7100316018(target, ref);
-        fn_710117b3e8(ref->handle ? ref->handle->target : nullptr, this);
-    }
-};
-
 struct UnkTeleporterShow_la8ebe8 {
     u8 pad_0x0[0x30];
     void* actor;
@@ -79,7 +48,7 @@ struct UnkTeleporterShow_la8ebe8 {
     u8 pad_0x548[0x10];
     CStrId field_0x558;  // 0x558
     CStrId field_0x560;  // 0x560
-    UnkTeleporterLink_la8ebe8 link;  // 0x568
+    UnkAnimationLink link;  // 0x568
 };
 
 // The loading screen, created on first use.
@@ -108,9 +77,9 @@ void fn_7100a8ebe8(UnkTeleporterShow_la8ebe8* self, bool show) {
         if (p->input)
             fn_7100872460(p->input, false, false, g_unk_71727519c0);
         if (UnkWeakTarget* track = fn_71007e4924(player)) {
-            self->link.SetCallback(self, fn_7100a8f8f4);
-            self->link.Disconnect();
-            self->link.Connect(track);
+            self->link.context = self;
+            self->link.callback = fn_7100a8f8f4;
+            self->link.Attach(track);
         }
     }
     if (self->actor) {

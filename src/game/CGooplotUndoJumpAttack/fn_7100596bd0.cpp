@@ -9,7 +9,6 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/global/CRntVector.h"
-#include "game/CAutsharpAIComponent.h"
 #include "game/CCharClassAIComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/CEnemyMovement.h"
@@ -18,9 +17,9 @@
 #include "game/UnkFlaggedMovement.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkNavProbeResult.h"
+#include "game/UnkParams_71005958b4.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
-#include "game/behaviortree/UnkOptVec3_l5a5b98.h"
 #include "game/navmesh/UnkNavProbeSegment.h"
 #include "types.h"
 
@@ -34,33 +33,6 @@ struct UnkGooplotUndoJump_l596bd0 {
     u8 pad_0x70[0x10];
     u32 field_0x80;
 };
-
-// A direction that may be unset: its value and flag.
-// The optional wrapper: constructing it clears the value and the flag (up to the flag, 13 bytes).
-struct UnkOptVec3_l596bd0 : UnkOptVec3_l5a5b98 {
-    UnkOptVec3_l596bd0() : UnkOptVec3_l5a5b98() {}
-};
-
-// The block handed to the movement (fn_71010c7e6c); the vtable tells the kinds apart.
-struct UnkJumpParams_l596bd0 {
-    void** vtable;
-    u32 field_0x8;
-    bool field_0xc;
-    u8 pad_0xd[7];
-    bool field_0x14;
-    UnkOptVec3_l596bd0 field_0x18;
-    UnkOptVec3_l596bd0 dir;  // 0x28
-    u32 field_0x38;
-    bool field_0x3c;
-    bool field_0x3d;
-
-    UnkJumpParams_l596bd0() : field_0xc(false), field_0x14(false), field_0x18(), dir() {
-        vtable = g_unk_7101a2e208 + 2;
-        field_0x3d = false;
-        field_0x38 = 3;
-    }
-};
-static_assert(__builtin_offsetof(UnkJumpParams_l596bd0, field_0x38) == 0x38, "layout");
 
 static inline UnkNavMeshManager* NavMeshManager() {
     UnkNavMeshManager* manager = g_unk_71726a4510;
@@ -82,11 +54,12 @@ void fn_7100596bd0(UnkGooplotUndoJump_l596bd0* self) {
                                        ? reinterpret_cast<UnkFlaggedMovement*>(object)
                                        : nullptr;
 
-    UnkJumpParams_l596bd0 params;
+    // The block handed to the movement (fn_71010c7e6c): the attack's direction at +0x28.
+    UnkParams_71005958b4 params;
     if (ai->jumps == 1)
         ai->field_0x14871 = false;
-    params.dir.value = self->dir;
-    params.dir.has = true;
+    params.field_0x28.value = self->dir;
+    params.field_0x28.has = true;
     params.field_0x3c = false;
     params.field_0x3d = true;
     params.field_0x8 = self->field_0x80;

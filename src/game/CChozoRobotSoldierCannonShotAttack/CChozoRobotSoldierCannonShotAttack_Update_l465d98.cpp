@@ -32,6 +32,7 @@
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/UnkOpt_l5a5b98.h"
+#include "game/logic/collision/UnkCollider_7100700734.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -141,23 +142,6 @@ struct UnkHitSegment_l465d98 {
     }
 };
 
-struct UnkHitExtra_l465d98 {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-
-    UnkHitExtra_l465d98() : field_0x0(0), field_0x4(0), field_0x8(0) {}
-};
-
-// The beam's collider.
-struct UnkBeamCollider_l465d98 {
-    void** vtable;
-    u8 pad_0x8[0x150];
-    void* field_0x158;
-
-    void* vf_0x70() { return reinterpret_cast<void* (*)(UnkBeamCollider_l465d98*)>(vtable[0x70 / 8])(this); }
-};
-
 // The beam's movement component.
 struct UnkBeamMovement_l465d98 {
     void** vtable;
@@ -173,21 +157,21 @@ struct UnkBeamMovement_l465d98 {
         reinterpret_cast<void (*)(UnkBeamMovement_l465d98*, UnkActor*)>(vtable[0x290 / 8])(this, owner);
     }
     void vf_0x2c0() { reinterpret_cast<void (*)(UnkBeamMovement_l465d98*)>(vtable[0x2c0 / 8])(this); }
-    void vf_0x328(const UnkHitVec_l64b884* point, UnkHitExtra_l465d98* extra, UnkCollisionHit_l64b884* hit,
-                  UnkBeamCollider_l465d98* collider) {
-        reinterpret_cast<void (*)(UnkBeamMovement_l465d98*, const UnkHitVec_l64b884*, UnkHitExtra_l465d98*,
-                                  UnkCollisionHit_l64b884*, UnkBeamCollider_l465d98*)>(vtable[0x328 / 8])(
+    void vf_0x328(const UnkHitVec_l64b884* point, const Vector3* extra, UnkCollisionHit_l64b884* hit,
+                  UnkCollider_7100700734* collider) {
+        reinterpret_cast<void (*)(UnkBeamMovement_l465d98*, const UnkHitVec_l64b884*, const Vector3*,
+                                  UnkCollisionHit_l64b884*, UnkCollider_7100700734*)>(vtable[0x328 / 8])(
             this, point, extra, hit, collider);
     }
     void vf_0x330(UnkActor* target, const CVector3D& at, UnkCollisionHit_l64b884* hit,
-                  UnkBeamCollider_l465d98* collider) {
+                  UnkCollider_7100700734* collider) {
         CVector3D pos;
         pos.x = at.x;
         pos.y = at.y;
         pos.z = at.z;
-        UnkHitExtra_l465d98 extra;
-        reinterpret_cast<void (*)(UnkBeamMovement_l465d98*, UnkActor*, const CVector3D*, const UnkHitExtra_l465d98*,
-                                  UnkCollisionHit_l64b884*, UnkBeamCollider_l465d98*)>(vtable[0x330 / 8])(
+        const Vector3 extra(0.0f, 0.0f, 0.0f);
+        reinterpret_cast<void (*)(UnkBeamMovement_l465d98*, UnkActor*, const CVector3D*, const Vector3*,
+                                  UnkCollisionHit_l64b884*, UnkCollider_7100700734*)>(vtable[0x330 / 8])(
             this, target, &pos, &extra, hit, collider);
     }
 };
@@ -395,7 +379,8 @@ void fn_7100465d98(UnkCannonShotAttack_l465598* attack, f32 dt) {
     void* container = fn_710043acb4(beam);
     if (!container)
         return;
-    auto* collider = reinterpret_cast<UnkBeamCollider_l465d98*>(
+    // The beam's collider.
+    auto* collider = reinterpret_cast<UnkCollider_7100700734*>(
         fn_71008640a4(static_cast<UnkCollisionContainer*>(container), &g_unk_71726cba20));
     if (!body || !collider)
         return;
@@ -404,7 +389,8 @@ void fn_7100465d98(UnkCannonShotAttack_l465598* attack, f32 dt) {
     CVector2D beam_xy = {beam->x, beam->y};
     UnkSegmentHitQuery_l465d98 query(
         reinterpret_cast<Transform*>(fn_7100d7c990(self->owner)->field_0x38)->GetTranslation());
-    fn_7100d57ca0(static_cast<UnkLavaDropsShape_A2_b71*>(collider->field_0x158), collider->vf_0x70(), body, &query, 0);
+    fn_7100d57ca0(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(collider->shape),
+                  const_cast<UnkBoxTransform*>(collider->vf_0x70()), body, &query, 0);
     if (query.found) {
         UnkActor* to = fn_7100d7c990(self->owner);
         UnkActor* at = fn_7100d7c990(self->owner);
@@ -420,7 +406,7 @@ void fn_7100465d98(UnkCannonShotAttack_l465598* attack, f32 dt) {
             const UnkHitVec_l64b884& p = wall.hit.point;
             if (p.x - 0.001f > beam_xy.x || p.x + 0.001f < beam_xy.x || p.y - 0.001f > beam_xy.y ||
                 p.y + 0.001f < beam_xy.y || p.z - 0.001f > beam_z || p.z + 0.001f < beam_z) {
-                UnkHitExtra_l465d98 extra;
+                const Vector3 extra(0.0f, 0.0f, 0.0f);
                 movement->vf_0x328(&wall.hit.point, &extra, &wall.hit, collider);
             }
         }

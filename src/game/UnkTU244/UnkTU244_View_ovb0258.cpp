@@ -1,41 +1,27 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkPlane_71001ba188.h"
+#include "game/UnkSphere.h"
 #include "types.h"
-
-struct UnkPlane_b0258g {
-    s32 nx;
-    s32 ny;
-    s32 nz;
-    s32 pad_0xc;
-    s64 d;
-};
-static_assert(sizeof(UnkPlane_b0258g) == 0x18, "layout");
 
 struct UnkPlaneSet_b0258g {
     u8 pad_0x0[0x1d8];
-    UnkPlane_b0258g planes[6];  // 0x1d8
+    UnkPlane_71001ba188 planes[6];  // 0x1d8
 };
 
-struct UnkBounds_b0258g {
-    u8 pad_0x0[0x38];
-    s64 limit;  // 0x38
-    s32 x;      // 0x40
-    s32 y;      // 0x44
-    s32 z;      // 0x48
-    bool always_inside;  // 0x4c
-    u8 plane;   // 0x4d
-};
-
-bool fn_71001ba188(UnkPlaneSet_b0258g* self, UnkBounds_b0258g* b) {
-    if (b->always_inside)
+struct UnkBounds_b0258g;
+bool fn_71001ba188(UnkPlaneSet_b0258g* self, UnkBounds_b0258g* bounds) {
+    UnkSphere* b = reinterpret_cast<UnkSphere*>(bounds);
+    if (b->field_0x4c)
         return true;
     // The point and the limit are read once; the plane index is stored back as it advances.
-    const s32 x = b->x;
-    const s32 y = b->y;
-    const s32 z = b->z;
-    const s64 limit = b->limit;
-    u8 plane = b->plane;
+    const s32 x = b->cell[0];
+    const s32 y = b->cell[1];
+    const s32 z = b->cell[2];
+    const s64 limit = b->radius_fixed;
+    u8& first = reinterpret_cast<u8&>(b->field_0x4d);  // the plane to test first
+    u8 plane = first;
     for (u32 i = 0; i < 6; ++i) {
-        const UnkPlane_b0258g& p = self->planes[plane];
+        const UnkPlane_71001ba188& p = self->planes[plane];
         s32 dot = x * p.nx + y * p.ny + z * p.nz;
         if (p.d + dot >= limit)
             return false;
@@ -43,7 +29,7 @@ bool fn_71001ba188(UnkPlaneSet_b0258g* self, UnkBounds_b0258g* b) {
         if (next == 6)
             next = 0;
         plane = next;
-        b->plane = plane;
+        first = plane;
     }
     return true;
 }

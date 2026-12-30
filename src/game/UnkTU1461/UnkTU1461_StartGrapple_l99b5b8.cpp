@@ -9,6 +9,7 @@
 #include "base/math/UnkProjected2D.h"
 #include "base/math/Vector3.h"
 #include "game/ActionInsertRequest.h"
+#include "game/MovementStep.h"
 #include "game/UnkActor.h"
 #include "game/UnkActor1449.h"
 #include "game/UnkMatrix44_7100078c9c.h"
@@ -21,19 +22,7 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
 
-struct UnkMovementState_l978740 {
-    f32 scale;                          // 0x0
-    UnkMovementParams_l978740 current;  // 0x4
-    f32 offset_a[3];                    // 0x60
-    f32 offset_b[3];                    // 0x6c
-    f32 transform[16];                  // 0x78
-    UnkMovementParams_l978740 initial;  // 0xb8
-    u8 field_0x114;
-    u8 field_0x115;
-    u8 field_0x116;
-    u8 pad_0x117;
-};
-
+struct UnkMovementState_l978740;
 struct UnkGrappleState_b9e0;
 struct UnkGrappleState_l99bab0;
 void fn_710099b9e0(UnkGrappleState_b9e0* self);
@@ -172,9 +161,11 @@ bool fn_710099b5b8(UnkActor1449* self, bool face_target) {
 
     Vector3 angles(0.0f, angle.y, atan2f(-direction.x, direction.y));
     UnkPlacement_l99b5b8 placement(position, angle);
-    UnkMovementState_l978740 movement;
-    fn_7100978740(&movement, 0.0f, reinterpret_cast<const UnkMovementParams_l978740*>(&placement));
-    bool started = fn_710099b14c(self, request, movement, angles, -1.0f);
+    MovementStep movement;
+    fn_7100978740(reinterpret_cast<UnkMovementState_l978740*>(&movement), 0.0f,
+                  reinterpret_cast<const UnkMovementParams_l978740*>(&placement));
+    bool started = fn_710099b14c(self, request, reinterpret_cast<const UnkMovementState_l978740&>(movement),
+                                 angles, -1.0f);
     self->direction[0] = direction.x;
     self->direction[1] = direction.y;
     self->direction[2] = 0.0f;

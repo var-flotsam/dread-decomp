@@ -4,24 +4,16 @@
 // the new one in, fn_71000e0758 copies it).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNamedRegistry.h"
+#include "base/UnkReflValueElem_7100095acc.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
-#include "base/reflection.h"
-#include "base/reflection/UnkReflCast.h"
-#include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
-using base::reflection::UnkReflValue;
-
-struct UnkReflValueElem_b62a1 {
-    UnkReflValue value;
-
-    UnkReflValueElem_b62a1(UnkReflValueElem_b62a1&& other) { fn_71000a179c(&value, &other.value); }
-    ~UnkReflValueElem_b62a1() { fn_71000a1c60(&value); }
-};
+struct UnkReflValueElem_b62a1;
 
 __attribute__((flatten)) void fn_71000d5c20(base::global::CRntVector<UnkReflValueElem_b62a1>* self, UnkReflValueElem_b62a1* value, u32 index) {
-    self->Insert(static_cast<UnkReflValueElem_b62a1&&>(*value), index);
+    reinterpret_cast<base::global::CRntVector<UnkReflValueElem_7100095acc>*>(self)->Insert(
+        static_cast<UnkReflValueElem_7100095acc&&>(*reinterpret_cast<UnkReflValueElem_7100095acc*>(value)), index);
 }
 // Strings (base::global::CRntString, 0x30 bytes): moved with fn_710007eab4, copied with
 // fn_710007ea60 (declared for UnkNamedEntry, the same layout, which the element holds), destroyed with fn_710007ecd4.

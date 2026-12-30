@@ -3,6 +3,7 @@
 // CCharClassTweakFallActionTrack fills it) unless a gravity-ignoring or flying track plays.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/UnkEnemyMovement_9a50.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/ActionInsertRequest.h"
@@ -32,12 +33,6 @@ struct UnkFallActor_l0cc3d8 {
     UnkFallAI_l0cc3d8* ai;  // 0x240
 };
 
-struct UnkFallState_l0cc3d8 {
-    void** vtable;
-
-    void vf_0x88() { reinterpret_cast<void (*)(UnkFallState_l0cc3d8*)>(vtable[0x88 / 8])(this); }
-};
-
 struct UnkFallOwner_l0cc3d8 {
     u8 pad_0x0[0x69];
     bool can_fall;  // 0x69
@@ -52,7 +47,7 @@ struct UnkEnemyMovement_l0cc3d8 {
     u8 pad_0xfa[0x3a8 - 0xfa];
     bool pending;  // 0x3a8
     u8 pad_0x3a9[0x848 - 0x3a9];
-    UnkFallState_l0cc3d8* state;  // 0x848
+    UnkMovementState_9a50* state;  // 0x848
     u8 pad_0x850[0x19f9 - 0x850];
     bool fall_enabled;  // 0x19f9
     u8 pad_0x19fa[0x1c18 - 0x19fa];

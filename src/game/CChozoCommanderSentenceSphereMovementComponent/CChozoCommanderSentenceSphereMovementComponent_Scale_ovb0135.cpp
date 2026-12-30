@@ -9,11 +9,13 @@
 #include "game/CFXComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMovementView.h"
 #include "game/UnkTU362.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CCircleShape2D.h"
+#include "game/logic/collision/UnkSphereShape_ovb0135.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -24,25 +26,12 @@ struct UnkPart;
 struct UnkWorld;
 extern __attribute__((visibility("hidden"))) base::global::CStrId g_unk_71726ca0e0;
 
-struct UnkSphereShape_ovb0135 {
-    void** vtable;
-    s32 vf_0x18() { return reinterpret_cast<s32 (*)(UnkSphereShape_ovb0135*)>(vtable[0x18 / 8])(this); }
-    void vf_0x78() { reinterpret_cast<void (*)(UnkSphereShape_ovb0135*)>(vtable[0x78 / 8])(this); }
-};
-
 struct UnkSphereCollider_ovb0135 {
     void** vtable;
     u8 pad_0x8[0x150];
     UnkSphereShape_ovb0135* shape;  // 0x158
 
     void vf_0x48() { reinterpret_cast<void (*)(UnkSphereCollider_ovb0135*)>(vtable[0x48 / 8])(this); }
-};
-
-struct UnkSpherePart_ovb0135 {
-    void** vtable;
-    void vf_0x20(const base::math::Vector3* scale) {
-        reinterpret_cast<void (*)(UnkSpherePart_ovb0135*, const base::math::Vector3*)>(vtable[0x20 / 8])(this, scale);
-    }
 };
 
 struct UnkSphereOwner_ovb0135 {
@@ -88,11 +77,11 @@ void CChozoCommanderSentenceSphereMovementComponent_ApplyRadius(UnkSentenceSpher
     if (UnkObject* model = self->owner->model) {
         f32 radius = self->radius;
         f32 base_radius = self->base_radius;
-        if (auto* part = reinterpret_cast<UnkSpherePart_ovb0135*>(fn_7101152b90(reinterpret_cast<UnkWorld*>(model),
-                                                                                0xeadba676664dfe2cull))) {
+        if (auto* part = reinterpret_cast<UnkFxObject_ovb0041*>(fn_7101152b90(
+                reinterpret_cast<UnkWorld*>(model), 0xeadba676664dfe2cull))) {
             f32 s = radius / base_radius;
             base::math::Vector3 scale(s, s, s);
-            part->vf_0x20(&scale);
+            part->vtable->set_scale(part, &scale);
         }
     }
     if (UnkCollisionContainer* collision = self->owner->collision) {

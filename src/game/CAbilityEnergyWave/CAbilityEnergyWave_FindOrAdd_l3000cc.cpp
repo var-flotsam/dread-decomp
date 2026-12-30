@@ -6,24 +6,13 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityLayout.h"
-#include "game/UnkGameBlackboard.h"
+#include "game/UnkAbilityElement_71002fc970.h"
 #include "game/UnkTU83.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-// An ability's definition (0x30 bytes).
-struct UnkAbilityDef_l2fc970 {
-    CStrId id;
-    const char* name;  // 0x8
-    f32 field_0x10;
-    f32 field_0x14;
-    f32 field_0x18;
-    CGameBBPropID item;  // 0x20: the item that unlocks the ability
-
-};
-
-const UnkAbilityDef_l2fc970* fn_71002fc970(const CStrId& id);
+const UnkAbilityElement_71002fc970* fn_71002fc970(const CStrId& id);
 
 struct UnkEnergyWave_l2fff58;
 class UnkEnergyWaveEntry_l2fff58;
@@ -52,7 +41,7 @@ UnkEnergyWaveEntry_l2fff58* fn_71003000cc(UnkEnergyWave_l2fff58* self, const CSt
     CAbility** it = CAbilityComponent::FindByName(component->begin(), component->end(), *name);
     CAbility* ability = it != component->end() ? *it : nullptr;
     if (!ability) {
-        const UnkAbilityDef_l2fc970* def = fn_71002fc970(*name);
+        const UnkAbilityElement_71002fc970* def = fn_71002fc970(*name);
         if (def) {
             const base::reflection::CType* type = FindType_l3000cc(def->name);
             if (type && fn_710009d50c(reinterpret_cast<const base::reflection::ReflectedObject*>(type)->refl_GetDynamicClass(),

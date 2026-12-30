@@ -10,6 +10,7 @@
 #include "game/CSamusGunComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkHitInfo.h"
+#include "game/UnkRefBlock_7100ac7bec.h"
 #include "game/UnkTU2523.h"
 #include "game_s2/UnkRefPtr.h"
 #include "game_s2/WeakHandle.h"
@@ -29,26 +30,10 @@ struct UnkHitActor_lece654 {
     ReflectedObject* collision;  // 0x2a0
 };
 
-// How a hit starts out: the last two words of its entry, copied in as one value.
-struct UnkHitState_lece654 {
-    s32 field_0x0 = kNoPart;
-    f32 field_0x4 = 3.40282347e+38f;
-};
-
-// One entry of the hit list (game/WeaponHit.h's layout), its actor held as a counted reference.
-struct UnkHitEntry_lece654 {
-    UnkRefPtr actor;
-    s32 part;
-    UnkHitState_lece654 state;
-
-    UnkHitEntry_lece654(const UnkRefPtr& actor, s32 part, const UnkHitState_lece654& state)
-        : actor(actor), part(part), state(state) {}
-};
-static_assert(sizeof(UnkHitEntry_lece654) == 0x18, "UnkHitEntry_lece654 layout");
-
 struct UnkHitOwner_lece654 {
     u8 pad_0x0[0xf8];
-    base::global::CRntVector<UnkHitEntry_lece654> hits;  // 0xf8
+    // The hit list: entries of game/WeaponHit.h's layout, their actors held as counted references.
+    base::global::CRntVector<UnkRefBlock_7100ac7bec> hits;  // 0xf8
 
     // Appends a hit, built in place; grows the list like CRntVector::PushBackCopy (including its hang).
     void AddHit(const UnkRefPtr& actor, s32 part) {
@@ -60,7 +45,8 @@ struct UnkHitOwner_lece654 {
             for (;;) {
             }
         fn_710085c338(reinterpret_cast<base::global::CRntVector<UnkGunShot_ovb0070>*>(&hits), new_capacity);
-        new (&hits.data[hits.count]) UnkHitEntry_lece654(actor, part, UnkHitState_lece654());
+        // How a hit starts out: the last two words of its entry, copied in as one value.
+        new (&hits.data[hits.count]) UnkRefBlock_7100ac7bec(actor, part, UnkRefBlock_7100ac7bec::Pair());
         ++hits.count;
     }
 };

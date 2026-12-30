@@ -6,6 +6,7 @@
 #include "base/reflection.h"
 #include "base/reflection/CClass.h"
 #include "game/UnkTUInit.h"
+#include "game/UnkValueCopy.h"
 #include "types.h"
 
 namespace base::reflection {
@@ -33,39 +34,10 @@ struct UnkNamedValueTmp;
 using unk_static_init::UnkNamedValueTmp;
 void ConstructErasedValueVectorFromArray(UnkStruct_71729e0ab0*, UnkNamedValueTmp*, u64);
 
-// A value's type as its copies see it: the hooks to copy and to tear down a value.
-struct UnkValueOps_d90cd0 {
-    u8 pad_0x0[0x30];
-    void (*copy)(void* value, const void* from);
-    void (*init)(void* value, const void* src);
-    void (*destroy)(void* value);
-};
-
-// A temporary copy of a value: its type is set only when the type can copy.
-struct UnkValueCopy_d90cd0 {
-    u64 storage;
-    UnkValueOps_d90cd0* type;
-
-    explicit UnkValueCopy_d90cd0(const UnkValue& from) {
-        type = nullptr;
-        UnkValueOps_d90cd0* t = reinterpret_cast<UnkValueOps_d90cd0*>(from.type);
-        if (t->copy) {
-            type = t;
-            t->copy(this, &from);
-        }
-    }
-    ~UnkValueCopy_d90cd0() {
-        if (type) {
-            type->destroy(this);
-            type = nullptr;
-        }
-    }
-};
-
 // A list of the one value `from` (destroyed at exit).
 inline void InitValueList_d90cd0(ErasedValueVector* list, const UnkValue& from) {
     {
-        UnkValueCopy_d90cd0 copy(from);
+        UnkValueCopy copy(from);
         ConstructErasedValueVectorFromArray(reinterpret_cast<UnkStruct_71729e0ab0*>(list), reinterpret_cast<UnkNamedValueTmp*>(&copy), 1);
     }
     fn_7100000250(fn_7100d8ce3c, list, &g_unk_7101a19000);

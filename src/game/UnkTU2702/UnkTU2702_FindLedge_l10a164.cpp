@@ -17,6 +17,7 @@
 #include "game/UnkTU1501.h"
 #include "game/malloc.h"
 #include "game/navmesh/CNavMesh.h"
+#include "game/navmesh/UnkRawNavMeshIdList.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -32,18 +33,6 @@ struct UnkNavMeshBox_l10a164 {
     bool Contains(const CVector2D& p) const {
         return p.x >= min.x && p.x <= max.x && p.y >= min.y && p.y <= max.y;
     }
-};
-
-// The cells a box query returns.
-struct UnkNavMeshCells_l10a164 {
-    u32 count;
-    u8 storage[1024 * sizeof(u16)];
-
-    UnkNavMeshCells_l10a164() : count(0) {}
-    ~UnkNavMeshCells_l10a164() { count = 0; }
-
-    u16* begin() { return reinterpret_cast<u16*>(storage); }
-    u16* end() { return begin() + count; }
 };
 
 struct UnkNavMeshBox;
@@ -128,7 +117,7 @@ bool fn_710110a164(UnkLedgeAI_l10a164* self, UnkAIPathCandidates_l10a164* out) {
             CVector2D pos;
             fn_710007b430(&pos, &static_cast<const CVector3D&>(Translation(target)));
             UnkNavMeshBox_l10a164 box(pos.x - 250.0f, pos.y - 600.0f, pos.x + 250.0f, pos.y + 250.0f);
-            UnkNavMeshCells_l10a164 cells;
+            UnkRawNavMeshIdList cells;  // the cells the box query returns
             fn_710027a92c(mesh, reinterpret_cast<const UnkNavMeshBox*>(&box), fn_7100413fd0(self->source), false, false,
                           reinterpret_cast<UnkNavMeshIdList<1024>*>(&cells));
             f32 best = 3.4028235e+38f;

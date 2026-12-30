@@ -2,7 +2,7 @@
 // render items the menu put on layer 2, unmounts its packs, drops its handles, empties its three arrays and
 // its callback, and destroys its strings before the music trigger base.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/DeferredSet.h"
+#include "base/UnkDeferredSetEntry.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkGameManager.h"
@@ -18,22 +18,6 @@ using base::global::CRntString;
 
 extern void* g_unk_7101cb50f8[];
 
-// A callback registered with a deferred set: unregistered when destroyed.
-struct UnkIngameCallback_l186d7c {
-    base::DeferredSet<void>* set;
-    void* object;
-    void (*fn)();
-
-    ~UnkIngameCallback_l186d7c() {
-        if (set) {
-            fn_71004f3ea4(set, &set);
-            set = nullptr;
-        }
-        fn = nullptr;
-        object = nullptr;
-    }
-};
-
 struct UnkIngameMenu_l186d7c {
     void** vtable;
     u8 pad_0x8[0x50];
@@ -45,7 +29,7 @@ struct UnkIngameMenu_l186d7c {
     WeakHandle* field_0xf8;
     WeakHandle* field_0x100;
     u8 field_0x108[0xb0];
-    UnkIngameCallback_l186d7c callback;  // 0x1b8
+    UnkDeferredSetEntry callback;  // 0x1b8
     base::global::CRntVector<void**> lists[3];  // 0x1d0
     u8 pad_0x248[0x10];
     WeakHandle* field_0x258;
@@ -74,7 +58,7 @@ void fn_7101186d7c(UnkIngameMenu_l186d7c* self) {
     self->lists[2].Free();
     self->lists[1].Free();
     self->lists[0].Free();
-    self->callback.~UnkIngameCallback_l186d7c();
+    self->callback.~UnkDeferredSetEntry();
     fn_710002f67c(self->field_0x108);
     Release(self->field_0x100);
     Release(self->field_0xf8);

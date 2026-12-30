@@ -10,6 +10,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCameraComponent.h"
 #include "game/UnkTUInit.h"
+#include "game/UnkValueCopy.h"
 #include "types.h"
 
 // The unit's statics: the header ids, the names of the default near and far distances and the class
@@ -40,35 +41,6 @@ struct UnkNamedValueTmp;
 using unk_static_init::UnkNamedValueTmp;
 void ConstructErasedValueVectorFromArray(UnkStruct_71729e0ab0*, UnkNamedValueTmp*, u64);
 
-// A value's type as its copies see it: the hooks to copy and to tear down a value.
-struct UnkValueOps_l0e7d30 {
-    u8 pad_0x0[0x30];
-    void (*copy)(void* value, const void* from);
-    void (*init)(void* value, const void* src);
-    void (*destroy)(void* value);
-};
-
-// A temporary copy of a value: its type is set only when the type can copy.
-struct UnkValueCopy_l0e7d30 {
-    u64 storage;
-    UnkValueOps_l0e7d30* type;
-
-    explicit UnkValueCopy_l0e7d30(const UnkValue& from) {
-        type = nullptr;
-        UnkValueOps_l0e7d30* t = reinterpret_cast<UnkValueOps_l0e7d30*>(from.type);
-        if (t->copy) {
-            type = t;
-            t->copy(this, &from);
-        }
-    }
-    ~UnkValueCopy_l0e7d30() {
-        if (type) {
-            type->destroy(this);
-            type = nullptr;
-        }
-    }
-};
-
 void fn_71010e7d30() {
     InitHeader(g_unk_7172a045d8.header);
     new (&g_unk_7172a045d8.default_near) CStrId("DefaultNear", true);
@@ -85,7 +57,7 @@ void fn_71010e7d30() {
     new (&g_unk_7172a04270) UnkValue(CStrId("vPos", true), refl_TypeOf<base::reflection::ValueType<base::global::CStrId>>);
     fn_7100000250(fn_710010c424, &g_unk_7172a04270, &g_unk_7101a19000);
     {
-        UnkValueCopy_l0e7d30 copy(g_unk_7172a04270);
+        UnkValueCopy copy(g_unk_7172a04270);
         ConstructErasedValueVectorFromArray(reinterpret_cast<UnkStruct_71729e0ab0*>(&g_unk_7172a04280),
                       reinterpret_cast<UnkNamedValueTmp*>(&copy), 1);
     }

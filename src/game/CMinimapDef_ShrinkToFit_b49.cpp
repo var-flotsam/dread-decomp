@@ -6,54 +6,19 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "../game_aca57c/UnkBufferString.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
-#include "game/UnkBufferStringPool.h"
+#include "game/UnkIdWords4.h"
+#include "game/UnkIdsString40_b49.h"
 #include "game/UnkTU2564.h"
-#include "game/UnkWords5.h"
 #include "types.h"
 
 using base::UnkStrIdMember;
 using base::global::CStrId;
-
-using UnkString40_b49 = UnkBufferString<0x40, g_inline_string_64_allocator_vtable>;
-
-struct UnkWord_b49 {
-    u32 value;
-
-    UnkWord_b49(const UnkWord_b49& other) : value(other.value) {}
-};
-
-struct UnkIdsString40_b49 {
-    UnkMovedStrId field_0x0;
-    u64 field_0x8;
-    UnkMovedStrId field_0x10;
-    UnkMovedStrId field_0x18;
-    UnkString40_b49 field_0x20;
-    UnkWord_b49 field_0xa8;
-    UnkWord_b49 field_0xac;
-    UnkWordBlock5 field_0xb0;
-};
-static_assert(sizeof(UnkIdsString40_b49) == 0xc8, "UnkIdsString40_b49 layout");
-
-// A 0x18-byte record: a string id taken over on a move (released in two steps when destroyed) and
-// four words.
-struct UnkIdWords4 {
-    UnkMovedStrId id;
-    UnkWord_b49 field_0x8;
-    UnkWord_b49 field_0xc;
-    UnkWord_b49 field_0x10;
-    UnkWord_b49 field_0x14;
-
-    UnkIdWords4(UnkIdWords4&& other) = default;
-    ~UnkIdWords4() { reinterpret_cast<CStrId*>(&id)->Reset(); }
-};
-static_assert(sizeof(UnkIdWords4) == 0x18, "UnkIdWords4 layout");
 
 template <class T>
 using UnkKeyedArray = base::global::CRntSmallDictionary<CStrId, T>;

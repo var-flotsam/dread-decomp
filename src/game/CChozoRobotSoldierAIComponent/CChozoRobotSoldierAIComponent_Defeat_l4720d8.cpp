@@ -4,9 +4,7 @@
 // and the boss base handler runs.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../CChozoRobotSoldierDashSlashAttack/UnkRobotSoldierAttack_b49.h"
-#include "base/UnkDestructors.h"
 #include "base/global/CRntString.h"
-#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
@@ -20,6 +18,7 @@
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkMask.h"
 #include "game/UnkMissionLog.h"
+#include "game/UnkMlogBlock_l4720d8.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "types.h"
@@ -47,23 +46,6 @@ static_assert(__builtin_offsetof(UnkRobotSoldierDefeat_l4720d8, timer) == 0x14b1
 struct UnkScenario_l48e708 {
     u8 pad_0x0[0x18];
     CStrId name;  // 0x18
-};
-
-// The message's arguments, freed with it.
-struct UnkMlogArgs_l4720d8 : base::global::CRntVector<base::UnkStrIdMember> {
-    using Base = base::global::CRntVector<base::UnkStrIdMember>;
-
-    UnkMlogArgs_l4720d8() : Base(0xc) {}
-    UnkMlogArgs_l4720d8(UnkMlogArgs_l4720d8&& other) = default;
-    ~UnkMlogArgs_l4720d8() { Free(); }
-};
-
-struct UnkMlogMessage_l4720d8 {
-    u32 kind;
-    CStrId text;
-    UnkMlogArgs_l4720d8 args;
-
-    UnkMlogMessage_l4720d8(CStrId t) : kind(0), text(t) {}
 };
 
 // The manager as seen here: the set of the living soldiers.
@@ -114,12 +96,12 @@ static inline bool HasEntry(UnkMissionLog_b2de48* log, CStrId entry) {
 }
 
 // Adds a record to the log.
-static inline void AddRecord(UnkMissionLog_b2de48* log, UnkMlogMessage_l4720d8 record) {
+static inline void AddRecord(UnkMissionLog_b2de48* log, UnkMlogBlock_l4720d8 record) {
     CMissionLog_AddRecordAndStoreLists(reinterpret_cast<UnkMissionLog*>(log), reinterpret_cast<const u32*>(&record));
 }
 
 // Shows a record the log has already.
-static inline void ShowRecord(UnkMissionLog_b2de48* log, UnkMlogMessage_l4720d8 record) {
+static inline void ShowRecord(UnkMissionLog_b2de48* log, UnkMlogBlock_l4720d8 record) {
     fn_7100b59574(reinterpret_cast<UnkMissionLogSelf*>(log), reinterpret_cast<UnkMissionLogRequest*>(&record), true);
 }
 
@@ -153,29 +135,29 @@ void fn_71004720d8(UnkRobotSoldierDefeat_l4720d8* self, void* arg) {
             text = CStrId("#MLOG_DEFEAT_BOSS_CRS_SANC", true);
             if (log && HasEntry(log, text)) {
                 text = CStrId("#MLOG_DEFEAT_BOSS_2CRS_SANC", true);
-                UnkMlogMessage_l4720d8 message(text);
-                if (!HasEntry(log, message.text))
-                    AddRecord(log, static_cast<UnkMlogMessage_l4720d8&&>(message));
+                UnkMlogBlock_l4720d8 message(text);
+                if (!HasEntry(log, message.id))
+                    AddRecord(log, static_cast<UnkMlogBlock_l4720d8&&>(message));
                 else
-                    ShowRecord(log, static_cast<UnkMlogMessage_l4720d8&&>(message));
+                    ShowRecord(log, static_cast<UnkMlogBlock_l4720d8&&>(message));
                 fn_71003aea40(reinterpret_cast<UnkBossAIComponent*>(self), arg);
                 return;
             }
         } else if (NameIs(name, CRntString("s040_aqua"))) {
             text = CStrId("#MLOG_DEFEAT_BOSS_2CRS_AQUA", true);
-            UnkMlogMessage_l4720d8 message(text);
+            UnkMlogBlock_l4720d8 message(text);
             if (log) {
-                if (!HasEntry(log, message.text))
-                    AddRecord(log, static_cast<UnkMlogMessage_l4720d8&&>(message));
+                if (!HasEntry(log, message.id))
+                    AddRecord(log, static_cast<UnkMlogBlock_l4720d8&&>(message));
                 else
-                    ShowRecord(log, static_cast<UnkMlogMessage_l4720d8&&>(message));
+                    ShowRecord(log, static_cast<UnkMlogBlock_l4720d8&&>(message));
             }
             fn_71003aea40(reinterpret_cast<UnkBossAIComponent*>(self), arg);
             return;
         } else if (NameIs(name, CRntString("s050_forest"))) {
             text = CStrId("#MLOG_DEFEAT_BOSS_CRS_FOREST", true);
         }
-        UnkMlogMessage_l4720d8 message(text);
+        UnkMlogBlock_l4720d8 message(text);
         fn_7100456b7c(reinterpret_cast<UnkGameManagerLog_l48e708*>(g_unk_7101d47310)->listeners,
                       reinterpret_cast<const UnkMlogMessage_b42a1*>(&message));
     }

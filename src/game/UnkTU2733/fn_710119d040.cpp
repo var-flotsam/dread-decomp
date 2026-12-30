@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"
 #include "base/global/timeline/CEvent.h"
+#include "game/UnkBuiltId.h"
 #include "game/UnkDialogText.h"
 #include "game/UnkTU2733.h"
 #include "game/nn/time.h"
@@ -81,27 +82,6 @@ inline UnkTunableLine UpperCase_l19d040(const char* text) {
     return UnkTunableLine(upper);
 }
 
-// A string id built from a string (fn_7100000850), released as CStrId is.
-struct UnkTextId_l19d040 {
-    StringPoolEntry* data;
-
-    explicit UnkTextId_l19d040(const CRntString& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, true);
-    }
-    ~UnkTextId_l19d040() {
-        if (base::global::StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 UnkDialogText fn_710119d040(UnkLanguage* language, const CStrId& key) {
     UnkTextMap_l19d040* map = reinterpret_cast<UnkTextMap_l19d040*>(language);
     UnkDialogText text;
@@ -112,8 +92,8 @@ UnkDialogText fn_710119d040(UnkLanguage* language, const CStrId& key) {
     UnkTextNode_l19d040* node = Find_l19d040(map, key.data);
     if (!node) {
         UnkTunableLine upper = UpperCase_l19d040(key.Text());
-        UnkTextId_l19d040 id(*upper.Str());
-        node = Find_l19d040(map, id.data);
+        UnkBuiltId id(*upper.Str());
+        node = Find_l19d040(map, id.id.data);
     }
     if (node) {
         fn_7100066cac(&text, node->text);

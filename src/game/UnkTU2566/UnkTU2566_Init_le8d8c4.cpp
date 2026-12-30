@@ -15,6 +15,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/tunable/CTunableManager.h"
+#include "game/UnkBlock_710002002c.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkMinimapView_le96824.h"
 #include "game/UnkTU2563.h"
@@ -28,27 +29,9 @@
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 
-// The registry's entry for a kind of resource, built inline with the default id, the default path and the two
-// default callbacks.
-struct UnkRegistration_le8d8c4 {
-    const void* desc;
-    void* factory;
-    CStrId id;
-    CFilePathStrId path;
-    CFilePathStrId path_0x20;
-    void* field_0x28;
-    void (*callback_0x30)(void* context, void* arg);
-    void* field_0x38;
-    void (*callback_0x40)(void* context, void* arg);
-
-    UnkRegistration_le8d8c4(const void* desc, void* factory)
-        : desc(desc), factory(factory), id(g_empty_str_id), path(g_empty_file_path_id), field_0x28(nullptr),
-          callback_0x30(fn_71000204c4), field_0x38(nullptr), callback_0x40(fn_71000204cc) {}
-};
-
 static inline void RegisterFactory_le8d8c4(const void* desc, void* factory) {
     UnkRegistry_7100d92158* registry = g_unk_7101d4bbc0;
-    UnkRegistration_le8d8c4 entry(desc, factory);
+    UnkBlock_710002002c entry(desc, factory);
     fn_710002002c(registry, reinterpret_cast<const UnkEntry_7100d92158&>(entry));
 }
 

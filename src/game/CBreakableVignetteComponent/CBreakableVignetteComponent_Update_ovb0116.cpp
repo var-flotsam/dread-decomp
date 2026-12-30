@@ -10,6 +10,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkShape_7100e4466c.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU315.h"
 #include "types.h"
@@ -18,20 +19,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkPlayer;
-
-struct UnkVignetteShape_bvc {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual bool vf_0x50(const CVector2D& point);  // whether the point is inside
-};
 
 struct UnkKeyed_bvc {
     u8 pad_0x0[0x30];
@@ -44,7 +31,7 @@ struct UnkBreakableVignette_bvc {
     u8 pad_0x0[0x18];
     u64 field_0x18;
     u8 pad_0x20[0x10];
-    UnkVignetteShape_bvc* shape;  // 0x30
+    UnkShape_7100e4466c* shape;  // 0x30
     u8 pad_0x38;
     bool vignette_disabled;  // 0x39
     bool armed;              // 0x3a
@@ -72,7 +59,7 @@ void CBreakableVignetteComponent_UpdateCheckPlayerInsideShape(UnkBreakableVignet
         return;
     UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     CVector2D point;
-    UnkVignetteShape_bvc* shape = self->shape;
+    UnkShape_7100e4466c* shape = self->shape;
     {
         // The translation column, projected to 2D.
         f32 x = player->field_0x44;
@@ -84,6 +71,7 @@ void CBreakableVignetteComponent_UpdateCheckPlayerInsideShape(UnkBreakableVignet
         position.z = z;
         fn_710007b430(&point, &position);
     }
-    if (shape->vf_0x50(point))
+    // Whether the point is inside.
+    if (shape->vf_0x50(&point))
         Break_bvc(self);
 }

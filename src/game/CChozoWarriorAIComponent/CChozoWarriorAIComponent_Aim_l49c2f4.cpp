@@ -17,8 +17,8 @@
 #include "game/UnkTU1728.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTimeline.h"
+#include "game/UnkTurnQueryClear.h"
 #include "game/UnkXformNode.h"
-#include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -28,32 +28,6 @@ extern CStrId g_unk_71726d1278 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71726d12d0 __attribute__((visibility("hidden")));
 
 struct UnkMotionTracks;
-
-// The block sent to the owner's +0x298 to turn it (vtable g_unk_7101a24b58).
-struct UnkFacingQuery_l49c2f4 {
-    void** vtable;
-    base::math::CVector3D field_0x8;
-    bool field_0x14;
-    u8 pad_0x15[7];
-    u8 field_0x1c;
-    u8 pad_0x1d[3];
-    void* field_0x20;
-    void* field_0x28;
-    u8 field_0x30;
-    u8 pad_0x31[3];
-    u32 field_0x34;
-
-    UnkFacingQuery_l49c2f4() {
-        vtable = g_unk_7101a24b58 + 2;
-        field_0x8 = {};
-        field_0x14 = false;
-        field_0x1c = 0;
-        field_0x20 = nullptr;
-        field_0x28 = nullptr;
-        field_0x30 = 0;
-        field_0x34 = 0;
-    }
-};
 
 struct UnkWarriorOwner_l49c2f4 {
     u8 pad_0x0[0x38];
@@ -136,12 +110,14 @@ CStrId fn_710049c2f4(base::reflection::ReflectedObject* ai_in, f32 facing) {
     aim.x = x;
     aim.height = height + base_height;
     if (void* target = owner->target) {
-        UnkFacingQuery_l49c2f4 query;
+        // The block sent to the owner's +0x298 to turn it.
+        UnkTurnQuery query;
+        ClearTurnQuery(&query);
         const f32 side = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&owner->xform)).m[2];
         query.field_0x8.x = static_cast<f32>((side > 0.0f) - (side < 0.0f));
         query.field_0x8.y = 0.0f;
         query.field_0x8.z = 0.0f;
-        query.field_0x14 = true;
+        query.field_0x14 = 1;
         fn_71006f4b0c(target, &query, 0);
     }
     return g_unk_71726d1278;

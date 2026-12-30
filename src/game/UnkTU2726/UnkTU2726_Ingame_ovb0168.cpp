@@ -69,6 +69,7 @@
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/GUI/CDisplayObject.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -98,17 +99,6 @@ struct UnkMenuLabelView_l187000 {
     bool field_0x186;
     u8 pad_0x187[0x2f8 - 0x187];
     u32 field_0x2f8;
-};
-
-struct UnkNamedObject_ovb0168 {
-    UnkGuiDisplayObject* Object() { return reinterpret_cast<UnkGuiDisplayObject*>(this); }
-    u8 pad_0x0[0x130];
-    CStrId id;  // 0x130
-    u8 pad_0x138[0x4c];
-    bool field_0x184;
-    u8 pad_0x185[0x2];
-    bool field_0x187;
-    bool field_0x188;
 };
 
 struct UnkPromptHolder_l1898b4 {
@@ -750,16 +740,17 @@ bool fn_710118a8d0(UnkPlacedObj* placed) {
 
 // Names a display object and registers it with the GUI root (as fn_7100affe40,
 // src/game/GUI/CDebugMenuEntryItemRenderer/CDebugMenuEntryItemRenderer_Layout_ovb0112.cpp).
-void fn_710118fd30(UnkGuiRoot* root, UnkWeakTarget* object, const CStrId& name, PropertyBag* bag) {
-    UnkNamedObject_ovb0168* item = reinterpret_cast<UnkNamedObject_ovb0168*>(object);
+void fn_710118fd30(UnkGuiRoot* root, UnkWeakTarget* target, const CStrId& name, PropertyBag* bag) {
+    auto* item = reinterpret_cast<GUI::CDisplayObject*>(target);
     if (!item)
         return;
-    item->id = name;
+    item->sID = name;
+    auto* object = reinterpret_cast<UnkGuiDisplayObject*>(item);
     if (bag)
-        fn_71011cd424(item->Object(), bag);
-    if (!item->field_0x187 &&
-        (item->field_0x188 || item->field_0x184 ||
-         (fn_71011cde14(item->Object())->field_0x3c &&
-          (fn_71011ceac0(item->Object()) || fn_71011ceb34(item->Object())))))
-        fn_71011b5598(root, item->Object());
+        fn_71011cd424(object, bag);
+    if (!item->queued_for_update &&
+        (item->keep_updating || item->dirty ||
+         (fn_71011cde14(object)->field_0x3c &&
+          (fn_71011ceac0(object) || fn_71011ceb34(object)))))
+        fn_71011b5598(root, object);
 }

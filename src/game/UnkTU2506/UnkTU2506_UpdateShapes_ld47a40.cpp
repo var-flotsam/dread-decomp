@@ -71,8 +71,7 @@ static inline void UpdateShape(UnkWorld_ld47a40* self, UnkShapeGroups_ld47a40* g
         const u32 mask = *layer;
         const u32 pair = *value;
         if (shape->vf_0x58() & mask)
-            fn_7100d497b0(self, reinterpret_cast<UnkTracker_ld47a40*>(groups), time, shape, 0, mask, pair,
-                          &bounds);
+            fn_7100d497b0(self, groups, time, shape, 0, mask, pair, &bounds);
     }
 }
 

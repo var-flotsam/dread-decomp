@@ -17,6 +17,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkOwner_l97e088.h"
+#include "game/UnkPlainActorTranslation.h"
 #include "game/UnkTU1450.h"
 #include "types.h"
 
@@ -56,17 +57,6 @@ struct UnkGrappleStart_l97c738 {
     UnkGrappleState_l97c738* Grapple() const { return holder ? holder->state : nullptr; }
 };
 
-struct UnkGrappleOwner_l97c738 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0x54 - 0x48];
-    f32 y;  // 0x54
-    u8 pad_0x58[0x64 - 0x58];
-    f32 z;  // 0x64
-
-    CVector3D Position() const { return CVector3D{x, y, z}; }
-};
-
 // The surface part of the request fn_71009a64cc fills.
 struct UnkGrabRequest_l97c738 {
     u8 pad_0x0[0x4c];
@@ -98,8 +88,8 @@ bool fn_710097c738(UnkGrappleStart_l97c268* start, base::math::Vector3* offset) 
 
     UnkMovement_l97c738* movement =
         reinterpret_cast<UnkMovement_l97c738*>(fn_710097f198(reinterpret_cast<UnkSmBase_b60*>(self)));
-    UnkGrappleOwner_l97c738* owner =
-        reinterpret_cast<UnkGrappleOwner_l97c738*>(fn_710097f1b8(reinterpret_cast<UnkUnit1452_b56*>(self)));
+    UnkActor* owner =
+        reinterpret_cast<UnkActor*>(fn_710097f1b8(reinterpret_cast<UnkUnit1452_b56*>(self)));
     UnkAirRequest_B71a6 req;
     UnkInventory* inventory = fn_710097f1a8(reinterpret_cast<UnkHandler_l97e088*>(self))->inventory;
     if (inventory && fn_71011428bc(inventory, ItemId_l97c738(g_unk_717275a9d8))) {
@@ -117,7 +107,7 @@ bool fn_710097c738(UnkGrappleStart_l97c268* start, base::math::Vector3* offset) 
                 new (&normal) UnkVec2Result(fn_7100125e78(&grab.segment));
             }
             if (IsNear(Dot(grapple->direction, normal), 1.0f)) {
-                CVector3D delta = grab.position - owner->Position();
+                CVector3D delta = grab.position - PlainActorTranslation(owner);
                 CVector3D dir = Normalized(delta);
                 CVector3D side = Cross(CVector3D{normal.x, normal.y, 0.0f}, CVector3D{0.0f, 0.0f, 1.0f});
                 if (IsNear(fabsf(Dot(side, dir)), 1.0f)) {

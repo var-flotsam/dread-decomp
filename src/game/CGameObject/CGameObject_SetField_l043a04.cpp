@@ -5,6 +5,7 @@
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"
 #include "base/UnkCloneHelpers.h"
+#include "base/global/CName.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkOneStepStrId.h"
@@ -24,36 +25,8 @@ using base::reflection::CType;
 
 bool CEnumType_TryGetValueByNameId(const CEnumType* self, const base::global::CStrId* name, s32* out);
 
-struct UnkField_l043a04 {
-    u8 pad_0x0[0x10];
-    const base::reflection::ReflectedObject* type;  // 0x10, a reflected type descriptor
-    u8 pad_0x18[0x98];
-};
-static_assert(sizeof(UnkField_l043a04) == 0xb0, "layout");
-
-// A class's fields, by the hash of their names.
-struct UnkFieldTable_l043a04 {
-    u8 pad_0x0[0xe8];
-    UnkField_l043a04* fields;  // 0xe8
-    u64* keys;                 // 0xf0
-    u32 count;                 // 0xf8
-
-    UnkField_l043a04* End() { return fields + count; }
-    UnkField_l043a04* Find(u64 key) {
-        for (u32 i = 0; i < count; ++i)
-            if (keys[i] == key)
-                return &fields[i];
-        return End();
-    }
-    // The field with that name hash, null when there is none.
-    UnkField_l043a04* FindField(u64 key) {
-        UnkField_l043a04* it = Find(key);
-        return it != End() ? it : nullptr;
-    }
-};
-
-static inline UnkFieldTable_l043a04* Fields_l043a04(UnkCameraCtrl* object) {
-    return reinterpret_cast<UnkFieldTable_l043a04*>(const_cast<base::reflection::CClass*>(object->vf_0x0()));
+static inline base::reflection::CClass* Class_l043a04(UnkCameraCtrl* object) {
+    return const_cast<base::reflection::CClass*>(object->vf_0x0());
 }
 
 static inline u64 Hash_l043a04(const char* name) {
@@ -63,10 +36,11 @@ static inline u64 Hash_l043a04(const char* name) {
 // Sets the field named by `key` from the value `in` points at, of the type `Type` gives.
 template <const CType* (*Type)()>
 static inline bool Set_l043a04(UnkCameraCtrl* self, u64 key, void* in) {
-    UnkFieldTable_l043a04* table = Fields_l043a04(self);
+    base::reflection::CClass* cls = Class_l043a04(self);
     base::reflection::UnkTypedRef obj = {self->vf_0x0(), self};
     base::reflection::UnkTypedRef value = {Type(), in};
-    if (UnkField_l043a04* field = table->FindField(key))
+    base::global::CName name(base::global::PrecomputedHash{}, key);
+    if (base::reflection::CVariable* field = base::reflection::refl_FindField(cls, name))
         return SetReflectedFieldValue(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&obj),
                              reinterpret_cast<UnkReflValueArg*>(&value));
     return false;
@@ -81,10 +55,11 @@ bool fn_7101043a04(UnkCameraCtrl* controller, const char* name, lua_State* L, s3
     case 'e': {
         const char* text = luaL_checklstring(L, mode, nullptr);
         u64 key = Hash_l043a04(name);
-        UnkField_l043a04* field = Fields_l043a04(controller)->FindField(key);
+        base::global::CName hashed(base::global::PrecomputedHash{}, key);
+        base::reflection::CVariable* field = base::reflection::refl_FindField(Class_l043a04(controller), hashed);
         if (!field)
             return false;
-        const base::reflection::ReflectedObject* type = field->type;
+        const auto* type = reinterpret_cast<const base::reflection::ReflectedObject*>(field->type);
         if (!type || !fn_710009d50c(type->refl_GetDynamicClass(), fn_710009921c()))
             return false;
         const CEnumType* enumType = reinterpret_cast<const CEnumType*>(type);
