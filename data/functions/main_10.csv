@@ -1452,7 +1452,7 @@ address,size,name,name_source,subsystem,status
 0x7101043998,108,fn_7101043998,unknown,game/core?,O
 0x7101043a04,1392,fn_7101043a04,unknown,game/core?,O
 0x7101043f74,536,fn_7101043f74,unknown,game/core?,O
-0x710104418c,1624,fn_710104418c,unknown,game/core?,U
+0x710104418c,1624,fn_710104418c,unknown,game/core?,O
 0x71010447e4,8,CGameObject::refl_Equals,reflection,game/core,O
 0x71010447ec,8,CGameObject::refl_Hash,reflection,game/core,O
 0x71010447f4,28,CGameObject::refl_TypeOf,reflection,game/core,O

@@ -196,7 +196,7 @@ address,size,name,name_source,subsystem,status
 0x7100313074,448,fn_7100313074,unknown,game?,m
 0x7100313234,1136,fn_7100313234,unknown,game?,O
 0x71003136a4,796,fn_71003136a4,unknown,game?,O
-0x71003139c0,1868,fn_71003139c0,unknown,game?,U
+0x71003139c0,1868,fn_71003139c0,unknown,game?,m
 0x710031410c,380,fn_710031410c,unknown,game?,O
 0x7100314288,180,fn_7100314288,unknown,game?,O
 0x710031433c,456,fn_710031433c,unknown,game?,O
@@ -2548,7 +2548,7 @@ address,size,name,name_source,subsystem,status
 0x710038fde8,384,base::reflection::refl_InitType<behaviortree::CScaredAction::EState>,reflection,engine/reflection,O
 0x710038ff68,204,CScaredAction_StartAndSubscribeMessageHandler,inferred,ai/behaviortree?,O
 0x7100390034,400,fn_7100390034,unknown,ai/behaviortree?,O
-0x71003901c4,1072,fn_71003901c4,unknown,ai/behaviortree?,U
+0x71003901c4,1072,fn_71003901c4,unknown,ai/behaviortree?,O
 0x71003905f4,8,fn_71003905f4,unknown,ai/behaviortree?,O
 0x71003905fc,28,behaviortree::CScaredAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x7100390618,144,fn_7100390618,unknown,ai/behaviortree?,O

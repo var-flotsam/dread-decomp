@@ -5976,6 +5976,7 @@ generated:0x71012040c8,unresolved,3,
 0x71007abba4,unresolved,3,
 0x71007b046c,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: lane a's byte matches held on a ceiling: every instruction matches; 0x71007b046c, 0x710076e964 and 0x7100911ac0 name EnsureStringPool's s_holder and its guard through the shared header, 0x710083dd48 its own static s_far and 0x7100728a34 its own static s_desc, with their guards"
 0x71007b7190,unresolved,5,
+0x71007d24cc,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-30; why: rewrites 2, the 38 of the first half: every instruction matches; the only unchecked references are the EnsureStringPool holder and its guard"
 0x71007d337c,unresolved,3,
 0x71007d9210,unresolved,19,
 0x71007e572c,unresolved,2,
