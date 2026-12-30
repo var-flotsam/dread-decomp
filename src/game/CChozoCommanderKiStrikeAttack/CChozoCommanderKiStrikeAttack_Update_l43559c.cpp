@@ -27,6 +27,7 @@
 #include "game/UnkMinMaxBox2D.h"
 #include "game/UnkPlanarPoint.h"
 #include "game/UnkTU2702.h"
+#include "game/UnkTurnQueryClearTail.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game/behaviortree/UnkOptVec3_l5a5b98.h"
 #include "game_s2/UnkParams.h"
@@ -69,34 +70,6 @@ struct UnkKiStrikeZone_l43559c {
     }
 };
 static_assert(__builtin_offsetof(UnkKiStrikeZone_l43559c, shape) == 0x158, "layout");
-
-// The turn query handed to the owner's navigation.
-struct UnkKiStrikeTurn_l43559c {
-    void** vtable;
-    CVector3D dir;  // 0x8
-    bool dir_set;   // 0x14
-    u8 pad_0x15[7];
-    bool field_0x1c;
-    u8 pad_0x1d[3];
-    u64 field_0x20;
-    u64 field_0x28;
-    bool field_0x30;
-    u8 pad_0x31[3];
-    u32 field_0x34;
-
-    UnkKiStrikeTurn_l43559c() {
-        vtable = g_unk_7101a24b58 + 2;
-        field_0x1c = false;
-        field_0x34 = 0;
-        field_0x20 = 0;
-        field_0x28 = 0;
-        field_0x30 = false;
-    }
-    void SetDir(const CVector3D& d) {
-        dir = d;
-        dir_set = true;
-    }
-};
 
 // The optional wrapper; clearing it zeroes the value and the flag.
 struct UnkOptVec3_l43559c : UnkOptVec3_l5a5b98 {
@@ -221,8 +194,10 @@ void fn_710043559c(CChozoCommanderKiStrikeAttack* self, f32 dt) {
             } else {
                 UnkSendAction(animation, 0x9167d6548c000956, 0xf4061ff25a2163d6, 0,
                               base::global::timeline::AllLayers().bits);
-                UnkKiStrikeTurn_l43559c turn;
-                turn.SetDir(to_target.x > 0.0f ? g_unk_71016494f8 : g_unk_7101649504);
+                UnkTurnQuery turn;
+                ClearTurnQueryTail(&turn);
+                turn.field_0x8 = to_target.x > 0.0f ? g_unk_71016494f8 : g_unk_7101649504;
+                turn.field_0x14 = 1;
                 fn_71006f4b0c(OwnerActor(self)->field_0x298, &turn, 1);
             }
             UnkActor* owner = OwnerActor(self);

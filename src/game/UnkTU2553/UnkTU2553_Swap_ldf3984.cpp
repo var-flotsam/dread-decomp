@@ -18,6 +18,7 @@
 #include "game/CMovementComponent.h"
 #include "game/CTriggerComponent.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkBlock_71002878dc.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGroundRequestBase_l99db00.h"
@@ -28,7 +29,6 @@
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
-#include "game/UnkTU363.h"
 #include "game/UnkTU54.h"
 #include "types.h"
 
@@ -88,18 +88,6 @@ struct UnkSwapHit {
 };
 static_assert(sizeof(UnkSwapHit) == 0x48, "layout");
 
-// A probe result, constructed by fn_71002878dc and destroyed by fn_7100287954.
-struct UnkSwapProbe {
-    s16 cell;
-    u8 side;
-    u8 pad_0x3[9];
-    f32 distance;  // 0xc
-
-    UnkSwapProbe() { fn_71002878dc(reinterpret_cast<UnkMsg_b152*>(this)); }
-    ~UnkSwapProbe() { fn_7100287954(reinterpret_cast<UnkMsg_b152*>(this)); }
-    bool IsValid() const { return cell != -1 && side != 0xff; }
-};
-
 // An action's id, passed by reference.
 struct UnkSwapActionId {
     u64 hash;
@@ -143,7 +131,7 @@ struct UnkSwapInMovementVtbl {
     void* pad_0x268[10];
     void (*vf_0x2b8)(UnkSwapInMovement* self);
     void* pad_0x2c0[5];
-    void (*vf_0x2e8)(UnkSwapInMovement* self, UnkSwapProbe* first, bool* first_flag, UnkSwapProbe* second,
+    void (*vf_0x2e8)(UnkSwapInMovement* self, UnkBlock_71002878dc* first, bool* first_flag, UnkBlock_71002878dc* second,
                      bool* second_flag);
 };
 struct UnkSwapInMovement {
@@ -181,7 +169,7 @@ struct UnkSwapInMovement {
     }
     void SetDirection(const Vector3* direction) { vtable->vf_0x208(this, direction); }
     void Land(const UnkSwapHit* ground) { vtable->vf_0x218(this, ground); }
-    void Probe(UnkSwapProbe* first, bool* first_flag, UnkSwapProbe* second, bool* second_flag) {
+    void Probe(UnkBlock_71002878dc* first, bool* first_flag, UnkBlock_71002878dc* second, bool* second_flag) {
         vtable->vf_0x2e8(this, first, first_flag, second, second_flag);
     }
     void Push(f32 x) {
@@ -446,14 +434,15 @@ void fn_7100df3984(UnkGameManager* self, const UnkSwapPosition* position, bool* 
                                                       reinterpret_cast<UnkTriggerTarget_la601cc*>(other));
             fn_7100a5fccc(reinterpret_cast<UnkRelocateActor*>(player));
 
-            UnkSwapProbe front;
-            UnkSwapProbe back;
+            // Two probe results; field_0xc is the distance.
+            UnkBlock_71002878dc front;
+            UnkBlock_71002878dc back;
             movement->Probe(&front, nullptr, &back, nullptr);
             // Push the player away from an edge right behind or in front of it, unless both edges are close.
-            if (!(back.IsValid() && front.IsValid() && back.distance < 84.0f && front.distance < 84.0f)) {
-                if (back.IsValid() && back.distance < 42.0f)
+            if (!(back.IsSet() && front.IsSet() && back.field_0xc < 84.0f && front.field_0xc < 84.0f)) {
+                if (back.IsSet() && back.field_0xc < 42.0f)
                     movement->Push(Sign(fn_710002614c(&player->transform).m[2]) * 42.0f);
-                else if (front.IsValid() && front.distance < 42.0f)
+                else if (front.IsSet() && front.field_0xc < 42.0f)
                     movement->Push(Sign(fn_710002614c(&player->transform).m[2]) * -42.0f);
             }
         }

@@ -4,8 +4,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/animation/CBlendSpace1D.h"
-#include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
+#include "game/UnkBlock_710002002c.h"
 #include "game/UnkDirLightBase.h"
 #include "game/UnkDirLightObject.h"
 #include "game/UnkDirLightResRef.h"
@@ -27,9 +27,6 @@
 #include "game/UnkTU290.h"
 #include "game/UnkTU437.h"
 #include "types.h"
-
-using base::global::CFilePathStrId;
-using base::global::CStrId;
 
 static_assert(sizeof(UnkDirLightObject) == 0x140, "UnkDirLightObject layout");
 
@@ -64,24 +61,6 @@ static inline void* LightManager() {
     return g_unk_71726b1688;
 }
 
-// A registry entry (UnkEntry_7100d92158 in src/game_s7/fn_7100d92158.cpp), built inline with the
-// default id, the default path and the two default callbacks.
-struct UnkLightsDefRegistration {
-    const void* desc;
-    void* factory;
-    CStrId id;
-    CFilePathStrId path;
-    CFilePathStrId path_0x20;
-    void* field_0x28;
-    void (*callback_0x30)(void* context, void* arg);
-    void* field_0x38;
-    void (*callback_0x40)(void* context, void* arg);
-
-    UnkLightsDefRegistration(const void* desc, void* factory)
-        : desc(desc), factory(factory), id(g_empty_str_id), path(g_empty_file_path_id), field_0x28(nullptr),
-          callback_0x30(fn_71000204c4), field_0x38(nullptr), callback_0x40(fn_71000204cc) {}
-};
-
 // Creates a light object of one kind in the render manager's pool (with no resource) and puts it on
 // the default layer.
 template <class Light, class Base, class Map>
@@ -97,7 +76,7 @@ void CLightManager_Init(void* self) {
     auto* manager = static_cast<UnkLightManager*>(self);
     {
         UnkRegistry_7100d92158* registry = g_unk_7101d4bbc0;
-        UnkLightsDefRegistration entry(g_unk_71727b9f30, LightManager());
+        UnkBlock_710002002c entry(g_unk_71727b9f30, LightManager());
         fn_710002002c(registry, reinterpret_cast<const UnkEntry_7100d92158&>(entry));
     }
 

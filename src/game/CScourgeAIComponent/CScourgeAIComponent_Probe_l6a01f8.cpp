@@ -5,47 +5,14 @@
 #include "base/math/Vector3.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CScourgeAIComponent.h"
-#include "game/UnkHitRef_l59aec4.h"
-#include "game/UnkSegmentHit_ld5b268.h"
+#include "game/UnkCollisionHitAssign.h"
 #include "game/UnkTU365.h"
 #include "types.h"
-
-// A collision hit (0x48 bytes).
-struct UnkProbeHit_l6a01f8 {
-    UnkHitRef_l59aec4 object;
-    UnkHitRef_l59aec4 field_0x8;
-    s32 id;
-    UnkHitVec_ld5b268 point;
-    UnkHitVec_ld5b268 field_0x20;
-    UnkHitVec_ld5b268 normal;
-    f32 fraction;  // 0x38
-    u32 flags;
-    u32 field_0x40;
-
-    UnkProbeHit_l6a01f8()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), fraction(0),
-          flags(0), field_0x40(0) {}
-    UnkProbeHit_l6a01f8& operator=(const UnkProbeHit_l6a01f8& o) {
-        if (this == &o)
-            return *this;
-        object = o.object;
-        field_0x8 = o.field_0x8;
-        id = o.id;
-        point = o.point;
-        field_0x20 = o.field_0x20;
-        normal = o.normal;
-        fraction = o.fraction;
-        flags = o.flags;
-        field_0x40 = o.field_0x40;
-        return *this;
-    }
-};
-static_assert(sizeof(UnkProbeHit_l6a01f8) == 0x48, "UnkProbeHit_l6a01f8 layout");
 
 // The hit query the sweep fills.
 struct UnkProbeQuery_l6a01f8 {
     void** vtable;
-    UnkProbeHit_l6a01f8 hit;
+    UnkCollisionHit_7101a20ed8 hit;
     bool field_0x50;
 
     UnkProbeQuery_l6a01f8() {
@@ -75,7 +42,7 @@ struct UnkProbeAI_l6a01f8 {
 bool fn_71006a01f8(UnkScourgeAI_ovb0115* self, f32 angle, f32 range, f32 width, const base::math::Vector3* pos,
                    const base::math::Vector3* forward, const base::math::Vector3* up, f32* distance, bool flag) {
     *distance = 3.40282347e+38f;
-    UnkProbeHit_l6a01f8 hit;
+    UnkCollisionHit_7101a20ed8 hit;
     UnkProbeMovement_l6a01f8* movement = reinterpret_cast<UnkProbeAI_l6a01f8*>(self)->actor->movement;
     if (!movement)
         return false;
@@ -83,7 +50,7 @@ bool fn_71006a01f8(UnkScourgeAI_ovb0115* self, f32 angle, f32 range, f32 width, 
     UnkProbeQuery_l6a01f8 query;
     bool found = false;
     if (fn_710069fe28(self, angle, range, width, pos, forward, up, mask, &query, distance, false)) {
-        hit = query.hit;
+        AssignCollisionHit(&hit, &query.hit);
         found = true;
     }
     return found;

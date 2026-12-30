@@ -8,8 +8,8 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"
+#include "base/global/UnkEmptyRntString_710007e6c4.h"
 #include "game/UnkTU204.h"
-#include "game/UnkTU57.h"
 #include "game/msapi/res/CRenderRes.h"
 #include "types.h"
 
@@ -32,14 +32,6 @@ struct UnkAlpha_l1a6b5c {
     CStrId program_name;  // 0x398
 };
 static_assert(__builtin_offsetof(UnkAlpha_l1a6b5c, program_name) == 0x398, "UnkAlpha_l1a6b5c layout");
-
-// An empty string built and destroyed out of line.
-struct UnkEmptyString_l1a6b5c {
-    alignas(8) u8 storage[sizeof(CRntString)];
-    UnkEmptyString_l1a6b5c() { fn_710007e6c4(storage); }
-    ~UnkEmptyString_l1a6b5c() { CRntString_Destroy(Str()); }
-    CRntString* Str() { return reinterpret_cast<CRntString*>(storage); }
-};
 
 // UnkResRef's assignment with the other pointer read first.
 static inline void Assign(UnkResRef* self, const UnkResRef& other) {
@@ -64,7 +56,7 @@ void fn_71001a6b5c(UnkMaterial* material) {
     if (found.type.data == &g_string_pool->empty || found.path.data == &g_file_path_pool->empty)
         return;
     Assign(&self->resource, fn_71000ead80(g_unk_7101d472f8, &found, 1, nullptr));
-    UnkEmptyString_l1a6b5c path;
+    UnkEmptyRntString_710007e6c4 path;
     fn_710001a838(reinterpret_cast<char*>(&found), reinterpret_cast<char*>(path.Str()));
     {
         CStrId name(*path.Str(), true);
