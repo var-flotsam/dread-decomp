@@ -7,7 +7,6 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -17,17 +16,8 @@
 
 using base::global::StringPoolEntry;
 
-struct UnkGrowSet_ovb0126 : UnkGrownSetBase {
-    base::CountedRef owner;
-
-    UnkGrowSet_ovb0126() {
-        vtable = &g_unk_7101a33fa0[2];
-        owner.ptr = nullptr;
-    }
-};
-
 struct UnkGrowEntry_ovb0126 {
-    UnkGrowSet_ovb0126 set;
+    UnkGrownSet<g_unk_7101a33fa0> set;
     UnkEmptyStrId id;
 };
 static_assert(sizeof(UnkGrowEntry_ovb0126) == 0x48, "entry size");

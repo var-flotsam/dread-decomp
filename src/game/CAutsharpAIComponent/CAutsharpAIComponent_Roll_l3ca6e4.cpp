@@ -15,6 +15,7 @@
 #include "game/UnkWaterEntry_b57.h"
 #include "game/UnkWaterLevel_b57.h"
 #include "game/animtree/CBoneControl.h"
+#include "game/animtree/UnkBoneControl_71002e2958.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -30,24 +31,12 @@ struct UnkAnimTree_l3ca6e4 {
     void* controls;
 };
 
-// The bone control: its key at +0x50; vf_0x78 applies its matrix.
-struct UnkBoneControl_l3ca6e4 {
-    void** vtable;
-    u8 pad_0x8[0x50 - 0x8];
-    u8 key[8];  // 0x50
-
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkBoneControl_l3ca6e4*)>(vtable[0])(this);
-    }
-    void vf_0x78() { reinterpret_cast<void (*)(UnkBoneControl_l3ca6e4*)>(vtable[0x78 / 8])(this); }
-};
-
-inline UnkBoneControl_l3ca6e4* FindBoneControl_l3ca6e4(UnkAutsharpAI_b0117* self) {
+inline UnkBoneControl_71002e2958* FindBoneControl_l3ca6e4(UnkAutsharpAI_b0117* self) {
     UnkAnimTree_l3ca6e4* tree = static_cast<UnkAnimTree_l3ca6e4*>(self->owner->field_0x220);
     if (!tree)
         return nullptr;
-    UnkBoneControl_l3ca6e4* control =
-        reinterpret_cast<UnkBoneControl_l3ca6e4*>(fn_71002d57ac(tree->controls, g_unk_71726bee30));
+    UnkBoneControl_71002e2958* control =
+        reinterpret_cast<UnkBoneControl_71002e2958*>(fn_71002d57ac(tree->controls, g_unk_71726bee30));
     if (!control)
         return nullptr;
     return fn_710009d50c(control->vf_0x0(), fn_71002e2544()) ? control : nullptr;
@@ -58,7 +47,7 @@ inline void RotateMatrix(base::math::Matrix44* matrix, const CVector3D& angles) 
 }
 
 void fn_71003ca6e4(UnkAutsharpAI_b0117* self, f32 dt, f32 speed) {
-    UnkBoneControl_l3ca6e4* control = FindBoneControl_l3ca6e4(self);
+    UnkBoneControl_71002e2958* control = FindBoneControl_l3ca6e4(self);
     if (!control)
         return;
 
@@ -77,8 +66,9 @@ void fn_71003ca6e4(UnkAutsharpAI_b0117* self, f32 dt, f32 speed) {
 
     UnkWaterLevel_b57 level = fn_71002e2958(reinterpret_cast<UnkWaterEntry_b57*>(control));
     base::math::Matrix44* matrix = reinterpret_cast<base::math::Matrix44*>(&level);
+    // The bone control: its key at +0x50; vf_0x78 applies its matrix.
     if (!fn_71002d603c(reinterpret_cast<UnkLookAtPosControl_b69*>(control)))
-        fn_71011735e8(reinterpret_cast<UnkEntity*>(self->owner->field_0x228), control->key, matrix, 0);
+        fn_71011735e8(reinterpret_cast<UnkEntity*>(self->owner->field_0x228), control->field_0x50, matrix, 0);
     RotateMatrix(matrix, angles);
     fn_71002e28d0(reinterpret_cast<char*>(control), reinterpret_cast<char*>(matrix));
     control->vf_0x78();

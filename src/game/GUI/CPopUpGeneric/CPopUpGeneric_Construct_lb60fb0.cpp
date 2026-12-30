@@ -3,10 +3,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/global/CFilePathStrId.h"
+#include "base/core/CAssetLink.h"
 #include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
-#include "base/global/UnkPoolCopiedId.h"
 #include "game/GUI/CPopUpGeneric.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"
@@ -15,16 +13,6 @@ using base::global::CRntVector;
 
 void fn_7100b61e50();
 void fn_7100b61e34();
-
-// A name and a file path, both empty, and a cleared word.
-struct UnkPopUpRecord_lb60fb0 {
-    UnkPoolCopiedId name;
-    UnkPoolCopiedId path;
-    u64 field_0x10;
-
-    UnkPopUpRecord_lb60fb0()
-        : name(base::global::CStrId::Empty(), g_string_pool), path(g_empty_file_path_id, g_file_path_pool), field_0x10(0) {}
-};
 
 // Three vectors (allocation flags 0xf) and a flag.
 struct UnkPopUpLists_lb60fb0 {
@@ -51,7 +39,7 @@ struct UnkPopUpGeneric_lb60fb0 {
     void* field_0x238;
     void* field_0x240;
     u8 pad_0x248[0x30];
-    UnkPopUpRecord_lb60fb0 records[2];   // 0x278
+    base::core::CAssetLink records[2];   // 0x278
     UnkPopUpLists_lb60fb0 lists[2];      // 0x2a8
     UnkPopUpCallback_lb60fb0 field_0x3a8;
     UnkPopUpCallback_lb60fb0 field_0x3c0;
@@ -68,8 +56,8 @@ void fn_7100b60fb0(UnkPopUpGeneric_lb60fb0* self) {
     self->field_0x231 = false;
     self->field_0x238 = nullptr;
     self->field_0x240 = nullptr;
-    new (&self->records[0]) UnkPopUpRecord_lb60fb0();
-    new (&self->records[1]) UnkPopUpRecord_lb60fb0();
+    new (&self->records[0]) base::core::CAssetLink();
+    new (&self->records[1]) base::core::CAssetLink();
     new (&self->lists[0]) UnkPopUpLists_lb60fb0();
     new (&self->lists[1]) UnkPopUpLists_lb60fb0();
     self->field_0x3a8.field_0x0 = nullptr;

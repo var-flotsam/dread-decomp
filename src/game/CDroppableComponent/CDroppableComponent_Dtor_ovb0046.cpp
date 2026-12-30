@@ -3,7 +3,7 @@
 // then destroys the id and path pair at +0x88 with its resource (fn_7100027044, then the resource's count)
 // and runs the base component destructor (fn_71010c4194).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkStrIdPathPair.h"
+#include "game/UnkAssetLink_7100027044.h"
 #include "game/UnkComponent.h"
 #include "types.h"
 
@@ -28,21 +28,10 @@ struct UnkDropSharedPtr_ovb0046 {
     }
 };
 
-struct UnkDropPath_ovb0046 {
-    base::core::CAssetLink value;
-    ~UnkDropPath_ovb0046() {
-        fn_7100027044(&value);
-        if (base::core::CAsset* r = value.resource) {
-            if (--r->ref_count == 0)
-                fn_710001737c(r);
-        }
-    }
-};
-
 struct UnkDroppableDtor_ovb0046 {
     void** vtable;
     u8 pad_0x8[0x80];
-    UnkDropPath_ovb0046 path;  // 0x88
+    UnkAssetLink_7100027044 path;  // 0x88
     UnkDropSharedPtr_ovb0046 shared;  // 0xa0
 };
 static_assert(__builtin_offsetof(UnkDroppableDtor_ovb0046, shared) == 0xa0, "layout");
@@ -52,6 +41,6 @@ void fn_71007ba19c(UnkDroppableDtor_ovb0046* self) {
     if (self->shared.ptr && self->shared.ptr->sub)
         fn_71009cdc54(self->shared.ptr->sub);
     self->shared.~UnkDropSharedPtr_ovb0046();
-    self->path.~UnkDropPath_ovb0046();
+    self->path.~UnkAssetLink_7100027044();
     fn_71010c4194(reinterpret_cast<UnkBaseComponent*>(self));
 }

@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include "base/RefCounted.h"
+#include "base/math/CVector.h"
 #include "types.h"
 
 // A handle: assigned out of line (fn_71002a5d1c), copied by assigning to an empty one.
@@ -58,26 +59,11 @@ struct UnkHandleB_7100354e10 {
     }
 };
 
-struct UnkVec3_7100354e10 {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    UnkVec3_7100354e10 operator-(const UnkVec3_7100354e10& o) const {
-        UnkVec3_7100354e10 r;
-        r.x = x - o.x;
-        r.y = y - o.y;
-        r.z = z - o.z;
-        return r;
-    }
-    f32 LengthSq() const { return x * x + y * y + z * z; }
-};
-
 struct UnkEntry_7100354e10 {
     UnkHandleA_7100354e10 a;
     UnkHandleB_7100354e10 b;
     u32 field_0x10;
-    UnkVec3_7100354e10 pos;
+    base::math::CVector3D pos;
     u32 field_0x20;
     u32 field_0x24;
     u32 field_0x28;
@@ -127,18 +113,18 @@ static inline f32 Sign(f32 x) {
 }
 
 struct UnkCmp_7100354e10 {
-    UnkVec3_7100354e10 pos;
+    base::math::CVector3D pos;
 
     // Each position is copied with z = 0 before the distance is taken; that keeps the order the
     // original loads and computes in.
-    f32 DistSq(const UnkVec3_7100354e10& p) const {
+    f32 DistSq(const base::math::CVector3D& p) const {
         return (pos.x - p.x) * (pos.x - p.x) + (pos.y - p.y) * (pos.y - p.y) +
                (pos.z - p.z) * (pos.z - p.z);
     }
     bool operator()(const UnkEntry_7100354e10& a, const UnkEntry_7100354e10& b) const {
-        UnkVec3_7100354e10 pb = {b.pos.x, b.pos.y, 0.0f};
+        base::math::CVector3D pb = {b.pos.x, b.pos.y, 0.0f};
         f32 db = DistSq(pb);
-        UnkVec3_7100354e10 pa = {a.pos.x, a.pos.y, 0.0f};
+        base::math::CVector3D pa = {a.pos.x, a.pos.y, 0.0f};
         f32 da = DistSq(pa);
         return (s32)Sign(db - da) > 0;
     }

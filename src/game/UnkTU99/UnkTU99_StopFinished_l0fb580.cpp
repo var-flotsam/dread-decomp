@@ -9,6 +9,7 @@
 #include "base/global/CRntVector.h"
 #include "base/snd/UnkSoundSystemATK.h"
 #include "base/snd/UnkSoundValuePayload.h"
+#include "game/UnkAtkHeapHooks_l102a40.h"
 #include "game/UnkSndIdPayload_l102a40.h"
 #include "game/UnkTU58.h"
 #include "game/UnkTU99.h"
@@ -46,14 +47,6 @@ struct UnkSoundState_lfb580 {
 static inline bool IsToldToStop(char* sound) {
     return reinterpret_cast<UnkSoundState_lfb580*>(sound)->stop;
 }
-
-// The engine heap with the hook it calls before a free.
-struct UnkHeapHook_lfb580 {
-    u64 field_0x0;
-    u8 sub[0x58];  // a base::UnkSubAllocator
-    void (*on_free)(void* user, UnkHeapHook_lfb580* self);
-    void* user;
-};
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
@@ -118,14 +111,15 @@ void fn_71000fb580(UnkSoundSys_lfb580* self, f32 dt, bool flag) {
         node->sound = nullptr;
     }
 
-    UnkHeapHook_lfb580* heap = reinterpret_cast<UnkHeapHook_lfb580*>(&g_unk_7108b69038);
+    // The engine heap with the hook it calls before a free.
+    UnkAtkHeapHooks_l102a40* heap = reinterpret_cast<UnkAtkHeapHooks_l102a40*>(&g_unk_7108b69038);
     for (char* sound : sounds) {
         nn::os::GetCurrentThread();
         if (sound) {
             fn_71000f4414(sound);
             if (heap->on_free)
-                heap->on_free(heap->user, heap);
-            fn_7100081420(reinterpret_cast<base::UnkSubAllocator*>(heap->sub), sound);
+                heap->on_free(heap->on_free_arg, heap);
+            fn_7100081420(&heap->allocator, sound);
         }
     }
     for (u32 id : ids) {

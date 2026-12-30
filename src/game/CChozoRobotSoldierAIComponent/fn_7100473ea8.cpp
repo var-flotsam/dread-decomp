@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "game/UnkNavCallbackCopy.h"
 #include "game/UnkNavMeshCallback.h"
 #include "game/UnkNavMeshHits.h"
 #include "game/UnkNavMeshManager.h"
@@ -18,19 +19,6 @@ struct UnkNavMeshSideSegment;
 
 using UnkNavSideFilter = UnkNavMeshCallback<bool, u16, u8, void*, void*, u64, u32, u32>;
 using UnkNavSideVerdict = UnkNavMeshCallback<s32, UnkNavMeshSideSegment*>;
-
-// A callback passed by value: copied member by member into memory.
-template <class T>
-struct UnkNavCallbackCopy_l473ea8 : T {
-    UnkNavCallbackCopy_l473ea8(void* ctx_, decltype(T::fn) fn_) {
-        this->ctx = ctx_;
-        this->fn = fn_;
-    }
-    UnkNavCallbackCopy_l473ea8(const T& other) {
-        this->ctx = other.ctx;
-        this->fn = other.fn;
-    }
-};
 
 struct UnkNavQuery_l473ea8 {
     u8 pad_0x0[0x10];
@@ -82,9 +70,11 @@ void fn_7100473ea8(UnkYamplotNav_b0080* self, u16 cell, UnkNavQuery_l473ea8* que
         fn_710027b780(NavManager_l473ea8()->navmesh, &query->goal, query->flags, query->field_0x190,
                       query->field_0x6c, query->field_0x68, reinterpret_cast<UnkDirectionFilter*>(query->direction),
                       hits,
-                      UnkNavCallbackCopy_l473ea8<UnkNavSideFilter>(
-                          &goal_filter, reinterpret_cast<decltype(UnkNavSideFilter::fn)>(fn_7100474f80)),
-                      UnkNavCallbackCopy_l473ea8<UnkNavSideVerdict>(query->verdict));
+                      UnkNavCallbackCopy(UnkNavSideFilter{
+                                             &goal_filter,
+                                             reinterpret_cast<decltype(UnkNavSideFilter::fn)>(fn_7100474f80)})
+                          .As<UnkNavSideFilter>(),
+                      UnkNavCallbackCopy(query->verdict).As<UnkNavSideVerdict>());
     }
     if (hits->count == 0)
         fn_710110f318(self, cell, reinterpret_cast<UnkNavQuery_b0080*>(query), hits);

@@ -2,6 +2,7 @@
 // first pass, a half-texel offset on the other two) and runs them.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/tunable/CTunable.h"
+#include "game/UnkBlock_710014d150.h"
 #include "game/UnkTU151.h"
 #include "game/UnkTU179.h"
 #include "game/UnkTU259.h"
@@ -45,15 +46,6 @@ static_assert(__builtin_offsetof(UnkRenderOwner_l1dc0a0, sub_0x10c0) == 0x10c0, 
 static_assert(__builtin_offsetof(UnkRenderOwner_l1dc0a0, sub_0x1cd0) == 0x1cd0, "layout");
 static_assert(__builtin_offsetof(UnkRenderOwner_l1dc0a0, ready_0x1cd0) == 0x28dd, "layout");
 
-struct UnkViewport_l1dc0a0 {
-    u64 origin;
-    u32 width;
-    u32 height;
-    f32 min_depth;
-    f32 max_depth;
-    UnkViewport_l1dc0a0() : origin(0), width(0), height(0), min_depth(0.0f), max_depth(1.0f) {}
-};
-
 // A size and its reciprocal, as the passes take them.
 struct UnkSizeParams_l1dc0a0 {
     f32 width;
@@ -69,8 +61,8 @@ u64 fn_71001dc0a0(UnkRenderOwner_l1dc0a0* self, u64 id, u32 index) {
     void* second = self->slots[index].second;
     void* third = self->slots[index].third;
 
-    UnkViewport_l1dc0a0 viewport;
-    fn_710015c420(first, &viewport.width, &viewport.height);
+    UnkBlock_710014d150 viewport;
+    fn_710015c420(first, &viewport.field_0x8, &viewport.field_0xc);
     UnkSetupSub_b0237* main = &self->sub_0x4b0;
     fn_710014d150(main, &viewport, 1);
     fn_710014c864(main, first, 0);
@@ -86,14 +78,14 @@ u64 fn_71001dc0a0(UnkRenderOwner_l1dc0a0* self, u64 id, u32 index) {
     f32 scaled_h = fn_71001d08f4(self->target) * display_h;
     UnkSizeParams_l1dc0a0 scaled(scaled_w, scaled_h);
     UnkSizeParams_l1dc0a0 display(display_w, display_h);
-    UnkSizeParams_l1dc0a0 view(static_cast<f32>(viewport.width), static_cast<f32>(viewport.height));
+    UnkSizeParams_l1dc0a0 view(static_cast<f32>(viewport.field_0x8), static_cast<f32>(viewport.field_0xc));
     fn_710014cfb4(main, 0, params);
     fn_710014cfb4(main, 1, &scaled.width);
     fn_710014cfb4(main, 2, &display.width);
     fn_710014cfb4(main, 3, &view.width);
     id = RunPass_b0237(main);
 
-    fn_710015c420(second, &viewport.width, &viewport.height);
+    fn_710015c420(second, &viewport.field_0x8, &viewport.field_0xc);
     UnkSetupSub_b0237* horizontal = &self->sub_0x10c0;
     fn_710014d150(horizontal, &viewport, 1);
     UnkSetupSub_b0237* vertical = &self->sub_0x1cd0;
@@ -102,9 +94,9 @@ u64 fn_71001dc0a0(UnkRenderOwner_l1dc0a0* self, u64 id, u32 index) {
     fn_710014c864(vertical, third, 0);
 
     UnkSetupArg_b0237 arg;
-    arg.a = viewport.origin;
-    arg.b = viewport.width;
-    arg.c = viewport.height;
+    arg.a = viewport.field_0x0;
+    arg.b = viewport.field_0x8;
+    arg.c = viewport.field_0xc;
     fn_710014d17c(horizontal, &arg);
     fn_710014d17c(vertical, &arg);
     self->ready_0x10c0 = true;
@@ -112,7 +104,7 @@ u64 fn_71001dc0a0(UnkRenderOwner_l1dc0a0* self, u64 id, u32 index) {
 
     f32 spread = fn_71001d0a1c(self->target) * 0.2f;
     f32 half = fn_71001d0a70(self->target) * 0.5f;
-    f32 offset[4] = {half / static_cast<f32>(viewport.width), half / static_cast<f32>(viewport.height), spread,
+    f32 offset[4] = {half / static_cast<f32>(viewport.field_0x8), half / static_cast<f32>(viewport.field_0xc), spread,
                      0.0f};
     fn_710014cfb4(horizontal, 0, offset);
     fn_710014cfb4(vertical, 0, offset);

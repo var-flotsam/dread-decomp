@@ -1,15 +1,12 @@
 // Unit 1119: appends a copy of a 0x48-byte record (copied by fn_7100331c7c) to a fixed list of ten and reports
 // whether it was the last free slot. Result code: 1 added, 2 full, 3 added and now full.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "game/CAbilityShinespark.h"
+#include "game/UnkTargetArray_l9f0c34.h"
 #include "types.h"
 
 #include <new>
 
-struct UnkSlot_l700f40 {
-    u8 bytes[0x48];
-    UnkSlot_l700f40(const UnkSlot_l700f40& other) { fn_7100331c7c(this, &other); }
-};
+struct UnkSlot_l700f40;
 
 struct UnkSlotResult_l700f40 {
     u32 state;
@@ -19,9 +16,9 @@ struct UnkSlotResult_l700f40 {
 
 struct UnkSlotPool_l700f40 {
     u32 next;
-    u8 storage[10 * sizeof(UnkSlot_l700f40)];
+    u8 storage[10 * sizeof(UnkTarget_l9f0c34)];
 
-    UnkSlot_l700f40* begin() { return reinterpret_cast<UnkSlot_l700f40*>(storage); }
+    UnkTarget_l9f0c34* begin() { return reinterpret_cast<UnkTarget_l9f0c34*>(storage); }
 };
 
 struct UnkSlots_l700f40 {
@@ -32,7 +29,7 @@ struct UnkSlots_l700f40 {
 UnkSlotResult_l700f40 fn_7100700f40(UnkSlots_l700f40* self, const UnkSlot_l700f40& slot) {
     s32 remaining = 10 - self->pool.next;
     if (remaining > 0) {
-        new (&self->pool.begin()[self->pool.next]) UnkSlot_l700f40(slot);
+        new (&self->pool.begin()[self->pool.next]) UnkTarget_l9f0c34(reinterpret_cast<const UnkTarget_l9f0c34&>(slot));
         ++self->pool.next;
         UnkSlotResult_l700f40 result(1);
         if (remaining == 1)

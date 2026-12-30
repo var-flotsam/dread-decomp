@@ -1,27 +1,21 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
 
-struct Unk4_710066cb5c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 field_0x8; // 0x8
-};
-
 struct Unk5_710066cb5c {
-    Unk4_710066cb5c* field_0x0; // 0x0
+    UnkRefObject* field_0x0;  // 0x0
 
     void Release() {
-        if (auto* held = field_0x0; held && --held->field_0x8 == 0)
+        if (auto* held = field_0x0; held && --held->ref_count == 0)
             held->vf_0x10();
     }
 
     Unk5_710066cb5c& operator=(const Unk5_710066cb5c& other) {
-        Unk4_710066cb5c* obj = other.field_0x0;
+        UnkRefObject* obj = other.field_0x0;
         if (obj != field_0x0) {
             if (obj)
-                ++obj->field_0x8;
+                ++obj->ref_count;
             Release();
             field_0x0 = obj;
         }

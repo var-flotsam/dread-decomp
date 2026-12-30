@@ -6,30 +6,10 @@
 #include "base/global/CFilePathStrId.h"
 #include "types.h"
 
-using base::global::StringPoolEntry;
-using base::global::StringPool;
-
-// A file-path id with CStrId's copy assignment (base/global/CStrId.h), on the file-path pool.
-struct UnkFilePathIdRef : base::global::FilePathStrIdBase {
-    UnkFilePathIdRef& operator=(const UnkFilePathIdRef& other) {
-        if (data != other.data) {
-            StringPoolEntry* d = other.data;
-            StringPool* pool = g_file_path_pool;
-            if (d != &pool->empty)
-                ++d->ref_count;
-            if (data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0)
-                    StringPool_Release(pool, data);
-            }
-            data = d;
-        }
-        return *this;
-    }
-};
+using base::global::CFilePathStrId;
 
 struct UnkUnit50Desc {
-    UnkFilePathIdRef path;  // 0x0
+    CFilePathStrId path;  // 0x0
     u64 field_0x8;
     s32 count;  // 0x10
     u32 field_0x14;
@@ -60,7 +40,7 @@ struct UnkUnit50Object {
     u32 field_0x2c;
     u32 field_0x30;
     u8 pad_0x34[0xc];
-    UnkFilePathIdRef path;  // 0x40
+    CFilePathStrId path;  // 0x40
     u32 field_0x48;
     u32 field_0x4c;
     u32 field_0x50;

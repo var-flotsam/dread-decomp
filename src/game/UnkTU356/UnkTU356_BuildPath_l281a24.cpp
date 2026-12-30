@@ -10,6 +10,7 @@
 #include "game/UnkNavMeshPath.h"
 #include "game/UnkNavPathNode.h"
 #include "game/UnkObject_0x100.h"
+#include "game/UnkPointPairs_71002853a4.h"
 #include "game/UnkTU356.h"
 #include "game/UnkTU376.h"
 #include "game/navmesh/SNavMeshPath.h"
@@ -33,22 +34,8 @@ void fn_71002853a4(UnkNavQueryState_b0202* self, UnkNavPathNode* node, UnkNavPat
                    UnkNavPathNode* previous, UnkCrossing_l281a24* __attribute__((noescape)) out);
 void fn_7100285a58(void* self, UnkPortalList_l285a58* list);
 
-// A 2D point, copied component by component.
-struct UnkPoint_l281a24 {
-    f32 x, y;
-
-    UnkPoint_l281a24() : x(0.0f), y(0.0f) {}
-    UnkPoint_l281a24(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkPoint_l281a24(const UnkPoint_l281a24& other) : x(other.x), y(other.y) {}
-    UnkPoint_l281a24& operator=(const UnkPoint_l281a24& other) {
-        x = other.x;
-        y = other.y;
-        return *this;
-    }
-};
-
-inline const UnkPoint_l281a24& AsPoint_l281a24(const base::math::CVector2D& v) {
-    return reinterpret_cast<const UnkPoint_l281a24&>(v);
+inline const UnkPoint_l284cac& AsPoint_l281a24(const base::math::CVector2D& v) {
+    return reinterpret_cast<const UnkPoint_l284cac&>(v);
 }
 
 // A link between two cells that do not touch: the side, cell and point at either end, and the cells it passes.
@@ -87,24 +74,27 @@ struct UnkPortal_l281a24 {
     u32 type;  // 2: a single point the path must pass
     u16 cell;
     u8 side;
-    UnkPoint_l281a24 left;   // 0x8
-    UnkPoint_l281a24 right;  // 0x10
+    UnkPoint_l284cac left;   // 0x8
+    UnkPoint_l284cac right;  // 0x10
     UnkLink_l281a24 link;    // 0x18
-    UnkPoint_l281a24 point;  // 0x118
+    UnkPoint_l284cac point;  // 0x118
     bool on_path;            // 0x120
 
-    UnkPortal_l281a24() : type(0), cell(0xffff), side(0xff), on_path(false) {}
+    UnkPortal_l281a24()
+        : type(0), cell(0xffff), side(0xff), left(0.0f, 0.0f), right(0.0f, 0.0f), point(0.0f, 0.0f), on_path(false) {}
     // A portal without a width.
-    UnkPortal_l281a24(u32 type_, u16 cell_, u8 side_, UnkPoint_l281a24 at)
-        : type(type_), cell(cell_), side(side_), left(at), right(at), on_path(false) {}
+    UnkPortal_l281a24(u32 type_, u16 cell_, u8 side_, UnkPoint_l284cac at)
+        : type(type_), cell(cell_), side(side_), left(at), right(at), point(0.0f, 0.0f), on_path(false) {}
     UnkPortal_l281a24(u32 type_, u16 cell_, u8 side_, const base::math::CVector2D& at)
-        : type(type_), cell(cell_), side(side_), left(AsPoint_l281a24(at)), right(left), on_path(false) {}
-    UnkPortal_l281a24(u32 type_, u16 cell_, u8 side_, const UnkPoint_l281a24& left_, const UnkPoint_l281a24& right_)
-        : type(type_), cell(cell_), side(side_), left(left_), right(right_), on_path(false) {}
+        : type(type_), cell(cell_), side(side_), left(AsPoint_l281a24(at)), right(left), point(0.0f, 0.0f),
+          on_path(false) {}
+    UnkPortal_l281a24(u32 type_, u16 cell_, u8 side_, const UnkPoint_l284cac& left_, const UnkPoint_l284cac& right_)
+        : type(type_), cell(cell_), side(side_), left(left_), right(right_), point(0.0f, 0.0f), on_path(false) {}
     // The portal a link is left by.
-    UnkPortal_l281a24(u32 type_, u16 cell_, u8 side_, const UnkPoint_l281a24& left_, const UnkPoint_l281a24& right_,
+    UnkPortal_l281a24(u32 type_, u16 cell_, u8 side_, const UnkPoint_l284cac& left_, const UnkPoint_l284cac& right_,
                       const UnkLink_l281a24& link_)
-        : type(type_), cell(cell_), side(side_), left(left_), right(right_), link(link_), on_path(false) {}
+        : type(type_), cell(cell_), side(side_), left(left_), right(right_), link(link_), point(0.0f, 0.0f),
+          on_path(false) {}
 };
 static_assert(sizeof(UnkPortal_l281a24) == 0x128, "UnkPortal_l281a24 layout");
 
@@ -138,15 +128,6 @@ struct UnkPortals_l281a24 {
     }
 };
 
-// The three spans of a side fn_71002853a4 finds: before, at and after the crossing.
-struct UnkCrossing_l281a24 {
-    UnkPoint_l281a24 before_left, before_right;
-    UnkPoint_l281a24 at_left, at_right;        // 0x10
-    UnkPoint_l281a24 after_left, after_right;  // 0x20
-    bool left_blocked;                         // 0x30
-    bool right_blocked;
-};
-
 struct UnkMesh_l281a24 {
     u8 pad_0x0[0x2e0];
     f32 depth;  // the third coordinate of its points
@@ -163,7 +144,7 @@ struct UnkPosition_l281a24 {
     f32 x, y, z;
 
     UnkPosition_l281a24(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkPosition_l281a24(const UnkPoint_l281a24& point, f32 depth) : x(point.x), y(point.y), z(depth) {}
+    UnkPosition_l281a24(const UnkPoint_l284cac& point, f32 depth) : x(point.x), y(point.y), z(depth) {}
 };
 
 struct UnkPathPoints_l281a24 {
@@ -204,7 +185,7 @@ struct UnkPath_l281a24 {
 };
 static_assert(__builtin_offsetof(UnkPath_l281a24, cost) == 0x12a80, "UnkPath_l281a24 layout");
 
-inline bool Same_l281a24(const UnkPoint_l281a24& a, const UnkPoint_l281a24& b) {
+inline bool Same_l281a24(const UnkPoint_l284cac& a, const UnkPoint_l284cac& b) {
     return IsNear(a.x, b.x) && IsNear(a.y, b.y);
 }
 
@@ -264,7 +245,7 @@ bool fn_7100281a24(UnkNavQueryState_b0202* self, UnkNavPathNode* node, UnkNavMes
         if (self->query.to_goal)
             first.left = AsPoint_l281a24(self->found);
         else
-            first.left = reinterpret_cast<const UnkPoint_l281a24&>(node->pos);
+            first.left = reinterpret_cast<const UnkPoint_l284cac&>(node->pos);
         first.right = first.left;
         portals.PushBack(first);
     }
@@ -282,15 +263,15 @@ bool fn_7100281a24(UnkNavQueryState_b0202* self, UnkNavPathNode* node, UnkNavMes
                 portals.PushBack(to);
                 continue;
             }
-            UnkCrossing_l281a24 crossing;
-            fn_71002853a4(self, current, next, previous, &crossing);
+            UnkPointPairs_71002853a4 crossing;
+            fn_71002853a4(self, current, next, previous, reinterpret_cast<UnkCrossing_l281a24*>(&crossing));
             UnkNavMeshCell* cell = fn_710027a33c(self->mesh, current->cell);
             const UnkNavMeshEdge* edge = EdgeOf_7100281a24(cell, current->side);
             const u8& neighbour_side = edge->pad_0x4[0];
-            if (Same_l281a24(crossing.at_left, crossing.after_left) &&
-                Same_l281a24(crossing.at_right, crossing.after_right)) {
-                UnkPortal_l281a24 portal(current->kind, edge->field_0x2, neighbour_side, crossing.at_left,
-                                         crossing.at_right);
+            if (Same_l281a24(crossing.field_0x10, crossing.field_0x20) &&
+                Same_l281a24(crossing.field_0x18, crossing.field_0x28)) {
+                UnkPortal_l281a24 portal(current->kind, edge->field_0x2, neighbour_side, crossing.field_0x10,
+                                         crossing.field_0x18);
                 portals.PushBack(portal);
                 continue;
             }
@@ -298,24 +279,24 @@ bool fn_7100281a24(UnkNavQueryState_b0202* self, UnkNavPathNode* node, UnkNavMes
             const bool is_last = next->parent == nullptr;
             bool has_before = false;
             if (is_first) {
-                if (!(crossing.left_blocked && crossing.right_blocked)) {
-                    UnkPortal_l281a24 portal(current->kind, edge->field_0x2, neighbour_side, crossing.before_left,
-                                             crossing.before_right);
+                if (!(crossing.field_0x30 && crossing.field_0x31)) {
+                    UnkPortal_l281a24 portal(current->kind, edge->field_0x2, neighbour_side, crossing.field_0x0,
+                                             crossing.field_0x8);
                     portals.PushBack(portal);
                     has_before = true;
                 }
             } else {
-                UnkPortal_l281a24 portal(current->kind, edge->field_0x2, neighbour_side, crossing.at_left,
-                                         crossing.at_right);
+                UnkPortal_l281a24 portal(current->kind, edge->field_0x2, neighbour_side, crossing.field_0x10,
+                                         crossing.field_0x18);
                 portals.PushBack(portal);
             }
             if (!is_last) {
-                UnkPortal_l281a24 portal(current->kind, edge->field_0x2, neighbour_side, crossing.after_left,
-                                         crossing.after_right);
+                UnkPortal_l281a24 portal(current->kind, edge->field_0x2, neighbour_side, crossing.field_0x20,
+                                         crossing.field_0x28);
                 portals.PushBack(portal);
-            } else if (!has_before && (crossing.left_blocked || crossing.right_blocked)) {
-                UnkPortal_l281a24 portal(current->kind, edge->field_0x2, neighbour_side, crossing.before_left,
-                                         crossing.before_right);
+            } else if (!has_before && (crossing.field_0x30 || crossing.field_0x31)) {
+                UnkPortal_l281a24 portal(current->kind, edge->field_0x2, neighbour_side, crossing.field_0x0,
+                                         crossing.field_0x8);
                 portals.PushBack(portal);
             }
         } else if (current->kind == 2) {
@@ -362,7 +343,7 @@ bool fn_7100281a24(UnkNavQueryState_b0202* self, UnkNavPathNode* node, UnkNavMes
     }
 
     UnkPortal_l281a24 last;
-    const UnkPoint_l281a24 start = AsPoint_l281a24(self->query.start);
+    const UnkPoint_l284cac start = AsPoint_l281a24(self->query.start);
     last.left = start;
     last.right = start;
     last.cell = self->query.start_cell;

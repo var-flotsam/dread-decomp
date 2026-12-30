@@ -4,14 +4,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
-#include "base/CountedRef.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/CModelUpdaterComponent.h"
-#include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkHitRefReset.h"
 #include "game/UnkTU133.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -27,30 +26,6 @@ struct UnkBurstHit_l428d50;
 // The vtable of the query that keeps the closest hit.
 extern void* g_unk_7101a23e70[];
 
-// A reference to a counted object, released when the count drops to zero; assigned out of line.
-struct UnkBeamRef_l427048 {
-    base::RefCounted* ptr;
-
-    UnkBeamRef_l427048() : ptr(nullptr) {}
-    ~UnkBeamRef_l427048() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-    UnkBeamRef_l427048& operator=(const UnkBeamRef_l427048& other) {
-        fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
-        return *this;
-    }
-    void Reset() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-            ptr = nullptr;
-        }
-    }
-};
-
 // A zero whose constructor is not constexpr, so the static is guarded.
 struct UnkStaticZero_l427048 {
     u32 value;
@@ -64,8 +39,8 @@ inline const UnkStaticZero_l427048& StaticZero_l427048() {
 
 // A collision hit (0x48 bytes).
 struct UnkBeamHit_l427048 {
-    UnkBeamRef_l427048 object;
-    UnkBeamRef_l427048 field_0x8;
+    UnkHitRef_l59aec4 object;
+    UnkHitRef_l59aec4 field_0x8;
     s32 id;
     Vector3 point;
     Vector3 field_0x20;
@@ -93,8 +68,8 @@ struct UnkBeamHit_l427048 {
     }
     // Empties the hit.
     void Reset() {
-        object.Reset();
-        field_0x8.Reset();
+        ResetHitRef(&object);
+        ResetHitRef(&field_0x8);
         flags = StaticZero_l427048().value;
     }
 };

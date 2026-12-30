@@ -7,6 +7,8 @@
 #include "game/AddButtonFromTemplateToList.h"
 #include "game/CBossAIComponent.h"
 #include "game/GUI/CAmiiboComposition.h"
+#include "game/UnkCurveSettings.h"
+#include "game/UnkCurve_7100eb7358.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2567.h"
 #include "game/UnkTU2747.h"
@@ -33,21 +35,6 @@ struct UnkGuiObjView_lb94bec {
     unk_gui::UnkColor color;  // 0xa0
 };
 
-struct UnkTextBlock_lb94bec {
-    u8 pad_0x0[0x50];
-    UnkTextParams_lb94bec params;  // 0x50
-    u8 pad_0x5c[0x4];
-    CRntString font;  // 0x60
-    u8 pad_0x90[0x38];
-    u32 field_0xc8;
-    u8 pad_0xcc[0x4];
-    f32 alpha;  // 0xd0
-    u8 pad_0xd4[0x1];
-    bool in_use;  // 0xd5
-};
-static_assert(__builtin_offsetof(UnkTextBlock_lb94bec, field_0xc8) == 0xc8, "UnkTextBlock_lb94bec layout");
-static_assert(__builtin_offsetof(UnkTextBlock_lb94bec, in_use) == 0xd5, "UnkTextBlock_lb94bec layout");
-
 // The mode globals as far as this file reads them.
 struct UnkModeFlagsView_lb92bb8 {
     u8 pad_0x0[0xc68];
@@ -70,16 +57,17 @@ struct UnkReveal_lb92bb8 {
     s32 step;   // 0x8c
     f32 timer;  // 0x90
     u8 pad_0x94[0x4];
-    UnkTextBlock_lb94bec text;  // 0x98
+    UnkCurve_7100eb7358 text;  // 0x98
 };
 static_assert(__builtin_offsetof(UnkReveal_lb92bb8, text) == 0x98, "UnkReveal_lb92bb8 layout");
 
-// Copies a style into a text block; returns whether it changed the block's second number or font name.
-static inline bool ApplyStyle(UnkTextBlock_lb94bec* block, const UnkTextStyle_lb94bec* style) {
-    bool changed = style->params.field_0x4 != block->params.field_0x4 || CRntString_KeysDiffer(&style->font, &block->font);
-    block->params = style->params;
-    CRntString_Assign(&block->font, &style->font);
-    block->field_0xc8 = style->field_0x78;
+// Copies a style into a curve; returns whether it changed the curve's on value or its string.
+static inline bool ApplyStyle(UnkCurve_7100eb7358* block, const UnkTextStyle_lb94bec* style) {
+    bool changed = style->params.field_0x4 != block->range.on_value ||
+                   CRntString_KeysDiffer(&style->font, block->modifiers.Str());
+    block->range = reinterpret_cast<const UnkCurveRange&>(style->params);
+    CRntString_Assign(block->modifiers.Str(), &style->font);
+    block->mode = style->field_0x78;
     return changed;
 }
 
@@ -117,12 +105,12 @@ void fn_7100b92bb8(UnkReveal_lb92bb8* self, f32 dt) {
             BringIn(self->footer);
             BringIn(self->third);
             if (reinterpret_cast<UnkModeFlagsView_lb92bb8*>(g_unk_71726bc570)->field_0xc68) {
-                // The block is refreshed whether or not the style changed it.
+                // The curve is refreshed whether or not the style changed it.
                 ApplyStyle(&self->text, &g_unk_7172769c08);
-                if (self->text.in_use)
+                if (self->text.on)
                     unk_gui::fn_7100eb7358(&self->text, 0, 1);
                 unk_gui::fn_7100eb7358(&self->text, 1, 0);
-                fn_71011cfba8(self->label, self->text.alpha);
+                fn_71011cfba8(self->label, self->text.value);
             }
             fn_7100fc9d78(g_unk_717275c380,
                           reinterpret_cast<UnkStateKey*>(self->alternate ? &g_unk_71729f0278 : &g_unk_71729f0228),
@@ -131,9 +119,9 @@ void fn_7100b92bb8(UnkReveal_lb92bb8* self, f32 dt) {
         }
         break;
     default:
-        if (self->text.in_use) {
+        if (self->text.on) {
             fn_7100eb7470(&self->text, dt);
-            fn_71011cfba8(self->label, self->text.alpha);
+            fn_71011cfba8(self->label, self->text.value);
         }
         break;
     }

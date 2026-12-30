@@ -18,6 +18,7 @@
 #include "game/UnkCollisionHit48.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkNearestHitQuery.h"
+#include "game/UnkSweep2DFromPoints.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU57.h"
@@ -86,16 +87,6 @@ static_assert(__builtin_offsetof(UnkJumpInfo_l6f123c, anim) == 0x38, "layout");
 struct UnkYamplotXAI_l6f19fc;
 bool fn_71006f19fc(UnkYamplotXAI_l6f19fc* self, u32 direction, UnkVec2Result place, f32* distance);
 
-// The segment fn_7100d5c518 tests: its two ends and the vector between them.
-struct UnkSegment_l6f123c {
-    UnkVec2Result start;
-    UnkVec2Result end;
-    UnkVec2Result delta;
-
-    UnkSegment_l6f123c(const UnkVec2Result& s, const UnkVec2Result& e)
-        : start(s), end(e), delta(e.x - s.x, e.y - s.y) {}
-};
-
 inline UnkVec2Result Position_l6f123c(const UnkYamplotOwner_l6f123c* owner) {
     return UnkVec2Result(owner->transform.m[3], owner->transform.m[7]);
 }
@@ -146,7 +137,8 @@ void fn_71006f123c(UnkYamplotXAI_l6f123c* self, UnkJumpInfo_l6f123c* info, CStrI
                     const CVector2D up = {axes.m[1], axes.m[5]};
                     f32 length = self->owner->radius + 50.0f;
                     // The end is the way down alone, without the start added, as in the original.
-                    UnkSegment_l6f123c down(start, UnkVec2Result(-(up.x * length), -(up.y * length)));
+                    const UnkSweep2D down =
+                        UnkSweep2DFromPoints(start, UnkVec2Result(-(up.x * length), -(up.y * length)));
                     UnkNearestHitQuery<UnkCollisionHit48> query(CVector3D{x, center_y, 0.0f});
                     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
                     if (fn_7100d5c518(tree, 0x80401, reinterpret_cast<const UnkBox*>(&down), &query, 2)) {

@@ -11,6 +11,7 @@
 #include "game/UnkActionSend.h"
 #include "game/UnkEffectParams_b0117.h"
 #include "game/UnkTU54.h"
+#include "game/UnkTypeIdArg_7101176690.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CSetAnimDependsOnDirAction.h"
 #include "types.h"
@@ -89,22 +90,13 @@ struct UnkGooplotAI_l59b324 {
 static_assert(__builtin_offsetof(UnkGooplotAI_l59b324, count) == 0x147f8, "");
 static_assert(__builtin_offsetof(UnkGooplotAI_l59b324, pos) == 0x14880, "");
 
-// A send's argument that travels as the address of the caller's copy.
-struct UnkGooplotSendArg_l59b324 {
-    UnkReflTypeIdArg arg;
-
-    UnkGooplotSendArg_l59b324() {}
-    UnkGooplotSendArg_l59b324(u32 bits) { arg.id = bits; }
-    UnkGooplotSendArg_l59b324(const UnkGooplotSendArg_l59b324& other) { arg.id = other.arg.id; }
-};
-
 // Sends the action on every layer: `layers` is filled in here, once the mode is in place.
-static inline void SendOnAllLayers(void* animation, u64 id, UnkGooplotSendArg_l59b324 mode,
-                                   UnkGooplotSendArg_l59b324 layers) {
-    UnkReflTypeIdArg* modeArg = &mode.arg;
-    layers.arg.id = base::global::timeline::AllLayers().bits;
+static inline void SendOnAllLayers(void* animation, u64 id, UnkTypeIdArg_7101176690 mode,
+                                   UnkTypeIdArg_7101176690 layers) {
+    UnkReflTypeIdArg* modeArg = &mode.field_0x0;
+    layers.field_0x0.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(animation, id, 0xf4061ff25a2163d6ull, modeArg, &g_action_blend_time_default,
-                                          &g_anim_time_ref_start, &layers.arg);
+                                          &g_anim_time_ref_start, &layers.field_0x0);
 }
 
 // Counts the jump that has just ended; whether it was the last one, with no chance of another.
@@ -154,9 +146,9 @@ void fn_710059b324(UnkGooplotAI_l59b324* self) {
 
         if (!finished) {
             if (self->field_0x14870) {
-                SendOnAllLayers(animation, 0xf01ae707797ad5a8ull, 0, UnkGooplotSendArg_l59b324());
+                SendOnAllLayers(animation, 0xf01ae707797ad5a8ull, 0, UnkTypeIdArg_7101176690());
             } else {
-                SendOnAllLayers(animation, 0x57283d1470fff249ull, 0, UnkGooplotSendArg_l59b324());
+                SendOnAllLayers(animation, 0x57283d1470fff249ull, 0, UnkTypeIdArg_7101176690());
             }
         }
         self->vf_0x3d8();

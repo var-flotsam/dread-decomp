@@ -1,12 +1,11 @@
 // Unit 1689 (GUI::CMapMenuController): opens a map page: closes the menu's pending entry when asked, centres
 // the map on its box, refreshes the menu, sets the zoom and logs the page's message.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkDestructors.h"
-#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkMlogBlock_7100456b7c.h"
 #include "game/UnkTU1689.h"
 #include "game/UnkTU2566.h"
 #include "game/UnkTU2567.h"
@@ -107,15 +106,6 @@ struct UnkMapPage_lb45e5c {
 
 namespace {
 
-struct UnkMlogMessage_lb45e5c {
-    u32 kind;
-    CStrId text;
-    base::global::CRntVector<base::UnkStrIdMember> args;
-
-    UnkMlogMessage_lb45e5c(u32 k, const CStrId& t) : kind(k), text(t), args(0xc) {}
-    ~UnkMlogMessage_lb45e5c() { args.Free(); }
-};
-
 inline UnkMapData_lb45e5c* MapData() {
     return reinterpret_cast<UnkMapData_lb45e5c*>(fn_7100e8d8b0());
 }
@@ -151,7 +141,7 @@ void fn_7100b45e5c(UnkMapPage_lb45e5c* self) {
     view.entry->menu->field_0x4b5 = true;
     fn_7100b45cf8(reinterpret_cast<UnkMapMenuController_ovb0203*>(self), 1.0f, MapData()->zoom, 1.0f);
     self->state = 1;
-    UnkMlogMessage_lb45e5c message(2, CStrId(g_unk_7172763df0));
+    UnkMlogBlock_7100456b7c message(2, CStrId(g_unk_7172763df0));
     fn_7100456b7c(g_unk_7101d47310->field_0x2128,
                   reinterpret_cast<const UnkMlogMessage_b42a1*>(&message));
 }

@@ -11,18 +11,16 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/math/UnkZeroVector3.h"
-#include "game/CDroppableComponent.h"
 #include "game/CLogicDroppedItemManager/CTunableDroppableBillboard.h"
 #include "game/UnkDroppableTunable.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkRecord.h"
+#include "game/UnkRecordArray_7101a70eb0.h"
 #include "game/UnkSegmentShape.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2517.h"
 #include "game/UnkTU2553.h"
 #include "game/sound/CSoundManager.h"
-#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // The manager the mean position goes to (a singleton reached through the GOT).
@@ -97,34 +95,6 @@ void fn_7100e2d39c(UnkDroppedItemManager_71010247e4* self) {
     }
 }
 
-static inline void ReleaseRef(UnkRefObject* p) {
-    if (p && --p->ref_count == 0)
-        p->vf_0x10();
-}
-
-// The hits of a collision query: up to 32 records of 0x48 bytes after the count, each starting
-// with two reference-counted pointers, which the destructor (vtable g_unk_7101a70eb0) releases.
-struct __attribute__((packed)) UnkDropHitList {
-    void** vtable;
-    u32 count;
-    u8 storage[32 * sizeof(UnkRecord)];
-
-    UnkRecord* items() { return reinterpret_cast<UnkRecord*>(storage); }
-
-    UnkDropHitList() {
-        vtable = g_unk_7101a70eb0 + 2;
-        count = 0;
-    }
-    ~UnkDropHitList() {
-        vtable = g_unk_7101a70eb0 + 2;
-        for (u64 i = 0; i < count; i++) {
-            ReleaseRef(items()[i].field_0x8);
-            ReleaseRef(items()[i].field_0x0);
-        }
-        count = 0;
-    }
-};
-
 // The collision query (src/game_hi/fn_7100d5b484.cpp, whose names for the tree, the shape and the
 // matrix these are).
 struct UnkTree;
@@ -157,7 +127,7 @@ bool fn_7100e2d93c(UnkNoArg, const base::math::CVector2D* a, const base::math::C
     }
     bool result;
     {
-        UnkDropHitList hits;
+        UnkRecordArray_7101a70eb0 hits;
         UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
         base::math::Matrix44 identity;
         SetIdentity(&identity);
@@ -186,7 +156,7 @@ bool fn_71007bae10(void* self, const base::math::CVector2D* a, const base::math:
     }
     bool result;
     {
-        UnkDropHitList hits;
+        UnkRecordArray_7101a70eb0 hits;
         UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
         base::math::Matrix44 identity;
         SetIdentity(&identity);

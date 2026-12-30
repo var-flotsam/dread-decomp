@@ -7,21 +7,12 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkMinMaxBox2D.h"
 #include "game/UnkTU811.h"
+#include "game/logic/collision/UnkCollisionShape_71009e4988.h"
 #include "types.h"
-
-struct UnkCollider_558838 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual UnkBox3 vf_0x28(const void* data) const;
-    u8 data[8];  // 0x8
-};
 
 struct UnkShape_558838 {
     u8 pad_0x0[0x158];
-    UnkCollider_558838* collider;  // 0x158
+    UnkCollisionShape_71009e4988* collider;  // 0x158
 };
 
 struct UnkMovement_558838 {
@@ -53,9 +44,9 @@ struct UnkExtent_558838 {
 };
 
 static inline UnkExtent_558838 ShapeExtent(UnkShape_558838* shape) {
-    UnkCollider_558838* collider = shape->collider;
+    UnkCollisionShape_71009e4988* collider = shape->collider;
     UnkMinMaxBox2D box2;
-    UnkBox3 box = collider->vf_0x28(collider->data);
+    UnkBox3 box = collider->GetBounds(collider->transform);
     fn_710007b430(&box2.min, &box.min);
     fn_710007b430(&box2.max, &box.max);
     return UnkExtent_558838(box2.max.x - box2.min.x, box2.max.y - box2.min.y);
@@ -67,9 +58,9 @@ UnkExtent_558838 fn_7100558838(UnkEmmyAI_558838* self, bool useNamed) {
         UnkShape_558838* named =
             reinterpret_cast<UnkShape_558838*>(fn_71008640a4(self->owner->container, &g_unk_71726e1f68));
         if (named) {
-            UnkCollider_558838* collider = named->collider;
+            UnkCollisionShape_71009e4988* collider = named->collider;
             UnkMinMaxBox2D box2;
-            UnkBox3 box = collider->vf_0x28(collider->data);
+            UnkBox3 box = collider->GetBounds(collider->transform);
             fn_710007b430(&box2.min, &box.min);
             fn_710007b430(&box2.max, &box.max);
             UnkExtent_558838 extent;

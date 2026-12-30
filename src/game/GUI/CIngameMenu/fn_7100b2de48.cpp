@@ -11,6 +11,7 @@
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"
+#include "base/reflection/CClass.h"
 #include "game/GUI/UnkPopUpService_b5fde0.h"
 #include "game/UnkIngameMenuMsg.h"
 #include "base/global/CFilePathStrId.h"
@@ -48,7 +49,7 @@
 #include "game/UnkTU46.h"
 #include "game/nn/time.h"
 #include "game/sound/SGUISoundEventsSelector.h"
-#include "game_s2/UnkRefObject.h"
+#include "game_s2/UnkRefPtr.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -88,14 +89,9 @@ struct UnkFlagRef {
     u8 unk_0x0[0x10];
     UnkComposition* holder;
 };
-struct UnkObject_b2de48 {
-    void** vtable;
-
-    const CClass* Type() { return reinterpret_cast<const CClass* (*)(UnkObject_b2de48*)>(vtable[0])(this); }
-};
 struct UnkObjRef {
     u8 unk_0x0[0x10];
-    UnkObject_b2de48* obj;
+    base::reflection::ReflectedObject* obj;
 };
 struct UnkLogFlagsA {
     u8 unk_0x0[0x320];
@@ -106,7 +102,7 @@ struct UnkLogFlagsB {
     bool field_0x262;
     bool field_0x263;
 };
-struct UnkMissionLog_b2de48 : UnkObject_b2de48 {
+struct UnkMissionLog_b2de48 : base::reflection::ReflectedObject {
     u8 unk_0x8[0x230];
     UnkLogFlagsB* field_0x238;
     UnkLogFlagsA* field_0x240;
@@ -154,7 +150,7 @@ struct UnkStateOwner {
     u8 unk_0x388[0x108];
     UnkObjRef* field_0x490;
 
-    UnkObject_b2de48* MissionMenu() const { return field_0x490 ? field_0x490->obj : nullptr; }
+    base::reflection::ReflectedObject* MissionMenu() const { return field_0x490 ? field_0x490->obj : nullptr; }
 };
 
 struct UnkStateSink;
@@ -188,10 +184,12 @@ static inline UnkPopUpService_b5fde0* Placed() {
 }
 
 static inline UnkMissionLog_b2de48* GetMissionLog(UnkObjRef* ref) {
-    UnkObject_b2de48* obj = ref ? ref->obj : nullptr;
+    base::reflection::ReflectedObject* obj = ref ? ref->obj : nullptr;
     if (!obj)
         return nullptr;
-    return fn_710009d50c(obj->Type(), fn_7100b54a10()) ? static_cast<UnkMissionLog_b2de48*>(obj) : nullptr;
+    return fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100b54a10())
+               ? static_cast<UnkMissionLog_b2de48*>(obj)
+               : nullptr;
 }
 
 // Calls a function of the pad input object, when the global input holder (created on first use) has one.
@@ -446,7 +444,7 @@ void fn_7100b2d868(UnkStateOwner* self) {
     ResetParams();
 }
 
-struct UnkSamusMenu : UnkObject_b2de48 {
+struct UnkSamusMenu : base::reflection::ReflectedObject {
     u8 unk_0x8[0x228];
     CStrId field_0x230;
 };
@@ -458,9 +456,9 @@ void fn_7100e9b4b0(void* target);
 // is told, the manager's object at 0x498 is reset once in place, the owner is handed on and the
 // recorded flags are undone.
 void CIngameMenu_ExitSamusMenuState(UnkStateOwner* self) {
-    UnkObject_b2de48* menu = reinterpret_cast<UnkObject_b2de48*>(self->field_0x2c0);
+    base::reflection::ReflectedObject* menu = reinterpret_cast<base::reflection::ReflectedObject*>(self->field_0x2c0);
     UnkSamusMenu* samus =
-        fn_710009d50c(menu->Type(), fn_7100b65dc0()) ? static_cast<UnkSamusMenu*>(menu) : nullptr;
+        fn_710009d50c(menu->refl_GetDynamicClass(), fn_7100b65dc0()) ? static_cast<UnkSamusMenu*>(menu) : nullptr;
     samus->field_0x230 = base::global::CStrId::Empty();
     self->field_0x288 = self->field_0x2c0;
     UnkMissionLog_b2de48* log = GetMissionLog(self->field_0x490);
@@ -564,7 +562,7 @@ void CIngameMenu_EnterMissionMenuState(UnkStateOwner* self) {
 // (as in fn_7100b2dcac, unconditionally) and the menu hidden; the rest follows fn_7100b2dfc4.
 void fn_7100b2e3b8(UnkStateOwner* self) {
     // Stored as a plain pointer: the original reloads the menu afterwards.
-    *reinterpret_cast<UnkObject_b2de48**>(&self->field_0x288) = self->MissionMenu();
+    *reinterpret_cast<base::reflection::ReflectedObject**>(&self->field_0x288) = self->MissionMenu();
     UnkMissionLog_b2de48* log = GetMissionLog(self->field_0x490);
     log->SetFlags(self->field_0x2e8 != 1);
     fn_7100b2d0a4(self);
@@ -673,17 +671,6 @@ struct UnkPtrArray_b2de48 : base::global::CRntVector<void*> {
     ~UnkPtrArray_b2de48() { Free(); }
 };
 
-struct UnkHandle_b2de48 {
-    UnkRefObject* ptr = nullptr;
-
-    ~UnkHandle_b2de48() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 struct UnkMenuStates : UnkMenuStatesVtable {
     UnkCallback<fn_71004567dc> field_0x230{this, fn_7100b31440};
     UnkCallback<fn_71004f3ea4> field_0x248{this, fn_7100b313bc};
@@ -722,8 +709,8 @@ struct UnkMenuStates : UnkMenuStatesVtable {
         UnkMember3d8() { fn_710002f4e4(this); }
         ~UnkMember3d8() { fn_710002f67c(this); }
     } field_0x3d8;
-    UnkHandle_b2de48 field_0x488;
-    UnkHandle_b2de48 field_0x490;
+    UnkRefPtr field_0x488;
+    UnkRefPtr field_0x490;
 
     __attribute__((always_inline)) UnkMenuStates() {}
     __attribute__((always_inline)) ~UnkMenuStates() {
@@ -761,8 +748,8 @@ void fn_7100b2e978(UnkStateOwner* self, const UnkInputEvent* event) {
     if (event->handled)
         return;
     WeakHandle* popup_ref = g_unk_717271e8f8->field_0x230;
-    UnkObject_b2de48* popup = popup_ref ? reinterpret_cast<UnkObject_b2de48*>(popup_ref->target) : nullptr;
-    if (popup && fn_710009d50c(popup->Type(), fn_7100b5e368()))
+    auto* popup = popup_ref ? reinterpret_cast<base::reflection::ReflectedObject*>(popup_ref->target) : nullptr;
+    if (popup && fn_710009d50c(popup->refl_GetDynamicClass(), fn_7100b5e368()))
         return;
     switch (self->field_0x2e0) {
     case 1: {

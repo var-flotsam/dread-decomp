@@ -7,32 +7,14 @@
 #include "base/math/Vector3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMarkArray_b256.h"
+#include "game/UnkMark_b256.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU958.h"
-#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::CVector3D;
 
 struct UnkActor;
-
-struct UnkMark_b256 {
-    u32 field_0x8, field_0xc, field_0x10;
-    f32 x, y, z;
-    WeakHandle* handle;  // 0x20
-    u8 flag;                // 0x28
-
-    UnkMark_b256(const f32* v, bool f) : field_0x8(0), field_0xc(0), field_0x10(0), x(v[0]), y(v[1]), z(v[2]), handle(nullptr), flag(f) {}
-    UnkMark_b256(const UnkMark_b256& o)
-        : field_0x8(o.field_0x8), field_0xc(o.field_0xc), field_0x10(o.field_0x10), x(o.x), y(o.y), z(o.z), handle(nullptr) {
-        AssignRef(&handle, o.handle);
-        __builtin_memcpy(&flag, &o.flag, 1);
-    }
-    virtual ~UnkMark_b256() {
-        if (handle && --handle->ref_count == 0)
-            handle->vf_0x10();
-    }
-};
 
 bool fn_710063acc4(UnkNoArg, UnkActor* actor, base::math::Vector3 pos);
 bool fn_710063afd4(UnkNoArg, base::math::Vector3 pos);
@@ -105,6 +87,6 @@ bool fn_710063ae24(UnkMarkRegistry_ae24* self, UnkMark_b256* mark) {
                                       AsVector3(PointAroundPlayer(player, mark))) &&
                         fn_710063acc4(UnkNoArg(), OwnerOf(mark), ToVector3(PointAroundPlayer(player, mark))) &&
                         !fn_710063afd4(UnkNoArg(), ToVector3(PointAroundPlayer(player, mark)));
-    mark->flag = usable;
+    mark->field_0x28 = usable;
     return usable;
 }

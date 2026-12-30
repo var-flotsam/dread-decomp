@@ -3,6 +3,7 @@
 // states, the registry map, two tunables and the timeline listener.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCallbackStateFields.h"
+#include "base/UnkStateMachineFields.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CMapAcquisitionComponent.h"
@@ -15,25 +16,12 @@ using base::global::CStrId;
 extern void* g_unk_7101a921c0[];  // the states' vtable
 void fn_7100a87f5c(char* self);  // base::refl_StrIdListCtor<..>, instantiated in src/clones
 
-struct UnkMapMachine_la84d78 {
-    void** vtable;
-    void* owner;
-    UnkCallbackStateFields* current;
-    UnkCallbackStateFields* previous;
-    u32 count;
-    u32 states[0x20];  // UnkCallbackStateFields* entries, 4-byte aligned
-    u32 pending;
-    bool busy;
-    bool field_0xa9;
-};
-static_assert(sizeof(UnkMapMachine_la84d78) == 0xb0, "layout");
-
 struct UnkMapAcquisition_la84d78 {
     void** vtable;
     u8 pad_0x8[0x539 - 0x8];
     bool acquired;                     // 0x539
     CStrId name;                       // 0x540
-    UnkMapMachine_la84d78 machine;     // 0x548
+    UnkStateMachineFields machine;     // 0x548
     UnkCallbackStateFields states[4];  // 0x5f8
     bool field_0x7b8;
     bool field_0x7b9;
@@ -81,14 +69,14 @@ void fn_7100a84d78(UnkMapAcquisition_la84d78* self) {
         base::global::EnsureStringPool();
     self->name.data = &g_string_pool->empty;
 
-    UnkMapMachine_la84d78& machine = self->machine;
-    machine.owner = nullptr;
+    UnkStateMachineFields& machine = self->machine;
+    machine.field_0x8 = nullptr;
     machine.vtable = g_unk_7101a92270 + 2;
-    machine.current = nullptr;
-    machine.previous = nullptr;
-    machine.count = 0;
-    machine.pending = 6;
-    machine.busy = false;
+    machine.field_0x10 = nullptr;
+    machine.field_0x18 = nullptr;
+    machine.field_0x20 = 0;
+    machine.field_0xa4 = 6;
+    machine.field_0xa8 = false;
     machine.field_0xa9 = false;
 
     InitState(&self->states[0], 1);

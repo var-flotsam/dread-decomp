@@ -1,9 +1,10 @@
 // CAccessPointCommanderComponent's unit (tools/tu_map.py): the destructor (fn_7100a6993c), an event handler
 // (fn_7100a6a4bc) and a step that waits for the access point (fn_7100a6a64c). The component keeps a handle
-// source at +0x9a0 (a base vtable, an array of callables, a state and the lazily resolved handle at +0x9d8),
+// source at +0x9a0 (a base vtable, an array of type-erased values, a state and the lazily resolved handle at +0x9d8),
 // a started flag (+0x9e0) and two registrations (+0x9e8, +0xa00: the registration, this component and a
 // callback).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/ErasedValueVector.h"
 #include "base/UnkDestructors.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
@@ -60,22 +61,9 @@ static inline UnkSubAreaManager_ovb0085* SubAreaManager() {
     return static_cast<UnkSubAreaManager_ovb0085*>(manager);
 }
 
-// A callable entry of the handle source: its storage and the table of operations (+0x40 destroys it).
-struct UnkAccessPointCallable_ovb0085 {
-    u64 storage;
-    void (**ops)(UnkAccessPointCallable_ovb0085* self);
-
-    ~UnkAccessPointCallable_ovb0085() {
-        if (ops) {
-            ops[0x40 / 8](this);
-            ops = nullptr;
-        }
-    }
-};
-
 struct UnkAccessPointSource_ovb0085 {
     void* vtable;
-    base::global::CRntVector<UnkAccessPointCallable_ovb0085> items;
+    base::global::CRntVector<ErasedValue> items;
     u32 state;
     union {
         base::UnkRefPtrMember handle;    // 0x38

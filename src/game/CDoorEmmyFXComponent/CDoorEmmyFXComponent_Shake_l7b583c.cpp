@@ -12,6 +12,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTimelineComponent.h"
+#include "game/UnkZeroVec_b0012.h"
 #include "game/msapi/material/SAlpha.h"
 #include <math.h>
 #include "types.h"
@@ -29,13 +30,6 @@ extern const u64 g_unk_710164aad0 __attribute__((visibility("hidden")));
 extern const u64 g_unk_717271a588 __attribute__((visibility("hidden")));  // CDoorEmmyFXComponent's id
 extern const u64 g_unk_717271a578 __attribute__((visibility("hidden")));
 extern CType g_unk_717271a6f8 __attribute__((visibility("hidden")));      // its type
-
-struct UnkPlayerPos_b583c {
-    f32 x;
-    f32 y;
-    f32 z;
-    UnkPlayerPos_b583c() : x(0.0f), y(0.0f), z(0.0f) {}
-};
 
 struct UnkShakeTarget_b583c {
     u8 pad_0x0[0x48];
@@ -76,6 +70,7 @@ struct UnkDoorEmmyFX_b583c {
     f32 field_0x128;
 };
 
+struct UnkPlayerPos_b583c;
 bool fn_7100df5388(UnkGameManager* self, UnkPlayerPos_b583c* pos);
 
 static inline bool IsPaused(UnkGameManager* manager) {
@@ -132,8 +127,8 @@ void fn_71007b583c(UnkDoorEmmyFX_b583c* self, f32 dt) {
     f32 distance = self->field_0x44 + 1.0f;  // out of range unless the player is found
     f32 x = owner->field_0x44;
     f32 y = owner->field_0x54;
-    UnkPlayerPos_b583c pos;
-    if (fn_7100df5388(g_unk_7101d47310, &pos)) {
+    UnkZeroVec_b0012 pos;
+    if (fn_7100df5388(g_unk_7101d47310, reinterpret_cast<UnkPlayerPos_b583c*>(&pos))) {
         distance = fabsf(x - pos.x);
         f32 height = fabsf(pos.y - y - 150.0f);
         if (distance <= self->field_0x44 && height <= 300.0f && self->field_0x40 > self->field_0x44) {

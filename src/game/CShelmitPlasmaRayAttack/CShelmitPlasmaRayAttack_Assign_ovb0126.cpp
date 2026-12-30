@@ -4,6 +4,7 @@
 // u32s copied one by one.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAttack.h"
+#include "game/UnkCopiedWords13.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -18,16 +19,6 @@ struct UnkPlasmaRayListener_ovb0126 {
         __builtin_memcpy(&field_0x8, &other.field_0x8, 0x10);
         if (this != &other)
             CopyWeakRef(&owner, other.owner);
-        return *this;
-    }
-};
-
-struct UnkPlasmaRayWords_ovb0126 {
-    u32 w[13];
-
-    UnkPlasmaRayWords_ovb0126& operator=(const UnkPlasmaRayWords_ovb0126& other) {
-        for (int i = 0; i < 13; i++)
-            w[i] = other.w[i];
         return *this;
     }
 };
@@ -50,7 +41,7 @@ struct UnkPlasmaRayAttackCopy_ovb0126 : UnkPlasmaRayAttackBase_ovb0126 {
     u64 field_0x60;
     u64 field_0x68;
     u64 field_0x70;
-    UnkPlasmaRayWords_ovb0126 field_0x78;
+    UnkCopiedWords13 field_0x78;
 };
 static_assert(sizeof(UnkPlasmaRayAttackCopy_ovb0126) == 0xb0, "layout");
 

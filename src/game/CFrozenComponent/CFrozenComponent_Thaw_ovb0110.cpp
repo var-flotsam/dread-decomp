@@ -1,6 +1,7 @@
 // CFrozenComponent's unit (tools/tu_map.py unit 1260): the frozen animation's track ids (from the
 // virtual getters at 0x1f8 and 0x200), the thaw blend and its layer weight, and the destructor.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -178,14 +179,6 @@ static inline void DestroyListener_ov110(UnkAnimationListenerView* self) {
         link->vf_0x10();
 }
 
-struct UnkFrozenMachine_ov110 {
-    void** vtable;
-    u64 field_0x8;
-    void* current;   // 0x10
-    void* previous;  // 0x18
-    u32 count;       // 0x20
-};
-
 template <class T>
 static inline void Free_ov110(base::global::CRntVector<T>* v) {
     if (v->data) {
@@ -203,8 +196,7 @@ struct UnkFrozenComponentDtor_ov110 {
     UnkFrozenHolder_ov110 holder_0xd8;
     UnkFrozenHolder_ov110 holder_0x148;
     UnkFrozenHolder_ov110 holder_0x1b8;
-    UnkFrozenMachine_ov110 machine;  // 0x228
-    u8 pad_0x250[0x88];
+    base::StateMachine machine;  // 0x228
     void* field_0x2d8;
     base::global::CRntVector<void**> slots;  // 0x2e0
     base::global::CRntVector<void*> field_0x308;
@@ -241,7 +233,7 @@ void fn_71007f8d80(UnkAreaFXBase_ovb0081* base) {
     Free_ov110(&self->field_0x308);
     Free_ov110(&self->slots);
     self->machine.current = nullptr;
-    self->machine.vtable = &g_unk_7101a743c8[2];
+    *reinterpret_cast<void***>(&self->machine) = &g_unk_7101a743c8[2];
     self->machine.previous = nullptr;
     self->machine.count = 0;
     DestroyHolder_ov110(&self->holder_0x1b8);

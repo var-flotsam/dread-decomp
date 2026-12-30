@@ -3,20 +3,15 @@
 // too soon, keeps the previous and the final target, the elapsed time, and tells every registered
 // listener.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkActorSlot0xe0.h"
 #include "game/UnkEmmyRegistry_b55.h"
 #include "game_s2/UnkChargeComponent.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-struct UnkListener_daec80 {
-    void** vtable;
-
-    void vf_0xe0() { reinterpret_cast<void (*)(UnkListener_daec80*)>(vtable[0xe0 / 8])(this); }
-};
-
 struct UnkListenerOwner_daec80 {
     u8 pad_0x0[0x18];
-    UnkListener_daec80* listener;
+    UnkActor* owner;
 };
 
 struct UnkListenerEntry_daec80 {
@@ -52,7 +47,7 @@ void fn_7100daec80(UnkEmmyRegistry_b55* self, void* actor, bool start) {
     self->field_0x120 = 0.0f;
     ResetRef(&self->field_0x118);
     for (UnkListenerEntry_daec80* entry : *fn_7100502868()) {
-        if (UnkListener_daec80* listener = entry->owner->listener)
-            listener->vf_0xe0();
+        if (UnkActor* owner = entry->owner->owner)
+            CallActorSlot0xe0(owner);
     }
 }

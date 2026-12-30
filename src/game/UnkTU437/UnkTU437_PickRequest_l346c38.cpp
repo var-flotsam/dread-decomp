@@ -7,6 +7,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkSplitInsertRequest.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU363.h"
 #include "game/UnkTU437.h"
@@ -178,26 +179,9 @@ static inline bool Turn_l346c38(UnkAimTurnView_l346c38& turn, ActionInsertReques
     return fn_71003525a4(reinterpret_cast<UnkAimTurn_l3525a4*>(&turn), &request);
 }
 
-// A request with its two flag sets copied one by one.
-struct UnkInsertFlags_l346c38 {
-    u32 bits;
-
-    UnkInsertFlags_l346c38& operator=(const UnkInsertFlags_l346c38& other) {
-        bits = other.bits;
-        return *this;
-    }
-};
-struct UnkRequest_l346c38 {
-    s64 action;                         // 0x0
-    ActionBlendTime time;               // 0x8
-    AnimTimeRef start;                  // 0x18
-    UnkInsertFlags_l346c38 insertFlags; // 0x24
-    UnkInsertFlags_l346c38 layers;      // 0x28
-};
-static_assert(sizeof(UnkRequest_l346c38) == sizeof(ActionInsertRequest), "layout");
-
+// Copies a request, its two flag sets one by one.
 static inline void SetRequest_l346c38(ActionInsertRequest& request, const ActionInsertRequest& built) {
-    reinterpret_cast<UnkRequest_l346c38&>(request) = reinterpret_cast<const UnkRequest_l346c38&>(built);
+    reinterpret_cast<UnkSplitInsertRequest&>(request) = reinterpret_cast<const UnkSplitInsertRequest&>(built);
 }
 
 // Whether the current track keeps the action it was given.

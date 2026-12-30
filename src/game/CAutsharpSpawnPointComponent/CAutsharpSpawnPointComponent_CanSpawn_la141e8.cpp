@@ -9,6 +9,7 @@
 #include "game/CSpawnPointComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkShape_7100e4466c.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2656.h"
@@ -19,18 +20,9 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// The area the spawn point is linked to: vtable slot 0x50 tests a point.
-struct UnkAutsharpArea_la141e8 {
-    void** vtable;
-
-    bool Contains(const CVector2D* point) {
-        return reinterpret_cast<bool (*)(UnkAutsharpArea_la141e8*, const CVector2D*)>(vtable[0x50 / 8])(this, point);
-    }
-};
-
 struct UnkAutsharpTracker_la141e8 {
     u8 pad_0x0[0x30];
-    UnkAutsharpArea_la141e8* area;  // 0x30
+    UnkShape_7100e4466c* area;  // 0x30: the area the spawn point is linked to
 };
 
 // What the link handle refers to: a counted reference to the linked object.
@@ -76,7 +68,7 @@ bool fn_7100a141e8(UnkAutsharpSpawn_la141e8* self, f32 time) {
     bool ready = fn_710112a558(self, time);
     UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     UnkTracker* tracker = LinkedTracker(self);
-    UnkAutsharpArea_la141e8* area =
+    UnkShape_7100e4466c* area =
         tracker ? reinterpret_cast<UnkAutsharpTracker_la141e8*>(tracker)->area : nullptr;
     if (!ready)
         return false;
@@ -87,7 +79,7 @@ bool fn_7100a141e8(UnkAutsharpSpawn_la141e8* self, f32 time) {
     CVector3D position = {x, y, z};
     CVector2D point;
     fn_710007b430(&point, &position);
-    if (!area->Contains(&point))
+    if (!area->vf_0x50(&point))
         return false;
 
     switch (self->side) {

@@ -5,9 +5,9 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <memory>
 
+#include "base/animation/UnkBlock_7100014e88.h"
 #include "base/global/CRntVector.h"
 #include "base/animation/CAnimationBlendSkeletonTransformer.h"
-#include "game/UnkTU23.h"
 #include "types.h"
 
 void fn_7100005ab0(void* self);
@@ -19,15 +19,9 @@ struct UnkBlendTransformerBase_b66a1 {
     ~UnkBlendTransformerBase_b66a1() { fn_7100005ab0(this); }
 };
 
-struct UnkBlendTransformerMember_b66a1 {
-    alignas(8) u8 data[0x38];
-
-    ~UnkBlendTransformerMember_b66a1() { fn_7100014e88(this); }
-};
-
 struct UnkBlendTransformer_b66a1 : UnkBlendTransformerBase_b66a1 {
-    UnkBlendTransformerMember_b66a1 member_0x60;
-    UnkBlendTransformerMember_b66a1 member_0x98;
+    UnkBlock_7100014e88 member_0x60;
+    UnkBlock_7100014e88 member_0x98;
     std::shared_ptr<void> shared;  // 0xd0
     u64 field_0xe0;
     u64 field_0xe8;

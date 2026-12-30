@@ -3,12 +3,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
+#include "base/math/UnkTranslationMatrix44.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkNearestHitQuery.h"
 #include "game/UnkSegmentHit_ld5b268.h"
-#include "game/logic/collision/CCircleShape2D.h"
 #include "game/logic/collision/UnkBvhTree.h"
 #include "game/logic/collision/UnkBvhTreeSweep.h"
+#include "game/logic/collision/UnkCircleShape_7100d61664.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -16,33 +17,6 @@ using base::math::CVector3D;
 
 struct UnkJumpAttack_l594d5c;
 struct UnkJumpHit_l594d5c;
-
-// A transform that only translates.
-struct UnkTranslation_l59562c {
-    f32 m[16];
-
-    explicit UnkTranslation_l59562c(const CVector3D& t) {
-        for (int i = 0; i < 16; ++i)
-            m[i] = 0.0f;
-        m[15] = 1.0f;
-        m[10] = 1.0f;
-        m[5] = 1.0f;
-        m[0] = 1.0f;
-        f32 x = t.x, y = t.y, z = t.z;
-        m[3] = x;
-        m[7] = y;
-        m[11] = z;
-    }
-};
-
-// A circle collision shape built and destroyed in place.
-struct UnkCircleShape_l59562c {
-    u8 data[0xb0];
-
-    UnkCircleShape_l59562c() { fn_7100d61664(this); }
-    ~UnkCircleShape_l59562c() { fn_7100d61750(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(this)); }
-    void SetRadius(f32 radius) { fn_7100d618f8(reinterpret_cast<UnkSphereShape_ovb0135*>(this), radius); }
-};
 
 struct UnkJumpOwner_l59562c {
     u8 pad_0x0[0x38];
@@ -72,8 +46,8 @@ bool fn_710059562c(UnkJumpAttack_l594d5c* attack, UnkJumpHit_l594d5c* hit) {
     if (tree) {
         bool clear = true;
         {
-            UnkTranslation_l59562c xf(self->position);
-            UnkCircleShape_l59562c shape;
+            UnkTranslationMatrix44 xf(self->position);
+            UnkCircleShape_7100d61664 shape;
             shape.SetRadius(32.0f);
             CVector2D from;
             fn_710007b430(&from, &self->position);

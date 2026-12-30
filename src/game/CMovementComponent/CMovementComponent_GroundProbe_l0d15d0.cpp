@@ -8,33 +8,13 @@
 #include "game/UnkCollisionHit48.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHitSegmentDelta2D.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkProbeResult.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU365.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// The segment query's callback object: the closest hit and the segment's origin.
-struct UnkGroundQuery_l0d15d0 {
-    void** vtable;
-    UnkCollisionHit48 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkGroundQuery_l0d15d0(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkGroundQuery_l0d15d0() { vtable = g_unk_7101a20ed8 + 2; }
-};
 
 struct UnkMovementOwner_l0d15d0 {
     u8 pad_0x0[0x378];
@@ -61,7 +41,7 @@ bool fn_71010d15d0(char* self_, const CVector3D* pos, UnkProbeResult* result, f3
     if (gm->field_0x608) {
         UnkTree* tree = static_cast<UnkTree*>(gm->field_0x608->field_0x820);
         const f32 depth = radius + 40.0f;
-        UnkGroundQuery_l0d15d0 query(*pos + CVector3D{0.0f, 40.0f, 0.0f});
+        UnkNearestHitQuery<UnkCollisionHit48> query(*pos + CVector3D{0.0f, 40.0f, 0.0f});
         UnkHitSegmentDelta2D segment(CVector2D{query.origin.x, query.origin.y},
                                          CVector2D{pos->x, pos->y} - CVector2D{0.0f, (radius + 40.0f)});
         if (fn_7100d5c518(tree, self->owner->collision_mask, reinterpret_cast<const UnkBox*>(&segment), &query, 2) &&

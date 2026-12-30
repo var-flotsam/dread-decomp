@@ -5,18 +5,12 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/CSwarmControllerComponent.h"
+#include "game/UnkObject_71006ff05c.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkSwarmMember_l742290 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual const CVector3D* vf_0x18();  // position
-};
 
 struct UnkSwarmLink_l742290 {
     u8 pad_0x0[0x40];
@@ -42,8 +36,8 @@ struct UnkFlockingSwarm_l73f888;
 struct UnkSwarmNodeKey_l73f888;
 struct UnkSwarmNode_l73f888;
 
-inline UnkSwarmMember_l742290* FindMember(UnkFlockingSwarm_l742290* self, u64* id) {
-    return reinterpret_cast<UnkSwarmMember_l742290*>(fn_7100749e44(
+inline UnkObject_71006ff05c* FindMember(UnkFlockingSwarm_l742290* self, u64* id) {
+    return reinterpret_cast<UnkObject_71006ff05c*>(fn_7100749e44(
         reinterpret_cast<UnkFlockingSwarm_l73f888*>(self), reinterpret_cast<UnkSwarmNodeKey_l73f888*>(id)));
 }
 
@@ -61,13 +55,13 @@ void fn_7100742290(UnkFlockingSwarm_l742290* self, UnkSwarmLink_l742290* link, C
         return;
     u64 firstId = link->field_0x48;
     u64 secondId = link->field_0x50;
-    UnkSwarmMember_l742290* first = FindMember(self, &firstId);
-    UnkSwarmMember_l742290* second = FindMember(self, &secondId);
+    UnkObject_71006ff05c* first = FindMember(self, &firstId);
+    UnkObject_71006ff05c* second = FindMember(self, &secondId);
     if (!first || !second)
         return;
 
     CVector2D start;
-    fn_710007b430(&start, first->vf_0x18());
+    fn_710007b430(&start, first->vf_0x18());  // its position
     CVector2D end;
     fn_710007b430(&end, second->vf_0x18());
     UnkSegment2D segment(start, end);

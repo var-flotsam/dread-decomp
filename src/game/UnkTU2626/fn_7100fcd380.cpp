@@ -2,6 +2,7 @@
 // current language's code (language 7 when fn_710119c9fc says so) or "common", then "/", the stream's
 // name, and ".wav" unless the name has it.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "../../game_aca57c/UnkBufferString.h"
 #include "base/UnkPathId_lfa6ad0.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
@@ -25,28 +26,6 @@ static inline UnkLanguage* Language() {
     }
     return language;
 }
-
-// A string with 0x100 bytes of inline storage (0x148 bytes).
-struct UnkInlineString_lfcd380 {
-    u8 str[0x30];
-    char* storage_vtable;  // +0x30
-    u8 buffer[0x100];
-    u64 field_0x138;
-    u32 field_0x140;
-
-    CRntString* Str() { return reinterpret_cast<CRntString*>(str); }
-    UnkInlineString_lfcd380() {
-        CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
-        storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
-        field_0x138 = 0;
-        field_0x140 = 0;
-    }
-    explicit UnkInlineString_lfcd380(const char* text) : UnkInlineString_lfcd380() { CRntString_AssignCString(Str(), text); }
-    ~UnkInlineString_lfcd380() {
-        CRntString_Clear(Str());
-        CRntString_Destroy(Str());
-    }
-};
 
 // Copies `src` into `dst` with A-Z turned into a-z.
 static inline void CopyLower(char* dst, const char* src) {
@@ -75,12 +54,12 @@ struct UnkStream_lfcd380 {
 
 UnkPathId_lfa6ad0 fn_7100fcd380(UnkStream_lfcd380* self, bool localized) {
     char lower[0x100];  // declared first: it sits above both strings in the frame
-    UnkInlineString_lfcd380 path("streams/localization/");
+    UnkBufferString<0x100, g_inline_string_256_allocator_vtable> path("streams/localization/");
     if (localized) {
         s32 language = fn_710119c9fc(Language()) ? 7 : fn_710119c9f4(Language());
         Language();
         CopyLower(lower, fn_710119bdac(language));
-        UnkInlineString_lfcd380 code(lower);
+        UnkBufferString<0x100, g_inline_string_256_allocator_vtable> code(lower);
         CRntString_Append(path.Str(), code.Str());
     } else {
         CRntString_AppendCString(path.Str(), "common");
@@ -88,7 +67,7 @@ UnkPathId_lfa6ad0 fn_7100fcd380(UnkStream_lfcd380* self, bool localized) {
     CRntString_AppendCString(path.Str(), "/");
     CopyLower(lower, Text(self->name)->data);
     {
-        UnkInlineString_lfcd380 name(lower);
+        UnkBufferString<0x100, g_inline_string_256_allocator_vtable> name(lower);
         CRntString_Append(path.Str(), name.Str());
     }
     if (!CRntString_Contains(Text(self->name), ".wav"))

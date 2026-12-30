@@ -2,22 +2,15 @@
 // count at +0x8 followed directly by 0x48-byte records (4-byte aligned), each holding two intrusive references
 // (count at +0x8, released through slot 0x10). The second reference of a record goes first.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/RefCounted.h"
+#include "base/UnkDestructors.h"
 #include "game/CGrappleBeamComponent.h"
 #include "types.h"
 
 #pragma pack(push, 4)
-struct UnkGrappleRef_A5_b70 {
-    base::RefCounted* p;
-    ~UnkGrappleRef_A5_b70() {
-        if (auto* held = p; held && --held->ref_count == 0)
-            held->Delete();
-    }
-};
 
 struct UnkGrappleRecord_A5_b70 {
-    UnkGrappleRef_A5_b70 first;
-    UnkGrappleRef_A5_b70 second;
+    base::UnkRefPtrMember first;
+    base::UnkRefPtrMember second;
     u8 pad_0x10[0x38];
 };
 

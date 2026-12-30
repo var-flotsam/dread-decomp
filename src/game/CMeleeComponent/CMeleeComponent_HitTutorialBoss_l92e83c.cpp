@@ -4,7 +4,6 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
-#include "base/RefCounted.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CName.h"
 #include "base/global/CStrId.h"
@@ -19,6 +18,7 @@
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/CFXComponent.h"
 #include "game/CMeleeComponent.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkBox2D.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkCollisionRecord.h"
@@ -120,20 +120,10 @@ struct UnkMelee_l92e83c {
 };
 static_assert(__builtin_offsetof(UnkMelee_l92e83c, target) == 0xe0, "layout");
 
-struct UnkHitSlot_l92e83c {
-    base::RefCounted* ptr;
-    UnkHitSlot_l92e83c() : ptr(nullptr) {}
-    ~UnkHitSlot_l92e83c() {
-        base::RefCounted* held = ptr;
-        if (held && --held->ref_count == 0)
-            held->Delete();
-    }
-};
-
 // A melee hit: the two colliders, an id, the point with its directions, and three values.
 struct UnkHit_l92e83c {
-    UnkHitSlot_l92e83c collider;
-    UnkHitSlot_l92e83c attacker;
+    UnkBallHitRef_l5cf2e8 collider;
+    UnkBallHitRef_l5cf2e8 attacker;
     u32 id;
     Vector3 point;
     Vector3 normal;

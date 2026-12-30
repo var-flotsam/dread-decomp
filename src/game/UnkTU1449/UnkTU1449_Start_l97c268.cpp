@@ -4,36 +4,19 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CSamusGrappleMovementState.h"
+#include "game/UnkGrappleParams_710099c920.h"
 #include "game/UnkGrappleParams_b65a6.h"
 #include "base/UnkCountedArray.h"
 #include "game/UnkSmMachine_b60.h"
 #include "game/UnkTU1450.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CSamusGrappleMovementState/CTunableSamusGrappleMovementState.h"
 #include "types.h"
 
-// The grapple movement tunable (g_tunable_samus_grapple_movement_state).
-struct UnkGrappleTunable_l97c268 {
-    u8 pad_0x0[0x24];
-    f32 field_0x24;
-    u8 pad_0x28[0x34 - 0x28];
-    f32 field_0x34;
-    u8 pad_0x38[0x40 - 0x38];
-    base::math::CVector2D field_0x40;
-    u8 pad_0x48[0x4c - 0x48];
-    f32 field_0x4c;
-};
-
-static inline const UnkGrappleTunable_l97c268& GrappleTunable() {
-    return reinterpret_cast<const UnkGrappleTunable_l97c268&>(g_tunable_samus_grapple_movement_state);
+static inline const CSamusGrappleMovementState::CTunableSamusGrappleMovementState& GrappleTunable() {
+    return reinterpret_cast<const CSamusGrappleMovementState::CTunableSamusGrappleMovementState&>(
+        g_tunable_samus_grapple_movement_state);
 }
-
-// What fn_710099c920 copies into the grapple state.
-struct UnkGrappleSetup_l97c268 {
-    base::math::CVector2D field_0x0;
-    f32 field_0x8;
-    f32 field_0xc;
-    f32 field_0x10;
-};
 
 static inline bool FindState_l97c268(UnkSmMachine_b60* self, u32 id, UnkSmState_b60*& out) {
     out = base::FindState(self->states, id);
@@ -144,12 +127,13 @@ void fn_710097c268(UnkGrappleStart_l97c268* self) {
                                         reinterpret_cast<const UnkFollowTarget_b0197*>(owner));
 
     {
-        const UnkGrappleTunable_l97c268& tunable = GrappleTunable();
-        UnkGrappleSetup_l97c268 setup;
-        setup.field_0xc = tunable.field_0x4c;
-        setup.field_0x8 = tunable.field_0x24;
-        setup.field_0x10 = tunable.field_0x34;
-        setup.field_0x0 = tunable.field_0x40;
+        const CSamusGrappleMovementState::CTunableSamusGrappleMovementState& tunable = GrappleTunable();
+        UnkGrappleParams_710099c920 setup;
+        setup.field_0xc = tunable.fHangGoingToGrappleArriveDesiredTime;
+        setup.field_0x8 = tunable.fGrappleInitHangDistance;
+        setup.field_0x10 = tunable.fGoingToGrappleMaxSpeed;
+        setup.field_0x0.x = tunable.fGoingToHangGrappleAccel;
+        setup.field_0x0.y = tunable.fGoingToHangGrapplePerpendicularFriction;
         CSamusGrappleMovementState_SetParams(grapple, reinterpret_cast<const UnkGrappleParams_b65a6*>(&setup));
     }
 

@@ -14,6 +14,7 @@
 #include "game/CPlayerLifeComponent.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
+#include "game/UnkActorSlot0xe0.h"
 #include "game/UnkAnimTreeNodeMap.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkFanBombList_ovb0122.h"
@@ -43,17 +44,9 @@ extern u64 g_unk_710164a220;  // the timeline id set when a bomb timer runs out
 extern u64 g_unk_710164a228;  // the timeline id set when bombs appear
 extern UnkTunable g_tunable_bomb_movement;
 
-// What a bomb's movement points at (+0x18).
-struct UnkKraidBombOwner_l5fdb80 {
-    void** vtable;
-
-    // vtable slot 0xe0, called for each bomb.
-    void vf_0xe0() { reinterpret_cast<void (*)(UnkKraidBombOwner_l5fdb80*)>(vtable[0xe0 / 8])(this); }
-};
-
 struct UnkKraidBombMovement_l5fdb80 {
     u8 pad_0x0[0x18];
-    UnkKraidBombOwner_l5fdb80* owner;  // 0x18
+    UnkActor* owner;  // 0x18
 };
 
 struct UnkKraidTree_l5fdb80 {
@@ -214,7 +207,7 @@ void fn_71005fdb80(UnkKraidAI_l5fdb80* self, f32 dt) {
 
     if (new_bombs != 0) {
         for (UnkFanBombEntry_ovb0122 **p = list->data, **e = p + list->count; p != e; ++p)
-            reinterpret_cast<UnkKraidBombMovement_l5fdb80*>((*p)->movement)->owner->vf_0xe0();
+            CallActorSlot0xe0(reinterpret_cast<UnkKraidBombMovement_l5fdb80*>((*p)->movement)->owner);
         u32 left = belly.bombsLeft;
         belly.bombsLeft = left < new_bombs ? 0 : left - new_bombs;
         belly.bombs.EmplaceBack(

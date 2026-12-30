@@ -18,6 +18,7 @@
 #include "game/UnkTU315.h"
 #include "game/UnkVec3fOps.h"
 #include "game/logic/collision/CCollider.h"
+#include "game/logic/collision/UnkCollisionShape_7100848390.h"
 #include "reflected/CCharClassAutoaimProjectile3DTrack.h"
 #include "types.h"
 
@@ -69,16 +70,9 @@ struct UnkShotHandle_lecca00 {
     UnkShotActor_lecca00* actor;  // 0x10
 };
 
-struct UnkShotBounds_lecca00 {
-    void** vtable;
-    bool Contains(const CVector2D* p) {
-        return reinterpret_cast<bool (*)(UnkShotBounds_lecca00*, const CVector2D*)>(vtable[0x50 / 8])(this, p);
-    }
-};
-
 struct UnkShotArea_lecca00 {
     u8 pad_0x0[0x158];
-    UnkShotBounds_lecca00* bounds;  // 0x158
+    UnkCollisionShape_7100848390* bounds;  // 0x158
 };
 
 struct UnkShotHit_lecca00 {
@@ -117,7 +111,7 @@ struct UnkShot_lecca00 {
 
     UnkShotActor_lecca00* Owner() const { return owner ? owner->actor : nullptr; }
     UnkShotActor_lecca00* Target() const { return target ? target->actor : nullptr; }
-    UnkShotBounds_lecca00* Bounds() const { return area ? area->bounds : nullptr; }
+    UnkCollisionShape_7100848390* Bounds() const { return area ? area->bounds : nullptr; }
 };
 static_assert(__builtin_offsetof(UnkShot_lecca00, follows_lock) == 0x1bc, "shot layout");
 
@@ -148,15 +142,15 @@ inline bool IsOnScreen_lecca00(UnkRenderManager* manager, const Vector3& p) {
     return IsPositionOnScreen(manager, &p, false, false);
 }
 
-inline bool ContainsPoint_lecca00(UnkShotBounds_lecca00* bounds, const Vector3& p) {
+inline bool ContainsPoint_lecca00(UnkCollisionShape_7100848390* bounds, const Vector3& p) {
     CVector2D flat;
     fn_710007b430(&flat, reinterpret_cast<const CVector3D*>(&p));
-    return bounds->Contains(&flat);
+    return bounds->vf_0x50(flat);
 }
 
 // Whether the shot or its tail is inside its area.
 inline bool IsInside_lecca00(const UnkShot_lecca00* self) {
-    UnkShotBounds_lecca00* bounds = self->Bounds();
+    UnkCollisionShape_7100848390* bounds = self->Bounds();
     if (bounds && ContainsPoint_lecca00(bounds, OnPlane_lecca00(self->position)))
         return true;
     bounds = self->Bounds();

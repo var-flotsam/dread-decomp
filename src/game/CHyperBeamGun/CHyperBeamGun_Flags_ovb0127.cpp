@@ -4,7 +4,6 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
-#include "game/CDroppableComponent.h"
 #include "game/CFXComponent.h"
 #include "game/CHydrogigaAIComponent.h"
 #include "game/CHyperBeamGun.h"
@@ -20,7 +19,6 @@
 #include "types.h"
 #include "base/math/Matrix44.h"
 #include "base/UnkNoArg.h"
-#include "game_s2/WeakHandle.h"
 
 struct UnkPlayer;
 struct UnkFlagged;

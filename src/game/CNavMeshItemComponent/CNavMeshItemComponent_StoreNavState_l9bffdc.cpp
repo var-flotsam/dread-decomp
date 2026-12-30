@@ -17,6 +17,7 @@
 #include "game/CBlackboard.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMapNamedDef_ovb0203.h"
@@ -76,17 +77,12 @@ struct UnkNavActor_l9bffdc {
     bool field_0x1b4;
 };
 
-struct UnkNavOwner_l9bffdc {
-    u8 pad_0x0[0x1b8];
-    base::reflection::ReflectedObject* life;  // 0x1b8
-};
-
 struct UnkNavMeshItem_l9bffdc {
     u8 pad_0x0[0x18];
     UnkNavActor_l9bffdc* actor;  // 0x18
     bool field_0x20;
     u8 pad_0x21[0x30 - 0x21];
-    UnkNavOwner_l9bffdc* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x178 - 0x38];
     UnkNavSource_l9bffdc* selected;  // 0x178
     UnkNavSource_l9bffdc* current;   // 0x180
@@ -160,7 +156,7 @@ static inline const CType* NodeMapType() {
 // Whether the owner's life component is of the class `getter` returns.
 template <const base::reflection::CClass* (*getter)()>
 static inline bool OwnerLifeIs(UnkNavMeshItem_l9bffdc* self) {
-    base::reflection::ReflectedObject* life = self->owner->life;
+    auto* life = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x1b8);
     return life && fn_710009d50c(life->refl_GetDynamicClass(), getter());
 }
 

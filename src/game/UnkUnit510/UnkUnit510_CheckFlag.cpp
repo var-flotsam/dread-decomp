@@ -1,4 +1,5 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkActor.h"
 #include "types.h"
 
 struct UnkUnit510Data {
@@ -8,14 +9,9 @@ struct UnkUnit510Data {
     bool field_0x1220;
 };
 
-struct UnkUnit510Source {
-    u8 unk_0x0[0x240];
-    UnkUnit510Data* data;
-};
-
 struct UnkUnit510Node {
     u8 unk_0x0[0x18];
-    UnkUnit510Source* source;
+    UnkActor* source;
     u8 unk_0x20[0x18];
     UnkUnit510Data* data;
     bool useAlt;
@@ -24,7 +20,7 @@ struct UnkUnit510Node {
 bool fn_7100399d74(UnkUnit510Node* self) {
     if (!self->source)
         return false;
-    self->data = self->source->data;
+    self->data = static_cast<UnkUnit510Data*>(self->source->field_0x240);
     if (!self->data)
         return false;
     if (self->useAlt)

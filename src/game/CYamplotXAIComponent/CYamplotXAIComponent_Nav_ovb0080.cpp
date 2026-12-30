@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "game/UnkNavCallbackCopy.h"
 #include "game/UnkNavMeshCallback.h"
 #include "game/UnkNavMeshHits.h"
 #include "game/UnkNavMeshManager.h"
@@ -19,19 +20,6 @@ struct UnkNavMeshSideSegment;
 
 using UnkNavSideFilter = UnkNavMeshCallback<bool, u16, u8, void*, void*, u64, u32, u32>;
 using UnkNavSideVerdict = UnkNavMeshCallback<s32, UnkNavMeshSideSegment*>;
-
-// A callback passed by value: copied member by member into memory.
-template <class T>
-struct UnkNavCallbackCopy_b0080 : T {
-    UnkNavCallbackCopy_b0080(void* ctx_, decltype(T::fn) fn_) {
-        this->ctx = ctx_;
-        this->fn = fn_;
-    }
-    UnkNavCallbackCopy_b0080(const T& other) {
-        this->ctx = other.ctx;
-        this->fn = other.fn;
-    }
-};
 
 struct UnkNavQuery_b0080 {
     u8 pad_0x0[0x10];
@@ -66,8 +54,8 @@ void fn_71006f0bc0(UnkYamplotNav_b0080* self, u16 cell, UnkNavQuery_b0080* query
     if (NavManager_b0080()->navmesh) {
         fn_710027b780(NavManager_b0080()->navmesh, &query->goal, query->flags, query->field_0x190, query->field_0x6c,
                       query->field_0x68, reinterpret_cast<UnkDirectionFilter*>(query->direction), hits,
-                      UnkNavCallbackCopy_b0080<UnkNavSideFilter>(query->filter),
-                      UnkNavCallbackCopy_b0080<UnkNavSideVerdict>(self, fn_71006f328c));
+                      UnkNavCallbackCopy(query->filter).As<UnkNavSideFilter>(),
+                      UnkNavCallbackCopy(UnkNavSideVerdict{self, fn_71006f328c}).As<UnkNavSideVerdict>());
     }
     if (hits->count == 0)
         fn_710110f318(self, cell, query, hits);

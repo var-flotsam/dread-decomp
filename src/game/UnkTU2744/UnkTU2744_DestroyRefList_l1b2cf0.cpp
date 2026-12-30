@@ -2,6 +2,7 @@
 // nodes are released twice (as the derived and then the base class), the block pool is torn down.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/BlockFreeList.h"
+#include "base/UnkBlockPool_7101a1a4c8.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2744.h"
 #include "game/UnkWeakHandleNode.h"
@@ -9,20 +10,6 @@
 #include "types.h"
 
 extern void* g_unk_7101cb58c8[];  // the derived vtable
-
-struct UnkRefPool_l1b2cf0 {
-    char* vtable;
-    base::IAllocator* parent;
-    BlockFreeList blocks;
-    void Destroy() {
-        vtable = g_block_pool_vtable + 0x10;
-        if (void* buffer = blocks.buffer) {
-            BlockFreeList_Reset(&blocks);
-            parent->Free(buffer);
-            parent = nullptr;
-        }
-    }
-};
 
 struct UnkRefList_l1b2cf0 {
     void** vtable;
@@ -32,7 +19,7 @@ struct UnkRefList_l1b2cf0 {
     u32 flags;
     base::IAllocator* allocator;
     base::IAllocator* pool_source;
-    UnkRefPool_l1b2cf0 pool;  // +0x38
+    UnkBlockPool_7101a1a4c8 pool;  // +0x38
     u32 field_0x70;
     bool field_0x74;
     void* pad_0x78;

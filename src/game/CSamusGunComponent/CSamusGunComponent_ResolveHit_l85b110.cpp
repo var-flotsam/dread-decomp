@@ -12,22 +12,12 @@
 #include "game/CLifeComponent.h"
 #include "game/CSamusGunComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkDamageRequest_71008c0c74.h"
 #include "game/UnkGunBeamInfo_ovb0070.h"
 #include "game/UnkGunBeam_ovb0070.h"
-#include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU794.h"
 #include "types.h"
-
-struct UnkStruct_71008c0c74;
-struct UnkBase_71003cc474;
-
-struct UnkDamageRequest_l85b3d0 {
-    u8 pad_0x0[0x100];
-
-    UnkDamageRequest_l85b3d0() { fn_71008c0c74(reinterpret_cast<UnkStruct_71008c0c74*>(this)); }
-    ~UnkDamageRequest_l85b3d0() { fn_71008c1558(reinterpret_cast<UnkBase_71003cc474*>(this)); }
-};
 
 struct UnkVec3_l85b3d0 {
     f32 x;
@@ -42,7 +32,7 @@ struct UnkMovementVtable_l85b3d0 {
     u8 pad_0x0[0x208];
     void (*vf_0x208)(UnkMovement_l85b3d0* self, const UnkVec3_l85b3d0* direction);
     u8 pad_0x210[0x390 - 0x210];
-    void (*vf_0x390)(UnkMovement_l85b3d0* self, const UnkVec3_l85b3d0* impulse, UnkDamageRequest_l85b3d0* request);
+    void (*vf_0x390)(UnkMovement_l85b3d0* self, const UnkVec3_l85b3d0* impulse, UnkDamageRequest_71008c0c74* request);
 };
 
 struct UnkMovement_l85b3d0 {
@@ -60,7 +50,7 @@ struct UnkAIVtable_l85b3d0 {
     u8 pad_0x8[0x690 - 0x8];
     void (*vf_0x690)(UnkReflected_l85b3d0* self, void* contact, bool* blocked);
     u8 pad_0x698[0x7b8 - 0x698];
-    void (*vf_0x7b8)(UnkReflected_l85b3d0* self, UnkActor_l85b3d0* by, UnkDamageRequest_l85b3d0* request);
+    void (*vf_0x7b8)(UnkReflected_l85b3d0* self, UnkActor_l85b3d0* by, UnkDamageRequest_71008c0c74* request);
 };
 
 // An AI component and its character class share the reflected header.
@@ -183,7 +173,7 @@ void fn_710085b3d0(UnkSamusGun_l85b3d0* self, UnkActor_l85b3d0* other, const s32
     if (other->field_0x230 || !(alive || pushes_when_dead))
         return;
 
-    UnkDamageRequest_l85b3d0 request;
+    UnkDamageRequest_71008c0c74 request;
     UnkMovement_l85b3d0* movement;
     if (self->owner && (movement = self->owner->movement)) {
         UnkVec3_l85b3d0 impulse(PushSpeed(other->ai), 1500.0f, 0.0f);

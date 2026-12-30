@@ -2,9 +2,9 @@
 // taken from the owner's matrix, the walk tuning copied in, the movement and the animation told the facing,
 // and the patrol state cleared.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/math/CVector.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkBehaviorTree.h"
+#include "game/UnkBlock_7101a25b10.h"
 #include "game/UnkEffectParams_b0117.h"
 #include "game/UnkTU55.h"
 #include "game/UnkXformNode.h"
@@ -106,37 +106,6 @@ static_assert(__builtin_offsetof(UnkAutsharpAI_l3c8e70, field_0x14784) == 0x1478
 
 struct UnkEffectSink;
 
-// A direction that may be unset: three floats and a flag.
-struct UnkOptDir_l3c8e70 {
-    base::math::CVector3D value;
-    bool set;
-
-    void Clear() {
-        value = {};
-        set = false;
-    }
-};
-
-// The kind-5 block with its direction at +0x8.
-struct UnkDirParams_l3c8e70 {
-    void** vtable;
-    UnkOptDir_l3c8e70 dir;
-    u32 field_0x18;
-    u8 field_0x1c;
-    u8 pad_0x1d[3];
-    void* field_0x20;
-    void* field_0x28;
-    u8 field_0x30;
-    u8 pad_0x31[3];
-    u32 field_0x34;
-    u8 pad_0x38;
-    u8 field_0x39;
-    u8 pad_0x3a;
-    u8 field_0x3b;
-    u8 pad_0x3c;
-    u8 field_0x3d;
-};
-
 void fn_71003c8e70(UnkAutsharpAI_l3c8e70* self) {
     fn_7100369650(reinterpret_cast<char*>(self));
     self->state = 0;
@@ -163,20 +132,21 @@ void fn_71003c8e70(UnkAutsharpAI_l3c8e70* self) {
     fn_71010c7e6c(sink, &effect, 1);
 
     if (self->owner->field_0x298) {
-        UnkDirParams_l3c8e70 params;
+        UnkBlock_7101a25b10 params;
+        params.field_0x8.value = {};
+        params.field_0x8.has_value = false;
         params.field_0x1c = 0;
         params.field_0x20 = nullptr;
         params.field_0x28 = nullptr;
         params.field_0x30 = 0;
         params.vtable = g_unk_7101a25b10 + 2;
         params.field_0x39 = 0;
-        params.dir.Clear();
         params.field_0x3b = 0;
         params.field_0x3d = 0;
         params.field_0x34 = 5;
         const base::math::Matrix44& n = self->owner->xform.GetMatrix();
-        params.dir.value = {n.m[2], n.m[6], n.m[10]};
-        params.dir.set = true;
+        params.field_0x8.value = {n.m[2], n.m[6], n.m[10]};  // its direction
+        params.field_0x8.has_value = true;
         fn_71006f4b0c(self->owner->field_0x298, &params, 1);
     }
 

@@ -2,75 +2,30 @@
 // change asks for (mode 1, 2 or 4 at +0x544), at the level the swarm's size reaches (the settings'
 // thresholds at +0x8c and +0x90), then clears the request.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/core/CAsset.h"
-#include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
+#include "game/UnkAssetLink_7100027118.h"
 #include "game/UnkTU2523.h"
-#include "game/UnkTU32.h"
 #include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CRntVector;
-using base::global::StringPoolEntry;
 
 struct UnkEntityWithSound;
 
 // The player's sound call (src/game/CEntity_2.cpp), as called here: with flags last.
 using UnkPlayAtFn_l658460 = base::snd::SoundHandle (*)(UnkEntityWithSound*, const UnkStrIdPathPair*, void*, void*, u32);
 
-// A sound: its id, its file path and the resource they resolve to (game/UnkTU32.h's
-// base::core::CAssetLink), each counted.
-struct UnkSoundRecord_l658460 {
-    StringPoolEntry* id;
-    StringPoolEntry* path;
-    base::core::CAsset* resource;
-
-    UnkSoundRecord_l658460() {
-        id = base::global::CStrId::Empty().data;
-        if (&g_string_pool->empty != id)
-            ++id->ref_count;
-        path = g_empty_file_path_id.data;
-        if (&g_file_path_pool->empty != path)
-            ++path->ref_count;
-        resource = nullptr;
-    }
-    UnkSoundRecord_l658460(const UnkSoundRecord_l658460& other) {
-        id = other.id;
-        if (&g_string_pool->empty != id)
-            ++id->ref_count;
-        path = other.path;
-        if (&g_file_path_pool->empty != path)
-            ++path->ref_count;
-        resource = nullptr;
-        if (base::core::CAsset* r = other.resource) {
-            ++r->ref_count;
-            resource = r;
-        }
-    }
-    ~UnkSoundRecord_l658460() { fn_7100026f70(reinterpret_cast<UnkIdPair*>(this)); }
-
-    // Takes over `other`'s ids and resource (fn_7100027118).
-    UnkSoundRecord_l658460& operator=(UnkSoundRecord_l658460&& other) {
-        fn_7100027118(reinterpret_cast<base::core::CAssetLink*>(this), reinterpret_cast<base::core::CAssetLink*>(&other));
-        return *this;
-    }
-
-    bool IsSet() const { return id != &g_string_pool->empty && path != &g_file_path_pool->empty; }
-};
-static_assert(sizeof(UnkSoundRecord_l658460) == 0x18, "UnkSoundRecord_l658460 layout");
-
 struct UnkSwarmSoundSettings_l658460 {
     u8 pad_0x0[0x8c];
     u32 iMaxPopulationForSmallGroup;  // the swarm size the second level starts at
     u32 field_0x90;  // the swarm size the third level starts at
     u8 pad_0x94[0x750 - 0x94];
-    UnkSoundRecord_l658460 field_0x750[3];  // for mode 1, by level
-    UnkSoundRecord_l658460 field_0x798[3];  // for mode 2
-    UnkSoundRecord_l658460 field_0x7e0[3];  // for mode 4
+    UnkAssetLink_7100027118 field_0x750[3];  // for mode 1, by level
+    UnkAssetLink_7100027118 field_0x798[3];  // for mode 2
+    UnkAssetLink_7100027118 field_0x7e0[3];  // for mode 4
 
     // The sound of `sounds` for a swarm of `size`.
-    UnkSoundRecord_l658460 Pick(const UnkSoundRecord_l658460* sounds, u32 size) const {
+    UnkAssetLink_7100027118 Pick(const UnkAssetLink_7100027118* sounds, u32 size) const {
         u32 level;
         if (size < iMaxPopulationForSmallGroup)
             level = 0;
@@ -102,7 +57,7 @@ void fn_7100658460(UnkSwarmController_l658460* self, const CRntVector<UnkSwarmGr
     u32 size = 0;
     for (u32 i = 0; i < groups->count; ++i)
         size += groups->data[i].count;
-    UnkSoundRecord_l658460 sound;
+    UnkAssetLink_7100027118 sound;
     switch (self->mode) {
     case 1:
         sound = self->settings->Pick(self->settings->field_0x750, size);

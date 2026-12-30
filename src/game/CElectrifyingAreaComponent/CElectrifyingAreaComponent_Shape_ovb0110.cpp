@@ -1,10 +1,10 @@
 // CElectrifyingAreaComponent's unit (tools/tu_map.py unit 1236): the area's shape test.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CLifeComponent.h"
 #include "game/CSpawnPointComponent.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkPolygonArray_710028f12c.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU365.h"
 #include "types.h"
@@ -22,27 +22,10 @@ struct UnkElectrifyingAreaA5_b61;
 bool IsPolylineClockwiseXY(const UnkPolyline108_b67a1* self);
 
 
-// A 2D polygon: its vertices, whether it is closed, and a bounding box kept up to date lazily
-// (the 0x48-byte layout of src/base/spatial/UnkPolygon2D.cpp).
-struct UnkAreaPolygon_ov110 {
-    base::global::CRntVector<CVector3D> vertices{7};
-    u32 field_0x28 = 0;
-    bool closed = false;    // 0x2c
-    bool box_dirty = true;  // 0x2d
-    f32 box_min_x = 3.4028235e38f;
-    f32 box_min_y = 3.4028235e38f;
-    f32 box_max_x = -3.4028235e38f;
-    f32 box_max_y = -3.4028235e38f;
-    u32 field_0x40 = 0;
-
-    ~UnkAreaPolygon_ov110() { vertices.Free(); }
-};
-static_assert(sizeof(UnkAreaPolygon_ov110) == 0x48, "UnkAreaPolygon_ov110 layout");
-
 // The area's shape: an outer polygon and an inner one.
 struct UnkAreaShape_ov110 {
-    UnkAreaPolygon_ov110 outer;
-    UnkAreaPolygon_ov110 inner;
+    UnkPolygon_710028f12c outer;
+    UnkPolygon_710028f12c inner;
     u32 field_0x90 = 0;
 };
 
@@ -152,10 +135,10 @@ void fn_71007d1a74(UnkElectrifyingArea_ov110* self, void* arg, bool* inside, Unk
     f32 z = config->size_z;
     if (config->use_fallback) {
         *inside = fn_71007d1b80(self, shape, arg, self->field_0x118, -1.0f, -1.0f, -1.0f);
-        if (shape->outer.box_dirty)
+        if (shape->outer.field_0x2d)
             fn_7100119b88(reinterpret_cast<UnkPolygon2D*>(shape));
-        f32 size_x = shape->outer.box_max_x - shape->outer.box_min_x;
-        f32 size_y = shape->outer.box_max_y - shape->outer.box_min_y;
+        f32 size_x = shape->outer.bounds_max.x - shape->outer.bounds_min.x;
+        f32 size_y = shape->outer.bounds_max.y - shape->outer.bounds_min.y;
         f32 half_x = size_x * 0.5f;
         f32 half_y = size_y * 0.5f;
         // A small enough area that winds the right way counts as inside.

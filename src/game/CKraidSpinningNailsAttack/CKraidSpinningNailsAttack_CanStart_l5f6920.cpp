@@ -7,26 +7,13 @@
 #include "game/CKraidAIComponent.h"
 #include "game/CKraidAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkKraidAIComponent_71005ff8c0.h"
 #include "game/UnkKraidAttackNode.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
-using base::reflection::ReflectedObject;
-
 struct UnkKraidAI_ovb0118;
 struct UnkScorpiusAI_b69a4;
-
-struct UnkKraidAI_l5f6920 : ReflectedObject {
-    u8 unk_0x8[0x1138];
-    s32 mode;  // 0x1140
-    u8 unk_0x1144[0x13994];
-    u8 grab_attack[0xa8];   // 0x14ad8
-    u8 slap_attack[0x40];   // 0x14b80
-    u8 other_attack[0x40];  // 0x14bc0
-};
-static_assert(__builtin_offsetof(UnkKraidAI_l5f6920, grab_attack) == 0x14ad8, "");
-static_assert(__builtin_offsetof(UnkKraidAI_l5f6920, slap_attack) == 0x14b80, "");
-static_assert(__builtin_offsetof(UnkKraidAI_l5f6920, other_attack) == 0x14bc0, "");
 
 // The Kraid AI component's attacker list.
 struct UnkAttackList_l5f6920 {
@@ -49,10 +36,10 @@ bool fn_71005f6920(UnkKraidSpinningNailsAttack_l5f6920* self, UnkAttackContext_l
     UnkSelf_kt41* base = reinterpret_cast<UnkSelf_kt41*>(self);
     if (!fn_71005f2014(base, context, b))
         return false;
-    UnkKraidAI_l5f6920* ai = static_cast<UnkKraidAI_l5f6920*>(self->owner->field_0x240);
+    UnkKraidAIComponent_71005ff8c0* ai = static_cast<UnkKraidAIComponent_71005ff8c0*>(self->owner->field_0x240);
     int ok = true;
     if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()) && fn_7100d7c990(self->owner) &&
-        ai->mode == 1) {
+        ai->field_0x1140 == 1) {
         ok = fn_71005f20e4(base) && fn_71005fdb70(reinterpret_cast<UnkKraidAI_ovb0118*>(ai)) &&
              !fn_71005ff8c0(ai) &&
              fn_7101105970(static_cast<UnkScorpiusAI_b69a4*>(self->owner->field_0x240)) != self;
@@ -60,13 +47,13 @@ bool fn_71005f6920(UnkKraidSpinningNailsAttack_l5f6920* self, UnkAttackContext_l
             bool grab_seen = false;
             u32 others = 0;
             for (UnkKraidAttackNode* node = context->list->head; node; node = node->next) {
-                if (node->attack == ai->slap_attack) {
+                if (node->attack == ai->field_0x14b80) {
                     ok = ok & (grab_seen | (others < 2));
                     break;
                 }
-                if (node->attack == ai->other_attack)
+                if (node->attack == ai->field_0x14bc0)
                     break;
-                if (node->attack == ai->grab_attack)
+                if (node->attack == ai->field_0x14ad8)
                     grab_seen = true;
                 else
                     others++;

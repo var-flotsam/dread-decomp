@@ -8,10 +8,10 @@
 #include "game/CEnemyMovement.h"
 #include "game/CWaterPlatformUsableComponent.h"
 #include "game/UnkNavMeshCell.h"
+#include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU361.h"
-#include "game/UnkTU362.h"
 #include "game/UnkTU376.h"
 #include "game/UnkEmmyRegistry_b55.h"
 #include "types.h"
@@ -29,15 +29,6 @@ struct UnkNavSide_laa5980 {
         side = side_;
     }
     bool Valid() const { return cell != 0xffff && side != 0xff; }
-};
-
-// Where a movement stands on the mesh: a cell and side, then more (12 bytes).
-struct UnkNavPlace_laa5980 {
-    u16 cell;
-    u8 side;
-    u8 pad_0x3[0x9];
-
-    ~UnkNavPlace_laa5980() { fn_710028760c(reinterpret_cast<UnkElem_7100286624*>(this)); }
 };
 
 // A navigation path: the side it leaves by and the cells it starts and ends in (0xffff for none).
@@ -66,8 +57,9 @@ struct UnkEmmyMovement_laa5980 {
     UnkNavPath_laa5980 path;  // 0x1870
     bool has_path;            // 0x1970
 
-    UnkNavPlace_laa5980 vf_0x2d8() {
-        return reinterpret_cast<UnkNavPlace_laa5980 (*)(UnkEmmyMovement_laa5980*)>(vtable[0x2d8 / 8])(this);
+    // Where a movement stands on the mesh.
+    UnkNavMeshHit vf_0x2d8() {
+        return reinterpret_cast<UnkNavMeshHit (*)(UnkEmmyMovement_laa5980*)>(vtable[0x2d8 / 8])(this);
     }
     bool GetPath(UnkNavPath_laa5980* out) {
         if (has_path)
@@ -139,7 +131,7 @@ bool fn_7100aa5980(UnkWaterPlatform_A5_b73* platform) {
                         side.Set(key.id, key.kind);
                     }
                 } else {
-                    UnkNavPlace_laa5980 place = movement->vf_0x2d8();
+                    UnkNavMeshHit place = movement->vf_0x2d8();
                     side.Set(place.cell, place.side);
                 }
             }

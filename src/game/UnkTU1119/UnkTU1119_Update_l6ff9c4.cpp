@@ -12,25 +12,13 @@
 #include "game/SetPoint2DFromSourceAndOffsetToOwner.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkParams_7101a2e208.h"
 #include "game/UnkTU1118.h"
 #include "game/UnkTU1119.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// The block sent to the effect sink (vtable g_unk_7101a2e208, kind 3).
-struct UnkSinkParams_l6ff9c4 {
-    void** vtable;
-    UnkOpt_l6ff9c4<u32> field_0x8;
-    UnkOpt_l6ff9c4<u32> field_0x10;
-    UnkOpt_l6ff9c4<CVector3D> field_0x18;
-    UnkOpt_l6ff9c4<CVector3D> dir;  // 0x28
-    u32 kind;                       // 0x38
-    u8 field_0x3c;
-    bool field_0x3d;
-};
-static_assert(__builtin_offsetof(UnkSinkParams_l6ff9c4, kind) == 0x38, "layout");
 
 struct UnkReadyObject_l6fe894;
 struct UnkTU1118Stepper;
@@ -128,15 +116,15 @@ void fn_71006ff9c4(UnkTU1119_l6ff9c4* self, f32 dt) {
         y *= inv;
     }
 
-    UnkSinkParams_l6ff9c4 params;
+    UnkParams_7101a2e208 params;
     params.field_0x10.has = false;
     params.vtable = g_unk_7101a2e208 + 2;
     params.field_0x3d = false;
-    params.dir.value.x = x;
-    params.dir.value.y = y;
-    params.kind = 3;
-    params.dir.value.z = 0.0f;
-    params.dir.has = true;
+    params.field_0x28.value.x = x;
+    params.field_0x28.value.y = y;
+    params.field_0x38 = 3;
+    params.field_0x28.value.z = 0.0f;
+    params.field_0x28.has = true;
     params.field_0x18.value.x = self->field_0x44.x;
     params.field_0x18.value.y = self->field_0x44.y;
     params.field_0x18.value.z = self->field_0x44.z;

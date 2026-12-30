@@ -1,63 +1,26 @@
 // CGrappleBeamComponent unit: works out how far back along the beam the owner reaches (cut short by the
 // collision tree when the reach is checked) and hands the beam's ends to the beam update.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Vector3.h"
 #include "game/CGrappleBeamComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkCollisionHit_7101a20ed8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHitSegmentDelta2D.h"
-#include "game/UnkPlasmaRef_l6b5c00.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU365.h"
 #include "game/UnkVec3fOps.h"
 #include "types.h"
 
 using base::math::CVector2D;
+using base::math::CVector3D;
 using base::math::Vector3;
 
 struct UnkGun_b44a2;
 void fn_71008350e0(UnkGun_b44a2* self, UnkActor* actor, f32* distance, bool* found);
 extern UnkGun_b44a2 g_tunable_gun;
-
-// A collision hit (0x48 bytes): the object hit, a second reference, an id, the point, two vectors, the
-// fraction of the segment travelled and flags.
-struct UnkHit_l8199a0 {
-    UnkPlasmaRef_l6b5c00<base::RefCounted> object;
-    UnkPlasmaRef_l6b5c00<base::RefCounted> field_0x8;
-    s32 id;
-    Vector3 point;
-    Vector3 field_0x20;
-    Vector3 normal;
-    f32 fraction;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkHit_l8199a0()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), fraction(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkHit_l8199a0) == 0x48, "UnkHit_l8199a0 layout");
-
-// The segment query's callback object: the closest hit so far and the segment's origin.
-struct UnkSegmentQuery_l8199a0 {
-    void** vtable;
-    UnkHit_l8199a0 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    Vector3 origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentQuery_l8199a0(const Vector3& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin = o;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentQuery_l8199a0() { vtable = g_unk_7101a20ed8 + 2; }
-};
 
 struct UnkTree;
 struct UnkBox;
@@ -99,7 +62,8 @@ void fn_71008199a0(UnkGrappleBeam_l8199a0* self) {
 
     if (checked) {
         UnkHitSegmentDelta2D segment(CVector2D{origin.x, origin.y}, CVector2D{end.x, end.y});
-        UnkSegmentQuery_l8199a0 query(origin);
+        // The segment query's callback object: the closest hit so far and the segment's origin.
+        UnkNearestHitQuery<UnkCollisionHit_7101a20ed8> query(CVector3D{origin.x, origin.y, origin.z});
         if (fn_7100d5c518(tree, 0x80401, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
             distance = query.hit.fraction * distance;
             end.x = query.hit.point.x;

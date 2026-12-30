@@ -10,6 +10,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkHitSegment2D.h"
 #include "game/UnkNearestHitQuery.h"
+#include "game/UnkPath442.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2510.h"
@@ -23,20 +24,9 @@ struct UnkBox;
 struct UnkUnit108List_A1_b73;
 struct UnkUnit108Point_A1_b73;
 
-// The AI's path: its points (12-byte entries) and whether it closes on itself.
-struct UnkPath_l49fff4 {
-    CVector3D* data;
-    u32 count;
-    u8 pad_0xc[0x20];
-    bool closed;  // 0x2c
-
-    // The path's segments: one fewer than its points unless it is closed.
-    u32 SegmentCount() const { return count - (!closed && count != 0); }
-};
-
 struct UnkZombieAI_l49fff4 {
     u8 pad_0x0[0x68];
-    UnkPath_l49fff4 path;  // 0x68
+    UnkPath442 path;  // 0x68, the AI's path (12-byte points)
 };
 
 struct UnkZombieX_l49fff4 {
@@ -72,7 +62,7 @@ void fn_710049fff4(UnkZombieX_l49fff4* self, UnkZombieXOut_l49fff4* out) {
         return;
 
     CVector3D floor = query.hit.point;
-    UnkPath_l49fff4& path = static_cast<UnkZombieAI_l49fff4*>(self->owner->field_0x240)->path;
+    UnkPath442& path = static_cast<UnkZombieAI_l49fff4*>(self->owner->field_0x240)->path;
     if (path.SegmentCount() != 0) {
         CVector2D p;
         fn_710007b430(&p, &floor);

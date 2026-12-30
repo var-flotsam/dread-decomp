@@ -6,6 +6,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkMask.h"
+#include "game/UnkSubAreaId_7101d47360.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
@@ -13,17 +14,6 @@
 using base::global::CStrId;
 
 struct UnkManager;
-
-struct UnkSubarea_l0e8998 {
-    CStrId name;
-};
-
-struct UnkSubareaManager_l0e8998 {
-    u8 pad_0x0[0x3f0];
-    UnkSubarea_l0e8998* current;  // 0x3f0
-
-    const CStrId& CurrentName() { return current ? current->name : g_empty_str_id; }
-};
 
 static inline void* SubareaManager() {
     void* manager = g_unk_7101d47360;
@@ -94,7 +84,7 @@ void fn_71010e8998(UnkAnimatedCameraStart_b0101* camera) {
     self->field_0x584[1] = 0;
     self->field_0x584[2] = 0;
     self->field_0x260 = 0.01f;
-    self->field_0x5a0 = static_cast<UnkSubareaManager_l0e8998*>(SubareaManager())->CurrentName();
+    self->field_0x5a0 = SubAreaId_0x3f0(static_cast<UnkSubAreaMgr_b190*>(SubareaManager()));
     if (self->field_0x5a0.data != &g_string_pool->empty)
         fn_7100eed3a4(SubareaManager(), &self->field_0x5a0, UnkMaskOf<UnkSubAreaMaskTag>::All(), true);
     if (self->field_0x510.data != &g_string_pool->empty && self->field_0x510.data != g_empty_str_id.data)

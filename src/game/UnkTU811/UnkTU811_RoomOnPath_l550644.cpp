@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
+#include "base/StateMachine.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
@@ -25,17 +26,9 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
 
-struct UnkGoalRecord_l550644 {
-    u8 pad_0x0[0x10];
-    s32 kind;  // 0x10
-
-    // The original reads it again for each test.
-    s32 Kind() const { return __atomic_load_n(&kind, __ATOMIC_RELAXED); }
-};
-
 struct UnkGoalHead_l550644 {
     u8 pad_0x0[0x10];
-    UnkGoalRecord_l550644* record;  // 0x10
+    base::State* record;  // 0x10
 };
 
 struct UnkGoal1_l550644 {
@@ -165,14 +158,17 @@ inline f32 DistanceTo(Vector3 position, const UnkMovement_l550644* movement, con
     return -1.0f;
 }
 
+// The original reads it again for each test.
+static inline s32 StateId(const base::State* state) { return __atomic_load_n(&state->id, __ATOMIC_RELAXED); }
+
 // The distance to the current goal when it lies straight ahead, else -1.
 static inline f32 DistanceToGoal(const UnkGoals_l550644* goals, const UnkMovement_l550644* movement,
                                  const CVector2D& facing) {
     if (!goals->head || !goals->head->record)
         return -1.0f;
-    if (goals->head->record->Kind() == 1 && goals->kind1)
+    if (StateId(goals->head->record) == 1 && goals->kind1)
         return DistanceTo(goals->kind1->position, movement, facing);
-    if (goals->head->record->Kind() == 7 && goals->kind7)
+    if (StateId(goals->head->record) == 7 && goals->kind7)
         return DistanceTo(goals->kind7->position, movement, facing);
     return -1.0f;
 }

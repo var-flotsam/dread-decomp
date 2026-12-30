@@ -4,17 +4,9 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDefaultAllocator.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkRenderTargetSlot.h"
 #include "game/UnkTU182.h"
 #include "types.h"
-
-// A render target's description: what fn_710015f810 fills in, then its size and a flag.
-struct UnkRenderTargetSlot {
-    u64 field_0x0;
-    u32 width;
-    u32 height;
-    bool field_0x10;
-};
-static_assert(sizeof(UnkRenderTargetSlot) == 0x18, "UnkRenderTargetSlot placeholder layout");
 
 // The slots' array (base::global::CRntVector's layout). The original's stores may alias the array's
 // own fields: its count is read again after each one.
@@ -57,11 +49,11 @@ static inline void AddSlot(UnkRenderTargetOwner* self, u32 width, u32 height) {
     UnkRenderTargetSlot slot;
     slot.field_0x10 = false;
     slot.field_0x0 = 0;
-    slot.width = 0;
-    slot.height = 0;
+    slot.field_0x8 = 0;
+    slot.field_0xc = 0;
     fn_710015f810(&slot, 6, width, height, 0, nullptr, nullptr, 1, 0);
-    slot.width = width;
-    slot.height = height;
+    slot.field_0x8 = width;
+    slot.field_0xc = height;
     slot.field_0x10 = false;
     self->slots.Append(slot);
 }

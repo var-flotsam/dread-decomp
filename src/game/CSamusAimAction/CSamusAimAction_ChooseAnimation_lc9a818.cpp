@@ -12,6 +12,7 @@
 #include "game/UnkAimMode_c9a818.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkMapHolder_7100c9a818.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkId64.h"
 #include "reflected/CCharClassFromRecoilBlendTimeOverrideTrack.h"
@@ -25,34 +26,6 @@ using base::global::CStrId;
 struct UnkAimUpdate_b49;
 void fn_710034a7b4(UnkAimUpdate_b49* self, f32 value);
 u32 fn_710034f544(char* p0);
-
-// An aim animation entry (0x120 bytes): its name first.
-struct UnkAimEntry_c9a818 {
-    CStrId name;
-    u8 pad_0x8[0x118];
-
-    u64 Key() const { return name.data->Key(); }
-};
-
-// The action's animations, by name hash.
-struct UnkAimEntries_c9a818 {
-    u8 pad_0x0[0x80];
-    UnkAimEntry_c9a818* entries;  // 0x80
-    u64* keys;                    // 0x88
-    u32 count;                    // 0x90
-
-    UnkAimEntry_c9a818* End() { return &entries[count]; }
-    UnkAimEntry_c9a818* Find(u64 key) {
-        for (u32 i = 0; i < count; ++i)
-            if (keys[i] == key)
-                return &entries[i];
-        return End();
-    }
-    UnkAimEntry_c9a818* Get(u64 key) {
-        UnkAimEntry_c9a818* entry = Find(key);
-        return entry == End() ? nullptr : entry;
-    }
-};
 
 // CSamusAnimationComponent as read here.
 struct UnkSamusAnimation_c9a818 {
@@ -87,10 +60,10 @@ struct UnkAimOwner_c9a818 {
 
 struct UnkSamusAimAction_c9a818 {
     u8 pad_0x0[0x10];
-    UnkAimEntries_c9a818* animations;  // 0x10
-    UnkAimOwner_c9a818* owner;         // 0x18
+    UnkMapHolder_7100c9a818* animations;  // 0x10
+    UnkAimOwner_c9a818* owner;            // 0x18
     u8 pad_0x20[0x90];
-    UnkAimEntry_c9a818* current;  // 0xb0
+    UnkElement_7100c9a818* current;  // 0xb0
 
     UnkSamusAnimation_c9a818* Animation() {
         if (!owner)
@@ -119,10 +92,10 @@ static inline ActionBlendTime BlendInSeconds(s64 mask, f32 seconds) {
 // What the action is asked for, and what it answers.
 struct UnkAimRequest_c9a818 {
     bool field_0x0;
-    bool keep_blend;               // 0x1
-    UnkAimEntry_c9a818* previous;  // 0x8
-    UnkAimEntry_c9a818* entry;     // 0x10
-    ActionBlendTime blend;         // 0x18
+    bool keep_blend;                  // 0x1
+    UnkElement_7100c9a818* previous;  // 0x8
+    UnkElement_7100c9a818* entry;     // 0x10
+    ActionBlendTime blend;            // 0x18
 
     void SetBlend(f32 seconds, const UnkId64& mask) {
         blend = BlendInSeconds(static_cast<s64>(mask.value), seconds);
@@ -143,8 +116,8 @@ void fn_7100c9a818(UnkSamusAimAction_c9a818* self, UnkAimRequest_c9a818* request
 
     bool aiming = false;
     u32 state = 0;
-    UnkAimEntry_c9a818* entry = nullptr;
-    if (self->animations->count == 0) {
+    UnkElement_7100c9a818* entry = nullptr;
+    if (self->animations->field_0x80.count == 0) {
         entry = self->current;
     } else {
         UnkAimInput_c9a818* input = self->Input();
@@ -179,7 +152,7 @@ void fn_7100c9a818(UnkSamusAimAction_c9a818* self, UnkAimRequest_c9a818* request
                 request->SetBlend(g_tunable_samus_animation_component.aim, masked ? recoil_mask : g_unk_7101647910);
             } else {
                 bool from_recoil = false;
-                if (entry->name == GameManagerIdTable().field_0xd88) {
+                if (entry->id == GameManagerIdTable().field_0xd88) {
                     from_recoil = request->previous && request->previous->Key() == kAimHash;
                     if (!from_recoil) {
                         UnkTrackQuery query = {CCharClassToDefaultBlendTimeOverrideTrack::refl_GetClass(), nullptr,

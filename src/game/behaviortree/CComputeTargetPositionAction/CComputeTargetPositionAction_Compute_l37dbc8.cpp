@@ -11,6 +11,7 @@
 #include "game/CCharClassAIComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkActorXY_71010d313c.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkSweep2D.h"
 #include "game/UnkTU0.h"
@@ -50,15 +51,6 @@ struct UnkComputeTargetPositionAction_l37dbc8 {
     UnkActor* actor;  // 0x18
     u8 pad_0x20[0x10];
     u8 target[8];  // 0x30, the name the position is stored under
-};
-
-// The actor's x and y, copied word by word as base::math::Vector3 copies.
-struct UnkActorPos2_l37dbc8 {
-    f32 x, y;
-    explicit UnkActorPos2_l37dbc8(const UnkActor* a) {
-        ((a_u32*)this)[0] = ((const a_u32*)&a->field_0x44)[0];
-        ((a_u32*)this)[1] = ((const a_u32*)&a->field_0x54)[0];
-    }
 };
 
 // What the sweep finds: no cell (0xffff) and no side (0xff) until then.
@@ -113,7 +105,7 @@ bool fn_710037dbc8(UnkComputeTargetPositionAction_l37dbc8* self) {
         UnkSelf* behavior = reinterpret_cast<UnkSelf*>(self);
         UnkNavMeshManager* manager = NavMeshManager_l37dbc8();
         f32 width = fn_7100977bec(reinterpret_cast<UnkFlagged*>(target->field_0x200));
-        UnkActorPos2_l37dbc8 pos(target);
+        UnkActorXY_71010d313c pos(target);
         u32 flags = fn_7100413fd0(reinterpret_cast<UnkSource_7100286798*>(ai->agent));
         UnkSweepHit_l37dbc8 hit;
         UnkSweep2D sweep;

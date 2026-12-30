@@ -11,8 +11,9 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkAIReach.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/UnkHandleRef_lc77fec.h"
+#include "game/UnkCollisionHit_7100977e50.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkNavProbeResult.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU1444.h"
 #include "game/UnkTU376.h"
@@ -26,17 +27,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Matrix44;
 using base::math::Vector3;
-
-// The collision hit fn_7100977e50 fills in (0x48 bytes).
-struct UnkGroundHit_l0cca60 {
-    UnkHandleRef_lc77fec object;
-    UnkHandleRef_lc77fec field_0x8;
-    s32 id;
-    f32 values[12];
-
-    UnkGroundHit_l0cca60() : id(-1), values() {}
-};
-static_assert(sizeof(UnkGroundHit_l0cca60) == 0x48, "layout");
 
 // One end of a link: its point and the rotation of its surface.
 struct UnkLinkEnd_l0cca60 {
@@ -127,8 +117,9 @@ struct UnkGroundMovement_l0cca60 {
     u8 pad_0x850[0x17a0 - 0x850];
     UnkLinkState_l0cca60 link_state;  // 0x17a0
 
-    void vf_0x218(UnkGroundHit_l0cca60* hit) {
-        reinterpret_cast<void (*)(UnkGroundMovement_l0cca60*, UnkGroundHit_l0cca60*)>(vtable[0x218 / 8])(this, hit);
+    void vf_0x218(UnkCollisionHit_7100977e50* hit) {
+        reinterpret_cast<void (*)(UnkGroundMovement_l0cca60*, UnkCollisionHit_7100977e50*)>(vtable[0x218 / 8])(this,
+                                                                                                              hit);
     }
     void vf_0x260() { reinterpret_cast<void (*)(UnkGroundMovement_l0cca60*)>(vtable[0x260 / 8])(this); }
     UnkCharacterMovement* vf_0x2a8() {
@@ -150,17 +141,6 @@ struct UnkGroundMovement_l0cca60 {
 };
 static_assert(__builtin_offsetof(UnkGroundMovement_l0cca60, link_state) == 0x17a0, "layout");
 
-// fn_7100ebfa7c's result: no cell (0xffff), no side (0xff), points cleared.
-struct UnkGroundResult_l0cca60 {
-    u16 cell;
-    u8 side;
-    UnkPlainPoint2D points[5];
-    f32 distance;
-    UnkGroundResult_l0cca60()
-        : cell(0xffff), side(0xff),
-          points{{0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}}, distance(0.0f) {}
-};
-
 static inline UnkNavMeshManager* NavMeshManager() {
     UnkNavMeshManager* manager = g_unk_71726a4510;
     if (!manager) {
@@ -172,7 +152,7 @@ static inline UnkNavMeshManager* NavMeshManager() {
 }
 
 // Probes from the owner's position, or from `from`, along `dir`.
-static inline bool ProbeGround(UnkGroundMovement_l0cca60* self, const Vector3* dir, UnkGroundHit_l0cca60* hit,
+static inline bool ProbeGround(UnkGroundMovement_l0cca60* self, const Vector3* dir, UnkCollisionHit_7100977e50* hit,
                                f32 extra, const Vector3* from) {
     UnkCharacterMovement* character = self->vf_0x2a8();
     if (!character)
@@ -216,7 +196,7 @@ static const u64 kTrack = 0xf4061ff25a2163d6;
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71010cca60(UnkGroundMovement_l0cca60* self) {
-    UnkGroundHit_l0cca60 hit;
+    UnkCollisionHit_7100977e50 hit;
     Vector3 dir(0.0f, -1.0f, 0.0f);
     if (self->state)
         dir = self->state->vf_0xb0();
@@ -271,7 +251,7 @@ void fn_71010cca60(UnkGroundMovement_l0cca60* self) {
         UnkGroundNavSource_l0cca60* source = ai ? ai->source : nullptr;
         if (source) {
             UnkNavMeshManager* manager = NavMeshManager();
-            UnkGroundResult_l0cca60 result;
+            UnkNavProbeResult result;
             CVector2D start;
             {
                 const Vector3 pos = self->actor->Position();
@@ -295,7 +275,7 @@ void fn_71010cca60(UnkGroundMovement_l0cca60* self) {
     UnkGroundAI_l0cca60* ai = self->actor->ai;
     if (ai && ai->source && ai->source->can_fall) {
         {
-            UnkGroundHit_l0cca60 none;
+            UnkCollisionHit_7100977e50 none;
             fn_710097a664(reinterpret_cast<UnkMorphBall_l94b548*>(self),
                           reinterpret_cast<UnkProbeHit_l94b548*>(&none));
         }

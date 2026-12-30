@@ -9,6 +9,7 @@
 #include <new>
 
 #include "base/BlockFreeList.h"
+#include "base/UnkBlockPool_7101a1a4c8.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -98,22 +99,6 @@ struct UnkTeamCompare {
     bool (*fn)(UnkTeamKey a, UnkTeamKey b);
 };
 
-// A block pool: a free list over one buffer taken from `parent`.
-struct UnkTeamPool {
-    char* vtable;
-    base::IAllocator* parent;
-    BlockFreeList blocks;
-
-    void Destroy() {
-        vtable = g_block_pool_vtable + 0x10;
-        if (void* buffer = blocks.buffer) {
-            BlockFreeList_Reset(&blocks);
-            parent->Free(buffer);
-            parent = nullptr;
-        }
-    }
-};
-
 template <class List>
 inline void FreeNodes(List* list) {
     for (auto* n = list->head; n;) {
@@ -143,7 +128,7 @@ struct UnkTeamList {
     UnkTeamNode* tail;
     base::IAllocator* allocator;
     u32 flags;
-    UnkTeamPool pool;  // +0x30
+    UnkBlockPool_7101a1a4c8 pool;  // +0x30
     u32 field_0x68;
     bool field_0x6c;
 
@@ -193,7 +178,7 @@ struct UnkTeamSortedList {
     u32 flags;
     base::IAllocator* allocator;
     base::IAllocator* pool_source;
-    UnkTeamPool pool;  // +0x38
+    UnkBlockPool_7101a1a4c8 pool;  // +0x38
     u32 field_0x70;
     bool field_0x74;
     UnkTeamCompare* compare;

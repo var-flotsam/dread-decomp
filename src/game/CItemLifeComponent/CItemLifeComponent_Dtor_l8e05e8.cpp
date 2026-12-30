@@ -5,32 +5,10 @@
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CItemLifeComponent.h"
 #include "game/CLifeComponent.h"
-#include "game_s2/WeakHandle.h"
+#include "game/UnkHandleListener.h"
 #include "types.h"
-
-// A listener on a counted link; it detaches itself from the link's owner on destruction.
-struct UnkItemLifeListener_l8e05e8 {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;  // 0x18
-
-    ~UnkItemLifeListener_l8e05e8() {
-        vtable = &g_unk_7101a22d48[2];
-        if (WeakHandle* l = link) {
-            if (UnkWeakTarget* owner = l->target) {
-                fn_710117b3f0(owner, this);
-                l = link;
-                if (!l)
-                    return;
-            }
-            if (--l->ref_count == 0)
-                l->vf_0x10();
-        }
-    }
-};
 
 struct UnkItemLifeComponent_l8e05e8 {
     void** vtable;
@@ -39,14 +17,14 @@ struct UnkItemLifeComponent_l8e05e8 {
     UnkOwnedStrIdTable table;                    // 0x268
     base::global::CRntVector<void**> lists[3];   // 0x290
     u8 pad_0x308[0x10];
-    UnkItemLifeListener_l8e05e8 listener;        // 0x318
+    UnkHandleListener listener;        // 0x318
 };
 static_assert(__builtin_offsetof(UnkItemLifeComponent_l8e05e8, listener) == 0x318, "layout");
 
 void fn_71008e05e8(void* p) {
     auto* self = static_cast<UnkItemLifeComponent_l8e05e8*>(p);
     self->vtable = &g_unk_7101a7f028[2];
-    self->listener.~UnkItemLifeListener_l8e05e8();
+    self->listener.~UnkHandleListener();
     base::global::CRntVector<void**>& links = self->lists[0];
     for (void*** it = links.data, ***end = links.data + links.count; it != end; ++it)
         **it = nullptr;

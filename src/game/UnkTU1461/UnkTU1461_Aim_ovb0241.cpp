@@ -6,6 +6,7 @@
 #include <math.h>
 
 #include "base/math/CVector.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -24,20 +25,9 @@ struct UnkAimHolder_b9e0 {
     UnkAimTarget_b9e0* target;  // 0x10
 };
 
-struct UnkAnimOwner_b9e0 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-    u8 pad_0x68[0x220 - 0x68];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct UnkGrappleState_b9e0 {
     u8 pad_0x0[0x30];
-    UnkAnimOwner_b9e0* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0xb18 - 0x38];
     UnkAimHolder_b9e0* aim;  // 0xb18
 };
@@ -46,17 +36,18 @@ void fn_710099b9e0(UnkGrappleState_b9e0* self) {
     UnkAimTarget_b9e0* target = self->aim ? self->aim->target : nullptr;
     base::math::CVector3D delta;
     base::math::Vector3 pos = target->vf_0x188();
-    UnkAnimOwner_b9e0* owner = self->owner;
-    f32 dx = pos.x - owner->x;
-    f32 dy = pos.y - owner->y;
-    f32 dz = pos.z - owner->z;
+    UnkActor* owner = self->owner;
+    f32 dx = pos.x - owner->field_0x44;
+    f32 dy = pos.y - owner->field_0x54;
+    f32 dz = pos.z - owner->field_0x64;
     delta.x = dx;
     delta.y = dy;
     delta.z = dz;
     base::math::CVector2D flat;
     fn_710007b430(&flat, &delta);
     f32 angle = atan2f(flat.y, fabsf(flat.x));
-    PropertyBag* bag = reinterpret_cast<PropertyBag*>(self->owner->animation->field_0x80);
+    PropertyBag* bag =
+        reinterpret_cast<PropertyBag*>(static_cast<UnkAnimationComponent*>(self->owner->field_0x220)->field_0x80);
     f32 degrees = static_cast<f32>(static_cast<f64>(angle * 180.0f) / 3.14159265358979323846);
     fn_710033187c(bag, *reinterpret_cast<const base::global::CStrId*>(g_unk_717273bb60), degrees);
 }

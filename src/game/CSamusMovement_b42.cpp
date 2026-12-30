@@ -8,24 +8,15 @@
 #include "game/UnkBox3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkVec3_sm42.h"
+#include "game/logic/collision/UnkCollisionShape_71009e4988.h"
 #include "types.h"
 
 struct UnkFlagged;
 struct UnkShape;
 
-struct UnkCollider_sm42 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual UnkBox3 vf_0x28(const void* data) const;
-    u8 data[8];  // 0x8
-};
-
 struct UnkShape_sm42 {
     u8 pad_0x0[0x158];
-    UnkCollider_sm42* collider;  // 0x158
+    UnkCollisionShape_71009e4988* collider;  // 0x158
 };
 
 struct UnkEntityMovement_sm42 {
@@ -70,14 +61,14 @@ UnkVec3_sm42 fn_71009e83fc(UnkSamusMovement_sm42* self) {
     if (tracked && (entity = tracked->entity) && self->controller->vf_0x108()) {
         UnkShape_sm42* shape = reinterpret_cast<UnkShape_sm42*>(
             fn_7100976588(reinterpret_cast<UnkFlagged*>(self)));
-        UnkCollider_sm42* collider = shape->collider;
-        UnkBox3 own = collider->vf_0x28(collider->data);
+        UnkCollisionShape_71009e4988* collider = shape->collider;
+        UnkBox3 own = collider->GetBounds(collider->transform);
         f32 own_bottom = own.min.y;
         UnkShape_sm42* other_shape = entity->movement->shape_a;
         if (!other_shape)
             other_shape = entity->movement->shape_b;
-        UnkCollider_sm42* other_collider = other_shape->collider;
-        UnkBox3 other = other_collider->vf_0x28(other_collider->data);
+        UnkCollisionShape_71009e4988* other_collider = other_shape->collider;
+        UnkBox3 other = other_collider->GetBounds(other_collider->transform);
         y = own_bottom - other.min.y;
         x = entity->field_0x37c - self->owner->field_0x37c;
     }

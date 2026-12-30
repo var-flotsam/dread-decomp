@@ -3,19 +3,12 @@
 // destroyed (vf_0x0), the buffer goes back to the allocator at +0x38 (vf_0x48) and the capacity is
 // cleared; then the id at +0x10 is released.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkBreakablePart.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkTileGroupAllocator_A3_b72 {
-    void** vtable;
-
-    void vf_0x48(void* p) {
-        reinterpret_cast<void (*)(UnkTileGroupAllocator_A3_b72*, void*)>(vtable[0x48 / 8])(this, p);
-    }
-};
 
 struct UnkTileGroupRecord_A3_b72 {
     u8 pad_0x0[0x10];
@@ -24,7 +17,7 @@ struct UnkTileGroupRecord_A3_b72 {
     u32 count;                            // 0x20
     u32 capacity;                         // 0x24
     u8 pad_0x28[0x10];
-    UnkTileGroupAllocator_A3_b72* alloc;  // 0x38
+    base::IAllocator* alloc;  // 0x38
 };
 
 void fn_710075da30(UnkTileGroupRecord_A3_b72* self) {
@@ -33,7 +26,7 @@ void fn_710075da30(UnkTileGroupRecord_A3_b72* self) {
             self->data[i].vf_0x0();
         UnkBreakablePart* data = self->data;
         self->count = 0;
-        self->alloc->vf_0x48(data);
+        self->alloc->Free(data);
         self->capacity = 0;
     }
     self->id.Reset();

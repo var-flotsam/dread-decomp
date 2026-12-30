@@ -52,7 +52,7 @@ static inline void MoveEntry(UnkInputEntry_710006d9bc& dst, UnkInputEntry_710006
 }
 
 // The map and its entries as the caller that declares this function names them
-// (src/base/input/UnkInputMap_Remove_b67a1.cpp, where an entry is 0x28 bytes it does not read).
+// (src/base/input/UnkInputMap_Remove_b67a1.cpp).
 struct UnkInputEntryMap_b67a1;
 struct UnkInputEntry_b67a1;
 

@@ -12,6 +12,7 @@
 #include "game/UnkTU1161.h"
 #include "game/UnkVec3Result.h"
 #include "game/navmesh/SNavMeshPath.h"
+#include "reflected/SLogicPathNode.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -71,15 +72,9 @@ struct UnkSwarmRouteScratch_l73cd88 {
     ~UnkSwarmRouteScratch_l73cd88() { fn_71002ad0dc(reinterpret_cast<UnkObject_71002ad0dc*>(this)); }
 };
 
-struct UnkSwarmPathPoint_l73cd88 {
-    void** vtable;
-    u8 pad_0x8[0x18];
-    ~UnkSwarmPathPoint_l73cd88() { reinterpret_cast<void (*)(UnkSwarmPathPoint_l73cd88*)>(vtable[1])(this); }
-};
-
 struct UnkSwarmPath_l73cd88 {
     void** vtable;
-    base::global::CRntVector<UnkSwarmPathPoint_l73cd88> points;  // 0x8
+    base::global::CRntVector<SLogicPathNode> points;  // 0x8
 };
 
 struct UnkSwarmMember_l73cd88 {

@@ -6,17 +6,9 @@
 #include "game/UnkActor.h"
 #include "game/UnkAIComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkFacingSource.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
-
-// The owner's slot at +0x218: vtable slot 0x370 gives its facing direction.
-struct UnkFacing_l10c85c {
-    void** vtable;
-
-    base::math::Vector3 GetFacing() {
-        return reinterpret_cast<base::math::Vector3 (*)(UnkFacing_l10c85c*)>(vtable[0x370 / 8])(this);
-    }
-};
 
 static inline Transform* XformOf(UnkActor* actor) {
     return reinterpret_cast<Transform*>(actor->field_0x38);
@@ -34,9 +26,9 @@ bool fn_710110c85c(UnkAIComponent* self) {
     if (anim && fn_710117b348(anim, fn_7100c3d888()))
         return true;
     UnkActor* owner = self->field_0x30;
-    UnkFacing_l10c85c* facing = static_cast<UnkFacing_l10c85c*>(owner->field_0x218);
+    UnkFacingSource* facing = static_cast<UnkFacingSource*>(owner->field_0x218);
     if (facing) {
-        f32 ownerSign = Sign(facing->GetFacing().x);
+        f32 ownerSign = Sign(facing->vf_0x370().x);
         return ownerSign != Sign(XformOf(target)->GetMatrix().m[2]);
     }
     if (XformOf(owner)->GetAngle().y >= 0.0f && XformOf(target)->GetAngle().y <= 0.0f)

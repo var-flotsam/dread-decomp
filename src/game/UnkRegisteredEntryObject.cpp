@@ -14,37 +14,11 @@ extern void* unk_7101a1d2c0[];  // vtable (reached through the GOT)
 
 namespace {
 
-using base::global::StringPoolEntry;
-using base::global::StringPool;
-
-// A string id defaulting to the pool's empty string; released in two steps, like
-// base::UnkStrIdMember.
-struct UnkEntryId {
-    StringPoolEntry* data;
-
-    UnkEntryId() {
-        data = nullptr;
-        if (!g_string_pool)
-            base::global::EnsureStringPool();
-        data = &g_string_pool->empty;
-    }
-    ~UnkEntryId() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
+using base::global::CStrId;
 
 // A record of the first array: a string id and zero-initialised fields; +0x4c is left as it is.
 struct UnkEntry_0x58 {
-    UnkEntryId id;
+    CStrId id;
     u32 field_0x8[17];
     u32 field_0x4c;
     u64 field_0x50;
@@ -90,7 +64,7 @@ struct UnkRegisteredEntryObject {
     u64 field_0x18;
     u64 field_0x20;
     u32 field_0x28;
-    UnkEntryId id;
+    CStrId id;
     void* handle;
     u32 field_0x40;
     u8 pad_0x44[0x100];

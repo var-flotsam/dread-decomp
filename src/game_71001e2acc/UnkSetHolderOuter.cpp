@@ -3,33 +3,27 @@
 // deleting, which frees the whole object: fn_7100db2514). Restore the holder's vtable, clear the
 // set (fn_7100db3200) and free its storage.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkArrayObject_71002f7850.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2542.h"
 #include "types.h"
 
 extern char unk_7101aa93e8[];
 
-struct UnkSetHolderInner {
-    char* vtable;
-    void* data;
-    u32 count;
-    u32 capacity;
-    u8 pad_0x18[0x10];
-    base::IAllocator* allocator;
-};
+struct UnkSetHolderInner;
 
 struct UnkSetHolderOuterHead {
     u64 field_0x0;
 };
 
-struct UnkSetHolderOuter : UnkSetHolderOuterHead, UnkSetHolderInner {};
+struct UnkSetHolderOuter : UnkSetHolderOuterHead, UnkArrayObject_71002f7850 {};
 
-inline UnkSetHolderOuter* OuterOf(UnkSetHolderInner* self) {
+inline UnkSetHolderOuter* OuterOf(UnkArrayObject_71002f7850* self) {
     return &static_cast<UnkSetHolderOuter&>(*self);
 }
 
 template <bool ResetCapacity>
-inline void DestroyHolder(UnkSetHolderInner* self, UnkSetHolderOuter* o) {
+inline void DestroyHolder(UnkArrayObject_71002f7850* self, UnkSetHolderOuter* o) {
     self->vtable = unk_7101aa93e8 + 0x10;
     fn_7100db3200(&self->data);
     if (void* data = self->data) {
@@ -40,13 +34,15 @@ inline void DestroyHolder(UnkSetHolderInner* self, UnkSetHolderOuter* o) {
     }
 }
 
-void fn_7100db2468(UnkSetHolderInner* self) {
+void fn_7100db2468(UnkSetHolderInner* holder) {
+    auto* self = reinterpret_cast<UnkArrayObject_71002f7850*>(holder);
     UnkSetHolderOuter* o = OuterOf(self);
     asm("" : "+r"(o));
     DestroyHolder<true>(self, o);
 }
 
-void fn_7100db2514(UnkSetHolderInner* self) {
+void fn_7100db2514(UnkSetHolderInner* holder) {
+    auto* self = reinterpret_cast<UnkArrayObject_71002f7850*>(holder);
     UnkSetHolderOuter* o = OuterOf(self);
     DestroyHolder<false>(self, o);
     operator delete(o);

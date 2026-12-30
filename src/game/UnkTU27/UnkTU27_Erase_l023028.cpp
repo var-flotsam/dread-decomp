@@ -5,22 +5,12 @@
 #include <new>
 
 #include "base/global/CStrId.h"
+#include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkTU27.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-using base::global::StringPool;
-
-// A pooled id whose moved-from side is left as the pool's empty string.
-template <StringPool** Pool>
-struct UnkMovedId_l023028 {
-    StringPoolEntry* data;
-
-    UnkMovedId_l023028(UnkMovedId_l023028&& other) : data(other.data) {
-        other.data = &(*Pool)->empty;
-    }
-};
 
 // Copied member by member (the original reloads the source after each store).
 struct UnkRegistryCallback_l023028 {
@@ -51,7 +41,7 @@ struct UnkRegistryEntryHead_l023028 {
 };
 
 struct UnkRegistryEntry_l023028 : UnkRegistryEntryHead_l023028 {
-    UnkMovedId_l023028<&g_string_pool> id;
+    UnkMovedStrId id;
     UnkPathIds_l023028 paths;  // 0x18
     UnkRegistryCallback_l023028 field_0x28;
     UnkRegistryCallback_l023028 field_0x38;

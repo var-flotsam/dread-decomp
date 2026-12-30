@@ -22,6 +22,7 @@
 #include "../../game_s7/PropertyBagS7.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkLuaVec3_b0164.h"
+#include "game/UnkMlogMessage_b42a1.h"
 #include "game/UnkPtrListNode.h"
 #include "game/UnkStrIdHash_b0164.h"
 #include "game/UnkTU0.h"
@@ -86,12 +87,6 @@ struct UnkList_b0164 : base::UnkVtableList<UnkPtrListNode> {
     }
 };
 
-struct UnkEntityA_b0164 {
-    u8 pad_0x0[0x270];
-    void* field_0x270;
-};
-struct UnkInventory;
-
 namespace lua_bind {
 s32 SetItem(lua_State* L) {
     alignas(8) u32 flags;
@@ -99,7 +94,7 @@ s32 SetItem(lua_State* L) {
     const char* second;
     if (!fn_71010c0270(L, "ss", &first, &second))
         return 0;
-    UnkEntityA_b0164* entity;
+    UnkActor* entity;
     {
         UnkGameManager* manager = g_unk_7101d47310;
         u64 key;
@@ -107,17 +102,16 @@ s32 SetItem(lua_State* L) {
         u32 k = g_unk_71727bebb8;
         key = reinterpret_cast<UnkStrIdHash_b0164*>(a.data)->hash;
         flags = k;
-        entity = reinterpret_cast<UnkEntityA_b0164*>(fn_7100debbc8(manager, &key, &flags));
+        entity = reinterpret_cast<UnkActor*>(fn_7100debbc8(manager, &key, &flags));
     }
     if (!entity)
         return 1;
-    void* object = entity->field_0x270;
+    UnkInventory* object = entity->field_0x270;
     if (!object)
         return 1;
     CStrId b(second, true);
     UnkStrIdHandle_b0164 handle(b);
-    fn_7101142a28(static_cast<UnkInventory*>(object), reinterpret_cast<const CGameBBPropID&>(handle), 1.0f, true, true, true,
-                  0.0f);
+    fn_7101142a28(object, reinterpret_cast<const CGameBBPropID&>(handle), 1.0f, true, true, true, 0.0f);
     return 0;
 }
 
@@ -136,10 +130,10 @@ s32 GetItemAmount(lua_State* L) {
     key = reinterpret_cast<UnkStrIdHash_b0164*>(a.data)->hash;
     flags = k;
     s32 result = 0;
-    if (UnkEntityA_b0164* entity = reinterpret_cast<UnkEntityA_b0164*>(fn_7100debbc8(manager, &key,
-                                                                                     &flags))) {
+    if (UnkActor* entity = reinterpret_cast<UnkActor*>(fn_7100debbc8(manager, &key, &flags))) {
         if (entity->field_0x270)
-            result = fn_71010c0b40(L, "f", (double)fn_7101142928(static_cast<UnkInventory*>(entity->field_0x270), reinterpret_cast<const CGameBBPropID&>(handle)));
+            result = fn_71010c0b40(L, "f", (double)fn_7101142928(entity->field_0x270,
+                                                                 reinterpret_cast<const CGameBBPropID&>(handle)));
     }
     return result;
 }
@@ -215,7 +209,7 @@ s32 HasItem(lua_State* L) {
     const char* second;
     if (!fn_71010c0270(L, "ss", &first, &second))
         return 0;
-    UnkEntityA_b0164* entity;
+    UnkActor* entity;
     {
         UnkGameManager* manager = g_unk_7101d47310;
         u64 key;
@@ -223,16 +217,16 @@ s32 HasItem(lua_State* L) {
         u32 k = g_unk_71727bebb8;
         key = reinterpret_cast<UnkStrIdHash_b0164*>(a.data)->hash;
         flags = k;
-        entity = reinterpret_cast<UnkEntityA_b0164*>(fn_7100debbc8(manager, &key, &flags));
+        entity = reinterpret_cast<UnkActor*>(fn_7100debbc8(manager, &key, &flags));
     }
     if (!entity)
         return 1;
-    void* object = entity->field_0x270;
+    UnkInventory* object = entity->field_0x270;
     if (!object)
         return 1;
     CStrId b(second, true);
     UnkStrIdHandle_b0164 handle(b);
-    return fn_71010c0b40(L, "b", fn_71011428bc(static_cast<UnkInventory*>(object), reinterpret_cast<const CGameBBPropID&>(handle)));
+    return fn_71010c0b40(L, "b", fn_71011428bc(object, reinterpret_cast<const CGameBBPropID&>(handle)));
 }
 }  // namespace lua_bind
 
@@ -333,16 +327,6 @@ s32 GetActorComponentVariables(lua_State* L) {
 }
 }  // namespace lua_bind
 
-struct UnkMlogMessage_b0164 {
-    u32 kind;
-    base::global::CStrId text;
-    base::global::CRntVector<base::UnkStrIdMember> args;
-
-    UnkMlogMessage_b0164(const CStrId& t) : kind(0), text(t), args(0xc) {}
-    inline ~UnkMlogMessage_b0164() { args.Free(); }
-};
-
-struct UnkMlogMessage_b42a1;
 void fn_7100e00cc0(UnkGameManager* self, bool flag);
 
 namespace lua_bind {
@@ -351,9 +335,8 @@ s32 SetCooldownFlag(lua_State* L) {
     if (fn_71010c0270(L, "b", &flag)) {
         fn_7100e00cc0(g_unk_7101d47310, flag);
         if (!flag) {
-            UnkMlogMessage_b0164 message(CStrId("#MLOG_COOLDOWN_EVENT", true));
-            fn_7100456b7c(g_unk_7101d47310->field_0x2128,
-                          reinterpret_cast<const UnkMlogMessage_b42a1*>(&message));
+            UnkMlogMessage_b42a1 message(CStrId("#MLOG_COOLDOWN_EVENT", true));
+            fn_7100456b7c(g_unk_7101d47310->field_0x2128, &message);
         }
     }
     return 0;

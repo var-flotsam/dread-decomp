@@ -8,17 +8,15 @@
 #include "../UnkSmRequest_A5_b73.h"
 #include "base/CountedRef.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/ActionInsertRequest.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CAccessPointCommanderComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CCutsceneComponent.h"
 #include "game/CGrabComponent.h"
-#include "game/CSamusInteractMovementState/CParams.h"
 #include "game/CUsableComponent.h"
 #include "game/UnkTU2615.h"
 #include "reflected/CSamusInteractMovementState/CParams.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkInteractRequest.h"
 #include "game/UnkMatrix4_b0233.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1730.h"
@@ -91,41 +89,12 @@ struct UnkMoveTarget_la69c70 {
 };
 static_assert(__builtin_offsetof(UnkMoveTarget_la69c70, machine) == 0x2cf8, "layout");
 
-typedef u64 UnkU64Align4_la69c70 __attribute__((aligned(4)));
-
-// The default request: no action, the default time and start, no insert flags and the mask of all timeline
-// layers.
-static inline ActionInsertRequest DefaultRequest_la69c70() {
-    return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                               base::global::timeline::AllLayers().bits);
-}
-
-// CSamusMovementState::CParams with the access vtable.
-struct UnkAccessParams_la69c70 {
-    void** vtable;
-    ActionInsertRequest request;  // 0x8
-    u32 field_0x38;
-    UnkU64Align4_la69c70 field_0x3c;
-    u32 field_0x44;
-
-    UnkAccessParams_la69c70()
-        : vtable(reinterpret_cast<void**>(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10)),
-          request(DefaultRequest_la69c70()) {
-        field_0x38 = 3;
-        field_0x3c = 0;
-        field_0x44 = 0;
-        vtable = reinterpret_cast<void**>(reinterpret_cast<char*>(g_unk_7101a874c0) + 0x10);
-    }
-    u32 State() { return reinterpret_cast<u32 (*)(UnkAccessParams_la69c70*)>(vtable[3])(this); }
-};
-static_assert(sizeof(UnkAccessParams_la69c70) == 0x48, "layout");
-
 // Hands the movement the transition: the state it names gets the parameters, then is requested.
-static inline void SendParams_la69c70(UnkMoveTarget_la69c70* movement, UnkAccessParams_la69c70* params) {
+static inline void SendParams_la69c70(UnkMoveTarget_la69c70* movement, UnkInteractParams* params) {
     if (!fn_710009d50c(CSamusInteractMovementState::CParams::refl_GetClass(),
                        CSamusMovementState::CParams::refl_GetClass()))
         return;
-    u32 id = params->State();
+    u32 id = params->StateId();
     UnkSmMachine_A5_b73* machine = &movement->machine;
     if (id <= 14) {
         UnkSmState_A5_b73* found;
@@ -220,7 +189,8 @@ void fn_7100a69c70(UnkCommanderUsable_la69c70* self, f32 dt) {
             user->field_0x3b0 = true;
         }
         if (UnkMoveTarget_la69c70* movement = user->movement) {
-            UnkAccessParams_la69c70 params;
+            // CSamusMovementState::CParams with the access vtable.
+            UnkInteractParams params;
             SendParams_la69c70(movement, &params);
         }
         self->field_0xf8 = true;

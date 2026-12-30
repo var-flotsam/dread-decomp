@@ -13,6 +13,7 @@
 #include "game/UnkFxObjectVtable_ovb0041.h"
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkModelManager.h"
+#include "game/UnkRefSlot.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU2739.h"
@@ -20,7 +21,6 @@
 #include "game/UnkTU341.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/UnkRefObject.h"
 #include "reflected/CCharClassProjectileMovement.h"
 #include "reflected/CProjectileMovement.h"
 #include "types.h"
@@ -96,14 +96,6 @@ void fn_7100ac46f0(UnkProjectileFx_ovb0046* self, const base::math::Vector3* at,
 }
 
 
-struct UnkMoveResultRef_ovb0046 {
-    UnkRefObject* ptr = nullptr;
-    void Release() {
-        if (ptr && --ptr->ref_count == 0)
-            ptr->vf_0x10();
-    }
-};
-
 struct UnkMoveOwner_ovb0046 {
     u8 pad_0x0[0x1b5];
     bool frozen;  // 0x1b5
@@ -126,9 +118,9 @@ struct UnkProjectileUpdate_ovb0046 {
     u8 pad_0x554[0x74];
     UnkMoveDef_ovb0046* def;  // 0x5c8
 
-    bool vf_0x2b0(void* a, void* arg, bool b, bool c, UnkMoveResultRef_ovb0046* out) {
+    bool vf_0x2b0(void* a, void* arg, bool b, bool c, UnkRefSlot* out) {
         return reinterpret_cast<bool (*)(UnkProjectileUpdate_ovb0046*, void*, void*, bool, bool,
-                                         UnkMoveResultRef_ovb0046*)>(vtable[0x2b0 / 8])(this, a, arg, b, c, out);
+                                         UnkRefSlot*)>(vtable[0x2b0 / 8])(this, a, arg, b, c, out);
     }
     void vf_0x348(void* at, base::math::Vector3* angle, const void* a, const void* b) {
         reinterpret_cast<void (*)(UnkProjectileUpdate_ovb0046*, void*, base::math::Vector3*, const void*, const void*)>(
@@ -146,7 +138,7 @@ static inline base::math::Vector3* Ptr(const base::math::Vector3& v) { return co
 bool fn_7100ac3efc(UnkProjectileUpdate_ovb0046* self, void* arg) {
     if (self->owner->frozen)
         return false;
-    UnkMoveResultRef_ovb0046 result;
+    UnkRefSlot result = {nullptr};
     bool moved = self->vf_0x2b0(self->field_0x84, arg, false, true, &result);
     result.Release();
     if (!moved)

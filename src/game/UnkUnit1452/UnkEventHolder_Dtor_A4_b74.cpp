@@ -3,38 +3,19 @@
 // +0x1c8), the record at +0x30, then the base (vtable g_unk_7101a85c80, member at +0x18).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "game/UnkObject_7101a86030.h"
 #include "game/UnkTU1449.h"
 #include "game/UnkTU1452.h"
 #include "game/UnkValueEventBase.h"
 #include "game/UnkVtableRecord_0x28.h"
 #include "types.h"
 
-namespace {
-
-struct UnkSlots_A4_b74 : UnkValueEventBase {
-    void* slots[8];
-
-    void Destroy(void** vt) {
-        slots[7] = nullptr;
-        slots[6] = nullptr;
-        slots[5] = nullptr;
-        slots[4] = nullptr;
-        slots[3] = nullptr;
-        slots[2] = nullptr;
-        slots[1] = nullptr;
-        slots[0] = nullptr;
-        DestroyBase(vt);
-    }
-};
-
-}  // namespace
-
 struct UnkEventHolder_A4_b74 : UnkValueEventBase {
     UnkVtableRecord_0x28 field_0x30;
     u8 pad_0x58[0x90];
-    UnkSlots_A4_b74 field_0xe8;
-    UnkSlots_A4_b74 field_0x158;
-    UnkSlots_A4_b74 field_0x1c8;
+    UnkPointerArray_7101a86130 field_0xe8;
+    UnkPointerArray_7101a86130 field_0x158;
+    UnkPointerArray_7101a86130 field_0x1c8;
 };
 static_assert(sizeof(UnkEventHolder_A4_b74) == 0x238, "layout");
 

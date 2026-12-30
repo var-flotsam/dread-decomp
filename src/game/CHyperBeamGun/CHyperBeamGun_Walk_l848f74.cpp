@@ -9,6 +9,7 @@
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkPointers_7100848f74.h"
+#include "game/logic/collision/UnkCollisionShape_7100848390.h"
 #include "game/malloc.h"
 #include "types.h"
 
@@ -57,20 +58,6 @@ static inline void AddLeg(UnkBeamLegs_l848f74* v, const UnkSegment2D& segment) {
     ++v->count;
 }
 
-struct UnkBeamTarget_l848f74 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual bool vf_0x50(const CVector2D& point);  // whether the beam may pass the point
-};
-
 struct UnkBeamWalk_l848f74;
 
 bool fn_7100848f74(UnkBeamWalk_l848f74* state, const UnkNavMeshCell* cell, const u8* side) {
@@ -86,7 +73,9 @@ bool fn_7100848f74(UnkBeamWalk_l848f74* state, const UnkNavMeshCell* cell, const
     if (!fn_71002afea8(cell, side, &segment))
         return false;
 
-    if (walk->field_0x28->vf_0x50(*walk->field_0x0 ? segment.end : segment.start)) {
+    // Slot 0x50 of the shape tests the point; when it returns true, the leg to the point is added.
+    if (reinterpret_cast<UnkCollisionShape_7100848390*>(walk->field_0x28)
+            ->vf_0x50(*walk->field_0x0 ? segment.end : segment.start)) {
         UnkSegment2D leg(*walk->field_0x20, *walk->field_0x0 ? segment.end : segment.start);
         const CVector2D& point = *walk->field_0x0 ? segment.end : segment.start;
         CVector2D& last = *walk->field_0x20;

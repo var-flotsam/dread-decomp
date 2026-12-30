@@ -6,7 +6,6 @@
 #include "base/global/CRntDictionary.h"  // first: its __assert_fail is [[noreturn]]
 
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkNodeOwner.h"
 #include "base/UnkVtableList.h"
 #include "base/file/nx/CDeviceNX.h"
 #include "base/global/CFilePathStrId.h"
@@ -15,6 +14,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGuiValue_71011bd280.h"
+#include "game/UnkPoolList_7101cb5888.h"
 #include "game/UnkTU2732.h"
 #include "game/UnkTU2754.h"
 #include "game/UnkTU39.h"
@@ -26,8 +26,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 
 extern void* g_unk_7101cb5868[];  // the root's vtable
-extern char g_unk_7101cb5888[];
-extern char g_unk_7101cb58a8[];
 
 struct UnkSpriteSheetTag;
 using UnkSpriteSheetMap = base::UnkStrIdHashMap<UnkSpriteSheetTag>;
@@ -45,45 +43,6 @@ void fn_71011b2cf0(UnkRefList_l1b2cf0* self);
 using UnkGuiTextMap_b0209 = base::global::CRntDictionary<CStrId, UnkGuiValue_71011bd280>;
 using UnkGuiTextNode_b0209 = UnkGuiTextMap_b0209::TNode;
 void fn_71011bbe4c(UnkGuiTextNode_b0209* self);
-
-struct UnkWidePoolListBase_b44a3g {
-    char* vtable;
-    u32 count;
-    UnkListNode<0x8>* head;
-    UnkListNode<0x8>* tail;
-    u64 field_0x20;
-    base::IAllocator* allocator;
-    u32 flags;
-
-    ~UnkWidePoolListBase_b44a3g() {
-        vtable = g_unk_7101cb58a8 + 0x10;
-        FreeNodes();
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-    }
-    void FreeNodes() {
-        for (UnkListNode<0x8>* n = head; n;) {
-            UnkListNode<0x8>* next = n->next;
-            allocator->Free(n);
-            n = next;
-        }
-    }
-};
-
-struct UnkWidePoolList_b44a3g : UnkWidePoolListBase_b44a3g {
-    base::BlockPool pool;  // 0x38
-
-    ~UnkWidePoolList_b44a3g() {
-        vtable = g_unk_7101cb5888 + 0x10;
-        pool.ignore_frees = true;
-        FreeNodes();
-        count = 0;
-        __builtin_memset(&head, 0, 0x10);
-        allocator = nullptr;
-    }
-};
-static_assert(sizeof(UnkWidePoolList_b44a3g) == 0x78, "UnkWidePoolList_b44a3g placeholder layout");
 
 // An object owned through a pointer, which is cleared before the object goes.
 template <class T>
@@ -196,7 +155,7 @@ struct UnkGuiManager_l1b2638 {
     UnkMessageList_l1b2638 messages;                         // 0xd68
     u8 pad_0xd98[0x18];
     UnkRefPtr field_0xdb0;
-    UnkWidePoolList_b44a3g message_pool;                     // 0xdb8
+    UnkPoolList_7101cb5888 message_pool;                     // 0xdb8
 
     ~UnkGuiManager_l1b2638() asm("fn_71011b2638");
 };

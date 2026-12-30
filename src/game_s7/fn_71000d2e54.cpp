@@ -1,44 +1,9 @@
 // Copies of fn_7100adbb44 (src/game_aca57c/fn_7100ad2800.cpp), which the binary
 // repeats at other addresses: fn_71000d2e54, fn_71000d4c68, fn_7100a35b54, fn_7100a36a34.
-// The reflected End (and an Erase) of arrays whose elements' destructor is out of line
-// (0x80-byte elements destroyed by fn_7100ad04c4 and moved by fn_7100acf988, 0x40-byte ones
-// destroyed by fn_7100c8a490, 0xa0-byte ones by fn_7100c886c0), and of an array of words.
+// The reflected End of an array of words.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
-#include "game/UnkTU1629.h"
-#include "game/UnkTU2200.h"
 #include "types.h"
-
-template <u32 Size, void (*Destroy)(void*), void (*Move)(void*, void*) = nullptr>
-struct UnkOutOfLineElement {
-    u64 unk_0x0[Size / 8];
-
-    UnkOutOfLineElement(UnkOutOfLineElement&& other) { Move(this, &other); }
-    ~UnkOutOfLineElement() { Destroy(this); }
-};
-
-using UnkElement80 = UnkOutOfLineElement<0x80, fn_7100ad04c4, fn_7100acf988>;
-using UnkElement40 = UnkOutOfLineElement<0x40, fn_7100c8a490>;
-using UnkElementA0 = UnkOutOfLineElement<0xa0, fn_7100c886c0>;
-
-using UnkElement80Iter = base::UnkCollectionIter<UnkElement80>;
-using UnkElement40Iter = base::UnkCollectionIter<UnkElement40>;
-using UnkElementA0Iter = base::UnkCollectionIter<UnkElementA0>;
-
-// Erase: destroys the element at the iterator's index and moves the later ones down.
-template <class T>
-static inline void Erase(base::global::CRntVector<T>* v, const base::UnkCollectionIter<T>* it) {
-    u32 index = it->index;
-    if (index < v->count) {
-        u64 i = index;
-        v->data[i].~T();
-        for (; i < (u32)(v->count - 1); ++i) {
-            new (&v->data[i]) T(static_cast<T&&>(v->data[i + 1]));
-            v->data[i + 1].~T();
-        }
-        v->count = v->count - 1;
-    }
-}
 
 // The End of an array of words.
 using UnkWordIter = base::UnkCollectionIter<u32>;

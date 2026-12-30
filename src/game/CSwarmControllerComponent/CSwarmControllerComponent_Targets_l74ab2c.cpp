@@ -1,26 +1,22 @@
 // CSwarmControllerComponent unit (tools/tu_map.py unit 1163): plays the swarm's pending sound at the mean
 // of the positions gathered for it, then returns every group's member weight and weighted centre.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/core/CAsset.h"
-#include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/snd/SoundHandle.h"
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/UnkArray_fs.h"
+#include "game/UnkAssetLink_7100027118.h"
 #include "game/UnkSwarmRecord_l74b1ec.h"
 #include "game/UnkTU1161.h"
 #include "game/UnkTU2523.h"
-#include "game/UnkTU32.h"
 #include "game/UnkVec3Result.h"
 #include "types.h"
 
 #include <new>
 
 using base::global::CRntVector;
-using base::global::StringPoolEntry;
 using base::math::CVector3D;
 
 struct UnkEntityWithSound;
@@ -36,52 +32,13 @@ struct UnkSwarmCentre_l74ab2c {
 // The player's sound call (src/game/CEntity_2.cpp), as called here: with flags last.
 using UnkPlayAtFn_l74ab2c = base::snd::SoundHandle (*)(UnkEntityWithSound*, const UnkStrIdPathPair*, void*, void*, u32);
 
-// A sound: its id, its file path and the resource they resolve to, each counted.
-struct UnkSound_l74ab2c {
-    StringPoolEntry* id;
-    StringPoolEntry* path;
-    base::core::CAsset* resource;
-
-    UnkSound_l74ab2c() {
-        id = base::global::CStrId::Empty().data;
-        if (&g_string_pool->empty != id)
-            ++id->ref_count;
-        path = g_empty_file_path_id.data;
-        if (&g_file_path_pool->empty != path)
-            ++path->ref_count;
-        resource = nullptr;
-    }
-    UnkSound_l74ab2c(const UnkSound_l74ab2c& other) {
-        id = other.id;
-        if (&g_string_pool->empty != id)
-            ++id->ref_count;
-        path = other.path;
-        if (&g_file_path_pool->empty != path)
-            ++path->ref_count;
-        resource = nullptr;
-        if (base::core::CAsset* r = other.resource) {
-            ++r->ref_count;
-            resource = r;
-        }
-    }
-    ~UnkSound_l74ab2c() { fn_7100026f70(reinterpret_cast<UnkIdPair*>(this)); }
-
-    UnkSound_l74ab2c& operator=(UnkSound_l74ab2c&& other) {
-        fn_7100027118(reinterpret_cast<base::core::CAssetLink*>(this), reinterpret_cast<base::core::CAssetLink*>(&other));
-        return *this;
-    }
-
-    bool IsSet() const { return id != &g_string_pool->empty && path != &g_file_path_pool->empty; }
-};
-static_assert(sizeof(UnkSound_l74ab2c) == 0x18, "UnkSound_l74ab2c layout");
-
 struct UnkSwarmSettings_l74ab2c {
     u8 pad_0x0[0x88];
     s32 field_0x88;  // the most members the second sound is for
     u8 pad_0x8c[0x2a0 - 0x8c];
-    UnkSound_l74ab2c field_0x2a0;  // for a single member
-    UnkSound_l74ab2c field_0x2b8;  // for up to field_0x88 members
-    UnkSound_l74ab2c field_0x2d0;  // otherwise
+    UnkAssetLink_7100027118 field_0x2a0;  // for a single member
+    UnkAssetLink_7100027118 field_0x2b8;  // for up to field_0x88 members
+    UnkAssetLink_7100027118 field_0x2d0;  // otherwise
 };
 static_assert(__builtin_offsetof(UnkSwarmSettings_l74ab2c, field_0x2d0) == 0x2d0, "UnkSwarmSettings_l74ab2c layout");
 
@@ -130,15 +87,15 @@ CRntVector<UnkSwarmRecord_l74b1ec> fn_710074ab2c(UnkSwarmController_l74ab2c* sel
         self->sound_position.x /= n;
         self->sound_position.y /= n;
         self->sound_position.z /= n;
-        UnkSound_l74ab2c sound;
+        UnkAssetLink_7100027118 sound;
         UnkSwarmSettings_l74ab2c* settings;
-        if (self->field_0x258 == 1 && UnkSound_l74ab2c(self->settings->field_0x2a0).IsSet()) {
-            sound = UnkSound_l74ab2c(self->settings->field_0x2a0);
+        if (self->field_0x258 == 1 && UnkAssetLink_7100027118(self->settings->field_0x2a0).IsSet()) {
+            sound = UnkAssetLink_7100027118(self->settings->field_0x2a0);
         } else if (self->field_0x258 >= 2 && self->field_0x258 <= (settings = self->settings)->field_0x88 &&
-                   UnkSound_l74ab2c(settings->field_0x2b8).IsSet()) {
-            sound = UnkSound_l74ab2c(self->settings->field_0x2b8);
-        } else if (UnkSound_l74ab2c(self->settings->field_0x2d0).IsSet()) {
-            sound = UnkSound_l74ab2c(self->settings->field_0x2d0);
+                   UnkAssetLink_7100027118(settings->field_0x2b8).IsSet()) {
+            sound = UnkAssetLink_7100027118(self->settings->field_0x2b8);
+        } else if (UnkAssetLink_7100027118(self->settings->field_0x2d0).IsSet()) {
+            sound = UnkAssetLink_7100027118(self->settings->field_0x2d0);
         }
         reinterpret_cast<UnkPlayAtFn_l74ab2c>(&fn_7100d7c42c)(
             self->owner, reinterpret_cast<const UnkStrIdPathPair*>(&sound), &self->sound_position, nullptr, 0);

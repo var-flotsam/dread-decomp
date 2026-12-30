@@ -11,12 +11,12 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkAIPathSearch.h"
 #include "game/UnkActor.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHitSegmentDelta2D.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "game/behaviortree/UnkSabotoruSearchOut_l675d54.h"
-#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -26,23 +26,10 @@ using base::reflection::ReflectedObject;
 struct UnkChozoRobotSoldierAI_b66a2;
 bool fn_71011074b8(UnkChozoRobotSoldierAI_b66a2* self);
 
-// A counted reference released through the object's slot 0x10.
-struct UnkProbeRef_l6f23c0 {
-    UnkRefObject* p;
-
-    UnkProbeRef_l6f23c0() : p(nullptr) {}
-    ~UnkProbeRef_l6f23c0() {
-        if (UnkRefObject* object = p) {
-            if (--object->ref_count == 0)
-                object->vf_0x10();
-        }
-    }
-};
-
 // A collision hit (0x48 bytes): two references, an id, the point, two vectors and flags.
 struct UnkProbeHit_l6f23c0 {
-    UnkProbeRef_l6f23c0 object;
-    UnkProbeRef_l6f23c0 field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     CVector3D point;
     CVector3D field_0x20;

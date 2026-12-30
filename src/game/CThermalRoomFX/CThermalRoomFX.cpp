@@ -7,26 +7,20 @@
 #include "game/CCharClassActivatableComponent.h"
 #include "game/CComponent.h"
 #include "game/CDemolitionBlockComponent.h"
-#include "types.h"
+#include "reflected/CActivatableComponent.h"
 
 struct UnkStateObject;
 struct UnkNode;
 extern void* g_unk_7101a7b1e0[];
 
-struct UnkThermalRoomFX {
-    void** vtable;
-    u8 pad_0x8[0x38];
-    u8 field_0x40[0x38];
-    bool field_0x78;
-    u32 field_0x7c;
-};
-
-void fn_710087c0a4(UnkThermalRoomFX* self) {
+struct UnkThermalRoomFX;
+void fn_710087c0a4(UnkThermalRoomFX* component) {
+    auto* self = reinterpret_cast<CActivatableComponent*>(component);
     fn_71010c4148(reinterpret_cast<UnkStateObject*>(self));
-    self->vtable = g_unk_7101a7ac20 + 2;
-    fn_71007b1528(reinterpret_cast<char*>(self->field_0x40));
-    self->field_0x78 = false;
-    self->field_0x7c = 0;
-    self->vtable = g_unk_7101a7b1e0 + 2;
+    *reinterpret_cast<void***>(self) = g_unk_7101a7ac20 + 2;
+    fn_71007b1528(reinterpret_cast<char*>(&self->blackboard_ids));
+    self->loaded = false;
+    self->activation = 0.0f;
+    *reinterpret_cast<void***>(self) = g_unk_7101a7b1e0 + 2;
     CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

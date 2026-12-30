@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkBlock_710020c780.h"
 #include "game/UnkSphere.h"
 #include "game/UnkTU223.h"
 #include "game/UnkTU252.h"
@@ -16,44 +17,11 @@
 using base::reflection::CClass;
 using base::reflection::ReflectedObject;
 
-struct UnkSettings_710020c780 {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-    u32 field_0x14;
-    u32 field_0x18;
-    u64 field_0x20;
-    u32 field_0x28;
-    u32 field_0x2c;
-    u32 field_0x30;
-    bool field_0x34;
-    bool field_0x35;
-
-    UnkSettings_710020c780& operator=(const UnkSettings_710020c780& o) {
-        field_0x0 = o.field_0x0;
-        field_0x4 = o.field_0x4;
-        field_0x8 = o.field_0x8;
-        field_0xc = o.field_0xc;
-        field_0x10 = o.field_0x10;
-        field_0x14 = o.field_0x14;
-        field_0x18 = o.field_0x18;
-        field_0x20 = o.field_0x20;
-        field_0x28 = o.field_0x28;
-        field_0x2c = o.field_0x2c;
-        field_0x30 = o.field_0x30;
-        field_0x34 = o.field_0x34;
-        field_0x35 = o.field_0x35;
-        return *this;
-    }
-};
-
 struct UnkSource_710020c780 {
     u8 unk_0x0[0x28];
     f32 field_0x28;
     u8 unk_0x2c[0xc];
-    UnkSettings_710020c780 settings;
+    UnkBlock_710020c780 settings;
     u8 field_0x70;
     u8 unk_0x71[0x7];
     void* field_0x78;
@@ -69,7 +37,7 @@ struct UnkUpdater_710020c780 {
     u8 field_0x80[0x8];  // the start of an embedded UnkSphere (its radius is field_0x88); the calls cast
     f32 field_0x88;
     u8 unk_0x8c[0xc];
-    UnkSettings_710020c780 settings;
+    UnkBlock_710020c780 settings;
     u8 unk_0xd0[0x29];
     bool field_0xf9;
     bool field_0xfa;
@@ -84,8 +52,8 @@ struct UnkUpdater_710020c780 {
     f32 field_0x124;
 
     void vf_0xa8() { reinterpret_cast<void (*)(UnkUpdater_710020c780*)>(vtable[0x15])(this); }
-    void vf_0x30(UnkSettings_710020c780* s) {
-        reinterpret_cast<void (*)(UnkUpdater_710020c780*, UnkSettings_710020c780*)>(vtable[6])(this, s);
+    void vf_0x30(UnkBlock_710020c780* s) {
+        reinterpret_cast<void (*)(UnkUpdater_710020c780*, UnkBlock_710020c780*)>(vtable[6])(this, s);
     }
 };
 

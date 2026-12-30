@@ -10,6 +10,7 @@
 #include "base/snd/SoundSlot.h"
 #include "game/CAbility.h"
 #include "game/CAbilitySonar.h"
+#include "game/UnkActor.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU0.h"
@@ -26,7 +27,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::snd::SoundHandle;
 
-struct UnkActor;
 namespace base::math { struct Vector3; }
 struct UnkXformNode;
 struct UnkSonarEffect_ovb0085;
@@ -44,17 +44,6 @@ struct UnkSpecialEnergyTunable_l335858 {
     f32 field_0x38;
 };
 
-struct UnkSonarOwner_l335858 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0x54 - 0x48];
-    f32 y;  // 0x54
-    u8 pad_0x58[0x64 - 0x58];
-    f32 z;  // 0x64
-
-    CVector3D Position() const { return {x, y, z}; }
-};
-
 struct UnkSonarEnergy_l335858 {
     u8 pad_0x0[0x50];
     CVector2D field_0x50;
@@ -67,7 +56,7 @@ struct UnkSonarEnergyLink_l335858 {
 
 struct UnkSonarHolder_l335858 {
     u8 pad_0x0[0x30];
-    UnkSonarOwner_l335858* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0xe8 - 0x38];
     UnkSonarEnergyLink_l335858* energy;  // 0xe8
 };
@@ -110,7 +99,11 @@ struct UnkAbilitySonar_l335858 {
 };
 static_assert(__builtin_offsetof(UnkAbilitySonar_l335858, field_0x7a0) == 0x7a0, "layout");
 
-static inline SoundHandle PlaySound(void* entry, UnkSonarOwner_l335858* owner) {
+static inline CVector3D Position(const UnkActor* actor) {
+    return {actor->field_0x44, actor->field_0x54, actor->field_0x64};
+}
+
+static inline SoundHandle PlaySound(void* entry, UnkActor* owner) {
     return fn_7101023f04(g_unk_7101d47318, entry, reinterpret_cast<UnkDropPlayer_ovb0208*>(owner), nullptr, 0);
 }
 
@@ -130,8 +123,8 @@ void fn_7100335858(UnkAbilitySonar_l335858* self, s32 mode) {
             energy->field_0x50 = CVector2D{value, value};
         }
     }
-    if (UnkSonarOwner_l335858* owner = self->holder->owner) {
-        CVector3D pos = owner->Position();
+    if (UnkActor* owner = self->holder->owner) {
+        CVector3D pos = Position(owner);
         if (mode != 2) {
             self->field_0x790 = PlaySound(self->field_0x760, owner);
             self->field_0x7a0 = PlaySound(self->field_0x778, owner);
@@ -140,7 +133,7 @@ void fn_7100335858(UnkAbilitySonar_l335858* self, s32 mode) {
             if (UnkSwitchObject* first = self->field_0x398) {
                 fn_7100208a40(first->field_0x28);
                 fn_7100146e60(self->field_0x398, true);
-                SetPosition(self->field_0x398, owner->Position());
+                SetPosition(self->field_0x398, Position(owner));
                 fn_7100146d98(reinterpret_cast<UnkFxObject_ovb0041*>(self->field_0x398),
                               reinterpret_cast<const base::math::Vector3*>(&g_unk_7101648fe0));
                 fn_71003356ac(UnkNoArg(),
@@ -148,7 +141,7 @@ void fn_7100335858(UnkAbilitySonar_l335858* self, s32 mode) {
                               reinterpret_cast<UnkSonarEffectOwner_ovb0085*>(owner));
             }
         }
-        fn_7100d7c828(reinterpret_cast<UnkActor*>(owner), &g_unk_7101648fc0, false);
+        fn_7100d7c828(owner, &g_unk_7101648fc0, false);
         self->field_0x3d0 = g_tunable_ability_sonar.fade_time;
         CVector2D flat;
         fn_710007b430(&flat, &pos);

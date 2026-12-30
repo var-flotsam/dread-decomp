@@ -12,6 +12,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
+#include "engine/UnkGfxSettings.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU258.h"
@@ -25,16 +26,6 @@ using base::math::CVector4D;
 
 struct UnkPooledChainedMap_b0252;
 struct UnkRenderSetup;
-
-// The display settings the caller passes (all optional).
-struct UnkGfxSettings {
-    u32 width;
-    u32 height;
-    f32 scale;  // copied to g_unk_7101a1e758
-    bool field_0xc;
-    u8 height_shift;
-    bool field_0xe;
-};
 
 struct UnkDisplaySize_l2183e0 {
     u32 width;

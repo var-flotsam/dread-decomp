@@ -97,14 +97,6 @@ struct UnkFleeOption_l385798 {
     }
 };
 
-struct UnkFleeDirection_l385798 {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    void Clear() { x = y = z = 0.0f; }
-};
-
 struct UnkFleeCallback_l385798 {
     void* context;
     void* function;
@@ -114,7 +106,7 @@ struct UnkFleeCallback_l385798 {
 
 struct UnkFleeRequestBase_l385798 {
     void** vtable;
-    UnkFleeOption_l385798<UnkFleeDirection_l385798> direction;  // 0x8
+    UnkFleeOption_l385798<CVector3D> direction;                 // 0x8
     UnkFleeOption_l385798<f32> speed;                           // 0x18
     UnkFleeCallback_l385798 callback;                           // 0x20
     bool has_callback;                                          // 0x30
@@ -122,7 +114,7 @@ struct UnkFleeRequestBase_l385798 {
 
     explicit UnkFleeRequestBase_l385798(void** vtable_) {
         speed.Clear();
-        direction.value.Clear();
+        direction.value.x = direction.value.y = direction.value.z = 0.0f;
         direction.Clear();
         callback = UnkFleeCallback_l385798();
         has_callback = false;

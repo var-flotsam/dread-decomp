@@ -15,34 +15,13 @@
 #include "game/UnkListenerOwner.h"
 #include "game/UnkPtrListNode.h"
 #include "game/UnkRefSlot.h"
+#include "game/UnkResetPathId.h"
+#include "game/UnkStrIdField.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU39.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
-#include "base/global/CStrId.h"
 #include "game_s2/WeakHandle.h"
-
-using base::global::StringPoolEntry;
-using base::global::StringPool;
-
-// A string id member of the pool *Pool; its release decrements and tests the count in two steps.
-template <StringPool** Pool>
-struct UnkStrIdField {
-    StringPoolEntry* data;
-
-    void Release() {
-        if (StringPool* pool = *Pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = *Pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
 
 struct UnkLinkList;
 void fn_71009b349c(void* p);
@@ -191,8 +170,8 @@ struct UnkHandlerDerived {
 };
 
 struct UnkResource {
-    UnkStrIdField<&g_string_pool> id;
-    UnkStrIdField<&g_file_path_pool> path;
+    UnkStrIdField id;
+    UnkResetPathId path;
     base::core::CAsset* res;
 
     __attribute__((always_inline)) void Destroy() {
@@ -201,7 +180,7 @@ struct UnkResource {
             if (--r->ref_count == 0)
                 fn_710001737c(r);
         }
-        path.Release();
+        path.Reset();
         id.Release();
     }
 };

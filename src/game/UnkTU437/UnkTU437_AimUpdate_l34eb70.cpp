@@ -16,30 +16,15 @@
 #include "types.h"
 
 
-struct UnkAimMachine_l34eb70 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::UnkUpdatedState* previous, base::UnkUpdatedState* next);
-    virtual void vf_0x28(base::UnkUpdatedState* current, base::UnkUpdatedState* next);
-
-    u64 field_0x8;
-    base::UnkUpdatedState* current;
-    base::UnkUpdatedState* previous;
-    base::UnkCountedArray<base::UnkUpdatedState*, 16> states;
-    u32 pending;
-    bool busy;
-};
-
-static inline bool FindState_l34eb70(UnkAimMachine_l34eb70* self, u32 id, base::UnkUpdatedState*& out) {
+static inline bool FindState_l34eb70(base::UnkUpdatedStateMachine<base::UnkUpdatedState, 4, 5>* self, u32 id,
+                                     base::UnkUpdatedState*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 // Moves to the pending state (none for id 0), then clears the request.
 // CLEANUP(steering): goto: one exit for the unknown id and the transition, as the original branches
-static inline void ApplyPending_l34eb70(UnkAimMachine_l34eb70* self) {
+static inline void ApplyPending_l34eb70(base::UnkUpdatedStateMachine<base::UnkUpdatedState, 4, 5>* self) {
     u32 id = self->pending;
     if (id > 4)
         return;
@@ -78,7 +63,7 @@ done:
 }
 
 // CLEANUP(steering): goto: inlines ApplyPending_l34eb70
-static inline void Update_l34eb70(UnkAimMachine_l34eb70* self, f32 dt) {
+static inline void Update_l34eb70(base::UnkUpdatedStateMachine<base::UnkUpdatedState, 4, 5>* self, f32 dt) {
     self->busy = true;
     ApplyPending_l34eb70(self);
     u32 i = 0;
@@ -132,7 +117,7 @@ struct UnkAim_l34eb70 {
     u8 pad_0x0[0x30];
     UnkAimOwner_l34eb70* owner;  // 0x30
     u8 pad_0x38[0x8];
-    UnkAimMachine_l34eb70 machine;  // 0x40
+    base::UnkUpdatedStateMachine<base::UnkUpdatedState, 4, 5> machine;  // 0x40
     u8 pad_0xf0[0x2b0 - 0xf0];
     UnkAimTunable_l34eb70* tunable;  // 0x2b0
     u8 pad_0x2b8[0x2c0 - 0x2b8];

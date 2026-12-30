@@ -11,6 +11,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkAttack.h"
+#include "game/UnkBlock_7101a25b10.h"
 #include "game/UnkCoreXLink_A2_b73.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
@@ -20,29 +21,6 @@
 using base::reflection::ReflectedObject;
 
 void fn_710060dd9c();
-
-// The kind-5 parameter block (game_s2/UnkParams.h) with its two optional values written out.
-struct UnkThornsParams_l60b9b8 {
-    void** vtable;
-    u64 field_0x8;
-    f32 speed;        // 0x10
-    bool has_speed;   // 0x14
-    u8 pad_0x15[3];
-    f32 delay;        // 0x18
-    bool has_delay;   // 0x1c
-    u8 pad_0x1d[3];
-    u64 field_0x20;
-    u64 field_0x28;
-    u8 field_0x30;
-    u8 pad_0x31[3];
-    u32 kind;         // 0x34
-    u8 pad_0x38;
-    u8 field_0x39;
-    u8 pad_0x3a;
-    u8 field_0x3b;
-    u8 pad_0x3c;
-    u8 field_0x3d;
-};
 
 struct UnkThornsDesc_l60b9b8 {
     u8 pad_0x0[0xec];
@@ -96,20 +74,21 @@ void fn_710060b9b8(UnkNailongThornsAttack_l60b9b8* self) {
     if (fn_710117b348(static_cast<UnkAnimationComponent*>(cls), fn_7100d2b3a8())) {
         UnkSendAction(cls, 0xb3feb6d516806342, 0xf4061ff25a2163d6, 10, base::global::timeline::AllLayers().bits);
         void* target = self->owner->field_0x298;
-        UnkThornsParams_l60b9b8 params;
+        UnkBlock_7101a25b10 params;
         params.field_0x30 = 0;
-        params.field_0x20 = 0;
-        params.field_0x28 = 0;
+        params.field_0x20 = nullptr;
+        params.field_0x28 = nullptr;
         params.vtable = g_unk_7101a25b10 + 2;
-        params.field_0x8 = 0;
+        params.field_0x8.value.x = 0.0f;
+        params.field_0x8.value.y = 0.0f;
         params.field_0x39 = 0;
         params.field_0x3b = 0;
         params.field_0x3d = 0;
-        params.delay = 0.0f;
-        params.kind = 5;
-        params.has_delay = true;
-        params.speed = 1.0f;
-        params.has_speed = true;
+        params.field_0x18 = 0;
+        params.field_0x34 = 5;
+        params.field_0x1c = true;
+        params.field_0x8.value.z = 1.0f;
+        params.field_0x8.has_value = true;
         fn_71006f4b0c(target, &params, 1);
     } else {
         UnkSendAction(cls, 0xcb24643fce5b5852, 0xf4061ff25a2163d6, 2, base::global::timeline::AllLayers().bits);

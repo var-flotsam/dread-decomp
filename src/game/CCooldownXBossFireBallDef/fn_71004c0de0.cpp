@@ -10,23 +10,13 @@
 #include "base/reflection/UnkReflTypeDtors.h"
 #include "base/reflection/UnkReflTypeGlobals.h"
 #include "game/CCooldownXBossFireBallDef.h"
+#include "game/UnkStatics_71004b3200.h"
 #include "game/UnkTUProperty.h"
 #include "reflected/CCooldownXBossFireBallDef.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_71004c0de0 {
-    HeaderIds ids;
-    u8 pad_0x18[0x20];
-    u8 field_0x38[8];
-    u8 pad_0x40[0x130];
-    u8 field_0x170[8];
-    u8 pad_0x178[0x130];
-    u8 field_0x2a8[8];
-    u8 pad_0x2b0[0x130];
-    u8 field_0x3e0[8];
-};
-extern UnkStatics_71004c0de0 g_unk_71726d7350 __attribute__((visibility("hidden")));
+extern UnkStatics_71004b3200 g_unk_71726d7350 __attribute__((visibility("hidden")));
 extern char g_unk_71726d5820[];
 extern char g_unk_71726d5821[];
 extern char g_unk_71726d5822[];

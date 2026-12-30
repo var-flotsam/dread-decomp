@@ -13,6 +13,8 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGrabSpot.h"
+#include "game/UnkObject_7100977c88.h"
+#include "game/UnkShape_7100e4466c.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
 #include "game/UnkVec3Bits.h"
@@ -31,12 +33,6 @@ struct UnkGrabOwner_l50747c {
     UnkActor* owner;  // 0x8
 };
 
-struct UnkMovement_l50747c {
-    void** vtable;
-
-    char* GetBody() { return reinterpret_cast<char* (*)(UnkMovement_l50747c*)>(vtable[0x2a8 / 8])(this); }
-};
-
 struct UnkAI_l50747c {
     void** vtable;
 
@@ -45,17 +41,9 @@ struct UnkAI_l50747c {
     }
 };
 
-struct UnkShapeTest_l50747c {
-    void** vtable;
-
-    bool Contains(const CVector2D* point) {
-        return reinterpret_cast<bool (*)(UnkShapeTest_l50747c*, const CVector2D*)>(vtable[0x50 / 8])(this, point);
-    }
-};
-
 struct UnkTrackerShape_l50747c {
     u8 pad_0x0[0x30];
-    UnkShapeTest_l50747c* shape;  // 0x30
+    UnkShape_7100e4466c* shape;  // 0x30
 };
 
 struct UnkSpotActor_l50747c {
@@ -112,13 +100,13 @@ static inline bool TakeListedSpot(UnkGrabOwner_l50747c* self, UnkEmmyAIState_l50
         auto* tracker = reinterpret_cast<UnkTrackerShape_l50747c*>(fn_710028aca8(target ? target->field_0x10 : nullptr));
         if (!tracker)
             continue;
-        UnkShapeTest_l50747c* shape = tracker->shape;
+        UnkShape_7100e4466c* shape = tracker->shape;
         if (!shape)
             continue;
         const CVector3D position = Pos(self->owner);
         CVector2D flat;
         fn_710007b430(&flat, &position);
-        if (shape->Contains(&flat)) {
+        if (shape->vf_0x50(&flat)) {
             auto* actor = static_cast<UnkSpotActor_l50747c*>(Target(entry->spot_ref)->field_0x10);
             allow = 0;
             spot.head.point = UnkVec3Bits::CopyBits(actor->x, actor->y, actor->z);
@@ -131,7 +119,7 @@ static inline bool TakeListedSpot(UnkGrabOwner_l50747c* self, UnkEmmyAIState_l50
 UnkGrabSpot fn_710050747c(UnkGrabOwner_l50747c* self, f32 a, f32 b, f32 c, bool allow) {
     UnkActor* player = fn_7100d7c990(self->owner);
     void* player_movement = player->field_0x200;
-    UnkMovement_l50747c* movement = static_cast<UnkMovement_l50747c*>(self->owner->field_0x218);
+    UnkObject_7100977c88* movement = static_cast<UnkObject_7100977c88*>(self->owner->field_0x218);
     UnkAI_l50747c* ai = static_cast<UnkAI_l50747c*>(self->owner->field_0x240);
     UnkEmmyAIState_l50747c* state =
         reinterpret_cast<UnkEmmyAIState_l50747c*>(ai && fn_710009d50c(ai->GetClass(), fn_710053b934()) ? ai : nullptr);
@@ -143,10 +131,10 @@ UnkGrabSpot fn_710050747c(UnkGrabOwner_l50747c* self, f32 a, f32 b, f32 c, bool 
         static_cast<char*>(fn_7101177d2c(static_cast<UnkAnimationComponent*>(self->owner->field_0x220),
                                          0xf4061ff25a2163d6)) +
         0x40));
-    UnkMovement_l50747c* current = reinterpret_cast<UnkMovement_l50747c*>(
+    UnkObject_7100977c88* current = reinterpret_cast<UnkObject_7100977c88*>(
         reinterpret_cast<UnkActor*>(fn_7100defcd4(g_unk_7101d47310))->field_0x200);
-    f32 player_speed = fn_7100977c88(current, current->GetBody());
-    f32 speed = fn_7100977c88(movement, movement->GetBody());
+    f32 player_speed = fn_7100977c88(current, current->vf_0x2a8());
+    f32 speed = fn_7100977c88(movement, movement->vf_0x2a8());
 
     if (kind != 10) {
         {

@@ -6,25 +6,15 @@
 #include "game/CRobotAIComponent.h"
 #include "game/CShakernautAIComponent.h"
 #include "game/UnkAttackDtorBase.h"
+#include "game/UnkRefSlot_b49a3.h"
 #include "game/UnkWeakListener.h"
 #include "types.h"
 
 extern void* g_unk_7101a62a50[];  // the first attack's vtable
 
-// A counted reference released on destruction.
-struct UnkShakernautRef_l6ad518 {
-    UnkRefObject* p;
-    ~UnkShakernautRef_l6ad518() {
-        if (UnkRefObject* r = p) {
-            if (--r->ref_count == 0)
-                r->vf_0x10();
-        }
-    }
-};
-
 struct UnkShakernautEntry_l6ad518 {
     u8 pad_0x0[0x18];
-    UnkShakernautRef_l6ad518 ref;  // 0x18
+    UnkRefSlot_b49a3 ref;  // 0x18
 };
 
 struct UnkShakernautAttackA_l6ad518 : UnkAttackDtorBase {

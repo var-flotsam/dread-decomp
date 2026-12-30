@@ -14,11 +14,11 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkCollisionHit48.h"
 #include "game/UnkCollisionNode.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkHitQuery.h"
-#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU363.h"
 #include "game/UnkTU365.h"
@@ -37,48 +37,6 @@ bool fn_7100864e34(UnkCollisionContainer_l864e34* self, u32 mask, UnkShape* shap
 
 // The names of the three colliders used in tunnels, and of the four that touch the target.
 extern const CStrId g_unk_71726e1fe0[4] __attribute__((visibility("hidden")));
-
-// A reference to a counted object (base::RefCounted), released when the count drops to zero.
-struct UnkHitRefA_l54fcd4 {
-    base::RefCounted* ptr;
-
-    UnkHitRefA_l54fcd4() : ptr(nullptr) {}
-    ~UnkHitRefA_l54fcd4() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-struct UnkHitRefB_l54fcd4 {
-    base::RefCounted* ptr;
-
-    UnkHitRefB_l54fcd4() : ptr(nullptr) {}
-    ~UnkHitRefB_l54fcd4() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-// A collision hit (0x48 bytes).
-struct UnkCollisionHit_l54fcd4 {
-    UnkHitRefA_l54fcd4 object;
-    UnkHitRefB_l54fcd4 field_0x8;
-    s32 id;
-    UnkHitVec_l64b884 point;
-    UnkHitVec_l64b884 field_0x20;
-    UnkHitVec_l64b884 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l54fcd4()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkCollisionHit_l54fcd4) == 0x48, "UnkCollisionHit_l54fcd4 layout");
 
 // What the movement reports about the floor's edge.
 struct UnkFloorEdge_l54fcd4 {
@@ -294,7 +252,7 @@ static inline bool IsTargetSlidingInto(UnkActor_l54fcd4* const& actor) {
     UnkStates_l54fcd4* states = TargetOf(actor)->states;
     if (!body || !states)
         return false;
-    UnkHitQuery<UnkCollisionHit_l54fcd4> query;
+    UnkHitQuery<UnkCollisionHit48> query;
     if (!fn_7100864e34(reinterpret_cast<UnkCollisionContainer_l864e34*>(actor->collision), 0x100000, body->shape,
                        body->GetTransform(), &query, 0))
         return false;

@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
+#include "game/UnkAttackList_7100585e38.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -14,41 +15,10 @@ using base::reflection::ReflectedObject;
 
 extern __attribute__((visibility("hidden"))) CStrId g_unk_71726e5730;
 
-struct UnkSlamAttack_l587050;
-
-struct UnkAttackNode_l587050 {
-    u8 pad_0x0[0x8];
-    UnkSlamAttack_l587050* attack;  // 0x8
-    u8 pad_0x10[0x8];
-    UnkAttackNode_l587050* prev;  // 0x18
-    UnkAttackNode_l587050* next;  // 0x20
-};
-
-// The attacks used so far, oldest first.
-struct UnkAttackHistory_l587050 {
-    u32 count;
-    UnkAttackNode_l587050* last;   // 0x8
-    UnkAttackNode_l587050* first;  // 0x10
-
-    // The entry `n` places before the last one (there must be one), walking from the nearer end.
-    UnkAttackNode_l587050* FromEnd(u32 n) {
-        UnkAttackNode_l587050* node;
-        if (n < count / 2) {
-            node = last;
-            for (u32 i = 0; i < n; ++i)
-                node = node->prev;
-        } else {
-            node = first;
-            for (u32 left = count; --left != n;)
-                node = node->next;
-        }
-        return node;
-    }
-};
-
 struct UnkAIComponent_l587050 : ReflectedObject {
     u8 pad_0x8[0x1168];
-    UnkAttackHistory_l587050 history;  // 0x1170
+    // 0x1170: the attacks used so far, the last one at its +0x8
+    UnkAttackList_7100585e38 history;
     u8 pad_0x1188[0x5f8];
     CStrId next_attack;  // 0x1780
 };
@@ -72,7 +42,7 @@ f32 fn_7100587050(UnkSlamAttack_l587050* self) {
     ReflectedObject* object = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71010f6b50())) {
         UnkAIComponent_l587050* ai = static_cast<UnkAIComponent_l587050*>(object);
-        bool usedBefore = ai->history.count >= 2 && ai->history.FromEnd(1)->attack == self;
+        bool usedBefore = ai->history.count >= 2 && ai->history.At(1)->attack == self;
         if (!usedBefore && Random01() <= 0.4f) {
             ai->next_attack = self->def->next_attack;
         } else {

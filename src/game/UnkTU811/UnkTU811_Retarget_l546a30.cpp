@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CBlackboard.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkBlock_7100546a30.h"
 #include "game/UnkTU55.h"
 #include "game/UnkTU811.h"
 #include "game_s2/WeakHandle.h"
@@ -87,32 +88,13 @@ struct UnkEmmyRelaxOwner_b59 {
     UnkActorTarget* field_0x220;
 };
 
-struct UnkEmmyRelaxRecord_b59 {
-    char* field_0x0;
-    u8 pad_0x8[0x4];
-    u32 field_0xc;
-    u32 field_0x10;
-    u32 field_0x14;
-    u8 pad_0x18[0x2];
-    bool field_0x1a;
-    u8 pad_0x1b[0x40 - 0x1b];
-    u8 field_0x40;
-    u8 pad_0x41[0x3];
-    u32 field_0x44;
-    u32 field_0x48;
-    u32 field_0x4c;
-    u32 field_0x50;
-    u32 field_0x54;
-    u32 field_0x58;
-};
-
 struct UnkEmmyRelaxAI_b59 {
     u8 pad_0x0[0x30];
     UnkEmmyRelaxOwner_b59* owner;
     u8 pad_0x38[0x1260 - 0x38];
     CBlackboard blackboard;
     u8 pad_after[0x14b40 - 0x1260 - sizeof(CBlackboard)];
-    UnkEmmyRelaxRecord_b59 field_0x14b40;
+    UnkBlock_7100546a30 field_0x14b40;
 };
 
 // The virtuals the function runs on the component.

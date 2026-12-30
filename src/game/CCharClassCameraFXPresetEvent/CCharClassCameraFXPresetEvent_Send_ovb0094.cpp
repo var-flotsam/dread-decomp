@@ -2,6 +2,7 @@
 // preset (fn_7100cae608).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/UnkActor.h"
 #include "game/UnkEntityPositionWords.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -15,11 +16,6 @@ struct UnkPlayer;
 struct UnkCameraFXState_ovb0094 {
     u8 unk_0x0[0x70];
     s32 mode;  // 0x70
-};
-
-struct UnkCameraFXPlayer_ovb0094 {
-    u8 unk_0x0[0x1b8];
-    UnkCameraFXState_ovb0094* state;  // 0x1b8
 };
 
 struct UnkCameraFXEntity_ovb0094;
@@ -41,11 +37,12 @@ void CCharClassCameraFXPresetEvent_SendPresetWithDirection(UnkCameraFXPresetEven
     u32 last = self->params.field_0x8;
     __builtin_memcpy(&params, &head, sizeof(head));
     params.field_0x8 = last;
-    auto* player = reinterpret_cast<UnkCameraFXPlayer_ovb0094*>(fn_7100dec788(g_unk_7101d47310));
-    if (!player || !player->state)
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (!player || !player->field_0x1b8)
         return;
     auto* entity = reinterpret_cast<UnkEntityPositionWords*>(target);
-    if (reinterpret_cast<void*>(entity) != player && player->state->mode == 2)
+    if (reinterpret_cast<void*>(entity) != player &&
+        static_cast<UnkCameraFXState_ovb0094*>(player->field_0x1b8)->mode == 2)
         return;
     if (entity) {
         u32 x = entity->x;

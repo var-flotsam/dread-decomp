@@ -24,6 +24,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkRecord.h"
+#include "game/UnkRecordArray_7101a70eb0.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSpitVec3_3f3e04.h"
 #include "game/UnkSweep2D.h"
@@ -279,33 +280,6 @@ struct UnkTree;
 struct UnkShape;
 struct UnkMtx44;
 
-static inline void ReleaseRef(UnkRefObject* p) {
-    if (p && --p->ref_count == 0)
-        p->vf_0x10();
-}
-
-// The hits of a collision query (the list of src/game/CLogicDroppedItemManager.cpp).
-struct __attribute__((packed)) UnkBeamHitList_ovb0127 {
-    void** vtable;
-    u32 count;
-    u8 storage[32 * sizeof(UnkRecord)];
-
-    UnkRecord* items() { return reinterpret_cast<UnkRecord*>(storage); }
-
-    UnkBeamHitList_ovb0127() {
-        vtable = g_unk_7101a70eb0 + 2;
-        count = 0;
-    }
-    ~UnkBeamHitList_ovb0127() {
-        vtable = g_unk_7101a70eb0 + 2;
-        for (u64 i = 0; i < count; i++) {
-            ReleaseRef(items()[i].field_0x8);
-            ReleaseRef(items()[i].field_0x0);
-        }
-        count = 0;
-    }
-};
-
 void fn_7100e2f10c(void* manager, UnkShape* shape);
 
 static inline void* HitManager() {
@@ -321,10 +295,10 @@ static inline void* HitManager() {
 void fn_71008481f4(UnkHyperBeamGunHits_ovb0127* self, UnkShape* shape, void* arg) {
     if (!shape)
         return;
-    UnkBeamHitList_ovb0127 hits;
+    UnkRecordArray_7101a70eb0 hits;
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     if (QueryCollisionTreeForTransformedShapeOverlaps(tree, 0x81481, shape, reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680), &hits, 0)) {
-        for (UnkRecord *hit = hits.items(), *end = hit + hits.count; hit != end; ++hit)
+        for (UnkRecord *hit = hits.records(), *end = hit + hits.count; hit != end; ++hit)
             fn_71008472d4(self, reinterpret_cast<UnkBeamHitRecord_ovb0127*>(hit), UnkNoArg(), arg, false);
     }
     fn_7100e2f10c(HitManager(), shape);

@@ -10,44 +10,19 @@
 // placeholders.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
-#include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
-#include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
-#include "game/UnkGroundRequestBase_l99db00.h"
 #include "game/UnkSmMachine_b60.h"
 #include "game/UnkSmOther_b60.h"
 #include "game/UnkSmOwner_b60.h"
 #include "game/UnkSmState_b60.h"
+#include "game/UnkStateParams.h"
 #include "game/UnkTU1450.h"
-#include "game/UnkTU1730.h"
 #include "types.h"
 
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
-
-// The default request: no action, the default time and start, no insert flags and the mask of all timeline
-// layers.
-static inline ActionInsertRequest DefaultRequest_ovb0280() {
-    return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                               base::global::timeline::AllLayers().bits);
-}
-
-struct UnkStandRequest_ovb0280 : UnkGroundRequestBase_l99db00 {
-    ActionInsertRequest params = DefaultRequest_ovb0280();  // 0x8
-    u32 field_0x38;
-    u32 field_0x3c;
-    u32 field_0x40;
-    u32 field_0x44;
-
-    UnkStandRequest_ovb0280() {
-        field_0x38 = 3;
-        __builtin_memset(&field_0x3c, 0, 8);
-        field_0x44 = 0;
-        vtable = g_unk_7101a22d18 + 2;
-    }
-};
 
 struct UnkUnit1452_b56;
 struct UnkUnit1452Owner_b56;
@@ -128,7 +103,7 @@ void fn_710098202c(UnkStandStep_ovb0280* self, void* arg, UnkReflValue* value) {
         grapple->vf_0x1c8(fn_710097f1b8(base), self->field_0xe0);
     }
     if (self->field_0xe0) {
-        UnkStandRequest_ovb0280 req;
+        UnkStateParams req(g_unk_7101a22d18 + 2);
         const CType* t = fn_71009b3854();
         const CType* cur = value->type;
         if (cur && value->by_reference == 0 &&

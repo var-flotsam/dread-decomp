@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "game/UnkBox3.h"
 #include "game/UnkOffset_d5925c.h"
+#include "game/UnkProjectedBox2D_710007b430.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -53,17 +54,6 @@ struct UnkBoundedShape_d5925c {
     virtual void vf_0x18();
     virtual void vf_0x20();
     virtual UnkBox3 GetBounds(const base::math::Matrix44* transform);  // vf_0x28
-};
-
-// A box projected onto the plane.
-struct UnkArea_d5925c {
-    CVector2D min;
-    CVector2D max;
-
-    explicit UnkArea_d5925c(const UnkBox3& box) {
-        fn_710007b430(&min, &box.min);
-        fn_710007b430(&max, &box.max);
-    }
 };
 
 // The collider as this test reads it: its bounds and its shape (+0x158).
@@ -132,9 +122,9 @@ UnkColliderResult fn_7100d5925c(UnkCollider* mover, UnkCollider* target, const C
         to.m[7] = dy + from.m[7];
         to.m[11] = from.m[11] + 0.0f;
 
-        UnkArea_d5925c area(self->shape->GetBounds(&from));
+        UnkProjectedBox2D_710007b430 area(self->shape->GetBounds(&from));
         {
-            UnkArea_d5925c moved(self->shape->GetBounds(&to));
+            UnkProjectedBox2D_710007b430 moved(self->shape->GetBounds(&to));
             area.min.x = area.min.x < moved.min.x ? area.min.x : moved.min.x;
             area.min.y = area.min.y < moved.min.y ? area.min.y : moved.min.y;
             area.max.x = area.max.x > moved.max.x ? area.max.x : moved.max.x;

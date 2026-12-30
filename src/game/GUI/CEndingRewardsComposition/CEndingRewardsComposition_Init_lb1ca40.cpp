@@ -13,6 +13,8 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBlackboard.h"
 #include "game/GUI/CDisplayObjectContainer.h"
+#include "game/GUI/UnkGalleryItem_7100af6b44.h"
+#include "game/GUI/UnkGuiDisplayObject_0x1e8.h"
 #include "game/GUI/UnkListLink_l200790.h"
 #include "game/UnkFreedIdList.h"
 #include "game/UnkGameBlackboard.h"
@@ -46,30 +48,9 @@ struct base::reflection::UnkFieldTraits<UnkRewardListTag_lb1ca40> {
     static const CType* type() { return &g_type_CRntVector_CStrId; }
 };
 
-// A gallery button: a display object container with its id at +0x130.
-struct UnkGalleryButton_lb1ca40 {
-    void** vtable;
-    u8 pad_0x8[0x128];
-    CStrId name;  // 0x130
-
-    // Plays the named state.
-    void PlayState(const char* state) {
-        reinterpret_cast<void (*)(UnkGalleryButton_lb1ca40*, const char*, bool)>(vtable[0x1e8 / 8])(this, state,
-                                                                                                   false);
-    }
-};
-
 struct UnkGallery_lb1ca40 {
     u8 pad_0x0[0x1d0];
     UnkListLink_l200790* children;  // 0x1d0
-};
-
-// A button of the gallery and whether its memory is hidden.
-struct UnkGalleryEntry_lb1ca40 {
-    UnkGuiDisplayObject* button;
-    bool hidden;
-
-    ~UnkGalleryEntry_lb1ca40() {}
 };
 
 struct UnkEndingRewards_lb1ca40 {
@@ -80,8 +61,8 @@ struct UnkEndingRewards_lb1ca40 {
     bool field_0x254;  // every memory is revealed
     bool field_0x255;  // more than one memory is revealed
     u8 pad_0x256[2];
-    CRntVector<UnkGalleryEntry_lb1ca40> entries;  // 0x258
-    CRntVector<s32> revealed;                     // 0x280: the memories revealed just now
+    CRntVector<UnkGalleryItem_7100af6b44> entries;  // 0x258
+    CRntVector<s32> revealed;                       // 0x280: the memories revealed just now
     u8 pad_0x2a8[0x10];
     CRntVector<bool> hidden;  // 0x2b8: one flag per memory, then the secret's
 };
@@ -172,18 +153,18 @@ void CEndingRewardsComposition_InitGalleryFromProfileRewards(UnkEndingRewards_lb
             UnkGuiDisplayObject* object = node->item;
             if (!object || !IfContainer(object))
                 continue;
-            UnkGalleryButton_lb1ca40* button = reinterpret_cast<UnkGalleryButton_lb1ca40*>(object);
             bool is_hidden = *hidden;
-            self->entries.EmplaceBack(UnkGalleryEntry_lb1ca40{object, is_hidden});
-            if (button->name == CStrId("GalleryButton_Secret", true))
+            self->entries.EmplaceBack(
+                UnkGalleryItem_7100af6b44{{reinterpret_cast<GUI::CDisplayObject*>(object), is_hidden}});
+            if (object->field_0x130 == CStrId("GalleryButton_Secret", true))
                 break;
             fn_71011cdce8(object, true);
             fn_71011cdc30(object, true);
             if (is_hidden) {
-                button->PlayState("Memory_Hidden");
+                Call_0x1e8(object, "Memory_Hidden", false);
             } else {
                 ++shown;
-                button->PlayState("Memory_Revealed");
+                Call_0x1e8(object, "Memory_Revealed", false);
             }
         }
     }
@@ -212,13 +193,13 @@ void CEndingRewardsComposition_InitGalleryFromProfileRewards(UnkEndingRewards_lb
     self->field_0x254 = false;
     if (shown < self->field_0x248) {
         // The secret stays hidden until every memory is revealed.
-        UnkGalleryEntry_lb1ca40& secret = Last(self->entries);
+        UnkGalleryItem_7100af6b44& secret = Last(self->entries);
         secret.hidden = true;
-        fn_71011cdce8(secret.button, false);
+        fn_71011cdce8(reinterpret_cast<UnkGuiDisplayObject*>(secret.object), false);
         Last(self->hidden) = true;
     } else {
         self->field_0x254 = true;
-        UnkGalleryEntry_lb1ca40& secret = Last(self->entries);
+        UnkGalleryItem_7100af6b44& secret = Last(self->entries);
         secret.hidden = false;
         bool& secret_hidden = Last(self->hidden);
         bool visited = false;
@@ -229,14 +210,14 @@ void CEndingRewardsComposition_InitGalleryFromProfileRewards(UnkEndingRewards_lb
                 fn_710006d11c(section, &name.id, &visited);
         }
         if (visited) {
-            fn_71011cdce8(secret.button, true);
-            reinterpret_cast<UnkGalleryButton_lb1ca40*>(secret.button)->PlayState("SecretMemory_Revealed");
+            fn_71011cdce8(reinterpret_cast<UnkGuiDisplayObject*>(secret.object), true);
+            Call_0x1e8(reinterpret_cast<UnkGuiDisplayObject*>(secret.object), "SecretMemory_Revealed", false);
         } else if (secret_hidden) {
-            fn_71011cdce8(secret.button, false);
+            fn_71011cdce8(reinterpret_cast<UnkGuiDisplayObject*>(secret.object), false);
             self->revealed.PushBack(self->field_0x248);
         } else {
-            fn_71011cdce8(secret.button, true);
-            reinterpret_cast<UnkGalleryButton_lb1ca40*>(secret.button)->PlayState("SecretMemory_Hidden");
+            fn_71011cdce8(reinterpret_cast<UnkGuiDisplayObject*>(secret.object), true);
+            Call_0x1e8(reinterpret_cast<UnkGuiDisplayObject*>(secret.object), "SecretMemory_Hidden", false);
         }
         secret_hidden = false;
     }

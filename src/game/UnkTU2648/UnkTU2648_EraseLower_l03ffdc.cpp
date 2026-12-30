@@ -5,13 +5,12 @@
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "base/global/StringPool.h"
+#include "game/UnkBuiltId.h"
 #include "game/UnkTU2648.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::StringPoolEntry;
 
 struct UnkIdMap_l03f804;
 struct UnkIdNode_l03f804;
@@ -40,32 +39,11 @@ inline UnkTunableLine LowerCase_l03ffdc(const char* text) {
     return UnkTunableLine(lower);
 }
 
-// A string id built from a string (fn_7100000850), released as CStrId is.
-struct UnkKeyId_l03ffdc {
-    StringPoolEntry* data;
-
-    explicit UnkKeyId_l03ffdc(const CRntString& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, true);
-    }
-    ~UnkKeyId_l03ffdc() {
-        if (base::global::StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 bool fn_710103ffdc(UnkIdMap_l03ffdc* self, const CStrId& key) {
-    UnkKeyId_l03ffdc id(*LowerCase_l03ffdc(key.Text()).Str());
+    UnkBuiltId id(*LowerCase_l03ffdc(key.Text()).Str());
     bool erased = false;
-    if (reinterpret_cast<const UnkMap_l03ffdc*>(self)->FindNode(reinterpret_cast<const CStrId&>(id))) {
-        fn_710103f804(reinterpret_cast<UnkIdMap_l03f804*>(self), reinterpret_cast<const CStrId*>(&id));
+    if (reinterpret_cast<const UnkMap_l03ffdc*>(self)->FindNode(id.id)) {
+        fn_710103f804(reinterpret_cast<UnkIdMap_l03f804*>(self), &id.id);
         erased = true;
     }
     return erased;

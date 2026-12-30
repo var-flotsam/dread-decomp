@@ -2,19 +2,19 @@
 // goes along the animation bone's direction; the collision tree is tried along the middle and along two lines beside
 // it, each of which gets a shot of its own unless something is in the way.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkDestructors.h"
 #include "base/UnkNoArg.h"
 #include "base/math/CVectorOps.h"
-#include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/CShotManager/CTunableShotManager.h"
+#include "game/UnkActor.h"
 #include "game/UnkBeamAnimation_ovb0138.h"
 #include "game/UnkBeamShot_ovb0138.h"
 #include "game/UnkBeamVec_ovb0138.h"
+#include "game/UnkCollisionHit48.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkHyperBeamSoundHandle.h"
@@ -27,7 +27,6 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-using base::math::Vector3;
 using base::reflection::ReflectedObject;
 
 struct UnkGrappleAnswer_b50;
@@ -35,20 +34,6 @@ struct UnkPowerBeamGun_ovb0138;
 struct UnkWideBeamHit_ovb0088;
 
 extern CWideBeamGun::CTunableWideBeam g_tunable_wide_beam;
-
-struct UnkBeamOwner_ovb0138 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-    u8 pad_0x68[0x220 - 0x68];
-    ReflectedObject* animation;  // 0x220
-    void* field_0x228;
-    u8 pad_0x230[0x2b0 - 0x230];
-    void* field_0x2b0;
-};
 
 // The gun's virtual table as far as it is called here (the class in include/reflected/ has no such slots).
 struct UnkWideBeamGun_l868f00 {
@@ -106,7 +91,7 @@ struct UnkWideBeamGun_l868f00 {
     virtual u32 vf_0x198();
 
     u8 pad_0x8[0x10];
-    UnkBeamOwner_ovb0138* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x1874 - 0x20];
     u32 field_0x1874;
     u8 pad_0x1878[0x8];
@@ -119,42 +104,10 @@ bool fn_71008538e8(UnkPowerBeamGun_ovb0138* self, UnkBeamShot_ovb0138* shot, con
 // Whether the hit is on a breakable tile in state 1; the first argument is not read.
 bool fn_7100869734(UnkNoArg, UnkWideBeamHit_ovb0088* hit);
 
-// A reference to a counted object, released when the count drops to zero.
-template <int N>
-struct UnkHitRef_l868f00 {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l868f00() : ptr(nullptr) {}
-    ~UnkHitRef_l868f00() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-// A collision hit (0x48 bytes).
-struct UnkCollisionHit_l868f00 {
-    UnkHitRef_l868f00<0> object;
-    UnkHitRef_l868f00<1> field_0x8;
-    s32 id;
-    Vector3 point;
-    Vector3 field_0x20;
-    Vector3 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l868f00()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkCollisionHit_l868f00) == 0x48, "UnkCollisionHit_l868f00 layout");
-
 // The segment query's callback object: the closest hit so far and the segment's origin.
 struct UnkSegmentHitQuery_l868f00 {
     void** vtable;
-    UnkCollisionHit_l868f00 hit;
+    UnkCollisionHit48 hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;
@@ -225,10 +178,10 @@ bool fn_7100868f00(UnkWideBeamGun_l868f00* self, UnkBeamShot_ovb0138* shot) {
     if (!self->owner || !self->vf_0x48())
         return false;
     self->field_0x1880 = false;
-    UnkBeamOwner_ovb0138* owner = self->owner;
-    const f32 x = owner->x;
-    const f32 y = owner->y;
-    const f32 z = owner->z;
+    UnkActor* owner = self->owner;
+    const f32 x = owner->field_0x44;
+    const f32 y = owner->field_0x54;
+    const f32 z = owner->field_0x64;
     CVector3D pos;
     pos.x = x;
     pos.y = y;
@@ -242,7 +195,7 @@ bool fn_7100868f00(UnkWideBeamGun_l868f00* self, UnkBeamShot_ovb0138* shot) {
     dir.y = 0.0f;
     dir.z = 0.0f;
     u32 id = 0;
-    if (ReflectedObject* animation = self->owner->animation) {
+    if (auto* animation = static_cast<ReflectedObject*>(self->owner->field_0x220)) {
         if (fn_710009d50c(animation->refl_GetDynamicClass(), fn_7100713bb0()))
             id = static_cast<UnkBeamAnimation_ovb0138*>(animation)->field_0x530;
         fn_710034f54c(self->owner->field_0x2b0, id, reinterpret_cast<UnkBeamVec_ovb0138*>(&dir));

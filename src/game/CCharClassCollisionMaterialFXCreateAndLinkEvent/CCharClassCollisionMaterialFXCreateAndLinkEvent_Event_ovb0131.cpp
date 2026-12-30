@@ -6,6 +6,7 @@
 // fn_7100ba0d14, which links the event to the actor's FX (its +0x280, fn_7101154738) unless the event's
 // effect path (+0x20) is one of the two ground landing effects (function-local static paths).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
@@ -14,8 +15,6 @@
 #include "types.h"
 
 using base::global::StringPoolEntry;
-using base::global::StringPool;
-
 
 struct UnkMaterialFXEvent_ovb0131 {
     char* vtable;
@@ -36,27 +35,6 @@ void fn_7100ba0ef4(UnkMaterialFXEvent_ovb0131* self) {
     fn_7100067ed4(self);
 }
 
-template <StringPool** Pool>
-struct UnkCopiedId_ovb0131 {
-    StringPoolEntry* data;
-
-    UnkCopiedId_ovb0131& operator=(const UnkCopiedId_ovb0131& other) {
-        if (data != other.data) {
-            StringPoolEntry* d = other.data;
-            StringPool* pool = *Pool;
-            if (d != &pool->empty)
-                ++d->ref_count;
-            if (data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0)
-                    StringPool_Release(pool, data);
-            }
-            data = d;
-        }
-        return *this;
-    }
-};
-
 struct UnkMaterialFXBlock_ovb0131 {
     u32 words[7];
 };
@@ -64,14 +42,14 @@ struct UnkMaterialFXBlock_ovb0131 {
 struct UnkMaterialFXEventData_ovb0131 {
     void* vtable;
     u32 field_0x8;
-    UnkCopiedId_ovb0131<&g_string_pool> a;     // 0x10
+    base::UnkStrIdMemberOf<g_string_pool> a;  // 0x10
     u32 field_0x18;
-    UnkCopiedId_ovb0131<&g_file_path_pool> path;  // 0x20
+    base::UnkStrIdMemberOf<g_file_path_pool> path;  // 0x20
     u32 field_0x28;
-    UnkCopiedId_ovb0131<&g_string_pool> b;     // 0x30
+    base::UnkStrIdMemberOf<g_string_pool> b;  // 0x30
     u64 field_0x38;
     UnkMaterialFXBlock_ovb0131 block;             // 0x40
-    UnkCopiedId_ovb0131<&g_string_pool> c;     // 0x60
+    base::UnkStrIdMemberOf<g_string_pool> c;  // 0x60
     u64 field_0x68;
 };
 

@@ -2,34 +2,21 @@
 // repeats at other addresses: fn_71004a8988, fn_71004be4e0, fn_71004be9a0, fn_71005da2ac, fn_71004a84c8,
 // fn_7100d43390, fn_71005e306c, fn_71005e352c and fn_71005ee558.
 // Equality of two reflected values holding an id and a list of 64-bit ids, each member inline or
-// (mode 2) through a pointer, used as a type descriptor's compare.
+// (state 2) through a pointer, used as a type descriptor's compare.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "game/UnkIdVec.h"
+#include "base/UnkCollectionIter.h"
+#include "base/global/CRntVector.h"
 #include "types.h"
 
-// Each member is held inline or, in mode 2, through a pointer.
-struct UnkHolder_4a8988 {
-    union {
-        u32 value;
-        const u32* ptr;
-    } id;
-    union {
-        UnkIdVec value;
-        const UnkIdVec* ptr;
-    } list;
-    u8 pad[0x30 - 0x18];
-    u32 mode;
-    const u32& Id() const { return mode == 2 ? *id.ptr : id.value; }
-    const UnkIdVec& List() const { return mode == 2 ? *list.ptr : list.value; }
-};
+using base::global::CRntVector;
 
 static inline bool Equal(const void* a_, const void* b_) {
-    const UnkHolder_4a8988* a = static_cast<const UnkHolder_4a8988*>(a_);
-    const UnkHolder_4a8988* b = static_cast<const UnkHolder_4a8988*>(b_);
-    if (a->Id() != b->Id())
+    auto* a = static_cast<const base::UnkIterValue<CRntVector<u64>>*>(a_);
+    auto* b = static_cast<const base::UnkIterValue<CRntVector<u64>>*>(b_);
+    if (a->Index() != b->Index())
         return false;
-    const UnkIdVec& x = a->List();
-    const UnkIdVec& y = b->List();
+    const CRntVector<u64>& x = a->Element();
+    const CRntVector<u64>& y = b->Element();
     if (x.count != y.count)
         return false;
     for (u64 i = 0; i < x.count; i++)

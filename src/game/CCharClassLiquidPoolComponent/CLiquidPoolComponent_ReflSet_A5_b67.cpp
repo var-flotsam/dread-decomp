@@ -11,8 +11,6 @@
 
 using base::global::CFilePathStrId;
 using base::global::CRntString;
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 using base::reflection::UnkReflValue;
 
 void CModelUpdaterComponent_ReleaseModelAndApplyPath(void* object, const void* path, const CRntString* modifiers);
@@ -21,25 +19,6 @@ struct UnkPathData_A5_b67 {
     u8 pad_0x0[0x10];
     u8 path[0x34];
     s32 count;
-};
-
-// CStrId's copy assignment (base/global/CStrId.h) on the file-path pool.
-struct UnkPathId_A5_b67 : base::global::FilePathStrIdBase {
-    UnkPathId_A5_b67& operator=(const UnkPathId_A5_b67& other) {
-        if (data != other.data) {
-            StringPoolEntry* d = other.data;
-            StringPool* pool = g_file_path_pool;
-            if (d != &pool->empty)
-                ++d->ref_count;
-            if (data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0)
-                    StringPool_Release(pool, data);
-            }
-            data = d;
-        }
-        return *this;
-    }
 };
 
 struct UnkLiquidOwner_A5_b67 {
@@ -51,7 +30,7 @@ struct UnkLiquidPool_A5_b67 {
     u8 pad_0x0[0x30];
     UnkLiquidOwner_A5_b67* owner;
     u8 pad_0x38[0xbe0];
-    UnkPathId_A5_b67 path;  // 0xc18
+    CFilePathStrId path;  // 0xc18
 };
 
 static inline void* ArgPtr_A5_b67(UnkReflValue* arg) {
@@ -67,7 +46,7 @@ static inline void* ArgPtr_A5_b67(UnkReflValue* arg) {
 
 UnkReflValue fn_710090396c(void*, char* obj, UnkReflValue* const* args) {
     auto* self = static_cast<UnkLiquidPool_A5_b67*>(reinterpret_cast<base::reflection::UnkReflTypedPtr*>(obj)->ptr);
-    const UnkPathId_A5_b67* value = static_cast<const UnkPathId_A5_b67*>(ArgPtr_A5_b67(args[0]));
+    const CFilePathStrId* value = static_cast<const CFilePathStrId*>(ArgPtr_A5_b67(args[0]));
     self->path = *value;
     if (self->owner) {
         if (void* object = self->owner->object) {

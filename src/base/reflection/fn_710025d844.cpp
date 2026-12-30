@@ -6,24 +6,12 @@
 
 #include <new>
 
-#include "base/global/CRntVector.h"
-#include "types.h"
+#include "base/UnkVector_710025d844.h"
 
-struct UnkVector_0xf {
-    void* data = nullptr;
-    u32 count = 0;
-    u32 capacity = 0;
-    u32 step = 10;
-    bool field_0x14 = true;
-    u32 flags = 0xf;
-    base::IAllocator* allocator = GetDefaultAllocator();
-};
-static_assert(sizeof(UnkVector_0xf) == 0x28, "UnkVector_0xf layout");
-
-void fn_710025d844(void* p) { new (p) UnkVector_0xf(); }
+void fn_710025d844(void* p) { new (p) UnkVector_710025d844(); }
 
 // Identical copies: fn_7100ca96d8, fn_710104eca8.
-void fn_7100ca96d8(void* p) { new (p) UnkVector_0xf(); }
-void fn_710104eca8(void* p) { new (p) UnkVector_0xf(); }
+void fn_7100ca96d8(void* p) { new (p) UnkVector_710025d844(); }
+void fn_710104eca8(void* p) { new (p) UnkVector_710025d844(); }
 
-void fn_71000e20d0(void* p) { new (p) UnkVector_0xf(); }
+void fn_71000e20d0(void* p) { new (p) UnkVector_710025d844(); }

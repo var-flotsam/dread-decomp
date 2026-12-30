@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "game/CFXComponent.h"
 #include "game/UnkBox3.h"
+#include "game/logic/collision/UnkCollisionShape_71009e4988.h"
 #include "types.h"
 
 struct UnkWorld;
@@ -14,21 +15,11 @@ struct UnkPart;
 
 using base::math::CVector3D;
 
-struct UnkRayShape_ovb0126 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual UnkBox3 vf_0x28(void* data);
-    u8 field_0x8[8];
-};
-
 struct UnkRayCollider_ovb0126 {
     u8 pad_0x0[0x6a];
     bool field_0x6a;
     u8 pad_0x6b[0x158 - 0x6b];
-    UnkRayShape_ovb0126* shape;
+    UnkCollisionShape_71009e4988* shape;
 };
 
 struct UnkRayObject_ovb0126 {
@@ -61,10 +52,10 @@ void fn_71006b4594(UnkRayAttack_ovb0126* self) {
     asm("" : "+r"(world));
     if (!collider || !world)
         return;
-    UnkRayShape_ovb0126* shape = collider->shape;
+    UnkCollisionShape_71009e4988* shape = collider->shape;
     if (!shape || !collider->field_0x6a)
         return;
-    UnkBox3 box = shape->vf_0x28(shape->field_0x8);
+    UnkBox3 box = shape->GetBounds(shape->transform);
     f32 top = box.max.y;
     CVector3D position;
     position.x = (box.min.x + box.max.x) * 0.5f;

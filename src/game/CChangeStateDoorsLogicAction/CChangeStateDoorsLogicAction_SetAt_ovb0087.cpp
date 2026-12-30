@@ -10,49 +10,18 @@
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
-#include "game/CCentralUnitAIComponent.h"
 #include "game/CChangeStateDoorsLogicAction.h"
-#include "game/UnkTU341.h"
+#include "game/UnkFlatLink_7101a33fa0.h"
 #include "types.h"
 
-struct UnkDoorSet_ovb0087 {
-    void* vtable;
-    ErasedValue* list_data;  // 0x8, an ErasedValueVector written as flat members
-    u32 list_count;
-    u32 list_capacity;
-    u32 list_step;
-    bool list_grow;
-    u32 list_flags;
-    base::IAllocator* list_allocator;
-    u32 field_0x30;
-    base::CountedRef owner;  // 0x38
-
-    ErasedValueVector* List() { return reinterpret_cast<ErasedValueVector*>(&list_data); }
-    const ErasedValueVector* List() const { return reinterpret_cast<const ErasedValueVector*>(&list_data); }
-
-    UnkDoorSet_ovb0087() {
-        vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10;
-        list_data = nullptr;
-        list_count = 0;
-        list_capacity = 0;
-        list_step = 10;
-        list_grow = true;
-        list_flags = 0xf;
-        list_allocator = GetDefaultAllocator();
-        field_0x30 = 0;
-        vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
-        owner.ptr = nullptr;
-    }
-};
-
-struct UnkDoorSetElem_ovb0087 : UnkDoorSet_ovb0087 {
+struct UnkDoorSetElem_ovb0087 : UnkFlatLink_7101a33fa0 {
     u32 field_0x40;
 
     void Assign(const UnkDoorSetElem_ovb0087& other) {
-        const base::CountedRef* src = &other.owner;
-        fn_710031d208(&owner, src);
+        const base::CountedRef* src = &other.field_0x38;
+        fn_710031d208(&field_0x38, src);
         field_0x30 = other.field_0x30;
-        fn_710023b29c(List(), other.List());
+        fn_710023b29c(Vector(), other.Vector());
         field_0x40 = other.field_0x40;
     }
 };
@@ -89,11 +58,11 @@ struct UnkDoorSetVector_ovb0087 {
 void fn_7100a3b374(UnkDoorSetVector_ovb0087* self, const u32* index, const UnkDoorSetElem_ovb0087* value) {
     u32 i = *index;
     self->GrowTo(i);
-    const base::CountedRef* src = &value->owner;
+    const base::CountedRef* src = &value->field_0x38;
     UnkDoorSetElem_ovb0087* e = &self->data[i];
-    fn_710031d208(&e->owner, src);
+    fn_710031d208(&e->field_0x38, src);
     e->field_0x30 = value->field_0x30;
-    fn_710023b29c(e->List(), value->List());
+    fn_710023b29c(e->Vector(), value->Vector());
     e->field_0x40 = value->field_0x40;
 }
 
@@ -102,18 +71,18 @@ void fn_7100a3b4e0(UnkDoorSetVector_ovb0087* self, const u32* index, UnkDoorSetE
     u32 i = *index;
     self->GrowTo(i);
     UnkDoorSetElem_ovb0087* data = self->data;
-    const base::CountedRef* src = &value->owner;
+    const base::CountedRef* src = &value->field_0x38;
     UnkDoorSetElem_ovb0087* e = &data[i];
-    fn_710031d208(&e->owner, src);
-    ErasedValueVector* list = value->List();
+    fn_710031d208(&e->field_0x38, src);
+    ErasedValueVector* list = value->Vector();
     e->field_0x30 = value->field_0x30;
-    fn_710023b29c(e->List(), list);
+    fn_710023b29c(e->Vector(), list);
     value->field_0x30 = 0;
     fn_7100ad3588(list);
-    if (base::RefCounted* p = value->owner.ptr) {
+    if (base::RefCounted* p = value->field_0x38.ptr) {
         if (--p->ref_count == 0)
             p->Delete();
-        value->owner.ptr = nullptr;
+        value->field_0x38.ptr = nullptr;
     }
     data[i].field_0x40 = value->field_0x40;
 }

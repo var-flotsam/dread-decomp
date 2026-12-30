@@ -73,6 +73,7 @@
 #include "base/UnkStrPair.h"
 #include "base/UnkFileReader.h"
 #include "game/UnkPlayer.h"
+#include "game/UnkSubAreaRecord_0x188.h"
 
 using base::global::CFilePathStrId;
 using base::global::CRntString;
@@ -170,13 +171,6 @@ struct UnkSubAreaObjectPtr {
         if (p)
             p->vf_0x8();
     }
-};
-
-// A 0x188-byte record destroyed out of line.
-struct UnkSubAreaRecord_0x188;
-struct UnkSubAreaRecord_0x188 {
-    u8 data[0x188];
-    ~UnkSubAreaRecord_0x188() { fn_7100faa3d8(this); }
 };
 
 // An owned id set (src/game_s7/fn_7100ef1e1c.cpp destroys one), deleted when released.

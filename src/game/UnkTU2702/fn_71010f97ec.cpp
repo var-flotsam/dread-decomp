@@ -28,19 +28,6 @@ struct UnkNode_l0f97ec {
     UnkNode_l0f97ec* next;
 };
 
-struct UnkNodeAllocator_l0f97ec {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void Free(void* node);  // vf_0x48
-};
-
 struct UnkTeamFlags_l0f97ec {
     u8 pad_0x0[0xc4];
     bool field_0xc4;
@@ -53,7 +40,7 @@ struct UnkAIComponent_l0f97ec {
     u32 count;                           // +0x1528
     UnkNode_l0f97ec* head;               // +0x1530
     UnkNode_l0f97ec* tail;               // +0x1538
-    UnkNodeAllocator_l0f97ec* allocator; // +0x1540
+    base::IAllocator* allocator;         // +0x1540
     u8 pad_0x1548[0xc8];
     UnkTeamFlags_l0f97ec* field_0x1610;
     u8 pad_0x1618[0x1e0];

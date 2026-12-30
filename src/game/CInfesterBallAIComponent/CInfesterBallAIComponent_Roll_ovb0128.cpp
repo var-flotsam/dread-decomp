@@ -10,6 +10,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/UnkPolygon2D.h"
 #include "game/CInfesterBallAIComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -159,36 +160,25 @@ void CInfesterBallAIComponent_StartMovingToPoint(UnkInfesterBallAI_ovb0128* self
     fn_71005d1be4(self, 0x94c9351292223983);
 }
 
-// Whether the point ahead of the owner (its position plus the direction at +0x14778 times twice the
-// owner's +0x37c) lies in the shape of the central unit's tracked component.
-struct UnkInfesterBallOwner_ovb0128 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-    u8 pad_0x68[0x37c - 0x68];
-    f32 radius;  // 0x37c
-};
-
 struct UnkInfesterBallShapeAI_ovb0128 {
     u8 pad_0x0[0x30];
-    UnkInfesterBallOwner_ovb0128* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14778 - 0x38];
     base::math::CVector2D direction;  // 0x14778
 };
 
+// Whether the point ahead of the owner (its position plus the direction at +0x14778 times twice the
+// owner's +0x37c) lies in the shape of the central unit's tracked component.
 bool CInfesterBallAIComponent_IsPointAheadInShape(UnkInfesterBallShapeAI_ovb0128* self) {
     return CentralShapeTest_A3_b70([self] {
-        UnkInfesterBallOwner_ovb0128* owner = self->owner;
-        f32 px = owner->x;
-        f32 py = owner->y;
-        f32 pz = owner->z;
+        UnkActor* owner = self->owner;
+        f32 px = owner->field_0x44;
+        f32 py = owner->field_0x54;
+        f32 pz = owner->field_0x64;
         f32 dx = self->direction.x;
         f32 dy = self->direction.y;
         f32 dz = 0.0f;
-        f32 k = owner->radius + owner->radius;
+        f32 k = owner->field_0x37c + owner->field_0x37c;
         f32 ox = dx * k;
         f32 oy = dy * k;
         f32 oz = dz * k;

@@ -5,6 +5,7 @@
 // destructor runs (fn_71010c4194).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
+#include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CFrozenPlatformComponent.h"
@@ -13,27 +14,9 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-// A type-erased callback: storage and the manager that destroys it.
-struct UnkCallbackManager_b0119 {
-    u8 pad_0x0[0x40];
-    void (*destroy)(void* callback);  // 0x40
-};
-
-struct UnkCallback_b0119 {
-    u64 storage;
-    UnkCallbackManager_b0119* manager;
-
-    ~UnkCallback_b0119() {
-        if (manager) {
-            manager->destroy(this);
-            manager = nullptr;
-        }
-    }
-};
-
 struct UnkCallbackList_b0119 {
     void** vtable;
-    base::global::CRntVector<UnkCallback_b0119> path;  // +0x8
+    base::global::CRntVector<ErasedValue> path;  // +0x8
     u8 pad_0x30[0x8];
     UnkRefObject* ref;  // +0x38
 };

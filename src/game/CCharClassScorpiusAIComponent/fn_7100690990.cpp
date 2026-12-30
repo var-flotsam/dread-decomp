@@ -4,20 +4,12 @@
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharClassScorpiusAIComponent.h"
+#include "game/UnkStatics_7100690990.h"
 #include "game/UnkTUProperty.h"
 #include "base/reflection/TypeObject.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_7100690990 {
-    HeaderIds ids;
-    StrIdBase field_0x18;
-    StrIdBase field_0x20;
-    u8 pad_0x28[0x10];
-    u8 field_0x38[8];
-    u8 pad_0x40[0x130];
-    u8 field_0x170[8];
-};
 extern UnkStatics_7100690990 g_unk_7172703f08 __attribute__((visibility("hidden")));
 enum class EForceOpticCamouflageMode : s32;
 template <> UnkEnumType base::reflection::TypeObject<EForceOpticCamouflageMode, UnkEnumType>::object asm("g_type_EForceOpticCamouflageMode");

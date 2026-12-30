@@ -15,6 +15,7 @@
 #include "game/UnkWaterLevel_b57.h"
 #include "game/animtree/CAnimTreeControl.h"
 #include "game/animtree/CBoneControl.h"
+#include "game/animtree/UnkBoneControl_71002e2958.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -33,18 +34,6 @@ struct UnkMineOwner_l57d518 {
     void* model;                // 0x228
     u8 pad_0x230[0x37c - 0x230];
     f32 radius;  // 0x37c
-};
-
-// The bone control: its key at +0x50; vf_0x78 applies its matrix.
-struct UnkBoneControl_l57d518 {
-    void** vtable;
-    u8 pad_0x8[0x50 - 0x8];
-    u8 key[8];  // 0x50
-
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkBoneControl_l57d518*)>(vtable[0])(this);
-    }
-    void vf_0x78() { reinterpret_cast<void (*)(UnkBoneControl_l57d518*)>(vtable[0x78 / 8])(this); }
 };
 
 struct UnkMineSource_l57d518 {
@@ -71,12 +60,12 @@ struct UnkFulmiteBellyMine_l57d518 {
 };
 static_assert(__builtin_offsetof(UnkFulmiteBellyMine_l57d518, spin) == 0x146c8, "layout");
 
-inline UnkBoneControl_l57d518* FindBoneControl(UnkFulmiteBellyMine_l57d518* self) {
+inline UnkBoneControl_71002e2958* FindBoneControl(UnkFulmiteBellyMine_l57d518* self) {
     UnkAnimTree_l57d518* tree = self->owner->tree;
     if (!tree)
         return nullptr;
-    UnkBoneControl_l57d518* control =
-        reinterpret_cast<UnkBoneControl_l57d518*>(fn_71002d57ac(tree->controls, g_unk_71726e4758));
+    UnkBoneControl_71002e2958* control =
+        reinterpret_cast<UnkBoneControl_71002e2958*>(fn_71002d57ac(tree->controls, g_unk_71726e4758));
     if (!control)
         return nullptr;
     return fn_710009d50c(control->vf_0x0(), fn_71002e2544()) ? control : nullptr;
@@ -87,7 +76,7 @@ inline void RotateMatrix_l57d518(base::math::Matrix44* matrix, const CVector3D& 
 }
 
 void fn_710057d518(UnkFulmiteBellyMine_l57d518* self, f32 distance) {
-    UnkBoneControl_l57d518* control = FindBoneControl(self);
+    UnkBoneControl_71002e2958* control = FindBoneControl(self);
     if (!control)
         return;
 
@@ -108,8 +97,9 @@ void fn_710057d518(UnkFulmiteBellyMine_l57d518* self, f32 distance) {
 
     UnkWaterLevel_b57 level = fn_71002e2958(reinterpret_cast<UnkWaterEntry_b57*>(control));
     base::math::Matrix44* matrix = reinterpret_cast<base::math::Matrix44*>(&level);
+    // The bone control: its key at +0x50; vf_0x78 applies its matrix.
     if (!fn_71002d603c(reinterpret_cast<UnkLookAtPosControl_b69*>(control)))
-        fn_71011735e8(reinterpret_cast<UnkEntity*>(self->owner->model), control->key, matrix, 0);
+        fn_71011735e8(reinterpret_cast<UnkEntity*>(self->owner->model), control->field_0x50, matrix, 0);
     RotateMatrix_l57d518(matrix, angles);
     fn_71002e28d0(reinterpret_cast<char*>(control), reinterpret_cast<char*>(matrix));
     control->vf_0x78();

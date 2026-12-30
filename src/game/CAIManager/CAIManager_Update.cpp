@@ -85,20 +85,6 @@ static UnkItemBase_71011a91c4* AsItem(UnkLabel_da92b0* label) {
     return reinterpret_cast<UnkItemBase_71011a91c4*>(label);
 }
 
-// A node of a list the pool at its end gives out and takes back (vf_0x48).
-struct UnkNodePool_da92b0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void Free(void* node);
-};
-
 struct UnkDebugLabel_da92b0 {
     UnkLabel_da92b0* label;
     WeakHandle* target;  // its object is an UnkAITarget_da92b0
@@ -118,7 +104,7 @@ struct UnkNodeList_da92b0 {
     u32 count;
     Node* head;
     Node* tail;
-    UnkNodePool_da92b0* pool;
+    base::IAllocator* pool;  // takes the nodes back
 
     // Unlinks `node`; false when it is not in the list (the update then stops walking it).
     bool Remove(Node* node) {

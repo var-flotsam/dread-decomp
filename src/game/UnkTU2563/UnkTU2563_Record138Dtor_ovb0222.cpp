@@ -9,24 +9,15 @@
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkTU2563.h"
 #include "game_s2/UnkItem50.h"
+#include "reflected/SLogicPathNode.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-// An element destroyed through its vtable (slot 1).
-struct UnkPolyElemDtor_ovb0222 {
-    void** vtable;
-    u8 unk_0x8[0x18];
-    ~UnkPolyElemDtor_ovb0222() {
-        reinterpret_cast<void (*)(UnkPolyElemDtor_ovb0222*)>(vtable[1])(this);
-    }
-};
-static_assert(sizeof(UnkPolyElemDtor_ovb0222) == 0x20, "layout");
-
 struct UnkItemDtor_ovb0222 {
     void** vtable;
-    base::global::CRntVector<UnkPolyElemDtor_ovb0222> elems;
+    base::global::CRntVector<SLogicPathNode> elems;
     u8 unk_0x30[0x20];
     ~UnkItemDtor_ovb0222() {
         vtable = g_unk_7101cac938 + 2;

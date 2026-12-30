@@ -3,21 +3,13 @@
 #include "../../game_s7/UnkStaticInitS7.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/UnkStatics_7100690990.h"
 #include "game/UnkTUProperty.h"
 #include "base/reflection/TypeObject.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_710048c680 {
-    HeaderIds ids;
-    StrIdBase field_0x18;
-    StrIdBase field_0x20;
-    u8 pad_0x28[0x10];
-    u8 field_0x38[8];
-    u8 pad_0x40[0x130];
-    u8 field_0x170[8];
-};
-extern UnkStatics_710048c680 g_unk_71726cf4d0 __attribute__((visibility("hidden")));
+extern UnkStatics_7100690990 g_unk_71726cf4d0 __attribute__((visibility("hidden")));
 namespace CChozoWarriorXUltimateGrabAttack { enum class SState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CChozoWarriorXUltimateGrabAttack::SState, UnkEnumType>::object asm("g_unk_71726cf338");
 void fn_7100486004(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);

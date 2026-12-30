@@ -1,5 +1,5 @@
-// CAutclastAIComponent: sets the mover's velocity along y from the distance to the target position,
-// signed by the side of the owner's z axis it lies on, scaled by the tunable and dt.
+// CAutclastAIComponent: writes the vector at +0x14c of a slot record (game/UnkSlotRecord252.h): its y from the
+// distance to the target position, signed by the side of the owner's z axis it lies on, scaled by the tunable and dt.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
@@ -7,6 +7,7 @@
 #include "base/math/Matrix44.h"
 #include "game/CCharClassAutclastAIComponent.h"
 #include "game/UnkKraidCreatureVec.h"
+#include "game/UnkSlotRecord252.h"
 #include "game/UnkTU218.h"
 #include "game/UnkTU2523.h"
 #include "types.h"
@@ -16,19 +17,9 @@ struct UnkAutclastTuning {
     f32 speed;  // 0x5c
 };
 
-struct UnkAutclastMover {
-    u8 pad_0x0[0x14c];
-    base::math::CVector4D velocity;  // 0x14c
-    u8 pad_0x15c[0x94];
-    struct {
-        u8 pad_0x0[0x30];
-        base::math::CVector4D* velocity;  // 0x30
-    }* mirror;  // 0x1f0
-};
-
 struct UnkAutclastTable {
     u8 pad_0x0[0x48];
-    UnkAutclastMover** movers;  // 0x48
+    UnkSlotRecord252** movers;  // 0x48
 };
 
 struct UnkAutclastLink78 {
@@ -70,7 +61,7 @@ void fn_71003b89c0(UnkAutclastAI* self, f32 dt) {
     u64 key = 0xa065f06442a5f548;
     if (!fn_7100199d88(link->field_0x138->field_0x78, &key, &index))
         return;
-    UnkAutclastMover* mover = link->field_0x138->field_0x78->movers[index];
+    UnkSlotRecord252* mover = link->field_0x138->field_0x78->movers[index];
     base::math::CVector4D velocity = {0.0f, 0.0f, 0.0f, 0.0f};
     UnkKraidCreatureVec v = fn_7100d7be08(self->owner);
     const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
@@ -79,7 +70,7 @@ void fn_71003b89c0(UnkAutclastAI* self, f32 dt) {
     f32 dist = sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
     f32 step = dist * sign * dt;
     velocity.y = reinterpret_cast<const UnkAutclastTuning*>(&g_tunable_char_class_autclast_ai_component)->speed * step;
-    fn_710007b518(&mover->velocity, &velocity);
-    if (mover->mirror)
-        *mover->mirror->velocity = velocity;
+    fn_710007b518(&mover->field_0x14c[0], &velocity);
+    if (mover->field_0x1f0[0])
+        *mover->field_0x1f0[0]->color = velocity;
 }

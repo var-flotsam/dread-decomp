@@ -3,9 +3,7 @@
 // current scenario goes to the game manager's callbacks; then the music is stopped and the boss base handler
 // runs.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkDestructors.h"
 #include "base/global/CRntString.h"
-#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"
 #include "game/CChozoCommanderAIComponent.h"
@@ -13,6 +11,7 @@
 #include "game/UnkBossAIComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerLog_l48e708.h"
+#include "game/UnkMlogBlock_l4720d8.h"
 #include "game/UnkModeFlags.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
@@ -25,20 +24,6 @@ using base::global::CStrId;
 struct UnkScenario_l48e708 {
     u8 pad_0x0[0x18];
     CStrId name;  // 0x18
-};
-
-// The message's arguments, freed with it.
-struct UnkMlogArgs_l48e708 : base::global::CRntVector<base::UnkStrIdMember> {
-    UnkMlogArgs_l48e708() : base::global::CRntVector<base::UnkStrIdMember>(0xc) {}
-    ~UnkMlogArgs_l48e708() { Free(); }
-};
-
-struct UnkMlogMessage_l48e708 {
-    u32 kind;
-    CStrId text;
-    UnkMlogArgs_l48e708 args;
-
-    UnkMlogMessage_l48e708(CStrId t) : kind(0), text(t) {}
 };
 
 struct UnkMissionLog_b2de48;
@@ -87,7 +72,7 @@ void fn_710048e708(void* self, void* arg) {
                     text = CStrId("#MLOG_DEFEAT_BOSS_CWX_CAVE", true);
                 else if (NameIs(name, CRntString("s080_shipyard")))
                     text = CStrId("#MLOG_DEFEAT_BOSS_CWX_SHIP", true);
-                UnkMlogMessage_l48e708 message(text);
+                UnkMlogBlock_l4720d8 message(text);
                 fn_7100456b7c(reinterpret_cast<UnkGameManagerLog_l48e708*>(g_unk_7101d47310)->listeners,
                               reinterpret_cast<const UnkMlogMessage_b42a1*>(&message));
             }

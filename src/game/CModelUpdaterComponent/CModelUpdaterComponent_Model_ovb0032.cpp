@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 #include "base/UnkVtableList.h"
+#include "game/UnkSpitVec3_3f3e04.h"
 #include "game/UnkZeroVec_b0012.h"
 
 #include "base/global/CRntVector.h"
@@ -60,16 +61,6 @@ void fn_7101170da0(UnkModelSetup_ovb0032* self) {
 
 // --- The wobble ---
 
-struct UnkVec3fCopy_ovb0032 {
-    f32 x, y, z;
-    UnkVec3fCopy_ovb0032& operator=(const UnkVec3fCopy_ovb0032& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-};
-
 struct UnkWobbleRange_ovb0032 {
     f32 base;
     f32 spread;
@@ -78,8 +69,8 @@ struct UnkWobbleRange_ovb0032 {
 struct UnkWobble_ovb0032 {
     UnkWobbleRange_ovb0032 ranges[3];  // 0x0
     CStrId name;  // 0x18
-    UnkVec3fCopy_ovb0032 field_0x20;
-    UnkVec3fCopy_ovb0032 field_0x2c;
+    UnkSpitVec3_3f3e04 field_0x20;
+    UnkSpitVec3_3f3e04 field_0x2c;
     f32 speed;  // 0x38
     f32 time;  // 0x3c
     f32 base[3];  // 0x40
@@ -119,6 +110,7 @@ void fn_7101172de0(UnkWobble_ovb0032* self, f32 speed) {
     }
 }
 
+struct UnkVec3fCopy_ovb0032;
 void fn_7101172cec(UnkWobbleOwner_ovb0032* self, f32 speed, f32 base_x, f32 spread_x, f32 base_y, f32 spread_y,
                    f32 base_z, f32 spread_z, const CStrId& name, const UnkVec3fCopy_ovb0032& a,
                    const UnkVec3fCopy_ovb0032& b) {
@@ -130,8 +122,8 @@ void fn_7101172cec(UnkWobbleOwner_ovb0032* self, f32 speed, f32 base_x, f32 spre
     w.ranges[2].base = base_z;
     w.ranges[2].spread = spread_z;
     w.name = name;
-    w.field_0x20 = a;
-    w.field_0x2c = b;
+    w.field_0x20 = reinterpret_cast<const UnkSpitVec3_3f3e04&>(a);
+    w.field_0x2c = reinterpret_cast<const UnkSpitVec3_3f3e04&>(b);
     fn_7101172de0(&w, speed);
 }
 

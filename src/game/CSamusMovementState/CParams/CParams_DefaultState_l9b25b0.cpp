@@ -15,6 +15,7 @@
 #include "game/UnkSplitInsertRequest.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1501.h"
+#include "game/UnkTrackRecord_ovb0082.h"
 #include "game/UnkXformNode.h"
 #include "reflected/CCharClassCheckFloorHitExtraDistanceTrack.h"
 #include "reflected/CCharClassForceDefaultActionTrack.h"
@@ -49,14 +50,6 @@ struct UnkStateParams_l9b25b0 {
     }
 };
 static_assert(sizeof(UnkStateParams_l9b25b0) == 0x48, "UnkStateParams_l9b25b0 layout");
-
-// The CCharClassTweakFallActionTrack record: fills in a request.
-struct UnkTweakFallTrack_l9b25b0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(UnkSplitInsertRequest* request);
-};
 
 struct UnkMoveStateCur_l9b25b0 {
     void** vtable;
@@ -178,8 +171,10 @@ void fn_71009b25b0(UnkSamusState_l9b25b0* self, bool forced) {
             if (!found) {
                 UnkTrackQuery tweak = {fn_7100d2fa08(), nullptr, -1.0f};
                 fn_710117b08c(self->owner->animation, &tweak);
+                // The CCharClassTweakFallActionTrack record: fills in a request.
                 if (tweak.result)
-                    reinterpret_cast<UnkTweakFallTrack_l9b25b0*>(tweak.result)->vf_0x18(&fall_params.request);
+                    reinterpret_cast<UnkTrackRecord_ovb0082*>(tweak.result)
+                        ->vf_0x18(reinterpret_cast<ActionInsertRequest*>(&fall_params.request));
                 fn_710098ae04(reinterpret_cast<UnkAirTarget_B71a6*>(self->field_0x8),
                               reinterpret_cast<UnkAirRequest_B71a6*>(&fall_params));
                 return;

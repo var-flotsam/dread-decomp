@@ -10,22 +10,13 @@
 #include "game/UnkTileOutlineList.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "game/logic/collision/CShape.h"
-#include "types.h"
-
-struct UnkPolygonCollectionShapeView2 {
-    char* vtable;
-    u8 base_0x8[0xa0];
-    UnkTileOutlineList outlines;
-    bool field_0xe8;
-    base::global::CRntVector<u64> field_0xf0;
-};
-static_assert(__builtin_offsetof(UnkPolygonCollectionShapeView2, field_0xf0) == 0xf0, "layout");
+#include "game/logic/collision/UnkPolygonCollectionShape_b42a3.h"
 
 void fn_7100d66568(void* block) {
-    UnkPolygonCollectionShapeView2* self = static_cast<UnkPolygonCollectionShapeView2*>(block);
+    UnkPolygonCollectionShape_b42a3* self = static_cast<UnkPolygonCollectionShape_b42a3*>(block);
     fn_7100d6bfd8(self);
     self->vtable = g_unk_7101aa8b80 + 0x10;
-    fn_7100123eb4(&self->outlines);
+    fn_7100123eb4(reinterpret_cast<UnkTileOutlineList*>(self->field_0xa8));
     self->field_0xe8 = false;
-    new (&self->field_0xf0) base::global::CRntVector<u64>(7);
+    new (&self->field_0xf0) base::global::CRntVector<UnkPolygonElem_b42a3*>(7);
 }

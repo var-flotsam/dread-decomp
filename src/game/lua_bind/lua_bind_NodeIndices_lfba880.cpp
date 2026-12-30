@@ -3,14 +3,13 @@
 // to the object the second argument names (fn_71006fa0fc).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
-#include "base/file/nx/CDeviceNX.h"
 #include "base/file/nx/UnkStrList_l02e468.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkStrList_7101a1a070.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2677.h"
-#include "base/UnkVtableList.h"
 #include "base/global/UnkOneStepBuiltStrId.h"
 #include "types.h"
 #include "game/UnkTU811.h"
@@ -33,26 +32,10 @@ static inline void* FindObject(UnkGameManager* manager, const CStrId& id, u32 fl
     return fn_7100deba8c(manager, &hash, &flags);
 }
 
-// A list of strings filled by the argument reader's "S".
-struct UnkLuaNameList_lfba880 : base::UnkVtableList<UnkStrNode_l02e468> {
-    UnkLuaNameList_lfba880() {
-        vtable = g_unk_7101a1a070 + 2;
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-        allocator = GetDefaultAllocator();
-        flags = 0x13;
-    }
-    ~UnkLuaNameList_lfba880() {
-        vtable = g_unk_7101a1a070 + 2;
-        ClearDestroying();
-    }
-};
-
 int fn_7100fba880(lua_State* L) {
     const char* name;
     const char* object_name;
-    UnkLuaNameList_lfba880 names;
+    UnkStrList_7101a1a070 names;
     s32 value;
     if (!fn_71010c0270(L, "ssSi", &name, &object_name, &names, &value) || !*name || !*object_name ||
         names.count == 0)

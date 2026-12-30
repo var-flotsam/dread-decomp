@@ -7,11 +7,11 @@
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"
-#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
 #include "game/PropertyBag.h"
+#include "game/UnkBlobObject_71000947d4.h"
 #include "game/UnkBlob_u71.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkRecordLookup.h"
@@ -27,21 +27,6 @@ using base::math::CVector4D;
 using UnkPropertyText_le03f50 = UnkBufferString<0x80, g_unk_7101a1b750>;
 
 struct UnkInlineString_e01680;
-
-void fn_71000947d4(UnkBlob_u71* self);
-
-// A custom-data block, empty at first, released when it goes out of scope.
-struct UnkCustomData_le03f50 {
-    UnkBlob_u71 blob;
-
-    UnkCustomData_le03f50() { fn_71000947d4(&blob); }
-    ~UnkCustomData_le03f50() {
-        if (blob.owns && blob.data) {
-            fn_7100083c30(blob.data);
-            blob.data = nullptr;
-        }
-    }
-};
 
 static inline const char* Text(const CRntString& str) { return str.data ? str.data : g_empty_text; }
 
@@ -147,9 +132,9 @@ bool fn_7100e03f50(PropertyBag* bag, const u64* key, UnkInlineString_e01680* out
         break;
     }
     case 'c': {
-        UnkCustomData_le03f50 value;
-        Get(bag, (*record).key, &value.blob);
-        std::sprintf(text, "[CustomData:%u]", value.blob.size);
+        UnkBlobObject_71000947d4 value;
+        Get(bag, (*record).key, &value.field_0x0);
+        std::sprintf(text, "[CustomData:%u]", value.field_0x0.size);
         break;
     }
     case 'f': {

@@ -2,11 +2,9 @@
 // tracks: CChozoWarriorXGlaiveSpinAttack fn_71004817f4, CCooldownXBossReaperAttack fn_71004c98dc,
 // CKraidFierceSwipeAttack fn_71005f420c. Same shape as fn_7100932b48 (CMenuAnimationChangeComponent).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "game/CAbilityGhostAura.h"
-#include "game/CAnimationComponent.h"
 #include "game/CCooldownXBossAttack.h"
 #include "game/CKraidAttack.h"
-#include "game_s2/UnkRefPtr.h"
+#include "game/UnkAnimationLink.h"
 #include "game_s2/WeakHandle.h"
 
 struct UnkSelf_71004cb554;
@@ -15,32 +13,6 @@ void fn_7100494c90(char* self);
 void fn_7100482254();
 void fn_71004ca35c();
 void fn_71005f4d14();
-
-struct UnkTrackLink {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-    UnkRefPtr track;  // 0x18: the track's weak handle
-
-    void SetCallback(void* object, void (*function)()) {
-        context = object;
-        callback = function;
-    }
-
-    void Disconnect() {
-        if (UnkRefObject* handle = track.ptr) {
-            if (UnkWeakTarget* target = static_cast<WeakHandle*>(handle)->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&track.ptr);
-        }
-    }
-
-    void Connect(UnkWeakTarget* target) {
-        UnkWeakRef* ref = reinterpret_cast<UnkWeakRef*>(&track);
-        fn_7100316018(target, ref);
-        fn_710117b3e8(ref->handle ? ref->handle->target : nullptr, this);
-    }
-};
 
 struct UnkAttackTrackOwner {
     u8 pad_0x0[0x220];
@@ -52,16 +24,14 @@ struct UnkTrackSelf {
     u8 pad_0x0[0x8];
     UnkAttackTrackOwner* owner;
     u8 pad_0x10[Off - 0x10];
-    UnkTrackLink link;
+    UnkAnimationLink link;
 };
 
 template <u32 LinkOff>
 inline void UnkAttachTrackLink(UnkTrackSelf<LinkOff>* self, void (*callback)()) {
-    self->link.SetCallback(self, callback);
-    UnkWeakTarget* track = self->owner->animation;
-    self->link.Disconnect();
-    if (track)
-        self->link.Connect(track);
+    self->link.context = self;
+    self->link.callback = callback;
+    self->link.Attach(self->owner->animation);
 }
 
 void fn_71004817f4(UnkTrackSelf<0x50>* self) {

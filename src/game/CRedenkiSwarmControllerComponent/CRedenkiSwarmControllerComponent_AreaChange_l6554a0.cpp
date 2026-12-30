@@ -9,6 +9,7 @@
 #include "base/math/CVectorOps.h"
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CSwarmControllerComponent.h"
+#include "game/UnkPathPoints.h"
 #include "game/UnkSwarmPoint_b65a4.h"
 #include "game/UnkSwarmRecord_b65a4.h"
 #include "game/UnkTU0.h"
@@ -56,13 +57,6 @@ static inline bool RecordsAt_l6554a0(UnkSubAreaManager_l6554a0* manager, base::g
 struct UnkPathKey_l6554a0 {
     u32 area;
     u32 index;
-};
-
-struct UnkPathNode_l6554a0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual const CVector3D* GetPos();
 };
 
 struct UnkSpreadMember_l6554a0 {
@@ -142,8 +136,8 @@ struct UnkController_l6504c0;
 struct UnkMember_l6504c0;
 struct UnkNodeKey_l6504c0;
 
-static inline UnkPathNode_l6554a0* FindNode_l6554a0(UnkSpreadSwarm_l6554a0* self, UnkPathKey_l6554a0* key) {
-    return reinterpret_cast<UnkPathNode_l6554a0*>(fn_7100749e44(
+static inline UnkLogicPathNode_7101059344* FindNode_l6554a0(UnkSpreadSwarm_l6554a0* self, UnkPathKey_l6554a0* key) {
+    return reinterpret_cast<UnkLogicPathNode_7101059344*>(fn_7100749e44(
         reinterpret_cast<UnkFlockingSwarm_l73f888*>(self), reinterpret_cast<UnkSwarmNodeKey_l73f888*>(key)));
 }
 
@@ -212,11 +206,11 @@ bool fn_71006554a0(UnkSpreadSwarm_l6554a0* self, UnkSubAreaRef_l6554a0* ref) {
                 u32 area = FindPoint_l6554a0(self, fn_7100745e24(target), &point) ? static_cast<u32>(point.value) : 0;
                 UnkPathKey_l6554a0 start = {area, 0};
                 UnkPathKey_l6554a0 end = {area, 1};
-                UnkPathNode_l6554a0* startNode = FindNode_l6554a0(self, &start);
-                UnkPathNode_l6554a0* endNode = FindNode_l6554a0(self, &end);
+                UnkLogicPathNode_7101059344* startNode = FindNode_l6554a0(self, &start);
+                UnkLogicPathNode_7101059344* endNode = FindNode_l6554a0(self, &end);
                 if (startNode && endNode) {
-                    const CVector3D* from = startNode->GetPos();
-                    const CVector3D* to = endNode->GetPos();
+                    const CVector3D* from = startNode->vf_0x18();
+                    const CVector3D* to = endNode->vf_0x18();
                     CVector3D dir = {to->x - from->x, to->y - from->y, to->z - from->z};
                     CVector3D way = base::math::Normalized(dir);
                     for (s32 g = 0; g < self->field_0xe8->field_0x10->count; ++g) {

@@ -17,9 +17,7 @@ static inline bool IsNear(const CVector2D& p, const CVector2D& q) {
     return Within(p.x, q.x) && Within(p.y, q.y);
 }
 
-bool fn_71002a554c(const UnkNavPortal_l2a554c* first, const UnkNavPortal_l2a554c* second) {
-    const UnkEdgePair_l2a554c* a = reinterpret_cast<const UnkEdgePair_l2a554c*>(first);
-    const UnkEdgePair_l2a554c* b = reinterpret_cast<const UnkEdgePair_l2a554c*>(second);
+bool fn_71002a554c(const UnkEdgePair_l2a554c* a, const UnkEdgePair_l2a554c* b) {
     if (a->polygon_a == b->polygon_a && a->edge_a == b->edge_a && a->polygon_b == b->polygon_b &&
         a->edge_b == b->edge_b) {
         if (IsNear(a->PointA(), b->PointA()) && IsNear(a->PointB(), b->PointB()))

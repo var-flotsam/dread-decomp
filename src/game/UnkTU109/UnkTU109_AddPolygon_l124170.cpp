@@ -3,29 +3,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/global/CRntVector.h"
-#include "base/math/Vector3.h"
-#include "game/UnkPolygon_l124170.h"
+#include "game/UnkPolygonArray_710028f12c.h"
 #include "game/UnkTU108.h"
 #include "types.h"
 
-struct UnkPolygonArray_l124170 {
-    UnkPolygon_l124170* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool grow_on_access;  // 0x14
-    u32 flags;
-    base::IAllocator* allocator;
-    u8 pad_0x28[0x10];
-    bool field_0x38;
-
-    // Out of line: grows the array to at least n elements.
-    void Reserve(u32 n) asm("fn_710011f1ec");
-};
-
 // Grows the array to hold `index`, constructing the new polygons.
-static inline void Grow_l124170(UnkPolygonArray_l124170* self, u32 index) {
+static inline void Grow_l124170(UnkPolygonArray_710028f12c* self, u32 index) {
     u32 capacity = self->capacity;
     if (capacity <= index && self->step != 0)
         capacity = (index / self->step + 1) * self->step;
@@ -33,7 +16,7 @@ static inline void Grow_l124170(UnkPolygonArray_l124170* self, u32 index) {
     u32 n = index + 1;
     self->Reserve(n);
     for (u32 i = self->count; i < n; ++i)
-        new (&self->data[i]) UnkPolygon_l124170;
+        new (&self->data[i]) UnkPolygon_710028f12c;
     self->count = n;
 }
 
@@ -43,14 +26,14 @@ struct UnkPolygon_l11f6a8;
 void fn_710011f6a8(UnkPolygonArray_l11f6a8* self, UnkPolygon_l11f6a8* value, u32 index);
 
 void* fn_7100124170(void* self, u32 value, bool flag) {
-    auto* array = static_cast<UnkPolygonArray_l124170*>(self);
+    auto* array = static_cast<UnkPolygonArray_710028f12c*>(self);
     u32 index = value;
-    UnkPolygon_l124170 polygon;
+    UnkPolygon_710028f12c polygon;
     fn_7100119f98(reinterpret_cast<UnkTileOutline*>(&polygon), flag);
     fn_710011f6a8(reinterpret_cast<UnkPolygonArray_l11f6a8*>(array), reinterpret_cast<UnkPolygon_l11f6a8*>(&polygon),
                   index);
     array->field_0x38 = true;
-    if (array->grow_on_access && array->count <= index)
+    if (array->field_0x14 && array->count <= index)
         Grow_l124170(array, index);
     return &array->data[index];
 }

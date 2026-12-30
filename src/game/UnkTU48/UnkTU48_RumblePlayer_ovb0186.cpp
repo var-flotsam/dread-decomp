@@ -6,6 +6,7 @@
 #include <new>
 
 #include "base/UnkDefaultAllocator.h"
+#include "base/UnkMutex_7100066918.h"
 #include "base/input/UnkHidVibration.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
@@ -14,13 +15,6 @@
 extern char unk_7101a1a3a8[];
 
 using base::math::CVector3D;
-
-// A mutex finalized on destruction (initialised in the player's constructor body).
-struct UnkOwnedMutex_ovb0186 {
-    nn::os::MutexType mutex;
-
-    ~UnkOwnedMutex_ovb0186() { fn_7100066918(&mutex); }
-};
 
 struct UnkVibrationPlayerBase_ovb0186 : nn::hid::VibrationPlayer {
     UnkVibrationPlayerBase_ovb0186() { vtable = unk_7101a1a3a8 + 0x10; }
@@ -54,7 +48,7 @@ struct UnkVibrationPlayer_ovb0186 : UnkVibrationPlayerBase_ovb0186 {
     bool field_0x1a8;
     u8 pad_0x1a9[3];
     u32 field_0x1ac;
-    UnkOwnedMutex_ovb0186 mutex;  // 0x1b0
+    UnkMutex_7100066918 mutex;  // 0x1b0, initialised in the constructor's body
 
     UnkVibrationPlayer_ovb0186() {
         elapsed = 0.0f;

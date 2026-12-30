@@ -15,6 +15,7 @@
 #include "game/UnkCooldownXTunable.h"
 #include "game/UnkCoreXQuery.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkObject_71004d1548.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU341.h"
@@ -33,17 +34,6 @@ struct UnkCooldownXMsgAI_ovb0088;
 struct UnkTentacleCollider_ovb0132;
 struct UnkTentacleOwner_ovb0132;
 struct UnkCollisionObject;
-
-struct UnkCoreXSource_A2_b73 {
-    virtual void vf_0x0();
-    u8 pad_0x8[0x38];
-    f32 field_0x40;
-    f32 field_0x44;
-    f32 field_0x48;
-    f32 field_0x4c;
-    u8 pad_0x50[0x10];
-    bool field_0x60;
-};
 
 void fn_71004d1b38(UnkCooldownXMsgAI_ovb0088* self, bool flag);
 UnkCollisionObject* fn_7100709c8c(UnkTentacleCollider_ovb0132* self, UnkTentacleOwner_ovb0132* owner,
@@ -188,9 +178,9 @@ void fn_71004d1548(UnkCooldownXStartAI_l4d1548* self) {
     if (UnkCoreXQuery_A2_b73* query = fn_710110c438(reinterpret_cast<UnkCoreXAI_A2_b73*>(self))) {
         if (query->field_0x10 == 1) {
             if (WeakHandle* handle = *query->field_0x8) {
-                if (auto* source = reinterpret_cast<UnkCoreXSource_A2_b73*>(handle->target)) {
+                if (auto* source = reinterpret_cast<UnkObject_71004d1548*>(handle->target)) {
                     if (source->field_0x60)
-                        (*reinterpret_cast<void (***)(UnkCoreXSource_A2_b73*)>(source))[0x98 / 8](source);
+                        (*reinterpret_cast<void (***)(UnkObject_71004d1548*)>(source))[0x98 / 8](source);
                     self->target_values[0] = source->field_0x40;
                     self->target_values[1] = source->field_0x44;
                     self->target_values[2] = source->field_0x48;

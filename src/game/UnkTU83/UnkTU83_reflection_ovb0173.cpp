@@ -16,10 +16,10 @@
 #include "base/global/CStrId.h"
 #include "base/global/StrIdInline.h"
 #include "base/reflection.h"
+#include "base/reflection/UnkRecordB0_b44a1.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU83.h"
-#include "game/UnkTU85.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -294,17 +294,6 @@ u32* EraseU32StrIdKeyedEntryBySwapWithLast(UnkIdVals_ovb0173* self, u32* it) {
 }
 
 // ---- Keyed array of 0xb0-byte records (as src/base/reflection/UnkReflKeyedB0_b44.cpp) ----
-
-struct UnkRecordB0_b44a1;
-// As src/game_s1/fn_71000dbc34.cpp declares it.
-void fn_7100097d18(void* self, void* other);
-
-struct UnkRecordB0_b44a1 {
-    u64 words[0xb0 / 8];
-
-    UnkRecordB0_b44a1(UnkRecordB0_b44a1&& other) { fn_7100097d18(this, &other); }
-    ~UnkRecordB0_b44a1() { fn_71000e70c4(this); }
-};
 
 struct UnkRecIds_ovb0173 {
     UnkRecordB0_b44a1* values;

@@ -12,6 +12,8 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
+#include "game/UnkBlock_7100ebfa7c.h"
+#include "game/UnkCollider.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkVec3fOps.h"
@@ -49,39 +51,6 @@ struct UnkGrabAI_l431de4 {
     f32 limit_max;  // 0x15d24
 };
 
-// A collider as read here: its bounds, refreshed through vf_0x98 while `dirty` is set.
-struct UnkGrabCollider_l431de4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual void vf_0x68();
-    virtual void vf_0x70();
-    virtual void vf_0x78();
-    virtual void vf_0x80();
-    virtual void vf_0x88();
-    virtual void vf_0x90();
-    virtual void vf_0x98();
-
-    u8 pad_0x8[0x38];
-    f32 min_x;  // 0x40
-    f32 min_y;  // 0x44
-    f32 max_x;  // 0x48
-    f32 max_y;  // 0x4c
-    u8 pad_0x50[0x10];
-    bool dirty;  // 0x60
-};
-static_assert(__builtin_offsetof(UnkGrabCollider_l431de4, dirty) == 0x60, "UnkGrabCollider_l431de4 layout");
-
 struct UnkGrabActor_l431de4 {
     u8 pad_0x0[0x38];
     u8 transform[0xc];  // 0x38
@@ -98,15 +67,6 @@ struct UnkGrabAttack_l431de4 {
     UnkGrabActor_l431de4* owner;  // 0x8
 };
 
-// fn_7100ebfa7c's result: no cell (0xffff), no side (0xff), the hit point and the rest cleared.
-struct UnkGrabHit_l431de4 {
-    u16 cell;
-    u8 side;
-    Vector3 point;  // 0x4
-    f32 field_0x10[8];
-    UnkGrabHit_l431de4() : cell(0xffff), side(0xff), point(0.0f, 0.0f, 0.0f), field_0x10{} {}
-};
-
 static inline UnkNavMeshManager* NavMeshManager() {
     UnkNavMeshManager* manager = g_unk_71726a4510;
     if (!manager) {
@@ -121,14 +81,13 @@ static inline UnkNavMeshManager* NavMeshManager() {
 static inline f32 HalfSize(UnkGrabActor_l431de4* actor, const CStrId& name) {
     if (!actor->collision)
         return 0.0f;
-    UnkGrabCollider_l431de4* collider =
-        reinterpret_cast<UnkGrabCollider_l431de4*>(fn_71008640a4(actor->collision, &name));
+    UnkCollider* collider = reinterpret_cast<UnkCollider*>(fn_71008640a4(actor->collision, &name));
     if (!collider)
         return 0.0f;
     if (collider->dirty)
-        collider->vf_0x98();
-    f32 dx = collider->max_x - collider->min_x;
-    f32 dy = collider->max_y - collider->min_y;
+        collider->UpdateBounds();
+    f32 dx = collider->maxX - collider->minX;
+    f32 dy = collider->maxY - collider->minY;
     return sqrtf(dx * dx + dy * dy) * 0.5f;
 }
 
@@ -163,11 +122,11 @@ void fn_7100431de4(UnkGrabAttack_l431de4* self, UnkGrabPoints_l431de4* out) {
 
     UnkPlainPoint2D from(out->start.x, out->start.y);
     UnkNavProbeSegment segment(from, UnkPlainPoint2D(from.x, from.y - 10000.0f));
-    UnkGrabHit_l431de4 hit;
+    UnkBlock_7100ebfa7c hit;
     if (fn_7100ebfa7c(NavMeshManager(), reinterpret_cast<const UnkSweep2D*>(&segment),
                       reinterpret_cast<Result*>(&hit), 60.0f, 0, -1.0f)) {
-        out->ground = hit.point;
-        out->base = hit.point;
+        out->ground = reinterpret_cast<const Vector3&>(hit.point);
+        out->base = reinterpret_cast<const Vector3&>(hit.point);
 
         static CStrId s_character("Character", true);
         f32 owner_half = HalfSize(self->owner, s_character);

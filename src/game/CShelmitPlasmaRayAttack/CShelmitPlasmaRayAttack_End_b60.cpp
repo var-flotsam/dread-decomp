@@ -18,6 +18,7 @@
 #include "game/UnkTU134.h"
 #include "game/UnkTU285.h"
 #include "game/UnkTimelineComponent.h"
+#include "game/logic/collision/UnkCollisionShape_71009e4988.h"
 #include "types.h"
 
 struct UnkPlasmaRayKey_b60a4;
@@ -33,19 +34,9 @@ struct UnkObject;
 
 using base::math::CVector3D;
 
-struct UnkPlasmaRayShape_b60a4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual UnkBox3 vf_0x28(void* data);
-    u8 field_0x8[8];
-};
-
 struct UnkPlasmaRayCollider_b60a4 {
     u8 pad_0x0[0x158];
-    UnkPlasmaRayShape_b60a4* shape;
+    UnkCollisionShape_71009e4988* shape;
 };
 
 struct UnkPlasmaRayEffect_b60a4 {
@@ -104,8 +95,8 @@ void CShelmitPlasmaRayAttack_RemovePlasmaRayColliderAndEffects(UnkPlasmaRayAttac
     if (self->field_0x68 && Active_b60a4(self->field_0x68))
         fn_7100146e60(self->field_0x68, false);
     if (world) {
-        if (UnkPlasmaRayShape_b60a4* shape = reinterpret_cast<UnkPlasmaRayCollider_b60a4*>(collider)->shape) {
-            UnkBox3 box = shape->vf_0x28(shape->field_0x8);
+        if (UnkCollisionShape_71009e4988* shape = reinterpret_cast<UnkPlasmaRayCollider_b60a4*>(collider)->shape) {
+            UnkBox3 box = shape->GetBounds(shape->transform);
             CVector3D position;
             position.x = (box.min.x + box.max.x) * 0.5f;
             position.y = box.min.y;

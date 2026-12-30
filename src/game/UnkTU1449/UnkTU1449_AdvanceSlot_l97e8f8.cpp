@@ -1,15 +1,12 @@
 // Unit 1449: appends a copy of a 0x48-byte record (copied by fn_7100331c7c) to a fixed list of four. Result code:
 // 1 added, 2 full, 3 added and now full.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "game/CAbilityShinespark.h"
+#include "game/UnkTargetArray_l9f0c34.h"
 #include "types.h"
 
 #include <new>
 
-struct UnkSlot_l97e8f8 {
-    u8 bytes[0x48];
-    UnkSlot_l97e8f8(const UnkSlot_l97e8f8& other) { fn_7100331c7c(this, &other); }
-};
+struct UnkSlot_l97e8f8;
 
 struct UnkStatus_l97e8f8 {
     u32 value;
@@ -19,9 +16,9 @@ struct UnkStatus_l97e8f8 {
 
 struct UnkSlotList_l97e8f8 {
     u32 used;
-    u8 storage[4 * sizeof(UnkSlot_l97e8f8)];
+    u8 storage[4 * sizeof(UnkTarget_l9f0c34)];
 
-    UnkSlot_l97e8f8* begin() { return reinterpret_cast<UnkSlot_l97e8f8*>(storage); }
+    UnkTarget_l9f0c34* begin() { return reinterpret_cast<UnkTarget_l9f0c34*>(storage); }
 };
 
 struct UnkSlotTable_l97e8f8 {
@@ -32,7 +29,7 @@ struct UnkSlotTable_l97e8f8 {
 UnkStatus_l97e8f8 fn_710097e8f8(UnkSlotTable_l97e8f8* self, const UnkSlot_l97e8f8& slot) {
     s32 remaining = 4 - self->list.used;
     if (remaining > 0) {
-        new (&self->list.begin()[self->list.used]) UnkSlot_l97e8f8(slot);
+        new (&self->list.begin()[self->list.used]) UnkTarget_l9f0c34(reinterpret_cast<const UnkTarget_l9f0c34&>(slot));
         ++self->list.used;
         UnkStatus_l97e8f8 result(1);
         if (remaining == 1)

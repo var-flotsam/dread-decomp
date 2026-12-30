@@ -12,16 +12,15 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAIAttackComponent.h"
 #include "game/CAttack.h"
+#include "game/CAttackSlot_0x58.h"
 #include "game/CGrabComponent.h"
 #include "game/UnkActor.h"
-#include "game/UnkFreedNodeList.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkQueryRef_l696088.h"
+#include "game/UnkObject_71002c6f80.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkTU2702.h"
-#include "game/UnkTU394.h"
 #include "game/UnkTU811.h"
 #include "types.h"
 
@@ -40,26 +39,6 @@ struct UnkHitInfo_l56a8d0;
 s32 fn_7101134f04(UnkEmmyAttack_l56a8d0* self, UnkActor* actor, UnkHitInfo_l56a8d0* info, void* a, void* b);
 bool fn_7101167340(void* life);
 // Its second parameter is a state (2 here); CEmmySearchingAction_Resume_b63a3.cpp declares it bool.
-
-// The query an attack check takes: built by fn_71002c6f80 from the actor and the parameters.
-struct UnkAttackQuery_l56a8d0 {
-    UnkQueryRef_l696088 ref;
-    u8 pad_0x8[0x20];
-    UnkFreedNodeList nodes;  // 0x28
-
-    UnkAttackQuery_l56a8d0(UnkActor* actor, void* params) {
-        fn_71002c6f80(reinterpret_cast<UnkAttackQuery_ovb0115*>(this), actor, params);
-    }
-};
-
-struct UnkAttack_l56a8d0 {
-    void** vtable;
-
-    bool Check(UnkAttackQuery_l56a8d0* query, u32 mode) {
-        return reinterpret_cast<bool (*)(UnkAttack_l56a8d0*, UnkAttackQuery_l56a8d0*, u32)>(
-            vtable[0x58 / 8])(this, query, mode);
-    }
-};
 
 struct UnkEmmyMode_l56a8d0 {
     u8 pad_0x0[0x10];
@@ -176,12 +155,13 @@ s32 fn_710056a8d0(UnkEmmyAttack_l56a8d0* self, UnkTarget_l56a8d0* target, UnkHit
     if (SubAreaManager()->target == target)
         return 6;
     fn_7100547428(reinterpret_cast<UnkEmmyActor_b55*>(ai), 2, reinterpret_cast<UnkActor*>(target), false);
-    auto* attack = static_cast<UnkAttack_l56a8d0*>(
+    auto* attack = static_cast<CAttack*>(
         fn_7101109df4(reinterpret_cast<UnkScorpiusAI_b69a4*>(ai), const_cast<CRntString*>(&StringOf(g_unk_71726de3f0))));
     bool ok;
     {
-        UnkAttackQuery_l56a8d0 query(reinterpret_cast<UnkActor*>(self->owner), ai->attack_params);
-        ok = attack->Check(&query, 0);
+        // The query an attack check takes: built by fn_71002c6f80 from the actor and the parameters.
+        UnkObject_71002c6f80 query(reinterpret_cast<UnkActor*>(self->owner), ai->attack_params);
+        ok = CAttack_vf_0x58(attack, &query, 0);
     }
     if (ok)
         fn_7101134420(reinterpret_cast<UnkCommanderPlayer_b67a2*>(self), attack, true, 0, nullptr, -1.0f);

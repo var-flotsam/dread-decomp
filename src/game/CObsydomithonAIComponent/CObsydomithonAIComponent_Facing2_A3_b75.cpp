@@ -3,23 +3,16 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "game/UnkKraidCreatureVec.h"
+#include "game/UnkMovementComponentSlots.h"
 #include "types.h"
 #include "game/UnkShakernautId.h"
 
 // As src/game/CShakernautAIComponent/CShakernautAIComponent_Flip_b53.cpp declares them.
 struct UnkShakernautCtrl_b53;
 
-struct UnkObsyMover_A3_b75 {
-    void** vtable;
-    UnkKraidCreatureVec Get() {
-        using Fn = UnkKraidCreatureVec (*)(UnkObsyMover_A3_b75*);
-        return reinterpret_cast<Fn>(vtable[0x210 / 8])(this);
-    }
-};
-
 struct UnkObsyOwner_A3_b75 {
     u8 pad_0x0[0x1f0];
-    UnkObsyMover_A3_b75* mover;  // 0x1f0
+    CMovementComponent* mover;  // 0x1f0
     u8 pad_0x1f8[0x220 - 0x1f8];
     UnkShakernautCtrl_b53* ctrl;  // 0x220
 };
@@ -38,12 +31,12 @@ void fn_710062cf68(UnkObsyAI_A3_b75* self) {
 start:
     UnkObsyOwner_A3_b75* owner = self->owner;
     UnkShakernautCtrl_b53* ctrl = owner->ctrl;
-    UnkObsyMover_A3_b75* mover = owner->mover;
+    CMovementComponent* mover = owner->mover;
     if (!ctrl || !mover)
         return;
     f32 d;
     {
-        UnkKraidCreatureVec v = mover->Get();
+        UnkKraidCreatureVec v = CallSlot0x210(mover);
         d = v.x * 1.0f + v.y * 0.0f + v.z * 0.0f;
     }
     goto compare;

@@ -8,7 +8,7 @@
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkNavMeshCallback.h"
-#include "game/UnkNavMeshHits.h"
+#include "game/UnkNavMeshHits16.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU356.h"
 #include "game/UnkTU357.h"
@@ -104,15 +104,6 @@ struct UnkState_l55657c {
 };
 static_assert(sizeof(UnkState_l55657c) == 0x5ddf0, "layout");
 
-// The sides near a point: up to 16.
-struct UnkSides_l55657c {
-    UnkNavMeshHits hits;
-    u8 storage[0xc0];
-
-    UnkSides_l55657c() { hits.count = 0; }
-    ~UnkSides_l55657c() { hits.Clear(); }
-};
-
 // A step of a path.
 struct UnkPathStep_l55657c {
     virtual void vf_0x0();
@@ -199,7 +190,8 @@ UnkHeading2D fn_710055657c(UnkEmmyAI_l51aaec* self, const CVector2D* from, const
     UnkAI_l55657c* ai = reinterpret_cast<UnkAI_l55657c*>(self);
     UnkPath_l55657c path;
     UnkNavMesh* mesh = NavMeshManager()->navmesh;
-    UnkSides_l55657c sides;
+    // The sides near a point: up to 16.
+    UnkNavMeshHits16 sides;
     UnkNavSideFilter filter = {nullptr, nullptr};
     UnkNavSideVerdict verdict = {nullptr, nullptr};
     {

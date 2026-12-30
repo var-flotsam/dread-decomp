@@ -11,10 +11,12 @@
 #include "game/CEnemyMovement.h"
 #include "game/CShakernautDoubleGroundShockAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkEnemyMovement_71010cc3a4.h"
 #include "game/UnkShakernautAI_l6a6eac.h"
 #include "game/UnkShakernautShockAttack_l6a5258.h"
 #include "game/UnkVec3fOps.h"
 #include "game_s2/UnkParams.h"
+#include "game_s2/UnkParamsVector_71006f4b0c.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -40,50 +42,6 @@ struct UnkShakernautOwner_l6a5258 {
     ReflectedObject* ai;  // 0x240
 };
 
-struct UnkMovement_l6a45e8 : ReflectedObject {
-    u8 pad_0x8[0x971 - 0x8];
-    u8 turned;  // 0x971
-    u8 pad_0x972[0x9a0 - 0x972];
-    CVector2D ground_start;  // 0x9a0
-    CVector2D ground_end;    // 0x9a8
-    u8 pad_0x9b0[0xa0c - 0x9b0];
-    u8 inverted;  // 0xa0c
-};
-static_assert(__builtin_offsetof(UnkMovement_l6a45e8, inverted) == 0xa0c, "layout");
-
-// The kind-5 parameter block with its direction set.
-struct UnkTurnParams_l6a45e8 {
-    void** vtable;
-    Vector3 dir;  // 0x8
-    bool has_dir;   // 0x14
-    u32 field_0x18;
-    bool field_0x1c;
-    void* field_0x20;
-    void* field_0x28;
-    bool field_0x30;
-    u32 kind;  // 0x34
-    bool field_0x38;
-    bool field_0x39;
-    bool field_0x3a;
-    bool field_0x3b;
-    bool field_0x3c;
-    bool field_0x3d;
-
-    explicit UnkTurnParams_l6a45e8(const Vector3& direction) {
-        field_0x1c = false;
-        field_0x20 = nullptr;
-        field_0x28 = nullptr;
-        field_0x30 = false;
-        vtable = g_unk_7101a25b10 + 2;
-        field_0x39 = false;
-        field_0x3b = false;
-        field_0x3d = false;
-        kind = 5;
-        dir = direction;
-        has_dir = true;
-    }
-};
-
 struct UnkShakernautShockAttack_ovb0020;
 struct UnkShakernautAttack_b65a4;
 bool fn_71006a5040(UnkShakernautAttack_b65a4* self);
@@ -104,8 +62,8 @@ static inline void Play(UnkShakernautShockAttack_l6a5258* self, CStrId animation
 }
 
 // The unit direction of the ground under the enemy.
-static inline Vector3 GroundDirection(UnkMovement_l6a45e8* movement) {
-    CVector2D along = movement->ground_end - movement->ground_start;
+static inline Vector3 GroundDirection(UnkEnemyMovement_71010cc3a4* movement) {
+    CVector2D along = movement->field_0x9a8 - movement->field_0x9a0;
     f32 length = Length(along);
     if (length != 0.0f)
         along = along * (1.0f / length);
@@ -113,8 +71,8 @@ static inline Vector3 GroundDirection(UnkMovement_l6a45e8* movement) {
 }
 
 // The direction the enemy moves in: along the ground, or against it.
-static inline Vector3 MoveDirection(UnkMovement_l6a45e8* movement) {
-    bool reversed = (movement->inverted != 0) ^ (movement->turned != 0);
+static inline Vector3 MoveDirection(UnkEnemyMovement_71010cc3a4* movement) {
+    bool reversed = (movement->field_0xa0c != 0) ^ (movement->field_0x971 != 0);
     if (reversed)
         return -GroundDirection(movement);
     return GroundDirection(movement);
@@ -158,14 +116,14 @@ void fn_71006a45e8(UnkShakernautShockAttack_l6a5258* self, u32 state) {
             break;
         }
         Play(self, g_unk_7172705840);
-        UnkMovement_l6a45e8* movement = nullptr;
+        UnkEnemyMovement_71010cc3a4* movement = nullptr;
         if (Owner(self)->field_0x1f0)
-            movement = CastTo<UnkMovement_l6a45e8, fn_71010c74e0>(Owner(self)->field_0x1f0);
+            movement = CastTo<UnkEnemyMovement_71010cc3a4, fn_71010c74e0>(Owner(self)->field_0x1f0);
         if (fn_71010cc3a4(movement) != 1)
             break;
         Vector3 direction = MoveDirection(movement);
         if (void* navigation = Owner(self)->field_0x298) {
-            UnkTurnParams_l6a45e8 params(direction);
+            UnkParamsVector_71006f4b0c params(direction);
             fn_71006f4b0c(navigation, &params, 1);
         }
         auto* ai = CastTo<UnkShakernautAI_l6a6eac, fn_71006ad0a4>(Owner(self)->field_0x240);

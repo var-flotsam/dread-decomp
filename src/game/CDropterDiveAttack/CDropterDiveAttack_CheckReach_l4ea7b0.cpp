@@ -8,20 +8,13 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkDropterDive_ovb0132.h"
+#include "game/UnkShape_7100e4466c.h"
 #include "game/UnkTU2704.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Matrix44;
-
-struct UnkDropterShape_l4ea7b0 {
-    void** vtable;
-
-    bool Contains(const CVector2D* point) {
-        return reinterpret_cast<bool (*)(UnkDropterShape_l4ea7b0*, const CVector2D*)>(vtable[0x50 / 8])(this, point);
-    }
-};
 
 struct UnkDropterArea_l4ea7b0 {
     u8 pad_0x0[0x10];
@@ -50,9 +43,9 @@ inline CVector3D operator*(f32 s, const CVector3D& v) {
     return CVector3D{s * v.x, s * v.y, s * v.z};
 }
 
-static inline bool IsInside(UnkDropterShape_l4ea7b0* shape, CVector2D& point, const CVector3D& target) {
+static inline bool IsInside(UnkShape_7100e4466c* shape, CVector2D& point, const CVector3D& target) {
     fn_710007b430(&point, &target);
-    return shape->Contains(&point);
+    return shape->vf_0x50(&point);
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
@@ -66,7 +59,7 @@ bool fn_71004ea7b0(UnkDropterDive_ovb0132* self) {
 
     UnkDropterArea_l4ea7b0* area = static_cast<UnkDropterActor_l4ea7b0*>(self->owner)->area;
     if (area && area->field_0x10) {
-        auto* shape = reinterpret_cast<UnkDropterShape_l4ea7b0*>(fn_7101127ac4(area->field_0x10));
+        auto* shape = reinterpret_cast<UnkShape_7100e4466c*>(fn_7101127ac4(area->field_0x10));
         if (shape) {
             if (!IsInside(shape, point, target))
                 return true;

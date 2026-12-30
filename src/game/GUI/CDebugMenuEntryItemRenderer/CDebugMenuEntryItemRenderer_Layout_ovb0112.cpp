@@ -16,34 +16,27 @@
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU2744.h"
 #include "game/UnkTU2747.h"
+#include "reflected/GUI/CDisplayObject.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
 using base::math::CVector2D;
 
-struct UnkDebugMenuItem_ovb0112 {
-    UnkGuiDisplayObject* Object() { return reinterpret_cast<UnkGuiDisplayObject*>(this); }
-    u8 pad_0x0[0x130];
-    CStrId id;  // 0x130
-    u8 pad_0x138[0x4c];
-    bool field_0x184;
-    u8 pad_0x185[0x2];
-    bool field_0x187;
-    bool field_0x188;
-};
-
-void fn_7100affe40(UnkGuiRoot* root, UnkDebugMenuItem_ovb0112* item, const CStrId* id, PropertyBag* properties) {
+struct UnkDebugMenuItem_ovb0112;
+void fn_7100affe40(UnkGuiRoot* root, UnkDebugMenuItem_ovb0112* item_, const CStrId* id, PropertyBag* properties) {
+    auto* item = reinterpret_cast<GUI::CDisplayObject*>(item_);
     if (!item)
         return;
-    item->id = *id;
+    item->sID = *id;
+    auto* object = reinterpret_cast<UnkGuiDisplayObject*>(item);
     if (properties)
-        fn_71011cd424(item->Object(), properties);
-    if (!item->field_0x187 &&
-        (item->field_0x188 || item->field_0x184 ||
-         (fn_71011cde14(item->Object())->field_0x3c &&
-          (fn_71011ceac0(item->Object()) || fn_71011ceb34(item->Object())))))
-        fn_71011b5598(root, item->Object());
+        fn_71011cd424(object, properties);
+    if (!item->queued_for_update &&
+        (item->keep_updating || item->dirty ||
+         (fn_71011cde14(object)->field_0x3c &&
+          (fn_71011ceac0(object) || fn_71011ceb34(object)))))
+        fn_71011b5598(root, object);
 }
 
 struct UnkClone_fn_7100affc6c;

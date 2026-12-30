@@ -3,6 +3,7 @@
 // the registry and the key.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCallbackStateFields.h"
+#include "base/UnkStateMachineFields.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -19,19 +20,6 @@ extern void* g_unk_7101a8b5d8[];  // the states' vtable
 void fn_7100a0cfe8(char* self);  // base::refl_StrIdListCtor<..>, instantiated in src/clones
 bool CWeightActivatedPlatformSmartObjectComponent_SetDisabledByEmmyNearby(UnkWeightPlatform_b49a4* self, bool on);
 
-struct UnkWapMachine_la08d5c {
-    void** vtable;
-    void* owner;
-    UnkCallbackStateFields* current;
-    UnkCallbackStateFields* previous;
-    u32 count;
-    u32 states[0x20];  // UnkCallbackStateFields* entries, 4-byte aligned
-    u32 pending;
-    bool busy;
-    bool field_0xa9;
-};
-static_assert(sizeof(UnkWapMachine_la08d5c) == 0xb0, "layout");
-
 struct UnkWapDelegate_la08d5c {
     UnkWeightPlatform_b49a4* object;
     bool (*function)(UnkWeightPlatform_b49a4* self, bool on);
@@ -47,7 +35,7 @@ struct UnkWeightPlatform_la08d5c {
     u32 slot;                         // 0x170
     u32 linkedSlot;                   // 0x174
     CStrId track;                     // 0x178
-    UnkWapMachine_la08d5c machine;    // 0x180
+    UnkStateMachineFields machine;    // 0x180
     UnkCallbackStateFields states[7];  // 0x230
     u64 watch;                        // 0x540
     UnkWapDelegate_la08d5c delegate;  // 0x548
@@ -91,14 +79,14 @@ void fn_7100a08d5c(UnkWeightPlatform_la08d5c* self) {
         base::global::EnsureStringPool();
     self->track.data = &g_string_pool->empty;
 
-    UnkWapMachine_la08d5c& machine = self->machine;
-    machine.owner = nullptr;
+    UnkStateMachineFields& machine = self->machine;
+    machine.field_0x8 = nullptr;
     machine.vtable = g_unk_7101a8b688 + 2;
-    machine.current = nullptr;
-    machine.previous = nullptr;
-    machine.count = 0;
-    machine.pending = 6;
-    machine.busy = false;
+    machine.field_0x10 = nullptr;
+    machine.field_0x18 = nullptr;
+    machine.field_0x20 = 0;
+    machine.field_0xa4 = 6;
+    machine.field_0xa8 = false;
     machine.field_0xa9 = false;
 
     InitState(&self->states[0], 1);

@@ -4,7 +4,7 @@
 #include "base/StateMachine.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
-#include "base/reflection/UnkReflCast.h"
+#include "base/reflection/UnkReflValueFields.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAbilityOpticCamouflage.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -47,19 +47,12 @@ struct UnkMblGunListener_l886384 {
     }
 };
 
-// A reflected value that releases what it holds on destruction.
-struct UnkMblValue_l886384 {
-    base::reflection::UnkReflValue value;
-
-    ~UnkMblValue_l886384() { fn_71000a1c60(&value); }
-};
-
 // The states: each level of the hierarchy binds one callback and unbinds it on destruction.
 struct UnkMblStateBase_l886384 {
     void** vtable;
     void* machine;
     u32 id;
-    UnkMblValue_l886384 value;  // 0x18
+    UnkReflValueFields value;  // 0x18
 
     ~UnkMblStateBase_l886384() { vtable = &g_unk_7101a7c000[2]; }
 };

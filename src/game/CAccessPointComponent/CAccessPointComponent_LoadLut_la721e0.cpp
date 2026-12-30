@@ -1,6 +1,7 @@
 // Unit 1581 (CAccessPointComponent): when the manager's current lut name differs from the component's,
 // takes it and loads "system/luts/<language>/<name>.blut" (lower case) into the component's handle.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -43,30 +44,6 @@ static inline UnkLanguage* Language() {
     }
     return language;
 }
-
-// A string with 0x100 bytes of inline storage (0x148 bytes).
-struct UnkInlineString_la721e0 {
-    u8 str[0x30];
-    char* storage_vtable;  // +0x30
-    u8 buffer[0x100];
-    u64 field_0x138;
-    u32 field_0x140;
-
-    CRntString* Str() { return reinterpret_cast<CRntString*>(str); }
-    UnkInlineString_la721e0() {
-        CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
-        storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
-        field_0x138 = 0;
-        field_0x140 = 0;
-    }
-    explicit UnkInlineString_la721e0(const char* text) : UnkInlineString_la721e0() {
-        CRntString_AssignCString(Str(), text);
-    }
-    ~UnkInlineString_la721e0() {
-        CRntString_Clear(Str());
-        CRntString_Destroy(Str());
-    }
-};
 
 // A file-path id built from a string.
 struct UnkPathId_la721e0 : FilePathStrIdBase {
@@ -119,12 +96,12 @@ bool fn_7100a721e0(UnkAccessPoint_la721e0* self) {
         self->field_0x970 = 0;
 
         char lower[0x100];
-        UnkInlineString_la721e0 path("system/luts/adam/");
+        UnkBufferString<0x100, g_inline_string_256_allocator_vtable> path("system/luts/adam/");
         s32 language = fn_710119c9fc(Language()) ? 7 : fn_710119c9f4(Language());
         Language();
         CopyLower(lower, fn_710119bdac(language));
         {
-            UnkInlineString_la721e0 code(lower);
+            UnkBufferString<0x100, g_inline_string_256_allocator_vtable> code(lower);
             CRntString_Append(path.Str(), code.Str());
         }
         CRntString_AppendCString(path.Str(), "/");
@@ -132,7 +109,7 @@ bool fn_7100a721e0(UnkAccessPoint_la721e0* self) {
         CRntString_AppendCString(path.Str(), ".blut");
         CopyLower(lower, path.Str()->data);
         {
-            UnkInlineString_la721e0 lowered(lower);
+            UnkBufferString<0x100, g_inline_string_256_allocator_vtable> lowered(lower);
             CRntString_Assign(path.Str(), lowered.Str());
         }
         UnkPathId_la721e0 id(*path.Str());

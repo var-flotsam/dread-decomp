@@ -5,7 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharacterMovement.h"
 #include "game/CharacterSweep.h"
-#include "game/UnkBallHitRef_l5cf2e8.h"
+#include "game/UnkCollisionHit48.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -110,28 +110,17 @@ struct UnkMorphBallResult_9db0 {
 };
 static_assert(sizeof(UnkMorphBallResult_9db0) == 0x24, "");
 
-// A collision hit (0x48 bytes): what was hit, its id and the hit's values.
-struct UnkMorphBallHit_9db0 {
-    UnkBallHitRef_l5cf2e8 link;
-    UnkBallHitRef_l5cf2e8 field_0x8;
-    s32 id;
-    f32 values[12];
-
-    UnkMorphBallHit_9db0() : id(-1), values() {}
-};
-static_assert(sizeof(UnkMorphBallHit_9db0) == 0x48, "UnkMorphBallHit_9db0 layout");
-
 // The hits found on the way, behind their count.
 struct UnkMorphBallHitList_9db0 {
     u32 count;
-    u8 storage[32 * sizeof(UnkMorphBallHit_9db0)];  // 0x4
+    u8 storage[32 * sizeof(UnkCollisionHit48)];  // 0x4
 
-    UnkMorphBallHit_9db0* data() { return reinterpret_cast<UnkMorphBallHit_9db0*>(storage); }
+    UnkCollisionHit48* data() { return reinterpret_cast<UnkCollisionHit48*>(storage); }
 
     UnkMorphBallHitList_9db0() : count(0) {}
     ~UnkMorphBallHitList_9db0() {
         for (u64 i = 0; i < count; ++i)
-            data()[i].~UnkMorphBallHit_9db0();
+            data()[i].~UnkCollisionHit48();
     }
 };
 
@@ -142,7 +131,7 @@ struct UnkMorphBallHits_9db0 {
     u64 field_0x8[10] = {};
     UnkMorphBallHitList_9db0 list;  // 0x58
     u32 field_0x95c = 0;
-    UnkMorphBallHit_9db0 last;  // 0x960
+    UnkCollisionHit48 last;  // 0x960
 };
 static_assert(__builtin_offsetof(UnkMorphBallHits_9db0, field_0x95c) == 0x95c, "");
 static_assert(sizeof(UnkMorphBallHits_9db0) == 0x9a8, "");

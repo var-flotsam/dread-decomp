@@ -2,6 +2,7 @@
 // Each releases a reference-counted object, then destroys its 16-byte elements through their
 // per-element operation tables and frees the storage through its allocator.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/global/CRntVector.h"
 #include "types.h"
 
 extern void* unk_7101a20950[];  // the derived container's vtable (reached through the GOT)
@@ -16,20 +17,6 @@ struct UnkElemOps_7100778228 {
 struct UnkElem_7100778228 {
     u64 field_0x0;
     UnkElemOps_7100778228* ops;
-};
-
-class UnkAllocator_7100778228 {
-public:
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48(void* p);
 };
 
 class UnkRefCounted_7100778228 {
@@ -47,7 +34,7 @@ struct UnkContainer_7100778228 {
     u32 count;
     u32 capacity;
     u8 pad_0x18[0x10];
-    UnkAllocator_7100778228* allocator;
+    base::IAllocator* allocator;
     u64 field_0x30;
     UnkRefCounted_7100778228* ref;
 
@@ -65,7 +52,7 @@ struct UnkContainer_7100778228 {
                 }
             }
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }

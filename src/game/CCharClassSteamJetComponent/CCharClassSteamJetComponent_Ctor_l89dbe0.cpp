@@ -6,21 +6,14 @@
 
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
-#include "game/CCharClassComponent.h"
+#include "game/UnkCharClassComponent_71011acd10.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 
 extern void* g_unk_7101a7cc60[];
 
-struct UnkComponentDef_l89dbe0 {
-    void** vtable;
-    u8 pad_0x8[0x50];
-
-    UnkComponentDef_l89dbe0() { fn_71011acd10(reinterpret_cast<UnkStruct_71008bca30*>(this)); }
-};
-
-struct UnkTriggerDef_l89dbe0 : UnkComponentDef_l89dbe0 {
+struct UnkTriggerDef_l89dbe0 : UnkCharClassComponent_71011acd10 {
     bool field_0x58 = true;
 };
 

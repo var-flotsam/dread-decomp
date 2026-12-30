@@ -6,10 +6,9 @@
 #include "base/math/CVector.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkCollisionHitAssign.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkHitRef_l59aec4.h"
 #include "game/UnkMatrix44_7100078c9c.h"
-#include "game/UnkSegmentHit_ld5b268.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVec3fOps.h"
@@ -20,42 +19,12 @@
 
 using base::math::CVector2D;
 
-// A collision hit (0x48 bytes); `fraction` is how far along the sweep it lies.
-struct UnkDropHit_l93ff08 {
-    UnkHitRef_l59aec4 object;
-    UnkHitRef_l59aec4 field_0x8;
-    s32 id;
-    UnkHitVec_ld5b268 point;
-    UnkHitVec_ld5b268 field_0x20;
-    UnkHitVec_ld5b268 normal;
-    f32 fraction;  // 0x38
-    u32 flags;
-    u32 field_0x40;
-
-    UnkDropHit_l93ff08()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), fraction(0),
-          flags(0), field_0x40(0) {}
-    UnkDropHit_l93ff08& operator=(const UnkDropHit_l93ff08& o) {
-        if (this == &o)
-            return *this;
-        object = o.object;
-        field_0x8 = o.field_0x8;
-        id = o.id;
-        point = o.point;
-        field_0x20 = o.field_0x20;
-        normal = o.normal;
-        fraction = o.fraction;
-        flags = o.flags;
-        field_0x40 = o.field_0x40;
-        return *this;
-    }
-};
-static_assert(sizeof(UnkDropHit_l93ff08) == 0x48, "UnkDropHit_l93ff08 layout");
+struct UnkDropHit_l93ff08;
 
 // The hit query the sweep fills.
 struct UnkDropQuery_l93ff08 {
     void** vtable;
-    UnkDropHit_l93ff08 hit;
+    UnkCollisionHit_7101a20ed8 hit;
     bool field_0x50;
 
     UnkDropQuery_l93ff08() {
@@ -79,6 +48,7 @@ struct UnkDropBall_l93ff08 {
 
 base::math::Vector3 fn_710093ff08(UnkDropBall_l93ff08* self, const base::math::Vector3* pos, f32 distance, bool* out_hit,
                        UnkDropHit_l93ff08* out_info) {
+    auto* out = reinterpret_cast<UnkCollisionHit_7101a20ed8*>(out_info);
     base::math::Vector3 result = *pos;
     UnkGameManagerSub_0x608* collision = g_unk_7101d47310->field_0x608;
     if (!collision)
@@ -98,8 +68,8 @@ base::math::Vector3 fn_710093ff08(UnkDropBall_l93ff08* self, const base::math::V
                       &query, false)) {
         result = start + base::math::Vector3(sweep.x, sweep.y, 0.0f) * query.hit.fraction;
         hit = true;
-        if (out_info)
-            *out_info = query.hit;
+        if (out)
+            AssignCollisionHit(out, &query.hit);
     }
     if (out_hit)
         *out_hit = hit;

@@ -10,6 +10,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkSplitInsertRequest.h"
 #include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
 
@@ -19,25 +20,6 @@ using base::math::CVector3D;
 using base::math::Matrix44;
 
 ActionInsertRequest fn_71009766b8(UnkTrackMovement_ovb0021* self, bool forced);
-
-// The request as this function copies it (ActionInsertRequest): the flag sets one by one after the rest.
-struct UnkInsertFlags_l955950 {
-    u32 bits;
-
-    UnkInsertFlags_l955950& operator=(const UnkInsertFlags_l955950& other) {
-        bits = other.bits;
-        return *this;
-    }
-};
-
-struct UnkRequest_l955950 {
-    s64 action;                          // 0x0
-    ActionBlendTime time;                // 0x8
-    AnimTimeRef start;                   // 0x18
-    UnkInsertFlags_l955950 insertFlags;  // 0x24
-    UnkInsertFlags_l955950 layers;       // 0x28
-};
-static_assert(sizeof(UnkRequest_l955950) == sizeof(ActionInsertRequest), "layout");
 
 // The movement: its velocity and speed.
 struct UnkMovement_l955950 {
@@ -97,6 +79,8 @@ struct UnkWalkActor_l955950 {
 };
 static_assert(__builtin_offsetof(UnkWalkActor_l955950, field_0x240) == 0x240, "layout");
 
+struct UnkRequest_l955950;
+
 struct UnkWalker_l955950 {
     u8 pad_0x0[0x30];
     UnkWalkActor_l955950* actor;  // 0x30
@@ -115,8 +99,8 @@ static inline UnkTrackMovement_ovb0021* TrackMovement(UnkMovement_l955950* movem
 }
 
 // Fills the request with one the movement built.
-static inline void SetRequest(UnkRequest_l955950* request, const ActionInsertRequest& built) {
-    *request = reinterpret_cast<const UnkRequest_l955950&>(built);
+static inline void SetRequest(UnkSplitInsertRequest* request, const ActionInsertRequest& built) {
+    *request = reinterpret_cast<const UnkSplitInsertRequest&>(built);
 }
 
 // The pool's empty entry is formed from the pool's address as bytes: as a member Clang swaps the cmp operands.
@@ -139,7 +123,7 @@ static inline bool IsPlayingLike(UnkAnimationComponent* animation, const CStrId&
 }
 
 // Has the track that tweaks the end of an action, when one plays, fill the request; else takes the action `end`.
-static inline void RequestEnd(UnkWalker_l955950* self, UnkRequest_l955950* request, const CStrId& end) {
+static inline void RequestEnd(UnkWalker_l955950* self, UnkSplitInsertRequest* request, const CStrId& end) {
     if (UnkAnimationComponent* animation = self->actor->animation) {
         UnkTrackQuery query = {fn_7100c55bc8(), nullptr, -1.0f};
         fn_710117b08c(animation, &query);
@@ -154,7 +138,7 @@ static inline void RequestEnd(UnkWalker_l955950* self, UnkRequest_l955950* reque
 
 // The end of the walk the walker was in; false when it was in none or that has no end action.
 static inline bool RequestWalkEnd(UnkWalker_l955950* self, UnkAnimationComponent* animation,
-                                  const UnkWalkNames_l955950* names, const s32* state, UnkRequest_l955950* request) {
+                                  const UnkWalkNames_l955950* names, const s32* state, UnkSplitInsertRequest* request) {
     if (*state == 1)
         return false;
     if (*state == 2 && !IsEmpty(names->forward_end) && HasAction(animation, names->forward_end.data->Key())) {
@@ -171,7 +155,7 @@ static inline bool RequestWalkEnd(UnkWalker_l955950* self, UnkAnimationComponent
 // The request of a walker whose movement built none: by its speed and the side it moves to.
 static inline void PickWalk(UnkWalker_l955950* self, UnkMovement_l955950* movement, UnkAnimationComponent* animation,
                             UnkActorPart_l955950* part, void* part_data, const UnkWalkNames_l955950* names, s32* state,
-                            UnkRequest_l955950* request, bool keep) {
+                            UnkSplitInsertRequest* request, bool keep) {
     if (!animation || !part || !part_data)
         return;
     if (movement->speed == 0.0f) {
@@ -232,7 +216,9 @@ static inline void PickWalk(UnkWalker_l955950* self, UnkMovement_l955950* moveme
     }
 }
 
-void fn_7100955950(UnkWalker_l955950* self, s32* state, UnkRequest_l955950* request, bool keep) {
+void fn_7100955950(UnkWalker_l955950* self, s32* state, UnkRequest_l955950* out, bool keep) {
+    // The request as this function copies it (ActionInsertRequest): the flag sets one by one after the rest.
+    auto* request = reinterpret_cast<UnkSplitInsertRequest*>(out);
     UnkWalkActor_l955950* actor = self->actor;
     if (!actor)
         return;

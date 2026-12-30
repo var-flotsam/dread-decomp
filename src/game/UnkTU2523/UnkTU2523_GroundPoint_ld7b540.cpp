@@ -7,12 +7,11 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkBox3.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitObject_7101a20fa8.h"
 #include "game/UnkModelUpdater_l171a08.h"
-#include "game/UnkSegmentHit_ld5b268.h"
 #include "game/UnkSegmentShape.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2517.h"
-#include "game/UnkTU365.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -32,24 +31,6 @@ struct UnkGroundPoint : CVector3D {
     }
 };
 
-// The query's callback object: the closest hit so far and the segment's origin.
-struct UnkSegmentQuery_ld5b268 {
-    void** vtable;
-    UnkHit_ld5b268 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentQuery_ld5b268(CVector3D o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin = o;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentQuery_ld5b268() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
 static inline base::math::Matrix44 Identity() {
     base::math::Matrix44 m = {};
     m.m[15] = 1.0f;
@@ -64,7 +45,7 @@ struct UnkShape;
 
 // Whether the shape, placed by `transform`, meets anything of the tree that `mask` selects.
 static inline bool QueryTree(UnkTree* tree, u32 mask, UnkSegmentShape* shape, const base::math::Matrix44& transform,
-                             UnkSegmentQuery_ld5b268* query) {
+                             UnkHitObject_7101a20fa8* query) {
     return QueryCollisionTreeForTransformedShapeOverlaps(tree, mask, reinterpret_cast<UnkShape*>(shape),
                                                          reinterpret_cast<const UnkMtx44*>(&transform), query, 0);
 }
@@ -131,7 +112,7 @@ UnkGroundPoint fn_7100d7b540(UnkGroundEntity* self, const UnkGroundPoint* pos) {
         fn_7100d693ac(&shape, &seg);
     }
     {
-        UnkSegmentQuery_ld5b268 query(result);
+        UnkHitObject_7101a20fa8 query(result);
         if (QueryTree(tree, self->collision_mask, &shape, Identity(), &query)) {
             result.x = query.hit.point.x;
             result.y = query.hit.point.y;

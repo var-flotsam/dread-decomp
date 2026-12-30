@@ -3,33 +3,21 @@
 // (src/base/reflection/fn_7100adae44.cpp) with this unit's record.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/UnkValuePairRef.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 template <class X, class Y>
-struct UnkEnvValuePairRef {
-    union {
-        struct {
-            X x;
-            Y y;
-        } values;
-        struct {
-            X* x;
-            Y* y;
-        } refs;
-    };
-    s32 state;
-
-    X& GetX() { return state == 2 ? *refs.x : values.x; }
-    Y& GetY() { return state == 2 ? *refs.y : values.y; }
-};
+struct UnkEnvValuePairRef;
 
 template <class X, class Y>
 static inline UnkEnvValuePairRef<X, Y>* Assign(UnkEnvValuePairRef<X, Y>* self, UnkEnvValuePairRef<X, Y>* other) {
-    if (self != other) {
-        self->GetX() = other->GetX();
-        self->GetY() = other->GetY();
+    auto* to = reinterpret_cast<UnkValuePairRef<X, Y>*>(self);
+    auto* from = reinterpret_cast<UnkValuePairRef<X, Y>*>(other);
+    if (to != from) {
+        to->GetX() = from->GetX();
+        to->GetY() = from->GetY();
     }
     return self;
 }

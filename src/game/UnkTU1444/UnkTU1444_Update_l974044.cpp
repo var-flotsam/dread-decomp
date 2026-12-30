@@ -9,6 +9,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/CFrozenComponent.h"
 #include "game/CMovementComponent.h"
+#include "game/MovementStep.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU376.h"
@@ -21,17 +22,6 @@ struct UnkOwner_l9e13b4;
 struct UnkMovement3_ovb0048;
 struct UnkMoveBody_l9698f8;
 
-// The body the state moves: a transform, the link's offsets and the second transform.
-struct UnkBody_l974044 {
-    u32 field_0x0;
-    Transform xform;     // 0x284
-    base::math::Vector3 offset;    // 0x2e0
-    base::math::Vector3 offset2;   // 0x2ec
-    base::math::Vector3 field_0x2f8;
-    u8 pad_0x304[0x34];
-    Transform xform2;    // 0x338
-};
-
 struct UnkMovement_l974044 {
     void** vtable;
     u8 pad_0x8[0x50];
@@ -42,7 +32,7 @@ struct UnkMovement_l974044 {
     u8 pad_0x9c[0x13c];
     u8 field_0x1d8[0x30];
     u8 field_0x208[0x78];
-    UnkBody_l974044 body;  // 0x280
+    MovementStep body;  // 0x280
 
     void SetTranslation(const base::math::Vector3& t) { translation = t; }
     void SetAngle(const base::math::Vector3& a) { angle = a; }
@@ -62,7 +52,7 @@ struct UnkMovement_l974044 {
     }
 };
 static_assert(__builtin_offsetof(UnkMovement_l974044, body) == 0x280, "UnkMovement_l974044 layout");
-static_assert(__builtin_offsetof(UnkMovement_l974044, body.xform2) == 0x338, "UnkBody_l974044 layout");
+static_assert(__builtin_offsetof(UnkMovement_l974044, body.end) == 0x338, "MovementStep layout");
 
 struct UnkActor_l974044 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x13c];
@@ -127,10 +117,10 @@ void fn_7100974044(UnkState_l974044* self, f32 dt) {
     if (self->owner->frozen && fn_71007f9f20(self->owner->frozen))
         return;
 
-    UnkBody_l974044* body = &self->movement->body;
+    MovementStep* body = &self->movement->body;
     fn_7100978aa8(reinterpret_cast<UnkBody_l9e13b4*>(body), reinterpret_cast<UnkOwner_l9e13b4*>(self->owner), dt);
-    self->movement->SetTranslation(body->xform.GetTranslation());
-    self->movement->SetAngle(body->xform.GetAngle());
+    self->movement->SetTranslation(body->start.GetTranslation());
+    self->movement->SetAngle(body->start.GetAngle());
 
     UnkPayload_l974044 payload;
     if (self->hasStored)
@@ -139,8 +129,8 @@ void fn_7100974044(UnkState_l974044* self, f32 dt) {
         return;
 
     base::math::Vector3 pos(0.0f, 0.0f, 0.0f);
-    fn_71010d1e88(reinterpret_cast<UnkMovement3_ovb0048*>(self->movement), &body->xform2, &body->offset, dt,
-                  &body->offset2, &body->field_0x2f8, &pos);
+    fn_71010d1e88(reinterpret_cast<UnkMovement3_ovb0048*>(self->movement), &body->end, &body->full_displacement, dt,
+                  &body->displacement, &body->rotation, &pos);
 
     UnkTrackQuery query;
     query.cls = CCharClassIgnoreSmartLinkMovementTrack::refl_GetClass();
@@ -149,15 +139,19 @@ void fn_7100974044(UnkState_l974044* self, f32 dt) {
     fn_710117b08c(self->owner->animation, &query);
     UnkAnimationComponent* animation = self->owner->animation;
     if (query.result || IsTurnTrack_l974044(animation) || self->field_0x1fd) {
-        body->offset = base::math::Vector3(0.0f, 0.0f, 0.0f);
-        body->offset2 = base::math::Vector3(0.0f, 0.0f, 0.0f);
+        body->full_displacement.x = 0.0f;
+        body->full_displacement.y = 0.0f;
+        body->full_displacement.z = 0.0f;
+        body->displacement.x = 0.0f;
+        body->displacement.y = 0.0f;
+        body->displacement.z = 0.0f;
     } else {
-        body->offset.x = self->delta.x + body->offset.x;
-        body->offset.y = self->delta.y + body->offset.y;
-        body->offset.z = self->delta.z + body->offset.z;
-        body->offset2.x = self->delta.x + body->offset2.x;
-        body->offset2.y = self->delta.y + body->offset2.y;
-        body->offset2.z = self->delta.z + body->offset2.z;
+        body->full_displacement.x = self->delta.x + body->full_displacement.x;
+        body->full_displacement.y = self->delta.y + body->full_displacement.y;
+        body->full_displacement.z = self->delta.z + body->full_displacement.z;
+        body->displacement.x = self->delta.x + body->displacement.x;
+        body->displacement.y = self->delta.y + body->displacement.y;
+        body->displacement.z = self->delta.z + body->displacement.z;
         self->delta = base::math::Vector3(0.0f, 0.0f, 0.0f);
     }
 
@@ -181,14 +175,14 @@ void fn_7100974044(UnkState_l974044* self, f32 dt) {
     fn_7100978c24(reinterpret_cast<UnkMoveBody_l9698f8*>(body), self->movement->field_0x1d8, self->movement->field_0x208, reach);
 
     if (animation && !fn_710117b348(animation, fn_7100d2b3a8())) {
-        base::math::Vector3 translation = body->xform2.GetTranslation();
+        base::math::Vector3 translation = body->end.GetTranslation();
         self->movement->FollowTranslation(&translation);
-        body->xform2.SetTranslation(translation);
+        body->end.SetTranslation(translation);
     }
 
     if (!self->movement->IsTurning() || self->movement->CanTurn()) {
-        base::math::Vector3 angle = body->xform2.GetAngle();
+        base::math::Vector3 angle = body->end.GetAngle();
         self->movement->FollowAngle(&angle, dt);
-        body->xform2.SetAngle(angle);
+        body->end.SetAngle(angle);
     }
 }

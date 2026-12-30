@@ -13,24 +13,17 @@
 #include "game/GetPositionPlusParentTranslationAndOffset.h"
 #include "game/SLogicPathNode.h"
 #include "game/UnkBroadphaseObject.h"
+#include "game/UnkPathPointInit.h"
 #include "game/UnkTU1161.h"
 #include "game/UnkVec3Result.h"
 #include "game/UnkXformNode.h"
 #include "game/navmesh/SNavMeshPath.h"
+#include "reflected/SLogicPathNode.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-
-struct UnkPathPointInit {
-    void** vtable;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-    u32 field_0x14;
-    f32 field_0x18;
-};
 
 // A node of the swarm's node graph: its group and its index within it.
 struct UnkSwarmNodeKey_l73f888 {
@@ -77,15 +70,9 @@ struct UnkSwarmRouteScratch_l73f888 {
 };
 static_assert(sizeof(UnkSwarmRouteScratch_l73f888) == 0x12a88, "scratch size");
 
-struct UnkSwarmPathPoint_l73f888 {
-    void** vtable;
-    u8 pad_0x8[0x18];
-    ~UnkSwarmPathPoint_l73f888() { reinterpret_cast<void (*)(UnkSwarmPathPoint_l73f888*)>(vtable[1])(this); }
-};
-
 struct UnkSwarmPath_l73f888 {
     u8 pad_0x0[0x8];
-    base::global::CRntVector<UnkSwarmPathPoint_l73f888> points;  // 0x8
+    base::global::CRntVector<SLogicPathNode> points;  // 0x8
 };
 
 struct UnkSwarmMember_l73f888 {

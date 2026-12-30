@@ -9,12 +9,12 @@
 #include "base/math/Matrix44.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/global/UnkEmptyRntString_710007e6c4.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkAIPathSearch.h"
-#include "game/UnkTU57.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -71,15 +71,6 @@ struct UnkYamplotXBite_b57a4;
 struct UnkYamplotXBiteAttack_l6ecce4 {
     u8 pad_0x0[0x8];
     UnkBiteOwner_l6ecce4* owner;  // 0x8
-};
-
-// A string built empty out of line (fn_710007e6c4).
-struct UnkBiteString_l6ecce4 {
-    alignas(8) u8 storage[sizeof(CRntString)];
-
-    UnkBiteString_l6ecce4() { fn_710007e6c4(storage); }
-    ~UnkBiteString_l6ecce4() { CRntString_Destroy(Str()); }
-    CRntString* Str() { return reinterpret_cast<CRntString*>(storage); }
 };
 
 static inline CVector3D Translation(const base::math::Matrix44& m) {
@@ -142,7 +133,7 @@ CStrId CYamplotXBiteAttack_GetDistanceSuffixedName(UnkYamplotXBite_b57a4* attack
                   reinterpret_cast<u32*>(&distance),
                   reinterpret_cast<UnkAIPathSearchOut*>(&out), std::function<void()>());
 
-    UnkBiteString_l6ecce4 suffix;
+    UnkEmptyRntString_710007e6c4 suffix;
     f32 along = fabsf(point.x - self->owner->transform.m[3]);
     const char* tag;
     if (along < 100.0f)

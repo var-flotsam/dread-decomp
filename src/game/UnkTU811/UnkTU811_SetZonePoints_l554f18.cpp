@@ -8,24 +8,13 @@
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU2702.h"
 #include "game/navmesh/CNavMesh.h"
+#include "game/navmesh/UnkRawNavMeshIdList.h"
 #include "types.h"
 
 using base::math::CVector2D;
 
 struct UnkHashTable;
 struct UnkStrIdFixedList_l5551c0;
-
-// UnkNavMeshIdList with its ids in raw storage.
-struct UnkCellIdList_l554f18 {
-    u32 count;
-    u8 storage[1024 * sizeof(u16)];
-
-    UnkCellIdList_l554f18() : count(0) {}
-    ~UnkCellIdList_l554f18() { count = 0; }
-
-    u16* begin() { return reinterpret_cast<u16*>(storage); }
-    u16* end() { return begin() + count; }
-};
 
 void fn_71002b26fc(UnkHashTable* self, u16 id, u8 kind);
 UnkStrIdFixedList_l5551c0* fn_71005551c0(UnkStrIdFixedList_l5551c0* self, const UnkStrIdFixedList_l5551c0* other);
@@ -42,7 +31,7 @@ static inline UnkNavMesh* CurrentMesh() {
 
 // Adds every side of the cells in the box around `point`.
 static inline void AddCellsAround(UnkEmmyAI_l554f18* self, UnkNavMesh* mesh, const CVector2D& point,
-                                  UnkCellIdList_l554f18& cells) {
+                                  UnkRawNavMeshIdList& cells) {
     f32 left = point.x - 200.0f;
     f32 bottom = point.y - 300.0f;
     f32 right = point.x + 200.0f;
@@ -64,7 +53,7 @@ void fn_7100554f18(UnkEmmyAI_l554f18* self, const UnkStrIdFixedList_l5551c0* nam
     self->second.x = second->x;
     self->second.y = second->y;
 
-    UnkCellIdList_l554f18 cells;
+    UnkRawNavMeshIdList cells;
     UnkNavMesh* mesh = CurrentMesh();
     if (mesh) {
         AddCellsAround(self, mesh, self->first, cells);
