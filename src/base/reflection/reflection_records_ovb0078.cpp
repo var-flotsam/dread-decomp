@@ -17,14 +17,6 @@ using base::global::CStrId;
 struct UnkReflOwnedEntry_ovb0078;
 void fn_7100b82ab0(UnkReflOwnedEntry_ovb0078* entry);
 
-struct UnkReflEntryAllocator_ovb0078 {
-    void** vtable;
-
-    void vf_0x48(void* p) {
-        reinterpret_cast<void (*)(UnkReflEntryAllocator_ovb0078*, void*)>(vtable[0x48 / 8])(this, p);
-    }
-};
-
 struct UnkReflEntryRecord_ovb0078 {
     u8 pad_0x0[0x8];
     CFilePathStrId id;                      // 0x8
@@ -33,7 +25,7 @@ struct UnkReflEntryRecord_ovb0078 {
     u32 count;                              // 0x20
     u32 capacity;                           // 0x24
     u8 pad_0x28[0x10];
-    UnkReflEntryAllocator_ovb0078* alloc;   // 0x38
+    base::IAllocator* alloc;  // 0x38
 };
 
 static inline void ReleasePath(CFilePathStrId* id) {
@@ -60,7 +52,7 @@ void fn_7100b7e8ac(UnkReflEntryRecord_ovb0078* self) {
     self->count = 0;
     if (UnkReflOwnedEntry_ovb0078** data = self->data) {
         self->count = 0;
-        self->alloc->vf_0x48(data);
+        self->alloc->Free(data);
         self->capacity = 0;
     }
     ReleasePath(&self->id);

@@ -2,12 +2,12 @@
 // range that holds it, else the one whose range ends lie nearest (fn_71006dd3f8), and the angle in degrees
 // between the owner's up axis and the target's, with its side (fn_71006dd640).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/UnkObject_71006dd8a4.h"
+#include "game/UnkTU395.h"
 #include "game/UnkTU55.h"
 #include "types.h"
 
@@ -24,18 +24,6 @@ extern "C" float sqrtf(float);
 extern const CVector2D g_unk_71016478d0 __attribute__((visibility("hidden")));
 extern const CVector2D g_unk_7101647920 __attribute__((visibility("hidden")));
 
-struct UnkVulkranEntry_l6dd3f8 {
-    f32 angle;
-    f32 field_0x4;
-    f32 field_0x8;
-    f32 field_0xc;
-};
-
-// The entries' array, assigned out of line.
-struct UnkVulkranEntries_l6dd3f8 : base::global::CRntVector<UnkVulkranEntry_l6dd3f8> {
-    UnkVulkranEntries_l6dd3f8& operator=(const UnkVulkranEntries_l6dd3f8& other) asm("fn_71002cbddc");
-};
-
 struct UnkVulkranRanges_l6dd3f8 {
     f32 field_0x0;
     f32 field_0x4;
@@ -46,7 +34,7 @@ struct UnkVulkranRanges_l6dd3f8 {
 };
 
 struct UnkVulkranPattern_l6dd3f8 {
-    UnkVulkranEntries_l6dd3f8 entries;
+    UnkEntryList16 entries;
     base::global::CStrId id;  // 0x28
     UnkVulkranRanges_l6dd3f8 ranges;  // 0x30
 };

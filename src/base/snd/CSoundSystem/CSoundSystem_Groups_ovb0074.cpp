@@ -5,14 +5,13 @@
 // mutex at +0x400920 (fn_7100108620, fn_71001088d4). The temporaries handed to the member by address
 // sit in 8-byte slots in the original (alignas).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include <nn/os.h>
 
-#include "base/UnkDefaultAllocator.h"
 #include "base/UnkPlayingRef_ovb0074.h"
 #include "base/UnkSoundSettings_ovb0074.h"
 #include "base/global/CStrId.h"
 #include "base/snd/CSoundSystem.h"
 #include "base/snd/UnkSoundSystemPlayView_ovb0074.h"
+#include "game/UnkMutexLock.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
 #include "game/UnkPlayingSound_ovb0074.h"
 #include "game/UnkTU101.h"
@@ -120,13 +119,6 @@ struct UnkInterp_7100105d34;
 UnkPlayingHandle_ovb0074 fn_71000fdb1c(void* member, UnkSoundDesc_ovb0074* desc, void* arg);
 bool fn_71001087a8(UnkSoundSystemPlayView_ovb0074* self, u32 group);
 
-// Holds the system's mutex for its scope.
-struct UnkSoundLock_ovb0074 {
-    nn::os::MutexType* mutex;
-    explicit UnkSoundLock_ovb0074(nn::os::MutexType* m) : mutex(m) { fn_710006691c(mutex); }
-    ~UnkSoundLock_ovb0074() { fn_7100066920(mutex); }
-};
-
 // Plays a sound described by `desc` (its group at +0x0, its path id at +0x8). Nothing happens for an
 // empty path or a group whose flag is off. The sound already playing for the path (fn_71000fe418) is
 // restarted (fn_71000fd9f8) when its variant (+0xd8) is the requested one (+0x24), or stopped
@@ -140,7 +132,7 @@ UnkPlayingHandle_ovb0074 CSoundSystem_PlayOrRestartSound(UnkSoundSystemPlayView_
         handle.serial = ~0ull;
         return handle;
     }
-    UnkSoundLock_ovb0074 lock(&self->mutex);
+    UnkMutexLock lock(&self->mutex);
     handle = fn_71000fe418(&self->member, &desc->path, 0);
     if (handle.IsValid() && handle.ref->sound) {
         if (handle.ref->sound->variant == desc->variant) {
@@ -168,7 +160,7 @@ UnkPlayingHandle_ovb0074 fn_71001088d4(UnkSoundSystemPlayView_ovb0074* self, Unk
         handle.serial = ~0ull;
         return handle;
     }
-    UnkSoundLock_ovb0074 lock(&self->mutex);
+    UnkMutexLock lock(&self->mutex);
     handle = fn_71000fe418(&self->member, &desc->path, 0);
     if (handle.IsValid() && handle.ref->sound) {
         fn_7100105d34(reinterpret_cast<UnkInterp_7100105d34*>(handle.ref->sound), desc->field_0x2c, false,

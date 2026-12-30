@@ -4,7 +4,6 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CBeamBoxComponent.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -12,15 +11,6 @@
 #include "types.h"
 
 using base::global::StringPoolEntry;
-
-struct UnkBeamSet_l8a84e4 : UnkGrownSetBase {
-    base::CountedRef owner;
-
-    UnkBeamSet_l8a84e4() {
-        vtable = &g_unk_7101a33fa0[2];
-        owner.ptr = nullptr;
-    }
-};
 
 struct UnkBeamId_l8a84e4 {
     StringPoolEntry* data;
@@ -34,7 +24,7 @@ struct UnkBeamId_l8a84e4 {
 };
 
 struct UnkBeamEntry_l8a84e4 {
-    UnkBeamSet_l8a84e4 set;
+    UnkGrownSet<g_unk_7101a33fa0> set;
     UnkBeamId_l8a84e4 id;
 };
 static_assert(sizeof(UnkBeamEntry_l8a84e4) == 0x48, "entry size");

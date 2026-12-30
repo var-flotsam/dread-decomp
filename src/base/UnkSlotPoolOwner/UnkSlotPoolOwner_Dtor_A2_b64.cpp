@@ -4,6 +4,7 @@
 // the outer one with them.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
+#include "base/UnkOwnedVector.h"
 #include "base/global/CRntVector.h"
 #include "types.h"
 
@@ -12,15 +13,9 @@ struct UnkClone_fn_71002b17a0;
 extern template void base::refl_SlotPoolPairDtor<UnkClone_fn_71002880d4>(char*);
 extern template void base::refl_SlotPoolPairDtor<UnkClone_fn_71002b17a0>(char*);
 
-// An inner array of unknown trivially destructible elements, freed when destroyed.
-struct UnkSlotPoolOwnerList_b64a2 {
-    base::global::CRntVector<u8> items;
-    ~UnkSlotPoolOwnerList_b64a2() { items.Free(); }
-};
-
 template <class Tag>
 struct UnkSlotPoolOwner_b64a2 {
-    base::global::CRntVector<UnkSlotPoolOwnerList_b64a2> lists;
+    base::global::CRntVector<UnkOwnedVector<u8>> lists;  // inner arrays of unknown trivially destructible elements
     char pools[0x100];  // base::UnkSlotPool pair
 };
 

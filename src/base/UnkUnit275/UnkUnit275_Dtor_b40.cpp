@@ -5,9 +5,9 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkOwnedVector.h"
-#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkResourceHandle.h"
 #include "game/UnkTU275.h"
 #include "game/UnkWidgetVtable.h"
 #include "types.h"
@@ -20,22 +20,13 @@ struct UnkMember275 {
     ~UnkMember275() { fn_7100216934(storage); }
 };
 
-struct UnkCountedRef275 {
-    base::core::CAsset* counted;
-
-    ~UnkCountedRef275() {
-        if (base::core::CAsset* held = counted; held && --held->ref_count == 0)
-            fn_710001737c(held);
-    }
-};
-
 struct UnkBase275 {
     void* vtable;
     u8 pad_0x8[0x8];
     base::UnkStrIdMember id;  // 0x10
     u8 pad_0x18[0x60];
-    UnkCountedRef275 counted;  // 0x78
-    UnkMember275 member;  // 0x80
+    UnkResourceHandle counted;  // 0x78
+    UnkMember275 member;        // 0x80
     u32 field_0x100;
 
     ~UnkBase275() {
