@@ -1478,7 +1478,7 @@ address,size,name,name_source,subsystem,status
 0x7100b3d2c8,316,fn_7100b3d2c8,unknown,engine/reflection?,m
 0x7100b3d404,260,fn_7100b3d404,unknown,unknown,O
 0x7100b3d508,432,fn_7100b3d508,unknown,unknown,O
-0x7100b3d6b8,1320,fn_7100b3d6b8,unknown,audio?,U
+0x7100b3d6b8,1320,fn_7100b3d6b8,unknown,audio?,O
 0x7100b3dbe0,1088,fn_7100b3dbe0,unknown,unknown,O
 0x7100b3e020,1084,fn_7100b3e020,unknown,engine/reflection?,O
 0x7100b3e45c,336,fn_7100b3e45c,unknown,unknown,O
@@ -1510,7 +1510,7 @@ address,size,name,name_source,subsystem,status
 0x7100b43204,312,fn_7100b43204,unknown,unknown,O
 0x7100b4333c,124,fn_7100b4333c,unknown,script/bindings?,O
 0x7100b433b8,92,fn_7100b433b8,unknown,game/components?,O
-0x7100b43414,1820,fn_7100b43414,unknown,engine/reflection?,U
+0x7100b43414,1820,fn_7100b43414,unknown,engine/reflection?,O
 0x7100b43b30,2068,fn_7100b43b30,unknown,unknown,O
 0x7100b44344,424,UpdateMapMenuTeleportButtonLabels,inferred,gui?,O
 0x7100b444ec,1360,fn_7100b444ec,unknown,audio?,U
@@ -1522,7 +1522,7 @@ address,size,name,name_source,subsystem,status
 0x7100b44f00,8,fn_7100b44f00,unknown,unknown,O
 0x7100b44f08,176,fn_7100b44f08,unknown,unknown,O
 0x7100b44fb8,92,fn_7100b44fb8,unknown,unknown,O
-0x7100b45014,1312,fn_7100b45014,unknown,audio?,U
+0x7100b45014,1312,fn_7100b45014,unknown,audio?,O
 0x7100b45534,132,fn_7100b45534,unknown,unknown,O
 0x7100b455b8,368,fn_7100b455b8,unknown,unknown,m
 0x7100b45728,132,fn_7100b45728,unknown,unknown,O
@@ -1552,7 +1552,7 @@ address,size,name,name_source,subsystem,status
 0x7100b46744,548,fn_7100b46744,unknown,unknown,O
 0x7100b46968,48,fn_7100b46968,unknown,unknown,O
 0x7100b46998,180,fn_7100b46998,unknown,unknown,O
-0x7100b46a4c,960,fn_7100b46a4c,unknown,gui?,U
+0x7100b46a4c,960,fn_7100b46a4c,unknown,gui?,m
 0x7100b46e0c,4,fn_7100b46e0c,unknown,unknown,O
 0x7100b46e10,312,fn_7100b46e10,unknown,engine/reflection?,O
 0x7100b46f48,164,fn_7100b46f48,unknown,gui?,O
