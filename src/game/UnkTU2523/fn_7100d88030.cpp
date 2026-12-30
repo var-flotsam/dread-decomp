@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CDemolitionBlockComponent.h"
+#include "game/UnkArray_untyped.h"
 #include "types.h"
 
 struct UnkEraseEntry_ld88030 {
@@ -22,10 +23,9 @@ static inline void EraseAt_ld88030(base::global::CRntVector<UnkEraseEntry_ld8803
     self->count = self->count - 1;
 }
 
-// NON_MATCHING(minor): the vector's data is loaded after the two shifts of the index instead of before them.
+// The index is taken again from the element's address and the array's, held without a type.
 void fn_7100d88030(base::global::CRntVector<UnkEraseEntry_ld88030>* self, const u32* index) {
-    UnkEraseEntry_ld88030* base = reinterpret_cast<UnkEraseEntry_ld88030*>(self);
-    u64 offset = (u64)*index * sizeof(UnkEraseEntry_ld88030);
-    UnkEraseEntry_ld88030* at = reinterpret_cast<UnkEraseEntry_ld88030*>(reinterpret_cast<char*>(base) + offset);
-    EraseAt_ld88030(self, (u32)(at - base));
+    const u8* begin = static_cast<const u8*>(reinterpret_cast<const UnkArray*>(self)->data);
+    const UnkEraseEntry_ld88030* element = reinterpret_cast<const UnkEraseEntry_ld88030*>(begin) + *index;
+    EraseAt_ld88030(self, static_cast<u32>((reinterpret_cast<const u8*>(element) - begin) / sizeof(UnkEraseEntry_ld88030)));
 }

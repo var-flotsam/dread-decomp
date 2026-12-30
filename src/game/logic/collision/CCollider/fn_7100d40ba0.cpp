@@ -5,39 +5,42 @@
 #include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
+#include "game/UnkArray_untyped.h"
 #include "game/UnkPlainVector.h"
 #include "game/UnkRefObjectId.h"
-#include "game/UnkRefPtr_7100d40ba0.h"
 #include "game_s2/UnkRefObject.h"
+#include "game_s2/UnkRefPtr.h"
 #include "types.h"
 
-using UnkRefPtrIter = base::UnkCollectionIter<UnkRefPtr_7100d40ba0>;
+using UnkRefPtrIter = base::UnkCollectionIter<UnkRefPtr>;
 
-void fn_7100d40ba0(const base::global::CRntVector<UnkRefPtr_7100d40ba0>* v, UnkRefPtrIter* out) { *out = UnkRefPtrIter(0, v->data); }
-void fn_7100d40cc8(const base::global::CRntVector<UnkRefPtr_7100d40ba0>* v, UnkRefPtrIter* out) { *out = UnkRefPtrIter(v->count, v->data + v->count); }
-void fn_7100d84af8(const base::global::CRntVector<UnkRefPtr_7100d40ba0>* v, UnkRefPtrIter* out) { *out = UnkRefPtrIter(0, v->data); }
-void fn_7100d84c20(const base::global::CRntVector<UnkRefPtr_7100d40ba0>* v, UnkRefPtrIter* out) { *out = UnkRefPtrIter(v->count, v->data + v->count); }
+void fn_7100d40ba0(const base::global::CRntVector<UnkRefPtr>* v, UnkRefPtrIter* out) { *out = UnkRefPtrIter(0, v->data); }
+void fn_7100d40cc8(const base::global::CRntVector<UnkRefPtr>* v, UnkRefPtrIter* out) { *out = UnkRefPtrIter(v->count, v->data + v->count); }
+void fn_7100d84af8(const base::global::CRntVector<UnkRefPtr>* v, UnkRefPtrIter* out) { *out = UnkRefPtrIter(0, v->data); }
+void fn_7100d84c20(const base::global::CRntVector<UnkRefPtr>* v, UnkRefPtrIter* out) { *out = UnkRefPtrIter(v->count, v->data + v->count); }
 
-// Erase (base::refl_Erase, with CRntVector::EraseAt inlined): the pointers after the iterator's
-// index move down one by one.
-static inline void Erase(base::global::CRntVector<UnkRefPtr_7100d40ba0>* v, const UnkRefPtrIter* it) {
-    u32 index = it->index;
+// Erase (base::refl_Erase, with CRntVector::EraseAt inlined): the pointers after `index` move down one by one.
+static inline void EraseAt(base::global::CRntVector<UnkRefPtr>* v, u32 index) {
     if (index < v->count) {
-        u64 i = index;
-        v->data[i].~UnkRefPtr_7100d40ba0();
-        for (; i < (u32)(v->count - 1); ++i) {
-            new (&v->data[i]) UnkRefPtr_7100d40ba0(static_cast<UnkRefPtr_7100d40ba0&&>(v->data[i + 1]));
-            v->data[i + 1].~UnkRefPtr_7100d40ba0();
+        v->data[index].~UnkRefPtr();
+        for (u32 i = index; i < v->count - 1; ++i) {
+            UnkRefPtr* next = &v->data[i] + 1;
+            new (next - 1) UnkRefPtr(*next);
+            (&v->data[i] + 1)->~UnkRefPtr();
         }
         v->count = v->count - 1;
     }
 }
 
-// NON_MATCHING(minor): the original derives the loop index from the index with a shift pair and
-// keeps i + 1 out of a callee-saved register (one register more here).
-void fn_7100d3ff6c(base::global::CRntVector<UnkRefPtr_7100d40ba0>* v, const UnkRefPtrIter* it) { Erase(v, it); }
-// NON_MATCHING(minor): as fn_7100d3ff6c.
-void fn_7100d83fd8(base::global::CRntVector<UnkRefPtr_7100d40ba0>* v, const UnkRefPtrIter* it) { Erase(v, it); }
+// The index is taken again from the element's address and the array's, held without a type.
+static inline void Erase(base::global::CRntVector<UnkRefPtr>* v, const UnkRefPtrIter* it) {
+    const u8* begin = static_cast<const u8*>(reinterpret_cast<const UnkArray*>(v)->data);
+    const UnkRefPtr* element = reinterpret_cast<const UnkRefPtr*>(begin) + it->index;
+    EraseAt(v, static_cast<u32>((reinterpret_cast<const u8*>(element) - begin) / sizeof(UnkRefPtr)));
+}
+
+void fn_7100d3ff6c(base::global::CRntVector<UnkRefPtr>* v, const UnkRefPtrIter* it) { Erase(v, it); }
+void fn_7100d83fd8(base::global::CRntVector<UnkRefPtr>* v, const UnkRefPtrIter* it) { Erase(v, it); }
 
 using UnkPlainVectorIter = base::UnkCollectionIter<UnkPlainVector>;
 
@@ -49,7 +52,7 @@ void fn_7100d4492c(const base::global::CRntVector<UnkPlainVector>* v, UnkPlainVe
 }
 
 // The move constructor of an iterator value over a keyed map of such pointers.
-using UnkKeyedRefPtrValue = base::UnkIterValue<UnkRefPtr_7100d40ba0, UnkMovedStrId>;
+using UnkKeyedRefPtrValue = base::UnkIterValue<UnkRefPtr, UnkMovedStrId>;
 
 // (base::UnkIterValue's move constructor, inlined.)
 static inline void Move(UnkKeyedRefPtrValue* self, UnkKeyedRefPtrValue* other) {
@@ -62,17 +65,14 @@ static inline void Move(UnkKeyedRefPtrValue* self, UnkKeyedRefPtrValue* other) {
         self->state = 1;
         UnkKeyedRefPtrValue::Ref r = other->ref;
         new (&self->value) Pair{static_cast<UnkMovedStrId&&>(*const_cast<UnkMovedStrId*>(r.index)),
-                                static_cast<UnkRefPtr_7100d40ba0&&>(*r.element)};
+                                static_cast<UnkRefPtr&&>(*r.element)};
     }
 }
 
-// NON_MATCHING(minor): block layout; the original keeps the release call out of line and gives
-// each path its own return.
 void fn_7100d410b4(UnkKeyedRefPtrValue* self, UnkKeyedRefPtrValue* other) { Move(self, other); }
-// NON_MATCHING(minor): as fn_7100d410b4.
 void fn_7100d41564(UnkKeyedRefPtrValue* self, UnkKeyedRefPtrValue* other) { Move(self, other); }
 
-static inline u64 IdOf(const UnkRefPtr_7100d40ba0& p) {
+static inline u64 IdOf(const UnkRefPtr& p) {
     return p.ptr ? static_cast<UnkRefObjectId*>(p.ptr)->field_0x10 : 0;
 }
 
@@ -81,8 +81,8 @@ static inline bool Equal(const UnkKeyedRefPtrValue* a, const UnkKeyedRefPtrValue
     const UnkMovedStrId* kb = b->state == 2 ? b->ref.index : &b->value.index;
     if (ka->data != kb->data)
         return false;
-    const UnkRefPtr_7100d40ba0* x = a->state == 2 ? a->ref.element : &a->value.element;
-    const UnkRefPtr_7100d40ba0* y = b->state == 2 ? b->ref.element : &b->value.element;
+    const UnkRefPtr* x = a->state == 2 ? a->ref.element : &a->value.element;
+    const UnkRefPtr* y = b->state == 2 ? b->ref.element : &b->value.element;
     u64 id = IdOf(*y);
     return IdOf(*x) == id;
 }

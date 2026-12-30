@@ -38,18 +38,15 @@ struct UnkQueueAI_l105990 {
     }
 
     void Append(UnkQueueEntry_l105990* entry) {
-        u32 n;
         if (count == 0) {
-            last = entry;
-            n = 1;
-            first = entry;
+            first = last = entry;
+            count = 1;
         } else {
             last->next = entry;
             entry->prev = last;
-            n = count + 1;
             last = entry;
+            ++count;
         }
-        count = n;
     }
 };
 
@@ -57,7 +54,6 @@ struct UnkQueueAI_l105990 {
 struct UnkAIAttackAI_l13430c;
 struct UnkAIAttack_l13430c;
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7101105990(UnkAIAttackAI_l13430c* ai, UnkAIAttack_l13430c* attack, bool flag) {
     UnkQueueAI_l105990* self = reinterpret_cast<UnkQueueAI_l105990*>(ai);
     void* object = attack;

@@ -18,6 +18,7 @@
 #include "game/UnkNavComponentVtbl.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshHits.h"
+#include "game/UnkNavMeshHits16.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkNavQuery.h"
 #include "game/UnkTU1130.h"
@@ -39,35 +40,41 @@ static inline UnkNavMeshManager* UnkNavManager() {
     return g_unk_71726a4510;
 }
 
+// A side of a cell.
+struct UnkCellSide_l103080 {
+    u16 cell;
+    u8 side;
+
+    UnkCellSide_l103080() {}  // set by whoever makes one
+};
+
 // A side of the path and a position with it (0x14 bytes): the request's three candidates.
 struct UnkAIPathCandidate {
-    UnkNavMeshHit hit;
+    UnkCellSide_l103080 at;
+    CVector2D point;
     CVector2D pos;
 
-    UnkAIPathCandidate() : pos{0.0f, 0.0f} {}
-    void Reset() {
-        hit.cell = 0xffff;
-        hit.side = 0xff;
-        hit.point.x = 0.0f;
-        hit.point.y = 0.0f;
+    UnkAIPathCandidate() {
+        fn_7100287598(reinterpret_cast<UnkNavMeshHit*>(this));
         pos.x = 0.0f;
         pos.y = 0.0f;
     }
-    bool IsValid() const { return (s16)hit.cell != -1 && hit.side != 0xff; }
+    ~UnkAIPathCandidate() { fn_710028760c(reinterpret_cast<UnkElem_7100286624*>(this)); }
+    void Reset() {
+        at.cell = 0xffff;
+        at.side = 0xff;
+        point.x = 0.0f;
+        point.y = 0.0f;
+        pos.x = 0.0f;
+        pos.y = 0.0f;
+    }
+    bool IsValid() const { return (s16)at.cell != -1 && at.side != 0xff; }
+    const UnkNavMeshHit& Hit() const { return *reinterpret_cast<const UnkNavMeshHit*>(this); }
 };
 static_assert(sizeof(UnkAIPathCandidate) == 0x14, "UnkAIPathCandidate placeholder layout");
 
 struct UnkAIPathCandidates {
     UnkAIPathCandidate c[3];
-};
-
-// The list of sides the query starts from (up to 16).
-struct UnkAIPathHits {
-    UnkNavMeshHits hits;
-    u8 items[0xd4];
-
-    UnkAIPathHits() { hits.count = 0; }
-    ~UnkAIPathHits() { hits.Clear(); }
 };
 
 // Where the request ends up, for the caller: the point and whether it is set.
@@ -103,16 +110,51 @@ struct UnkStruct_7100286624;  // the query as src/game_lo/fn_7100286624.cpp name
 
 bool fn_7101109e8c(UnkAIComponent_CAIComponent* self, UnkNavMeshHit* side);
 
-// A callback on `obj`: none without one.
-template <class C>
-static inline void UnkBind(C* cb, void* obj, void (*fn)()) {
-    if (obj) {
-        cb->ctx = obj;
-        cb->fn = reinterpret_cast<decltype(cb->fn)>(fn);
+struct UnkPathCallbacks_l103080;  // an AI component, as the context of its callbacks
+
+// Points a callback at `function`, called with `context`.
+template <class F>
+static inline void Bind_l103080(UnkNavCallback& callback, UnkPathCallbacks_l103080* context, F* function) {
+    callback.ctx = context;
+    reinterpret_cast<F*&>(callback.fn) = function;
+}
+
+// The navigation query this function fills (0x1b8 bytes), its callbacks as plain pairs.
+struct UnkCallbackQuery_l103080 {
+    UnkNavCallback field_0x0;
+    UnkNavCallback filter;      // 0x10
+    UnkNavCallback field_0x20;
+    UnkNavCallback field_0x30;
+    UnkNavCallback verdict;     // 0x40
+    u8 pad_0x50[0x168];
+};
+static_assert(sizeof(UnkCallbackQuery_l103080) == sizeof(UnkNavQuery), "UnkCallbackQuery_l103080 layout");
+
+// Filters the query through the AI component; without one the query has no callbacks.
+static inline void BindFilters_l103080(UnkCallbackQuery_l103080& query, UnkPathCallbacks_l103080* component) {
+    void* visit;
+    void* accept;
+    if (component) {
+        Bind_l103080(query.field_0x0, component, &fn_7100708034);
+        Bind_l103080(query.filter, component, &fn_71003809ec);
+        Bind_l103080(query.verdict, component, &fn_71003809f8);
+        query.field_0x20.ctx = component;
+        visit = reinterpret_cast<void*>(&fn_7100380a04);
+        accept = reinterpret_cast<void*>(&fn_7100380a10);
     } else {
-        cb->ctx = nullptr;
-        cb->fn = nullptr;
+        query.field_0x0.ctx = nullptr;
+        query.field_0x0.fn = nullptr;
+        query.filter.ctx = nullptr;
+        query.filter.fn = nullptr;
+        query.verdict.ctx = nullptr;
+        query.verdict.fn = nullptr;
+        query.field_0x20.ctx = nullptr;
+        visit = nullptr;
+        accept = nullptr;
     }
+    query.field_0x20.fn = visit;
+    query.field_0x30.ctx = component;
+    query.field_0x30.fn = accept;
 }
 
 static inline CVector3D UnkTranslation(const UnkActor* actor) {
@@ -123,14 +165,26 @@ static inline CVector3D UnkTranslation(const UnkActor* actor) {
     return v;
 }
 
+// The matrix's third axis.
+static inline CVector3D AxisZ_l103080(const base::math::Matrix44& m) {
+    CVector3D v;
+    v.x = m.m[2];
+    v.y = m.m[6];
+    v.z = m.m[10];
+    return v;
+}
+
+// Whether the path has a segment: its points less the one that starts none, unless it is closed.
+static inline bool HasSegments_l103080(const UnkAIPathFollower& path) {
+    const bool open = path.flag == 0;
+    return path.count != (u32)((path.count != 0) & open);
+}
+
 // Plans a path from the owner to its target into `path`: the target's side (or the last side
 // remembered when the flags at +0x1610 ask for it and the target is tracked), the three candidate
 // sides the component picks (vf_0x7a8, vf_0x7b0; one is moved onto the target's tracked side when
 // the second side search reaches it within half its reach), copied to `candidates` when given, and
 // the chosen one's position to `point`. False without a target or a side for it.
-// NON_MATCHING(minor): register allocation (the frame is 0x10 larger), and the callbacks are stored
-// in another order, the null case without the original's shared tail; the same calls with the same
-// arguments in the same order, and the same locals at the same offsets.
 bool fn_7101103080(UnkAIComponent_CAIComponent* self, void* path, UnkAIPathPoint_CAIComponent* point, UnkAIPathCandidates* candidates) {
     if (candidates)
         for (UnkAIPathCandidate& c : candidates->c)
@@ -138,22 +192,18 @@ bool fn_7101103080(UnkAIComponent_CAIComponent* self, void* path, UnkAIPathPoint
     UnkActor* target = fn_7100d7c990(self->field_0x30);
     if (!target)
         return false;
-    UnkAIPathHits hits;
+    UnkNavMeshHits16 hits;
     CVector3D pos = UnkTranslation(target);
     UnkNavMeshHit side;
     bool result = false;
     if (fn_7101109e8c(self, &side)) {
-        UnkNavQuery query;
-        fn_710028659c(&query);
+        UnkCallbackQuery_l103080 query;
+        UnkNavQuery* q = reinterpret_cast<UnkNavQuery*>(&query);
+        fn_710028659c(q);
         InitNavQueryFromActor(reinterpret_cast<UnkStruct_7100286798*>(&query),
                       reinterpret_cast<UnkActor_7100286798*>(self->field_0x30));
-        fn_7100286920(&query, &side.point, side.cell, side.side);
-        void* component = self->field_0x30->field_0x240;
-        UnkBind(&query.field_0x0, component, reinterpret_cast<void (*)()>(&fn_7100708034));
-        UnkBind(&query.filter, component, reinterpret_cast<void (*)()>(&fn_71003809ec));
-        UnkBind(&query.field_0x20, component, reinterpret_cast<void (*)()>(&fn_7100380a04));
-        UnkBind(&query.field_0x30, component, reinterpret_cast<void (*)()>(&fn_7100380a10));
-        UnkBind(&query.field_0x40, component, &fn_71003809f8);
+        fn_7100286920(q, &side.point, side.cell, side.side);
+        BindFilters_l103080(query, static_cast<UnkPathCallbacks_l103080*>(self->field_0x30->field_0x240));
         u16 cell;
         UnkAIPathFlags* flags = self->field_0x1610;
         if (flags && flags->enabled && fn_7100979ef0(target->field_0x1f8)) {
@@ -168,11 +218,10 @@ bool fn_7101103080(UnkAIComponent_CAIComponent* self, void* path, UnkAIPathPoint
             if (self->vtable->vf_0x7a8(self, &c)) {
                 CVector2D from;
                 fn_710007b430(&from, &static_cast<const CVector3D&>(UnkTranslation(self->field_0x30)));
-                const base::math::Matrix44& m =
-                    fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->field_0x30->field_0x38));
                 CVector2D dir;
-                fn_710007b430(&dir, &static_cast<const CVector3D&>(CVector3D{m.m[2], m.m[6], m.m[10]}));
-                if (c.c[0].IsValid() && c.c[2].IsValid() && self->field_0x68.IsReady() &&
+                fn_710007b430(&dir, &static_cast<const CVector3D&>(AxisZ_l103080(
+                                        fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->field_0x30->field_0x38)))));
+                if (c.c[0].IsValid() && c.c[2].IsValid() && HasSegments_l103080(self->field_0x68) &&
                     self->field_0x30->field_0x1f8) {
                     CVector2D point_b, point_a;
                     u32 out7_b, out7_a;
@@ -182,23 +231,23 @@ bool fn_7101103080(UnkAIComponent_CAIComponent* self, void* path, UnkAIPathPoint
                     point_a.x = point_a.y = 0.0f;
                     point_b.x = point_b.y = 0.0f;
                     UnkAIPathSearchOut out_b, out_a;
-                    fn_710035e8d8(&self->field_0x68, &from, &c.c[2].hit.point, &dir, &dir, false, &point_b, &out7_b,
+                    fn_710035e8d8(&self->field_0x68, &from, &c.c[2].point, &dir, &dir, false, &point_b, &out7_b,
                                   0.0f, &blocked_b, &a_b, &b_b, &c_b, &out_b, std::function<void()>());
-                    fn_710035e8d8(&self->field_0x68, &from, &c.c[0].hit.point, &dir, &dir, false, &point_a, &out7_a,
+                    fn_710035e8d8(&self->field_0x68, &from, &c.c[0].point, &dir, &dir, false, &point_a, &out7_a,
                                   0.0f, &blocked_a, &a_a, &b_a, &c_a, &out_a, std::function<void()>());
                     if (!blocked_b && blocked_a) {
                         UnkAIReach reach =
                             self->field_0x30->field_0x1f8 ? fn_7100977b90(target->field_0x1f8) : UnkAIReach();
-                        f32 dx = c.c[0].hit.point.x - point_a.x;
-                        f32 dy = c.c[0].hit.point.y - point_a.y;
+                        f32 dx = c.c[0].point.x - point_a.x;
+                        f32 dy = c.c[0].point.y - point_a.y;
                         if (sqrtf(dx * dx + dy * dy) <= reach.radius * 0.5f) {
                             {
                                 UnkAITracked* tracked = static_cast<UnkAITracked*>(self->field_0x30->field_0x1f8);
                                 UnkNavMeshHit h = tracked->vtable->vf_0x2d8(tracked);
-                                c.c[0].hit.cell = h.cell;
-                                c.c[0].hit.side = h.side;
-                                c.c[0].hit.point.x = h.point.x;
-                                c.c[0].hit.point.y = h.point.y;
+                                c.c[0].at.cell = h.cell;
+                                c.c[0].at.side = h.side;
+                                c.c[0].point.x = h.point.x;
+                                c.c[0].point.y = h.point.y;
                             }
                             CVector2D p;
                             fn_710007b430(&p, &static_cast<const CVector3D&>(UnkTranslation(self->field_0x30)));
@@ -210,32 +259,31 @@ bool fn_7101103080(UnkAIComponent_CAIComponent* self, void* path, UnkAIPathPoint
                 s32 which = self->vtable->vf_0x7b0(self, &c, point);
                 if (candidates) {
                     for (u32 i = 0; i < 3; ++i) {
-                        candidates->c[i].hit.cell = c.c[i].hit.cell;
-                        candidates->c[i].hit.side = c.c[i].hit.side;
-                        candidates->c[i].hit.point.x = c.c[i].hit.point.x;
-                        candidates->c[i].hit.point.y = c.c[i].hit.point.y;
+                        candidates->c[i].at = c.c[i].at;
+                        candidates->c[i].point.x = c.c[i].point.x;
+                        candidates->c[i].point.y = c.c[i].point.y;
                         candidates->c[i].pos.x = c.c[i].pos.x;
                         candidates->c[i].pos.y = c.c[i].pos.y;
                     }
                 }
                 switch (which) {
                 case 0:
-                    hits.hits.Push(c.c[0].hit);
-                    cell = c.c[0].hit.cell;
+                    hits.hits.Push(c.c[0].Hit());
+                    cell = c.c[0].at.cell;
                     pos.x = c.c[0].pos.x;
                     pos.y = c.c[0].pos.y;
                     pos.z = 0.0f;
                     break;
                 case 1:
-                    hits.hits.Push(c.c[1].hit);
-                    cell = c.c[1].hit.cell;
+                    hits.hits.Push(c.c[1].Hit());
+                    cell = c.c[1].at.cell;
                     pos.x = c.c[1].pos.x;
                     pos.y = c.c[1].pos.y;
                     pos.z = 0.0f;
                     break;
                 case 2:
-                    hits.hits.Push(c.c[2].hit);
-                    cell = c.c[2].hit.cell;
+                    hits.hits.Push(c.c[2].Hit());
+                    cell = c.c[2].at.cell;
                     pos.x = c.c[2].pos.x;
                     pos.y = c.c[2].pos.y;
                     pos.z = 0.0f;
@@ -257,8 +305,8 @@ bool fn_7101103080(UnkAIComponent_CAIComponent* self, void* path, UnkAIPathPoint
         }
         CVector2D start;
         fn_710007b430(&start, &pos);
-        fn_7100286964(&query, &start, cell, &hits.hits);
-        result = fn_7100ebfa6c(UnkNavManager(), &query, path);
+        fn_7100286964(q, &start, cell, &hits.hits);
+        result = fn_7100ebfa6c(UnkNavManager(), q, path);
         fn_7100286624(reinterpret_cast<UnkStruct_7100286624*>(&query));
     }
     return result;
