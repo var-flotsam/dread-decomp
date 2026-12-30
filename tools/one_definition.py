@@ -91,8 +91,8 @@ bytes, those of the shared libraries it loads, and what its driver makes of the 
 bytes; and those of the IR and the object themselves. Anything of that not known or not recorded: the source is
 compiled. Only compiles are skipped: every IR and object is read and every name compared again in each run. Without
 --reuse nothing is reused or recorded: that is the cold run. One --reuse run at a time holds a folder (a lock); let no
-other run compile into it meanwhile, and move no folder of headers into place during one (its files keep their old
-times, by which a run knows what changed under it). The
+other run compile into it meanwhile, and move or link no folder of headers into place during one (its files keep
+their old times, by which a run knows what changed under it). The
 target is x86_64-linux-gnu whatever the host, so the objects are ELF on every system; standard library only (it
 imports tools/port_sweep.py for the flags), but for --reuse, which needs what tools/check.py imports.
 

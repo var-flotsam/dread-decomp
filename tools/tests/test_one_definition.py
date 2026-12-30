@@ -674,7 +674,7 @@ class Reuse(unittest.TestCase):
                 inner.write_text("inline int f() { return 2; } // edited while the run was recording it\n")
             return d
         with mock.patch.object(check, "input_digest", late):
-            self.reused(start_ns=time.time_ns())
+            self.reused(start_ns=time.time_ns() + 10**9)   # (the headers as they are now count as older)
         self.assertFalse(od.record_path(self.obj).exists())
 
     def test_only_reuse_reuses(self):
