@@ -5,17 +5,16 @@ How Samus holds, moves along and leaves a magnetic wall or ceiling, from the cod
 in degrees. Files without a folder are in `src/game/CSamusMagnetGloveMovementState/CParams/`, and `CParams_` is left
 out of their names.
 
-Three functions of the state are only drafts, in `drafts/game/CSamusMagnetGloveMovementState/CParams/`. What rests on
-them is marked unresolved, with "draft" and what the draft says:
+Three functions of the state were only drafts when the rows below were read. What rests on them is still marked
+unresolved, with "draft" and what the draft said, until those rows are read again. Their code is in `src/` now:
 
-- `fn_71009a9cdc`, entering the state (`Enter_l9a9cdc.cpp`)
-- `fn_71009aaa98`, the update of every frame (`Update_l9aaa98.cpp`)
+- `fn_71009a9cdc`, entering the state (`Enter_l9a9cdc.cpp`): matches
+- `fn_71009aaa98`, the update of every frame (`Update_l9aaa98.cpp`): proved the same
 - `fn_71009ab50c`, the movement step (`StepOnSurface_l9ab50c.cpp`), which reads the stick and calls the functions of
-  "Move"
+  "Move": matches
 
-A row is marked by the functions it names. Two helpers under them aren't proved yet: `fn_7100126018`, a draft (the
-point of an edge nearest to another point), and `fn_710098ae04` (the change of state), whose registers or order
-differ.
+A row is marked by the functions it names. One helper under them isn't proved yet: `fn_710098ae04` (the change of
+state), whose registers or order differ.
 
 ## In short
 
@@ -218,8 +217,8 @@ Every one is a **default**, set in `src/reflection/CSamusMagnetGloveMovementStat
 ## Check
 
 [`spider_magnet_reach.cpp`](spider_magnet_reach.cpp) runs the matched code of "Reach along an edge" on a PC, without
-game files, and fails when a number in the column of distances is wrong; the hang points need the draft of
-`fn_7100126018`, so it doesn't run them. From the repository's root, in bash:
+game files, and fails when a number in the column of distances is wrong; it doesn't run the hang points. From the
+repository's root, in bash:
 
 ```
 M=src/game/CSamusMagnetGloveMovementState/CParams; G=src/game/malloc
