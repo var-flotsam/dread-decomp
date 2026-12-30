@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 2508: fills a movement prediction from its state: the step over `time` (velocity and acceleration),
 // two rates per second, the predicted offset with its length and direction, and the offset extended by a
 // margin along that direction.
@@ -37,21 +38,39 @@ struct UnkMovePrediction_ld4cd3c {
 };
 static_assert(__builtin_offsetof(UnkMovePrediction_ld4cd3c, margin_ratio) == 0x60, "UnkMovePrediction_ld4cd3c layout");
 
-// The direction of a vector of the given length; zero when it has none.
-inline CVector3D Direction(const CVector3D& v, f32 length) {
-    if (length > FLT_EPSILON)
-        return v * (1.0f / length);
-    return CVector3D{0.0f, 0.0f, 0.0f};
+// v scaled by s.
+static inline CVector3D Scaled_ld4cd3c(const CVector3D& v, f32 s) {
+    const CVector3D scaled{v.x * s, v.y * s, v.z * s};
+    return scaled;
+}
+
+// The same, scaling its own copy.
+static inline CVector3D ScaledCopy_ld4cd3c(CVector3D v, f32 s) {
+    v.x *= s;
+    v.y *= s;
+    v.z *= s;
+    return v;
+}
+
+// v over the time it took.
+inline CVector3D PerSecond_ld4cd3c(const CVector3D& v, const f32& time) {
+    const f32 inverse = 1.0f / time;
+    const CVector3D rate{inverse * v.x, inverse * v.y, inverse * v.z};
+    return rate;
 }
 
 void fn_7100d4cd3c(UnkMovePrediction_ld4cd3c* out, const void*, const UnkMoveState_ld4cd3c* state) {
-    out->step = state->velocity * state->time + state->acceleration * 0.5f * (state->time * state->time);
-    out->field_0xc = state->field_0x40 * (1.0f / state->time);
-    out->rate = state->field_0x4c * (1.0f / state->time);
+    out->step = Scaled_ld4cd3c(state->velocity, state->time) +
+                ScaledCopy_ld4cd3c(state->acceleration * 0.5f, state->time * state->time);
+    out->field_0xc = PerSecond_ld4cd3c(state->field_0x40, state->time);
+    out->rate = PerSecond_ld4cd3c(state->field_0x4c, state->time);
     out->speed = Length(out->rate);
     out->offset = out->step + state->field_0x4c;
     out->distance = Length(out->offset);
-    out->direction = Direction(out->offset, out->distance);
+    if (out->distance > FLT_EPSILON)
+        out->direction = out->offset * (1.0f / out->distance);
+    else
+        out->direction = CVector3D{0.0f, 0.0f, 0.0f};
     out->extension = out->direction * state->margin;
     out->extended = out->extension + out->offset;
     out->extended_distance = out->distance + state->margin;

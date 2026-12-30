@@ -7,7 +7,6 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
-
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"
@@ -28,8 +27,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::math::CVector3D;
 using base::reflection::ReflectedObject;
-
-// The AI component's marked node (its id) and the offset from it.
 
 struct UnkGoToPoint_l6e2b9c {
     u8 pad_0x0[0x18];
@@ -70,8 +67,9 @@ bool fn_71006e2b9c(UnkGoToPoint_l6e2b9c* self) {
         UnkActor* found = FindEntity(g_unk_7101d47310, CStrId(*name.Str(), true), g_unk_71727bebb8);
         if (found) {
             self->target = Position(found);
-            if (char* ai = static_cast<char*>(found->field_0x240)) {
-                UnkEntity* shape = static_cast<UnkEntity*>(found->field_0x228);
+            char* ai = static_cast<char*>(found->field_0x240);
+            UnkEntity* shape = static_cast<UnkEntity*>(found->field_0x228);
+            if (ai) {
                 const CStrId* node = reinterpret_cast<const CStrId*>(fn_710110f224(ai));
                 if (shape && node->data != &g_string_pool->empty) {
                     base::math::Matrix44 m = {};

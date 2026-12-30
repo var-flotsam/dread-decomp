@@ -54,6 +54,18 @@ inline bool IsZero(f32 value, f32 tolerance) {
     return value - tolerance <= 0.0f && value + tolerance >= 0.0f;
 }
 
+// v over the time it took; the second scales its own copy.
+inline Vector3 PerSecond_ld4c198(const Vector3& v, const f32& time) {
+    const f32 inverse = 1.0f / time;
+    const Vector3 rate(inverse * v.x, inverse * v.y, inverse * v.z);
+    return rate;
+}
+
+inline Vector3 PerSecondCopy_ld4c198(Vector3 v, f32 time) {
+    v *= 1.0f / time;
+    return v;
+}
+
 struct UnkSweepObject_ld4c198 : base::RefCounted {
     void* target;  // 0x10
 };
@@ -229,9 +241,8 @@ struct UnkSweepPrediction_ld4c198 {
 
     explicit UnkSweepPrediction_ld4c198(const UnkSweepBody_ld4c198& body) {
         step = body.time * body.velocity + body.time * body.time * (body.acceleration * 0.5f);
-        field_0xc = body.field_0x40;
-        field_0xc *= 1.0f / body.time;
-        rate = (1.0f / body.time) * body.displacement;
+        field_0xc = PerSecondCopy_ld4c198(body.field_0x40, body.time);
+        rate = PerSecond_ld4c198(body.displacement, body.time);
         speed = Length(rate);
         offset = step + body.displacement;
         Extend(body.margin);
@@ -313,13 +324,12 @@ void fn_7100d4c198(void* self, UnkSweepQuery_ld4c198* query, const UnkSweepBody_
             UnkSweepBody_ld4c198 step_body = *body;
             bool from_state = resumed;
             if (state.iteration > 0) {
-                Vector3 velocity = state.velocity;
+                step_body.time = state.time;
                 step_body.position = state.position;
                 step_body.field_0x10 = state.field_0x44;
-                step_body.margin = state.margin;
-                step_body.time = state.time;
+                step_body.displacement = state.velocity * state.time;
                 step_body.velocity = state.final_velocity;
-                step_body.displacement = state.time * velocity;
+                step_body.margin = state.margin;
                 from_state = true;
             }
             if (from_state) {

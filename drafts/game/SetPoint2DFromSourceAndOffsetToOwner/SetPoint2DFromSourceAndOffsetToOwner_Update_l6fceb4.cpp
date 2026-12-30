@@ -300,7 +300,7 @@ void fn_71006fceb4(UnkFollowState_l6fceb4* self, f32 dt) {
         self->target.z = pz;
     } else {
         if (self->part < 0 && !self->field_0x210)
-            fn_71006fc7c4(reinterpret_cast<UnkAIState_l6fe894*>(self),
+            fn_71006fc7c4(reinterpret_cast<UnkStartState_l6fc7c4*>(self),
                           reinterpret_cast<UnkReadyObject_l6fe894*>(FollowedPath(self)));
         if (!self->has_next && fn_71006fda48(reinterpret_cast<UnkTU1119_l6ff9c4*>(self))) {
             self->current_speed = 0.0f;

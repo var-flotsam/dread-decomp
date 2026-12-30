@@ -1,6 +1,7 @@
+// build-flags: debug-info
 // UnkTU811 (CEmmyAIComponent's unit): starts a move on the AI's navigation object with a kind-7
 // parameter block (the two callbacks, the target or the AI's own one at +0x14718, an optional third
-// callback). Returns whether the move was handed over (UnkTU811.h declares it void).
+// callback). Returns whether the move was handed over.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkAIComponent.h"
@@ -75,7 +76,6 @@ struct UnkMoveParams_l556c00 {
 };
 static_assert(sizeof(UnkMoveParams_l556c00) == 0xa0, "UnkMoveParams_l556c00 size");
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_7100556c00(UnkEmmyAI_b0068* ai, bool pending, const UnkEmmySearchCallback_b0068* a,
                    const UnkEmmySearchCallback_b0068* b, u32 c, void* data, const UnkEmmySearchCallback_b0068& d) {
     UnkNavigation* nav = fn_71010fccf8(reinterpret_cast<UnkAIComponent*>(ai));
@@ -94,7 +94,6 @@ bool fn_7100556c00(UnkEmmyAI_b0068* ai, bool pending, const UnkEmmySearchCallbac
     params.onExtra.value = UnkEmmySearchCallback_b0068();
     params.kind = 7;
     params.speed = 1.0f;
-    params.pending = pending;
     params.field_0x50 = false;
     params.field_0x58 = false;
     params.field_0x5e = false;
@@ -105,6 +104,7 @@ bool fn_7100556c00(UnkEmmyAI_b0068* ai, bool pending, const UnkEmmySearchCallbac
     params.field_0x1c = true;
     params.hasTarget = true;
     params.field_0x5c = true;
+    params.pending = pending;
     params.field_0x59 = true;
     params.field_0x5a = true;
     params.onArrive = *a;

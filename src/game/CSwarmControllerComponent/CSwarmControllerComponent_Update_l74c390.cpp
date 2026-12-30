@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CSwarmControllerComponent's unit (tools/tu_map.py unit 1163): ages the swarm's members by `dt`, dropping
 // the ones whose time ran out; a member early in its time that is still near the line between its two path
 // points speeds up and moves along its direction.
@@ -8,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/StartColorFadeFromToOverTime.h"
 #include "game/UnkTU1159.h"
+#include "game/malloc.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -42,8 +44,6 @@ static inline void RemoveAt(UnkEntryList_b0202* list, u32 index) {
     }
 }
 
-struct UnkSegment2D_71001262e0;  // a segment's two points (src/game/malloc/fn_71001262e0.cpp)
-f32 fn_71001262e0(const UnkSegment2D_71001262e0* seg, const CVector2D* p, CVector2D* closest, f32* t);
 
 // A point of a path: its position (vf_0x18).
 struct UnkPathPoint_74c390 {
@@ -157,7 +157,8 @@ void fn_710074c390(UnkSwarmController_74c390* self, f32 dt) {
                 UnkBillboard_74c390* obj = self->actor->holder->billboard;
                 UnkBillboard_74c390* billboard = fn_710009d50c(obj->GetClass(), fn_710072be34()) ? obj : nullptr;
                 f32 reach = radius + billboard->width * -0.5f;
-                if (reach * reach > distance_sq) {
+                const f32 reach_sq = reach * reach;
+                if (reach_sq > distance_sq) {
                     f32 acceleration = member->acceleration;
                     f32 speed = member->speed + acceleration * dt;
                     speed = 0.0f < speed ? speed : 0.0f;

@@ -3,8 +3,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
-#include "../../../src/game_s7/PropertyBagS7.h"
-#include "../../../src/game_s7/UnkIter.h"
+#include "../../game_s7/PropertyBagS7.h"
+#include "../../game_s7/UnkIter.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -41,19 +41,6 @@ inline UnkWeakTarget* FindByName_l087650(UnkGameManager* manager, const CStrId& 
     return fn_7100debbc8(manager, &key, &flags);
 }
 
-// EXPERIMENT: the receiver's two trailing pairs passed by value as a type with its own copy constructor
-// (in memory, with no lifetime markers on the caller's temporaries).
-struct UnkBagPairArg_l087650 {
-    UnkBagPair pair;
-    UnkBagPairArg_l087650() = default;
-    UnkBagPairArg_l087650(const UnkBagPairArg_l087650& other) : pair(other.pair) {}
-};
-
-inline void Send_l087650(CCameraComponent* receiver, PropertyBag* bag, void* target, void* info,
-                         UnkBagPairArg_l087650 a, UnkBagPairArg_l087650 b) {
-    fn_71010e560c(receiver, bag, target, info, a.pair, b.pair);
-}
-
 s32 fn_7101087650(lua_State* L) {
     CCameraComponent* receiver = fn_7100defcec(g_unk_7101d47310);
     if (!receiver)
@@ -70,7 +57,7 @@ s32 fn_7101087650(lua_State* L) {
             if (it != &bag.records.data[bag.records.count] && it->kind == 's')
                 text = reinterpret_cast<const char*>(bag.stream.data + it->position);
             CFilePathStrId path(text, true);
-            Send_l087650(receiver, &bag, target, &path, UnkBagPairArg_l087650(), UnkBagPairArg_l087650());
+            fn_71010e560c(receiver, &bag, target, &path, UnkBagPair(), UnkBagPair());
         }
     }
     return 0;

@@ -1,5 +1,4 @@
-// GUI::CHUD unit (tools/tu_map.py): the HUD's Aeion gauge and map-border events, the bound callback
-// that forwards a blackboard change to the Aeion handler, the item-acquired pop-up for Aeion, an
+// GUI::CHUD unit (tools/tu_map.py): the HUD's Aeion gauge and map-border events, the item-acquired pop-up for Aeion, an
 // id/value array built from an initializer list and the insertion into its array of owned tasks.
 // The event names are the strings the HUD sends (vtable slot 0x1e8 of the item at +0x10 of a
 // handle).
@@ -18,7 +17,6 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
-#include "game/UnkItemProperties.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
 
@@ -91,14 +89,6 @@ static inline UnkSpecialEnergy_ovb0017* PlayerSpecialEnergy() {
     return components->special_energy->energy;
 }
 
-// The item's qualified id, built on first use.
-static inline CGameBBPropID& GetQualifiedId(UnkPropertyEx<>& item) {
-    CGameBBPropID& qid = ItemQualifiedId(item);
-    if (qid.id.data == &g_string_pool->empty)
-        fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
-    return qid;
-}
-
 // The map border alert: chasing or searching.
 bool CHUD_SendMapBorderAlertEvent(UnkHud_ovb0017* self, u32 chase) {
     if (UnkHudHandle_ovb0017* handle = self->field_0x2c8) {
@@ -123,42 +113,6 @@ void CHUD_SendAeionRechargeIfNotFull(UnkHud_ovb0017* self) {
     if (__builtin_fabsf(energy->value / energy->max - 1.0f) >= 1.1920929e-7f)
         self->aeion->target->SendEvent("OnAeionRecharge", false);
 }
-
-// The ids the Aeion gauge reacts to, built by fn_71011df1b0 on first use.
-struct UnkAeionIdEntry_ovb0017 {
-    StringPoolEntry* id;
-    u64 field_0x8;
-};
-
-// A change to one of the Aeion ids resets the gauge; a change to ITEM_OPTIC_CAMOUFLAGE also stops
-// the energy's recovery. Returns whether it was that.
-u32 CHUD_ResetAeionGaugeOnItemChange(UnkHud_ovb0017* self, UnkHudEvent_ovb0017 event) {
-    if (!event.field_0xc)
-        return false;
-    fn_71011df1b0();
-    u8 found = 0;
-    for (UnkAeionIdEntry_ovb0017* e = g_unk_7172a10040.data; e != g_unk_7172a10040.data + g_unk_7172a10040.count;
-         ++e)
-        found |= event.id.data == e->id;
-    if (!found)
-        return false;
-    if (!self->aeion || !self->aeion->target)
-        return false;
-    self->aeion->target->SendEvent("OnAeionDefault", false);
-    fn_71011cdce8(reinterpret_cast<UnkGuiDisplayObject*>(self->aeion ? self->aeion->target : nullptr), true);
-    const CGameBBPropID& camouflage = GetQualifiedId(g_unk_717275aa58);
-    if (event.id.data != camouflage.id.data)
-        return false;
-    UnkSpecialEnergy_ovb0017* energy = PlayerSpecialEnergy();
-    if (!energy)
-        return false;
-    fn_7100a1fa98(reinterpret_cast<UnkLifeComponent*>(energy), false, true, 0.0f);
-    energy->recovery_enabled = false;
-    return true;
-}
-
-// The bound callback for fn_71011e463c (the event is copied for it).
-u32 CHUD_ForwardChangeToAeionGaugeReset(UnkHud_ovb0017* self, const UnkHudEvent_ovb0017* event) { return CHUD_ResetAeionGaugeOnItemChange(self, *event); }
 
 struct UnkPopUpComposition_ovb0017 {
     u8 unk_0x0[0x2e4];

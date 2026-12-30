@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CDaivoSwarmControllerComponent's unit (tools/tu_map.py unit 768): lays the swarm's path out along the `side` and
 // `forward` directions, stopping at the first leg that is blocked, and tries a straight way instead when the swarm
 // stands between the path's end and the player.
@@ -105,22 +106,23 @@ struct UnkDaivoSwarm_l4e092c {
 };
 
 struct UnkPathPoint_l4e1d14;
-// As src/game/CDaivoSwarmControllerComponent/CDaivoSwarmControllerComponent_Advance_l4e1d14.cpp declares it.
-// As src/game/SLogicPathNode/fn_7101059a58.cpp defines it.
-
-// The dot product, its y term first.
-static inline f32 DotYFirst_l4e092c(const CVector3D& a, const CVector3D& b) {
-    return a.y * b.y + a.x * b.x + a.z * b.z;
-}
 
 static inline void Send_l4e092c(UnkDaivoSwarm_l4e092c* self, UnkSwarmPath_l4e092c* path, const CVector3D& dir,
                                 const f32& length, bool& blocked, const UnkZeroVec_b0012& offset, f32 radius) {
     fn_7100656f3c(reinterpret_cast<UnkDaivoSwarm_b0012*>(self), reinterpret_cast<UnkSwarmPath_b0012*>(path),
-                  reinterpret_cast<const UnkVec3Result*>(&dir), &length, &blocked, &offset, radius, -1.0f);
+                  reinterpret_cast<const UnkVec3Result*>(&dir), radius, -1.0f, &length, &blocked, &offset);
 }
 
-void fn_71004e092c(UnkDaivoSwarm_l4e092c* self, const CVector3D* origin, const CVector3D* side,
+// The vector times the scalar.
+static inline CVector3D Scaled_l4e092c(const CVector3D& v, f32 s) {
+    CVector3D result{v.x * s, v.y * s, v.z * s};
+    return result;
+}
+
+struct UnkDaivoController_b46a1;
+void fn_71004e092c(UnkDaivoController_b46a1* controller, const CVector3D* origin, const CVector3D* side,
                    const CVector3D* forward) {
+    auto* self = reinterpret_cast<UnkDaivoSwarm_l4e092c*>(controller);
     self->field_0x2bc = 1000.0f;
     self->field_0x1a4 = 1000.0f;
     self->field_0x588 = true;
@@ -161,8 +163,8 @@ void fn_71004e092c(UnkDaivoSwarm_l4e092c* self, const CVector3D* origin, const C
                 UnkPathNode_l4e092c& end = self->path.nodes.data[last];
                 UnkPathNode_l4e092c& before = self->path.nodes.data[count - 2];
                 const CVector3D along = base::math::Normalized(end.Position() - before.Position());
-                const CVector3D stop = end.Position() - along * radius;
-                if (DotYFirst_l4e092c(along, stop - before.Position()) >= 0.0f)
+                const CVector3D stop = end.Position() - Scaled_l4e092c(along, radius);
+                if (base::math::Dot(along, stop - before.Position()) >= 0.0f)
                     fn_71010590c0(reinterpret_cast<UnkPathPoint_l4e1d14*>(&end),
                                   reinterpret_cast<const UnkVec3Result*>(&stop));
                 else if (count >= 4)
