@@ -15,7 +15,7 @@
 #include "types.h"
 
 struct UnkAimState_ovb0198d;
-struct UnkSmLockon_A1_b64;
+struct UnkMultiLockon_ovb0092;
 struct UnkOpticHandlePtr_ovb0059;
 struct UnkSamusGunComponent_b50;
 struct UnkComponent_710035131c;
@@ -159,5 +159,5 @@ void fn_710031a958(UnkMultiLockon_l31a958* self, f32 dt) {
                 self->machine.RequestState(3);
         }
     }
-    fn_710031c208(reinterpret_cast<UnkSmLockon_A1_b64*>(self));
+    fn_710031c208(reinterpret_cast<UnkMultiLockon_ovb0092*>(self));
 }

@@ -46,21 +46,19 @@ bool fn_71011a6bc0(char* instance, UnkCancelOwner_ovb0128* owner, void* target) 
     UnkTeamActor_l1a6bc0* actor = reinterpret_cast<UnkTeamActor_l1a6bc0*>(owner);
     bool started = false;
     if (target && static_cast<UnkTeamTarget_l1a6bc0*>(target)->field_0x20) {
-        UnkTeamAI_l1a6bc0* ai = actor ? actor->ai : nullptr;
-        if (ai)
-            started = fn_710110592c(reinterpret_cast<char*>(ai), static_cast<char*>(target));
-    }
-    if (started && !members->head)
-        return true;
-    // Flags the member when its AI component is now doing something for the team.
-    for (UnkTeamNode_l1a6bc0** link = &members->head; started && *link; link = &(*link)->next) {
-        UnkTeamNode_l1a6bc0* n = *link;
-        if (n->Target() != actor)
-            continue;
-        UnkTeamActor_l1a6bc0* member = n->handle->target;
-        if (member->ai && member->ai->field_0x1148) {
-            n->flag = true;
-            break;
+        UnkTeamAI_l1a6bc0** slot = actor ? &actor->ai : nullptr;
+        if (slot && *slot)
+            started = fn_710110592c(reinterpret_cast<char*>(*slot), static_cast<char*>(target));
+        if (started) {
+            for (UnkTeamNode_l1a6bc0* n = members->head; n; n = n->next) {
+                if (actor && n->Target() == actor) {
+                    UnkTeamActor_l1a6bc0* member = n->handle->target;
+                    if (member->ai && member->ai->field_0x1148) {
+                        n->flag = true;
+                        return started;
+                    }
+                }
+            }
         }
     }
     return started;

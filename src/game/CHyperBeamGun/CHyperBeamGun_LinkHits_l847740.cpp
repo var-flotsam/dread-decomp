@@ -2,6 +2,7 @@
 // lie on each other, and links each hit left to the nearest one after it, adding the path between the two to
 // one list. The list is not used here.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
@@ -116,7 +117,7 @@ static inline f32 LengthSq_l847740(const Vector3& v) {
     return v.x * v.x + v.y * v.y + v.z * v.z;
 }
 
-void fn_7100847740(UnkHyperBeamGunHits_ovb0127* /*self*/, UnkShape* shape) {
+void fn_7100847740(UnkNoArg, UnkShape* shape) {
     if (!shape)
         return;
     UnkBeamHits_l847740 hits;

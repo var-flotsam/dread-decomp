@@ -390,7 +390,7 @@ void fn_710016eae4();
 // Render state setters of the device layer (the last argument is always true here).
 void fn_7100160bd0(u32 a, f32 value, u32 c);
 void fn_7100160c90(u32 a, f32 value, u32 c);
-void fn_7100160e50(s32 a, s32 b, bool c);
+void fn_7100160e50(s32 a, s32 b, u32 c);
 void fn_710015a760(bool);
 void* fn_710015db80();
 void BindProgramAndUniformBlocks(void* a, bool b, bool c);
@@ -639,7 +639,7 @@ void fn_71001cafa0(UnkGraphicsSystem* self, bool enable, bool refresh, s32 progr
             fn_7100160990(0, 2, true);
             fn_7100160d50(0, 0, true);
             fn_7100160bd0(0, 0.0f, true);
-            fn_7100160e50(0, 0, true);
+            fn_7100160e50(0, 0, 1);
             fn_7100160c90(0, 0.0f, true);
             fn_71001606f0(1, 0, true);
             fn_71001606f0(2, 0, true);
@@ -678,7 +678,7 @@ void fn_71001cafa0(UnkGraphicsSystem* self, bool enable, bool refresh, s32 progr
             fn_7100160990(0, 0, true);
             fn_7100160d50(0, 0, true);
             fn_7100160bd0(0, 0.0f, true);
-            fn_7100160e50(0, 0, true);
+            fn_7100160e50(0, 0, 1);
             fn_7100160c90(0, 0.0f, true);
             fn_71001606f0(0, 0, true);
             fn_71001606f0(1, 0, true);

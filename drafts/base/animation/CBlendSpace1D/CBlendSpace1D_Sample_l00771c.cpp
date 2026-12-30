@@ -52,65 +52,63 @@ struct UnkBlendSpace_l00771c {
 };
 static_assert(__builtin_offsetof(UnkBlendSpace_l00771c, count) == 0x50, "layout");
 
+struct UnkBlendShare_l00771c {
+    UnkBlendEntry_l00771c* entry = nullptr;
+    f32 weight = 0.0f;
+};
+
 void fn_710000771c(UnkAimBlendSpace_b8fb48* blend, f32 position, UnkAimPose_b8fb48* out) {
     const UnkBlendSpace_l00771c* self = reinterpret_cast<const UnkBlendSpace_l00771c*>(blend);
     UnkBlendPose13* pose = reinterpret_cast<UnkBlendPose13*>(out);
     if (self->count == 0)
         return;
-    UnkBlendEntry_l00771c* lower;
-    UnkBlendEntry_l00771c* upper;
-    f32 lowerWeight;
-    f32 upperWeight;
+    UnkBlendShare_l00771c low;
+    UnkBlendShare_l00771c high;
     if (self->count == 1) {
-        lower = self->entries;
-        lowerWeight = 1.0f;
-        upper = nullptr;
-        upperWeight = 0.0f;
+        high.entry = nullptr;
+        high.weight = 0.0f;
+        low.entry = self->entries;
+        low.weight = 1.0f;
     } else {
         UnkBlendEntry_l00771c* first = self->entries;
         const u64 lastIndex = static_cast<u64>(self->count) - 1;
         if (first->position >= position) {
-            lower = first;
-            lowerWeight = 1.0f;
-            upper = nullptr;
-            upperWeight = 0.0f;
+            high.entry = nullptr;
+            high.weight = 0.0f;
+            low.entry = first;
+            low.weight = 1.0f;
         } else if (first[lastIndex].position <= position) {
-            lower = &first[lastIndex];
-            lowerWeight = 1.0f;
-            upper = nullptr;
-            upperWeight = 0.0f;
+            high.entry = nullptr;
+            high.weight = 0.0f;
+            low.entry = &first[lastIndex];
+            low.weight = 1.0f;
         } else {
-            lower = first;
-            upper = &first[lastIndex];
-            if (lastIndex != 1) {
-                const UnkBlendEntry_l00771c* last = upper;
-                UnkBlendEntry_l00771c* entry = first + 1;
-                do {
-                    if (!(entry->position <= position)) {
-                        upper = entry;
-                        break;
-                    }
-                    lower = entry;
-                } while (++entry != last);
+            low.entry = first;
+            high.entry = &first[lastIndex];
+            for (u64 i = 1; i != lastIndex; ++i) {
+                if (!(first[i].position <= position)) {
+                    high.entry = &first[i];
+                    break;
+                }
+                low.entry = &first[i];
             }
-            upperWeight = (position - lower->position) / (upper->position - lower->position);
-            lowerWeight = 1.0f - upperWeight;
+            high.weight = (position - low.entry->position) / (high.entry->position - low.entry->position);
+            low.weight = 1.0f - high.weight;
         }
     }
-    const bool hasBoth = upper && lower && upperWeight > 0.0f;
-    if (lowerWeight > 0.0f) {
-        if (hasBoth) {
-            lower->Sample(self->time, pose);
+    if (low.weight > 0.0f) {
+        if (high.entry && low.entry && high.weight > 0.0f) {
+            low.entry->Sample(self->time, pose);
             UnkBlendPose13 other(*pose);
-            upper->Sample(self->time, &other);
-            fn_71000157f4(pose, pose, &other, upperWeight);
+            high.entry->Sample(self->time, &other);
+            fn_71000157f4(pose, pose, &other, high.weight);
             return;
         }
-        if (lower) {
-            lower->Sample(self->time, pose);
+        if (low.entry) {
+            low.entry->Sample(self->time, pose);
             return;
         }
     }
-    if (upper && upperWeight > 0.0f)
-        upper->Sample(self->time, pose);
+    if (high.entry && high.weight > 0.0f)
+        high.entry->Sample(self->time, pose);
 }

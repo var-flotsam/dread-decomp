@@ -352,7 +352,7 @@ struct UnkSideChain_l29e710 : base::UnkLinkedList<UnkSideNode_l29e710> {
 struct UnkKeyList_l292e20;
 void fn_7100292e20(UnkNoArg, UnkKeyList_l292e20* out);
 void fn_710029ccec(UnkNoArg, UnkMesh_l29e710* mesh, UnkZones_l29e710* zones, UnkKeys_l29e710* keys);
-bool fn_71002b00b4(UnkNavMeshCell* cell, UnkMesh_l29e710* mesh, u32 flags);
+bool fn_71002b00b4(UnkNavMeshCell* cell, UnkNavMesh* mesh, u32 flags);
 void fn_710029be90(void* self, UnkMesh_l29e710* mesh, u16 cell, UnkRegion_l29e710* region, UnkRegions_l29e710* regions,
                    UnkZones_l29e710* zones);
 UnkNavMeshItem* fn_7100279dd4(base::global::CRntVector<UnkNavMeshItem>* self, u32 index);
@@ -568,7 +568,7 @@ void fn_710029e710(UnkNavGenerator_ovb0229* self, UnkNavMesh* nav_mesh) {
         UnkRegion_l29e710* region = regions.At(regions.count - 1);
         region->index = regions.count - 1;
         region->cells.PushBack(id);
-        region->flag = fn_71002b00b4(Cell(mesh, id), mesh, 1);
+        region->flag = fn_71002b00b4(Cell(mesh, id), reinterpret_cast<UnkNavMesh*>(mesh), 1);
         fn_710029be90(self, mesh, id, region, &regions, &zones);
     }
 

@@ -2448,7 +2448,7 @@ address,size,name,name_source,subsystem,status
 0x7100a5eb08,92,fn_7100a5eb08,unknown,game/components?,O
 0x7100a5eb64,148,CTriggerComponent_RemoveAllEntitiesAndUnregister,inferred,game/components?,O
 0x7100a5ebf8,648,fn_7100a5ebf8,unknown,game/components?,O
-0x7100a5ee80,912,fn_7100a5ee80,unknown,game/components?,U
+0x7100a5ee80,912,fn_7100a5ee80,unknown,game/components?,O
 0x7100a5f210,408,fn_7100a5f210,unknown,game/components?,O
 0x7100a5f3a8,8,fn_7100a5f3a8,unknown,game/components?,O
 0x7100a5f3b0,420,fn_7100a5f3b0,unknown,game/components?,O

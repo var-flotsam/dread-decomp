@@ -3819,7 +3819,7 @@ address,size,name,name_source,subsystem,status
 0x71002b006c,16,fn_71002b006c,unknown,game/components?,O
 0x71002b007c,32,fn_71002b007c,unknown,unknown,O
 0x71002b009c,24,fn_71002b009c,unknown,game/components?,O
-0x71002b00b4,1996,fn_71002b00b4,unknown,ai/navmesh?,U
+0x71002b00b4,1996,fn_71002b00b4,unknown,ai/navmesh?,m
 0x71002b0880,1528,fn_71002b0880,unknown,ai/navmesh?,m
 0x71002b0e78,312,fn_71002b0e78,unknown,unknown,O
 0x71002b0fb0,188,fn_71002b0fb0,unknown,unknown,O

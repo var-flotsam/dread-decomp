@@ -2529,7 +2529,7 @@ address,size,name,name_source,subsystem,status
 0x7100e9d654,80,fn_7100e9d654,unknown,game/components?,O
 0x7100e9d6a4,84,fn_7100e9d6a4,unknown,script/bindings?,O
 0x7100e9d6f8,260,fn_7100e9d6f8,unknown,unknown,m
-0x7100e9d7fc,1040,fn_7100e9d7fc,unknown,unknown,U
+0x7100e9d7fc,1040,fn_7100e9d7fc,unknown,unknown,O
 0x7100e9dc0c,960,fn_7100e9dc0c,unknown,unknown,O
 0x7100e9dfcc,408,fn_7100e9dfcc,unknown,unknown,O
 0x7100e9e164,8812,fn_7100e9e164,unknown,unknown,U

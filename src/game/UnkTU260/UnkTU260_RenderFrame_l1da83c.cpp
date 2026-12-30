@@ -76,7 +76,8 @@ void fn_71001da650(UnkRenderOwner_l1da650* self, bool a, bool b, const f32* valu
 void fn_71001da260(UnkRenderOwner_l1da260* self);
 void fn_71001da4e4(UnkRenderOwner_b0237* self);
 void fn_71001db2b8(UnkRenderOwner_b0237* self);
-void fn_71001db3b4(UnkRenderOwner_b0237* self, bool a, bool b);
+struct UnkRenderOwner_l1db3b4;
+void fn_71001db3b4(UnkRenderOwner_l1db3b4* self, bool a, bool b);
 void fn_71001dba58(UnkRenderOwner_b0237* self, void* id, void* p);
 void fn_71001dbb74(UnkRenderPass_1dbb74* self, s32 mode);
 void fn_71001dbe3c(UnkRenderOwner_b0237* self, u64 id);
@@ -260,7 +261,7 @@ void fn_71001da83c(UnkRenderOwner_l1da83c* self, bool a, bool b, u32* values, f3
     fn_71001595d0();
     if (self->field_0x43c)
         fn_71001db2b8(reinterpret_cast<UnkRenderOwner_b0237*>(self));
-    fn_71001db3b4(reinterpret_cast<UnkRenderOwner_b0237*>(self), false, false);
+    fn_71001db3b4(reinterpret_cast<UnkRenderOwner_l1db3b4*>(self), false, false);
     fn_71001cdd70(self->target);
 
     if (g_unk_716e596028 && fn_71001d48cc(self->target, nullptr, 1.0f)) {

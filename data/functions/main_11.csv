@@ -1215,7 +1215,7 @@ address,size,name,name_source,subsystem,status
 0x710114dcbc,180,CFXComponent_DescribeSetEffectEnabled,inferred,game/components?,O
 0x710114dd70,332,fn_710114dd70,unknown,game/components?,O
 0x710114debc,628,fn_710114debc,unknown,game/components?,O
-0x710114e130,728,fn_710114e130,unknown,game/components?,U
+0x710114e130,728,fn_710114e130,unknown,game/components?,O
 0x710114e408,208,fn_710114e408,unknown,game/components?,O
 0x710114e4d8,252,fn_710114e4d8,unknown,game/components?,O
 0x710114e5d4,36,fn_710114e5d4,unknown,game/components?,O
@@ -1230,7 +1230,7 @@ address,size,name,name_source,subsystem,status
 0x710114eaa4,132,CFXComponent_CountDownFirstOverlayTimer,inferred,game/components?,O
 0x710114eb28,144,CFXComponent_CountDownModel1DetachTimer,inferred,game/components?,O
 0x710114ebb8,212,fn_710114ebb8,unknown,game/components?,O
-0x710114ec8c,544,fn_710114ec8c,unknown,game/components?,U
+0x710114ec8c,544,fn_710114ec8c,unknown,game/components?,O
 0x710114eeac,2060,CFXComponent_SwitchEffectsOnRecordChange,inferred,game/components?,O
 0x710114f6b8,200,fn_710114f6b8,unknown,game/components?,O
 0x710114f780,736,fn_710114f780,unknown,game/components?,U
@@ -1634,7 +1634,7 @@ address,size,name,name_source,subsystem,status
 0x710116e8cc,8,CInterpolationComponent::refl_Equals,reflection,game/components,O
 0x710116e8d4,8,CInterpolationComponent::refl_Hash,reflection,game/components,O
 0x710116e8dc,28,CInterpolationComponent::refl_TypeOf,reflection,game/components,O
-0x710116e8f8,112,CInterpolationComponent::refl_Construct,reflection,game/components,U
+0x710116e8f8,112,CInterpolationComponent::refl_Construct,reflection,game/components,O
 0x710116e968,4,CInterpolationComponent::refl_CopyConstruct,reflection,game/components,O
 0x710116e96c,4,CInterpolationComponent::refl_MoveConstruct,reflection,game/components,O
 0x710116e970,12,CInterpolationComponent::refl_Destroy,reflection,game/components,O

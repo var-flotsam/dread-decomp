@@ -118,7 +118,7 @@ struct UnkInPathPatrolAction_l38c28c;
 struct UnkInPathPatrolAction_l38c4c8;
 bool fn_710038c28c(UnkInPathPatrolAction_l38c28c* self);
 bool fn_710038c4c8(UnkInPathPatrolAction_l38c4c8* self);
-void fn_710038b6ec(UnkPatrol_l38bca4* self, s32* state);
+bool fn_710038b6ec(UnkPatrol_l38bca4* self, s32* state);
 struct UnkInPathPatrol_l38c8c0;
 void fn_710038c8c0(UnkInPathPatrol_l38c8c0* self, f32 dt);
 

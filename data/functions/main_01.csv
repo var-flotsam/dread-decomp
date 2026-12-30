@@ -3398,7 +3398,7 @@ address,size,name,name_source,subsystem,status
 0x71001a7bfc,460,fn_71001a7bfc,unknown,msapi?,O
 0x71001a7dc8,392,fn_71001a7dc8,unknown,msapi?,O
 0x71001a7f50,356,fn_71001a7f50,unknown,msapi?,O
-0x71001a80b4,696,fn_71001a80b4,unknown,msapi?,U
+0x71001a80b4,696,fn_71001a80b4,unknown,msapi?,O
 0x71001a836c,1164,fn_71001a836c,unknown,msapi?,O
 0x71001a87f8,68,fn_71001a87f8,unknown,msapi?,O
 0x71001a883c,340,fn_71001a883c,unknown,msapi?,O
@@ -4130,7 +4130,7 @@ address,size,name,name_source,subsystem,status
 0x71001da650,492,fn_71001da650,unknown,unknown,O
 0x71001da83c,2684,fn_71001da83c,unknown,unknown,m
 0x71001db2b8,252,fn_71001db2b8,unknown,unknown,O
-0x71001db3b4,1460,fn_71001db3b4,unknown,unknown,U
+0x71001db3b4,1460,fn_71001db3b4,unknown,unknown,O
 0x71001db968,240,fn_71001db968,unknown,unknown,O
 0x71001dba58,284,fn_71001dba58,unknown,unknown,O
 0x71001dbb74,712,fn_71001dbb74,unknown,unknown,O

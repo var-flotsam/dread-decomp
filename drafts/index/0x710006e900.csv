@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710006e900,852,drafts/game/UnkTU46/UnkTU46_JustPressed_l06e900.cpp,operations,26.3,154,lanec5,210 vs 213 instructions; opcodes 97.9% in order: in the -1 and default cases the original forms self + index *

@@ -85,7 +85,6 @@ static_assert(__builtin_offsetof(UnkAIState_l6fe9d4, field_0x19e) == 0x19e, "lay
 static_assert(__builtin_offsetof(UnkAIState_l6fe9d4, path) == 0x208, "layout");
 static_assert(__builtin_offsetof(UnkAIState_l6fe9d4, velocity) == 0x12c90, "layout");
 
-struct UnkAIState_l6fe894;
 struct UnkVec3_l6fe9d4;
 
 static inline bool IsNearZero(const base::math::CVector3D& v) {
@@ -139,7 +138,7 @@ void fn_71006fe9d4(UnkAIState_l6fe9d4* self, const UnkVec3_l6fe9d4* wanted) {
         if (ready && !ready->vf_0x20())
             ready = nullptr;
     }
-    fn_71006fc7c4(reinterpret_cast<UnkAIState_l6fe894*>(self), ready);
+    fn_71006fc7c4(reinterpret_cast<UnkStartState_l6fc7c4*>(self), ready);
     velocity.x = 0.0f;
     velocity.y = 0.0f;
     velocity.z = 0.0f;
