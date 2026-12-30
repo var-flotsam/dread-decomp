@@ -18,6 +18,7 @@
 #include "game/CItemLifeComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkActor.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
@@ -38,9 +39,7 @@ struct UnkPowerBombColliders_ovb0127;
 struct UnkPowerBombPartList_ovb0127;
 struct UnkPowerBombPart_ovb0127;
 struct UnkHitInfo_A5_b63;
-struct UnkActor;
 struct UnkWeakTarget;
-struct UnkItemLifeOwner_l8e1ea4;
 struct UnkItemLife_l8e1ea4;
 
 struct UnkClone_fn_710082d0ac;
@@ -80,15 +79,10 @@ struct UnkItemLifeCollider_l8e1ea4 {
     StringPoolEntry* name;  // 0x20
 };
 
-struct UnkItemLifeOwner_l8e1ea4 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* colliders;  // 0x2a0
-};
-
 struct UnkItemLife_l8e1ea4 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkItemLifeOwner_l8e1ea4* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x268 - 0x38];
     UnkUsableValue_b48* values;  // 0x268
     u64* keys;                   // 0x270
@@ -98,7 +92,7 @@ struct UnkItemLife_l8e1ea4 {
     UnkHitInfo_A5_b63* field_0x338;  // 0x338
 };
 
-static inline UnkItemLifeModel_l8e1ea4* ModelOf(UnkItemLifeOwner_l8e1ea4* owner) {
+static inline UnkItemLifeModel_l8e1ea4* ModelOf(UnkActor* owner) {
     return reinterpret_cast<UnkItemLifeModel_l8e1ea4*>(
         fn_7100233684(reinterpret_cast<UnkStruct_7100233684*>(owner)));
 }
@@ -139,7 +133,7 @@ void fn_71008e1ea4(UnkItemLife_l8e1ea4* self) {
             }
         }
     }
-    if (UnkCollisionContainer* colliders = self->owner->colliders) {
+    if (UnkCollisionContainer* colliders = self->owner->field_0x2a0) {
         for (u32 i = 0; i < colliders->records.count; ++i) {
             auto* collider = reinterpret_cast<UnkItemLifeCollider_l8e1ea4*>(
                 fn_710086420c(reinterpret_cast<UnkPowerBombColliders_ovb0127*>(colliders), i));
@@ -159,7 +153,7 @@ void fn_71008e1ea4(UnkItemLife_l8e1ea4* self) {
         keep = true;
     if (!keep) {
         fn_7100232c68(self->owner);
-        if (char* ai = fn_71004dad10(reinterpret_cast<UnkActor*>(self->owner))) {
+        if (char* ai = fn_71004dad10(self->owner)) {
             if (self->field_0x338) {
                 fn_71007c1ce0(ai, self->field_0x338);
                 self->field_0x338 = nullptr;

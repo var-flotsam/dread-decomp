@@ -2,16 +2,12 @@
 // mode-0 request under one of two ids (as UnkSpitSend does), by the flag. Returns 0.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/UnkActor.h"
 #include "types.h"
-
-struct UnkLavapumpOwner_b0266 {
-    u8 pad_0x0[0x220];
-    void* animation;  // 0x220
-};
 
 struct UnkLavapump_b0266 {
     u8 pad_0x0[0x30];
-    UnkLavapumpOwner_b0266* owner;
+    UnkActor* owner;
 };
 
 static inline void Send(void* animation, u64 hash, base::reflection::UnkReflTypeIdArg* mode,
@@ -22,7 +18,7 @@ static inline void Send(void* animation, u64 hash, base::reflection::UnkReflType
 }
 
 u32 fn_7100a29a68(UnkLavapump_b0266* self, bool flag) {
-    if (void* animation = self->owner->animation) {
+    if (void* animation = self->owner->field_0x220) {
         switch (static_cast<int>(flag)) {
         case 1:
             base::reflection::UnkReflTypeIdArg mode_a;

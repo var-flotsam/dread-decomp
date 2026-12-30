@@ -91,11 +91,6 @@ struct UnkKraidActor_l5fdb80 {
     UnkKraidDamageTarget_l5fdb80* damage;  // 0x1c0
 };
 
-struct UnkKraidPlayer_l5fdb80 {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* input;  // 0x1d8
-};
-
 struct UnkKraidTuning_l5fdb80 {
     u8 pad_0x0[0x54c];
     f32 damageInterval;  // 0x54c
@@ -214,10 +209,9 @@ void fn_71005fdb80(UnkKraidAI_l5fdb80* self, f32 dt) {
             UnkKraidBombTimer_l5fdb80(reinterpret_cast<UnkKraidBombTunable_l5fdb80*>(&g_tunable_bomb_movement)->bombTime));
         SetTimelines(self, &g_unk_710164a228);
         if (belly.bombsLeft == 0) {
-            UnkKraidPlayer_l5fdb80* player =
-                reinterpret_cast<UnkKraidPlayer_l5fdb80*>(fn_7100dec788(g_unk_7101d47310));
-            if (player && player->input)
-                fn_7100872460(player->input, true, false, &g_unk_71726f37a0);
+            UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+            if (player && player->field_0x1d8)
+                fn_7100872460(static_cast<UnkInputComponent*>(player->field_0x1d8), true, false, &g_unk_71726f37a0);
         }
     }
 

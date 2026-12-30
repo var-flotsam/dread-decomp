@@ -6,6 +6,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CHydrogigaZiplineComponent.h"
 #include "game/CHydrogigaZiplineRailComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU253.h"
 #include "game/UnkTU883.h"
 #include "game/UnkTimelineComponent.h"
@@ -41,14 +42,9 @@ struct UnkZiplineModelComponent_ovb0115 {
     UnkZiplineModel_ovb0115* model;  // 0x50
 };
 
-struct UnkZiplineOwner_ovb0115 {
-    u8 pad_0x0[0x228];
-    UnkZiplineModelComponent_ovb0115* model;  // 0x228
-};
-
 struct UnkZiplineRail_ovb0115 {
     u8 pad_0x0[0x30];
-    UnkZiplineOwner_ovb0115* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[5];
     bool dead;  // 0x3d
     u8 pad_0x3e[2];
@@ -59,7 +55,7 @@ struct UnkZiplineRail_ovb0115 {
 // Refreshes the rail for its "dead" flag: the owner's timeline, every linked part, and the material.
 void CHydrogigaZiplineRailComponent_ApplyDeadState(UnkZiplineRail_b49* rail) {
     UnkZiplineRail_ovb0115* self = reinterpret_cast<UnkZiplineRail_ovb0115*>(rail);
-    fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), self->dead ? &g_unk_710164b218 : &g_unk_710164b220,
+    fn_7100d7c828(self->owner, self->dead ? &g_unk_710164b218 : &g_unk_710164b220,
                   false);
     bool dead = self->dead;
     if (self->count) {
@@ -73,5 +69,6 @@ void CHydrogigaZiplineRailComponent_ApplyDeadState(UnkZiplineRail_b49* rail) {
         dead = self->dead;
     }
     const f32* values = dead ? g_unk_710164b228 : g_unk_710164b238;
-    fn_71001c3040(self->owner->model->model->slots, 0xb712c6b2c8a50af6, 0, values, 1, 0.2f);
+    fn_71001c3040(static_cast<UnkZiplineModelComponent_ovb0115*>(self->owner->field_0x228)->model->slots,
+                  0xb712c6b2c8a50af6, 0, values, 1, 0.2f);
 }

@@ -10,6 +10,7 @@
 #include "game/CCharClassBaseTriggerComponent.h"
 #include "game/CCharClassLavaPoolComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkIceShard_ovb0122.h"
@@ -30,11 +31,6 @@ struct UnkGrappleAnswer_b50;
 struct UnkMagmaArea_b50;
 
 extern const u64 g_unk_710164b860;
-
-struct UnkIcePlayer_ovb0122 {
-    u8 pad_0x0[0x228];
-    void* field_0x228;
-};
 
 struct UnkIceLavaEntry_ovb0122 {
     u8 pad_0x0[0x10];
@@ -64,7 +60,7 @@ void fn_7100aba584(UnkIceMissileMovement_ovb0122* self);
 // g_unk_710164b860 (fn_710117364c) and, when that lies in a CLavaPoolComponent that is not frozen
 // (+0xcb1; fn_7100a47e00 on the 2D point), clears +0x620; then goes on with fn_7100aba584.
 void fn_7100ab46ac(UnkIceMissileMovement_ovb0122* self) {
-    if (UnkIcePlayer_ovb0122* player = reinterpret_cast<UnkIcePlayer_ovb0122*>(fn_7100dec788(g_unk_7101d47310))) {
+    if (UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))) {
         CVector3D pos = g_unk_710164779c;
         fn_710117364c(player->field_0x228, &g_unk_710164b860, reinterpret_cast<UnkGrappleAnswer_b50*>(&pos));
         UnkIceLavaList_ovb0122* list = reinterpret_cast<UnkIceLavaList_ovb0122*>(fn_71008fbdb4());

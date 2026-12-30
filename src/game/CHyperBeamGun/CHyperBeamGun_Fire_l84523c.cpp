@@ -141,14 +141,9 @@ struct UnkHyperBeamTunable_l8472d4 {
 };
 extern UnkHyperBeamTunable_l8472d4 g_tunable_hyper_beam;
 
-struct UnkGunOwner_l8472d4 {
-    u8 pad_0x0[0x228];
-    UnkEntity* model_owner;  // 0x228
-};
-
 struct UnkHyperBeamGun_l8472d4 {
     u8 pad_0x0[0x18];
-    UnkGunOwner_l8472d4* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x1890 - 0x20];
     UnkFxObject_ovb0041* impact_fx;  // 0x1890
     UnkSwitchObject* beam_fx;        // 0x1898
@@ -202,7 +197,7 @@ void fn_71008472d4(UnkHyperBeamGunHits_ovb0127* gun, UnkBeamHitRecord_ovb0127* r
     Vector3 at = Minus(hit->position, Scaled(hit->direction, 5.0f));
 
     if (place_effects) {
-        if (UnkEntity* model_owner = self->owner->model_owner) {
+        if (UnkEntity* model_owner = static_cast<UnkEntity*>(self->owner->field_0x228)) {
             Matrix44 m;
             SetIdentity(m.m);
             u64 key = MatrixKey_l8472d4();

@@ -9,6 +9,7 @@
 #include "base/math/Matrix44.h"
 #include "game/CCollisionComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "reflected/CCharClassKraidMouthOpenedTrack.h"
 #include "types.h"
@@ -19,14 +20,6 @@ using base::math::Matrix44;
 
 extern char g_unk_710164a230[];
 extern char g_unk_710164a238[];
-
-struct UnkKraidOwner_l5fea48 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    UnkEntity* model;                  // 0x228
-    u8 pad_0x230[0x70];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
 
 struct UnkHitObject_l5fea48 {
     u8 pad_0x0[0x10];
@@ -41,7 +34,7 @@ struct UnkHit_l5fea48 {
 
 struct UnkKraidAI_l5fea48 {
     u8 pad_0x0[0x30];
-    UnkKraidOwner_l5fea48* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x1140 - 0x38];
     s32 mode;  // 0x1140
     u8 pad_0x1144[0x1499c - 0x1144];
@@ -54,7 +47,7 @@ struct UnkKraidAI_l5fea48 {
         m.m[10] = 1.0f;
         m.m[5] = 1.0f;
         m.m[0] = 1.0f;
-        fn_71011735e8(owner->model, key, &m, 0);
+        fn_71011735e8(static_cast<UnkEntity*>(owner->field_0x228), key, &m, 0);
         return m;
     }
 };
@@ -73,8 +66,8 @@ static inline CVector3D Facing(const Matrix44& m) {
 
 bool fn_71005fea48(UnkKraidAI_l5fea48* self, UnkHit_l5fea48* hit) {
     u32 blocked;
-    if (self->mouth_time != 0.0f ||
-        fn_710117b348(self->owner->animation, CCharClassKraidMouthOpenedTrack::refl_GetClass())) {
+    if (self->mouth_time != 0.0f || fn_710117b348(static_cast<UnkAnimationComponent*>(self->owner->field_0x220),
+                                                  CCharClassKraidMouthOpenedTrack::refl_GetClass())) {
         Matrix44 front = self->NodeMatrix(g_unk_710164a230);
         Matrix44 back = self->NodeMatrix(g_unk_710164a238);
         const CVector3D from_front = hit->position - Translation(front);
@@ -83,7 +76,7 @@ bool fn_71005fea48(UnkKraidAI_l5fea48* self, UnkHit_l5fea48* hit) {
         const f32 before_back = Dot(from_back, Facing(back));
         blocked = (behind_front > 0.0f) & (before_back > 0.0f);
     } else {
-        UnkCollisionContainer* collision = self->owner->collision;
+        UnkCollisionContainer* collision = self->owner->field_0x2a0;
         if (!collision || !hit->object || !hit->object->collider)
             return true;
         CStrId part = *fn_7100864018(collision, hit->object->collider);

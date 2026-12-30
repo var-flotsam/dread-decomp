@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CKraidAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkTimelineCalls.h"
 #include "types.h"
 
@@ -16,16 +17,9 @@ struct UnkKraidSpikesKey_b59a4;
 extern const UnkKraidSpikesKey_b59a4 g_unk_710164a1e0 __attribute__((visibility("hidden")));
 extern const UnkKraidSpikesKey_b59a4 g_unk_710164a1e8 __attribute__((visibility("hidden")));
 
-struct UnkKraidSpikesOwner_b59a4 {
-    u8 pad_0x0[0x240];
-    base::reflection::ReflectedObject* ai;
-    u8 pad_0x248[0x2e8 - 0x248];
-    UnkTimelineComponent* field_0x2e8;
-};
-
 struct UnkKraidSpikesAttack_b59a4 {
     u8 pad_0x0[0x8];
-    UnkKraidSpikesOwner_b59a4* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x20];
     u32 field_0x30;
 };
@@ -36,15 +30,15 @@ void fn_71005f7d60(UnkKraidSpikesAttack_b59a4* self) {
     base::reflection::UnkReflTypeIdArg second;
     base::reflection::UnkReflTypeIdArg first;
     fn_71005f2018(reinterpret_cast<char*>(self));
-    base::reflection::ReflectedObject* ai = self->owner->ai;
+    base::reflection::ReflectedObject* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
     if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()))
         fn_71005ff8f0(ai);
     self->field_0x30 = 0;
-    if (UnkTimelineComponent* timeline = self->owner->field_0x2e8) {
+    if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         first.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a1e0), &first.id, false, -1.0f);
     }
-    if (UnkTimelineComponent* timeline = self->owner->field_0x2e8) {
+    if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         second.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a1e8), &second.id, false, -1.0f);
     }
