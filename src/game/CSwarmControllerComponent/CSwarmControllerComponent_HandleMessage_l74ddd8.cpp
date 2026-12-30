@@ -9,6 +9,7 @@
 #include "game/CDropComponent.h"
 #include "game/CSwarmControllerComponent.h"
 #include "game/UnkMessage_579d08.h"
+#include "game/UnkObject_710074dda0.h"
 #include "game/UnkTU1159.h"
 #include "game/UnkTU2560.h"
 #include "game/UnkTypeRef.h"
@@ -55,23 +56,9 @@ struct UnkSwarmSelf_l74ddd8 {
     f32 spawn_timer;
 };
 
-struct UnkSwarmPendingGroup_l74ddd8 {
-    u8 pad_0x0[0x24];
-    bool active;  // 0x24
-    u8 pad_0x25[0xbb];
-    u32 pending;  // 0xe0
-
-    // True once nothing is pending (also when nothing was).
-    bool Release() {
-        if (pending == 0)
-            return true;
-        return --pending == 0;
-    }
-};
-
 struct UnkSwarmMember_l74ddd8 {
     u8 pad_0x0[0x10];
-    UnkSwarmPendingGroup_l74ddd8* group;  // 0x10
+    UnkObject_710074dda0* group;  // 0x10
     u8 pad_0x18[0xc];
     u16 flags;  // 0x24
     u8 pad_0x26[0x12e];
@@ -112,11 +99,11 @@ static inline void StartEffect(UnkSwarmSelf_l74ddd8* self, UnkTarget* target) {
 // Clears the member's flags and counts it out of its group, removing the group when it was the last.
 static inline void ReleaseMember(UnkSwarmSelf_l74ddd8* self, UnkSwarmMember_l74ddd8* member) {
     member->flags = 0;
-    UnkSwarmPendingGroup_l74ddd8* group = member->group;
-    u32 done = group->Release();
+    UnkObject_710074dda0* group = member->group;
+    u32 done = group->CountDown();
     // Keeps the compiler from threading the constant result past the test below.
     asm("" : "+r"(done));
-    if (__builtin_expect(done != 0, true) && group->active)
+    if (__builtin_expect(done != 0, true) && group->field_0x24)
         fn_7100748234(reinterpret_cast<UnkSwarmController_ovb6*>(self), reinterpret_cast<UnkSwarmGroup_ovb6*>(group));
 }
 

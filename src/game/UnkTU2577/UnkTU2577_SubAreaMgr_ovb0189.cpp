@@ -23,6 +23,7 @@
 #include "game/UnkObjB_b189.h"
 #include "game/UnkSubArea.h"
 #include "game/UnkSubAreaCallbackSets.h"
+#include "game/UnkSubAreaRecord_0x188.h"
 #include "game/UnkSubAreaRequestFlags.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU23.h"
@@ -284,18 +285,6 @@ UnkReflValue fn_7100ef11f4(void*, char* obj, UnkReflValue* const* args) {
 }
 
 // ---- fn_7100ef1d24: sets the number of sub-area records ----
-struct UnkGeneratorRecord_ovb0120;
-struct UnkSubAreaRecord_0x188;
-struct UnkSubAreaRecord_0x188 {
-    u8 data[0x188];
-    UnkSubAreaRecord_0x188() { fn_7100fa99bc(reinterpret_cast<UnkGeneratorRecord_ovb0120*>(this)); }
-    UnkSubAreaRecord_0x188(UnkSubAreaRecord_0x188&& other) {
-        fn_7100fab18c(reinterpret_cast<UnkGeneratorRecord_ovb0120*>(this),
-                      reinterpret_cast<UnkGeneratorRecord_ovb0120*>(&other));
-    }
-    ~UnkSubAreaRecord_0x188() { fn_7100faa3d8(this); }
-};
-
 void fn_7100ef1d24(base::global::CRntVector<UnkSubAreaRecord_0x188>* self, u32 n) {
     self->Reserve(n);
     for (u32 i = self->count; i < n; ++i)

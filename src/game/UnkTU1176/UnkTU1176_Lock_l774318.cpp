@@ -5,19 +5,11 @@
 #include "base/CountedRef.h"
 #include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkCountedObject_7100774318.h"
 #include "game/UnkTU367.h"
 #include "game/UnkTU437.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
-
-#include <atomic>
-
-// The slot's weak handle (base::RefCounted's layout); its entity is at +0x10, cleared from elsewhere
-// when the entity goes away, so each read loads it again.
-struct UnkUnitTarget_l774318 : base::RefCounted {
-    std::atomic<UnkWeakTarget*> entity;
-    UnkWeakTarget* Get() const { return entity.load(std::memory_order_relaxed); }
-};
 
 struct UnkLockMode_l774318 {
     u8 pad_0x0[0x10];
@@ -77,7 +69,9 @@ u32 fn_7100774318(UnkUnit_l774318* self, UnkWeakTarget* entity) {
         }
         self->state = 2;
     }
-    auto* target = static_cast<UnkUnitTarget_l774318*>(self->target.ptr);
+    // The slot's weak handle; its entity is at +0x10, cleared from elsewhere when the entity goes away, so each read
+    // loads it again.
+    auto* target = static_cast<UnkCountedObject_7100774318<UnkWeakTarget>*>(self->target.ptr);
     if (target && target->Get() && target->Get() == entity) {
         auto* lock = reinterpret_cast<UnkUnitLock_l774318*>(fn_71002af860(target->Get()));
         if (lock && lock->field_0x430 && lock->field_0x430->mode == 2) {

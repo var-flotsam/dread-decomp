@@ -1,10 +1,8 @@
 // Unit 2566 (minimap manager): draws the map's magnet surfaces that reach into the view: the fixed ones, or hides
 // the icon of one out of sight, then the moving ones with their paths, in the colours for whether they move now.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "../../game_aca57c/UnkBufferString.h"
 #include "base/UnkFreedVectorPair.h"
 #include "base/global/CRntString.h"
-#include "base/global/CRntStringAssign.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
@@ -16,11 +14,11 @@
 #include "game/CMagnetSlidingBlockComponent.h"
 #include "game/CMagnetSurfaceHuskComponent.h"
 #include "game/CMinimapData.h"
-#include "game/UnkBufferStringPool.h"
 #include "game/UnkCooldownManager_ldf2b68.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMinimapManagerView.h"
 #include "game/UnkMinimapStatics.h"
+#include "game/UnkString40_a5178.h"
 #include "game/UnkTU2564.h"
 #include "game/UnkTU57.h"
 #include "game/UnkTU782.h"
@@ -33,14 +31,6 @@ using base::global::CStrId;
 using base::math::CVector3D;
 using base::math::Vector3;
 using base::reflection::PropertyBlackboardIds;
-
-// A string on 0x40 bytes of inline storage.
-struct UnkString40_a5178 : UnkBufferString<0x40, g_inline_string_64_allocator_vtable> {
-    explicit UnkString40_a5178(const char* str) : UnkBufferString(str) {}
-    // The first `length` characters of `str`.
-    UnkString40_a5178(const char* str, u32 length) { CRntString_AssignPrefix(Str(), str, length); }
-    explicit UnkString40_a5178(const CRntString& str) { CRntString_Assign(Str(), &str); }
-};
 
 // A copy of the text with every `from` replaced by `to`.
 UnkString40_a5178 fn_7100ea5178(const CRntString* text, const char* from, const char* to);

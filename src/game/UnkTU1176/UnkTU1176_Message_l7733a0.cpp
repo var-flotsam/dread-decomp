@@ -7,6 +7,7 @@
 #include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "game/CActorComponent.h"
+#include "game/UnkCountedObject_7100774318.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU437.h"
 #include "game_s2/WeakHandle.h"
@@ -37,11 +38,6 @@ struct UnkMsg_l7733a0 {
     s32 type;
     u8 pad_0x4[4];
     UnkMsgSource_l7733a0* source;
-};
-
-struct UnkUnitTarget_l7733a0 : base::RefCounted {
-    std::atomic<UnkEntity_l7733a0*> entity;
-    UnkEntity_l7733a0* Get() const { return entity.load(std::memory_order_relaxed); }
 };
 
 struct UnkUnit_l7733a0 {
@@ -99,7 +95,7 @@ bool fn_71007733a0(UnkUnit_l7733a0* self, UnkMsg_l7733a0* message) {
     if (name.data->Key() == 0x7531238cb72381d8 && (!self->machine.current || self->machine.current->id != 6) &&
         message->type == 1) {
         TakeTarget_l7733a0(self);
-        auto* target = static_cast<UnkUnitTarget_l7733a0*>(self->target.ptr);
+        auto* target = static_cast<UnkCountedObject_7100774318<UnkEntity_l7733a0>*>(self->target.ptr);
         if (target) {
             if (UnkEntity_l7733a0* entity = target->Get()) {
                 if (entity->part.load(std::memory_order_relaxed))
@@ -113,7 +109,7 @@ bool fn_71007733a0(UnkUnit_l7733a0* self, UnkMsg_l7733a0* message) {
         }
         RequestState_l7733a0(&self->machine, 5);
         TakeTarget_l7733a0(self);
-        target = static_cast<UnkUnitTarget_l7733a0*>(self->target.ptr);
+        target = static_cast<UnkCountedObject_7100774318<UnkEntity_l7733a0>*>(self->target.ptr);
         if (void* result = fn_710077368c(reinterpret_cast<UnkEntity_b0165*>(target ? target->Get() : nullptr)))
             fn_71004065f4(static_cast<UnkCentralUnit_l4065f4*>(result));
         ignored = false;

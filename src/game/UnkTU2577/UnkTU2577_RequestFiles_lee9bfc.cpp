@@ -11,6 +11,8 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkFileRequestArgs.h"
+#include "game/UnkStrIdKeyEqual.h"
+#include "game/UnkSubArea.h"
 #include "game/UnkTU23.h"
 #include "game/operator_new.h"
 #include "types.h"
@@ -27,16 +29,8 @@ void fn_7100ee48ec(CSubAreaManager* self);
 void fn_7100ee7e74(void* source, UnkResPathVec* out);
 void fn_7100ef1580(UnkSubAreaPaths_b49a6* self);
 
-// A sub-area: its name and, at 0x38, what lists its files.
-struct UnkSubAreaEntry_lee9bfc {
-    CStrId id;
-    u8 pad_0x8[0x30];
-    u8 files[0x150];  // 0x38
-};
-static_assert(sizeof(UnkSubAreaEntry_lee9bfc) == 0x188, "layout");
-
 struct UnkSubAreaMgr_lee9bfc {
-    using Iter = UnkIter<UnkSubAreaEntry_lee9bfc>;
+    using Iter = UnkIter<UnkSubArea>;
 
     u8 pad_0x0[0x388];
     CRntVector<CFilePathStrId> loaded;  // 0x388
@@ -44,25 +38,17 @@ struct UnkSubAreaMgr_lee9bfc {
     u8 pad_0x3b1[7];
     CRntVector<CFilePathStrId> requested;  // 0x3b8
     u8 pad_0x3e0[0x10];
-    UnkSubAreaEntry_lee9bfc* current;  // 0x3f0
+    UnkSubArea* current;  // 0x3f0
     u8 pad_0x3f8[0x468];
-    UnkSubAreaEntry_lee9bfc* entries;  // 0x860
-    u32 count;                         // 0x868
+    UnkSubArea* entries;  // 0x860
+    u32 count;            // 0x868
 
     Iter Begin() const { return Iter{entries}; }
     Iter End() const { return Iter{entries + count}; }
 };
+static_assert(sizeof(UnkSubArea) == 0x188, "layout");
 static_assert(__builtin_offsetof(UnkSubAreaMgr_lee9bfc, current) == 0x3f0, "layout");
 static_assert(__builtin_offsetof(UnkSubAreaMgr_lee9bfc, entries) == 0x860, "layout");
-
-struct UnkHasKey_lee9bfc {
-    const CStrId* key;
-
-    bool operator()(const UnkSubAreaEntry_lee9bfc& entry) const {
-        u64 wanted = key->data->Key();
-        return entry.id.data->Key() == wanted;
-    }
-};
 
 // std::find_if with the predicate by reference.
 template <class Iter, class Pred>
@@ -107,17 +93,18 @@ static inline void AppendPath(CRntVector<CFilePathStrId>& paths, const CFilePath
 
 void fn_7100ee9bfc(void* manager, const CStrId* id) {
     auto* self = static_cast<UnkSubAreaMgr_lee9bfc*>(manager);
-    if (self->current && self->current->id == *id)
+    if (self->current && self->current->field_0x0 == *id)
         return;
     fn_7100ee48ec(reinterpret_cast<CSubAreaManager*>(self));
 
     base::file::UnkFileDevice* device = FileDevice();
-    auto found = FindIf_lee9bfc(self->Begin(), self->End(), UnkHasKey_lee9bfc{id});
+    auto found = FindIf_lee9bfc(self->Begin(), self->End(), UnkStrIdKeyEqual{id});
     if (found == self->End())
         return;
 
     UnkResPathVec files(0xf);
-    fn_7100ee7e74(found.p->files, &files);
+    // At 0x38, what lists the sub-area's files.
+    fn_7100ee7e74(found.p->field_0x38, &files);
     bool any = false;
     for (const CFilePathStrId& path : files) {
         if (FindPath(self->loaded, path) != self->loaded.end())

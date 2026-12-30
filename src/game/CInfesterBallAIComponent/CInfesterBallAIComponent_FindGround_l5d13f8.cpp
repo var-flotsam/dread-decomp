@@ -6,6 +6,7 @@
 #include "base/math/Matrix44.h"
 #include "base/math/UnkProjected2D.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkActor.h"
 #include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
@@ -58,26 +59,23 @@ struct UnkBallSegment_l5d13f8 {
     UnkBallSegment_l5d13f8& operator=(const UnkBallSegment_l5d13f8& other) asm("fn_71001259f4");
 };
 
-// The owner: its transform (translation in the last column) and a height.
-struct UnkBallOwner_l5d13f8 {
-    u8 pad_0x0[0x38];
-    base::math::Matrix44 transform;  // 0x38
-    u8 pad_0x78[0x304];
-    f32 field_0x37c;
-
-    CVector3D Pos() const { return CVector3D{transform.m[3], transform.m[7], transform.m[11]}; }
-};
-static_assert(__builtin_offsetof(UnkBallOwner_l5d13f8, field_0x37c) == 0x37c, "owner layout");
-
 struct UnkInfesterBallAI_l5d13f8 {
     u8 pad_0x0[0x30];
-    UnkBallOwner_l5d13f8* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x146d5];
     bool backwards;  // 0x1470d
     u8 pad_0x1470e[0x6a];
     UnkVec2Result direction;  // 0x14778
 };
 static_assert(__builtin_offsetof(UnkInfesterBallAI_l5d13f8, direction) == 0x14778, "AI layout");
+
+static inline CVector3D PosOf(const UnkActor* actor) {
+    return CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
+}
+
+static inline const base::math::Matrix44& TransformOf(const UnkActor* actor) {
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
+}
 
 // The direction along the ground that the ball rolls in.
 static inline UnkVec2Result SideOf(const bool& backwards) {
@@ -94,16 +92,16 @@ static inline CVector2D Scaled(const UnkVec2Result& v, f32 s) {
 bool fn_71005d13f8(UnkInfesterBallAI_l5d13f8* self, bool* burst) {
     const bool backwards = self->backwards;
     UnkBallSegment_l5d13f8 segment(
-        UnkProjected2D(self->owner->Pos()),
-        UnkProjected2D(self->owner->Pos()) + Scaled(SideOf(backwards), self->owner->field_0x37c + 10.0f));
+        UnkProjected2D(PosOf(self->owner)),
+        UnkProjected2D(PosOf(self->owner)) + Scaled(SideOf(backwards), self->owner->field_0x37c + 10.0f));
 
-    if (fn_710002614c(&self->owner->transform).m[5] > 0.7f && fn_710002614c(&self->owner->transform).m[5] < 1.0f) {
-        const CVector2D from{self->owner->transform.m[3], self->owner->transform.m[7]};
+    if (TransformOf(self->owner).m[5] > 0.7f && TransformOf(self->owner).m[5] < 1.0f) {
+        const CVector2D from{self->owner->field_0x44, self->owner->field_0x54};
         const UnkVec2Result ahead = self->direction;
         segment = UnkBallSegment_l5d13f8(from, Scaled(ahead, self->owner->field_0x37c + 30.0f) + from);
     }
 
-    UnkBallSegmentQuery_l5d13f8 query(self->owner->Pos());
+    UnkBallSegmentQuery_l5d13f8 query(PosOf(self->owner));
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     bool hit = fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&segment), &query, 2);
     bool in_shape =

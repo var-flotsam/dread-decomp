@@ -3,6 +3,7 @@
 // point (or frame) until the list ends.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "game/UnkCallback_7100701560.h"
 #include "game/UnkOptional.h"
 #include "game/UnkTU1124.h"
 #include "game/UnkTU1130.h"
@@ -64,19 +65,6 @@ struct UnkFrameSource_l7011fc {
     virtual UnkFrameSource_l7011fc* GetChild(u32 index);  // 0x30
 };
 
-// A callback with its context, cleared once it has run.
-struct UnkCallback_l7011fc {
-    void* ctx;
-    void (*fn)(void* ctx, void* arg);
-
-    bool IsSet() const { return fn != nullptr; }
-    void Invoke(void* arg) { fn(ctx, arg); }
-    void Clear() {
-        ctx = nullptr;
-        fn = nullptr;
-    }
-};
-
 // Run after each step with the index of the point just left; false stops the walk.
 struct UnkStepCallback_l7011fc {
     void* ctx;
@@ -104,8 +92,8 @@ struct UnkUnit1120Object_l7011fc {
     void* field_0x30;
     CVector3D target;  // 0x38
     u8 pad_0x44[0x14];
-    UnkCallback_l7011fc finished;  // 0x58
-    UnkMover_l7011fc* mover;       // 0x68
+    UnkCallback_7100701560 finished;  // 0x58
+    UnkMover_l7011fc* mover;          // 0x68
     u8 pad_0x70[0x58];
     UnkOptional<f32> scale;  // 0xc8
     u8 pad_0xd0[0x18];
@@ -145,7 +133,7 @@ inline u32 FrameCount_l7011fc(UnkFrameSource_l7011fc* source) {
 inline bool StepPoints_l7011fc(UnkUnit1120Object_l7011fc* self, UnkPointList_l7011fc* points) {
     u32 next = ++self->frame;
     if (next >= points->GetCount()) {
-        UnkCallback_l7011fc& finished = self->finished;
+        UnkCallback_7100701560& finished = self->finished;
         if (finished.IsSet()) {
             finished.Invoke(self->field_0x30);
             finished.Clear();

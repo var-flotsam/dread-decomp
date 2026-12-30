@@ -9,7 +9,7 @@
 #include "game/GUI/CMainMenu.h"
 #include "game/GUI/CMainMenuComposition.h"
 #include "game/GUI/CSlotSelectedComposition.h"
-#include "game/GUI/UnkGuiObjectSub_0x118.h"
+#include "game/GUI/UnkGuiObject_7100b364dc.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU2747.h"
@@ -26,27 +26,6 @@ struct UnkMenuState_lb35f50 {
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void OnEnter(void* menu);
-};
-
-struct UnkMenuPanelInfo_lb35f50 {
-    s32 count;
-};
-
-struct UnkMenuPanelHandle_lb35f50 {
-    UnkMenuPanelInfo_lb35f50* info;
-    u8 pad_0x8[9];
-    bool field_0x11;
-};
-
-struct UnkMenuPanel_lb35f50 {
-    virtual const base::reflection::CClass* GetClass();
-    u8 pad_0x8[0x28];
-    UnkMenuPanelHandle_lb35f50* handle;  // 0x30
-
-    UnkGuiObjectSub_0x118* GetFocusTarget() {
-        using Fn = UnkGuiObjectSub_0x118* (*)(UnkMenuPanel_lb35f50*);
-        return (*reinterpret_cast<Fn**>(this))[0x1f8 / 8](this);
-    }
 };
 
 struct UnkMenuAnimated_lb35f50 {
@@ -93,14 +72,15 @@ static inline UnkGuiDisplayObject* As(UnkGuiDisplayObject* obj) {
 }
 
 // Takes the panel's focus set when the panel is usable and no set is held yet; returns whether it did.
-static inline bool TakeFocus(UnkMainMenu_lb35f50* self, UnkMenuPanel_lb35f50* panel) {
-    if (panel && panel->handle && panel->handle->info->count >= 2 && !panel->handle->field_0x11 && !self->focus_in) {
+static inline bool TakeFocus(UnkMainMenu_lb35f50* self, UnkGuiObject_7100b364dc* panel) {
+    if (panel && panel->field_0x30 && panel->field_0x30->field_0x0->field_0x0 >= 2 &&
+        !panel->field_0x30->field_0x11 && !self->focus_in) {
         if (self->focus) {
             fn_71004f3ea4(self->focus, &self->focus);
             self->focus = nullptr;
         }
         fn_710002fd10(&g_unk_717271e8f8->field_0xca8, &g_unk_7172763718);
-        UnkGuiObjectSub_0x118* focus_target = panel->GetFocusTarget();
+        UnkGuiObjectSub_0x118* focus_target = panel->vf_0x1f8();
         if (self->focus_in) {
             fn_71004f3ea4(self->focus_in, &self->focus_in);
             self->focus_in = nullptr;
@@ -143,7 +123,7 @@ bool fn_7100b35f50(UnkMainMenu_lb35f50* self) {
                 panel = fn_71011d94d4(self->display, CStrId("Logo", true));
         }
         fn_71011cdce8(self->display, true);
-        if (TakeFocus(self, reinterpret_cast<UnkMenuPanel_lb35f50*>(panel)))
+        if (TakeFocus(self, reinterpret_cast<UnkGuiObject_7100b364dc*>(panel)))
             return false;
     }
     fn_71011cf2a4(self->display, true);

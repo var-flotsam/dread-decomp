@@ -7,7 +7,9 @@
 #include "base/math/CVector.h"
 #include "base/snd/SoundHandle.h"
 #include "base/snd/UnkSound.h"
+#include "base/snd/UnkSoundMembers_0x44.h"
 #include "game/CCollisionMaterialCacheComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU1428.h"
 #include "game/UnkTU2523.h"
@@ -98,29 +100,20 @@ void refl_UnkStaticsUse_7100945d00(void** out) {
     out[31] = &unk_statics_anchor;
 }
 
-struct UnkRollSound_l945d00 {
-    u8 pad_0x0[0x44];
-    f32 pitch;  // 0x44
-    u8 pad_0x48[0xec - 0x48];
-    f32 volume;  // 0xec
-    u8 pad_0xf0[0x11a - 0xf0];
-    bool fading;  // 0x11a
-};
-
 // The sound manager's reference block, as this file sees it: the sound and the block's serial.
 struct UnkRollSoundRef_l945d00 {
-    UnkRollSound_l945d00* sound;
+    UnkSound* sound;
     s64 serial;
 };
 
 // The sound `handle` names, if it is still the one the handle was made for.
-static inline UnkRollSound_l945d00* Get(const SoundHandle& handle) {
+static inline UnkSound* Get(const SoundHandle& handle) {
     UnkRollSoundRef_l945d00* ref = reinterpret_cast<UnkRollSoundRef_l945d00*>(handle.ref);
     return ref && ref->serial == handle.serial && handle.serial != -1 ? ref->sound : nullptr;
 }
 
 // The same, with both serial tests made at once.
-static inline UnkRollSound_l945d00* Resolve(const SoundHandle& handle) {
+static inline UnkSound* Resolve(const SoundHandle& handle) {
     UnkRollSoundRef_l945d00* ref = reinterpret_cast<UnkRollSoundRef_l945d00*>(handle.ref);
     if (!ref)
         return nullptr;
@@ -128,16 +121,9 @@ static inline UnkRollSound_l945d00* Resolve(const SoundHandle& handle) {
     return valid ? ref->sound : nullptr;
 }
 
-struct UnkRollOwner_l945d00 {
-    u8 pad_0x0[0x38];
-    f32 transform[12];  // 0x38, 3x4 row-major: the position is the last column
-
-    CVector3D GetPosition() const { return CVector3D{transform[3], transform[7], transform[11]}; }
-};
-
 struct UnkRollMovement_l945d00 {
     u8 pad_0x0[0x30];
-    UnkRollOwner_l945d00* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0xfa - 0x38];
     bool field_0xfa;
     u8 pad_0xfb[0x7e4 - 0xfb];
@@ -157,19 +143,24 @@ struct UnkRollMovement_l945d00 {
 };
 static_assert(__builtin_offsetof(UnkRollMovement_l945d00, field_0x254c) == 0x254c, "UnkRollMovement_l945d00 layout");
 
+// The actor's position: the last column of its transform.
+static inline CVector3D Position(const UnkActor* actor) {
+    return CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
+}
+
 static inline u32 MaterialOf(void* source) {
     return reinterpret_cast<u32 (*)(void*)>(&fn_7100798e88)(source);
 }
 
-static inline UnkInterp_7100105d34* Interp(UnkRollSound_l945d00* sound) {
+static inline UnkInterp_7100105d34* Interp(UnkSound* sound) {
     return reinterpret_cast<UnkInterp_7100105d34*>(sound);
 }
 
-static inline SoundHandle Play(UnkRollOwner_l945d00* owner, void* preset, void* params, u32 material) {
+static inline SoundHandle Play(UnkActor* owner, void* preset, void* params, u32 material) {
     return fn_7100d7c45c(reinterpret_cast<UnkEntityWithSound*>(owner), preset, params, material);
 }
 
-static inline SoundHandle Play(UnkRollOwner_l945d00* owner, UnkSoundDesc* desc) {
+static inline SoundHandle Play(UnkActor* owner, UnkSoundDesc* desc) {
     return fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(owner), desc, &g_empty_str_id, true, true, true);
 }
 
@@ -196,7 +187,7 @@ void fn_7100945d00(UnkRollMovement_l945d00* self, f32 dt) {
     s_desc.field_0x6c = true;
     s_desc.field_0x6d = true;
 
-    UnkRollSound_l945d00* sound;
+    UnkSound* sound;
     bool rolling;
     switch (self->state) {
     case 4:
@@ -244,12 +235,12 @@ void fn_7100945d00(UnkRollMovement_l945d00* self, f32 dt) {
             u32 material = MaterialOf(source);
             if (material != self->material) {
                 // The ground changed: the new material's sound goes on from where the old one was.
-                f32 volume = Resolve(self->sound)->volume;
-                f32 pitch = Resolve(self->sound)->pitch;
-                fn_7100105a80(reinterpret_cast<UnkSound*>(Resolve(self->sound)), 0.01f, 0.0f);
+                f32 volume = SoundFloat_0xec(Resolve(self->sound));
+                f32 pitch = SoundFloat_0x44(Resolve(self->sound));
+                fn_7100105a80(Resolve(self->sound), 0.01f, 0.0f);
                 self->material = material;
                 self->sound = Play(self->owner, self->preset, nullptr, material);
-                if (UnkRollSound_l945d00* fresh = Get(self->sound)) {
+                if (UnkSound* fresh = Get(self->sound)) {
                     fn_7100105d34(Interp(fresh), volume, false, 0.0f);
                     fn_7100105da8(Interp(Get(self->sound)), pitch, 0.0f);
                 }
@@ -263,18 +254,18 @@ void fn_7100945d00(UnkRollMovement_l945d00* self, f32 dt) {
     if (!sound)
         return;
 
-    if (sound->fading)
+    if (SoundBool_0x11a(sound))
         fn_7100105cf0(reinterpret_cast<UnkPlayingSound_ovb0074*>(sound), self->field_0xfa ? 0.01f : 0.1f);
     f32 volume = 0.0f;
     if (!self->field_0x7e4) {
-        volume = Raised(sound->volume, dt * 1.8f);
+        volume = Raised(SoundFloat_0xec(sound), dt * 1.8f);
         if (volume <= 0.0f)
             volume = 0.0f;
         else
             volume = !(volume >= 0.4f) ? volume : 0.4f;
     }
     fn_7100105d34(Interp(sound), self->field_0xfa ? 0.4f : volume, false, self->field_0xfa ? 0.01f : 0.1f);
-    f32 pitch = rolling ? Clamp(Raised(sound->pitch, dt * 1.8f), 1.0f) : 1.0f;
+    f32 pitch = rolling ? Clamp(Raised(SoundFloat_0x44(sound), dt * 1.8f), 1.0f) : 1.0f;
     fn_7100105da8(Interp(sound), pitch, 0.2f);
-    fn_7100105ebc(reinterpret_cast<UnkLoopSound_l9459b8*>(sound), self->owner->GetPosition());
+    fn_7100105ebc(reinterpret_cast<UnkLoopSound_l9459b8*>(sound), Position(self->owner));
 }

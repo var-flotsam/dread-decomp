@@ -5,21 +5,12 @@
 
 #include "base/global/CRntVector.h"
 #include "game/CCollisionComponent.h"
+#include "game/UnkHandleArrays_7100c77fec.h"
 #include "game/UnkHandleRef_lc77fec.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using UnkHandleVector_lc77fec = base::global::CRntVector<UnkHandleRef_lc77fec>;
-
-// Grows the array to hold at least `capacity` handles.
-
-struct UnkHandlerList_lc77fec {
-    u8 unk_0x0[0x10];
-    UnkHandleVector_lc77fec handlers;        // 0x10
-    bool iterating;                          // 0x38
-    UnkHandleVector_lc77fec pendingAdds;     // 0x40
-    UnkHandleVector_lc77fec pendingRemoves;  // 0x68
-};
 
 static inline void Append(UnkHandleVector_lc77fec* v, const UnkHandleRef_lc77fec& ref) {
     u32 n = v->count;
@@ -60,7 +51,7 @@ static inline void EraseAt(UnkHandleVector_lc77fec* v, u32 index) {
 
 void fn_7100c783f8(void* self, WeakHandle** handle) {
     const UnkHandleRef_lc77fec& ref = *reinterpret_cast<const UnkHandleRef_lc77fec*>(handle);
-    UnkHandlerList_lc77fec* list = static_cast<UnkHandlerList_lc77fec*>(self);
+    UnkHandleArrays_7100c77fec* list = static_cast<UnkHandleArrays_7100c77fec*>(self);
     if (list->iterating) {
         UnkHandleRef_lc77fec* it = Find(&list->pendingAdds, ref);
         if (it != list->pendingAdds.end())
@@ -68,8 +59,8 @@ void fn_7100c783f8(void* self, WeakHandle** handle) {
         else
             Append(&list->pendingRemoves, ref);
     } else {
-        UnkHandleRef_lc77fec* it = Find(&list->handlers, ref);
-        if (it != list->handlers.end())
-            EraseAt(&list->handlers, it - list->handlers.data);
+        UnkHandleRef_lc77fec* it = Find(&list->handles, ref);
+        if (it != list->handles.end())
+            EraseAt(&list->handles, it - list->handles.data);
     }
 }

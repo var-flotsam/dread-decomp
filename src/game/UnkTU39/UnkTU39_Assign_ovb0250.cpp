@@ -4,36 +4,23 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/NamedHolds.h"
 #include "base/UnkCloneHelpers.h"
-#include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "game/UnkKeyNode_b0250.h"
 #include "game/UnkTU39.h"
 
-using base::DeferredCallback;
-using base::DeferredSet;
 using base::global::CStrId;
 
-struct UnkKeyList_b0250_02f90c {
-    void** vtable;
-    u32 count;
-    UnkKeyNode_b0250* head;
-    UnkKeyNode_b0250* tail;
-    base::IAllocator* allocator;
-    u32 tag;
-    DeferredSet<DeferredCallback<bool>> on_change;  // 0x30
-};
-
 void* fn_710002f90c(void* dst, const void* src) {
-    UnkKeyList_b0250_02f90c* self = static_cast<UnkKeyList_b0250_02f90c*>(dst);
-    const UnkKeyList_b0250_02f90c* other = static_cast<const UnkKeyList_b0250_02f90c*>(src);
-    UnkKeyNode_b0250* node = self->head;
+    base::NamedHolds* self = static_cast<base::NamedHolds*>(dst);
+    const base::NamedHolds* other = static_cast<const base::NamedHolds*>(src);
+    base::NamedHolds::Hold* node = self->first;
     u32 old_count = self->count;
     if (node) {
-        UnkKeyNode_b0250* next = node->next;
+        base::NamedHolds::Hold* next = node->next;
         for (;;) {
-            node->id.Reset();
+            node->name.Reset();
             self->allocator->Free(node);
             if (!next)
                 break;
@@ -42,27 +29,27 @@ void* fn_710002f90c(void* dst, const void* src) {
         }
     }
     self->count = 0;
-    self->head = nullptr;
-    self->tail = nullptr;
+    self->first = nullptr;
+    self->last = nullptr;
     if (old_count != 0) {
         bool arg = false;
-        fn_71000303c0(&self->on_change, &arg);
+        fn_71000303c0(&self->callbacks, &arg);
     }
-    for (const UnkKeyNode_b0250* n = other->head; n; n = n->next) {
-        void* mem = self->allocator->Allocate(sizeof(UnkKeyNode_b0250), 8, self->tag);
+    for (const base::NamedHolds::Hold* n = other->first; n; n = n->next) {
+        void* mem = self->allocator->Allocate(sizeof(base::NamedHolds::Hold), 8, self->flags);
         if (!mem)
             continue;
-        UnkKeyNode_b0250* copy = new (mem) UnkKeyNode_b0250(n);
+        base::NamedHolds::Hold* copy = new (mem) base::NamedHolds::Hold{n->name, n->time, nullptr};
         u32 new_count;
         if (self->count == 0) {
-            self->head = copy;
-            self->tail = copy;
+            self->first = copy;
+            self->last = copy;
             new_count = 1;
         } else {
-            UnkKeyNode_b0250* last = self->tail;
+            base::NamedHolds::Hold* last = self->last;
             last->next = copy;
             copy->next = nullptr;
-            self->tail = copy;
+            self->last = copy;
             new_count = self->count + 1;
         }
         self->count = new_count;

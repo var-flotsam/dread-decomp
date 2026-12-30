@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
+#include "game/UnkMapNode_ovb0214.h"
 #include "game/UnkTU2640.h"
 #include "types.h"
 
@@ -142,12 +143,6 @@ UnkEntryHolder_ovb0214* fn_7100ffcaf8(UnkEntryHolder_ovb0214* self, UnkEntryHold
 // buckets and, in a list of all nodes, each of the other's nodes inserted anew (fn_7101005fcc), then
 // the name copied. Names and layouts are placeholders.
 using base::global::CStrId;
-
-struct UnkMapNode_ovb0214 {
-    CStrId key;
-    u8 value[0x30];  // an UnkMapValue_b0213
-    UnkMapNode_ovb0214* next;
-};
 
 struct UnkNamedMap_ovb0214 {
     UnkEmptyStrId name;

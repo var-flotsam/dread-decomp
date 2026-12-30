@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "game/UnkAimMatrix.h"
+#include "game/UnkBlock_71006afec0.h"
 #include "types.h"
 #include "base/math/CVector.h"
 
@@ -11,11 +12,7 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkShakernautAim {
-    void* field_0x0;
-    void* field_0x8;
-    CVector2D* field_0x10;
-};
+struct UnkShakernautAim;
 
 bool fn_71006afec0(UnkShakernautAim* self, f32 angle, f32* bestScore, f32* bestAngle,
                    UnkAimMatrix* bestMatrix, bool* inRange);
@@ -66,7 +63,7 @@ void fn_71006afc28(void* self, const UnkAimMatrix* frame, const CVector3D* targe
     f32 degrees = angle * 180.0f / 3.141592653589793;
     f32 start = (s32)degrees;
 
-    UnkShakernautAim aim;
+    UnkBlock_71006afec0 aim;
     aim.field_0x0 = self;
     aim.field_0x8 = (void*)frame;
     aim.field_0x10 = &target;
@@ -74,13 +71,13 @@ void fn_71006afc28(void* self, const UnkAimMatrix* frame, const CVector3D* targe
     f32 a = start;
     bool improved;
     do {
-        improved = fn_71006afec0(&aim, a, &bestScore, &bestAngle, &best, inRange);
+        improved = fn_71006afec0(reinterpret_cast<UnkShakernautAim*>(&aim), a, &bestScore, &bestAngle, &best, inRange);
         a += 1.0f;
     } while (improved);
     a = start;
     do {
         a -= 1.0f;
-    } while (fn_71006afec0(&aim, a, &bestScore, &bestAngle, &best, inRange));
+    } while (fn_71006afec0(reinterpret_cast<UnkShakernautAim*>(&aim), a, &bestScore, &bestAngle, &best, inRange));
 
     *outAngle = bestAngle;
     *outMatrix = best;

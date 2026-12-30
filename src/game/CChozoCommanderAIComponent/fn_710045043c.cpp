@@ -18,6 +18,7 @@
 #include "game/CGrabComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkAttackComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkKraidCreatureVec.h"
 #include "game/UnkManager_71726af468.h"
@@ -66,14 +67,6 @@ struct UnkSinkParams_l45043c {
     bool field_0x50;
     u8 pad_0x51;
     u8 field_0x52;
-};
-
-struct UnkCommanderPlayer_l45043c {
-    void** vtable;
-    u8 pad_0x8[0x198];
-    void* current;  // 0x1a0
-
-    void vf_0x178() { reinterpret_cast<void (*)(UnkCommanderPlayer_l45043c*)>(vtable[0x178 / 8])(this); }
 };
 
 struct UnkCamLink_l45043c {
@@ -193,13 +186,13 @@ void fn_710045043c(UnkCommanderAI_l45043c* self, f32 dt) {
         }
     }
 
-    UnkCommanderPlayer_l45043c* player = reinterpret_cast<UnkCommanderPlayer_l45043c*>(self->owner->field_0x278);
-    void* current = player ? player->current : nullptr;
+    UnkAttackComponent* player = self->owner->field_0x278;
+    void* current = player ? player->field_0x1a0 : nullptr;
     if (fn_7100da9260(Manager_l45043c()) != 0.0f ||
         (fn_7100da9254(Manager_l45043c()) && current == self->entry_0x14a28)) {
         void* grab = self->owner->field_0x260;
         if (grab && !fn_710113d83c(grab)) {
-            reinterpret_cast<UnkCommanderPlayer_l45043c*>(self->owner->field_0x278)->vf_0x178();
+            self->owner->field_0x278->vf_0x178();
             fn_7101134420(reinterpret_cast<UnkCommanderPlayer_b67a2*>(self->owner->field_0x278), self->entry_0x150d0, 0,
                           0, nullptr, -1.0f);
             fn_7100da928c(Manager_l45043c());

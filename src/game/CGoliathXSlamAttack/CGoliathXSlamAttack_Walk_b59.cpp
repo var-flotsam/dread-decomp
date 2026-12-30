@@ -15,23 +15,12 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimState_l1757f4.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkGoliathAI_b58a3.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 #include "game/CAttack.h"
 
 using base::global::CStrId;
-
-struct UnkGoliathAI_b58a3;
-
-struct UnkGoliathAI_b59a3 {
-    void** vtable;
-    u8 pad_0x8[0x14a28 - 0x8];
-    f32 field_0x14a28;
-
-    const base::reflection::CType* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CType* (*)(UnkGoliathAI_b59a3*)>(vtable[0])(this);
-    }
-};
 
 struct UnkGoliathXSlamWalk_b59a3 {
     u8 pad_0x0[0x8];
@@ -55,11 +44,11 @@ static inline u64 Hash_b59a3(const CStrId& id) {
 // `dt` (s0) reaches the base update untouched in the original (tools/forwarded_args.py).
 void CGoliathXSlamAttack_UpdateSlamWalkAnim(UnkGoliathXSlamWalk_b59a3* self, f32 dt) {
     fn_710058e848(self, dt);
-    auto* comp = static_cast<UnkGoliathAI_b59a3*>(self->owner->field_0x240);
+    auto* comp = static_cast<UnkGoliathAI_b58a3*>(self->owner->field_0x240);
     if (!comp)
         return;
     bool is_goliath = fn_710009d50c(comp->vf_0x0(), fn_71005908ac());
-    UnkGoliathAI_b59a3* ai = is_goliath ? comp : nullptr;
+    UnkGoliathAI_b58a3* ai = is_goliath ? comp : nullptr;
     if (!is_goliath)
         return;
     auto* target = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
@@ -90,7 +79,7 @@ void CGoliathXSlamAttack_UpdateSlamWalkAnim(UnkGoliathXSlamWalk_b59a3* self, f32
     }
 ahead:
     value = 0.0f;
-    fn_71010fc68c(reinterpret_cast<UnkGoliathAI_b58a3*>(ai), &value);
+    fn_71010fc68c(ai, &value);
     if (!(value <= ai->field_0x14a28 + 10.0f))
         return;
     {

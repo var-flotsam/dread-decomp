@@ -3,19 +3,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAtkInfo_b0150.h"
 #include "game/UnkAtkLoader.h"
+#include "game/UnkBlock_7101230604.h"
 #include "game/UnkTU2772.h"
 #include "types.h"
 
 struct UnkAtkBankView_b0148 {
     u8 storage[0x10];
-};
-
-struct UnkAtkLookup_b0148 {
-    u32 index;  // 0x0
-    u32 field_0x4;
-    u32 field_0x8;
-    u8 field_0xc;
-    u8 pad_0xd[0xb];
 };
 
 struct UnkAtkHeap_b0150;
@@ -27,11 +20,11 @@ bool fn_7101212af8(UnkAtkLoader* self, void* data, u32 id, void* heap) {
         {
             UnkAtkBankView_b0148 view;
             fn_71012304b4(&view, data);
-            UnkAtkLookup_b0148 lookup;
+            UnkBlock_7101230604 lookup;
             lookup.field_0xc = 0;
             lookup.field_0x8 = 0;
-            bool found = fn_7101230604(&view, &lookup, id, 0);
-            item = found ? lookup.index : 0xffffffff;
+            bool found = fn_7101230604(&view, reinterpret_cast<UnkAtkLookup_b0148*>(&lookup), id, 0);
+            item = found ? lookup.field_0x0 : 0xffffffff;
             if (!found)
                 return false;
             index = lookup.field_0x4;

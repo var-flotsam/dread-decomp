@@ -22,6 +22,7 @@
 #include "game/UnkTU54.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTimelineComponent.h"
+#include "game/UnkTunableFrostbite_7172720dc0.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -143,14 +144,6 @@ bool CFrozenAsFrostbiteComponent_InitFromCharClass(UnkFrozenAsFrostbite_ovb0114*
 struct UnkParent;
 void CFrozenAsFrostbiteComponent_PlaceBarelyIceObjects(UnkFrozenAsFrostbite_ovb0114* self);
 
-// The tunable's frost colour and how the last component fades with the remaining time.
-struct UnkFrostbiteTunable_ovb0114 {
-    u8 pad_0x0[0x24];
-    f32 r, g, b;   // 0x24
-    f32 alphaMin;  // 0x30
-    f32 alphaMax;  // 0x34
-};
-
 static inline f32 NonNegative(f32 v) {
     return v <= 0.0f ? 0.0f : v;
 }
@@ -179,12 +172,15 @@ void CFrozenAsFrostbiteComponent_UpdateBarelyIceObjects(UnkFrozenAsFrostbite_ovb
         if (self->def->partCount) {
             f32 ratio = t / 0.8f;
             UnkFrostbiteSlotsOwner_ovb0114* owner = static_cast<UnkFrostbiteSlotsOwner_ovb0114*>(self->actor->field_0x228);
-            const UnkFrostbiteTunable_ovb0114* tunable =
-                reinterpret_cast<const UnkFrostbiteTunable_ovb0114*>(&g_tunable_frozen_as_frostbite_component);
-            f32 alpha = tunable->alphaMin + ratio * (tunable->alphaMax - tunable->alphaMin);
+            // The tunable's frost colour and how the last component fades with the remaining time.
+            const auto* tunable =
+                reinterpret_cast<const UnkTunableFrostbite_7172720dc0*>(&g_tunable_frozen_as_frostbite_component);
+            f32 alpha =
+                tunable->fFrostbiteColorMinA + ratio * (tunable->fFrostbiteColorMaxA - tunable->fFrostbiteColorMinA);
             UnkStruct_71001436f4* slots = owner->slots;
-            base::math::CVector4D colour = {NonNegative(tunable->r), NonNegative(tunable->g), NonNegative(tunable->b),
-                                            NonNegative(alpha)};
+            base::math::CVector4D colour = {NonNegative(tunable->fFrostbiteColorR),
+                                            NonNegative(tunable->fFrostbiteColorG),
+                                            NonNegative(tunable->fFrostbiteColorB), NonNegative(alpha)};
             fn_71001436f4(slots, 2, &colour, 1);
         }
     }
@@ -236,10 +232,11 @@ void fn_71007fa610(UnkFrozenAsFrostbite_ovb0114* self, f32 dt);  // the base met
 // Tints the actor's slots with the tunable's frost colour, its alpha at `ratio` between the two ends.
 static inline void Tint(UnkFrozenAsFrostbite_ovb0114* self, f32 ratio) {
     UnkStruct_71001436f4* slots = static_cast<UnkFrostbiteSlotsOwner_ovb0114*>(self->actor->field_0x228)->slots;
-    const UnkFrostbiteTunable_ovb0114* tunable = reinterpret_cast<const UnkFrostbiteTunable_ovb0114*>(&g_tunable_frozen_as_frostbite_component);
-    f32 alpha = tunable->alphaMin + ratio * (tunable->alphaMax - tunable->alphaMin);
-    base::math::CVector4D colour = {NonNegative(tunable->r), NonNegative(tunable->g), NonNegative(tunable->b),
-                                    NonNegative(alpha)};
+    const auto* tunable =
+        reinterpret_cast<const UnkTunableFrostbite_7172720dc0*>(&g_tunable_frozen_as_frostbite_component);
+    f32 alpha = tunable->fFrostbiteColorMinA + ratio * (tunable->fFrostbiteColorMaxA - tunable->fFrostbiteColorMinA);
+    base::math::CVector4D colour = {NonNegative(tunable->fFrostbiteColorR), NonNegative(tunable->fFrostbiteColorG),
+                                    NonNegative(tunable->fFrostbiteColorB), NonNegative(alpha)};
     fn_71001436f4(slots, 2, &colour, 1);
 }
 

@@ -22,6 +22,7 @@
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkSmallFunction_b205.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1643.h"
 #include "game/UnkTU23.h"
@@ -260,27 +261,6 @@ struct UnkSounds_ldecdfc {
     virtual void vf_0x28(f32 dt);
 };
 
-// The callback fn_7100dec38c hands every entity to (as src/game/UnkTU2553/UnkTU2553_Manager_ovb0205.cpp has it).
-struct UnkSmallFunction_b205 {
-    struct Callable {
-        char* vtable;
-        u64 a;
-        u64 b;
-    };
-    union {
-        Callable buf;
-        u8 raw[0x20];
-    };
-    UnkBoundCallableBase* target;
-    u64 field_0x28;
-    ~UnkSmallFunction_b205() {
-        if (reinterpret_cast<void*>(this) == reinterpret_cast<void*>(target))
-            target->Destroy();
-        else if (target)
-            target->DestroyDeallocate();
-    }
-};
-
 // The manager, created on first use.
 template <u64 Size, class T, class C>
 static inline T* Singleton(T*& instance, void (*ctor)(C*)) {
@@ -426,11 +406,12 @@ void fn_7100decdfc(UnkGameManager* manager, f32 dt) {
     } else if (self->IsMode("EDITOR")) {
         self->mode->vf_0x10(dt);
         {
+            // The callback given to fn_7100dec38c and fn_7100d8bbac.
             UnkSmallFunction_b205 update;
             update.buf.vtable = g_unk_7101aa87e8 + 0x10;
-            update.buf.a = 0xb0;
-            update.buf.b = 1;
-            update.target = reinterpret_cast<UnkBoundCallableBase*>(&update);
+            update.buf.field_0x8 = 0xb0;
+            update.buf.field_0x10 = 1;
+            update.callable = reinterpret_cast<UnkBoundCallableBase*>(&update);
             fn_7100dec38c(manager, &update, dt, true, false, true);
             fn_7100d8bbac(self->entities, &update, dt);
         }

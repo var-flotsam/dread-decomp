@@ -7,24 +7,19 @@
 #include "game/CCharClassGooplotAIComponent.h"
 #include "game/CCharClassGooplotJumpAttack.h"
 #include "game/CCharClassGooplotUndoJumpAttack.h"
+#include "reflected/CCharClassGooplotAIComponent.h"
 #include "types.h"
 
 // Declared as src/game/CCharClassGooplotAIComponent/CCharClassGooplotAIComponent.cpp does.
 struct UnkObject_7100416db8;
 
-struct UnkGooplotDef2 {
-    void** vtable;
-    u8 pad_0x8[0x3a4];
-    float field_0x3ac;
-    u8 pad_0x3b0[0x160];
-    u8 oGooplotJumpAttackDef[0xf0];
-    u8 oGooplotUndoJumpAttackDef[0xf0];
-};
+struct UnkGooplotDef2;
 
-void fn_7100599150(UnkGooplotDef2* self) {
+void fn_7100599150(UnkGooplotDef2* self_) {
+    auto* self = reinterpret_cast<CCharClassGooplotAIComponent*>(self_);
     fn_7100416db8(reinterpret_cast<UnkObject_7100416db8*>(self));
-    self->vtable = g_unk_7101a4cfa8 + 2;
-    fn_71005931d8(self->oGooplotJumpAttackDef);
-    fn_7100593de8(self->oGooplotUndoJumpAttackDef);
-    self->field_0x3ac = 3.14159274f;
+    *reinterpret_cast<void***>(self) = g_unk_7101a4cfa8 + 2;
+    fn_71005931d8(&self->oGooplotJumpAttackDef);
+    fn_7100593de8(&self->oGooplotUndoJumpAttackDef);
+    self->aim_angle_range = 3.14159274f;
 }

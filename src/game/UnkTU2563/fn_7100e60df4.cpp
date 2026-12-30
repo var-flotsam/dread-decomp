@@ -7,33 +7,23 @@
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkElement_7100e60df4.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::global::StrIdBase;
 
-struct UnkIdPairRecord_le60df4 {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-    u32 field_0xc;
-    CStrId id;
-    UnkFreedVectorPair pair;
-    u32 field_0x78;
-};
-static_assert(sizeof(UnkIdPairRecord_le60df4) == 0x80, "");
-
-using UnkIdPairRecordArray_le60df4 = base::global::CRntSmallDictionary<CStrId, UnkIdPairRecord_le60df4>;
+using UnkIdPairRecordArray_le60df4 = base::global::CRntSmallDictionary<CStrId, UnkElement_7100e60df4>;
 
 void fn_7100e60df4(void* array, u32 new_capacity) {
     UnkIdPairRecordArray_le60df4* self = static_cast<UnkIdPairRecordArray_le60df4*>(array);
     if (self->capacity >= new_capacity)
         return;
-    UnkIdPairRecord_le60df4* records = static_cast<UnkIdPairRecord_le60df4*>(
-        self->allocator->Allocate((u64)new_capacity * sizeof(UnkIdPairRecord_le60df4), 8, self->flags));
+    UnkElement_7100e60df4* records = static_cast<UnkElement_7100e60df4*>(
+        self->allocator->Allocate((u64)new_capacity * sizeof(UnkElement_7100e60df4), 8, self->flags));
     CStrId* ids = static_cast<CStrId*>(self->allocator->Allocate((u64)new_capacity * sizeof(CStrId), 8, self->flags));
-    if (UnkIdPairRecord_le60df4* old = self->values) {
-        UnkIdPairRecord_le60df4* dst = records;
+    if (UnkElement_7100e60df4* old = self->values) {
+        UnkElement_7100e60df4* dst = records;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++old) {
             dst->field_0x0 = old->field_0x0;
             dst->field_0x4 = old->field_0x4;

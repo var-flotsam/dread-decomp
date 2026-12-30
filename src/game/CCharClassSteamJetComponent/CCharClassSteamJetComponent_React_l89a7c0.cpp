@@ -7,6 +7,7 @@
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/CTimelineComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkCollisionNode.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTimelineComponent.h"
@@ -20,22 +21,6 @@ extern u64 g_unk_710164af20;
 struct UnkSteamJetNode_l89a7c0 {
     u8 pad_0x0[0x3d];
     u8 field_0x3d;
-};
-
-struct UnkSteamJetFlagged_l89a7c0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual u32 vf_0x58();
-    virtual void vf_0x60(u32 flags);
 };
 
 struct UnkSteamJetMessage_l89a7c0 {
@@ -92,10 +77,10 @@ bool fn_710089a7c0(UnkSteamJetComponent_l89a7c0* self, UnkActor* unused, UnkStea
     if (auto* node = static_cast<UnkSteamJetNode_l89a7c0*>(fn_710035379c(self->owner)))
         node->field_0x3d = 0;
     if (UnkCollisionContainer* collision = self->owner->collision) {
-        UnkSteamJetFlagged_l89a7c0* object;
+        UnkCollisionNode_ovb0107* object;
         {
             CStrId name("collision", true);
-            object = reinterpret_cast<UnkSteamJetFlagged_l89a7c0*>(fn_71008640a4(collision, &name));
+            object = reinterpret_cast<UnkCollisionNode_ovb0107*>(fn_71008640a4(collision, &name));
         }
         if (object)
             object->vf_0x60(object->vf_0x58() | 0x1000);

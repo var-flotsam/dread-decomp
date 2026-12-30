@@ -9,10 +9,10 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CGameManager/CTunableGameManager.h"
+#include "game/UnkBlock_7100fc41e4.h"
 #include "game/UnkPtrListNode.h"
 #include "game/UnkSaveCommand_b0235.h"
 #include "game/UnkTU2621.h"
-#include "game/UnkTU57.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -60,39 +60,6 @@ struct UnkBlackboardList_lfc41e4 : base::UnkVtableList<UnkPtrListNode> {
     }
 };
 
-// A string built with a reserved size.
-struct UnkSizedString_lfc41e4 {
-    alignas(8) u8 storage[sizeof(CRntString)];
-
-    explicit UnkSizedString_lfc41e4(u32 size) {
-        fn_710007eba0(reinterpret_cast<UnkString_7100fc4b34*>(this), size);
-    }
-    ~UnkSizedString_lfc41e4() { reinterpret_cast<CRntString*>(this)->~CRntString(); }
-};
-
-// A zeroed text with the word that follows it.
-struct alignas(4) UnkSlotText_lfc41e4 {
-    u8 text[0x25];
-    u32 field_0x28;
-
-    UnkSlotText_lfc41e4() : field_0x28(0) { __builtin_memset(text, 0, sizeof(text)); }
-};
-
-// A save slot's data (game/UnkEntryData_b0235.h), as the constructor fills it.
-struct UnkSlotData_lfc41e4 {
-    bool used = false;
-    UnkSlotText_lfc41e4 field_0x4;
-    u8 field_0x30[0x16];
-    u8 field_0x48[7] __attribute__((aligned(8))) = {};
-    bool field_0x4f = true;
-    u8 field_0x50[0x1a] = {};
-    u8 field_0x6c[0x14] __attribute__((aligned(4))) = {};
-    UnkSizedString_lfc41e4 name{0};  // 0x80
-
-    UnkSlotData_lfc41e4() { __builtin_memset(field_0x30, 0, sizeof(field_0x30)); }
-};
-static_assert(sizeof(UnkSlotData_lfc41e4) == 0xb0, "UnkSlotData_lfc41e4 layout");
-
 struct UnkSlotEntry_lfc41e4 {
     CRntString scenario{g_empty_text};          // 0x0
     CRntString name{g_empty_text};              // 0x30
@@ -102,7 +69,7 @@ struct UnkSlotEntry_lfc41e4 {
     UnkBlackboardList_lfc41e4 blackboards;      // 0xf0
     CRntString c{g_empty_text};                 // 0x120
     bool valid = true;                          // 0x150
-    UnkSlotData_lfc41e4 data;                   // 0x158
+    UnkBlock_7100fc41e4 data;                   // 0x158
 };
 static_assert(sizeof(UnkSlotEntry_lfc41e4) == 0x208, "UnkSlotEntry_lfc41e4 layout");
 

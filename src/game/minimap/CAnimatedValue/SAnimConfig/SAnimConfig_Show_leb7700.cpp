@@ -2,35 +2,18 @@
 // alpha modifier for it the first time, and a size modifier when its icon is sized from the item's box; any
 // other icon's size modifier goes back to the default curve, at its on value.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/global/CRntSmallDictionary.h"
 #include "game/UnkCurveSettings.h"
 #include "game/UnkOnOffCurveArray.h"
 #include "game/UnkTU2567.h"
+#include "game/minimap/UnkCurveSettingsPair_71729ce018.h"
 #include "types.h"
 
-// What an icon animation does to an item.
-struct UnkAnimSettings_eb7700 {
-    UnkCurveSettings alpha;
-    UnkCurveSettings size;  // 0x80
-};
-
-// The settings of every icon animation, by its id (EIconAnimID).
-struct UnkAnimTable_eb7700 {
-    UnkAnimSettings_eb7700* values;
-    u32* keys;
-    u32 count;
-
-    const UnkAnimSettings_eb7700& Get(u32 id) const {
-        u64 i = 0;
-        for (; i != count; ++i) {
-            if (keys[i] == id)
-                break;
-        }
-        return values[i];
-    }
-};
-
-static inline const UnkAnimTable_eb7700& AnimTable_eb7700() {
-    return reinterpret_cast<const UnkAnimTable_eb7700&>(g_unk_71729ce018);
+// The settings of every icon animation, by its id (EIconAnimID): what it does to an item's alpha (+0x0) and
+// size (+0x80).
+static inline const base::global::CRntSmallDictionary<u32, UnkCurveSettingsPair_71729ce018>& AnimTable_eb7700() {
+    return reinterpret_cast<const base::global::CRntSmallDictionary<u32, UnkCurveSettingsPair_71729ce018>&>(
+        g_unk_71729ce018);
 }
 
 // The parts of an item's icon read here.
@@ -70,7 +53,7 @@ void fn_7100eb7700(void* object, bool shown, bool immediately, u32 animation) {
         u32 index = item->alpha_modifiers.count;
         item->show_alpha_index = index;
         item->alpha_modifiers.Add();
-        const UnkCurveSettings& settings = AnimTable_eb7700().Get(animation).alpha;
+        const UnkCurveSettings& settings = AnimTable_eb7700().Find(animation)->field_0x0;
         item->alpha_modifiers.new_data()[index].Configure(settings);
     }
     fn_7100eb7358(&item->alpha_modifiers.At(item->show_alpha_index), shown, immediately);
@@ -80,7 +63,7 @@ void fn_7100eb7700(void* object, bool shown, bool immediately, u32 animation) {
             u32 index = item->size_modifiers.count;
             item->show_size_index = index;
             item->size_modifiers.Add();
-            const UnkCurveSettings& settings = AnimTable_eb7700().Get(animation).size;
+            const UnkCurveSettings& settings = AnimTable_eb7700().Find(animation)->field_0x80;
             item->size_modifiers.new_data()[index].Configure(settings);
         }
         fn_7100eb7358(&item->size_modifiers.At(item->show_size_index), shown, immediately);

@@ -14,32 +14,15 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGameModeFlags.h"
+#include "game/UnkMeleeTU.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU437.h"
-#include "game/UnkTUInit.h"
 #include "reflected/CCharClassForceMeleeActionTrack.h"
 #include "reflected/CCharClassRunNearWallTrack.h"
 #include "types.h"
 
-using base::global::CFilePathStrId;
 using base::global::CStrId;
-
-// The unit's data (its statics, merged into one block).
-struct UnkMeleeTU {
-    UnkTUHeader header;
-    CStrId mb2;                    // 0x18
-    CStrId climb2;                 // 0x20
-    CFilePathStrId block_fx;       // 0x28
-    CStrId melee_run;              // 0x30
-    CStrId melee_mb_run;           // 0x38
-    CStrId melee_trail;            // 0x40
-    CStrId melee_trail_dash;       // 0x48
-    CStrId melee_trail_end;        // 0x50
-    CStrId melee_trail_end_dash;   // 0x58
-    u8 field_0x60[0x290 - 0x60];
-    UnkReflType type;              // 0x290
-};
 
 struct UnkMeleeFacing_l92ab38 {
     u8 pad_0x0[0x9ec];

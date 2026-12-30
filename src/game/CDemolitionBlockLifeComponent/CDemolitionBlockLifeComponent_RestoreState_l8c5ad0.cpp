@@ -23,8 +23,11 @@
 #include "game/CScenario.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkDemolitionBlockLifeTU.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkModelUpdater_ovb0032.h"
+#include "game/UnkSlotRecord252.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU253.h"
 #include "game/UnkTU2523.h"
@@ -39,26 +42,11 @@
 #include "game/UnkActionSend.h"
 #include "types.h"
 
-using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
 using base::global::StrIdBase;
 using base::global::StringPoolEntry;
 using base::math::CVector4D;
-
-// The unit's data (its statics, merged into one block).
-struct UnkDemolitionBlockLifeTU {
-    UnkTUHeader header;
-    CStrId destroyed;               // 0x18
-    CStrId explosion;               // 0x20
-    CStrId material;                // 0x28
-    CFilePathStrId dissolve_fx;     // 0x30
-    u64 field_0x38;
-    CRntString phase_one_two_sound;  // 0x40
-    CRntString phase_one_one_sound;  // 0x70
-    CRntString phase_two_one_sound;  // 0xa0
-    UnkReflType type;  // 0xd0
-};
 
 extern const u64 g_unk_710164b010;
 extern const u64 g_unk_710164b018;
@@ -74,40 +62,6 @@ struct UnkPowerBombPart_ovb0127;
 
 struct UnkDemolitionPart_l8c5ad0 {
     StringPoolEntry* name;
-};
-
-struct UnkDemolitionNodeTarget_l8c5ad0 {
-    u8 pad_0x0[0x30];
-    CVector4D* value;  // 0x30
-};
-
-struct UnkDemolitionNode_l8c5ad0 {
-    u8 pad_0x0[0x240];
-    CVector4D value;  // 0x240
-    u8 pad_0x250[0x2e0 - 0x250];
-    UnkDemolitionNodeTarget_l8c5ad0* target;  // 0x2e0
-};
-
-struct UnkDemolitionSlots_l8c5ad0 {
-    u8 pad_0x0[0x48];
-    UnkDemolitionNode_l8c5ad0** nodes;  // 0x48
-};
-
-struct UnkDemolitionModelResource_l8c5ad0 {
-    u8 pad_0x0[0x78];
-    UnkDemolitionSlots_l8c5ad0* slots;  // 0x78
-};
-
-struct UnkDemolitionModelData_l8c5ad0 {
-    u8 pad_0x0[0x138];
-    UnkDemolitionModelResource_l8c5ad0* resource;  // 0x138
-
-    UnkDemolitionNode_l8c5ad0* Node(u32 index) const { return resource->slots->nodes[index]; }
-};
-
-struct UnkDemolitionModel_l8c5ad0 {
-    u8 pad_0x0[0x50];
-    UnkDemolitionModelData_l8c5ad0* data;  // 0x50
 };
 
 struct UnkDemolitionCollider_l8c5ad0 {
@@ -155,7 +109,7 @@ struct UnkDemolitionBlockLoad_l8c5ad0 {
     UnkHitInfo_A5_b63* drop;  // 0x350
     s32 level;                // 0x358
     u8 pad_0x35c[4];
-    UnkDemolitionNode_l8c5ad0* node;  // 0x360
+    UnkSlotRecord252* node;  // 0x360
     u8 pad_0x368[0x3a0 - 0x368];
     s32 phase;  // 0x3a0
     u8 pad_0x3a4[0x3e8 - 0x3a4];
@@ -186,16 +140,16 @@ const CVector4D g_unk_710164b020[3] = {
 };
 
 // The model's named parts (fn_71001c1440 counts them, fn_71001c1450 returns one).
-static inline u32 PartCount_l8c5ad0(UnkDemolitionModelResource_l8c5ad0* resource) {
-    return fn_71001c1440(reinterpret_cast<UnkPowerBombPartList_ovb0127*>(resource));
+static inline u32 PartCount_l8c5ad0(UnkModelSlots_ovb0032* slots) {
+    return fn_71001c1440(reinterpret_cast<UnkPowerBombPartList_ovb0127*>(slots));
 }
-static inline UnkDemolitionPart_l8c5ad0* PartAt_l8c5ad0(UnkDemolitionModelResource_l8c5ad0* resource, u32 index) {
+static inline UnkDemolitionPart_l8c5ad0* PartAt_l8c5ad0(UnkModelSlots_ovb0032* slots, u32 index) {
     return reinterpret_cast<UnkDemolitionPart_l8c5ad0*>(
-        fn_71001c1450(reinterpret_cast<UnkPowerBombPartList_ovb0127*>(resource), index));
+        fn_71001c1450(reinterpret_cast<UnkPowerBombPartList_ovb0127*>(slots), index));
 }
 
-static inline UnkDemolitionModel_l8c5ad0* ModelOf_l8c5ad0(UnkDemolitionLoadOwner_l8c5ad0* owner) {
-    return reinterpret_cast<UnkDemolitionModel_l8c5ad0*>(fn_7100233684(reinterpret_cast<UnkStruct_7100233684*>(owner)));
+static inline UnkModelUpdater_ovb0032* ModelOf_l8c5ad0(UnkDemolitionLoadOwner_l8c5ad0* owner) {
+    return reinterpret_cast<UnkModelUpdater_ovb0032*>(fn_7100233684(reinterpret_cast<UnkStruct_7100233684*>(owner)));
 }
 
 // Whether the name contains `str` (an empty name doesn't); reading it counts a use of the string.
@@ -266,16 +220,16 @@ static inline UnkCollisionObject* FindCollider_l8c5ad0(UnkCollisionContainer* co
 
 // Shows the colour of the block's level on its tracked node.
 static inline void ApplyLevelColor_l8c5ad0(UnkDemolitionBlockLoad_l8c5ad0* self) {
-    if (UnkDemolitionNode_l8c5ad0* node = self->node) {
+    if (UnkSlotRecord252* node = self->node) {
         s32 level = self->level;
         level = level < 3 ? level : 3;
         level = level > 1 ? level : 1;
         u32 index = level - 1;
         const CVector4D& phase_color = g_unk_710164b020[index];
         CVector4D color = {phase_color.x, phase_color.y, phase_color.z, phase_color.w};
-        fn_710007b518(&node->value, &color);
-        if (UnkDemolitionNodeTarget_l8c5ad0* target = node->target)
-            *target->value = color;
+        fn_710007b518(&node->field_0x240[0], &color);
+        if (UnkColorTarget252* target = node->field_0x2e0[0])
+            *target->color = color;
     }
 }
 
@@ -302,10 +256,10 @@ void fn_71008c5ad0(UnkDemolitionBlockLoad_l8c5ad0* self, CBlackboard* blackboard
     if (dead && found) {
         // Dead: show the debris and hide the rest (but the root).
         bool has_debris = false;
-        if (UnkDemolitionModel_l8c5ad0* model = ModelOf_l8c5ad0(self->owner)) {
-            if (UnkDemolitionModelData_l8c5ad0* data = model->data) {
-                for (u32 i = 0; i < PartCount_l8c5ad0(data->resource); ++i) {
-                    UnkDemolitionPart_l8c5ad0* part = PartAt_l8c5ad0(data->resource, i);
+        if (UnkModelUpdater_ovb0032* model = ModelOf_l8c5ad0(self->owner)) {
+            if (UnkModel_ovb0032* data = model->model) {
+                for (u32 i = 0; i < PartCount_l8c5ad0(data->slots); ++i) {
+                    UnkDemolitionPart_l8c5ad0* part = PartAt_l8c5ad0(data->slots, i);
                     if (NameHas_l8c5ad0(part->name, "_DEBRIS")) {
                         u64 key = part->name->Key();
                         fn_7101172764(reinterpret_cast<UnkFlagTarget*>(model), reinterpret_cast<const char*>(&key));
@@ -399,10 +353,10 @@ void fn_71008c5ad0(UnkDemolitionBlockLoad_l8c5ad0* self, CBlackboard* blackboard
             u32 length = text->String().length;
             if (length != 0) {
                 char last = LastChar_l8c5ad0(text, length);
-                if (UnkDemolitionModel_l8c5ad0* model = ModelOf_l8c5ad0(self->owner)) {
-                    if (UnkDemolitionModelData_l8c5ad0* data = model->data) {
-                        for (u32 i = 0; i < PartCount_l8c5ad0(data->resource); ++i) {
-                            UnkDemolitionPart_l8c5ad0* part = PartAt_l8c5ad0(data->resource, i);
+                if (UnkModelUpdater_ovb0032* model = ModelOf_l8c5ad0(self->owner)) {
+                    if (UnkModel_ovb0032* data = model->model) {
+                        for (u32 i = 0; i < PartCount_l8c5ad0(data->slots); ++i) {
+                            UnkDemolitionPart_l8c5ad0* part = PartAt_l8c5ad0(data->slots, i);
                             u32 part_length = part->name->String().length;
                             if (part_length == 0 || last != LastChar_l8c5ad0(part->name, part_length))
                                 continue;

@@ -11,6 +11,7 @@
 #include "game/CGunComponent.h"
 #include "game/CInputComponent.h"
 #include "game/UnkComponent.h"
+#include "game/UnkObject_7101a77dc8.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -69,15 +70,6 @@ struct UnkGunInput_l838f20 {
     UnkBaseComponent* target;  // 0x48
 };
 
-// Three pointer lists and a lock count behind a vtable of their own.
-struct UnkGunListeners_l838f20 {
-    void** vtable;
-    CRntVector<void*> added;    // 0x8
-    CRntVector<void*> removed;  // 0x30
-    CRntVector<void*> items;    // 0x58
-    s32 lock;                   // 0x80
-};
-
 // Three lists; the first holds the addresses of slots that refer back to the gun.
 struct UnkGunListSet_l838f20 {
     CRntVector<void**> slots;
@@ -110,7 +102,7 @@ struct UnkGunComponent_l838f20 : UnkBaseComponent {
     u8 pad_0x170[0x28];
     UnkGunListSet_l838f20 lists;  // 0x198
     u8 pad_0x210[0x10];
-    UnkGunListeners_l838f20 listeners;  // 0x220
+    UnkObject_7101a77dc8 listeners;  // 0x220
 };
 static_assert(__builtin_offsetof(UnkGunComponent_l838f20, ids) == 0x140, "layout");
 static_assert(__builtin_offsetof(UnkGunComponent_l838f20, lists) == 0x198, "layout");
@@ -135,9 +127,9 @@ void fn_7100838f20(UnkGunComponent_l838f20* self) {
     self->secondary.Clear();
 
     self->listeners.vtable = g_unk_7101a77dc8 + 2;
-    self->listeners.items.Free();
-    self->listeners.removed.Free();
-    self->listeners.added.Free();
+    self->listeners.field_0x8.items.Free();
+    self->listeners.field_0x8.pending_remove.Free();
+    self->listeners.field_0x8.pending_add.Free();
     self->lists.Release();
     self->id.Reset();
     self->ids.Free();

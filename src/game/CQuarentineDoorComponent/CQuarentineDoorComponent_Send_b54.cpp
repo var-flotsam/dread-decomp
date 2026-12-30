@@ -9,27 +9,11 @@
 #include "base/global/CName.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CQuarentineDoorComponent.h"
+#include "game/UnkQuarentineDoor_b54.h"
 #include "game/UnkTU372.h"
 #include "types.h"
 
-struct UnkQuarentineDoor_b54;
-
 struct UnkWeakTarget;
-
-struct UnkQuarentineOwner_b54 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
-
-struct UnkQuarentineDoor_b54 {
-    u8 pad_0x0[0x30];
-    UnkQuarentineOwner_b54* owner;
-    u8 pad_0x38[0x42];
-    bool field_0x7a;
-    u8 pad_0x7b[0x2a0 - 0x7b];
-    bool field_0x2a0;
-    bool field_0x2a1;
-};
 
 struct UnkSendParams_b54 {
     s64 field_0x0;
@@ -50,8 +34,8 @@ static inline void SendParams_b54(void* target, u64 hash, u64 kind, u32 m) {
 }
 
 void fn_71007defe0(UnkQuarentineDoor_b54* self) {
-    if (self->owner)
-        if (void* target = self->owner->field_0x220)
+    if (self->entity)
+        if (void* target = self->entity->field_0x220)
             SendParams_b54(target, base::global::CName("opened").hash, 0xf4061ff25a2163d6, 2);
     ApplyDoorOpenState(self, true);
 }
@@ -59,10 +43,10 @@ void fn_71007defe0(UnkQuarentineDoor_b54* self) {
 void fn_71007df384(UnkQuarentineDoor_b54* self) {
     if (self->field_0x7a || self->field_0x2a0)
         return;
-    if (self->owner)
-        if (void* target = self->owner->field_0x220)
+    if (self->entity)
+        if (void* target = self->entity->field_0x220)
             UnkSpitSend(target, 0xa0e33be014f44bd7, 0xf4061ff25a2163d6);
-    if (void* target = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner)))
+    if (void* target = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->entity)))
         fn_71009c0f1c(target, base::global::CName("opened").hash);
     self->field_0x2a1 = true;
 }

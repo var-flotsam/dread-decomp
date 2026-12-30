@@ -4,24 +4,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkChozoRobotSoldierDashSlashAttack_7100468c94.h"
 #include "game/UnkTU1730.h"
-#include "types.h"
 
-struct UnkCrsDashOwner_b57 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* field_0x220;
-};
-
-struct UnkCrsDash_b57 {
-    u8 pad_0x0[0x8];
-    UnkCrsDashOwner_b57* owner;
-    u8 pad_0x10[0x30];
-    u32 field_0x40;
-    bool field_0x44;
-};
-
-void fn_7100468c94(UnkCrsDash_b57* self) {
-    UnkAnimationComponent* target = self->owner->field_0x220;
+struct UnkCrsDash_b57;
+void fn_7100468c94(UnkCrsDash_b57* attack) {
+    auto* self = reinterpret_cast<UnkChozoRobotSoldierDashSlashAttack_7100468c94*>(attack);
+    auto* target = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!target) {
         return;
     }

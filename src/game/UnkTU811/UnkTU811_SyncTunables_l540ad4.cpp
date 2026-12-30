@@ -1,8 +1,9 @@
 // Unit 811 (CEmmyAIComponent hint): copies each tunable whose value differs from the cached copy into
 // the cache (and back into the tunables), then refreshes.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "types.h"
+#include "game/UnkEmmyObject_0x29ee0.h"
 #include "game/UnkTU811.h"
+#include "types.h"
 
 struct UnkTunables_l540ad4 {
     u8 pad_0x0[0x8];
@@ -19,13 +20,6 @@ struct UnkTunables_l540ad4 {
     u8 pad_0x129[0x144 - 0x129];
     f32 field_0x144;
     f32 field_0x148;
-};
-
-struct UnkContext_l540ad4 {
-    void** vtable;
-    UnkTunables_l540ad4* Tunables() {
-        return reinterpret_cast<UnkTunables_l540ad4* (*)(UnkContext_l540ad4*)>(vtable[0xd8 / 8])(this);
-    }
 };
 
 struct UnkTunableCache_l540ad4 {
@@ -48,10 +42,10 @@ struct UnkEmmyAI_l540ad4 {
     u8 pad_0x8[0x14778 - 0x8];
     UnkTunableCache_l540ad4 cache;  // 0x14778
     u8 pad_0x14c34[0x29ee0 - 0x14c34];
-    UnkContext_l540ad4* context;  // 0x29ee0
+    UnkEmmyObject_0x29ee0* context;  // 0x29ee0
 
     void vf_0x828() { reinterpret_cast<void (*)(UnkEmmyAI_l540ad4*)>(vtable[0x828 / 8])(this); }
-    UnkTunables_l540ad4* Tunables() { return context->Tunables(); }
+    UnkTunables_l540ad4* Tunables() { return reinterpret_cast<UnkTunables_l540ad4*>(context->vf_0xd8()); }
 };
 static_assert(__builtin_offsetof(UnkEmmyAI_l540ad4, cache) == 0x14778, "UnkEmmyAI_l540ad4 layout");
 static_assert(__builtin_offsetof(UnkEmmyAI_l540ad4, context) == 0x29ee0, "UnkEmmyAI_l540ad4 layout");

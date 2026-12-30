@@ -3,11 +3,11 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
-#include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkMotionRule.h"
+#include "game/UnkObjectBlock_71002b57bc.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTU1141.h"
@@ -29,18 +29,6 @@ void fn_7100975130(UnkElemVector_l9719e0<UnkHit_l9719e0>* self, const UnkHit_l97
 void fn_7100b8b0dc(UnkTimeline* self, void* target, UnkMotionTracks* tracks, const u32* flags, f32 from, f32 to);
 extern char g_unk_7101a85488[];
 
-// The stored object's working copy (fn_71002b57bc builds it, fn_71002b6094 destroys it).
-struct UnkPayload_l974910 {
-    u8 pad_0x0[0x38];
-    base::global::StringPoolEntry* name;  // 0x38
-    u8 pad_0x40[0xc0];
-
-    UnkPayload_l974910() { fn_71002b57bc(Object()); }
-    ~UnkPayload_l974910() { fn_71002b6094(Object()); }
-    UnkObject_0x100* Object() { return reinterpret_cast<UnkObject_0x100*>(this); }
-};
-static_assert(sizeof(UnkPayload_l974910) == 0x100, "layout");
-
 struct UnkActor_l974910 {
     u8 pad_0x0[0x38];
     Transform xform;  // 0x38
@@ -57,7 +45,7 @@ struct UnkState_l974910 {
     u8 has_stored;           // 0x1d0
 
     // Takes the stored object, if there is one.
-    bool GetStored(UnkPayload_l974910& to) const {
+    bool GetStored(UnkObjectBlock_71002b57bc& to) const {
         if (has_stored)
             fn_71002b5c90(to.Object(), &stored);
         return has_stored != 0;
@@ -108,7 +96,8 @@ inline Matrix44 RotationOf(Transform& xform) {
 
 void fn_7100974910(UnkHitState_l9719e0* state, UnkElemVector_l9719e0<UnkHit_l9719e0>* out) {
     auto* self = reinterpret_cast<UnkState_l974910*>(state);
-    UnkPayload_l974910 payload;
+    // The stored object's working copy.
+    UnkObjectBlock_71002b57bc payload;
     const bool found = self->GetStored(payload);
     if (!self->actor)
         return;
@@ -116,7 +105,7 @@ void fn_7100974910(UnkHitState_l9719e0* state, UnkElemVector_l9719e0<UnkHit_l971
     if (!found | !animation)
         return;
     auto* action = static_cast<UnkAction_l974910*>(
-        fn_7101176d34(animation, reinterpret_cast<void*>(payload.name->Key())));
+        fn_7101176d34(animation, reinterpret_cast<void*>(payload.field_0x38->Key())));
     if (!action)
         return;
 

@@ -11,6 +11,7 @@
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/GUI/CChozoGalleryBase.h"
 #include "game/GUI/CDisplayObjectContainer.h"
+#include "game/GUI/UnkGuiDisplayObject_0x1e8.h"
 #include "game/GUI/UnkGuiObjectSub_0x118.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/sound/SGUISoundEventsSelector.h"
@@ -21,18 +22,8 @@ using base::global::CStrId;
 struct UnkSmBase_A6_b62;
 struct UnkSmArg_A6_b62;
 
-struct UnkGalleryItem_A5_b74 {
-    virtual void vf_0x0();
-    void vf_0x1e8(const char* name, bool b) {
-        reinterpret_cast<void (*)(UnkGalleryItem_A5_b74*, const char*, bool)>(
-            (*reinterpret_cast<void***>(this))[0x1e8 / 8])(this, name, b);
-    }
-    u8 pad_0x8[0x130 - 0x8];
-    CStrId id;
-};
-
 struct UnkGalleryEntry_A5_b74 {
-    UnkGalleryItem_A5_b74* item;
+    UnkGuiDisplayObject* item;
     bool hidden;
 };
 
@@ -64,14 +55,14 @@ static inline void Deselect_A5_b74(UnkGallery_A5_b74* self) {
     u32 selected = self->selected;
     UnkGalleryEntry_A5_b74& entry = self->entries[selected];
     bool hidden = entry.hidden;
-    UnkGalleryItem_A5_b74* item = entry.item;
+    UnkGuiDisplayObject* item = entry.item;
     if (hidden) {
-        if (item->id.data == g_unk_717275ce28.data)
-            item->vf_0x1e8("SecretMemory_Hidden", false);
+        if (item->field_0x130.data == g_unk_717275ce28.data)
+            Call_0x1e8(item, "SecretMemory_Hidden", false);
         else
-            item->vf_0x1e8("Memory_Hidden", false);
+            Call_0x1e8(item, "Memory_Hidden", false);
     } else {
-        item->vf_0x1e8("OnSelectionLost", false);
+        Call_0x1e8(item, "OnSelectionLost", false);
     }
 }
 
@@ -82,7 +73,7 @@ static inline void Move_A5_b74(UnkGallery_A5_b74* self, F next) {
     Deselect_A5_b74(self);
     u32 selected = next(self->selected);
     self->selected = selected;
-    self->entries[selected].item->vf_0x1e8("OnMemorySelected", false);
+    Call_0x1e8(self->entries[selected].item, "OnMemorySelected", false);
 }
 
 void fn_7100af8784(UnkGallery_A5_b74* self, UnkSmArg_A6_b62* arg) {
@@ -115,7 +106,7 @@ void fn_7100af8aa4(UnkGallery_A5_b74* self) {
     else
         selected = self->selected - self->columns;
     self->selected = selected;
-    self->entries[selected].item->vf_0x1e8("OnMemorySelected", false);
+    Call_0x1e8(self->entries[selected].item, "OnMemorySelected", false);
 }
 
 void fn_7100af8bd8(UnkGallery_A5_b74* self) {
@@ -132,7 +123,7 @@ void fn_7100af8bd8(UnkGallery_A5_b74* self) {
     else
         selected = self->columns + self->selected;
     self->selected = selected;
-    self->entries[selected].item->vf_0x1e8("OnMemorySelected", false);
+    Call_0x1e8(self->entries[selected].item, "OnMemorySelected", false);
 }
 
 void fn_7100af8648(UnkGallery_A5_b74* self) {
@@ -140,12 +131,12 @@ void fn_7100af8648(UnkGallery_A5_b74* self) {
     UnkGalleryEntry_A5_b74& entry = self->entries[index];
     entry.hidden = false;
     fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f0228), self);
-    UnkGalleryItem_A5_b74* item = entry.item;
-    if (item->id.data == g_unk_717275ce28.data) {
-        fn_71011cdce8(reinterpret_cast<UnkGuiDisplayObject*>(item), true);
-        entry.item->vf_0x1e8("SecretMemory_OnReveal", false);
+    UnkGuiDisplayObject* item = entry.item;
+    if (item->field_0x130.data == g_unk_717275ce28.data) {
+        fn_71011cdce8(item, true);
+        Call_0x1e8(entry.item, "SecretMemory_OnReveal", false);
     } else {
-        item->vf_0x1e8("Memory_OnReveal", false);
+        Call_0x1e8(item, "Memory_OnReveal", false);
     }
     UnkGuiDisplayObject* background =
         fn_71011d94d4(reinterpret_cast<UnkGuiDisplayObjectContainer*>(entry.item),CStrId("Background", true));

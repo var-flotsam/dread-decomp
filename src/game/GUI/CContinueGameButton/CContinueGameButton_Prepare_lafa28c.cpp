@@ -41,12 +41,6 @@ struct UnkSaveSlotInfo_lafa28c {
     f32 field_0x4;
 };
 
-// The copy of a slot's entry, read through that view.
-struct UnkSaveSlotCopy_lafa28c : UnkSaveSlotEntryCopy {
-    using UnkSaveSlotEntryCopy::UnkSaveSlotEntryCopy;
-    UnkSaveSlotInfo_lafa28c* operator->() { return reinterpret_cast<UnkSaveSlotInfo_lafa28c*>(storage); }
-};
-
 // The game manager's current profile name.
 struct UnkGameManagerProfile_lafa28c {
     u8 pad_0x0[0x7f0];
@@ -83,7 +77,9 @@ void fn_7100afa28c(UnkContinueGameButton_ovb0134* button) {
         slot = 2;
     else
         slot = 0;
-    UnkSaveSlotCopy_lafa28c info(menu->GetSlot(slot).entry);
+    UnkSaveSlotEntryCopy copy(menu->GetSlot(slot).entry);
+    // The copy of the slot's entry, read through this file's view.
+    auto* info = reinterpret_cast<UnkSaveSlotInfo_lafa28c*>(copy.Data());
     self->field_0x2a4 = info->field_0x4;
 
     if (UnkIngameMenu* found = fn_7100deac84(g_unk_7101d47310)) {

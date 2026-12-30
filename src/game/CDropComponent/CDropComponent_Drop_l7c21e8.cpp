@@ -6,12 +6,14 @@
 #include "base/global/CStrId.h"
 #include "game/CDropComponent.h"
 #include "game/CHydrogigaAIComponent.h"
+#include "game/SDropProbabilities.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2562.h"
 #include "types.h"
 
 struct UnkDropRange_7c2928;
 struct UnkDropCounts_7c2928;
+struct UnkDropPart_7c21e8;
 
 struct UnkDropAI_7c21e8 {
     u8 pad_0x0[0x14698];
@@ -28,13 +30,6 @@ struct UnkDropComp_7c21e8 {
     bool enabled;  // 0x20
     u8 pad_0x21[0xf];
     UnkActor* owner;  // 0x30
-};
-
-struct UnkDropPart_7c21e8 {
-    s32 total;  // 0x0
-    s32 count;  // 0x4
-    u8 pad_0x8[0x8];
-    f32 chance;  // 0x10
 };
 
 struct UnkDropCounts_7c21e8 {
@@ -73,7 +68,7 @@ static inline f32 RandomRange_l7c21e8(const f32& min, const f32& max) {
 }
 
 // Whether this try drops nothing: only while the owner's life is high and the chance roll says so.
-static inline bool SkipsTry_l7c21e8(UnkDropComp_7c21e8* self, const UnkDropPart_7c21e8* part,
+static inline bool SkipsTry_l7c21e8(UnkDropComp_7c21e8* self, const SDropProbabilities* part,
                             const UnkDropCounts_7c21e8& counts, s32 count, s32 i) {
     UnkActor* target = fn_7100d7c990(self->owner);
     UnkDropLife_7c21e8* life = target ? static_cast<UnkDropLife_7c21e8*>(target->field_0x1b8) : nullptr;
@@ -82,16 +77,16 @@ static inline bool SkipsTry_l7c21e8(UnkDropComp_7c21e8* self, const UnkDropPart_
     s32 left = -count;
     for (s32 k = 0; k < 6; k++)
         left -= counts.dropped[k];
-    left += part->total;
+    left += part->iMinNumOfDroppedItems;
     if (i + left >= 0)
         return false;
     f32 roll = RandomRange_l7c21e8(0.0f, 1.0f);
-    return part->chance >= roll;
+    return part->fNothingProbability >= roll;
 }
 
 void fn_71007c21e8(char* self_, char* part_, void* extra) {
     UnkDropComp_7c21e8* self = reinterpret_cast<UnkDropComp_7c21e8*>(self_);
-    UnkDropPart_7c21e8* part = reinterpret_cast<UnkDropPart_7c21e8*>(part_);
+    SDropProbabilities* part = reinterpret_cast<SDropProbabilities*>(part_);
     auto* names = static_cast<base::global::CRntVector<base::global::CStrId>*>(extra);
 
     if (g_tunable_drop_component.bForceNoDrop)
@@ -106,17 +101,18 @@ void fn_71007c21e8(char* self_, char* part_, void* extra) {
     fn_71007c2928(self->owner, reinterpret_cast<const UnkDropRange_7c2928*>(part),
                   reinterpret_cast<UnkDropCounts_7c2928*>(&counts));
     UnkDropArea_7c21e8 area;
-    fn_71007c2ac8(self->owner, part, &area);
+    fn_71007c2ac8(self->owner, reinterpret_cast<UnkDropPart_7c21e8*>(part), &area);
 
     s32 i = 0;
     u32 next = 0;
-    for (; part->count > i; i++) {
-        if (SkipsTry_l7c21e8(self, part, counts, part->count, i))
+    for (; part->iMaxNumOfDroppedItems > i; i++) {
+        if (SkipsTry_l7c21e8(self, part, counts, part->iMaxNumOfDroppedItems, i))
             continue;
         base::global::CStrId name(g_empty_str_id);
         if (names && names->count)
             name = names->data[next];
-        void* dropped = fn_71007c34c8(self->owner, &DropManager_l7c21e8()->field_0x7848, part, &name, &area, &counts);
+        void* dropped = fn_71007c34c8(self->owner, &DropManager_l7c21e8()->field_0x7848,
+                                      reinterpret_cast<UnkDropPart_7c21e8*>(part), &name, &area, &counts);
         if (names && dropped && names->count) {
             ++next;
             if (next >= names->count)

@@ -24,28 +24,8 @@
 using base::global::CRntSmallDictionary;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::StrIdBase;
-using base::global::StringPoolEntry;
 
-// The id the lookup returns: starts as the pool's empty entry (making the pool if there is none yet)
-// and is released and assigned like a CStrId.
-struct UnkScenarioId {
-    StringPoolEntry* data;
-
-    UnkScenarioId() {
-        data = nullptr;
-        if (!g_string_pool)
-            base::global::EnsureStringPool();
-        data = &g_string_pool->empty;
-    }
-    ~UnkScenarioId() { reinterpret_cast<CStrId*>(this)->Reset(); }
-    UnkScenarioId& operator=(const StrIdBase& id) {
-        *reinterpret_cast<CStrId*>(this) = static_cast<const CStrId&>(id);
-        return *this;
-    }
-};
-
-UnkScenarioId fn_7100b22910(const CStrId& map);
+CStrId fn_7100b22910(const CStrId& map);
 
 struct UnkGlobalMapArea_b21f20;
 void fn_7100b21f20(UnkGlobalMapArea_b21f20* self);
@@ -104,11 +84,10 @@ struct UnkMapComposition_lb26ba8 {
     UnkGuiDisplayObject* item_cube_b;  // 0x608
 
     // The region of this scenario, or null.
-    UnkMapRegion_lb26ba8* Region(UnkScenarioId scenario) {
-        const CStrId& key = reinterpret_cast<const CStrId&>(scenario);
-        if (!Contains(regions, key))
+    UnkMapRegion_lb26ba8* Region(CStrId scenario) {
+        if (!Contains(regions, scenario))
             return nullptr;
-        return regions.Find(key);
+        return regions.Find(scenario);
     }
 };
 static_assert(__builtin_offsetof(UnkMapComposition_lb26ba8, areas) == 0x5e0, "UnkMapComposition_lb26ba8 layout");

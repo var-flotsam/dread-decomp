@@ -10,6 +10,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "game_s2/UnkParams.h"
+#include "game_s2/UnkParamsBase_71006f4b0c.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -30,36 +31,6 @@ static const CStrId& s_walk_end = reinterpret_cast<const CStrId&>(g_unk_71726e55
 static const CStrId& s_walkback_end = reinterpret_cast<const CStrId&>(g_unk_71726e55c0);
 #endif
 
-// The parameter block's options: a value and whether it was given.
-template <class T>
-struct UnkOption_l585acc {
-    T value;
-    bool set;
-
-    UnkOption_l585acc() : set(false) {}
-    void Set(const T& v) {
-        value = v;
-        set = true;
-    }
-};
-
-struct UnkOptionVec_l585acc {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    UnkOptionVec_l585acc() : x(0.0f), y(0.0f), z(0.0f) {}
-    UnkOptionVec_l585acc(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-struct UnkOptionCallback_l585acc {
-    void* context;
-    void (*fn)();
-
-    UnkOptionCallback_l585acc() : context(nullptr), fn(nullptr) {}
-    UnkOptionCallback_l585acc(void* context_, void (*fn_)()) : context(context_), fn(fn_) {}
-};
-
 struct UnkOptionValue_l585acc : UnkReflValue {
     UnkOptionValue_l585acc() {
         data = nullptr;
@@ -69,23 +40,7 @@ struct UnkOptionValue_l585acc : UnkReflValue {
     }
 };
 
-// What every kind of block has.
-struct UnkParamsBase_l585acc {
-    void** vtable;
-    UnkOption_l585acc<UnkOptionVec_l585acc> direction;      // 0x8
-    UnkOption_l585acc<f32> field_0x18;
-    UnkOptionCallback_l585acc on_end;  // 0x20
-    bool has_on_end;                       // 0x30
-    u32 kind;
-
-    explicit UnkParamsBase_l585acc(void** vtable_) : vtable(vtable_), has_on_end(false) {}
-    void SetOnEnd(const UnkOptionCallback_l585acc& callback) {
-        on_end = callback;
-        has_on_end = true;
-    }
-};
-
-struct UnkGotoParams_l585acc : UnkParamsBase_l585acc {
+struct UnkGotoParams_l585acc : UnkParamsBase_71006f4b0c {
     // The options, each with the flag that says whether it was given.
     f32 field_0x38;
     bool has_field_0x38;
@@ -93,18 +48,18 @@ struct UnkGotoParams_l585acc : UnkParamsBase_l585acc {
     bool has_field_0x3d;
     bool field_0x3f;
     bool has_field_0x3f;
-    UnkOptionCallback_l585acc field_0x48;
+    UnkParamsFunction_71006f4b0c field_0x48;
     bool has_field_0x48;  // 0x58
     u8 pad_0x59[0xf];
     bool has_field_0x60;  // 0x68
     bool field_0x69;
     bool has_field_0x69;
-    UnkOption_l585acc<UnkOptionValue_l585acc> target;  // 0x70
+    UnkParamsOption_71006f4b0c<UnkOptionValue_l585acc> target;  // 0x70
 
     UnkGotoParams_l585acc()
-        : UnkParamsBase_l585acc(g_unk_7101a25b38 + 2), has_field_0x38(false), has_field_0x3d(false),
+        : UnkParamsBase_71006f4b0c(g_unk_7101a25b38 + 2), has_field_0x38(false), has_field_0x3d(false),
           has_field_0x3f(false), has_field_0x48(false), has_field_0x60(false), has_field_0x69(false) {
-        kind = 1;
+        field_0x34 = 1;
     }
     ~UnkGotoParams_l585acc() {
         vtable = g_unk_7101a25b38 + 2;
@@ -147,7 +102,7 @@ void fn_7100585acc(UnkBombsAttack_l585acc* self) {
         Play_l585acc(self->owner->field_0x240, anim, UnkPlayFlags_l585acc(1));
     }
     UnkGotoParams_l585acc params;
-    params.SetOnEnd(UnkOptionCallback_l585acc());
+    params.SetField_0x20(UnkParamsFunction_71006f4b0c());
     fn_71006f4b0c(navigation, &params, 0);
     fn_7100584590(reinterpret_cast<UnkBombsAttack_l584590*>(self));
 }

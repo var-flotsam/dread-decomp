@@ -4,8 +4,11 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
+#include "game/IsInMovementState6.h"
 #include "game/SLogicPathNode.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkPair_7100739c64.h"
+#include "game/UnkPlayer.h"
 #include "game/UnkRedenkiArea.h"
 #include "game/UnkRedenkiGameFlags.h"
 #include "game/UnkSwarmPoint_b65a4.h"
@@ -17,17 +20,10 @@
 
 struct UnkPathPoints;
 
-// Read as one 64-bit word: the area in the low half, the index in the high half.
-struct UnkRedenkiPathPos_l65adec {
-    u64 bits;
-    s32 Area() const { return (s32)bits; }
-    u32 Index() const { return (u32)(bits >> 32); }
-};
-
 // The swarm's target as fn_7100739c64 gives it: its place on the path and its distance from that point.
 struct UnkRedenkiTarget_l65adec {
     u8 pad_0x0[0x50];
-    UnkRedenkiPathPos_l65adec pathPos;  // 0x50
+    UnkPair_7100739c64 pathPos;  // 0x50: the area in the low half, the index in the high half
     u8 pad_0x58[0xc];
     f32 pathOffset;  // 0x64
 };
@@ -45,23 +41,6 @@ struct UnkRedenkiTuning_l65adec {
 struct UnkRedenkiPath_l65adec {
     u8 pad_0x0[0x10];
     u32 count;  // 0x10
-};
-
-struct UnkRedenkiPlayerState_l65adec {
-    u8 pad_0x0[0x10];
-    s32 state;  // 0x10
-};
-
-struct UnkRedenkiPlayerLogic_l65adec {
-    u8 pad_0x0[0x2d08];
-    UnkRedenkiPlayerState_l65adec* state;  // 0x2d08
-};
-
-struct UnkRedenkiPlayer_l65adec {
-    u8 pad_0x0[0x208];
-    UnkRedenkiPlayerLogic_l65adec* logic;  // 0x208
-
-    bool InState6() const { return logic && logic->state && logic->state->state == 6; }
 };
 
 struct UnkRedenkiController_l65adec {
@@ -116,19 +95,19 @@ void fn_710065adec(UnkRedenkiController_l65adec* self, f32 dt) {
         UnkVec3Result goal = fn_710064fef8(reinterpret_cast<UnkSwarmHold_b66a4*>(self));
         bool lowered = false;
         if (!self->tuning->field_0x58) {
-            auto* player = reinterpret_cast<UnkRedenkiPlayer_l65adec*>(fn_7100dec788(g_unk_7101d47310));
+            UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
             auto* flags = reinterpret_cast<UnkRedenkiGameFlags*>(g_unk_7101d47310);
-            lowered = player && player->InState6() && !flags->field_0xc5 && flags->field_0xc4;
+            lowered = player && IsInMovementState6(player) && !flags->field_0xc5 && flags->field_0xc4;
         }
         self->vf_0x2c0(&goal, &self->path, lowered);
     }
 
     u32 last = self->path.count - 1;
-    UnkRedenkiPathPos_l65adec pos = target->pathPos;
-    u32 index = pos.Index();
+    UnkPair_7100739c64 pos = target->pathPos;
+    u32 index = pos.High();
     f32 distance;
     f32 along;
-    if (self->area->vf_0x28() != pos.Area() || self->path.count <= index || self->path.count <= last)
+    if (self->area->vf_0x28() != pos.Low() || self->path.count <= index || self->path.count <= last)
         distance = 3.40282347e+38f;
     else if (along = fn_71010598e0(reinterpret_cast<UnkPathPoints*>(&self->path), index, last), index <= last)
         distance = along + target->pathOffset;

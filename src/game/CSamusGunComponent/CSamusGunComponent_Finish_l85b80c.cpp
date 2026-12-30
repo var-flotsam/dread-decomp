@@ -8,11 +8,11 @@
 #include "game/CGunComponent.h"
 #include "game/CSamusGunComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkElement_710085b80c.h"
 #include "game/UnkGunBeamInfo_ovb0070.h"
 #include "game/UnkGunBeam_ovb0070.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2523.h"
-#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 // Timeline ids reached through the GOT.
@@ -20,21 +20,6 @@
 struct UnkSamusGun_ovb0070;
 struct UnkGun_ovb0091;
 void fn_7100839d70(UnkGun_ovb0091* self);
-
-// An entry of the array at +0x348: a counted reference and two words.
-struct UnkGunShot_l85b80c {
-    UnkRefObject* ref;
-    u64 field_0x8;
-    u32 field_0x10;
-
-    ~UnkGunShot_l85b80c() {
-        if (UnkRefObject* p = ref) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-static_assert(sizeof(UnkGunShot_l85b80c) == 0x18, "UnkGunShot_l85b80c layout");
 
 struct UnkSamusGun_l85b80c {
     void** vtable;
@@ -45,7 +30,7 @@ struct UnkSamusGun_l85b80c {
     u8 pad_0x331[0xf];
     bool field_0x340;
     u32 field_0x344;
-    UnkGunShot_l85b80c* shots;
+    UnkElement_710085b80c* shots;
     u32 shot_count;
 };
 static_assert(__builtin_offsetof(UnkSamusGun_l85b80c, shot_count) == 0x350, "layout");
@@ -56,7 +41,7 @@ static inline void ApplyReset(UnkSamusGun_l85b80c* self) {
         self->field_0x340 = false;
         self->field_0x344 = 0;
         for (u64 i = 0; i < self->shot_count; ++i)
-            self->shots[i].~UnkGunShot_l85b80c();
+            self->shots[i].~UnkElement_710085b80c();
         self->shot_count = 0;
         if (self->owner) {
             fn_7100d7c94c(self->owner, &g_unk_710164ad68);

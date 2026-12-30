@@ -8,6 +8,7 @@
 #include "base/UnkAtkHeap.h"
 #include "base/UnkDefaultAllocator.h"
 #include "base/global/CFilePathStrId.h"
+#include "base/global/CRntDictionary.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU57.h"
@@ -42,27 +43,13 @@ struct UnkTarget_l100e74 {
     UnkSoundId_l100e74 owner;
 };
 
-struct UnkMapNode_l100e74 {
-    u64 key;
-    UnkTarget_l100e74* value;
-    u8 pad_0x10[0x10];
-    UnkMapNode_l100e74* next;
-};
-
-struct UnkMap_l100e74 {
-    u8 pad_0x0[0x10];
-    UnkMapNode_l100e74** buckets;
-    u32 count;
-    u32 bucketCount;
-
-    // The node of a key that is in the map.
-    UnkMapNode_l100e74* Get(u64 key) {
-        UnkMapNode_l100e74* node = buckets[(u32)key % bucketCount];
-        while (node->key != key)
-            node = node->next;
-        return node;
-    }
-};
+// The node of a key that is in the map.
+inline auto* Get(base::global::CRntDictionary<u64, UnkTarget_l100e74*>* map, u64 key) {
+    auto* node = map->buckets.data[(u32)key % map->buckets.capacity];
+    while (node->key != key)
+        node = node->bucket_next;
+    return node;
+}
 
 struct UnkEntry_l100e74 {
     UnkSoundId_l100e74 id;
@@ -80,7 +67,7 @@ static_assert(__builtin_offsetof(UnkEntry_l100e74, key_count) == 0x98, "");
 struct UnkIdList_l100e74 {
     base::global::CRntVector<UnkSoundId_l100e74> ids;
     u8 pad_0x28[0x10];
-    UnkMap_l100e74* map;
+    base::global::CRntDictionary<u64, UnkTarget_l100e74*>* map;
 };
 
 struct UnkSystem_l100e74 {
@@ -119,7 +106,7 @@ bool fn_7100100e74(void* self, void* object) {
     entry->field_0x14 = 0;
     list.ids.PushBack(entry->id);
     for (u32 i = 0; i < entry->key_count; ++i) {
-        UnkTarget_l100e74* target = list.map->Get(entry->keys[i])->value;
+        UnkTarget_l100e74* target = Get(list.map, entry->keys[i])->value;
         if (!target->owner.IsSet())
             target->owner = entry->id;
     }

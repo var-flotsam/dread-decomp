@@ -7,6 +7,7 @@
 #include "base/math/CVector4D.h"
 #include "base/math/Matrix44.h"
 #include "game/ResizeStrIdEntryArray.h"
+#include "game/UnkObject_71001dd3a8.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU151.h"
 #include "game/UnkTU178.h"
@@ -30,18 +31,9 @@ void fn_71001cde10(UnkRenderTargetA1* target, const void* area);
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
 
-struct UnkCamera_l1ddc00 {
-    u8 pad_0x0[0x20];
-    Matrix44 view;        // 0x20
-    Matrix44 projection;  // 0x60
-    u8 pad_0xa0[0xc];
-    f32 field_0xac;
-    bool field_0xb0;
-};
-
 struct UnkScene_l1ddc00 {
     u8 pad_0x0[0x170];
-    UnkCamera_l1ddc00* camera;  // 0x170
+    UnkObject_71001dd3a8* camera;  // 0x170
 };
 
 // The pass's owner as this function reads it.

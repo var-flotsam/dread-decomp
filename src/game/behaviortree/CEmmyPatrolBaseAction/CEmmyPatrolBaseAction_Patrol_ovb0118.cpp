@@ -14,34 +14,8 @@
 #include "game/behaviortree/CEmmyPatrolAction.h"
 #include "game/behaviortree/CEmmyPatrolBaseAction.h"
 #include "game/behaviortree/CEmmyStateAction.h"
+#include "game/behaviortree/UnkNodeList_7100515cc8.h"
 #include "types.h"
-
-struct UnkNodeAllocator_ovb0118 {
-    void** vtable;
-    void Free(void* node) { reinterpret_cast<void (*)(UnkNodeAllocator_ovb0118*, void*)>(vtable[9])(this, node); }
-};
-
-template <class Node>
-struct UnkNodeList_ovb0118 {
-    u32 count;
-    u8 pad_0x4[4];
-    Node* head;
-    Node* tail;
-    UnkNodeAllocator_ovb0118* allocator;
-
-    // `ends` is &head, passed in so a caller can pin its address.
-    void Clear(Node** ends) {
-        for (Node* node = ends[0]; node;) {
-            Node* next = node->next;
-            allocator->Free(node);
-            node = next;
-        }
-        count = 0;
-        ends[0] = nullptr;
-        ends[1] = nullptr;
-    }
-    void Clear() { Clear(&head); }
-};
 
 struct UnkPatrolNode_ovb0118 {
     u8 pad_0x0[8];
@@ -64,7 +38,7 @@ struct UnkEmmyPatrol_ovb0118 {
     u8 pad_0x0[0x48];
     UnkEmmyGoal_ovb0118 goal;  // 0x48
     u8 pad_0x50[0x8];
-    UnkNodeList_ovb0118<UnkEmmyNode_ovb0118> list;  // 0x58
+    UnkNodeList_7100515cc8<UnkEmmyNode_ovb0118> list;  // 0x58
 };
 
 struct UnkPatrolBase_ovb0118;
@@ -105,7 +79,7 @@ struct UnkPatrolBase_ovb0118 {
     u8 pad_0x20[0xc];
     s32 field_0x2c;
     u8 pad_0x30[8];
-    UnkNodeList_ovb0118<UnkPatrolNode_ovb0118> list;  // 0x38
+    UnkNodeList_7100515cc8<UnkPatrolNode_ovb0118> list;  // 0x38
     u8 pad_0x58[0x50];
     u32 field_0xa8;
     u8 pad_0xac[0x24];

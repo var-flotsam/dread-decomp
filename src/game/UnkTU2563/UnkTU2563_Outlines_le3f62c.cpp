@@ -17,6 +17,7 @@
 #include "game/CNavMeshItemComponent.h"
 #include "game/UnkCentralUnitEntry.h"
 #include "game/UnkCentralUnitList.h"
+#include "game/UnkCentralUnitListRange.h"
 #include "game/UnkMat4f.h"
 #include "game/UnkPoint2D_d52bd0.h"
 #include "game/UnkTU2563.h"
@@ -242,12 +243,6 @@ struct UnkCollidersList_le3f62c
     }
 };
 
-// The scenario's components of one class.
-struct UnkComponentList_le3f62c : UnkCentralUnitList {
-    UnkCentralUnitEntry** begin() const { return data; }
-    UnkCentralUnitEntry** end() const { return data + count; }
-};
-
 inline UnkColliders_le3f62c* CollidersOf_le3f62c(UnkComponent_le3f62c* component) {
     return static_cast<UnkColliders_le3f62c*>(fn_710043acb4(component->owner));
 }
@@ -272,7 +267,8 @@ void fn_7100e3f62c(UnkMinimapData_le3f62c* self) {
     constexpr f32 kHeight = 500.0f;
 
     UnkCollidersList_le3f62c containers(0xf);
-    for (UnkCentralUnitEntry* entry : *reinterpret_cast<UnkComponentList_le3f62c*>(fn_71009c0ba4())) {
+    // The scenario's components of one class.
+    for (UnkCentralUnitEntry* entry : *reinterpret_cast<UnkCentralUnitList*>(fn_71009c0ba4())) {
         auto* component = reinterpret_cast<UnkComponent_le3f62c*>(entry ? entry->object : nullptr);
         // Doors and electric lights have records of their own.
         if (fn_71002af860(reinterpret_cast<UnkWeakTarget*>(component->owner)) || fn_71007cfcb0(component->owner))
@@ -280,7 +276,7 @@ void fn_7100e3f62c(UnkMinimapData_le3f62c* self) {
         if (UnkColliders_le3f62c* colliders = CollidersOf_le3f62c(component))
             containers.Add(colliders);
     }
-    for (UnkCentralUnitEntry* entry : *static_cast<UnkComponentList_le3f62c*>(fn_7100751608())) {
+    for (UnkCentralUnitEntry* entry : *fn_7100751608()) {
         auto* component = reinterpret_cast<UnkComponent_le3f62c*>(entry->object);
         UnkColliders_le3f62c* colliders = CollidersOf_le3f62c(component);
         if (colliders && !containers.Contains(colliders))

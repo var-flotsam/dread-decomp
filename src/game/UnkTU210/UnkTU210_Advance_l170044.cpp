@@ -1,16 +1,10 @@
 // A unit with no known name (unit 210): advances a GPU particle emitter by one step, retires the particles
 // whose lifetime is over, releases its buffers once none are left and updates its children.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkObject_7100170044.h"
 #include "game/UnkSlot_b0235.h"
 #include "game/UnkTU210.h"
 #include "types.h"
-
-struct UnkEmitterChild_l170044 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(u32* indices, u32 count);
-};
 
 struct UnkEmitter_l170044 {
     u8 pad_0x0[0x40];
@@ -20,7 +14,7 @@ struct UnkEmitter_l170044 {
     u8 pad_0x5c[4];
     f32* lifetimes;  // 0x60
     u8 pad_0x68[0x210 - 0x68];
-    UnkEmitterChild_l170044** children;  // 0x210
+    UnkObject_7100170044** children;  // 0x210
     u8 pad_0x218[4];
     u32 child_count;  // 0x21c
     u8 pad_0x220[0x370 - 0x220];
@@ -72,7 +66,7 @@ void fn_7100170044(UnkEmitter_l170044* self, f32 dt) {
     }
     u32 child_count = self->child_count;
     for (u32 c = 0, left = child_count; left != 0; left--, c++) {
-        UnkEmitterChild_l170044* child = self->children[c];
+        UnkObject_7100170044* child = self->children[c];
         child->vf_0x18(self->indices, self->count);
     }
 }

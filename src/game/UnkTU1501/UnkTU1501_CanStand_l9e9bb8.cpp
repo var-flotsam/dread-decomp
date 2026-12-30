@@ -17,10 +17,10 @@
 #include "game/UnkHitVec_l64b884.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkNearestHitQuery.h"
+#include "game/UnkSamusAim_710034f8dc.h"
 #include "game/UnkShape.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2689.h"
-#include "game/UnkTU437.h"
 #include "game/logic/collision/UnkBvhTreeSweep.h"
 #include "types.h"
 
@@ -80,13 +80,6 @@ struct UnkFrost_l9e9bb8 {
     UnkFrostVtable_l9e9bb8* vtable;
 };
 
-struct UnkAim_l9e9bb8 {
-    u8 pad_0x0[0x360];
-    bool field_0x360;
-
-    bool IsAiming() { return field_0x360 && !fn_710034f8dc(reinterpret_cast<UnkAimComponent_34f8dc*>(this)); }
-};
-
 struct UnkAimTunable_l9e9bb8 {
     u8 pad_0x0[0x21];
     u8 field_0x21;
@@ -125,7 +118,7 @@ struct UnkOwner_l9e9bb8 {
     u8 pad_0x248[0x270 - 0x248];
     UnkInventory* inventory;  // 0x270
     u8 pad_0x278[0x2b0 - 0x278];
-    UnkAim_l9e9bb8* aim;  // 0x2b0
+    UnkSamusAim* aim;  // 0x2b0
     u8 pad_0x2b8[0x2c8 - 0x2b8];
     UnkFrost_l9e9bb8* frost;  // 0x2c8
     u8 pad_0x2d0[0x2e0 - 0x2d0];
@@ -238,11 +231,11 @@ bool fn_71009e9bb8(UnkSamusMovement_l9e13b4* movement) {
         if (hanging && !IsClearBelow(self))
             return false;
     }
-    UnkAim_l9e9bb8* aim = self->owner->aim;
+    UnkSamusAim* aim = self->owner->aim;
     UnkInventory* inventory = self->owner->inventory;
     if (!aim || !inventory)
         return true;
-    bool aiming = aim->IsAiming();
+    bool aiming = UnkSamusAim_Test_710034f8dc(aim);
     CGameBBPropID& item = ItemQualifiedId(g_unk_717275ac18);
     if (item.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&item, ItemSource(g_unk_717275ac18), base::global::CStrId::Empty());

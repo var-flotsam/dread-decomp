@@ -26,6 +26,8 @@
 #include "game/UnkSweep2D.h"
 #include "game/UnkTU55.h"
 #include "game/navmesh/CNavMesh.h"
+#include "game/navmesh/UnkNavMeshCellAt.h"
+#include "game/navmesh/UnkNavMeshCell_0x70.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -142,30 +144,6 @@ struct UnkSweepHit_l54c504 {
 };
 static_assert(sizeof(UnkSweepHit_l54c504) == 0x30, "layout");
 
-// A side's edge: its length and direction.
-struct UnkEdge_l54c504 {
-    u8 pad_0x0[0x8];
-    f32 length;           // 0x8
-    CVector2D direction;  // 0xc
-};
-
-struct UnkMeshCell_l54c504 {
-    u8 data[0x70];
-
-    UnkNavMeshCell* Get() { return reinterpret_cast<UnkNavMeshCell*>(this); }
-    const UnkEdge_l54c504* Edge(const u8& side) {
-        return reinterpret_cast<const UnkEdge_l54c504*>(fn_71002afbe4(Get(), &side));
-    }
-};
-
-struct UnkMesh_l54c504 {
-    u8 pad_0x0[0x290];
-    UnkMeshCell_l54c504* cells;  // 0x290
-
-    UnkNavMesh* Get() { return reinterpret_cast<UnkNavMesh*>(this); }
-    UnkMeshCell_l54c504* Cell(u16 id) { return &cells[id]; }
-};
-
 // Where a walk along the sides ends.
 struct UnkWalkEnd_l54c504 {
     u16 cell;
@@ -228,13 +206,13 @@ static inline const CVector2D& FarPoint(const UnkNavMeshSideSegment& segment, bo
 // Walks the sides from a point `along` the side of `from`, for as long as `step` takes each side, until the sides end
 // or the walk is `limit` long (0 for no limit).
 template <class Step>
-static inline UnkWalkEnd_l54c504 WalkSides(UnkMesh_l54c504* mesh, const UnkNavMeshHit& from, f32 along, f32 limit,
+static inline UnkWalkEnd_l54c504 WalkSides(UnkNavMesh* mesh, const UnkNavMeshHit& from, f32 along, f32 limit,
                                            const bool& forward, const CVector2D& widths, const u32& flags, Step step) {
     UnkWalkEnd_l54c504 end;
     if (!from.IsValid())
         return end;
-    UnkMeshCell_l54c504* cell = mesh->Cell(from.cell);
-    const UnkEdge_l54c504* edge = cell->Edge(from.side);
+    UnkNavMeshCell_0x70* cell = UnkNavMeshCellAt(mesh, from.cell);
+    const UnkNavMeshEdge_71002afbe4* edge = cell->Edge(from.side);
     UnkNavMeshSideSegment segment;
     segment = {{0.0f, 0.0f}, {0.0f, 0.0f}, -1.0f};
     fn_71002afea8(cell->Get(), &from.side, &segment);
@@ -263,9 +241,9 @@ static inline UnkWalkEnd_l54c504 WalkSides(UnkMesh_l54c504* mesh, const UnkNavMe
         const CVector2D& corner = forward ? next.end : next.start;
         u16 next_cell = 0xffff;
         u8 next_side = 0xff;
-        if (!fn_710027c460(mesh->Get(), at_cell, at_side, forward, &widths, flags, &next_cell, &next_side))
+        if (!fn_710027c460(mesh, at_cell, at_side, forward, &widths, flags, &next_cell, &next_side))
             break;
-        cell = mesh->Cell(next_cell);
+        cell = UnkNavMeshCellAt(mesh, next_cell);
         edge = cell->Edge(next_side);
         if (!step(cell, edge))
             break;
@@ -361,12 +339,12 @@ static inline bool CanWalkToTarget(UnkEmmyAI_l54c504* self, bool any_link) {
     const f32 distance = target.x - point.x;
     const bool to_right = target.x > self->owner->x;
     UnkNavMeshHit hit(reinterpret_cast<const u32*>(&at), &point);
-    UnkMesh_l54c504* mesh = reinterpret_cast<UnkMesh_l54c504*>(NavMeshManager()->navmesh);
-    UnkMeshCell_l54c504* cell = reinterpret_cast<UnkMeshCell_l54c504*>(fn_710027a328(mesh->Get(), at.cell));
+    UnkNavMesh* mesh = NavMeshManager()->navmesh;
+    UnkNavMeshCell_0x70* cell = reinterpret_cast<UnkNavMeshCell_0x70*>(fn_710027a328(mesh, at.cell));
     UnkNavMeshSideSegment side;
     side = {{0.0f, 0.0f}, {0.0f, 0.0f}, -1.0f};
     fn_71002afea8(cell->Get(), &hit.side, &side);
-    const UnkEdge_l54c504* edge = cell->Edge(hit.side);
+    const UnkNavMeshEdge_71002afbe4* edge = cell->Edge(hit.side);
     const UnkPoint_l54c504 right(1.0f, 0.0f);
     const UnkPoint_l54c504 direction = to_right ? right : -right;
     const f32 t = Dot(hit.point - side.start, edge->direction) / edge->length;
@@ -374,7 +352,7 @@ static inline bool CanWalkToTarget(UnkEmmyAI_l54c504* self, bool any_link) {
     const f32 limit = fabsf(distance);
     const UnkWalkEnd_l54c504 end =
         WalkSides(mesh, hit, t, limit, forward, CVector2D{100.0f, 100.0f}, 0,
-                  [edge](UnkMeshCell_l54c504* next, const UnkEdge_l54c504* next_edge) {
+                  [edge](UnkNavMeshCell_0x70* next, const UnkNavMeshEdge_71002afbe4* next_edge) {
                       return !fn_71002b005c(next->Get()) && Dot(next_edge->direction, edge->direction) > 0.99f;
                   });
     return end.distance >= limit;

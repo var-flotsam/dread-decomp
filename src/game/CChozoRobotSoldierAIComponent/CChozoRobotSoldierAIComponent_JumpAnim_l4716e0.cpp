@@ -2,26 +2,16 @@
 // jump is not allowed and the animation's name has "_spinjump" in it, the "_jump" one is used instead if the
 // actor's animations have it; otherwise the base's choice (fn_710110fbc8).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CRntString.h"
-#include "base/global/CRntStringAssign.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharClassChozoRobotSoldierAIComponent.h"
-#include "game/UnkBufferStringPool.h"
+#include "game/UnkString80_l471920.h"
 #include "game/UnkTU57.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
-
-// A string on 0x80 bytes of inline storage.
-struct UnkString80_l471920 : UnkBufferString<0x80, g_unk_7101a1b750> {
-    explicit UnkString80_l471920(const char* str) : UnkBufferString(str) {}
-    // The first `length` characters of `str`.
-    UnkString80_l471920(const char* str, u32 length) { CRntString_AssignPrefix(Str(), str, length); }
-    explicit UnkString80_l471920(const CRntString& str) { CRntString_Assign(Str(), &str); }
-};
 
 // A copy of `text` with every `from` replaced by `to`.
 UnkString80_l471920 fn_7100471920(const CRntString* text, const char* from, const char* to);

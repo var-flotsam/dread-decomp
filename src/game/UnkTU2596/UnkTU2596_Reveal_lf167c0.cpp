@@ -5,6 +5,7 @@
 #include "game/GUI/CLabel.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkGuiWidget_b0209.h"
 #include "game/UnkRewardsMode_b0242.h"
 #include "game/UnkTU2571.h"
 #include "game/UnkTU2596.h"
@@ -12,22 +13,6 @@
 #include "game/UnkVec_710048a194.h"
 #include "base/global/CRntVector.h"
 #include "types.h"
-
-// A panel of the rewards screen: its vf_0x58 advances it by a time step.
-struct UnkRewardsPanel_lf167c0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void Update(f32 dt);
-};
 
 // When each panel appears: the time and the panel's index (0x18 bytes each).
 struct UnkRevealStep_lf167c0 {
@@ -56,8 +41,9 @@ static inline s32 EntryKind(const UnkRewardsMode_b0242* self, s32 index) {
 }
 
 void fn_7100f167c0(UnkRewardsMode_b0242* self, f32 dt) {
+    // A panel of the rewards screen: its vf_0x58 advances it by a time step.
     for (s32 i = 0; i < 7; i++)
-        static_cast<UnkRewardsPanel_lf167c0*>(g_unk_71729dc270[i])->Update(dt);
+        static_cast<UnkGuiWidget_b0209*>(g_unk_71729dc270[i])->vf_0x58(dt);
 
     for (u64 step = self->field_0xa40; step < 7; step = ++self->field_0xa40) {
         if (!(g_unk_710164bf80[step].time <= self->timer))

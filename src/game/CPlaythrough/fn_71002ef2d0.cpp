@@ -5,44 +5,23 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkObject_71002ec674.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-// An object owned through a pointer and destroyed through its vtable (slot 0x10).
-struct UnkOwnedObj_l2ef2d0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-};
-
-struct UnkRecord_l2ef2d0 {
-    u64 field_0x0;
-    CStrId name;
-    u8 pad_0x10[0x20];
-    UnkOwnedObj_l2ef2d0* owned;
-
-    ~UnkRecord_l2ef2d0() {
-        UnkOwnedObj_l2ef2d0* old = owned;
-        owned = nullptr;
-        if (old)
-            old->vf_0x10();
-    }
-};
-static_assert(__builtin_offsetof(UnkRecord_l2ef2d0, owned) == 0x30, "UnkRecord_l2ef2d0 layout");
-
 // A record owned through a pointer; moving leaves the source empty.
 struct UnkRecordPtr_l2ef2d0 {
-    UnkRecord_l2ef2d0* ptr;
+    UnkObject_71002ec674* ptr;
 
-    UnkRecord_l2ef2d0* Release() {
-        UnkRecord_l2ef2d0* p = ptr;
+    UnkObject_71002ec674* Release() {
+        UnkObject_71002ec674* p = ptr;
         ptr = nullptr;
         return p;
     }
     UnkRecordPtr_l2ef2d0(UnkRecordPtr_l2ef2d0&& other) : ptr(other.Release()) {}
     ~UnkRecordPtr_l2ef2d0() {
-        UnkRecord_l2ef2d0* old = ptr;
+        UnkObject_71002ec674* old = ptr;
         ptr = nullptr;
         delete old;
     }

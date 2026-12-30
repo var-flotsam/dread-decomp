@@ -8,9 +8,9 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkCutsceneRecord_lc8c338.h"
+#include "game/UnkElement_7101068980.h"
 #include "game/UnkModelManager.h"
 #include "base/global/CStrId.h"
-#include "game/UnkRenderManager.h"
 #include "game/UnkTU2200.h"
 #include "game/UnkTU2661.h"
 #include "game/UnkTU2739.h"
@@ -31,18 +31,6 @@ struct UnkCutsceneClip_l067f90 {
     u8 pad_0x8[0x28];
 };
 
-// A render item the stream added; destroying the entry takes it out of the render manager.
-struct UnkCutsceneItem_l067f90 {
-    u64 field_0x0;
-    u64 field_0x8;
-    UnkItemBase_71011a91c4* item;  // 0x10
-
-    ~UnkCutsceneItem_l067f90() {
-        fn_71002199d8(g_unk_7101d47300, item, 0);
-        item = nullptr;
-    }
-};
-
 struct UnkCutsceneSharedRef_l067f90 {
     base::RefCounted* object;
 
@@ -59,7 +47,8 @@ struct UnkCutsceneStream_l067f90 {
     u8 pad_0xc[4];
     UnkRecord_lc8c338 record;  // 0x10
     base::core::CAsset* resource;      // 0x120
-    CRntVector<UnkCutsceneItem_l067f90> items;  // 0x128
+    // 0x128: the render items the stream added; destroying an element takes its item out of the render manager
+    CRntVector<UnkElement_7101068980> items;
     CRntVector<UnkCutsceneClip_l067f90> clips;  // 0x150
     u64 field_0x178;
     u8 bone_filter[0x178];  // 0x180

@@ -11,6 +11,7 @@
 #include "game/CCharClassAttackComponent.h"
 #include "game/CShockWaveComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkFulmiteBellyMineAIMembers_0x146c8.h"
 #include "game/UnkShockWaveDesc_l4697e8.h"
 #include "game/UnkSubArea.h"
 #include "game/UnkSubAreaMgr_b190.h"
@@ -57,38 +58,12 @@ struct UnkAttackTunables_l57d040 {
 
 struct UnkBellyMineAI_b60;
 struct UnkBellyMineDef_l57c914;
-struct UnkMovement_71010d08d4;
-
-struct UnkBellyMineState_l57c914 {
-    UnkMovement_71010d08d4* movement;  // 0x146c8
-    UnkBellyMineDef_l57c914* def;      // 0x146d0
-    u8 sound[0x10];                    // 0x146d8
-    f32 fuse;                          // 0x146e8
-    f32 elapsed;                       // 0x146ec
-    UnkActor* carrier;                 // 0x146f0
-    bool done;                         // 0x146f8
-    bool field_0x146f9;
-    bool armed;      // 0x146fa
-    bool pending_b;  // 0x146fb
-    bool pending_c;  // 0x146fc
-    u8 pad_0x146fd[3];
-    u8 move[0xc];       // 0x14700
-    bool pending_move;  // 0x1470c
-    u8 pad_0x1470d[0x27];
-    f32 still_time;  // 0x14734
-    CVector3D home;  // 0x14738
-    u8 pad_0x14744[0xc];
-    bool warned;    // 0x14750
-    bool in_shape;  // 0x14751
-    f32 beep_time;  // 0x14754
-};
-static_assert(sizeof(UnkBellyMineState_l57c914) == 0x90, "layout");
 
 struct UnkBellyMineAI_l57c914 {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
     u8 pad_0x38[0x146c8 - 0x38];
-    UnkBellyMineState_l57c914 state;  // 0x146c8
+    UnkFulmiteBellyMineAIMembers_0x146c8 state;  // 0x146c8
 };
 
 void fn_710057df04(UnkBellyMineAI_b60* self, bool flag);
@@ -131,9 +106,9 @@ static inline void SetAll_l57d040(UnkTimelineComponent* timeline, UnkBellyMineKe
 }
 
 void fn_710057d040(UnkBellyMineAI_l57c914* self, bool keep) {
-    if (self->state.done)
+    if (self->state.field_0x146f8)
         return;
-    UnkBellyMineDef_l57c914* const& def = self->state.def;
+    UnkBellyMineDef_l57c914* const& def = self->state.field_0x146d0;
     if (!keep)
         self->state.field_0x146f9 = true;
 
@@ -174,7 +149,7 @@ void fn_710057d040(UnkBellyMineAI_l57c914* self, bool keep) {
     params.pad_0x3a = 1;
     params.field_0x3b = 1;
     fn_71006f4b0c(self->owner->field_0x298, &params, 0);
-    self->state.done = true;
+    self->state.field_0x146f8 = true;
 
     UnkShockWaveDesc_l4697e8 desc;
     AssignRef(&desc.owner, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(self->owner)));
@@ -196,7 +171,7 @@ void fn_710057d040(UnkBellyMineAI_l57c914* self, bool keep) {
         SetAll_l57d040(timeline, &g_unk_7101649f78);
         fn_7100a2b7b8(timeline, reinterpret_cast<const u64*>(&g_unk_7101649f70));
     }
-    auto* ai = static_cast<UnkInfesterAI_l57d040*>(self->state.carrier->field_0x240);
+    auto* ai = static_cast<UnkInfesterAI_l57d040*>(self->state.field_0x146f0->field_0x240);
     if (ai && fn_710009d50c(ai->vf_0x0(), fn_71005ca678()))
         ai->field_0x146e1 = false;
 }

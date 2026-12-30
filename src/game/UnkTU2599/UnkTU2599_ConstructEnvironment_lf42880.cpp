@@ -4,11 +4,11 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
+#include "game/UnkEmptyPathId.h"
 #include "game/UnkTU2599.h"
 #include "types.h"
 
@@ -21,16 +21,6 @@ namespace env_construct {
 struct UnkColor : base::math::CVector4D {
     UnkColor() : base::math::CVector4D{} {}
     explicit UnkColor(f32 v) : base::math::CVector4D{v, v, v, v} {}
-};
-
-// The cube map's texture path: the pool's empty string by default.
-struct UnkTexturePath : base::global::FilePathStrIdBase {
-    UnkTexturePath() {
-        data = nullptr;
-        if (!g_file_path_pool)
-            base::global::EnsureFilePathPool();
-        data = &g_file_path_pool->empty;
-    }
 };
 
 struct SFog {  // 0x3c (the vector after it is 8-aligned)
@@ -91,7 +81,7 @@ struct SVerticalFog {  // 0x50
 struct SCubeMap {  // 0x10
     f32 fInterp;
     bool bEnabled;
-    UnkTexturePath sTexturePath;  // 0x8
+    UnkEmptyPathId sTexturePath;  // 0x8: the cube map's texture path
 };
 
 struct SSSAO {  // 0xc (the vector after it is 8-aligned)

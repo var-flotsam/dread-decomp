@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CLogicShapeComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkCentralUnitEntry.h"
 #include "game/UnkCentralUnitList.h"
 #include "game/UnkGameManager.h"
@@ -22,19 +23,6 @@ using base::reflection::ReflectedObject;
 struct UnkRecord60_7100e5493c;
 struct UnkBoundsRec_b0223;
 char* fn_7100a23208();
-
-struct UnkRoomOwner_le40c3c {
-    u8 pad_0x0[0x30];
-    u64 id;  // 0x30
-    u8 pad_0x38[0xc];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-
-    CVector3D Position() const { return {x, y, z}; }
-};
 
 struct UnkRoomCorners_le40c3c {
     u64 a, b, c;
@@ -69,7 +57,7 @@ struct UnkRoomRecord_le40c3c {
 
 struct UnkRoomComp_le40c3c : ReflectedObject {
     u8 pad_0x8[0x10];
-    UnkRoomOwner_le40c3c* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x10];
     UnkRoomShape_le40c3c* shape;  // 0x30
 };
@@ -81,7 +69,8 @@ struct UnkMinimapData_le40c3c {
 };
 
 inline UnkRoomRecord_le40c3c* FindRecord(void* records, UnkRoomComp_le40c3c* comp) {
-    return reinterpret_cast<UnkRoomRecord_le40c3c*>(fn_7100e44f58(records, &comp->owner->id));
+    return reinterpret_cast<UnkRoomRecord_le40c3c*>(
+        fn_7100e44f58(records, reinterpret_cast<const u64*>(comp->owner->field_0x30)));
 }
 
 inline CVector2D Min_le40c3c(const CVector2D& a, const CVector2D& b) {
@@ -101,7 +90,8 @@ inline void Rebuild(UnkRoomRecord_le40c3c* rec, UnkRoomComp_le40c3c* comp) {
     CVector3D* v = rec->points;
     CVector3D* e = v + rec->count;
     if (v != e) {
-        CVector3D offset = comp->owner->Position();
+        const UnkActor* owner = comp->owner;
+        CVector3D offset = {owner->field_0x44, owner->field_0x54, owner->field_0x64};
         for (; v != e; ++v) {
             if (fn_7100deabe4(g_unk_7101d47310)) {
                 v->x += offset.x;

@@ -12,6 +12,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/UnkSabotoruAI_A3_b75.h"
 #include "game/UnkTUProperty.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
@@ -29,15 +30,6 @@ struct UnkSabotoruSpawnHolder_A3_b75 {
 struct UnkSabotoruActor_A3_b75 {
     u8 pad_0x0[0x398];
     UnkSabotoruSpawnHolder_A3_b75* spawn;
-};
-
-struct UnkSabotoruAI_A3_b75 {
-    u8 pad_0x0[0x30];
-    UnkSabotoruActor_A3_b75* actor;
-    u8 pad_0x38[0x1260 - 0x38];
-    CBlackboard blackboard;  // 0x1260
-    u8 pad_0x1350[0x14704 - 0x1260 - sizeof(CBlackboard)];
-    base::math::CVector3D home;  // 0x14704
 };
 
 bool fn_71006799dc(UnkSabotoruAI_A3_b75* self);

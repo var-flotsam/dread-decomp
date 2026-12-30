@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "game/UnkAimMatrix.h"
+#include "game/UnkBlock_71006afec0.h"
 #include "types.h"
 #include "base/math/CVector.h"
 
@@ -11,11 +12,7 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkShakernautAim {
-    void* field_0x0;
-    void* field_0x8;
-    CVector2D* field_0x10;
-};
+struct UnkShakernautAim;
 
 UnkAimMatrix fn_71006b011c(UnkShakernautAim* self, void* owner, f32 angle);
 
@@ -25,10 +22,11 @@ static inline f32 Length2D(const CVector2D& v) {
 
 bool fn_71006afec0(UnkShakernautAim* self, f32 angle, f32* bestScore, f32* bestAngle,
                    UnkAimMatrix* bestMatrix, bool* inRange) {
+    const auto* aim = reinterpret_cast<const UnkBlock_71006afec0*>(self);
     *inRange = !(angle < -45.0f) && !(angle > 90.0f);
 
-    UnkAimMatrix matrix = fn_71006b011c(self, self->field_0x8, angle);
-    const CVector2D* target = self->field_0x10;
+    UnkAimMatrix matrix = fn_71006b011c(self, aim->field_0x8, angle);
+    const CVector2D* target = aim->field_0x10;
 
     CVector3D column = {matrix.m[3], matrix.m[7], matrix.m[11]};
     CVector2D dir;

@@ -6,18 +6,11 @@
 
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/CSamusMovementState/CParams.h"
+#include "game/UnkBlock_71009a610c.h"
 #include "game/logic/collision/CCapsuleShape2D.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-
-struct UnkMagnetSegment_l9a610c {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-    u32 field_0xc;
-    f32 field_0x10 = -1.0f;
-};
 
 struct UnkMagnetPlainVec3_l9a610c {
     u32 x, y, z;
@@ -30,7 +23,7 @@ struct UnkMagnetVec3_l9a610c {
 struct UnkMagnetTarget_l9a610c {
     u32 field_0x0;
     UnkMagnetPlainVec3_l9a610c field_0x4;
-    UnkMagnetSegment_l9a610c field_0x10;
+    UnkBlock_71009a610c field_0x10;
     u32 field_0x24;
     UnkRefObject* field_0x28 = nullptr;
     UnkRefObject* field_0x30 = nullptr;

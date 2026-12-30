@@ -38,6 +38,7 @@
 #include "game/DamageRequest.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkDemolitionBlockLifeTU.h"
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkModelManager.h"
@@ -67,7 +68,6 @@
 #include "types.h"
 #include "../../game_aca57c/UnkBufferString.h"
 
-using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
@@ -76,20 +76,6 @@ using base::math::CVector3D;
 using base::math::CVector4D;
 using base::math::Matrix44;
 using base::math::Vector3;
-
-// The unit's data (its statics, merged into one block).
-struct UnkDemolitionBlockLifeTU {
-    UnkTUHeader header;
-    CStrId destroyed;               // 0x18
-    CStrId explosion;               // 0x20
-    CStrId material;                // 0x28
-    CFilePathStrId dissolve_fx;     // 0x30
-    u64 field_0x38;
-    CRntString phase_one_two_sound;  // 0x40
-    CRntString phase_one_one_sound;  // 0x70
-    CRntString phase_two_one_sound;  // 0xa0
-    UnkReflType type;  // 0xd0
-};
 
 // The bone the effect plays at, two timeline ids and the suffix of a husk without one.
 extern const u64 g_unk_710164b050;

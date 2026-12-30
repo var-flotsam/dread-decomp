@@ -5,13 +5,11 @@
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkStrIdHandleBox_7100ae986c.h"
 #include "game/UnkTU2677.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkStrIdHandle;
-void fn_7100ae986c(UnkStrIdHandle* self, const CStrId& id);
 
 // The blackboard at +0xeb8 of the game manager.
 static inline CBlackboard* Blackboard_ovb0094b(UnkGameManager* manager) {
@@ -28,15 +26,6 @@ int fn_710109ff60(lua_State* L) {
     return fn_71010c0b40(L, "b", has);
 }
 
-// A string id handle (fn_7100ae986c) on the stack, its id released when it goes.
-struct UnkLuaIdHandle_ovb0094b : CStrId {
-    void* field_0x8;
-
-    explicit UnkLuaIdHandle_ovb0094b(const CStrId& from) : CStrId(BuiltOutOfLine()) {
-        fn_7100ae986c(reinterpret_cast<UnkStrIdHandle*>(this), from);
-    }
-};
-
 // Whether the blackboard's section (first argument) has the name (second argument).
 int fn_71010a0030(lua_State* L) {
     UnkGameManager* manager = g_unk_7101d47310;
@@ -45,8 +34,8 @@ int fn_71010a0030(lua_State* L) {
     bool has = false;
     if (fn_71010c0270(L, "ss", &section, &name)) {
         CBlackboard* blackboard = Blackboard_ovb0094b(manager);
-        UnkLuaIdHandle_ovb0094b handle(CStrId(name, true));
-        has = fn_71010474f4(blackboard, CStrId(section, true), handle);
+        UnkStrIdHandleBox_7100ae986c handle(CStrId(name, true));
+        has = fn_71010474f4(blackboard, CStrId(section, true), handle.get()->id);
     }
     return fn_71010c0b40(L, "b", has);
 }

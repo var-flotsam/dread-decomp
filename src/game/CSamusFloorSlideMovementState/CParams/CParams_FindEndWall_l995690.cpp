@@ -18,9 +18,9 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitObject_7101a20fa8.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkSegmentHit_ld5b268.h"
-#include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVec3fOps.h"
 #include "game/logic/collision/CCapsuleShape2D.h"
@@ -56,24 +56,6 @@ struct UnkSlideCapsule_l995690 {
     ~UnkSlideCapsule_l995690() { fn_7100d6006c(this); }
     void Update() { reinterpret_cast<void (*)(UnkSlideCapsule_l995690*)>(vtable[16])(this); }
     UnkShape* Shape() { return reinterpret_cast<UnkShape*>(this); }
-};
-
-// The closest hit of a sweep.
-struct UnkSlideQuery_l995690 {
-    void** vtable;
-    UnkHit_ld5b268 hit;  // 0x8
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;  // 0x58
-    u64 field_0x68;
-
-    explicit UnkSlideQuery_l995690(CVector3D from) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin = from;
-        field_0x68 = 0;
-    }
-    ~UnkSlideQuery_l995690() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
 struct UnkSlideBody_l995690 {
@@ -184,7 +166,7 @@ s32 fn_7100995690(UnkFloorSlide_l994150* slide, f32* distance, s32) {
             Vector3 step = direction * reach;
             fn_710007b430(&delta, reinterpret_cast<const CVector3D*>(&step));
         }
-        UnkSlideQuery_l995690 ahead(reinterpret_cast<const CVector3D&>(position));
+        UnkHitObject_7101a20fa8 ahead(reinterpret_cast<const CVector3D&>(position));
         if (SweepShapeAgainstCollisionTree(tree, self->movement->mask, capsule.Shape(), Mtx(xf), Delta(delta), &ahead,
                                            false) &&
             !IsBreakableTile(self, ahead.hit)) {

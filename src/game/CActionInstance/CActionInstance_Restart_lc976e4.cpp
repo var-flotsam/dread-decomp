@@ -5,6 +5,7 @@
 #include "game/UnkActionEntry_lc976e4.h"
 #include "game/UnkArgs_b257a.h"
 #include "game/UnkEntryCall.h"
+#include "game/UnkObject_7100c976e4.h"
 #include "game/UnkRefObj_b257a.h"
 #include "types.h"
 
@@ -15,21 +16,8 @@ void fn_7100068b40(UnkEventDispatchA1* self);
 void fn_7100068bec(UnkEventDispatch* self, bool exclusive);
 char* fn_7100c79950(u32 p0, char* p1);
 
-struct UnkActionDef {
-    u8 pad_0x0[0x10];
-    s32 field_0x10;
-    s32 field_0x14;
-    u8 pad_0x18[0xc];
-    s32 field_0x24;
-    f32 field_0x28;
-    u8 pad_0x2c[0x16c];
-    UnkActionEntry_lc976e4* entries;  // 0x198
-    u32 entry_count;          // 0x1a0
-};
-static_assert(__builtin_offsetof(UnkActionDef, entries) == 0x198, "");
-
 struct UnkActionInstance : UnkRefObj_b257a {
-    UnkActionDef* def;  // 0x10
+    UnkObject_7100c976e4* def;  // 0x10
     u64 field_0x18;
     void* field_0x20;
     u8 pad_0x28[0x8];
@@ -52,7 +40,7 @@ void fn_710070da74(void* owner, UnkArgs_b257a* args);
 void fn_7100c976e4(UnkRefObj_b257a* instance, UnkArgs_b257a* base_args) {
     UnkActionInstance* self = static_cast<UnkActionInstance*>(instance);
     UnkActionArgs* args = static_cast<UnkActionArgs*>(base_args);
-    UnkActionDef* def = self->def;
+    UnkObject_7100c976e4* def = self->def;
     bool finished = def->field_0x10 == 0 && def->field_0x14 != 1 && self->time >= def->field_0x28 &&
                     self->field_0xa8 == 0;
     args->finished = finished;
@@ -67,7 +55,7 @@ void fn_7100c976e4(UnkRefObj_b257a* instance, UnkArgs_b257a* base_args) {
     self->field_0x38 = 0;
     self->field_0x40 = 0;
 
-    UnkActionDef* d = self->def;
+    UnkObject_7100c976e4* d = self->def;
     UnkActionEntry_lc976e4* end = d->entries + d->entry_count;
     f32 priority = d->field_0x24 + 2.0f;
     for (UnkActionEntry_lc976e4* e = d->entries; e != end; ++e) {

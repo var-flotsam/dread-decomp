@@ -11,6 +11,7 @@
 #include "game/CAISmartObjectComponent.h"
 #include "game/CActorComponent.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkCountedObject_7100774318.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2566.h"
@@ -30,11 +31,6 @@ void fn_7100e9d4d0(UnkMinimapOwner* self);
 struct UnkEntity_l774fc8 {
     u8 pad_0x0[0x240];
     std::atomic<UnkStruct_710024fa0c*> part;
-};
-
-struct UnkUnitTarget_l774fc8 : base::RefCounted {
-    std::atomic<UnkEntity_l774fc8*> entity;
-    UnkEntity_l774fc8* Get() const { return entity.load(std::memory_order_relaxed); }
 };
 
 struct UnkOwnerActor_l774fc8 {
@@ -156,14 +152,14 @@ void fn_7100774fc8(UnkUnit_l774fc8* self) {
     fn_71007717c0(reinterpret_cast<UnkCentralUnit_b49*>(self));
     self->counter = 0;
     TakeFirst_l774fc8(self);
-    if (auto* target3 = static_cast<UnkUnitTarget_l774fc8*>(self->target3.ptr)) {
+    if (auto* target3 = static_cast<UnkCountedObject_7100774318<UnkEntity_l774fc8>*>(self->target3.ptr)) {
         if (UnkEntity_l774fc8* entity = target3->Get()) {
             if (entity->part.load(std::memory_order_relaxed))
                 fn_710024fa0c(entity->part.load(std::memory_order_relaxed), true);
         }
     }
     TakeSecond_l774fc8(self);
-    auto* target2 = static_cast<UnkUnitTarget_l774fc8*>(self->target2.ptr);
+    auto* target2 = static_cast<UnkCountedObject_7100774318<UnkEntity_l774fc8>*>(self->target2.ptr);
     if (target2 && target2->Get()) {
         if (auto* spawn = fn_7100360044(target2->Get())) {
             fn_71011269c0(reinterpret_cast<CSpawnPointComponent*>(spawn));
@@ -173,7 +169,7 @@ void fn_7100774fc8(UnkUnit_l774fc8* self) {
         }
     }
     TakeThird_l774fc8(self);
-    auto* target = static_cast<UnkUnitTarget_l774fc8*>(self->target.ptr);
+    auto* target = static_cast<UnkCountedObject_7100774318<UnkEntity_l774fc8>*>(self->target.ptr);
     if (target && target->Get()) {
         void* lock = fn_71002af860(reinterpret_cast<UnkWeakTarget*>(target->Get()));
         if (lock && self->owner && self->owner->actor) {

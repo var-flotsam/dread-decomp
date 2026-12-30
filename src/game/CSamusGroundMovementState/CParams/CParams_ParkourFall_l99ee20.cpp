@@ -11,6 +11,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkSamusGroundState_710099e714.h"
 #include "game/UnkSplitInsertRequest.h"
 #include "game/UnkTU1455.h"
 #include "types.h"
@@ -53,48 +54,21 @@ struct UnkTrackResult_l99ee20 {
     virtual void vf_0x18(UnkSplitInsertRequest* request);
 };
 
-struct UnkAimHolder_l99ee20 {
-    u8 pad_0x0[0x10];
-    ReflectedObject* component;  // 0x10
-};
-
 struct UnkAimComponent_l99ee20 {
     u8 pad_0x0[0x94];
     f32 field_0x94;
 };
 
-struct UnkGroundOwner_l99ee20 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x2b0 - 0x228];
-    UnkAimHolder_l99ee20* aim_holder;  // 0x2b0
-};
-
-struct UnkMachineState_l99ee20 {
-    u8 pad_0x0[0x10];
-    s32 id;  // 0x10
-};
-
-struct UnkMachine_l99ee20 {
-    u8 pad_0x0[0x10];
-    UnkMachineState_l99ee20* current;  // 0x10
-};
-
-struct UnkGroundState_l99ee20 {
-    void* vtable;
-    UnkMachine_l99ee20* machine;  // 0x8
-    u8 pad_0x10[0x20];
-    UnkGroundOwner_l99ee20* owner;  // 0x30
-};
-
-static inline void MoveAim(UnkAimHolder_l99ee20* holder) {
-    ReflectedObject* component = holder->component;
+static inline void MoveAim(UnkObject_71003529d4* holder) {
+    ReflectedObject* component = holder->field_0x10;
     auto* aim = reinterpret_cast<UnkAimComponent_l99ee20*>(
         fn_710009d50c(component->refl_GetDynamicClass(), fn_7100359cb0()) ? component : nullptr);
     fn_71003529d4(reinterpret_cast<UnkAimHolder_l992c0c*>(holder), aim->field_0x94);
 }
 
-void fn_710099ee20(UnkGroundState_l99ee20* self) {
+struct UnkGroundState_l99ee20;
+void fn_710099ee20(UnkGroundState_l99ee20* ground_state) {
+    auto* self = reinterpret_cast<UnkSamusGroundState_710099e714*>(ground_state);
     UnkSplitInsertRequest request = DefaultRequest_l99ee20();
     UnkTrackQuery query = {fn_7100d32a38(), nullptr, -1.0f};
     fn_710117b08c(self->owner->animation, &query);
@@ -106,9 +80,9 @@ void fn_710099ee20(UnkGroundState_l99ee20* self) {
     if (request.action == -1)
         return;
 
-    MoveAim(self->owner->aim_holder);
+    MoveAim(self->owner->field_0x2b0);
 
-    UnkMachineState_l99ee20* state = self->machine->current;
+    base::State* state = self->machine->current;
     if (state && state->id == 2) {
         CAnimationComponent_SendActionRequestRecordToTrack(
             reinterpret_cast<UnkStruct_7101176ea8*>(self->owner->animation),

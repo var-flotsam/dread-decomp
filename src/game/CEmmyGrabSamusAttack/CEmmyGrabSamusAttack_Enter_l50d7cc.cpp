@@ -6,25 +6,13 @@
 #include "game/CAnimationComponent.h"
 #include "game/CEmmyGrabSamusAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkObject_710050ccc8.h"
 #include "game/UnkTU811.h"
 #include "types.h"
 
-using base::reflection::CClass;
-
-struct UnkTunables_50d7cc {
-    u8 pad_0x0[0x120];
-    f32 field_0x120;
-};
-
-struct UnkObject_50d7cc {
-    void** vtable;
-    const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkObject_50d7cc*)>(vtable[0])(this); }
-    UnkTunables_50d7cc* vf_0xd8() { return reinterpret_cast<UnkTunables_50d7cc* (*)(UnkObject_50d7cc*)>(vtable[27])(this); }
-};
-
-struct UnkEmmyAI_50d7cc : UnkObject_50d7cc {
+struct UnkEmmyAI_50d7cc : UnkObject_710050ccc8 {
     u8 pad_0x8[8];
-    UnkObject_50d7cc* field_0x10;
+    UnkObject_710050ccc8* field_0x10;
 };
 
 struct UnkSelf_710050d7cc {
@@ -67,7 +55,7 @@ void fn_710050d7cc(UnkSelf_710050d7cc* self, s32 state) {
         self->field_0x6bc = picked;
     }
     if (ai) {
-        if (UnkObject_50d7cc* inner = ai->field_0x10) {
+        if (UnkObject_710050ccc8* inner = ai->field_0x10) {
             if (fn_710009d50c(inner->vf_0x0(), fn_710051e010())) {
                 f32 scale = inner->vf_0xd8()->field_0x120;
                 self->field_0x6c8 = 2.0f / scale * self->field_0x6b8 + 2.0f;

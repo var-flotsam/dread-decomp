@@ -10,34 +10,21 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkElement_71005499f8.h"
 #include "game/UnkNavCallback_b0194.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
-#include "game/UnkObject_0x100.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU357.h"
 #include "game/UnkTU363.h"
 #include "game/UnkTU372.h"
-#include "game/UnkTU376.h"
 #include "game/UnkTU811.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CCharClassEmmyClampPhaseDisplacementFactorTrack.h"
 #include "types.h"
 
 struct UnkMsg_b152;
-
-struct UnkRecord_b0194 {
-    u64 raw[0x20];
-    UnkRecord_b0194() { fn_71002b57bc(reinterpret_cast<UnkObject_0x100*>(this)); }
-    UnkRecord_b0194(const UnkRecord_b0194& o) {
-        fn_71002b58c0(reinterpret_cast<UnkObject_0x100*>(this), reinterpret_cast<const UnkObject_0x100*>(&o));
-    }
-    UnkRecord_b0194(UnkRecord_b0194&& o) {
-        fn_71002b58c0(reinterpret_cast<UnkObject_0x100*>(this), reinterpret_cast<const UnkObject_0x100*>(&o));
-    }
-    ~UnkRecord_b0194() { fn_71002b6094(reinterpret_cast<UnkObject_0x100*>(this)); }
-};
-static_assert(sizeof(UnkRecord_b0194) == 0x100, "UnkRecord_b0194 layout");
+struct UnkRecord_b0194;
 
 struct UnkMsg_b0194 {
     u32 a, b, c, d;
@@ -47,8 +34,9 @@ struct UnkMsg_b0194 {
 };
 
 // GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
-__attribute__((flatten)) UnkRecord_b0194* fn_71005499f8(base::global::CRntVector<UnkRecord_b0194>* self, u32 index) {
-    return &self->GrowAt(index);
+__attribute__((flatten)) UnkElement_71005499f8* fn_71005499f8(base::global::CRntVector<UnkRecord_b0194>* self,
+                                                              u32 index) {
+    return &reinterpret_cast<base::global::CRntVector<UnkElement_71005499f8>*>(self)->GrowAt(index);
 }
 
 // GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
@@ -56,15 +44,17 @@ __attribute__((flatten)) UnkMsg_b0194* fn_710054cdac(base::global::CRntVector<Un
     return &self->GrowAt(index);
 }
 
-base::global::CRntVector<UnkRecord_b0194>* fn_7100563f88(base::global::CRntVector<UnkRecord_b0194>* self,
-                                                const base::global::CRntVector<UnkRecord_b0194>* other) {
+base::global::CRntVector<UnkRecord_b0194>* fn_7100563f88(base::global::CRntVector<UnkRecord_b0194>* self_,
+                                                         const base::global::CRntVector<UnkRecord_b0194>* other_) {
+    auto* self = reinterpret_cast<base::global::CRntVector<UnkElement_71005499f8>*>(self_);
+    auto* other = reinterpret_cast<const base::global::CRntVector<UnkElement_71005499f8>*>(other_);
     if (self != other) {
         self->Clear();
         self->Reserve(other->capacity);
-        for (const UnkRecord_b0194 *it = other->data, *end = other->data + other->count; it != end; ++it)
+        for (const UnkElement_71005499f8 *it = other->data, *end = other->data + other->count; it != end; ++it)
             self->PushBackCopy(*it);
     }
-    return self;
+    return self_;
 }
 
 using base::global::CFilePathStrId;

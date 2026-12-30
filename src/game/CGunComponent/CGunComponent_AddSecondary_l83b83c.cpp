@@ -12,28 +12,16 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CGun.h"
 #include "game/UnkStrIdHandle.h"
+#include "game/UnkStrIdHandleBox_7100ae986c.h"
 #include "game/UnkTU83.h"
 #include "types.h"
 
 using base::global::CRntVector;
 using base::global::CStrId;
 
-void fn_7100ae986c(UnkStrIdHandle* self, const CStrId& id);
-
-// A handle built in place from an id by fn_7100ae986c, released when it goes out of scope.
-class UnkStrIdHandleTemp_l83b83c {
-public:
-    explicit UnkStrIdHandleTemp_l83b83c(const CStrId& id) { fn_7100ae986c(get(), id); }
-    ~UnkStrIdHandleTemp_l83b83c() { get()->id.~CStrId(); }
-    UnkStrIdHandle* get() { return reinterpret_cast<UnkStrIdHandle*>(storage); }
-
-private:
-    alignas(UnkStrIdHandle) char storage[sizeof(UnkStrIdHandle)];
-};
-
 // Sets a handle field to the handle for `id`.
 inline void SetHandle_l83b83c(UnkStrIdHandle& dst, const CStrId& id) {
-    UnkStrIdHandleTemp_l83b83c handle(id);
+    UnkStrIdHandleBox_7100ae986c handle(id);
     dst.id = handle.get()->id;
     dst.field_0x8 = handle.get()->field_0x8;
 }

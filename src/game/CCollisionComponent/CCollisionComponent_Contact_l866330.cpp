@@ -6,32 +6,16 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCollisionComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkComponentHolder_7100865d38.h"
 #include "game/UnkObjectArray_7100865d38.h"
 #include "types.h"
 
 using base::reflection::CType;
 using base::reflection::ReflectedObject;
 
-struct UnkCollider_l866330 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual u32 vf_0x58();
-    u8 unk_0x8[0x8];
-    ReflectedObject* component;  // 0x10
-};
-
 struct UnkColliderRef_l866330 {
     u8 unk_0x0[0x10];
-    UnkCollider_l866330* collider;  // 0x10
+    UnkComponentHolder_7100865d38* collider;  // 0x10
 };
 
 struct UnkCollisionPair_l866330 {
@@ -75,7 +59,7 @@ static inline UnkAnimationComponent* Animation(ReflectedObject* component) {
 }
 
 // Whether `self`'s actor ignores `other` by its collision-mask track.
-static inline bool Ignores(UnkCollider_l866330* self, UnkCollider_l866330* other) {
+static inline bool Ignores(UnkComponentHolder_7100865d38* self, UnkComponentHolder_7100865d38* other) {
     ReflectedObject* component = self->component;
     if (!component || !IsCollisionComponent(component))
         return false;
@@ -94,8 +78,8 @@ static inline bool Ignores(UnkCollider_l866330* self, UnkCollider_l866330* other
 
 u32 fn_7100866330(UnkCollisionFilters_l866330* self, UnkCollisionPair_l866330* pair) {
     if (pair) {
-        UnkCollider_l866330* a = pair->second ? pair->second->collider : nullptr;
-        UnkCollider_l866330* b = pair->first ? pair->first->collider : nullptr;
+        UnkComponentHolder_7100865d38* a = pair->second ? pair->second->collider : nullptr;
+        UnkComponentHolder_7100865d38* b = pair->first ? pair->first->collider : nullptr;
         if (a && b) {
             if (Ignores(a, a) || Ignores(b, a))
                 return 1;

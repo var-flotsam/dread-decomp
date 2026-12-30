@@ -3,12 +3,12 @@
 // record that holds two arrays and a map of ids, a vector of path ids, and the reflected copies of take
 // records read from a direct or an indirect source.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "game/UnkElem40Array_b42a3.h"
 #include "game/UnkElem40_b42a3.h"
 #include "game/UnkElemA0Array_b42a3.h"
+#include "game/UnkElemA0_b42a3.h"
 #include "game/UnkPathArray_b239.h"
 #include "game/UnkTU2200.h"
 #include "game/UnkTU83.h"
@@ -155,25 +155,6 @@ UnkPathArray_b239* fn_7100c8cc78(UnkPathArray_b239* self, const UnkPathArray_b23
     }
     return self;
 }
-
-using UnkIdArray_b239 = base::global::CRntSmallDictionary<CStrId, u32>;
-
-struct UnkElemA0_b42a3 {
-    CStrId field_0x0;
-    CFilePathStrId field_0x8;
-    CStrId field_0x10;
-    CStrId field_0x18;
-    u16 field_0x20;
-    u32 field_0x24;
-    UnkIdArray_b239 field_0x28;
-    u64 field_0x50;
-    CStrId field_0x58;
-    CStrId field_0x60;
-    u32 field_0x68;
-    UnkCutSceneRecordArrays_lc8bec8 field_0x70;
-    CFilePathStrId field_0x98;
-};
-static_assert(sizeof(UnkElemA0_b42a3) == 0xa0, "UnkElemA0_b42a3 layout");
 
 struct UnkKeyedStrIds;
 

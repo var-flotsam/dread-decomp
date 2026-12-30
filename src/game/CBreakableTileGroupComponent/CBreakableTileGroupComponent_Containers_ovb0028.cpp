@@ -15,6 +15,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CBreakableTileGroupComponent.h"
+#include "game/UnkBreakablePart.h"
 #include "game/UnkTileElem_ovb0028.h"
 #include "game/UnkTileStatesMap_ovb0028.h"
 #include "game_s2/UnkOwnedList.h"
@@ -28,15 +29,8 @@ template <> base::reflection::CType base::reflection::TypeObject<EBreakableTileT
 
 // ---- CRntVector<STileInfo> ----
 
-struct UnkTileState_ovb0028 {
-    void** vtable;
-    u8 pad_0x8[0x38];
-
-    void vf_0x0() { reinterpret_cast<void (*)(UnkTileState_ovb0028*)>(vtable[0])(this); }
-};
-
 struct UnkTileStateArray_ovb0028 {
-    UnkTileState_ovb0028* data;     // 0x0
+    UnkBreakablePart* data;         // 0x0
     u32 count;                      // 0x8
     u32 capacity;                   // 0xc
     u32 step;                       // 0x10
@@ -48,7 +42,7 @@ struct UnkTileStateArray_ovb0028 {
         if (data) {
             for (u64 i = 0; i < count; ++i)
                 data[i].vf_0x0();
-            UnkTileState_ovb0028* p = data;
+            UnkBreakablePart* p = data;
             count = 0;
             allocator->Free(p);
             capacity = 0;

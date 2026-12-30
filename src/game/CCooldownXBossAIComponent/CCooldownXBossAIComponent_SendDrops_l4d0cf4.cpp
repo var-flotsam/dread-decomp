@@ -8,8 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCooldownXBossAIComponent.h"
 #include "game/UnkActionSend.h"
-#include "game/UnkCooldownXMsgEntry_ovb0088.h"
-#include "game/UnkCooldownXMsgOwner_ovb0088.h"
+#include "game/UnkCooldownXMsgAI_ovb0088.h"
 #include "game/UnkCooldownXMsgTarget_ovb0088.h"
 #include "game/UnkTU341.h"
 #include "types.h"
@@ -74,24 +73,11 @@ struct UnkDropsState_l4d0cf4 {
 };
 static_assert(__builtin_offsetof(UnkDropsState_l4d0cf4, phase) == 0x600, "layout");
 
-// The component as CCooldownXBossAIComponent_Phases_ovb0088.cpp lays it out.
 struct UnkShakernautCtrl_b53;
-
-struct UnkCooldownXMsgAI_ovb0088 {
-    u8 pad_0x0[0x30];
-    UnkCooldownXMsgOwner_ovb0088* owner;  // 0x30
-    u8 pad_0x38[0x15130 - 0x38];
-    u8 entry_0x15130[0x15654 - 0x15130];
-    bool pending;  // 0x15654
-    UnkCooldownXMsgEntry_ovb0088* entries __attribute__((packed, aligned(4)));  // 0x15658
-    u8 pad_0x15660[8];
-    u32 count;  // 0x15668
-};
-static_assert(__builtin_offsetof(UnkCooldownXMsgAI_ovb0088, count) == 0x15668, "layout");
 
 // The drops' state, at +0x15150.
 static inline UnkDropsState_l4d0cf4* DropsState_l4d0cf4(UnkCooldownXMsgAI_ovb0088* self) {
-    return reinterpret_cast<UnkDropsState_l4d0cf4*>(&self->entry_0x15130[0x20]);
+    return reinterpret_cast<UnkDropsState_l4d0cf4*>(&self->field_0x15130[0x20]);
 }
 
 static inline u64 StartAction_l4d0cf4(const UnkDrop_l4d0cf4& drop, const UnkDropValues_l4d0cf4& values) {
@@ -140,7 +126,7 @@ static inline u64 IdleAction_l4d0cf4(u64 kind) {
 }
 
 void fn_71004d0cf4(UnkCooldownXMsgAI_ovb0088* self, bool start, bool own) {
-    UnkShakernautCtrl_b53* animation = self->owner->ctrl;
+    UnkShakernautCtrl_b53* animation = self->field_0x30->ctrl;
     if (!animation)
         return;
     UnkDropsState_l4d0cf4* state = DropsState_l4d0cf4(self);

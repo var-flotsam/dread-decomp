@@ -6,31 +6,12 @@
 #include "base/global/CRntVector.h"
 #include "game/CLightsDef.h"
 #include "game/UnkLightsArray_b42a3.h"
+#include "game/UnkLightsElem_7100d9b18c.h"
 #include "game/UnkLightsElem_b42a3.h"
-#include "game/UnkStrIdField.h"
-#include "game/UnkTU2528.h"
 #include "types.h"
 
-// The element's move constructor (src/game_aca57c/fn_7100d9b18c.cpp).
-struct UnkIdRecord60;
-
-struct UnkLightsRecord_ld9ec8c {
-    u8 pad_0x0[0x8];
-    UnkStrIdField field_0x8;
-    UnkStrIdField field_0x10;
-    u8 pad_0x18[0x48];
-
-    UnkLightsRecord_ld9ec8c(UnkLightsRecord_ld9ec8c&& other) {
-        fn_7100d9b18c(reinterpret_cast<UnkIdRecord60*>(this), reinterpret_cast<UnkIdRecord60*>(&other));
-    }
-    ~UnkLightsRecord_ld9ec8c() {
-        field_0x10.Release();
-        field_0x8.Release();
-    }
-};
-
-static inline UnkLightsRecord_ld9ec8c* Records(UnkLightsArray_b42a3* self) {
-    return reinterpret_cast<UnkLightsRecord_ld9ec8c*>(self->data);
+static inline UnkLightsElem_7100d9b18c* Records(UnkLightsArray_b42a3* self) {
+    return reinterpret_cast<UnkLightsElem_7100d9b18c*>(self->data);
 }
 
 // As src/game/CLightsDef/UnkEraseAtIter_A6_b67.cpp declares it: the same array.
@@ -40,11 +21,11 @@ struct UnkCollection_Lights_A6_b67;
 void fn_7100d9ec8c(UnkCollection_Lights_A6_b67* collection, u32 index) {
     UnkLightsArray_b42a3* self = reinterpret_cast<UnkLightsArray_b42a3*>(collection);
     if (index < self->count) {
-        Records(self)[index].~UnkLightsRecord_ld9ec8c();
+        Records(self)[index].~UnkLightsElem_7100d9b18c();
         for (u64 i = index; i < self->count - 1; ++i) {
-            UnkLightsRecord_ld9ec8c* at = &Records(self)[i];
-            new (at) UnkLightsRecord_ld9ec8c(static_cast<UnkLightsRecord_ld9ec8c&&>(at[1]));
-            (&Records(self)[i])[1].~UnkLightsRecord_ld9ec8c();
+            UnkLightsElem_7100d9b18c* at = &Records(self)[i];
+            new (at) UnkLightsElem_7100d9b18c(static_cast<UnkLightsElem_7100d9b18c&&>(at[1]));
+            (&Records(self)[i])[1].~UnkLightsElem_7100d9b18c();
         }
         self->count = self->count - 1;
     }

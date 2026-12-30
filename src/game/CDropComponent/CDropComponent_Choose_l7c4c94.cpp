@@ -15,6 +15,7 @@
 #include "game/UnkItemProperties.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkModeFlags.h"
+#include "game/UnkObject_71007c5544.h"
 #include "game/UnkTU695.h"
 #include "types.h"
 
@@ -37,16 +38,8 @@ void fn_71007c5544(UnkDropKinds_7c5544* drops, UnkActor* actor, const UnkDropReq
 UnkDropKind_l7c5754* fn_71007c5754(UnkDropKinds_l7c5754* self, UnkInventory* inventory, UnkDropLimits_l7c5754* limits,
                                    bool ignore_limits);
 
-struct UnkDropKind_l7c4c94 {
-    u8 pad_0x0[0x484];
-    f32 weight;
-
-    f32 GetWeight() const { return weight; }
-    void SetWeight(f32 value) { weight = value; }
-};
-
 struct UnkDropKinds_l7c4c94 {
-    UnkDropKind_l7c4c94* kinds[8];
+    UnkObject_71007c5544* kinds[8];
 };
 
 // The weights a drop starts from.

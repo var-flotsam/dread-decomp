@@ -2,6 +2,7 @@
 // the tunable set, only while "ExecutedCoolShinesparks" has nothing recorded under the actor's name.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/math/CVectorOps.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/CScenario.h"
@@ -12,6 +13,7 @@
 #include "types.h"
 
 using base::global::CStrId;
+using base::math::CVector3D;
 
 extern UnkPropertyEx<0x160> g_unk_71727594f8;  // "ExecutedCoolShinesparks"
 
@@ -38,17 +40,9 @@ struct UnkSparkState_l32edd0 {
     }
 };
 
-struct UnkSparkVec3_l32edd0 {
-    f32 x, y, z;
-    UnkSparkVec3_l32edd0(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkSparkVec3_l32edd0 operator+(const UnkSparkVec3_l32edd0& o) const {
-        return UnkSparkVec3_l32edd0(x + o.x, y + o.y, z + o.z);
-    }
-};
-
 struct UnkShinesparkCheck_l32edd0 {
     u8 pad_0x0[0x3ac];
-    UnkSparkVec3_l32edd0 dir;  // 0x3ac
+    CVector3D dir;  // 0x3ac
     u8 pad_0x3b8[0x448 - 0x3b8];
     CStrId name;          // 0x448
     u32 allowed_dirs;     // 0x450
@@ -66,7 +60,7 @@ static inline UnkSubId_7100fc4b34 SubId(UnkPropertyEx<0x160>& def, const CStrId&
 
 // The direction the stored aim points in, tilted up.
 static inline u32 AimDir(UnkShinesparkCheck_l32edd0* self) {
-    UnkSparkVec3_l32edd0 aim = self->dir + UnkSparkVec3_l32edd0(0.0f, 0.0f, 1.0f);
+    CVector3D aim = self->dir + CVector3D{0.0f, 0.0f, 1.0f};
     return fn_710032f678(reinterpret_cast<UnkShinespark_b56*>(self), reinterpret_cast<const UnkDirOut_b56*>(&aim));
 }
 

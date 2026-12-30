@@ -4,8 +4,6 @@
 // when both the owner's and the linked object's entries are found and neither is busy; then plays the
 // charge timeline and notifies itself (vtable slot 0x1f0).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include <atomic>
-
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
@@ -15,6 +13,7 @@
 #include "game/CTeamManager/CTunableTeamManager.h"
 #include "game/UnkActor.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkCountedObject_7100774318.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTU883.h"
 #include "game/UnkTimelineComponent.h"
@@ -45,13 +44,6 @@ struct UnkBossActor_l897d08 {
 struct UnkBossHolder_l897d08 {
     u8 pad_0x0[0x10];
     UnkBossActor_l897d08* actor;  // 0x10
-};
-
-// The object a link refers to, while it lives; other threads may clear it.
-struct UnkLinked_l897d08 : base::RefCounted {
-    std::atomic<u64> object;  // 0x10
-
-    u64 Object() const { return object.load(std::memory_order_relaxed); }
 };
 
 struct UnkShot_l897d08 {
@@ -166,12 +158,12 @@ static inline bool IsBusy(const char* entry) {
     return reinterpret_cast<const UnkWaterTriggerChange_la68480*>(entry)->active;
 }
 
-// The entry of what `link` refers to, or null.
+// The entry of what `link` refers to (while it lives), or null.
 static inline char* FindLinked(const base::CountedRef& link) {
-    const UnkLinked_l897d08* target = static_cast<const UnkLinked_l897d08*>(link.ptr);
-    if (!target || !target->Object())
+    const UnkCountedObject_7100774318<void>* target = static_cast<const UnkCountedObject_7100774318<void>*>(link.ptr);
+    if (!target || !target->Get())
         return nullptr;
-    return fn_71005c1008(target->Object());
+    return fn_71005c1008(reinterpret_cast<u64>(target->Get()));
 }
 
 bool fn_7100897d08(UnkHidrogigaActivator_l897d08* self, UnkShot_l897d08* shot) {

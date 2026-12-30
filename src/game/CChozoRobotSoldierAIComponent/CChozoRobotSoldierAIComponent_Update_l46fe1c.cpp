@@ -22,6 +22,7 @@
 #include "game/UnkMotionRule.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkObject_0x100.h"
+#include "game/UnkSoldierList.h"
 #include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTU1728.h"
@@ -120,16 +121,6 @@ struct UnkManagerView_l46fe1c {
 struct UnkRegistered_l46fe1c {
     u8 pad_0x0[0x18];
     UnkActor* actor;
-};
-struct UnkEntry_l46fe1c {
-    u8 pad_0x0[0x10];
-    UnkRegistered_l46fe1c* object;
-};
-struct UnkEntryList_l46fe1c {
-    UnkEntry_l46fe1c** data;
-    u32 count;
-    UnkEntry_l46fe1c** begin() { return data; }
-    UnkEntry_l46fe1c** end() { return data + count; }
 };
 
 struct UnkRobotSoldierState_l46fe1c {
@@ -302,10 +293,10 @@ void fn_710046fe1c(UnkRobotSoldierAI_l46fe1c* self, f32 dt) {
     }
 
     self->cells.count = 0;
-    auto* entries = reinterpret_cast<UnkEntryList_l46fe1c*>(
+    auto* entries = reinterpret_cast<UnkSoldierList*>(
         fn_7100de94cc(g_unk_7101d47310, reinterpret_cast<const u64*>(g_unk_71726cca00)));
-    for (UnkEntry_l46fe1c* entry : *entries) {
-        UnkRegistered_l46fe1c* object = entry ? entry->object : nullptr;
+    for (UnkSoldierEntry* entry : *entries) {
+        UnkRegistered_l46fe1c* object = entry ? static_cast<UnkRegistered_l46fe1c*>(entry->ai) : nullptr;
         if (reinterpret_cast<UnkRobotSoldierAI_l46fe1c*>(object) == self || !object->actor)
             continue;
         auto* other = reinterpret_cast<UnkOtherMovement_l46fe1c*>(

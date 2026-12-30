@@ -5,19 +5,15 @@
 
 #include "base/UnkDestructors.h"
 #include "base/file/CFileCacheDevice.h"
+#include "base/file/UnkObject_7101a1aeb0.h"
 #include "types.h"
 
 extern char unk_7101a1aeb0[];
 
-struct UnkObject_7100086d7c {
-    char* vtable;
-    base::UnkStrIdMember id;
-    u64 field_0x10;
-    u8 member_0x18[0x98];
-    u8 member_0xb0[0x8];
-};
+struct UnkObject_7100086d7c;
 
-void CFileCacheDevice_Destroy(UnkObject_7100086d7c* self) {
+void CFileCacheDevice_Destroy(UnkObject_7100086d7c* object) {
+    auto* self = reinterpret_cast<UnkObject_7101a1aeb0*>(object);
     self->vtable = unk_7101a1aeb0 + 0x10;
     fn_7100085d8c(self->member_0xb0);
     fn_7100085d68(self->member_0xb0);

@@ -11,6 +11,7 @@
 #include "game/CDizzeanSwarmControllerComponent.h"
 #include "game/StartColorFadeFromToOverTime.h"
 #include "game/UnkRedenkiBillboard.h"
+#include "game/UnkRedenkiSubList_ovb0084.h"
 #include "game/UnkTU1159.h"
 #include "game/UnkTU2560.h"
 #include "game/UnkTU54.h"
@@ -19,36 +20,6 @@
 
 using base::math::CVector3D;
 using base::reflection::CClass;
-
-// The layout of a base::global::CRntVector, freed in place.
-struct UnkRedenkiSubList_ovb0084 {
-    void* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool growable;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    void Free() {
-        if (data) {
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
-
-// An array of those lists; growing it is out of line.
-struct UnkRedenkiSubLists_ovb0084 {
-    UnkRedenkiSubList_ovb0084* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool growable;
-    u32 flags;
-    base::IAllocator* allocator;
-};
 
 struct UnkRedenkiChain2_ovb0084 {
     u8 pad_0x0[0x10];

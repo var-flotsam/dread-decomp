@@ -32,6 +32,7 @@
 #include "game/CCharClassLiquidPoolComponent.h"
 #include "game/CLiquidSimulationComponent.h"
 #include "game/CPlayerInfo.h"
+#include "game/UnkAIComponent_71010ff50c.h"
 #include "game/UnkActor.h"
 #include "game/UnkCooldownManager_ldf2b68.h"
 #include "game/UnkGameManager.h"
@@ -440,13 +441,7 @@ struct UnkLiquidPoolActor_ovb0075 {
     u8 pad_0x0[0x1b5];
     bool field_0x1b5;
     u8 pad_0x1b6[0x8a];
-    struct UnkLiquidPoolActorPart_ovb0075* field_0x240;
-};
-
-struct UnkLiquidPoolActorPart_ovb0075 {
-    void** vtable;
-
-    bool vf_0x638() { return reinterpret_cast<bool (*)(UnkLiquidPoolActorPart_ovb0075*)>(vtable[0x638 / 8])(this); }
+    UnkAIComponent_71010ff50c* field_0x240;
 };
 
 struct UnkLiquidPoolMover_ovb0075 {
@@ -471,9 +466,9 @@ void fn_7100901dd4(UnkLiquidPoolComponent_ovb0075* self, UnkLiquidPoolActor_ovb0
         mover->vf_0x2f0(pos);
         SetRatio(self, &pos->x, 6, true);
         fn_71009014a8(self, *pos);
-    } else if (UnkLiquidPoolActorPart_ovb0075* part = actor->field_0x240) {
-        if (part->vf_0x638())
-            fn_71010ff50c(part, false, false);
+    } else if (UnkAIComponent_71010ff50c* ai = actor->field_0x240) {
+        if (ai->vf_0x638())
+            fn_71010ff50c(reinterpret_cast<UnkLiquidPoolActorPart_ovb0075*>(ai), false, false);
     }
 }
 

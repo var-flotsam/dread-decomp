@@ -1,28 +1,12 @@
 // Unit 2506: tells whether the group kept for one object (looked up through its weak handle) holds a
 // record whose first reference points at a second object.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkHeldHandle.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-// A counted reference to a weak handle; two of them are equal when they reach the same object.
-struct UnkWeakRef_ld48698 {
-    WeakHandle* handle;
-
-    explicit UnkWeakRef_ld48698(WeakHandle* h) : handle(h) {
-        if (handle)
-            ++handle->ref_count;
-    }
-    ~UnkWeakRef_ld48698() {
-        if (handle) {
-            if (--handle->ref_count == 0)
-                handle->vf_0x10();
-        }
-    }
-    UnkWeakTarget* Get() const { return handle ? handle->target : nullptr; }
-};
-
 struct UnkSlotRecord_ld48698 {
-    UnkWeakRef_ld48698 refs[5];
+    UnkHeldHandle refs[5];
     u8 pad_0x28[0x48];
 };
 static_assert(sizeof(UnkSlotRecord_ld48698) == 0x70);
@@ -46,21 +30,22 @@ struct UnkSlotGroup_ld48698 {
 };
 static_assert(sizeof(UnkSlotGroup_ld48698) == 0x3804);
 
-// Groups keyed by a weak reference, in two parallel arrays.
+// Groups keyed by a counted reference to a weak handle, in two parallel arrays; two keys are equal when they
+// reach the same object.
 struct UnkGroupMap_ld48698 {
     UnkSlotGroup_ld48698* groups;
-    UnkWeakRef_ld48698* keys;
+    UnkHeldHandle* keys;
     u32 count;
 
     UnkSlotGroup_ld48698* End() { return &groups[count]; }
-    UnkSlotGroup_ld48698* Find(const UnkWeakRef_ld48698& key) {
+    UnkSlotGroup_ld48698* Find(const UnkHeldHandle& key) {
         for (u32 i = 0; i < count; ++i) {
             if (keys[i].Get() == key.Get())
                 return &groups[i];
         }
         return End();
     }
-    bool Has(const UnkWeakRef_ld48698& key) { return Find(key) != End(); }
+    bool Has(const UnkHeldHandle& key) { return Find(key) != End(); }
 };
 
 struct UnkOwner_ld48698 {
@@ -69,7 +54,7 @@ struct UnkOwner_ld48698 {
 };
 
 bool fn_7100d48698(UnkOwner_ld48698* self, UnkWeakTarget* owner, UnkWeakTarget* wanted) {
-    UnkWeakRef_ld48698 key(GetWeakHandle(owner));
+    UnkHeldHandle key(GetWeakHandle(owner));
     if (!self->map.Has(key))
         return false;
     UnkSlotGroup_ld48698& group = *self->map.Find(key);
