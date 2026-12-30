@@ -21,6 +21,7 @@
 #include "game/CFXComponent.h"
 #include "game/CFrozenComponent.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkCallbackSetVector.h"
@@ -123,15 +124,6 @@ extern char g_unk_7172a062e8[] __attribute__((visibility("hidden")));
 struct UnkPart;
 struct UnkFrostbiteComponent;
 
-struct UnkAIOwnerC_b0144 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* field_0x220;
-    u8 pad_0x228[0x58];
-    UnkObject* field_0x280;
-    u8 pad_0x288[0x40];
-    UnkSwitchObject* field_0x2c8;
-};
-
 struct UnkAICfgSub_b0144 {
     u8 pad_0x0[0x10];
     const char* field_0x10;
@@ -148,7 +140,7 @@ struct UnkAICfg_b0144 {
 
 struct UnkAIC_b0144 {
     u8 pad_0x0[0x30];
-    UnkAIOwnerC_b0144* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x1610 - 0x38];
     UnkAICfg_b0144* cfg;  // 0x1610
     u8 pad_0x1618[0x179c - 0x1618];
@@ -167,17 +159,17 @@ struct UnkAIFx_b0144 {
 };
 
 void fn_71011048c0(UnkAIC_b0144* self) {
-    UnkAnimationComponent* track = self->owner->field_0x220;
+    UnkAnimationComponent* track = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (track && fn_710117b348(track, fn_7100cfd428())) {
-        if (!self->owner->field_0x2c8 || !fn_71007f9f20(self->owner->field_0x2c8) ||
-            fn_71007f9fd0(reinterpret_cast<UnkFrostbiteComponent*>(self->owner->field_0x2c8))) {
+        if (!self->owner->field_0x2c8 || !fn_71007f9f20(static_cast<UnkSwitchObject*>(self->owner->field_0x2c8)) ||
+            fn_71007f9fd0(static_cast<UnkFrostbiteComponent*>(self->owner->field_0x2c8))) {
             fn_710110cacc(self);
             return;
         }
     }
     if (self->field_0x179c) {
         self->field_0x179c = false;
-        UnkObject* world = self->owner->field_0x280;
+        UnkObject* world = static_cast<UnkObject*>(self->owner->field_0x280);
         if (UnkComponent* fx = reinterpret_cast<UnkComponent*>(fn_7101152b90(reinterpret_cast<UnkWorld*>(world),
                                                                              EffectKey()))) {
             u8 kind = reinterpret_cast<UnkAIFx_b0144*>(fx)->field_0xb;
@@ -197,7 +189,7 @@ void fn_710110cacc(UnkAIC_b0144* self) {
     if (self->field_0x179c)
         return;
     self->field_0x179c = true;
-    UnkObject* world = self->owner->field_0x280;
+    UnkObject* world = static_cast<UnkObject*>(self->owner->field_0x280);
     UnkComponent* fx = reinterpret_cast<UnkComponent*>(fn_7101152b90(reinterpret_cast<UnkWorld*>(world), EffectKey()));
     if (!fx) {
         char* effect = fn_71011520a8(reinterpret_cast<char*>(world), 0, g_unk_7172a062e8, 1);

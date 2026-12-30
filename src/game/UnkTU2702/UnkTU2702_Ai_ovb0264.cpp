@@ -51,13 +51,6 @@ struct UnkAICtx_e {
     u8 pad_0x494[8];
     bool field_0x49c;
 };
-struct UnkAIActor_e {
-    u8 pad_0x0[0x218];
-    void* field_0x218;
-    UnkAnimationComponent* field_0x220;
-    u8 pad_0x228[0xa0];
-    void* field_0x2c8;
-};
 struct UnkAIState_e {
     union {
         f32 f;
@@ -72,7 +65,7 @@ struct UnkAIState_e {
 struct UnkAIOwner_e {
     UnkAIVtbl_e* vtbl;
     u8 pad_0x8[0x28];
-    UnkAIActor_e* actor;
+    UnkActor* actor;
     u8 pad_0x38[6];
     bool field_0x3e;
     u8 pad_0x3f[0x1610 - 0x3f];
@@ -88,7 +81,8 @@ void fn_710110603c(UnkAIOwner_e* self) {
     if (!self->field_0x3e) {
         if (!s->field_0x8) {
             void* comp = self->actor->field_0x2c8;
-            if ((!comp || !fn_71007f9f20(comp) || fn_71007f9fd0(reinterpret_cast<UnkFrostbiteComponent*>(comp))) && fn_7100d7bea0(reinterpret_cast<UnkActor*>(self->actor), false)) {
+            if ((!comp || !fn_71007f9f20(comp) || fn_71007f9fd0(reinterpret_cast<UnkFrostbiteComponent*>(comp))) &&
+                fn_7100d7bea0(self->actor, false)) {
                 self->field_0x3e = true;
                 self->vtbl->vf_0x430(self);
                 UnkAICtx_e* ctx = self->field_0x1610;
@@ -98,8 +92,8 @@ void fn_710110603c(UnkAIOwner_e* self) {
                 void* c218 = self->actor->field_0x218;
                 if (c218 && fn_71010cc3a4(c218) == 4) {
                     s->field_0xa = true;
-                    if (UnkAIActor_e* a = self->actor) {
-                        UnkAnimationComponent* c = a->field_0x220;
+                    if (UnkActor* a = self->actor) {
+                        UnkAnimationComponent* c = static_cast<UnkAnimationComponent*>(a->field_0x220);
                         if (c && fn_710117b348(c, fn_7100bf4588()))
                             s->field_0xb = true;
                     }
@@ -253,19 +247,15 @@ struct UnkSpeedMap_h {
     u32 count;
     u32 bucket_count;
 };
-struct UnkSpeedOwner_h {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* field_0x220;
-};
 struct UnkSpeedSelf_h {
     u8 pad_0x0[0x30];
-    UnkSpeedOwner_h* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x144c8 - 0x38];
     UnkSpeedMap_h map;
 };
 
 f32 fn_71010ff140(UnkSpeedSelf_h* self) {
-    UnkAnimationComponent* anim = self->owner->field_0x220;
+    UnkAnimationComponent* anim = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!anim)
         return -1.0f;
     CStrId id(*fn_7101177ae8(anim, 0xf4061ff25a2163d6));
@@ -368,13 +358,9 @@ struct UnkLinkTarget_l {
     u8 pad_0x0[0x30];
     UnkLinkOwner_l* field_0x30;
 };
-struct UnkLinkActor_l {
-    u8 pad_0x0[0x240];
-    UnkLinkTarget_l* field_0x240;
-};
 struct UnkLinkSelf_l {
     u8 pad_0x0[0x30];
-    UnkLinkActor_l* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x1618 - 0x38];
     u32 count;  // 0x1618
     u8 entries[8];  // 0x161c
@@ -392,7 +378,7 @@ void fn_7101104f9c(u8* raw) {
     UnkLinkSelf_l* self = reinterpret_cast<UnkLinkSelf_l*>(raw);
     self->field_0x17a1 = true;
     u8* link = self->field_0x17a8;
-    UnkLinkTarget_l* next = self->owner->field_0x240;
+    UnkLinkTarget_l* next = static_cast<UnkLinkTarget_l*>(self->owner->field_0x240);
     UnkLinkTarget_l*& cur = self->field_0x17f0;
     if (cur) {
         if (UnkLinkOwner_l* o = cur->field_0x30) {
@@ -719,12 +705,6 @@ struct UnkFlyAiObj_z {
     u8 field_0x198;
     const base::reflection::CClass* vf_0x0() { return reinterpret_cast<const base::reflection::CClass* (*)(UnkFlyAiObj_z*)>(vtable[0])(this); }
 };
-struct UnkFlyActor_z {
-    u8 pad_0x0[0x38];
-    u8 xform[0x30];
-    u8 pad_0x68[0x188];
-    void* field_0x1f0;  // 0x1f0 (placeholder position)
-};
 struct UnkFlyAI_z {
     void** vtable;
     u8 pad_0x8[8];
@@ -743,7 +723,7 @@ void fn_7101107e94(UnkFlyAI_z* self, void* arg) {
     if (cfg->field_0x141) {
         UnkAnimationComponent* comp = static_cast<UnkAnimationComponent*>(self->actor->field_0x220);
         if (comp && fn_710117b348(comp, fn_7100cf96a8())) {
-            if (reinterpret_cast<UnkFlyActor_z*>(self->actor)->field_0x1f0)
+            if (self->actor->field_0x1f0)
                 fn_7101108004(reinterpret_cast<UnkAIBB_b0144*>(self), arg);
         }
     }

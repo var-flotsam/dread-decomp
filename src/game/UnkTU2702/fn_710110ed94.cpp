@@ -70,11 +70,6 @@ struct UnkFxPart_l10ed94 {
     UnkFxModel_l10ed94* model;  // 0x150
 };
 
-struct UnkDeathPlayer_l10ed94 {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;
-};
-
 struct UnkDeathAI_l10ed94 {
     u8 pad_0x0[0x30];
     UnkActor* owner;
@@ -159,10 +154,10 @@ void fn_710110ed94(UnkDeathAI_l10ed94* self) {
         u64 melee = StringCrc64("deathparticles_melee", 20);
         if (fx.name.data->Key() != melee)
             continue;
-        auto* player = reinterpret_cast<UnkDeathPlayer_l10ed94*>(fn_7100dec788(g_unk_7101d47310));
+        auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
         if (!player)
             continue;
-        UnkInventory* inventory = player->inventory;
+        UnkInventory* inventory = player->field_0x270;
         if (!inventory)
             continue;
         f32 varia = fn_7101142928(inventory, ItemId(g_unk_717275a498));

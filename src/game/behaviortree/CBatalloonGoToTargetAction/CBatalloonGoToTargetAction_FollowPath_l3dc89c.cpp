@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkFollowPathRequest.h"
 #include "game/behaviortree/CFlyingFollowPathAction.h"
 #include "game_s2/UnkParams.h"
@@ -208,13 +209,6 @@ struct UnkNavigation_l3dc89c {
     ReflectedObject* char_class;  // 0x10
 };
 
-struct UnkBatalloonOwner_l3dc89c {
-    u8 pad_0x0[0x218];
-    UnkMovement_l3dc89c* movement;  // 0x218
-    u8 pad_0x220[0x20];
-    UnkAIComponent* ai;  // 0x240
-};
-
 struct UnkPath_l3dc89c {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -225,7 +219,7 @@ struct UnkPath_l3dc89c {
 
 struct UnkBatalloonGoToTarget_l3dc89c {
     u8 pad_0x0[0x18];
-    UnkBatalloonOwner_l3dc89c* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0xc];
     f32 fAcceleration;  // 0x2c
     f32 speed;          // 0x30
@@ -250,13 +244,13 @@ static inline void SetVector(UnkRequestVector& option, CVector3D value) {
 }
 
 bool fn_71003dc89c(UnkBatalloonGoToTarget_l3dc89c* self) {
-    UnkAIComponent* ai = self->owner->ai;
+    UnkAIComponent* ai = static_cast<UnkAIComponent*>(self->owner->field_0x240);
     auto* navigation = ai ? reinterpret_cast<UnkNavigation_l3dc89c*>(fn_71010fccf8(ai)) : nullptr;
     ReflectedObject* object = navigation ? navigation->char_class : nullptr;
     auto* navigation_class = object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71006f5fbc())
                                  ? static_cast<UnkNavigationClass_l3dc89c*>(object)
                                  : nullptr;
-    UnkMovement_l3dc89c* movement = self->owner->movement;
+    UnkMovement_l3dc89c* movement = static_cast<UnkMovement_l3dc89c*>(self->owner->field_0x218);
     object = movement ? movement->char_class : nullptr;
     auto* movement_class = object && fn_710009d50c(object->refl_GetDynamicClass(), fn_710095629c())
                                ? static_cast<UnkMovementClass_l3dc89c*>(object)

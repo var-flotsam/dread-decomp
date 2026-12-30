@@ -187,15 +187,9 @@ struct UnkTrackedVtbl_b0193 {
 struct UnkTracked_b0193 {
     UnkTrackedVtbl_b0193* vtbl;
 };
-struct UnkChaseOwner_b0193 {
-    u8 unk_0x0[0x1f8];
-    UnkTracked_b0193* field_0x1f8;
-    u8 unk_0x200[0x220 - 0x200];
-    UnkAnimationComponent* field_0x220;
-};
 struct UnkChaseAI_b0193 {
     u8 unk_0x0[0x30];
-    UnkChaseOwner_b0193* field_0x30;
+    UnkActor* field_0x30;
     u8 unk_0x38[0x1260 - 0x38];
     CBlackboard field_0x1260;
     u8 unk_0x1350[0x29418 - 0x1350];
@@ -215,14 +209,14 @@ bool fn_71005579b0(UnkChaseAI_b0193* self, UnkChaseArgs_b0193* args) {
     bool ready = false;
     if (fn_7101110268(reinterpret_cast<UnkTrackSelf2_b0143*>(self)) && !self->field_0x2a6f0)
         ready = self->field_0x2a258 == 0;
-    UnkAnimationComponent* track = self->field_0x30->field_0x220;
+    UnkAnimationComponent* track = static_cast<UnkAnimationComponent*>(self->field_0x30->field_0x220);
     if (track) {
         if (!(ready & !fn_710117b348(track, fn_7100c18138())))
             return false;
     } else if (!ready) {
         return false;
     }
-    UnkTracked_b0193* tracked = self->field_0x30->field_0x1f8;
+    UnkTracked_b0193* tracked = static_cast<UnkTracked_b0193*>(self->field_0x30->field_0x1f8);
     UnkNavMeshCell* cell;
     if (!(tracked && (cell = tracked->vtbl->vf_0x2d0(tracked)) && fn_71002b005c(cell))) {
         if (fn_710002fb70(self->field_0x29418))

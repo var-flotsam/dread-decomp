@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/math/CVector.h"
 #include "game/CBlackboard.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU500.h"
 #include "game/UnkTU85.h"
@@ -76,14 +77,9 @@ struct UnkBehaviorAI_ovb0265 : UnkBehaviorObject_ovb0265 {
     CBlackboard blackboard;  // 0x1260
 };
 
-struct UnkBehaviorActor_ovb0265 {
-    u8 pad_0x0[0x240];
-    UnkBehaviorAI_ovb0265* ai;
-};
-
 struct UnkBehavior_ovb0265 {
     u8 pad_0x0[0x18];
-    UnkBehaviorActor_ovb0265* actor;
+    UnkActor* actor;
 };
 
 template <auto Type>
@@ -106,8 +102,8 @@ struct UnkSelf;
 
 bool fn_7100394e2c(UnkSelf* behavior, UnkBehaviorName_ovb0265* name, f32* out) {
     UnkBehavior_ovb0265* self = reinterpret_cast<UnkBehavior_ovb0265*>(behavior);
-    UnkBehaviorActor_ovb0265* actor = self->actor;
-    UnkBehaviorAI_ovb0265* ai = actor ? actor->ai : nullptr;
+    UnkActor* actor = self->actor;
+    UnkBehaviorAI_ovb0265* ai = actor ? static_cast<UnkBehaviorAI_ovb0265*>(actor->field_0x240) : nullptr;
     if (ai) {
         if (CBlackboard::CSection* section = fn_7101047270(&ai->blackboard, g_unk_71726b7cb8)) {
             if (fn_7100395b34(section, name, out))
@@ -127,8 +123,8 @@ bool fn_7100394e2c(UnkSelf* behavior, UnkBehaviorName_ovb0265* name, f32* out) {
 bool fn_7100394bdc(UnkSelf* behavior, UnkBehaviorName_ovb0265* name, bool* out, const base::global::CStrId* section,
                    bool global) {
     UnkBehavior_ovb0265* self = reinterpret_cast<UnkBehavior_ovb0265*>(behavior);
-    UnkBehaviorActor_ovb0265* actor = self->actor;
-    UnkBehaviorAI_ovb0265* ai = actor ? actor->ai : nullptr;
+    UnkActor* actor = self->actor;
+    UnkBehaviorAI_ovb0265* ai = actor ? static_cast<UnkBehaviorAI_ovb0265*>(actor->field_0x240) : nullptr;
     CBlackboard* board;
     if (global) {
         board = &g_unk_7101d47310->field_0x968;
@@ -161,8 +157,8 @@ UnkEnumType* fn_710009ffd4();
 
 bool CBehavior_ReadStringProperty(UnkSelf* behavior, UnkBehaviorName_ovb0265* name, CRntString* out) {
     UnkBehavior_ovb0265* self = reinterpret_cast<UnkBehavior_ovb0265*>(behavior);
-    UnkBehaviorActor_ovb0265* actor = self->actor;
-    UnkBehaviorAI_ovb0265* ai = actor ? actor->ai : nullptr;
+    UnkActor* actor = self->actor;
+    UnkBehaviorAI_ovb0265* ai = actor ? static_cast<UnkBehaviorAI_ovb0265*>(actor->field_0x240) : nullptr;
     if (ai) {
         if (CBlackboard::CSection* section = fn_7101047270(&ai->blackboard, g_unk_71726b7cb8)) {
             if (fn_7100395c38(section, name, out))
@@ -180,8 +176,8 @@ bool CBehavior_ReadStringProperty(UnkSelf* behavior, UnkBehaviorName_ovb0265* na
 // The same for a vector.
 bool CBehavior_LoadVector3DValue(UnkSelf* behavior, UnkBehaviorName_ovb0265* name, base::math::CVector3D* out) {
     UnkBehavior_ovb0265* self = reinterpret_cast<UnkBehavior_ovb0265*>(behavior);
-    UnkBehaviorActor_ovb0265* actor = self->actor;
-    UnkBehaviorAI_ovb0265* ai = actor ? actor->ai : nullptr;
+    UnkActor* actor = self->actor;
+    UnkBehaviorAI_ovb0265* ai = actor ? static_cast<UnkBehaviorAI_ovb0265*>(actor->field_0x240) : nullptr;
     if (ai) {
         if (CBlackboard::CSection* section = fn_7101047270(&ai->blackboard, g_unk_71726b7cb8)) {
             if (fn_7100395d3c(section, reinterpret_cast<const CStrId*>(name), out))

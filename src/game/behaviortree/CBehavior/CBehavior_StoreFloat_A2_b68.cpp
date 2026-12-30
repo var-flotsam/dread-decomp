@@ -6,6 +6,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/UnkActor.h"
 #include "game/UnkTUProperty.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
@@ -16,14 +17,9 @@ struct UnkBehaviorAI_A2_b68 {
     CBlackboard blackboard;
 };
 
-struct UnkBehaviorActor_A2_b68 {
-    u8 pad_0x0[0x240];
-    UnkBehaviorAI_A2_b68* ai;
-};
-
 struct UnkBehavior_A2_b68 {
     u8 pad_0x0[0x18];
-    UnkBehaviorActor_A2_b68* actor;
+    UnkActor* actor;
 };
 
 // Signature as src/game/behaviortree/CStopWatchAction/fn_7100392704.cpp declares it.
@@ -32,8 +28,8 @@ struct UnkSelf;
 void fn_71003954fc(UnkSelf* behavior, void* record, f32 value) {
     UnkBehavior_A2_b68* self = reinterpret_cast<UnkBehavior_A2_b68*>(behavior);
     UnkPropertyName* name = static_cast<UnkPropertyName*>(record);
-    if (UnkBehaviorActor_A2_b68* actor = self->actor) {
-        if (UnkBehaviorAI_A2_b68* ai = actor->ai) {
+    if (UnkActor* actor = self->actor) {
+        if (UnkBehaviorAI_A2_b68* ai = static_cast<UnkBehaviorAI_A2_b68*>(actor->field_0x240)) {
             CBlackboard* blackboard = &ai->blackboard;
             if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
                 if (!blackboard->field_0xe8) {
@@ -51,8 +47,8 @@ void fn_71003954fc(UnkSelf* behavior, void* record, f32 value) {
 void fn_7100395474(UnkSelf* behavior, void* record, bool value) {
     UnkBehavior_A2_b68* self = reinterpret_cast<UnkBehavior_A2_b68*>(behavior);
     UnkPropertyName* name = static_cast<UnkPropertyName*>(record);
-    if (UnkBehaviorActor_A2_b68* actor = self->actor) {
-        if (UnkBehaviorAI_A2_b68* ai = actor->ai) {
+    if (UnkActor* actor = self->actor) {
+        if (UnkBehaviorAI_A2_b68* ai = static_cast<UnkBehaviorAI_A2_b68*>(actor->field_0x240)) {
             CBlackboard* blackboard = &ai->blackboard;
             if (CBlackboard::CSection* s = fn_71010472e0(blackboard, g_unk_71726b7cb8)) {
                 if (!blackboard->field_0xe8) {

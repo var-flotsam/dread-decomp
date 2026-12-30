@@ -10,6 +10,7 @@
 #include "base/math/UnkProjected2D.h"
 #include "game/CCharClassAIComponent.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkBlock_7100ebfa7c.h"
 #include "game/UnkMeshPlace_l54a3a8.h"
 #include "game/UnkNavMeshCell.h"
@@ -89,11 +90,6 @@ struct UnkSideQuery_l556e20 {
     void* data;  // 0x190
 };
 
-struct UnkEmmyActor_l556e20 {
-    u8 pad_0x0[0x218];
-    void* movement;  // 0x218
-};
-
 struct UnkEmmyMode_l556e20 {
     u32 active;
     u8 pad_0x4[0x10];
@@ -102,7 +98,7 @@ struct UnkEmmyMode_l556e20 {
 
 struct UnkEmmyAI_l556e20 {
     u8 pad_0x0[0x30];
-    UnkEmmyActor_l556e20* actor;  // 0x30
+    UnkActor* actor;  // 0x30
     u8 pad_0x38[0x14b48 - 0x38];
     UnkEmmyMode_l556e20 mode;  // 0x14b48
     u8 pad_0x14b60[0x29418 - 0x14b60];
@@ -151,7 +147,7 @@ void fn_7100556e20(UnkEmmyAI_l556e20* self, void* arg, UnkSideQuery_l556e20* que
             continue;
 
         const f32 sign = (edge->field_0x10 < 0.0f) - (edge->field_0x10 > 0.0f);
-        const f32 width = self->actor->movement ? fn_7100977b20(self->actor->movement) : -1.0f;
+        const f32 width = self->actor->field_0x218 ? fn_7100977b20(self->actor->field_0x218) : -1.0f;
         const UnkPoint_l54a3a8 across = UnkPoint_l54a3a8(1.0f, 0.0f) * sign;
         UnkSegment_7100ebfa7c segment(across + hit.point, across * 650.0f + hit.point);
         UnkBlock_7100ebfa7c result;

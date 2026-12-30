@@ -29,6 +29,7 @@
 #include "game/CInputComponent.h"
 #include "game/GUI/CLabel.h"
 #include "game/GUI/CPopUpComposition.h"
+#include "game/UnkActor.h"
 #include "game/UnkCallback_kr.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkFadeColor.h"
@@ -141,13 +142,6 @@ struct UnkMenuFlag_ovb0168 {
 struct UnkPlayerSub_ovb0168 {
     u8 pad_0x0[0x70];
     s32 state;  // 0x70
-};
-
-struct UnkPlayerInfo_ovb0168 {
-    u8 pad_0x0[0x1c0];
-    UnkPlayerSub_ovb0168* field_0x1c0;
-    u8 pad_0x1c8[0x10];
-    void* field_0x1d8;
 };
 
 struct UnkHostState_ovb0168 {
@@ -715,7 +709,7 @@ bool fn_710118a8d0(UnkPlacedObj* placed) {
     u8* state = g_unk_7101d47310->field_0x1040;
     if (fn_7101053a7c(state) || fn_7101053a0c(state))
         return false;
-    if (UnkPlayerInfo_ovb0168* player = reinterpret_cast<UnkPlayerInfo_ovb0168*>(fn_7100dec788(g_unk_7101d47310))) {
+    if (UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))) {
         void* object = player->field_0x1d8;
         if (object) {
             if (!fn_710024fbc8(object))
@@ -730,7 +724,7 @@ bool fn_710118a8d0(UnkPlacedObj* placed) {
             if (fn_71008723f4(object, &g_unk_7172a0b900.id))
                 return false;
         }
-        if (player->field_0x1c0 && player->field_0x1c0->state == 2)
+        if (player->field_0x1c0 && reinterpret_cast<UnkPlayerSub_ovb0168*>(player->field_0x1c0)->state == 2)
             return false;
     }
     if (!fn_7101196fd8(g_unk_7101d47330) && !reinterpret_cast<UnkHostState_ovb0168*>(g_unk_7101d47330)->field_0xb14)
