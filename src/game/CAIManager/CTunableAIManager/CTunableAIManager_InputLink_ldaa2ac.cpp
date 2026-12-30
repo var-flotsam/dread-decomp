@@ -5,6 +5,7 @@
 #include <initializer_list>
 
 #include "base/global/CStrId.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
@@ -79,11 +80,6 @@ struct UnkInputLink_daa2ac {
     UnkLinkActor_daa2ac* Actor() const { return owner ? owner->actor : nullptr; }
 };
 
-struct UnkLinkPlayer_daa2ac {
-    u8 unk_0x0[0x1d8];
-    void* input;
-};
-
 struct UnkAIManager_lda9f60;
 
 // CLEANUP(steering): padding: the unit's unwritten 72 bytes of statics between the list's guard and the list
@@ -94,9 +90,9 @@ void fn_7100daa2ac(UnkAIManager_lda9f60* manager, bool enable) {
     if (self->active == active)
         return;
     self->active = active;
-    auto* player = reinterpret_cast<UnkLinkPlayer_daa2ac*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (self->active) {
-        if (!player || !player->input)
+        if (!player || !player->field_0x1d8)
             return;
         UnkLinkActor_daa2ac* actor = self->Actor();
         fn_7100d7822c(reinterpret_cast<UnkActor_710023259c*>(player),

@@ -9,6 +9,7 @@
 #include "base/global/timeline/CEvent.h"
 #include "game/CAnimationComponent.h"
 #include "game/CChozoCommanderAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkIdTextData.h"
 #include "types.h"
@@ -56,14 +57,9 @@ struct UnkSendValue_l450c28 {
     explicit UnkSendValue_l450c28(f32 v) : field_0x0(0), field_0x4(1), value(v) {}
 };
 
-struct UnkCommanderOwner_l450c28 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct UnkCommanderAI_l450c28 {
     u8 pad_0x0[0x30];
-    UnkCommanderOwner_l450c28* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x15ec8];
     bool send_pending;  // 0x15f00
 };
@@ -73,7 +69,7 @@ void fn_7100450c28(UnkCommanderAI_l450c28* self) {
     if (!self->send_pending)
         return;
     self->send_pending = false;
-    UnkAnimationComponent* animation = self->owner->animation;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!animation)
         return;
     const u64 track = 0xf4061ff25a2163d6;

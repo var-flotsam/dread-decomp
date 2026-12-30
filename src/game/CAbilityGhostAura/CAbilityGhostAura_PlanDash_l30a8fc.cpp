@@ -19,6 +19,7 @@
 #include "game/CPlayerInfo.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/CSpecialEnergyComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAirRequest_B71a6.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -123,11 +124,6 @@ struct UnkAuraLink_l30a8fc {
     UnkAuraActor_l30a8fc* actor;  // 0x30
     u8 pad_0x38[0xb0];
     UnkAuraMeterHolder_l30a8fc* meters;  // 0xe8
-};
-
-struct UnkAuraPlayer_l30a8fc {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;  // 0x270
 };
 
 struct UnkGrappleHook_l30a8fc {
@@ -317,9 +313,9 @@ void fn_710030a8fc(UnkGhostAura_l30ba88* aura) {
     bool back = IsSteeringBack(game, self->direction);
     bool under_water = game->field_0xc8 != 0 || game->field_0x10c;
     bool has_suit = false;
-    auto* player = reinterpret_cast<UnkAuraPlayer_l30a8fc*>(fn_7100dec788(g_unk_7101d47310));
-    if (player && player->inventory)
-        has_suit = fn_71011428bc(player->inventory, ItemId(g_unk_717275a458));  // ITEM_GRAVITY_SUIT
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (player && player->field_0x270)
+        has_suit = fn_71011428bc(player->field_0x270, ItemId(g_unk_717275a458));  // ITEM_GRAVITY_SUIT
     if (!CanDash(has_suit, under_water)) {
         Refuse(self);
         return;

@@ -15,6 +15,7 @@
 #include "game/CAlternativeActionPlayerComponent.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkActionInsertRequest_71007121e0.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
@@ -130,14 +131,9 @@ void fn_710071263c(UnkAltActionArrays_A3_b74* arrays, u32 capacity) {
     self->capacity = capacity;
 }
 
-struct UnkAltOwner_ovb0115 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct UnkAltActionAbort_ovb0115 {
     u8 pad_0x0[0x30];
-    UnkAltOwner_ovb0115* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 // Asks the owner's CCharClassTweakAbortAlternativeActionTrack for an animation request and plays it.
@@ -145,13 +141,13 @@ void fn_7100711c88(UnkAltActionAbort_ovb0115* self) {
     ActionInsertRequest request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                 base::global::timeline::AllLayers().bits);
     UnkTrackQuery query = {fn_7100c5561c(), nullptr, -1.0f};
-    if (!fn_710117b08c(self->owner->animation, &query))
+    if (!fn_710117b08c(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), &query))
         return;
     // The abort track fills the request in.
     reinterpret_cast<UnkTrackRecord_ovb0082*>(query.result)->vf_0x18(&request);
     if (request.action == -1)
         return;
-    CAnimationComponent_SendActionRequestRecordToTrack(reinterpret_cast<UnkStruct_7101176ea8*>(self->owner->animation),
+    CAnimationComponent_SendActionRequestRecordToTrack(static_cast<UnkStruct_7101176ea8*>(self->owner->field_0x220),
                   reinterpret_cast<const UnkRequest_7101176ea8*>(&request), 0xf4061ff25a2163d6);
 }
 

@@ -12,11 +12,6 @@ struct UnkCommanderSlot_A2_b68 {
     void* holder;
 };
 
-struct UnkCommanderOwner_A2_b68 {
-    u8 pad_0x0[0x278];
-    UnkCommanderSlot_A2_b68* slot;
-};
-
 struct UnkCommanderTarget_A2_b68 {
     u8 pad_0x0[0x2f8];
     void* field_0x2f8;
@@ -24,7 +19,7 @@ struct UnkCommanderTarget_A2_b68 {
 
 struct UnkCommanderAI_A2_b68 {
     u8 pad_0x0[0x30];
-    UnkCommanderOwner_A2_b68* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x14bf0 - 0x38];
     u8 record[0x10];
 };
@@ -35,14 +30,14 @@ bool fn_710110c85c(UnkAIComponent* self);
 bool fn_71004532a4(UnkCommanderAI_A2_b68* self) {
     if (!fn_710110c85c(reinterpret_cast<UnkAIComponent*>(self)))
         return false;
-    UnkCommanderOwner_A2_b68* owner = self->owner;
-    UnkCommanderSlot_A2_b68* slot = owner->slot;
+    UnkActor* owner = self->owner;
+    UnkCommanderSlot_A2_b68* slot = reinterpret_cast<UnkCommanderSlot_A2_b68*>(owner->field_0x278);
     if (!slot)
         return true;
     if (slot->holder != self->record)
         return true;
     if (UnkCommanderTarget_A2_b68* target =
-            reinterpret_cast<UnkCommanderTarget_A2_b68*>(fn_7100d7c990(reinterpret_cast<UnkActor*>(owner)))) {
+            reinterpret_cast<UnkCommanderTarget_A2_b68*>(fn_7100d7c990(owner))) {
         if (void* p = target->field_0x2f8)
             return fn_710092b6f8(p);
     }

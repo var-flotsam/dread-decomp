@@ -15,6 +15,7 @@
 #include "game/CCameraBoundaryCtrl.h"
 #include "game/CCameraCtrl.h"
 #include "game/CInputComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBlock_71010ed98c.h"
 #include "game/UnkMask.h"
@@ -176,11 +177,6 @@ struct UnkAnimatedCameraEnd_b0101 {
 };
 static_assert(__builtin_offsetof(UnkAnimatedCameraEnd_b0101, field_0x5a0) == 0x5a0, "UnkAnimatedCameraEnd_b0101 layout");
 
-struct UnkPlayer_b0101 {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* input;  // 0x1d8
-};
-
 void fn_71010e917c(UnkAnimatedCameraEnd_b0101* self) {
     if (self->state == 2 && self->field_0x2a8) {
         if (self->field_0x2a0)
@@ -193,8 +189,8 @@ void fn_71010e917c(UnkAnimatedCameraEnd_b0101* self) {
     self->field_0x599 = false;
     self->field_0x59a = false;
     fn_710002fa90(self->field_0x5a8);
-    if (auto* player = reinterpret_cast<UnkPlayer_b0101*>(fn_7100dec788(g_unk_7101d47310))) {
-        if (UnkInputComponent* input = player->input)
+    if (auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))) {
+        if (UnkInputComponent* input = static_cast<UnkInputComponent*>(player->field_0x1d8))
             fn_7100872460(input, false, false, g_unk_7172a04768);
     }
     fn_71010edd64(reinterpret_cast<UnkGrabCameraCtrl*>(self));

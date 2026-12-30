@@ -8,6 +8,7 @@
 #include "base/global/CName.h"
 #include "game/CFXComponent.h"
 #include "game/CProjectileMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
@@ -16,13 +17,6 @@
 struct UnkSelf;
 struct UnkWorld;
 extern base::global::CStrId g_unk_71726cd560 __attribute__((visibility("hidden")));
-
-struct UnkRobotBeamOwner_b62a2 {
-    u8 pad_0x0[0x280];
-    UnkWorld* field_0x280;
-    u8 pad_0x288[0x2e8 - 0x288];
-    void* field_0x2e8;
-};
 
 struct UnkRobotBeamDef_b62a2 {
     u8 pad_0x0[0xd4];
@@ -33,7 +27,7 @@ struct UnkRobotBeamDef_b62a2 {
 
 struct UnkRobotBeam_b62a2 {
     u8 pad_0x0[0x30];
-    UnkRobotBeamOwner_b62a2* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x7c - 0x38];
     f32 field_0x7c;
     u8 pad_0x80[0x5d0 - 0x80];
@@ -58,7 +52,9 @@ void CChozoRobotSoldierBeamMovementComponent_Launch(UnkRobotBeam_b62a2* self) {
     if (self->charged)
         self->field_0x7c = self->field_0x5d0->field_0x134 / self->field_0x5d0->field_0xd4;
     fn_7100ac3880(reinterpret_cast<UnkSelf*>(self));
-    fn_710114fe8c(self->owner->field_0x280, base::global::CName("tail").hash, !self->charged, 0);
-    fn_710114fe8c(self->owner->field_0x280, base::global::CName("tail_charged").hash, self->charged, 0);
+    fn_710114fe8c(static_cast<UnkWorld*>(self->owner->field_0x280), base::global::CName("tail").hash, !self->charged,
+                  0);
+    fn_710114fe8c(static_cast<UnkWorld*>(self->owner->field_0x280), base::global::CName("tail_charged").hash,
+                  self->charged, 0);
     fn_7100de9540(g_unk_7101d47310, g_unk_71726cd560, reinterpret_cast<UnkWeakTarget*>(self));
 }

@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFXComponent.h"
 #include "game/UnkAcidBlobPart_ovb0135.h"
+#include "game/UnkActor.h"
 #include "game/UnkSwitchObject.h"
 #include "types.h"
 
@@ -13,14 +14,9 @@ struct UnkObject;
 // As src/game/CChozoWarriorXAIComponent/fn_710048ecbc.cpp declares them.
 struct UnkPart;
 
-struct UnkChozoCommanderAttackOwner_A2_b69 {
-    u8 pad_0x0[0x280];
-    UnkObject* field_0x280;
-};
-
 struct UnkChozoCommanderAttack_A2_b69 {
     u8 pad_0x0[0x8];
-    UnkChozoCommanderAttackOwner_A2_b69* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x28];
     bool field_0x38;
     u8 pad_0x39[0x7];
@@ -41,7 +37,7 @@ static inline UnkComponent* Find_A2_b69(UnkChozoCommanderAttack_A2_b69* self, Un
 }
 
 void CChozoCommanderAttack_SwitchOnPart(UnkChozoCommanderAttack_A2_b69* self) {
-    UnkObject* object = self->owner->field_0x280;
+    UnkObject* object = static_cast<UnkObject*>(self->owner->field_0x280);
     if (UnkComponent* component = Find_A2_b69(self, object)) {
         asm("" : "+r"(object));
         if (object) {

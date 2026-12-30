@@ -36,17 +36,6 @@ struct UnkAutsniperMovement_l3d3a74 {
     u8 field_0xa0c;
 };
 
-struct UnkAutsniperOwner_l3d3a74 {
-    u8 pad_0x0[0x38];
-    u8 transform[0xc];  // 0x38
-    u8 pad_0x44[0x218 - 0x44];
-    UnkAutsniperMovement_l3d3a74* movement;  // 0x218
-    UnkActorTarget* character;               // 0x220
-    void* model;                             // 0x228
-    u8 pad_0x230[0x10];
-    UnkAutsniperAI_l3d3a74* ai;  // 0x240
-};
-
 struct UnkAutsniperTunable_l3d3a74 {
     u8 pad_0x0[0xfc];
     f32 field_0xfc;
@@ -61,7 +50,7 @@ struct UnkAutsniperPair_l3d3a74 {
 
 struct UnkAutsniperShoot_l3d3a74 {
     u8 pad_0x0[0x8];
-    UnkAutsniperOwner_l3d3a74* owner;  // 0x8
+    UnkActor* owner;  // 0x8
     u8 pad_0x10[0x18];
     UnkAutsniperTunable_l3d3a74* tunable;  // 0x28
     u8 pad_0x30[0x20];
@@ -89,16 +78,17 @@ void fn_71003d3a74(UnkAutsniperShoot_l3d3a74* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     self->state = 1;
     self->field_0x54 = 0;
-    fn_710117364c(self->owner->model, reinterpret_cast<const u64*>(&g_unk_71016492a8),
+    fn_710117364c(self->owner->field_0x228, reinterpret_cast<const u64*>(&g_unk_71016492a8),
                   reinterpret_cast<UnkGrappleAnswer_b50*>(self->answer));
-    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->transform));
+    const base::math::Matrix44& m =
+        fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     f32 fx = m.m[2];
     f32 fy = m.m[6];
     f32 fz = m.m[10];
     self->facing.x = fx;
     self->facing.y = fy;
     self->facing.z = fz;
-    UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
+    UnkActor* target = fn_7100d7c990(self->owner);
     f32 tx = target->field_0x44;
     f32 ty = target->field_0x54;
     f32 tz = target->field_0x64;
@@ -118,17 +108,17 @@ void fn_71003d3a74(UnkAutsniperShoot_l3d3a74* self) {
     self->angles.y = 1.5707964f;
     self->angles.z = 1.5707964f;
     self->field_0x8c = a > b ? b : a;
-    if (UnkActorTarget* character = self->owner->character) {
+    if (UnkActorTarget* character = static_cast<UnkActorTarget*>(self->owner->field_0x220)) {
         fn_7101178e08(character, 6, 0, 0, -1.0f);
         fn_710117662c(character, 0xb, 0, true, true, -1.0f);
         base::reflection::refl_SendActionToTrack(character, 0x46cb3337bfed7326, 0x71b15e29dc542a11, 0, &g_action_blend_time_default,
                                        &g_anim_time_ref_start);
     }
-    UnkAutsniperAI_l3d3a74* ai = self->owner->ai;
+    UnkAutsniperAI_l3d3a74* ai = static_cast<UnkAutsniperAI_l3d3a74*>(self->owner->field_0x240);
     if (ai && fn_710009d50c(ai->vf_0x0(), fn_71003da2e0()))
         fn_71003daedc(ai, true);
     fn_71003d3cf8(reinterpret_cast<UnkAutsniperSend_b58*>(self));
-    if (UnkAutsniperMovement_l3d3a74* movement = self->owner->movement) {
+    if (UnkAutsniperMovement_l3d3a74* movement = static_cast<UnkAutsniperMovement_l3d3a74*>(self->owner->field_0x218)) {
         if (fn_71010cc3a4(movement) == 1)
             self->on_wall = (movement->field_0xa0c != 0) ^ (movement->field_0x971 != 0);
     }

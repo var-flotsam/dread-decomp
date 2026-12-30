@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CNavMeshItemComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU372.h"
 #include "reflected/CCharClassActionSwitcherComponent.h"
@@ -18,16 +19,9 @@ struct UnkSwitcherAnimation_l875ed0 {
     s32 field_0x2c8;
 };
 
-struct UnkSwitcherOwner_l875ed0 {
-    u8 pad_0x0[0x1f0];
-    void* field_0x1f0;
-    u8 pad_0x1f8[0x220 - 0x1f8];
-    UnkSwitcherAnimation_l875ed0* animation;  // 0x220
-};
-
 struct UnkSwitcher_l875ed0 {
     u8 pad_0x0[0x30];
-    UnkSwitcherOwner_l875ed0* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x80 - 0x38];
     CCharClassActionSwitcherComponent* char_class;  // 0x80
     bool on;                                        // 0x88
@@ -46,19 +40,21 @@ void fn_7100875ed0(UnkActionSwitcher_b48* switcher, bool on, bool notify) {
     const base::global::CStrId& action = on ? self->char_class->sActivateAction : self->char_class->sDeactivateAction;
     if (void* object = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner)))
         fn_71009c0f1c(object, self->on ? 0xb15b31b835c17820ull : 0x13ae275a1bcd6558ull);
-    UnkSwitcherOwner_l875ed0* owner = self->owner;
+    UnkActor* owner = self->owner;
     switch (static_cast<int>(notify)) {
     case 1:
         if (owner->field_0x1f0)
-            owner->animation->field_0x2c8 = 1;
+            static_cast<UnkSwitcherAnimation_l875ed0*>(owner->field_0x220)->field_0x2c8 = 1;
         base::reflection::UnkReflTypeIdArg mode_a;
         base::reflection::UnkReflTypeIdArg mask_a;
-        Send(self->owner->animation, action.data->Key(), &mode_a, &g_anim_time_ref_end, &mask_a);
+        Send(static_cast<UnkSwitcherAnimation_l875ed0*>(self->owner->field_0x220), action.data->Key(), &mode_a,
+             &g_anim_time_ref_end, &mask_a);
         break;
     default:
         base::reflection::UnkReflTypeIdArg mode_b;
         base::reflection::UnkReflTypeIdArg mask_b;
-        Send(owner->animation, action.data->Key(), &mode_b, &g_anim_time_ref_start, &mask_b);
+        Send(static_cast<UnkSwitcherAnimation_l875ed0*>(owner->field_0x220), action.data->Key(), &mode_b,
+             &g_anim_time_ref_start, &mask_b);
         break;
     }
 }

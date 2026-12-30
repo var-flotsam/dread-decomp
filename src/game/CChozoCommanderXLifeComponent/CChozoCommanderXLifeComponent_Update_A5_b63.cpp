@@ -21,13 +21,6 @@ extern char g_unk_71727302a8[] __attribute__((visibility("hidden")));  // the ba
 struct UnkCommanderLife_A5_b63;
 
 
-struct UnkCommanderOwner_A5_b63 {
-    u8 pad_0x0[0x220];
-    char* field_0x220;
-    u8 pad_0x228[0x2e8 - 0x228];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
 struct UnkCommanderTunable_A5_b63 {
     u8 pad_0x0[0xa8];
     f32 field_0xa8;
@@ -35,7 +28,7 @@ struct UnkCommanderTunable_A5_b63 {
 
 struct UnkCommanderLife_A5_b63 {
     u8 pad_0x0[0x30];
-    UnkCommanderOwner_A5_b63* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x240 - 0x38];
     UnkCommanderTunable_A5_b63* tunable;  // 0x240
     u8 pad_0x248[0x268 - 0x248];
@@ -59,12 +52,12 @@ struct UnkCommanderBagHolder_A5_b63 {
 void fn_71008be25c(UnkCommanderLife_A5_b63* self, f32 dt) {
     fn_7101160078(self, dt);
     if (!self->active && self->wanted) {
-        UnkTimelineComponent* timeline = self->owner->timeline;
+        UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_710164aff8, &mask.id, false, -1.0f);
     } else if (self->active && !self->wanted) {
-        fn_7100a2b7b8(self->owner->timeline, &g_unk_710164aff8);
+        fn_7100a2b7b8(static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8), &g_unk_710164aff8);
     }
     self->active = self->wanted;
     if (self->active) {
@@ -88,7 +81,7 @@ void fn_71008be25c(UnkCommanderLife_A5_b63* self, f32 dt) {
         }
     }
     self->field_0x274 -= dt + dt;
-    if (char* bag = self->owner->field_0x220)
+    if (char* bag = static_cast<char*>(self->owner->field_0x220))
         fn_710033187c(&reinterpret_cast<UnkCommanderBagHolder_A5_b63*>(bag)->field_0x80,
                                     *reinterpret_cast<const base::global::CStrId*>(g_unk_71727302a8),
                                     self->field_0x274);

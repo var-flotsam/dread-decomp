@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
 #include "game/CComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkFlags_7101176ea8.h"
 #include "game/UnkTU1730.h"
@@ -65,16 +66,11 @@ struct UnkAnimOwnerPart_l176214 {
     bool field_0x1c09;
 };
 
-struct UnkAnimOwner_l176214 {
-    u8 pad_0x0[0x218];
-    UnkAnimOwnerPart_l176214* field_0x218;
-};
-
 struct UnkAnimComponent_l176214 {
     u8 pad_0x0[0x10];
     ReflectedObject* char_class;
     u8 pad_0x18[0x30 - 0x18];
-    UnkAnimOwner_l176214* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x8];
     UnkTrackSet* tracks;  // 0x40
     u8 pad_0x48[0x2b4 - 0x48];
@@ -148,7 +144,7 @@ void fn_7101176214(UnkAnimComponent_l176214* self) {
                                AnimTimeRef{kAnimTimeAbsolute, kAnimTimeFrames, initial_frame},
                                base::global::timeline::AllLayers().bits);
     if (requested) {
-        if (UnkAnimOwnerPart_l176214* part = self->owner->field_0x218)
+        if (UnkAnimOwnerPart_l176214* part = static_cast<UnkAnimOwnerPart_l176214*>(self->owner->field_0x218))
             part->field_0x1c09 = false;
     }
 }

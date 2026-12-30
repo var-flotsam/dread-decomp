@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "game/CCentralUnitAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "base/UnkDestructors.h"
 #include "game/UnkTU437.h"
@@ -24,14 +25,9 @@ struct UnkFound {
     u8 field_0x212;
 };
 
-struct UnkOwnerRef {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* field_0x220;
-};
-
 struct UnkSelf_452608 {
     u8 pad_0x0[0x30];
-    UnkOwnerRef* field_0x30;
+    UnkActor* field_0x30;
     u8 pad_0x38[0x15d88];
     u8 field_0x15dc0[0x28];
     u32 state;
@@ -40,7 +36,8 @@ struct UnkSelf_452608 {
 };
 
 bool fn_7100452608(UnkSelf_452608* self) {
-    if (self->field_0x30->field_0x220 && fn_710117ae38(self->field_0x30->field_0x220, 0xb1908e0ac25fa340ull, 0))
+    if (self->field_0x30->field_0x220 &&
+        fn_710117ae38(static_cast<UnkAnimationComponent*>(self->field_0x30->field_0x220), 0xb1908e0ac25fa340ull, 0))
         return false;
     if (self->state == 0)
         return true;

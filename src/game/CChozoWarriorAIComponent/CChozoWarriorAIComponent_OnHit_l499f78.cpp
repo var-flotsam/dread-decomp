@@ -6,6 +6,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAttackComponent.h"
 #include "game/CChozoWarriorAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkChozoWarriorHitObject_b67a2.h"
 #include "game/UnkChozoWarriorHitTarget_b67a2.h"
 #include "types.h"
@@ -14,20 +15,13 @@ extern "C" int rand();
 
 struct UnkChozoWarriorKind_b67a2;
 
-struct UnkChozoWarriorOwner_l499f78 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-    u8 pad_0x228[0x50];
-    void* field_0x278;
-};
-
 struct UnkChozoWarriorAttack_l499f78 {
     u8 pad_0x0[0x50];
 };
 
 struct UnkChozoWarriorAI_l499f78 {
     u8 pad_0x0[0x30];
-    UnkChozoWarriorOwner_l499f78* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14999 - 0x38];
     bool field_0x14999;
     u8 pad_0x1499a[0x14a30 - 0x1499a];

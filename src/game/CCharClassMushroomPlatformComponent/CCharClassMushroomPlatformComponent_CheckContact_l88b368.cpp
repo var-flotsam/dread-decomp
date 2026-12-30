@@ -65,11 +65,6 @@ struct UnkShape_l88b368 {
     bool dirty;         // 0x60
 };
 
-struct UnkPlayer_l88b368 {
-    u8 pad_0x0[0x200];
-    UnkFlagged* movement;  // 0x200
-};
-
 struct UnkPlatform_l88b368 {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
@@ -92,10 +87,11 @@ static inline bool Touches(const u8* box, UnkShape_l88b368* shape, UnkContactBuf
 }
 
 static inline bool PlayerTouches(UnkPlatform_l88b368* self, UnkContactBuffer<4>& contacts) {
-    auto* player = reinterpret_cast<UnkPlayer_l88b368*>(fn_7100dec788(g_unk_7101d47310));
-    if (!player || !player->movement)
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (!player || !player->field_0x200)
         return false;
-    auto* shape = reinterpret_cast<UnkShape_l88b368*>(fn_7100976588(player->movement));
+    auto* shape =
+        reinterpret_cast<UnkShape_l88b368*>(fn_7100976588(reinterpret_cast<UnkFlagged*>(player->field_0x200)));
     return shape && Touches(self->box, shape, contacts);
 }
 

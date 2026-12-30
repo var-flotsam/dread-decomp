@@ -11,6 +11,7 @@
 #include "game/CFloatingPropActingComponent.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkActor.h"
 #include "game/UnkCollisionNode.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameBlackboard.h"
@@ -37,11 +38,6 @@ static inline UnkCollisionNode_ovb0107* ColliderNamed(UnkCollisionContainer* col
 struct UnkSteamJetWeakSpot_l899cb8 {
     u8 pad_0x0[0x3d];
     bool field_0x3d;
-};
-
-struct UnkSteamJetOwner_l899cb8 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* colliders;  // 0x2a0
 };
 
 struct UnkSteamJetAnimation_l899cb8 {
@@ -87,7 +83,7 @@ struct UnkSteamJetEnd_l899cb8 {
 struct UnkSteamJet_l899cb8 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkSteamJetOwner_l899cb8* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0xf4 - 0x38];
     bool enabled;  // 0xf4
     u8 pad_0xf5[0xf8 - 0xf5];
@@ -131,7 +127,7 @@ void fn_7100899cb8(UnkSteamJet_l899cb8* self, CBlackboard* blackboard) {
     bool& enabled = self->enabled;
     if (fn_710006d11c(section, &value->id, &enabled)) {
         if (self->jet.Target() && self->jet.Target()->actor && self->enabled) {
-            fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_710164af18, false);
+            fn_7100d7c828(self->owner, &g_unk_710164af18, false);
             self->vf_0x170(1.0f);
             if (UnkSteamJetAnimation_l899cb8* animation = self->jet.Target()->actor->animation) {
                 animation->field_0x2c8 = 1;
@@ -146,7 +142,7 @@ void fn_7100899cb8(UnkSteamJet_l899cb8* self, CBlackboard* blackboard) {
                 fn_71007e66bc(water);
             if (auto* weak_spot = static_cast<UnkSteamJetWeakSpot_l899cb8*>(fn_710035379c(self->owner)))
                 weak_spot->field_0x3d = false;
-            if (UnkCollisionContainer* colliders = self->owner->colliders) {
+            if (UnkCollisionContainer* colliders = self->owner->field_0x2a0) {
                 if (UnkCollisionNode_ovb0107* collider = ColliderNamed(colliders, CStrId("collision", true)))
                     collider->vf_0x60(collider->vf_0x58() | 0x1000);
             }

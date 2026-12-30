@@ -4,6 +4,7 @@
 #include "base/StateMachine.h"
 #include "base/UnkCountedArray.h"
 #include "game/CCharClassMushroomPlatformComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 struct UnkMushHitter_l88adf0 {
@@ -62,14 +63,9 @@ struct UnkMushTarget_l88adf0 {
     u8 link_0x2e0[1];
 };
 
-struct UnkMushOwner_l88adf0 {
-    u8 pad_0x0[0x2c8];
-    UnkMushTarget_l88adf0* target;
-};
-
 struct UnkMushPlatform_l88adf0 {
     u8 pad_0x0[0x30];
-    UnkMushOwner_l88adf0* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x228];
     base::StateMachine machine;  // 0x260
     u8 pad_0x310[0x508 - 0x310];
@@ -120,8 +116,8 @@ s32 fn_710088adf0(UnkMushPlatform_l88adf0* self, UnkMushHitter_l88adf0* hitter) 
     base::State* current = self->machine.current;
     if (current && (current->id == 1 || current->id == 2) && (hitter->flags & 2)) {
         RequestState_l88adf0(&self->machine, 4);
-        if (self->owner && self->owner->target) {
-            UnkMushTarget_l88adf0* target = self->owner->target;
+        if (self->owner && self->owner->field_0x2c8) {
+            UnkMushTarget_l88adf0* target = static_cast<UnkMushTarget_l88adf0*>(self->owner->field_0x2c8);
             s32 result = target->vf_0x168(hitter);
             SetLink_l88adf0(&self->link, target);
             if (result)

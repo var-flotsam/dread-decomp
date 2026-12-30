@@ -98,7 +98,7 @@ u32 fn_7100449e48(UnkHyperDashAttackAction_l449e48* self) {
         return 6;
     }
     if (self->actor) {
-        void* player = fn_71003729a8(reinterpret_cast<UnkAttackActor_ovb0128*>(self->actor));
+        void* player = fn_71003729a8(reinterpret_cast<UnkActor*>(self->actor));
         if (player && fn_7101136308(player))
             return 2;
     }

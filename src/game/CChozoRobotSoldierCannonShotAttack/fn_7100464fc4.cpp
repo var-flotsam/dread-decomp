@@ -7,6 +7,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CChozoRobotSoldierCannonShotAttack.h"
 #include "game/UnkAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game/UnkTU2772.h"
 #include "game/UnkXformNode.h"
@@ -43,17 +44,6 @@ struct UnkCannonShotViewDir_l464fc4 {
     base::math::Vector3 dir;  // 0x70
 };
 
-struct UnkCannonShotOwner_l464fc4 {
-    u8 pad_0x0[0x38];
-    u8 xform[0xc];  // 0x38
-    u8 pad_0x44[0x1f0 - 0x44];
-    UnkCannonShotViewDir_l464fc4* view_dir;  // 0x1f0
-    u8 pad_0x1f8[0x220 - 0x1f8];
-    UnkStateSet_1441* animation;  // 0x220
-    u8 pad_0x228[0x240 - 0x228];
-    UnkAIComponent* ai;  // 0x240
-};
-
 struct UnkCannonShotEntry_l464fc4 {
     u8 pad_0x0[0x8];
     u32 field_0x8;
@@ -78,7 +68,7 @@ struct UnkCannonShotState_l464fc4 {
 
 struct UnkCannonShot_l464fc4 {
     void** vtable;
-    UnkCannonShotOwner_l464fc4* owner;  // 0x8
+    UnkActor* owner;  // 0x8
     u8 pad_0x10[0x18];
     UnkCannonShotDef_l464fc4* def;  // 0x28
     f32 field_0x30;
@@ -97,7 +87,8 @@ struct UnkCannonShot_l464fc4 {
 
 // The way the owner's z axis points back.
 static inline base::math::Vector3 Back(UnkCannonShot_l464fc4* self) {
-    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->xform));
+    const base::math::Matrix44& m =
+        fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     return base::math::Vector3(-m.m[2], -m.m[6], -m.m[10]);
 }
 
@@ -121,7 +112,7 @@ void fn_7100464fc4(UnkCannonShot_l464fc4* self) {
         self->target.y = pos.y;
         self->target.z = pos.z;
         self->has_target = true;
-        UnkAIComponent* ai = self->owner->ai;
+        UnkAIComponent* ai = static_cast<UnkAIComponent*>(self->owner->field_0x240);
         if (ai) {
             if (UnkNavigation* nav = fn_71010fccf8(ai)) {
                 UnkCannonShotParams_l464fc4 params;
@@ -139,11 +130,11 @@ void fn_7100464fc4(UnkCannonShot_l464fc4* self) {
                 params.field_0x3d = 0;
                 params.field_0x18 = 0;
                 params.field_0x1c = 1;
-                UnkStateSet_1441* animation = self->owner->animation;
+                UnkStateSet_1441* animation = static_cast<UnkStateSet_1441*>(self->owner->field_0x220);
                 if (animation && fn_7101179870(animation)) {
                     params.direction.value = Back(self);
                 } else {
-                    params.direction.value = self->owner->view_dir->dir;
+                    params.direction.value = static_cast<UnkCannonShotViewDir_l464fc4*>(self->owner->field_0x1f0)->dir;
                 }
                 params.direction.has = true;
                 fn_71006f4b0c(nav, &params, 1);

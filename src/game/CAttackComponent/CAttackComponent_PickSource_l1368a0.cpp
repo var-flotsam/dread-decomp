@@ -7,6 +7,7 @@
 #include "game/CCharClassAttackComponent.h"
 #include "game/CCollisionComponent.h"
 #include "game/CFrozenComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
@@ -32,20 +33,6 @@ struct UnkSourceLookup_l1368a0 {
     }
 };
 
-struct UnkAttackOwner_l1368a0 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;
-    u8 pad_0x228[0x18];
-    UnkSourceLookup_l1368a0* sources;
-    u8 pad_0x248[0x58];
-    UnkCollisionContainer* collision;
-    u8 pad_0x2a8[0x20];
-    UnkFrostbiteComponent* frozen;
-};
-static_assert(__builtin_offsetof(UnkAttackOwner_l1368a0, sources) == 0x240, "layout");
-static_assert(__builtin_offsetof(UnkAttackOwner_l1368a0, collision) == 0x2a0, "layout");
-static_assert(__builtin_offsetof(UnkAttackOwner_l1368a0, frozen) == 0x2c8, "layout");
-
 struct UnkAttackDef_l1368a0 {
     u8 pad_0x0[0x58];
     CStrId default_source;
@@ -53,7 +40,7 @@ struct UnkAttackDef_l1368a0 {
 
 struct UnkAttackComponent_l1368a0 {
     u8 pad_0x0[0x30];
-    UnkAttackOwner_l1368a0* owner;
+    UnkActor* owner;
     u8 pad_0x38[0xf8];
     UnkAttackDef_l1368a0* def;
 };
@@ -94,20 +81,20 @@ static inline bool IsFrozen(UnkFrostbiteComponent* frozen) {
 }
 
 bool fn_71011368a0(UnkAttackComponent_l1368a0* self, UnkHit_l1368a0* hit, UnkDamageSource_l1368a0* out) {
-    if (IsFrozen(self->owner->frozen)) {
+    if (IsFrozen(static_cast<UnkFrostbiteComponent*>(self->owner->field_0x2c8))) {
         out->field_0x8 = 0;
         return true;
     }
     bool applied = false;
     UnkTrackQuery query = {fn_7100d217d8(), nullptr, -1.0f};
-    if (UnkAnimationComponent* animation = self->owner->animation) {
+    if (UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220)) {
         fn_710117b08c(animation, &query);
         if (Record(query)) {
             if (!hit || Record(query)->collider_count == 0) {
                 applied = true;
             } else if (hit->target && hit->target->object) {
                 void* object = hit->collider ? hit->collider->object : nullptr;
-                if (UnkCollisionContainer* collision = self->owner->collision) {
+                if (UnkCollisionContainer* collision = self->owner->field_0x2a0) {
                     const CStrId& name = *fn_7100864018(collision, object);
                     const UnkModifyDamageRecord* record = Record(query);
                     for (const CStrId *it = record->colliders, *end = it + record->collider_count; it != end; ++it) {
@@ -128,7 +115,7 @@ bool fn_71011368a0(UnkAttackComponent_l1368a0* self, UnkHit_l1368a0* hit, UnkDam
             }
         }
     }
-    if (UnkSourceLookup_l1368a0* sources = self->owner->sources) {
+    if (UnkSourceLookup_l1368a0* sources = static_cast<UnkSourceLookup_l1368a0*>(self->owner->field_0x240)) {
         CStrId found = sources->Lookup(SourceName(self, out));
         if (found.data != &g_string_pool->empty) {
             out->source = found;

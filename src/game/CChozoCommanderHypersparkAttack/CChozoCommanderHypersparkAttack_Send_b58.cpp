@@ -11,31 +11,22 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
 
-struct UnkHypersparkSendOwner_b58 {
-    u8 pad_0x0[0x218];
-    void* field_0x218;
-    void* field_0x220;
-    u8 pad_0x228[0x18];
-    base::reflection::ReflectedObject* field_0x240;
-    u8 pad_0x248[0x50];
-    void* field_0x298;
-};
-
 struct UnkHypersparkSend_b58 {
     u8 pad_0x0[0x8];
-    UnkHypersparkSendOwner_b58* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x48];
     s32 stage;
 };
 
 void fn_710042cb8c(UnkHypersparkSend_b58* self) {
-    base::reflection::ReflectedObject* component = self->owner->field_0x240;
+    base::reflection::ReflectedObject* component =
+        static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
     bool isCommander = component ? fn_710009d50c(component->refl_GetDynamicClass(), fn_710044e708()) : false;
-    UnkHypersparkSendOwner_b58* owner = self->owner;
+    UnkActor* owner = self->owner;
     void* target = owner->field_0x220;
     void* a = owner->field_0x218;
     void* b = owner->field_0x298;
-    UnkActor* actor = fn_7100d7c990(reinterpret_cast<UnkActor*>(owner));
+    UnkActor* actor = fn_7100d7c990(owner);
     if (isCommander && target && a && b && actor && self->stage == 3) {
         base::reflection::refl_SendActionToTrack(target, 0x34fd472c06268b2e, 0xf4061ff25a2163d6, 1, &g_action_blend_time_default,
                                        &g_anim_time_ref_start);

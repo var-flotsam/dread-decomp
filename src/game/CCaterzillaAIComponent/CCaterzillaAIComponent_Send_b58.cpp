@@ -5,25 +5,21 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "types.h"
 
 struct UnkActorTarget;
 
-struct UnkCaterzillaSendOwner_b58 {
-    u8 pad_0x0[0x220];
-    UnkActorTarget* field_0x220;
-};
-
 struct UnkCaterzillaSend_b58 {
     u8 pad_0x0[0x30];
-    UnkCaterzillaSendOwner_b58* owner;
+    UnkActor* owner;
 };
 
 void CCaterzillaAIComponent_SendRelaxSpawn90(UnkCaterzillaSend_b58* self) {
     fn_71003695b8(reinterpret_cast<UnkBehaviorTreeAI*>(self));
-    UnkActorTarget* target = self->owner->field_0x220;
+    UnkActorTarget* target = static_cast<UnkActorTarget*>(self->owner->field_0x220);
     if (target) {
         fn_710117662c(target, 12, 0, false, false, -1.0f);
         fn_710117662c(target, 6, 0, false, false, -1.0f);

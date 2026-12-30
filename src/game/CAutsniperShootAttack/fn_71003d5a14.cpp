@@ -4,18 +4,15 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "game/CAutsniperShootAttack.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 struct UnkVec3_71003d5a14 {
     u32 x, y, z;
 };
-struct UnkOwner_71003d5a14 {
-    u8 unk_0x0[0x220];
-    void* field_0x220;
-};
 struct UnkSelf_71003d5a14 {
     u8 unk_0x0[8];
-    UnkOwner_71003d5a14* owner;
+    UnkActor* owner;
     u8 unk_0x10[0x40];
     u32 state;
     u32 mode;

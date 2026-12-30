@@ -9,6 +9,7 @@
 #include "game/CGunComponent.h"
 #include "game/CHyperBeamGun.h"
 #include "game/CInputComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkFlags_7101176ea8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1730.h"
@@ -32,53 +33,41 @@ inline bool UnkSendAction(void* target, u64 id, u64 track, UnkFlags_7101176ea8 f
         &g_anim_time_ref_start, reinterpret_cast<base::reflection::UnkReflTypeIdArg*>(&layers));
 }
 
-struct UnkCommanderOwner_l8bdd84 {
-    u8 pad_0x0[0x220];
-    void* animation;  // 0x220
-};
-
 struct UnkCommanderLife_l8bdd84 {
     u8 pad_0x0[0x30];
-    UnkCommanderOwner_l8bdd84* owner;  // 0x30
-};
-
-struct UnkCommanderPlayer_l8bdd84 {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* input;  // 0x1d8
-    u8 pad_0x1e0[0x220 - 0x1e0];
-    void* animation;  // 0x220
-    u8 pad_0x228[0x2a8 - 0x228];
-    UnkStruct_710083e9d4* guns;  // 0x2a8
-    UnkAimKeyListOwner* aim;     // 0x2b0
+    UnkActor* owner;  // 0x30
 };
 
 void fn_71008bdd84(void* life, bool flag) {
     auto* self = static_cast<UnkCommanderLife_l8bdd84*>(life);
-    auto* player = reinterpret_cast<UnkCommanderPlayer_l8bdd84*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (player) {
-        if (player->input)
-            fn_7100872460(player->input, false, false, g_unk_71727302a0);
-        if (player->aim) {
-            fn_71003448d4(player->aim, true, reinterpret_cast<base::global::CStrId*>(g_unk_7172730298));
-            fn_7100352b14(player->aim, reinterpret_cast<UnkActor*>(self->owner), 1);
-            fn_71003448ec(player->aim, true, reinterpret_cast<base::global::CStrId*>(g_unk_7172730298));
+        if (player->field_0x1d8)
+            fn_7100872460(static_cast<UnkInputComponent*>(player->field_0x1d8), false, false, g_unk_71727302a0);
+        if (player->field_0x2b0) {
+            fn_71003448d4(static_cast<UnkAimKeyListOwner*>(player->field_0x2b0), true,
+                          reinterpret_cast<base::global::CStrId*>(g_unk_7172730298));
+            fn_7100352b14(static_cast<UnkAimKeyListOwner*>(player->field_0x2b0), self->owner, 1);
+            fn_71003448ec(static_cast<UnkAimKeyListOwner*>(player->field_0x2b0), true,
+                          reinterpret_cast<base::global::CStrId*>(g_unk_7172730298));
         }
-        if (player->animation)
-            UnkSendAction(player->animation, 0x84c1d4cbec00fcaaull, 0xf4061ff25a2163d6ull, 2,
+        if (player->field_0x220)
+            UnkSendAction(player->field_0x220, 0x84c1d4cbec00fcaaull, 0xf4061ff25a2163d6ull, 2,
                           base::global::timeline::AllLayers().bits);
-        if (player->guns) {
-            auto* gun = reinterpret_cast<base::reflection::ReflectedObject*>(fn_710083e9d4(
-                player->guns, reinterpret_cast<const u64*>(&static_cast<const base::global::CStrId&>(
-                                  base::global::CStrId("HyperBeam", true))),
-                true));
+        if (player->field_0x2a8) {
+            auto* gun = reinterpret_cast<base::reflection::ReflectedObject*>(
+                fn_710083e9d4(static_cast<UnkStruct_710083e9d4*>(player->field_0x2a8),
+                              reinterpret_cast<const u64*>(
+                                  &static_cast<const base::global::CStrId&>(base::global::CStrId("HyperBeam", true))),
+                              true));
             if (gun && fn_710009d50c(gun->refl_GetDynamicClass(), fn_71008424e8()))
                 fn_7100846e7c(reinterpret_cast<char*>(gun), 1);
         }
-        if (player->aim)
-            fn_7100343f7c(reinterpret_cast<UnkSelf_343f7c*>(player->aim), reinterpret_cast<UnkWeakTarget*>(self->owner),
-                          g_unk_710164b000);
+        if (player->field_0x2b0)
+            fn_7100343f7c(static_cast<UnkSelf_343f7c*>(player->field_0x2b0),
+                          reinterpret_cast<UnkWeakTarget*>(self->owner), g_unk_710164b000);
     }
-    void* animation = self->owner->animation;
+    void* animation = self->owner->field_0x220;
     if (animation) {
         switch (static_cast<int>(flag)) {
             base::reflection::UnkReflTypeIdArg mode_a;

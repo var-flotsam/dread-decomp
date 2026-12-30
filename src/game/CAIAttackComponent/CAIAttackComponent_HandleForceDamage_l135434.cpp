@@ -49,15 +49,6 @@ struct UnkAttackAI_l135434 {
     ReflectedObject* field_0x10;
 };
 
-struct UnkAttackOwner_l135434 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* field_0x220;
-    u8 pad_0x228[0x240 - 0x228];
-    UnkAttackAI_l135434* ai;
-    u8 pad_0x248[0x2a0 - 0x248];
-    UnkCollisionContainer* collision;
-};
-
 struct UnkTargetPart_l135434 {
     u8 pad_0x0[0xad0];
     u8 field_0xad0[0x8];
@@ -77,7 +68,7 @@ struct UnkAttackTarget_l135434 {
 
 struct UnkAIAttackComponent_l135434 {
     u8 pad_0x0[0x30];
-    UnkAttackOwner_l135434* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x2d0 - 0x38];
     bool field_0x2d0;
 };
@@ -90,7 +81,7 @@ bool fn_7100870258(u8* part);
 // Whether force damage reaches the target: the owner has collision, and the target either has no
 // +0x208 or ignores force damage through its track, in which case its part at +0x1d8 must not refuse it.
 inline bool TakesForceDamage(UnkAIAttackComponent_l135434* self, UnkAttackTarget_l135434* target) {
-    if (!self->owner->collision)
+    if (!self->owner->field_0x2a0)
         return false;
     if (target->field_0x208) {
         UnkAnimationComponent* anim = target->field_0x220;
@@ -110,15 +101,15 @@ static inline s32 ForceDamageMode(UnkAIAttackComponent_l135434* self, UnkAttackT
     if (mode == 2)
         return mode;
     UnkTrackQuery query = {fn_7100c3fe78(), nullptr, -1.0f};
-    if (UnkAnimationComponent* anim = self->owner->field_0x220) {
+    if (UnkAnimationComponent* anim = static_cast<UnkAnimationComponent*>(self->owner->field_0x220)) {
         fn_710117b08c(anim, &query);
         if (query.result && TakesForceDamage(self, target))
             mode = reinterpret_cast<UnkForceDamageRecord_l135434*>(query.result)->mode;
     }
     if (mode != 0)
         return mode;
-    UnkAttackOwner_l135434* owner = self->owner;
-    UnkAttackAI_l135434* ai = owner->ai;
+    UnkActor* owner = self->owner;
+    UnkAttackAI_l135434* ai = static_cast<UnkAttackAI_l135434*>(owner->field_0x240);
     if (!ai)
         return 0;
     ReflectedObject* ai_object = ai->field_0x10;
@@ -128,8 +119,8 @@ static inline s32 ForceDamageMode(UnkAIAttackComponent_l135434* self, UnkAttackT
         if (!is_ai)
             ai_object = nullptr;
     }
-    const CStrId* id = owner->collision ? fn_7100864018(owner->collision, info) : &g_empty_str_id;
-    if (!ai_object || self->owner->ai->vf_0x1e0(info->field_0x20, id)) {
+    const CStrId* id = owner->field_0x2a0 ? fn_7100864018(owner->field_0x2a0, info) : &g_empty_str_id;
+    if (!ai_object || static_cast<UnkAttackAI_l135434*>(self->owner->field_0x240)->vf_0x1e0(info->field_0x20, id)) {
         ReflectedObject* frozen = base::reflection::refl_FindTyped<UnkRefl_fn_710113569c>(self->owner);
         if (!frozen || !fn_71007f9f20(frozen) || fn_71007f9fd0(reinterpret_cast<UnkFrostbiteComponent*>(frozen)))
             return 0;
@@ -146,8 +137,8 @@ s32 fn_7101135434(UnkEmmyAttack_l56a6a8* attacker, UnkActor* other, UnkHitSource
     auto* info = reinterpret_cast<UnkDamageInfo_l135434*>(attack);
     s32 result = fn_7101136314(self, target, source, info, ForceDamageMode(self, target, info, flag));
     if (result == 10 || result == 1) {
-        if (fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner)) == other) {
-            if (UnkAttackAI_l135434* ai = self->owner->ai)
+        if (fn_7100d7c990(self->owner) == other) {
+            if (UnkAttackAI_l135434* ai = static_cast<UnkAttackAI_l135434*>(self->owner->field_0x240))
                 ai->vf_0x4f0();
         }
         self->field_0x2d0 = true;

@@ -11,6 +11,7 @@
 #include "base/snd/UnkSound.h"
 #include "game/CAudioComponent.h"
 #include "game/CComponent.h"
+#include "game/UnkActor.h"
 #include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
@@ -123,14 +124,9 @@ base::snd::SoundHandle CAudioComponent_PlaySoundWithLimitCheck(UnkAudio_b50* sel
 // to 1 and the values after them to 0.
 struct UnkParent;
 
-struct UnkAudioOwner2_b50 {
-    u8 pad_0x0[0x200];
-    void* field_0x200;
-};
-
 struct UnkAudioInit_b50 {
     u8 pad_0x0[0x30];
-    UnkAudioOwner2_b50* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x38];
     u8 field_0x70[0x7c];
     f32 volumes[11];  // 0xec

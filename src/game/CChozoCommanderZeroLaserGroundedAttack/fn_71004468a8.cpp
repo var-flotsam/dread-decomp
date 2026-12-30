@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/CChozoCommanderZeroLaserAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkCounted.h"
 #include "game/UnkSwitchObject.h"
@@ -13,16 +14,9 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-struct UnkOwner_4468a8 {
-    u8 pad_0x0[0x280];
-    void* field_0x280;
-    u8 pad_0x288[0x18];
-    UnkCollisionContainer* field_0x2a0;
-};
-
 struct UnkSelf {
     u8 pad_0x0[8];
-    UnkOwner_4468a8* field_0x8;
+    UnkActor* field_0x8;
     u8 pad_0x10[0x68];
     u8 field_0x78[8];
     u32 count;

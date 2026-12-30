@@ -301,7 +301,7 @@ void fn_710046fe1c(UnkRobotSoldierAI_l46fe1c* self, f32 dt) {
             continue;
         auto* other = reinterpret_cast<UnkOtherMovement_l46fe1c*>(
             fn_7100468bb8(object->actor));
-        void* attack = fn_71003729a8(reinterpret_cast<UnkAttackActor_ovb0128*>(object->actor));
+        void* attack = fn_71003729a8(object->actor);
         if (!has_mesh || !attack)
             continue;
         UnkNavCells_l46fe1c found;

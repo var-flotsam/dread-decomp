@@ -10,6 +10,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CChozoCommanderAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
@@ -53,15 +54,10 @@ struct UnkAnimEvent_l455200 {
     UnkEventId_l455200* track;   // 0x10
 };
 
-struct UnkCommanderOwner_l455200 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct UnkCommanderAI_l455200 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkCommanderOwner_l455200* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x15ec8];
     bool send_pending;  // 0x15f00
 
@@ -72,7 +68,7 @@ struct UnkCommanderAI_l455200 {
 static_assert(__builtin_offsetof(UnkCommanderAI_l455200, send_pending) == 0x15f00, "layout");
 
 bool fn_7100455200(UnkCommanderAI_l455200* self, UnkAnimEvent_l455200* event) {
-    UnkAnimationComponent* animation = self->owner->animation;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!animation)
         return true;
     const u64 track = 0xf4061ff25a2163d6;

@@ -5,20 +5,16 @@
 #include "base/global/CStrId.h"
 #include "game/CChozoWarriorAIComponent.h"
 #include "game/CCollisionComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkCollisionContainer;
 
-struct UnkWarriorOwner_b47 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* field_0x2a0;
-};
-
 struct UnkWarriorAI_b47 {
     u8 pad_0x0[0x30];
-    UnkWarriorOwner_b47* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 struct UnkHitTarget_b47 {

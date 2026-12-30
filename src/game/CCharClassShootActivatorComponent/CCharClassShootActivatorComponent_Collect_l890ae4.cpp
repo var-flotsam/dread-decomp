@@ -7,6 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CItemLifeComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU341.h"
@@ -18,11 +19,6 @@ struct UnkItemLife_l8e0f30;
 struct UnkShootTarget_l890ae4 {
     u8 pad_0x0[0x198];
     base::DeferredSet<void> set;  // 0x198
-};
-
-struct UnkShootPlayer_l890ae4 {
-    u8 pad_0x0[0x2a8];
-    UnkShootTarget_l890ae4* field_0x2a8;
 };
 
 struct UnkShootLinkTarget_l890ae4 {
@@ -89,8 +85,8 @@ struct UnkShootActivator_l890ae4 {
 static_assert(__builtin_offsetof(UnkShootActivator_l890ae4, targets_a) == 0x3d8, "UnkShootActivator layout");
 static_assert(__builtin_offsetof(UnkShootActivator_l890ae4, field_0x4bc) == 0x4bc, "UnkShootActivator layout");
 
-static inline UnkShootPlayer_l890ae4* Player() {
-    return reinterpret_cast<UnkShootPlayer_l890ae4*>(fn_7100dec788(g_unk_7101d47310));
+static inline UnkActor* Player() {
+    return reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
 }
 
 // Moves the registration kept in `slot` (its own address is the item) out of the set it is in and into
@@ -133,7 +129,7 @@ void fn_7100890ae4(UnkHidrogigaShootActivator* activator) {
     fn_71008e0f30(reinterpret_cast<UnkItemLife_l8e0f30*>(self));
 
     if (Player() && Player()->field_0x2a8)
-        RegisterIn(&self->registered_in, Player()->field_0x2a8);
+        RegisterIn(&self->registered_in, static_cast<UnkShootTarget_l890ae4*>(Player()->field_0x2a8));
 
     UnkShootModel_l890ae4* model = nullptr;
     if (self->owner)

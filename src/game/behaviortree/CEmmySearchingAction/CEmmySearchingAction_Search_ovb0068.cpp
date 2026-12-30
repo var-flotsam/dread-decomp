@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/UnkEmmySearchCallback_b0068.h"
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
@@ -33,13 +34,6 @@ struct UnkEmmyMovement_b0068 {
     }
 };
 
-struct UnkEmmyActor_b0068 {
-    u8 pad_0x0[0x1f0];
-    UnkEmmyMovement_b0068* movement;  // 0x1f0
-    u8 pad_0x1f8[0x48];
-    UnkEmmyAI_b0068* ai;  // 0x240
-};
-
 struct UnkEmmySearchingAction_b0068;
 
 struct UnkEmmySearchState_b0068 {
@@ -55,7 +49,7 @@ struct UnkEmmySearchState_b0068 {
 
 struct UnkEmmySearchingAction_b0068 {
     u8 pad_0x0[0x18];
-    UnkEmmyActor_b0068* actor;  // 0x18
+    UnkActor* actor;  // 0x18
     u8 pad_0x20[0x48];
     u8 field_0x68[0x12a89];
     bool field_0x12af1;
@@ -64,7 +58,7 @@ struct UnkEmmySearchingAction_b0068 {
 static_assert(__builtin_offsetof(UnkEmmySearchingAction_b0068, state.pending) == 0x12b35, "layout");
 
 static inline UnkEmmyAI_b0068* EmmyAI(UnkEmmySearchingAction_b0068* self) {
-    UnkEmmyAI_b0068* ai = self->actor->ai;
+    UnkEmmyAI_b0068* ai = static_cast<UnkEmmyAI_b0068*>(self->actor->field_0x240);
     if (ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
         return ai;
     return nullptr;
@@ -77,7 +71,7 @@ void fn_710051c018(UnkEmmySearchingAction_b0068* self, bool* a, bool* b);
 // finishes it (fn_710051c018 unless fn_7100549ec8 holds with +0x14b5a clear) and resets +0x68.
 void fn_710051857c(UnkEmmySearchingAction_b0068* self) {
     bool* flags = &self->field_0x12af1;
-    UnkEmmyAI_b0068* ai = self->actor->ai;
+    UnkEmmyAI_b0068* ai = static_cast<UnkEmmyAI_b0068*>(self->actor->field_0x240);
     if (ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934())) {
         if (ai->Bytes()[0x29f24] || ((ai->Bytes()[0x29f25] || ai->vf_0x7d8()) && !ai->vf_0x7d8())) {
             flags[0] = true;
@@ -148,7 +142,7 @@ void CEmmySearchingAction_OnMovementModeChanged(UnkEmmySearchingAction_b0068* se
         self->field_0x12af1 = false;
         CEmmySearchingAction_TryStartSearch(self, true);
     }
-    UnkEmmyMovement_b0068* movement = self->actor->movement;
+    UnkEmmyMovement_b0068* movement = static_cast<UnkEmmyMovement_b0068*>(self->actor->field_0x1f0);
     if (movement && fn_710009d50c(movement->vf_0x0(), fn_71010c74e0())) {
         movement->field_0x19e8 = 0;
         movement->field_0x19e0 = 0;

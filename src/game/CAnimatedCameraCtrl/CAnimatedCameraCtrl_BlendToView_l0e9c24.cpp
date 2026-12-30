@@ -10,6 +10,7 @@
 #include "game/CCameraCtrl.h"
 #include "game/CInputComponent.h"
 #include "game/CameraView.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
@@ -28,11 +29,6 @@ static const f32 kHalfPi = 1.5707964f;
 
 static inline Vector3& AsVector3(CVector3D& v) { return reinterpret_cast<Vector3&>(v); }
 static inline const Vector3& AsVector3(const CVector3D& v) { return reinterpret_cast<const Vector3&>(v); }
-
-struct UnkPlayer_l0e9c24 {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* input;  // 0x1d8
-};
 
 struct UnkCamAnimation_l0e9c24 {
     u8 pad_0x0[0xdc];
@@ -160,8 +156,8 @@ static inline const UnkNextCamera_l0e9c24* NextCamera(const UnkAnimCamUpdate_l0e
 }
 
 static inline bool IsPlayerActive() {
-    auto* player = reinterpret_cast<UnkPlayer_l0e9c24*>(fn_7100dec788(g_unk_7101d47310));
-    return player && player->input && fn_710087238c(player->input);
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    return player && player->field_0x1d8 && fn_710087238c(static_cast<UnkInputComponent*>(player->field_0x1d8));
 }
 
 void fn_71010e9c24(UnkAnimCamUpdate_l0e9324* self) {

@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CChozoCommanderGroundAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 
@@ -65,16 +66,9 @@ struct UnkScratchSpawner_l427cd4 {
     }
 };
 
-struct UnkScratchOwner_l427cd4 {
-    u8 pad_0x0[0x240];
-    ReflectedObject* ai;  // 0x240
-    u8 pad_0x248[0x2a0 - 0x248];
-    UnkScratchSpawner_l427cd4* spawner;  // 0x2a0
-};
-
 struct UnkScratchAttack_l427cd4 {
     void** vtable;
-    UnkScratchOwner_l427cd4* owner;  // 0x8
+    UnkActor* owner;  // 0x8
 };
 
 // The part when it is of kind 4.
@@ -84,10 +78,10 @@ static inline UnkScratchPart_l427cd4* AreaPart(UnkScratchPart_l427cd4* part) {
 
 void fn_7100427cd4(UnkScratchAttack_l427cd4* self) {
     fn_710042bb3c(reinterpret_cast<UnkSelf_7100438b48*>(self));
-    ReflectedObject* object = self->owner->ai;
+    ReflectedObject* object = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (!object)
         return;
-    UnkScratchSpawner_l427cd4* spawner = self->owner->spawner;
+    UnkScratchSpawner_l427cd4* spawner = reinterpret_cast<UnkScratchSpawner_l427cd4*>(self->owner->field_0x2a0);
     bool is_ai = fn_710009d50c(object->refl_GetDynamicClass(), fn_710044e708());
     UnkScratchAI_l427cd4* ai = is_ai ? static_cast<UnkScratchAI_l427cd4*>(object) : nullptr;
     if (!spawner || !is_ai)

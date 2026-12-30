@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/global/CStrId.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkEmmyAI_l519048.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU376.h"
@@ -47,16 +48,9 @@ struct UnkEmmyMovement_l519048 : base::reflection::ReflectedObject {
 };
 static_assert(__builtin_offsetof(UnkEmmyMovement_l519048, listener) == 0x19e0, "layout");
 
-struct UnkEmmyActor_l519048 {
-    u8 pad_0x0[0x1f0];
-    UnkEmmyMovement_l519048* movement;  // 0x1f0
-    u8 pad_0x1f8[0x48];
-    UnkEmmyAI_l519048* ai;  // 0x240
-};
-
 struct UnkEmmySearchingAction_l519048 {
     u8 pad_0x0[0x18];
-    UnkEmmyActor_l519048* actor;  // 0x18
+    UnkActor* actor;  // 0x18
     u8 pad_0x20[0x44];
     bool field_0x64;
     u8 pad_0x65[0x12a8c];
@@ -68,7 +62,7 @@ struct UnkEmmySearchingAction_l519048 {
 static_assert(__builtin_offsetof(UnkEmmySearchingAction_l519048, listener) == 0x12b40, "layout");
 
 void fn_7100519048(UnkEmmySearchingAction_l519048* self) {
-    UnkEmmyAI_l519048* ai = self->actor->ai;
+    UnkEmmyAI_l519048* ai = static_cast<UnkEmmyAI_l519048*>(self->actor->field_0x240);
     if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
         ai = nullptr;
     if (self->searching)
@@ -79,7 +73,7 @@ void fn_7100519048(UnkEmmySearchingAction_l519048* self) {
         fn_7100541de4(reinterpret_cast<UnkEmmyActor_b55*>(ai));
 
     bool canLeave = CEmmySearchingAction_ShouldDeferSearchStart(reinterpret_cast<UnkEmmySearchingAction_A3_b67*>(self));
-    UnkEmmyMovement_l519048* movement = self->actor->movement;
+    UnkEmmyMovement_l519048* movement = static_cast<UnkEmmyMovement_l519048*>(self->actor->field_0x1f0);
     if (movement && !fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()))
         movement = nullptr;
     if (canLeave) {

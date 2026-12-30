@@ -16,6 +16,7 @@
 #include "game/CCharClassStartPointComponent.h"
 #include "game/CGunComponent.h"
 #include "game/CInputComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1176.h"
@@ -146,13 +147,6 @@ struct UnkShootAnimatedCamera_ovb0126 {
     UnkShootCameraAnim_ovb0126* animation;
 };
 
-struct UnkShootPlayer_ovb0126 {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* input;  // 0x1d8
-    u8 pad_0x1e0[0x2a8 - 0x1e0];
-    UnkShootPlayerPart_ovb0126* part;  // 0x2a8
-};
-
 struct UnkShootCamera_ovb0126 {
     u8 pad_0x0[0x4d0];
     base::global::CStrId id;
@@ -173,11 +167,11 @@ void fn_71008917c4(UnkShootCamera_ovb0126* self) {
             CStrId name(camera->animation->name, true);
             self->id.ReleaseAndTake(name);
         }
-        auto* player = reinterpret_cast<UnkShootPlayer_ovb0126*>(fn_7100dec788(g_unk_7101d47310));
+        auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
         if (!player)
             return;
-        fn_7100872460(player->input, true, false, &self->id);
-        if (UnkShootPlayerPart_ovb0126* part = player->part) {
+        fn_7100872460(static_cast<UnkInputComponent*>(player->field_0x1d8), true, false, &self->id);
+        if (UnkShootPlayerPart_ovb0126* part = static_cast<UnkShootPlayerPart_ovb0126*>(player->field_0x2a8)) {
             if (part->field_0x178)
                 fn_7100839b00(reinterpret_cast<char*>(part), false);
         }
@@ -185,8 +179,8 @@ void fn_71008917c4(UnkShootCamera_ovb0126* self) {
     }
     if (self->id.data == &g_string_pool->empty)
         return;
-    if (auto* player = reinterpret_cast<UnkShootPlayer_ovb0126*>(fn_7100dec788(g_unk_7101d47310)))
-        fn_7100872460(player->input, false, false, &self->id);
+    if (auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310)))
+        fn_7100872460(static_cast<UnkInputComponent*>(player->field_0x1d8), false, false, &self->id);
     reinterpret_cast<CStrId*>(&self->id)->Reset();
     fn_71008919c4(reinterpret_cast<UnkShootPlace_ovb0126*>(self));
 }

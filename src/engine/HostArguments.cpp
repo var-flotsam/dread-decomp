@@ -15,6 +15,7 @@
 #include "engine/UnkStartupCallback.h"
 #include "engine/UnkStartupFlags.h"
 #include "game/CInventoryComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManagerMembers.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2550.h"
@@ -324,16 +325,6 @@ extern const base::math::CVector4D g_unk_71016477c4;  // (1, 1, 1, 1)
 // The game manager's per-frame steps (game/UnkGameManager.h).
 struct UnkPlayer;
 struct UnkInventory;
-struct UnkFramePlayer {
-    u8 unk_0x0[0x44];
-    f32 x;
-    u8 unk_0x48[0xc];
-    f32 y;
-    u8 unk_0x58[0xc];
-    f32 z;
-    u8 unk_0x68[0x208];
-    UnkInventory* inventory;
-};
 // A position built from its three values (all read before any is stored).
 struct UnkFramePosition {
     f32 x;
@@ -423,8 +414,8 @@ void fn_7100000d40() {
     if (g_unk_7101d47398.time > 1.0f)
         g_unk_7101d47398 = {};
 
-    if (UnkFramePlayer* player = reinterpret_cast<UnkFramePlayer*>(fn_7100dec788(g_unk_7101d47310))) {
-        UnkFramePosition pos(player->x, player->y, player->z);
+    if (UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))) {
+        UnkFramePosition pos(player->field_0x44, player->field_0x54, player->field_0x64);
         fn_7100219294(g_unk_7101d47300, 0xee51cf856cc66bdc, &pos.x, 0);
         fn_7100219294(g_unk_7101d47300, 0xee51cf856cc66bdc, &pos.x, 3);
         // The object fn_7100defcec returns is fn_71010e537c's argument (x0 on the console).
@@ -432,7 +423,7 @@ void fn_7100000d40() {
         if (object && !static_cast<UnkGuiRootView*>(g_unk_7101d47330)->field_0x58)
             fn_71010e537c(object);
         bool morph_ball = false;
-        if (UnkInventory* inventory = player->inventory) {
+        if (UnkInventory* inventory = player->field_0x270) {
             CGameBBPropID& qid = ItemQualifiedId(g_unk_717275a8d8);
             if (qid.id.data == &g_string_pool->empty)
                 fn_7100ae9a10(&qid, ItemSource(g_unk_717275a8d8), base::global::CStrId::Empty());

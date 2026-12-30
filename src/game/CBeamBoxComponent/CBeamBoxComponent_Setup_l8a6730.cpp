@@ -77,11 +77,6 @@ struct UnkBeamBoxes_l8a6730 {
     base::DeferredSet<void> set;  // 0x198
 };
 
-struct UnkBeamBoxPlayer_l8a6730 {
-    u8 pad_0x0[0x2a8];
-    UnkBeamBoxes_l8a6730* boxes;  // 0x2a8
-};
-
 // A member of a set, which it leaves when it joins another.
 struct UnkBeamBoxMember_l8a6730 {
     base::DeferredSet<void>* set;
@@ -125,8 +120,8 @@ static inline void SetId_l8a6730(UnkTimelineComponent* timeline, const u64* id, 
     fn_7100a2cb7c(timeline, id, &mask.id, false, -1.0f);
 }
 
-static inline UnkBeamBoxPlayer_l8a6730* Player_l8a6730() {
-    return reinterpret_cast<UnkBeamBoxPlayer_l8a6730*>(fn_7100dec788(g_unk_7101d47310));
+static inline UnkActor* Player_l8a6730() {
+    return reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
 }
 
 static inline void Normalize_l8a6730(Vector3& v) {
@@ -159,8 +154,8 @@ void fn_71008a6730(UnkBeamBox_l8a6730* self) {
 
     void* item = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner));
     if (!self->placed) {
-        if (Player_l8a6730() && Player_l8a6730()->boxes)
-            self->member.Join(Player_l8a6730()->boxes);
+        if (Player_l8a6730() && Player_l8a6730()->field_0x2a8)
+            self->member.Join(static_cast<UnkBeamBoxes_l8a6730*>(Player_l8a6730()->field_0x2a8));
         if (auto* holder = reinterpret_cast<UnkBeamBoxPathHolder_l8a6730*>(fn_7100382150(self->owner))) {
             UnkBeamBoxPathNode_l8a6730* path = &holder->path;
             if (path->vf_0x28()) {

@@ -5,15 +5,11 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CChozoWarriorAIComponent.h"
+#include "game/UnkActor.h"
 #include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 struct UnkChozoWarriorAI733;
-
-struct UnkCwOwner_b57 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
 
 // The block at +0x14999 (the original addresses it from there).
 struct __attribute__((packed)) UnkCwState_b57 {
@@ -27,7 +23,7 @@ struct __attribute__((packed)) UnkCwState_b57 {
 
 struct UnkCwAI_b57 {
     u8 pad_0x0[0x30];
-    UnkCwOwner_b57* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x14999 - 0x38];
     UnkCwState_b57 field_0x14999;
 };

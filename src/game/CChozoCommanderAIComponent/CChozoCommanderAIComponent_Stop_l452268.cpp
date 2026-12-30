@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CFXComponent.h"
 #include "game/CWeaponMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkAttackComponent.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
@@ -18,17 +19,9 @@
 #include "game/UnkTU341.h"
 #include "types.h"
 
-struct UnkChozoOwner_l452268 {
-    u8 pad_0x0[0x220];
-    void* animation;  // 0x220
-    u8 pad_0x228[0x278 - 0x228];
-    UnkAttackComponent* field_0x278;
-    void* field_0x280;
-};
-
 struct UnkChozoCommander_l452268 {
     u8 pad_0x0[0x30];
-    UnkChozoOwner_l452268* owner;
+    UnkActor* owner;
 };
 
 struct UnkSphereComponent_l452268 {
@@ -44,7 +37,7 @@ void fn_7100452268(UnkChozoCommander_l452268* self) {
 
     base::reflection::UnkReflTypeIdArg mode;
     base::reflection::UnkReflTypeIdArg mask;
-    if (void* animation = self->owner->animation) {
+    if (void* animation = self->owner->field_0x220) {
         u64 hash = GameManagerIdTable().field_0x1d78.data->Key();
         mode.id = 2;
         mask.id = base::global::timeline::AllLayers().bits;
@@ -56,7 +49,7 @@ void fn_7100452268(UnkChozoCommander_l452268* self) {
     base::reflection::UnkReflTypeIdArg playerMask;
     UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
     if (player && player->field_0x220) {
-        void* animation = self->owner->animation;
+        void* animation = self->owner->field_0x220;
         u64 hash = GameManagerIdTable().field_0x1d78.data->Key();
         playerMode.id = 2;
         playerMask.id = base::global::timeline::AllLayers().bits;

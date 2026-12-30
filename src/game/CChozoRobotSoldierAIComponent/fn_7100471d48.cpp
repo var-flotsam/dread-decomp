@@ -30,18 +30,6 @@ struct UnkRobotSoldierLife_l471d48 {
     f32 field_0x54;
 };
 
-struct UnkRobotSoldierOwner_l471d48 {
-    void** vtable;
-    u8 pad_0x8[0x1b0];
-    UnkRobotSoldierLife_l471d48* field_0x1b8;
-    u8 pad_0x1c0[0x58];
-    void* field_0x218;
-    void* field_0x220;
-    u8 pad_0x228[0xc0];
-    UnkTimelineComponent* field_0x2e8;
-};
-static_assert(__builtin_offsetof(UnkRobotSoldierOwner_l471d48, field_0x2e8) == 0x2e8, "layout");
-
 struct UnkAttackSource_l471d48 {
     u8 pad_0x0[0x18];
     void* field_0x18;
@@ -69,7 +57,7 @@ struct UnkAttack_l471d48 {
 
 struct UnkRobotSoldierAI_l471d48 {
     u8 pad_0x0[0x30];
-    UnkRobotSoldierOwner_l471d48* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x149a0 - 0x38];
     UnkAttack_l471d48* attack;  // 0x149a0
     u8 pad_0x149a8[0x14b78 - 0x149a8];
@@ -85,10 +73,10 @@ u32 fn_7100471d48(UnkRobotSoldierAI_l471d48* self, UnkRobotSoldierMessage_l471d4
         return result;
 
     if (msg->flags & 0x8000) {
-        UnkRobotSoldierOwner_l471d48* owner = self->owner;
+        UnkActor* owner = self->owner;
         void* movement = owner->field_0x218;
         void* target = owner->field_0x220;
-        UnkActor* actor = fn_7100d7c990(reinterpret_cast<UnkActor*>(owner));
+        UnkActor* actor = fn_7100d7c990(owner);
         if (movement && target && actor && fn_71010cc3a4(movement) == 1) {
             base::reflection::UnkReflTypeIdArg value;
             base::reflection::UnkReflTypeIdArg arg;
@@ -97,25 +85,25 @@ u32 fn_7100471d48(UnkRobotSoldierAI_l471d48* self, UnkRobotSoldierMessage_l471d4
             arg.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(target, 0x9b214780df6c8f00, 0xf4061ff25a2163d6, &value, &g_action_blend_time_default,
                           &g_anim_time_ref_start, &arg);
-            UnkRobotSoldierOwner_l471d48* o = self->owner;
+            UnkActor* o = self->owner;
             const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
             f32 y = m.m[2] >= 0.0f ? -1.5707964f : 1.5707964f;
             angles.x = 0.0f;
             angles.z = 0.0f;
             angles.y = y;
-            reinterpret_cast<void (*)(UnkRobotSoldierOwner_l471d48*, CVector3D*, bool)>(o->vtable[0xd8 / 8])(
+            reinterpret_cast<void (*)(UnkActor*, CVector3D*, bool)>(o->vtable[0xd8 / 8])(
                 o, &angles, true);
         }
     } else if (!(msg->flags & 0x280156fe)) {
         return 2;
     }
 
-    UnkRobotSoldierLife_l471d48* life = self->owner->field_0x1b8;
+    UnkRobotSoldierLife_l471d48* life = static_cast<UnkRobotSoldierLife_l471d48*>(self->owner->field_0x1b8);
     if (life && life->field_0x54 > 0.0f && msg->source &&
         self->attack->def->field_0x30 == msg->source->field_0x18) {
         fn_71008c1538(reinterpret_cast<UnkRequest*>(msg), msg->damage * reinterpret_cast<UnkRobotSoldierTuning_l471d48&>(g_tunable_char_class_chozo_robot_soldier_ai_component).field_0x3c);
         self->hit = true;
-        if (UnkTimelineComponent* timeline = self->owner->field_0x2e8) {
+        if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
             base::reflection::UnkReflTypeIdArg arg;
             arg.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_71016497e8), &arg.id, false, -1.0f);

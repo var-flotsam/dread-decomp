@@ -6,6 +6,7 @@
 
 #include "base/math/CVectorOps.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
@@ -32,16 +33,9 @@ struct UnkShockerCollision_l5a25b0 {
     UnkShockerContact_l5a25b0** contact;  // 0xb0
 };
 
-struct UnkShockerOwner_l5a25b0 {
-    u8 pad_0x0[0x218];
-    void* movement;  // 0x218
-    u8 pad_0x220[0x78];
-    UnkShockerCollision_l5a25b0* collision;  // 0x298
-};
-
 struct UnkShocker_l5a25b0 {
     u8 pad_0x0[0x30];
-    UnkShockerOwner_l5a25b0* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 struct UnkShockerOut_l5a25b0 {
@@ -57,12 +51,12 @@ static inline bool NotNearZero(f32 v) {
 
 void fn_71005a25b0(UnkShocker_l5a25b0* self, UnkShockerOut_l5a25b0* out) {
     fn_7101111c24(reinterpret_cast<UnkCaterzillaAIScale_b49*>(self), reinterpret_cast<UnkCaterzillaOut_b49*>(out));
-    void* movement = self->owner->movement;
+    void* movement = self->owner->field_0x218;
     if (!movement || !fn_71010cab0c(movement))
         return;
     if (!NotNearZero(out->a.x) && !NotNearZero(out->a.y) && !NotNearZero(out->a.z))
         return;
-    UnkShockerContact_l5a25b0* contact = *self->owner->collision->contact;
+    UnkShockerContact_l5a25b0* contact = *static_cast<UnkShockerCollision_l5a25b0*>(self->owner->field_0x298)->contact;
     if (!contact)
         return;
     UnkShockerSurface_l5a25b0* surface = contact->surface;
