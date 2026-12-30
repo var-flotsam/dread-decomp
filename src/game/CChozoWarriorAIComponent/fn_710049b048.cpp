@@ -9,6 +9,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CAttackComponent.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
+#include "game/UnkActor.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkShakernautId.h"
 #include "game/UnkTimelineCalls.h"
@@ -17,24 +18,13 @@
 struct UnkChozoWarriorKey_l49b048;
 extern UnkChozoWarriorKey_l49b048 g_unk_7101649a18;  // reached through the GOT
 
-struct UnkChozoWarriorOwner_l49b048 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-    u8 pad_0x228[0x278 - 0x228];
-    void* field_0x278;
-    u8 pad_0x280[0x2a0 - 0x280];
-    void* field_0x2a0;
-    u8 pad_0x2a8[0x2e8 - 0x2a8];
-    void* field_0x2e8;
-};
-
 struct UnkChozoWarriorAttack_l49b048 {
     u8 pad_0x0[0x50];
 };
 
 struct UnkChozoWarriorAI_l49b048 {
     u8 pad_0x0[0x30];
-    UnkChozoWarriorOwner_l49b048* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x1148 - 0x38];
     UnkChozoWarriorAttack_l49b048* field_0x1148;
     u8 pad_0x1150[0x14999 - 0x1150];
@@ -58,7 +48,7 @@ bool fn_710049b048(UnkChozoWarriorAI_l49b048* self, f32 dt) {
 start:
     if (!self->field_0x149a0)
         return false;
-    UnkChozoWarriorOwner_l49b048* owner = self->owner;
+    UnkActor* owner = self->owner;
     void* anim = owner->field_0x220;
     void* body = owner->field_0x2a0;
     if (!anim || !body)

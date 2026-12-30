@@ -13,14 +13,9 @@
 
 struct UnkWhipSend_b58;
 
-struct UnkWhipSendOwner_b58 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
-
 struct UnkWhipSend_b58 {
     u8 pad_0x0[0x8];
-    UnkWhipSendOwner_b58* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x60];
     f32 timer;
 };
@@ -29,7 +24,7 @@ void CCooldownXBossStrongWhipAttack_UpdateCountdownAndEmitOnExpiry(UnkWhipSend_b
     fn_71004c1968(self, dt);
     if (!(self->timer >= 0.0f))
         return;
-    UnkActor* actor = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
+    UnkActor* actor = fn_7100d7c990(self->owner);
     if (fn_7101161088(actor->field_0x1c0)) {
         f32 t = self->timer - dt;
         self->timer = t;

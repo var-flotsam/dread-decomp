@@ -3,6 +3,7 @@
 // targets of the two handles at +0x154e8 and +0x154f0 of the object.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFXComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU341.h"
 #include "types.h"
@@ -13,11 +14,6 @@ struct UnkComponent_48ecbc {
 };
 
 struct UnkObject;
-
-struct UnkOwner_48ecbc {
-    u8 pad_0x0[0x280];
-    UnkObject* field_0x280;
-};
 
 struct UnkHandleTarget_48ecbc {
     u8 pad_0x0[0x10];
@@ -31,7 +27,7 @@ struct UnkHandles {
 
 struct UnkSelf_710048ecbc {
     u8 pad_0x0[0x30];
-    UnkOwner_48ecbc* field_0x30;
+    UnkActor* field_0x30;
     u8 pad_0x38[0x154b0];
     UnkHandles field_0x154e8;
 };
@@ -39,7 +35,7 @@ struct UnkSelf_710048ecbc {
 struct UnkPart;
 
 void fn_710048ecbc(UnkSelf_710048ecbc* self) {
-    if (UnkObject* object = self->field_0x30->field_0x280) {
+    if (UnkObject* object = static_cast<UnkObject*>(self->field_0x30->field_0x280)) {
         UnkComponent_48ecbc* a = reinterpret_cast<UnkComponent_48ecbc*>(fn_7101152b90(reinterpret_cast<UnkWorld*>(object),
                                                                         0x89f328dc37ac167bull));
         if (a)

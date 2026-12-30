@@ -9,6 +9,7 @@
 #include "game/CCharClassTweakPlayRateTrack.h"
 #include "game/CCooldownXBossAttack.h"
 #include "game/CCooldownXBossFireBallDef.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2772.h"
 #include "types.h"
 
@@ -37,14 +38,9 @@ struct UnkActor_71004cb554 {
     u8 field_0x15834;
 };
 
-struct UnkOwner_71004cb554 {
-    u8 pad_0x0[0x240];
-    UnkActor_71004cb554* field_0x240;
-};
-
 struct UnkSelf_71004cb554 {
     u8 pad_0x0[8];
-    UnkOwner_71004cb554* field_0x8;
+    UnkActor* field_0x8;
     u8 pad_0x10[0x58];
     UnkPool_4cb554* field_0x68;
     union {
@@ -89,9 +85,9 @@ void CCooldownXBossWindTunnelAttack_ResetAndPickEntryIndex(UnkSelf_71004cb554* s
     self->field_0x80 = 0;
     UnkEntry_71004cb554* entry = fn_71004ba10c(self->field_0x68, picked, 0);
     f32 value = entry ? entry->field_0x30 : 0.0f;
-    UnkOwner_71004cb554* owner = self->field_0x8;
+    UnkActor* owner = self->field_0x8;
     self->field_0x74 = value;
-    UnkActor_71004cb554* actor = owner->field_0x240;
+    UnkActor_71004cb554* actor = static_cast<UnkActor_71004cb554*>(owner->field_0x240);
     if (actor) {
         const CClass* type = actor->vf_0x0(value);
         if (fn_710009d50c(type, fn_71004cf318())) {

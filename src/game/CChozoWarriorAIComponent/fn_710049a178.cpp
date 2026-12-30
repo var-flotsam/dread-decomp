@@ -4,16 +4,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkReflStatics.h"
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/UnkActor.h"
 #include "game/UnkChozoWarriorTuning.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
 extern "C" int rand();
-
-struct UnkChozoWarriorOwner_l49a178 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
 
 struct UnkChozoWarriorAttack_l49a178 {
     u8 pad_0x0[0x50];
@@ -22,7 +18,7 @@ struct UnkChozoWarriorAttack_l49a178 {
 struct UnkChozoWarriorAI_l49a178 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkChozoWarriorOwner_l49a178* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14999 - 0x38];
     bool field_0x14999;
     u8 pad_0x1499a[0x14a30 - 0x1499a];

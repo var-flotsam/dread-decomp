@@ -9,6 +9,7 @@
 #include "game/CBlackboard.h"
 #include "game/CCollisionComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBoneConstantSlots.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
@@ -47,15 +48,10 @@ struct UnkDemolitionCollider {
     StringPoolEntry* name;  // 0x20
 };
 
-struct UnkDemolitionOwner {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* colliders;  // 0x2a0
-};
-
 struct UnkDemolitionBlockLife {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkDemolitionOwner* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x360 - 0x38];
     UnkSlotRecord252* node;  // 0x360
 
@@ -69,7 +65,7 @@ static inline UnkSlotRecord252* NodeAt(UnkModel_ovb0032* data, u32 index) {
     return reinterpret_cast<UnkSlotRecord252*>(slots->nodes[index]);
 }
 
-static inline UnkModelUpdater_ovb0032* ModelOf(UnkDemolitionOwner* owner) {
+static inline UnkModelUpdater_ovb0032* ModelOf(UnkActor* owner) {
     return reinterpret_cast<UnkModelUpdater_ovb0032*>(fn_7100233684(reinterpret_cast<UnkStruct_7100233684*>(owner)));
 }
 
@@ -96,7 +92,7 @@ void CDemolitionBlockLifeComponent_SetupDebrisPartsAndColliders(UnkDemolitionBlo
             }
         }
     }
-    if (UnkCollisionContainer* colliders = self->owner->colliders) {
+    if (UnkCollisionContainer* colliders = self->owner->field_0x2a0) {
         for (u32 i = 0; i < colliders->records.count; ++i) {
             auto* collider = reinterpret_cast<UnkDemolitionCollider*>(fn_710086420c(reinterpret_cast<UnkPowerBombColliders_ovb0127*>(colliders), i));
             StringPoolEntry* const& name = collider->name;
@@ -110,7 +106,7 @@ void CDemolitionBlockLifeComponent_SetupDebrisPartsAndColliders(UnkDemolitionBlo
         }
     }
     UnkModel_ovb0032* data = nullptr;
-    if (UnkDemolitionOwner* owner = self->owner) {
+    if (UnkActor* owner = self->owner) {
         if (UnkModelUpdater_ovb0032* model = ModelOf(owner))
             data = model->model;
     }

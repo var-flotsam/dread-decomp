@@ -5,6 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCooldownXBossAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimTreeNodeMap.h"
 #include "game/animtree/CLayerNode.h"
 #include "types.h"
@@ -33,14 +34,9 @@ struct UnkMixerAnimation_l4d1b38 {
     UnkAnimTreeNodeMap* nodes;  // 0x40
 };
 
-struct UnkMixerOwner_l4d1b38 {
-    u8 pad_0x0[0x220];
-    UnkMixerAnimation_l4d1b38* animation;  // 0x220
-};
-
 struct UnkMixerAI_l4d1b38 {
     u8 pad_0x0[0x30];
-    UnkMixerOwner_l4d1b38* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 // The anim-tree node of that name, or null.
@@ -61,7 +57,8 @@ static inline void SetLayer_l4d1b38(ReflectedObject* node, bool on) {
 }
 
 void fn_71004d1b38(UnkCooldownXMsgAI_ovb0088* component, bool on) {
-    UnkMixerAnimation_l4d1b38* animation = reinterpret_cast<UnkMixerAI_l4d1b38*>(component)->owner->animation;
+    UnkMixerAnimation_l4d1b38* animation =
+        static_cast<UnkMixerAnimation_l4d1b38*>(reinterpret_cast<UnkMixerAI_l4d1b38*>(component)->owner->field_0x220);
     if (!animation)
         return;
     ReflectedObject* first = FindNode_l4d1b38(animation, g_unk_71726d8718);

@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -53,17 +54,9 @@ using UnkCreateCollider_l4936f8 = UnkGlaiveCollider_l4936f8* (*)(UnkCollisionCon
                                                                   u32, u32, void*, s32, void*, s32, void*, s32,
                                                                   bool, bool, bool);
 
-struct UnkChozoWarriorActor_l4936f8 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    UnkEntity* model;                  // 0x228
-    u8 pad_0x230[0x70];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
-
 struct UnkChozoWarriorAttack_l4936f8 {
     void** vtable;
-    UnkChozoWarriorActor_l4936f8* actor;  // 0x8
+    UnkActor* actor;  // 0x8
     u8 pad_0x10[0x20];
     base::math::Vector3 last_tip;  // 0x30
 };
@@ -84,10 +77,10 @@ static inline base::math::Vector3 TipOf(const base::math::Matrix44& m, f32 lengt
 }
 
 void CChozoWarriorAttack_UpdateSweptTriangleCollider(UnkChozoWarriorAttack_l4936f8* self) {
-    UnkChozoWarriorActor_l4936f8* actor = self->actor;
-    UnkAnimationComponent* animation = actor->animation;
-    UnkEntity* model = actor->model;
-    UnkCollisionContainer* collision = actor->collision;
+    UnkActor* actor = self->actor;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(actor->field_0x220);
+    UnkEntity* model = static_cast<UnkEntity*>(actor->field_0x228);
+    UnkCollisionContainer* collision = actor->field_0x2a0;
     if (!animation || !model || !collision)
         return;
     UnkGlaiveCollider_l4936f8* collider =
