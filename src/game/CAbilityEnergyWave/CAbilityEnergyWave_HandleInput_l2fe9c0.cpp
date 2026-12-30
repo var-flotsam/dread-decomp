@@ -248,7 +248,7 @@ static inline bool IsShinesparkBlocked(const CAbilityComponent* self) {
         auto* stick = static_cast<UnkInputStick_l2fe9c0*>(owner->field_0x1d8);
         f32 length = stick->length;
         f32 angle = atan2f(stick->y, fabsf(stick->x));
-        return length > 0.0f && angle > g_tunable_aim.field_0xb8 && angle < g_tunable_aim.field_0xa8;
+        return length > 0.0f && angle > g_tunable_aim.fFrontDownDown && angle < g_tunable_aim.fFrontUpUp;
     }
     return false;
 }

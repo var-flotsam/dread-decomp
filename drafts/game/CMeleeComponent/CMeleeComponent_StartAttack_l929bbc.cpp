@@ -174,9 +174,9 @@ static inline bool CanRun_l929bbc(UnkMeleeOwner_l929bbc* owner) {
     if (!input)
         return false;
     const f32 angle = StickAngle_l929bbc(input->stick);
-    const bool below = angle <= g_tunable_aim.field_0xa8;
+    const bool below = angle <= g_tunable_aim.fFrontUpUp;
     const auto* state = reinterpret_cast<const UnkMeleeGameState_l929bbc*>(g_unk_7101d47310);
-    return below && angle >= g_tunable_aim.field_0xb8 && !IsBusy_l929bbc(state);
+    return below && angle >= g_tunable_aim.fFrontDownDown && !IsBusy_l929bbc(state);
 }
 
 static inline u32 MovementKind_l929bbc(UnkMeleeOwner_l929bbc* owner) {
@@ -266,7 +266,7 @@ void fn_7100929bbc(UnkMelee3_ovb0041* self_) {
                 if (!fn_710117b348(animation, CCharClassTurnTrack::refl_GetClass()) && !(movement->state && movement->state->id == 3) && CanTurn_l929bbc(movement)) {
                     const Vector3 stick = input->stick;
                     const f32 angle = StickAngle_l929bbc(stick);
-                    if (angle <= g_tunable_aim.field_0xa8 && angle >= g_tunable_aim.field_0xb8) {
+                    if (angle <= g_tunable_aim.fFrontUpUp && angle >= g_tunable_aim.fFrontDownDown) {
                         f32 side = Sign_l929bbc(stick.x);
                         f32 yaw = self->owner->transform.GetAngle().y;
                         if (Near_l929bbc(fabsf(yaw), kHalfPi_l929bbc, 1e-5f) && side * yaw < 0.0f) {

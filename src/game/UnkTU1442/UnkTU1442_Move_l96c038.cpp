@@ -1,10 +1,11 @@
-// UnkTU1442 (tools/tu_map.py unit 1442): moves the body along its path for one step. It sends the movement's
-// action, turns the walk round when the velocity points against the current segment, stops at a zero limit or
-// takes a smart link, and places the body's next transform.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+// build-flags: debug-info
+// Unit 1442 (tools/tu_map.py): moves the body along its path for one step. It sends the movement's action, turns the
+// walker round when the velocity runs against its way, looks for the next smart link, and places the body's next
+// transform.
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
+#include "base/math/IsNear.h"
 #include "base/math/Matrix44.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/math/UnkZeroVector3.h"
@@ -15,6 +16,7 @@
 #include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/GetPathSegmentEntryOrFallback.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkPolygon108.h"
 #include "game/UnkTU108.h"
@@ -24,6 +26,7 @@
 #include "reflected/CCharClassAllowRootMotionInStoppedTrack.h"
 #include "reflected/CCharClassCheckSegmentDirToMoveTrack.h"
 #include "reflected/CCharClassIgnoreInPathNextSmartLinkTrack.h"
+#include "reflected/CSideEnemyMovement.h"
 #include "types.h"
 
 #include <math.h>
@@ -36,14 +39,12 @@ using base::math::Vector3;
 struct UnkState_l96b9e4;
 struct UnkBody_l96b9e4;
 struct UnkUnit1442Step;
+struct UnkWalker_l96e884;
 
 u64 fn_71010c956c(char* p0);
 void fn_710096eee8(UnkUnit1442Step* self);
-u8 fn_710035e53c(char* p0);
-struct UnkMover_l96c038;
-// The point the walk reaches from here by `move`.
-UnkVec2Result fn_710096e884(UnkMover_l96c038* self, const CVector2D* move);
-extern u32 g_unk_717273a738 __attribute__((visibility("hidden")));  // transform flags that stay clear
+UnkVec2Result fn_710096e884(UnkWalker_l96e884* self, const CVector2D& move);
+extern u32 g_unk_717273a738 __attribute__((visibility("hidden")));
 
 static const u64 kActionTrack = 0xf4061ff25a2163d6;
 
@@ -66,11 +67,11 @@ struct UnkActionSource_l96c038 {
 
 struct UnkBody_l96c038 {
     u32 field_0x0;
-    Transform xform;         // 0x4
-    Vector3 motion;          // 0x60
-    Vector3 move;            // 0x6c
-    Matrix44 delta;          // 0x78
-    Transform next;          // 0xb8
+    Transform xform;  // 0x4
+    Vector3 motion;   // 0x60
+    Vector3 move;     // 0x6c
+    Matrix44 delta;   // 0x78
+    Transform next;   // 0xb8
 
     void ClearMotion() {
         motion = Vector3(0.0f, 0.0f, 0.0f);
@@ -92,11 +93,6 @@ struct UnkMovement_l96c038 {
     Vector3 vf_0x388() { return reinterpret_cast<Vector3 (*)(UnkMovement_l96c038*)>(vtable[0x388 / 8])(this); }
 };
 
-struct UnkSideMovement_l96c038 : base::reflection::ReflectedObject {
-    u8 pad_0x8[0x1c38 - 0x8];
-    s32 side;  // 0x1c38: 0 left, 0x7fffffff none
-};
-
 struct UnkState_l96c038 {
     u8 pad_0x0[0x70];
     u32 mode;  // 0x70
@@ -106,8 +102,8 @@ struct UnkMoveAI_l96c038 {
     u8 pad_0x0[0x68];
     UnkPolygon108 path;  // 0x68
 
-    bool IsLooped() { return fn_710035e53c(reinterpret_cast<char*>(&path)) & 1; }
-    // The path's segment from point `i`, round to the first point from the last.
+    bool IsLooped() { return fn_710035e53c(reinterpret_cast<char*>(&path)); }
+    // The segment from point `i`, round to the first point from the last.
     UnkSegment2D Segment(u32 i) const {
         const UnkPolyPoint108* start = &path.points[i];
         const UnkPolyPoint108* end = path.count - 1 == i ? &path.points[0] : &path.points[i + 1];
@@ -134,7 +130,6 @@ struct UnkConfig_l96c038 {
     bool field_0x1b1;
 };
 
-// A step of a smart link (0x100 bytes), read for its position.
 struct UnkLinkStep_l96c038 {
     u8 pad_0x0[4];
     CVector2D position;  // 0x4
@@ -156,31 +151,31 @@ struct UnkMover_l96c038 {
     UnkMovement_l96c038* movement;  // 0x38
     UnkConfig_l96c038* config;      // 0x40
     u8 pad_0x48[0x89 - 0x48];
-    bool reversed;  // 0x89
+    bool forward;  // 0x89
     u8 pad_0x8a[2];
-    CVector2D position;  // 0x8c
+    CVector2D field_0x8c;
     u8 pad_0x94[8];
-    u32 index;  // 0x9c: the current point of the path
+    u32 edge_index;  // 0x9c
     u8 pad_0xa0[8];
-    bool swapping;  // 0xa8
+    bool turns;  // 0xa8
     u8 pad_0xa9[0xf4 - 0xa9];
     CVector2D direction;  // 0xf4
-    CVector2D edge;       // 0xfc
+    CVector2D normal;     // 0xfc
     u8 pad_0x104[0x124 - 0x104];
-    bool against;  // 0x124: whether the body moves against its velocity
+    bool reversed;  // 0x124
     u8 pad_0x125[0x130 - 0x125];
-    Vector3 velocity;      // 0x130
-    bool has_velocity;     // 0x13c: whether `velocity` is still to be used
-    bool sends_action;     // 0x13d
+    Vector3 field_0x130;
+    bool field_0x13c;
+    bool field_0x13d;
     u8 pad_0x13e[2];
     UnkLinkSteps_l96c038 steps;  // 0x140
     u8 pad_0xb44[4];
     u8 step[0x100];  // 0xb48
     u8 pad_0xc48[0xc80 - 0xc48];
-    f32 limit;       // 0xc80: the longest move
+    f32 limit;       // 0xc80
     bool has_limit;  // 0xc84
 };
-static_assert(__builtin_offsetof(UnkMover_l96c038, velocity) == 0x130, "layout");
+static_assert(__builtin_offsetof(UnkMover_l96c038, field_0x130) == 0x130, "layout");
 static_assert(__builtin_offsetof(UnkMover_l96c038, step) == 0xb48, "layout");
 static_assert(__builtin_offsetof(UnkMover_l96c038, limit) == 0xc80, "layout");
 
@@ -188,14 +183,10 @@ static_assert(__builtin_offsetof(UnkMover_l96c038, limit) == 0xc80, "layout");
 static inline void AssignXform(const Transform& src, Transform* dst) {
     if (&src == dst)
         return;
-    base::math::CopyMatrix(reinterpret_cast<base::math::Matrix44*>(dst->m), *reinterpret_cast<const base::math::Matrix44*>(src.m));
+    base::math::CopyMatrix(reinterpret_cast<Matrix44*>(dst->m), *reinterpret_cast<const Matrix44*>(src.m));
     dst->angle = src.angle;
     dst->scale = src.scale;
     dst->flags = src.flags;
-}
-
-static inline bool IsNear(f32 a, f32 b) {
-    return a - 0.001f <= b && a + 0.001f >= b;
 }
 
 static inline bool IsZero(const Vector3& v) {
@@ -219,31 +210,36 @@ static inline Vector3 Negated(const Vector3& v) {
     return Vector3(-v.x, -v.y, -v.z);
 }
 
+static inline CVector2D Scaled(const CVector2D& v, f32 s) {
+    CVector2D r = {v.x * s, v.y * s};
+    return r;
+}
+
 // Shortens the vector to the limit.
 static inline void LimitLength(CVector2D* v, f32 limit) {
     f32 length = Length(*v);
     if (length > limit)
-        *v = *v * limit * (1.0f / length);
+        *v = Scaled(Scaled(*v, limit), 1.0f / length);
 }
 
-// The velocity put aside for this step, once, or else the movement's own.
+// The vector at +0x130, once, or else the movement's own.
 static inline Vector3 TakeVelocity(UnkMover_l96c038* self) {
-    if (self->has_velocity) {
-        self->has_velocity = false;
-        return self->velocity;
+    if (self->field_0x13c) {
+        self->field_0x13c = false;
+        return self->field_0x130;
     }
     return self->movement->vf_0x388();
 }
 
-// Turns the walk round when the velocity points the other way along the current edge.
-static inline void TurnToVelocity(UnkMover_l96c038* self, const Vector3& velocity) {
+// Turns the walker round when `velocity` runs against the way it goes.
+static inline void Follow(UnkMover_l96c038* self, const Vector3& velocity) {
     UnkMoveAI_l96c038* ai = self->owner->ai;
     u32 count = ai->path.count;
-    if (count == 0 || count <= self->index)
+    if (count == 0 || count <= self->edge_index)
         return;
     bool ahead;
-    if (self->swapping) {
-        CVector2D edge = self->edge;
+    if (self->turns) {
+        CVector2D edge = self->normal;
         CVector2D flat;
         fn_710007b430(&flat, reinterpret_cast<const CVector3D*>(&velocity));
         ahead = edge.y * flat.x - edge.x * flat.y >= 0.0f;
@@ -251,20 +247,20 @@ static inline void TurnToVelocity(UnkMover_l96c038* self, const Vector3& velocit
         CVector2D flat;
         flat.x = velocity.x;
         flat.y = velocity.y;
-        u32 side = fn_71001186d8(&ai->path, self->index, &flat);
+        u32 side = fn_71001186d8(&ai->path, self->edge_index, &flat);
         if (side == 2)
             return;
         ahead = side == 0;
     }
-    if (ahead == self->reversed)
+    if (ahead == self->forward)
         return;
     fn_710096eee8(reinterpret_cast<UnkUnit1442Step*>(self));
 }
 
-// The object as a side enemy's movement, or null.
-static inline UnkSideMovement_l96c038* AsSideMovement(base::reflection::ReflectedObject* object) {
-    if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71009b57c4()))
-        return static_cast<UnkSideMovement_l96c038*>(object);
+// The object as a CSideEnemyMovement, or null.
+static inline CSideEnemyMovement* AsSideMovement(base::reflection::ReflectedObject* object) {
+    if (object && fn_710009d50c(object->refl_GetDynamicClass(), CSideEnemyMovement::refl_GetClass()))
+        return reinterpret_cast<CSideEnemyMovement*>(object);
     return nullptr;
 }
 
@@ -275,7 +271,8 @@ void fn_710096c038(UnkState_l96b9e4* state, UnkBody_l96b9e4* raw_body) {
     UnkActionSource_l96c038* source =
         reinterpret_cast<UnkActionSource_l96c038*>(fn_71010c956c(reinterpret_cast<char*>(self->movement)));
     AssignXform(body->xform, &body->next);
-    if (!source || !self->owner->animation)
+    UnkAnimationComponent* animation = self->owner->animation;
+    if (!source || !animation)
         return;
 
     u32 id = self->movement->action;
@@ -296,13 +293,13 @@ void fn_710096c038(UnkState_l96b9e4* state, UnkBody_l96b9e4* raw_body) {
         } else {
             UnkMoveAI_l96c038* ai = self->owner->ai;
             if (!ai->IsLooped() && !IsZero(body->motion)) {
-                UnkSegment2D segment = ai->Segment(self->index);
+                UnkSegment2D segment = ai->Segment(self->edge_index);
                 if (ai->path.EdgeCount() != 0) {
                     velocity = TakeVelocity(self);
                     have_velocity = true;
                     Vector3 heading = velocity;
-                    TurnToVelocity(self, heading);
-                    self->against = heading.x * body->move.x + heading.y * body->move.y + heading.z * body->move.z <
+                    Follow(self, heading);
+                    self->reversed = heading.x * body->move.x + heading.y * body->move.y + heading.z * body->move.z <
                                     -1.1920929e-07f;
                 }
             }
@@ -310,7 +307,7 @@ void fn_710096c038(UnkState_l96b9e4* state, UnkBody_l96b9e4* raw_body) {
     }
 
     CVector2D move = {0.0f, 0.0f};
-    if (done || !self->sends_action) {
+    if (done || !self->field_0x13d) {
         self->movement->SetAction(6);
         if (!self->owner->animation ||
             !fn_710117b348(self->owner->animation, CCharClassAllowRootMotionInStoppedTrack::refl_GetClass()))
@@ -327,22 +324,21 @@ void fn_710096c038(UnkState_l96b9e4* state, UnkBody_l96b9e4* raw_body) {
             LimitLength(&move, self->limit);
     }
 
-    UnkAnimationComponent* animation = self->owner->animation;
+    animation = self->owner->animation;
     bool pushed = animation && (fn_710117b348(animation, fn_7100d253f8()) ||
                                 fn_710117b348(animation, fn_7100cf3508()));
     if (!done && pushed) {
-        UnkSideMovement_l96c038* side = AsSideMovement(self->owner->side_movement);
-        if (side && side->side != 0x7fffffff) {
+        CSideEnemyMovement* side = AsSideMovement(self->owner->side_movement);
+        if (side && side->field_0x1c38 != CSideEnemyMovement::EDir::Invalid) {
             Vector3 heading = self->movement->vf_0x370();
             Vector3 forward = Forward(self->owner->xform);
-            if (side->side == 0)
+            if (side->field_0x1c38 == CSideEnemyMovement::EDir::left)
                 forward = Negated(Forward(self->owner->xform));
             fn_710096cdec(reinterpret_cast<char*>(self),
                           forward.x * heading.x + forward.y * heading.y + forward.z * heading.z < 0.0f);
-            // Stop where a smart-link step starts at the body's place.
             for (const UnkLinkStep_l96c038* step = self->steps.begin(); step != self->steps.end(); ++step) {
-                f32 dx = self->position.x - step->position.x;
-                f32 dy = self->position.y - step->position.y;
+                f32 dx = self->field_0x8c.x - step->position.x;
+                f32 dy = self->field_0x8c.y - step->position.y;
                 f32 distance = dx * dx + dy * dy;
                 if (distance - 0.1f <= 0.0f && distance + 0.1f >= 0.0f) {
                     done = true;
@@ -359,13 +355,13 @@ void fn_710096c038(UnkState_l96b9e4* state, UnkBody_l96b9e4* raw_body) {
     if (!done) {
         if (!have_velocity)
             velocity = TakeVelocity(self);
-        self->velocity = velocity;
-        self->has_velocity = false;
+        self->field_0x130 = velocity;
+        self->field_0x13c = false;
         if (self->owner->ai->path.EdgeCount() != 0) {
             Vector3 heading = velocity;
-            TurnToVelocity(self, heading);
-            self->against = IsMoving(body->move) && heading.x * body->move.x + heading.y * body->move.y + heading.z * body->move.z <
-                                                             1.1920929e-07f;
+            Follow(self, heading);
+            self->reversed = IsMoving(body->move) && heading.x * body->move.x + heading.y * body->move.y +
+                                                             heading.z * body->move.z < 1.1920929e-07f;
         }
         bool moves = true;
         if (animation && fn_710117b348(animation, CCharClassCheckSegmentDirToMoveTrack::refl_GetClass())) {
@@ -376,7 +372,7 @@ void fn_710096c038(UnkState_l96b9e4* state, UnkBody_l96b9e4* raw_body) {
                     heading.z <= 0.001f;
         }
         if (!IsNear(move, g_unk_7101647780) && moves) {
-            UnkVec2Result point = fn_710096e884(self, &move);
+            UnkVec2Result point = fn_710096e884(reinterpret_cast<UnkWalker_l96e884*>(self), move);
             body->next.SetTranslation(Vector3(point.x, point.y, 0.0f));
         }
     }
@@ -391,3 +387,5 @@ void fn_710096c038(UnkState_l96b9e4* state, UnkBody_l96b9e4* raw_body) {
         body->next.SetAngle(self->movement->vf_0x360());
     }
 }
+
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

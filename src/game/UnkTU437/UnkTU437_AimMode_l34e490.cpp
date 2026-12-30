@@ -1,6 +1,5 @@
 // Unit 437 (tools/tu_map.py, CAimComponent by its hint): which direction the owner aims in, from a forced-aim
 // track, the aim angle against the tuned limits and the gun's state; sets the two out-flags on the way.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -15,6 +14,7 @@
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU39.h"
+#include "game/UnkTU437.h"
 #include "reflected/CAimComponent/CTunableAim.h"
 #include "reflected/CCharClassForceAimDirectionTrack.h"
 #include "reflected/EAimDirection.h"
@@ -26,7 +26,6 @@ using base::math::CVector3D;
 struct UnkGunComponent;
 struct UnkAimComponent_l34a7b4;  // the component, as its caller sees it
 
-extern CAimComponent::CTunableAim g_tunable_aim;
 bool fn_71009e9250(void* body, EAimDirection direction);
 
 struct UnkAimBody_l34e490;
@@ -197,15 +196,15 @@ static inline EAimDirection AnalogDirection_l34e490(UnkAimComponent_l34e490* sel
     bool limited = self->field_0x4c8;
     if (!grounded || InState2_l34e490(self)) {
         f32 angle = self->angle;
-        if (limited) {
-            if (angle < lower)
-                return EAimDirection::Down;
-            if (angle > upper)
-                return EAimDirection::Up;
-        } else {
+        if (!limited) {
             if (angle < g_tunable_aim.fFrontDownDown)
                 return EAimDirection::Down;
             if (angle > g_tunable_aim.fFrontUpUp)
+                return EAimDirection::Up;
+        } else {
+            if (angle < lower)
+                return EAimDirection::Down;
+            if (angle > upper)
                 return EAimDirection::Up;
         }
         bool held = self->field_0x344;
@@ -219,7 +218,8 @@ static inline EAimDirection AnalogDirection_l34e490(UnkAimComponent_l34e490* sel
                 return EAimDirection::FrontDown;
             }
         }
-        if ((recent && !held &&
+        const bool fresh = recent && !held;
+        if ((fresh &&
              ((angle > g_tunable_aim.fFrontLockUp && angle <= g_tunable_aim.fFrontUpDown) ||
               (angle < g_tunable_aim.fFrontLockDown && angle >= g_tunable_aim.fFrontDownUp))) ||
             (InState2_l34e490(self) && ((angle >= 0.0f && angle <= g_tunable_aim.fFrontLockUp) ||
@@ -231,11 +231,16 @@ static inline EAimDirection AnalogDirection_l34e490(UnkAimComponent_l34e490* sel
             (gun && fn_710084088c(reinterpret_cast<UnkSamusGunComponent_b50*>(gun))) ||
             g_unk_7101d47310->field_0xc8 != 0 || g_unk_7101d47310->field_0x10c || fn_7100df5740(g_unk_7101d47310))
             return EAimDirection::Front;
-        if (self->field_0x358 != 0 &&
-            (recent || self->field_0x4d4 > 0.0f ||
-             (fn_710117b348(animation, fn_7100d038f8()) && !self->field_0x4d8))) {
-            *blend = false;
-            return EAimDirection::Front;
+        if (self->field_0x358 != 0) {
+            if (recent) {
+                *blend = false;
+                return EAimDirection::Front;
+            }
+            if (self->field_0x4d4 > 0.0f ||
+                (fn_710117b348(animation, fn_7100d038f8()) && !self->field_0x4d8)) {
+                *blend = false;
+                return EAimDirection::Front;
+            }
         }
     } else {
         const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
@@ -300,3 +305,5 @@ s32 fn_710034e490(UnkAimComponent_l34a7b4* component, bool* locked, bool* blend)
         *blend = false;
     return static_cast<s32>(direction);
 }
+
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

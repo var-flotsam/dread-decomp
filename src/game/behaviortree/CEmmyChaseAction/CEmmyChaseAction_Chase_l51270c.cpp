@@ -1,7 +1,6 @@
 // CEmmyChaseAction's unit: one chase step: decides whether the E.M.M.I. may chase, runs the
 // chase update, counts the time in its grab mode and, when the target's shape overlaps the box ahead of the
 // E.M.M.I., starts the contact attack.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/UnkVtableList.h"
 #include "base/global/CStrId.h"
@@ -183,8 +182,8 @@ struct Box2_l51270c {
 
     void Add(const CVector2D& p) {
         min_x = min_x < p.x ? min_x : p.x;
-        max_x = max_x > p.x ? max_x : p.x;
         min_y = min_y < p.y ? min_y : p.y;
+        max_x = max_x > p.x ? max_x : p.x;
         max_y = max_y > p.y ? max_y : p.y;
     }
 };
@@ -205,6 +204,19 @@ static inline CVector3D MakeVector(f32 x, f32 y, f32 z) {
 
 static inline UnkActor* AsActor(UnkEmmyOwner_l51270c* owner) {
     return reinterpret_cast<UnkActor*>(owner);
+}
+
+static inline Box2_l51270c PointBox(const CVector2D& p) {
+    return Box2_l51270c{p.x, p.y, p.x, p.y};
+}
+
+// Whether the owner's navigation is in its state 5 with something active.
+static inline bool HasActiveState5(UnkEmmyOwner_l51270c* owner) {
+    if (UnkStateOwner_l51270c* navigation = owner->field_0x298) {
+        UnkStateList_l51270c* states = navigation->states;
+        return states->first && states->first->entry && states->first->entry->kind == 5 && states->active;
+    }
+    return false;
 }
 
 void fn_710051270c(UnkEmmyChaseAction3_ovb0001* action, f32 dt) {
@@ -248,8 +260,8 @@ void fn_710051270c(UnkEmmyChaseAction3_ovb0001* action, f32 dt) {
         bounds->Refresh();
     f32 minX = bounds->min_x;
     f32 minY = bounds->min_y;
-    f32 maxX = bounds->max_x;
     f32 maxY = bounds->max_y;
+    f32 maxX = bounds->max_x;
 
     UnkActor* owner = AsActor(self->owner);
     CVector2D pos;
@@ -264,19 +276,22 @@ void fn_710051270c(UnkEmmyChaseAction3_ovb0001* action, f32 dt) {
         fn_710007b430(&dir, &forward);
     }
 
-    Box2_l51270c box = {pos.x, pos.y, pos.x, pos.y};
+    // The box ahead of the owner, 50 further while its navigation is in its state 5 with something active.
+    Box2_l51270c box = PointBox(pos);
     f32 reach = charClass->Tuning()->reach;
-    // Further while the owner's navigation is in its state 5 with something active.
-    if (UnkStateOwner_l51270c* navigation = self->owner->field_0x298) {
-        UnkStateList_l51270c* states = navigation->states;
-        if (states->first && states->first->entry && states->first->entry->kind == 5 && states->active)
-            reach += 50.0f;
+    if (HasActiveState5(self->owner)) {
+        CVector2D tip = pos + dir * (reach + 50.0f);
+        box.Add(tip + CVector2D{0.0f, 210.0f});
+        box.Add(tip - CVector2D{0.0f, 90.0f});
+        if (!(maxY >= box.min_y && minX <= box.max_x && maxX >= box.min_x && minY <= box.max_y))
+            return;
+    } else {
+        CVector2D tip = pos + dir * reach;
+        box.Add(tip + CVector2D{0.0f, 210.0f});
+        box.Add(tip - CVector2D{0.0f, 90.0f});
+        if (!(maxY >= box.min_y && minX <= box.max_x && maxX >= box.min_x && minY <= box.max_y))
+            return;
     }
-    CVector2D tip = {reach * dir.x + pos.x, reach * dir.y + pos.y};
-    box.Add(tip + CVector2D{0.0f, 210.0f});
-    box.Add(tip - CVector2D{0.0f, 90.0f});
-    if (!(maxY >= box.min_y && minX <= box.max_x && maxX >= box.min_x && minY <= box.max_y))
-        return;
 
     UnkEmmyAI_l51270c* emmy = self->owner->ai;
     if (!emmy || !IsA<fn_710053b934>(emmy))
@@ -303,3 +318,4 @@ void fn_710051270c(UnkEmmyChaseAction3_ovb0001* action, f32 dt) {
             fn_7101134420(attacks, attack, true, 0, nullptr, -1.0f);
     }
 }
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

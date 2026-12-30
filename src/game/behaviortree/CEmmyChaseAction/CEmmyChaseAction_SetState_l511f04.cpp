@@ -2,7 +2,6 @@
 // not forced it first checks that nothing blocks it (the animation's actions, the EMMY AI, the time spent in the
 // state). The switch stores the state in the blackboard, restarts the animation layer, sends the matching action
 // to the owner's animation and hands the movement its direction. It finishes with the timers and fn_7100513898.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
@@ -120,7 +119,8 @@ struct UnkDirParams_l511f04 {
 
 static_assert(__builtin_offsetof(UnkDirParams_l511f04, field_0x52) == 0x52, "layout");
 
-bool fn_71005540d8(UnkEmmyAI_l511f04* ai);  // whether the target can be reached
+struct UnkPathAI_b0193;
+bool fn_71005540d8(UnkPathAI_b0193* self);  // whether the target can be reached
 bool fn_7100551548(UnkEmmyAI_l511f04* ai);
 void fn_7100513898(UnkEmmyChase_l511f04* self, bool forced, f32 time);
 
@@ -180,7 +180,7 @@ void fn_7100511f04(UnkEmmyChaseAction_l512b94* action, u32 state, bool forced, f
     self->mode = ai->mode;
     UnkAnimationComponent* animation = self->owner->animation;
     if (forced || (MayLeave_l511f04(self, ai) &&
-                   (self->state != state || now != before || old_mode != self->mode))) {
+                   (self->state != state || old_mode != self->mode || now != before))) {
         u32 previous = self->state;
         self->state = state;
         s32 value = state;
@@ -189,16 +189,16 @@ void fn_7100511f04(UnkEmmyChaseAction_l512b94* action, u32 state, bool forced, f
         if (self->state == 1 && ai->mode == 1)
             fn_710117662c(reinterpret_cast<UnkActorTarget*>(animation), 10, g_unk_7101649db8 + 2, true, true, -1.0f);
         if (fn_71010cc3a4(self->owner->movement) != 4 && !ai->field_0x27720 && ai->mode == 1) {
-            bool reachable = fn_71005540d8(ai);
+            bool reachable = fn_71005540d8(reinterpret_cast<UnkPathAI_b0193*>(ai));
             u32 current = self->state;
-            if (previous != 0 && current == 0) {
+            if (!(previous == 0 || current != 0)) {
                 if (reachable)
                     UnkSendAction(animation, 0x7bf6fde1ddb95b8b, 0xf4061ff25a2163d6, 0,
                                   base::global::timeline::AllLayers().bits);
                 else
                     UnkSendAction(animation, 0x51c528eba89eee2e, 0xf4061ff25a2163d6, 0,
                                   base::global::timeline::AllLayers().bits);
-            } else if (previous != 1 && current == 1) {
+            } else if (!(previous == 1 || current != 1)) {
                 if (reachable)
                     UnkSendAction(animation, 0x641c5e36ddd0abd8, 0xf4061ff25a2163d6, 0,
                                   base::global::timeline::AllLayers().bits);
@@ -232,3 +232,4 @@ void fn_7100511f04(UnkEmmyChaseAction_l512b94* action, u32 state, bool forced, f
     }
     fn_7100513898(self, forced, time);
 }
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
