@@ -108,4 +108,40 @@ u64 GetRequiredBufferSizeForPerformanceFrames(const AudioRendererParameter& para
 u64 GetRequiredBufferSizeForCircularBufferSink(const AudioRendererParameter* parameter, s32 input_count,
                                                s32 frame_count, SampleFormat format);
 
+// What nn::atk opens and starts the renderer with, and routes its final mix to
+// (src/game/UnkTU2772/UnkTU2772_StartRenderer_l2144a0.cpp). The console's layout; the port reads none of it.
+struct AudioRendererHandle {
+    void* handle;
+    void* context;
+};
+static_assert(sizeof(AudioRendererHandle) == 0x10, "nn::audio::AudioRendererHandle");
+struct AudioRendererConfig {
+    void* managers[8];
+    void* in_parameter;
+    u64 in_parameter_size;
+    void* out_status;
+    u64 out_status_size;
+    void* config_buffer;
+    u64 config_buffer_size;
+};
+static_assert(sizeof(AudioRendererConfig) == 0x70, "nn::audio::AudioRendererConfig");
+struct FinalMixType {
+    void* info;
+};
+struct DeviceSinkType {
+    struct DownMixParameter {
+        f32 coeff[16];
+    };
+    void* info;
+};
+
+bool IsValidAudioRendererParameter(const AudioRendererParameter& parameter);
+u64 GetAudioRendererWorkBufferSize(const AudioRendererParameter& parameter);
+u64 GetAudioRendererConfigWorkBufferSize(const AudioRendererParameter& parameter);
+Result InitializeAudioRendererConfig(AudioRendererConfig* config, const AudioRendererParameter& parameter,
+                                     void* buffer, u64 buffer_size);
+Result StartAudioRenderer(AudioRendererHandle handle);
+Result AddDeviceSink(AudioRendererConfig* config, DeviceSinkType* sink, FinalMixType* mix, const s8* input,
+                     s32 input_count, const char* device_name);
+
 }  // namespace nn::audio

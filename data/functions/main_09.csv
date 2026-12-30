@@ -3993,7 +3993,7 @@ address,size,name,name_source,subsystem,status
 0x71009d023c,456,fn_71009d023c,unknown,game/components?,O
 0x71009d0404,364,fn_71009d0404,unknown,game/components?,O
 0x71009d0570,212,CPickableItemComponent_TickTimeToCanBePicked,inferred,game/components?,O
-0x71009d0644,2004,fn_71009d0644,unknown,game/components?,U
+0x71009d0644,2004,fn_71009d0644,unknown,game/components?,O
 0x71009d0e18,4,fn_71009d0e18,unknown,game/components?,O
 0x71009d0e1c,12,fn_71009d0e1c,unknown,game/components?,O
 0x71009d0e28,1724,fn_71009d0e28,unknown,game/components?,O

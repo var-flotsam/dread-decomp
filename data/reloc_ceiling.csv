@@ -6441,3 +6441,4 @@ generated:0x71012040c8,unresolved,3,
 0x71011f8af4,unresolved,4,
 0x71011f9338,unresolved,9,"classes: inline-static 9; by: var-flotsam; on: 2026-12-22; why: anyu1222j: byte matches whose only unchecked references are the function's own static locals, inline statics and their guards, or its own jump table"
 0x71011fa468,unresolved,4,
+0x710122e0c4,section,2,"classes: own-table 2; own-table compared: 0x710122e0c4: all 21 one-byte entries of its three switch jump tables (9, 6 and 6) equal the original's at 0x7101653979, from the same bases, and each leads inside the function; by: Claude; on: 2026-12-30; why: rewrites-1: a byte match whose only unchecked references are two of its own switch jump tables, whose address is taken before the loop"
