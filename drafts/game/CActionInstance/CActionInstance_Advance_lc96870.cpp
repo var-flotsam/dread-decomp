@@ -216,9 +216,9 @@ void fn_7100c96870(UnkUnit1134Player_b68a4* player, f32 dt, void* out) {
     if (reinterpret_cast<const UnkAction_lc96870*>(def)->field_0x14 != 1)
         time = SnapTime_lc96870(time, reinterpret_cast<const UnkAction_lc96870*>(def)->length);
     f32 rest = SnapTime_lc96870(time - self->time, 0.0f);
-    bool changed = false;  // an event changed the action
     bool ended = false;
-    if (rest != 0.0f) do {
+    bool changed = false;  // an event changed the action
+    while (GoesOn_lc96870(rest, ended)) {
         bool repeated = false;
         f32 end = EndTime_lc96870(def, self->segment);
         f32 reached = time;
@@ -268,7 +268,8 @@ void fn_7100c96870(UnkUnit1134Player_b68a4* player, f32 dt, void* out) {
             to = fn_71000686b8(reinterpret_cast<UnkKeyCursor42*>(&self->action_events));
             end = ToSeconds_lc96870(self->def, to);
             changed = true;
-        } else if (!changed) {
+        }
+        if (!changed) {
             if (looped) {
                 fn_7100068678(&self->segment_events);
                 fn_7100068678(&self->action_events);
@@ -300,7 +301,7 @@ void fn_7100c96870(UnkUnit1134Player_b68a4* player, f32 dt, void* out) {
             fn_7100c9619c(self, next, &blend, UnkPlaybackFlags());
         }
         def = self->def;
-    } while (GoesOn_lc96870(rest, ended));
+    }
 
     self->frame = ToFrames_lc96870(def, self->time);
     self->wrapped = rest;

@@ -2,7 +2,6 @@
 // system's desired language code, or 0x7fffffff for a code it does not know (fn_710119c41c).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/oe.h>
-#include <nn/settings.h>
 
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
@@ -15,7 +14,7 @@ using base::global::CRntSmallDictionary;
 struct LanguageKey_l19c41c {
     u64 hash;
 
-    explicit LanguageKey_l19c41c(const nn::settings::LanguageCode& code) { fn_710006663c(&hash, code.code); }
+    explicit LanguageKey_l19c41c(const nn::settings::LanguageCode& code) { fn_710006663c(&hash, reinterpret_cast<const char*>(&code)); }
     bool operator==(const LanguageKey_l19c41c& other) const { return hash == other.hash; }
 };
 

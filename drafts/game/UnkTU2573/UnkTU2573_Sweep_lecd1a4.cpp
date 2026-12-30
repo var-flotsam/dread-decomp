@@ -18,6 +18,8 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
 #include "game/UnkTU2510.h"
+#include "game/UnkVec3fOps.h"
+#include "game/UnkVisitResult_b0040.h"
 #include "game/logic/collision/CCollider.h"
 #include "game/logic/collision/UnkBvhTreeSweep.h"
 #include "game_s2/UnkRefPtr.h"
@@ -56,20 +58,6 @@ bool fn_7100ecebf4(UnkTileAttack_ecebf4* self, UnkTileGroupRef_ecebf4* group,
                    __attribute__((noescape)) const void* pos, __attribute__((noescape)) const void* dir,
                    UnkTileHitInfo_ecebf4* info, const void*, bool* found);
 void fn_7100ece7fc(UnkAttack_lecd1a4* self, UnkHit_lecd1a4* hit, u32 strength);
-
-// ---- Vectors --------------------------------------------------------------------------------------
-
-static inline Vector3 operator-(const Vector3& a, const Vector3& b) {
-    return Vector3(a.x - b.x, a.y - b.y, a.z - b.z);
-}
-static inline Vector3 operator+(const Vector3& a, const Vector3& b) {
-    return Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
-}
-static inline Vector3 operator*(const Vector3& a, f32 s) { return Vector3(a.x * s, a.y * s, a.z * s); }
-static inline Vector3 operator-(const Vector3& a) { return Vector3(-a.x, -a.y, -a.z); }
-static inline f32 Dot(const Vector3& a, const Vector3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
-static inline f32 LengthSq(const Vector3& a) { return a.x * a.x + a.y * a.y + a.z * a.z; }
-static inline Vector3 Normalized(const Vector3& a) { return a * (1.0f / (sqrtf(LengthSq(a)) + 0.0001f)); }
 
 // A kept point, copied as a pair and one.
 struct __attribute__((packed, aligned(4))) UnkKeptPoint_lecd1a4 {
@@ -163,7 +151,7 @@ struct UnkShield_lecd1a4 {
 // ---- The hits ---------------------------------------------------------------------------------------
 
 // Takes a counted reference to a weak handle.
-static inline UnkRefPtr MakeRef(WeakHandle* handle) {
+inline UnkRefPtr MakeRef_lecd1a4(WeakHandle* handle) {
     UnkRefPtr ref;
     if (handle)
         ++handle->ref_count;
@@ -174,20 +162,32 @@ static inline UnkRefPtr MakeRef(WeakHandle* handle) {
 struct UnkHit_lecd1a4 {
     UnkRefPtr object;
     UnkRefPtr field_0x8;
-    s32 id;             // 0x10
-    Vector3 point;      // 0x14
+    s32 id;         // 0x10
+    Vector3 point;  // 0x14
     Vector3 field_0x20;
-    Vector3 normal;     // 0x2c
+    Vector3 normal;  // 0x2c
     f32 field_0x38;
-    u32 flags;       // 0x3c
+    u32 flags;  // 0x3c
     u32 field_0x40;
 
     UnkHit_lecd1a4(const UnkRefPtr& object, const Vector3& point, const Vector3& normal, u32 flags)
-        : object(object), id(-1), point(point), field_0x20(0.0f, 0.0f, 0.0f), normal(normal), field_0x38(0.0f),
-          flags(flags), field_0x40(0) {}
+        : object(object),
+          id(-1),
+          point(point),
+          field_0x20(0.0f, 0.0f, 0.0f),
+          normal(normal),
+          field_0x38(0.0f),
+          flags(flags),
+          field_0x40(0) {}
     UnkHit_lecd1a4(const UnkHit_lecd1a4& other)
-        : object(other.object), field_0x8(other.field_0x8), id(other.id), point(other.point),
-          field_0x20(other.field_0x20), normal(other.normal), field_0x38(other.field_0x38), flags(other.flags),
+        : object(other.object),
+          field_0x8(other.field_0x8),
+          id(other.id),
+          point(other.point),
+          field_0x20(other.field_0x20),
+          normal(other.normal),
+          field_0x38(other.field_0x38),
+          flags(other.flags),
           field_0x40(other.field_0x40) {}
 
     UnkCollider_lecd1a4* Collider() const {
@@ -223,32 +223,44 @@ struct UnkHitList_lecd1a4 {
     UnkHit_lecd1a4* begin() { return reinterpret_cast<UnkHit_lecd1a4*>(storage); }
     UnkHit_lecd1a4* end() { return begin() + count; }
 
-    // Builds a hit in place when there is room.
+    // Builds a hit in place when there is room: 1 added, 2 full, 3 added and now full.
     template <class... Args>
-    void Add(const Args&... args) {
+    UnkVisitResult_b0040 Add(const Args&... args) {
         s32 free = 32 - count;
-        if (free > 0) {
-            new (&begin()[count]) UnkHit_lecd1a4(args...);
-            ++count;
+        if (free <= 0) {
+            if (count < 32)
+                __builtin_unreachable();
+            return UnkVisitResult_b0040(2);
         }
+        new (&begin()[count]) UnkHit_lecd1a4(args...);
+        ++count;
+        return UnkVisitResult_b0040(free == 1 ? 3 : 1);
     }
+};
+
+// The point the hits are sorted by distance from, as the sort takes it: by value.
+struct UnkHitOrder_lecd1a4 {
+    f32 x;
+    f32 y;
+    f32 z;
 };
 
 // The hits, kept nearest first to a point (vtable g_unk_7101a96350).
 struct UnkSortedHits_lecd1a4 : UnkHitList_lecd1a4 {
-    CVector3D origin;  // 0x90c
+    UnkHitOrder_lecd1a4 origin;  // 0x90c
 
     explicit UnkSortedHits_lecd1a4(const Vector3& from) {
         vtable = g_unk_7101a96350 + 2;
-        origin.x = from.x;
-        origin.y = from.y;
-        origin.z = from.z;
+        origin = {from.x, from.y, from.z};
     }
 
-    void Sort() {
-        CVector3D order = origin;
-        fn_7100abbd40(reinterpret_cast<UnkEntry_7100abbd40*>(begin()), reinterpret_cast<UnkEntry_7100abbd40*>(end()),
+    static void SortBy(UnkHit_lecd1a4* first, UnkHit_lecd1a4* last, UnkHitOrder_lecd1a4 order) {
+        fn_7100abbd40(reinterpret_cast<UnkEntry_7100abbd40*>(first), reinterpret_cast<UnkEntry_7100abbd40*>(last),
                       reinterpret_cast<UnkCmp_7100abbd40&>(order));
+    }
+    void Sort() {
+        UnkHitOrder_lecd1a4 order = origin;
+        SortBy(begin(), end(), order);
     }
 };
 #pragma pack(pop)
@@ -270,7 +282,7 @@ struct UnkSegment_lecd1a4 {
     }
 };
 
-static inline Vector3 TranslationOf(const Matrix44& m) { return Vector3(m.m[3], m.m[7], m.m[11]); }
+inline Vector3 TranslationOf_lecd1a4(const Matrix44& m) { return Vector3(m.m[3], m.m[7], m.m[11]); }
 
 // The identity moved to `t`.
 static inline Matrix44 Translation(const Vector3& t) {
@@ -293,6 +305,7 @@ static inline bool IsKind(const ReflectedObject* object) {
     return fn_710009d50c(object->refl_GetDynamicClass(), GetClass());
 }
 
+// CLEANUP(steering): __builtin_unreachable: in Add, keeps the block of a full list between the room test and the add
 // CLEANUP(steering): noescape on the vectors given to fn_7100ecee50 and fn_7100ecebf4: keeps `from` and `delta` in
 // registers across the calls (goes once those two are in this file, which shows the compiler the same)
 bool fn_7100ecd1a4(UnkAttack_lecd1a4* self, const Vector3* start, const Vector3* end) {
@@ -339,16 +352,17 @@ bool fn_7100ecd1a4(UnkAttack_lecd1a4* self, const Vector3* start, const Vector3*
             shield->Refresh();
         f32 width = shield->max_x - shield->min_x;
         Matrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(shield));
-        Vector3 centre = TranslationOf(m);
-        UnkRefPtr object = MakeRef(GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(shield)));
+        Vector3 centre = TranslationOf_lecd1a4(m);
         f32 radius = width * 0.5f;
+        f32 limit = radius * radius;
+        UnkRefPtr object = MakeRef_lecd1a4(GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(shield)));
         Vector3 direction(self->direction.x, self->direction.y, self->direction.z);
         Vector3 point = from;
         any = true;
         if (explodes) {
             point = centre - Normalized(centre - from) * (radius + 25.0f);
-        } else if (!(LengthSq(from - centre) <= radius * radius)) {
-            if (LengthSq(to - centre) <= radius * radius)
+        } else if (!(DistanceSq(from, centre) <= limit)) {
+            if (DistanceSq(to, centre) <= limit)
                 point = to;
             else if (Dot(centre - to, direction) < 0.0f)
                 point = delta * 0.5f + from;
@@ -360,58 +374,60 @@ bool fn_7100ecd1a4(UnkAttack_lecd1a4* self, const Vector3* start, const Vector3*
             hits.Sort();
         }
     }
-    if (!any)
-        return false;
-
     bool stop = false;
-    for (UnkHit_lecd1a4* it = hits.begin(); it != hits.end(); ++it) {
-        {
-            UnkHit_lecd1a4 hit(*it);
-            if (UnkCollider_lecd1a4* collider = it->Collider()) {
-                if (collider->shape->GetKind() == 0x10)
-                    hit.point.z = start->z;
-            }
-            UnkCollider_lecd1a4* collider = it->Collider();
-            ReflectedObject* object = collider ? collider->owner : nullptr;
-            if (object) {
-                if (IsKind<fn_710085fc44>(object)) {
-                    UnkCollisionComponent_lecd1a4* component = static_cast<UnkCollisionComponent_lecd1a4*>(object);
-                    ReflectedObject* char_class = component->char_class;
-                    UnkCollisionClass_lecd1a4* collision_class =
-                        IsKind<fn_710079a218>(char_class) ? static_cast<UnkCollisionClass_lecd1a4*>(char_class) : nullptr;
-                    if (!collision_class->field_0x89 || it->field_0x38 < 0.5f) {
-                        s32 result = fn_7100ecee50(reinterpret_cast<UnkHitAttack_ecee50*>(self), component->actor,
-                                                   reinterpret_cast<const u32*>(&from), reinterpret_cast<const u32*>(&delta),
-                                                   reinterpret_cast<UnkHitInfo_ecee50*>(&hit),
-                                                   reinterpret_cast<UnkWeakTarget*>(collider));
-                        if (result == 0) {
-                            self->previous_point = self->last_point;
-                            self->last_point = self->point;
+    if (any) {
+        for (UnkHit_lecd1a4* it = hits.begin(); it != hits.end(); ++it) {
+            {
+                UnkHit_lecd1a4 hit(*it);
+                if (UnkCollider_lecd1a4* collider = it->Collider()) {
+                    if (collider->shape->GetKind() == 0x10)
+                        hit.point.z = start->z;
+                }
+                UnkCollider_lecd1a4* collider = it->Collider();
+                ReflectedObject* object = collider ? collider->owner : nullptr;
+                if (object) {
+                    if (IsKind<fn_710085fc44>(object)) {
+                        UnkCollisionComponent_lecd1a4* component =
+                            static_cast<UnkCollisionComponent_lecd1a4*>(object);
+                        ReflectedObject* char_class = component->char_class;
+                        UnkCollisionClass_lecd1a4* collision_class =
+                            IsKind<fn_710079a218>(char_class) ? static_cast<UnkCollisionClass_lecd1a4*>(char_class)
+                                                              : nullptr;
+                        if (!collision_class->field_0x89 || it->field_0x38 < 0.5f) {
+                            s32 result = fn_7100ecee50(reinterpret_cast<UnkHitAttack_ecee50*>(self), component->actor,
+                                                       reinterpret_cast<const u32*>(&from),
+                                                       reinterpret_cast<const u32*>(&delta),
+                                                       reinterpret_cast<UnkHitInfo_ecee50*>(&hit),
+                                                       reinterpret_cast<UnkWeakTarget*>(collider));
+                            if (result == 0) {
+                                self->previous_point = self->last_point;
+                                self->last_point = self->point;
+                            }
+                            stop = result == 0;
                         }
-                        stop = result == 0;
-                    }
-                } else if (IsKind<fn_7100ca0484>(object)) {
-                    bool found;
-                    stop = fn_7100ecebf4(reinterpret_cast<UnkTileAttack_ecebf4*>(self),
-                                         reinterpret_cast<UnkTileGroupRef_ecebf4*>(object), &from, &delta,
-                                         reinterpret_cast<UnkTileHitInfo_ecebf4*>(&hit), nullptr, &found);
-                    if (!found)
-                        fn_7100ece7fc(self, &hit, 1);
-                } else {
-                    bool trigger = IsKind<CBaseTriggerComponent::refl_GetClass>(object);
-                    bool scenario = IsKind<fn_710119ea84>(object);
-                    if (trigger || scenario) {
-                        UnkAttackOwner_lecd1a4* owner = self->Owner();
-                        if (!(owner && owner->movement && Dot(dir, hit.normal) > 0.9f)) {
-                            stop = self->StopsByDefault();
-                            fn_7100ece7fc(self, &hit, hit.Strength());
+                    } else if (IsKind<fn_7100ca0484>(object)) {
+                        bool found;
+                        stop = fn_7100ecebf4(reinterpret_cast<UnkTileAttack_ecebf4*>(self),
+                                             reinterpret_cast<UnkTileGroupRef_ecebf4*>(object), &from, &delta,
+                                             reinterpret_cast<UnkTileHitInfo_ecebf4*>(&hit), nullptr, &found);
+                        if (!found)
+                            fn_7100ece7fc(self, &hit, 1);
+                    } else {
+                        bool trigger = IsKind<CBaseTriggerComponent::refl_GetClass>(object);
+                        bool scenario = IsKind<fn_710119ea84>(object);
+                        if (trigger || scenario) {
+                            UnkAttackOwner_lecd1a4* owner = self->Owner();
+                            if (!(owner && owner->movement && Dot(dir, hit.normal) > 0.9f)) {
+                                stop = self->StopsByDefault();
+                                fn_7100ece7fc(self, &hit, hit.Strength());
+                            }
                         }
                     }
                 }
             }
+            if (stop)
+                break;
         }
-        if (stop)
-            break;
     }
     return stop;
 }

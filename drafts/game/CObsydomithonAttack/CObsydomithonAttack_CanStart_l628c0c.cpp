@@ -15,6 +15,7 @@
 #include "game/CLifeComponent.h"
 #include "game/CObsydomithonAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkAimSampleArray.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU54.h"
@@ -33,47 +34,50 @@ struct UnkVec2_b69a4;
 bool CObsydomithonAIComponent_GetAngleToTargetWithStoredOffset(UnkObsydomithonAI_b69a4* self, f32* angle);
 bool CObsydomithonAIComponent_GetAngleToTargetWithOffset(UnkObsydomithonAI_b69a4* self, const UnkVec2_b69a4* offset, f32* angle);
 
-// One sample: the angle and the bone's matrix.
-struct UnkAimSample_b8fb48 {
-    f32 time;
-    base::math::Matrix44 matrix;
+// The pose for a whole degree.
+struct UnkPose_l628c0c {
+    f32 angle;
+    Matrix44 matrix;
 
-    explicit UnkAimSample_b8fb48(f32 t) : matrix() {
+    UnkPose_l628c0c() : angle(0.0f), matrix() {
         matrix.m[15] = 1.0f;
         matrix.m[10] = 1.0f;
         matrix.m[5] = 1.0f;
         matrix.m[0] = 1.0f;
-        time = t;
     }
 };
 
-// The pose for each whole degree.
-struct UnkPoseTable_l628c0c {
-    UnkAimSample_b8fb48* data;  // 0x0
-    u32 count;                  // 0x8
-    u32 capacity;               // 0xc
-    u32 growStep;               // 0x10
-    bool autoGrow;              // 0x14
+// The poses, an array that grows through fn_7100467cc4.
+struct UnkPoseArray_l628c0c {
+    UnkPose_l628c0c* data;  // 0x0
+    u32 count;              // 0x8
+    u32 capacity;           // 0xc
+    u32 growStep;           // 0x10
+    bool autoGrow;          // 0x14
 
-    UnkAimSample_b8fb48& At(u32 index) {
+    void Reserve(u32 n) { fn_7100467cc4(reinterpret_cast<UnkAimSamples_b8fb48*>(this), n); }
+
+    void Resize(u32 newCount) {
+        Reserve(newCount);
+        for (u32 i = count; i < newCount; ++i)
+            new (&data[i]) UnkPose_l628c0c();
+        count = newCount;
+    }
+
+    UnkPose_l628c0c& At(u32 index) {
         if (autoGrow && index >= count) {
             u32 newCapacity = capacity;
             if (index >= newCapacity && growStep != 0)
                 newCapacity = (index / growStep + 1) * growStep;
-            UnkAimSamples_b8fb48* self = reinterpret_cast<UnkAimSamples_b8fb48*>(this);
-            fn_7100467cc4(self, newCapacity);
-            u32 newCount = index + 1;
-            fn_7100467cc4(self, newCount);
-            for (u32 i = count; i < newCount; i++)
-                new (&data[i]) UnkAimSample_b8fb48(0.0f);
-            count = newCount;
+            Reserve(newCapacity);
+            Resize(index + 1);
         }
         return data[index];
     }
 };
 
-__attribute__((visibility("hidden"))) extern UnkPoseTable_l628c0c g_unk_71726f8e38;
-__attribute__((visibility("hidden"))) extern UnkPoseTable_l628c0c g_unk_71726f8e60;
+__attribute__((visibility("hidden"))) extern UnkPoseArray_l628c0c g_unk_71726f8e38;
+__attribute__((visibility("hidden"))) extern UnkPoseArray_l628c0c g_unk_71726f8e60;
 
 struct UnkOffset_l628c0c {
     f32 x, y;
@@ -177,27 +181,26 @@ inline bool GetAngle_l628c0c(UnkObsydomithonAI_l628c0c* ai, f32* angle) {
                                                                      angle);
 }
 
-// Whether the target is far enough and at an angle the attack covers.
-inline bool CanHit_l628c0c(UnkObsydomithonAttack_l628c0c* self, UnkObsydomithonAI_l628c0c* ai, UnkActor* target) {
+static inline bool IsNear_l628c0c(UnkObsydomithonAttack_l628c0c* self, UnkActor* target) {
+    UnkTargetLife_l628c0c* life = reinterpret_cast<UnkTargetView_l628c0c*>(target)->life;
+    return life && fn_7101161088(life) && life->min_distance > fn_7100629368(reinterpret_cast<UnkObsydomithonAttack_b39*>(self));
+}
+
+static inline bool CanHit_l628c0c(UnkObsydomithonAttack_l628c0c* self, UnkObsydomithonAI_l628c0c* ai, UnkActor* target, bool valid) {
+    f32 angle;
+    if (!valid)
+        return false;
     if (self->stage != 0)
         return true;
-    f32 angle;
-    UnkTargetLife_l628c0c* life = reinterpret_cast<UnkTargetView_l628c0c*>(target)->life;
-    if (life && fn_7101161088(life) &&
-        life->min_distance > fn_7100629368(reinterpret_cast<UnkObsydomithonAttack_b39*>(self)))
+    if (IsNear_l628c0c(self, target))
         return false;
-    if (!ai)
-        return true;
-    if (!GetAngle_l628c0c(ai, &angle))
+    if (ai && !(GetAngle_l628c0c(ai, &angle) && fn_7100629600(reinterpret_cast<UnkObsydomithonAttack_l629600*>(self), angle)))
         return false;
-    return fn_7100629600(reinterpret_cast<UnkObsydomithonAttack_l629600*>(self), angle);
+    return true;
 }
 
 // The pose for the angle, turned half a turn and moved to the owner.
-static inline void GetPose_l628c0c(UnkObsydomithonAttack_l628c0c* self, const f32& angle, Matrix44& pose) {
-    base::math::CopyMatrix(&pose, g_unk_7101a1a680);
-    auto* animation = static_cast<UnkAnimFlagsHolder_b47a3*>(self->owner->field_0x220);
-    const u32 index = static_cast<s32>(__builtin_roundf(angle));
+static inline void GetPose_l628c0c(UnkObsydomithonAttack_l628c0c* self, UnkAnimFlagsHolder_b47a3* animation, u32 index, Matrix44& pose) {
     if (fn_7101178524(animation, 2))
         base::math::CopyMatrix(&pose, g_unk_71726f8e38.At(index).matrix);
     else
@@ -233,22 +236,20 @@ bool fn_7100628c0c(UnkObsydomithonAttack_l628c0c* self, void* arg, u32 mode) {
     bool ok = fn_7100360b84(reinterpret_cast<CAttack*>(self), arg, mode);
     UnkObsydomithonAI_l628c0c* ai = AsObsydomithonAI_l628c0c(self->owner->field_0x240);
     UnkActor* target = fn_7100d7c990(self->owner);
-    const u32 valid = ok & (target != nullptr);
-    if (!target)
-        ok = false;
+    const bool valid = !(!ok || !target);
+    if (target)
+        ok = CanHit_l628c0c(self, ai, target, valid);
     else
-        ok = valid != 0 && CanHit_l628c0c(self, ai, target);
-
+        ok = valid;
     UnkGameManagerSub_0x608* world = g_unk_7101d47310->field_0x608;
     if (!world)
         return ok;
-    bool ready = ai && ok;
+    const bool ready = ai && ok;
     if (!target || !ready)
         return ok;
     UnkTree* tree = static_cast<UnkTree*>(world->field_0x820);
     if (!tree)
         return ok;
-
     UnkSweepBox_l628c0c& sweep = ai->sweep;
     UnkOffsetList_l628c0c offsets = sweep.offsets;
     CVector2D from;
@@ -264,13 +265,16 @@ bool fn_7100628c0c(UnkObsydomithonAttack_l628c0c* self, void* arg, u32 mode) {
     for (UnkOffset_l628c0c* it = offsets.begin(); it != offsets.end(); ++it) {
         UnkOffset_l628c0c offset = *it;
         f32 angle = -1.0f;
-        Matrix44 pose;
-        CVector3D center;
         if (!CObsydomithonAIComponent_GetAngleToTargetWithOffset(reinterpret_cast<UnkObsydomithonAI_b69a4*>(ai),
                                                                 reinterpret_cast<const UnkVec2_b69a4*>(&offset), &angle))
             continue;
 
-        GetPose_l628c0c(self, angle, pose);
+        const u32 index = static_cast<s32>(__builtin_roundf(angle));
+        Matrix44 pose;
+        base::math::CopyMatrix(&pose, g_unk_7101a1a680);
+        auto* animation = static_cast<UnkAnimFlagsHolder_b47a3*>(self->owner->field_0x220);
+        GetPose_l628c0c(self, animation, index, pose);
+        CVector3D center;
         // The box lies half its width past the reach, along the pose's x axis.
         center.x = 0.0f;
         center.y = 0.0f;

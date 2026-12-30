@@ -1,7 +1,6 @@
 // Unit 259: the range of depths a cone of light covers, seen along a direction from a point: the cone's tip, two
 // points of its far rim and the point its range reaches along the direction are measured, and the nearest and the
 // farthest of those in front are projected and mapped to [0, 1].
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector4D.h"
@@ -68,17 +67,17 @@ void fn_71001c6fa0(const UnkLight_l1d54e0* light, const Vector3& eye, const Vect
     const Vector3 rimCenter = cone->position + cone->direction * range * cone->Limit();
     const Vector3 along = !facesBack ? cone->position + dir * range : cone->position - dir * range;
 
-    const f32 rimRadius = sinf(ToRadians(cone->Angle())) * cone->Range();
+    const f32 sine = sinf(ToRadians(cone->Angle()));
+    const f32 rimRadius = cone->Range() * sine;
     const Vector3 side = Cross(Cross(dir, cone->direction), cone->direction) * rimRadius;
-    const Vector3 rimA = rimCenter + side;
     const Vector3 rimB = rimCenter - side;
-
+    const Vector3 rimA = rimCenter + side;
     const Vector3 toAlong = along - eye;
     const bool alongInRange = Dot(toAlong, cone->direction) <= cone->Limit();
-    const f32 alongDepth = Dot(toAlong, dir);
-    const f32 rimDepthA = Dot(rimA - eye, dir);
     const f32 rimDepthB = Dot(rimB - eye, dir);
+    const f32 rimDepthA = Dot(rimA - eye, dir);
     const f32 tipDepth = Dot(cone->position - eye, dir);
+    const f32 alongDepth = Dot(toAlong, dir);
 
     const f32 rimDistanceA = Length(dir * rimDepthA);
     const f32 rimDistanceB = Length(dir * rimDepthB);
@@ -157,3 +156,5 @@ void fn_71001c6fa0(const UnkLight_l1d54e0* light, const Vector3& eye, const Vect
     const f32 farDepth = *outFar > *outNear ? *outFar : *outNear;
     *outFar = farDepth < 1.0f ? farDepth : 1.0f;
 }
+
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

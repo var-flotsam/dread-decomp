@@ -2457,7 +2457,7 @@ address,size,name,name_source,subsystem,status
 0x710047646c,388,querysystem::CChozoRobotSoldierIsInFrustumFilter::refl_InitClass,reflection,ai/querysystem,O
 0x71004765f0,4,fn_71004765f0,unknown,ai/querysystem?,O
 0x71004765f4,36,fn_71004765f4,unknown,ai/querysystem?,O
-0x7100476618,856,fn_7100476618,unknown,ai/querysystem?,U
+0x7100476618,856,fn_7100476618,unknown,ai/querysystem?,m
 0x7100476970,28,querysystem::CChozoRobotSoldierIsInFrustumFilter::refl_GetDynamicClass,reflection,ai/querysystem,O
 0x710047698c,12,querysystem::CChozoRobotSoldierIsInFrustumFilter::refl_Equals,reflection,ai/querysystem,O
 0x7100476998,8,querysystem::CChozoRobotSoldierIsInFrustumFilter::refl_Hash,reflection,ai/querysystem,O

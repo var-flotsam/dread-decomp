@@ -107,7 +107,8 @@ static inline bool SweepOutline(const UnkSweep2D* sweep, const CVector2D* corner
     UnkContact2D best = {};
     best.SetParam(FLT_MAX);
     for (s32 i = 0; i < count; i++) {
-        const UnkSegment2D edge(corners[i], corners[i + 1 == count ? 0 : i + 1]);
+        const s32 next = i + 1;
+        const UnkSegment2D edge(corners[i], corners[next == count ? 0 : next]);
         UnkContact2D hit = {};
         if (SweepSegment(sweep, &edge, &hit) && hit.param < best.param)
             UnkCopyContact_710012ce70(&best, hit);
@@ -136,6 +137,8 @@ bool fn_710012ce70(const UnkBox2D* box, const UnkVec2Result& step, const UnkSegm
     sweep.end = moved;
     sweep.delta = moved - center;
     UnkContact2D hit = {};
+    if (count <= 0)
+        return false;
     {
         CVector2D facing;
         if (!SweepOutline(&sweep, corners, count, &hit))

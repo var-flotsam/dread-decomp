@@ -116,10 +116,12 @@ static inline bool IsBehindNearestEdge(const UnkPolygon2D* polygon, const CVecto
     met.field_0x10 = -1.0f;
     UnkVec2_l116de0 met_point(0.0f, 0.0f);
     f32 met_distance = -1.0f;
-    bool met_front = true;
+    u8 met_front = true;
     const f32 tolerance = scale * scale;
-    for (u32 i = polygon_edges::EdgeCount(polygon); i > 0; --i) {
-        UnkSegment2D edge = polygon_edges::EdgeAt(polygon, i - 1);
+    u32 i = polygon_edges::EdgeCount(polygon);
+    while (i > 0) {
+        --i;
+        UnkSegment2D edge = polygon_edges::EdgeAt(polygon, i);
         const UnkVec2_l116de0 start = edge.start;
         const UnkVec2_l116de0 end = edge.end;
         if (IsNear_l116de0(*point, start, 0.001f) || IsNear_l116de0(*point, end, 0.001f))
@@ -140,7 +142,7 @@ static inline bool IsBehindNearestEdge(const UnkPolygon2D* polygon, const CVecto
         const UnkVec2_l116de0 hit = crossing;
 
         // At a corner the edge counts only when the ray runs against its normal.
-        bool front = true;
+        u8 front = true;
         if (IsNear_l116de0(hit, start, 0.001f) || IsNear_l116de0(hit, end, 0.001f)) {
             UnkVec2Result normal = fn_7100125e78(&edge);
             front = !(way.x * normal.x + way.y * normal.y > 0.0f);
@@ -153,7 +155,7 @@ static inline bool IsBehindNearestEdge(const UnkPolygon2D* polygon, const CVecto
         } else {
             f32 distance = DistSq_l116de0(hit, *point);
             bool same = IsNear_l116de0(hit, met_point, 0.1f);
-            bool settled;
+            u8 settled;
             if (same) {
                 // Both edges meet at the corner: the one that turns back more is the nearer.
                 CVector2D along = {0.0f, 0.0f};
@@ -170,19 +172,17 @@ static inline bool IsBehindNearestEdge(const UnkPolygon2D* polygon, const CVecto
                 }
                 if (!(Dot_l116de0(way, along) < Dot_l116de0(way, met_along)))
                     continue;
-                if (met_front)
-                    front = true;
-                settled = front;
+                settled = front || DistSq_l116de0(hit, met_point) > 0.1f;
             } else {
                 if (!(distance < met_distance))
                     continue;
-                if (met_front)
-                    front = true;
-                settled = met_front;
+                settled = DistSq_l116de0(hit, met_point) > 0.1f;
             }
             // A front edge stays in front; one that turns away counts only when it is met somewhere else.
-            if (!settled && !(DistSq_l116de0(hit, met_point) > 0.1f))
+            if (!settled)
                 front = false;
+            if (met_front)
+                front = true;
             fn_7100125b44(&met, &edge);
             met_distance = distance;
             met_point = hit;
