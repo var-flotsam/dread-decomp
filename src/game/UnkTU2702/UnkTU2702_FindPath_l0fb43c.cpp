@@ -16,6 +16,7 @@
 #include "base/math/Matrix44.h"
 #include "base/math/UnkProjected2D.h"
 #include "base/math/UnkSegment2D.h"
+#include "base/math/UnkTranslationMatrix44.h"
 #include "base/math/Vector3.h"
 #include "game/UnkCollisionHit48.h"
 #include "game/UnkGameManager.h"
@@ -25,8 +26,8 @@
 #include "game/UnkTU2568.h"
 #include "game/UnkTU367.h"
 #include "game/UnkTU55.h"
-#include "game/logic/collision/CCircleShape2D.h"
 #include "game/logic/collision/UnkBvhTreeSweep.h"
+#include "game/logic/collision/UnkCircleShape_7100d61664.h"
 #include "game/navmesh/CNavMesh.h"
 #include "types.h"
 
@@ -150,35 +151,6 @@ static inline bool Probe(UnkNavMeshManager* manager, const UnkProbeSegment_l0fb4
                          radius, layer, -1.0f);
 }
 
-// ---- The sweep that finds the ground when the probe does not ----
-
-// A transform that only translates.
-struct UnkTranslation_l0fb43c {
-    f32 m[16];
-
-    explicit UnkTranslation_l0fb43c(const CVector3D& t) {
-        for (int i = 0; i < 16; ++i)
-            m[i] = 0.0f;
-        m[15] = 1.0f;
-        m[10] = 1.0f;
-        m[5] = 1.0f;
-        m[0] = 1.0f;
-        f32 x = t.x, y = t.y, z = t.z;
-        m[3] = x;
-        m[7] = y;
-        m[11] = z;
-    }
-};
-
-// A circle collision shape built and destroyed in place.
-struct UnkCircleShape_l0fb43c {
-    u8 data[0xb0];
-
-    UnkCircleShape_l0fb43c() { fn_7100d61664(this); }
-    ~UnkCircleShape_l0fb43c() { fn_7100d61750(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(this)); }
-    void SetRadius(f32 radius) { fn_7100d618f8(reinterpret_cast<UnkSphereShape_ovb0135*>(this), radius); }
-};
-
 // ---- The sides walked, added to the path ----
 
 // A side's two ends, without its length yet.
@@ -277,12 +249,12 @@ bool fn_71010fb43c(UnkPathRequest_l0fab58* request, UnkPathState_l0fab58* path, 
     if (!Probe(manager, segment, result, radius, request->layer)) {
         if (radius > 0.0f) {
             UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
-            UnkCircleShape_l0fb43c shape;
+            UnkCircleShape_7100d61664 shape;
             shape.SetRadius(radius);
             CVector2D from = pos - down * radius;
             CVector2D to = pos + down * (request->speed + 10.0f);
             CVector2D delta = to - from;
-            UnkTranslation_l0fb43c xf(CVector3D{pos.x, pos.y, 0.0f});
+            UnkTranslationMatrix44 xf(CVector3D{pos.x, pos.y, 0.0f});
             UnkNearestHitQuery<UnkCollisionHit48> query(CVector3D{pos.x, pos.y, 0.0f});
             if (SweepShapeAgainstCollisionTree(tree, 0x80409, reinterpret_cast<UnkShape*>(&shape),
                                                reinterpret_cast<const UnkMtx44*>(&xf),

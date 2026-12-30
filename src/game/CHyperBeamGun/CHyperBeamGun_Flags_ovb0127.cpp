@@ -4,7 +4,6 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
-#include "game/CDroppableComponent.h"
 #include "game/CFXComponent.h"
 #include "game/CHydrogigaAIComponent.h"
 #include "game/CHyperBeamGun.h"
@@ -12,6 +11,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkHyperBeamEntry_ovb0127.h"
 #include "game/UnkRecord.h"
+#include "game/UnkRecordArray_7101a70eb0.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2523.h"
@@ -20,7 +20,6 @@
 #include "types.h"
 #include "base/math/Matrix44.h"
 #include "base/UnkNoArg.h"
-#include "game_s2/WeakHandle.h"
 
 struct UnkPlayer;
 struct UnkFlagged;
@@ -176,33 +175,6 @@ struct UnkTree;
 struct UnkShape;
 struct UnkMtx44;
 
-static inline void ReleaseRef(UnkRefObject* p) {
-    if (p && --p->ref_count == 0)
-        p->vf_0x10();
-}
-
-// The hits of a collision query (the list of src/game/CLogicDroppedItemManager.cpp).
-struct __attribute__((packed)) UnkBeamHitList_ovb0127 {
-    void** vtable;
-    u32 count;
-    u8 storage[32 * sizeof(UnkRecord)];
-
-    UnkRecord* items() { return reinterpret_cast<UnkRecord*>(storage); }
-
-    UnkBeamHitList_ovb0127() {
-        vtable = g_unk_7101a70eb0 + 2;
-        count = 0;
-    }
-    ~UnkBeamHitList_ovb0127() {
-        vtable = g_unk_7101a70eb0 + 2;
-        for (u64 i = 0; i < count; i++) {
-            ReleaseRef(items()[i].field_0x8);
-            ReleaseRef(items()[i].field_0x0);
-        }
-        count = 0;
-    }
-};
-
 struct UnkHyperBeamGunHits_ovb0127;
 struct UnkBeamHitRecord_ovb0127;
 void fn_71008472d4(UnkHyperBeamGunHits_ovb0127* self, UnkBeamHitRecord_ovb0127* hit, UnkNoArg, void* arg, bool flag);
@@ -221,10 +193,10 @@ static inline void* HitManager() {
 void fn_71008481f4(UnkHyperBeamGunHits_ovb0127* self, UnkShape* shape, void* arg) {
     if (!shape)
         return;
-    UnkBeamHitList_ovb0127 hits;
+    UnkRecordArray_7101a70eb0 hits;
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     if (QueryCollisionTreeForTransformedShapeOverlaps(tree, 0x81481, shape, reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680), &hits, 0)) {
-        for (UnkRecord *hit = hits.items(), *end = hit + hits.count; hit != end; ++hit)
+        for (UnkRecord *hit = hits.records(), *end = hit + hits.count; hit != end; ++hit)
             fn_71008472d4(self, reinterpret_cast<UnkBeamHitRecord_ovb0127*>(hit), UnkNoArg(), arg, false);
     }
     fn_7100e2f10c(HitManager(), shape);
