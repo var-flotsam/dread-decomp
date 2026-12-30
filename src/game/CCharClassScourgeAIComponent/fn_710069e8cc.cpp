@@ -24,12 +24,11 @@ struct UnkScourgeHit_l69e8cc {
 
 // The id the actor's collision gives the object; the empty id without either.
 static inline const CStrId& CollisionId(UnkScourgeActor_l69e8cc* actor, void* object) {
-    if (object && actor->collision)
+    if (actor->collision && object)
         return *fn_7100864018(actor->collision, object);
     return g_empty_str_id;
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 u32 fn_710069e8cc(void* self, UnkScourgeActor_l69e8cc* actor, void* arg, UnkScourgeHit_l69e8cc* hit) {
     const CStrId& id = hit ? CollisionId(actor, hit->object) : g_empty_str_id;
     return id.data == g_unk_7172704c38.data ? 4 : 1;

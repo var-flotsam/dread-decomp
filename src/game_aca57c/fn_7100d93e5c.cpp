@@ -3,6 +3,8 @@
 // default one. The buckets are resized to 11 empty ones (fn_7100db2fb4 and its copies). fn_7100d93e5c (the
 // file's name), fn_7100d94bb0 and fn_7100d95904 match through src/base/UnkUnit27/UnkBucketTable_Ctor_b41.cpp.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include <string.h>
+
 #include "base/global/CRntVector.h"
 #include "types.h"
 
@@ -19,18 +21,15 @@ struct UnkHashBuckets {
     u32 flags;
     IAllocator* allocator;
 
-    UnkHashBuckets(IAllocator* a, u32 flags)
-        : data(nullptr), count(0), capacity(0), step(10), field_0x14(true), flags(flags),
-          allocator(a ? a : GetDefaultAllocator()) {}
-
     void Resize(u32 n) {
         if (count < n) {
             if (capacity < n) {
-                UnkHashNode** p = static_cast<UnkHashNode**>(allocator->Allocate((u64)n * 8, 8, flags));
-                // Copied bitwise: the original reloads `count` after each element.
+                UnkHashNode** p =
+                    static_cast<UnkHashNode**>(allocator->Allocate((u64)n * sizeof(UnkHashNode*), 8, flags));
                 if (UnkHashNode** old = data) {
-                    for (u32 i = 0; i < count; ++i)
-                        p[i] = old[i];
+                    u64 j = 0;
+                    for (u32 i = 0; i < count; ++i, ++j)
+                        memcpy(&p[j], &old[j], sizeof(UnkHashNode*));
                     allocator->Free(data);
                 }
                 capacity = n;
@@ -38,10 +37,10 @@ struct UnkHashBuckets {
             }
             for (u32 i = count; i < n; ++i)
                 data[i] = nullptr;
-        } else if (count == n) {
-            return;
+            count = n;
+        } else if (n < count) {
+            count = n;
         }
-        count = n;
     }
 };
 
@@ -54,16 +53,48 @@ struct UnkHashMap {
     u32 field_0x44;
     u32 field_0x48;
 
-    __attribute__((always_inline)) UnkHashMap(IAllocator* a, u32 flags)
-        : buckets(a, flags), field_0x28(-1), field_0x30(nullptr), node_allocator(a ? a : GetDefaultAllocator()),
-          node_flags(flags), field_0x44(0), field_0x48(1) {
-        buckets.Resize(11);
+    // Everything but the bucket array's data, count and capacity.
+    void SetUp(IAllocator* a, u32 flags) {
+        buckets.step = 10;
+        buckets.field_0x14 = true;
+        buckets.flags = flags;
+        if (a) {
+            buckets.allocator = a;
+            field_0x28 = -1;
+            field_0x30 = nullptr;
+            node_allocator = a;
+        } else {
+            buckets.allocator = GetDefaultAllocator();
+            field_0x28 = -1;
+            field_0x30 = nullptr;
+            node_allocator = GetDefaultAllocator();
+        }
+        node_flags = flags;
+        field_0x44 = 0;
+        field_0x48 = 1;
     }
 };
 
-// NON_MATCHING(minor): the copy loop compares the 64-bit index instead of its low 32 bits.
-void fn_7100db2fb4(UnkHashMap* self, IAllocator* a, u32 flags) { new (self) UnkHashMap(a, flags); }
-// NON_MATCHING(minor): as fn_7100db2fb4.
-void fn_7100eca5dc(UnkHashMap* self, IAllocator* a, u32 flags) { new (self) UnkHashMap(a, flags); }
-// NON_MATCHING(minor): as fn_7100db2fb4.
-void fn_7100eca778(UnkHashMap* self, IAllocator* a, u32 flags) { new (self) UnkHashMap(a, flags); }
+void fn_7100db2fb4(UnkHashMap* self, IAllocator* a, u32 flags) {
+    self->buckets.data = nullptr;
+    self->buckets.count = 0;
+    self->buckets.capacity = 0;
+    self->SetUp(a, flags);
+    self->buckets.Resize(11);
+}
+
+void fn_7100eca5dc(UnkHashMap* self, IAllocator* a, u32 flags) {
+    self->buckets.data = nullptr;
+    self->buckets.count = 0;
+    self->buckets.capacity = 0;
+    self->SetUp(a, flags);
+    self->buckets.Resize(11);
+}
+
+void fn_7100eca778(UnkHashMap* self, IAllocator* a, u32 flags) {
+    self->buckets.data = nullptr;
+    self->buckets.count = 0;
+    self->buckets.capacity = 0;
+    self->SetUp(a, flags);
+    self->buckets.Resize(11);
+}

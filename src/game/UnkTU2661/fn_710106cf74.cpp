@@ -19,13 +19,13 @@ struct UnkOwner_l6cf74 {
 };
 
 // Typed as include/game/UnkTU2661.h declares it; the name's id is compared as the word it holds.
-// NON_MATCHING(functional): Conditions differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): the same instructions in another order; proved equivalent by tools/equiv_test.py.
 void* fn_710106cf74(UnkCutsceneObject_cs* object, const base::global::CStrId* name) {
     UnkOwner_l6cf74* self = reinterpret_cast<UnkOwner_l6cf74*>(object);
     const u64* key = reinterpret_cast<const u64*>(name);
     UnkEntry_l6cf74* it = self->entries;
     UnkEntry_l6cf74* end = &self->entries[self->count];
-    if (self->count != 0 && *key != it->holder->key) {
+    if ((self->count != 0) & (*key != it->holder->key)) {
         for (++it; it != end; ++it) {
             if (*key == it->holder->key)
                 break;

@@ -58,22 +58,26 @@ struct UnkNavPathNode {
     u32 kind;
     u32 field_0x108;
     UnkNavPathPoint pos;
-    // The costs, also seen as an array (a union: the original reloads them after every move in the
-    // open list, as accesses through a union may alias anything).
-    union {
-        struct {
-            f32 cost;      // the cost so far
-            f32 estimate;  // the estimate to the goal
-            f32 field_0x11c;
-        };
-        f32 costs[3];
-    };
+    f32 cost;      // the cost so far
+    f32 estimate;  // the estimate to the goal
+    f32 field_0x11c;
     UnkNavPathNode* parent;
 
     UnkNavPathNode() { fn_71002871cc(this); }
     ~UnkNavPathNode() { fn_71002872f4(this); }
     void Init(UnkNavMesh* mesh, u16 cell, u8 side, u32 kind, const UnkNavPathPoint& pos) {
         fn_7100287298(this, mesh, cell, side, kind, &pos);
+    }
+    // Copies `other`, or an empty payload without one.
+    void SetData(const UnkObject_0x100* other) {
+        alignas(8) u8 storage[sizeof(UnkObject_0x100)];
+        UnkObject_0x100* copy = reinterpret_cast<UnkObject_0x100*>(storage);
+        if (other != nullptr)
+            new (copy) UnkObject_0x100(*other);
+        else
+            fn_71002b57bc(copy);
+        fn_71002b5c90(data.Object(), copy);
+        copy->~UnkObject_0x100();
     }
     void SetCosts(f32 distance, f32 cost, f32 estimate) { fn_71002872f8(this, distance, cost, estimate); }
 
@@ -82,8 +86,26 @@ struct UnkNavPathNode {
 static_assert(sizeof(UnkNavPathNode) == 0x128, "UnkNavPathNode layout");
 
 // The state's nodes.
-static inline UnkNavFixedArray<UnkNavPathNode, 1200>& Nodes(UnkNavMeshQueryState* self) {
-    return reinterpret_cast<UnkNavFixedArray<UnkNavPathNode, 1200>&>(self->node_count);
+static inline UnkNavPathNode* NodesBegin(UnkNavMeshQueryState* self) {
+    return reinterpret_cast<UnkNavPathNode*>(self->node_storage);
+}
+
+static inline UnkNavPathNode* NodesEnd(UnkNavMeshQueryState* self) { return NodesBegin(self) + self->node_count; }
+
+static inline void PushNode(UnkNavMeshQueryState* self, const UnkNavPathNode& node) {
+    new (NodesEnd(self)) UnkNavPathNode(node);
+    ++self->node_count;
+}
+
+// The open list's order: a min-heap on the total, ties going to the larger cost so far.
+static inline bool IsCostlier(const UnkNavPathNode* a, const UnkNavPathNode* b) {
+    f32 total_a = a->Total();
+    f32 total_b = b->Total();
+    return total_a > total_b || (total_a == total_b && a->cost < b->cost);
+}
+
+static inline bool IsFull(UnkNavMeshQueryState* self) {
+    return self->node_count == 1200 || self->open.IsFull();
 }
 
 // fn_7100284cac is in this unit: the original sees that it keeps no pointer to the cost and the
@@ -99,19 +121,8 @@ static inline const UnkNavPathNodeData* AsNodeData(const UnkObject_0x100* data) 
 // Opens the node for a cell side reached from parent, or lowers the costs of the open node that
 // already has it. Returns 1 for a new node, 2 for an improved one, 6 when the open node is no
 // worse, 7 when the arrays are full (status 4), else what fn_71002847a4 reported.
-// NON_MATCHING(minor): the two capacity checks are tested in the other order (open list first), the
-// push path takes the heap length from the open count instead of shifting the byte length back,
-// the epilogue sits after the update path instead of before it, and the float registers and the
-// order of two cost loads in the heap loops differ.
 u32 fn_710028340c(UnkNavMeshQueryState* self, u16 cell, u8 side, UnkNavPathNode* parent,
                   const UnkObject_0x100* data) {
-    // The open list's order: a min-heap on the total, ties going to the larger cost so far.
-    auto greater = [](const UnkNavPathNode* a, const UnkNavPathNode* b) {
-        f32 ta = a->Total();
-        f32 tb = b->Total();
-        return ta > tb || (ta == tb && a->cost < b->cost);
-    };
-
     u32 result = 0;
     if (!fn_71002847a4(self, cell, side, parent, data, &result))
         return result;
@@ -142,32 +153,24 @@ u32 fn_710028340c(UnkNavMeshQueryState* self, u16 cell, u8 side, UnkNavPathNode*
         found->parent = parent;
         found->Init(self->mesh, cell, side, kind, pos);
         found->SetCosts(distance, cost, estimate);
-        // found->data = data ? *data : a default payload, through a temporary.
-        alignas(8) u8 storage[sizeof(UnkObject_0x100)];
-        UnkObject_0x100* copy = reinterpret_cast<UnkObject_0x100*>(storage);
-        if (data != nullptr)
-            new (copy) UnkObject_0x100(*data);
-        else
-            fn_71002b57bc(copy);
-        fn_71002b5c90(found->data.Object(), copy);
-        copy->~UnkObject_0x100();
-        std::make_heap(self->open.begin(), self->open.end(), greater);
+        found->SetData(data);
+        std::make_heap(self->open.begin(), self->open.end(), IsCostlier);
         return 2;
     }
 
-    if (Nodes(self).IsFull() || self->open.IsFull()) {
+    if (IsFull(self)) {
         self->status = 4;
         return 7;
     }
-    Nodes(self).PushBack(UnkNavPathNode());
-    UnkNavPathNode* node = &Nodes(self).Back();
+    PushNode(self, UnkNavPathNode());
+    UnkNavPathNode* node = NodesEnd(self) - 1;
     node->Init(self->mesh, cell, side, kind, pos);
     node->parent = parent;
     node->SetCosts(distance, cost, estimate);
     if (data != nullptr)
         fn_71002b5c90(node->data.Object(), data);
     self->open.PushBack(node);
-    std::push_heap(self->open.begin(), self->open.end(), greater);
+    std::push_heap(self->open.begin(), self->open.end(), IsCostlier);
     return 1;
 }
 

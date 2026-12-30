@@ -23,12 +23,11 @@ struct UnkAutsniperAI_l3daa70 {
     UnkAutsniperOwner_l3daa70* owner;
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at the call to 0x7101173914 the two builds may differ in v3, which that callee's bound may read and its estimate does not, so the test is inconclusive.
 void fn_71003daa70(UnkAutsniperAI_l3daa70* self, bool restart) {
     char* target = self->owner->field_0x228;
     if (!target)
         return;
-    const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
+    const base::math::Matrix44 m = fn_710002614c(&self->owner->transform);
     char* first;
     char* second;
     f32 x = m.m[0] * 0.0f;

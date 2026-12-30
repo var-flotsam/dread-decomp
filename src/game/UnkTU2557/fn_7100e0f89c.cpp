@@ -5,9 +5,15 @@
 #include "game/UnkTU2557.h"
 #include "types.h"
 
-// Seven words cleared together.
+// Seven words, cleared from the last to the first. The test on the index is inferred: it leaves no code once the
+// loop is unrolled.
 struct UnkLoadWords_e0f89c {
     u32 words[7];
+
+    void Set(u32 index, u32 value) {
+        if (index < 7)
+            words[index] = value;
+    }
 };
 
 struct UnkLoadingScreen_e0f89c {
@@ -34,27 +40,28 @@ struct UnkLoadingScreen_e0f89c {
 };
 static_assert(sizeof(UnkLoadingScreen_e0f89c) == 0x220, "layout");
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100e0f89c(UnkLoadingScreen* screen) {
     UnkLoadingScreen_e0f89c* self = reinterpret_cast<UnkLoadingScreen_e0f89c*>(screen);
-    self->field_0x0 = 0;
+    self->entries[0].field_0x10 = 0x50;
     self->field_0x8 = 0;
     self->field_0x10 = 0;
+    self->field_0x1c0 = 0.1f;
+    self->field_0x1c4 = 0.1f;
+    self->field_0x0 = 0;
+    for (int i = 1; i < 17; i++)
+        self->entries[i].field_0x10 = 0;
+    self->field_0x1e8 = 0;
+    self->field_0x1ec = 0;
+    self->field_0x1f8 = 0;
+    self->field_0x1f0 = 0;
+    self->field_0x1fc = -1.0f;
+    self->field_0x200 = 0;
     for (int i = 0; i < 17; i++) {
         self->entries[i].field_0x0 = 0;
         self->entries[i].field_0x8 = 0;
-        self->entries[i].field_0x10 = 0;
     }
-    self->entries[0].field_0x10 = 0x50;
     self->field_0x1b0 = 0;
     self->field_0x1b8 = 0;
-    self->field_0x1c0 = 0.1f;
-    self->field_0x1c4 = 0.1f;
-    self->field_0x1e8 = 0;
-    self->field_0x1ec = 0;
-    self->field_0x1f0 = 0;
-    self->field_0x1f8 = 0;
-    self->field_0x1fc = -1.0f;
-    self->field_0x200 = 0;
-    self->field_0x204 = UnkLoadWords_e0f89c();
+    for (int i = 6; i >= 0; --i)
+        self->field_0x204.Set(i, 0);
 }

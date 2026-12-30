@@ -28,7 +28,6 @@ struct Unk0_7100e71b88 {
 };
 
 // Copy assignment: clears, reallocates when the capacity differs, then copies values and keys.
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 Unk0_7100e71b88* fn_7100e71b88(Unk0_7100e71b88* self, const Unk0_7100e71b88* other) {
     if (self != other) {
         fn_7100e71cc4(reinterpret_cast<UnkIdRecordTable<UnkIdRecord18>*>(self));
@@ -38,7 +37,7 @@ Unk0_7100e71b88* fn_7100e71b88(Unk0_7100e71b88* self, const Unk0_7100e71b88* oth
             fn_7100e71984(array, other->field_0x10);
         }
         self->field_0x10 = other->field_0x10;
-        for (u64 i = 0; i < self->field_0x10; ++i) {
+        for (u32 i = 0; i < self->field_0x10; ++i) {
             Unk1_7100e71b88* dst = &self->field_0x0[i];
             const Unk1_7100e71b88* src = &other->field_0x0[i];
             dst->field_0x0 = src->field_0x0;

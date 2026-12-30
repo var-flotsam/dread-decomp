@@ -59,28 +59,35 @@ struct UnkMagnetLink_l9a610c {
     u32 field_0x10 = 0;
 };
 
+// The part at +0x1a0.
+struct UnkMagnetPart_l9a610c {
+    bool field_0x0;
+    u8 pad_0x1[0x7];
+    UnkMagnetLink_l9a610c field_0x8;
+    UnkMagnetTarget_l9a610c field_0x20;
+
+    UnkMagnetPart_l9a610c() : field_0x8(), field_0x20() { field_0x0 = true; }
+};
+static_assert(sizeof(UnkMagnetPart_l9a610c) == 0x68, "layout");
+
 struct UnkMagnetState_l9a610c : UnkMovementStateBase_l9a610c {
     u64 field_0x190 = 0;
     u8 pad_0x198[0x8];
-    bool field_0x1a0 = true;
-    u8 pad_0x1a1[0x7];
-    UnkMagnetLink_l9a610c field_0x1a8;
-    UnkMagnetTarget_l9a610c field_0x1c0;
+    UnkMagnetPart_l9a610c field_0x1a0;
     UnkMagnetTarget_l9a610c field_0x208;
     u8 pad_0x250[0x4];
     u32 field_0x254[9] = {};
     UnkMagnetCapsule_l9a610c field_0x278;
     UnkMagnetHandle_l9a610c field_0x338;
 
-    UnkMagnetState_l9a610c() : UnkMovementStateBase_l9a610c(g_unk_7101a87520 + 2), field_0x1a8(), field_0x1c0(), field_0x208() {
+    UnkMagnetState_l9a610c() : UnkMovementStateBase_l9a610c(g_unk_7101a87520 + 2), field_0x208() {
         field_0x10 = 13;
     }
 };
-static_assert(__builtin_offsetof(UnkMagnetState_l9a610c, field_0x1c0) == 0x1c0, "layout");
+static_assert(__builtin_offsetof(UnkMagnetState_l9a610c, field_0x208) == 0x208, "layout");
 static_assert(__builtin_offsetof(UnkMagnetState_l9a610c, field_0x278) == 0x278, "layout");
 static_assert(__builtin_offsetof(UnkMagnetState_l9a610c, field_0x338) == 0x338, "layout");
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_71009a610c(UnkMagnetState_l9a610c* self) {
     new (self) UnkMagnetState_l9a610c;
 }

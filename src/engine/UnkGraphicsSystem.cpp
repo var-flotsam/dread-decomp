@@ -30,6 +30,7 @@
 #include "engine/UnkGraphicsSystem.h"
 #include "game/UnkGfxFrameSource.h"
 #include "game/UnkGfxSceneRegistry.h"
+#include "game/UnkGraphicsSystem_l1cc608.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU174.h"
 #include "game/UnkTU177.h"
@@ -612,10 +613,7 @@ void fn_71001d6c58(UnkGfxNamedVectors* self, u32 capacity) {
 static inline void ResetOverlayProgram(UnkGraphicsSystem* self) {
     if (fn_710015db80()) {
         BindProgramAndUniformBlocks(nullptr, 1, 1);
-        __builtin_memset(self->field_0x317add8, 0, sizeof(self->field_0x317add8));
-        // The four words at +0x317ae00 and the uniform buffer after them.
-        __builtin_memset(self->field_0x317ae00, 0, sizeof(self->field_0x317ae00) + sizeof(u64));
-        __builtin_memset(self->field_0x317ae30, 0, sizeof(self->field_0x317ae30));
+        reinterpret_cast<UnkGraphicsSystem_l1cc608*>(self)->SetLocations(UnkProgramUniforms_l1cc608());
     }
     self->field_0x317af68 = nullptr;
     self->field_0x317af70 = nullptr;
@@ -623,7 +621,6 @@ static inline void ResetOverlayProgram(UnkGraphicsSystem* self) {
 
 // Switches the overlay mode (2D drawing over the scene) on or off, or refreshes it when `refresh`
 // is set: the render states for each mode, and on entry the overlay program and its uniforms.
-// NON_MATCHING(minor): order: the stores that clear the fields at +0x317add8 and +0x317ae00 come in another order.
 void fn_71001cafa0(UnkGraphicsSystem* self, bool enable, bool refresh, s32 program_key) {
     bool was = self->field_0x3183667;
     if (was != enable || refresh) {
@@ -1293,8 +1290,7 @@ struct UnkGfx_l1ccdd8;  // the graphics system's layout in game/UnkTU259/fn_7100
 struct UnkPassSystem_l1cd3a0;
 void fn_71001cd3a0(UnkPassSystem_l1cd3a0* self);
 // The draw modes' program keys.
-extern __attribute__((visibility("hidden"))) u8 g_unk_716e595ba0[];
-extern __attribute__((visibility("hidden"))) u8 g_unk_716e595ba8[];
+extern __attribute__((visibility("hidden"))) u64 g_unk_716e595ba0[2];
 extern __attribute__((visibility("hidden"))) u8 g_unk_716e595bd0[];
 extern __attribute__((visibility("hidden"))) u8 g_unk_716e595be8[];
 extern __attribute__((visibility("hidden"))) u8 g_unk_716e595c10[];
@@ -1307,15 +1303,26 @@ struct UnkGfxLight {
     f32 color[4];  // 0x7c
 };
 
+// Sets a four-float uniform of the program's stage 1.
+static inline void SetMaterialUniform(UnkGraphicsSystem* self, u32 index, const CVector4D& value) {
+    void* program = self->field_0x317af70;
+    u64 location;
+    if (fn_71001aa0b4(program, 1, fn_7100167cc0(index), &location)) {
+        const f32 values[4] = {value.x, value.y, value.z, value.w};
+        fn_710015e1f0(self->field_0x317af68, 1, location, 4, values);
+    }
+}
+
+// Scales a view matrix.
+static inline void ScaleView(base::math::Matrix44* view, f32 x, f32 y, f32 z) {
+    base::math::CopyMatrix(view, fn_71000127c8(fn_7100079138(x, y, z), *view));
+}
+
 // Sets the draw mode: the program, render states and uniforms of each mode. `a`, `b`, `c` and `d`
 // are uniform values some modes take (5 and 8: `a` and `b`; 8: the first float of `c` and `d`).
-// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: each mode makes the same calls with the same arguments in the same order and
-// the same stores; the blocks are laid out and shared differently (the original tail-merges the
-// modes' endings and keeps modes 9 and 10 apart, which share one block here).
 void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b, const f32* c, const f32* d) {
     u16* flags = reinterpret_cast<u16*>(&self->field_0x318366a);
     self->field_0x317a99c = mode;
-    u64 location;
     switch (mode) {
     case 1:
         if (!self->field_0x317af7c && self->field_0x317af70)
@@ -1332,8 +1339,13 @@ void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b
     case 2:
     case 3:
     case 4:
-    case 5:
-        fn_71001cc608(reinterpret_cast<UnkGraphicsSystem_l1cc608*>(self), fn_7100169be4(unk_710b372d68, (mode | 1) == 3 ? g_unk_716e595ba0 : g_unk_716e595ba8));
+    case 5: {
+        const u64* key;
+        if (mode == 2 || mode == 3)
+            key = &g_unk_716e595ba0[0];
+        else
+            key = &g_unk_716e595ba0[1];
+        fn_71001cc608(reinterpret_cast<UnkGraphicsSystem_l1cc608*>(self), fn_7100169be4(unk_710b372d68, key));
         fn_710015a0e0(0);
         fn_710015a260(0);
         fn_710015a3e0(0);
@@ -1354,12 +1366,14 @@ void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b
         *flags = 0;
         self->field_0x317af7c = false;
         if (mode == 5) {
+            u64 location;
             if (a && fn_71001aa0b4(self->field_0x317af70, 0, 0xe0, &location))
                 fn_710015e1f0(self->field_0x317af68, 0, location, 1, a);
             if (b && fn_71001aa0b4(self->field_0x317af70, 0, 0xe1, &location))
                 fn_710015e1f0(self->field_0x317af68, 0, location, 1, b);
         }
         break;
+    }
     case 6:
         fn_710015ab00(3);
         fn_710015a0e0(0);
@@ -1402,6 +1416,7 @@ void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b
         break;
     case 8: {
         fn_71001cc608(reinterpret_cast<UnkGraphicsSystem_l1cc608*>(self), fn_7100169be4(unk_710b372d68, g_unk_716e595be8));
+        u64 location;
         if (fn_71001aa0b4(self->field_0x317af70, 1, 0xe0, &location))
             fn_710015e1f0(self->field_0x317af68, 1, location, 1, a);
         if (fn_71001aa0b4(self->field_0x317af70, 1, 0xe1, &location))
@@ -1409,11 +1424,8 @@ void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b
         if (fn_71001aa0b4(self->field_0x317af70, 1, 0x59, &location))
             fn_710015e1f0(self->field_0x317af68, 1, location, 4, d);
         if (self->field_0x317ae20) {
-            f32 values[4];
-            values[0] = 0.0f;
-            values[1] = 0.0f;
-            values[2] = *c;
-            values[3] = *c;
+            const f32 scale = *c;
+            const f32 values[4] = {0.0f, 0.0f, scale, scale};
             fn_710015e1f0(self->field_0x317af68, 0, self->field_0x317ae20, 4, values);
         }
         fn_710015ab00(4);
@@ -1438,15 +1450,11 @@ void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b
         base::math::Matrix44 view;
         for (u32 i = 0; i < 16; ++i)
             view.m[i] = 0.0f;
-        view.m[0] = 1.0f;
-        view.m[5] = 1.0f;
-        view.m[10] = 1.0f;
-        view.m[15] = 1.0f;
-        f32 aspect = fn_7100132fb0();
-        view = fn_71000127c8(fn_7100079138(1.0f, aspect, 1.0f), view);
+        view.m[0] = view.m[5] = view.m[10] = view.m[15] = 1.0f;
+        ScaleView(&view, 1.0f, fn_7100132fb0(), 1.0f);
         if (fn_710015c460() == 1)
             view.m[5] = -view.m[5];
-        fn_710019c474(camera, &view);
+        fn_710019c474(self->field_0x317aa20, &view);
         fn_7100161800(camera->field_0x68[camera->field_0x78]);
         fn_7100154420(camera->field_0x80);
         // +0x317ae18 is the last of the four words at +0x317ae00: a matrix uniform's buffer.
@@ -1458,33 +1466,29 @@ void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b
         }
         break;
     }
-    case 9:
+    case 9: {
+        fn_71001cc608(reinterpret_cast<UnkGraphicsSystem_l1cc608*>(self), fn_7100169be4(unk_710b372d68, g_unk_716e595bf8));
+        fn_710015aa80(1);
+        SetDepthCompareFunc(5);
+        fn_710015a0e0(1);
+        fn_710015a260(1);
+        fn_710015ab00(3);
+        fn_710015a7d0(0);
+        SetMaterialUniform(self, 0, CVector4D{1.0f, 1.0f, 1.0f, 1.0f});
+        *flags = 0;
+        self->field_0x317af7c = false;
+        break;
+    }
     case 10: {
         fn_71001cc608(reinterpret_cast<UnkGraphicsSystem_l1cc608*>(self), fn_7100169be4(unk_710b372d68, g_unk_716e595bf8));
         fn_710015aa80(1);
         SetDepthCompareFunc(5);
         fn_710015a0e0(1);
         fn_710015a260(1);
-        fn_710015ab00(mode == 9 ? 3 : 4);
+        fn_710015ab00(4);
         fn_710015a7d0(0);
-        void* program = self->field_0x317af70;
-        if (fn_71001aa0b4(program, 1, fn_7100167cc0(0), &location)) {
-            f32 values[4];
-            if (mode == 9) {
-                values[0] = 1.0f;
-                values[1] = 1.0f;
-                values[2] = 1.0f;
-            } else {
-                values[0] = 0.5f;
-                values[1] = 0.5f;
-                values[2] = 0.5f;
-            }
-            values[3] = 1.0f;
-            fn_710015e1f0(self->field_0x317af68, 1, location, 4, values);
-        }
+        SetMaterialUniform(self, 0, CVector4D{0.5f, 0.5f, 0.5f, 1.0f});
         *flags = 0;
-        if (mode == 9)
-            self->field_0x317af7c = false;
         break;
     }
     case 12: {
@@ -1513,6 +1517,7 @@ void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b
                 color[2] = light->color[2];
                 color[3] = light->color[3];
             }
+            u64 location;
             if (fn_71001aa0b4(self->field_0x317af70, 1, 0xff + i * 2, &location))
                 fn_710015e1f0(self->field_0x317af68, 1, location, 4, position);
             if (fn_71001aa0b4(self->field_0x317af70, 1, 0x100 + i * 2, &location))
@@ -1530,6 +1535,7 @@ void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b
             }
         }
         f32 value = self->field_0x3c;
+        u64 location;
         if (fn_71001aa0b4(self->field_0x317af70, 1, 0x74, &location))
             fn_710015e1f0(self->field_0x317af68, 1, location, 1, &value);
         *flags = 0;

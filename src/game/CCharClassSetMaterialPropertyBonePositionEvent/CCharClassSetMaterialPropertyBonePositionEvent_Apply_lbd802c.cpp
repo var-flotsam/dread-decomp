@@ -195,11 +195,11 @@ void fn_7100bd802c(UnkBonePositionEvent_lbd802c* self, UnkActorRef_lbd802c* ref)
     if (self->material.data->String().length == 0) {
         for (u32 i = 0; i < count; ++i) {
             if (!IsEmpty_lbd802c(self->part))
-                fn_7100926874(table, UnkMaterialKey_lbd802c(self->part, i), self->field_0x30, from, to, self->field_0x34, 0,
-                              self->fTime);
+                fn_7100926874(table, UnkMaterialKey_lbd802c(self->part, i), self->field_0x30, from, to, self->field_0x34, self->fTime,
+                              0);
             else
                 fn_7100926874(table, UnkMaterialKey_lbd802c(i), self->field_0x30, from, to,
-                              self->field_0x34, 0, self->fTime);
+                              self->field_0x34, self->fTime, 0);
         }
     } else {
         u32 index = -1;
@@ -214,10 +214,10 @@ void fn_7100bd802c(UnkBonePositionEvent_lbd802c* self, UnkActorRef_lbd802c* ref)
         base::color::CColor4F colour(1.0f, 1.0f, 1.0f, 1.0f);
         GetSlotColour_lbd802c(shape, index, self->field_0x30, &colour, self->field_0x34);
         if (!IsEmpty_lbd802c(self->part))
-            fn_7100926874(table, UnkMaterialKey_lbd802c(self->part, index), self->field_0x30, to, to, self->field_0x34, 0,
-                          self->fTime);
+            fn_7100926874(table, UnkMaterialKey_lbd802c(self->part, index), self->field_0x30, to, to, self->field_0x34, self->fTime,
+                          0);
         else
             fn_7100926874(table, UnkMaterialKey_lbd802c(index), self->field_0x30, to, to,
-                          self->field_0x34, 0, self->fTime);
+                          self->field_0x34, self->fTime, 0);
     }
 }

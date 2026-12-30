@@ -193,7 +193,7 @@ void fn_7100552324(UnkEmmyRelaxAI_b59* self) {
             for (u32 i = 0; i < model->materials->list->count; ++i) {
                 UnkMaterialKey_l552324 key(i);
                 fn_7100926874(material_fx, reinterpret_cast<const UnkKey&>(key), 0, fn_7100030878(&color),
-                              fn_7100030878(Addr(CColor4F(0.0f, 0.0f, 0.0f, 1.0f))), 1, 0, 0.3f);
+                              fn_7100030878(Addr(CColor4F(0.0f, 0.0f, 0.0f, 1.0f))), 1, 0.3f, 0);
             }
         }
         Remember(self, notice);
