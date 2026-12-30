@@ -212,13 +212,13 @@ struct UnkGotoRequest_l37a7e4 : UnkNavRequest_l37a7e4 {
 
 // ---- Arithmetic ----
 
-inline f32 Min(f32 a, f32 b) { return a > b ? b : a; }
-inline f32 Max(f32 a, f32 b) { return a > b ? a : b; }
+inline f32 Min_l37a7e4(f32 a, f32 b) { return a > b ? b : a; }
+inline f32 Max_l37a7e4(f32 a, f32 b) { return a > b ? a : b; }
 
 inline f32 Clamp(f32 v, f32 lo, f32 hi) { return v <= lo ? lo : (v >= hi ? hi : v); }
 inline bool IsNearZero(const CVector3D& v) { return IsNear(v.x, 0.0f) && IsNear(v.y, 0.0f) && IsNear(v.z, 0.0f); }
 // Whether `a` lies within `margin` of `b`.
-inline bool IsWithin(f32 a, f32 b, f32 margin) { return a - margin <= b && a + margin >= b; }
+inline bool IsWithin_l37a7e4(f32 a, f32 b, f32 margin) { return a - margin <= b && a + margin >= b; }
 
 // ---- The action ----
 
@@ -254,7 +254,7 @@ inline const CVector3D& AsVector(const UnkSluggerPos& position) {
     return reinterpret_cast<const CVector3D&>(position);
 }
 
-inline CVector3D Position(const UnkActor* actor) {
+inline CVector3D Position_l37a7e4(const UnkActor* actor) {
     return CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 
@@ -263,7 +263,8 @@ inline Vector3 TargetSide(CChaseTargetAction* self) {
     Vector3 side(0.0f, 0.0f, 0.0f);
     if (Owner(self) && fn_7100d7c990(Owner(self))) {
         f32 offset =
-            self->bFaceObstacleFreeTargetSide ? self->field_0xc0.x : (self->field_0xd0 - Position(Owner(self))).x;
+            self->bFaceObstacleFreeTargetSide ? self->field_0xc0.x
+                                              : (self->field_0xd0 - Position_l37a7e4(Owner(self))).x;
         side = offset > 0.0f ? Vector3(1.0f, 0.0f, 0.0f) : Vector3(-1.0f, 0.0f, 0.0f);
     }
     return side;
@@ -340,7 +341,7 @@ u32 fn_710037a7e4(CChaseTargetAction* self, f32 dt) {
                       reinterpret_cast<UnkChaseHit_l37b7b4*>(&self->field_0x78));
         fn_710037bb64(action, &self->field_0xc0, &self->field_0xcc, &self->field_0xd0);
     } else {
-        self->field_0xd0 = Position(fn_7100d7c990(Owner(self)) ? fn_7100d7c990(Owner(self)) : Owner(self));
+        self->field_0xd0 = Position_l37a7e4(fn_7100d7c990(Owner(self)) ? fn_7100d7c990(Owner(self)) : Owner(self));
     }
     Vector3 side = TargetSide(self);
     fn_710037a680(action, range, ai->range_kind);
@@ -352,8 +353,9 @@ u32 fn_710037a7e4(CChaseTargetAction* self, f32 dt) {
     f32 limit_a = 0.0f;
     f32 limit_b = 0.0f;
     if (ai->GetLimits(&limit_a, &limit_b)) {
-        goal.x = goal.x <= Min(limit_a, limit_b) ? Min(limit_a, limit_b)
-                                                 : (goal.x >= Max(limit_a, limit_b) ? Max(limit_a, limit_b) : goal.x);
+        goal.x = goal.x <= Min_l37a7e4(limit_a, limit_b)
+                     ? Min_l37a7e4(limit_a, limit_b)
+                     : (goal.x >= Max_l37a7e4(limit_a, limit_b) ? Max_l37a7e4(limit_a, limit_b) : goal.x);
     }
 
     Vector3 view;
@@ -381,8 +383,8 @@ u32 fn_710037a7e4(CChaseTargetAction* self, f32 dt) {
     while (self->field_0x60 == kStanding) {
         if (self->field_0x70) {
             f32 x = Owner(self)->field_0x44;
-            if ((before_start && IsWithin(fabsf(path_start - x), 0.0f, 1.0f)) ||
-                (after_end && IsWithin(fabsf(path_end - x), 0.0f, 1.0f)))
+            if ((before_start && IsWithin_l37a7e4(fabsf(path_start - x), 0.0f, 1.0f)) ||
+                (after_end && IsWithin_l37a7e4(fabsf(path_end - x), 0.0f, 1.0f)))
                 break;
             if (!(fabsf(goal.x - x) > self->field_0x64)) {
                 if (!(self->bGotoMovingIfNotInFrustum && fabsf(desired - distance) > self->field_0x64 &&
@@ -417,8 +419,8 @@ u32 fn_710037a7e4(CChaseTargetAction* self, f32 dt) {
         }
 
         f32 x = Owner(self)->field_0x44;
-        if ((before_start && IsWithin(fabsf(path_start - x), 0.0f, 1.0f)) ||
-            (after_end && IsWithin(fabsf(path_end - x), 0.0f, 1.0f))) {
+        if ((before_start && IsWithin_l37a7e4(fabsf(path_start - x), 0.0f, 1.0f)) ||
+            (after_end && IsWithin_l37a7e4(fabsf(path_end - x), 0.0f, 1.0f))) {
             SetState(self, kStanding);
         } else if (fabsf(goal.x - x) <= self->field_0x64) {
             SetState(self, kStanding);

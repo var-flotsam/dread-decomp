@@ -252,12 +252,12 @@ struct UnkPlanar_l6aab74 : CVector2D {
     explicit UnkPlanar_l6aab74(const CVector3D& v) { fn_710007b430(this, &v); }
 };
 
-inline f32 Min(f32 a, f32 b) { return a > b ? b : a; }
-inline f32 Max(f32 a, f32 b) { return a > b ? a : b; }
+inline f32 Min_l6aab74(f32 a, f32 b) { return a > b ? b : a; }
+inline f32 Max_l6aab74(f32 a, f32 b) { return a > b ? a : b; }
 
 inline bool IsNearZero(const CVector3D& v) { return IsNear(v.x, 0.0f) && IsNear(v.y, 0.0f) && IsNear(v.z, 0.0f); }
 // Whether `a` lies within `margin` of `b`.
-inline bool IsWithin(f32 a, f32 b, f32 margin) { return a - margin <= b && a + margin >= b; }
+inline bool IsWithin_l6aab74(f32 a, f32 b, f32 margin) { return a - margin <= b && a + margin >= b; }
 
 // ---- The action ----
 
@@ -308,7 +308,7 @@ inline void UpdateRange(CShakernautChaseTargetAction* self, UnkChaseAI_l6aab74* 
     }
 }
 
-inline CVector3D Position(const UnkActor* actor) {
+inline CVector3D Position_l6aab74(const UnkActor* actor) {
     return CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 
@@ -374,7 +374,7 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
                 radius = TouchDistance(own_shape->GetBounds(own_shape->transform).Width(), other_shape->GetBounds(other_shape->transform).Width());
             f32 farthest = 3.4028234663852886e38f;
             UnkShakernautArea_b65a4* area = reinterpret_cast<UnkShakernautArea_b65a4*>(ai->area);
-            UnkPlanar_l6aab74 at(Position(target));
+            UnkPlanar_l6aab74 at(Position_l6aab74(target));
             reachable = fn_71001176e8(area, &at, reinterpret_cast<u32*>(&farthest), nullptr, 0, radius);
         }
     }
@@ -401,22 +401,22 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
     }
 
     // The goal: that far from the target, on the owner's side, inside the owner's limits.
-    CVector3D place = Position(target);
+    CVector3D place = Position_l6aab74(target);
     CVector3D side = {place.x - Owner(self)->field_0x44 > 0.0f ? 1.0f : -1.0f, 0.0f, 0.0f};
     CVector3D goal = place - side * desired;
     goal.y = place.y;
     f32 limit_a = 0.0f;
     f32 limit_b = 0.0f;
     if (ai->GetLimits(&limit_a, &limit_b)) {
-        goal.x = goal.x <= Min(limit_a, limit_b)
-                     ? Min(limit_a, limit_b)
-                     : (goal.x >= Max(limit_a, limit_b) ? Max(limit_a, limit_b) : goal.x);
+        goal.x = goal.x <= Min_l6aab74(limit_a, limit_b)
+                     ? Min_l6aab74(limit_a, limit_b)
+                     : (goal.x >= Max_l6aab74(limit_a, limit_b) ? Max_l6aab74(limit_a, limit_b) : goal.x);
     }
 
     Vector3 view;
     CVector3D look = Normalized(CVector3D{target->field_0x44 - fn_71011008a8(ai, 0).x, 0.0f, 0.0f});
-    CVector3D target_place = Position(target);
-    CVector3D owner_place = Position(Owner(self));
+    CVector3D target_place = Position_l6aab74(target);
+    CVector3D owner_place = Position_l6aab74(Owner(self));
 
     // Whether the goal is past either end of the path.
     f32 path_start = 0.0f;
@@ -440,15 +440,15 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
             bool leave;
             if (reachable) {
                 f32 x = Owner(self)->field_0x44;
-                if ((before_start && IsWithin(fabsf(path_start - x), 0.0f, 1.0f)) ||
-                    (after_end && IsWithin(fabsf(path_end - x), 0.0f, 1.0f)))
+                if ((before_start && IsWithin_l6aab74(fabsf(path_start - x), 0.0f, 1.0f)) ||
+                    (after_end && IsWithin_l6aab74(fabsf(path_end - x), 0.0f, 1.0f)))
                     leave = false;
                 else
                     leave = fabsf(goal.x - x) > self->field_0x54 ||
                             (self->bGotoMovingIfNotInFrustum && fabsf(desired - distance) > self->field_0x54 &&
                              ai->field_0x14f4 == 0.0f);
             } else {
-                leave = !IsWithin(target->field_0x54, Owner(self)->field_0x54, 100.0f) ||
+                leave = !IsWithin_l6aab74(target->field_0x54, Owner(self)->field_0x54, 100.0f) ||
                         distance > self->field_0x54 * 2.0f;
             }
             if (leave) {
@@ -474,8 +474,8 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
 
             speed = 1.0f;
             f32 x = Owner(self)->field_0x44;
-            if ((before_start && IsWithin(fabsf(path_start - x), 0.0f, 1.0f)) ||
-                (after_end && IsWithin(fabsf(path_end - x), 0.0f, 1.0f))) {
+            if ((before_start && IsWithin_l6aab74(fabsf(path_start - x), 0.0f, 1.0f)) ||
+                (after_end && IsWithin_l6aab74(fabsf(path_end - x), 0.0f, 1.0f))) {
                 SetState(self, kStanding);
             } else if (fabsf(goal.x - x) <= self->field_0x54) {
                 SetState(self, kStanding);
