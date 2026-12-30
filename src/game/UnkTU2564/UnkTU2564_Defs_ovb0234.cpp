@@ -29,6 +29,8 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkIdRegistry_b0234.h"
+#include "game/UnkIdWords4.h"
+#include "game/UnkIdsString40_b49.h"
 #include "game/UnkPathPairTemp_b45a1.h"
 #include "game/UnkTU25.h"
 #include "game/UnkTU2564.h"
@@ -178,12 +180,6 @@ using UnkMovedStrId_b0234 = UnkMovedStrId;
 
 using UnkString40_b0234 = UnkBufferString<0x40, g_inline_string_64_allocator_vtable>;
 
-struct UnkWord_b0234 {
-    u32 value;
-
-    UnkWord_b0234(const UnkWord_b0234& other) : value(other.value) {}
-};
-
 // UnkWordBlock5's 0x14 bytes (game/UnkWords5.h) copied through loads (the original loads in a path of its
 // own and merges only the stores).
 struct UnkWords5Typed_b0234 {
@@ -208,34 +204,21 @@ struct UnkIdsString40Copy_b0234 {
     CStrId field_0x10;
     CStrId field_0x18;
     UnkString40_b0234 field_0x20;
-    UnkWord_b0234 field_0xa8;
-    UnkWord_b0234 field_0xac;
+    UnkWord_b49 field_0xa8;
+    UnkWord_b49 field_0xac;
     UnkWordBlock5 field_0xb0;
 };
 static_assert(sizeof(UnkIdsString40Copy_b0234) == 0xc8, "layout");
 
-// The same with its ids taken over on a move.
-struct UnkIdsString40_b0234 {
-    UnkMovedStrId_b0234 field_0x0;
-    u64 field_0x8;
-    UnkMovedStrId_b0234 field_0x10;
-    UnkMovedStrId_b0234 field_0x18;
-    UnkString40_b0234 field_0x20;
-    UnkWord_b0234 field_0xa8;
-    UnkWord_b0234 field_0xac;
-    UnkWordBlock5 field_0xb0;
-};
-static_assert(sizeof(UnkIdsString40_b0234) == 0xc8, "layout");
-
-// As above, the block of words at +0xb0 copied through loads.
+// UnkIdsString40_b49 (game/UnkIdsString40_b49.h) with the block of words at +0xb0 copied through loads.
 struct UnkIdsString40Typed_b0234 {
     UnkMovedStrId_b0234 field_0x0;
     u64 field_0x8;
     UnkMovedStrId_b0234 field_0x10;
     UnkMovedStrId_b0234 field_0x18;
     UnkString40_b0234 field_0x20;
-    UnkWord_b0234 field_0xa8;
-    UnkWord_b0234 field_0xac;
+    UnkWord_b49 field_0xa8;
+    UnkWord_b49 field_0xac;
     UnkWords5Typed_b0234 field_0xb0;
 };
 
@@ -254,44 +237,30 @@ UnkIdsString40Copy_b0234* fn_7100e6e1b0(UnkIdsString40Copy_b0234* self, const Un
 
 // ---- The keyed arrays ----
 
-// A 0x18-byte record: a string id taken over on a move (released in two steps when destroyed) and
-// four words.
-struct UnkIdWords4_b0234 {
-    UnkMovedStrId_b0234 id;
-    UnkWord_b0234 field_0x8;
-    UnkWord_b0234 field_0xc;
-    UnkWord_b0234 field_0x10;
-    UnkWord_b0234 field_0x14;
-
-    UnkIdWords4_b0234(UnkIdWords4_b0234&& other) = default;
-    ~UnkIdWords4_b0234() { reinterpret_cast<CStrId*>(&id)->Reset(); }
-};
-static_assert(sizeof(UnkIdWords4_b0234) == 0x18, "layout");
-
 // Records and string-id keys in two arrays sharing one count.
 template <class T>
 using UnkKeyedArray_b0234 = base::global::CRntSmallDictionary<CStrId, T>;
 
-static inline UnkStrIdMember* Keys(UnkKeyedArray_b0234<UnkIdsString40_b0234>* self) {
+static inline UnkStrIdMember* Keys(UnkKeyedArray_b0234<UnkIdsString40_b49>* self) {
     return reinterpret_cast<UnkStrIdMember*>(self->keys);
 }
-static inline UnkStrIdMember* Keys(UnkKeyedArray_b0234<UnkIdWords4_b0234>* self) {
+static inline UnkStrIdMember* Keys(UnkKeyedArray_b0234<UnkIdWords4>* self) {
     return reinterpret_cast<UnkStrIdMember*>(self->keys);
 }
 
 // Grows the array of 0xc8-byte records: the records are moved over and destroyed, the keys taken
 // over, and the old arrays freed.
 void fn_7100e6f940(void* array, u32 capacity) {
-    auto* self = static_cast<UnkKeyedArray_b0234<UnkIdsString40_b0234>*>(array);
+    auto* self = static_cast<UnkKeyedArray_b0234<UnkIdsString40_b49>*>(array);
     if (self->capacity >= capacity)
         return;
-    auto* values = static_cast<UnkIdsString40_b0234*>(
-        self->allocator->Allocate((u64)capacity * sizeof(UnkIdsString40_b0234), 8, self->flags));
+    auto* values = static_cast<UnkIdsString40_b49*>(
+        self->allocator->Allocate((u64)capacity * sizeof(UnkIdsString40_b49), 8, self->flags));
     auto* keys = static_cast<CStrId*>(self->allocator->Allocate((u64)capacity * sizeof(CStrId), 8, self->flags));
-    if (UnkIdsString40_b0234* src = self->values) {
-        UnkIdsString40_b0234* dst = values;
+    if (UnkIdsString40_b49* src = self->values) {
+        UnkIdsString40_b49* dst = values;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
-            new (dst) UnkIdsString40_b0234(static_cast<UnkIdsString40_b0234&&>(*src));
+            new (dst) UnkIdsString40_b49(static_cast<UnkIdsString40_b49&&>(*src));
             fn_7100e6c960(reinterpret_cast<char*>(src));
         }
         self->allocator->Free(self->values);
@@ -329,35 +298,42 @@ void fn_7100e6f780(UnkKeyedArray_b0234<UnkIdsString40Copy_b0234>* self,
         CopyId(&self->keys[i], &other->keys[i]);
 }
 
+struct UnkIdsString40_b0234;
+struct UnkIdWords4_b0234;
+
 // Removes the record at `pos` and its key: the last record and key are moved into its place.
 // Returns the record now at that place.
-UnkIdsString40_b0234* fn_7100e70438(UnkKeyedArray_b0234<UnkIdsString40_b0234>* self, UnkIdsString40_b0234* pos) {
+UnkIdsString40_b0234* fn_7100e70438(UnkKeyedArray_b0234<UnkIdsString40_b0234>* array, UnkIdsString40_b0234* place) {
+    auto* self = reinterpret_cast<UnkKeyedArray_b0234<UnkIdsString40_b49>*>(array);
+    auto* pos = reinterpret_cast<UnkIdsString40_b49*>(place);
     u32 i = pos - self->values;
     fn_7100e6c960(reinterpret_cast<char*>(&self->values[i]));
     self->keys[i].Reset();
     if (i != self->count - 1) {
-        new (&self->values[i]) UnkIdsString40_b0234(static_cast<UnkIdsString40_b0234&&>(self->values[self->count - 1]));
+        new (&self->values[i]) UnkIdsString40_b49(static_cast<UnkIdsString40_b49&&>(self->values[self->count - 1]));
         fn_7100e6c960(reinterpret_cast<char*>(&self->values[self->count - 1]));
         new (&Keys(self)[i]) UnkStrIdMember(static_cast<UnkStrIdMember&&>(Keys(self)[self->count - 1]));
         Keys(self)[self->count - 1].~UnkStrIdMember();
     }
     --self->count;
-    return &self->values[i];
+    return reinterpret_cast<UnkIdsString40_b0234*>(&self->values[i]);
 }
 
 // The same for the array of 0x18-byte records, destroyed and moved inline.
-UnkIdWords4_b0234* fn_7100e72018(UnkKeyedArray_b0234<UnkIdWords4_b0234>* self, UnkIdWords4_b0234* pos) {
+UnkIdWords4_b0234* fn_7100e72018(UnkKeyedArray_b0234<UnkIdWords4_b0234>* array, UnkIdWords4_b0234* place) {
+    auto* self = reinterpret_cast<UnkKeyedArray_b0234<UnkIdWords4>*>(array);
+    auto* pos = reinterpret_cast<UnkIdWords4*>(place);
     u32 i = pos - self->values;
-    self->values[i].~UnkIdWords4_b0234();
+    self->values[i].~UnkIdWords4();
     Keys(self)[i].~UnkStrIdMember();
     if (i != self->count - 1) {
-        new (&self->values[i]) UnkIdWords4_b0234(static_cast<UnkIdWords4_b0234&&>(self->values[self->count - 1]));
-        self->values[self->count - 1].~UnkIdWords4_b0234();
+        new (&self->values[i]) UnkIdWords4(static_cast<UnkIdWords4&&>(self->values[self->count - 1]));
+        self->values[self->count - 1].~UnkIdWords4();
         new (&Keys(self)[i]) UnkStrIdMember(static_cast<UnkStrIdMember&&>(Keys(self)[self->count - 1]));
         Keys(self)[self->count - 1].~UnkStrIdMember();
     }
     --self->count;
-    return &self->values[i];
+    return reinterpret_cast<UnkIdWords4_b0234*>(&self->values[i]);
 }
 
 // ---- The iterator values that hold a (key, record) pair ----
@@ -378,7 +354,7 @@ struct UnkPairRef_b0234 {
     s32 state;
 };
 
-using UnkMovedPair_b0234 = UnkPairRef_b0234<UnkMovedStrId_b0234, UnkIdsString40_b0234>;
+using UnkMovedPair_b0234 = UnkPairRef_b0234<UnkMovedStrId_b0234, UnkIdsString40_b49>;
 
 // Both ways end in the pair held in place. The in-place record's words are copied through loads, so
 // the two paths keep their own loads (the stores merge).
@@ -394,15 +370,18 @@ static inline void MoveConstruct(UnkMovedPair_b0234* self, UnkMovedPair_b0234* o
     case 2: {
         self->state = 1;
         UnkMovedStrId_b0234* x = other->refs.x;
-        UnkIdsString40_b0234* y = other->refs.y;
+        UnkIdsString40_b49* y = other->refs.y;
         new (&self->values.x) UnkMovedStrId_b0234(static_cast<UnkMovedStrId_b0234&&>(*x));
-        new (&self->values.y) UnkIdsString40_b0234(static_cast<UnkIdsString40_b0234&&>(*y));
+        new (&self->values.y) UnkIdsString40_b49(static_cast<UnkIdsString40_b49&&>(*y));
         break;
     }
     }
 }
 
-void fn_7100e6eb28(UnkMovedPair_b0234* self, UnkMovedPair_b0234* other) { MoveConstruct(self, other); }
+void fn_7100e6eb28(UnkPairRef_b0234<UnkMovedStrId_b0234, UnkIdsString40_b0234>* self,
+                   UnkPairRef_b0234<UnkMovedStrId_b0234, UnkIdsString40_b0234>* other) {
+    MoveConstruct(reinterpret_cast<UnkMovedPair_b0234*>(self), reinterpret_cast<UnkMovedPair_b0234*>(other));
+}
 
 using UnkCopyPair_b0234 = UnkPairRef_b0234<UnkMovedStrId_b0234, UnkIdsString40Copy_b0234>;
 

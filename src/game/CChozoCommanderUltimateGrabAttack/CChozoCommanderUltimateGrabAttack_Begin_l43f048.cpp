@@ -13,6 +13,8 @@
 #include "game/CEnemyMovement.h"
 #include "game/CGrabComponent.h"
 #include "game/UnkAnimationLink.h"
+#include "game/UnkBlock_7100431de4.h"
+#include "game/UnkBlock_7100790cbc.h"
 #include "game/UnkEffectParams_b0117.h"
 #include "game/UnkEntryMovement.h"
 #include "game/UnkGameManager.h"
@@ -42,41 +44,9 @@ extern const u64 g_unk_7101a362a8;
 extern CStrId g_unk_71726c8818 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71726c8820[2] __attribute__((visibility("hidden")));
 
-// Where the grab happens, as fn_710043f9cc fills it.
-struct UnkGrabPoints_l43f048 {
-    bool valid = false;
-    bool snap = false;  // the commander moves there at once
-    Vector3 origin = Vector3(0.0f, 0.0f, 0.0f);
-    Vector3 start = Vector3(0.0f, 0.0f, 0.0f);
-    Vector3 ground = Vector3(0.0f, 0.0f, 0.0f);
-    Vector3 base = Vector3(0.0f, 0.0f, 0.0f);
-    Vector3 target_hold = Vector3(0.0f, 0.0f, 0.0f);  // 0x34
-    Vector3 back = Vector3(0.0f, 0.0f, 0.0f);         // 0x40
-    Vector3 owner_hold = Vector3(0.0f, 0.0f, 0.0f);   // 0x4c
-    Vector3 forward = Vector3(0.0f, 0.0f, 0.0f);      // 0x58
-    Vector3 up = Vector3(0.0f, 1.0f, 0.0f);           // 0x64
-    Vector3 field_0x70 = Vector3(0.0f, 0.0f, 0.0f);
-    Vector3 field_0x7c = Vector3(0.0f, 0.0f, 0.0f);
-};
-static_assert(sizeof(UnkGrabPoints_l43f048) == 0x88, "layout");
-
 struct UnkUltimateGrab_l43f048;
+struct UnkGrabPoints_l43f048;
 void fn_710043f9cc(UnkUltimateGrab_l43f048* self, UnkGrabPoints_l43f048* out, UnkNoArg, f32 distance, UnkNoArg, bool);
-
-// Which of being on the ground and off it a grab wants.
-struct UnkGroundSet_l43f048 {
-    u32 bits;
-    UnkGroundSet_l43f048(const UnkGroundSet_l43f048& other) : bits(other.bits) {}
-};
-
-struct UnkGrabLimits_l43f048 {
-    Vector3 min;
-    Vector3 max;
-    f32 other_max_drop;
-    f32 owner_max_drop;
-    UnkGroundSet_l43f048 other_ground;
-    UnkGroundSet_l43f048 owner_ground;
-};
 
 // A grab (game/GrabDescription.h).
 struct UnkGrabDescription_l43f048 {
@@ -92,8 +62,8 @@ struct UnkGrabDescription_l43f048 {
     bool field_0x2b;
     bool field_0x2c;
     s32 sync_mode;  // 0x30
-    UnkGrabLimits_l43f048 limits;
-    UnkGrabLimits_l43f048 start_limits;
+    UnkBlock_7100790cbc limits;
+    UnkBlock_7100790cbc start_limits;
 
     UnkGrabDescription_l43f048(const UnkGrabDescription_l43f048& other) = default;
     ~UnkGrabDescription_l43f048();  // fn_7100431cec
@@ -181,12 +151,13 @@ struct UnkUltimateGrab_l43f048 {
     UnkAnimationLink owner_link;   // 0x48
     UnkAnimationLink player_link;  // 0x68
     u8 pad_0x88[0x690 - 0x88];
-    UnkGrabPoints_l43f048 points;  // 0x690
+    UnkBlock_7100431de4 points;  // 0x690: where the grab happens
 
-    UnkGrabPoints_l43f048 PlaceGrab(f32 distance) {
-        UnkGrabPoints_l43f048 result;
-        result.origin = owner->xform.GetTranslation();
-        fn_710043f9cc(this, &result, UnkNoArg(), distance, UnkNoArg(), false);
+    UnkBlock_7100431de4 PlaceGrab(f32 distance) {
+        UnkBlock_7100431de4 result;
+        result.field_0x4 = owner->xform.GetTranslation();
+        fn_710043f9cc(this, reinterpret_cast<UnkGrabPoints_l43f048*>(&result), UnkNoArg(), distance, UnkNoArg(),
+                      false);
         return result;
     }
 };
@@ -236,8 +207,8 @@ void fn_710043f048(UnkUltimateGrab_l43f048* self, u32, f32 distance, bool snap) 
 
     self->points = self->PlaceGrab(distance);
     if (snap)
-        self->points.snap = true;
-    if (!self->points.valid)
+        self->points.field_0x1 = true;
+    if (!self->points.field_0x0)
         return;
 
     UnkGrabActor_l43f048* held = reinterpret_cast<UnkGrabActor_l43f048*>(fn_7100dec788(g_unk_7101d47310));
@@ -262,15 +233,16 @@ void fn_710043f048(UnkUltimateGrab_l43f048* self, u32, f32 distance, bool snap) 
 
     Matrix44 frame;
     {
-        const Vector3& up = self->points.up;
-        const Vector3& forward = self->points.forward;
+        const Vector3& up = self->points.field_0x64;
+        const Vector3& forward = self->points.field_0x58;
         Vector3 side;
         side.x = up.y * forward.z - up.z * forward.y;
         side.y = up.z * forward.x - up.x * forward.z;
         side.z = up.x * forward.y - up.y * forward.x;
-        fn_71000769f0(&frame, &side, &up, &forward, &self->points.owner_hold);
+        fn_71000769f0(&frame, &side, &up, &forward, &self->points.field_0x4c);
     }
-    if (self->points.snap) {
+    // When this is set the commander moves there at once.
+    if (self->points.field_0x1) {
         self->owner->SetTransform(TransformOf_l43f048(frame));
         if (UnkEffectSink* effects = self->owner->effects) {
             UnkEffectParams_b0117 params;
@@ -303,8 +275,8 @@ void fn_710043f048(UnkUltimateGrab_l43f048* self, u32, f32 distance, bool snap) 
     fn_710024fa0c(reinterpret_cast<UnkStruct_710024fa0c*>(movement), false);
 
     UnkGrabActor_l43f048* player = reinterpret_cast<UnkGrabActor_l43f048*>(fn_7100dec788(g_unk_7101d47310));
-    player->vf_0xd0(self->points.target_hold, true);
-    player->vf_0xd8(AngleOf_l43f048(self->points.back), true);
+    player->vf_0xd0(self->points.field_0x34, true);
+    player->vf_0xd8(AngleOf_l43f048(self->points.field_0x40), true);
     if (UnkWeakTarget* animation = player->animation) {
         self->player_link.context = self;
         self->player_link.callback = reinterpret_cast<void (*)()>(fn_710044315c);
