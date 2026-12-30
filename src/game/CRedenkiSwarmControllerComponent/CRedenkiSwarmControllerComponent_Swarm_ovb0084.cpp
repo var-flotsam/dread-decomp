@@ -16,6 +16,7 @@
 #include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/CSwarmControllerComponent.h"
 #include "game/SLogicPathNode.h"
+#include "game/UnkActor.h"
 #include "game/UnkCountedRef_A5_b67.h"
 #include "game/UnkCounted_A5_b67.h"
 #include "game/UnkGameManager.h"
@@ -276,11 +277,6 @@ struct UnkRedenkiPlayerPart_ovb0084 {
     UnkRedenkiPlayerMode_ovb0084* mode;  // 0x2d08
 };
 
-struct UnkRedenkiPlayer_ovb0084 {
-    u8 pad_0x0[0x208];
-    UnkRedenkiPlayerPart_ovb0084* part;  // 0x208
-};
-
 struct UnkRedenkiStartTuning_ovb0084 {
     u8 pad_0x0[0x58];
     bool field_0x58;
@@ -311,9 +307,9 @@ struct UnkRedenkiStart_ovb0084 {
 };
 
 static inline bool PlayerFlag() {
-    UnkRedenkiPlayer_ovb0084* player =
-        reinterpret_cast<UnkRedenkiPlayer_ovb0084*>(fn_7100dec788(g_unk_7101d47310));
-    if (!player || !player->part || !player->part->mode || player->part->mode->state != 6)
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (!player || !player->field_0x208 || !static_cast<UnkRedenkiPlayerPart_ovb0084*>(player->field_0x208)->mode ||
+        static_cast<UnkRedenkiPlayerPart_ovb0084*>(player->field_0x208)->mode->state != 6)
         return false;
     UnkRedenkiGameFlags* flags = reinterpret_cast<UnkRedenkiGameFlags*>(g_unk_7101d47310);
     if (flags->field_0xc5)

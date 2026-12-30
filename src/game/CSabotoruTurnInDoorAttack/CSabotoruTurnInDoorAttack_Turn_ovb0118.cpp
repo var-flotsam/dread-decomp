@@ -10,6 +10,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CSabotoruTurnInDoorAttack.h"
+#include "game/UnkActor.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -63,16 +64,9 @@ struct UnkSabotoruAnim_ovb0118 {
     }
 };
 
-struct UnkSabotoruOwner2_ovb0118 {
-    u8 pad_0x0[0x1b8];
-    UnkSabotoruAnim_ovb0118* anim;  // 0x1b8
-    u8 pad_0x1c0[0x80];
-    UnkSabotoruAI_ovb0118* ai;  // 0x240
-};
-
 struct UnkSabotoruAttack2_ovb0118 {
     u8 pad_0x0[0x8];
-    UnkSabotoruOwner2_ovb0118* owner;  // 0x8
+    UnkActor* owner;  // 0x8
     u8 pad_0x10[0x20];
     s32 state;  // 0x30
 };
@@ -91,15 +85,15 @@ void fn_7100673a18(UnkSabotoruAttack2_ovb0118* self) {
     case 2:
         return SetTurnState(self, 1);
     case 3: {
-        UnkSabotoruAI_ovb0118* ai = self->owner->ai;
+        UnkSabotoruAI_ovb0118* ai = static_cast<UnkSabotoruAI_ovb0118*>(self->owner->field_0x240);
         if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100677dd4()) && ai->turn.state != 1) {
-            if (!self->owner->anim)
+            if (!self->owner->field_0x1b8)
                 return;
             // Stored untyped: the original reloads the owner's animation after it.
             s32 turning = 1;
             ai->turn.state = turning;
-            self->owner->anim->vf_0x170(ai->turn.speed);
-            UnkSabotoruAnim_ovb0118* anim = self->owner->anim;
+            static_cast<UnkSabotoruAnim_ovb0118*>(self->owner->field_0x1b8)->vf_0x170(ai->turn.speed);
+            UnkSabotoruAnim_ovb0118* anim = static_cast<UnkSabotoruAnim_ovb0118*>(self->owner->field_0x1b8);
             return anim->vf_0x168(1, anim->field_0x50);
         }
         if (self->state != 4) {

@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../game_s7/PropertyBagS7.h"
 #include "base/global/CStrId.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTU54.h"
 #include "types.h"
@@ -29,14 +30,9 @@ struct UnkAimSource {
     u8 pad_0x2bc[0x84];
     f32 field_0x340;
 };
-struct UnkSamusAnimOwner {
-    u8 pad_0x0[0x2b0];
-    UnkAimSource* aim;
-};
-
 struct UnkSamusAnimation {
     u8 pad_0x0[0x30];
-    UnkSamusAnimOwner* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x48];
     PropertyBag params;  // 0x80
     u8 pad_after_params[0x530 - 0x80 - sizeof(PropertyBag)];
@@ -52,7 +48,7 @@ static_assert(__builtin_offsetof(UnkAimSource, field_0x340) == 0x340, "UnkAimSou
 // faded out over time depending on the mode, or the second angle in the aim's modes 2 and 3.
 void fn_7100713e2c(UnkSamusAnimation* self, f32 dt) {
     static CStrId s_angle("Angle", true);
-    UnkAimSource* aim = self->owner->aim;
+    UnkAimSource* aim = static_cast<UnkAimSource*>(self->owner->field_0x2b0);
     if (!aim)
         return;
     f32 angle;

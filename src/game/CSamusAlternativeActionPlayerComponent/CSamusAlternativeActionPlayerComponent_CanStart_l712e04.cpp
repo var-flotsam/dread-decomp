@@ -9,6 +9,7 @@
 #include "game/CAutsharpAIComponent.h"
 #include "game/CGunComponent.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
+#include "game/UnkActor.h"
 #include "game/UnkActorNode.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
@@ -42,16 +43,9 @@ struct UnkAltActionMovement_l712e04 {
     bool active;  // 0x3a8
 };
 
-struct UnkAltActionOwner_l712e04 {
-    u8 pad_0x0[0x1f8];
-    UnkAltActionMovement_l712e04* movement;  // 0x1f8
-    u8 pad_0x200[0x2a8 - 0x200];
-    UnkGunComponent* gun;  // 0x2a8
-};
-
 struct UnkAltActionPlayer_l712e04 {
     u8 pad_0x0[0x30];
-    UnkAltActionOwner_l712e04* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 struct UnkAltActionList_l712e04 {
@@ -98,14 +92,14 @@ bool fn_7100712e04(UnkAltActionPlayer_l712e04* self) {
         if (slomo->enabled && !slomo->paused)
             return false;
     }
-    UnkAltActionOwner_l712e04* owner = self->owner;
-    UnkAltActionMovement_l712e04* movement = owner->movement;
+    UnkActor* owner = self->owner;
+    UnkAltActionMovement_l712e04* movement = static_cast<UnkAltActionMovement_l712e04*>(owner->field_0x1f8);
     if (movement && movement->active && movement->target && movement->target->field_0x10) {
         f32 up = movement->up_x * 0.0f + movement->up_y + movement->up_z * 0.0f;
         if (up < 0.98f)
             return false;
     }
-    if (UnkGunComponent* gun = owner->gun) {
+    if (UnkGunComponent* gun = static_cast<UnkGunComponent*>(owner->field_0x2a8)) {
         if (fn_710084088c(reinterpret_cast<UnkSamusGunComponent_b50*>(gun)))
             return false;
         ReflectedObject* beam = fn_71008407d8(gun);

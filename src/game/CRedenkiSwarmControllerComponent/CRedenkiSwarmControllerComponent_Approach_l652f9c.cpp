@@ -7,6 +7,7 @@
 #include "base/math/Vector3.h"
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkOffsetScratch_b65a4.h"
 #include "game/UnkRedenkiPath_ovb0084.h"
@@ -44,11 +45,6 @@ struct UnkPlayerStateSub_l652f9c {
 struct UnkPlayerState_l652f9c {
     u8 pad_0x0[0x2d08];
     UnkPlayerStateSub_l652f9c* sub;  // 0x2d08
-};
-
-struct UnkPlayer_l652f9c {
-    u8 pad_0x0[0x208];
-    UnkPlayerState_l652f9c* state;  // 0x208
 };
 
 struct UnkGameManagerFlags_l652f9c {
@@ -106,8 +102,9 @@ bool fn_7100652f9c(UnkRedenkiSwarm_l652f9c* self, UnkParent_71007455dc* target, 
 
     bool flag = false;
     if (!self->tuning->field_0x58) {
-        UnkPlayer_l652f9c* player = reinterpret_cast<UnkPlayer_l652f9c*>(fn_7100dec788(g_unk_7101d47310));
-        if (player && player->state && player->state->sub && player->state->sub->state == 6) {
+        UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+        if (player && player->field_0x208 && static_cast<UnkPlayerState_l652f9c*>(player->field_0x208)->sub &&
+            static_cast<UnkPlayerState_l652f9c*>(player->field_0x208)->sub->state == 6) {
             UnkGameManagerFlags_l652f9c* flags = reinterpret_cast<UnkGameManagerFlags_l652f9c*>(g_unk_7101d47310);
             if (!flags->field_0xc5)
                 flag = flags->field_0xc4;

@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU399.h"
 #include "game/navmesh/SNavMeshPath.h"
@@ -58,17 +59,10 @@ struct UnkInitLinkOwner_B71a6 {
     u8 list[8];
 };
 
-struct UnkInitOwner_B71a6 {
-    u8 pad_0x0[0x1d8];
-    UnkInitLinkOwner_B71a6* link_owner;
-    u8 pad_0x1e0[0x220 - 0x1e0];
-    UnkInitRegistryOwner_B71a6* registry_owner;
-};
-
 #pragma pack(push, 4)
 struct UnkInitMove_B71a6 {
     u8 pad_0x0[0x30];
-    UnkInitOwner_B71a6* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x2d18 - 0x38];
     u32 state_count;
     UnkInitMoveState_B71a6* states[1];  // 0x2d1c, 4-byte aligned
@@ -84,7 +78,8 @@ struct UnkInitMove_B71a6 {
 void fn_71010d7a64(UnkInitMove_B71a6* self);
 
 static inline UnkBoneControl_B71a6* FindControl(UnkInitMove_B71a6* self, const void* key, const CClass* (*cls)()) {
-    auto* c = reinterpret_cast<UnkBoneControl_B71a6*>(fn_71002d57ac(self->owner->registry_owner->registry, key));
+    auto* c = reinterpret_cast<UnkBoneControl_B71a6*>(
+        fn_71002d57ac(static_cast<UnkInitRegistryOwner_B71a6*>(self->owner->field_0x220)->registry, key));
     if (!c)
         return nullptr;
     return fn_710009d50c(c->vf_0x0(), cls()) ? c : nullptr;
@@ -98,7 +93,7 @@ void fn_71009dffa8(UnkInitMove_B71a6* self) {
     asm("" : "+r"(bytes));
     for (; bytes != 0; ++it, bytes -= sizeof(*it))
         (*it)->vf_0x48();
-    if (UnkInitLinkOwner_B71a6* lo = self->owner->link_owner) {
+    if (UnkInitLinkOwner_B71a6* lo = static_cast<UnkInitLinkOwner_B71a6*>(self->owner->field_0x1d8)) {
         if (self->link) {
             fn_71002aeb9c(self->link, &self->link);
             self->link = nullptr;

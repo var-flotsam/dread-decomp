@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
 #include "types.h"
@@ -28,23 +29,18 @@ struct UnkActionRequest_b50 {
     UnkActionDef_b50* def;
 };
 
-struct UnkActionOwner_b50 {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;
-};
-
 struct UnkAlternativeAction_b50 {
     u8 pad_0x0[0x30];
-    UnkActionOwner_b50* owner;
+    UnkActor* owner;
 };
 
 bool fn_7100712fe4(UnkAlternativeAction_b50* self, UnkActionRequest_b50* request) {
     u64 id = request->def->id;
     if (id == 0x53e86f47303934d1ull) {
-        if (UnkInventory* inventory = self->owner->inventory)
+        if (UnkInventory* inventory = self->owner->field_0x270)
             return !fn_71011428bc(inventory, GetQualifiedId_b50(g_unk_717275a818));
     } else if (id == 0x144215ae9bdecbe5ull) {
-        if (UnkInventory* inventory = self->owner->inventory)
+        if (UnkInventory* inventory = self->owner->field_0x270)
             return fn_71011428bc(inventory, GetQualifiedId_b50(g_unk_717275a818));
     }
     return true;

@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CPlayerInfo.h"
 #include "game/CRodotukSuckAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
@@ -18,16 +19,9 @@ struct UnkRodotukAI_l66ab68 : ReflectedObject {
     s32 mode;  // 0x14860
 };
 
-struct UnkSuckOwner_l66ab68 {
-    u8 pad_0x0[0x220];
-    void* animation;  // 0x220
-    u8 pad_0x228[0x240 - 0x228];
-    UnkRodotukAI_l66ab68* ai;  // 0x240
-};
-
 struct UnkRodotukSuckAttack_l66ab68 {
     void** vtable;
-    UnkSuckOwner_l66ab68* owner;  // 0x8
+    UnkActor* owner;  // 0x8
     u8 pad_0x10[0x60 - 0x10];
     s32 state;  // 0x60
     s32 field_0x64;
@@ -55,8 +49,8 @@ static inline void Send(void* animation, u64 hash, base::reflection::UnkReflType
 
 void CRodotukSuckAttack_SetState(UnkRodotukSuckAttack_l66ab68* self, s32 state) {
     self->state = state;
-    void* animation = self->owner->animation;
-    UnkRodotukAI_l66ab68* ai_object = self->owner->ai;
+    void* animation = self->owner->field_0x220;
+    UnkRodotukAI_l66ab68* ai_object = static_cast<UnkRodotukAI_l66ab68*>(self->owner->field_0x240);
     UnkRodotukAI_l66ab68* ai = Cast(ai_object, fn_7100671df8);
 
     switch (state) {

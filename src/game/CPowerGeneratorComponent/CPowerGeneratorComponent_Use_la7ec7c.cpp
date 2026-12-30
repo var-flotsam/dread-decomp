@@ -9,6 +9,7 @@
 #include "game/CBlackboard.h"
 #include "game/CPowerGeneratorComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
@@ -16,11 +17,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkPowerGeneratorOwner_la7ec7c {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
 
 struct UnkPowerGenerator_la7ec7c {
     virtual void vf_0();
@@ -42,7 +38,7 @@ struct UnkPowerGenerator_la7ec7c {
     virtual void vf_16();
     virtual void vf_17();
     u8 pad_0x8[0x28];
-    UnkPowerGeneratorOwner_la7ec7c* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x40];
     bool field_0x78;
     f32 field_0x7c;

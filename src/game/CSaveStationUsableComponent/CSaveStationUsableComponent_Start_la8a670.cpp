@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CGrabComponent.h"
 #include "game/CUsableComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkInteractRequest.h"
 #include "game/UnkMatrix4_b0233.h"
 #include "game/UnkTU2523.h"
@@ -25,14 +26,9 @@ struct UnkSaveUser_la8a670 {
     bool field_0x3c0;
 };
 
-struct UnkSaveOwner_la8a670 {
-    u8 pad_0x0[0x260];
-    void* field_0x260;
-};
-
 struct UnkSave_la8a670 {
     u8 pad_0x0[0x30];
-    UnkSaveOwner_la8a670* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0xe8 - 0x38];
     WeakHandle* user;  // 0xe8
     u8 pad_0xf0[0x100 - 0xf0];
@@ -43,7 +39,7 @@ static_assert(__builtin_offsetof(UnkSave_la8a670, machine) == 0x100, "layout");
 bool fn_7100a8a670(UnkSave_la8a670* self, UnkSaveUser_la8a670* user) {
     if (!user)
         return false;
-    UnkSaveOwner_la8a670* owner = self->owner;
+    UnkActor* owner = self->owner;
     if (void* component = owner->field_0x260) {
         UnkMatrix4_b0233 matrix = {};
         matrix.m[15] = 1.0f;

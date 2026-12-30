@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAttackComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBossCameraCtrl.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
@@ -49,16 +50,9 @@ struct UnkQuetzoaXState_l63f6e8 {
     f32 camera_value;  // 0xe0
 };
 
-struct UnkQuetzoaXOwner_l63f6e8 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-    u8 pad_0x228[0x50];
-    void* field_0x278;
-};
-
 struct UnkQuetzoaXAI_l63f6e8 {
     u8 pad_0x0[0x30];
-    UnkQuetzoaXOwner_l63f6e8* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x14b20 - 0x38];
     UnkQuetzoaXState_l63f6e8 state;
 };
