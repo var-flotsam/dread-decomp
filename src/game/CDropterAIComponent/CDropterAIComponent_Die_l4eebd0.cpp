@@ -13,6 +13,7 @@
 #include "game/CBlackboard.h"
 #include "game/CCollisionComponent.h"
 #include "game/CFXComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTimelineCalls.h"
@@ -58,19 +59,6 @@ struct UnkDropterMotor_l4eebd0 {
     }
 };
 
-struct UnkDropterOwner_l4eebd0 {
-    u8 pad_0x0[0x1d0];
-    UnkDropterMotor_l4eebd0* motor;  // 0x1d0
-    u8 pad_0x1d8[0x220 - 0x1d8];
-    void* animation;  // 0x220
-    u8 pad_0x228[0x280 - 0x228];
-    UnkWorld* effects;  // 0x280
-    u8 pad_0x288[0x2a0 - 0x288];
-    void* collision;  // 0x2a0
-    u8 pad_0x2a8[0x2e8 - 0x2a8];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
 struct UnkDropterTarget_l4eebd0 {
     u8 pad_0x0[0x620];
     s32 state;  // 0x620
@@ -85,7 +73,7 @@ struct UnkDropterBlock_l4eebd0 {
 
 struct UnkDropterAI_l4eebd0 {
     u8 pad_0x0[0x30];
-    UnkDropterOwner_l4eebd0* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x1228];
     CBlackboard blackboard;  // 0x1260
     u8 pad_0x1260[0x14738 - 0x1260 - sizeof(CBlackboard)];
@@ -105,18 +93,18 @@ u32 fn_71004eebd0(UnkDropterAI_l4eebd0* self, UnkDropterMsg_l4eebd0* msg) {
     if (msg->field_0x20 && block->target->state == 2 && block->state == 0) {
         block->state = 3;
         block->elapsed = 0.0f;
-        fn_710114fe8c(self->owner->effects, 0x1865cf2096e1d55dull, 0, 0);
-        UnkDropterMotor_l4eebd0* motor = self->owner->motor;
+        fn_710114fe8c(static_cast<UnkWorld*>(self->owner->field_0x280), 0x1865cf2096e1d55dull, 0, 0);
+        UnkDropterMotor_l4eebd0* motor = static_cast<UnkDropterMotor_l4eebd0*>(self->owner->field_0x1d0);
         if (!motor)
             return result;
-        if (void* collision = self->owner->collision)
+        if (void* collision = self->owner->field_0x2a0)
             fn_71008618cc(collision);
         SetDying_l4eebd0(&self->blackboard);
         motor->vf_0x168(true, motor->speed);
-        if (void* animation = self->owner->animation) {
+        if (void* animation = self->owner->field_0x220) {
             UnkSendAction(animation, 0xe2ea001660c8ac66ull, 0xf4061ff25a2163d6ull, 2, base::global::timeline::AllLayers().bits);
         }
-        if (UnkTimelineComponent* timeline = self->owner->timeline) {
+        if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
             base::reflection::UnkReflTypeIdArg all;
             all.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_7101649ce0), &all.id, false, -1.0f);

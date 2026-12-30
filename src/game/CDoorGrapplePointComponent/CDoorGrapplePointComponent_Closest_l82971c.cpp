@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
+#include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkVec3Result_b44a2.h"
 #include "types.h"
@@ -32,11 +33,6 @@ struct UnkGrappleCollider_l82971c {
     }
 };
 
-struct UnkGrappleOwner_l82971c {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* colliders;  // 0x2a0
-};
-
 struct UnkGrappleData_l82971c {
     u8 pad_0x0[0x78];
     base::global::CRntVector<base::global::CStrId> collider_names;  // 0x78
@@ -44,7 +40,7 @@ struct UnkGrappleData_l82971c {
 
 struct UnkDoorGrapplePoint_l82971c {
     u8 pad_0x0[0x30];
-    UnkGrappleOwner_l82971c* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x58];
     UnkGrappleData_l82971c* data;  // 0x90
 };
@@ -53,7 +49,7 @@ UnkVec3Result_b44a2 fn_710082971c(UnkDoorGrapplePoint_b44a2* point, const UnkVec
     auto* self = reinterpret_cast<UnkDoorGrapplePoint_l82971c*>(point);
     UnkGrappleCollider_l82971c* best = nullptr;
     if (self->data->collider_names.count != 0) {
-        UnkCollisionContainer* colliders = self->owner->colliders;
+        UnkCollisionContainer* colliders = self->owner->field_0x2a0;
         f32 best_dist = 3.4028235e+38f;
         const base::global::CStrId* name = self->data->collider_names.data;
         do {

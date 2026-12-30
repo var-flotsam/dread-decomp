@@ -48,11 +48,6 @@ struct UnkGrabPart_l50b19c {
     bool field_0x5c;
 };
 
-struct UnkGrabPlayer_l50b19c {
-    u8 pad_0x0[0x1c0];
-    UnkGrabPart_l50b19c* field_0x1c0;
-};
-
 struct UnkGrabCamera_l50b19c {
     u8 pad_0x0[0x2b0];
     CStrId id;  // 0x2b0: what the camera shows
@@ -138,8 +133,8 @@ void fn_710050b19c(UnkGrabStep_l50b19c* self) {
             self->machine.RequestState(13);
             break;
         }
-        auto* player = reinterpret_cast<UnkGrabPlayer_l50b19c*>(fn_7100dec788(g_unk_7101d47310));
-        if (player->field_0x1c0->field_0x5c) {
+        auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+        if (reinterpret_cast<UnkGrabPart_l50b19c*>(player->field_0x1c0)->field_0x5c) {
             StartEffect(self, &g_unk_71726de5a0);
             self->machine.RequestState(13);
             break;

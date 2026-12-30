@@ -18,11 +18,6 @@
 using base::global::CStrId;
 
 struct UnkGrabPart_l50c698;
-struct UnkGrabPlayer_l50c698 {
-    u8 pad_0x0[0x1c0];
-    UnkGrabPart_l50c698* field_0x1c0;
-};
-
 struct UnkGrabHold_l50c698 {
     u8 pad_0x0[0x8];
     UnkActor* owner;
@@ -46,9 +41,9 @@ void fn_710116a160(UnkGrabPart_l50c698* self, const CStrId* id, f32 value);
 void fn_710050c698(UnkGrabHold_l50c698* self, f32 dt) {
     if (!self->holding) {
         fn_7100507a28(reinterpret_cast<UnkGrabAttack_b58a3*>(self));
-        auto* player = reinterpret_cast<UnkGrabPlayer_l50c698*>(fn_7100dec788(g_unk_7101d47310));
+        auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
         if (player && player->field_0x1c0)
-            fn_710116a160(player->field_0x1c0, &g_unk_71726de5c8, 1.0f);
+            fn_710116a160(reinterpret_cast<UnkGrabPart_l50c698*>(player->field_0x1c0), &g_unk_71726de5c8, 1.0f);
         return;
     }
     self->timer += dt;

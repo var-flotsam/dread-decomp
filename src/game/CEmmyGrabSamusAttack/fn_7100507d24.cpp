@@ -24,13 +24,6 @@ using base::global::CStrId;
 struct UnkDoorKeyOwner_dae8a4;
 void fn_710116a158(void* self, CStrId* id);
 
-struct UnkGrabPlayer_l507d24 {
-    u8 pad_0x0[0x1c0];
-    void* field_0x1c0;
-    u8 pad_0x1c8[0x10];
-    UnkInputComponent* input;  // 0x1d8
-};
-
 static inline UnkMgr_0xf18* MusicManager() {
     void* manager = g_unk_71726bc560;
     if (!manager) {
@@ -53,11 +46,11 @@ void fn_7100507d24(UnkGrabAttack_b58a3* self) {
     fn_7101178e08(static_cast<UnkActorTarget*>(self->owner->field_0x220), 0xe, false, false, -1.0f);
     fn_7101178e08(static_cast<UnkActorTarget*>(fn_7100d7c990(self->owner)->field_0x220), 0xe, false, false,
                   -1.0f);
-    if (auto* player = reinterpret_cast<UnkGrabPlayer_l507d24*>(fn_7100dec788(g_unk_7101d47310))) {
+    if (auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))) {
         if (player->field_0x1c0)
             fn_710116a158(player->field_0x1c0, &g_unk_71726de5c8);
-        if (player->input)
-            fn_7100872460(player->input, false, false, &g_unk_71726de5d0);
+        if (player->field_0x1d8)
+            fn_7100872460(static_cast<UnkInputComponent*>(player->field_0x1d8), false, false, &g_unk_71726de5d0);
     }
     fn_7100df6c78(g_unk_7101d47310, 1.0f, 0.0f);
     if (CCameraComponent* game = fn_7100defcec(g_unk_7101d47310)) {

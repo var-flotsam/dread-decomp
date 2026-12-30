@@ -5,6 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CActorComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "reflected/CCharClassScheduleFireTrack.h"
 #include "types.h"
@@ -27,20 +28,13 @@ struct UnkFireTarget_l831c64 {
     bool field_0x990;
 };
 
-struct UnkFireOwner_l831c64 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x2b0 - 0x228];
-    UnkFireTarget_l831c64* target;  // 0x2b0
-};
-
 static inline bool IsMissileGun(const ReflectedObject* object) {
     return object && fn_710009d50c(object->refl_GetDynamicClass(), fn_710084fd8c());
 }
 
 struct UnkFire_l831c64 {
     u8 pad_0x0[0x30];
-    UnkFireOwner_l831c64* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x8];
     UnkFireRequest_l831c64* request;  // 0x40
     u8 pad_0x48[0x4];
@@ -50,7 +44,7 @@ struct UnkFire_l831c64 {
 
     void NotifyMissile() {
         if (IsMissileGun(request) && kind == 2)
-            fn_710035145c(reinterpret_cast<char*>(owner->target));
+            fn_710035145c(static_cast<char*>(owner->field_0x2b0));
     }
 };
 static_assert(__builtin_offsetof(UnkFire_l831c64, time) == 0x58, "");
@@ -59,7 +53,7 @@ void fn_7100831c64(UnkFire_l831c64* self, f32 dt) {
     fn_710024fb28(reinterpret_cast<UnkBaseComponent*>(self));
     self->time += dt;
     if (self->request) {
-        UnkAnimationComponent* animation = self->owner->animation;
+        UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
         if (animation && fn_710117b348(animation, CCharClassScheduleFireTrack::refl_GetClass())) {
             // Scheduled: the request waits.
             self->NotifyMissile();
@@ -73,6 +67,6 @@ void fn_7100831c64(UnkFire_l831c64* self, f32 dt) {
         }
     }
     // The target's flag is cleared every update.
-    if (UnkFireTarget_l831c64* target = self->owner->target)
+    if (UnkFireTarget_l831c64* target = static_cast<UnkFireTarget_l831c64*>(self->owner->field_0x2b0))
         target->field_0x990 = false;
 }

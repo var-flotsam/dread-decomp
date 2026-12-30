@@ -9,6 +9,7 @@
 #include "game/CAutclastChargeAttack.h"
 #include "game/CFXComponent.h"
 #include "game/CFrozenComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU134.h"
@@ -64,17 +65,6 @@ struct UnkDeathAi_l15d410 {
     bool HandlesDeath(f32 delay) { return vtable->handles_death(this, delay); }
 };
 
-struct UnkDeathOwner_l15d410 {
-    u8 pad_0x0[0x240];
-    UnkDeathAi_l15d410* ai;  // 0x240
-    u8 pad_0x248[0x38];
-    void* fx;  // 0x280
-    u8 pad_0x288[0x40];
-    void* frozen;  // 0x2c8
-    u8 pad_0x2d0[0x18];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
 struct UnkDeathData_l15d410 {
     u8 pad_0x0[0x11c];
     f32 delay;       // 0x11c
@@ -84,7 +74,7 @@ struct UnkDeathData_l15d410 {
 
 struct UnkEnemyLife_l15d410 {
     u8 pad_0x0[0x30];
-    UnkDeathOwner_l15d410* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x228];
     UnkDeathData_l15d410* data;  // 0x260
 };
@@ -156,12 +146,12 @@ static inline void PlayTimeline(UnkTimelineComponent* timeline, const u64* id) {
 }
 
 void fn_710115d410(UnkEnemyLife_l15d410* self, UnkDeathInfo_l15d410* info) {
-    if (!self->owner->fx)
+    if (!self->owner->field_0x280)
         return;
 
     const CFilePathStrId* path = &CFilePathStrId::Empty();
     if (info->kind == 3) {
-        path = reinterpret_cast<const CFilePathStrId*>(fn_7101157768(static_cast<char*>(self->owner->fx)));
+        path = reinterpret_cast<const CFilePathStrId*>(fn_7101157768(static_cast<char*>(self->owner->field_0x280)));
         if (path->data == &g_file_path_pool->empty)
             path = &g_unk_7172a09c38;
     }
@@ -173,38 +163,38 @@ void fn_710115d410(UnkEnemyLife_l15d410* self, UnkDeathInfo_l15d410* info) {
 
     const CFilePathStrId* owner_path = info->kind == 2 ? &g_unk_7172a09c40 : &CFilePathStrId::Empty();
     if (owner_path->data != &g_file_path_pool->empty) {
-        char* effect = fn_71011520a8(static_cast<char*>(self->owner->fx), 1,
+        char* effect = fn_71011520a8(static_cast<char*>(self->owner->field_0x280), 1,
                                      reinterpret_cast<char*>(const_cast<CFilePathStrId*>(owner_path)), 1);
         if (effect) {
-            PlaceEffect(self->owner->fx, effect, base::math::Vector3(0.0f, 0.0f, 0.0f),
+            PlaceEffect(self->owner->field_0x280, effect, base::math::Vector3(0.0f, 0.0f, 0.0f),
                         base::math::Vector3(0.0f, 0.0f, 0.0f));
-            CFXComponent_AddNamedEffect(static_cast<UnkRinkaControl_ovb0090*>(self->owner->fx),
+            CFXComponent_AddNamedEffect(static_cast<UnkRinkaControl_ovb0090*>(self->owner->field_0x280),
                                         reinterpret_cast<UnkFxObject_ovb0041*>(effect),
                                         reinterpret_cast<UnkRinkaEntry_ruc**>(&CStrId::Empty()), nullptr, 0);
         }
     }
 
-    if (void* frozen = self->owner->frozen) {
+    if (void* frozen = self->owner->field_0x2c8) {
         if (fn_71007f9f20(frozen))
             return;
     }
 
-    UnkDeathAi_l15d410* ai = self->owner->ai;
+    UnkDeathAi_l15d410* ai = static_cast<UnkDeathAi_l15d410*>(self->owner->field_0x240);
     if (!ai || !ai->HandlesDeath(self->data->delay)) {
         // An unset death id falls back to the common one, when the timeline has it.
         UnkTimelineComponent* timeline = nullptr;
         bool fallback = false;
         if (self->data->death.data->Key() == ~0ull) {
-            timeline = self->owner->timeline;
+            timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
             if (timeline) {
                 fallback = fn_7100a2c13c(timeline, &g_unk_710164d030);
-                timeline = self->owner->timeline;
+                timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
             }
         }
         if (!fallback) {
-            if (UnkTimelineComponent* own = self->owner->timeline) {
+            if (UnkTimelineComponent* own = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
                 if (HasTimeline(own, self->data->death))
-                    PlayTimeline(self->owner->timeline, self->data->death);
+                    PlayTimeline(static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8), self->data->death);
             }
         } else {
             PlayTimeline(timeline, &g_unk_710164d030);
@@ -212,7 +202,7 @@ void fn_710115d410(UnkEnemyLife_l15d410* self, UnkDeathInfo_l15d410* info) {
     }
 
     if (self->data->death_b.data->Key() != ~0ull) {
-        if (HasTimeline(self->owner->timeline, self->data->death_b))
-            PlayTimeline(self->owner->timeline, self->data->death_b);
+        if (HasTimeline(static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8), self->data->death_b))
+            PlayTimeline(static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8), self->data->death_b);
     }
 }

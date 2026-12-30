@@ -13,22 +13,18 @@
 struct UnkWarLotusAI;
 struct UnkDropterHit_b58;
 
-struct UnkDropterHitOwner_b58 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;
-};
-
 struct UnkDropterHit_b58 {
     u8 pad_0x0[0x30];
-    UnkDropterHitOwner_b58* owner;
+    UnkActor* owner;
 };
 
 void fn_71004eeed0(UnkDropterHit_b58* self, UnkActor* actor) {
     fn_7101105c94(reinterpret_cast<UnkWarLotusAI*>(self));
-    UnkAnimationComponent* animation = self->owner ? self->owner->animation : nullptr;
+    UnkAnimationComponent* animation =
+        self->owner ? static_cast<UnkAnimationComponent*>(self->owner->field_0x220) : nullptr;
     if (!actor)
         return;
-    if (fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner)) != actor)
+    if (fn_7100d7c990(self->owner) != actor)
         return;
     if (animation) {
         if (fn_710117b348(animation, fn_7100d2b3a8()))

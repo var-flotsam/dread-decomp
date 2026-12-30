@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "game/UnkActor.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkPath442.h"
@@ -33,16 +34,9 @@ struct UnkPathFollower_l0cd6f4 {
     UnkPath442 field_0x68;
 };
 
-struct UnkOwner_l0cd6f4 {
-    u8 pad_0x0[0x218];
-    UnkOwnerActor_l0cd6f4* actor;  // 0x218
-    u8 pad_0x220[0x20];
-    UnkPathFollower_l0cd6f4* path;  // 0x240
-};
-
 struct UnkEnemyMovement_l0cd6f4 {
     u8 pad_0x0[0x30];
-    UnkOwner_l0cd6f4* owner;
+    UnkActor* owner;
 };
 
 static inline UnkNavMeshManager* NavManager() {
@@ -56,10 +50,10 @@ static inline UnkNavMeshManager* NavManager() {
 
 UnkNavMeshHit fn_71010cd6f4(UnkEnemyMovement_l0cd6f4* self) {
     UnkNavMesh* mesh = NavManager()->navmesh;
-    UnkOwner_l0cd6f4* owner = self->owner;
-    UnkPathFollower_l0cd6f4* path = owner->path;
+    UnkActor* owner = self->owner;
+    UnkPathFollower_l0cd6f4* path = static_cast<UnkPathFollower_l0cd6f4*>(owner->field_0x240);
     if (mesh && path) {
-        UnkOwnerActor_l0cd6f4* actor = owner->actor;
+        UnkOwnerActor_l0cd6f4* actor = static_cast<UnkOwnerActor_l0cd6f4*>(owner->field_0x218);
         if (actor && actor->field_0x848 && actor->field_0x848->kind == 1) {
             UnkPath442* line = &path->field_0x68;
             u32 index = actor->segment;

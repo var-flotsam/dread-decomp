@@ -2,6 +2,7 @@
 // flagged or answering fn_710083eb28, the game manager's fn_7100df59a8, or the part at +0x2e0 answering
 // fn_7100300cf4), and otherwise answers whether fn_7100df5740 is false.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkPlayerPart_b62a3.h"
 #include "game/UnkTU2553.h"
@@ -11,25 +12,18 @@ struct UnkPlayer;
 
 struct UnkPlayerPart2_b62a3;
 
-struct UnkPlayer_b62a3 {
-    u8 pad_0x0[0x2a8];
-    UnkPlayerPart_b62a3* field_0x2a8;
-    u8 pad_0x2b0[0x30];
-    UnkPlayerPart2_b62a3* field_0x2e0;
-};
-
 bool fn_710083eb28(UnkPlayerPart_b62a3*);
 bool fn_7100300cf4(UnkPlayerPart2_b62a3*);
 
 bool fn_710054abf4(void*) {
-    auto* player = reinterpret_cast<UnkPlayer_b62a3*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (player) {
-        UnkPlayerPart_b62a3* part = player->field_0x2a8;
+        UnkPlayerPart_b62a3* part = static_cast<UnkPlayerPart_b62a3*>(player->field_0x2a8);
         if (part) {
             if (part->field_0x178 || fn_710083eb28(part) || fn_7100df59a8(g_unk_7101d47310))
                 return true;
         }
-        if (player->field_0x2e0 && fn_7100300cf4(player->field_0x2e0))
+        if (player->field_0x2e0 && fn_7100300cf4(static_cast<UnkPlayerPart2_b62a3*>(player->field_0x2e0)))
             return true;
     }
     return !fn_7100df5740(g_unk_7101d47310);

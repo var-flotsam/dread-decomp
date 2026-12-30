@@ -17,6 +17,7 @@
 #include "game/CPullableGrapplePointComponent.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
@@ -148,11 +149,6 @@ struct UnkKillerMelee_l15c2b4 {
     ReflectedObject* def;  // 0x10
 };
 
-struct UnkKiller_l15c2b4 {
-    u8 pad_0x0[0x2f8];
-    UnkKillerMelee_l15c2b4* melee;  // 0x2f8
-};
-
 // The effect object the model manager hands out.
 struct UnkMeleeKillFx_l15c2b4 {
     virtual void vf_0x0();
@@ -238,10 +234,10 @@ static inline bool HitInTheBack(UnkEnemyLife_l15c2b4* self, UnkDeathHit_l15c2b4*
 
 // The player's melee definition, or null.
 static inline CCharClassMeleeComponent* PlayerMeleeDef() {
-    UnkKiller_l15c2b4* player = reinterpret_cast<UnkKiller_l15c2b4*>(fn_7100dec788(g_unk_7101d47310));
-    if (!player || !player->melee)
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (!player || !player->field_0x2f8)
         return nullptr;
-    ReflectedObject* def = player->melee->def;
+    ReflectedObject* def = static_cast<UnkKillerMelee_l15c2b4*>(player->field_0x2f8)->def;
     if (!def || !fn_710009d50c(def->refl_GetDynamicClass(), CCharClassMeleeComponent::refl_GetClass()))
         return nullptr;
     return reinterpret_cast<CCharClassMeleeComponent*>(def);

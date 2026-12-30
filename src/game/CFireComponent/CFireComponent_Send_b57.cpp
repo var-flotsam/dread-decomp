@@ -9,6 +9,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/ActionInsertRequest.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1730.h"
@@ -31,14 +32,9 @@ struct UnkFireMessage_b57 {
     virtual void vf_0x58(s32* kind);
 };
 
-struct UnkFireOwner_b57 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* field_0x220;
-};
-
 struct UnkFireComponent_b57 {
     u8 pad_0x0[0x30];
-    UnkFireOwner_b57* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x58 - 0x38];
     u32 field_0x58;
 };
@@ -56,9 +52,9 @@ bool fn_7100831aa0(UnkFireComponent_b57* self, UnkFireMessage_b57* message, u32 
                 fn_7100305818(object, message, kind);
         }
     }
-    if (UnkAnimationComponent* target = self->owner->field_0x220) {
+    if (UnkAnimationComponent* target = static_cast<UnkAnimationComponent*>(self->owner->field_0x220)) {
         UnkTrackQuery query = {fn_7100cf0d38(), nullptr, -1.0f};
-        fn_710117b08c(self->owner->field_0x220, &query);
+        fn_710117b08c(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), &query);
         if (query.result) {
             auto* record = static_cast<CCharClassCantFireTrack*>(query.result);
             u64 hash = record->sBufferInputAction.data->Key();
