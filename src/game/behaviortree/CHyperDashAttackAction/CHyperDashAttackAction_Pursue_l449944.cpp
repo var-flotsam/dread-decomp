@@ -76,6 +76,7 @@ static inline f32 Facing(UnkDashOwner_l449944* owner) {
     return owner->xform.GetMatrix().m[2];
 }
 
+// NON_MATCHING(minor): which registers hold some of the values; every instruction is the same
 bool fn_7100449944(UnkHyperDashAttackAction_l4496a8* action, void* target) {
     UnkHyperDashAttack_l449944* self = reinterpret_cast<UnkHyperDashAttack_l449944*>(action);
     base::math::Vector3 position = self->owner->xform.GetTranslation();
