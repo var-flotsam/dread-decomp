@@ -2,35 +2,18 @@
 // two times, a flag and a text, to the names manager; returns its answer.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../lib/lua/lua.h"
-#include "base/UnkVtableList.h"
-#include "base/file/nx/CDeviceNX.h"
 #include "base/file/nx/UnkStrList_l02e468.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAccessPointCommanderComponent.h"
 #include "game/UnkApCallback_la6faf0.h"
+#include "game/UnkStrList_7101a1a070.h"
 #include "game/UnkTU2615.h"
 #include "game/UnkTU2677.h"
 #include "types.h"
 
 using base::global::CRntVector;
 using base::global::CStrId;
-
-// A list of strings filled by the argument reader's "S".
-struct UnkLuaNameList_l08d620 : base::UnkVtableList<UnkStrNode_l02e468> {
-    UnkLuaNameList_l08d620() {
-        vtable = g_unk_7101a1a070 + 2;
-        count = 0;
-        head = nullptr;
-        tail = nullptr;
-        allocator = GetDefaultAllocator();
-        flags = 0x13;
-    }
-    ~UnkLuaNameList_l08d620() {
-        vtable = g_unk_7101a1a070 + 2;
-        ClearDestroying();
-    }
-};
 
 // A growable list of string ids (CRntVector's layout) whose growth moves the ids over, releasing the
 // moved-from ones.
@@ -109,7 +92,7 @@ static inline void* NamesManager() {
 }
 
 int fn_710108d620(lua_State* L) {
-    UnkLuaNameList_l08d620 names;
+    UnkStrList_7101a1a070 names;
     const char* text;
     bool flag;
     f32 a;

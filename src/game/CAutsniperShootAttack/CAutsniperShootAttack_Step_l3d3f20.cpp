@@ -9,21 +9,13 @@
 #include "game/UnkActor.h"
 #include "game/UnkAutsniperAI_l3d5c7c.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkObject_7101102f3c.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::reflection::ReflectedObject;
-
-struct UnkAreaOfInterest_b67a2 {
-    void** vtable;
-
-    bool vf_0x50(const CVector2D* point) {
-        return reinterpret_cast<bool (*)(UnkAreaOfInterest_b67a2*, const CVector2D*)>(vtable[0x50 / 8])(this, point);
-    }
-};
-UnkAreaOfInterest_b67a2* fn_7101102f3c(void* ai);
 
 struct UnkAutsniperParams_l3d3f20 {
     u8 pad_0x0[0x11c];
@@ -70,7 +62,7 @@ static inline bool IsAiming(u32 state) {
     return state >= 1 && state <= 3;
 }
 
-static inline bool IsTargetInside(UnkAreaOfInterest_b67a2* area, UnkActor* owner) {
+static inline bool IsTargetInside(UnkObject_7101102f3c* area, UnkActor* owner) {
     UnkActor* target = fn_7100d7c990(owner);
     CVector2D point;
     f32 x = target->field_0x44;
@@ -95,7 +87,7 @@ void fn_71003d3f20(UnkAutsniperShootAttack_ovb0122* attack, f32 dt) {
                 fn_71003d5f44(reinterpret_cast<UnkAutsniperAim_l3d5f44*>(attack), dt, true);
         }
     } else {
-        UnkAreaOfInterest_b67a2* area = fn_7101102f3c(self->owner->field_0x240);
+        UnkObject_7101102f3c* area = fn_7101102f3c(self->owner->field_0x240);
         if (fn_7100df5740(g_unk_7101d47310) || (area && !IsTargetInside(area, self->owner)))
             self->outside_timer += dt;
         else

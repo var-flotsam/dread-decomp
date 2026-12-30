@@ -14,6 +14,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkMoveSpeedParams.h"
+#include "game/UnkParams_7101a22c88.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU437.h"
@@ -46,34 +47,7 @@ bool CCharacterMovement_BuildRequestParamsFromRecordOfClass(UnkTrackMovement_ovb
                                                             ActionInsertRequest* params, bool forced);
 bool fn_71009e8218(UnkMove_b152* self, const UnkRequest_7101176ea8* request, bool flag);
 
-extern void* g_unk_7101a22c88[];
 extern const CVector2D g_unk_710164b3c8 __attribute__((visibility("hidden")));
-
-// CSamusHangMovementState::CParams (vtable g_unk_7101a22c88).
-struct UnkHangParams_l9ad794 : UnkMoveSpeedParams {
-    Vector3 position;  // 0x48
-    Vector3 field_0x54;
-    Vector3 field_0x60;
-    void* field_0x70;
-    Vector3 field_0x78;
-    UnkSegment2D segment;  // 0x84
-    u32 field_0x98;
-    u32 field_0x9c;
-
-    UnkHangParams_l9ad794()
-        : UnkMoveSpeedParams(&g_unk_7101a22c88[2]),
-          position(0.0f, 0.0f, 0.0f),
-          field_0x54(0.0f, 0.0f, 0.0f),
-          field_0x60(0.0f, 0.0f, 0.0f),
-          field_0x70(nullptr),
-          field_0x78(0.0f, 0.0f, 0.0f),
-          segment(g_unk_710164b3c8, g_unk_710164b3c8) {
-        field_0x98 = 0xffffffff;
-        field_0x9c = 0xffffffff;
-    }
-};
-static_assert(__builtin_offsetof(UnkHangParams_l9ad794, segment) == 0x84, "layout");
-static_assert(sizeof(UnkHangParams_l9ad794) == 0xa0, "layout");
 
 struct UnkMagnetOwner_l9ad794 {
     u8 pad_0x0[0x1d8];
@@ -140,7 +114,7 @@ static inline bool IsBlocked(UnkMagnetState_l9ad794* self, const Vector3& positi
 }
 
 // Whether there is something to hang from where Samus is; fills in how.
-static inline bool FindHang(UnkMagnetState_l9ad794* self, const Transform& xform, UnkHangParams_l9ad794* hang,
+static inline bool FindHang(UnkMagnetState_l9ad794* self, const Transform& xform, UnkParams_7101a22c88* hang,
                             ActionInsertRequest* request, bool* morphed) {
     Vector3 position = xform.GetTranslation();
     return fn_71009a9784(reinterpret_cast<UnkGloveParams_l9a9784*>(self), &position,
@@ -196,7 +170,7 @@ bool fn_71009ad794(UnkMagnetState_l9ad794* self, bool down, bool up, const UnkSe
             return true;
         }
         *turned = leaves && NextSegment(self, request);
-        UnkHangParams_l9ad794 hang;
+        UnkParams_7101a22c88 hang(g_unk_710164b3c8);
         ActionInsertRequest hang_request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                          base::global::timeline::AllLayers().bits);
         bool morphed = false;

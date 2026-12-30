@@ -16,6 +16,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMoveSpeedParams.h"
+#include "game/UnkParams_7101a22c88.h"
 #include "game/UnkSamusInputMovement.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU1455.h"
@@ -49,34 +50,7 @@ void fn_71009a9628(UnkMagnetDirState_ovb0082* self, const Vector3* __attribute__
 bool fn_71009a9784(UnkGloveParams_l9a9784* self, void* arg1, UnkGloveInput_l9a9784* input, ActionInsertRequest* out,
                    bool* morphed);
 
-extern void* g_unk_7101a22c88[];
 extern const CVector2D g_unk_710164b3c8 __attribute__((visibility("hidden")));
-
-// CSamusHangMovementState::CParams (vtable g_unk_7101a22c88).
-struct UnkHangParams_l9a8ba4 : UnkMoveSpeedParams {
-    Vector3 position;  // 0x48
-    Vector3 field_0x54;
-    Vector3 field_0x60;
-    void* field_0x70;
-    Vector3 field_0x78;
-    UnkSegment2D segment;  // 0x84
-    u32 field_0x98;
-    u32 field_0x9c;
-
-    UnkHangParams_l9a8ba4()
-        : UnkMoveSpeedParams(&g_unk_7101a22c88[2]),
-          position(0.0f, 0.0f, 0.0f),
-          field_0x54(0.0f, 0.0f, 0.0f),
-          field_0x60(0.0f, 0.0f, 0.0f),
-          field_0x70(nullptr),
-          field_0x78(0.0f, 0.0f, 0.0f),
-          segment(g_unk_710164b3c8, g_unk_710164b3c8) {
-        field_0x98 = 0xffffffff;
-        field_0x9c = 0xffffffff;
-    }
-};
-static_assert(__builtin_offsetof(UnkHangParams_l9a8ba4, segment) == 0x84, "layout");
-static_assert(sizeof(UnkHangParams_l9a8ba4) == 0xa0, "layout");
 
 // A collider's shape; kind 0x10 holds a polygon collection at +0xa8.
 struct UnkMagnetShape_l9a8ba4 {
@@ -300,7 +274,7 @@ void fn_71009a8ba4(UnkMagnetState_l9a8ba4* self) {
 
         Vector3 back(0.0f, 0.0f, 0.0f);
         Vector3 angles(0.0f, 0.0f, 0.0f);
-        UnkHangParams_l9a8ba4 hang;
+        UnkParams_7101a22c88 hang(g_unk_710164b3c8);
         ActionInsertRequest hang_request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                          base::global::timeline::AllLayers().bits);
         bool morphed = false;
@@ -308,7 +282,7 @@ void fn_71009a8ba4(UnkMagnetState_l9a8ba4* self) {
             fn_71009a9784(reinterpret_cast<UnkGloveParams_l9a9784*>(self), &position,
                           reinterpret_cast<UnkGloveInput_l9a9784*>(&hang), &hang_request, &morphed)) {
             self->blend_time = 0.0f;
-            self->owner->SetPosition(hang.position);
+            self->owner->SetPosition(hang.field_0x48);
             if (fn_710117b348(self->owner->animation, CCharClassAllowEarlyJumpOverHangTrack::refl_GetClass()) &&
                 fn_71009e9fe0(self->movement) && AllowsSpin(g_unk_7101d47310) && !morphed) {
                 UnkSamusInputSample sample = {};

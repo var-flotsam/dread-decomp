@@ -6,29 +6,12 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassPoisonFlyAIComponent.h"
 #include "game/UnkMarkArray_b256.h"
+#include "game/UnkMark_b256.h"
 #include "game/UnkTU958.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkWeakHandleNode.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-struct UnkMark_b256 {
-    u32 field_0x8, field_0xc, field_0x10;
-    f32 x, y, z;
-    WeakHandle* handle;  // 0x20
-    u8 flag;                // 0x28
-
-    UnkMark_b256(const f32* v, bool f) : field_0x8(0), field_0xc(0), field_0x10(0), x(v[0]), y(v[1]), z(v[2]), handle(nullptr), flag(f) {}
-    UnkMark_b256(const UnkMark_b256& o)
-        : field_0x8(o.field_0x8), field_0xc(o.field_0xc), field_0x10(o.field_0x10), x(o.x), y(o.y), z(o.z), handle(nullptr) {
-        AssignRef(&handle, o.handle);
-        __builtin_memcpy(&flag, &o.flag, 1);
-    }
-    virtual ~UnkMark_b256() {
-        if (handle && --handle->ref_count == 0)
-            handle->vf_0x10();
-    }
-};
 
 void fn_710063cb28(UnkMarkArray_b256* self, u32 n) {
     if (self->capacity < n) {
