@@ -5,7 +5,10 @@
 // the flags its passes set. fn_71001cde84 runs a pass over it.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
+#include "engine/UnkGfxCamera.h"
 #include "types.h"
+
+struct UnkUniformTables;
 
 struct UnkPassEntryA1 {
     u8 pad_0x0[0x10];
@@ -53,12 +56,22 @@ struct UnkRenderTargetA1 {
     u8 pad_0x317a984[0x317a998 - 0x317a984];
     u32 pass;  // 0x317a998
     u32 mode;  // 0x317a99c
-    u8 pad_0x317a9a0[0x317aa68 - 0x317a9a0];
+    u8 pad_0x317a9a0[0x317aa20 - 0x317a9a0];
+    UnkGfxCamera* camera;  // 0x317aa20
+    u8 pad_0x317aa28[0x317aa68 - 0x317aa28];
     u32 field_0x317aa68;  // a counter fn_71001cb51c restarts at 20
     u8 pad_0x317aa6c[0x317acb8 - 0x317aa6c];
     u64 field_0x317acb8;
     u64 field_0x317acc0;
-    u8 pad_0x317acc8[0x3183668 - 0x317acc8];
+    u8 pad_0x317acc8[0x317ae18 - 0x317acc8];
+    u64 field_0x317ae18;
+    u64 field_0x317ae20;
+    u8 pad_0x317ae28[0x317af68 - 0x317ae28];
+    UnkUniformTables* state;  // 0x317af68
+    void* program;            // 0x317af70
+    u8 pad_0x317af78[0x3183650 - 0x317af78];
+    s32 field_0x3183650;
+    u8 pad_0x3183654[0x3183668 - 0x3183654];
     bool field_0x3183668;  // flipped by fn_71001cb51c
     u8 pad_0x3183669[0x3183672 - 0x3183669];
     u8 field_0x3183672;
@@ -67,3 +80,4 @@ struct UnkRenderTargetA1 {
 static_assert(__builtin_offsetof(UnkRenderTargetA1, entry_count) == 0xa0128, "UnkRenderTargetA1 layout");
 static_assert(__builtin_offsetof(UnkRenderTargetA1, object_count) == 0xd0140, "UnkRenderTargetA1 layout");
 static_assert(__builtin_offsetof(UnkRenderTargetA1, field_0x3183668) == 0x3183668, "UnkRenderTargetA1 layout");
+static_assert(__builtin_offsetof(UnkRenderTargetA1, state) == 0x317af68, "UnkRenderTargetA1 layout");

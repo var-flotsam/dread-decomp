@@ -108,23 +108,26 @@ struct UnkGfxDisplayMode {
     u32 field_0x84;
     u32 field_0x88;
 
-    UnkGfxDisplayMode() = default;
-    UnkGfxDisplayMode(const UnkGfxDisplayMode& other) {
-        __builtin_strcpy(name, other.name);
-        field_0x80 = other.field_0x80;
-        field_0x84 = other.field_0x84;
-        field_0x88 = other.field_0x88;
-    }
 };
+
+// A copy of a display mode, its name copied as a string.
+static inline UnkGfxDisplayMode CopyDisplayMode(const UnkGfxDisplayMode& mode) {
+    UnkGfxDisplayMode copy;
+    __builtin_strcpy(copy.name, mode.name);
+    copy.field_0x80 = mode.field_0x80;
+    copy.field_0x84 = mode.field_0x84;
+    copy.field_0x88 = mode.field_0x88;
+    return copy;
+}
 static_assert(sizeof(UnkGfxDisplayMode) == 0x8c, "display mode size");
 
 // One of two 0x14-byte entries (both {1, 0, 0, 0, 1} after construction).
 struct UnkGfxScaleEntry {
-    f32 value;  // clamped to [0, 1] (fn_71001d2dcc)
-    f32 field_0x4;
-    f32 field_0x8;
-    f32 field_0xc;
-    u32 field_0x10;  // the bits of 1.0f after construction; copied to g_unk_7101a1dbcc each frame
+    f32 value = 0.0f;  // clamped to [0, 1] (fn_71001d2dcc)
+    f32 field_0x4 = 0.0f;
+    f32 field_0x8 = 0.0f;
+    f32 field_0xc = 0.0f;
+    u32 field_0x10 = 0x3f800000;  // the bits of 1.0f; copied to g_unk_7101a1dbcc each frame
 };
 static_assert(sizeof(UnkGfxScaleEntry) == 0x14, "scale entry size");
 
@@ -145,7 +148,7 @@ struct UnkGfxSlot {
     bool field_0x48;
     u8 unk_0x49[0x7];
 
-    void Init() {
+    UnkGfxSlot() {
         id = -1;
         field_0x10 = 0;
         field_0x30 = 0;
@@ -167,7 +170,7 @@ struct UnkGfxBatch {
     u32 field_0xc10;
     u8 unk_0xc14[0x4];
 
-    void Init() {
+    UnkGfxBatch() {
         field_0xc10 = 0;
         field_0x0 = 0;
         field_0x8 = 0;
@@ -177,15 +180,15 @@ static_assert(sizeof(UnkGfxBatch) == 0xc18, "batch size");
 
 // A word followed by 0x10004 bytes the constructor leaves alone (seven of them from +0xa0128).
 struct UnkGfxCountedBlock {
-    u32 count;
+    u32 count = 0;
     u8 unk_0x4[0x10004];
 };
 static_assert(sizeof(UnkGfxCountedBlock) == 0x10008, "counted block size");
 
 // A pointer and a count (two arrays of them at +0x317ab40 and +0x317abb8).
 struct UnkGfxCountedRef {
-    u64 ptr;
-    u32 count;
+    u64 ptr = 0;
+    u32 count = 0;
     u8 unk_0xc[0x4];
 };
 
@@ -196,7 +199,7 @@ struct UnkGfxRecord {
     u8 unk_0x50[0x8];
     u64 field_0x58[32];
 
-    void Init() {
+    UnkGfxRecord() {
         for (u32 i = 0; i < 10; ++i)
             field_0x0[i] = 0;
         for (u32 i = 0; i < 32; ++i)
@@ -211,143 +214,241 @@ struct UnkGfxPairList {
     u32 count;
     u32 items[16][2];  // 0x4
     u64 field_0x88;
+
+    UnkGfxPairList(UnkGfxPairList&& other) {
+        __builtin_memcpy(items, other.items, (u64)other.count * sizeof(items[0]));
+        count = other.count;
+        field_0x88 = other.field_0x88;
+    }
+    ~UnkGfxPairList() { count = 0; }
 };
 static_assert(sizeof(UnkGfxPairList) == 0x90, "pair list size");
 
+extern void* unk_7101a1e6e0[];
+void fn_7100168f10(void* self);
+void fn_7100216dfc(void* self);
+
+// A vector with a fixed capacity: no growth step, and GrowAt does not grow it.
+template <class T, u32 N>
+struct UnkGfxFixedVector : base::global::CRntVector<T> {
+    explicit UnkGfxFixedVector(u32 flags) : base::global::CRntVector<T>(flags, 0, false) {
+        this->Reserve(N);
+    }
+};
+
+struct UnkGfxVectorB0 : base::global::CRntVector<u8> {
+    UnkGfxVectorB0() : CRntVector(0x38) { fn_71000231f4(this, 0x18); }
+};
+
+struct UnkGfxMember_7100168f10 {
+    u8 unk_0x0[0x10];
+
+    UnkGfxMember_7100168f10() { fn_7100168f10(this); }
+};
+
+struct UnkGfxMember_7100216dfc {
+    u8 unk_0x0[0x40];
+
+    UnkGfxMember_7100216dfc() { fn_7100216dfc(this); }
+};
+
+// A hash map with 11 buckets.
+struct UnkGfxMap {
+    base::IAllocator* allocator = GetDefaultAllocator();
+    u32 flags;
+    u32 count = 0;
+    base::global::CRntVector<u64> buckets;
+    u64 field_0x38;
+    u64 field_0x40;
+
+    explicit UnkGfxMap(u32 flags) : flags(flags), buckets(flags) { Reset(11); }
+
+    // Empties the map and gives it `n` buckets.
+    void Reset(u32 n) {
+        const u32 old = buckets.count;
+        field_0x38 = 0;
+        field_0x40 = 0;
+        if (old < n) {
+            if (buckets.capacity < n) {
+                u64* p = static_cast<u64*>(buckets.allocator->Allocate((u64)n * sizeof(u64), 8, buckets.flags));
+                if (buckets.data) {
+                    __builtin_memcpy(p, buckets.data, (u64)buckets.count * sizeof(u64));
+                    buckets.allocator->Free(buckets.data);
+                }
+                buckets.capacity = n;
+                buckets.data = p;
+            }
+            __builtin_memset(&buckets.data[buckets.count], 0, (u64)(n - buckets.count) * sizeof(u64));
+        } else if (old == n) {
+            return;
+        }
+        buckets.count = n;
+    }
+};
+
+struct UnkGfxFields317ab18 {
+    f32 field_0x0 = 1.0f;
+    f32 field_0x4 = 840.0f;
+    f32 field_0x8 = 1000.0f;
+    u32 field_0xc[5] = {};
+};
+
+struct UnkGfxPair {
+    f32 x = 0.0f;
+    f32 y = 0.0f;
+};
+
+// A matrix that starts as the identity.
+struct UnkGfxIdentity : base::math::Matrix44 {
+    UnkGfxIdentity() {
+        for (u32 i = 0; i < 16; ++i)
+            m[i] = 0.0f;
+        m[0] = m[5] = m[10] = m[15] = 1.0f;
+    }
+};
+
 struct UnkGraphicsSystem {
-    void** vtable;  // 0x7101a1e6e0 + 0x10
-    UnkGfxNamedVectors named_vectors;  // 0x8
-    u64 field_0x30;
-    f32 field_0x38;
-    f32 field_0x3c;
-    f32 field_0x40[5];
-    f32 field_0x54;
-    f32 field_0x58;
-    f32 field_0x5c;  // 2.2, a gamma
-    base::global::CRntVector<UnkGfxDisplayMode> display_modes;  // 0x60
-    base::global::CRntVector<u8> field_0x88;
-    base::global::CRntVector<u8> field_0xb0;  // reserved by fn_71000231f4 (element type unknown)
+    void** vtable = &unk_7101a1e6e0[2];  // 0x7101a1e6e0 + 0x10
+    UnkGfxNamedVectors named_vectors{0xe};  // 0x8
+    u64 field_0x30 = 0;
+    f32 field_0x38 = 1.0f;
+    f32 field_0x3c = 0.0f;
+    f32 field_0x40[5] = {};
+    f32 field_0x54 = 1.0f;
+    f32 field_0x58 = 0.0f;
+    f32 field_0x5c = 2.2f;  // a gamma
+    UnkGfxFixedVector<UnkGfxDisplayMode, 0x80> display_modes{0x18};  // 0x60
+    base::global::CRntVector<u8> field_0x88{0xf};
+    UnkGfxVectorB0 field_0xb0;  // reserved by fn_71000231f4 (element type unknown)
     u8 unk_0xd8[0x20];
-    u32 field_0xf8;
+    u32 field_0xf8 = 0;
     u8 unk_0xfc[0x24];
-    u32 field_0x120;
+    u32 field_0x120 = 0;
     u8 unk_0x124[0x4];
     UnkGfxSlot slots[8192];  // 0x128
     UnkGfxCountedBlock blocks[7];  // 0xa0128
-    u32 field_0x110160;
+    u32 field_0x110160 = 0;
     u8 unk_0x110164[0x8004];
     UnkGfxBatch batches[8192];  // 0x118168
-    u32 field_0x1948168;
+    u32 field_0x1948168 = 0;
     u8 unk_0x194816c[0x4];
     UnkGfxBatch batches2[8192];  // 0x1948170
-    u32 field_0x3178170;
+    u32 field_0x3178170 = 0;
     u8 unk_0x3178174[0x4];
     UnkGfxSlot slots2[128];  // 0x3178178
-    u64 field_0x317a978;
-    u32 field_0x317a980;
+    u64 field_0x317a978 = 0;
+    u32 field_0x317a980 = 0;
     u8 unk_0x317a984[0x4];
-    u8 field_0x317a988[0x10];  // constructed by fn_7100168f10
-    u32 field_0x317a998;
-    u32 field_0x317a99c;  // the draw mode (fn_71001cb604)
-    u8 field_0x317a9a0[0x40];  // constructed by fn_7100216dfc
-    base::global::CRntVector<UnkGfxPairList> pair_lists;  // 0x317a9e0
+    UnkGfxMember_7100168f10 field_0x317a988;
+    u32 field_0x317a998 = 0x1f;
+    u32 field_0x317a99c = 0;  // the draw mode (fn_71001cb604)
+    UnkGfxMember_7100216dfc field_0x317a9a0;
+    UnkGfxFixedVector<UnkGfxPairList, 8> pair_lists{0xf};  // 0x317a9e0
     // The viewport (src/game_lo/fn_71001cdd74.cpp): x, y, width, height and the depth range.
-    s32 viewport[4];  // 0x317aa08
-    f32 viewport_min_depth;
-    f32 viewport_max_depth;
-    void* field_0x317aa20;  // the camera (fn_71001cb604)
-    u64 field_0x317aa28[7];
-    u32 field_0x317aa60;
-    bool field_0x317aa64;
+    s32 viewport[4] = {};  // 0x317aa08
+    f32 viewport_min_depth = 0.0f;
+    f32 viewport_max_depth = 1.0f;
+    void* field_0x317aa20 = nullptr;  // the camera (fn_71001cb604)
+    u64 field_0x317aa28[7] = {};
+    u32 field_0x317aa60 = 0;
+    bool field_0x317aa64 = true;
     u8 unk_0x317aa65[0x3];
-    u32 field_0x317aa68;
+    u32 field_0x317aa68 = 0;
     u8 unk_0x317aa6c[0x4];
-    base::IAllocator* field_0x317aa70;
-    u32 field_0x317aa78;
-    u32 field_0x317aa7c;
-    base::global::CRntVector<u64> field_0x317aa80;
-    u64 field_0x317aaa8;
-    u64 field_0x317aab0;
+    UnkGfxMap field_0x317aa70{0xe};
     UnkGfxScaleEntry scales[2];  // 0x317aab8
-    u64 field_0x317aae0[7];
-    f32 field_0x317ab18;
-    f32 field_0x317ab1c;
-    f32 field_0x317ab20;
-    u32 field_0x317ab24[5];
-    u32 field_0x317ab38;  // the number of refs at +0x317ab40 (7)
-    u32 field_0x317ab3c;  // the number of refs at +0x317abb8 (6)
+    u64 field_0x317aae0[7] = {};
+    UnkGfxFields317ab18 field_0x317ab18;
+    u32 field_0x317ab38 = 7;  // the number of refs at +0x317ab40 (7)
+    u32 field_0x317ab3c = 6;  // the number of refs at +0x317abb8 (6)
     UnkGfxCountedRef field_0x317ab40[7];
-    u32 field_0x317abb0;
+    u32 field_0x317abb0 = 0;
     u8 unk_0x317abb4[0x4];
     UnkGfxCountedRef field_0x317abb8[6];
-    u32 field_0x317ac18;
-    f32 field_0x317ac1c;
-    u64 field_0x317ac20[4];
-    f32 field_0x317ac40;
-    u32 field_0x317ac44[20];
-    f32 field_0x317ac94;
-    u64 field_0x317ac98[2];
-    CVector4D field_0x317aca8;  // the clear colour
-    u64 field_0x317acb8[2];
-    base::math::Matrix44 matrices[4];  // 0x317acc8, identities after construction
+    u32 field_0x317ac18 = 0;
+    f32 field_0x317ac1c = 1.0f;
+    u64 field_0x317ac20[4] = {};
+    f32 field_0x317ac40 = 1.0f;
+    u32 field_0x317ac44[20] = {};
+    f32 field_0x317ac94 = 100.0f;
+    u64 field_0x317ac98[2] = {};
+    base::math::UnkVector4D field_0x317aca8;  // the clear colour
+    u64 field_0x317acb8[2] = {};
+    UnkGfxIdentity field_0x317acc8;
+    UnkGfxIdentity field_0x317ad08;
+    UnkGfxIdentity field_0x317ad48;
+    UnkGfxIdentity field_0x317ad88;
     u64 field_0x317adc8;
-    u32 field_0x317add0;
+    u32 field_0x317add0 = 0;
     u8 unk_0x317add4[0x4];
-    u64 field_0x317add8[3];
-    u64 field_0x317adf0[2];
-    u64 field_0x317ae00[4];
-    u64 field_0x317ae20;  // the buffer bound for the overlay's first uniform block
+    u64 field_0x317add8[3] = {};
+    u64 field_0x317adf0[2] = {};
+    u64 field_0x317ae00 = 0;
+    u64 field_0x317ae08[2];
+    u64 field_0x317ae18 = 0;
+    u64 field_0x317ae20 = 0;  // the buffer bound for the overlay's first uniform block
     u8 unk_0x317ae28[0x8];
-    u64 field_0x317ae30[32];
-    u64 field_0x317af30[2];
-    u32 field_0x317af40;
-    f32 field_0x317af44;
-    u32 field_0x317af48;
+    u64 field_0x317ae30[6];
+    u64 field_0x317ae60[6];
+    u64 field_0x317ae90[20] = {};
+    u64 field_0x317af30[2] = {};
+    u32 field_0x317af40 = 0;
+    f32 field_0x317af44 = 1.0f;
+    u32 field_0x317af48 = 4000;
     u8 unk_0x317af4c[0x4];
-    u16* field_0x317af50;  // quad indices: 0, 1, 2, 0, 2, 3 for each four vertices (fn_71001c9718)
-    u64 field_0x317af58;
-    u32 field_0x317af60;
-    f32 field_0x317af64;
-    UnkUniformTables* field_0x317af68;  // the overlay's program state
-    void* field_0x317af70;  // the overlay's program
-    s32 field_0x317af78;
-    bool field_0x317af7c;
+    u16* field_0x317af50 = nullptr;  // quad indices: 0, 1, 2, 0, 2, 3 for each four vertices (fn_71001c9718)
+    u64 field_0x317af58 = 0;
+    u32 field_0x317af60 = 0;
+    f32 field_0x317af64 = 1.0f;
+    UnkUniformTables* field_0x317af68 = nullptr;  // the overlay's program state
+    void* field_0x317af70 = nullptr;  // the overlay's program
+    s32 field_0x317af78 = 0;
+    bool field_0x317af7c = false;
     u8 unk_0x317af7d[0x3];
     base::global::CStrId field_0x317af80;
-    u64 field_0x317af88;
-    u32 field_0x317af90;
+    u32 field_0x317af88 = 0;
+    u32 field_0x317af8c = 0;
+    u32 field_0x317af90 = 0;
     u8 unk_0x317af94[0x4];
-    u64 field_0x317af98[3];
+    u64 field_0x317af98 = 0;
+    u64 field_0x317afa0 = 0;
+    u64 field_0x317afa8 = 0;
     UnkGfxRecord records[100];  // 0x317afb0
-    u32 field_0x3183610;
+    u32 field_0x3183610 = 0;
     u8 unk_0x3183614[0x14];
-    UnkGfxNamedVectors field_0x3183628;
-    s32 field_0x3183650;
-    f32 field_0x3183654;
-    u32 field_0x3183658;
-    u32 field_0x318365c;
-    bool field_0x3183660[7];
-    bool field_0x3183667;  // the overlay mode (fn_71001cafa0)
-    bool field_0x3183668;
-    bool field_0x3183669;
-    bool field_0x318366a;
-    bool field_0x318366b;
-    bool field_0x318366c[6];
-    bool field_0x3183672;
-    bool field_0x3183673;
-    bool field_0x3183674;
-    bool field_0x3183675[7];
-    bool field_0x318367c;
-    bool field_0x318367d;
+    UnkGfxNamedVectors field_0x3183628{0xe};
+    s32 field_0x3183650 = -1;
+    f32 field_0x3183654 = 0.25f;
+    u32 field_0x3183658 = 0xffffffff;
+    u32 field_0x318365c = 0;
+    bool field_0x3183660[7] = {false, true, false, true, true, true, false};
+    bool field_0x3183667 = false;  // the overlay mode (fn_71001cafa0)
+    bool field_0x3183668 = false;
+    bool field_0x3183669 = false;
+    bool field_0x318366a = true;
+    bool field_0x318366b = true;
+    bool field_0x318366c[6] = {};
+    bool field_0x3183672 = false;
+    bool field_0x3183673 = false;
+    bool field_0x3183674 = true;
+    bool field_0x3183675[7] = {};
+    bool field_0x318367c = false;
+    bool field_0x318367d = false;
     u8 unk_0x318367e[0x2];
-    u64 field_0x3183680[6];
-    u32 field_0x31836b0;
-    f32 field_0x31836b4[3];
-    u64 field_0x31836c0[4];
-    u32 field_0x31836e0;
-    f32 field_0x31836e4[4];
-    u32 field_0x31836f4[3];
+    u64 field_0x3183680[2] = {};
+    u64 field_0x3183690[2] = {};
+    u64 field_0x31836a0[2] = {};
+    f32 field_0x31836b0;
+    f32 field_0x31836b4[4];
+    f32 field_0x31836c4[4];
+    UnkGfxPair field_0x31836d4[2];
+    UnkGfxPair field_0x31836e4[2];
+    f32 field_0x31836f4[2];
+    u32 field_0x31836fc;
     void* light_proxies[3];  // 0x3183700: the omni, spot and segment light proxy models
+
+    // The constructor (fn_71001c8294; fn_7100150b70 allocates the object and calls it).
+    UnkGraphicsSystem() asm("_Z13fn_71001c8294P17UnkGraphicsSystem");
 };
 #define UNK_GFX_AT(field, offset) static_assert(__builtin_offsetof(UnkGraphicsSystem, field) == (offset), #field)
 UNK_GFX_AT(display_modes, 0x60);
@@ -357,13 +458,12 @@ UNK_GFX_AT(batches2, 0x1948170);
 UNK_GFX_AT(slots2, 0x3178178);
 UNK_GFX_AT(pair_lists, 0x317a9e0);
 UNK_GFX_AT(field_0x317aa68, 0x317aa68);
-UNK_GFX_AT(field_0x317aa80, 0x317aa80);
+UNK_GFX_AT(field_0x317aa70, 0x317aa70);
 UNK_GFX_AT(scales, 0x317aab8);
 UNK_GFX_AT(field_0x317ab40, 0x317ab40);
 UNK_GFX_AT(field_0x317abb8, 0x317abb8);
 UNK_GFX_AT(field_0x317ac94, 0x317ac94);
 UNK_GFX_AT(field_0x317aca8, 0x317aca8);
-UNK_GFX_AT(matrices, 0x317acc8);
 UNK_GFX_AT(field_0x317add8, 0x317add8);
 UNK_GFX_AT(field_0x317ae20, 0x317ae20);
 UNK_GFX_AT(field_0x317af68, 0x317af68);
@@ -491,8 +591,9 @@ static inline bool FindDisplaySize(const u32* sizes, u32 n, s32* index) {
     for (u32 i = 0; i < n; ++i) {
         u32 width = sizes[i * 2];
         u32 height = sizes[i * 2 + 1];
-        if (height > 720 && found && width > 1280)
-            return found;
+        const bool eligible = !(found && width > 1280) || height <= 720;
+        if (!eligible)
+            break;
         f32 diff = __builtin_fabsf(1.7777778f - (f32)width / (f32)height);
         if (diff <= best || !found) {
             best = diff;
@@ -503,8 +604,6 @@ static inline bool FindDisplaySize(const u32* sizes, u32 n, s32* index) {
     return found;
 }
 
-// NON_MATCHING(minor): where the search stops at a size larger than 1280x720, the original tests the
-// found flag again (always set there) before returning the index; ours returns it directly.
 s32 fn_71001d2b8c(UnkGraphicsSystem* self) {
     u32 sizes[0x100];
     u32 n = fn_71001598d0(0x20, sizes);
@@ -574,13 +673,11 @@ void fn_71001d4320(UnkGraphicsSystem* self) {
     for (u32 i = 0; i != n; ++i) {
         UnkGfxDisplayMode mode;
         if (fn_710015be10(i, &mode))
-            self->display_modes.PushBack(UnkGfxDisplayMode(mode));
+            self->display_modes.PushBack(CopyDisplayMode(mode));
     }
 }
 
 // Grows the named vectors' arrays to `capacity` entries (the values are moved, the keys copied).
-// NON_MATCHING(minor): the key copy loop compares its 64-bit index with the count in 64 bits; the
-// original compares the low 32 bits (the same result, the index never exceeds the 32-bit count).
 void fn_71001d6c58(UnkGfxNamedVectors* self, u32 capacity) {
     if (self->capacity < capacity) {
         UnkGfxNamedVector* values =
@@ -595,9 +692,10 @@ void fn_71001d6c58(UnkGfxNamedVectors* self, u32 capacity) {
             }
             self->allocator->Free(self->values);
         }
-        if (u64* old_keys = self->keys) {
-            for (u32 i = 0; i < self->count; ++i)
-                keys[i] = old_keys[i];
+        if (const u64* src = self->keys) {
+            u64* dst = keys;
+            for (u32 i = 0; i < self->count; ++i, ++src, ++dst)
+                *dst = *src;
             self->allocator->Free(self->keys);
         }
         self->values = values;
@@ -696,9 +794,6 @@ void fn_71001cafa0(UnkGraphicsSystem* self, bool enable, bool refresh, s32 progr
 }
 
 // The vtable (reached through the GOT) and the reserve of the vector at +0xb0.
-extern void* unk_7101a1e6e0[];
-void fn_7100168f10(void* self);
-void fn_7100216dfc(void* self);
 // The device's capabilities (fn_71001598a0 sets all three).
 struct UnkGfxCaps {
     bool field_0x0;
@@ -708,282 +803,7 @@ struct UnkGfxCaps {
 };
 void fn_71001598a0(UnkGfxCaps* caps);
 
-// An identity matrix, written out.
-static inline void InitIdentity(base::math::Matrix44* m) {
-    for (u32 i = 1; i < 16; ++i)
-        m->m[i] = 0.0f;
-    m->m[0] = 1.0f;
-    m->m[5] = 1.0f;
-    m->m[10] = 1.0f;
-    m->m[15] = 1.0f;
-}
-
-// The constructor (fn_7100150b70 allocates the object and calls it).
-// NON_MATCHING(minor): the same stores and calls, the plain fields in another order (the original
-// interleaves them, stores some zeroed ranges twice and unrolls the array loops), the zeroing at
-// +0x317ae30 as a memset call, and fn_710007fdb4 duplicated on the two paths of the pool check.
-void fn_71001c8294(UnkGraphicsSystem* self) {
-    self->vtable = &unk_7101a1e6e0[2];
-    UnkGfxNamedVectors& nv = self->named_vectors;
-    nv.values = nullptr;
-    nv.keys = nullptr;
-    nv.count = 0;
-    nv.capacity = 0;
-    nv.step = 10;
-    nv.flags = 0xe;
-    nv.allocator = GetDefaultAllocator();
-    self->field_0x30 = 0;
-    self->field_0x38 = 1.0f;
-    self->field_0x3c = 0.0f;
-    for (u32 i = 0; i < 5; ++i)
-        self->field_0x40[i] = 0.0f;
-    self->field_0x54 = 1.0f;
-    self->field_0x58 = 0.0f;
-    self->field_0x5c = 2.2f;
-
-    // The display modes: no growth step, room for 128.
-    base::global::CRntVector<UnkGfxDisplayMode>& modes = self->display_modes;
-    modes.data = nullptr;
-    modes.count = 0;
-    modes.capacity = 0;
-    modes.step = 0;
-    modes.grow_on_access = false;
-    modes.flags = 0x18;
-    modes.allocator = GetDefaultAllocator();
-    if (modes.capacity < 0x80) {
-        UnkGfxDisplayMode* p = static_cast<UnkGfxDisplayMode*>(
-            modes.allocator->Allocate(0x80 * sizeof(UnkGfxDisplayMode), 8, modes.flags));
-        if (modes.data) {
-            __builtin_memcpy(p, modes.data, (u64)modes.count * sizeof(UnkGfxDisplayMode));
-            modes.allocator->Free(modes.data);
-        }
-        modes.data = p;
-        modes.capacity = 0x80;
-    }
-
-    base::global::CRntVector<u8>& v88 = self->field_0x88;
-    v88.data = nullptr;
-    v88.count = 0;
-    v88.capacity = 0;
-    v88.step = 10;
-    v88.grow_on_access = true;
-    v88.flags = 0xf;
-    v88.allocator = GetDefaultAllocator();
-    base::global::CRntVector<u8>& vb0 = self->field_0xb0;
-    vb0.data = nullptr;
-    vb0.count = 0;
-    vb0.capacity = 0;
-    vb0.step = 10;
-    vb0.grow_on_access = true;
-    vb0.flags = 0x38;
-    vb0.allocator = GetDefaultAllocator();
-    fn_71000231f4(&vb0, 0x18);
-
-    self->field_0xf8 = 0;
-    self->field_0x120 = 0;
-    for (u32 i = 0; i < 8192; ++i)
-        self->slots[i].Init();
-    for (u32 i = 0; i < 7; ++i)
-        self->blocks[i].count = 0;
-    self->field_0x110160 = 0;
-    for (u32 i = 0; i < 8192; ++i)
-        self->batches[i].Init();
-    self->field_0x1948168 = 0;
-    for (u32 i = 0; i < 8192; ++i)
-        self->batches2[i].Init();
-    self->field_0x3178170 = 0;
-    for (u32 i = 0; i < 128; ++i)
-        self->slots2[i].Init();
-    self->field_0x317a978 = 0;
-    self->field_0x317a980 = 0;
-    fn_7100168f10(self->field_0x317a988);
-    self->field_0x317a998 = 0x1f;
-    self->field_0x317a99c = 0;
-    fn_7100216dfc(self->field_0x317a9a0);
-
-    // The pair lists: no growth step, room for 8 (moved as fn_71001cdba4 copies them).
-    base::global::CRntVector<UnkGfxPairList>& lists = self->pair_lists;
-    lists.data = nullptr;
-    lists.count = 0;
-    lists.capacity = 0;
-    lists.step = 0;
-    lists.grow_on_access = false;
-    lists.flags = 0xf;
-    lists.allocator = GetDefaultAllocator();
-    if (lists.capacity < 8) {
-        UnkGfxPairList* p =
-            static_cast<UnkGfxPairList*>(lists.allocator->Allocate(8 * sizeof(UnkGfxPairList), 8, lists.flags));
-        if (UnkGfxPairList* src = lists.data) {
-            UnkGfxPairList* dst = p;
-            for (u32 i = 0; i < lists.count; ++i, ++src, ++dst) {
-                __builtin_memcpy(dst->items, src->items, (u64)src->count * sizeof(src->items[0]));
-                dst->count = src->count;
-                dst->field_0x88 = src->field_0x88;
-                src->count = 0;
-            }
-            lists.allocator->Free(lists.data);
-        }
-        lists.data = p;
-        lists.capacity = 8;
-    }
-
-    for (u32 i = 0; i < 4; ++i)
-        self->viewport[i] = 0;
-    self->viewport_min_depth = 0.0f;
-    self->viewport_max_depth = 1.0f;
-    self->field_0x317aa20 = nullptr;
-    for (u32 i = 0; i < 7; ++i)
-        self->field_0x317aa28[i] = 0;
-    self->field_0x317aa60 = 0;
-    self->field_0x317aa64 = true;
-    self->field_0x317aa68 = 0;
-    self->field_0x317aa70 = GetDefaultAllocator();
-    self->field_0x317aa78 = 0xe;
-    self->field_0x317aa7c = 0;
-
-    // A vector of 64-bit values, resized to 11 zeroes.
-    base::global::CRntVector<u64>& words = self->field_0x317aa80;
-    words.data = nullptr;
-    words.count = 0;
-    words.capacity = 0;
-    words.step = 10;
-    words.grow_on_access = true;
-    words.flags = 0xe;
-    words.allocator = GetDefaultAllocator();
-    self->field_0x317aaa8 = 0;
-    self->field_0x317aab0 = 0;
-    if (words.count < 11) {
-        u64* p;
-        if (words.capacity < 11) {
-            p = static_cast<u64*>(words.allocator->Allocate(11 * sizeof(u64), 8, words.flags));
-            if (words.data) {
-                __builtin_memcpy(p, words.data, (u64)words.count * sizeof(u64));
-                words.allocator->Free(words.data);
-            }
-            words.capacity = 11;
-            words.data = p;
-        } else {
-            p = words.data;
-        }
-        __builtin_memset(p + words.count, 0, (u64)(11 - words.count) * sizeof(u64));
-        words.count = 11;
-    } else if (words.count != 11) {
-        words.count = 11;
-    }
-
-    for (u32 i = 0; i < 2; ++i) {
-        UnkGfxScaleEntry& e = self->scales[i];
-        e.value = 1.0f;
-        e.field_0x4 = 0.0f;
-        e.field_0x8 = 0.0f;
-        e.field_0xc = 0.0f;
-        e.field_0x10 = 0x3f800000;  // 1.0f
-    }
-    for (u32 i = 0; i < 7; ++i)
-        self->field_0x317aae0[i] = 0;
-    self->field_0x317ab18 = 1.0f;
-    self->field_0x317ab1c = 840.0f;
-    self->field_0x317ab20 = 1000.0f;
-    for (u32 i = 0; i < 5; ++i)
-        self->field_0x317ab24[i] = 0;
-    self->field_0x317ab38 = 7;
-    self->field_0x317ab3c = 6;
-    for (u32 i = 0; i < 7; ++i) {
-        self->field_0x317ab40[i].ptr = 0;
-        self->field_0x317ab40[i].count = 0;
-    }
-    self->field_0x317abb0 = 0;
-    for (u32 i = 0; i < 6; ++i) {
-        self->field_0x317abb8[i].ptr = 0;
-        self->field_0x317abb8[i].count = 0;
-    }
-    self->field_0x317ac18 = 0;
-    self->field_0x317ac1c = 1.0f;
-    for (u32 i = 0; i < 4; ++i)
-        self->field_0x317ac20[i] = 0;
-    self->field_0x317ac40 = 1.0f;
-    for (u32 i = 0; i < 20; ++i)
-        self->field_0x317ac44[i] = 0;
-    self->field_0x317ac94 = 100.0f;
-    self->field_0x317ac98[0] = 0;
-    self->field_0x317ac98[1] = 0;
-    self->field_0x317aca8.x = 0.0f;
-    self->field_0x317aca8.y = 0.0f;
-    self->field_0x317aca8.z = 0.0f;
-    self->field_0x317aca8.w = 0.0f;
-    self->field_0x317acb8[0] = 0;
-    self->field_0x317acb8[1] = 0;
-    for (u32 i = 0; i < 4; ++i)
-        InitIdentity(&self->matrices[i]);
-    self->field_0x317adc8 = 0;
-    self->field_0x317add0 = 0;
-    for (u32 i = 0; i < 3; ++i)
-        self->field_0x317add8[i] = 0;
-    for (u32 i = 0; i < 2; ++i)
-        self->field_0x317adf0[i] = 0;
-    for (u32 i = 0; i < 4; ++i)
-        self->field_0x317ae00[i] = 0;
-    self->field_0x317ae20 = 0;
-    for (u32 i = 0; i < 32; ++i)
-        self->field_0x317ae30[i] = 0;
-    for (u32 i = 0; i < 2; ++i)
-        self->field_0x317af30[i] = 0;
-    // +0x317ae18 is the last of the four words at +0x317ae00.
-    self->field_0x317af40 = 0;
-    self->field_0x317af44 = 1.0f;
-    self->field_0x317af48 = 4000;
-    self->field_0x317af50 = nullptr;
-    self->field_0x317af58 = 0;
-    self->field_0x317af60 = 0;
-    self->field_0x317af64 = 1.0f;
-    self->field_0x317af68 = nullptr;
-    self->field_0x317af70 = nullptr;
-    self->field_0x317af78 = 0;
-    self->field_0x317af7c = false;
-    new (&self->field_0x317af80) base::global::CStrId(base::global::StrIdInline{}, nullptr, false);
-    self->field_0x317af88 = 0;
-    self->field_0x317af90 = 0;
-    for (u32 i = 0; i < 3; ++i)
-        self->field_0x317af98[i] = 0;
-    for (u32 i = 0; i < 100; ++i)
-        self->records[i].Init();
-    self->field_0x3183610 = 0;
-
-    UnkGfxNamedVectors& nv2 = self->field_0x3183628;
-    nv2.values = nullptr;
-    nv2.keys = nullptr;
-    nv2.count = 0;
-    nv2.capacity = 0;
-    nv2.step = 10;
-    nv2.flags = 0xe;
-    nv2.allocator = GetDefaultAllocator();
-    self->field_0x3183650 = -1;
-    self->field_0x3183654 = 0.25f;
-    self->field_0x3183658 = 0xffffffff;
-    self->field_0x318365c = 0;
-    self->field_0x3183660[0] = false;
-    self->field_0x3183660[1] = true;
-    self->field_0x3183660[2] = false;
-    self->field_0x3183660[3] = true;
-    self->field_0x3183660[4] = true;
-    self->field_0x3183660[5] = true;
-    self->field_0x3183660[6] = false;
-    self->field_0x3183667 = false;
-    self->field_0x3183668 = false;
-    self->field_0x3183669 = false;
-    self->field_0x318366a = true;
-    self->field_0x318366b = true;
-    for (u32 i = 0; i < 6; ++i)
-        self->field_0x318366c[i] = false;
-    self->field_0x3183672 = false;
-    self->field_0x3183673 = false;
-    self->field_0x3183674 = true;
-    for (u32 i = 0; i < 7; ++i)
-        self->field_0x3183675[i] = false;
-    self->field_0x318367c = false;
-    self->field_0x318367d = false;
-    for (u32 i = 0; i < 6; ++i)
-        self->field_0x3183680[i] = 0;
+UnkGraphicsSystem::UnkGraphicsSystem() {
     UnkGfxCaps caps;
     caps.field_0x0 = false;
     caps.field_0x1 = false;
@@ -991,21 +811,47 @@ void fn_71001c8294(UnkGraphicsSystem* self) {
     caps.unk_0x3 = 0;
     fn_71001598a0(&caps);
     if (!caps.field_0x2) {
-        self->field_0x318366c[2] = false;
-        self->field_0x318366c[3] = false;
+        field_0x318366c[2] = false;
+        field_0x318366c[3] = false;
     }
-    self->field_0x31836b0 = 0;
-    self->field_0x31836b4[0] = 1.0f;
-    self->field_0x31836b4[1] = 1.0f;
-    self->field_0x31836b4[2] = 1.0f;
+    field_0x317adc8 = 0;
+    for (u32 i = 0; i < 2; ++i)
+        field_0x317ae08[i] = 0;
+    for (u32 i = 0; i < 6; ++i) {
+        field_0x317ae30[i] = 0;
+        field_0x317ae60[i] = 0;
+    }
+    for (u32 i = 0; i < 2; ++i) {
+        scales[i].field_0x4 = 0.0f;
+        scales[i].field_0x8 = 0.0f;
+        scales[i].field_0xc = 0.0f;
+        scales[i].field_0x10 = 0x3f800000;
+        scales[i].value = 1.0f;
+    }
+    field_0x31836b0 = 0.0f;
+    field_0x31836b4[0] = 1.0f;
+    field_0x31836b4[1] = 1.0f;
+    field_0x31836b4[2] = 1.0f;
+    field_0x31836b4[3] = 0.0f;
     for (u32 i = 0; i < 4; ++i)
-        self->field_0x31836c0[i] = 0;
-    self->field_0x31836e0 = 0;
-    for (u32 i = 0; i < 4; ++i)
-        self->field_0x31836e4[i] = 1.0f;
-    for (u32 i = 0; i < 3; ++i)
-        self->field_0x31836f4[i] = 0;
+        field_0x31836c4[i] = 0.0f;
+    for (u32 i = 0; i < 2; ++i) {
+        field_0x31836d4[i].x = 0.0f;
+        field_0x31836d4[i].y = 0.0f;
+        field_0x31836e4[i].x = 1.0f;
+        field_0x31836e4[i].y = 1.0f;
+    }
+    field_0x31836f4[0] = 0.0f;
+    field_0x31836f4[1] = 0.0f;
+    field_0x31836fc = 0;
 }
+
+// Clang 9, the matching compiler, ignores the asm label on the constructor and emits its mangled symbol, so
+// this alias gives the definition the address's name; a newer Clang (the port's) names it by its label.
+#if defined(__clang__) && __clang_major__ <= 9
+void fn_71001c8294(UnkGraphicsSystem* self) __attribute__((alias("_ZN17UnkGraphicsSystemC1Ev")));
+#endif
+
 
 // Resources: the registry's keys and references.
 #include "base/UnkResKey.h"
@@ -1458,11 +1304,11 @@ void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b
         fn_7100161800(camera->field_0x68[camera->field_0x78]);
         fn_7100154420(camera->field_0x80);
         // +0x317ae18 is the last of the four words at +0x317ae00: a matrix uniform's buffer.
-        if (self->field_0x317ae00[3]) {
+        if (self->field_0x317ae18) {
             base::math::Matrix44 projection;
             base::math::CopyMatrix(&projection, camera->projection);
             fn_710015bf40(&projection, fn_7100132fa0());
-            fn_710015e4b0(self->field_0x317af68, 0, self->field_0x317ae00[3], 4, 1, &projection, 1);
+            fn_710015e4b0(self->field_0x317af68, 0, self->field_0x317ae18, 4, 1, &projection, 1);
         }
         break;
     }
