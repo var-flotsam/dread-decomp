@@ -6,6 +6,8 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAIAttackComponent.h"
+#include "game/CAttack.h"
+#include "game/CAttackSlot_0x58.h"
 #include "game/UnkActor.h"
 #include "game/UnkQueryNodeList.h"
 #include "game/UnkQueryRef_l696088.h"
@@ -30,22 +32,6 @@ struct UnkAttackQuery_l449bdc {
     }
 };
 static_assert(__builtin_offsetof(UnkAttackQuery_l449bdc, nodes) == 0x28, "layout");
-
-// The attack to start: slot 0x58 checks it against a query.
-struct UnkDashAttack_l449bdc {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual bool vf_0x58(UnkAttackQuery_l449bdc* query, u32 mode);
-};
 
 struct UnkDashMode_l449bdc {
     u8 pad_0x0[0xec];
@@ -100,8 +86,9 @@ bool fn_7100449bdc(UnkHyperDashAttackAction_l4496a8* self, void* target, bool fl
         query.field_0x8 = query.field_0xc = distance;
     }
 
-    UnkDashAttack_l449bdc* attack = static_cast<UnkDashAttack_l449bdc*>(target);
-    if (attack->vf_0x58(&query, ai->mode) &&
+    // The attack to start: slot 0x58 checks it against a query.
+    CAttack* attack = static_cast<CAttack*>(target);
+    if (CAttack_vf_0x58(attack, &query, ai->mode) &&
         fn_7101134420(reinterpret_cast<UnkCommanderPlayer_b67a2*>(player), target, false, 0, nullptr, -1.0f)) {
         started = true;
         ai->field_0x15ed0 = false;

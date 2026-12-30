@@ -6,40 +6,17 @@
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CEmmyProtoAIComponent.h"
 #include "game/CInputComponent.h"
 #include "game/UnkPtrListNode.h"
 #include "game/UnkRefSlot.h"
+#include "game/UnkResetPathId.h"
+#include "game/UnkStrIdField.h"
 #include "game/UnkTU2689.h"
 #include "types.h"
 
-using base::global::StringPoolEntry;
-using base::global::StringPool;
-
 extern void* g_unk_7101a841a8[];
-
-// A string id of the pool *Pool, released in two steps.
-template <StringPool** Pool>
-struct UnkBallId_l93e57c {
-    StringPoolEntry* data;
-
-    void Release() {
-        if (StringPool* pool = *Pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = *Pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-using UnkBallStrId_l93e57c = UnkBallId_l93e57c<&g_string_pool>;
-using UnkBallPathId_l93e57c = UnkBallId_l93e57c<&g_file_path_pool>;
 
 // Another counted object: its count is at +0x30 and vf_0x8 deletes it.
 struct UnkBallShared_l93e57c {
@@ -72,8 +49,8 @@ struct UnkBallNodeList_l93e57c {
 
 // A string id, a file-path id and the resource the path resolves to.
 struct UnkBallResource_l93e57c {
-    UnkBallStrId_l93e57c id;
-    UnkBallPathId_l93e57c path;
+    UnkStrIdField id;
+    UnkResetPathId path;
     base::core::CAsset* res;
 };
 
@@ -128,13 +105,13 @@ struct UnkBallMovement_l93e57c {
     UnkRefSlot field_0x24d0;
     UnkRefSlot field_0x24d8;
     u8 pad_0x24e0[0x80];
-    UnkBallStrId_l93e57c field_0x2560[6];
-    UnkBallPathId_l93e57c field_0x2590;
-    UnkBallPathId_l93e57c field_0x2598;
+    UnkStrIdField field_0x2560[6];
+    UnkResetPathId field_0x2590;
+    UnkResetPathId field_0x2598;
     u8 pad_0x25a0[0x28];
-    UnkBallStrId_l93e57c field_0x25c8;
+    UnkStrIdField field_0x25c8;
     u8 pad_0x25d0[0x48];
-    UnkBallStrId_l93e57c field_0x2618;
+    UnkStrIdField field_0x2618;
     u8 pad_0x2620[0x8];
     UnkBallShared_l93e57c* field_0x2628;
 };
@@ -152,8 +129,8 @@ void fn_710093e57c(UnkBallMovement_l93e57c* self) {
     }
     self->field_0x2618.Release();
     self->field_0x25c8.Release();
-    self->field_0x2598.Release();
-    self->field_0x2590.Release();
+    self->field_0x2598.Reset();
+    self->field_0x2590.Reset();
     for (int i = 6; i-- > 0;)
         self->field_0x2560[i].Release();
     self->field_0x24d8.Release();
@@ -165,7 +142,7 @@ void fn_710093e57c(UnkBallMovement_l93e57c* self) {
         if (--r->ref_count == 0)
             fn_710001737c(r);
     }
-    resource.path.Release();
+    resource.path.Reset();
     resource.id.Release();
     self->field_0x22c0.Destroy();
     fn_71010d7874(self);

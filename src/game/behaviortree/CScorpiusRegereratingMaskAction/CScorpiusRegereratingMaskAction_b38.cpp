@@ -3,36 +3,14 @@
 // listening (the link at +0x38) through the weak handle at +0x50 and resets the tunable value at
 // +0xac of g_tunable_char_class_tweak_play_rate_track to 1.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CCharClassTweakPlayRateTrack.h"
 #include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
+#include "game/UnkBlock_7101a25b10.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-// The kind-5 block (game_s2/UnkParams.h).
-struct UnkMaskParams {
-    void** vtable;
-    base::math::CVector3D field_0x8;
-    u8 field_0x14;
-    u8 pad_0x15[3];
-    u32 field_0x18;
-    u8 field_0x1c;
-    u8 pad_0x1d[3];
-    void* field_0x20;
-    void* field_0x28;
-    u8 field_0x30;
-    u8 pad_0x31[3];
-    u32 field_0x34;
-    u8 pad_0x38;
-    u8 field_0x39;
-    u8 pad_0x3a;
-    u8 field_0x3b;
-    u8 pad_0x3c;
-    u8 field_0x3d;
-};
 
 struct UnkMaskTunable {
     u8 pad_0x0[0xac];
@@ -54,9 +32,9 @@ void fn_710068cf4c(UnkMaskAction* self) {
     UnkActor* owner = self->owner;
     if (owner) {
         if (void* target = owner->field_0x298) {
-            UnkMaskParams params;
-            params.field_0x8 = {};
-            params.field_0x14 = 0;
+            UnkBlock_7101a25b10 params;
+            params.field_0x8.value = {};
+            params.field_0x8.has_value = false;
             params.field_0x30 = 0;
             params.field_0x20 = nullptr;
             params.field_0x28 = nullptr;
@@ -71,8 +49,8 @@ void fn_710068cf4c(UnkMaskAction* self) {
             f32 x = m.m[2];
             f32 y = m.m[6];
             f32 z = m.m[10];
-            params.field_0x8 = {x, y, z};
-            params.field_0x14 = 1;
+            params.field_0x8.value = {x, y, z};
+            params.field_0x8.has_value = true;
             fn_71006f4b0c(target, &params, 0);
         }
     }

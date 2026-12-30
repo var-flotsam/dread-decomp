@@ -2,6 +2,7 @@
 // the handler when it is idle; otherwise (or when nothing is queued) resets the item and
 // forwards it to the global manager.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CFXPool/CDefinition.h"
@@ -53,12 +54,6 @@ struct UnkListNode_71011a91c4 {
     UnkListNode_71011a91c4* next;
 };
 
-struct UnkAllocator_71011a91c4 {
-    virtual void vf_0x0(); virtual void vf_0x8(); virtual void vf_0x10(); virtual void vf_0x18();
-    virtual void vf_0x20(); virtual void vf_0x28(); virtual void vf_0x30(); virtual void vf_0x38();
-    virtual void* vf_0x40(u64 size, u64 align, u32 flags);
-};
-
 struct UnkStruct_71011a91c4 {
     u8 unk_0x0[0x48];
     UnkMapNode_71011a91c4** buckets;
@@ -68,7 +63,7 @@ struct UnkStruct_71011a91c4 {
     u32 queue_count;
     UnkListNode_71011a91c4* queue_head;
     UnkListNode_71011a91c4* queue_tail;
-    UnkAllocator_71011a91c4* allocator;
+    base::IAllocator* allocator;
     u32 alloc_flags;
 
     UnkMapNode_71011a91c4** BucketFor(UnkHashKeyObj* const& key) {
@@ -106,7 +101,7 @@ static inline bool TryQueue_71011a91c4(UnkStruct_71011a91c4* self, UnkItem_71011
     u32 state = fn_710104de7c(n->value);
     if ((busy == 0) & (state == n->value->field_0x18)) {
         UnkListNode_71011a91c4* q =
-            static_cast<UnkListNode_71011a91c4*>(self->allocator->vf_0x40(0x10, 8, self->alloc_flags));
+            static_cast<UnkListNode_71011a91c4*>(self->allocator->Allocate(0x10, 8, self->alloc_flags));
         if (q) {
             q->value = n->value;
             q->next = nullptr;

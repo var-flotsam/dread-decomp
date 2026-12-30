@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBillboardComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkCollider.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2689.h"
@@ -10,39 +11,6 @@
 #include "types.h"
 
 struct UnkActor;
-
-// The rectangle fn_71010d7aac gives (min x, min y, max x, max y), brought up to date by vf_0x98
-// when it is out of date.
-struct UnkMovementRect_d7bea0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual void vf_0x68();
-    virtual void vf_0x70();
-    virtual void vf_0x78();
-    virtual void vf_0x80();
-    virtual void vf_0x88();
-    virtual void vf_0x90();
-    virtual void vf_0x98();
-    u8 unk_0x8[0x38];
-    f32 min_x;
-    f32 min_y;
-    f32 max_x;
-    f32 max_y;
-    u8 unk_0x50[0x10];
-    bool dirty;
-};
-static_assert(__builtin_offsetof(UnkMovementRect_d7bea0, dirty) == 0x60, "UnkMovementRect_d7bea0 layout");
 
 struct UnkSize_d7bea0 {
     f32 width, height;
@@ -92,13 +60,13 @@ bool fn_7100d7bea0(UnkActor* owner, u32 mode) {
     UnkPoint_d7bea0 center = {self->x, self->y + self->center_y, self->z};
     UnkSize_d7bea0 size = self->size;
     if (self->movement && fn_71010d7aac(self->movement)) {
-        UnkMovementRect_d7bea0* rect = static_cast<UnkMovementRect_d7bea0*>(fn_71010d7aac(self->movement));
+        UnkCollider* rect = static_cast<UnkCollider*>(fn_71010d7aac(self->movement));
         if (rect->dirty)
-            rect->vf_0x98();
-        center.y = (rect->min_y + rect->max_y) * 0.5f;
-        center.x = (rect->min_x + rect->max_x) * 0.5f;
-        size.width = rect->max_x - rect->min_x;
-        size.height = rect->max_y - rect->min_y;
+            rect->UpdateBounds();
+        center.y = (rect->minY + rect->maxY) * 0.5f;
+        center.x = (rect->minX + rect->maxX) * 0.5f;
+        size.width = rect->maxX - rect->minX;
+        size.height = rect->maxY - rect->minY;
         center.z = 0.0f;
     }
 

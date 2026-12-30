@@ -14,19 +14,6 @@ struct UnkHolder_b0187a;
 void fn_7100147d9c(UnkTaggedWidgetObject* self, UnkWidgetArg* arg);
 bool fn_71011bd900(UnkResHolder2* self, const base::global::CFilePathStrId& path);
 
-// The allocator the map takes its nodes from (only the slot at 0x40 is used here).
-struct UnkGuiAllocator_71011bd7b8 {
-    virtual void vf_0x0() = 0;
-    virtual void vf_0x8() = 0;
-    virtual void vf_0x10() = 0;
-    virtual void vf_0x18() = 0;
-    virtual void vf_0x20() = 0;
-    virtual void vf_0x28() = 0;
-    virtual void vf_0x30() = 0;
-    virtual void vf_0x38() = 0;
-    virtual void* vf_0x40(u64 size, u64 align, u32 flags) = 0;
-};
-
 struct Unk1_71011bd7b8 {
     UnkTaggedWidgetObject* field_0x0;  // 0x0
     UnkTaggedWidgetObject* field_0x8;  // 0x8
@@ -36,7 +23,7 @@ struct Unk1_71011bd7b8 {
 };
 
 struct UnkGuiObjectMap_71011bd7b8 {
-    UnkGuiAllocator_71011bd7b8* field_0x0;  // 0x0
+    base::IAllocator* field_0x0;  // 0x0: the allocator the map takes its nodes from
     u32 field_0x8;  // 0x8
     u32 field_0xc;  // 0xc
     Unk1_71011bd7b8** field_0x10;  // 0x10
@@ -66,7 +53,7 @@ UnkTaggedWidgetObject* fn_71011bd7b8(UnkGuiObjectMap_71011bd7b8* self, const bas
             self->field_0x18 ? static_cast<u32>(reinterpret_cast<u64>(obj)) % self->field_0x1c + self->field_0x10 : nullptr;
         Unk1_71011bd7b8* old = *bucket;
         Unk1_71011bd7b8* node =
-            static_cast<Unk1_71011bd7b8*>(self->field_0x0->vf_0x40(0x28, 8, self->field_0x8));
+            static_cast<Unk1_71011bd7b8*>(self->field_0x0->Allocate(0x28, 8, self->field_0x8));
         if (node) {
             node->field_0x0 = obj;
             node->field_0x8 = obj;

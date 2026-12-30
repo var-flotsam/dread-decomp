@@ -2,24 +2,10 @@
 // (at +0xc70 and +0xc98), each with the allocator that owns its storage; the destructor destroys the
 // buffers, frees the storage and finishes as a media::CMovieStreamNx (fn_710022594c).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/global/CRntVector.h"
 #include "game/media/CMovieAudioStreamNx.h"
 #include "game/media/MovieBuffer.h"
 #include "types.h"
-
-// The allocator behind a buffer array (placeholder slot names).
-class UnkMovieAllocator_b50 {
-public:
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48(void* p);  // frees
-};
 
 namespace {
 
@@ -28,14 +14,14 @@ struct BufferArray_b50 {
     u32 count;
     u32 capacity;
     u8 pad_0x10[0x10];
-    UnkMovieAllocator_b50* allocator;
+    base::IAllocator* allocator;
 
     void Destroy() {
         if (data) {
             for (u64 i = 0; i < count; ++i)
                 data[i].~Buffer();
             count = 0;
-            allocator->vf_0x48(data);
+            allocator->Free(data);
             capacity = 0;
         }
     }
