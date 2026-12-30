@@ -19,21 +19,24 @@ static inline UnkVec2Result Add(const UnkVec2Result& a, const UnkVec2Result& b) 
     return UnkVec2Result(a.x + b.x, a.y + b.y);
 }
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+static inline UnkVec2Result Subtract(const UnkVec2Result& a, const UnkVec2Result& b) {
+    return UnkVec2Result(a.x - b.x, a.y - b.y);
+}
+
+static inline bool Contains(const UnkCircle2D& circle, const CVector2D* point) {
+    // The test reads only the centre a capsule starts with.
+    return fn_710010f838(&circle, reinterpret_cast<const UnkCapsule2D*>(point), 0.0f);
+}
+
+static inline bool InBox(const CVector2D* point, const UnkVec2Result& min, const UnkVec2Result& max) {
+    return point->x >= min.x && point->x <= max.x && point->y >= min.y && point->y <= max.y;
+}
+
 bool fn_710010f774(const UnkCapsule2D* capsule, const CVector2D* point) {
-    f32 x = capsule->center.x;
-    f32 y = capsule->center.y;
-    f32 half_height = capsule->half_height;
-    f32 radius = capsule->radius;
-    f32 bottom = y - half_height;
-    if (point->x >= x - radius && point->x <= x + radius && point->y >= bottom &&
-        point->y <= capsule->half_height + capsule->center.y)
-        return true;
-    // The second argument is the point: the test reads only the centre a capsule starts with.
-    const UnkCapsule2D* at = reinterpret_cast<const UnkCapsule2D*>(point);
-    UnkCircle2D lower(UnkVec2Result(x, bottom), radius);
-    if (fn_710010f838(&lower, at, 0.0f))
-        return true;
-    UnkCircle2D upper(Add(capsule->center, UnkVec2Result(0.0f, capsule->half_height)), capsule->radius);
-    return fn_710010f838(&upper, at, 0.0f);
+    const UnkVec2Result extent(capsule->radius, capsule->half_height);
+    return InBox(point, Subtract(capsule->center, extent), Add(capsule->center, extent)) ||
+           Contains(UnkCircle2D(Subtract(capsule->center, UnkVec2Result(0.0f, capsule->half_height)), capsule->radius),
+                    point) ||
+           Contains(UnkCircle2D(Add(capsule->center, UnkVec2Result(0.0f, capsule->half_height)), capsule->radius),
+                    point);
 }

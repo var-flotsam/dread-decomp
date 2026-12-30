@@ -17,15 +17,7 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x71000708c8,a3:d8712e11b7942da144d50b55f6941d48,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x7100070a28,a3:f0354a58a2833f6f7e09d4262979415b,inconclusive,14,the IR declares no result; and d0 differs at the return (callers may read it; or it is scratch),,
 0x71000763c0,a3:7355b13873c6d2b003914ebfdbc82d9d,inconclusive,14,behaves; but only 0 mutants rejected (at least 4): too few to show the test sees such changes; no small-body e,,
-0x71000782c4,a3:0a4cda7a75a2e73eef791c18dd6e5c20,behaves,13,8 of 8 mutants rejected; similarity 3.0%; operations; mutants 19 made; 8 tried; 8 rejected; 0 unjudged; 0 same,,
-0x7100078e54,a3:3fc173749ecfaf9e19ab02496151189d,tested,13,tested (symbolic proof refused: loads: the block at +0x120: the loads differ: one moved across a store or call,,
-0x7100078fc8,a3:f4df2bac861d8bf94260be4b4e70744d,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
-0x71000791a8,a3:aee81852ccfd08d8386cba76a0b78d8f,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
-0x71000793c0,a3:0634d4dcac97d22624cfc2a102ea81da,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
-0x7100079584,a3:940cd8ae42777a51cad802b37a27f606,behaves,13,8 of 8 mutants rejected; similarity 39.7%; operations; mutants 49 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
-0x710007966c,a3:98ab96f6f1b45ba83e3e0b21da197f0e,behaves,13,8 of 8 mutants rejected; similarity 57.3%; operations; mutants 64 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
 0x7100079b18,a3:bf18bd2344e98510b451c274efd62b68,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
-0x7100079c60,a3:f09b0cd424df87937e63b24aa98a6a9b,behaves,13,8 of 8 mutants rejected; similarity 61.1%; operations; mutants 64 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
 0x7100079fb0,a3:7abe149154db0100a66476954f91bd2e,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x710007cf30,a3:892ca67c44c6a679f41bda4e21d25d54,inconclusive,14,only 34% of the original's instructions ran on inputs that were compared,,
 0x71000801e4,a3:60885431f0f53cf4397eb9c66f89497d,inconclusive,14,only 99% of the original's instructions ran on inputs that were compared,,
@@ -62,7 +54,6 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x710010ed20,a3:fdc19bf33ee142ad332ab5c243a5d13b,behaves,13,8 of 8 mutants rejected; similarity 0.6%; operations; mutants 64 made; 8 tried; 8 rejected; 0 unjudged; 0 same,,
 0x710010efe0,a3:392aa5b1d29feeaca287e4ab2d479251,behaves,13,8 of 8 mutants rejected; similarity 13.4%; operations; mutants 29 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
 0x710010f200,a3:1ab10f17a249cdf1a65b09f366eea244,behaves,13,8 of 8 mutants rejected; similarity 11.0%; operations; mutants 38 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
-0x710010f774,a3:65ddfda22892db9afcbdf5ef35c883cf,behaves,13,8 of 8 mutants rejected; similarity 16.3%; control; mutants 39 made; 8 tried; 8 rejected; 0 unjudged; 0 same c,,
 0x7100110db8,a3:8715a50e554727dd011ec517a5f32daf,tested,13,tested (symbolic proof refused: branch: the block at +0x0: the branch condition differs (original +0x5c; ours ,,
 0x71001182bc,a3:47d3a873cf4a56aac0f338082e8dfdd5,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x71001186d8,a3:e45afc39c7924900a767deaa933bd670,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
@@ -73,12 +64,9 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x7100124f84,a3:67c96d88dff8a21cc2c4a98594084331,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x71001271d0,a3:fb7895f5d157466f11b1bd0d54a8aa13,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x710012bcd0,a3:cd2949d2a759e3da8fa72d7b1107a219,proved,14,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc,walk,inconclusive
-0x710012be70,a3:f4553d9085127d8673a150d3a3715384,inconclusive,13,1 of 14 conditional branches went only one way,,
 0x710012d770,a3:6ae2371718a0c99a25aae7b48617c678,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
-0x710012d960,a3:0aac3f97e3ffe899d09c271744c41466,behaves,14,8 of 8 mutants rejected; similarity 47.1%; operations; mutants 37 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
 0x710012dd70,a3:dd734954653b95ed138dc11bb4c2b198,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x710012ed30,a3:88643a1ee6b2f2cb9fc6de13390d5ca1,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
-0x71001306b0,a3:997986eb6571de769899d700b77cc676,inconclusive,13,a register only the bound holds: call 3 to 0x7100130ab0: argument register v4 (0x5000 vs 0x0); which the calle,,
 0x7100138880,a3:66f8937f458116b9dd95d9a13bca18f7,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100138bbc,a3:09820a10ae5fc151332d5e5d19de7c4e,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x710014d9e8,a3:73cdb219cd27b3d74d0e56a5e42e3e77,proved,14,symbolic: cross-check not completed (time limit; 300 s); every effect in an equivalent order and every value t,symbolic,not completed (time limit; 300 s)
