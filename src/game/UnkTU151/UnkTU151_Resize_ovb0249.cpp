@@ -6,39 +6,29 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"
+#include "game/UnkElementArray_710014d930.h"
 #include "game/UnkTU180.h"
 #include "game/UnkTU230.h"
 #include "types.h"
 
 using base::UnkStrIdMember;
 
-struct __attribute__((packed)) UnkEntry_b0249 {
-    base::UnkStrIdMember id;  // 0x0
-    f32* values;    // 0x8
-    u32 count;      // 0x10
-    s32 kind;       // 0x14
-    u64 location;   // 0x18
-};
-static_assert(sizeof(UnkEntry_b0249) == 0x20, "entry layout");
-
-struct __attribute__((packed)) UnkEntryArray_b0249 {
-    u32 count;
-    UnkEntry_b0249 items[1];
-};
-
+struct UnkEntry_b0249;
+struct UnkEntryArray_b0249;
 void fn_710014d930(UnkEntry_b0249* entry);
 
-void ResizeStrIdEntryArray(UnkEntryArray_b0249* self, u32 count) {
+void ResizeStrIdEntryArray(UnkEntryArray_b0249* array, u32 count) {
+    auto* self = reinterpret_cast<UnkElementArray_710014d930*>(array);
     u32 old = self->count;
     if (old < count) {
         for (u32 i = old; i < count; ++i)
-            fn_710014d930(&self->items[i]);
+            fn_710014d930(reinterpret_cast<UnkEntry_b0249*>(&self->elements[i]));
     } else if (old > count) {
         for (u64 i = count; i < self->count; ++i) {
-            UnkEntry_b0249* e = &self->items[i];
-            if (e->values) {
-                fn_7100083c00(e->values);
-                e->values = nullptr;
+            UnkElement_710014d930* e = &self->elements[i];
+            if (e->field_0x8) {
+                fn_7100083c00(e->field_0x8);
+                e->field_0x8 = nullptr;
             }
             e->id.~UnkStrIdMember();
         }
@@ -50,21 +40,22 @@ struct __attribute__((packed)) UnkEntryHolder_b0249 {
     u8 pad_0x0[0x38];
     void* program;  // 0x38
     u8 pad_0x40[0x7cc - 0x40];
-    UnkEntryArray_b0249 entries;  // 0x7cc
+    UnkElementArray_710014d930 entries;  // 0x7cc
 };
 
 // Adds an entry for `id` with `n` zeroed floats, and looks up its uniform location in the program's state.
 void fn_710014ce5c(UnkEntryHolder_b0249* self, u32 kind, const base::global::CStrId* id, u32 n) {
-    UnkEntry_b0249* e = &reinterpret_cast<UnkEntry_b0249*>(reinterpret_cast<u8*>(self) + 0x7d0)[self->entries.count];
-    fn_710014d930(e);
+    UnkElement_710014d930* e =
+        &reinterpret_cast<UnkElement_710014d930*>(reinterpret_cast<u8*>(self) + 0x7d0)[self->entries.count];
+    fn_710014d930(reinterpret_cast<UnkEntry_b0249*>(e));
     self->entries.count = self->entries.count + 1;
     e->id = *reinterpret_cast<const base::UnkStrIdMember*>(id);
-    e->kind = kind;
-    e->values = static_cast<f32*>(AllocateArray((u64)n * 4, 8));
-    __builtin_memset(e->values, 0, (u64)n * 4);
+    e->field_0x14 = kind;
+    e->field_0x8 = static_cast<f32*>(AllocateArray((u64)n * 4, 8));
+    __builtin_memset(e->field_0x8, 0, (u64)n * 4);
     e->count = n;
     auto* state = static_cast<UnkUniformTables*>(fn_71001aa028(self->program));
-    u64* location = &e->location;
+    u64* location = &e->field_0x18;
     if (state) {
         base::global::StringPoolEntry* data = e->id.data;
         ++data->reads;

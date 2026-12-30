@@ -3,6 +3,7 @@
 // Both matrices are also handed to the camera's mode.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
+#include "base/math/UnkCopiedMatrix44.h"
 #include "base/math/Vector3.h"
 #include "game/UnkLightOwner_l1e54e4.h"
 #include "game/UnkMat4f.h"
@@ -59,12 +60,6 @@ struct UnkScopedBox_l1e5794 {
     UnkPoolBox* Get() { return reinterpret_cast<UnkPoolBox*>(storage); }
 };
 
-// A matrix that is copied one word at a time.
-struct UnkMatrix_l1e5794 : Matrix44 {
-    UnkMatrix_l1e5794(const Matrix44& other) { CopyMatrix(this, other); }
-    UnkMatrix_l1e5794(const UnkMatrix_l1e5794& other) { CopyMatrix(this, other); }
-};
-
 inline const UnkVec3_197* AsVec3_l1e5794(const Vector3& v) {
     return reinterpret_cast<const UnkVec3_197*>(&v);
 }
@@ -92,12 +87,12 @@ bool fn_71001e5794(UnkLightOwner_l1e54e4* self, void* data) {
     offset.y *= distance;
     offset.z *= distance;
     target = Vector3(position.x + offset.x, position.y + offset.y, position.z + offset.z);
-    UnkMatrix_l1e5794 view = reinterpret_cast<const Matrix44&>(static_cast<const UnkMatrix44_197&>(
+    UnkCopiedMatrix44 view = reinterpret_cast<const Matrix44&>(static_cast<const UnkMatrix44_197&>(
         fn_71000797b4(AsVec3_l1e5794(position), AsVec3_l1e5794(target), AsVec3_l1e5794(Vector3(0.0f, 1.0f, 0.0f)))));
-    UnkMatrix_l1e5794 pass_view = view;
-    UnkMatrix_l1e5794 projection = MakeOrthoProjectionMatrixZeroToOne(width * -0.5f, width * 0.5f, height * -0.5f,
+    UnkCopiedMatrix44 pass_view = view;
+    UnkCopiedMatrix44 projection = MakeOrthoProjectionMatrixZeroToOne(width * -0.5f, width * 0.5f, height * -0.5f,
                                                                       height * 0.5f, near_dist, far_dist);
-    UnkMatrix_l1e5794 pass_projection = projection;
+    UnkCopiedMatrix44 pass_projection = projection;
     fn_710015bf00(true, reinterpret_cast<UnkFlipState_b0151*>(&pass_projection));
     CopyMatrix(&self->matrix, fn_71000127c8(pass_projection, pass_view));
     fn_7100077bbc(reinterpret_cast<UnkMat4f*>(&self->matrix));
