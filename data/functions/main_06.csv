@@ -4248,7 +4248,7 @@ address,size,name,name_source,subsystem,status
 0x71006aa0f8,1892,behaviortree::CShakernautChaseTargetAction::refl_AddFields,reflection,ai/behaviortree,O
 0x71006aa85c,388,behaviortree::CShakernautChaseTargetAction::refl_InitClass,reflection,ai/behaviortree,O
 0x71006aa9e0,404,CShakernautChaseTargetAction_StartAndSetChaseRange,inferred,ai/behaviortree?,O
-0x71006aab74,3344,fn_71006aab74,unknown,ai/behaviortree?,U
+0x71006aab74,3344,fn_71006aab74,unknown,ai/behaviortree?,O
 0x71006ab884,96,fn_71006ab884,unknown,ai/behaviortree?,O
 0x71006ab8e4,196,fn_71006ab8e4,unknown,ai/behaviortree?,O
 0x71006ab9a8,28,behaviortree::CShakernautChaseTargetAction::refl_GetDynamicClass,reflection,ai/behaviortree,O

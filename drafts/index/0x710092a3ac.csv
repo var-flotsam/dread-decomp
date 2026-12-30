@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710092a3ac,1932,drafts/game/CMeleeComponent/CMeleeComponent_Perform_l92a3ac.cpp,control flow,22.4,374,lanea4,487 of 483 instructions; 454 equal lines; UnkSendAction fixed the four sends; left: how the start time is pick
+0x710092a3ac,1932,drafts/game/CMeleeComponent/CMeleeComponent_Perform_l92a3ac.cpp,control flow,13.8,416,rewrites-1,94.8% of the opcodes in order (93.8% before); left: how the start time is picked (+108 to +1a4): with a bool from both tracks and an inline UsesBig helper the shared block appears; but the four sends then sink into one; next: the sending helper so that they stay apart

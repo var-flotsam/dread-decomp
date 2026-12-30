@@ -1,6 +1,5 @@
 // CMeleeComponent's unit: carries out a melee hit on `actor`: updates the grab request, sends the owner's
 // animation the melee action (picked by the success tracks it plays), and does the follow-up.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
@@ -31,7 +30,8 @@ struct UnkGrabComponent_ovb0057;
 struct UnkGrabActor_ovb0057;
 struct UnkGrabRequest_ovb0057;
 struct UnkWeakTarget;
-UnkGrabRequest_ovb0057* CGrabComponent_FindRequestAcceptingActor(UnkGrabComponent_ovb0057* self, UnkGrabActor_ovb0057* other);
+UnkGrabRequest_ovb0057* CGrabComponent_FindRequestAcceptingActor(UnkGrabComponent_ovb0057* self,
+                                                                 UnkGrabActor_ovb0057* other);
 void CGrabComponent_SetTarget(UnkGrabComponent_ovb0057* self, UnkWeakTarget* target);
 char* fn_7100861048(char* p0);
 
@@ -107,6 +107,10 @@ struct UnkLife_l92a3ac {
 // The hash of the main track's name.
 static const u64 kMainTrack_l92a3ac = 0xf4061ff25a2163d6;
 
+static inline const CCharClassMeleeSuccessActionTrack* MeleeTrack(const UnkTrackQuery& query) {
+    return static_cast<const CCharClassMeleeSuccessActionTrack*>(query.result);
+}
+
 bool fn_710092a3ac(UnkMelee_l92a3ac* self, UnkActor* actor) {
     UnkVirtual_l92a3ac* listener = static_cast<UnkVirtual_l92a3ac*>(actor->field_0x258);
     UnkMeleeAI_l92a3ac* ai = static_cast<UnkMeleeAI_l92a3ac*>(actor->field_0x240);
@@ -118,8 +122,7 @@ bool fn_710092a3ac(UnkMelee_l92a3ac* self, UnkActor* actor) {
     if (ai) {
         sub = ai->field_0x1610;
         if (sub) {
-            bossAI = fn_710009d50c(sub->refl_GetDynamicClass(), CCharClassBossAIComponent::refl_GetClass()) ? sub
-                                                                                                           : nullptr;
+            bossAI = fn_710009d50c(sub->refl_GetDynamicClass(), CCharClassBossAIComponent::refl_GetClass()) ? sub : nullptr;
             hasSub = true;
         }
     }
@@ -141,31 +144,28 @@ bool fn_710092a3ac(UnkMelee_l92a3ac* self, UnkActor* actor) {
         fn_710117b08c(animation, &bigQuery);
         const CCharClassMeleeSuccessBigAIActionTrack* big =
             static_cast<const CCharClassMeleeSuccessBigAIActionTrack*>(bigQuery.result);
-        const CCharClassMeleeSuccessActionTrack* melee =
-            static_cast<const CCharClassMeleeSuccessActionTrack*>(meleeQuery.result);
-        // The action starts from the player's frame when the track keeps it.
-        const bool maintain = (!flag || !big) ? (melee && melee->bMaintainFrame) : big->bMaintainFrame;
+        bool maintain = MeleeTrack(meleeQuery) && MeleeTrack(meleeQuery)->bMaintainFrame;
+        if (flag && big)
+            maintain = big->bMaintainFrame;
         AnimTimeRef start = g_anim_time_ref_start;
         if (maintain)
             start = g_anim_time_ref_from_playing_frames;
         if (big && flag) {
             const u64 action = big->sAction.data->Key();
-            UnkSendAction(animation, action, kMainTrack_l92a3ac, 1, g_action_blend_time_default, start,
-                          AllLayers().bits);
-        } else if (melee) {
-            const u64 action = melee->sAction.data->Key();
-            UnkSendAction(animation, action, kMainTrack_l92a3ac, 1, g_action_blend_time_default, start,
-                          AllLayers().bits);
+            UnkSendAction(animation, action, kMainTrack_l92a3ac, 1, g_action_blend_time_default, start, AllLayers().bits);
+        } else if (MeleeTrack(meleeQuery)) {
+            const u64 action = MeleeTrack(meleeQuery)->sAction.data->Key();
+            UnkSendAction(animation, action, kMainTrack_l92a3ac, 1, g_action_blend_time_default, start, AllLayers().bits);
         } else {
             UnkOwnerPart_l92a3ac* shield = static_cast<UnkOwnerPart_l92a3ac*>(self->owner->field_0x208);
             if (shield && fn_71009e12d0(shield)) {
                 const u64 action = TableIds().field_0x968.data->Key();
                 UnkSendAction(animation, action, kMainTrack_l92a3ac, 1, g_action_blend_time_default, start,
-                          AllLayers().bits);
+                              AllLayers().bits);
             } else if (!shield->field_0xf9) {
                 const u64 action = TableIds().field_0x948.data->Key();
                 UnkSendAction(animation, action, kMainTrack_l92a3ac, 1, g_action_blend_time_default, start,
-                          AllLayers().bits);
+                              AllLayers().bits);
             }
         }
     }
@@ -175,9 +175,8 @@ bool fn_710092a3ac(UnkMelee_l92a3ac* self, UnkActor* actor) {
             listener, self->owner, request);
 
     if (bossAI) {
-        if (self->field_0x288->field_0x58 &&
-            !fn_710117b348(static_cast<UnkAnimationComponent*>(actor->field_0x220),
-                           CCharClassIgnoreAutoLockOnMeleeTrack::refl_GetClass())) {
+        if (self->field_0x288->field_0x58 && !fn_710117b348(static_cast<UnkAnimationComponent*>(actor->field_0x220),
+                                                            CCharClassIgnoreAutoLockOnMeleeTrack::refl_GetClass())) {
             UnkActor* owner = self->owner;
             UnkOwnerPart_l92a3ac* motion = static_cast<UnkOwnerPart_l92a3ac*>(owner->field_0x1f0);
             if (!(motion && motion->field_0xf9) ||
@@ -224,3 +223,5 @@ bool fn_710092a3ac(UnkMelee_l92a3ac* self, UnkActor* actor) {
     }
     return true;
 }
+
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
