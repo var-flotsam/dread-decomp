@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkPointTarget.h"
 #include "game/UnkStoredReflValue.h"
 #include "game/UnkTU2702.h"
@@ -36,18 +37,9 @@ struct UnkAutsniperMovement_l3d9e00 {
 };
 static_assert(__builtin_offsetof(UnkAutsniperMovement_l3d9e00, field_0xa0c) == 0xa0c, "layout");
 
-struct UnkAutsniperOwner_l3d9e00 {
-    u8 pad_0x0[0x1f0];
-    ReflectedObject* movement;  // 0x1f0
-    u8 pad_0x1f8[0x48];
-    ReflectedObject* ai;  // 0x240
-    u8 pad_0x248[0x50];
-    void* navigation;  // 0x298
-};
-
 struct UnkChangeAutsniperDir_l3d9e00 {
     u8 pad_0x0[0x18];
-    UnkAutsniperOwner_l3d9e00* owner;  // 0x18
+    UnkActor* owner;  // 0x18
 };
 
 // The parameter block's options: a value and whether it was given.
@@ -138,10 +130,10 @@ static inline Vector3 Reversed_l3d9e00(const Vector3& v) {
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71003d9e00(UnkChangeAutsniperDir_l3d9e00* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    ReflectedObject* ai = self->owner->ai;
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (!ai || !IsA_l3d9e00<fn_71003da2e0>(ai))
         return;
-    ReflectedObject* object = self->owner->movement;
+    ReflectedObject* object = static_cast<ReflectedObject*>(self->owner->field_0x1f0);
     if (object && !IsA_l3d9e00<fn_71010c74e0>(object))
         object = nullptr;
     if (fn_71010cc3a4(object) != 1)
@@ -178,6 +170,6 @@ void fn_71003d9e00(UnkChangeAutsniperDir_l3d9e00* self) {
     if (flipped)
         facing = Reversed_l3d9e00(Direction_l3d9e00(movement));
     params.SetDirection(facing);
-    if (void* navigation = self->owner->navigation)
+    if (void* navigation = self->owner->field_0x298)
         fn_71006f4b0c(navigation, &params, 1);
 }

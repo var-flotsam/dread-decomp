@@ -12,6 +12,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTypedValue.h"
@@ -77,24 +78,9 @@ struct UnkPatrolMovement_l38bca4 {
     f32 y;  // 0x978
 };
 
-struct UnkPatrolOwner_l38bca4 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-    u8 pad_0x68[0x1f0 - 0x68];
-    base::reflection::ReflectedObject* movement;  // 0x1f0
-    u8 pad_0x1f8[0x20];
-    UnkPatrolBody_l38bca4* body;  // 0x218
-    u8 pad_0x220[0x78];
-    UnkPatrolNav_l38bca4* navigation;  // 0x298
-};
-
 struct UnkPatrol_l38bca4 {
     u8 pad_0x0[0x18];
-    UnkPatrolOwner_l38bca4* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x10];
     UnkPatrolAI_l38bca4* ai;  // 0x30
     u8 pad_0x38[0x18];
@@ -147,8 +133,8 @@ static inline bool Near_l38bca4(const Vector3& a, const Vector3& b) {
     return Near_l38bca4(a.x, b.x) && Near_l38bca4(a.y, b.y) && Near_l38bca4(a.z, b.z);
 }
 
-static inline Vector3 Position_l38bca4(const UnkPatrolOwner_l38bca4* owner) {
-    return Vector3(owner->x, owner->y, owner->z);
+static inline Vector3 Position_l38bca4(const UnkActor* owner) {
+    return Vector3(owner->field_0x44, owner->field_0x54, owner->field_0x64);
 }
 
 static inline f32 DistanceSq_l38bca4(const Vector3& a, const Vector3& b) {
@@ -164,10 +150,11 @@ static inline f32 LengthSq_l38bca4(const Vector3& v) {
 }
 
 // Whether the owner's navigation follows a path of kind 5.
-static inline bool OnPathOfKind5_l38bca4(const UnkPatrolOwner_l38bca4* owner) {
-    if (!owner || !owner->navigation || !owner->navigation->record || !owner->navigation->record->entry)
+static inline bool OnPathOfKind5_l38bca4(const UnkActor* owner) {
+    if (!owner || !owner->field_0x298 || !static_cast<UnkPatrolNav_l38bca4*>(owner->field_0x298)->record ||
+        !static_cast<UnkPatrolNav_l38bca4*>(owner->field_0x298)->record->entry)
         return false;
-    return owner->navigation->record->entry->kind->kind == 5;
+    return static_cast<UnkPatrolNav_l38bca4*>(owner->field_0x298)->record->entry->kind->kind == 5;
 }
 
 // Sets the state for a target out of the patrol's range (3) or in it (2), where +0x99 also sets +0xa5.
@@ -184,7 +171,8 @@ static inline void SetRange_l38bca4(UnkPatrol_l38bca4* self, bool out) {
 
 u32 fn_710038bca4(UnkPatrol_l38bca4* self, f32 dt) {
     if (self->field_0xc8 && self->state == 2 &&
-        !Near_l38bca4(self->owner->body->Facing(), self->owner->body->direction))
+        !Near_l38bca4(static_cast<UnkPatrolBody_l38bca4*>(self->owner->field_0x218)->Facing(),
+                      static_cast<UnkPatrolBody_l38bca4*>(self->owner->field_0x218)->direction))
         return 2;
     UnkPatrolAI_l38bca4* ai = self->ai;
     if (!ai)
@@ -232,7 +220,8 @@ u32 fn_710038bca4(UnkPatrol_l38bca4* self, f32 dt) {
                                   reinterpret_cast<UnkBigFistKind_ovb0050*>(&wanted),
                                   reinterpret_cast<UnkBigFistLimit_ovb0050*>(&first),
                                   reinterpret_cast<UnkBigFistLimit_ovb0050*>(&second))) {
-                    base::reflection::ReflectedObject* object = self->owner->movement;
+                    base::reflection::ReflectedObject* object =
+                        static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x1f0);
                     if (object)
                         object = fn_710009d50c(object->refl_GetDynamicClass(), fn_71010c74e0()) ? object : nullptr;
                     auto* movement = reinterpret_cast<UnkPatrolMovement_l38bca4*>(object);

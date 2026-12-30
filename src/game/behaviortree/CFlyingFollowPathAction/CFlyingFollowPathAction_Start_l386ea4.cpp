@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBreakableTarget.h"
 #include "game/UnkFollowPathRequest.h"
 #include "game/UnkTU1730.h"
@@ -122,18 +123,9 @@ struct UnkFlyingAI_l386ea4 {
 };
 static_assert(__builtin_offsetof(UnkFlyingAI_l386ea4, path_index) == 0x13b8, "layout");
 
-struct UnkFlyingActor_l386ea4 {
-    u8 pad_0x0[0x218];
-    UnkFlyingMover_l386ea4* movement;  // 0x218
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x18];
-    UnkFlyingAI_l386ea4* ai;  // 0x240
-};
-static_assert(__builtin_offsetof(UnkFlyingActor_l386ea4, ai) == 0x240, "layout");
-
 struct UnkFlyingFollow_l386ea4 {
     u8 pad_0x0[0x18];
-    UnkFlyingActor_l386ea4* actor;  // 0x18
+    UnkActor* actor;  // 0x18
     u8 pad_0x20[0x10];
     u8* path;        // 0x30
     u32 path_index;  // 0x38
@@ -169,7 +161,7 @@ void fn_7100386ea4(UnkFlyingFollow_l386ea4* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
     self->finished = false;
     self->elapsed = 0.0f;
-    UnkAnimationComponent* animation = self->actor->animation;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->actor->field_0x220);
     self->field_0x50 = true;
     if (animation && self->bShouldSetPatrolAnim) {
         u64 key = self->name->key;
@@ -181,7 +173,7 @@ void fn_7100386ea4(UnkFlyingFollow_l386ea4* self) {
         self->field_0x50 = track->name == self->name;
     }
 
-    UnkFlyingAI_l386ea4* ai = self->actor->ai;
+    UnkFlyingAI_l386ea4* ai = static_cast<UnkFlyingAI_l386ea4*>(self->actor->field_0x240);
     if (!ai)
         return;
     auto* navigation =
@@ -192,7 +184,7 @@ void fn_7100386ea4(UnkFlyingFollow_l386ea4* self) {
             nav_class = static_cast<UnkFlyingNavClass_l386ea4*>(
                 fn_710009d50c(object->refl_GetDynamicClass(), fn_71006f5fbc()) ? object : nullptr);
     }
-    UnkFlyingMover_l386ea4* mover = self->actor->movement;
+    UnkFlyingMover_l386ea4* mover = static_cast<UnkFlyingMover_l386ea4*>(self->actor->field_0x218);
     if (!mover)
         return;
     ReflectedObject* object = mover->char_class;
@@ -216,7 +208,7 @@ void fn_7100386ea4(UnkFlyingFollow_l386ea4* self) {
         request.path.Set(reinterpret_cast<u64>(self->path));
         self->callback.context = self;
         self->callback.function = reinterpret_cast<void*>(fn_7100387f88);
-        request.path_index.Set(self->actor->ai->path_index);
+        request.path_index.Set(static_cast<UnkFlyingAI_l386ea4*>(self->actor->field_0x240)->path_index);
         request.speed.Set(self->speed);
         request.acceleration.Set(self->fAcceleration);
         request.field_0x139.Set(true);
@@ -236,7 +228,7 @@ void fn_7100386ea4(UnkFlyingFollow_l386ea4* self) {
         self->callback.context = self;
         self->callback.function = reinterpret_cast<void*>(fn_7100387f88);
         request.path.Set(reinterpret_cast<u64>(self->path));
-        request.path_index.Set(self->actor->ai->path_index);
+        request.path_index.Set(static_cast<UnkFlyingAI_l386ea4*>(self->actor->field_0x240)->path_index);
         request.speed.Set(self->speed);
         request.hare_distance.Set(self->fHareDistance);
         request.acceleration.Set(self->fAcceleration);

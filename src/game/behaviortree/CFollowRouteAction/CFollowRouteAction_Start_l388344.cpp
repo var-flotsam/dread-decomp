@@ -2,6 +2,7 @@
 // navigation a kind-7 parameter block aimed at the route target's path.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU365.h"
 #include "game/behaviortree/CGoToWallFronPathAction.h"
 #include "game_s2/UnkParams7.h"
@@ -26,22 +27,17 @@ struct UnkRouteAI_l388344 {
     u32 field_0x13b8;
 };
 
-struct UnkRouteOwner_l388344 {
-    u8 pad_0x0[0x240];
-    UnkRouteAI_l388344* ai;  // 0x240
-};
-
 struct UnkFollowRouteAction_l388344 {
     u8 pad_0x0[0x18];
-    UnkRouteOwner_l388344* owner;  // 0x18
+    UnkActor* owner;  // 0x18
 };
 
 // CLEANUP(steering): fixed-store: the parameter block's zeroed runs written as single wide stores
 void fn_7100388344(UnkFollowRouteAction_l388344* self) {
-    UnkRouteOwner_l388344* owner = self->owner;
+    UnkActor* owner = self->owner;
     if (!owner)
         return;
-    UnkRouteAI_l388344* ai = owner->ai;
+    UnkRouteAI_l388344* ai = static_cast<UnkRouteAI_l388344*>(owner->field_0x240);
     if (!ai)
         return;
     UnkNavigation* navigation = fn_71010fccf8(reinterpret_cast<UnkAIComponent*>(ai));

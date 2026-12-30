@@ -2,6 +2,7 @@
 // (+0x18), its +0x298 object and that one's +0xb0 slot, the state word (+0x10) of the current
 // entry's record; 2 is passed through, anything else (or a missing link) gives 6.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkActor.h"
 #include "types.h"
 
 struct UnkRecord857 {
@@ -23,18 +24,13 @@ struct UnkInner857 {
     UnkSlot857* slot;  // 0xb0
 };
 
-struct UnkOwner857 {
-    u8 pad_0x0[0x298];
-    UnkInner857* inner;  // 0x298
-};
-
 struct UnkAction857 {
     u8 pad_0x0[0x18];
-    UnkOwner857* owner;  // 0x18
+    UnkActor* owner;  // 0x18
 };
 
 static inline s32 GetCurrentState857(const UnkAction857* self) {
-    UnkSlot857* slot = self->owner->inner->slot;
+    UnkSlot857* slot = static_cast<UnkInner857*>(self->owner->field_0x298)->slot;
     if (slot == nullptr || slot->entry == nullptr)
         return 0;
     return slot->entry->record->state;

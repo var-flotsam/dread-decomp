@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/behaviortree/CEmmyPatrolAction.h"
 #include "game/behaviortree/CEmmyStateAction.h"
 #include "game_s2/UnkParams.h"
@@ -61,16 +62,9 @@ static_assert(__builtin_offsetof(UnkEmmyAI_l51575c, patrol) == 0x146d0, "layout"
 
 struct UnkPatrolComponent_l51575c;  // a component of the actor, whatever its class
 
-struct UnkPatrolOwner_l51575c {
-    u8 pad_0x0[0x240];
-    UnkPatrolComponent_l51575c* ai;  // 0x240
-    u8 pad_0x248[0x50];
-    void* navigation;  // 0x298
-};
-
 struct UnkPatrolBase_l51575c {
     u8 pad_0x0[0x18];
-    UnkPatrolOwner_l51575c* owner;
+    UnkActor* owner;
     u8 pad_0x20[0xc];
     s32 field_0x2c;
     u8 pad_0x30[8];
@@ -94,7 +88,7 @@ static inline bool IsEmmy_l51575c(UnkPatrolComponent_l51575c* ai) {
 // CLEANUP(steering): fixed-store: the parameter block built inline, its first members zeroed in one run
 void fn_710051575c(UnkPatrolBase_l51575c* self, u32 arg) {
     fn_710051db44(reinterpret_cast<UnkComponent_71005174e0*>(self), arg);
-    UnkPatrolComponent_l51575c* component = self->owner->ai;
+    UnkPatrolComponent_l51575c* component = static_cast<UnkPatrolComponent_l51575c*>(self->owner->field_0x240);
     if (IsEmmy_l51575c(component)) {
         UnkEmmyPatrolData_l51575c* patrol = reinterpret_cast<UnkEmmyAI_l51575c*>(component)->PatrolData();
         patrol->field_0x98.store(nullptr, std::memory_order_relaxed);
@@ -104,7 +98,7 @@ void fn_710051575c(UnkPatrolBase_l51575c* self, u32 arg) {
             self->watch = nullptr;
         }
     }
-    if (void* navigation = self->owner->navigation) {
+    if (void* navigation = self->owner->field_0x298) {
         UnkParams params;
         __builtin_memset(params.field_0x8, 0, 13);
         params.field_0x30 = 0;
@@ -123,7 +117,7 @@ void fn_710051575c(UnkPatrolBase_l51575c* self, u32 arg) {
     self->field_0x2c = -1;
     self->field_0xa8 = 0;
     self->field_0xd0 = 0;
-    UnkPatrolComponent_l51575c* emmy = self->owner->ai;
+    UnkPatrolComponent_l51575c* emmy = static_cast<UnkPatrolComponent_l51575c*>(self->owner->field_0x240);
     if (IsEmmy_l51575c(emmy))
         reinterpret_cast<UnkEmmyAI_l51575c*>(emmy)->PatrolData()->nodes.Clear();
 }

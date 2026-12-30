@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmyPatrolAction.h"
 #include "types.h"
@@ -17,14 +18,9 @@ struct UnkEmmySearchingAI_A3_b64 {
     f32 field_0x14c10;
 };
 
-struct UnkEmmySearchingOwner_A3_b64 {
-    u8 pad_0x0[0x240];
-    UnkEmmySearchingAI_A3_b64* ai;
-};
-
 struct UnkEmmySearchingAction_A3_b64 {
     u8 pad_0x0[0x18];
-    UnkEmmySearchingOwner_A3_b64* owner;
+    UnkActor* owner;
     u8 pad_0x20[0x160 - 0x20];
     f32 field_0x160;
 };
@@ -33,7 +29,7 @@ struct UnkPatrolUpdate_l515904;
 s32 fn_7100515904(UnkPatrolUpdate_l515904* self, f32 dt);
 
 void fn_7100516964(UnkEmmySearchingAction_A3_b64* self, f32 dt) {
-    UnkEmmySearchingAI_A3_b64* ai = self->owner->ai;
+    UnkEmmySearchingAI_A3_b64* ai = static_cast<UnkEmmySearchingAI_A3_b64*>(self->owner->field_0x240);
     if (ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934())) {
         f32* time = &ai->field_0x14c10;
         if (*time > 0.0f) {

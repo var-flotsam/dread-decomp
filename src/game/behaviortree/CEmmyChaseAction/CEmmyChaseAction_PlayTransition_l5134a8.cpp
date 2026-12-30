@@ -10,6 +10,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CAnimationComponent.h"
 #include "game/CBlackboard.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTrackRecord_ovb0082.h"
 #include "game/UnkTypedValue.h"
@@ -27,16 +28,9 @@ struct UnkChaseAI_l5134a8 {
     CBlackboard blackboard;  // 0x1260
 };
 
-struct UnkChaseOwner_l5134a8 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x240 - 0x228];
-    UnkChaseAI_l5134a8* ai;  // 0x240
-};
-
 struct UnkChaseAction_l5134a8 {
     u8 pad_0x0[0x18];
-    UnkChaseOwner_l5134a8* owner;  // 0x18
+    UnkActor* owner;  // 0x18
 };
 
 // The typed value lives in the caller's frame for the whole function: the original gives it its own slot.
@@ -55,8 +49,8 @@ void fn_71005134a8(UnkChaseAction_l5134a8* self) {
     UnkTypedValue v;
     if (!self->owner)
         return;
-    UnkAnimationComponent* animation = self->owner->animation;
-    UnkChaseAI_l5134a8* ai = self->owner->ai;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
+    UnkChaseAI_l5134a8* ai = static_cast<UnkChaseAI_l5134a8*>(self->owner->field_0x240);
     if (!animation || !ai)
         return;
 

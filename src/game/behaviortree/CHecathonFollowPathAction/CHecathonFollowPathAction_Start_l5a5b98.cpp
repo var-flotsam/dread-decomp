@@ -7,6 +7,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/UnkFollowPathRequest.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CFlyingFollowPathAction.h"
@@ -120,28 +121,21 @@ struct UnkHecathonAI_l5a5b98 : ReflectedObject {
     UnkPathState_l5a5b98 path_state;  // 0x14718
 };
 
-struct UnkOwner_l5a5b98 {
-    u8 pad_0x0[0x240];
-    ReflectedObject* ai;  // 0x240
-    u8 pad_0x248[0x298 - 0x248];
-    void* navigation;  // 0x298
-};
-
 struct UnkHecathonFollowPath_l5a5b98 {
     u8 pad_0x0[0x18];
-    UnkOwner_l5a5b98* owner;  // 0x18
+    UnkActor* owner;  // 0x18
 };
 
 void fn_71005a5b98(UnkHecathonFollowPath_l5a5b98* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    auto* component = static_cast<UnkHecathonAI_l5a5b98*>(self->owner->ai);
+    auto* component = static_cast<UnkHecathonAI_l5a5b98*>(self->owner->field_0x240);
     if (!component)
         return;
     bool is_hecathon = fn_710009d50c(component->refl_GetDynamicClass(), fn_71005a7e74());
     UnkHecathonAI_l5a5b98* ai = is_hecathon ? component : nullptr;
     if (!is_hecathon)
         return;
-    void* navigation = self->owner->navigation;
+    void* navigation = self->owner->field_0x298;
     if (!navigation)
         return;
 
