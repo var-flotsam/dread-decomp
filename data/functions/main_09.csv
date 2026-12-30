@@ -1198,7 +1198,7 @@ address,size,name,name_source,subsystem,status
 0x71009265e0,660,fn_71009265e0,unknown,game/components?,O
 0x7100926874,556,fn_7100926874,unknown,game/components?,m
 0x7100926aa0,564,CMaterialFXComponent_AddOrReplaceColorChange,inferred,game/components?,O
-0x7100926cd4,496,fn_7100926cd4,unknown,game/components?,U
+0x7100926cd4,496,fn_7100926cd4,unknown,game/components?,O
 0x7100926ec4,720,fn_7100926ec4,unknown,game/components?,O
 0x7100927194,64,fn_7100927194,unknown,game/components?,O
 0x71009271d4,240,fn_71009271d4,unknown,game/components?,O

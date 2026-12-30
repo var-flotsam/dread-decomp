@@ -274,6 +274,7 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x7100438b48,a3:5f159966d5b04122b7acb6be519ee2ae,tested,13,tested (symbolic proof refused: events: the block at +0x38; the stores before call or barrier 1: the stores di,,
 0x710043a4ac,a3:440e163319f9d232323fe18fadfb0e3a,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x710043f9cc,a3:7a17b43cf840ab57bf75ca89482d1fbf,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
+0x7100449944,a3:70ad24fe4ac1a3977abdcf1259f8507c,proved,14,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: pas,walk,pass
 0x710044ff4c,a3:a6e6f26ef6564611f2e39dce6256f0a4,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x710045a2fc,a3:17fe8879c47ed899b084a7378cc17c03,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x710045b078,a3:c6adece13e112479497c42b8047fe9e0,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass

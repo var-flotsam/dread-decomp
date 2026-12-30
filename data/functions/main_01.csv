@@ -3398,7 +3398,7 @@ address,size,name,name_source,subsystem,status
 0x71001a7bfc,460,fn_71001a7bfc,unknown,msapi?,O
 0x71001a7dc8,392,fn_71001a7dc8,unknown,msapi?,O
 0x71001a7f50,356,fn_71001a7f50,unknown,msapi?,O
-0x71001a80b4,696,fn_71001a80b4,unknown,msapi?,U
+0x71001a80b4,696,fn_71001a80b4,unknown,msapi?,O
 0x71001a836c,1164,fn_71001a836c,unknown,msapi?,O
 0x71001a87f8,68,fn_71001a87f8,unknown,msapi?,O
 0x71001a883c,340,fn_71001a883c,unknown,msapi?,O

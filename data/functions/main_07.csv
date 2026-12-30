@@ -818,7 +818,7 @@ address,size,name,name_source,subsystem,status
 0x71007253b8,600,fn_71007253b8,unknown,game/components?,O
 0x7100725610,436,CBillboardCollisionComponent_RemoveEntry,inferred,game/components?,O
 0x71007257c4,740,fn_71007257c4,unknown,game/components?,O
-0x7100725aa8,536,fn_7100725aa8,unknown,game/components?,U
+0x7100725aa8,536,fn_7100725aa8,unknown,game/components?,O
 0x7100725cc0,180,CBillboardCollisionComponent_MoveMappedKeyCountToId,inferred,game/components?,O
 0x7100725d74,952,fn_7100725d74,unknown,game/components?,O
 0x710072612c,704,fn_710072612c,unknown,game/components?,m
