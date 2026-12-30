@@ -291,7 +291,7 @@ void fn_710096aadc(UnkRecord_aadc* out, UnkCapture_aadc* capture) {
 
 // ---- eee8 ----
 struct UnkVec3;
-void fn_710096dfb8(char* self, u32 flag);
+void fn_710096dfb8(char* self, bool keep_place);
 
 struct UnkAI_eee8 {
     void** vtable;
@@ -373,7 +373,7 @@ void fn_710096eee8(UnkUnit1442Step* self) {
         u32 t = self->field_0x128;
         self->field_0x128 = self->field_0x12c;
         self->field_0x12c = t;
-        fn_710096dfb8(reinterpret_cast<char*>(self), 0);
+        fn_710096dfb8(reinterpret_cast<char*>(self), false);
     }
     fn_710096cdec(reinterpret_cast<char*>(self), false);
     if (UnkAI_eee8* ai = self->owner->ai)

@@ -10,6 +10,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkPolygon2D_l96e728.h"
 #include "game/UnkTU1442.h"
 #include "game/UnkXformNode.h"
 #include "game/malloc.h"
@@ -18,26 +19,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
-
-struct UnkPolygonVertex_l96e728 {
-    CVector2D pos;
-    f32 field_0x8;
-};
-
-struct UnkPolygon2D_l96e728 {
-    UnkPolygonVertex_l96e728* vertices;
-    u32 count;
-    u8 unk_0xc[0x20];
-    u8 closed;  // 0x2c
-
-    u32 EdgeCount() const { return count - (!closed & (count != 0)); }
-    // Edge `i`: from its vertex to the next one, wrapping to the first.
-    UnkSegment2D Edge(u32 i) const {
-        return UnkSegment2D(vertices[i].pos, (i + 1 == count ? vertices : &vertices[i + 1])->pos);
-    }
-};
-
-UnkSegment2D fn_710096e728(const UnkPolygon2D_l96e728* polygon, u32 i, bool forward);
 
 // Whether an edge comes after edge `i` of the polygon, or before it when not `forward`.
 static inline bool HasNextEdge_l96dfb8(const UnkPolygon2D_l96e728& polygon, u32 i, bool forward) {
@@ -100,7 +81,7 @@ static inline void CopyWords_l96dfb8(CVector2D& to, const CVector2D& from) {
 }
 
 // The joint between an edge leading in `direction` and the next edge, by that edge's normal.
-static inline u32 GetJoint_l96dfb8(const CVector2D& direction, const CVector2D& normal) {
+inline u32 GetJoint_l96dfb8(const CVector2D& direction, const CVector2D& normal) {
     f32 dot = normal.x * direction.x + normal.y * direction.y;
     if (fabsf(dot) <= 0.001f)
         return Joint_Straight;
@@ -147,12 +128,12 @@ static_assert(__builtin_offsetof(UnkWalker_l96dfb8, ahead) == 0x12c, "UnkWalker_
 
 // The edge's normal, or for an edge without length the actor's up axis.
 static inline CVector2D* GetEdgeNormal_l96dfb8(UnkWalker_l96dfb8* self, CVector2D* result) {
-    if (IsNear_l96dfb8(fn_7100125fbc(self->Segment()), 0.0f)) {
+    if (!IsNear_l96dfb8(fn_7100125fbc(self->Segment()), 0.0f)) {
+        new (result) UnkVec2Result(fn_7100125e78(self->Segment()));
+    } else {
         const base::math::Matrix44& m = self->owner->xform.GetMatrix();
         Vector3 up(m.m[1], m.m[5], m.m[9]);
         fn_710007b430(result, reinterpret_cast<const CVector3D*>(&up));
-    } else {
-        new (result) UnkVec2Result(fn_7100125e78(self->Segment()));
     }
     return result;
 }

@@ -1203,7 +1203,7 @@ address,size,name,name_source,subsystem,status
 0x7100438b14,52,fn_7100438b14,unknown,game/ai?,O
 0x7100438b48,192,fn_7100438b48,unknown,game/ai?,m
 0x7100438c08,56,fn_7100438c08,unknown,game/ai?,O
-0x7100438c40,3856,fn_7100438c40,unknown,game/ai?,U
+0x7100438c40,3856,fn_7100438c40,unknown,game/ai?,O
 0x7100439b50,136,fn_7100439b50,unknown,game/ai?,O
 0x7100439bd8,328,CChozoCommanderPowerPulseAttack_GetAttackPosKeepingMinDistToWall,inferred,game/ai?,O
 0x7100439d20,28,CChozoCommanderPowerPulseAttack::refl_GetDynamicClass,reflection,game/ai,O

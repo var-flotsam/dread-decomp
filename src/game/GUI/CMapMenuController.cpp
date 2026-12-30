@@ -2,27 +2,41 @@
 // menu's markers. Each marker of the current map (a record keyed by a string id) gets its widget
 // (fn_7100b4190c), shown when the blackboard section of the current map says so, scaled with the
 // map's zoom and placed at its position on the map, anchored on the side it points to.
+// fn_7100b4190c returns the label kept for an id, or makes one (digital_big font, the marker kind's
+// name and its gamma-corrected colour) and keeps it.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include <math.h>
 #include <new>
 
 #include "base/core/CAsset.h"
+#include "base/global/CRntString.h"
+#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "base/math/UnkOneVector3.h"
 #include "base/reflection/UnkReflStatics.h"
-#include "game/UnkMapMenuController.h"
-#include "game/UnkTU782.h"
 #include "game/CBlackboard.h"
 #include "game/CUsableComponent.h"
+#include "game/GUI/CDisplayObjectContainer.h"
+#include "game/GUI/CLabel.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
-#include "game/UnkTU1689.h"
-#include "game/UnkTU2566.h"
-#include "game/UnkTU2747.h"
-#include "types.h"
+#include "game/UnkGuiRoot.h"
 #include "game/UnkMapData.h"
+#include "game/UnkMapMenuController.h"
+#include "game/UnkTU1689.h"
+#include "game/UnkTU2564.h"
+#include "game/UnkTU2566.h"
+#include "game/UnkTU2744.h"
+#include "game/UnkTU2747.h"
+#include "game/UnkTU782.h"
+#include "game/UnkTunableLabelView_b0266.h"
+#include "../../game_s7/UnkGuiS7.h"
+#include "types.h"
 
 using base::global::CStrId;
+using base::global::StrIdBase;
 
 // The GUI objects and their 2D values (as src/game_s7/UnkGuiS7.h names them).
 using UnkGuiObj = UnkGuiDisplayObject;
@@ -113,10 +127,7 @@ UnkGuiObj* fn_7100b4190c(UnkMapMenuController* self, const CStrId* key, CStrId n
 // 16 bytes, the name's string first, then the owner (declared in game/UnkTU782.h).
 
 // Lays out the markers of the current map.
-// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: register allocation and scheduling: the original knows fn_7100b4190c (its
-// unit neighbour) leaves the name it is passed alone, so it keeps that name's string in a register
-// for the release instead of reloading it, spills the blackboard pointer instead, and selects the
-// horizontal side of a flat marker where ours branches.
+// NON_MATCHING(minor): registers: the marker iterator's key and element pointers are in x9 and x8, in the original in x8 and x9.
 void fn_7100b414f8(UnkMapMenuController* self) {
     UnkMapData* map = fn_7100e8d8b0();
     if (fn_7100e94214())
@@ -158,22 +169,40 @@ void fn_7100b414f8(UnkMapMenuController* self) {
         u32 h;
         u32 v;
         f32 dy = m->y1 - m->y0;
+        UnkVec2f value;  // the scale, then the position
         if (dy == 0.0f) {
-            x = m->x1;
             v = 3;
-            y = m->y1 + 200.0f;
-            h = x - m->x0 > 0.0f ? 3 : 2;
+            if (m->x1 - m->x0 > 0.0f) {
+                h = 3;
+                x = m->x1;
+                y = m->y1 + 200.0f;
+            } else {
+                h = 2;
+                x = m->x1;
+                y = m->y1 + 200.0f;
+            }
         } else {
-            x = m->x1;
-            v = dy > 0.0f ? 3 : 2;
-            y = (dy > 0.0f ? 200.0f : -200.0f) + m->y1;
+            if (dy > 0.0f) {
+                v = 3;
+                x = m->x1;
+                y = m->y1 + 200.0f;
+            } else {
+                v = 2;
+                x = m->x1;
+                y = m->y1 - 200.0f;
+            }
             h = 1;
         }
         fn_71011d0088(widget, 1);
         f32 scale = 2.6f / map->zoom;
-        f32 s = scale <= 0.33f ? 0.33f : (scale > 5.5f ? 5.5f : scale);
-        UnkVec2f size = {s, s};
-        fn_71011cfdb8(widget, &size);
+        if (scale <= 0.33f) {
+            value = UnkVec2f{0.33f, 0.33f};
+        } else if (scale > 5.5f) {
+            value = UnkVec2f{5.5f, 5.5f};
+        } else {
+            value = UnkVec2f{scale, scale};
+        }
+        fn_71011cfdb8(widget, &value);
         f32 u = (x - map->bounds[0]) / width;
         f32 w = (y - map->bounds[1]) / height;
         u32 anchor;
@@ -189,8 +218,148 @@ void fn_7100b414f8(UnkMapMenuController* self) {
         fn_71011ed018(static_cast<UnkGuiLabel*>(widget), anchor);
         w = v == 2 ? 1.0f - w : w;
         fn_71011ed084(widget, (v != 2) << 1);
-        UnkVec2f pos = {u, w};
-        fn_71011cde64(widget, &pos, h, v);
+        value.x = u;
+        value.y = w;
+        fn_71011cde64(widget, &value, h, v);
         fn_71011cd5a0(widget);
     }
+}
+
+struct UnkStruct_71011ebdb4;
+struct UnkDisplayObject_l1d93e4;
+
+struct UnkLabelMap_lb4190c;
+void fn_7100b487e4(UnkLabelMap_lb4190c* self, u32 capacity);
+
+// Labels by id: the labels and their ids side by side.
+struct UnkLabelMap_lb4190c {
+    UnkGuiDisplayObject** values;  // 0x0
+    CStrId* keys;                  // 0x8
+    u32 count;                     // 0x10
+    u32 capacity;                  // 0x14
+    u32 step;                      // 0x18
+
+    UnkGuiDisplayObject** Find(const CStrId& key) {
+        for (u64 i = 0; i < count; ++i) {
+            if (keys[i].data == key.data)
+                return &values[i];
+        }
+        return &values[count];
+    }
+
+    UnkGuiDisplayObject*& Add(const CStrId& key, UnkGuiDisplayObject* value) {
+        if (count == capacity)
+            fn_7100b487e4(this, step + count);
+        new (&keys[count]) CStrId(key);
+        values[count] = value;
+        u32 n = ++count;
+        UnkGuiDisplayObject** end = &values[n];
+        return n ? end[-1] : values[0];
+    }
+};
+
+struct UnkMapMenuController_lb4190c {
+    u8 pad_0x0[0x398];
+    UnkLabelMap_lb4190c labels;  // 0x398
+};
+
+struct UnkColor4_lb4190c {
+    f32 r, g, b, a;
+};
+
+static inline const base::math::CVector3D* MarkerColors_lb4190c() {
+    return reinterpret_cast<const base::math::CVector3D*>(&g_tunable_minimap_manager);
+}
+
+// The colour of a marker kind: one of nine kinds picks its entry of the table.
+static inline const base::math::CVector3D* MarkerColor_lb4190c(const CStrId& kind) {
+    const void* type = kind.data;
+    if (type == g_unk_71727c7fe8.data)
+        return &MarkerColors_lb4190c()[46];
+    if (type == g_unk_71727c7ff0.data)
+        return &MarkerColors_lb4190c()[47];
+    if (type == g_unk_71727c7ff8.data)
+        return &MarkerColors_lb4190c()[48];
+    if (type == g_unk_71727c8000.data)
+        return &MarkerColors_lb4190c()[49];
+    if (type == g_unk_71727c8008.data)
+        return &MarkerColors_lb4190c()[50];
+    if (type == g_unk_71727c8010.data)
+        return &MarkerColors_lb4190c()[51];
+    if (type == g_unk_71727c8018.data)
+        return &MarkerColors_lb4190c()[52];
+    if (type == g_unk_71727c8020.data)
+        return &MarkerColors_lb4190c()[53];
+    return type == g_unk_71727c8028.data ? &MarkerColors_lb4190c()[54] : &g_vector3d_one;
+}
+
+// The name shown for a marker kind; an unknown kind shows itself.
+static inline const StrIdBase& MarkerName_lb4190c(const CStrId& kind) {
+    if (kind.data == g_unk_71727c7fe8.data)
+        return g_unk_7172763cc8;
+    if (kind.data == g_unk_71727c7ff0.data)
+        return g_unk_7172763cd0;
+    if (kind.data == g_unk_71727c7ff8.data)
+        return g_unk_7172763cd8;
+    if (kind.data == g_unk_71727c8000.data)
+        return g_unk_7172763ce0;
+    if (kind.data == g_unk_71727c8008.data)
+        return g_unk_7172763ce8;
+    if (kind.data == g_unk_71727c8010.data)
+        return g_unk_7172763cf0;
+    if (kind.data == g_unk_71727c8018.data)
+        return g_unk_7172763cf8;
+    if (kind.data == g_unk_71727c8020.data)
+        return g_unk_7172763d00;
+    if (kind.data == g_unk_71727c8028.data)
+        return g_unk_7172763d08;
+    if (kind.data == &g_string_pool->empty)
+        return CStrId::Empty();
+    return kind;
+}
+
+// Makes the label for an id and keeps it; returns its slot.
+static inline UnkGuiDisplayObject*& Create_lb4190c(UnkMapMenuController_lb4190c* self, const CStrId* id,
+                                                   const CStrId* kind) {
+    const base::math::CVector3D* color = MarkerColor_lb4190c(*kind);
+    f32 r = color->x;
+    f32 g = color->y;
+    f32 b = color->z;
+    f32 gamma_r = powf(r, 1.0f / 2.2f);
+    f32 gamma_g = powf(g, 1.0f / 2.2f);
+    f32 gamma_b = powf(b, 1.0f / 2.2f);
+    UnkColor4_lb4190c gamma = {gamma_r, gamma_g, gamma_b, 1.0f};
+
+    UnkGuiRoot* root = g_unk_717271e8f8;
+    auto* label = static_cast<UnkGuiDisplayObject*>(AllocateObject(0x340, 0xc));
+    fn_71011ebdb4(reinterpret_cast<UnkStruct_71011ebdb4*>(label));
+    if (label) {
+        label->vf_0x18();
+        auto* v = reinterpret_cast<UnkTunableLabelView_b0266*>(label);
+        v->name = *id;
+        if (!v->field_0x187 &&
+            (v->field_0x188 || v->field_0x184 ||
+             (fn_71011cde14(label)->field_0x3c && (fn_71011ceac0(label) || fn_71011ceb34(label)))))
+            fn_71011b5598(root, label);
+    }
+    fn_71011cde44(label, 2);
+    {
+        CStrId font("digital_big", true);
+        CLabel_SetFont(static_cast<UnkGuiLabel*>(label), font);
+    }
+    const StrIdBase& name = MarkerName_lb4190c(*kind);
+    ++name.data->reads;
+    fn_71011ec424(label, name.data->string);
+    unk_gui::fn_71011cfc24(reinterpret_cast<unk_gui::UnkGuiObj*>(label), reinterpret_cast<const unk_gui::UnkColor&>(gamma), 1);
+    fn_71011cd5a0(label);
+    fn_71011d93e4(reinterpret_cast<UnkDisplayObject_l1d93e4*>(self), reinterpret_cast<UnkDisplayObject_l1d93e4*>(label));
+    return self->labels.Add(*id, label);
+}
+
+UnkGuiObj* fn_7100b4190c(UnkMapMenuController* self, const CStrId* key, CStrId name) {
+    UnkMapMenuController_lb4190c* menu = reinterpret_cast<UnkMapMenuController_lb4190c*>(self);
+    UnkGuiDisplayObject** found = menu->labels.Find(*key);
+    if (found == &menu->labels.values[menu->labels.count])
+        found = &Create_lb4190c(menu, key, &name);
+    return *found;
 }

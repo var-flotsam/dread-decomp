@@ -29,6 +29,7 @@ struct CMinimapData::SMovingMagnetSurfaceData {
     UnkFreedVectorPair field_0x78;
     UnkFreedVectorPair field_0xd8;
 
+    SMovingMagnetSurfaceData() asm("fn_7100e50c98");
     SMovingMagnetSurfaceData(SMovingMagnetSurfaceData&& other);       // fn_7100e51078
     SMovingMagnetSurfaceData(const SMovingMagnetSurfaceData& other);  // fn_7100e50e20
     ~SMovingMagnetSurfaceData();                                       // fn_7100e4e310

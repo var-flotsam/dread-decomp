@@ -32,8 +32,8 @@ void fn_71011cfd34(char* p0, f32 f0);
 
 struct UnkHudItemSet_l1e2cac {
     u8 pad_0x0[0x40];
-    u32 field_0x40;
-    u32 field_0x44;
+    f32 field_0x40;  // the Aeion's maximum
+    f32 field_0x44;  // the Aeion
     u8 pad_0x48[0x10];
     base::DeferredSet<UnkClone_fn_71011e8720> set;  // 0x58
 };
@@ -74,7 +74,14 @@ struct UnkHud_l1e2cac {
 };
 static_assert(__builtin_offsetof(UnkHud_l1e2cac, listener) == 0x380, "layout");
 
-void fn_71011e2de0(UnkHud_l1e2cac* self, u64 item, bool show);
+// The change: the Aeion and its maximum, and whether it comes without its sound.
+struct UnkAeionChange_l1e2de0 {
+    f32 value;
+    f32 max;
+    bool silent;
+};
+struct UnkHud_l1e2de0;
+bool fn_71011e2de0(UnkHud_l1e2de0* self, UnkAeionChange_l1e2de0 change);
 
 void fn_71011e2cac(UnkHud_l1e2cac* self) {
     auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
@@ -101,6 +108,6 @@ void fn_71011e2cac(UnkHud_l1e2cac* self) {
     items->set.Add(reinterpret_cast<UnkClone_fn_71011e8720*>(&listener));
     if (found) {
         fn_71011cfd34(self->item ? self->item->target : nullptr, 0.0f);
-        fn_71011e2de0(self, (u64)items->field_0x40 << 32 | items->field_0x44, true);
+        fn_71011e2de0(reinterpret_cast<UnkHud_l1e2de0*>(self), {items->field_0x44, items->field_0x40, true});
     }
 }
