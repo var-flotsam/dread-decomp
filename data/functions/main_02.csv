@@ -2507,7 +2507,7 @@ address,size,name,name_source,subsystem,status
 0x71002552a4,144,CActorDef_FindComponentByType,inferred,game?,O
 0x7100255334,52,fn_7100255334,unknown,game?,O
 0x7100255368,52,fn_7100255368,unknown,game?,O
-0x710025539c,2380,fn_710025539c,unknown,game?,U
+0x710025539c,2380,fn_710025539c,unknown,game?,O
 0x7100255ce8,1180,fn_7100255ce8,unknown,game?,U
 0x7100256184,120,fn_7100256184,unknown,game?,O
 0x71002561fc,108,fn_71002561fc,unknown,game?,O
@@ -6150,7 +6150,7 @@ address,size,name,name_source,subsystem,status
 0x71002fe5f8,536,fn_71002fe5f8,unknown,unknown,O
 0x71002fe810,28,fn_71002fe810,unknown,game/components?,O
 0x71002fe82c,404,fn_71002fe82c,unknown,unknown,O
-0x71002fe9c0,4848,fn_71002fe9c0,unknown,unknown,U
+0x71002fe9c0,4848,fn_71002fe9c0,unknown,unknown,O
 0x71002ffcb0,504,fn_71002ffcb0,unknown,unknown,O
 0x71002ffea8,88,fn_71002ffea8,unknown,unknown,O
 0x71002fff00,88,fn_71002fff00,unknown,unknown,O

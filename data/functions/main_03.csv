@@ -14,8 +14,8 @@ address,size,name,name_source,subsystem,status
 0x7100300ec0,516,fn_7100300ec0,unknown,unknown,O
 0x71003010c4,28,fn_71003010c4,unknown,script/bindings?,O
 0x71003010e0,536,fn_71003010e0,unknown,unknown,O
-0x71003012f8,244,fn_71003012f8,unknown,unknown,U
-0x71003013ec,244,fn_71003013ec,unknown,unknown,U
+0x71003012f8,244,fn_71003012f8,unknown,unknown,O
+0x71003013ec,244,fn_71003013ec,unknown,unknown,O
 0x71003014e0,268,fn_71003014e0,unknown,game/components?,O
 0x71003015ec,4,fn_71003015ec,unknown,unknown,O
 0x71003015f0,16,fn_71003015f0,unknown,unknown,O
@@ -1239,7 +1239,7 @@ address,size,name,name_source,subsystem,status
 0x71003608ac,252,fn_71003608ac,unknown,game/ai?,O
 0x71003609a8,16,fn_71003609a8,unknown,game/ai?,O
 0x71003609b8,460,fn_71003609b8,unknown,game/ai?,O
-0x7100360b84,5828,fn_7100360b84,unknown,game/ai?,U
+0x7100360b84,5828,fn_7100360b84,unknown,game/ai?,m
 0x7100362248,220,fn_7100362248,unknown,game/ai?,O
 0x7100362324,128,CAttack_GetPreset,inferred,game/ai?,O
 0x71003623a4,16,fn_71003623a4,unknown,game/ai?,O
@@ -4303,7 +4303,7 @@ address,size,name,name_source,subsystem,status
 0x71003c3388,36,fn_71003c3388,unknown,game/ai?,O
 0x71003c33ac,120,fn_71003c33ac,unknown,game/ai?,O
 0x71003c3424,584,CAutoolAIComponent_ResetState,inferred,game/ai?,O
-0x71003c366c,5136,fn_71003c366c,unknown,game/ai?,U
+0x71003c366c,5136,fn_71003c366c,unknown,game/ai?,O
 0x71003c4a7c,220,fn_71003c4a7c,unknown,game/ai?,O
 0x71003c4b58,780,fn_71003c4b58,unknown,game/ai?,O
 0x71003c4e64,332,fn_71003c4e64,unknown,game/ai?,O

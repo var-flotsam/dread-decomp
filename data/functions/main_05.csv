@@ -1697,7 +1697,7 @@ address,size,name,name_source,subsystem,status
 0x7100573ef0,32,fn_7100573ef0,unknown,unknown,O
 0x7100573f10,8,fn_7100573f10,unknown,unknown,O
 0x7100573f18,24,fn_7100573f18,unknown,unknown,O
-0x7100573f30,4444,fn_7100573f30,unknown,engine/reflection?,U
+0x7100573f30,4444,fn_7100573f30,unknown,engine/reflection?,O
 0x710057508c,36,fn_710057508c,unknown,unknown,O
 0x71005750b0,140,fn_71005750b0,unknown,unknown,O
 0x710057513c,220,base::reflection::refl_GetType<CEnemyPreset*>,reflection,engine/reflection,O
@@ -2170,7 +2170,7 @@ address,size,name,name_source,subsystem,status
 0x71005847a4,332,CGoliathXBurstProjectionBombsAttack_UpdateWaveTimer,inferred,game/ai?,O
 0x71005848f0,452,fn_71005848f0,unknown,game/ai?,m
 0x7100584ab4,4,fn_7100584ab4,unknown,game/ai?,O
-0x7100584ab8,3376,fn_7100584ab8,unknown,game/ai?,U
+0x7100584ab8,3376,fn_7100584ab8,unknown,game/ai?,O
 0x71005857e8,220,fn_71005857e8,unknown,game/ai?,O
 0x71005858c4,520,CGoliathXBurstProjectionBombsAttack_CacheTimelineMotionValues,inferred,game/ai?,O
 0x7100585acc,460,fn_7100585acc,unknown,game/ai?,O
@@ -3535,7 +3535,7 @@ address,size,name,name_source,subsystem,status
 0x71005bb518,44,fn_71005bb518,unknown,game/ai?,O
 0x71005bb544,36,fn_71005bb544,unknown,game/ai?,O
 0x71005bb568,728,fn_71005bb568,unknown,game/ai?,O
-0x71005bb840,9728,fn_71005bb840,unknown,game/ai?,U
+0x71005bb840,9728,fn_71005bb840,unknown,game/ai?,O
 0x71005bde40,220,fn_71005bde40,unknown,game/ai?,O
 0x71005bdf1c,464,fn_71005bdf1c,unknown,game/ai?,O
 0x71005be0ec,704,fn_71005be0ec,unknown,game/ai?,O

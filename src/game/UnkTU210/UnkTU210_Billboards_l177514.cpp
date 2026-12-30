@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // A unit with no known name (unit 210): writes one camera-facing quad per live particle of an emitter
 // into the frame's vertex buffer. This variant has one size, rotation, colour and texture scale for all
 // particles, and a per-particle alpha, texture pivot and texture angle.
@@ -14,7 +15,15 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+// `v` scaled by `s`.
+static inline CVector3D Scaled(const CVector3D& v, f32 s) {
+    CVector3D result;
+    result.x = v.x * s;
+    result.y = v.y * s;
+    result.z = v.z * s;
+    return result;
+}
+
 void fn_7100177514(UnkParticleEmitter* self, const base::math::Vector3& direction) {
     UnkParticleQuad* quads = static_cast<UnkParticleQuad*>(g_unk_716e34c3d0);
     CVector3D side;
@@ -36,33 +45,34 @@ void fn_7100177514(UnkParticleEmitter* self, const base::math::Vector3& directio
     f32 scaleX = self->scale.x;
     f32 scaleY = self->scale.y;
     s32 flags = self->sizeFlags;
-    fn_710016fa84((UnkOwner_710016fa84*)self, (const CVector3D*)&dir, &self->rotation.value, &side, &fwd);
-
-    if (self->count == 0)
-        return;
-
     // The quad's size factors: the two sizes added, multiplied, or both, as the flags say, then scaled.
     f32 add = flags & 2;
+    f32 mul = flags & 1;
     f32 addX = scaleX * add;
     f32 addY = scaleY * add;
-    f32 mul = flags & 1;
     f32 mulX = scaleX * mul;
     f32 mulY = scaleY * mul;
+    fn_710016fa84((UnkOwner_710016fa84*)self, (const CVector3D*)&dir, &self->rotation.value, &side, &fwd);
+
+    // Every particle has the same size, so the corner offsets are the same for all.
     const CVector3D& a = self->sizeA.value;
     const CVector3D& b = self->sizeB.value;
-    f32 sumPartX = addX * (a.x + b.x);
-    f32 sumPartY = addY * (a.y + b.y);
-    f32 productPartX = mulX * (a.x * b.x);
-    f32 productPartY = mulY * (a.y * b.y);
+    f32 sumX = a.x + b.x;
+    f32 sumY = a.y + b.y;
+    f32 productX = a.x * b.x;
+    f32 productY = a.y * b.y;
+    f32 sumPartX = addX * sumX;
+    f32 sumPartY = addY * sumY;
+    f32 productPartX = mulX * productX;
+    f32 productPartY = mulY * productY;
     f32 width = sumPartX + productPartX;
     f32 height = sumPartY + productPartY;
     CVector3D across = fwd * width;
     CVector3D up = side * height;
-    // The offsets of the four corners from a particle's position.
-    CVector3D corner0 = across * self->corners[0].x + up * self->corners[0].y;
-    CVector3D corner1 = across * self->corners[1].x + up * self->corners[1].y;
-    CVector3D corner2 = across * self->corners[2].x + up * self->corners[2].y;
-    CVector3D corner3 = across * self->corners[3].x + up * self->corners[3].y;
+    CVector3D offset0 = Scaled(across, self->corners[0].x) + Scaled(up, self->corners[0].y);
+    CVector3D offset1 = Scaled(across, self->corners[1].x) + Scaled(up, self->corners[1].y);
+    CVector3D offset2 = Scaled(across, self->corners[2].x) + Scaled(up, self->corners[2].y);
+    CVector3D offset3 = Scaled(across, self->corners[3].x) + Scaled(up, self->corners[3].y);
 
     for (u32 i = 0, left = self->count; left != 0; left--, i++) {
         const u32* indices = self->indices;
@@ -70,18 +80,18 @@ void fn_7100177514(UnkParticleEmitter* self, const base::math::Vector3& directio
         UnkParticleQuad& q = quads[i];
 
         const CVector3D& p = self->position.values[particle];
-        q.v[0].x = corner0.x + p.x;
-        q.v[0].y = corner0.y + p.y;
-        q.v[0].z = corner0.z + p.z;
-        q.v[1].x = corner1.x + p.x;
-        q.v[1].y = corner1.y + p.y;
-        q.v[1].z = corner1.z + p.z;
-        q.v[2].x = corner2.x + p.x;
-        q.v[2].y = corner2.y + p.y;
-        q.v[2].z = corner2.z + p.z;
-        q.v[3].x = corner3.x + p.x;
-        q.v[3].y = corner3.y + p.y;
-        q.v[3].z = corner3.z + p.z;
+        q.v[0].x = offset0.x + p.x;
+        q.v[0].y = offset0.y + p.y;
+        q.v[0].z = offset0.z + p.z;
+        q.v[1].x = offset1.x + p.x;
+        q.v[1].y = offset1.y + p.y;
+        q.v[1].z = offset1.z + p.z;
+        q.v[2].x = offset2.x + p.x;
+        q.v[2].y = offset2.y + p.y;
+        q.v[2].z = offset2.z + p.z;
+        q.v[3].x = offset3.x + p.x;
+        q.v[3].y = offset3.y + p.y;
+        q.v[3].z = offset3.z + p.z;
 
         const UnkParticleColor& color = self->color.value;
         const u32& alpha = self->alpha.Get(indices[i]);

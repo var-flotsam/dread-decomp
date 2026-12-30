@@ -7,6 +7,6 @@
 using base::math::UnkVector4D;
 
 // GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
-__attribute__((flatten)) UnkVector4D* fn_7100149230(base::global::CRntVector<UnkVector4D>* self, u32 index) {
+__attribute__((flatten)) base::math::CVector4D* fn_7100149230(base::global::CRntVector<UnkVector4D>* self, u32 index) {
     return &self->GrowAt(index);
 }

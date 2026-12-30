@@ -12,6 +12,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityShinespark.h"
 #include "game/UnkBounds_ld47a40.h"
+#include "game/UnkContact_ld498fc.h"
 #include "game/UnkPairTest_ld497b0.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU2510.h"
@@ -53,33 +54,6 @@ inline const UnkColliderResult& NoColliderResult() {
     static UnkColliderResult s_none;
     return s_none;
 }
-
-// A counted reference held by a contact.
-struct UnkContactRef_ld498fc {
-    UnkRefObject* object;
-
-    ~UnkContactRef_ld498fc() {
-        if (UnkRefObject* o = object) {
-            if (--o->ref_count == 0)
-                o->vf_0x10();
-        }
-    }
-};
-
-// Where two shapes touch: a target record (UnkTarget_l9f0c34) that lets go of its references.
-#pragma pack(push, 4)
-struct UnkContact_ld498fc {
-    UnkContactRef_ld498fc refs[2];
-    u32 words[13];  // 0x10
-    u32 unk_0x44;
-
-    UnkContact_ld498fc(const UnkContact_ld498fc& other) { fn_7100331c7c(this, &other); }
-};
-#pragma pack(pop)
-static_assert(sizeof(UnkContact_ld498fc) == 0x48, "UnkContact_ld498fc layout");
-
-// The same contact as the other shape sees it. The first argument is not passed.
-UnkContact_ld498fc fn_7100d4a138(UnkNoArg self, const UnkContact_ld498fc& contact);
 
 struct UnkContactList_ld498fc : base::UnkCountedArray<UnkContact_ld498fc, 16> {
     UnkContactList_ld498fc() { count = 0; }
@@ -309,7 +283,7 @@ void fn_7100d498fc(UnkPairTest_ld497b0* test, UnkShape_ld47a40* shape) {
     else
         found.Add(world->closest.contact);
     for (const UnkContact_ld498fc& contact : found) {
-        const UnkContact_ld498fc flipped = fn_7100d4a138(UnkNoArg(), contact);
+        const UnkContact_ld498fc flipped = fn_7100d4a138(UnkNoArg(), reinterpret_cast<const UnkHit_ld4a138*>(&contact));
         UnkPair_ld498fc pair(a, b, contact, test->layers, test->value);
         UnkPair_ld498fc back(b, a, flipped, test->value, test->layers);
         if (fn_7100d48698(reinterpret_cast<UnkOwner_ld48698*>(world), a->Target(), b->Target())) {

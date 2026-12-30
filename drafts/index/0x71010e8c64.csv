@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71010e8c64,916,drafts/game/CAnimatedCameraCtrl/CAnimatedCameraCtrl_Step_l0e8c64.cpp,calls,28.4,163,lanec15,block layout of the state-0 part (two small blocks are copied in ours) and the clock test

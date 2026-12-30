@@ -69,4 +69,4 @@ void fn_7100149490(UnkSceneObject* self, bool enabled);
 // The colour at `index` of a colour array, growing the array first when the index is past its end:
 // the unit's out-of-line copy of CRntVector::GrowAt for an array of vectors
 // (src/game/UnkTU140/UnkTU140_GrowAt_ovb0243.cpp).
-base::math::UnkVector4D* fn_7100149230(base::global::CRntVector<base::math::UnkVector4D>* self, u32 index);
+base::math::CVector4D* fn_7100149230(base::global::CRntVector<base::math::UnkVector4D>* self, u32 index);

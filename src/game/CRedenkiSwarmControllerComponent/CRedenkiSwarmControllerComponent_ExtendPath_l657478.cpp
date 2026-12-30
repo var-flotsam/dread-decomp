@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CRedenkiSwarmControllerComponent's unit (977): leads the swarm's path on from a group: moves the point the group
 // heads for back to where it is, drops the later points, lets the path run on backwards (fn_7100656f3c) and
 // then takes it to the target the way `mode` says.
@@ -93,9 +94,17 @@ inline f32 StepDistance_l657478(const UnkVec3Result& a, const CVector3D& b) {
     return fabsf(a.x - b.x) + fabsf(a.y - b.y) + fabsf(a.z - b.z);
 }
 
+// `v` scaled by `s`.
+static inline CVector3D Scaled(const CVector3D& v, f32 s) {
+    CVector3D result;
+    result.x = v.x * s;
+    result.y = v.y * s;
+    result.z = v.z * s;
+    return result;
+}
+
 inline UnkVec3Result ToResult_l657478(const CVector3D& v) { return UnkVec3Result(v.x, v.y, v.z); }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_7100657478(UnkRedenkiSwarm* swarm, void* a, void* b, u32 mode, void* d, f32 distance, void* e, void* f,
                    void* g, bool flag) {
     UnkPathSwarm_l657478* self = reinterpret_cast<UnkPathSwarm_l657478*>(swarm);
@@ -112,9 +121,9 @@ bool fn_7100657478(UnkRedenkiSwarm* swarm, void* a, void* b, u32 mode, void* d, 
     const CVector3D& from = path->Point(index - 1)->Position();
     const CVector3D back = base::math::Normalized(from - path->Point(index)->Position());
     UnkPathPoint_l657478* point = &path->points[index];
-    UnkVec3Result at = ToResult_l657478(path->Point(index)->Position() + back * group->distance);
+    UnkVec3Result at = ToResult_l657478(path->Point(index)->Position() + Scaled(back, group->distance));
     if (StepDistance_l657478(at, path->Point(index - 1)->Position()) < 3.0f)
-        at = ToResult_l657478(path->Point(index)->Position() + back * group->distance * 0.5f);
+        at = ToResult_l657478(path->Point(index)->Position() + Scaled(Scaled(back, group->distance), 0.5f));
     fn_71010590c0(reinterpret_cast<UnkPathPoint_l4e1d14*>(point), &at);
     point->field_0x14 = self->PointValue();
     self->moving = true;
