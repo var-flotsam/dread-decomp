@@ -4,23 +4,15 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/snd/SoundHandle.h"
+#include "game/UnkObject_71008d07f8.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU2523.h"
 #include "game/sound/UnkSoundDesc.h"
-#include "types.h"
 
 using base::global::CFilePathStrId;
 
 // The unit's sound path (set by the unit's static initialiser).
 static CFilePathStrId g_unk_7172731730;
-
-struct UnkDoorLife_l8d07f8 {
-    u8 pad_0x0[0x30];
-    UnkEntityWithSound* owner;  // 0x30
-    u8 pad_0x38[0x654 - 0x38];
-    s32 field_0x654;
-    s32 field_0x658;
-};
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).
@@ -108,7 +100,7 @@ void refl_UnkStaticsUse_71008d07f8(void** out) {
 
 // CLEANUP(steering): padding: the unit's unwritten statics between the sound path, the guard and the description
 void fn_71008d07f8(UnkDoorLife_l8d0250* door) {
-    UnkDoorLife_l8d07f8* self = reinterpret_cast<UnkDoorLife_l8d07f8*>(door);
+    UnkObject_71008d07f8* self = reinterpret_cast<UnkObject_71008d07f8*>(door);
     if (self->field_0x654 != 1 && self->field_0x658 != 1)
         return;
     static UnkSoundDesc s_desc;
@@ -120,5 +112,5 @@ void fn_71008d07f8(UnkDoorLife_l8d0250* door) {
     s_desc.field_0x44 = 1.4f;
     s_desc.field_0x6c = true;
     s_desc.field_0x6d = true;
-    fn_7100d7c374(self->owner, &s_desc, &g_empty_str_id, false, true, true);
+    fn_7100d7c374(self->field_0x30, &s_desc, &g_empty_str_id, false, true, true);
 }

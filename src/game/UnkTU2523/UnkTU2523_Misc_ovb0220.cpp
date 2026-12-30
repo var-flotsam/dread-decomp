@@ -18,6 +18,7 @@
 #include "game/CAudioComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor_7100d7cd4c.h"
 #include "game/UnkCountedA5_b76.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -69,22 +70,15 @@ void fn_7100d82f9c(UnkSListB_b0220* self, const u32* it, const u64* v) {
 }
 
 // ---- A script command (as fn_7100d7cd4c, UnkTU2523_PlayCue_ld7cd4c.cpp): plays a cue from a file path ----
-struct UnkCueEntity_b0220 {
-    u8 pad_0x0[0x208];
-    void* field_0x208;
-    void* field_0x210;
-    u8 pad_0x218[0xa0];
-    void* field_0x2b8;
-};
-
 struct UnkPlayer;
 struct UnkEntitySoundComponent;
+struct UnkCueEntity_b0220;
 
 bool fn_7100d7cc68(UnkCueEntity_b0220* self, void* stream) {
     char buffer[128];
     CRntFile_ReadFormat(stream, "s", buffer);
     base::global::CFilePathStrId path(buffer, true);
-    UnkCueEntity_b0220* entity = self;
+    auto* entity = reinterpret_cast<UnkActor_7100d7cd4c*>(self);
     for (;;) {
         if (entity->field_0x2b8) {
             fn_710071a524(static_cast<UnkEntitySoundComponent*>(entity->field_0x2b8), &path, 0.0f, 0.0f);
@@ -92,7 +86,7 @@ bool fn_7100d7cc68(UnkCueEntity_b0220* self, void* stream) {
         }
         if (!entity->field_0x208 && !entity->field_0x210)
             break;
-        entity = reinterpret_cast<UnkCueEntity_b0220*>(fn_7100dec788(g_unk_7101d47310));
+        entity = reinterpret_cast<UnkActor_7100d7cd4c*>(fn_7100dec788(g_unk_7101d47310));
         if (!entity)
             break;
     }

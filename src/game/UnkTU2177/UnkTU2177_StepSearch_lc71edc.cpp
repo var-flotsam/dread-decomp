@@ -1,32 +1,20 @@
 // Unit 2177: one step of a search over nodes: takes the first open node not looked at yet, expands it
 // (fn_7100c72708), then adds the newest open node to the path unless the path passes there already.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkPoint2D_7100c71edc.h"
 #include "types.h"
-
-struct UnkNodePoint_lc71edc {
-    f32 x;
-    f32 y;
-
-    UnkNodePoint_lc71edc() : x(0.0f), y(0.0f) {}
-    UnkNodePoint_lc71edc(const UnkNodePoint_lc71edc& o) : x(o.x), y(o.y) {}
-    UnkNodePoint_lc71edc& operator=(const UnkNodePoint_lc71edc& o) {
-        x = o.x;
-        y = o.y;
-        return *this;
-    }
-};
 
 inline bool IsNear_lc71edc(f32 center, f32 v) {
     return center - 1.0f <= v && center + 1.0f >= v;
 }
 
 struct UnkNode_lc71edc {
-    UnkNodePoint_lc71edc pos;  // 0x0
+    UnkPoint2D_7100c71edc pos;  // 0x0
     u32 field_0x8;
     f32 layer;  // 0xc
     void* owner;  // 0x10
     u32 field_0x18;
-    UnkNodePoint_lc71edc field_0x1c;
+    UnkPoint2D_7100c71edc field_0x1c;
     bool visited;  // 0x24
     bool field_0x25;
 

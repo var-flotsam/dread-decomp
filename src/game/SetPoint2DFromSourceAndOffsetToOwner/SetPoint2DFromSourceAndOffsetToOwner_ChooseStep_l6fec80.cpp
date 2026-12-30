@@ -6,6 +6,7 @@
 #include "base/math/CVectorOps.h"
 #include "game/UnkFacingSource.h"
 #include "game/UnkListObject_b0169.h"
+#include "game/UnkObject_71006ff05c.h"
 #include "game/UnkReadyObject_b0169.h"
 #include "game/UnkTU55.h"
 #include "game/UnkXformNode.h"
@@ -25,14 +26,6 @@ struct UnkPlaneDir_l6fec80 {
         reinterpret_cast<a_u32*>(this)[1] = reinterpret_cast<const a_u32*>(&other)[1];
         return *this;
     }
-};
-
-// A list item, seen as something with a position.
-struct UnkPlacedItem_l6fec80 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual const base::math::CVector3D* vf_0x18();
 };
 
 struct UnkOwner_l6fec80 {
@@ -100,10 +93,11 @@ s32 fn_71006fec80(UnkSelector_l6fec80* self, UnkListObject_b0169* list, s32 inde
         mode = &self->mode;
     if (mode && *mode == 1)
         return 1;
-    UnkPlacedItem_l6fec80* next =
-        static_cast<UnkPlacedItem_l6fec80*>(fn_71006fe430(self, list, index, 1, nullptr));
-    UnkPlacedItem_l6fec80* previous =
-        static_cast<UnkPlacedItem_l6fec80*>(fn_71006fe430(self, list, index, -1, nullptr));
+    // The list items, seen as something with a position.
+    UnkObject_71006ff05c* next =
+        static_cast<UnkObject_71006ff05c*>(fn_71006fe430(self, list, index, 1, nullptr));
+    UnkObject_71006ff05c* previous =
+        static_cast<UnkObject_71006ff05c*>(fn_71006fe430(self, list, index, -1, nullptr));
     if (!next || !previous) {
         if (next)
             return 1;
@@ -122,7 +116,7 @@ s32 fn_71006fec80(UnkSelector_l6fec80* self, UnkListObject_b0169* list, s32 inde
             fn_710007b444(&dir, reinterpret_cast<const UnkVec3*>(&facing_dir));
         }
     }
-    UnkPlacedItem_l6fec80* current = reinterpret_cast<UnkPlacedItem_l6fec80*>(self->Item(list, index));
+    UnkObject_71006ff05c* current = reinterpret_cast<UnkObject_71006ff05c*>(self->Item(list, index));
     UnkPlaneDir_l6fec80 forward = Normalized(UnkInPlane_l6fec80(base::math::operator-(*next->vf_0x18(), *current->vf_0x18())));
     UnkPlaneDir_l6fec80 back = Normalized(UnkInPlane_l6fec80(base::math::operator-(*previous->vf_0x18(), *current->vf_0x18())));
     f32 forward_dot = forward.x * dir.x + forward.y * dir.y;

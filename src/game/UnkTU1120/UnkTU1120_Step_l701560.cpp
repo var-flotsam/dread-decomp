@@ -2,25 +2,13 @@
 // (once, back and forth, or looping), copies the new frame's three words and updates the path query at
 // +0x150.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkCallback_7100701560.h"
 #include "game/UnkObject_7100701560.h"
 #include "game/UnkTU1130.h"
 #include "types.h"
 
 struct UnkFrameSource_l701560;
 struct UnkSelf_nq41;
-
-// A callback with its context, cleared once it has run.
-struct UnkCallback_l701560 {
-    void* ctx;
-    void (*fn)(void* ctx, void* arg);
-
-    bool IsSet() const { return fn != nullptr; }
-    void Invoke(void* arg) { fn(ctx, arg); }
-    void Clear() {
-        ctx = nullptr;
-        fn = nullptr;
-    }
-};
 
 enum UnkStepMode_l701560 : s32 {
     kStepOnce = 1,
@@ -33,7 +21,7 @@ struct UnkUnit1120Object_l701560 {
     void* field_0x30;
     UnkWords_7100701560 words;  // 0x38
     u8 pad_0x44[0x14];
-    UnkCallback_l701560 finished;                      // 0x58
+    UnkCallback_7100701560 finished;                   // 0x58
     u8 pad_0x68[0x9c];
     s32 mode;                                          // 0x104
     bool playing;                                      // 0x108
@@ -58,7 +46,7 @@ bool fn_7100701560(UnkUnit1120Object_l701560* self, UnkFrameSource_l701560* sour
     if (!self->playing || self->mode == kStepOnce) {
         u32 next = ++self->frame;
         if (next >= FrameCount(source)) {
-            UnkCallback_l701560& finished = self->finished;
+            UnkCallback_7100701560& finished = self->finished;
             if (finished.IsSet()) {
                 finished.Invoke(self->field_0x30);
                 finished.Clear();

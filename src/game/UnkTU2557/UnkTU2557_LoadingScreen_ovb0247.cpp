@@ -4,21 +4,15 @@
 // to fn_7100e0f77c.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "game/UnkElement_7100e0f89c.h"
 #include "game/UnkTU0.h"
 #include "types.h"
-
-struct UnkLoadEntry_b0247 {
-    u64 field_0x0;
-    u64 field_0x8;
-    s32 field_0x10;
-    s32 pad_0x14;
-};
 
 struct UnkLoadingScreen_b0247 {
     s32 field_0x0;
     u64 field_0x8;
     u64 field_0x10;
-    UnkLoadEntry_b0247 entries[17];  // 0x18
+    UnkElement_7100e0f89c entries[17];  // 0x18
     u64 field_0x1b0;
     u64 field_0x1b8;
     f32 field_0x1c0;

@@ -4,17 +4,11 @@
 // fn_710016e910 creates the 0x400 resource slots and their handles.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "game/UnkObject_7100170044.h"
 #include "game/UnkSlot_b0235.h"
 #include "game/UnkTU182.h"
 #include "game/UnkTU210.h"
 #include "types.h"
-
-struct UnkEmitterChild_b0235 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(u32* indices, u32 count);
-};
 
 struct UnkEmitter_b0235 {
     u8 pad_0x0[0x40];
@@ -24,7 +18,7 @@ struct UnkEmitter_b0235 {
     u8 pad_0x5c[4];
     f32* lifetimes;  // 0x60
     u8 pad_0x68[0x210 - 0x68];
-    UnkEmitterChild_b0235** children;  // 0x210
+    UnkObject_7100170044** children;  // 0x210
     u8 pad_0x218[4];
     u32 child_count;  // 0x21c
     u64 field_0x220;
