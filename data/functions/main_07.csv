@@ -678,7 +678,7 @@ address,size,name,name_source,subsystem,status
 0x710071a398,396,fn_710071a398,unknown,game/components?,O
 0x710071a524,696,fn_710071a524,unknown,game/components?,O
 0x710071a7dc,244,CAudioComponent_PlaySoundWithLimitCheck,inferred,game/components?,O
-0x710071a8d0,2764,fn_710071a8d0,unknown,game/components?,U
+0x710071a8d0,2764,fn_710071a8d0,unknown,game/components?,O
 0x710071b39c,436,fn_710071b39c,unknown,game/components?,O
 0x710071b550,1432,fn_710071b550,unknown,game/components?,O
 0x710071bae8,1432,fn_710071bae8,unknown,game/components?,O

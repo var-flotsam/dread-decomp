@@ -54,7 +54,8 @@ void fn_710033e2c8(UnkSpeedBooster2_b67a2* self, f32 amount, const CVector2D* in
 UnkAbility* fn_7100df5308(UnkPlayer* self);
 bool fn_71008723fc(void* input, u32 button);
 bool fn_710094a4c8(UnkJumpBall_l94a4c8* self);
-void fn_710094a6f4(UnkInputBall_l940490* self);
+struct UnkBallJump_l94a6f4;
+void fn_710094a6f4(UnkBallJump_l94a6f4* self);
 void fn_71010db858(UnkStickOwner_l0db858* self, NamedQueue<ActionEvent>* events, f32 prev_x, f32 prev_y);
 UnkSegment2D GetAdjacentPolygonEdgeAlongDirection(UnkPolygon2D* polygon, u32 vertex, const UnkVec2Result* dir, u32* a,
                                                   u32* b);
@@ -440,16 +441,13 @@ struct UnkInputBall_l940490 {
     bool Cast(UnkTree* tree, const UnkBallCast_l940490& cast, UnkBallQuery_l940490* query) const {
         return fn_7100d5c518(tree, mask, reinterpret_cast<const UnkBox*>(&cast), query, 2);
     }
-    // Whether nothing keeps the ball as it is; what does ends when it stands still or turns.
-    bool IsFree() {
-        if (!field_0x2644)
-            return true;
-        if (speed != 0.0f && !turned_x)
-            return false;
-        field_0x2644 = false;
-        leave_state = 0;
-        field_0x2648 = -1.0f;
-        return true;
+    // Ends what keeps the ball as it is (field_0x2644) when it stands still or turns.
+    void ResetWhenStillOrTurned() {
+        if (field_0x2644 && (speed == 0.0f || turned_x)) {
+            field_0x2644 = false;
+            leave_state = 0;
+            field_0x2648 = -1.0f;
+        }
     }
     // How far the stick is pushed along the axis it is pushed along most.
     f32 AxisSpeed() const {
@@ -543,8 +541,7 @@ inline bool IsSame_l940490(const Vector3& a, const Vector3& b) {
     return fabsf(a.x - b.x) < 1e-5f && fabsf(a.y - b.y) < 1e-5f && fabsf(a.z - b.z) < 1e-5f;
 }
 
-// NON_MATCHING(minor): one absolute value (0x71009414dc) is taken before three stores, here after them.
-// CLEANUP(steering): barrier: two empty ones keep the test of `free` and `leave` in one block at the end
+// CLEANUP(steering): barrier: four empty ones after `speed` take its absolute value before the direction is stored
 void fn_7100940490(UnkInputBall_l940490* self, f32 dt) {
     if (self->boosting) {
         self->boosting = false;
@@ -746,7 +743,7 @@ void fn_7100940490(UnkInputBall_l940490* self, f32 dt) {
     }
     if (jump) {
         if (fn_710094a4c8(reinterpret_cast<UnkJumpBall_l94a4c8*>(self)))
-            fn_710094a6f4(self);
+            fn_710094a6f4(reinterpret_cast<UnkBallJump_l94a6f4*>(self));
         else if (!self->grounded)
             self->buffered_jump = PlayerTunables_l940490().longest_hold;
     }
@@ -857,6 +854,8 @@ void fn_7100940490(UnkInputBall_l940490* self, f32 dt) {
                     const f32 x = self->axis.x > 0.0f ? self->axis.x : self->axis.y;
                     self->direction = Along_l940490(x);
                     speed = fabsf(x);
+                    // Keep the absolute value ahead of the three stores, as the original has it.
+                    asm("" : : "X"(speed)); asm("" : : "X"(speed)); asm("" : : "X"(speed)); asm("" : : "X"(speed));
                 } else if (UnkBallPolygons_l940490* polygons = AsPolygons_l940490(self->floor.Shape())) {
                     // On a polygon: along the edge it is on, or the next one.
                     UnkBallQuery_l940490 side(self->actor->Position());
@@ -1044,11 +1043,8 @@ void fn_7100940490(UnkInputBall_l940490* self, f32 dt) {
         self->stick.Clear();
     }
 
-    const bool free = self->IsFree();
-    // Keeps the two tests below in one block, as the original has them.
-    asm volatile("");
-    asm volatile("");
-    if (free & !leave)
+    self->ResetWhenStillOrTurned();
+    if (!leave && !self->field_0x2644)
         return;
 
     if (self->speed == 0.0f) {
@@ -1058,7 +1054,7 @@ void fn_7100940490(UnkInputBall_l940490* self, f32 dt) {
     }
     if (!leave) {
         // Only when there is no room on both sides of where the ball is to end.
-        if (free || fn_7100eef674(AreaManager_l940490()))
+        if (!self->field_0x2644 || fn_7100eef674(AreaManager_l940490()))
             return;
         Vector3 position(0.0f, 0.0f, 0.0f);
         if (!fn_7100df34c8(g_unk_7101d47310, &position, nullptr, nullptr, nullptr, false, false))

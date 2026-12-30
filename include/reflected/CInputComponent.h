@@ -10,6 +10,7 @@
 #include "reflected/CComponent.h"
 #include "base/NamedHolds.h"
 #include "base/input/InputListener.h"
+#include "base/math/CVector.h"
 #include "base/reflection/ReflectedClass.h"
 #include "game/ActionInput.h"
 #include "game/LifeCallbacks.h"
@@ -35,9 +36,12 @@ public:
     u32 pressed_actions;  // 0x9e0: the actions begun in this update, as bits of EInputAction
     u32 held_actions;  // 0x9e4: the actions that go on in this update, as bits of EInputAction
     u32 released_actions;  // 0x9e8: the actions ended in this update, as bits of EInputAction
-    AnalogInput move;  // 0x9ec: how the player pushes the stick that moves the character (named after MoveX and MoveY)
-    AnalogInput last_move;  // 0x9f8
-    AnalogInput look;  // 0xa04: how the player pushes the stick that looks around (named after LookX and LookY)
+    base::math::CVector2D move;  // 0x9ec: how the player pushes the stick that moves the character (named after MoveX and MoveY)
+    f32 field_0x9f4;  // 0x9f4
+    base::math::CVector2D last_move;  // 0x9f8
+    f32 field_0xa00;  // 0xa00
+    base::math::CVector2D look;  // 0xa04: how the player pushes the stick that looks around (named after LookX and LookY)
+    f32 field_0xa0c;  // 0xa0c
     NamedQueue<ActionEvent> events;  // 0xa10: the actions of this update
     NamedQueue<EInputAction> button_actions;  // 0xa58: the actions the button at hand is bound to
     base::LinkedList<ActionListener*> action_listeners;  // 0xaa0: who hears of the actions
@@ -58,8 +62,11 @@ static_assert(offsetof(CInputComponent, pressed_actions) == 0x9e0, "CInputCompon
 static_assert(offsetof(CInputComponent, held_actions) == 0x9e4, "CInputComponent::held_actions");
 static_assert(offsetof(CInputComponent, released_actions) == 0x9e8, "CInputComponent::released_actions");
 static_assert(offsetof(CInputComponent, move) == 0x9ec, "CInputComponent::move");
+static_assert(offsetof(CInputComponent, field_0x9f4) == 0x9f4, "CInputComponent::field_0x9f4");
 static_assert(offsetof(CInputComponent, last_move) == 0x9f8, "CInputComponent::last_move");
+static_assert(offsetof(CInputComponent, field_0xa00) == 0xa00, "CInputComponent::field_0xa00");
 static_assert(offsetof(CInputComponent, look) == 0xa04, "CInputComponent::look");
+static_assert(offsetof(CInputComponent, field_0xa0c) == 0xa0c, "CInputComponent::field_0xa0c");
 static_assert(offsetof(CInputComponent, events) == 0xa10, "CInputComponent::events");
 static_assert(offsetof(CInputComponent, button_actions) == 0xa58, "CInputComponent::button_actions");
 static_assert(offsetof(CInputComponent, action_listeners) == 0xaa0, "CInputComponent::action_listeners");

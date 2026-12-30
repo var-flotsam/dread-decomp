@@ -251,8 +251,8 @@ void fn_7100328784(UnkSmAbility3_A2_b63* self, f32 dt) {
         if (actor && fn_710117b348(actor->animation, fn_7100c0fe98()) && actor->field_0x208 &&
             actor->field_0x208->flag) {
             CInputComponent* facing = actor->facing;
-            f32 x = facing->move.direction.x;
-            f32 y = facing->move.direction.y;
+            f32 x = facing->move.x;
+            f32 y = facing->move.y;
             if (x * 0.0f + y * -1.0f >= 0.70710677f) {
                 UnkAbility* other =
                     fn_71003012f8(reinterpret_cast<UnkAbilitySet*>(self->owner), fn_710033b6a4());

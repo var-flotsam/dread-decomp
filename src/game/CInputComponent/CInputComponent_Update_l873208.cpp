@@ -111,9 +111,9 @@ static inline void QueueEvents(CInputComponent* self, f32 dt) {
                 if (!IsActionBlocked(self, EInputAction::MoveX) &&
                     !(fn_7100870280(BlocksOf(self)) && input.value < 0.0f) &&
                     !(fn_7100870258(BlocksOf(self)) && input.value > 0.0f)) {
-                    self->move.direction.x = value;
+                    self->move.x = value;
                 } else {
-                    self->move.direction.x = value = 0.0f;
+                    self->move.x = value = 0.0f;
                 }
                 if (value == 0.0f) {
                     switch (input.phase) {
@@ -134,19 +134,19 @@ static inline void QueueEvents(CInputComponent* self, f32 dt) {
             }
             case EInputAction::MoveY:
                 if (!IsActionBlocked(self, EInputAction::MoveY))
-                    self->move.direction.y = input.value;
+                    self->move.y = input.value;
                 PushEvent(self, self->button_actions.items[j], input.phase, input.time, dt, input.value,
                           IsActionBlocked(self, self->button_actions.items[j]));
                 break;
             case EInputAction::LookX:
                 if (!IsActionBlocked(self, EInputAction::LookX))
-                    self->look.direction.x = input.value;
+                    self->look.x = input.value;
                 PushEvent(self, self->button_actions.items[j], input.phase, input.time, dt, input.value,
                           IsActionBlocked(self, self->button_actions.items[j]));
                 break;
             case EInputAction::LookY:
                 if (!IsActionBlocked(self, EInputAction::LookY))
-                    self->look.direction.y = input.value;
+                    self->look.y = input.value;
                 PushEvent(self, self->button_actions.items[j], input.phase, input.time, dt, input.value,
                           IsActionBlocked(self, self->button_actions.items[j]));
                 break;
@@ -203,36 +203,36 @@ static inline bool IsNearZero(f32 value) { return value - 0.001f <= 0.0f && valu
 static inline f32 Clamp(f32 v, f32 min, f32 max) { return v <= min ? min : (v >= max ? max : v); }
 
 // Splits a stick's place into its direction and how far it is pushed, at most 1.
-static inline void Normalize(AnalogInput& stick) {
-    const f32 length = base::math::Length(stick.direction);
-    stick.amount = length;
+static inline void Normalize(CVector2D& direction, f32& amount) {
+    const f32 length = base::math::Length(direction);
+    amount = length;
     if (!IsNearZero(length)) {
-        stick.direction.x /= length;
-        stick.direction.y /= length;
-        stick.amount = Clamp(length, -1.0f, 1.0f);
+        direction.x /= length;
+        direction.y /= length;
+        amount = Clamp(length, -1.0f, 1.0f);
     }
 }
 
 // Whether the stick was let go before and is pushed now, or is pushed the other way along x.
 static inline bool IsPushedAnew(const CInputComponent* self) {
-    return (self->last_move.amount == 0.0f && self->move.amount > 0.0f) ||
-           (self->last_move.direction.x == 0.0f && self->move.direction.x != 0.0f) ||
-           (self->last_move.direction.x < 0.0f && self->move.direction.x > 0.0f) ||
-           (self->last_move.direction.x > 0.0f && self->move.direction.x < 0.0f);
+    return (self->field_0xa00 == 0.0f && self->field_0x9f4 > 0.0f) ||
+           (self->last_move.x == 0.0f && self->move.x != 0.0f) ||
+           (self->last_move.x < 0.0f && self->move.x > 0.0f) ||
+           (self->last_move.x > 0.0f && self->move.x < 0.0f);
 }
 
 void fn_7100873208(CInputComponent* self, f32 dt) {
     if (!fn_710002fb70(&self->move_holds)) {
-        self->last_move.amount = self->move.amount;
-        self->last_move.direction.x = self->move.direction.x;
-        self->last_move.direction.y = self->move.direction.y;
+        self->field_0xa00 = self->field_0x9f4;
+        self->last_move.x = self->move.x;
+        self->last_move.y = self->move.y;
     }
-    self->move.direction.x = g_unk_7101647780.x;
-    self->move.direction.y = g_unk_7101647780.y;
-    self->move.amount = 0.0f;
-    self->look.direction.x = g_unk_7101647780.x;
-    self->look.direction.y = g_unk_7101647780.y;
-    self->look.amount = 0.0f;
+    self->move.x = g_unk_7101647780.x;
+    self->move.y = g_unk_7101647780.y;
+    self->field_0x9f4 = 0.0f;
+    self->look.x = g_unk_7101647780.x;
+    self->look.y = g_unk_7101647780.y;
+    self->field_0xa0c = 0.0f;
     if (!fn_710024fbc8(self)) {
         self->input_listener.event_count = 0;
         return;
@@ -251,8 +251,8 @@ void fn_7100873208(CInputComponent* self, f32 dt) {
         TellEvents(self);
     }
     self->input_listener.event_count = 0;
-    Normalize(self->move);
-    Normalize(self->look);
+    Normalize(self->move, self->field_0x9f4);
+    Normalize(self->look, self->field_0xa0c);
     fn_7100874460(&self->on_updated, reinterpret_cast<UnkWeakTarget**>(&self->entity));
 
     if (fn_710002fb70(&self->move_holds_until_pushed)) {
@@ -262,13 +262,13 @@ void fn_7100873208(CInputComponent* self, f32 dt) {
                 fn_710002ffb4(reinterpret_cast<UnkGuiKeyList*>(&self->move_holds), &hold->name);
         }
     }
-    self->last_move.amount = self->move.amount;
-    self->last_move.direction.x = self->move.direction.x;
-    self->last_move.direction.y = self->move.direction.y;
+    self->field_0xa00 = self->field_0x9f4;
+    self->last_move.x = self->move.x;
+    self->last_move.y = self->move.y;
     if (fn_710002fb70(&self->move_holds)) {
-        self->move.direction.x = 0.0f;
-        self->move.direction.y = 0.0f;
-        self->move.amount = 0.0f;
+        self->move.x = 0.0f;
+        self->move.y = 0.0f;
+        self->field_0x9f4 = 0.0f;
     }
 }
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
