@@ -14,21 +14,12 @@
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "game/sound/UnkMusicPathVec.h"
+#include "reflected/CCharClassPlayMusicEvent.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-
-struct UnkPlayMusicEvent {
-    void* vtable;
-    u8 unk_0x8[0x8];
-    CFilePathStrId path;  // 0x10
-    u32 field_0x18;
-    f32 volume;  // 0x1c
-    bool bLoop;
-    f32 fFadeInTime;
-};
 
 // The music manager, created on first use.
 static inline void* MusicManager_lccb2cc() {
@@ -65,22 +56,24 @@ static inline void PlayByName_lccb2cc(void* manager, const CRntString* name, u32
     fn_7100fd90d8(-1.0f, fade, manager, name, slot, &mode, 0, 0, nullptr);
 }
 
-void fn_7100ccb2cc(UnkPlayMusicEvent* self) {
-    if (self->path.data == &g_file_path_pool->empty)
+struct UnkPlayMusicEvent;
+void fn_7100ccb2cc(UnkPlayMusicEvent* event) {
+    auto* self = reinterpret_cast<CCharClassPlayMusicEvent*>(event);
+    if (self->sPath.data == &g_file_path_pool->empty)
         return;
-    if (strstr(PathText_lccb2cc(self->path), ".wav")) {
+    if (strstr(PathText_lccb2cc(self->sPath), ".wav")) {
         UnkMusicRequest_l08cdc0 request;
         request.name.ReleaseAndTake(CStrId("MusicEvent", true));
         UnkMusicPath_l08cdc0& entry = request.paths.Add();
-        entry.path = self->path;
+        entry.path = self->sPath;
         entry.field_0x10 = self->bLoop ? -1 : 1;
         request.field_0x10 = self->fFadeInTime;
-        request.field_0x0 = self->field_0x18;
-        request.field_0x8 = self->volume;
+        request.field_0x0 = static_cast<u32>(self->ePriority);
+        request.field_0x8 = self->fVolume;
         fn_7100fd54c4(MusicManager_lccb2cc(), 0, reinterpret_cast<UnkMusicRequest_lfd54c4&>(request), 0x20);
     } else {
         void* manager = MusicManager_lccb2cc();
-        const CRntString* name = PathString_lccb2cc(self->path);
-        PlayByName_lccb2cc(manager, name, self->field_0x18, 0x20, self->fFadeInTime);
+        const CRntString* name = PathString_lccb2cc(self->sPath);
+        PlayByName_lccb2cc(manager, name, static_cast<u32>(self->ePriority), 0x20, self->fFadeInTime);
     }
 }

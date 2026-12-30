@@ -4,22 +4,11 @@
 // flag 4; with `exclusive`, listeners with 0x200 are skipped). The types below repeat that file's layouts
 // under this file's own names.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkPair_7100068bec.h"
+#include "game/UnkWalkVisit.h"
 #include "types.h"
 
-struct UnkEventListenerA1 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(UnkPair_7100068bec data);
-    union {
-        u32 flags;  // 0x200: skipped by exclusive passes
-        u8 kinds;
-    };
-};
-
 struct UnkEventListA1 {
-    UnkEventListenerA1** items;
+    UnkWalkObject_ovb0274** items;
     u32 count;
 };
 
@@ -34,8 +23,8 @@ struct UnkEventSetA1 {
 
 struct UnkEventDispatchA1 {
     UnkEventSetA1* set;
-    UnkPair_7100068bec data;
-    UnkEventListenerA1** first;
+    UnkWalkCallArgs_ovb0274 data;
+    UnkWalkObject_ovb0274** first;
     u8 flags;
     u8 pad_0x21[0x3];
     u8 mask;
@@ -43,8 +32,8 @@ struct UnkEventDispatchA1 {
     bool enabled;
 };
 
-static inline void SendA1(UnkEventDispatchA1* self, UnkEventListenerA1* listener, u8 pass) {
-    if (self->enabled && (self->flags & pass) && (listener->kinds & (u8)~self->mask) == 0)
+static inline void SendA1(UnkEventDispatchA1* self, UnkWalkObject_ovb0274* listener, u8 pass) {
+    if (self->enabled && (self->flags & pass) && (reinterpret_cast<const u8&>(listener->flags) & (u8)~self->mask) == 0)
         listener->vf_0x18(self->data);
 }
 
@@ -53,7 +42,7 @@ static inline void SendAllA1(UnkEventDispatchA1* self, UnkEventListA1 UnkEventSe
     if (!set)
         return;
     UnkEventListA1& l = set->*list;
-    for (UnkEventListenerA1 **it = l.items, **end = l.items + l.count; it != end; ++it)
+    for (UnkWalkObject_ovb0274 **it = l.items, **end = l.items + l.count; it != end; ++it)
         SendA1(self, *it, pass);
 }
 
@@ -70,7 +59,7 @@ void fn_7100068a40(UnkEventDispatchA1* self, bool exclusive) {
     if (!set)
         return;
     UnkEventListA1& l = set->list_0x28;
-    for (UnkEventListenerA1 **it = l.items, **end = l.items + l.count; it != end; ++it) {
+    for (UnkWalkObject_ovb0274 **it = l.items, **end = l.items + l.count; it != end; ++it) {
         if (exclusive && ((*it)->flags & 0x200))
             continue;
         SendA1(self, *it, 4);

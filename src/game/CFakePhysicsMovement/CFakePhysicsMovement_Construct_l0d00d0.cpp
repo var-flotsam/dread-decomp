@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdlib.h>
 
+#include "base/UnkNodeOwner.h"
 #include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
@@ -14,12 +15,6 @@
 using base::math::Vector3;
 
 extern void* g_unk_7101cb0740[];
-
-struct UnkFakeNode_l0d00d0 {
-    u64 field_0x0;
-    u64 field_0x8;
-    UnkFakeNode_l0d00d0* next;
-};
 
 struct UnkFlags_l0d00d0 {
     bool a;
@@ -40,7 +35,7 @@ struct UnkFakePhysicsMovement_l0d00d0 {
     bool field_0x231;
     u8 pad_0x232[0x2];
     u32 field_0x234;
-    base::UnkVtableList<UnkFakeNode_l0d00d0> list;  // 0x238
+    base::UnkVtableList<UnkListNode<0x10>> list;  // 0x238
     f32 field_0x268;
     base::math::CVector2D field_0x26c;
     f32 field_0x274;

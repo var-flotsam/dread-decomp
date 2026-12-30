@@ -5,6 +5,7 @@
 #include "game/CAbilityOpticCamouflage.h"
 #include "game/CLifeComponent.h"
 #include "game/CSpecialEnergyComponent.h"
+#include "reflected/CSpecialEnergyComponent.h"
 #include "types.h"
 
 struct UnkTarget429;
@@ -30,14 +31,6 @@ struct UnkOpticLife_l3246d8 {
     bool field_0x5c;
 };
 
-struct UnkOpticEnergy_l3246d8 {
-    u8 pad_0x0[0x44];
-    f32 energy;  // 0x44
-    u8 pad_0x48[0x8];
-    f32 recover_time_fast;  // 0x50
-    f32 recover_time;       // 0x54
-};
-
 struct UnkOpticActor_l3246d8 {
     u8 pad_0x0[0x1b8];
     UnkOpticLife_l3246d8* life;  // 0x1b8
@@ -45,7 +38,7 @@ struct UnkOpticActor_l3246d8 {
 
 struct UnkOpticPart_l3246d8 {
     u8 pad_0x0[0x10];
-    UnkOpticEnergy_l3246d8* energy;  // 0x10
+    CSpecialEnergyComponent* energy;  // 0x10
 };
 
 struct UnkOpticOwner_l3246d8 {
@@ -89,9 +82,9 @@ void fn_71003246d8(void* ability) {
         return;
 
     UnkOpticOwner_l3246d8* owner = self->owner;
-    UnkOpticEnergy_l3246d8* energy = owner->part->energy;
+    CSpecialEnergyComponent* energy = owner->part->energy;
     const UnkOpticTunable_l3246d8& tunable = reinterpret_cast<const UnkOpticTunable_l3246d8&>(g_tunable_ability_optic_camouflage);
-    if (!(energy->energy <= 0.0f)) {
+    if (!(energy->fEnergy <= 0.0f)) {
         fn_7100a1feac(reinterpret_cast<UnkTarget429*>(energy), tunable.energy_cost);
     } else {
         if (tunable.off_when_empty) {
@@ -112,6 +105,6 @@ void fn_71003246d8(void* ability) {
     }
     const UnkEnergyTunable_l3246d8& energy_tunable =
         reinterpret_cast<const UnkEnergyTunable_l3246d8&>(g_tunable_special_energy_component);
-    energy->recover_time_fast = energy_tunable.recover_time_fast;
-    energy->recover_time = energy_tunable.recover_time;
+    energy->recover_time_moving = energy_tunable.recover_time_fast;
+    energy->recover_time_still = energy_tunable.recover_time;
 }

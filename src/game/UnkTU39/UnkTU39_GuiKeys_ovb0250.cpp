@@ -5,108 +5,87 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/NamedHolds.h"
 #include "base/UnkCloneHelpers.h"
-#include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU39.h"
 
-using base::DeferredCallback;
-using base::DeferredSet;
 using base::global::CStrId;
 
-struct UnkKeyNode_b0250_02fd10 {
-    CStrId id;
-    union {
-        f32 value;
-        u32 value_bits;
-    };
-    UnkKeyNode_b0250_02fd10* next;
-};
-
-struct UnkKeyList_b0250_02fd10 {
-    void** vtable;
-    u32 count;
-    UnkKeyNode_b0250_02fd10* head;
-    UnkKeyNode_b0250_02fd10* tail;
-    base::IAllocator* allocator;
-    u32 tag;
-    DeferredSet<DeferredCallback<bool>> on_change;  // 0x30
-};
-
 void fn_710002fd10(UnkGuiKeyList* list, CStrId* key) {
-    UnkKeyList_b0250_02fd10* self = reinterpret_cast<UnkKeyList_b0250_02fd10*>(list);
+    base::NamedHolds* self = reinterpret_cast<base::NamedHolds*>(list);
     u32 old_count = self->count;
-    UnkKeyNode_b0250_02fd10* found = self->head;
+    base::NamedHolds::Hold* found = self->first;
     for (; found; found = found->next) {
-        if (found->id.data == key->data)
+        if (found->name.data == key->data)
             break;
     }
     if (found) {
-        found->value_bits = 0xbf800000;
+        found->time = -1.0f;
     } else {
         CStrId tmp(*key);
-        void* mem = self->allocator->Allocate(sizeof(UnkKeyNode_b0250_02fd10), 8, self->tag);
+        void* mem = self->allocator->Allocate(sizeof(base::NamedHolds::Hold), 8, self->flags);
         if (mem) {
-            UnkKeyNode_b0250_02fd10* node = static_cast<UnkKeyNode_b0250_02fd10*>(mem);
-            node->id.data = tmp.data;
+            base::NamedHolds::Hold* node = static_cast<base::NamedHolds::Hold*>(mem);
+            node->name.data = tmp.data;
             tmp.data = &g_string_pool->empty;
-            node->value_bits = 0xbf800000;
+            node->time = -1.0f;
             node->next = nullptr;
             if (self->count == 0) {
-                self->head = node;
-                self->tail = node;
+                self->first = node;
+                self->last = node;
                 self->count = 1;
             } else {
-                UnkKeyNode_b0250_02fd10* last = self->tail;
+                base::NamedHolds::Hold* last = self->last;
                 last->next = node;
                 node->next = nullptr;
-                self->tail = node;
+                self->last = node;
                 self->count = self->count + 1;
             }
         }
     }
     if (old_count == 0) {
         bool arg = true;
-        fn_71000303c0(&self->on_change, &arg);
+        fn_71000303c0(&self->callbacks, &arg);
     }
 }
 
 void fn_710002fe64(UnkGuiKeyList* list, CStrId* key, f32 value) {
-    UnkKeyList_b0250_02fd10* self = reinterpret_cast<UnkKeyList_b0250_02fd10*>(list);
+    base::NamedHolds* self = reinterpret_cast<base::NamedHolds*>(list);
     u32 old_count = self->count;
-    UnkKeyNode_b0250_02fd10* found = self->head;
+    base::NamedHolds::Hold* found = self->first;
     for (; found; found = found->next) {
-        if (found->id.data == key->data)
+        if (found->name.data == key->data)
             break;
     }
     if (found) {
-        found->value = value;
+        found->time = value;
     } else {
         CStrId tmp(*key);
-        void* mem = self->allocator->Allocate(sizeof(UnkKeyNode_b0250_02fd10), 8, self->tag);
+        void* mem = self->allocator->Allocate(sizeof(base::NamedHolds::Hold), 8, self->flags);
         if (mem) {
-            UnkKeyNode_b0250_02fd10* node = static_cast<UnkKeyNode_b0250_02fd10*>(mem);
-            node->id.data = tmp.data;
+            base::NamedHolds::Hold* node = static_cast<base::NamedHolds::Hold*>(mem);
+            node->name.data = tmp.data;
             tmp.data = &g_string_pool->empty;
-            node->value = value;
+            node->time = value;
             node->next = nullptr;
             if (self->count == 0) {
-                self->head = node;
-                self->tail = node;
+                self->first = node;
+                self->last = node;
                 self->count = 1;
             } else {
-                UnkKeyNode_b0250_02fd10* last = self->tail;
+                base::NamedHolds::Hold* last = self->last;
                 last->next = node;
                 node->next = nullptr;
-                self->tail = node;
+                self->last = node;
                 self->count = self->count + 1;
             }
         }
     }
     if (old_count == 0) {
         bool arg = true;
-        fn_71000303c0(&self->on_change, &arg);
+        fn_71000303c0(&self->callbacks, &arg);
     }
 }

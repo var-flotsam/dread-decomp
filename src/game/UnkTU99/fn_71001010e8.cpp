@@ -5,6 +5,7 @@
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"
+#include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU58.h"
 #include "game/UnkTU99.h"
@@ -43,31 +44,17 @@ struct UnkTarget_l1010e8 {
     UnkEntryRef_l1010e8 field_0x18;
 };
 
-struct UnkMapNode_l1010e8 {
-    u64 key;
-    UnkTarget_l1010e8* value;
-    u8 pad_0x10[0x10];
-    UnkMapNode_l1010e8* next;
-};
-
-struct UnkMap_l1010e8 {
-    u8 pad_0x0[0x10];
-    UnkMapNode_l1010e8** buckets;
-    u32 count;
-    u32 bucketCount;
-
-    // The node of a key that is in the map.
-    UnkMapNode_l1010e8* Get(u64 key) {
-        u32 index = (u32)key % bucketCount;
-        UnkMapNode_l1010e8** link = &buckets[index];
-        for (;;) {
-            UnkMapNode_l1010e8* node = *link;
-            if (node->key == key)
-                return node;
-            link = &node->next;
-        }
+// The node of a key that is in the map.
+inline auto* Get(base::global::CRntDictionary<u64, UnkTarget_l1010e8*>* map, u64 key) {
+    u32 index = (u32)key % map->buckets.capacity;
+    auto** link = &map->buckets.data[index];
+    for (;;) {
+        auto* node = *link;
+        if (node->key == key)
+            return node;
+        link = &node->bucket_next;
     }
-};
+}
 
 struct UnkEntry_l1010e8 {
     u64 id;
@@ -85,7 +72,7 @@ static_assert(__builtin_offsetof(UnkEntry_l1010e8, key_count) == 0x98, "");
 struct UnkIdList_l1010e8 {
     base::global::CRntVector<u64> ids;
     u8 pad_0x28[0x10];
-    UnkMap_l1010e8* map;
+    base::global::CRntDictionary<u64, UnkTarget_l1010e8*>* map;
 
     bool Contains(u64 id) {
         for (u32 i = 0; i < ids.count; ++i)
@@ -142,7 +129,7 @@ bool fn_71001010e8(void* self, void* object) {
     list.Remove(entry->id);
     for (u32 i = 0; i < entry->key_count; ++i) {
         u64 key = entry->keys[i];
-        list.map->Get(key)->value->field_0x18 = UnkEntryRef_l1010e8();
+        Get(list.map, key)->value->field_0x18 = UnkEntryRef_l1010e8();
     }
     return true;
 }
