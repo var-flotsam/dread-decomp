@@ -132,10 +132,10 @@ static inline UnkEdge_l28ce1c* EdgeAt(CRntVector<UnkEdge_l28ce1c>& edges, u32 in
         fn_710028d970(reinterpret_cast<CRntVector<UnkNavRecord_l28d970>*>(&edges), index));
 }
 
-static inline bool IsNear(f32 v, f32 target) { return v - 1.0f <= target && v + 1.0f >= target; }
+static inline bool IsNear_l28ce1c(f32 v, f32 target) { return v - 1.0f <= target && v + 1.0f >= target; }
 
-inline bool IsNear(const CVector2D& p, const CVector2D& target) {
-    return IsNear(p.x, target.x) && IsNear(p.y, target.y);
+inline bool IsNear_l28ce1c(const CVector2D& p, const CVector2D& target) {
+    return IsNear_l28ce1c(p.x, target.x) && IsNear_l28ce1c(p.y, target.y);
 }
 
 static inline bool IsSame(f32 v, f32 target) { return v - 0.001f <= target && v + 0.001f >= target; }
@@ -164,16 +164,16 @@ void fn_710028ce1c(void* self, const UnkEdge_l28ce1c* edge, UnkEdgeList_l28ce1c*
         f32 x = other_seg.end.x - other_seg.start.x;
         f32 y = other_seg.end.y - other_seg.start.y;
         Normalize(x, y);
-        if (IsNear(other_seg.start, seg.start)) {
+        if (IsNear_l28ce1c(other_seg.start, seg.start)) {
             if (IsSameDirection(x, y, dir_x, dir_y))
                 covered = true;
-        } else if (IsNear(other_seg.start, seg.end)) {
+        } else if (IsNear_l28ce1c(other_seg.start, seg.end)) {
             if (IsSameDirection(x, y, -dir_x, -dir_y))
                 covered = true;
-        } else if (IsNear(other_seg.end, seg.end)) {
+        } else if (IsNear_l28ce1c(other_seg.end, seg.end)) {
             if (IsSameDirection(-x, -y, -dir_x, -dir_y))
                 covered = true;
-        } else if (IsNear(other_seg.end, seg.start)) {
+        } else if (IsNear_l28ce1c(other_seg.end, seg.start)) {
             if (IsSameDirection(-x, -y, dir_x, dir_y))
                 covered = true;
         }
@@ -196,8 +196,8 @@ void fn_710028ce1c(void* self, const UnkEdge_l28ce1c* edge, UnkEdgeList_l28ce1c*
                 CVector2D cross;
                 fn_710007b430(&cross, &contact.point);
                 // A crossing at an end of either edge splits nothing.
-                if (!IsNear(cross, piece_seg.start) && !IsNear(cross, piece_seg.end) &&
-                    !IsNear(cross, other_seg.start) && !IsNear(cross, other_seg.end)) {
+                if (!IsNear_l28ce1c(cross, piece_seg.start) && !IsNear_l28ce1c(cross, piece_seg.end) &&
+                    !IsNear_l28ce1c(cross, other_seg.start) && !IsNear_l28ce1c(cross, other_seg.end)) {
                     Remove(list, node);
                     list->PushBack(UnkEdge_l28ce1c(other.start.polygon, other.start.index, other.start.pos, nullptr,
                                                    0xffff, cross));

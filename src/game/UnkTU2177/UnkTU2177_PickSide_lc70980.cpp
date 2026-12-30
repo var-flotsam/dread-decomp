@@ -60,8 +60,8 @@ static inline bool Take(bool* side) {
     return true;
 }
 
-bool fn_7100c70980(UnkSideMover_lc70980* self, bool reversed, UnkPolygon2D* path, u32 index, bool* out_a,
-                   bool* out_b, f32 v, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 k) {
+bool fn_7100c70980(UnkSideMover_lc70980* self, bool reversed, UnkPolygon2D* path, u32 index, f32 v, f32 a, f32 b, f32 c,
+                   f32 d, f32 e, f32 f, f32 g, f32 h, f32 k, bool* out_a, bool* out_b) {
     if (v != a && v != b) {
         if (g <= k)
             return Take(out_a);

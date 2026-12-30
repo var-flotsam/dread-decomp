@@ -2,6 +2,7 @@
 // each one, links the items whose regions touch at the middle of the border they share, and puts each item's
 // centre at the mean of its cells' corners.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -50,7 +51,15 @@ struct UnkKeys_l29e710 : base::UnkVtableList<UnkKeyNode_l29e710> {
     }
     ~UnkKeys_l29e710() {
         vtable = g_unk_7101a21010 + 0x10;
-        Clear();
+        base::IAllocator* owner = allocator;
+        for (UnkKeyNode_l29e710* node = head; node;) {
+            UnkKeyNode_l29e710* next = node->next;
+            owner->Free(node);
+            node = next;
+        }
+        count = 0;
+        head = nullptr;
+        tail = nullptr;
     }
 };
 
@@ -58,13 +67,40 @@ struct UnkVec2_l29e710 {
     f32 x;
     f32 y;
 
+    UnkVec2_l29e710() {}
     UnkVec2_l29e710(f32 x_, f32 y_) : x(x_), y(y_) {}
     UnkVec2_l29e710(const UnkVec2_l29e710& other) : x(other.x), y(other.y) {}
+    UnkVec2_l29e710& operator=(const UnkVec2_l29e710& other) {
+        x = other.x;
+        y = other.y;
+        return *this;
+    }
+};
+
+// A hit on a mesh (UnkNavMeshHit), its point copied as two floats.
+struct UnkHit_l29e710 {
+    u16 cell;
+    u8 side;
+    UnkVec2_l29e710 point;
+
+    UnkHit_l29e710() { fn_7100287598(reinterpret_cast<UnkNavMeshHit*>(this)); }
+    ~UnkHit_l29e710() { fn_710028760c(reinterpret_cast<UnkElem_7100286624*>(this)); }
+};
+static_assert(sizeof(UnkHit_l29e710) == 0xc, "UnkHit_l29e710 layout");
+
+// An id that sets its own `data` in the copy, not through CStrId's copy constructor.
+struct UnkKey_l29e710 : CStrId {
+    UnkKey_l29e710(const CStrId& other) : CStrId(other) {}
+    UnkKey_l29e710(const UnkKey_l29e710& other) : CStrId(BuiltOutOfLine()) {
+        data = other.data;
+        if (&g_string_pool->empty != data)
+            ++data->ref_count;
+    }
 };
 
 // An entry of an item's list: a key, a counted weak handle and a value.
 struct UnkItemEntry_l29e710 {
-    CStrId key;
+    UnkKey_l29e710 key;
     WeakHandle* handle;
     u32 value;
 
@@ -100,17 +136,19 @@ struct alignas(8) UnkItemEntries_l29e710 {
         count = 0;
     }
 
-    void Add(const CStrId& key, u32 value) {
-        new (At(count)) UnkItemEntry_l29e710(key, value);
+    void Add(UnkItemEntry_l29e710&& entry) {
+        UnkItemEntry_l29e710* slot = At(count);
+        CStrId::MoveConstruct(&slot->key, entry.key);
+        slot->handle = entry.handle;
+        entry.handle = nullptr;
+        slot->value = entry.value;
         ++count;
     }
 
-    UnkItemEntry_l29e710* At(u32 i) {
-        return reinterpret_cast<UnkItemEntry_l29e710*>(&storage[i * (sizeof(UnkItemEntry_l29e710) / 4)]);
-    }
-    const UnkItemEntry_l29e710* At(u32 i) const {
-        return reinterpret_cast<const UnkItemEntry_l29e710*>(&storage[i * (sizeof(UnkItemEntry_l29e710) / 4)]);
-    }
+    UnkItemEntry_l29e710* begin() { return reinterpret_cast<UnkItemEntry_l29e710*>(storage); }
+    const UnkItemEntry_l29e710* begin() const { return reinterpret_cast<const UnkItemEntry_l29e710*>(storage); }
+    UnkItemEntry_l29e710* At(u32 i) { return &begin()[i]; }
+    const UnkItemEntry_l29e710* At(u32 i) const { return &begin()[i]; }
 };
 
 // An item of the mesh (UnkNavMeshItem): a named group of cells.
@@ -126,8 +164,8 @@ struct UnkItem_l29e710 {
 
     UnkItem_l29e710(UnkNavMesh* mesh, const CStrId& name, s32 index, bool flag, UnkItemEntries_l29e710 entries,
                     UnkVec2_l29e710 center, u16 field_0x1ec, u8 field_0x1ee);  // fn_71002b2f68
-    UnkItem_l29e710(UnkItem_l29e710&& other);  // fn_71002b3114
-    ~UnkItem_l29e710();  // fn_71002b3328
+    UnkItem_l29e710(UnkItem_l29e710&& other);                                  // fn_71002b3114
+    ~UnkItem_l29e710();                                                        // fn_71002b3328
 };
 static_assert(__builtin_offsetof(UnkItem_l29e710, center) == 0x118, "UnkItem_l29e710 layout");
 static_assert(sizeof(UnkItem_l29e710) == 0x208, "UnkItem_l29e710 layout");
@@ -152,10 +190,10 @@ static_assert(__builtin_offsetof(UnkMesh_l29e710, items) == 0x3d8, "UnkMesh_l29e
 struct UnkLink_l29e710 {
     UnkItem_l29e710* item;
     CRntVector<UnkIdKindKey> sides;  // 0x8
-    UnkNavMeshHit hit;               // 0x30
+    UnkHit_l29e710 hit;              // 0x30
 
     explicit UnkLink_l29e710(UnkItem_l29e710* item);  // fn_71002b525c
-    ~UnkLink_l29e710();  // fn_71002b52a4
+    ~UnkLink_l29e710();                               // fn_71002b52a4
 };
 
 struct UnkRegion_l29e710;
@@ -172,9 +210,9 @@ static_assert(sizeof(UnkBorder_l29e710) == 0x30, "UnkBorder_l29e710 layout");
 // A connected group of cells.
 struct UnkRegion_l29e710 {
     u32 index = 0xffffffff;
-    CRntVector<u16> cells{0xf};              // 0x8
+    CRntVector<u16> cells{0xf};                  // 0x8
     CRntVector<UnkBorder_l29e710> borders{0xf};  // 0x30
-    bool flag = false;                       // 0x58
+    bool flag = false;                           // 0x58
 
     ~UnkRegion_l29e710() asm("fn_71002a0680");
 };
@@ -290,6 +328,7 @@ struct UnkSideChain_l29e710 : base::UnkLinkedList<UnkSideNode_l29e710> {
         allocator = GetDefaultAllocator();
         flags = 0x13;
     }
+    bool HasSides() const { return head != nullptr; }
     ~UnkSideChain_l29e710() { ClearDestroying(); }
 
     UnkSideNode_l29e710* NewNode(const UnkIdKindKey& key) {
@@ -308,20 +347,25 @@ struct UnkSideChain_l29e710 : base::UnkLinkedList<UnkSideNode_l29e710> {
     }
 };
 
-void fn_7100292e20(UnkNoArg, UnkKeys_l29e710* out);
+struct UnkKeyList_l292e20;
+void fn_7100292e20(UnkNoArg, UnkKeyList_l292e20* out);
 void fn_710029ccec(UnkNoArg, UnkMesh_l29e710* mesh, UnkZones_l29e710* zones, UnkKeys_l29e710* keys);
 bool fn_71002b00b4(UnkNavMeshCell* cell, UnkMesh_l29e710* mesh, u32 flags);
-void fn_710029be90(void* self, UnkMesh_l29e710* mesh, u16 cell, UnkRegion_l29e710* region,
-                   UnkRegions_l29e710* regions, UnkZones_l29e710* zones);
-UnkNavMeshItem* fn_7100279dd4(CRntVector<UnkNavMeshItem>* self, u32 index);
+void fn_710029be90(void* self, UnkMesh_l29e710* mesh, u16 cell, UnkRegion_l29e710* region, UnkRegions_l29e710* regions,
+                   UnkZones_l29e710* zones);
+UnkNavMeshItem* fn_7100279dd4(base::global::CRntVector<UnkNavMeshItem>* self, u32 index);
 UnkNavRecord_l2a07a4* fn_71002a07a4(CRntVector<UnkNavRecord_l2a07a4>* self, u32 index);
 UnkKeyCtor_b0228* fn_71002a0a00(CRntVector<UnkKeyCtor_b0228>* self, u32 index);
 char* fn_71002a0bb0(char* p0, char* p1);
 u16* fn_71000d1d24(void* vec, u32 index);
 
-static inline UnkNavMesh* AsMesh(UnkMesh_l29e710* mesh) { return reinterpret_cast<UnkNavMesh*>(mesh); }
+static inline UnkNavMesh* AsMesh(UnkMesh_l29e710* mesh) {
+    return reinterpret_cast<UnkNavMesh*>(mesh);
+}
 
-static inline UnkNavMeshCell* Cell(UnkMesh_l29e710* mesh, u16 id) { return fn_710027a33c(AsMesh(mesh), id); }
+static inline UnkNavMeshCell* Cell(UnkMesh_l29e710* mesh, u16 id) {
+    return fn_710027a33c(AsMesh(mesh), id);
+}
 
 static inline UnkItem_l29e710* ItemAt(UnkMesh_l29e710* mesh, u32 index) {
     return reinterpret_cast<UnkItem_l29e710*>(
@@ -331,10 +375,11 @@ static inline UnkItem_l29e710* ItemAt(UnkMesh_l29e710* mesh, u32 index) {
 // Moves `item` in at the end of the mesh's items, growing the array to the next multiple of its step.
 static inline void AddItem(UnkMesh_l29e710* mesh, UnkItem_l29e710&& item) {
     CRntVector<UnkItem_l29e710>& items = mesh->items;
+    u32 count = items.count;
     u32 capacity = items.capacity;
-    if (capacity <= items.count && items.step != 0)
-        capacity = items.GrownCapacity(items.count);
-    if ((s32)items.count >= (s32)capacity)
+    if (capacity <= count && items.step != 0)
+        capacity = items.GrownCapacity(count);
+    if ((s32)count >= (s32)capacity)
         for (;;) {
         }
     items.Reserve(capacity);
@@ -352,49 +397,63 @@ static inline UnkIdKindKey* SideAt(CRntVector<UnkIdKindKey>* sides, u32 index) {
         fn_71002a0a00(reinterpret_cast<CRntVector<UnkKeyCtor_b0228>*>(sides), index));
 }
 
+// Destroys the side at `index` and moves the later ones down.
+static inline void EraseSide(CRntVector<UnkIdKindKey>* sides, u32 index) {
+    if (index < sides->count) {
+        sides->data[index].~UnkIdKindKey();
+        for (u32 i = index; i < sides->count - 1; ++i) {
+            *(sides->data + i) = *(sides->data + i + 1);
+            (sides->data + i + 1)->~UnkIdKindKey();
+        }
+        --sides->count;
+    }
+}
+
 static inline void AddLink(UnkItem_l29e710* item, UnkLink_l29e710* link) {
     fn_71002a0bb0(reinterpret_cast<char*>(item), reinterpret_cast<char*>(link));
 }
 
 // The mesh's cell at `index`, growing the array to cover it.
-static inline UnkCell_l29e710* CellAt(CRntVector<UnkCell_l29e710>* cells, u32 index) {
-    if (cells->grow_on_access && cells->count <= index) {
-        u32 capacity = cells->capacity;
-        if (capacity <= index && cells->step != 0)
-            capacity = (index / cells->step + 1) * cells->step;
-        fn_7100279600(reinterpret_cast<CRntVector<UnkNavLoadCell>*>(cells), capacity);
+static inline UnkCell_l29e710* CellAt(CRntVector<UnkCell_l29e710>& cells, u32 index) {
+    u32 count = cells.count;
+    if (cells.grow_on_access && count <= index) {
+        u32 capacity = cells.capacity;
+        if (capacity <= index && cells.step != 0)
+            capacity = (index / cells.step + 1) * cells.step;
+        fn_7100279600(reinterpret_cast<CRntVector<UnkNavLoadCell>*>(&cells), capacity);
         u32 n = index + 1;
-        fn_7100279600(reinterpret_cast<CRntVector<UnkNavLoadCell>*>(cells), n);
-        for (u32 i = cells->count; i < n; ++i)
-            fn_71002af630(reinterpret_cast<UnkNavMeshCell*>(&cells->data[i]));
-        cells->count = n;
+        fn_7100279600(reinterpret_cast<CRntVector<UnkNavLoadCell>*>(&cells), n);
+        for (u32 i = cells.count; i < n; ++i)
+            fn_71002af630(reinterpret_cast<UnkNavMeshCell*>(&cells.data[i]));
+        cells.count = n;
     }
-    return &cells->data[index];
+    return &cells.data[index];
 }
 
-static inline const u16* Find(const CRntVector<u16>& values, const u16& value) {
-    const u16* p = values.data;
-    for (u64 i = 0; i < values.count; ++i, ++p)
-        if (*p == value)
-            return p;
+// The first `value`, or the end.
+inline const u16* Find(const CRntVector<u16>& values, const u16& value) {
+    for (u32 i = 0; i < values.count; ++i) {
+        if (values.data[i] == value)
+            return &values.data[i];
+    }
     return values.end();
 }
 
-static inline bool Contains(const CRntVector<u16>& values, const u16& value) {
-    return values.end() != Find(values, value);
+inline bool Contains(const CRntVector<u16>& values, const u16& value) {
+    return Find(values, value) != values.end();
 }
 
-inline UnkIdKindKey* FindSide(CRntVector<UnkIdKindKey>& sides, const UnkIdKindKey& side) {
+inline UnkIdKindKey* FindSide(CRntVector<UnkIdKindKey>& sides, const UnkIdKindKey* side) {
     for (u32 i = 0; i < sides.count; ++i) {
-        if (sides.data[i].id == side.id && side.kind == sides.data[i].kind)
+        if (sides.data[i].id == side->id && sides.data[i].kind == side->kind)
             return &sides.data[i];
     }
     return &sides.data[sides.count];
 }
 
-inline void AddSide(CRntVector<UnkIdKindKey>& sides, const UnkIdKindKey& side) {
+inline void AddSide(CRntVector<UnkIdKindKey>& sides, const UnkIdKindKey* side) {
     if (FindSide(sides, side) == &sides.data[sides.count])
-        sides.PushBackCopy(side);
+        sides.PushBackCopy(*side);
 }
 
 // The zone that covers `cell`, or null.
@@ -413,9 +472,20 @@ static inline bool NameIs(const CStrId& name, const char* text) {
     return name.data->string.key == str.key;
 }
 
-static inline void CopyText(char* out, const char* text) { memcpy(out, text, strlen(text) + 1); }
+static inline void CopyText(char* out, const char* text) {
+    memcpy(out, text, strlen(text) + 1);
+}
 
-static inline bool Near(f32 a, f32 b) { return a - 0.001f <= b && a + 0.001f >= b; }
+static inline bool Near(f32 a, f32 b) {
+    return a - 0.001f <= b && a + 0.001f >= b;
+}
+
+static inline UnkVec2_l29e710 Scaled(const base::math::CVector2D& v, f32 scale) {
+    return UnkVec2_l29e710(v.x * scale, v.y * scale);
+}
+static inline UnkVec2_l29e710 Sum(const UnkVec2_l29e710& a, const base::math::CVector2D& b) {
+    return UnkVec2_l29e710(a.x + b.x, a.y + b.y);
+}
 
 static inline void InitSegment(UnkNavMeshSideSegment* segment) {
     segment->start = {0.0f, 0.0f};
@@ -423,11 +493,36 @@ static inline void InitSegment(UnkNavMeshSideSegment* segment) {
     segment->field_0x10 = -1.0f;
 }
 
-static inline void SetHit(UnkNavMeshHit* out, const UnkNavMeshHit& hit) {
-    out->cell = hit.cell;
-    out->side = hit.side;
-    out->point.x = hit.point.x;
-    out->point.y = hit.point.y;
+// Notes whether an item has the name.
+struct UnkNameCheck_l29e710 {
+    const char* name;
+    bool found;
+
+    explicit UnkNameCheck_l29e710(const char* name_) : name(name_), found(false) {}
+    void operator()(const UnkItem_l29e710& item) {
+        if (NameIs(item.name, name))
+            found = true;
+    }
+};
+
+// The entries of an item in `zone`.
+static inline void AddEntries(UnkItemEntries_l29e710& entries, const UnkZone_l29e710& zone) {
+    for (UnkSourceEntry_l29e710 *entry = zone.entries.data, *end = entry + zone.entries.count; entry != end; ++entry)
+        entries.Add(UnkItemEntry_l29e710(entry->source->object->name, entry->value));
+}
+
+// The first of the numbered names `text`x00, `text`x01, ... that no item has.
+static inline CStrId FreeItemName(UnkMesh_l29e710* mesh, const char* text) {
+    char numbered[128];
+    u32 number = 0;
+    bool taken;
+    do {
+        sprintf(numbered, "%sx%02d", text, number);
+        taken =
+            std::for_each(mesh->items.data, mesh->items.data + mesh->items.count, UnkNameCheck_l29e710(numbered)).found;
+        ++number;
+    } while (taken);
+    return CStrId(numbered, true);
 }
 
 // The name of an item in `zone`: the zone's own when one region alone lies in it, else the first of its numbered
@@ -445,24 +540,17 @@ static inline CStrId ZoneItemName(UnkMesh_l29e710* mesh, const UnkRegions_l29e71
     if (same == 1)
         return CStrId(text, true);
 
-    char numbered[128];
-    u32 number = 0;
-    bool taken;
-    do {
-        sprintf(numbered, "%sx%02d", text, number);
-        taken = false;
-        for (UnkItem_l29e710 *item = mesh->items.data, *end = item + mesh->items.count; item != end; ++item) {
-            if (NameIs(item->name, numbered))
-                taken = true;
-        }
-        ++number;
-    } while (taken);
-    return CStrId(numbered, true);
+    return FreeItemName(mesh, text);
 }
 
-void fn_710029e710(void* self, UnkMesh_l29e710* mesh) {
+// NON_MATCHING(minor): in the inlined FindZone (+0x5a4) the array of the region's cells is loaded before the zones' in
+// the original, two instructions after it here.
+struct UnkNavGenerator_ovb0229;
+
+void fn_710029e710(UnkNavGenerator_ovb0229* self, UnkNavMesh* nav_mesh) {
+    UnkMesh_l29e710* mesh = reinterpret_cast<UnkMesh_l29e710*>(nav_mesh);
     UnkKeys_l29e710 keys;
-    fn_7100292e20(UnkNoArg(), &keys);
+    fn_7100292e20(UnkNoArg(), reinterpret_cast<UnkKeyList_l292e20*>(&keys));
     UnkZones_l29e710 zones;
     fn_710029ccec(UnkNoArg(), mesh, &zones, &keys);
 
@@ -484,8 +572,8 @@ void fn_710029e710(void* self, UnkMesh_l29e710* mesh) {
 
     if (regions.count == 0) {
         // Nothing to group: one item for the whole mesh.
-        AddItem(mesh, UnkItem_l29e710(AsMesh(mesh), CStrId("Zone0", true), 0, false,
-                                                UnkItemEntries_l29e710(), UnkVec2_l29e710(0.0f, 0.0f), 0, 0xff));
+        AddItem(mesh, UnkItem_l29e710(AsMesh(mesh), CStrId("Zone0", true), 0, false, UnkItemEntries_l29e710(),
+                                      UnkVec2_l29e710(0.0f, 0.0f), 0, 0xff));
         for (u32 i = 0; i < mesh->cells.count; ++i)
             mesh->cells.data[i].SetItem(ItemAt(mesh, 0));
         return;
@@ -510,11 +598,9 @@ void fn_710029e710(void* self, UnkMesh_l29e710* mesh) {
         u16 field_0x1ec = 0;
         u8 field_0x1ee = 0xff;
         if (zone) {
-            for (UnkSourceEntry_l29e710 *entry = zone->entries.data, *end = entry + zone->entries.count; entry != end;
-                 ++entry)
-                entries.Add(entry->source->object->name, entry->value);
-            field_0x1ee = zone->field_0xa;
+            AddEntries(entries, *zone);
             field_0x1ec = zone->field_0x8;
+            field_0x1ee = zone->field_0xa;
         }
         AddItem(mesh, UnkItem_l29e710(AsMesh(mesh), name, r, region->flag, entries, UnkVec2_l29e710(0.0f, 0.0f),
                                       field_0x1ec, field_0x1ee));
@@ -526,12 +612,10 @@ void fn_710029e710(void* self, UnkMesh_l29e710* mesh) {
         for (u32 b = 0; b < region->borders.count; ++b) {
             UnkBorder_l29e710* border = BorderAt(region, b);
             CRntVector<UnkIdKindKey>* sides = &border->sides;
-            if (sides->count == 0)
-                continue;
             if (sides->count == 1) {
                 UnkLink_l29e710 link(ItemAt(mesh, border->neighbour->index));
-                AddSide(link.sides, *SideAt(sides, 0));
-                UnkNavMeshHit hit;
+                AddSide(link.sides, SideAt(sides, 0));
+                UnkHit_l29e710 hit;
                 UnkNavMeshSideSegment segment;
                 InitSegment(&segment);
                 fn_71002afea8(Cell(mesh, SideAt(sides, 0)->id), &SideAt(sides, 0)->kind, &segment);
@@ -546,100 +630,97 @@ void fn_710029e710(void* self, UnkMesh_l29e710* mesh) {
                     y *= scale;
                 }
                 f32 length = fn_7100125fbc(reinterpret_cast<const UnkSegment2D*>(&segment));
-                hit.point.x = segment.start.x + x * length * 0.5f;
-                hit.point.y = segment.start.y + y * length * 0.5f;
-                SetHit(&link.hit, hit);
+                hit.point = UnkVec2_l29e710(segment.start.x + x * length * 0.5f, segment.start.y + y * length * 0.5f);
+                link.hit = hit;
                 AddLink(ItemAt(mesh, r), &link);
-                continue;
-            }
-            while (sides->count != 0) {
-                UnkLink_l29e710 link(ItemAt(mesh, border->neighbour->index));
-                UnkSideChain_l29e710 chain;
-                chain.Append(*SideAt(sides, 0));
-                sides->EraseAt(0);
+            } else {
+                while (sides->count != 0) {
+                    UnkLink_l29e710 link(ItemAt(mesh, border->neighbour->index));
+                    UnkSideChain_l29e710 chain;
+                    chain.Append(*SideAt(sides, 0));
+                    EraseSide(sides, 0);
 
-                // Lengthen the run at its front, then at its back, while a side joins it.
-                for (;;) {
-                    UnkNavMeshCell* front = Cell(mesh, chain.head->key.id);
-                    UnkNavMeshSideSegment segment;
-                    InitSegment(&segment);
-                    fn_71002afea8(front, &chain.head->key.kind, &segment);
-                    bool found = false;
-                    for (u32 i = 0; i < sides->count; ++i) {
-                        UnkNavMeshCell* cell = Cell(mesh, SideAt(sides, i)->id);
-                        UnkNavMeshSideSegment other;
-                        InitSegment(&other);
-                        fn_71002afea8(cell, &SideAt(sides, i)->kind, &other);
-                        if (Near(segment.start.x, other.end.x) && Near(segment.start.y, other.end.y)) {
-                            chain.Prepend(*SideAt(sides, i));
-                            sides->EraseAt(i);
-                            found = true;
+                    // Lengthen the run at its front, then at its back, while a side joins it.
+                    for (;;) {
+                        UnkNavMeshCell* front = Cell(mesh, chain.head->key.id);
+                        UnkNavMeshSideSegment segment;
+                        InitSegment(&segment);
+                        fn_71002afea8(front, &chain.head->key.kind, &segment);
+                        bool found = false;
+                        for (u32 i = 0; i < sides->count; ++i) {
+                            UnkNavMeshCell* cell = Cell(mesh, SideAt(sides, i)->id);
+                            UnkNavMeshSideSegment other;
+                            InitSegment(&other);
+                            fn_71002afea8(cell, &SideAt(sides, i)->kind, &other);
+                            if (Near(segment.start.x, other.end.x) && Near(segment.start.y, other.end.y)) {
+                                chain.Prepend(*SideAt(sides, i));
+                                EraseSide(sides, i);
+                                found = true;
+                                break;
+                            }
+                        }
+                        if (!found)
+                            break;
+                    }
+                    for (;;) {
+                        UnkNavMeshCell* back = Cell(mesh, chain.tail->key.id);
+                        UnkNavMeshSideSegment segment;
+                        InitSegment(&segment);
+                        fn_71002afea8(back, &chain.tail->key.kind, &segment);
+                        bool found = false;
+                        for (u32 i = 0; i < sides->count; ++i) {
+                            UnkNavMeshCell* cell = Cell(mesh, SideAt(sides, i)->id);
+                            UnkNavMeshSideSegment other;
+                            InitSegment(&other);
+                            fn_71002afea8(cell, &SideAt(sides, i)->kind, &other);
+                            if (Near(segment.end.x, other.start.x) && Near(segment.end.y, other.start.y)) {
+                                chain.Append(*SideAt(sides, i));
+                                EraseSide(sides, i);
+                                found = true;
+                                break;
+                            }
+                        }
+                        if (!found)
+                            break;
+                    }
+
+                    f32 total = 0.0f;
+                    for (UnkSideNode_l29e710* node = chain.head; node; node = node->next) {
+                        UnkIdKindKey key = node->key;
+                        AddSide(link.sides, &key);
+                        total += reinterpret_cast<const UnkEdge_l29e710*>(fn_71002afc34(Cell(mesh, key.id), &key.kind))
+                                     ->length;
+                    }
+
+                    UnkHit_l29e710 hit;
+                    f32 half = total * 0.5f;
+                    f32 walked = 0.0f;
+                    if (!chain.HasSides()) {
+                        link.hit = hit;
+                        AddLink(ItemAt(mesh, r), &link);
+                        continue;
+                    }
+                    for (UnkSideNode_l29e710* node = chain.head; node; node = node->next) {
+                        UnkIdKindKey key = node->key;
+                        auto* edge =
+                            reinterpret_cast<const UnkEdge_l29e710*>(fn_71002afc34(Cell(mesh, key.id), &key.kind));
+                        f32 next = walked + edge->length;
+                        if (next >= half) {
+                            base::math::CVector2D direction = edge->direction;
+                            UnkNavMeshSideSegment side;
+                            InitSegment(&side);
+                            fn_71002afea8(Cell(mesh, key.id), &key.kind, &side);
+                            hit.cell = key.id;
+                            f32 rest = half - walked;
+                            hit.side = key.kind;
+                            hit.point = Sum(Scaled(direction, rest), side.start);
                             break;
                         }
+                        walked = next;
                     }
-                    if (!found)
-                        break;
-                }
-                for (;;) {
-                    UnkNavMeshCell* back = Cell(mesh, chain.tail->key.id);
-                    UnkNavMeshSideSegment segment;
-                    InitSegment(&segment);
-                    fn_71002afea8(back, &chain.tail->key.kind, &segment);
-                    bool found = false;
-                    for (u32 i = 0; i < sides->count; ++i) {
-                        UnkNavMeshCell* cell = Cell(mesh, SideAt(sides, i)->id);
-                        UnkNavMeshSideSegment other;
-                        InitSegment(&other);
-                        fn_71002afea8(cell, &SideAt(sides, i)->kind, &other);
-                        if (Near(segment.end.x, other.start.x) && Near(segment.end.y, other.start.y)) {
-                            chain.Append(*SideAt(sides, i));
-                            sides->EraseAt(i);
-                            found = true;
-                            break;
-                        }
-                    }
-                    if (!found)
-                        break;
-                }
-
-                f32 total = 0.0f;
-                for (UnkSideNode_l29e710* node = chain.head; node; node = node->next) {
-                    UnkIdKindKey key = node->key;
-                    AddSide(link.sides, key);
-                    total += reinterpret_cast<const UnkEdge_l29e710*>(fn_71002afc34(Cell(mesh, key.id), &key.kind))->length;
-                }
-
-                // The point halfway along the run.
-                UnkNavMeshHit hit;
-                if (!chain.head) {
-                    // No run: a link with no point.
-                    SetHit(&link.hit, hit);
+                    link.hit = hit;
                     AddLink(ItemAt(mesh, r), &link);
-                    continue;
                 }
-                f32 half = total * 0.5f;
-                f32 walked = 0.0f;
-                for (UnkSideNode_l29e710* node = chain.head; node; node = node->next) {
-                    UnkIdKindKey key = node->key;
-                    auto* edge =
-                        reinterpret_cast<const UnkEdge_l29e710*>(fn_71002afc34(Cell(mesh, key.id), &key.kind));
-                    f32 next = walked + edge->length;
-                    if (next >= half) {
-                        base::math::CVector2D direction = edge->direction;
-                        UnkNavMeshSideSegment side;
-                        InitSegment(&side);
-                        fn_71002afea8(Cell(mesh, key.id), &key.kind, &side);
-                        f32 rest = half - walked;
-                        hit.cell = key.id;
-                        hit.side = key.kind;
-                        hit.point.x = rest * direction.x + side.start.x;
-                        hit.point.y = rest * direction.y + side.start.y;
-                        break;
-                    }
-                    walked = next;
-                }
-                SetHit(&link.hit, hit);
-                AddLink(ItemAt(mesh, r), &link);
             }
         }
     }
@@ -652,7 +733,7 @@ void fn_710029e710(void* self, UnkMesh_l29e710* mesh) {
             u16 id = *fn_71000d1d24(&region->cells, c);
             if (!Contains(item->cells, id))
                 item->cells.PushBack(id);
-            CellAt(&mesh->cells, *fn_71000d1d24(&region->cells, c))->SetItem(ItemAt(mesh, r));
+            CellAt(mesh->cells, *fn_71000d1d24(&region->cells, c))->SetItem(ItemAt(mesh, r));
         }
     }
 

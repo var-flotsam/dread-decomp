@@ -179,25 +179,6 @@ void fn_7100289554(UnkOuter_b0228* self) {
     fn_7101043934(reinterpret_cast<UnkCameraCtrl_ovb0049*>(self));
 }
 
-// ---- fn_71002a0680 ----
-struct UnkKeyList_b0228 {
-    u8 pad_0x0[8];
-    base::global::CRntVector<UnkIdKindKey> keys;  // 0x8
-    ~UnkKeyList_b0228() { keys.Free(); }
-};
-static_assert(sizeof(UnkKeyList_b0228) == 0x30, "UnkKeyList_b0228 layout");
-
-struct UnkKeyListOwner_b0228 {
-    u8 pad_0x0[8];
-    base::global::CRntVector<void*> field_0x8;
-    base::global::CRntVector<UnkKeyList_b0228> lists;  // 0x30
-};
-
-void fn_71002a0680(UnkKeyListOwner_b0228* self) {
-    self->lists.Free();
-    self->field_0x8.Free();
-}
-
 using UnkKeys_ovb0229 = UnkSortedList_ovb0229<u32>;
 using UnkIds_ovb0229 = UnkSortedList_ovb0229<s32>;
 

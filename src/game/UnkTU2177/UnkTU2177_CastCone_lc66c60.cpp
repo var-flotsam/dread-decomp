@@ -137,26 +137,36 @@ static inline f32 RoundCosineCoarse(f32 v) {
     return RoundToInteger(v * 1000.0f) * 0.001f;
 }
 
-// A segment without the last word of UnkSegment2D: the stack slots here have room for 0x14 bytes only.
-struct UnkEdge_lc66c60 {
-    UnkEdge_lc66c60() : start(0.0f, 0.0f), end(0.0f, 0.0f), length(-1.0f) {}
-    // The segment constructor (fn_7100125b1c), as base/math/UnkSegment2D.h binds it.
-    UnkEdge_lc66c60(const UnkVec2_lc66c60& s, const UnkVec2_lc66c60& e) asm("fn_7100125b1c");
-    UnkEdge_lc66c60(const UnkEdge_lc66c60& o) : start(o.start), end(o.end), length(-1.0f) {}
+// A segment that computes its length anew after a copy.
+struct UnkEdge_lc66c60 : UnkSegment2D {
+    UnkEdge_lc66c60() {
+        start.x = 0.0f;
+        start.y = 0.0f;
+        end.x = 0.0f;
+        end.y = 0.0f;
+        field_0x10 = -1.0f;
+    }
+    UnkEdge_lc66c60(const UnkVec2_lc66c60& s, const UnkVec2_lc66c60& e)
+        : UnkSegment2D(reinterpret_cast<const CVector2D&>(s), reinterpret_cast<const CVector2D&>(e)) {}
+    UnkEdge_lc66c60(const CVector2D& s, const CVector2D& e) : UnkSegment2D(s, e) {}
+    UnkEdge_lc66c60(const UnkEdge_lc66c60& o) {
+        start.x = o.start.x;
+        start.y = o.start.y;
+        end.x = o.end.x;
+        end.y = o.end.y;
+        field_0x10 = -1.0f;
+    }
 
     UnkEdge_lc66c60& operator=(const UnkEdge_lc66c60& o) {
-        fn_7100125b44(reinterpret_cast<UnkSegment2D*>(this), o.Segment());
+        fn_7100125b44(this, &o);
         return *this;
     }
 
-    const UnkSegment2D* Segment() const { return reinterpret_cast<const UnkSegment2D*>(this); }
+    const UnkVec2_lc66c60& Start() const { return reinterpret_cast<const UnkVec2_lc66c60&>(start); }
+    const UnkVec2_lc66c60& End() const { return reinterpret_cast<const UnkVec2_lc66c60&>(end); }
     bool Touches(const UnkVec2_lc66c60& p) const {
-        return fn_7100125c64(Segment(), reinterpret_cast<const CVector2D*>(&p), false, 1.0f);
+        return fn_7100125c64(this, reinterpret_cast<const CVector2D*>(&p), false, 1.0f);
     }
-
-    UnkVec2_lc66c60 start;
-    UnkVec2_lc66c60 end;
-    f32 length;  // negative until it is computed
 };
 static_assert(sizeof(UnkEdge_lc66c60) == 0x14, "UnkEdge_lc66c60 layout");
 
@@ -186,7 +196,9 @@ struct UnkOutlinePoints_lc66c60 {
         : data(nullptr), count(0), capacity(0), step(10), grow_on_access(true), flags(7),
           allocator(GetDefaultAllocator()) {}
     // The array's copy constructor (fn_710011d8b4).
-    UnkOutlinePoints_lc66c60(const UnkOutlinePoints_lc66c60& o) asm("fn_710011d8b4");
+    UnkOutlinePoints_lc66c60(const UnkOutlinePoints_lc66c60& o) {
+        fn_710011d8b4(reinterpret_cast<UnkPart0*>(this), reinterpret_cast<const UnkPart0*>(&o));
+    }
     ~UnkOutlinePoints_lc66c60() {
         if (data) {
             count = 0;
@@ -231,21 +243,24 @@ struct UnkOutline_lc66c60 {
     u32 PreviousEdge(u32 i) const { return (i != 0 ? i : EdgeCount()) - 1; }
     const UnkVec2_lc66c60& PointAt(u32 i) const { return reinterpret_cast<const UnkVec2_lc66c60&>(points.data[i]); }
     const UnkVec2_lc66c60& EdgeEnd(u32 i) const { return points.count - 1 == i ? PointAt(0) : PointAt(i + 1); }
-    UnkEdge_lc66c60 Edge(u32 i) const { return UnkEdge_lc66c60(PointAt(i), EdgeEnd(i)); }
+    UnkEdge_lc66c60 Edge(u32 i) const {
+        return UnkEdge_lc66c60(reinterpret_cast<const CVector2D&>(PointAt(i)),
+                               reinterpret_cast<const CVector2D&>(EdgeEnd(i)));
+    }
 
     // The edge after edge `i`, or the empty one at its end when the outline stops there.
     inline UnkEdge_lc66c60 EdgeAfter(u32 i) const {
         if (closed || LastEdge() > i)
             return Edge(NextEdge(i));
         UnkEdge_lc66c60 edge = Edge(i);
-        return UnkEdge_lc66c60(edge.end, edge.end);
+        return UnkEdge_lc66c60(edge.End(), edge.End());
     }
     // The edge before edge `i`, or the empty one at its start when the outline begins there.
     inline UnkEdge_lc66c60 EdgeBefore(u32 i) const {
         if ((i != 0) | (closed != 0))
             return Edge(PreviousEdge(i));
         UnkEdge_lc66c60 edge = Edge(0);
-        return UnkEdge_lc66c60(edge.start, edge.start);
+        return UnkEdge_lc66c60(edge.Start(), edge.Start());
     }
 };
 static_assert(sizeof(UnkOutline_lc66c60) == 0x48, "UnkOutline_lc66c60 layout");
@@ -311,15 +326,16 @@ struct UnkOutlineList_lc66c60 {
         }
     }
 
-    UnkOutline_lc66c60* At(u32 index) {
+    Node* NodeAt(u32 index) {
         Node** link = &head;
         for (u32 i = 0; i != count; ++i) {
             if (i == index)
-                return &(*link)->outline;
+                return *link;
             link = &(*link)->next;
         }
         return nullptr;
     }
+    UnkOutline_lc66c60* At(u32 index) { return &NodeAt(index)->outline; }
 
     void RemoveAfter(Iterator at, u32 index) {
         Node* prev = nullptr;
@@ -718,23 +734,33 @@ bool fn_7100c6e18c(UnkNoArg, UnkStruct_0x48* slot, u32 start, UnkNodes_lc66c60* 
 bool fn_7100c6e8c4(const UnkSearch_lc66c60* self, UnkWorld_lc66c60* world, const UnkEdge_lc66c60* segment,
                    const UnkContact_lc66c60* contact, bool forward, bool whole, UnkVec2_lc66c60 offset, u32 first_node,
                    bool increasing, UnkNodes_lc66c60* nodes, UnkRecords_lc66c60* records, UnkPoints_lc66c60* points);
-bool fn_7100c70980(UnkSideMover_lc70980* self, bool reversed, UnkPolygon2D* path, u32 index, bool* out_a, bool* out_b,
-                   f32 v, f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h, f32 k);
-bool fn_7100c713d4(UnkSearch_lc66c60* self, const UnkRecords_lc66c60* list, UnkRecord_lc66c60 given, u32* out);
+bool fn_7100c70980(UnkSideMover_lc70980* self, bool reversed, UnkPolygon2D* path, u32 index, f32 v, f32 a, f32 b, f32 c,
+                   f32 d, f32 e, f32 f, f32 g, f32 h, f32 k, bool* out_a, bool* out_b);
+bool fn_7100c713d4(UnkNodeSearch_lc75684* self, UnkNodeList_lc75684* list, const UnkNode_lc75684* given, s32* out);
+// fn_7100c713d4 as this function calls it: with a copy of the record.
+using UnkFindSame_lc66c60 = bool (*)(UnkSearch_lc66c60* self, const UnkRecords_lc66c60* list, UnkRecord_lc66c60 given,
+                                     u32* out);
 void fn_7100c71740(UnkRecordArray_lc71740* dst, const UnkRecordArray_lc71740* src);
-bool fn_7100c71894(UnkNoArg, const UnkEdge_lc66c60* edge, UnkNoArg, u32 start, UnkNodes_lc66c60* list, u32* out);
+struct UnkTargetList_lc71894;
+bool fn_7100c71894(UnkNoArg, const UnkSegment2D* edge, UnkNoArg, u32 start, UnkTargetList_lc71894* list, u32* out);
 // The original's unit defines it, so the compiler knows it doesn't keep `out`; noescape says so here.
 void fn_7100c71c04(UnkNodeSearch_lc71c04* self, UnkNodeList_lc71c04* nodes, u32 index,
                    UnkNodeList_lc71c04* __attribute__((noescape)) out);
 bool fn_7100c71edc(UnkNodeSearch_lc71edc* self);
-void fn_7100c72140(UnkSearch_lc66c60* self, void* tracker);
+struct UnkUnit2177;
+void fn_7100c72140(UnkUnit2177* self, void* tracker);
 // Sorts the records (std::sort with the order above).
 void fn_7100c75e40(UnkRecord_lc66c60* first, UnkRecord_lc66c60* last, const UnkAngleOrder_lc66c60& order);
 struct UnkCollider188;
 void fn_7100c77bcc(base::global::CRntVector<UnkCollider188>* self, u32 n);
 
+inline void SortRecords(UnkRecord_lc66c60* first, UnkRecord_lc66c60* last, UnkAngleOrder_lc66c60 order) {
+    fn_7100c75e40(first, last, order);
+}
+
 inline void SortByAngle(UnkRecords_lc66c60& records, UnkVec2_lc66c60 center, UnkVec2_lc66c60 axis) {
-    fn_7100c75e40(records.begin(), records.end(), UnkAngleOrder_lc66c60(center, axis));
+    UnkAngleOrder_lc66c60 order(center, axis);
+    SortRecords(records.begin(), records.end(), order);
 }
 
 // Ends both lists of points at the node, which is used up.
@@ -1024,15 +1050,15 @@ void fn_7100c66c60(const Vector3* center, const Vector3* axis_x, const Vector3* 
                                 ResolveHandleToPoolSlot(world->Outlines(), handle));
                             u32 index = hit.Edge();
                             UnkEdge_lc66c60 next(edge);
-                            if (IsNear(pos, next.end, 0.01f))
+                            if (IsNear(pos, next.End(), 0.01f))
                                 next = slot->EdgeAfter(index);
-                            UnkVec2_lc66c60 next_end(next.end);
+                            UnkVec2_lc66c60 next_end(next.End());
                             UnkVec2_lc66c60 to_next = DirectionTo(origin, next_end);
                             f32 next_angle = RoundCosine(Dot(to_next, UnkVec2_lc66c60(*axis_x)));
                             UnkEdge_lc66c60 previous(edge);
-                            if (IsNear(pos, previous.start, 0.01f))
+                            if (IsNear(pos, previous.Start(), 0.01f))
                                 previous = slot->EdgeBefore(index);
-                            UnkVec2_lc66c60 previous_start(previous.start);
+                            UnkVec2_lc66c60 previous_start(previous.Start());
                             UnkVec2_lc66c60 to_previous = DirectionTo(origin, previous_start);
                             f32 previous_angle = RoundCosine(Dot(to_previous, UnkVec2_lc66c60(*axis_x)));
 
@@ -1048,9 +1074,9 @@ void fn_7100c66c60(const Vector3* center, const Vector3* axis_x, const Vector3* 
                             bool side_a = false;
                             bool side_b = false;
                             if (!fn_7100c70980(reinterpret_cast<UnkSideMover_lc70980*>(&search), cosine <= 0.0f,
-                                               reinterpret_cast<UnkPolygon2D*>(slot), index, &side_a, &side_b, angle,
-                                               last, first, next_angle, previous_angle, next_side, previous_side,
-                                               next_distance, previous_distance, pos_distance)) {
+                                               reinterpret_cast<UnkPolygon2D*>(slot), index, angle, last, first,
+                                               next_angle, previous_angle, next_side, previous_side, next_distance,
+                                               previous_distance, pos_distance, &side_a, &side_b)) {
                                 nodes.MarkUsed(i);
                                 ++i;
                                 continue;
@@ -1103,7 +1129,7 @@ void fn_7100c66c60(const Vector3* center, const Vector3* axis_x, const Vector3* 
                                 if (records.count != 0) {
                                     u32 same = 0;
                                     UnkRecord_lc66c60 head = records.begin()[0];
-                                    if (fn_7100c713d4(&search, &all, head, &same)) {
+                                    if (reinterpret_cast<UnkFindSame_lc66c60>(fn_7100c713d4)(&search, &all, head, &same)) {
                                         // The outline goes on where an earlier one ends: joins the two.
                                         const UnkOutline_lc66c60* joined = all.At(same).outline;
                                         UnkRecords_lc66c60 inside;
@@ -1197,7 +1223,7 @@ void fn_7100c66c60(const Vector3* center, const Vector3* axis_x, const Vector3* 
                                         index = 3;
                                         side = left;
                                     }
-                                    const UnkVec2_lc66c60 from(side.start);
+                                    const UnkVec2_lc66c60 from(side.Start());
                                     UnkEdge_lc66c60 moved(side);
                                     moved.start.x += offset.x;
                                     moved.start.y += offset.y;
@@ -1207,15 +1233,15 @@ void fn_7100c66c60(const Vector3* center, const Vector3* axis_x, const Vector3* 
                                     bool side_b = false;
                                     f32 angle = RoundCosine(cosine);
                                     UnkEdge_lc66c60 next(moved);
-                                    if (IsNear(pos, next.end, 0.01f))
+                                    if (IsNear(pos, next.End(), 0.01f))
                                         next = outline.EdgeAfter(index);
-                                    UnkVec2_lc66c60 next_end(next.end);
+                                    UnkVec2_lc66c60 next_end(next.End());
                                     UnkVec2_lc66c60 to_next = DirectionTo(origin, next_end);
                                     f32 next_angle = RoundCosine(Dot(to_next, UnkVec2_lc66c60(*axis_x)));
                                     UnkEdge_lc66c60 previous(moved);
-                                    if (IsNear(pos, previous.start, 0.01f))
+                                    if (IsNear(pos, previous.Start(), 0.01f))
                                         previous = outline.EdgeBefore(index);
-                                    UnkVec2_lc66c60 previous_start(previous.start);
+                                    UnkVec2_lc66c60 previous_start(previous.Start());
                                     UnkVec2_lc66c60 to_previous = DirectionTo(origin, previous_start);
                                     f32 previous_angle = RoundCosine(Dot(to_previous, UnkVec2_lc66c60(*axis_x)));
 
@@ -1229,9 +1255,9 @@ void fn_7100c66c60(const Vector3* center, const Vector3* axis_x, const Vector3* 
                                     if (IsNear(previous_angle, angle, 0.000001f) && IsStraight(angle))
                                         previous_side = 0.0f;
                                     fn_7100c70980(reinterpret_cast<UnkSideMover_lc70980*>(&search), cosine <= 0.0f,
-                                                  reinterpret_cast<UnkPolygon2D*>(&outline), index, &side_a, &side_b,
-                                                  angle, last, first, next_angle, previous_angle, next_side,
-                                                  previous_side, next_distance, previous_distance, pos_distance);
+                                                  reinterpret_cast<UnkPolygon2D*>(&outline), index, angle, last, first,
+                                                  next_angle, previous_angle, next_side, previous_side, next_distance,
+                                                  previous_distance, pos_distance, &side_a, &side_b);
 
                                     UnkOutline_lc66c60 walked;
                                     UnkOutline_lc66c60 whole(*outlines.Last());
@@ -1242,42 +1268,46 @@ void fn_7100c66c60(const Vector3* center, const Vector3* axis_x, const Vector3* 
                                         passed.Add(pos);
                                         ordered.Add(pos);
                                         u32 end = 0;
-                                        if (fn_7100c71894(UnkNoArg(), &side, UnkNoArg(), i, &nodes, &end)) {
+                                        if (fn_7100c71894(UnkNoArg(), &side, UnkNoArg(), i,
+                               reinterpret_cast<UnkTargetList_lc71894*>(&nodes), &end)) {
                                             TakeNode(nodes, end, passed, ordered);
                                             is_entire = false;
                                         } else {
                                             do {
-                                                passed.PushBack(side.end);
-                                                ordered.PushBack(side.end);
+                                                passed.PushBack(side.End());
+                                                ordered.PushBack(side.End());
                                                 at = whole.NextEdge(at);
                                                 side = whole.Edge(at);
                                                 end = 0;
-                                                if (fn_7100c71894(UnkNoArg(), &side, UnkNoArg(), i, &nodes, &end)) {
+                                                if (fn_7100c71894(UnkNoArg(), &side, UnkNoArg(), i,
+                               reinterpret_cast<UnkTargetList_lc71894*>(&nodes), &end)) {
                                                     TakeNode(nodes, end, passed, ordered);
                                                     is_entire = false;
                                                     break;
                                                 }
-                                            } while (side.start != from);
+                                            } while (side.Start() != from);
                                         }
                                     } else if (side_b) {
                                         passed.Add(pos);
                                         ordered.Add(pos);
                                         u32 end = 0;
-                                        if (fn_7100c71894(UnkNoArg(), &side, UnkNoArg(), i, &nodes, &end)) {
+                                        if (fn_7100c71894(UnkNoArg(), &side, UnkNoArg(), i,
+                               reinterpret_cast<UnkTargetList_lc71894*>(&nodes), &end)) {
                                             TakeNode(nodes, end, passed, ordered);
                                             is_entire = false;
                                         } else {
                                             do {
-                                                passed.PushBack(side.start);
-                                                ordered.PushBack(side.start);
+                                                passed.PushBack(side.Start());
+                                                ordered.PushBack(side.Start());
                                                 at = whole.PreviousEdge(at);
                                                 side = whole.Edge(at);
-                                                if (fn_7100c71894(UnkNoArg(), &side, UnkNoArg(), i, &nodes, &end)) {
+                                                if (fn_7100c71894(UnkNoArg(), &side, UnkNoArg(), i,
+                               reinterpret_cast<UnkTargetList_lc71894*>(&nodes), &end)) {
                                                     TakeNode(nodes, end, passed, ordered);
                                                     is_entire = false;
                                                     break;
                                                 }
-                                            } while (side.start != from);
+                                            } while (side.Start() != from);
                                         }
                                     }
                                     if (!is_entire) {
@@ -1344,7 +1374,7 @@ void fn_7100c66c60(const Vector3* center, const Vector3* axis_x, const Vector3* 
                 const UnkOutline_lc66c60* outline = outlines.At(k);
                 if (outline->EdgeCount() == 1) {
                     UnkEdge_lc66c60 edge = outline->Edge(0);
-                    if (IsNear(edge.start, edge.end, 0.00001f))
+                    if (IsNear(edge.Start(), edge.End(), 0.00001f))
                         continue;
                 }
                 char text[0x100];
@@ -1457,6 +1487,6 @@ void fn_7100c66c60(const Vector3* center, const Vector3* axis_x, const Vector3* 
             out_shape->Add(&result);
             out_shape->field_0x98 = true;
         }
-        fn_7100c72140(&search, tracker);
+        fn_7100c72140(reinterpret_cast<UnkUnit2177*>(&search), tracker);
     }
 }
