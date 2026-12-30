@@ -5079,7 +5079,7 @@ address,size,name,name_source,subsystem,status
 0x7100fc8dec,664,fn_7100fc8dec,unknown,audio?,O
 0x7100fc9084,292,fn_7100fc9084,unknown,audio?,O
 0x7100fc91a8,104,fn_7100fc91a8,unknown,audio?,O
-0x7100fc9210,340,fn_7100fc9210,unknown,audio?,U
+0x7100fc9210,340,fn_7100fc9210,unknown,audio?,O
 0x7100fc9364,1188,fn_7100fc9364,unknown,audio?,O
 0x7100fc9808,392,fn_7100fc9808,unknown,audio?,O
 0x7100fc9990,1000,fn_7100fc9990,unknown,audio?,O

@@ -2326,7 +2326,7 @@ address,size,name,name_source,subsystem,status
 0x710086ea48,252,fn_710086ea48,unknown,game?,O
 0x710086eb44,320,fn_710086eb44,unknown,game?,O
 0x710086ec84,4,fn_710086ec84,unknown,game?,O
-0x710086ec88,936,fn_710086ec88,unknown,game?,U
+0x710086ec88,936,fn_710086ec88,unknown,game?,O
 0x710086f030,176,fn_710086f030,unknown,game?,O
 0x710086f0e0,288,fn_710086f0e0,unknown,game?,O
 0x710086f200,28,CHydrogigaGrabCameraCtrl::refl_GetDynamicClass,reflection,game,O
