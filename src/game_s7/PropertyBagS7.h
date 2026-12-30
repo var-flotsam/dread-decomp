@@ -22,8 +22,11 @@ inline const char* UseBagName(UnkBagName* const& name) {
     return name->str ? name->str : "";
 }
 
-// Two zeroed words passed by reference to fn_71010e560c.
+// Two zeroed words passed by value to fn_71010e560c: a class with a copy constructor of its own, so in memory.
 struct UnkBagPair {
     u64 field_0x0 = 0;
     u64 field_0x8 = 0;
+
+    UnkBagPair() = default;
+    UnkBagPair(const UnkBagPair& other) : field_0x0(other.field_0x0), field_0x8(other.field_0x8) {}
 };

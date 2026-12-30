@@ -6420,6 +6420,7 @@ generated:0x71012040c8,unresolved,3,
 0x71011c06a4,unresolved,4,
 0x71011cce1c,unresolved,4,
 0x71011cd5dc,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/lanec12-20261224: every instruction matches; EnsureStringPool's s_holder and its guard, as in 0x7100197ef0"
+0x71011df1b0,unresolved,2,"classes: own-static 2; by: Claude; on: 2026-12-30; why: close1: a byte match whose only unchecked references are the guard of its own static, which three functions of the file name"
 0x71011dfeb0,unresolved,18,
 0x71011ebdb4,unresolved,4,
 0x71011ec1f4,string,1,

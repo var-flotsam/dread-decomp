@@ -105,16 +105,8 @@ inline void PushPoint_l6e2598(base::global::CRntVector<base::math::Vector3>& pat
     ++path.count;
 }
 
-// Removes the point at `index`, moving the later ones down.
-static inline void ErasePoint_l6e2598(base::global::CRntVector<base::math::Vector3>& path, u32 index) {
-    if (index < path.count) {
-        for (u64 i = index; i < path.count - 1; ++i)
-            path.data[i] = path.data[i + 1];
-        path.count = path.count - 1;
-    }
-}
-
-bool fn_71006e2b9c(UnkXParasiteGoToPointAction_l6e2598* self);
+struct UnkGoToPoint_l6e2b9c;
+bool fn_71006e2b9c(UnkGoToPoint_l6e2b9c* self);
 
 void fn_71006e2598(UnkXParasiteGoToPointAction_l6e2598* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
@@ -129,7 +121,7 @@ void fn_71006e2598(UnkXParasiteGoToPointAction_l6e2598* self) {
     if (!charclass)
         return;
     const UnkXParasiteCharClass_l6e2598* tunables = static_cast<UnkXParasiteCharClass_l6e2598*>(cc);
-    if (!fn_71006e2b9c(self))
+    if (!fn_71006e2b9c(reinterpret_cast<UnkGoToPoint_l6e2b9c*>(self)))
         return;
 
     self->target.z = 0.0f;
@@ -157,10 +149,10 @@ void fn_71006e2598(UnkXParasiteGoToPointAction_l6e2598* self) {
     f32 random = (rand() & 0x7fff) * (1.0 / 32767.0);
     if (steps > 1) {
         // The side of the line the first point goes to is random; each next one goes to the other.
-
-        base::math::Vector3 side(along_y, -along_x, 0.0f);
-        if (random < 0.5f)
-            side *= -1.0f;
+        base::math::Vector3 side;
+        side.z = random < 0.5f ? -0.0f : 0.0f;
+        side.y = random < 0.5f ? along_x : -along_x;
+        side.x = random < 0.5f ? -along_y : along_y;
         for (s32 i = 1; i < steps; ++i) {
             base::math::Vector3 along = Position(self->actor) + self->direction * spacing * (f32)i;
             PushPoint_l6e2598(self->path, side * offset + along);
@@ -170,8 +162,14 @@ void fn_71006e2598(UnkXParasiteGoToPointAction_l6e2598* self) {
     PushPoint_l6e2598(self->path, self->target);
 
     if (self->path.count != 0) {
-        self->target = self->path[0];
-        ErasePoint_l6e2598(self->path, 0);
+        base::math::Vector3* points = self->path.data;
+        self->target = points[0];
+        // The later points move down; the array is read again after each copy.
+        for (u64 i = 0; i < self->path.count - 1; ++i) {
+            points[i] = points[i + 1];
+            points = self->path.data;
+        }
+        self->path.count = self->path.count - 1;
         self->direction = self->target - Position(self->actor);
     }
 }

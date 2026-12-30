@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CDamageSourceFactor.h"
 #include "game/CDizzeanSwarmControllerComponent.h"
+#include "game/CSwarmControllerComponent.h"
 #include "game/UnkCollider.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
 #include "game/UnkTU1159.h"
@@ -48,6 +49,7 @@ struct UnkSwarmMember_l74b57c;
 struct UnkBillboardCollision_l724aa8;
 struct UnkBillboardItem_l724aa8;
 struct UnkShape_l724aa8;
+struct UnkTransform_l724aa8;
 struct UnkOffsetObj_1159_l7452d0;
 
 void fn_710074d200(void* owner, void* arg, void* b, UnkSwarmTarget_A5_b65* target, bool flag, f32 value);
@@ -56,12 +58,12 @@ void fn_710074d654(UnkSwarmController_l74d654* self, f32 extra, UnkSearcher_l74d
                    UnkMemberList_l74d654* list, UnkMember_l74d654** outMember, Vector3* outHit);
 void fn_710074d808(UnkSwarmNear_l74d808* self, f32 extra, const base::math::CVector2D* point,
                    UnkGroupCallback_l74d808* callback);
-s32 fn_710074d95c(UnkSwarmController_ovb6* self, UnkSwarmGroup_ovb6* group, const CVector2D* point, f32 a, f32 b, f32 c, f32 d,
-                  s32 first, s32 last, s32 level, const CVector2D* direction);
-void fn_710074b680(UnkSwarmController_l74b57c* self, UnkSwarmMember_l74b57c* member, void* arg2, u32 arg3);
-CRntVector<UnkUnit2560Element*> fn_7100724aa8(UnkBillboardCollision_l724aa8* self, UnkBillboardItem_l724aa8* item,
-                                              UnkShape_l724aa8* shape, const Matrix44& transform,
-                                              const CVector2D* direction);
+s32 fn_710074d95c(UnkSwarmController_ovb6* controller, UnkSwarmGroup_ovb6* group, void* centre_at, f32 radius,
+                  f32 chance, s32 min_count, s32 max_count, f32 a, f32 b, s32 level, void* direction_at);
+base::global::CRntVector<UnkUnit2560Element*> fn_7100724aa8(UnkBillboardCollision_l724aa8* self,
+                                                            UnkBillboardItem_l724aa8* item,
+                                                            UnkShape_l724aa8* shape,
+                                                            UnkTransform_l724aa8* transform, void* arg);
 
 // The actor the hit came from: its transform and its movement component.
 struct UnkHitActor_l74c7dc {
@@ -249,6 +251,10 @@ static inline Matrix44 Identity_710074c7dc() {
     return mat;
 }
 
+static inline UnkTransform_l724aa8* AsTransform_710074c7dc(Matrix44&& matrix) {
+    return reinterpret_cast<UnkTransform_l724aa8*>(&matrix);
+}
+
 // How much wider than the tunable the beam reaches, by its kind.
 static inline f32 BeamExtra_710074c7dc(UnkSwarmSelf_l74c7dc* self, UnkSwarmHit_l74c7dc* hit) {
     if (hit->flags & 0x4000)
@@ -279,7 +285,7 @@ static inline void HitMember_710074c7dc(UnkSwarmSelf_l74c7dc* self, UnkSwarmMemb
         member->life -= hit->damage;
     } else {
         fn_710074b680(reinterpret_cast<UnkSwarmController_l74b57c*>(self),
-                      reinterpret_cast<UnkSwarmMember_l74b57c*>(member), hit, 0);
+                      reinterpret_cast<UnkSwarmMember_l74b57c*>(member), hit, false);
     }
 }
 
@@ -304,7 +310,7 @@ s32 fn_710074c7dc(UnkFlockingSwarm_l738edc* swarm, void* arg, UnkSwarmMember_l73
         self->lastFlags = hit->flags;
 
     UnkBillboard_l74c7dc* billboard = FindBillboard_710074c7dc(self);
-    if (!group || !group->active || !group->alive || !billboard)
+    if (!group || !group->active || !billboard || !group->alive)
         return 0xb;
 
     const u32 flags = hit->flags;
@@ -405,8 +411,8 @@ s32 fn_710074c7dc(UnkFlockingSwarm_l738edc* swarm, void* arg, UnkSwarmMember_l73
                 continue;
             kills += fn_710074d95c(reinterpret_cast<UnkSwarmController_ovb6*>(self),
                                    reinterpret_cast<UnkSwarmGroup_ovb6*>(other), &point,
-                                   radius + RandomSpread_710074c7dc(), ratio, minDistance, maxDistance,
-                                   minKills - kills, maxKills - kills, 3, nullptr);
+                                   radius + RandomSpread_710074c7dc(), ratio, minKills - kills, maxKills - kills,
+                                   minDistance, maxDistance, 3, nullptr);
         }
         return 1;
     }
@@ -434,15 +440,12 @@ s32 fn_710074c7dc(UnkFlockingSwarm_l738edc* swarm, void* arg, UnkSwarmMember_l73
                 continue;
             kills += fn_710074d95c(reinterpret_cast<UnkSwarmController_ovb6*>(self),
                                    reinterpret_cast<UnkSwarmGroup_ovb6*>(other), &point,
-                                   radius + RandomSpread_710074c7dc(), ratio, minDistance, maxDistance,
-                                   minKills - kills, maxKills - kills, 2, &up);
+                                   radius + RandomSpread_710074c7dc(), ratio, minKills - kills, maxKills - kills,
+                                   minDistance, maxDistance, 2, &up);
         }
         self->meleeMinKills -= kills;
         self->meleeMaxKills -= kills;
-        return 0xb;
-    }
-
-    if (flags & 0x5000) {
+    } else if (flags & 0x5000) {
         CVector2D direction;
         fn_710007b430(&direction, &hit->direction);
         f32 sum = direction.x + direction.y;
@@ -456,7 +459,7 @@ s32 fn_710074c7dc(UnkFlockingSwarm_l738edc* swarm, void* arg, UnkSwarmMember_l73
             fn_7100724aa8(reinterpret_cast<UnkBillboardCollision_l724aa8*>(collision),
                           reinterpret_cast<UnkBillboardItem_l724aa8*>(group),
                           reinterpret_cast<UnkShape_l724aa8*>(&circle),
-                          Identity_710074c7dc(), &direction);
+                          AsTransform_710074c7dc(Identity_710074c7dc()), &direction);
         for (UnkUnit2560Element* element : touching) {
             UnkSwarmMember_l74c7dc* member = reinterpret_cast<UnkSwarmMember_l74c7dc*>(element);
             if (!InUse_710074c7dc(member) || (member->state && member->IsDying()))
@@ -464,31 +467,31 @@ s32 fn_710074c7dc(UnkFlockingSwarm_l738edc* swarm, void* arg, UnkSwarmMember_l73
             HitMember_710074c7dc(self, member, hit);
         }
         touching.Free();
-        return 0xb;
-    }
+    } else {
+        f32 reach = g_tunable_swarm_damage.fBeamRadius;
+        UnkMember_l74d654* nearest = nullptr;
+        Vector3 hitPoint(0.0f, 0.0f, 0.0f);
+        fn_710074d654(reinterpret_cast<UnkSwarmController_l74d654*>(self), reach,
+                      reinterpret_cast<UnkSearcher_l74d654*>(hit), reinterpret_cast<UnkMemberList_l74d654*>(group),
+                      &nearest, &hitPoint);
+        if (!nearest)
+            return 0xb;
+        const bool killed = 1.0f - hit->damage <= 0.0f;
+        if (!killed) {
+            StartEffect_710074c7dc(reinterpret_cast<UnkSwarmMember_l74c7dc*>(nearest), billboard);
+            return 1;
+        }
 
-    f32 reach = g_tunable_swarm_damage.fBeamRadius;
-    UnkMember_l74d654* nearest = nullptr;
-    Vector3 hitPoint(0.0f, 0.0f, 0.0f);
-    fn_710074d654(reinterpret_cast<UnkSwarmController_l74d654*>(self), reach,
-                  reinterpret_cast<UnkSearcher_l74d654*>(hit), reinterpret_cast<UnkMemberList_l74d654*>(group),
-                  &nearest, &hitPoint);
-    if (!nearest)
-        return 0xb;
-    const bool killed = 1.0f - hit->damage <= 0.0f;
-    if (!killed) {
-        StartEffect_710074c7dc(reinterpret_cast<UnkSwarmMember_l74c7dc*>(nearest), billboard);
-        return 1;
+        f32 radius = reach + BeamExtra_710074c7dc(self, hit);
+        f32 radiusSq = radius * radius;
+        CVector2D point;
+        UnkVec3Result position = GetPositionFromParentAndOffset(reinterpret_cast<UnkStruct_71007455dc*>(nearest));
+        fn_710007b430(&point, reinterpret_cast<const CVector3D*>(&position));
+        HitArea_710074c7dc(self, group, &point, hit, radiusSq);
+        if (!(hit->flags & 0x4000)) {
+            hit->contact.SetPoint(hitPoint.x, hitPoint.y, hitPoint.z);
+            return 1;
+        }
     }
-
-    f32 radius = reach + BeamExtra_710074c7dc(self, hit);
-    f32 radiusSq = radius * radius;
-    CVector2D point;
-    UnkVec3Result position = GetPositionFromParentAndOffset(reinterpret_cast<UnkStruct_71007455dc*>(nearest));
-    fn_710007b430(&point, reinterpret_cast<const CVector3D*>(&position));
-    HitArea_710074c7dc(self, group, &point, hit, radiusSq);
-    if (hit->flags & 0x4000)
-        return 0xb;
-    hit->contact.SetPoint(hitPoint.x, hitPoint.y, hitPoint.z);
-    return 1;
+    return 0xb;
 }

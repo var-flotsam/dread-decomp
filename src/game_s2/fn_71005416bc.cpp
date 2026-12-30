@@ -14,19 +14,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkPlace;
-
-struct UnkBody {
-    u8 pad_0x0[0x44];
-    f32 field_0x44;
-    u8 pad_0x48[0xc];
-    f32 field_0x54;
-    u8 pad_0x58[0xc];
-    f32 field_0x64;
-    u8 pad_0x68[0x190];
-    UnkPlace* field_0x1f8;
-};
-
 struct UnkStepper {
     u8 pad_0x0[0x30];
     UnkActor* field_0x30;
@@ -38,21 +25,33 @@ struct UnkStepper {
 // Updates whether the owner can reach its target and returns it (src/game/UnkTU811/UnkTU811_UpdateReach_l544fb8.cpp).
 struct UnkEmmyAI_l544fb8;
 
-// NON_MATCHING(functional): Operations differ from the original (the two stack slots, the position and the shared slot of the returned vector and the narrowed point, are laid out in the other order); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+static inline CVector3D Position_l5416bc(const UnkActor* actor) {
+    return CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
+}
+
+// Where the owner's target stands: its place when it has one, else its transform; zero without a target.
+static inline void GetTargetPosition_l5416bc(UnkActor* owner, CVector3D* out) {
+    UnkActor* target = fn_7100d7c990(owner);
+    if (!target) {
+        out->x = 0.0f;
+        out->y = 0.0f;
+        out->z = 0.0f;
+        return;
+    }
+    *out = Position_l5416bc(target);
+    if (target->field_0x1f8) {
+        UnkVec3Bits place = fn_7100979a60(static_cast<UnkPlace*>(target->field_0x1f8));
+        out->x = place.x;
+        out->y = place.y;
+        out->z = place.z;
+    }
+}
+
 bool fn_71005416bc(UnkStepper* self, bool flag) {
     bool found = false;
     if (fn_7100d7c990(self->field_0x30)) {
-        UnkBody* body = reinterpret_cast<UnkBody*>(fn_7100d7c990(self->field_0x30));
         CVector3D pos;
-        if (body) {
-            pos = {body->field_0x44, body->field_0x54, body->field_0x64};
-            if (body->field_0x1f8) {
-                UnkVec3Bits other = fn_7100979a60(body->field_0x1f8);
-                pos = {other.x, other.y, other.z};
-            }
-        } else {
-            pos = {0.0f, 0.0f, 0.0f};
-        }
+        GetTargetPosition_l5416bc(self->field_0x30, &pos);
         CVector2D point;
         fn_710007b430(&point, &pos);
         found = fn_71005528fc(self, &point);

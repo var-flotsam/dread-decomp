@@ -1,19 +1,25 @@
-// base::global::CRntString: assignment, construction from a literal or a string id,
-// concatenation, appending, comparisons and searches.
+// base::global::CRntString: assignment (whole or a counted prefix), construction from a literal or
+// a string id, concatenation, appending, comparisons, searches and trimming.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <ctype.h>
 #include <string.h>
 
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"
+#include "base/global/CRntStringAssign.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU57.h"
 
 using base::global::CRntString;
 
+// The length of a C string, 0 when null.
+static inline u32 TextLength(const char* str) {
+    return str ? strlen(str) : 0;
+}
+
 // Replaces the string with a copy of `str` (or an empty block of `length` + 1 bytes when str is
-// null). The original calls it out of line from the functions below; noinline keeps it so here.
-__attribute__((noinline)) void CRntString_SetText(CRntString* self, const char* str, u32 length, s64 key) {
+// null).
+void CRntString_SetText(CRntString* self, const char* str, u32 length, s64 key) {
     if (self->borrowed)
         return;
     if (self->data) {
@@ -33,7 +39,6 @@ __attribute__((noinline)) void CRntString_SetText(CRntString* self, const char* 
     self->key = key;
 }
 
-// NON_MATCHING(functional): Calls differ from the original (block layout; Clang duplicates the CRC call for a null string, where the original merges both lengths into one call); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void CRntString_ConstructFromCString(CRntString* self, const char* str) {
     self->share_allocator = false;
     self->borrowed = false;
@@ -41,14 +46,13 @@ void CRntString_ConstructFromCString(CRntString* self, const char* str) {
     self->length = 0;
     self->key = -1;
     self->allocator = nullptr;
-    u32 length = str ? strlen(str) : 0;
+    const u32 length = TextLength(str);
     CRntString_SetText(self, str, length, StringCrc64(str, length));
 }
 
 // Assigns a literal.
-// NON_MATCHING(functional): Calls differ from the original (as fn_710007e704); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void CRntString_AssignCString(CRntString* self, const char* str) {
-    u32 length = str ? strlen(str) : 0;
+    const u32 length = TextLength(str);
     CRntString_SetText(self, str, length, StringCrc64(str, length));
 }
 
@@ -134,16 +138,15 @@ bool CRntString_EndsWith(const CRntString* self, const char* suffix) {
 }
 
 // Case-insensitive equality with a C string.
-// NON_MATCHING(minor): the original tests the character before the difference (ccmp order and
-// the loop's exit branches).
 bool CRntString_EqualsIgnoreCase(const CRntString* self, const char* str) {
     const u8* a = reinterpret_cast<const u8*>(self->data);
     const u8* b = reinterpret_cast<const u8*>(str);
+    u8 c;
     s32 d = 0;
     if (a != b) {
-        u8 c = *a;
+        c = *a;
         d = tolower(c) - tolower(*b);
-        while (c && d == 0) {
+        while (d == 0 && c) {
             ++a;
             ++b;
             c = *a;
@@ -177,8 +180,6 @@ CRntString* CRntString_AppendChar(CRntString* self, char c) {
     CRntString_AppendText(self, buffer, 1);
     return self;
 }
-
-// Concatenation (the result is returned in memory).
 
 // Concatenation.
 CRntString CRntString_Concat(const CRntString* a, const CRntString* b) {
@@ -242,17 +243,74 @@ bool CRntString_Less(const CRntString* a, const CRntString* b) {
     return Compare(a->data, b->data) < 0;
 }
 
+// A temporary string: CRntString's fields; its destructor is the body of fn_710007ecd4.
+struct UnkTempString {
+    char* data;
+    u32 length;
+    base::IAllocator* allocator;
+    bool share_allocator;
+    s64 key;
+    bool borrowed;
+
+    explicit UnkTempString(base::IAllocator* string_allocator = nullptr) {
+        share_allocator = false;
+        borrowed = false;
+        data = nullptr;
+        length = 0;
+        key = -1;
+        allocator = string_allocator;
+    }
+    UnkTempString(const char* str, u32 count) : UnkTempString() { CRntString_AssignPrefix(Str(), str, count); }
+    ~UnkTempString() { Clear(); }
+
+    void Clear() {
+        if (!borrowed) {
+            if (!data)
+                return;
+            if (data != g_rnt_string_empty_text)
+                GetAllocator()->Free(data);
+        }
+        data = nullptr;
+        key = -1;
+        length = 0;
+    }
+    CRntString* Str() { return reinterpret_cast<CRntString*>(this); }
+    base::IAllocator* GetAllocator() const { return allocator ? allocator : GetDefaultAllocator(); }
+};
+static_assert(sizeof(UnkTempString) == sizeof(CRntString), "UnkTempString layout");
+
+// The same with 0x100 bytes of inline storage and its allocator object, which starts at +0x30.
+struct UnkTempInlineString256 : UnkTempString {
+    void** allocator_vtable;  // +0x30
+    u8 buffer[0x100];
+    u64 field_0x138;
+    u32 field_0x140;
+
+    UnkTempInlineString256(const char* str, u32 count)
+        : UnkTempString(reinterpret_cast<base::IAllocator*>(&allocator_vtable)) {
+        allocator_vtable = g_inline_string_256_allocator_vtable + 2;
+        field_0x138 = 0;
+        field_0x140 = 0;
+        CRntString_AssignPrefix(Str(), str, count);
+    }
+    ~UnkTempInlineString256() { Clear(); }
+};
+
+// Assigns a temporary's text and key.
+inline void AssignText_710007e7f8(CRntString* self, const UnkTempString& other) {
+    const u32 length = other.length;
+    CRntString_SetText(self, other.data, length, other.key);
+}
+
 // Appends `length` characters of `str`. Short strings are rebuilt through a stack copy; long ones
-// through a new block.
-// NON_MATCHING(minor): Clang turns the last calls of the long-string path into tail calls; the
-// original returns through the shared epilogue.
+// through a temporary.
 void CRntString_AppendText(CRntString* self, const char* str, u32 length) {
     if (!length || self->borrowed)
         return;
     s32 old = self->length;
     char* data = self->data;
+    char buffer[256];
     if (old < 256) {
-        char buffer[256];
         strcpy(buffer, data ? data : "");
         CRntString_SetText(self, nullptr, old + length, 0);
         strcpy(self->data, buffer);
@@ -262,158 +320,98 @@ void CRntString_AppendText(CRntString* self, const char* str, u32 length) {
         self->key = StringCrc64(d, self->length);
     } else {
         u32 total = (u32)old + length;
+        UnkTempString temporary;
         if (total) {
-            char* p = static_cast<char*>(GetDefaultAllocator()->Allocate(total + 1, 8, 0x11));
-            *p = 0;
+            temporary.data = static_cast<char*>(GetDefaultAllocator()->Allocate(total + 1, 8, 0x11));
+            *temporary.data = 0;
             if (data)
-                strcpy(p, data);
+                strcpy(temporary.data, data);
             if (str)
-                strcpy(p + (u32)old, str);
-            u32 n = strlen(p);
-            CRntString_SetText(self, p, n, StringCrc64(p, n));
-            if (p && p != g_rnt_string_empty_text)
-                GetDefaultAllocator()->Free(p);
-        } else {
-            CRntString_SetText(self, nullptr, 0, -1);
+                strcpy(temporary.data + (u32)old, str);
+            temporary.length = strlen(temporary.data);
+            temporary.key = StringCrc64(temporary.data, temporary.length);
         }
+        AssignText_710007e7f8(self, temporary);
     }
 }
 
-// Trimming: the kept part is copied into a temporary string (with 0x100 bytes of inline storage
-// when the string is short enough) and assigned back.
-#include "base/global/CRntStringAssign.h"
+// Replaces the string with the first `count` characters of `str`, its own text, through a temporary.
+static inline void AssignOwnPrefix(CRntString* self, const char* str, u32 count) {
+    if (count < 0x100) {
+        UnkTempInlineString256 temporary(str, count);
+        AssignText_710007e7f8(self, temporary);
+    } else {
+        UnkTempString temporary(str, count == 0xffffffff ? self->length : count);
+        AssignText_710007e7f8(self, temporary);
+    }
+}
 
-// A temporary string: CRntString's fields without its out-of-line destructor (the original has
-// the destructor inlined; it is defined in this unit there). Optionally followed by 0x100 bytes of
-// inline storage (as UnkInlineString256 in CRntStringAssign.cpp).
-struct UnkTrimString {
-    char* data;
-    u32 length;
-    base::IAllocator* allocator;
-    bool share_allocator;
-    s64 key;
-    bool borrowed;
-
-    CRntString* Str() { return reinterpret_cast<CRntString*>(this); }
-    base::IAllocator* GetAllocator() const { return allocator ? allocator : GetDefaultAllocator(); }
-};
-static_assert(sizeof(UnkTrimString) == sizeof(CRntString), "UnkTrimString layout");
-
-struct UnkTrimStringInline {
-    UnkTrimString str;
-    void** allocator_vtable;  // +0x30
-    u8 buffer[0x100];
-    u64 field_0x138;
-    u32 field_0x140;
-};
+// Replaces the string with the first `length` characters of `str` (fewer when it is shorter); a length
+// of 0 clears it. The string's own text is copied through a temporary.
+void CRntString_AssignPrefix(CRntString* self, const char* str, u32 length) {
+    if (self->borrowed)
+        return;
+    if (length == 0) {
+        if (self->data) {
+            if (self->data != g_rnt_string_empty_text)
+                self->GetAllocator()->Free(self->data);
+            self->data = nullptr;
+            self->length = 0;
+            self->key = -1;
+        }
+        return;
+    }
+    u32 count = TextLength(str);
+    if (count >= length)
+        count = length;
+    if (self->data == str) {
+        AssignOwnPrefix(self, str, count);
+        return;
+    }
+    CRntString_SetText(self, nullptr, count, 0);
+    strncpy(self->data, str, count);
+    self->data[count] = 0;
+    self->length = count;
+    self->key = StringCrc64(self->data, count);
+}
 
 static inline bool IsTrimSpace(u8 c) {
     return c == ' ' || c == '\t' || c == '\n' || c == '\r';
 }
 
-// The string's clear (fn_710007ed40) and destructor (fn_710007ecd4) share one body; a temporary
-// is destroyed with both, inlined one after the other.
-static inline void ClearTemporary(UnkTrimString& s) {
-    if (!s.borrowed) {
-        if (!s.data)
-            return;
-        if (s.data != g_rnt_string_empty_text)
-            s.GetAllocator()->Free(s.data);
-    }
-    s.data = nullptr;
-    s.length = 0;
-    s.key = -1;
-}
-
-// Assigns `count` characters of `str` to `self` through a temporary on inline storage.
-static inline void AssignShort(CRntString* self, const char* str, u32 count) {
-    UnkTrimStringInline tmp;
-    tmp.str.allocator = reinterpret_cast<base::IAllocator*>(&tmp.allocator_vtable);
-    tmp.str.share_allocator = false;
-    tmp.str.borrowed = false;
-    tmp.str.data = nullptr;
-    tmp.str.length = 0;
-    tmp.str.key = -1;
-    tmp.allocator_vtable = g_inline_string_256_allocator_vtable + 2;
-    tmp.field_0x138 = 0;
-    tmp.field_0x140 = 0;
-    CRntString_AssignPrefix(tmp.str.Str(), str, count);
-    CRntString_SetText(self, tmp.str.data, tmp.str.length, tmp.str.key);
-    ClearTemporary(tmp.str);
-    ClearTemporary(tmp.str);
-}
-
-// The same through a temporary on the default allocator. The original knows that only
-// fn_710007e7f8 writes this temporary (defined in the same unit there, it doesn't keep the
-// pointer), so the text is read once and the second clear folds away.
-static inline void AssignLong(CRntString* self, const char* str, u32 count) {
-    UnkTrimString tmp;
-    tmp.share_allocator = false;
-    tmp.borrowed = false;
-    tmp.data = nullptr;
-    tmp.length = 0;
-    tmp.key = -1;
-    tmp.allocator = nullptr;
-    CRntString_AssignPrefix(tmp.Str(), str, count);
-    char* data = tmp.data;
-    CRntString_SetText(self, data, tmp.length, tmp.key);
-    if (!tmp.borrowed) {
-        if (!data)
-            return;
-        if (data != g_rnt_string_empty_text)
-            tmp.GetAllocator()->Free(data);
-    }
-    tmp.data = nullptr;
-    tmp.key = -1;
-    tmp.length = 0;
-}
-
 // Removes leading spaces, tabs and line breaks (a borrowed string is left alone).
-// NON_MATCHING(minor): block layout and register allocation: the borrowed check returns through
-// a copy of the epilogue (the original branches to the shared one), the scan compares the 64-bit
-// counter for inequality (the original: the low 32 bits, unsigned) and the original reloads the
-// text pointer for the copy; the same loads, stores and calls.
 void CRntString_TrimStart(CRntString* self) {
     if (self->borrowed)
         return;
-    u32 length = self->length;
-    if (!length)
-        return;
-    u32 i = 0;
-    do {
-        if (!IsTrimSpace(self->data[i])) {
-            if (i == 0)
-                return;
-            break;
+    u32 start = 0;
+    while (start < self->length && IsTrimSpace(self->data[start]))
+        ++start;
+    if (start != 0) {
+        if (self->length < 0x100) {
+            UnkTempInlineString256 temporary(self->data + start, self->length - start);
+            AssignText_710007e7f8(self, temporary);
+        } else {
+            UnkTempString temporary(self->data + start, self->length - start);
+            AssignText_710007e7f8(self, temporary);
         }
-        ++i;
-    } while (i < length);
-    if (length < 0x100)
-        AssignShort(self, self->data + i, length - i);
-    else
-        AssignLong(self, self->data + i, length - i);
+    }
 }
 
 // Removes trailing spaces, tabs and line breaks (a borrowed string is left alone).
-// NON_MATCHING(minor): scheduling and register allocation; the original addresses the scan from
-// data - 1 and reloads the text pointer for the copy (nothing writes it in between).
 void CRntString_TrimEnd(CRntString* self) {
     if (self->borrowed)
         return;
-    s32 length = self->length;
-    if (length <= 0)
-        return;
-    s64 n = length;
-    do {
-        if (!IsTrimSpace(self->data[n - 1]))
-            break;
-        --n;
-    } while (n > 0);
-    s32 count = (s32)n;
-    if (count == length)
-        return;
-    if (count < 0x100)
-        AssignShort(self, self->data, count == -1 ? length : count);
-    else
-        AssignLong(self, self->data, count);
+    const s32 length = self->length;
+    s32 count = length;
+    while (count > 0 && IsTrimSpace(self->data[count - 1]))
+        --count;
+    if (count != length) {
+        if (count < 0x100) {
+            UnkTempInlineString256 temporary(self->data, count == -1 ? length : count);
+            AssignText_710007e7f8(self, temporary);
+        } else {
+            UnkTempString temporary(self->data, count);
+            AssignText_710007e7f8(self, temporary);
+        }
+    }
 }
