@@ -29,7 +29,6 @@ struct UnkScenarioCollider_l1a2fd0 : UnkWeakTarget {
     CStrId name;     // 0x20
 };
 
-// The collider whose key `desc` names, or null.
 static inline UnkScenarioCollider_l1a2fd0* FindCollider(UnkScenario* self, const CStrId& id) {
     for (WeakHandle **it = self->field_0x828.data, **end = self->field_0x828.data + self->field_0x828.count; it != end;
          ++it) {
