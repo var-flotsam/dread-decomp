@@ -10,11 +10,10 @@
 #include "game/CCharClassEmmyValveComponent.h"
 #include "game/CCollisionComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkBlock_71002b5c90.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
-#include "game/UnkObject_0x100.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU376.h"
 #include "game/logic/collision/CCollider.h"
 #include "game/UnkEmmyRegistry_b55.h"
 #include "types.h"
@@ -22,30 +21,12 @@
 extern const base::global::CStrId g_unk_717271a2c8 __attribute__((visibility("hidden")));
 extern const base::global::CStrId g_unk_717271a2d0 __attribute__((visibility("hidden")));
 
-// A navigation path: the cells it starts and ends in (0xffff for none).
-struct UnkValvePath_l7b3318 {
-    u8 pad_0x0[2];
-    u16 from;  // 0x2
-    u8 pad_0x4[0x1e - 0x4];
-    u16 to;  // 0x1e
-    u8 pad_0x20[0x100 - 0x20];
-
-    UnkValvePath_l7b3318() { fn_71002b57bc(Object()); }
-    ~UnkValvePath_l7b3318() { fn_71002b6094(Object()); }
-    UnkValvePath_l7b3318& operator=(const UnkValvePath_l7b3318& other) {
-        fn_71002b5c90(Object(), other.Object());
-        return *this;
-    }
-    UnkObject_0x100* Object() { return reinterpret_cast<UnkObject_0x100*>(this); }
-    const UnkObject_0x100* Object() const { return reinterpret_cast<const UnkObject_0x100*>(this); }
-};
-static_assert(sizeof(UnkValvePath_l7b3318) == 0x100, "layout");
-
 struct UnkValveMovement_l7b3318 {
     void** vtable;
     u8 pad_0x8[0x1870 - 0x8];
-    UnkValvePath_l7b3318 path;  // 0x1870
-    bool has_path;              // 0x1970
+    // 0x1870: a navigation path: the cells it starts (+0x2) and ends (+0x1e) in (0xffff for none).
+    UnkBlock_71002b5c90 path;
+    bool has_path;  // 0x1970
 
     UnkNavMeshCell* vf_0x2d0() {
         return reinterpret_cast<UnkNavMeshCell* (*)(UnkValveMovement_l7b3318*)>(vtable[0x2d0 / 8])(this);
@@ -103,12 +84,12 @@ static inline bool Walkable(UnkNavMesh* mesh, u16 cell) {
 
 // Whether the movement's path runs between a walkable cell and one that is not.
 static inline bool PathCrossesWalkable(UnkNavMesh* mesh, UnkValveMovement_l7b3318* movement) {
-    UnkValvePath_l7b3318 path;
+    UnkBlock_71002b5c90 path;
     if (movement->has_path)
         path = movement->path;
-    if (path.from == 0xffff || path.to == 0xffff)
+    if (path.field_0x2 == 0xffff || path.field_0x1e == 0xffff)
         return false;
-    return Walkable(mesh, path.from) ^ Walkable(mesh, path.to);
+    return Walkable(mesh, path.field_0x2) ^ Walkable(mesh, path.field_0x1e);
 }
 
 // Whether the owner's collision object `name` overlaps the valve's shape.

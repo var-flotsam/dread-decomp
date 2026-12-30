@@ -11,18 +11,16 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityMultiLockon.h"
 #include "game/CGunComponent.h"
+#include "game/UnkVector_710031d904.h"
 #include "game_s2/UnkRefPtr.h"
 #include "types.h"
 
 struct UnkAimState_ovb0198d;
 struct UnkSmLockon_A1_b64;
-struct UnkOpticHandlePtr_ovb0059;
 struct UnkSamusGunComponent_b50;
 struct UnkComponent_710035131c;
 
 void fn_7100352a2c(UnkAimState_ovb0198d* self, bool on);
-void fn_710031d904(base::global::CRntVector<UnkOpticHandlePtr_ovb0059>* self,
-                   const base::global::CRntVector<UnkOpticHandlePtr_ovb0059>* other);
 
 struct UnkLockonMachine_l31a958 {
     virtual void vf_0x0();
@@ -60,21 +58,6 @@ struct UnkLockonMachine_l31a958 {
         }
         pending = kNoState;
     }
-};
-
-// The list of targets: a CRntVector of counted references, copied by the out-of-line copy constructor.
-struct UnkTargetList_l31a958 {
-    typedef base::global::CRntVector<UnkRefPtr> Vector;
-
-    alignas(Vector) u8 storage[sizeof(Vector)];
-
-    Vector& Get() { return *reinterpret_cast<Vector*>(storage); }
-
-    explicit UnkTargetList_l31a958(const Vector& other) {
-        fn_710031d904(reinterpret_cast<base::global::CRntVector<UnkOpticHandlePtr_ovb0059>*>(storage),
-                      reinterpret_cast<const base::global::CRntVector<UnkOpticHandlePtr_ovb0059>*>(&other));
-    }
-    ~UnkTargetList_l31a958() { Get().Free(); }
 };
 
 struct UnkAimPart_l31a958 {
@@ -144,7 +127,7 @@ void fn_710031a958(UnkMultiLockon_l31a958* self, f32 dt) {
     if (UnkAim_l31a958* aim = self->owner->aim) {
         fn_7100352a2c(reinterpret_cast<UnkAimState_ovb0198d*>(aim), aim->IsHeld());
         if (aim->active) {
-            UnkTargetList_l31a958 list(aim->targets);
+            UnkVector_710031d904 list(aim->targets);
             for (UnkRefPtr target : list.Get())
                 fn_710031acdc(self, target, dt);
         }

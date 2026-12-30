@@ -29,6 +29,7 @@
 #include "game/CComponent.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CNavMeshItemStage.h"
+#include "game/UnkIdVecVariant_7100ca9dc8.h"
 #include "game/UnkNavElemMap_ovb0100.h"
 #include "game/UnkNavMeshManager.h"
 #include "game_s2/UnkOwnedList.h"
@@ -494,26 +495,7 @@ void fn_71009c3748(UnkNavIdListVariant_ovb0100* self, UnkNavIdListVariant_ovb010
     }
 }
 
-// The same variant, for move-assignment.
-struct UnkNavIdVecVariant_ovb0100 {
-    union {
-        struct {
-            UnkStrIdMember id;
-            base::global::CRntVector<void*> vec;
-        } named;
-        struct {
-            UnkStrIdMember* id;
-            base::global::CRntVector<void*>* vec;
-        } refs;
-    };
-    s32 state;  // 0x30
-
-    UnkNavIdVecVariant_ovb0100() {}
-    ~UnkNavIdVecVariant_ovb0100() {}
-
-    UnkStrIdMember& Id() { return state == 2 ? *refs.id : named.id; }
-    base::global::CRntVector<void*>& Vec() { return state == 2 ? *refs.vec : named.vec; }
-};
+struct UnkNavIdVecVariant_ovb0100;  // The name in fn_71009c32f0's symbol.
 
 // Releases `to`, then takes `from`'s id, leaving the empty string (the original reloads the
 // variant's state afterwards).
@@ -524,7 +506,9 @@ static inline void MoveId(UnkStrIdMember& to, UnkStrIdMember& from) {
     from.data = empty;
 }
 
-UnkNavIdVecVariant_ovb0100* fn_71009c32f0(UnkNavIdVecVariant_ovb0100* self, UnkNavIdVecVariant_ovb0100* other) {
+UnkNavIdVecVariant_ovb0100* fn_71009c32f0(UnkNavIdVecVariant_ovb0100* to, UnkNavIdVecVariant_ovb0100* from) {
+    auto* self = reinterpret_cast<UnkIdVecVariant_7100ca9dc8*>(to);
+    auto* other = reinterpret_cast<UnkIdVecVariant_7100ca9dc8*>(from);
     switch (other->state) {
     case 1:
         MoveId(self->Id(), other->named.id);
@@ -537,5 +521,5 @@ UnkNavIdVecVariant_ovb0100* fn_71009c32f0(UnkNavIdVecVariant_ovb0100* self, UnkN
         break;
     }
     }
-    return self;
+    return to;
 }

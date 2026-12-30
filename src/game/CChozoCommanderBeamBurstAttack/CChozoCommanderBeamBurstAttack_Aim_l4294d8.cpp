@@ -3,15 +3,14 @@
 // first hit (or clears the kept one on a miss) and places the beam effect at the node, turned towards the hit
 // point or the segment's end.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/CModelUpdaterComponent.h"
-#include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkHitRefReset.h"
 #include "game/UnkStaticZero_b152.h"
 #include "game/UnkTU133.h"
 #include "game/UnkTU2510.h"
@@ -24,35 +23,11 @@ using base::math::Vector3;
 
 extern void* g_unk_7101a23e70[];
 
-// A reference to a counted object, released when the count drops to zero.
-struct UnkHitRef_l4294d8 {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l4294d8() : ptr(nullptr) {}
-    ~UnkHitRef_l4294d8() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-    UnkHitRef_l4294d8& operator=(const UnkHitRef_l4294d8& other) {
-        fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
-        return *this;
-    }
-    void Reset() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-            ptr = nullptr;
-        }
-    }
-};
-
 // A collision hit (0x48 bytes): the object hit, a second reference, an id, the point, two vectors, the
 // fraction of the segment travelled and flags.
 struct UnkHit_l4294d8 {
-    UnkHitRef_l4294d8 object;
-    UnkHitRef_l4294d8 field_0x8;
+    UnkHitRef_l59aec4 object;
+    UnkHitRef_l59aec4 field_0x8;
     s32 id;
     Vector3 point;
     Vector3 field_0x20;
@@ -164,8 +139,8 @@ void fn_71004294d8(UnkBeamAim_l4294d8* self, UnkHit_l4294d8* hit) {
         *hit = query.hit;
         end = hit->point;
     } else {
-        hit->object.Reset();
-        hit->field_0x8.Reset();
+        ResetHitRef(&hit->object);
+        ResetHitRef(&hit->field_0x8);
         hit->flags = StaticZero_l4294d8().value;
     }
 

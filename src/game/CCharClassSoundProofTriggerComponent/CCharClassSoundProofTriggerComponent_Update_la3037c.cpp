@@ -3,7 +3,6 @@
 // by the flag at +0xaf5, is not) among the trigger's links and has an audio component (+0x2b8) gets its
 // sound groups muffled or restored.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -13,6 +12,7 @@
 #include "game/UnkChannelMask_ovb0008.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerMembers.h"
+#include "game/UnkLinkBase_7100a30a9c.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU341.h"
 #include "types.h"
@@ -27,31 +27,8 @@ struct UnkWeakTarget;
 
 struct UnkAudioComponent_ovb0015;
 
-// The base of a link: its callback array and its state.
-struct UnkSoundProofLinkBase_la3037c {
-    void** vtable;
-    ErasedValueVector path;  // 0x8
-    u32 state;                  // 0x30: 1 until resolved, then 2
-
-    ~UnkSoundProofLinkBase_la3037c() {
-        vtable = &g_unk_7101a20998[2];
-        if (path.data) {
-            for (u64 i = 0; i < path.count; ++i) {
-                ErasedValue& v = path.data[i];
-                if (v.type) {
-                    v.type->m_destroy(&v);
-                    v.type = nullptr;
-                }
-            }
-            path.count = 0;
-            path.allocator->Free(path.data);
-            path.capacity = 0;
-        }
-    }
-};
-
 // A link to an object of the scene (game/CGameLink.h).
-struct UnkSoundProofLink_la3037c : UnkSoundProofLinkBase_la3037c {
+struct UnkSoundProofLink_la3037c : UnkLinkBase_7100a30a9c {
     u32 pad_0x34;
     base::CountedRef handle;  // 0x38
 

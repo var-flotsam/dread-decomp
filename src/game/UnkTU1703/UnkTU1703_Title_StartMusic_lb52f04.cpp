@@ -12,10 +12,9 @@
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "base/snd/UnkSound.h"
+#include "game/UnkBlock_7100108620.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
-#include "game/UnkRumbleStrId_ovb0083.h"
-#include "game/UnkStreamPath.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU23.h"
@@ -51,26 +50,6 @@ static inline void FadeOut(base::snd::SoundHandle* handle) {
     }
 }
 
-struct UnkTitleSoundDesc_lb52f04 {
-    s32 group;
-    UnkStreamPath path;  // 0x8
-    UnkRumbleStrId_ovb0083<g_string_pool> name;  // 0x10
-    s32 direction;               // 0x18
-    u32 field_0x1c;
-    u32 field_0x20;
-    u32 variant;                 // 0x24
-    u32 field_0x28;
-    f32 volume;                  // 0x2c
-    f32 field_0x30;
-    f32 field_0x34;
-    f32 field_0x38;
-
-    UnkTitleSoundDesc_lb52f04()
-        : group(0), path(base::global::CStrId::Empty()), name(base::global::CStrId::Empty().data),
-          direction(1), field_0x1c(0), field_0x20(0xffffffff), variant(0), volume(1.0f), field_0x30(0.0f),
-          field_0x34(0.0f), field_0x38(-1.0f) {}
-};
-
 struct UnkSoundSystemPlayView_ovb0074;
 struct UnkSoundDesc_ovb0074;
 __attribute__((visibility("hidden"))) extern UnkPathMember_lb52f04 g_unk_7172764748;
@@ -84,12 +63,12 @@ void fn_7100b52f04(void* screen) {
     if (fn_7100f00778(VideoManager()))
         fn_7100f003e8(VideoManager(), -0x87);
     FadeOut(&self->sound);
-    UnkTitleSoundDesc_lb52f04 desc;
-    desc.group = 7;
+    UnkBlock_7100108620 desc;
+    desc.field_0x0 = 7;
     desc.path = g_unk_7172764748;
-    desc.volume = 1.4f;
+    desc.field_0x2c = 1.4f;
     desc.field_0x30 = 0.0f;
-    desc.direction = 1;
+    desc.field_0x18 = 1;
     UnkPlayingHandle_ovb0074 playing = CSoundSystem_PlayOrRestartSound(
         reinterpret_cast<UnkSoundSystemPlayView_ovb0074*>(g_unk_7101d4d820),
         reinterpret_cast<UnkSoundDesc_ovb0074*>(&desc));

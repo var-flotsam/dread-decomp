@@ -7,11 +7,11 @@
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
-#include "base/reflection/UnkReflCast.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CBossAIComponent.h"
 #include "game/CDoorShieldLifeComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkReflectedObject_710067a1f8.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU367.h"
@@ -19,24 +19,10 @@
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
-using base::reflection::CClass;
-
 struct UnkAnimationComponent;
 
 
-// An object reached through its vtable only.
-struct UnkTurnObject_l6751d0 {
-    void** vtable;
-
-    const CClass* GetClass() { return reinterpret_cast<const CClass* (*)(UnkTurnObject_l6751d0*)>(vtable[0])(this); }
-};
-
-template <const CClass* (*Class)()>
-static inline bool IsKindOf(UnkTurnObject_l6751d0* object) {
-    return fn_710009d50c(object->GetClass(), Class());
-}
-
-struct UnkTurnController_l6751d0 : UnkTurnObject_l6751d0 {
+struct UnkTurnController_l6751d0 : UnkReflectedObject_710067a1f8 {
     u8 pad_0x8[0x48];
     f32 field_0x50;
 
@@ -48,7 +34,7 @@ struct UnkTurnController_l6751d0 : UnkTurnObject_l6751d0 {
     }
 };
 
-struct UnkSabotoruAI_l6751d0 : UnkTurnObject_l6751d0 {
+struct UnkSabotoruAI_l6751d0 : UnkReflectedObject_710067a1f8 {
     u8 pad_0x8[0x146d0];
     f32 field_0x146d8;
     u8 pad_0x146dc[0x9c];
@@ -56,7 +42,7 @@ struct UnkSabotoruAI_l6751d0 : UnkTurnObject_l6751d0 {
 };
 static_assert(__builtin_offsetof(UnkSabotoruAI_l6751d0, field_0x14778) == 0x14778, "layout");
 
-struct UnkSabotoruSpawnPoint_l6751d0 : UnkTurnObject_l6751d0 {
+struct UnkSabotoruSpawnPoint_l6751d0 : UnkReflectedObject_710067a1f8 {
     u8 pad_0x8[0x3b0];
     u8 door_link[0x8];  // 0x3b8
 };
@@ -71,7 +57,7 @@ struct UnkDoorLinkTarget_l6751d0 {
     UnkWeakTarget* door;
 };
 
-struct UnkTurnMovement_l6751d0 : UnkTurnObject_l6751d0 {
+struct UnkTurnMovement_l6751d0 : UnkReflectedObject_710067a1f8 {
     u8 pad_0x8[0xf1];
     bool field_0xf9;
 

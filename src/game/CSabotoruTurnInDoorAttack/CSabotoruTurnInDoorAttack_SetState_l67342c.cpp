@@ -6,7 +6,6 @@
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
-#include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CBossAIComponent.h"
@@ -14,36 +13,24 @@
 #include "game/CSabotoruTurnInDoorAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkParams_7101a2e208.h"
+#include "game/UnkReflectedObject_710067a1f8.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU367.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
-using base::reflection::CClass;
-
 struct UnkSabotoruAttack_ovb0118;
 struct UnkSabotoruAI_l67a1f8;
 void fn_710067a1f8(UnkSabotoruAI_l67a1f8* self);
 void CSabotoruTurnInDoorAttack_SelectIdByOwnerOrientation(UnkSabotoruAttack_ovb0118* self);
 
-struct UnkObject_l67342c {
-    void** vtable;
-
-    const CClass* GetClass() { return reinterpret_cast<const CClass* (*)(UnkObject_l67342c*)>(vtable[0])(this); }
-};
-
-template <const CClass* (*Class)()>
-static inline bool IsKindOf(UnkObject_l67342c* object) {
-    return fn_710009d50c(object->GetClass(), Class());
-}
-
-struct UnkSabotoruAI_l67342c : UnkObject_l67342c {
+struct UnkSabotoruAI_l67342c : UnkReflectedObject_710067a1f8 {
     u8 pad_0x8[0x146e4];
     base::math::CVector3D point;  // 0x146ec
 };
 
-struct UnkSpawnPoint_l67342c : UnkObject_l67342c {
+struct UnkSpawnPoint_l67342c : UnkReflectedObject_710067a1f8 {
     u8 pad_0x8[0x3b0];
     u8 door_link[0x8];  // 0x3b8
 };
@@ -58,7 +45,7 @@ struct UnkLinkTarget_l67342c {
     UnkWeakTarget* door;
 };
 
-struct UnkMovement_l67342c : UnkObject_l67342c {
+struct UnkMovement_l67342c : UnkReflectedObject_710067a1f8 {
     u8 pad_0x8[0xf1];
     bool field_0xf9;
 

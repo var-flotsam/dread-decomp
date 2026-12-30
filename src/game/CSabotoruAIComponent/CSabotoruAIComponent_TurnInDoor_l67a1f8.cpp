@@ -3,9 +3,9 @@
 // track gets the AI's value; the enemy movement then gets its parameter blocks.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/global/UnkCopiedStrId.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
-#include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CBossAIComponent.h"
@@ -14,42 +14,13 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkParams_7101a2e208.h"
+#include "game/UnkReflectedObject_710067a1f8.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU367.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
-using base::global::StringPool;
-using base::global::StringPoolEntry;
-using base::reflection::CClass;
-
-// A copied string id whose destructor does not test for a null id.
-struct UnkTrackId_l67a1f8 {
-    StringPoolEntry* data;
-    UnkTrackId_l67a1f8(const UnkTrackId_l67a1f8& other) : data(other.data) {
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
-    }
-    ~UnkTrackId_l67a1f8() {
-        if (StringPool* pool = g_string_pool) {
-            if (data != &pool->empty && --data->ref_count == 0)
-                StringPool_Release(pool, data);
-        }
-    }
-};
-
-struct UnkObject_l67a1f8 {
-    void** vtable;
-
-    const CClass* GetClass() { return reinterpret_cast<const CClass* (*)(UnkObject_l67a1f8*)>(vtable[0])(this); }
-};
-
-template <const CClass* (*Class)()>
-static inline bool IsKindOf(UnkObject_l67a1f8* object) {
-    return fn_710009d50c(object->GetClass(), Class());
-}
-
-struct UnkSpawnPoint_l67a1f8 : UnkObject_l67a1f8 {
+struct UnkSpawnPoint_l67a1f8 : UnkReflectedObject_710067a1f8 {
     u8 pad_0x8[0x3b0];
     u8 door_link[0x8];  // 0x3b8
 };
@@ -64,7 +35,7 @@ struct UnkLinkTarget_l67a1f8 {
     UnkWeakTarget* door;
 };
 
-struct UnkMovement_l67a1f8 : UnkObject_l67a1f8 {
+struct UnkMovement_l67a1f8 : UnkReflectedObject_710067a1f8 {
     u8 pad_0x8[0xf1];
     bool field_0xf9;
 
@@ -138,7 +109,7 @@ void fn_710067a1f8(UnkSabotoruAI_l67a1f8* self) {
                 UnkAnimationComponent* animation = reinterpret_cast<UnkDoor_l67a1f8*>(lock)->owner->animation;
                 if (animation) {
                     const u64 track = 0xf4061ff25a2163d6;
-                    UnkTrackId_l67a1f8 id(*reinterpret_cast<const UnkTrackId_l67a1f8*>(fn_7101177ae8(animation, track)));
+                    UnkCopiedStrId id(*reinterpret_cast<const base::global::CStrId*>(fn_7101177ae8(animation, track)));
                     u64 key = GameManagerIdTable().field_0xb08.data->Key();
                     if (id.data->Key() == key) {
                         UnkTrackValue_l67a1f8* value =
