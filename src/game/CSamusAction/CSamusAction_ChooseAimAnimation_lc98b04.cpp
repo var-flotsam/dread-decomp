@@ -12,6 +12,7 @@
 #include "game/UnkAimMode_c9a818.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkMapHolder_7100c9a818.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU437.h"
 #include "game/UnkId64.h"
@@ -23,34 +24,6 @@
 using base::global::CStrId;
 
 bool fn_7100c99be8(const CStrId* id);
-
-// An aim animation entry (0x120 bytes): its name first.
-struct UnkAimEntry_c9a818 {
-    CStrId name;
-    u8 pad_0x8[0x118];
-
-    u64 Key() const { return name.data->Key(); }
-};
-
-// The action's animations, by name hash.
-struct UnkAimEntries_c9a818 {
-    u8 pad_0x0[0x80];
-    UnkAimEntry_c9a818* entries;  // 0x80
-    u64* keys;                    // 0x88
-    u32 count;                    // 0x90
-
-    UnkAimEntry_c9a818* End() { return &entries[count]; }
-    UnkAimEntry_c9a818* Find(u64 key) {
-        for (u32 i = 0; i < count; ++i)
-            if (keys[i] == key)
-                return &entries[i];
-        return End();
-    }
-    UnkAimEntry_c9a818* Get(u64 key) {
-        UnkAimEntry_c9a818* entry = Find(key);
-        return entry == End() ? nullptr : entry;
-    }
-};
 
 // CSamusAnimationComponent as read here.
 struct UnkSamusAnimation_c98b04 {
@@ -86,17 +59,17 @@ struct UnkAimOwner_c98b04 {
 
 struct UnkSamusAction_c98b04 {
     u8 pad_0x0[0x10];
-    UnkAimEntries_c9a818* animations;  // 0x10
-    UnkAimOwner_c98b04* owner;         // 0x18
+    UnkMapHolder_7100c9a818* animations;  // 0x10
+    UnkAimOwner_c98b04* owner;            // 0x18
     u8 pad_0x20[0x90];
-    UnkAimEntry_c9a818* current;  // 0xb0
+    UnkElement_7100c9a818* current;  // 0xb0
 
     UnkSamusAnimation_c98b04* Animation() {
         UnkSamusAnimation_c98b04* animation = owner->animation;
         return animation && fn_710009d50c(animation->GetClass(), fn_7100713bb0()) ? animation : nullptr;
     }
     UnkAimComponent_c98b04* Aim() { return !owner ? nullptr : owner->aim; }
-    UnkAimEntry_c9a818* Find(const CStrId& name) { return animations->Get(name.data->Key()); }
+    UnkElement_7100c9a818* Find(const CStrId& name) { return animations->Get(name.data->Key()); }
 
     void FindPlaying(UnkTrackQuery* query) {
         fn_710117b08c(reinterpret_cast<UnkAnimationComponent*>(owner->animation), query);
@@ -132,10 +105,10 @@ static inline ActionBlendTime BlendInSeconds(s64 mask, f32 seconds) {
 // What the action is asked for, and what it answers.
 struct UnkAimRequest_c98b04 {
     bool field_0x0;
-    bool keep_blend;               // 0x1
-    UnkAimEntry_c9a818* previous;  // 0x8
-    UnkAimEntry_c9a818* entry;     // 0x10
-    ActionBlendTime blend;         // 0x18
+    bool keep_blend;                  // 0x1
+    UnkElement_7100c9a818* previous;  // 0x8
+    UnkElement_7100c9a818* entry;     // 0x10
+    ActionBlendTime blend;            // 0x18
 
     void SetBlend(f32 seconds) { blend = BlendInSeconds(-1, seconds); }
 };
@@ -147,7 +120,7 @@ void fn_7100c98b04(UnkSamusAction_c98b04* self, UnkAimRequest_c98b04* request) {
 
     bool aiming = false;
     u32 state = 0;
-    UnkAimEntry_c9a818* entry = self->current;
+    UnkElement_7100c9a818* entry = self->current;
     UnkAimInput_c9a818* input = self->owner->input;
     bool firing = false;
     if (input) {
@@ -155,7 +128,7 @@ void fn_7100c98b04(UnkSamusAction_c98b04* self, UnkAimRequest_c98b04* request) {
         if (!firing)
             firing = input->fire_amount > 0.0f;
     }
-    if (self->animations->count != 0) {
+    if (self->animations->field_0x80.count != 0) {
         entry = nullptr;
         UnkAimComponent_c98b04* aim = self->Aim();
         if (aim) {
@@ -234,11 +207,11 @@ void fn_7100c98b04(UnkSamusAction_c98b04* self, UnkAimRequest_c98b04* request) {
     if (aim && aim->holding) {
         request->blend = g_action_blend_time_zero;
     } else if (entry && !request->keep_blend) {
-        if (fn_7100c99be8(&entry->name)) {
+        if (fn_7100c99be8(&entry->id)) {
             request->SetBlend(g_tunable_samus_animation_component.aim);
         } else {
-            bool to_default = entry->name == GameManagerIdTable().field_0xd88;
-            bool from_aim = fn_7100c99be8(&request->previous->name);
+            bool to_default = entry->id == GameManagerIdTable().field_0xd88;
+            bool from_aim = fn_7100c99be8(&request->previous->id);
             if (to_default) {
                 if (!from_aim) {
                     UnkTrackQuery query = {CCharClassToDefaultBlendTimeOverrideTrack::refl_GetClass(), nullptr, -1.0f};

@@ -7,6 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkMask.h"
+#include "game/UnkSubAreaId_7101d47360.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2730.h"
@@ -21,17 +22,6 @@ struct UnkManager;
 void fn_7100eed7b0(void* manager, const base::UnkStrIdMember* name, UnkMask mask, bool enable,
                    bool a, bool b);
 
-
-struct UnkSubarea_l7a9e60 {
-    CStrId name;
-};
-
-struct UnkSubareaManager_l7a9e60 {
-    u8 pad_0x0[0x3f0];
-    UnkSubarea_l7a9e60* current;  // 0x3f0
-
-    const CStrId& CurrentName() { return current ? current->name : g_empty_str_id; }
-};
 
 static inline bool SameId(const base::UnkStrIdMember& a, const CStrId& b) { return a.data == b.data; }
 
@@ -102,7 +92,7 @@ void fn_71007a9e60(UnkCutsceneComponent_l7a9e60* self) {
             fn_7100eed7b0(manager, fn_71000ce740(&self->subareas, i), UnkMaskOf<UnkSubAreaMaskTag>::All(), false,
                           true, true);
             if (SameId(*fn_71000ce740(&self->subareas, i),
-                       static_cast<UnkSubareaManager_l7a9e60*>(manager)->CurrentName()))
+                       SubAreaId_0x3f0(static_cast<UnkSubAreaMgr_b190*>(manager))))
                 fn_7100eed7b0(manager, fn_71000ce740(&self->subareas, i), UnkMaskOf<UnkSubAreaMaskTag>::All(),
                               true, true, false);
         }

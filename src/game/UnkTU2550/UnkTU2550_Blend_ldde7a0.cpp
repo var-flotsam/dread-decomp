@@ -5,17 +5,16 @@
 #include <math.h>
 
 #include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
 #include "base/math/Vector3.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkSubAreaId_7101d47360.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2550.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
 
-using base::global::CStrId;
 using base::math::Vector3;
 
 struct UnkRenderTimer_dde7a0 {
@@ -28,25 +27,14 @@ u32 fn_71002197f4(UnkRenderManager* self);
 UnkRenderTimer_dde7a0* fn_71002197fc(UnkRenderManager* self, s32 index);
 void fn_710021a0c4(UnkRenderManager* self, f32 value);
 
-struct UnkSubarea_dde7a0 {
-    CStrId name;
-};
-
-struct UnkSubareaManager_dde7a0 {
-    u8 pad_0x0[0x3f0];
-    UnkSubarea_dde7a0* current;  // 0x3f0
-
-    const CStrId& CurrentName() { return current ? current->name : g_empty_str_id; }
-};
-
-static inline UnkSubareaManager_dde7a0* SubareaManager() {
+static inline UnkSubAreaMgr_b190* SubareaManager() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
         manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
-    return static_cast<UnkSubareaManager_dde7a0*>(manager);
+    return static_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 struct UnkGameObject_0x60 {
@@ -106,7 +94,7 @@ void fn_7100dde7a0(UnkGameObject_0x60* self, f32 dt) {
     f32 length = self->field_0x50;
     f32 idle_rate = self->field_0x4c;
     f32 elapsed = fn_71002197fc(g_unk_7101d47300, 0)->elapsed;
-    u64 subarea = SubareaManager()->CurrentName().data->Key();
+    u64 subarea = SubAreaId_0x3f0(SubareaManager()).data->Key();
 
     bool subarea_changed = self->subarea != subarea;
     if (subarea_changed)
