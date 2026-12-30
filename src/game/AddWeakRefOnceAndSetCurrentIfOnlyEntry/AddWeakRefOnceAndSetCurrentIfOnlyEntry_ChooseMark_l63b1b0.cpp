@@ -12,7 +12,9 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkHitVec_l64b884.h"
 #include "game/UnkMarkArray_b256.h"
+#include "game/UnkMark_b256.h"
 #include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkObject_7101102f3c.h"
 #include "game/UnkPlasmaRef_l6b5c00.h"
 #include "game/UnkShape.h"
 #include "game/UnkTU2510.h"
@@ -28,40 +30,12 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
 
-struct UnkMark_b256 {
-    u32 field_0x8, field_0xc, field_0x10;
-    f32 x, y, z;
-    WeakHandle* handle;  // 0x20
-    u8 flag;                // 0x28
-
-    UnkMark_b256(const f32* v, bool f) : field_0x8(0), field_0xc(0), field_0x10(0), x(v[0]), y(v[1]), z(v[2]), handle(nullptr), flag(f) {}
-    UnkMark_b256(const UnkMark_b256& o)
-        : field_0x8(o.field_0x8), field_0xc(o.field_0xc), field_0x10(o.field_0x10), x(o.x), y(o.y), z(o.z), handle(nullptr) {
-        AssignRef(&handle, o.handle);
-        __builtin_memcpy(&flag, &o.flag, 1);
-    }
-    virtual ~UnkMark_b256() {
-        if (handle && --handle->ref_count == 0)
-            handle->vf_0x10();
-    }
-};
-
 struct UnkNearSelf_l63ab04;
 struct UnkNearEntity_l63ab04;
 struct UnkMarkRegistry_ae24;
 struct UnkMarkRegistry_l63bc1c;
 struct UnkPathTester_l63b7ac;
 struct UnkPath_l63b7ac;
-
-struct UnkAreaOfInterest_b67a2 {
-    void** vtable;
-
-    bool vf_0x50(const CVector2D* point) {
-        return reinterpret_cast<bool (*)(UnkAreaOfInterest_b67a2*, const CVector2D*)>(vtable[0x50 / 8])(this, point);
-    }
-};
-
-UnkAreaOfInterest_b67a2* fn_7101102f3c(void* ai);
 
 bool fn_710063ab04(UnkNearSelf_l63ab04* self, base::math::Vector3 pos, UnkNearEntity_l63ab04* ignore);
 bool fn_710063ae24(UnkMarkRegistry_ae24* self, UnkMark_b256* mark);
@@ -294,7 +268,7 @@ bool fn_710063b1b0(u8* registry, void* owner, u32 flags, UnkOffsetVec_b65a4* pos
         bool valid = !fn_710063ab04(reinterpret_cast<UnkNearSelf_l63ab04*>(self),
                                     ToVector3(PositionOf(player) + PositionOf(mark)),
                                     reinterpret_cast<UnkNearEntity_l63ab04*>(actor));
-        UnkAreaOfInterest_b67a2* area = actor->field_0x240 ? fn_7101102f3c(actor->field_0x240) : nullptr;
+        UnkObject_7101102f3c* area = actor->field_0x240 ? fn_7101102f3c(actor->field_0x240) : nullptr;
         const bool check_area = area && valid;
         if (check_area) {
             const UnkFlatPoint_l63b1b0 point(PositionOf(fn_7100d7c990(actor)) + PositionOf(mark));

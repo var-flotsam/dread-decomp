@@ -10,6 +10,7 @@
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkPolygonArray_710028f12c.h"
 #include "game/UnkTU108.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "types.h"
@@ -22,27 +23,10 @@ struct UnkRefl_fn_71007d229c;
 template <>
 ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71007d229c>(void*);
 
-// A 2D polygon: its vertices, whether it is closed, and a bounding box kept up to date lazily
-// (the 0x48-byte layout of src/base/spatial/UnkPolygon2D.cpp).
-struct UnkAreaPolygon_ov110 {
-    base::global::CRntVector<CVector3D> vertices{7};
-    u32 field_0x28 = 0;
-    bool closed = false;    // 0x2c
-    bool box_dirty = true;  // 0x2d
-    f32 box_min_x = 3.4028235e38f;
-    f32 box_min_y = 3.4028235e38f;
-    f32 box_max_x = -3.4028235e38f;
-    f32 box_max_y = -3.4028235e38f;
-    u32 field_0x40 = 0;
-
-    ~UnkAreaPolygon_ov110() { vertices.Free(); }
-};
-static_assert(sizeof(UnkAreaPolygon_ov110) == 0x48, "UnkAreaPolygon_ov110 layout");
-
 // The area's shape: an outer polygon and an inner one.
 struct UnkAreaShape_ov110 {
-    UnkAreaPolygon_ov110 outer;
-    UnkAreaPolygon_ov110 inner;
+    UnkPolygon_710028f12c outer;
+    UnkPolygon_710028f12c inner;
     u32 field_0x90 = 0;
 };
 
@@ -107,10 +91,10 @@ void fn_7100802df0(UnkPathSelf_l802df0* self, UnkPathPoints_l802df0* points, Unk
 void fn_7100803044(UnkAreaFXComponent_ovb0081* self, const UnkVector3List_l803044* positions,
                    const UnkVector3List_l803044* rotations, f32 scale);
 
-static inline void CopyPolygon_l7d24cc(UnkAreaPolygon_ov110& to, const UnkAreaPolygon_ov110& from) {
+static inline void CopyPolygon_l7d24cc(UnkPolygon_710028f12c& to, const UnkPolygon_710028f12c& from) {
     to.field_0x28 = from.field_0x28;
     to.closed = from.closed;
-    to.box_dirty = true;
+    to.field_0x2d = true;
     fn_710011dac0(reinterpret_cast<UnkPartsRecord*>(&to), reinterpret_cast<const UnkPartsRecord*>(&from));
     to.field_0x40 = from.field_0x40;
 }
@@ -133,8 +117,8 @@ void fn_71007d24cc(char* component) {
         fn_71007d1a74(reinterpret_cast<UnkElectrifyingArea_ov110*>(self), self->field_0x40, &self->shape_ready, area_shape);
     }
     // The outer polygon, then the inner one after it.
-    const UnkAreaPolygon_ov110* from = &self->shape.outer;
-    for (UnkAreaPolygon_ov110* to = &shape.outer; to != &shape.outer + 2; ++to, ++from)
+    const UnkPolygon_710028f12c* from = &self->shape.outer;
+    for (UnkPolygon_710028f12c* to = &shape.outer; to != &shape.outer + 2; ++to, ++from)
         CopyPolygon_l7d24cc(*to, *from);
     shape.field_0x90 = self->shape.field_0x90;
 
