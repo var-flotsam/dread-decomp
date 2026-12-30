@@ -705,11 +705,7 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x7100e98768,a3:a8589363ac65cab2af8ae9ff5bae2d2c,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100e98a38,a3:4d6d1edf97e55197752395c4afe63722,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100e99a64,a3:4813f9c5c7a60ecae93664d03ece76e3,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
-0x7100e9bf60,a3:bfa096153e4d957abcf02110c1e3effb,behaves,13,8 of 8 mutants rejected; similarity 50.7%; operations; mutants 34 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
-0x7100e9d6f8,a3:f3ff44f3e19b2bf67a635a56867172cd,tested,13,tested (renaming not proved: +0xa0 fadd: reads v4 where ours reads v1; which does not hold its value) (symboli,,
 0x7100ea4740,a3:63d02197758f39ecfb68e156a0371b23,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
-0x7100eacd7c,a3:305fd4ba9142fec7f4c7a49b58a79bf7,behaves,13,5 of 5 mutants rejected; similarity 13.8%; control; mutants 6 made; 5 tried; 5 rejected; 0 unjudged; 0 same co,,
-0x7100eae540,a3:d5069770d79b30f8551b5da8e9715c87,behaves,13,8 of 8 mutants rejected; similarity 63.6%; operations; mutants 34 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
 0x7100eaec14,a3:efbc1dda83a6a57987ae755a4d4831c6,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x7100eaf1d8,a3:efbc1dda83a6a57987ae755a4d4831c6,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x7100eb7358,a3:e2ba198882f6ae70be3bb14d647b029d,behaves,14,8 of 8 mutants rejected; similarity 45.7%; operations; mutants 49 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,

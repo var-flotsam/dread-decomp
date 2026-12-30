@@ -2841,13 +2841,13 @@ address,size,name,name_source,subsystem,status
 0x71011cc364,380,CDisplayObject_DescribeSetter_sSkinName,inferred,gui?,O
 0x71011cc4e0,380,CDisplayObject_DescribeChangeSkinStateWithStrId,inferred,gui?,O
 0x71011cc65c,236,fn_71011cc65c,unknown,gui?,O
-0x71011cc748,252,fn_71011cc748,unknown,unknown,m
-0x71011cc844,252,fn_71011cc844,unknown,unknown,m
-0x71011cc940,252,fn_71011cc940,unknown,unknown,m
+0x71011cc748,252,fn_71011cc748,unknown,unknown,O
+0x71011cc844,252,fn_71011cc844,unknown,unknown,O
+0x71011cc940,252,fn_71011cc940,unknown,unknown,O
 0x71011cca3c,236,fn_71011cca3c,unknown,gui?,O
-0x71011ccb28,252,fn_71011ccb28,unknown,gui?,m
-0x71011ccc24,252,fn_71011ccc24,unknown,unknown,m
-0x71011ccd20,252,fn_71011ccd20,unknown,gui?,m
+0x71011ccb28,252,fn_71011ccb28,unknown,gui?,O
+0x71011ccc24,252,fn_71011ccc24,unknown,unknown,O
+0x71011ccd20,252,fn_71011ccd20,unknown,gui?,O
 0x71011cce1c,408,fn_71011cce1c,unknown,gui?,O
 0x71011ccfb4,336,fn_71011ccfb4,unknown,gui?,O
 0x71011cd104,36,fn_71011cd104,unknown,unknown,O
@@ -2866,7 +2866,7 @@ address,size,name,name_source,subsystem,status
 0x71011cdce8,300,fn_71011cdce8,unknown,gui?,O
 0x71011cde14,48,fn_71011cde14,unknown,gui?,O
 0x71011cde44,32,fn_71011cde44,unknown,unknown,O
-0x71011cde64,280,fn_71011cde64,unknown,unknown,m
+0x71011cde64,280,fn_71011cde64,unknown,unknown,O
 0x71011cdf7c,44,fn_71011cdf7c,unknown,gui?,O
 0x71011cdfa8,304,fn_71011cdfa8,unknown,gui?,O
 0x71011ce0d8,304,fn_71011ce0d8,unknown,unknown,O
@@ -2894,7 +2894,7 @@ address,size,name,name_source,subsystem,status
 0x71011cedec,8,fn_71011cedec,unknown,gui?,O
 0x71011cedf4,28,fn_71011cedf4,unknown,gui?,O
 0x71011cee10,48,fn_71011cee10,unknown,gui?,O
-0x71011cee40,284,fn_71011cee40,unknown,gui?,m
+0x71011cee40,284,fn_71011cee40,unknown,gui?,O
 0x71011cef5c,24,fn_71011cef5c,unknown,gui?,O
 0x71011cef74,308,fn_71011cef74,unknown,gui?,O
 0x71011cf0a8,132,fn_71011cf0a8,unknown,gui?,O
