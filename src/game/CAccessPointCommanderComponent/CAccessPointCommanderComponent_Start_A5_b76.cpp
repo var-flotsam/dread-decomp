@@ -10,6 +10,7 @@
 #include "game/CCutsceneComponent.h"
 #include "game/UnkCountedA5_b76.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "base/UnkDestructors.h"
@@ -24,19 +25,14 @@ struct UnkManager;
 
 using UnkRef = base::UnkRefPtrMember;
 
-struct UnkSubAreaManager_A5_b76 {
-    u8 pad_0x0[0xae0];
-    bool field_0xae0;
-};
-
-static inline UnkSubAreaManager_A5_b76* SubAreaManager_A5_b76() {
+static inline UnkSubAreaMgr_b190* SubAreaManager_A5_b76() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
         manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
-    return static_cast<UnkSubAreaManager_A5_b76*>(manager);
+    return static_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 struct UnkCommander_A5_b76 {

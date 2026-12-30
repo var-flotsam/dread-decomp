@@ -15,6 +15,7 @@
 #include "game/CTeamManager/CTunableTeamManager.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1643.h"
 #include "game/UnkTU2562.h"
@@ -72,15 +73,6 @@ struct UnkObject_71726eb3e8View_lua_bind {
     bool field_0x7888;
 };
 
-// The sub-area manager's current sub-area: its first member is its name.
-struct UnkSubAreaName {
-    CStrId name;
-};
-struct UnkSubAreaManagerView_lua_bind {
-    u8 pad_0x0[0x3f0];
-    UnkSubAreaName* current;
-};
-
 }  // namespace
 
 // lua_bind::IsSaveDataInDummyMode
@@ -128,9 +120,9 @@ int IsDroppedItemsAttractionEnabled(lua_State* L) {
 
 // lua_bind::GetCurrentSubAreaId: the current sub-area's name, or the empty one's.
 int GetCurrentSubAreaId(lua_State* L) {
-    auto* m = static_cast<UnkSubAreaManagerView_lua_bind*>(GetOrCreate<void,
+    auto* m = static_cast<UnkSubAreaMgr_b190*>(GetOrCreate<void,
                                                   0xae8>(reinterpret_cast<void*&>(g_unk_7101d47360), fn_7100ee1f34));
-    const CStrId& id = m->current ? m->current->name : base::global::CStrId::Empty();
+    const CStrId& id = m->field_0x3f0 ? m->field_0x3f0->field_0x0 : base::global::CStrId::Empty();
     const CRntString& str = base::reflection::refl_RntStringOf(id);
     return fn_71010c0b40(L, "s", str.data ? str.data : "");
 }

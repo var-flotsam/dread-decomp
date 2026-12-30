@@ -7,6 +7,7 @@
 #include "base/math/CVectorOps.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
@@ -23,12 +24,6 @@ struct UnkSubAreaRec_l6328c0 {
     base::global::CStrId id;
 };
 
-// The view of the sub-area manager this function reads: the current sub-area at 0x3f0.
-struct UnkSubAreaMgr_l6328c0 {
-    u8 pad_0x0[0x3f0];
-    UnkSubAreaRec_l6328c0* current;
-};
-
 struct UnkDiveAttack_l6328c0 {
     u8 pad_0x0[8];
     UnkActor* owner;
@@ -36,18 +31,19 @@ struct UnkDiveAttack_l6328c0 {
     f32 direction;
 };
 
-static inline UnkSubAreaMgr_l6328c0* SubAreaManager() {
+static inline UnkSubAreaMgr_b190* SubAreaManager() {
     UnkManager* manager = g_unk_7101d47360;
     if (!manager) {
         manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = manager;
     }
-    return reinterpret_cast<UnkSubAreaMgr_l6328c0*>(manager);
+    return reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 static inline bool IsCurrent(const UnkRecB_b189* area) {
-    return reinterpret_cast<const UnkSubAreaRec_l6328c0*>(area)->id == SubAreaManager()->current->id;
+    return reinterpret_cast<const UnkSubAreaRec_l6328c0*>(area)->id ==
+           reinterpret_cast<UnkSubAreaRec_l6328c0*>(SubAreaManager()->field_0x3f0)->id;
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
@@ -64,9 +60,9 @@ bool fn_71006328c0(UnkDiveAttack_l6328c0* self) {
 
     // Outside when none of the sub-areas around the point is the current one.
     bool outside = true;
-    if (SubAreaManager()->current) {
+    if (SubAreaManager()->field_0x3f0) {
         base::global::CRntVector<UnkRecB_b189*> found(0xf);
-        UnkSubAreaMgr_l6328c0* manager = SubAreaManager();
+        UnkSubAreaMgr_b190* manager = SubAreaManager();
         base::math::CVector2D point2d;
         fn_710007b430(&point2d, &point);
         if (fn_7100ee2bd8(reinterpret_cast<UnkObjMgrB_b189*>(manager), &found, &point2d, 4, nullptr)) {

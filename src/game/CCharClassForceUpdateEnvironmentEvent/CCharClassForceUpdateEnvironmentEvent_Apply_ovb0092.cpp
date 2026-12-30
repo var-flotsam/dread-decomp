@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
@@ -21,18 +22,13 @@ struct UnkSubAreaEntry_ovb0092 {
     CStrId id;  // 0x98
 };
 
-struct UnkSubAreaManager_ovb0092 {
-    u8 pad_0x0[0x3f0];
-    UnkSubAreaEntry_ovb0092* current;  // 0x3f0
-};
-
-static inline UnkSubAreaManager_ovb0092* GetSubAreaManager() {
+static inline UnkSubAreaMgr_b190* GetSubAreaManager() {
     if (!reinterpret_cast<void*&>(g_unk_7101d47360)) {
         void* m = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(m);
         reinterpret_cast<void*&>(g_unk_7101d47360) = m;
     }
-    return reinterpret_cast<UnkSubAreaManager_ovb0092*>(g_unk_7101d47360);
+    return reinterpret_cast<UnkSubAreaMgr_b190*>(g_unk_7101d47360);
 }
 
 static inline UnkEnvironmentManager* GetEnvironmentManager() {
@@ -45,7 +41,8 @@ static inline UnkEnvironmentManager* GetEnvironmentManager() {
 }
 
 void fn_7100cbbf2c() {
-    if (!GetSubAreaManager()->current)
+    if (!GetSubAreaManager()->field_0x3f0)
         return;
-    fn_7100d8e32c(GetEnvironmentManager(), &GetSubAreaManager()->current->id, true, false);
+    fn_7100d8e32c(GetEnvironmentManager(),
+                  &reinterpret_cast<UnkSubAreaEntry_ovb0092*>(GetSubAreaManager()->field_0x3f0)->id, true, false);
 }

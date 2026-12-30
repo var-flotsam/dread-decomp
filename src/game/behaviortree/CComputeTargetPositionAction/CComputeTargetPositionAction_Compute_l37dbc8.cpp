@@ -13,6 +13,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkActorXY_71010d313c.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkSweep2D.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
@@ -39,11 +40,6 @@ struct UnkAIComponent_l37dbc8 {
 // A sub-area record: its id comes first.
 struct UnkSubAreaRecord_l37dbc8 {
     base::global::CStrId id;
-};
-
-struct UnkSubAreaManager_l37dbc8 {
-    u8 pad_0x0[0x3f0];
-    UnkSubAreaRecord_l37dbc8* current;  // 0x3f0
 };
 
 struct UnkComputeTargetPositionAction_l37dbc8 {
@@ -76,14 +72,14 @@ static inline UnkNavMeshManager* NavMeshManager_l37dbc8() {
     return manager;
 }
 
-static inline UnkSubAreaManager_l37dbc8* SubAreaManager_l37dbc8() {
+static inline UnkSubAreaMgr_b190* SubAreaManager_l37dbc8() {
     UnkManager* manager = g_unk_7101d47360;
     if (!manager) {
         manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = manager;
     }
-    return reinterpret_cast<UnkSubAreaManager_l37dbc8*>(manager);
+    return reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 // Whether the two points differ by more than the tolerance along some axis.
@@ -93,7 +89,8 @@ static inline bool Differ_l37dbc8(const CVector3D& a, const CVector3D& b) {
 }
 
 static inline bool IsCurrent_l37dbc8(const UnkRecB_b189* area) {
-    return reinterpret_cast<const UnkSubAreaRecord_l37dbc8*>(area)->id == SubAreaManager_l37dbc8()->current->id;
+    return reinterpret_cast<const UnkSubAreaRecord_l37dbc8*>(area)->id ==
+           reinterpret_cast<UnkSubAreaRecord_l37dbc8*>(SubAreaManager_l37dbc8()->field_0x3f0)->id;
 }
 
 bool fn_710037dbc8(UnkComputeTargetPositionAction_l37dbc8* self) {
@@ -127,9 +124,9 @@ bool fn_710037dbc8(UnkComputeTargetPositionAction_l37dbc8* self) {
                 CVector3D left = hit.point - CVector3D{200.0f, 0.0f, 0.0f};
                 // The point to the right only counts inside the current sub-area.
                 bool inside = false;
-                if (SubAreaManager_l37dbc8()->current) {
+                if (SubAreaManager_l37dbc8()->field_0x3f0) {
                     base::global::CRntVector<UnkRecB_b189*> found(0xf);
-                    UnkSubAreaManager_l37dbc8* areas = SubAreaManager_l37dbc8();
+                    UnkSubAreaMgr_b190* areas = SubAreaManager_l37dbc8();
                     CVector2D at;
                     fn_710007b430(&at, &right);
                     if (fn_7100ee2bd8(reinterpret_cast<UnkObjMgrB_b189*>(areas), &found, &at, 4, nullptr)) {

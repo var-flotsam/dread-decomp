@@ -25,6 +25,7 @@
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkModeFlags.h"
 #include "game/UnkPlayerLife_ovb0049.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU23.h"
@@ -293,11 +294,6 @@ struct UnkGameManager_l165f30 {
     u8 field_0x1c28[8];
 };
 
-struct UnkSubAreaManager_l165f30 {
-    u8 pad_0x0[0x148];
-    UnkActor_l165f30* field_0x148;
-};
-
 struct UnkCamouflageTunable_l165f30 {
     u8 pad_0x0[0x38];
     u32 mode;
@@ -417,7 +413,8 @@ u32 fn_7101165f30(UnkPlayerLife_l165f30* self, UnkDamageRequest_l165f30* request
         return kIgnored;
     if (fn_7100eef674(SubAreaManager()) && fn_7101053a98(GameManager()->field_0x1040))
         return kIgnored;
-    if (reinterpret_cast<UnkSubAreaManager_l165f30*>(SubAreaManager())->field_0x148 == self->actor)
+    if (reinterpret_cast<UnkActor_l165f30*>(reinterpret_cast<UnkSubAreaMgr_b190*>(SubAreaManager())->field_0x148) ==
+        self->actor)
         return kIgnored;
     const u32 camouflage = reinterpret_cast<UnkCamouflageTunable_l165f30&>(g_tunable_ability_optic_camouflage).mode;
     if ((camouflage == 1 || camouflage == 2) && fn_7100df5740(g_unk_7101d47310) && request->Attacker())
