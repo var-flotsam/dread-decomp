@@ -6052,6 +6052,7 @@ generated:0x71012040c8,unresolved,3,
 0x71009e2c34,unresolved,4,"classes: inline-static 4; by: Claude; on: 2026-12-23; why: byte match of #1347: every reference counted is a function-local static of the function or of its inline helper, that static's guard, or the function's own jump table"
 0x71009e76f4,unresolved,3,
 0x71009ecd98,unresolved,3,
+0x71009ed53c,unresolved,4,"classes: inline-static 4; by: Claude; on: 2026-12-30; why: every instruction matches; the shared zero's s_value and its guard, as in 0x71009e2c34"
 0x71009f2814,unresolved,8,
 0x71009fa164,unresolved,4,"classes: inline-static 4; by: Claude; on: 2026-12-29; why: rewrites 2, round 2: the shared zero 0x71726b5354 and its guard in 0x71009fa164, as in 0x71003f1594; UnkCount_710016e75c's default and guard, and the index-size switch's own table, in 0x71001acd88"
 0x7100a028c4,unresolved,17,

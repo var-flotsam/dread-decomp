@@ -1282,7 +1282,7 @@ address,size,name,name_source,subsystem,status
 0x7101156238,292,fn_7101156238,unknown,game/components?,O
 0x710115635c,316,CFXComponent_ShowRandomNodeOfNamedEffect,inferred,game/components?,O
 0x7101156498,4,fn_7101156498,unknown,game/components?,O
-0x710115649c,876,fn_710115649c,unknown,game/components?,U
+0x710115649c,876,fn_710115649c,unknown,game/components?,O
 0x7101156808,508,CFXComponent_SwitchMaterialEffectsOnMaterialChange,inferred,game/components?,O
 0x7101156a04,36,fn_7101156a04,unknown,game/components?,O
 0x7101156a28,156,fn_7101156a28,unknown,game/components?,O
