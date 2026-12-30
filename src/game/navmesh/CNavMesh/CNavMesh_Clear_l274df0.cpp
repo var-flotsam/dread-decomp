@@ -3,14 +3,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntVector.h"
-#include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU107.h"
-#include "game/UnkTU367.h"
-#include "game/UnkTU372.h"
 #include "game/UnkWordObject.h"
 #include "game/navmesh/CNavMesh.h"
+#include "game/navmesh/UnkElement_71002af6a0.h"
+#include "game/navmesh/UnkElement_71002b3328.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -27,21 +26,6 @@ extern template void base::UnkKeyedVecArray<UnkClone_fn_710027e70c>::Clear();
 extern template void base::UnkKeyedVecArray<UnkClone_fn_710027ead8>::Clear();
 void fn_710027e818(UnkNavLoadMap<UnkNavLoadMap<base::global::CRntVector<UnkNavLoadSlot360>>>* self);
 void fn_7100ebfa68(UnkNavMeshManager* self);
-
-// A cell record (0x70 bytes) with its out-of-line destructor.
-struct UnkNavCell_l274df0 {
-    UnkNavMeshCell cell;
-    u8 pad[0x70 - sizeof(UnkNavMeshCell)];
-
-    ~UnkNavCell_l274df0() { fn_71002af6a0(&cell); }
-};
-
-// An item (0x208 bytes) with its out-of-line destructor.
-struct UnkNavItem_l274df0 {
-    u8 data[0x208];
-
-    ~UnkNavItem_l274df0() { fn_71002b3328(reinterpret_cast<UnkNavMeshItem*>(data)); }
-};
 
 // A map from string ids to values (two parallel arrays).
 template <class V>
@@ -67,7 +51,7 @@ using UnkNavPathMap_l274df0 = UnkNavMap_l274df0<UnkNavSlots_l274df0<UnkWordObjec
 
 struct UnkNavMesh_l274df0 {
     u8 pad_0x0[0x290];
-    CRntVector<UnkNavCell_l274df0> cells;                                // +0x290
+    CRntVector<UnkElement_71002af6a0> cells;                             // +0x290
     CRntVector<u64> vertices;                                            // +0x2b8
     u8 pad_0x2e0[0x8];
     UnkNavMap_l274df0<CRntVector<u8>> field_0x2e8;                       // cell id lists
@@ -76,7 +60,7 @@ struct UnkNavMesh_l274df0 {
     UnkNavMap_l274df0<UnkNavPathMap_l274df0> field_0x360;
     UnkNavMap_l274df0<CRntVector<u8>> field_0x388;
     UnkNavSlots_l274df0<u8> field_0x3b0;                                 // per cell
-    CRntVector<UnkNavItem_l274df0> items;                                // +0x3d8
+    CRntVector<UnkElement_71002b3328> items;                             // +0x3d8
     u8 tree[0x8];                                                        // +0x400
 };
 static_assert(__builtin_offsetof(UnkNavMesh_l274df0, field_0x338) == 0x338, "UnkNavMesh_l274df0 layout");

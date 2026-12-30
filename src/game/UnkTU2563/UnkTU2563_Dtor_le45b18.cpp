@@ -9,6 +9,8 @@
 #include "base/global/CStrId.h"
 #include "game/CChangeStageNavMeshItemComponent.h"
 #include "game/CMinimapData.h"
+#include "game/UnkElement_7100e493f4.h"
+#include "game/UnkElement_7100e4a1d0.h"
 #include "game/UnkTU2563.h"
 #include "types.h"
 
@@ -81,20 +83,6 @@ struct UnkOwnedDictionary_le45b18 : base::global::CRntSmallDictionary<K, V> {
     }
 };
 
-// An array of array pairs, destroyed out of line.
-struct UnkPairArrayEntry_le45b18 {
-    UnkSecondPtrArray<UnkFreedVectorPair> array;
-
-    ~UnkPairArrayEntry_le45b18() { fn_7100e493f4(&array); }
-};
-
-// A 0x60-byte record, destroyed out of line.
-struct UnkRecord60Entry_le45b18 {
-    u8 bytes[0x60];
-
-    ~UnkRecord60Entry_le45b18() { fn_7100e4a1d0(reinterpret_cast<UnkRecord60*>(this)); }
-};
-
 // CMinimapData: the asset base (0x60 bytes, its destructor out of line), a secondary base at +0x60 (a
 // string id and its own vtable at +0x18), then the tables.
 struct UnkMinimapData_le45b18 {
@@ -106,7 +94,7 @@ struct UnkMinimapData_le45b18 {
     void** namedVtable;     // 0x78
     u8 unk_0x80[0x5f58];
     UnkOwnedVector<UnkFreedVectorPair> field_0x5fd8;
-    UnkOwnedDictionary_le45b18<CStrId, UnkPairArrayEntry_le45b18> field_0x6000;
+    UnkOwnedDictionary_le45b18<CStrId, UnkElement_7100e493f4> field_0x6000;
     UnkTable_le45b18<UnkRec60Clear_le45b18> field_0x6028;
     UnkTable_le45b18<UnkRec60Clear_le45b18> field_0x6050;
     UnkTable_le45b18<UnkRec60Clear_le45b18> field_0x6078;
@@ -114,7 +102,7 @@ struct UnkMinimapData_le45b18 {
     UnkTable_le45b18<UnkRec60Clear_le45b18> field_0x60c8;
     UnkTable_le45b18<UnkRec60Clear_le45b18> field_0x60f0;
     UnkTable_le45b18<UnkRec60Clear_le45b18> field_0x6118;
-    UnkOwnedDictionary_le45b18<CStrId, UnkRecord60Entry_le45b18> mapDoors;  // 0x6140
+    UnkOwnedDictionary_le45b18<CStrId, UnkElement_7100e4a1d0> mapDoors;  // 0x6140
     UnkTable_le45b18<UnkRecord28Clear_le45b18> field_0x6168;
     UnkTable_le45b18<UnkRecord28Clear_le45b18> field_0x6190;
     UnkTable_le45b18<UnkRecord28Clear_le45b18> field_0x61b8;

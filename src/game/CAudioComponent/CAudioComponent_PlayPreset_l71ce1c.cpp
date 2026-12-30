@@ -14,9 +14,12 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
+#include "base/snd/UnkSoundMembers_0x90.h"
 #include "game/CAudioComponent.h"
 #include "game/UnkAudioElementArray_710071c080.h"
+#include "game/UnkBlock_71010247e4.h"
 #include "game/UnkCopiedAssetRef.h"
+#include "game/UnkElement_710071e27c.h"
 #include "game/UnkFadeRamp.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHandle.h"
@@ -41,28 +44,15 @@ struct UnkEntitySoundComponent;
 
 UnkHandle fn_7100d7c770(UnkEntityWithSound* self, void* a, void* b, u32 c);
 
-// What this function reads of a playing sound.
-struct UnkPlayingSound_l71ce1c {
-    u8 pad_0x0[0x90];
-    CFilePathStrId path;  // 0x90
-    u8 pad_0x98[0x84];
-    bool field_0x11c;
-    u8 pad_0x11d[0x5];
-    bool field_0x122;
-    u8 pad_0x123;
-    bool field_0x124;
-};
-static_assert(__builtin_offsetof(UnkPlayingSound_l71ce1c, field_0x124) == 0x124, "layout");
-
 // The sound a stored handle is on, null once it is gone.
-static inline UnkPlayingSound_l71ce1c* Resolve_l71ce1c(const base::snd::SoundHandle& handle) {
+static inline UnkSound* Resolve_l71ce1c(const base::snd::SoundHandle& handle) {
     if (handle.ref && handle.ref->serial == handle.serial && handle.serial != -1)
-        return reinterpret_cast<UnkPlayingSound_l71ce1c*>(handle.ref->object);
+        return handle.ref->object;
     return nullptr;
 }
 
 // The same for a handle just taken: the empty handle is tested first.
-template <class T = UnkPlayingSound_l71ce1c>
+template <class T = UnkSound>
 static inline T* GetSound_l71ce1c(const base::snd::SoundHandle& handle) {
     if (handle.ref && ((handle.serial != -1) & (handle.ref->serial == handle.serial)))
         return reinterpret_cast<T*>(handle.ref->object);
@@ -75,13 +65,6 @@ static inline void* GetRumble_l71ce1c(const UnkHandle& handle) {
         return handle.target->field_0x0;
     return nullptr;
 }
-
-// The levels a sound is started with.
-struct UnkSoundLevels_l71ce1c {
-    f32 volume = -1.0f;
-    f32 pitch = -1.0f;
-    bool active = true;
-};
 
 // A sound link's own copy of the asset link it plays.
 struct UnkPresetLink_l71ce1c {
@@ -148,28 +131,19 @@ struct UnkAudioLinks_l71ce1c {
     }
 };
 
-// A preset's volume fade: the time since it last played, the volume and the ramp the volume follows.
-struct UnkFade_l71ce1c {
-    f32 field_0x0;
-    f32 volume;
-    UnkFadeRamp ramp;
-
-    UnkFade_l71ce1c() : field_0x0(0.0f), volume(1.0f), ramp(1.0f, 1.0f, 0.0f) {}
-};
-
-// The fades by preset.
-struct UnkFades_l71ce1c : base::global::CRntSmallDictionary<const base::core::CAsset*, UnkFade_l71ce1c> {
+// The fades by preset: the time since it last played, the volume and the ramp the volume follows.
+struct UnkFades_l71ce1c : base::global::CRntSmallDictionary<const base::core::CAsset*, UnkElement_710071e27c> {
     void Reserve(u32 new_capacity) {
         if (count >= new_capacity)
             return;
-        UnkFade_l71ce1c* new_values = static_cast<UnkFade_l71ce1c*>(
-            allocator->Allocate((u64)new_capacity * sizeof(UnkFade_l71ce1c), 8, flags));
+        UnkElement_710071e27c* new_values = static_cast<UnkElement_710071e27c*>(
+            allocator->Allocate((u64)new_capacity * sizeof(UnkElement_710071e27c), 8, flags));
         const base::core::CAsset** new_keys = static_cast<const base::core::CAsset**>(
             allocator->Allocate((u64)new_capacity * sizeof(const base::core::CAsset*), 8, flags));
-        if (UnkFade_l71ce1c* src = values) {
-            UnkFade_l71ce1c* dst = new_values;
+        if (UnkElement_710071e27c* src = values) {
+            UnkElement_710071e27c* dst = new_values;
             for (u32 i = 0; i < count; ++i, ++src, ++dst)
-                new (dst) UnkFade_l71ce1c(*src);
+                new (dst) UnkElement_710071e27c(*src);
             allocator->Free(values);
         }
         if (keys) {
@@ -181,7 +155,7 @@ struct UnkFades_l71ce1c : base::global::CRntSmallDictionary<const base::core::CA
         capacity = new_capacity;
     }
 
-    void Add(const base::core::CAsset* key, const UnkFade_l71ce1c& value) {
+    void Add(const base::core::CAsset* key, const UnkElement_710071e27c& value) {
         if (count == capacity)
             Reserve(count + step);
         keys[count] = key;
@@ -236,14 +210,14 @@ struct UnkAudio_l71ce1c {
     }
 
     // Starts the preset's sound on the owner; a sound that asks for it gets the component's callback.
-    base::snd::SoundHandle Start(CAssetLink* asset, UnkSoundLevels_l71ce1c* levels, u32 group) {
+    base::snd::SoundHandle Start(CAssetLink* asset, UnkBlock_71010247e4* levels, u32 group) {
         if (!CanPlay())
             return g_unk_7108b6c460;
         base::snd::SoundHandle handle = fn_7101023f04(
             g_unk_7101d47318, asset, reinterpret_cast<UnkDropPlayer_ovb0208*>(owner), levels, group);
-        UnkPlayingSound_l71ce1c* started = GetSound_l71ce1c(handle);
+        UnkSound* started = GetSound_l71ce1c(handle);
         if (started && started->field_0x124)
-            fn_7100106024(reinterpret_cast<UnkSound*>(started), &field_0x40);
+            fn_7100106024(started, &field_0x40);
         return handle;
     }
 };
@@ -263,18 +237,18 @@ struct UnkGameManagerRefs_l71ce1c {
 base::snd::SoundHandle fn_710071ce1c(UnkEntitySoundComponent* component, void* a, void* b, u32 c) {
     UnkAudio_l71ce1c* self = reinterpret_cast<UnkAudio_l71ce1c*>(component);
     CAssetLink* asset = static_cast<CAssetLink*>(a);
-    const UnkSoundLevels_l71ce1c* levels = static_cast<const UnkSoundLevels_l71ce1c*>(b);
+    const UnkBlock_71010247e4* levels = static_cast<const UnkBlock_71010247e4*>(b);
     if (!self->CanPlay())
         return g_unk_7108b6c460;
 
     // A preset that already plays only takes the new levels.
     UnkAudioLink_l71ce1c* link = self->FindLink(*asset);
     if (link) {
-        UnkPlayingSound_l71ce1c* playing = Resolve_l71ce1c(link->handle);
-        if (playing && playing->field_0x11c && !playing->field_0x122) {
-            if (levels && levels->active) {
-                fn_7100105d34(reinterpret_cast<UnkInterp_7100105d34*>(playing), levels->volume, false, 0.2f);
-                fn_7100105da8(reinterpret_cast<UnkInterp_7100105d34*>(Resolve_l71ce1c(link->handle)), levels->pitch,
+        UnkSound* playing = Resolve_l71ce1c(link->handle);
+        if (playing && SoundBool_0x11c(playing) && !playing->field_0x122) {
+            if (levels && levels->field_0x8) {
+                fn_7100105d34(reinterpret_cast<UnkInterp_7100105d34*>(playing), levels->field_0x0, false, 0.2f);
+                fn_7100105da8(reinterpret_cast<UnkInterp_7100105d34*>(Resolve_l71ce1c(link->handle)), levels->field_0x4,
                               0.2f);
             }
             return link->handle;
@@ -288,16 +262,16 @@ base::snd::SoundHandle fn_710071ce1c(UnkEntitySoundComponent* component, void* a
         return g_unk_7108b6c460;
 
     s32 bus = fn_7101037bac(reinterpret_cast<char*>(preset));
-    UnkSoundLevels_l71ce1c played;
+    UnkBlock_71010247e4 played;  // the levels the sound is started with
     f32 volume;
     if (levels) {
-        played.pitch = levels->pitch;
-        volume = levels->volume * self->bus_volumes[bus];
+        played.field_0x4 = levels->field_0x4;
+        volume = levels->field_0x0 * self->bus_volumes[bus];
     } else {
-        played.pitch = -1.0f;
+        played.field_0x4 = -1.0f;
         volume = self->bus_volumes[bus];
     }
-    played.volume = volume;
+    played.field_0x0 = volume;
 
     // An owner that is neither the player nor the manager's second entity may be refused.
     UnkGameManager* manager = g_unk_7101d47310;
@@ -325,11 +299,11 @@ base::snd::SoundHandle fn_710071ce1c(UnkEntitySoundComponent* component, void* a
 
     if (link && preset->iInstanceLimit == 1) {
         // The only sound the preset may have: it replaces the link's.
-        if (UnkPlayingSound_l71ce1c* playing = Resolve_l71ce1c(link->handle))
+        if (UnkSound* playing = Resolve_l71ce1c(link->handle))
             fn_7100105034(playing);
         link->handle = handle;
-        if (UnkPlayingSound_l71ce1c* playing = GetSound_l71ce1c(handle))
-            link->path = playing->path;
+        if (UnkSound* playing = GetSound_l71ce1c(handle))
+            link->path = SoundFilePathStrId_0x90(playing);
         if (void* playing = GetRumble_l71ce1c(link->rumble))
             fn_7100072328(playing, 0.2f, 0.0f);
         link->rumble = rumble;
@@ -340,18 +314,18 @@ base::snd::SoundHandle fn_710071ce1c(UnkEntitySoundComponent* component, void* a
         self->links.PushBack(UnkAudioLink_l71ce1c(handle, asset));
     if (UnkAudioLink_l71ce1c* entry = self->FindLink(*asset)) {
         entry->rumble = rumble;
-        if (UnkPlayingSound_l71ce1c* playing = GetSound_l71ce1c(handle))
-            entry->path = playing->path;
+        if (UnkSound* playing = GetSound_l71ce1c(handle))
+            entry->path = SoundFilePathStrId_0x90(playing);
     }
 
     if (self->fades_volumes && GetSound_l71ce1c<char>(handle)) {
         const base::core::CAsset* key = asset->resource;
         if (self->fades.Find(key) == self->fades.End()) {
-            self->fades.Add(key, UnkFade_l71ce1c());
+            self->fades.Add(key, UnkElement_710071e27c());
         } else if (preset->fDimTime > 0.0f) {
-            UnkFade_l71ce1c* fade = self->fades.Find(key);
+            UnkElement_710071e27c* fade = self->fades.Find(key);
             if (fade != self->fades.End() && fade->field_0x0 > preset->fDimTime) {
-                f32 start = fade->volume;
+                f32 start = fade->field_0x4;
                 if (IsNear_l71ce1c(start, fade->ramp.to)) {
                     fn_71001060e8(GetSound_l71ce1c<char>(handle), preset->fDimRelativeVolume, 0.0f, start);
                 } else {
