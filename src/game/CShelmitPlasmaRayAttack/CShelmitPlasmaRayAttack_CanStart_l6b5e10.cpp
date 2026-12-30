@@ -16,7 +16,8 @@ using base::reflection::ReflectedObject;
 
 struct UnkPlasmaRayAttack_ovb0126;
 bool fn_71006b5c00(UnkPlasmaRayAttack_ovb0126* self);
-bool fn_71006bd1e0(void* list, UnkActor* actor);
+struct UnkActorTracker_l6bd1e0;
+bool fn_71006bd1e0(UnkActorTracker_l6bd1e0* self, UnkActor* actor);
 
 struct UnkShelmitAI_l6b5e10 {
     u8 pad_0x0[0x14784];
@@ -67,7 +68,8 @@ bool fn_71006b5e10(CAttack* self, void* arg, u32 mode) {
         if (ready && ai && reinterpret_cast<UnkShelmitAI_l6b5e10*>(component)->state == 1) {
             ready = WhileTargetAlive(
                 self, fn_71006b5c00(reinterpret_cast<UnkPlasmaRayAttack_ovb0126*>(self)) &&
-                          fn_71006bd1e0(reinterpret_cast<u8*>(Manager()) + 0x3f0, OwnerActor(self)));
+                          fn_71006bd1e0(reinterpret_cast<UnkActorTracker_l6bd1e0*>(reinterpret_cast<u8*>(Manager()) + 0x3f0),
+                                        OwnerActor(self)));
         }
     }
     return ready;

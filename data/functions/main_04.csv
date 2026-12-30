@@ -4860,7 +4860,7 @@ address,size,name,name_source,subsystem,status
 0x71004c5fe4,388,CCooldownXBossLavaDropsAttack::refl_InitClass,reflection,game/ai,O
 0x71004c6168,1020,fn_71004c6168,unknown,game/ai?,O
 0x71004c6564,96,fn_71004c6564,unknown,game/ai?,O
-0x71004c65c4,1408,fn_71004c65c4,unknown,game/ai?,U
+0x71004c65c4,1408,fn_71004c65c4,unknown,game/ai?,O
 0x71004c6b44,1504,fn_71004c6b44,unknown,game/ai?,O
 0x71004c7124,512,fn_71004c7124,unknown,game/ai?,O
 0x71004c7324,1344,fn_71004c7324,unknown,game/ai?,O

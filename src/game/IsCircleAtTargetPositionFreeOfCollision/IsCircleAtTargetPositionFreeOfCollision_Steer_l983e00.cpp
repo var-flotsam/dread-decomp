@@ -55,34 +55,21 @@ struct UnkPair_l983e00 {
     f32 x, y;
 };
 
-struct UnkAim_l983e00 {
-    f32 field_0x0;
-    f32 field_0x4;
-    base::math::CVector3D field_0x8;
-    base::math::CVector3D field_0x14;
-    f32 field_0x20;
-    f32 field_0x24;
-    base::math::CVector3D field_0x28;
-    UnkPair_l983e00 field_0x34;
-    UnkPair_l983e00 field_0x3c;
-    f32 field_0x44;
-    UnkPair_l983e00 field_0x48;
-
-    UnkAim_l983e00() {}
-    UnkAim_l983e00(const UnkAim_l983e00& o)
-        : field_0x0(o.field_0x0),
-          field_0x4(o.field_0x4),
-          field_0x8(o.field_0x8),
-          field_0x14(o.field_0x14),
-          field_0x20(o.field_0x20),
-          field_0x24(o.field_0x24),
-          field_0x28(o.field_0x28),
-          field_0x34(o.field_0x34),
-          field_0x3c(o.field_0x3c),
-          field_0x44(o.field_0x44),
-          field_0x48(o.field_0x48) {}
+// The measurements (UnkTU1454 fn_71009842e4).
+struct UnkAimParts_l9842e4 {
+    base::math::Vector3 offset{0.0f, 0.0f, 0.0f};  // 0x0
+    f32 distance = 0.0f;               // 0xc
+    base::math::Vector3 dir{0.0f, 0.0f, 0.0f};     // 0x10
+    base::math::Vector3 side{0.0f, 0.0f, 0.0f};    // 0x1c
+    base::math::Vector3 facing{0.0f, 0.0f, 0.0f};  // 0x28
+    f32 ahead = 0.0f;                  // 0x34
+    f32 across = 0.0f;                 // 0x38
+    base::math::Vector3 up{0.0f, 0.0f, 0.0f};      // 0x3c
+    bool in_front = false;             // 0x48
+    bool near = false;                 // 0x49
+    f32 turn = 0.0f;                   // 0x4c
 };
-static_assert(sizeof(UnkAim_l983e00) == 0x50, "layout");
+static_assert(sizeof(UnkAimParts_l9842e4) == 0x50, "layout");
 
 struct UnkStickState_l983e00 {
     s32 direction;
@@ -92,10 +79,10 @@ struct UnkStickState_l983e00 {
 
 struct UnkStepInput_l983e00 {
     UnkStickState_l983e00 stick;
-    UnkAim_l983e00 aim;
+    UnkAimParts_l9842e4 aim;
     const UnkTurnTarget_l983970* target;
 
-    UnkStepInput_l983e00(const UnkStickState_l983e00& stick_, const UnkAim_l983e00& aim_,
+    UnkStepInput_l983e00(const UnkStickState_l983e00& stick_, const UnkAimParts_l9842e4& aim_,
                          const UnkTurnTarget_l983970* target_)
         : stick(stick_), aim(aim_), target(target_) {}
 };
@@ -152,7 +139,7 @@ struct UnkGrapple_l983e00 {
 };
 static_assert(__builtin_offsetof(UnkGrapple_l983e00, field_0x3f0) == 0x3f0, "layout");
 
-UnkAim_l983e00 fn_71009842e4(UnkGrapple_l983e00* self, const base::math::Vector3& position, f32 stickX);
+UnkAimParts_l9842e4 fn_71009842e4(UnkGrapple_l983e00* self, const base::math::Vector3& position, f32 stickX);
 struct UnkTurnSelf_l98475c;
 void fn_710098475c(UnkTurnSelf_l98475c* self, void*, void*, UnkTurnTarget_l983970* target);
 
@@ -196,7 +183,7 @@ static inline void StepHold(UnkGrapple_l983e00* self, UnkStickState_l983e00& sta
     }
 }
 
-static inline UnkAim_l983e00 AimFrom(UnkGrapple_l983e00* self, f32 stickX) {
+static inline UnkAimParts_l9842e4 AimFrom(UnkGrapple_l983e00* self, f32 stickX) {
     UnkTransformOwner_l983e00* owner = reinterpret_cast<UnkTransformOwner_l983e00*>(
         fn_710097f1b8(reinterpret_cast<UnkUnit1452_b56*>(self)));
     const base::math::Matrix44& transform = owner->transform;
@@ -212,7 +199,7 @@ void fn_7100983e00(UnkGrapple_l983e00* self, UnkTurnTarget_l983970* target) {
 
     StepHold(self, state, target->field_0x0, tunable);
 
-    UnkAim_l983e00 aim = AimFrom(self, state.x);
+    UnkAimParts_l9842e4 aim = AimFrom(self, state.x);
     UnkStepInput_l983e00 input(state, aim, target);
     UnkMachine_l983e00& machine = self->machine;
     machine.busy = true;

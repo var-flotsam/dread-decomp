@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71009842e4,640,drafts/game/IsCircleAtTargetPositionFreeOfCollision/IsCircleAtTargetPositionFreeOfCollision_Measure_l9842e4.cpp,operations,40.6,91,laneb14,The first 63 instructions agree. In the normalize block the original never pairs its float stores and keeps th

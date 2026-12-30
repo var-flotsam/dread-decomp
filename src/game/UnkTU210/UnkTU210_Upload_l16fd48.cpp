@@ -45,7 +45,7 @@ struct UnkEmitter_16fd48 {
     u8 pad_0x394[0xc];
     UnkSlot_b0235* slots[2];  // 0x3a0
     u8 pad_0x3b0[0x80];
-    void (*update)(UnkEmitter_16fd48* self);  // 0x430
+    void (*update)(UnkEmitter_16fd48* self, const void* matrix);  // 0x430
     u8 pad_0x438[0x3];
     bool enabled;  // 0x43b
 
@@ -60,7 +60,7 @@ struct UnkEmitter_16fd48 {
 };
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-void fn_710016fd48(UnkEmitter_16fd48* self) {
+void fn_710016fd48(UnkEmitter_16fd48* self, const void* matrix) {
     UnkSlot_b0235*& current = self->slots[g_unk_716e34c3c8];
     UnkGfxBuffer252* buffer = current != nullptr ? current->resource : nullptr;
     if (self->count != 0) {
@@ -69,7 +69,7 @@ void fn_710016fd48(UnkEmitter_16fd48* self) {
         }
         if (self->enabled) {
             self->frame = g_unk_7101a1dbc8;
-            self->update(self);
+            self->update(self, matrix);
             const u32 count = self->count;
             g_unk_716e34c3d8 += count;
             if (g_unk_716e34c3d8 > g_unk_716e34c3dc) {
