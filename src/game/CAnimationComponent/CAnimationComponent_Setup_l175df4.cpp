@@ -13,6 +13,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimResRef_b52.h"
+#include "game/UnkAssetRef_7101175df4.h"
 #include "game/UnkCountedRefArraysCopy.h"
 #include "game/UnkCountedRef_l2a6d38.h"
 #include "game/UnkTU1643.h"
@@ -21,28 +22,6 @@
 #include "game/UnkTU399.h"
 #include "game/animtree/AnimTreeInstance.h"
 #include "types.h"
-
-// A counted resource with the flags it requires.
-struct UnkAnimEntry_l175df4 : base::core::CAsset {
-    u8 pad_0x58[0x8];
-    u32 required_flags;  // 0x60
-};
-static_assert(__builtin_offsetof(UnkAnimEntry_l175df4, required_flags) == 0x60, "layout");
-
-struct UnkAnimEntryRef_l175df4 {
-    UnkAnimEntry_l175df4* ptr;
-
-    UnkAnimEntryRef_l175df4(const base::core::CAsset* const& other) {
-        ptr = static_cast<UnkAnimEntry_l175df4*>(const_cast<base::core::CAsset*>(other));
-        if (ptr)
-            ++ptr->ref_count;
-    }
-    ~UnkAnimEntryRef_l175df4() {
-        if (ptr && --ptr->ref_count == 0)
-            fn_710001737c(ptr);
-    }
-};
-
 
 struct UnkCharClass_l175df4 {
     u8 pad_0x0[0xd0];
@@ -77,7 +56,7 @@ static_assert(__builtin_offsetof(UnkAnimComponent_l175df4, allowed_flags) == 0x7
 
 // Appends a new reference to the entry.
 static inline void PushEntry(base::global::CRntVector<UnkAnimResRef_b52>* vec,
-                             const UnkAnimEntryRef_l175df4& entry) {
+                             const UnkAssetRef_7101175df4& entry) {
     u32 n = vec->count;
     u32 new_capacity = vec->capacity;
     if (new_capacity <= n && vec->step != 0)
@@ -122,8 +101,9 @@ bool fn_7101175df4(UnkAnimComponent_l175df4* self) {
     UnkCountedRefArraysCopy all(&AsCharClass(self->owner->char_class)->entries);
     UnkCountedRef_l2a6d38* values = all.Get()->values;
     for (u64 i = all.Get()->count; i != 0; --i) {
-        UnkAnimEntryRef_l175df4 entry(values[i - 1].ptr);
-        if ((self->allowed_flags & entry.ptr->required_flags) == entry.ptr->required_flags)
+        UnkAssetRef_7101175df4 entry(values[i - 1].ptr);
+        // The flags the entry requires are at its +0x60.
+        if ((self->allowed_flags & entry.ptr->field_0x60) == entry.ptr->field_0x60)
             PushEntry(&self->entries, entry);
     }
 

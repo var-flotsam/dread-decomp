@@ -5,36 +5,20 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
-#include "game/UnkTileEntries_l758e8c.h"
-#include "game/UnkTileEntry_l758e8c.h"
+#include "game/UnkElement_7100758e8c.h"
 #include "types.h"
 
-using base::global::CStrId;
-
-struct UnkTileRecord_l758e8c {
-    u64 field_0x0;
-    u32 field_0x8;
-    CStrId id;                       // 0x10
-    UnkTileEntries_l758e8c entries;  // 0x18
-    bool field_0x40;
-
-    UnkTileRecord_l758e8c(UnkTileRecord_l758e8c&& other)
-        : field_0x0(other.field_0x0), field_0x8(other.field_0x8), id(other.id),
-          entries(static_cast<UnkTileEntries_l758e8c&&>(other.entries)), field_0x40(other.field_0x40) {}
-};
-static_assert(sizeof(UnkTileRecord_l758e8c) == 0x48, "UnkTileRecord_l758e8c layout");
-
-using UnkTileRecords_l758e8c = base::global::CRntVector<UnkTileRecord_l758e8c>;
+struct UnkTileRecord_l758e8c;
 
 // Destroys the record at `index` and moves the later ones down by one.
-void fn_7100758e8c(UnkTileRecords_l758e8c* self, u32 index) {
+void fn_7100758e8c(base::global::CRntVector<UnkTileRecord_l758e8c>* self_, u32 index) {
+    auto* self = reinterpret_cast<base::global::CRntVector<UnkElement_7100758e8c>*>(self_);
     if (index < self->count) {
-        self->data[index].~UnkTileRecord_l758e8c();
+        self->data[index].~UnkElement_7100758e8c();
         for (u64 i = index; i < self->count - 1; ++i) {
-            UnkTileRecord_l758e8c* at = &self->data[i];
-            new (at) UnkTileRecord_l758e8c(static_cast<UnkTileRecord_l758e8c&&>(at[1]));
-            (&self->data[i])[1].~UnkTileRecord_l758e8c();
+            UnkElement_7100758e8c* at = &self->data[i];
+            new (at) UnkElement_7100758e8c(static_cast<UnkElement_7100758e8c&&>(at[1]));
+            (&self->data[i])[1].~UnkElement_7100758e8c();
         }
         self->count = self->count - 1;
     }

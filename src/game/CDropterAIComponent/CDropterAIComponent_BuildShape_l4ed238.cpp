@@ -20,8 +20,9 @@ struct UnkDropterAI_l4ecb8c;
 struct UnkPathOwner_b0255;
 
 void fn_7100c66b50(UnkPathOwner_b0255* self, UnkPathOwner_b0255* other);
-void fn_7100c66c60(f32 startAngle, f32 step, f32 radius, f32 offset, const Vector3* center,
-                   const Vector3* axisA, const Vector3* axisB, u32 flags, UnkTileOutlines* out, u32 count);
+void fn_7100c66c60(const Vector3* center, const Vector3* axisA, const Vector3* axisB, u32 flags,
+                   f32 startAngle, f32 step, f32 radius, f32 offset, UnkTileOutlines* out,
+                   u32 count);
 void fn_7100d62cf4(void* self, void* other);  // The shape's assignment.
 
 // How many sides an outline has: one fewer than the points when the line is open.
@@ -73,7 +74,6 @@ struct UnkDropterAI_l4ed238 {
 static_assert(__builtin_offsetof(UnkDropterAI_l4ed238, field_0x14738) == 0x14738, "layout");
 static_assert(__builtin_offsetof(UnkDropterAI_l4ed238, field_0x147e8) == 0x147e8, "layout");
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71004ed238(UnkDropterAI_l4ecb8c* ai) {
     UnkDropterAI_l4ed238* self = reinterpret_cast<UnkDropterAI_l4ed238*>(ai);
     UnkDropterBlock_l4ed238* block = self->Block();
@@ -89,7 +89,7 @@ void fn_71004ed238(UnkDropterAI_l4ecb8c* ai) {
     Vector3 center1 = self->owner->xform.GetTranslation();
     Vector3 right1(1.0f, 0.0f, 0.0f);
     Vector3 up1(-0.0f, -1.0f, -0.0f);
-    fn_7100c66c60(-1.5707964f, step, radius, 0.0f, &center1, &right1, &up1, 0x80409,
+    fn_7100c66c60(&center1, &right1, &up1, 0x80409, -1.5707964f, step, radius, 0.0f,
                   reinterpret_cast<UnkTileOutlines*>(self->field_0x14740), 100);
     // One closed or open line of points in a shape.
     UnkPolygon2D* outline = reinterpret_cast<UnkPolygon2D*>(ResolveHandleToPoolSlot(outlines, 0));
@@ -97,7 +97,7 @@ void fn_71004ed238(UnkDropterAI_l4ecb8c* ai) {
     Vector3 center2 = self->owner->xform.GetTranslation();
     Vector3 right2(-1.0f, -0.0f, -0.0f);
     Vector3 up2(0.0f, 1.0f, 0.0f);
-    fn_7100c66c60(1.5707964f, step, radius, 0.0f, &center2, &right2, &up2, 0x80409,
+    fn_7100c66c60(&center2, &right2, &up2, 0x80409, 1.5707964f, step, radius, 0.0f,
                   reinterpret_cast<UnkTileOutlines*>(&other_half), 100);
     fn_7100c66b50(reinterpret_cast<UnkPathOwner_b0255*>(self->field_0x14740),
                   reinterpret_cast<UnkPathOwner_b0255*>(&other_half));

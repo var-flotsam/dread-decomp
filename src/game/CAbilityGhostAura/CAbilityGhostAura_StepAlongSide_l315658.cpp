@@ -3,23 +3,14 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
-#include "base/global/CRntVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkSideWalkStep_l315658.h"
+#include "game/UnkSideWalk_l315658.h"
 #include "types.h"
 
-using base::global::CRntVector;
 using base::math::CVector2D;
-
-// The walk so far: its length, the points reached and the normals of the sides crossed.
-struct UnkSideWalk_l315658 {
-    f32 length;
-    u8 pad_0x4[0x4];
-    CRntVector<UnkVec2Result> points;   // 0x8
-    CRntVector<UnkVec2Result> normals;  // 0x30
-};
 
 // Scales `v` to unit length, leaving a zero vector as it is.
 static inline void NormalizeByReciprocal(CVector2D& v) {

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710028f954,4556,drafts/game/UnkTU365/UnkTU365_SplitOutlines_l28f954.cpp,control flow,7.3,1006,lanea3,calls match and opcodes are about 65% in order; but the original keeps the point list's empty flag in a regist
+0x710028f954,4556,drafts/game/UnkTU365/UnkTU365_SplitOutlines_l28f954.cpp,control flow,5.0,1025,groups3,229;759;-57 edits (was 536;950;-50). The segment by value is probably not the original's form. Left: the original keeps 'the list is empty' and the head pointer in registers over the inner loops (jump threading and phi forming).

@@ -11,8 +11,10 @@
 #include "base/math/UnkSegment2D.h"
 #include "game/CBlackboard.h"
 #include "game/CCharClassAIComponent.h"
+#include "game/UnkMeshPlace_l54a3a8.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkSegment_7100ebfa7c.h"
 #include "game/UnkSweep2D.h"
 #include "game/UnkTU362.h"
 #include "game/UnkTU363.h"
@@ -37,41 +39,12 @@ UnkCandidate_ec1710* fn_710054cdac(UnkCandidates_ec1710* self, u32 index);
 bool fn_7100287958(const UnkMsg_b152* a, const UnkMsg_b152* b);
 bool fn_710028795c(const UnkMsg_b152* a, const UnkMsg_b152* b);
 
-struct UnkPoint_l5479a0 {
-    f32 x;
-    f32 y;
-
-    UnkPoint_l5479a0(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkPoint_l5479a0(const UnkPoint_l5479a0& o) : x(o.x), y(o.y) {}
-
-    UnkPoint_l5479a0 operator+(const UnkPoint_l5479a0& o) const { return UnkPoint_l5479a0(x + o.x, y + o.y); }
-    UnkPoint_l5479a0 operator-(const UnkPoint_l5479a0& o) const { return UnkPoint_l5479a0(x - o.x, y - o.y); }
-    UnkPoint_l5479a0 operator*(f32 s) const { return UnkPoint_l5479a0(x * s, y * s); }
-    f32 LengthSquared() const { return x * x + y * y; }
-    // Divides by the length, leaving a zero vector as it is.
-    void DivideBy(f32 length) {
-        if (length != 0.0f) {
-            f32 inverse = 1.0f / length;
-            x *= inverse;
-            y *= inverse;
-        }
-    }
-};
-
 struct UnkPoint3_l5479a0 {
     f32 x;
     f32 y;
     f32 z;
 
-    UnkPoint3_l5479a0(const UnkPoint_l5479a0& flat, f32 z_) : x(flat.x), y(flat.y), z(z_) {}
-};
-
-struct UnkSweep_l5479a0 {
-    UnkPoint_l5479a0 start;
-    UnkPoint_l5479a0 end;
-    UnkPoint_l5479a0 delta;
-
-    UnkSweep_l5479a0(const UnkPoint_l5479a0& s, const UnkPoint_l5479a0& e) : start(s), end(e), delta(e - s) {}
+    UnkPoint3_l5479a0(const UnkPoint_l54a3a8& flat, f32 z_) : x(flat.x), y(flat.y), z(z_) {}
 };
 
 // What fn_7100ebfa7c finds: no cell (0xffff) and no side (0xff) until then.
@@ -183,7 +156,7 @@ struct UnkTrack_l5479a0 {
     UnkTargetRef_l5479a0* ref;
     u32 state;  // 0x8
     u8 pad_0xc[4];
-    UnkPoint_l5479a0 position;  // 0x10
+    UnkPoint_l54a3a8 position;  // 0x10
     u16 cell;                   // 0x18
     u8 pad_0x1a;
     bool on_ground;  // 0x1b
@@ -240,13 +213,24 @@ static inline const T* Addr(const T& value) {
     return &value;
 }
 
-// The unit normal of a side.
-static inline UnkPoint_l5479a0 Normal(const UnkNavMeshSideSegment& segment) {
-    UnkVec2Result normal = fn_7100125e78(reinterpret_cast<const UnkSegment2D*>(&segment));
-    return UnkPoint_l5479a0(normal.x, normal.y);
+static inline f32 LengthSquared(const UnkPoint_l54a3a8& v) { return v.x * v.x + v.y * v.y; }
+
+// Divides by the length, leaving a zero vector as it is.
+static inline void DivideBy(UnkPoint_l54a3a8& v, f32 length) {
+    if (length != 0.0f) {
+        f32 inverse = 1.0f / length;
+        v.x *= inverse;
+        v.y *= inverse;
+    }
 }
 
-static inline bool Sweep(UnkNavMeshManager* manager, const UnkSweep_l5479a0& sweep, UnkSweepHit_l5479a0* hit) {
+// The unit normal of a side.
+static inline UnkPoint_l54a3a8 Normal(const UnkNavMeshSideSegment& segment) {
+    UnkVec2Result normal = fn_7100125e78(reinterpret_cast<const UnkSegment2D*>(&segment));
+    return UnkPoint_l54a3a8(normal.x, normal.y);
+}
+
+static inline bool Sweep(UnkNavMeshManager* manager, const UnkSegment_7100ebfa7c& sweep, UnkSweepHit_l5479a0* hit) {
     return fn_7100ebfa7c(manager, reinterpret_cast<const UnkSweep2D*>(&sweep), reinterpret_cast<Result*>(hit), 0.0f, 0,
                          -1.0f);
 }
@@ -278,7 +262,7 @@ void fn_71005479a0(UnkEmmyRelaxAI_b59* component) {
             u32 index = 0xffffffff;
             CRntVector<UnkPlace_l5479a0> places(0xf);
             fn_7100ec1710(NavMeshManager(), reinterpret_cast<const CVector2D*>(fn_7100979ecc(self->owner->movement)),
-                          reinterpret_cast<const CVector2D*>(Addr(UnkPoint_l5479a0(track.position))),
+                          reinterpret_cast<const CVector2D*>(Addr(UnkPoint_l54a3a8(track.position))),
                           track.cell, &index,
                           reinterpret_cast<UnkCandidates_ec1710*>(&places));
             if (index != 0xffffffff && index < places.count) {
@@ -302,22 +286,22 @@ void fn_71005479a0(UnkEmmyRelaxAI_b59* component) {
                     segment.end = {0.0f, 0.0f};
                     segment.field_0x10 = -1.0f;
                     fn_71002afea8(fn_710027a33c(mesh, self->entry.at.cell), &self->entry.at.side, &segment);
-                    const UnkPoint_l5479a0& start = reinterpret_cast<const UnkPoint_l5479a0&>(segment.start);
-                    const UnkPoint_l5479a0& end = reinterpret_cast<const UnkPoint_l5479a0&>(segment.end);
-                    const UnkPoint_l5479a0 middle = (start + end) * 0.5f;
-                    const UnkPoint_l5479a0 origin = middle + Normal(segment) * 50.0f;
-                    UnkPoint_l5479a0 along = end - start;
-                    const f32 length_squared = along.LengthSquared();
-                    UnkPoint_l5479a0 point = origin;
-                    along.DivideBy(sqrtf(length_squared));
+                    const UnkPoint_l54a3a8& start = reinterpret_cast<const UnkPoint_l54a3a8&>(segment.start);
+                    const UnkPoint_l54a3a8& end = reinterpret_cast<const UnkPoint_l54a3a8&>(segment.end);
+                    const UnkPoint_l54a3a8 middle = (start + end) * 0.5f;
+                    const UnkPoint_l54a3a8 origin = middle + Normal(segment) * 50.0f;
+                    UnkPoint_l54a3a8 along = end - start;
+                    const f32 length_squared = LengthSquared(along);
+                    UnkPoint_l54a3a8 point = origin;
+                    DivideBy(along, sqrtf(length_squared));
                     if (along.x * 0.0f - along.y < -0.5f) {
                         along.y = -along.y;
                         along.x = -along.x;
                     }
                     UnkSweepHit_l5479a0 hit;
-                    bool found = Sweep(NavMeshManager(), UnkSweep_l5479a0(point, along * 100.0f + point), &hit);
+                    bool found = Sweep(NavMeshManager(), UnkSegment_7100ebfa7c(point, along * 100.0f + point), &hit);
                     if (!found)
-                        found = Sweep(NavMeshManager(), UnkSweep_l5479a0(point, point - along * 100.0f), &hit);
+                        found = Sweep(NavMeshManager(), UnkSegment_7100ebfa7c(point, point - along * 100.0f), &hit);
                     if (found)
                         fn_710007b444(&point, reinterpret_cast<const UnkVec3*>(&hit.point));
                     self->SetGoal(point.x, point.y);

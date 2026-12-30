@@ -6,44 +6,22 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/NamedValues.h"
 #include "base/UnkCloneHelpers.h"
-#include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU39.h"
 
-using base::DeferredCallback;
-using base::DeferredSet;
 using base::global::CStrId;
 
-struct UnkKeyNode_b0250_ovb0250 {
-    CStrId id;
-    f32 value;
-    union {
-        f32 value2;
-        u32 value2_bits;
-    };
-    UnkKeyNode_b0250_ovb0250* next;
-};
-
-struct UnkKeyList_b0250 {
-    void** vtable;
-    u32 count;
-    UnkKeyNode_b0250_ovb0250* head;
-    UnkKeyNode_b0250_ovb0250* tail;
-    base::IAllocator* allocator;
-    u32 tag;
-    DeferredSet<DeferredCallback<f32>> on_change;  // 0x30
-};
-
 void fn_7100030ce0(void* list) {
-    UnkKeyList_b0250* self = static_cast<UnkKeyList_b0250*>(list);
-    f32 old = self->count ? self->tail->value : 0.0f;
-    UnkKeyNode_b0250_ovb0250* node = self->head;
+    base::NamedValues* self = static_cast<base::NamedValues*>(list);
+    f32 old = self->count ? self->last->value : 0.0f;
+    base::NamedValues::Entry* node = self->first;
     if (node) {
-        UnkKeyNode_b0250_ovb0250* next = node->next;
+        base::NamedValues::Entry* next = node->next;
         for (;;) {
-            node->id.Reset();
+            node->name.Reset();
             self->allocator->Free(node);
             if (!next)
                 break;
@@ -52,106 +30,106 @@ void fn_7100030ce0(void* list) {
         }
     }
     self->count = 0;
-    self->head = nullptr;
-    self->tail = nullptr;
+    self->first = nullptr;
+    self->last = nullptr;
     f32 zero = 0.0f;
     if (old != 0.0f)
-        fn_710003152c(&self->on_change, &zero);
+        fn_710003152c(&self->callbacks, &zero);
 }
 
 void fn_7100030fc0(void* list, const void* key_ptr, f32 value) {
-    UnkKeyList_b0250* self = static_cast<UnkKeyList_b0250*>(list);
+    base::NamedValues* self = static_cast<base::NamedValues*>(list);
     const CStrId* key = static_cast<const CStrId*>(key_ptr);
-    f32 old = self->count ? self->tail->value : 0.0f;
-    UnkKeyNode_b0250_ovb0250* found = self->head;
+    f32 old = self->count ? self->last->value : 0.0f;
+    base::NamedValues::Entry* found = self->first;
     for (; found; found = found->next) {
-        if (found->id.data == key->data)
+        if (found->name.data == key->data)
             break;
     }
     if (found) {
         found->value = value;
-        found->value2_bits = 0xbf800000;
+        found->time = -1.0f;
     } else {
         CStrId tmp(*key);
-        void* mem = self->allocator->Allocate(sizeof(UnkKeyNode_b0250_ovb0250), 8, self->tag);
+        void* mem = self->allocator->Allocate(sizeof(base::NamedValues::Entry), 8, self->flags);
         if (mem) {
-            UnkKeyNode_b0250_ovb0250* node = static_cast<UnkKeyNode_b0250_ovb0250*>(mem);
-            node->id.data = tmp.data;
+            base::NamedValues::Entry* node = static_cast<base::NamedValues::Entry*>(mem);
+            node->name.data = tmp.data;
             tmp.data = &g_string_pool->empty;
             node->value = value;
-            node->value2_bits = 0xbf800000;
+            node->time = -1.0f;
             node->next = nullptr;
             if (self->count == 0) {
-                self->head = node;
-                self->tail = node;
+                self->first = node;
+                self->last = node;
                 self->count = 1;
             } else {
-                UnkKeyNode_b0250_ovb0250* last = self->tail;
+                base::NamedValues::Entry* last = self->last;
                 last->next = node;
                 node->next = nullptr;
-                self->tail = node;
+                self->last = node;
                 self->count = self->count + 1;
             }
         }
     }
     if (old != value)
-        fn_710003152c(&self->on_change, &value);
+        fn_710003152c(&self->callbacks, &value);
 }
 
 void fn_7100031140(void* list, const void* key_ptr, f32 value2, f32 value) {
-    UnkKeyList_b0250* self = static_cast<UnkKeyList_b0250*>(list);
+    base::NamedValues* self = static_cast<base::NamedValues*>(list);
     const CStrId* key = static_cast<const CStrId*>(key_ptr);
-    f32 old = self->count ? self->tail->value : 0.0f;
-    UnkKeyNode_b0250_ovb0250* found = self->head;
+    f32 old = self->count ? self->last->value : 0.0f;
+    base::NamedValues::Entry* found = self->first;
     for (; found; found = found->next) {
-        if (found->id.data == key->data)
+        if (found->name.data == key->data)
             break;
     }
     if (found) {
         found->value = value;
-        found->value2 = value2;
+        found->time = value2;
     } else {
         CStrId tmp(*key);
-        void* mem = self->allocator->Allocate(sizeof(UnkKeyNode_b0250_ovb0250), 8, self->tag);
+        void* mem = self->allocator->Allocate(sizeof(base::NamedValues::Entry), 8, self->flags);
         if (mem) {
-            UnkKeyNode_b0250_ovb0250* node = static_cast<UnkKeyNode_b0250_ovb0250*>(mem);
-            node->id.data = tmp.data;
+            base::NamedValues::Entry* node = static_cast<base::NamedValues::Entry*>(mem);
+            node->name.data = tmp.data;
             tmp.data = &g_string_pool->empty;
             node->value = value;
-            node->value2 = value2;
+            node->time = value2;
             node->next = nullptr;
             if (self->count == 0) {
-                self->head = node;
-                self->tail = node;
+                self->first = node;
+                self->last = node;
                 self->count = 1;
             } else {
-                UnkKeyNode_b0250_ovb0250* last = self->tail;
+                base::NamedValues::Entry* last = self->last;
                 last->next = node;
                 node->next = nullptr;
-                self->tail = node;
+                self->last = node;
                 self->count = self->count + 1;
             }
         }
     }
     if (old != value)
-        fn_710003152c(&self->on_change, &value);
+        fn_710003152c(&self->callbacks, &value);
 }
 
 void fn_71000312c4(void* list, const void* key_ptr) {
-    UnkKeyList_b0250* self = static_cast<UnkKeyList_b0250*>(list);
+    base::NamedValues* self = static_cast<base::NamedValues*>(list);
     const CStrId* key = static_cast<const CStrId*>(key_ptr);
-    f32 old = self->count ? self->tail->value : 0.0f;
-    UnkKeyNode_b0250_ovb0250** head_slot = &self->head;
-    UnkKeyNode_b0250_ovb0250* first = *head_slot;
-    UnkKeyNode_b0250_ovb0250* node = first;
+    f32 old = self->count ? self->last->value : 0.0f;
+    base::NamedValues::Entry** head_slot = &self->first;
+    base::NamedValues::Entry* first = *head_slot;
+    base::NamedValues::Entry* node = first;
     for (; node; node = node->next) {
-        if (node->id.data == key->data)
+        if (node->name.data == key->data)
             break;
     }
     if (node) {
-        UnkKeyNode_b0250_ovb0250* prev = nullptr;
-        UnkKeyNode_b0250_ovb0250* last = nullptr;
-        UnkKeyNode_b0250_ovb0250* walk = first;
+        base::NamedValues::Entry* prev = nullptr;
+        base::NamedValues::Entry* last = nullptr;
+        base::NamedValues::Entry* walk = first;
         bool removed = false;
         while (walk) {
             prev = last;
@@ -167,8 +145,8 @@ void fn_71000312c4(void* list, const void* key_ptr) {
         if (removed) {
             if (prev) {
                 prev->next = walk;
-                if (self->tail == node)
-                    self->tail = prev;
+                if (self->last == node)
+                    self->last = prev;
             } else {
                 *head_slot = walk;
             }
@@ -176,11 +154,11 @@ void fn_71000312c4(void* list, const void* key_ptr) {
                 head_slot[0] = nullptr;
                 head_slot[1] = nullptr;
             }
-            node->id.Reset();
+            node->name.Reset();
             self->allocator->Free(node);
         }
     }
-    f32 now = self->count ? self->tail->value : 0.0f;
+    f32 now = self->count ? self->last->value : 0.0f;
     if (old != now)
-        fn_710003152c(&self->on_change, &now);
+        fn_710003152c(&self->callbacks, &now);
 }

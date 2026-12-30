@@ -26,6 +26,7 @@
 #include "game/UnkGuiLayout_b0209.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkGuiScreen_b0209.h"
+#include "game/UnkGuiValue_71011bd280.h"
 #include "game/UnkGuiWidget_b0209.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkScreenSize_b0209.h"
@@ -119,22 +120,14 @@ UnkGuiLayer_b0209* fn_71011ba3b0(UnkGuiMap_b0209* self, const CStrId* key) {
 }
 
 // ---- the text map: fn_71011bd280 (add), fn_71011b8344 (erase), fn_71011bbe4c (node destructor) ----
-// The entry a node takes over.
-struct UnkGuiEntry_b0209 {
-    FilePathId path;
-    base::global::CRntString text;  // 0x8
-    u32 field_0x38;
-    u8 field_0x3c;
-};
-
 // The text entries by name.
-using UnkGuiTextMap_b0209 = base::global::CRntDictionary<CStrId, UnkGuiEntry_b0209>;
+using UnkGuiTextMap_b0209 = base::global::CRntDictionary<CStrId, UnkGuiValue_71011bd280>;
 using UnkGuiTextNode_b0209 = UnkGuiTextMap_b0209::TNode;
 static_assert(sizeof(UnkGuiTextNode_b0209) == 0x60, "layout");
 
 // Adds the entry under the name, moved into the node.
-UnkGuiTextNode_b0209* fn_71011bd280(UnkGuiTextMap_b0209* self, const CStrId* key, UnkGuiEntry_b0209* entry) {
-    return self->Insert(*key, static_cast<UnkGuiEntry_b0209&&>(*entry));
+UnkGuiTextNode_b0209* fn_71011bd280(UnkGuiTextMap_b0209* self, const CStrId* key, UnkGuiValue_71011bd280* entry) {
+    return self->Insert(*key, static_cast<UnkGuiValue_71011bd280&&>(*entry));
 }
 
 // The node's destructor, released through its members.

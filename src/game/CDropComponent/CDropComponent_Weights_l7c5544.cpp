@@ -7,19 +7,11 @@
 #include "game/CLogicDroppedItemManager/CTunableDroppableBillboard.h"
 #include "game/UnkActor.h"
 #include "game/UnkDroppableTunable.h"
-
-// One drop kind: its weight.
-struct UnkDropKind_7c5544 {
-    u8 pad_0x0[0x484];
-    f32 weight;  // 0x484
-
-    f32 GetWeight() const { return weight; }
-    void SetWeight(f32 value) { weight = value; }
-};
+#include "game/UnkObject_71007c5544.h"
 
 // The six drop kinds: life, big life, then the others.
 struct UnkDropKinds_7c5544 {
-    UnkDropKind_7c5544* kinds[6];
+    UnkObject_71007c5544* kinds[6];  // each points to one drop kind, which holds its weight
 };
 
 // The drop request: two chances, one of which must be positive.
@@ -69,7 +61,7 @@ void fn_71007c5544(UnkDropKinds_7c5544* drops, UnkActor* actor, const UnkDropReq
             return;
     }
 
-    UnkDropKind_7c5544** kinds = drops->kinds;
+    UnkObject_71007c5544** kinds = drops->kinds;
     // The pending life drops already fill the life up.
     bool covered = tunable.bApplyLowHealthRuleCountingPreviousDrops && life <= CriticalLife() &&
                    (maxLife - life) - PendingLife(pending->life, pending->lifeBig) <= 0.0f;

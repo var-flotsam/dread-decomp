@@ -21,6 +21,7 @@
 #include "base/reflection/UnkReflObjectRead.h"
 #include "base/reflection/UnkReflValue.h"
 #include "base/snd/CSoundSystem.h"
+#include "game/UnkElement_7101068980.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkRenderManager.h"
@@ -50,21 +51,7 @@ extern UnkParseCallbacks g_unk_7172a014c8 __attribute__((visibility("hidden")));
 struct UnkHolder_b0181 : UnkTunableHolder_l06f88c {};
 
 struct UnkSceneObject_b0181;
-struct UnkSceneNode;
-
-// A shot's model as the render manager holds it; giving it up hands the item back.
-struct UnkNodeEntry_b0181 {
-    UnkSceneObject_b0181* owner;
-    u32 field_0x8;
-    u32 field_0xc;
-    UnkSceneNode* node;
-
-    UnkNodeEntry_b0181(UnkNodeEntry_b0181&& other) = default;
-    ~UnkNodeEntry_b0181() {
-        fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(node), 0);
-        node = nullptr;
-    }
-};
+struct UnkNodeEntry_b0181;
 
 struct UnkCutsceneShot_l067698 {
     u64 field_0x0;
@@ -100,7 +87,7 @@ struct UnkCutscene_l067698 {
     CRntVector<UnkCutsceneLight_l067698> lights;      // 0xf0
     u8 pad_0x118[0x8];
     UnkAssetResRef action_set;                        // 0x120
-    CRntVector<UnkNodeEntry_b0181> models;      // 0x128
+    CRntVector<UnkElement_7101068980> models;  // 0x128: an element for each shot, with a scene node (fn_7101068980)
     CRntVector<UnkHolder_b0181> holders;              // 0x150
     u8 pad_0x178[0x198];
     CFilePathStrId path;                              // 0x310
@@ -128,8 +115,8 @@ struct UnkResourceIds_l067698 {
     UnkResourceIds_l067698(CStrId type, const CFilePathStrId& path) : type(type), path(path) {}
 };
 
-UnkNodeEntry_b0181* fn_7101068980(CRntVector<UnkNodeEntry_b0181>* models, UnkSceneObject_b0181* owner,
-                                  const u32* first, const u32* total);
+UnkElement_7101068980* fn_7101068980(CRntVector<UnkNodeEntry_b0181>* models, UnkSceneObject_b0181* owner,
+                                     const u32* first, const u32* total);
 UnkHolder_b0181* fn_7101068b1c(CRntVector<UnkHolder_b0181>* self, void* a, void* b);
 
 // The "actionset" resource type's id (the first word of its descriptor).
@@ -222,7 +209,8 @@ bool fn_7101067698(UnkPack_l199f08* pack, const CFilePathStrId& path) {
             for (UnkCutsceneShot_l067698 *shot = self->shots.data, *last = shot + self->shots.count; shot != last;
                  ++shot) {
                 u32 first = 0;
-                fn_7101068980(&self->models, reinterpret_cast<UnkSceneObject_b0181*>(shot), &first, &self->frame_count);
+                fn_7101068980(reinterpret_cast<CRntVector<UnkNodeEntry_b0181>*>(&self->models),
+                              reinterpret_cast<UnkSceneObject_b0181*>(shot), &first, &self->frame_count);
                 self->frame_count += shot->frame_count;
             }
 

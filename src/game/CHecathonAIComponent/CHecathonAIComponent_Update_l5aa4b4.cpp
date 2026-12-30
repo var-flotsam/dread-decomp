@@ -29,8 +29,9 @@ extern char g_unk_71726e91a8[] __attribute__((visibility("hidden")));
 extern char g_unk_71726e91b0[] __attribute__((visibility("hidden")));
 extern char g_unk_71726e91b8[] __attribute__((visibility("hidden")));
 
-void fn_7100c66c60(f32 startAngle, f32 step, f32 radius, f32 offset, const Vector3* center,
-                   const Vector3* axisA, const Vector3* axisB, u32 flags, UnkTileOutlines* out, u32 count);
+void fn_7100c66c60(const Vector3* center, const Vector3* axisA, const Vector3* axisB, u32 flags,
+                   f32 startAngle, f32 step, f32 radius, f32 offset, UnkTileOutlines* out,
+                   u32 count);
 
 struct UnkHecathonAI_l5aa4b4;
 
@@ -194,7 +195,7 @@ static inline void Probe(UnkHecathonAI_l5aa4b4* self) {
     Vector3 center = self->owner->xform.GetTranslation();
     Vector3 right(1.0f, 0.0f, 0.0f);
     Vector3 down(-0.0f, -1.0f, -0.0f);
-    fn_7100c66c60(-2.7f, 0.04363323f, 1600.0f, 200.0f, &center, &right, &down, 0x8040b,
+    fn_7100c66c60(&center, &right, &down, 0x8040b, -2.7f, 0.04363323f, 1600.0f, 200.0f,
                   reinterpret_cast<UnkTileOutlines*>(&shape), 20);
     Vector3 position = self->owner->xform.GetTranslation();
     f32 value = fx->field_0x1284;

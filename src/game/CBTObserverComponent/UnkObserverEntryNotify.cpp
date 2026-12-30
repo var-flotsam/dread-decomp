@@ -3,17 +3,14 @@
 // to fn_7100ca3518.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkParallelFind.h"
+#include "game/UnkObject_7100ca719c.h"
 
-struct UnkObserverEntryMap_7100ca79f0 {
-    u8 pad_0x0[0x90];
-    void** values;  // 0x90
-    u32* keys;      // 0x98
-    u32 count;      // 0xa0
-};
+struct UnkObserverEntryMap_7100ca79f0;
 
 bool fn_7100ca3518(void* entry, bool flag);
 
-void fn_7100ca79f0(UnkObserverEntryMap_7100ca79f0* manager, u32 id, bool flag) {
+void fn_7100ca79f0(UnkObserverEntryMap_7100ca79f0* manager_, u32 id, bool flag) {
+    auto* manager = reinterpret_cast<UnkObject_7100ca719c*>(manager_);
     void** slot = UnkParallelFindSlotByValue(manager, id);
     if (slot != &manager->values[manager->count])
         fn_7100ca3518(*slot, flag);

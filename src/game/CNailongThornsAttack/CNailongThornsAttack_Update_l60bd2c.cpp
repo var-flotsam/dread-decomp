@@ -16,6 +16,7 @@
 #include "game/CNailongAIComponent.h"
 #include "game/CNailongThornsAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkElement_710060b344.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2689.h"
@@ -122,21 +123,14 @@ struct UnkThornCircle_l60b344 {
     void SetRadius(f32 radius) { fn_7100d618f8(reinterpret_cast<UnkSphereShape_ovb0135*>(this), radius); }
 };
 
-// A thorn node: its id, its position relative to the owner and its direction on the plane.
-struct UnkThornNode_l60b344 {
-    CStrId id;
-    CVector2D offset;  // 0x8
-    CVector2D dir;     // 0x10
-};
-
 struct UnkThornAI_l60b344 : ReflectedObject {
     u8 pad_0x8[0x14699 - 0x8];
     bool has_aim_point;  // 0x14699
     u8 pad_0x1469a[0x2];
     CVector3D aim_point;  // 0x1469c
     u8 pad_0x146a8[0x14870 - 0x146a8];
-    UnkThornNode_l60b344* nodes;  // 0x14870
-    u32 node_count;               // 0x14878
+    UnkElement_710060b344* nodes;  // 0x14870
+    u32 node_count;                // 0x14878
     u8 pad_0x1487c[0x148c8 - 0x1487c];
     u32 mode;  // 0x148c8
 };
@@ -208,8 +202,8 @@ CStrId fn_710060b344(UnkThornsAttack_b68a4* attack) {
 
     f32 best_facing = 0.0f;
     CStrId best = g_empty_str_id;
-    UnkThornNode_l60b344* end = ai->nodes + ai->node_count;
-    for (UnkThornNode_l60b344* node = ai->nodes; node != end; ++node) {
+    UnkElement_710060b344* end = ai->nodes + ai->node_count;
+    for (UnkElement_710060b344* node = ai->nodes; node != end; ++node) {
         CVector2D dir = node->dir;
         base::math::Normalize(dir);
         f32 facing = base::math::Dot(way, CVector3D{dir.x, dir.y, 0.0f});

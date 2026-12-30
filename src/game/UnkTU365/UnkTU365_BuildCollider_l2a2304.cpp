@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/Unk2_7100a48de8.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU365.h"
@@ -15,23 +16,7 @@ struct UnkList_l289ec0;
 struct UnkObj_l289ec0;
 struct UnkNameRef_l289ec0;
 struct UnkTileOutlines;
-
-// The collider the manager creates.
-struct UnkCollider_l2a2304 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60(bool flag);
-};
+struct UnkCollider_l2a2304;
 
 // The collision manager, created on first use.
 static inline UnkManager_7100863a8c* Manager() {
@@ -44,9 +29,10 @@ static inline UnkManager_7100863a8c* Manager() {
     return m;
 }
 
-static inline UnkCollider_l2a2304* CreateCollider(UnkManager_7100863a8c* manager, void* owner,
-                                                  base::global::CStrId name) {
-    return reinterpret_cast<UnkCollider_l2a2304*>(fn_7100289ec0(
+// The collider the manager creates.
+static inline Unk2_7100a48de8* CreateCollider(UnkManager_7100863a8c* manager, void* owner,
+                                              base::global::CStrId name) {
+    return reinterpret_cast<Unk2_7100a48de8*>(fn_7100289ec0(
         reinterpret_cast<UnkList_l289ec0*>(manager), owner, reinterpret_cast<const UnkNameRef_l289ec0*>(&name)));
 }
 
@@ -57,7 +43,7 @@ static inline UnkTileOutlines* NewPolygonCollectionShape() {
 }
 
 // Gives the collider a new, empty polygon collection shape and returns it.
-static inline UnkTileOutlines* AttachPolygonCollection(UnkCollider_l2a2304* collider) {
+static inline UnkTileOutlines* AttachPolygonCollection(Unk2_7100a48de8* collider) {
     UnkTileOutlines* shape = NewPolygonCollectionShape();
     CCollider_SetShape(reinterpret_cast<UnkColliderShapeHolder_b46a3*>(collider),
                        reinterpret_cast<UnkColliderShape_b46a3*>(shape), true);
@@ -76,8 +62,9 @@ static inline u32 EdgeCount(const UnkTileOutline* polygon) {
     return count - static_cast<u32>(nonempty & open);
 }
 
-void fn_71002a2304(void* owner, UnkTileOutline* polygon, UnkCollider_l2a2304** out,
+void fn_71002a2304(void* owner, UnkTileOutline* polygon, UnkCollider_l2a2304** out_,
                    const base::global::CStrId& name, f32 min_size) {
+    Unk2_7100a48de8** out = reinterpret_cast<Unk2_7100a48de8**>(out_);
     *out = CreateCollider(Manager(), owner, name);
     UnkTileOutlines* shape = AttachPolygonCollection(*out);
 
@@ -95,6 +82,6 @@ void fn_71002a2304(void* owner, UnkTileOutline* polygon, UnkCollider_l2a2304** o
         fn_7100d62e04(shape, &outline);
     }
 
-    (*out)->vf_0x60(true);
+    (*out)->vf_0x60(1);
     fn_7100d35a98(reinterpret_cast<UnkEntry*>(*out), true);
 }

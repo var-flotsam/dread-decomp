@@ -17,6 +17,7 @@
 #include "game/GUI/CChozoGalleryBase.h"
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/GUI/CMainMenu.h"
+#include "game/GUI/UnkGuiDisplayObject_0x1e8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent_b49.h"
@@ -33,18 +34,8 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
-struct UnkGalleryItem_A5_b75 {
-    virtual void vf_0x0();
-    void vf_0x1e8(const char* name, bool b) {
-        reinterpret_cast<void (*)(UnkGalleryItem_A5_b75*, const char*, bool)>(
-            (*reinterpret_cast<void***>(this))[0x1e8 / 8])(this, name, b);
-    }
-    u8 pad_0x8[0x130 - 0x8];
-    CStrId id;
-};
-
 struct UnkGalleryEntry_A5_b75 {
-    UnkGalleryItem_A5_b75* item;
+    UnkGuiDisplayObject* item;
     bool hidden;
 };
 
@@ -108,7 +99,7 @@ extern CStrId g_unk_717275ce20 __attribute__((visibility("hidden")));
 
 bool fn_7100af999c(UnkGallery_A5_b75* self) {
     u32 index = *self->revealed.data;
-    self->entries.data[index].item->vf_0x1e8("OnSelectionLost", false);
+    Call_0x1e8(self->entries.data[index].item, "OnSelectionLost", false);
     if (self->revealed.count != 0) {
         __builtin_memcpy(self->revealed.data, self->revealed.data + 1, (u64)(self->revealed.count - 1) * 4);
         if (--self->revealed.count != 0) {
@@ -133,7 +124,7 @@ bool fn_7100af999c(UnkGallery_A5_b75* self) {
             fn_7100219294(g_unk_7101d47300, 0xede73d1953baf654ull, &one, 2);
         } else {
             fn_710002ffb4(&g_unk_717271e8f8->field_0xca8, &g_unk_717275ce20);
-            self->entries.data[0].item->vf_0x1e8("OnMemorySelected", false);
+            Call_0x1e8(self->entries.data[0].item, "OnMemorySelected", false);
         }
     }
     return true;
@@ -162,21 +153,21 @@ void fn_7100af8450(UnkGallery_A5_b75* self, UnkGuiEvent_b49* event) {
     for (UnkGalleryEntry_A5_b75 *it = self->entries.data, *end = it + self->entries.count; it != end;) {
         UnkGalleryEntry_A5_b75* e = it++;
         bool hidden = e->hidden;
-        UnkGalleryItem_A5_b75* item = e->item;
+        UnkGuiDisplayObject* item = e->item;
         if (hidden) {
-            if (item->id.data == g_unk_717275ce28.data)
-                item->vf_0x1e8("SecretMemory_Hidden", false);
+            if (item->field_0x130.data == g_unk_717275ce28.data)
+                Call_0x1e8(item, "SecretMemory_Hidden", false);
             else
-                item->vf_0x1e8("Memory_Hidden", false);
+                Call_0x1e8(item, "Memory_Hidden", false);
         } else {
-            item->vf_0x1e8("OnSelectionLost", false);
+            Call_0x1e8(item, "OnSelectionLost", false);
         }
     }
     if (self->revealed.count != 0) {
         fn_710002fd10(&g_unk_717271e8f8->field_0xca8, &g_unk_717275ce20);
         fn_7100af8648(reinterpret_cast<UnkGallery_A5_b74*>(self));
     } else {
-        self->entries.data[0].item->vf_0x1e8("OnMemorySelected", false);
+        Call_0x1e8(self->entries.data[0].item, "OnMemorySelected", false);
     }
     self->field_0x2a0 = -1.0f;
 }
@@ -236,9 +227,9 @@ static inline void Show_A5_b75(UnkGallery_A5_b75* self,
     CRntString_AppendCString(&path, "/");
     CRntString_Append(&path, &name.str);
     Send(self->inspector, UnkText_A5_b75(label->text), CStrId(path.data ? path.data : "", true));
-    if (entry.item->id.data == g_unk_717275ce28.data)
-        reinterpret_cast<void (*)(UnkGallery_A5_b75*, UnkGalleryItem_A5_b75*)>(self->vtable[0x268 / 8])(self,
-                                                                                                    entry.item);
+    if (entry.item->field_0x130.data == g_unk_717275ce28.data)
+        reinterpret_cast<void (*)(UnkGallery_A5_b75*, UnkGuiDisplayObject*)>(self->vtable[0x268 / 8])(
+            self, entry.item);
 }
 
 void fn_7100af8cf4(UnkGallery_A5_b75* self) {
@@ -276,21 +267,21 @@ void fn_7100af9108(UnkGallery_A5_b75* self) {
     u64 index = next;  // the original keeps a zero-extended copy for the new entry
     UnkGalleryEntry_A5_b75& old = entries[current];
     bool hidden = old.hidden;
-    UnkGalleryItem_A5_b75* item = old.item;
+    UnkGuiDisplayObject* item = old.item;
     if (hidden) {
-        if (item->id.data == g_unk_717275ce28.data)
-            item->vf_0x1e8("SecretMemory_Hidden", false);
+        if (item->field_0x130.data == g_unk_717275ce28.data)
+            Call_0x1e8(item, "SecretMemory_Hidden", false);
         else
-            item->vf_0x1e8("Memory_Hidden", false);
+            Call_0x1e8(item, "Memory_Hidden", false);
     } else {
-        item->vf_0x1e8("OnSelectionLost", false);
+        Call_0x1e8(item, "OnSelectionLost", false);
     }
     UnkGalleryEntry_A5_b75& entry = self->entries.data[index];
     self->selected = next;
     if (self->inspector)
         Show_A5_b75<CArchivesInspectorComposition_SetImageAndLabel>(self, entry);
     fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f0220), self);
-    entry.item->vf_0x1e8("OnMemorySelected", false);
+    Call_0x1e8(entry.item, "OnMemorySelected", false);
 }
 
 // fn_7100af94e4: the same as fn_7100af9108 backwards (wrapping below 0 to `count`), except that the image's
@@ -336,14 +327,14 @@ void fn_7100af94e4(UnkGallery_A5_b75* self) {
     u64 index = prev;
     UnkGalleryEntry_A5_b75& old = entries[current];
     bool hidden = old.hidden;
-    UnkGalleryItem_A5_b75* item = old.item;
+    UnkGuiDisplayObject* item = old.item;
     if (hidden) {
-        if (item->id.data == g_unk_717275ce28.data)
-            item->vf_0x1e8("SecretMemory_Hidden", false);
+        if (item->field_0x130.data == g_unk_717275ce28.data)
+            Call_0x1e8(item, "SecretMemory_Hidden", false);
         else
-            item->vf_0x1e8("Memory_Hidden", false);
+            Call_0x1e8(item, "Memory_Hidden", false);
     } else {
-        item->vf_0x1e8("OnSelectionLost", false);
+        Call_0x1e8(item, "OnSelectionLost", false);
     }
     UnkGalleryEntry_A5_b75& entry = self->entries.data[index];
     self->selected = prev;
@@ -362,10 +353,10 @@ void fn_7100af94e4(UnkGallery_A5_b75* self) {
         CRntString_Append(path.Str(), name.Str());
         CArchivesInspectorComposition_SetImageAndLabel(self->inspector, UnkText_A5_b75(label->text),
                       CStrId(path.Str()->data ? path.Str()->data : "", true));
-        if (entry.item->id.data == g_unk_717275ce28.data)
-            reinterpret_cast<void (*)(UnkGallery_A5_b75*, UnkGalleryItem_A5_b75*)>(self->vtable[0x268 / 8])(
+        if (entry.item->field_0x130.data == g_unk_717275ce28.data)
+            reinterpret_cast<void (*)(UnkGallery_A5_b75*, UnkGuiDisplayObject*)>(self->vtable[0x268 / 8])(
                 self, entry.item);
     }
     fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f0220), self);
-    entry.item->vf_0x1e8("OnMemorySelected", false);
+    Call_0x1e8(entry.item, "OnMemorySelected", false);
 }

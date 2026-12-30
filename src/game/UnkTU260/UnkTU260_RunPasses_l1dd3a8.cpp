@@ -8,6 +8,7 @@
 #include "base/math/CVector4D.h"
 #include "game/UnkBindList_b0237.h"
 #include "game/ResizeStrIdEntryArray.h"
+#include "game/UnkObject_71001dd3a8.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU151.h"
 #include "game/UnkTU178.h"
@@ -34,18 +35,9 @@ void fn_710015bef0(Matrix44* view, f32 value);
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
 
-struct UnkCamera_1dd3a8 {
-    u8 pad_0x0[0x20];
-    Matrix44 view;  // 0x20
-    Matrix44 projection;  // 0x60
-    u8 pad_0xa0[0xc];
-    f32 field_0xac;  // 0xac
-    bool field_0xb0;  // 0xb0
-};
-
 struct UnkCameraHolder_1dd3a8 {
     u8 pad_0x0[0x170];
-    UnkCamera_1dd3a8* camera;  // 0x170
+    UnkObject_71001dd3a8* camera;  // 0x170
 };
 
 struct UnkViewport_1dd3a8 {

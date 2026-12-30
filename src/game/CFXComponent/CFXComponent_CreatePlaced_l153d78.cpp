@@ -13,30 +13,13 @@
 #include "game/UnkModelManager.h"
 #include "game/UnkTU132.h"
 #include "game/UnkTU2739.h"
+#include "reflected/ICharClassFXCreateAndLinkEvent.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 using base::math::CVector3D;
 using base::math::Vector3;
-
-// The FX object to get.
-struct UnkPlacedEffectDesc_l153d78 {
-    u8 pad_0x0[0x10];
-    CStrId name;          // 0x10
-    u32 id;               // 0x18
-    CFilePathStrId path;  // 0x20
-    u32 part;             // 0x28
-    CStrId place;         // 0x30
-    Vector3 offset;       // 0x38
-    Vector3 rotation;     // 0x44
-    CVector3D scale;      // 0x50
-    CStrId anchor;        // 0x60
-    bool field_0x68;      // the place's name is not used
-    f32 delay;            // 0x6c
-};
-static_assert(__builtin_offsetof(UnkPlacedEffectDesc_l153d78, anchor) == 0x60, "layout");
-static_assert(__builtin_offsetof(UnkPlacedEffectDesc_l153d78, delay) == 0x6c, "layout");
 
 static inline UnkModelManager* ModelManager() {
     if (!g_unk_71726b0cd8) {
@@ -82,27 +65,32 @@ static inline void PlaceAt(UnkCreateComponent_l15439c* self, UnkFXObject_71011a9
                   reinterpret_cast<const CVector3D&>(rotation), const_cast<char*>(anchor));
 }
 
+struct UnkPlacedEffectDesc_l153d78;
+
 void fn_7101153d78(UnkCreateComponent_l15439c* self, UnkPlacedEffectDesc_l153d78* desc) {
+    auto* event = reinterpret_cast<ICharClassFXCreateAndLinkEvent*>(desc);
     if (self->owner->blocked)
         return;
-    const CFilePathStrId& path = desc->path;
+    const CFilePathStrId& path = event->sPath;
     if (path.data == &g_file_path_pool->empty)
         return;
 
-    UnkFXObject_71011a9c2c* effect = NewEffect(self, desc->id, path);
+    UnkFXObject_71011a9c2c* effect = NewEffect(self, static_cast<u32>(event->eType), path);
     if (effect) {
-        const Vector3 offset = desc->offset;
-        const Vector3 rotation = desc->rotation;
-        if (desc->field_0x68)
-            Place(self, effect, desc->part, offset, rotation, TextOrNull(desc->anchor));
+        const Vector3 offset(event->fPositionOffsetX, event->fPositionOffsetY, event->fPositionOffsetZ);
+        const Vector3 rotation(event->fAngleOffsetX, event->fAngleOffsetY, event->fAngleOffsetZ);
+        if (event->bDropToFloor)  // the target's name is not used
+            Place(self, effect, static_cast<u32>(event->eLinkType), offset, rotation,
+                  TextOrNull(event->sAdditional));
         else
-            PlaceAt(self, effect, desc->part, desc->place, offset, rotation, TextOrNull(desc->anchor));
+            PlaceAt(self, effect, static_cast<u32>(event->eLinkType), event->sTarget, offset, rotation,
+                    TextOrNull(event->sAdditional));
 
-        const CVector3D scale = Copy(desc->scale);
+        const CVector3D scale = Copy({event->fScaleX, event->fScaleY, event->fScaleZ});
         effect->vtable->vf_0x20(effect, scale);
         CFXComponent_AddNamedEffect(reinterpret_cast<UnkRinkaControl_ovb0090*>(self),
                                     reinterpret_cast<UnkFxObject_ovb0041*>(effect),
-                                    reinterpret_cast<UnkRinkaEntry_ruc**>(&desc->name), nullptr, 0);
+                                    reinterpret_cast<UnkRinkaEntry_ruc**>(&event->sName), nullptr, 0);
 
         if (effect->TopByte() == 4 && !effect->field_0x119) {
             void* scene = self->owner->scene_holder->scene;
@@ -111,8 +99,8 @@ void fn_7101153d78(UnkCreateComponent_l15439c* self, UnkPlacedEffectDesc_l153d78
         }
         effect->vtable->vf_0x40(effect, true);
         effect->vtable->vf_0x118(effect);
-        if (desc->delay > 0.0f)
-            effect->vtable->vf_0x140(effect, desc->delay);
+        if (event->fLifeTime > 0.0f)
+            effect->vtable->vf_0x140(effect, event->fLifeTime);
     }
     self->current = effect;
 }

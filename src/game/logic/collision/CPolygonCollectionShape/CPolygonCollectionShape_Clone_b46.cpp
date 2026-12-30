@@ -10,27 +10,18 @@
 #include "game/UnkTU109.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "game/logic/collision/CShape.h"
+#include "game/logic/collision/UnkPolygonCollectionShape_b42a3.h"
 #include "types.h"
 
-struct UnkPolygonElem_b46a3;
+struct UnkPolygonShape_b46a3;
 
-struct UnkPolygonShape_b46a3 {
-    void* vtable;
-    u8 unk_0x8[0xa0];
-    u8 field_0xa8[0x40];
-    bool field_0xe8;
-    base::global::CRntVector<UnkPolygonElem_b46a3*> field_0xf0;
-};
-
-struct UnkPolygonCollectionShape_b42a3;  // CPolygonCollectionShape_b42.cpp
-
-UnkPolygonShape_b46a3* CPolygonCollectionShape_Clone(const UnkPolygonShape_b46a3* other) {
-    auto* self = static_cast<UnkPolygonShape_b46a3*>(__builtin_operator_new(0x120));
-    fn_7100d6c0e4(reinterpret_cast<UnkPolygonCollectionShape_b42a3*>(self),
-                  reinterpret_cast<const UnkPolygonCollectionShape_b42a3*>(other));
+UnkPolygonShape_b46a3* CPolygonCollectionShape_Clone(const UnkPolygonShape_b46a3* other_) {
+    auto* other = reinterpret_cast<const UnkPolygonCollectionShape_b42a3*>(other_);
+    auto* self = static_cast<UnkPolygonCollectionShape_b42a3*>(__builtin_operator_new(0x120));
+    fn_7100d6c0e4(self, other);
     self->vtable = g_unk_7101aa8b80 + 0x10;
     fn_7100123f1c(self->field_0xa8, other->field_0xa8);
     self->field_0xe8 = other->field_0xe8;
-    new (&self->field_0xf0) base::global::CRntVector<UnkPolygonElem_b46a3*>(7);
-    return self;
+    new (&self->field_0xf0) base::global::CRntVector<UnkPolygonElem_b42a3*>(7);
+    return reinterpret_cast<UnkPolygonShape_b46a3*>(self);
 }

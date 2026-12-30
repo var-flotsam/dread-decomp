@@ -8,12 +8,12 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
-#include "game/CGameObject.h"
 #include "game/CReserveTankInfo.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerDef.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkObject_7101caa4d0.h"
 #include "game/UnkTUProperty.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
@@ -31,17 +31,7 @@ static inline const CGameBBPropID& Qid_ov110(UnkDef_7100fc4b34& def_) {
     return def.qid;
 }
 
-struct UnkQidPairBase_ov110 {
-    void** vtable;
-    u8 pad_0x8[0x8];
-
-    UnkQidPairBase_ov110() {
-        fn_7101043904(this);
-        vtable = reinterpret_cast<void**>(g_unk_7101caa4d0) + 2;
-    }
-};
-
-struct UnkQidPairFlag_ov110 : UnkQidPairBase_ov110 {
+struct UnkQidPairFlag_ov110 : UnkObject_7101caa4d0 {
     CGameBBPropID first;
     CGameBBPropID second;
     bool flag;

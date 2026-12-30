@@ -3,7 +3,7 @@
 // guarded against self-assignment) and the destructors of its point table (the base at +0x10: clears the
 // 0x120-byte points through their slot 0x8, releases the refcounted pointer at +0x11968, clears again).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkDestructors.h"
+#include "base/UnkRefPtr_71002ac36c.h"
 #include "game/UnkNavMeshPath.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
@@ -39,19 +39,6 @@ UnkNavMeshPathCopy_ovb0095* fn_71002ad420(UnkNavMeshPathCopy_ovb0095* self, cons
     return self;
 }
 
-// A refcounted pointer cleared after the release.
-struct UnkRefPtr_ovb0095 {
-    base::RefCounted* ptr;
-
-    ~UnkRefPtr_ovb0095() {
-        if (base::RefCounted* held = ptr) {
-            if (--held->ref_count == 0)
-                held->Delete();
-            ptr = nullptr;
-        }
-    }
-};
-
 class UnkPathPoint_ovb0095 {
 public:
     virtual void vf_0x0();
@@ -63,7 +50,7 @@ struct UnkNavMeshPoints_ovb0095 {
     char* vtable;
     u32 count;                          // 0x8
     u8 points[0x11968 - 0xc];           // 0xc, stride 0x120
-    UnkRefPtr_ovb0095 field_0x11968;
+    UnkRefPtr_71002ac36c field_0x11968;
 
     void Clear() {
         for (u64 i = 0; i < count; i++)
@@ -75,14 +62,14 @@ struct UnkNavMeshPoints_ovb0095 {
 void fn_71002ac36c(UnkNavMeshPoints_ovb0095* self) {
     self->vtable = g_unk_7101a21168 + 0x10;
     self->Clear();
-    self->field_0x11968.~UnkRefPtr_ovb0095();
+    self->field_0x11968.~UnkRefPtr_71002ac36c();
     self->Clear();
 }
 
 void fn_71002ac454(UnkNavMeshPoints_ovb0095* self) {
     self->vtable = g_unk_7101a21168 + 0x10;
     self->Clear();
-    self->field_0x11968.~UnkRefPtr_ovb0095();
+    self->field_0x11968.~UnkRefPtr_71002ac36c();
     self->Clear();
     __builtin_operator_delete(self);
 }

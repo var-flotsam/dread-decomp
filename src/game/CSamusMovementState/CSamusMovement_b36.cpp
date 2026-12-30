@@ -3,42 +3,27 @@
 #include "base/UnkStrIdPathPair.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CSamusMovementState/UnkObject_71009ec054.h"
 #include "game/UnkTU1501.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
 
-struct UnkSamusMovementState2 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58(void* arg);
-    u8 pad_0x8[0x8];
-    s32 kind;
-};
 #pragma pack(push, 4)
 struct UnkSamusMovement2_b36 {
     u8 pad_0x0[0x2d18];
     u32 state_count;
-    UnkSamusMovementState2* states[1];  // 0x2d1c, 4-byte aligned
+    UnkObject_71009ec054* states[1];  // 0x2d1c, 4-byte aligned
 };
 #pragma pack(pop)
 
-static inline UnkSamusMovementState2* FindState(UnkSamusMovement2_b36* self, s32 kind) {
-    UnkSamusMovementState2** it = self->states;
+static inline UnkObject_71009ec054* FindState(UnkSamusMovement2_b36* self, s32 kind) {
+    UnkObject_71009ec054** it = self->states;
     u64 size = (u64)self->state_count * sizeof(*it);
     // the byte size, not the count, is tested for zero and counted down to zero
     asm("" : "+r"(size));
     for (; size != 0; ++it, size -= sizeof(*it)) {
-        if ((*it)->kind == kind)
+        if ((*it)->field_0x10 == kind)
             return *it;
     }
     return nullptr;
@@ -46,13 +31,13 @@ static inline UnkSamusMovementState2* FindState(UnkSamusMovement2_b36* self, s32
 
 // Forwards the argument to the first state of kind 5 (virtual slot 11), if any.
 void fn_71009ebfc4(UnkSamusMovement2_b36* self, void* arg) {
-    if (UnkSamusMovementState2* state = FindState(self, 5))
+    if (UnkObject_71009ec054* state = FindState(self, 5))
         state->vf_0x58(arg);
 }
 
 // The same for kind 6.
 void fn_71009ec00c(UnkSamusMovement2_b36* self, void* arg) {
-    if (UnkSamusMovementState2* state = FindState(self, 6))
+    if (UnkObject_71009ec054* state = FindState(self, 6))
         state->vf_0x58(arg);
 }
 

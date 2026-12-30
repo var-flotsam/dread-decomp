@@ -4,21 +4,14 @@
 #include <math.h>
 
 #include "game/UnkVec3.h"
+#include "game/navmesh/UnkNavMeshPathElement_71002ae1b0.h"
 #include "types.h"
-
-struct UnkNavElement_l2acbac {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual const UnkVec3* vf_0x18();
-    u8 pad_0x8[0x118];
-};
 
 #pragma pack(push, 4)
 struct UnkNavMeshPath_l2acbac {
     u8 pad_0x0[0x8];
     u32 count;  // 0x8
-    UnkNavElement_l2acbac elements[2];  // 0xc
+    UnkNavMeshPathElement_71002ae1b0 elements[2];  // 0xc
 };
 #pragma pack(pop)
 

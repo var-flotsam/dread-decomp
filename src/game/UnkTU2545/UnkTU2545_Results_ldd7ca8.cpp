@@ -9,7 +9,9 @@
 #include "game/UnkDialogText.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
+#include "game/UnkGuiTextFromString.h"
 #include "game/UnkHms.h"
+#include "game/UnkLanguageText.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2733.h"
@@ -29,19 +31,15 @@ UnkDialogText fn_71000670a0(const UnkDialogText& left, const UnkGuiText& right);
 // U"{" in the read-only data.
 __attribute__((visibility("hidden"))) extern const char32_t g_unk_7101648724[];
 
-// A label text built from narrow or UTF-32 characters.
-struct UnkText_ldd7ca8 {
-    UnkGuiText text;
-    explicit UnkText_ldd7ca8(const char* str) { fn_7100066b38(reinterpret_cast<UnkWideStr_0x20*>(this), str); }
-    explicit UnkText_ldd7ca8(const char32_t* str) { fn_7100066a50(this, str); }
-    ~UnkText_ldd7ca8() { fn_7100066e44(this); }
-};
-
 static inline void Assign(UnkDialogText& dst, const UnkDialogText& src) {
     fn_7100066d4c(reinterpret_cast<UnkLayoutText*>(&dst), reinterpret_cast<const UnkLayoutText*>(&src));
 }
 
 static inline const UnkGuiText& AsGuiText(const UnkDialogText& text) {
+    return reinterpret_cast<const UnkGuiText&>(text);
+}
+
+static inline const UnkGuiText& AsGuiText(const UnkLanguageText& text) {
     return reinterpret_cast<const UnkGuiText&>(text);
 }
 
@@ -109,7 +107,7 @@ void fn_7100dd7ca8(UnkResultsPanel_ldd7ca8* self) {
     switch (fn_710119c9f4(Language())) {
     default: {
         // The title, an opening brace and the time on the title label, a closing brace on the time label.
-        UnkText_ldd7ca8 time(buf);
+        UnkGuiTextFromString time(buf);
         static const CStrId key("GUI_BOSSRUSH_LOADING_TIME_DIFFERENCE", true);
         UnkDialogText title = fn_710119d040(Language(), key);
         Assign(title, fn_71000670d0(g_unk_7101648724, title));
@@ -120,7 +118,7 @@ void fn_7100dd7ca8(UnkResultsPanel_ldd7ca8* self) {
         fn_71011cdce8(self->field_0x188, false);
         fn_71011cdc30(self->field_0x188, false);
         fn_71011ec468(static_cast<UnkGuiLabel*>(self->field_0x188),
-                      UnkText_ldd7ca8(reinterpret_cast<const char32_t*>(g_unk_7101648434)).text, false);
+                      AsGuiText(UnkLanguageText(reinterpret_cast<const char32_t*>(g_unk_7101648434))), false);
         fn_71011cdce8(self->field_0x188, true);
         fn_71011cdc30(self->field_0x188, true);
         break;
@@ -134,7 +132,7 @@ void fn_7100dd7ca8(UnkResultsPanel_ldd7ca8* self) {
         static const CStrId key("GUI_BOSSRUSH_LOADING_TIME_DIFFERENCE", true);
         UnkDialogText title = fn_710119d040(Language(), key);
         SetLabel(self->field_0x190, AsGuiText(title));
-        UnkText_ldd7ca8 time(buf);
+        UnkGuiTextFromString time(buf);
         SetLabel(self->field_0x188, time.text);
         break;
     }
@@ -142,19 +140,19 @@ void fn_7100dd7ca8(UnkResultsPanel_ldd7ca8* self) {
 
     sprintf(buf, "%.0f/%.0f", self->field_0xfc, self->field_0x100);
     {
-        UnkText_ldd7ca8 text(buf);
+        UnkGuiTextFromString text(buf);
         SetLabel(self->field_0x160, text.text);
         fn_71011cfba8(self->field_0x160, 0.0f);
     }
     sprintf(buf, "%.0f/%.0f", self->field_0x104, self->field_0x108);
     {
-        UnkText_ldd7ca8 text(buf);
+        UnkGuiTextFromString text(buf);
         SetLabel(self->field_0x168, text.text);
         fn_71011cfba8(self->field_0x168, 0.0f);
     }
     sprintf(buf, "%.0f/%.0f", self->field_0x10c, self->field_0x110);
     {
-        UnkText_ldd7ca8 text(buf);
+        UnkGuiTextFromString text(buf);
         SetLabel(self->field_0x170, text.text);
         fn_71011cfba8(self->field_0x170, 0.0f);
     }

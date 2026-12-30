@@ -14,6 +14,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/CFXComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkCollisionNode.h"
 #include "game/UnkFxObjectVtable_ovb0041.h"
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkModelManager.h"
@@ -48,15 +49,6 @@ void fn_71006a7afc(UnkShakernautLaserState_ovb0037* self, CStrId id, bool flag);
 bool fn_71006a7dc8(UnkShakernautAttack_b65a4* self);
 void fn_7100209394(UnkXformNode* self, const UnkScaledRecord* record);
 
-// The laser's collider.
-struct UnkLaserCollider_l6a7448 {
-    void** vtable;
-
-    void SetMask(u32 mask) {
-        reinterpret_cast<void (*)(UnkLaserCollider_l6a7448*, u32)>(vtable[0x60 / 8])(this, mask);
-    }
-};
-
 struct UnkLaserAttack_l6a7448 {
     void** vtable;
     UnkActor* owner;  // 0x8
@@ -68,7 +60,7 @@ struct UnkLaserAttack_l6a7448 {
     Vector3 direction;   // 0x8c
     f32 length;          // 0x98
     u8 pad_0x9c[0xb8 - 0x9c];
-    UnkLaserCollider_l6a7448* collider;  // 0xb8
+    UnkCollisionNode_ovb0107* collider;  // 0xb8: the laser's collider
 };
 static_assert(__builtin_offsetof(UnkLaserAttack_l6a7448, collider) == 0xb8, "layout");
 
@@ -172,7 +164,7 @@ void fn_71006a7448(UnkShakernautLaserState_ovb0037* attack, s32 state) {
     switch (state) {
     case 3:
         if (self->collider)
-            self->collider->SetMask(0x8000000);
+            self->collider->vf_0x60(0x8000000);
         fn_71006a7afc(attack, g_unk_7172705c80, false);
         break;
     case 4:
@@ -201,7 +193,7 @@ void fn_71006a7448(UnkShakernautLaserState_ovb0037* attack, s32 state) {
     }
     case 6:
         if (self->collider)
-            self->collider->SetMask(0);
+            self->collider->vf_0x60(0);
         fn_71006a7afc(attack, g_unk_7172705ca8, false);
         break;
     case 7: {

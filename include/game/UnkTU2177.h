@@ -5,6 +5,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
+#include "base/math/CVector.h"
+#include "game/malloc.h"
 #include "types.h"
 
 struct UnkElem188;
@@ -14,3 +16,103 @@ void fn_7100c66ab0(void* vector);
 extern UnkTUHeader g_unk_7172791e70 __attribute__((visibility("hidden")));
 extern base::global::CStrId g_unk_7172791e88 __attribute__((visibility("hidden")));
 extern base::global::CRntVector<UnkElem188> g_unk_7172791e48;
+
+// The search along the outlines that a cone meets, with its nodes and lists of nodes.
+struct UnkNodePoint_lc75684 : base::math::CVector2D {
+    UnkNodePoint_lc75684() : base::math::CVector2D{0.0f, 0.0f} {}
+    explicit UnkNodePoint_lc75684(const base::math::CVector3D& v) { fn_710007b430(this, &v); }
+    UnkNodePoint_lc75684(const UnkNodePoint_lc75684& o) : base::math::CVector2D{o.x, o.y} {}
+    UnkNodePoint_lc75684& operator=(const UnkNodePoint_lc75684& o) {
+        x = o.x;
+        y = o.y;
+        return *this;
+    }
+};
+
+inline bool IsNear_lc75684(f32 center, f32 v, f32 distance) {
+    return center - distance <= v && center + distance >= v;
+}
+
+struct UnkNode_lc75684 {
+    UnkNodePoint_lc75684 pos;  // 0x0
+    u32 field_0x8;
+    f32 layer;  // 0xc
+    void* owner;  // 0x10
+    u32 field_0x18;
+    UnkNodePoint_lc75684 field_0x1c;
+    bool visited;  // 0x24
+    bool field_0x25;
+
+    UnkNode_lc75684()
+        : field_0x8(0), layer(0.0f), owner(nullptr), field_0x18(0), visited(false), field_0x25(false) {}
+
+    // Whether both nodes are at the same place: close by, on one layer and with one owner.
+    bool IsAt(const UnkNode_lc75684& o) const {
+        return IsNear_lc75684(pos.x, o.pos.x, 1.0f) && IsNear_lc75684(pos.y, o.pos.y, 1.0f) && layer == o.layer &&
+               owner == o.owner;
+    }
+};
+static_assert(sizeof(UnkNode_lc75684) == 0x28, "UnkNode_lc75684 layout");
+
+// Up to 300 nodes, held in place after their count.
+struct UnkNodeList_lc75684 {
+    u32 count;
+    alignas(4) u8 storage[300 * sizeof(UnkNode_lc75684)];
+
+    UnkNode_lc75684* begin() { return reinterpret_cast<UnkNode_lc75684*>(storage); }
+    UnkNode_lc75684* end() { return begin() + count; }
+    UnkNode_lc75684& Last() { return begin()[count - 1]; }
+
+    UnkNode_lc75684* Find(const UnkNode_lc75684& node) {
+        UnkNode_lc75684* it = begin();
+        for (; it != end(); ++it) {
+            if (it->IsAt(node))
+                break;
+        }
+        return it;
+    }
+    bool Contains(const UnkNode_lc75684& node) { return Find(node) != end(); }
+    void AddOnce(UnkNode_lc75684 node) {
+        if (Contains(node))
+            return;
+        begin()[count] = node;
+        ++count;
+    }
+    // Marks the first node not looked at yet.
+    void MarkNext() {
+        for (UnkNode_lc75684& node : *this) {
+            if (!node.visited) {
+                node.visited = true;
+                break;
+            }
+        }
+    }
+    // The first node not looked at yet; an empty node when there is none.
+    UnkNode_lc75684 Next() {
+        for (UnkNode_lc75684 node : *this) {
+            if (!node.visited)
+                return node;
+        }
+        return UnkNode_lc75684();
+    }
+};
+
+struct UnkTree;
+
+struct UnkNodeSearch_lc75684 {
+    u8 pad_0x0[0x150];
+    base::math::CVector2D origin;     // 0x150
+    base::math::CVector2D direction;  // 0x158
+    u8 pad_0x160[0x8];
+    u32 mask;                  // 0x168
+    f32 reach;                 // 0x16c
+    UnkTree* tree;             // 0x170
+    UnkNodeList_lc75684 open;  // 0x178
+    UnkNodeList_lc75684 path;  // 0x305c
+    void* target;              // 0x5f40
+};
+static_assert(__builtin_offsetof(UnkNodeSearch_lc75684, path) == 0x305c, "path");
+static_assert(__builtin_offsetof(UnkNodeSearch_lc75684, target) == 0x5f40, "target");
+
+UnkNode_lc75684 fn_7100c74e4c(UnkNodeSearch_lc75684* self, UnkNodePoint_lc75684 pos, void* owner, bool flag,
+                              bool* found);

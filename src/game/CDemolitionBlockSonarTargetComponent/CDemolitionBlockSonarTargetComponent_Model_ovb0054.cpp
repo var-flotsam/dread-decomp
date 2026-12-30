@@ -9,10 +9,10 @@
 #include <new>
 
 #include "base/global/CRntDictionary.h"
-#include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "game/CDemolitionBlockSonarTargetComponent.h"
 #include "game/CSonarTargetComponent.h"
+#include "game/UnkDemolitionBlockSonarTarget_7100a0f7b4.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkRenderManager.h"
 #include "game_s2/WeakHandle.h"
@@ -20,29 +20,14 @@
 
 using base::global::CFilePathStrId;
 
-struct UnkSonarTargetEntry_ovb0054 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual ~UnkSonarTargetEntry_ovb0054();  // 0x30
-    u8 pad_0x8[0x18];
-};
-
-struct UnkSonarTarget_ovb0054 {
-    void** vtable;
-    u8 pad_0x8[0x38];
-    UnkRefObject* ref;                                     // 0x40
-    base::global::CRntVector<UnkSonarTargetEntry_ovb0054> entries;  // 0x48
-};
+struct UnkSonarTarget_ovb0054;
 
 // By reference, like the deleting form.
-void CDemolitionBlockSonarTargetComponent_Destroy(UnkSonarTarget_ovb0054& self) {
+void CDemolitionBlockSonarTargetComponent_Destroy(UnkSonarTarget_ovb0054& self_) {
+    auto& self = reinterpret_cast<UnkDemolitionBlockSonarTarget_7100a0f7b4&>(self_);
     self.vtable = reinterpret_cast<void**>(g_unk_7101a8b8f0 + 0x10);
-    self.entries.Free();
-    if (UnkRefObject* p = self.ref) {
+    self.field_0x48.Free();
+    if (UnkRefObject* p = self.field_0x40) {
         if (--p->ref_count == 0)
             p->vf_0x10();
     }

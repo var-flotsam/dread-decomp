@@ -19,6 +19,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerNamedDef.h"
+#include "game/UnkRefPtr_b0188.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSubAreaDropTargetView.h"
 #include "game/UnkTU0.h"
@@ -53,13 +54,6 @@ void fn_71011994e0(void* root, bool value) {
     }
     g_unk_7101cb5320 = v;
 }
-
-struct UnkRefObj_b0188 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 ref_count;  // 0x8
-};
 
 struct UnkRefList_b0188 {
     u8 pad_0x0[0xe0];
@@ -359,30 +353,6 @@ void fn_710119a874(base::global::CRntVector<UnkRefElem_b0188>* v, u32 n) {
         v->capacity = n;
     }
 }
-
-static inline void Release(UnkRefObj_b0188* o) {
-    __atomic_fetch_sub(&o->ref_count, 1, __ATOMIC_SEQ_CST);
-    if (__atomic_load_n(&o->ref_count, __ATOMIC_SEQ_CST) == 0)
-        o->vf_0x10();
-}
-
-struct UnkRefPtr_b0188 {
-    UnkRefObj_b0188* ref;
-
-    UnkRefPtr_b0188(UnkRefPtr_b0188&& o) {
-        ref = nullptr;
-        if (UnkRefObj_b0188* p = o.ref) {
-            __atomic_fetch_add(&p->ref_count, 1, __ATOMIC_SEQ_CST);
-            if (UnkRefObj_b0188* old = ref)
-                Release(old);
-            ref = p;
-        }
-    }
-    ~UnkRefPtr_b0188() {
-        if (UnkRefObj_b0188* p = ref)
-            Release(p);
-    }
-};
 
 void fn_710119a9bc(base::global::CRntVector<UnkRefPtr_b0188>* v, u32 n) {
     if (v->capacity < n) {

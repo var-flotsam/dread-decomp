@@ -13,11 +13,12 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CActorDef.h"
-#include "game/UnkBreakablePart.h"
+#include "game/UnkActor_71002a0d14.h"
+#include "game/UnkActor_l28a764.h"
 #include "game/UnkBreakableTarget.h"
 #include "game/UnkGameManagerIdTable.h"
-#include "game/UnkLinkPath.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkSmartLinkRulesSet_71002a0d14.h"
 #include "game/UnkSpawnDefRef_b52.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU315.h"
@@ -26,31 +27,11 @@
 #include "game/navmesh/CDynamicSmartLinkGroup.h"
 #include "game/navmesh/CDynamicSmartLinkRules.h"
 #include "game/navmesh/UnkNavResRef_b64a2.h"
-#include "game/UnkActor_l28a764.h"
 #include "types.h"
 
 using namespace base::global;
 
 struct UnkSmartLinkEntry_ovb0128;
-
-// A dynamic smart link as the walk below copies it: its path and a counted reference to its rules.
-struct UnkSmartLinkObject_l29b5dc {
-    base::core::CAsset* ptr;
-
-    UnkSmartLinkObject_l29b5dc(const UnkSmartLinkObject_l29b5dc& other) : ptr(other.ptr) {
-        if (ptr)
-            ++ptr->ref_count;
-    }
-    ~UnkSmartLinkObject_l29b5dc() {
-        base::core::CAsset* p = ptr;
-        if (p && --p->ref_count == 0)
-            fn_710001737c(p);
-    }
-};
-struct UnkSmartLink_l29b5dc {
-    UnkLinkPath path;
-    UnkSmartLinkObject_l29b5dc object;
-};
 
 struct UnkActorDef345;
 struct UnkActorDefEntry345;
@@ -65,39 +46,6 @@ struct UnkTU356LinkSource;
 using UnkNavLoadCellRecordMap = UnkNavLoadMap<base::global::CRntVector<UnkNavLoadSlot360>>;
 void fn_710027f348(UnkNavLoadMap<UnkNavLoadCellRecordMap>* self, u32 capacity);
 void fn_710027f54c(UnkIdMap<UnkOwnedList>* self, u32 capacity);
-
-// The scenario an actor is in: its id at +0x30.
-struct UnkNavScenario_l29b5dc {
-    u8 pad_0x0[0x30];
-    CStrId id;  // 0x30
-};
-
-struct UnkNavActor_l29b5dc {
-    u8 pad_0x0[0x30];
-    UnkNavScenario_l29b5dc* scenario;  // 0x30
-    u8 pad_0x38[0x10];
-    CStrId type;  // 0x48
-    u8 pad_0x50[0x1b8 - 0x50];
-    UnkBreakablePart part;  // 0x1b8
-};
-
-struct UnkNavActorSlot_l29b5dc {
-    u8 pad_0x0[0x10];
-    UnkNavActor_l29b5dc* actor;  // 0x10
-};
-
-// The game's actors, an array of slots with gaps.
-struct UnkNavActorList_l29b5dc {
-    UnkNavActorSlot_l29b5dc** slots;
-    u32 count;
-
-    UnkNavActorSlot_l29b5dc** begin() const { return slots; }
-    UnkNavActorSlot_l29b5dc** end() const { return slots + count; }
-};
-struct UnkActorList_l28a764;
-static inline const UnkNavActorList_l29b5dc& Actors_l29b5dc() {
-    return *reinterpret_cast<const UnkNavActorList_l29b5dc*>(fn_71011267fc());
-}
 
 // An actor definition (a counted resource) and the type it defines.
 struct UnkNavActorDef_l29b5dc : base::core::CAsset {
@@ -224,18 +172,18 @@ inline void Add_l29b5dc(UnkNavActorDefList_l29b5dc& list, UnkSpawnDefRef_b52& de
 
 // The listed definition of `actor`'s type, or null.
 static inline UnkNavActorDef_l29b5dc* FindDef_l29b5dc(const UnkNavActorDefList_l29b5dc& list,
-                                                      const UnkNavActor_l29b5dc* actor) {
+                                                      const UnkActor_71002a0d14* actor) {
     for (const UnkNavResRef_b64a2& ref : list) {
         UnkNavActorDef_l29b5dc* def = DefOf_l29b5dc(ref);
-        if (def->type == actor->type)
+        if (def->type == actor->field_0x48)
             return def;
     }
     return nullptr;
 }
 
 // Whether the actor's breakable part has a target with an object.
-static inline bool HasBreakableTarget_l29b5dc(UnkNavActor_l29b5dc* actor) {
-    UnkBreakableTarget* target = *fn_71002a76a4(&actor->part);
+static inline bool HasBreakableTarget_l29b5dc(UnkActor_71002a0d14* actor) {
+    UnkBreakableTarget* target = *fn_71002a76a4(&actor->field_0x1b8);
     return target && target->field_0x10;
 }
 
@@ -248,10 +196,11 @@ void fn_710029b5dc(UnkNoArg, UnkNavLinkRules_l29b5dc* out) {
     UnkNavActorDefList_l29b5dc defs(0xf);
 
     // The definitions of the breakable actors, each once.
-    for (UnkNavActorSlot_l29b5dc* slot : Actors_l29b5dc()) {
-        UnkNavActor_l29b5dc* actor = slot ? slot->actor : nullptr;
+    // The game's actors, an array of slots with gaps.
+    for (UnkActorEntry_l28a764* slot : *fn_71011267fc()) {
+        auto* actor = reinterpret_cast<UnkActor_71002a0d14*>(slot ? slot->actor : nullptr);
         if (actor && HasBreakableTarget_l29b5dc(actor)) {
-            UnkSpawnDefRef_b52 def = fn_71011938bc(g_unk_71726a0220, &actor->type, &g_empty_file_path_id);
+            UnkSpawnDefRef_b52 def = fn_71011938bc(g_unk_71726a0220, &actor->field_0x48, &g_empty_file_path_id);
             if (def.ptr && !Contains_l29b5dc(defs, def))
                 Add_l29b5dc(defs, def);
         }
@@ -260,8 +209,8 @@ void fn_710029b5dc(UnkNoArg, UnkNavLinkRules_l29b5dc* out) {
     fn_71002191a4(g_unk_7101d47300, 1);
 
     // The rules each breakable actor's AI component links, per scenario.
-    for (UnkNavActorSlot_l29b5dc* slot : Actors_l29b5dc()) {
-        UnkNavActor_l29b5dc* actor = slot ? slot->actor : nullptr;
+    for (UnkActorEntry_l28a764* slot : *fn_71011267fc()) {
+        auto* actor = reinterpret_cast<UnkActor_71002a0d14*>(slot ? slot->actor : nullptr);
         if (!actor || !HasBreakableTarget_l29b5dc(actor))
             continue;
         UnkNavActorDefHold_l29b5dc def(FindDef_l29b5dc(defs, actor));
@@ -272,14 +221,15 @@ void fn_710029b5dc(UnkNoArg, UnkNavLinkRules_l29b5dc* out) {
         if (!component || !IsA_l29b5dc<fn_7100408b2c>(component) || !component->links)
             continue;
 
-        alignas(8) u8 links_storage[sizeof(base::global::CRntVector<UnkSmartLink_l29b5dc>)];
-        auto* links = reinterpret_cast<base::global::CRntVector<UnkSmartLink_l29b5dc>*>(links_storage);
+        alignas(8) u8 links_storage[sizeof(base::global::CRntVector<UnkSmartLinkRulesSet_71002a0d14>)];
+        auto* links = reinterpret_cast<base::global::CRntVector<UnkSmartLinkRulesSet_71002a0d14>*>(links_storage);
         fn_71002681a8(reinterpret_cast<base::global::CRntVector<UnkSmartLinkEntry_ovb0128>*>(links),
                       fn_710026626c(component->links));
-        for (UnkSmartLink_l29b5dc link : *links) {
-            base::core::CAsset* object = link.object.ptr;
+        for (UnkSmartLinkRulesSet_71002a0d14 link : *links) {
+            base::core::CAsset* object = link.object.p;
             base::core::CAsset* rules = object && IsA_l29b5dc<fn_710026cad8>(object) ? object : nullptr;
-            CStrId scenario = actor->scenario->id;
+            // The scenario the actor is in: its id at +0x30.
+            CStrId scenario = actor->field_0x30->field_0x30;
             UnkNavScenarioRules_l29b5dc& map = out->rules;
             if (map.Find(scenario) == map.End()) {
                 map.Add(scenario, UnkNavRuleIds_l29b5dc(0xe));

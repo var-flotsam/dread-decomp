@@ -10,6 +10,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTimelineComponent.h"
+#include "reflected/CSpecialEnergyComponent.h"
 #include "types.h"
 
 struct UnkOpticAbility_ovb0059;
@@ -61,14 +62,6 @@ struct UnkOpticLife_l323f10 {
     bool field_0x5c;
 };
 
-struct UnkOpticEnergy_l323f10 {
-    u8 pad_0x0[0x44];
-    f32 energy;  // 0x44
-    u8 pad_0x48[0x8];
-    f32 recover_time_fast;  // 0x50
-    f32 recover_time;       // 0x54
-};
-
 struct UnkOpticActor_l323f10 {
     u8 pad_0x0[0x1b8];
     UnkOpticLife_l323f10* life;  // 0x1b8
@@ -76,7 +69,7 @@ struct UnkOpticActor_l323f10 {
 
 struct UnkOpticPart_l323f10 {
     u8 pad_0x0[0x10];
-    UnkOpticEnergy_l323f10* energy;  // 0x10
+    CSpecialEnergyComponent* energy;  // 0x10
 };
 
 struct UnkOpticOwner_l323f10 {
@@ -96,11 +89,11 @@ struct UnkOpticAbility_l323f10 {
 void CAbilityOpticCamouflage_ConsumeEnergyAndDamageLife(UnkOpticAbility_l323f10* self, f32 dt) {
     UnkOpticOwner_l323f10* owner = self->owner;
     if (owner->part) {
-        if (UnkOpticEnergy_l323f10* energy = owner->part->energy) {
+        if (CSpecialEnergyComponent* energy = owner->part->energy) {
             UnkOpticActor_l323f10* actor = owner->actor;
             bool fast = fn_7100a1f84c(reinterpret_cast<UnkSpecialEnergyComponent*>(energy));
             const UnkOpticTunable_l323f10& tunable = OpticTunable();
-            if (energy->energy <= 0.0f) {
+            if (energy->fEnergy <= 0.0f) {
                 UnkOpticLife_l323f10* life = actor->life;
                 if (!life->field_0x5c) {
                     f32 amount = Drain(fast, tunable.life_drain_fast, tunable.life_drain) * dt;
@@ -113,9 +106,9 @@ void CAbilityOpticCamouflage_ConsumeEnergyAndDamageLife(UnkOpticAbility_l323f10*
             }
             fn_7100a1feac(reinterpret_cast<UnkTarget429*>(energy),
                           Drain(fast, tunable.energy_drain_fast, tunable.energy_drain) * dt);
-            energy->recover_time_fast = EnergyTunable().recover_time_fast;
-            energy->recover_time = EnergyTunable().recover_time;
-            if (energy->energy <= 0.0f) {
+            energy->recover_time_moving = EnergyTunable().recover_time_fast;
+            energy->recover_time_still = EnergyTunable().recover_time;
+            if (energy->fEnergy <= 0.0f) {
                 if (!self->out_of_energy) {
                     fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner->actor), &g_unk_7101648e28, false);
                     self->out_of_energy = true;

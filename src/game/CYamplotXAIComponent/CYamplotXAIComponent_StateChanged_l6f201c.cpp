@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkEntryMovement.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHitSegment2D.h"
 #include "game/UnkHit_l59aec4.h"
@@ -31,16 +32,6 @@ struct UnkYamplotMovement_l6f201c {
     void vf_0x260() { reinterpret_cast<void (*)(UnkYamplotMovement_l6f201c*)>(vtable[0x260 / 8])(this); }
 };
 
-// The object at the owner's +0x1f8: vtable slot 0x2b0 releases a collision object.
-struct UnkYamplotCollisions_l6f201c {
-    void** vtable;
-
-    void vf_0x2b0(UnkCollisionObject* object) {
-        reinterpret_cast<void (*)(UnkYamplotCollisions_l6f201c*, UnkCollisionObject*)>(vtable[0x2b0 / 8])(this,
-                                                                                                         object);
-    }
-};
-
 struct UnkYamplotOwner_l6f201c {
     u8 pad_0x0[0x44];
     f32 x;
@@ -49,7 +40,7 @@ struct UnkYamplotOwner_l6f201c {
     u8 pad_0x58[0xc];
     f32 z;
     u8 pad_0x68[0x190];
-    UnkYamplotCollisions_l6f201c* field_0x1f8;
+    UnkEntryMovement* field_0x1f8;  // vtable slot 0x2b0 takes a collision object
     u8 pad_0x200[0x18];
     UnkYamplotMovement_l6f201c* field_0x218;
     u8 pad_0x220[0x80];

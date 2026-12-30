@@ -12,6 +12,7 @@
 #include "game/UnkManager_71726af468.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/UnkParams.h"
+#include "reflected/behaviortree/CPoisonFlyOnSamusDetectedAction.h"
 #include "types.h"
 
 extern f32 g_unk_7101a58110;
@@ -49,13 +50,11 @@ struct UnkPoisonFlyAI_l634de0 {
     bool field_0x1220;
 };
 
-struct UnkPoisonFlyDetected_l634de0 {
-    u8 pad_0x0[0x18];
-    UnkActor* owner;  // 0x18
-    u8 pad_0x20[0xc];
-    f32 delay;  // 0x2c
-    u64 anim;   // 0x30
-};
+struct UnkPoisonFlyDetected_l634de0;
+
+static inline UnkActor* ActorOf(const behaviortree::CPoisonFlyOnSamusDetectedAction* self) {
+    return reinterpret_cast<UnkActor*>(self->entity);
+}
 
 static inline f32 Sign(f32 v) { return (v > 0.0f) - (v < 0.0f); }
 
@@ -87,23 +86,24 @@ static inline void Face(void* nav, f32 side) {
     fn_71006f4b0c(nav, &params, 1);
 }
 
-void fn_7100634de0(UnkPoisonFlyDetected_l634de0* self) {
+void fn_7100634de0(UnkPoisonFlyDetected_l634de0* self_) {
+    auto* self = reinterpret_cast<behaviortree::CPoisonFlyOnSamusDetectedAction*>(self_);
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    UnkActor* target = fn_7100d7c990(self->owner);
-    f32 side = Sign(target->field_0x44 - self->owner->field_0x44);
-    Face(self->owner->field_0x298, side);
-    void* animation = self->owner->field_0x220;
-    f32 facing = Sign(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38)).m[2]);
-    UnkActor* owner = self->owner;
+    UnkActor* target = fn_7100d7c990(ActorOf(self));
+    f32 side = Sign(target->field_0x44 - ActorOf(self)->field_0x44);
+    Face(ActorOf(self)->field_0x298, side);
+    void* animation = ActorOf(self)->field_0x220;
+    f32 facing = Sign(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(ActorOf(self)->field_0x38)).m[2]);
+    UnkActor* owner = ActorOf(self);
     if (owner == reinterpret_cast<UnkActor*>(fn_710063c1f4(
                      reinterpret_cast<UnkClosestRegistry_b67a4*>(Manager()->field_0x80),
                      reinterpret_cast<const UnkClosestActor_b67a4*>(target), true))) {
         if (facing == side) {
-            self->anim = 0x5e8166aba0571043;
+            self->field_0x30 = 0x5e8166aba0571043;
             UnkSendAction(animation, 0x5e8166aba0571043, 0xf4061ff25a2163d6, 0, g_action_blend_time_default, g_anim_time_ref_start,
                           base::global::timeline::AllLayers().bits);
         } else {
-            self->anim = 0x0f844a14fa1bf449;
+            self->field_0x30 = 0x0f844a14fa1bf449;
             if (fn_710117b348(static_cast<UnkAnimationComponent*>(animation), fn_7100d2b3a8())) {
                 UnkSendAction(animation, 0x0f844a14fa1bf449, 0xf4061ff25a2163d6, 0, g_action_blend_time_zero, g_anim_time_ref_from_playing_fraction,
                           base::global::timeline::AllLayers().bits);
@@ -112,17 +112,17 @@ void fn_7100634de0(UnkPoisonFlyDetected_l634de0* self) {
                           base::global::timeline::AllLayers().bits);
             }
         }
-    } else if (!static_cast<UnkPoisonFlyAI_l634de0*>(self->owner->field_0x240)->field_0x1220) {
+    } else if (!static_cast<UnkPoisonFlyAI_l634de0*>(ActorOf(self)->field_0x240)->field_0x1220) {
         f32 base_delay = g_unk_7101a58110;
         f32 range = g_unk_7101a58114;
         f32 roll = (f32)((rand() & 0x7fff) * (1.0 / 32767.0));
-        self->delay = base_delay + ((range + range) * roll - range);
+        self->field_0x2c = base_delay + ((range + range) * roll - range);
     } else if (facing == side) {
-        self->anim = 0x1720955b012a5867;
+        self->field_0x30 = 0x1720955b012a5867;
         UnkSendAction(animation, 0x1720955b012a5867, 0xf4061ff25a2163d6, 0, g_action_blend_time_default, g_anim_time_ref_start,
                           base::global::timeline::AllLayers().bits);
     } else {
-        self->anim = 0x1e4b917f54b4f6f2;
+        self->field_0x30 = 0x1e4b917f54b4f6f2;
         if (fn_710117b348(static_cast<UnkAnimationComponent*>(animation), fn_7100d2b3a8())) {
             UnkSendAction(animation, 0x1e4b917f54b4f6f2, 0xf4061ff25a2163d6, 0, g_action_blend_time_zero, g_anim_time_ref_from_playing_fraction,
                           base::global::timeline::AllLayers().bits);

@@ -21,6 +21,7 @@
 #include "reflected/CBossSpawnGroupComponent.h"
 #include "game/UnkCentralUnitEntry.h"
 #include "game/UnkCentralUnitList.h"
+#include "game/UnkCentralUnitListRange.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2563.h"
@@ -299,12 +300,6 @@ struct UnkScenario_le41f80 {
     u32 group_count;  // 0x38
 };
 
-// The scenario's components of one class.
-struct UnkComponentList_le41f80 : UnkCentralUnitList {
-    UnkCentralUnitEntry** begin() const { return data; }
-    UnkCentralUnitEntry** end() const { return data + count; }
-};
-
 struct UnkDoorEntries_dae8a4;
 UnkDoorEntries_dae8a4* fn_71008cdf6c();
 struct UnkSpawnGroupHolders_ovb0065;
@@ -376,13 +371,14 @@ inline f32 Snap(f32 v, f32 cell) {
 inline const f32* MatrixOf(UnkActor_le41f80* actor) { return actor->transform.GetMatrix().m; }
 
 void fn_7100e41f80(UnkMinimapData_le41f80* self) {
-    for (UnkCentralUnitEntry* entry : *reinterpret_cast<UnkComponentList_le41f80*>(fn_71008cdf6c())) {
+    // The scenario's components of one class.
+    for (UnkCentralUnitEntry* entry : *reinterpret_cast<UnkCentralUnitList*>(fn_71008cdf6c())) {
         UnkComponent_le41f80* component = ComponentOf(entry);
         UnkDoorFields_le41f80* door = self->doors.Add(component->owner->id);
         fn_7100e3d080(component->owner, door);
     }
 
-    for (UnkCentralUnitEntry* entry : *reinterpret_cast<UnkComponentList_le41f80*>(fn_71007b5d90())) {
+    for (UnkCentralUnitEntry* entry : *reinterpret_cast<UnkCentralUnitList*>(fn_71007b5d90())) {
         UnkComponent_le41f80* component = ComponentOf(entry);
         UnkDoorFields_le41f80* door = self->doors.Add(component->owner->id);
         Vector3 position = component->owner->Position();
@@ -423,7 +419,7 @@ void fn_7100e41f80(UnkMinimapData_le41f80* self) {
         groups.Free();
     }
 
-    for (UnkCentralUnitEntry* entry : *reinterpret_cast<UnkComponentList_le41f80*>(fn_7101119514())) {
+    for (UnkCentralUnitEntry* entry : *reinterpret_cast<UnkCentralUnitList*>(fn_7101119514())) {
         if (!entry || !entry->object)
             continue;
         auto* group = static_cast<UnkBossGroup_le41f80*>(entry->object);

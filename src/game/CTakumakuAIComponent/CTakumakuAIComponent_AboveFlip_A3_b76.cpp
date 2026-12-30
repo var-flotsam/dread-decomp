@@ -6,6 +6,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CTakumakuAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkCollider.h"
 #include "game/UnkTU2689.h"
 #include "types.h"
 #include "game/UnkShakernautId.h"
@@ -16,19 +17,6 @@ struct UnkShakernautCtrl_b53;
 struct UnkAnimFlagsHolder_b47a3;
 // As src/game/CPlayerMovement/CPlayerMovement_CachedComponent.cpp defines it.
 struct UnkPlayerMovementCache;
-
-namespace {
-struct UnkTakumakuBounds_A3_b76 {
-    virtual void vf_0x0();
-    u8 pad_0x8[0x44 - 0x8];
-    f32 min_y;  // 0x44
-    u8 pad_0x48[4];
-    f32 max_y;  // 0x4c
-    u8 pad_0x50[0x10];
-    bool dirty;  // 0x60
-    void Refresh() { reinterpret_cast<void (*)(UnkTakumakuBounds_A3_b76*)>((*reinterpret_cast<void***>(this))[0x98 / 8])(this); }
-};
-}  // namespace
 
 struct UnkTakumakuAI_A3_b76 {
     u8 pad_0x0[0x30];
@@ -47,10 +35,10 @@ static inline bool IsAbove(UnkTakumakuAI_A3_b76* self) {
     f32 y = target->field_0x54;
     UnkPlayerMovementCache* cache = target->field_0x200;
     if (cache) {
-        if (auto* b = static_cast<UnkTakumakuBounds_A3_b76*>(fn_71010d7aac(cache))) {
+        if (auto* b = static_cast<UnkCollider*>(fn_71010d7aac(cache))) {
             if (b->dirty)
-                b->Refresh();
-            y = (b->min_y + b->max_y) * 0.5f;
+                b->UpdateBounds();
+            y = (b->minY + b->maxY) * 0.5f;
         }
     }
     return self->owner->field_0x54 - y >= g_unk_7101a67de8;

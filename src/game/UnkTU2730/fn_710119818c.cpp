@@ -6,6 +6,7 @@
 #include "base/UnkLinkedList.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHeldRef_ld59994.h"
 #include "game/UnkTU2523.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -22,22 +23,6 @@ struct UnkHandleNode_l19818c {
     }
 };
 
-// A counted reference held while it is in use.
-struct UnkHandleRef_l19818c {
-    WeakHandle* p;
-
-    explicit UnkHandleRef_l19818c(WeakHandle* handle) : p(handle) {
-        if (p)
-            ++p->ref_count;
-    }
-    ~UnkHandleRef_l19818c() {
-        if (p) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // A singly linked list of weak handles whose nodes come from its allocator.
 struct UnkHandleList_l19818c {
     void* vtable;
@@ -50,10 +35,10 @@ struct UnkHandleList_l19818c {
         return false;
     }
 
-    void PushBack(const UnkHandleRef_l19818c& handle) {
+    void PushBack(const UnkHeldRef_ld59994& handle) {
         void* mem = list.allocator->Allocate(sizeof(UnkHandleNode_l19818c), 8, list.flags);
         if (mem)
-            list.PushBack(new (mem) UnkHandleNode_l19818c(handle.p));
+            list.PushBack(new (mem) UnkHandleNode_l19818c(handle.handle));
     }
 
     void Clear() {
@@ -88,7 +73,7 @@ void fn_710119818c(UnkCutsceneManager_l19818c* self) {
         UnkWeakTarget* target = pending->target;
         if (self->tracked.Contains(target))
             continue;
-        UnkHandleRef_l19818c handle(fn_7100d78378(target));
+        UnkHeldRef_ld59994 handle(fn_7100d78378(target));
         self->tracked.PushBack(handle);
     }
     self->pending.Clear();

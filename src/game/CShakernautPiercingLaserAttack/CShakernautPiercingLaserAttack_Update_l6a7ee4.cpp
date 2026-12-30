@@ -13,6 +13,7 @@
 #include "game/PropertyBag.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkCollisionNode.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
 #include "game/UnkShakernautAI_l6a6eac.h"
 #include "game/UnkVec3fOps.h"
@@ -40,15 +41,6 @@ struct UnkLaserTiming_l6a7ee4 {
     f32 fade_time;   // 0xfc
 };
 
-// The laser's collider.
-struct UnkLaserCollider_l6a7ee4 {
-    void** vtable;
-
-    void SetMask(u32 mask) {
-        reinterpret_cast<void (*)(UnkLaserCollider_l6a7ee4*, u32)>(vtable[0x60 / 8])(this, mask);
-    }
-};
-
 struct UnkLaserAttack_l6a7ee4 {
     u8 pad_0x0[0x8];
     UnkActor* owner;  // 0x8
@@ -68,7 +60,7 @@ struct UnkLaserAttack_l6a7ee4 {
     u8 pad_0xac[0x4];
     s32 side;  // 0xb0
     u8 pad_0xb4[0x4];
-    UnkLaserCollider_l6a7ee4* collider;  // 0xb8
+    UnkCollisionNode_ovb0107* collider;  // 0xb8: the laser's collider
 };
 static_assert(__builtin_offsetof(UnkLaserAttack_l6a7ee4, collider) == 0xb8, "layout");
 
@@ -207,7 +199,7 @@ void fn_71006a7ee4(UnkLaserAttack_l6a7ee4* self, f32 dt) {
         fn_71006a89b4(reinterpret_cast<UnkPiercingLaserAttack_l6a89b4*>(self));
         if (fn_71006a8d94(reinterpret_cast<UnkPiercingAttack*>(self))) {
             if (self->collider)
-                self->collider->SetMask(0);
+                self->collider->vf_0x60(0);
             CShakernautPiercingLaserAttack_PlayLaserToGroundShockInitByFacing(
                 reinterpret_cast<UnkShakernautLaserAttack_ovb0037*>(self));
         }

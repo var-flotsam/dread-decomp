@@ -7,6 +7,7 @@
 #include "base/UnkCountedDeferredSet.h"
 #include "base/global/CStrId.h"
 #include "game/CTimelineComponent.h"
+#include "game/UnkBlock_7100a2c520.h"
 #include "game/UnkTU1134.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
@@ -18,16 +19,10 @@ extern "C" int rand();
 
 struct UnkTimelineRandom_ovb0089;
 
-struct UnkTimelineEvent_la2c798 {
-    u32 kind;
-    u64 value;
-    CStrId name;
-};
-
 struct UnkTimelineListener_la2c798 {
     u8 pad_0x0[8];
     void* context;
-    bool (*callback)(void* context, UnkTimelineEvent_la2c798* event);
+    bool (*callback)(void* context, UnkBlock_7100a2c520* event);  // the kind, a value and a name id
 };
 
 struct UnkTimelineNamed_la2c798 {
@@ -54,7 +49,7 @@ struct UnkTimelineComp_la2c798 {
 };
 static_assert(__builtin_offsetof(UnkTimelineComp_la2c798, listeners) == 0xf8, "layout");
 
-static inline void Notify(UnkTimelineComp_la2c798* self, UnkTimelineEvent_la2c798* event) {
+static inline void Notify(UnkTimelineComp_la2c798* self, UnkBlock_7100a2c520* event) {
     base::UnkCountedDeferredWalk<void> walk(&self->listeners);
     u32 count = self->listeners.items.count;
     if (count) {
@@ -78,7 +73,7 @@ void fn_7100a2c798(UnkTimelineComp_la2c798* self, UnkTimelineMessage_la2c798* ms
     UnkTimelineNamed_la2c798* named = reinterpret_cast<UnkTimelineNamed_la2c798*>(fn_710070d4e8(msg->track));
     {
         u64 value = msg->value;
-        UnkTimelineEvent_la2c798 event{1, value, named->name};
+        UnkBlock_7100a2c520 event{1, value, named->name};
         Notify(self, &event);
     }
     UnkTimelineComponent* timeline = reinterpret_cast<UnkTimelineComponent*>(self);

@@ -8,21 +8,16 @@
 #include "base/global/CStrId.h"
 #include "game/CActionInstance.h"
 #include "game/CTimelineComponent.h"
+#include "game/UnkBlock_7100a2c520.h"
 #include "game/UnkTU1134.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkTimelineEvent_ovb0089 {
-    u32 kind;
-    u64 value;
-    CStrId name;
-};
-
 struct UnkTimelineListener_ovb0089 {
     u8 pad_0x0[8];
     void* context;
-    bool (*callback)(void* context, UnkTimelineEvent_ovb0089* event);
+    bool (*callback)(void* context, UnkBlock_7100a2c520* event);  // the kind, a value and a name id
 };
 
 struct UnkTimelineComp_ovb0089 {
@@ -50,7 +45,7 @@ struct UnkTimelineMessage_ovb0089 {
     u64 value;
 };
 
-static inline void Notify(UnkTimelineComp_ovb0089* self, UnkTimelineEvent_ovb0089* event) {
+static inline void Notify(UnkTimelineComp_ovb0089* self, UnkBlock_7100a2c520* event) {
     base::UnkCountedDeferredWalk<void> walk(&self->listeners);
     u32 count = self->listeners.items.count;
     if (count) {
@@ -69,7 +64,7 @@ void fn_7100a2c520(UnkTimelineComp_ovb0089* self, UnkTimelineMessage_ovb0089* ms
     UnkTimelineNamed_ovb0089* named =
         reinterpret_cast<UnkTimelineNamed_ovb0089*>(fn_710070d4e8(reinterpret_cast<UnkTrack*>(msg->source)));
     u64 value = msg->value;
-    UnkTimelineEvent_ovb0089 event{3, value, named->name};
+    UnkBlock_7100a2c520 event{3, value, named->name};
     Notify(self, &event);
 }
 
@@ -78,6 +73,6 @@ void fn_7100a2c658(UnkTimelineComp_ovb0089* self, UnkTimelineMessage_ovb0089* ms
         return;
     UnkTimelineSource_ovb0089* source = msg->source;
     UnkTimelineNamed_ovb0089* named = source->named;
-    UnkTimelineEvent_ovb0089 event{2, (u64)source, named->name};
+    UnkBlock_7100a2c520 event{2, (u64)source, named->name};
     Notify(self, &event);
 }

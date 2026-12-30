@@ -14,6 +14,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkCollisionNode.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkHitQuery.h"
@@ -36,23 +37,6 @@ bool fn_7100864e34(UnkCollisionContainer_l864e34* self, u32 mask, UnkShape* shap
 
 // The names of the three colliders used in tunnels, and of the four that touch the target.
 extern const CStrId g_unk_71726e1fe0[4] __attribute__((visibility("hidden")));
-
-// A collider, as far as its collision mask is set here.
-struct UnkCollider_l54fcd4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void SetMask(u32 mask);  // 0x60
-};
 
 // A reference to a counted object (base::RefCounted), released when the count drops to zero.
 struct UnkHitRefA_l54fcd4 {
@@ -299,8 +283,9 @@ static inline UnkActor_l54fcd4* TargetOf(UnkActor_l54fcd4* actor) {
     return reinterpret_cast<UnkActor_l54fcd4*>(fn_7100d7c990(reinterpret_cast<UnkActor*>(actor)));
 }
 
-static inline UnkCollider_l54fcd4* FindCollider(UnkCollisionContainer* collision, const CStrId& name) {
-    return reinterpret_cast<UnkCollider_l54fcd4*>(fn_71008640a4(collision, &name));
+// A collider, as far as its collision mask is set here (vf_0x60).
+static inline UnkCollisionNode_ovb0107* FindCollider(UnkCollisionContainer* collision, const CStrId& name) {
+    return reinterpret_cast<UnkCollisionNode_ovb0107*>(fn_71008640a4(collision, &name));
 }
 
 // Whether the target slides on the floor and its body touches the actor.
@@ -339,25 +324,25 @@ void fn_710054fcd4(UnkEmmyAI_l54fcd4* self) {
     }
 
     if (self->IsInTunnel() && self->actor->collision) {
-        UnkCollider_l54fcd4* left = FindCollider(self->actor->collision, g_unk_71726e1f70[0]);
-        UnkCollider_l54fcd4* right = FindCollider(self->actor->collision, g_unk_71726e1f70[2]);
-        UnkCollider_l54fcd4* middle = FindCollider(self->actor->collision, g_unk_71726e1f70[1]);
+        UnkCollisionNode_ovb0107* left = FindCollider(self->actor->collision, g_unk_71726e1f70[0]);
+        UnkCollisionNode_ovb0107* right = FindCollider(self->actor->collision, g_unk_71726e1f70[2]);
+        UnkCollisionNode_ovb0107* middle = FindCollider(self->actor->collision, g_unk_71726e1f70[1]);
         if (right) {
             if (left && middle) {
                 if (sliding) {
-                    left->SetMask(0);
-                    right->SetMask(0);
-                    middle->SetMask(0x100000);
+                    left->vf_0x60(0);
+                    right->vf_0x60(0);
+                    middle->vf_0x60(0x100000);
                 } else {
                     self->sides = fn_7100550f34(reinterpret_cast<UnkStaggerAI_l54efb0*>(self)).value;
-                    middle->SetMask(0);
+                    middle->vf_0x60(0);
                     const bool ahead = TargetOf(self->actor)->GetX() > self->actor->GetX();
                     if (self->sides & (1 << ahead)) {
-                        left->SetMask(upright ? 0 : 0x100000);
-                        right->SetMask(upright ? 0x100000 : 0);
+                        left->vf_0x60(upright ? 0 : 0x100000);
+                        right->vf_0x60(upright ? 0x100000 : 0);
                     } else {
-                        left->SetMask(!upright);
-                        right->SetMask(upright);
+                        left->vf_0x60(!upright);
+                        right->vf_0x60(upright);
                     }
                 }
             }
@@ -365,28 +350,28 @@ void fn_710054fcd4(UnkEmmyAI_l54fcd4* self) {
     }
 
     if (UnkCollisionContainer* collision = self->actor->collision) {
-        UnkCollider_l54fcd4* front_low = FindCollider(collision, g_unk_71726e1fe0[0]);
-        UnkCollider_l54fcd4* back_low = FindCollider(collision, g_unk_71726e1fe0[1]);
-        UnkCollider_l54fcd4* front_high = FindCollider(collision, g_unk_71726e1fe0[2]);
-        UnkCollider_l54fcd4* back_high = FindCollider(collision, g_unk_71726e1fe0[3]);
+        UnkCollisionNode_ovb0107* front_low = FindCollider(collision, g_unk_71726e1fe0[0]);
+        UnkCollisionNode_ovb0107* back_low = FindCollider(collision, g_unk_71726e1fe0[1]);
+        UnkCollisionNode_ovb0107* front_high = FindCollider(collision, g_unk_71726e1fe0[2]);
+        UnkCollisionNode_ovb0107* back_high = FindCollider(collision, g_unk_71726e1fe0[3]);
         if (front_low && back_low && front_high && back_high) {
             const bool falling = self->actor->enemy_movement && fn_71010cc3a4(self->actor->enemy_movement) == 4;
             const bool blocked = self->actor->enemy_movement && fn_7100979ef0(self->actor->enemy_movement);
             if (falling || (blocked | !self->IsInTunnel())) {
-                front_low->SetMask(0);
-                back_low->SetMask(0);
-                back_high->SetMask(0);
-                front_high->SetMask(0);
+                front_low->vf_0x60(0);
+                back_low->vf_0x60(0);
+                back_high->vf_0x60(0);
+                front_high->vf_0x60(0);
             } else if (reinterpret_cast<const f32*>(&fn_710002614c(&self->actor->transform))[2] > 0.0f) {
-                back_low->SetMask(upright ? 0 : 8);
-                front_low->SetMask(0);
-                back_high->SetMask(upright ? 8 : 0);
-                front_high->SetMask(0);
+                back_low->vf_0x60(upright ? 0 : 8);
+                front_low->vf_0x60(0);
+                back_high->vf_0x60(upright ? 8 : 0);
+                front_high->vf_0x60(0);
             } else {
-                back_low->SetMask(0);
-                front_low->SetMask(upright ? 0 : 8);
-                back_high->SetMask(0);
-                front_high->SetMask(upright ? 8 : 0);
+                back_low->vf_0x60(0);
+                front_low->vf_0x60(upright ? 0 : 8);
+                back_high->vf_0x60(0);
+                front_high->vf_0x60(upright ? 8 : 0);
             }
         }
     }

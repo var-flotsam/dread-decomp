@@ -7,6 +7,8 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkNavMeshCell.h"
+#include "game/UnkNavMeshHit.h"
+#include "game/UnkPointers_7100848f74.h"
 #include "game/malloc.h"
 #include "types.h"
 
@@ -69,28 +71,14 @@ struct UnkBeamTarget_l848f74 {
     virtual bool vf_0x50(const CVector2D& point);  // whether the beam may pass the point
 };
 
-// The side the walk ends at and the point on it.
-struct UnkBeamGoal_l848f74 {
-    u16 cell;
-    u8 side;
-    u8 pad_0x3;
-    CVector2D point;
-};
+struct UnkBeamWalk_l848f74;
 
-// The walk's state, all by reference.
-struct UnkBeamWalk_l848f74 {
-    const bool* reversed;
-    UnkBeamLegs_l848f74* legs;
-    f32* length;
-    const UnkBeamGoal_l848f74* goal;
-    CVector2D* last;
-    UnkBeamTarget_l848f74* target;
-    s32* budget;
-};
-
-bool fn_7100848f74(UnkBeamWalk_l848f74* walk, const UnkNavMeshCell* cell, const u8* side) {
-    if (--*walk->budget <= 0) {
-        walk->legs->count = 0;
+bool fn_7100848f74(UnkBeamWalk_l848f74* state, const UnkNavMeshCell* cell, const u8* side) {
+    // The walk's state, all by reference: whether it is reversed (+0x0), the legs (+0x8), the length (+0x10), the side
+    // the walk ends at and the point on it (+0x18), the last point (+0x20), the target (+0x28) and the budget (+0x30).
+    UnkPointers_7100848f74* walk = reinterpret_cast<UnkPointers_7100848f74*>(state);
+    if (--*walk->field_0x30 <= 0) {
+        walk->field_0x8->count = 0;
         return false;
     }
     UnkNavMeshSideSegment segment = {};
@@ -98,25 +86,25 @@ bool fn_7100848f74(UnkBeamWalk_l848f74* walk, const UnkNavMeshCell* cell, const 
     if (!fn_71002afea8(cell, side, &segment))
         return false;
 
-    if (walk->target->vf_0x50(*walk->reversed ? segment.end : segment.start)) {
-        UnkSegment2D leg(*walk->last, *walk->reversed ? segment.end : segment.start);
-        const CVector2D& point = *walk->reversed ? segment.end : segment.start;
-        CVector2D& last = *walk->last;
+    if (walk->field_0x28->vf_0x50(*walk->field_0x0 ? segment.end : segment.start)) {
+        UnkSegment2D leg(*walk->field_0x20, *walk->field_0x0 ? segment.end : segment.start);
+        const CVector2D& point = *walk->field_0x0 ? segment.end : segment.start;
+        CVector2D& last = *walk->field_0x20;
         last.x = point.x;
         last.y = point.y;
-        AddLeg(walk->legs, leg);
-        *walk->length += fn_7100126238(reinterpret_cast<UnkCachedSegment2D*>(&leg));
+        AddLeg(walk->field_0x8, leg);
+        *walk->field_0x10 += fn_7100126238(reinterpret_cast<UnkCachedSegment2D*>(&leg));
         return true;
     }
 
-    const UnkBeamGoal_l848f74* goal = walk->goal;
+    const UnkNavMeshHit* goal = walk->field_0x18;
     if (*cell->Id() == goal->cell && *side == goal->side) {
-        UnkSegment2D leg(*walk->last, goal->point);
-        *walk->length += fn_7100126238(reinterpret_cast<UnkCachedSegment2D*>(&leg));
-        AddLeg(walk->legs, leg);
+        UnkSegment2D leg(*walk->field_0x20, goal->point);
+        *walk->field_0x10 += fn_7100126238(reinterpret_cast<UnkCachedSegment2D*>(&leg));
+        AddLeg(walk->field_0x8, leg);
         return false;
     }
-    walk->legs->count = 0;
-    *walk->length = -1.0f;
+    walk->field_0x8->count = 0;
+    *walk->field_0x10 = -1.0f;
     return false;
 }

@@ -2,29 +2,15 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
+#include "base/UnkCollectionIter.h"
 #include "game/UnkFlatSetVector_7101a20950.h"
-#include "types.h"
 
-// The cached (index, element) value: empty (0), owned (1) or referring to an iterator's (2).
-struct UnkAssignValue_l1137d8 {
-    union {
-        struct {
-            u32 index;
-            UnkFlatSetElem_7101a20950 element;
-        } value;
-        struct {
-            u32* index;
-            UnkFlatSetElem_7101a20950* element;
-        } ref;
-    };
-    u32 state;  // 0x50
-
-    u32& Index() { return state == 2 ? *ref.index : value.index; }
-    UnkFlatSetElem_7101a20950& Element() { return state == 2 ? *ref.element : value.element; }
-};
+struct UnkAssignValue_l1137d8;
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-UnkAssignValue_l1137d8* fn_71011137d8(UnkAssignValue_l1137d8* self, UnkAssignValue_l1137d8* other) {
+UnkAssignValue_l1137d8* fn_71011137d8(UnkAssignValue_l1137d8* self_, UnkAssignValue_l1137d8* other_) {
+    auto* self = reinterpret_cast<base::UnkIterValue<UnkFlatSetElem_7101a20950>*>(self_);
+    auto* other = reinterpret_cast<base::UnkIterValue<UnkFlatSetElem_7101a20950>*>(other_);
     UnkFlatSetElem_7101a20950* src;
     if (other->state == 1) {
         self->Index() = other->value.index;
@@ -33,7 +19,7 @@ UnkAssignValue_l1137d8* fn_71011137d8(UnkAssignValue_l1137d8* self, UnkAssignVal
         self->Index() = *other->ref.index;
         src = other->ref.element;
     } else {
-        return self;
+        return self_;
     }
     UnkFlatSetElem_7101a20950& dst = self->Element();
     fn_7100234f78(&dst.owner, &src->owner);
@@ -43,5 +29,5 @@ UnkAssignValue_l1137d8* fn_71011137d8(UnkAssignValue_l1137d8* self, UnkAssignVal
     fn_7100ad3588(&src->path);
     src->owner.Set(nullptr);
     dst.field_0x40 = src->field_0x40;
-    return self;
+    return self_;
 }

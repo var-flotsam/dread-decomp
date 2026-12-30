@@ -3,6 +3,7 @@
 // (0, the first element), set to refer to it only when the element is non-null, assigned to the result (re-pointed out
 // of line), then destroyed.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkCollectionIter.h"
 #include "base/global/CStrId.h"
 #include "game/CShotManager/CTunableShotManager.h"
 #include "game/UnkTU2612.h"
@@ -30,37 +31,11 @@ struct UnkPathElem_A6_b75 {
     }
 };
 
-template <class Elem>
-struct UnkPathIterValue_A6_b75 {
-    struct Value {
-        u64 index;
-        Elem element;
-    };
-    struct Ref {
-        const u64* index;
-        Elem* element;
-    };
-    union {
-        Value value;
-        Ref ref;
-    };
-    s32 state;  // 0 empty, 1 owns `value`, 2 refers through `ref`
-
-    ~UnkPathIterValue_A6_b75() {
-        if (state == 1) {
-            value.~Value();
-        } else if (state != 2) {
-            return;
-        }
-        state = 0;
-    }
-};
-
 template <class Elem, void (*Sync)(void*)>
 struct UnkPathIter_A6_b75 {
     u64 index;
     Elem* element;
-    UnkPathIterValue_A6_b75<Elem> current;
+    base::UnkIterValue<Elem, u64> current;
 
     inline UnkPathIter_A6_b75(u64 index, Elem* element) : index(index), element(element) {
         current.state = 0;

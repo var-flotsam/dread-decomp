@@ -2,6 +2,7 @@
 // size, a flag-copy helper and the mixer's per-frame lock/update.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
+#include "game/UnkAllocator_7101211fc8.h"
 #include "game/UnkAtkGroupEntry.h"
 #include "game/UnkAtkInfo_b0150.h"
 #include "game/UnkAtkItemRefs.h"
@@ -85,12 +86,6 @@ void fn_7101212c28(UnkAtkDst_b0150* d, UnkAtkSrc_b0150* s) {
 struct UnkAtkArchive;
 struct UnkAtkInfo_b0150;
 
-struct UnkAtkHeap_b0150 {
-    virtual void vf_0x0() = 0;
-    virtual void vf_0x8() = 0;
-    virtual void* Alloc(u64 size) = 0;  // 0x10
-};
-
 struct UnkAtkInfoFull_b0150 {
     UnkAtkInfo_b0150 head;
     u8 pad_0x10[0x1c];
@@ -124,7 +119,7 @@ void* fn_7101211fc8(UnkAtkLoader* self, u32 id, UnkAtkHeap_b0150* heap, void* ar
     asm("" : "+r"(head));
     u64 size = size32;
     head |= 4;
-    u8* buf = (u8*)heap->Alloc(head + size);
+    u8* buf = (u8*)reinterpret_cast<UnkAllocator_7101211fc8*>(heap)->Alloc(head + size);
     if (!buf)
         return nullptr;
     if (fn_710121212c(self, file_id, buf, size, 0, arg) != size)
@@ -168,7 +163,7 @@ bool fn_7101211e48(UnkAtkLoader* self, u32 id, u32 index, UnkAtkHeap_b0150* heap
             return true;
     }
     u32 size = fn_7101213218(&wave, index);
-    u8* raw = (u8*)heap->Alloc(((u64)size + 0x107f) & 0x1fffff000);
+    u8* raw = (u8*)reinterpret_cast<UnkAllocator_7101211fc8*>(heap)->Alloc(((u64)size + 0x107f) & 0x1fffff000);
     if (!raw)
         return false;
     UnkAtkWaveBody_b0150 tmp;

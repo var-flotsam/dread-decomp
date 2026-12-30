@@ -14,6 +14,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBallHit_l5cf2e8.h"
+#include "game/UnkFacingSource.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHitSegment2D.h"
 #include "game/UnkTU109.h"
@@ -80,15 +81,6 @@ struct UnkPatrolBoxShape_l38c4c8 {
     }
     ~UnkPatrolBoxShape_l38c4c8() { fn_7100d6845c(reinterpret_cast<UnkRotatedShape_a48fe0*>(this)); }
     bool Contains(const CVector2D* point) asm("fn_7100d6884c");
-};
-
-// The owner's facing source at +0x218: vtable slot 0x370 gives its facing direction.
-struct UnkPatrolFacing_l38c4c8 {
-    void** vtable;
-
-    Vector3 Direction() {
-        return reinterpret_cast<Vector3 (*)(UnkPatrolFacing_l38c4c8*)>(vtable[0x370 / 8])(this);
-    }
 };
 
 struct UnkPatrolSettings_l38c4c8 {
@@ -180,9 +172,9 @@ bool fn_710038c4c8(UnkInPathPatrolAction_l38c4c8* self) {
         inside = area.Contains(&position);
     }
     const UnkActor* target = fn_7100d7c990(self->owner);
-    UnkPatrolFacing_l38c4c8* facing = static_cast<UnkPatrolFacing_l38c4c8*>(self->owner->field_0x218);
+    UnkFacingSource* facing = static_cast<UnkFacingSource*>(self->owner->field_0x218);
     Vector3 toTarget = Translation(target) - Translation(self->owner);
     Vector3 direction = Normalized(toTarget);
-    bool facesTarget = !(Dot(direction, facing->Direction()) < 0.001f);
+    bool facesTarget = !(Dot(direction, facing->vf_0x370()) < 0.001f);
     return inside && facesTarget;
 }

@@ -3,6 +3,8 @@
 // vf_0xe8 with the message's parameter hash, or to vf_0xe0 when the message names no parameter.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/UnkFXEffectListFind_7101155de0.h"
+#include "game/UnkFXEffectList_l153c6c.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -12,36 +14,9 @@ struct UnkFXName_l1560f0 {
     u64 hash;  // 0x30
 };
 
-struct UnkFXEffect_l1560f0 {
-    void** vtable;
-};
-
-struct UnkFXEntry_l1560f0 {
-    UnkFXEffect_l1560f0* effect;
-    u8 pad_0x8[0x18];
-};
-
-struct UnkFXEffects_l1560f0 {
-    UnkFXEntry_l1560f0* values;  // 0x50
-    UnkFXName_l1560f0** names;   // 0x58
-    u32 count;                   // 0x60
-
-    UnkFXEntry_l1560f0* End() { return &values[count]; }
-    UnkFXEntry_l1560f0* Find(u64 hash) {
-        for (u64 i = 0; i < count; ++i)
-            if (names[i]->hash == hash)
-                return &values[i];
-        return End();
-    }
-    UnkFXEntry_l1560f0* Get(u64 hash) {
-        UnkFXEntry_l1560f0* p = Find(hash);
-        return p == End() ? nullptr : p;
-    }
-};
-
 struct UnkFXComponent_l1560f0 {
     u8 pad_0x0[0x50];
-    UnkFXEffects_l1560f0 effects;  // 0x50
+    UnkFXEffectList_l153c6c effects;  // 0x50
 };
 
 struct UnkFXMessage_l1560f0 {
@@ -64,8 +39,8 @@ static inline f32 NonNegative(f32 v) { return v <= 0.0f ? 0.0f : v; }
 void fn_71011560f0(UnkFXComponent_l1560f0* self, UnkFXMessage_l1560f0* msg) {
     if (msg->id == &g_string_pool->empty)
         return;
-    UnkFXEntry_l1560f0* entry = self->effects.Get(reinterpret_cast<UnkFXName_l1560f0*>(msg->id)->hash);
-    UnkFXEffect_l1560f0* effect = entry ? entry->effect : nullptr;
+    UnkFXEffectEntry_l153c6c* entry = GetByHash(self->effects, reinterpret_cast<UnkFXName_l1560f0*>(msg->id)->hash);
+    UnkFXEffect_l153c6c* effect = entry ? entry->effect : nullptr;
     if (!effect)
         return;
     f32 r = msg->r * msg->scale;

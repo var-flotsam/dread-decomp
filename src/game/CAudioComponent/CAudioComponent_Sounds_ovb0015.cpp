@@ -15,6 +15,8 @@
 #include "game/CAudioComponent.h"
 #include "game/CComponent.h"
 #include "game/UnkHandle.h"
+#include "game/UnkResetPathId.h"
+#include "game/UnkStringRef_710071faf4.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU32.h"
 #include "game/UnkTU50.h"
@@ -24,7 +26,6 @@
 #include "base/snd/SoundSlot.h"
 
 using base::global::CStrId;
-using base::global::StringPool;
 
 // ---- Shared declarations ----
 
@@ -53,42 +54,11 @@ struct UnkHandleTarget;
 // The eight sound groups (their bit numbers in a group mask).
 extern const s32 g_unk_710164a8ec[8];
 
-// CStrId::Reset on the file-path pool.
-struct UnkAudioPathId_ovb0015 {
-    base::global::StringPoolEntry* data;
+using UnkStrId_ovb0015 = UnkStringRef_710071faf4<&g_string_pool>;
+using UnkPathIdCopy_ovb0015 = UnkStringRef_710071faf4<&g_file_path_pool>;
 
-    void Reset() {
-        if (StringPool* pool = g_file_path_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_file_path_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
-// Ids and the counted resource as the copies see them (as src/game/CAudioComponent/fn_710071faf4.cpp):
-// the count is a plain member, and the pool's empty entry stays in a register across the increments.
-struct UnkIdData_ovb0015 {
-    u8 unk_0x0[0x8];
-    s32 ref_count;
-};
-
-template <base::global::StringPool** Pool>
-struct UnkId_ovb0015 {
-    UnkIdData_ovb0015* data;
-    UnkId_ovb0015(const UnkId_ovb0015& other) : data(other.data) {
-        if (&(*Pool)->empty != reinterpret_cast<base::global::StringPoolEntry*>(data))
-            ++data->ref_count;
-    }
-};
-using UnkStrId_ovb0015 = UnkId_ovb0015<&g_string_pool>;
-using UnkPathIdCopy_ovb0015 = UnkId_ovb0015<&g_file_path_pool>;
-
+// The counted resource as the copies see it (as src/game/CAudioComponent/fn_710071faf4.cpp): the count is a plain
+// member.
 struct UnkShared_ovb0015 {
     u8 unk_0x0[0x54];
     s32 ref_count;
@@ -134,7 +104,7 @@ struct UnkAudioSound_ovb0015 {
     s32 group;  // 0x8
     u8 pad_0xc[0x14];
     CStrId field_0x20;
-    UnkAudioPathId_ovb0015 field_0x28;
+    UnkResetPathId field_0x28;
     u32 field_0x30[3];
     u8 pad_0x3c[0x4];
     u32 field_0x40;
@@ -265,7 +235,7 @@ struct UnkAudioLink_ovb0015 {
     base::snd::SoundHandle handle;  // 0x0
     u8 pad_0x10[0x28];
     CStrId field_0x38;
-    UnkAudioPathId_ovb0015 field_0x40;
+    UnkResetPathId field_0x40;
     u8 pad_0x48[0x48];
     u8 field_0x90[0x18];  // the id pair (UnkIdPair)
     u8 pad_0xa8[0x1];

@@ -2,6 +2,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CInputComponent.h"
+#include "game/UnkElement_710119aee8.h"
 #include "game/UnkTU2732.h"
 #include "types.h"
 
@@ -23,22 +24,9 @@ struct UnkHeader_l19b09c {
           allocator(GetDefaultAllocator()), flags(flags) {}
 };
 
-struct UnkEntry_l19b09c {
-    u32 field_0x0;                 // 0x0
-    u32 field_0x4;                 // 0x4
-    u32 field_0x8;                 // 0x8
-    f32 field_0xc[32];             // 0xc
-    u32 field_0x8c;                // 0x8c
-
-    UnkEntry_l19b09c() : field_0x0(0), field_0x4(0), field_0x8(0), field_0x8c(0xfe) {
-        for (f32& value : field_0xc)
-            value = 0.0f;
-    }
-};
-
 struct UnkSingleton_l19b09c {
     UnkHeader_l19b09c header;       // 0x0
-    UnkEntry_l19b09c entries[60];   // 0x30
+    UnkElement_710119aee8 entries[60];  // 0x30
     u32 field_0x21f0;               // 0x21f0
     bool field_0x21f4;              // 0x21f4
     f32 field_0x21f8;               // 0x21f8

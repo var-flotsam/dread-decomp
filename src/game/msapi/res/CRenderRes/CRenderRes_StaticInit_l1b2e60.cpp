@@ -6,7 +6,6 @@
 #include "UnkClone.h"
 #include "base/UnkAtExit.h"
 #include "base/UnkResKey.h"
-#include "base/UnkResPathVec.h"
 #include "base/UnkResType.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -14,25 +13,16 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkTUInit.h"
 #include "game/msapi/res/CRenderRes.h"
+#include "game/msapi/res/UnkStatics_716e5543a0.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
 
-struct UnkResFactory;
-
-// This file's statics (laid out together by the compiler).
-struct UnkResStatics {
-    CFilePathStrId field_0x0;
-    CFilePathStrId field_0x8;
-    UnkResPathVec paths;  // 0x10
-    UnkResFactory* factory[1];  // 0x38: used by address only
-};
-
-// The unit's data: the header, then the statics above.
+// The unit's data: the header, then the statics.
 struct UnkRenderResTU {
     UnkTUHeader header;
     u8 pad_0x18[8];
-    UnkResStatics statics;  // 0x20
+    UnkStatics_716e5543a0 statics;  // 0x20
 };
 static_assert(__builtin_offsetof(UnkRenderResTU, statics) == 0x20, "");
 extern UnkRenderResTU g_unk_716e554380 __attribute__((visibility("hidden")));
@@ -119,7 +109,7 @@ void fn_71001b2e60() {
     UnkRenderResTU& tu = g_unk_716e554380;
     InitHeader(tu.header);
     fn_71001b122c();
-    fn_710009ec00(&g_unk_716e453ef0, &tu.statics.factory);
+    fn_710009ec00(&g_unk_716e453ef0, &tu.statics.field_0x38);
     {
         CFilePathStrId paths[3] = {
             CFilePathStrId("system/fx/textures_zdr/", true),

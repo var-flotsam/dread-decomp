@@ -12,6 +12,7 @@
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkStrIdHandleBox_7100ae986c.h"
 #include "game/UnkTU2677.h"
 #include "types.h"
 #include "base/UnkVtableList.h"
@@ -24,8 +25,6 @@ struct UnkSectionGroup_b0026;
 UnkSectionGroup_b0026* CBlackboard_CreateGroupWithNames(UnkBlackboardGroups_b0026* self, const CStrId& key, UnkNameList_b0026* list);
 class UnkKeyedSlots_b48a3;
 void fn_7101048280(UnkKeyedSlots_b48a3* self, const u64* key);
-struct UnkStrIdHandle;
-void fn_7100ae986c(UnkStrIdHandle* self, const CStrId& id);
 void fn_7101048940(void* groups, const CStrId& key);
 
 // The game manager's group table, after its blackboard.
@@ -54,15 +53,6 @@ int ExistsProps(lua_State* L) {
 }
 }  // namespace lua_bind
 
-// A string id handle (fn_7100ae986c) on the stack, its id released when it goes.
-struct UnkLuaIdHandle_ovb0073 : CStrId {
-    void* field_0x8;
-
-    explicit UnkLuaIdHandle_ovb0073(const CStrId& from) : CStrId(BuiltOutOfLine()) {
-        fn_7100ae986c(reinterpret_cast<UnkStrIdHandle*>(this), from);
-    }
-};
-
 // Whether the game blackboard's section (first argument) has the name (second argument).
 namespace lua_bind {
 int ExistsProp(lua_State* L) {
@@ -72,7 +62,7 @@ int ExistsProp(lua_State* L) {
     bool has = false;
     if (fn_71010c0270(L, "ss", &section, &name))
         has = fn_71010474f4(&manager->field_0x968, CStrId(section, true),
-                            UnkLuaIdHandle_ovb0073(CStrId(name, true)));
+                            UnkStrIdHandleBox_7100ae986c(CStrId(name, true)).get()->id);
     return fn_71010c0b40(L, "b", has);
 }
 

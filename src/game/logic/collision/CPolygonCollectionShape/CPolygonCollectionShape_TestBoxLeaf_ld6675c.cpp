@@ -4,6 +4,7 @@
 #include "game/UnkContact2D.h"
 #include "game/UnkTU109.h"
 #include "game/logic/collision/UnkColliderResult.h"
+#include "game/logic/collision/UnkContact2DArray_710012b2c0.h"
 #include "game/logic/collision/UnkHitQueryOf.h"
 #include "game/logic/collision/UnkPolygonLeafHit.h"
 #include "game/logic/collision/UnkPolygonTreeNode.h"
@@ -12,15 +13,6 @@
 
 struct UnkPolygon2D;
 struct UnkBox2D;
-
-// The contacts the edge test finds: the pair tests' UnkContactBuffer<2> (game/malloc.h declares it).
-struct UnkContactList_ld6675c {
-    u32 count;
-    u8 storage[2 * sizeof(UnkContact2D)];
-
-    const UnkContact2D* begin() const { return reinterpret_cast<const UnkContact2D*>(storage); }
-    const UnkContact2D* end() const { return begin() + count; }
-};
 
 bool fn_710012b2c0(const void* b, const UnkBox2D* a, UnkContactBuffer<2>* out, bool flag);
 
@@ -42,7 +34,7 @@ static inline u32 Report(UnkHitQueryOf<UnkPolygonLeafHit>* query, const UnkPolyg
 bool fn_7100d6675c(UnkLeafVisitor<UnkBox2D, bool>* visitor, const UnkTreeNode_d636d8* leaf) {
     const UnkPolygonTreeNode* node = reinterpret_cast<const UnkPolygonTreeNode*>(leaf);
     auto* self = reinterpret_cast<UnkPolygonLeafView<UnkBox2D, bool>*>(visitor);
-    UnkContactList_ld6675c found;
+    UnkContact2DArray_710012b2c0 found;
     found.count = 0;
     bool hit;
     {

@@ -11,6 +11,7 @@
 #include "game/CFloatingPropActingComponent.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkCollisionNode.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -28,25 +29,9 @@ using base::global::CStrId;
 
 extern u64 g_unk_710164af18;
 
-struct UnkSteamJetCollider_l899cb8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual u32 vf_0x58();
-    virtual void vf_0x60(u32 flags);
-};
-
 // The collider named `name` in `colliders`, or null.
-static inline UnkSteamJetCollider_l899cb8* ColliderNamed(UnkCollisionContainer* colliders, const CStrId& name) {
-    return reinterpret_cast<UnkSteamJetCollider_l899cb8*>(fn_71008640a4(colliders, &name));
+static inline UnkCollisionNode_ovb0107* ColliderNamed(UnkCollisionContainer* colliders, const CStrId& name) {
+    return reinterpret_cast<UnkCollisionNode_ovb0107*>(fn_71008640a4(colliders, &name));
 }
 
 struct UnkSteamJetWeakSpot_l899cb8 {
@@ -162,7 +147,7 @@ void fn_7100899cb8(UnkSteamJet_l899cb8* self, CBlackboard* blackboard) {
             if (auto* weak_spot = static_cast<UnkSteamJetWeakSpot_l899cb8*>(fn_710035379c(self->owner)))
                 weak_spot->field_0x3d = false;
             if (UnkCollisionContainer* colliders = self->owner->colliders) {
-                if (UnkSteamJetCollider_l899cb8* collider = ColliderNamed(colliders, CStrId("collision", true)))
+                if (UnkCollisionNode_ovb0107* collider = ColliderNamed(colliders, CStrId("collision", true)))
                     collider->vf_0x60(collider->vf_0x58() | 0x1000);
             }
         }

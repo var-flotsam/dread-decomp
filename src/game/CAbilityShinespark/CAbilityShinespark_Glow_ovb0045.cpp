@@ -5,6 +5,7 @@
 #include <math.h>
 
 #include "base/global/CStrId.h"
+#include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
@@ -25,6 +26,7 @@
 #include "game/UnkTypedValue.h"
 
 using base::global::CStrId;
+using base::math::CVector3D;
 using base::reflection::ReflectedObject;
 
 // ---- The glow: a pulse between two colours on the model updater ----
@@ -135,17 +137,9 @@ extern UnkPropertyEx<0x160> g_unk_71727594f8;  // "ExecutedCoolShinesparks"
 struct UnkShinespark_b56;
 struct UnkDirOut_b56;
 
-struct UnkSparkVec3_b0045 {
-    f32 x, y, z;
-    UnkSparkVec3_b0045(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkSparkVec3_b0045 operator+(const UnkSparkVec3_b0045& o) const {
-        return UnkSparkVec3_b0045(x + o.x, y + o.y, z + o.z);
-    }
-};
-
 struct UnkShinesparkCool_b0045 {
     u8 pad_0x0[0x3ac];
-    UnkSparkVec3_b0045 dir;  // 0x3ac
+    CVector3D dir;  // 0x3ac
     u8 pad_0x3b8[0x441 - 0x3b8];
     bool in_air;  // 0x441
     u8 pad_0x442[0x448 - 0x442];
@@ -161,7 +155,7 @@ static inline UnkSubId_7100fc4b34 SubId(UnkPropertyEx<0x160>& def, const CStrId&
 
 // Whether the direction held at +0x3ac, tilted up, is straight up (direction 1 of fn_710032f678).
 static inline bool AimsUp(UnkShinesparkCool_b0045* self) {
-    UnkSparkVec3_b0045 dir = self->dir + UnkSparkVec3_b0045(0.0f, 0.0f, 1.0f);
+    CVector3D dir = self->dir + CVector3D{0.0f, 0.0f, 1.0f};
     return fn_710032f678(reinterpret_cast<UnkShinespark_b56*>(self), reinterpret_cast<const UnkDirOut_b56*>(&dir)) == 1;
 }
 

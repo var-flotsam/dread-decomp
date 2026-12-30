@@ -7,6 +7,7 @@
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/GUI/MissionLogEntry.h"
 #include "game/UnkTU83.h"
 #include "game/GUI/UnkMissionLogRecords.h"
 #include "types.h"
@@ -67,38 +68,33 @@ using base::global::CStrId;
 
 struct UnkStruct_0x28;
 
-struct UnkMissionLogRecordRef_ovb0079 {
-    u32 field_0x0;
-    CStrId id;
-    u8 ids[0x28];
-};
-
 struct UnkMissionLogEntryRef_ovb0079 {
     union {
         struct {
             u32 key;
-            UnkMissionLogRecordRef_ovb0079 record;
+            GUI::MissionLogEntry record;
         } value;
         struct {
             u32* key;
-            UnkMissionLogRecordRef_ovb0079* record;
+            GUI::MissionLogEntry* record;
         } ref;
     };
     u32 state;
 
     u32* Key() { return state == 2 ? ref.key : &value.key; }
-    UnkMissionLogRecordRef_ovb0079* Record() { return state == 2 ? ref.record : &value.record; }
+    GUI::MissionLogEntry* Record() { return state == 2 ? ref.record : &value.record; }
 };
 
 UnkMissionLogEntryRef_ovb0079* fn_7100b5b158(UnkMissionLogEntryRef_ovb0079* self,
                                              UnkMissionLogEntryRef_ovb0079* other) {
     if (self != other) {
         *self->Key() = *other->Key();
-        UnkMissionLogRecordRef_ovb0079* src = other->Record();
-        UnkMissionLogRecordRef_ovb0079* dst = self->Record();
-        dst->field_0x0 = src->field_0x0;
-        dst->id = src->id;
-        fn_71000ce19c(reinterpret_cast<UnkStruct_0x28*>(dst->ids), reinterpret_cast<const UnkStruct_0x28*>(src->ids));
+        GUI::MissionLogEntry* src = other->Record();
+        GUI::MissionLogEntry* dst = self->Record();
+        dst->type = src->type;
+        dst->text = src->text;
+        fn_71000ce19c(reinterpret_cast<UnkStruct_0x28*>(&dst->captions),
+                      reinterpret_cast<const UnkStruct_0x28*>(&src->captions));
     }
     return self;
 }

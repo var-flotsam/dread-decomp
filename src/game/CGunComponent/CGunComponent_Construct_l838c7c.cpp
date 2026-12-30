@@ -13,6 +13,7 @@
 #include "game/CComponent.h"
 #include "game/CGunComponent.h"
 #include "game/UnkComponent.h"
+#include "game/UnkObject_7101a77dc8.h"
 #include "game/UnkTU101.h"
 #include "base/snd/SoundHandle.h"
 #include "types.h"
@@ -28,15 +29,6 @@ struct UnkGunCallback_l838c7c {
     void* field_0x0;
     void* object;
     bool (*callback)(void* object, bool value);
-};
-
-// Three pointer lists and a lock count behind a vtable of their own.
-struct UnkGunListeners_l838c7c {
-    void** vtable;
-    CRntVector<void*> added;    // 0x8
-    CRntVector<void*> removed;  // 0x30
-    CRntVector<void*> items;    // 0x58
-    s32 lock;                   // 0x80
 };
 
 // An animation track the gun watches: its class, no instance yet and no time.
@@ -88,7 +80,7 @@ struct UnkGunComponent_l838c7c : UnkBaseComponent {
     bool field_0x210;
     u8 pad_0x211[0x7];
     bool field_0x218;
-    UnkGunListeners_l838c7c listeners;  // 0x220
+    UnkObject_7101a77dc8 listeners;  // 0x220
     base::snd::SoundHandle sound;               // 0x2a8
     u8 field_0x2b8;
     u8 field_0x2b9;
@@ -156,10 +148,10 @@ void fn_7100838c7c(UnkSamusGun_ovb0070* gun) {
     self->field_0x218 = false;
 
     self->listeners.vtable = g_unk_7101a77dc8 + 2;
-    new (&self->listeners.added) CRntVector<void*>(0xf);
-    new (&self->listeners.removed) CRntVector<void*>(0xf);
-    new (&self->listeners.items) CRntVector<void*>(0xf);
-    self->listeners.lock = 0;
+    new (&self->listeners.field_0x8.pending_add) CRntVector<void*>(0xf);
+    new (&self->listeners.field_0x8.pending_remove) CRntVector<void*>(0xf);
+    new (&self->listeners.field_0x8.items) CRntVector<void*>(0xf);
+    self->listeners.field_0x8.lock = 0;
 
     self->sound = g_unk_7108b6c460;
     self->field_0x2b8 = 0;

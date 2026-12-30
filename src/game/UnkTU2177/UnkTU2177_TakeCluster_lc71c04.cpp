@@ -3,28 +3,16 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "game/UnkPoint2D_7100c71edc.h"
 #include "types.h"
 
-struct UnkNodePoint_lc71c04 {
-    f32 x;
-    f32 y;
-
-    UnkNodePoint_lc71c04() : x(0.0f), y(0.0f) {}
-    UnkNodePoint_lc71c04(const UnkNodePoint_lc71c04& o) : x(o.x), y(o.y) {}
-    UnkNodePoint_lc71c04& operator=(const UnkNodePoint_lc71c04& o) {
-        x = o.x;
-        y = o.y;
-        return *this;
-    }
-};
-
 struct UnkNode_lc71c04 {
-    UnkNodePoint_lc71c04 pos;  // 0x0
+    UnkPoint2D_7100c71edc pos;  // 0x0
     u32 field_0x8;
     f32 layer;    // 0xc
     void* owner;  // 0x10
     u32 field_0x18;
-    UnkNodePoint_lc71c04 field_0x1c;
+    UnkPoint2D_7100c71edc field_0x1c;
     bool visited;  // 0x24
     bool field_0x25;
 

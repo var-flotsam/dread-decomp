@@ -13,6 +13,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkShape_7100e4466c.h"
 #include "game/UnkTU2563.h"
 #include "game/UnkTU365.h"
 #include "types.h"
@@ -72,20 +73,6 @@ struct UnkMinimapDoors_le4466c {
     CRntSmallDictionary<CStrId, UnkDoorRecord_le4466c> doors;  // 0x6140
 };
 
-struct UnkRoomShape_le4466c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual bool Contains(const CVector2D* point);  // 0x50
-};
-
 struct UnkRoomOwner_le4466c {
     u8 pad_0x0[0x30];
     CStrId id;  // 0x30
@@ -95,7 +82,7 @@ struct UnkRoomTracker_le4466c {
     u8 pad_0x0[0x18];
     UnkRoomOwner_le4466c* owner;  // 0x18
     u8 pad_0x20[0x10];
-    UnkRoomShape_le4466c* shape;  // 0x30
+    UnkShape_7100e4466c* shape;  // 0x30
 };
 
 struct UnkRoomComponent_le4466c : ReflectedObject {
@@ -178,14 +165,14 @@ void fn_7100e4466c(UnkMinimapDoors_le4466c* self) {
         CStrId rightRoom;
         for (UnkRoomTracker_le4466c **t = trackers.begin(), **end = trackers.end(); t != end; ++t) {
             UnkRoomTracker_le4466c* tracker = *t;
-            UnkRoomShape_le4466c* shape = tracker->shape;
+            UnkShape_7100e4466c* shape = tracker->shape;
             if (!shape)
                 continue;
-            if (shape->Contains(&left)) {
+            if (shape->vf_0x50(&left)) {
                 leftRoom = tracker->owner->id;
                 it.current.Element().AddRoom(leftRoom);
             }
-            if (shape->Contains(&right)) {
+            if (shape->vf_0x50(&right)) {
                 rightRoom = tracker->owner->id;
                 it.current.Element().AddRoom(rightRoom);
             }

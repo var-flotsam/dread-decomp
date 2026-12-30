@@ -6,28 +6,8 @@
 #include "game/UnkTU1376.h"
 #include "game/UnkTU367.h"
 #include "game/UnkTU372.h"
+#include "game/navmesh/UnkNavMeshItem_0x124.h"
 #include "types.h"
-
-struct UnkLinkTarget_l2afcd8 {
-    u8 pad_0x0[0x10];
-    UnkWeakTarget* target;  // 0x10
-};
-
-struct UnkLink_l2afcd8 {
-    u64 field_0x0;
-    UnkLinkTarget_l2afcd8* link;  // 0x8
-    u8 pad_0x10[0x8];
-};
-
-struct UnkTile_l2afcd8 {
-    u8 pad_0x0[0x124];
-    u32 link_count;  // 0x124
-    u8 link_storage[sizeof(UnkLink_l2afcd8)];  // 0x128: room for the links, built in place as they are added
-
-    const UnkLink_l2afcd8* begin() const { return reinterpret_cast<const UnkLink_l2afcd8*>(link_storage); }
-    const UnkLink_l2afcd8* end() const { return begin() + link_count; }
-};
-static_assert(__builtin_offsetof(UnkTile_l2afcd8, link_storage) == 0x128, "UnkTile_l2afcd8 layout");
 
 // The members of a cell this function reads beyond game/UnkNavMeshCell.h's.
 struct UnkCellView_l2afcd8 {
@@ -35,7 +15,7 @@ struct UnkCellView_l2afcd8 {
     UnkNavMesh* mesh;  // 0x58
     u8 blocked;        // 0x60
     u8 pad_0x61[0x7];
-    UnkTile_l2afcd8* tile;  // 0x68
+    UnkNavMeshItem_0x124* tile;  // 0x68
 
     // The object that answers for the state of the cell's tile, or null.
     UnkQueryObj* Query() const { return tile ? fn_71002b37d8(tile) : nullptr; }
@@ -50,10 +30,10 @@ struct UnkEdgeView_l2afcd8 {
 };
 
 // Whether the link leads to a door that is locked.
-inline bool IsLocked_l2afcd8(const UnkLink_l2afcd8& link) {
-    if (!link.link || !link.link->target)
+static inline bool IsLocked_l2afcd8(const UnkNavMeshItemEntry& link) {
+    if (!link.handle || !link.handle->target)
         return false;
-    UnkDoorLock* door = fn_71002af860(link.link->target);
+    UnkDoorLock* door = fn_71002af860(link.handle->target);
     return door && fn_71008d0db4(reinterpret_cast<UnkDoorLife_l8d0250*>(door));
 }
 
@@ -92,8 +72,8 @@ bool fn_71002afcd8(UnkNavMeshCell* cell_, UnkNavMeshEdge* edge_, u32 flags) {
         }
     }
     if ((flags & 0x10) && open) {
-        if (const UnkTile_l2afcd8* tile = other->tile) {
-            for (const UnkLink_l2afcd8& link : *tile) {
+        if (UnkNavMeshItem_0x124* tile = other->tile) {
+            for (const UnkNavMeshItemEntry& link : tile->entries) {
                 if (IsLocked_l2afcd8(link)) {
                     open = false;
                     break;

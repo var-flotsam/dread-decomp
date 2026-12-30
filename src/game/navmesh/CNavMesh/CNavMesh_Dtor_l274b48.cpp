@@ -5,11 +5,10 @@
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntVector.h"
 #include "game/CGameObject.h"
-#include "game/UnkNavMeshCell.h"
 #include "game/UnkTU107.h"
-#include "game/UnkTU367.h"
-#include "game/UnkTU372.h"
 #include "game/navmesh/CNavMesh.h"
+#include "game/navmesh/UnkElement_71002af6a0.h"
+#include "game/navmesh/UnkElement_71002b3328.h"
 #include "types.h"
 
 struct UnkLinkGroups;
@@ -57,27 +56,11 @@ struct UnkNavTable_l274b48 {
     }
 };
 
-// A cell of the array at +0x290 (0x70 bytes).
-struct UnkNavCellSlot_l274b48 {
-    UnkNavMeshCell cell;
-    u8 pad[0x70 - sizeof(UnkNavMeshCell)];
-
-    ~UnkNavCellSlot_l274b48() { fn_71002af6a0(&cell); }
-};
-static_assert(sizeof(UnkNavCellSlot_l274b48) == 0x70, "UnkNavCellSlot_l274b48 layout");
-
-// An item of the array at +0x3d8 (0x208 bytes).
-struct UnkNavItemSlot_l274b48 {
-    u8 data[0x208];
-
-    ~UnkNavItemSlot_l274b48() { fn_71002b3328(reinterpret_cast<UnkNavMeshItem*>(data)); }
-};
-
 struct UnkNavMesh_l274b48 {
     void** vtable;
     u8 pad_0x8[0x8];
     u8 field_0x10[0x280];  // the link groups
-    base::global::CRntVector<UnkNavCellSlot_l274b48> cells;  // 0x290
+    base::global::CRntVector<UnkElement_71002af6a0> cells;  // 0x290
     base::global::CRntVector<u8> vertices;  // 0x2b8
     u32 field_0x2e0;
     UnkNavTable_l274b48<base::UnkKeyedVecArray<UnkClone_fn_710027e494>, ClearE494> field_0x2e8;
@@ -86,7 +69,7 @@ struct UnkNavMesh_l274b48 {
     UnkNavTable_l274b48<UnkNavLoadMaps_l274b48, fn_710027e818> field_0x360;
     UnkNavTable_l274b48<UnkNavTablesE93c, fn_710027e93c> field_0x388;
     base::global::CRntVector<u8> field_0x3b0;
-    base::global::CRntVector<UnkNavItemSlot_l274b48> items;  // 0x3d8
+    base::global::CRntVector<UnkElement_71002b3328> items;  // 0x3d8
     base::global::CRntVector<u8> tree;  // 0x400
 };
 static_assert(__builtin_offsetof(UnkNavMesh_l274b48, field_0x2e8) == 0x2e8, "UnkNavMesh_l274b48 layout");

@@ -10,7 +10,6 @@
 #include "base/UnkNamedRegistry.h"
 #include "base/UnkParallelFind.h"
 #include "base/UnkTunableLine.h"
-#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/animation/CBlendSpaceResource.h"
@@ -26,6 +25,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBlackboard.h"
 #include "game/UnkReadArg_b0026.h"
+#include "game/UnkSectionGroup_b0026.h"
 #include "game/UnkTU1648.h"
 #include "game/UnkTU80.h"
 #include "game/UnkTU83.h"
@@ -46,8 +46,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::UnkReflValue;
 
-using UnkNameSet_b0026 = base::global::CRntSmallDictionary<CStrId, CStrId>;
-
 // Releases the ids and empties the arrays (the storage is kept), testing the count first.
 static void ClearIfAny(UnkSectionArray_b0026* self) {
     if (self->count && self->keys) {
@@ -56,22 +54,6 @@ static void ClearIfAny(UnkSectionArray_b0026* self) {
     }
     self->count = 0;
 }
-
-// A named group of sections (created by fn_71010486bc): the names it takes sections under and
-// the sections it holds; a section's field_0x10 points at its group.
-struct UnkSectionGroup_b0026 {
-    CBlackboard* owner;
-    CStrId name;
-    UnkNameSet_b0026 names;          // 0x10
-    UnkSectionArray_b0026 sections;  // 0x38
-    bool field_0x60;
-
-    UnkSectionGroup_b0026(CBlackboard* owner_, const CStrId& name_)
-        : owner(owner_), name(name_), names(0xe), sections(0x15) {
-        field_0x60 = false;
-    }
-};
-static_assert(sizeof(UnkSectionGroup_b0026) == 0x68, "layout");
 
 // The groups by name.
 using UnkGroupMap_b0026 = base::global::CRntDictionary<CStrId, UnkSectionGroup_b0026*>;
@@ -439,8 +421,8 @@ struct UnkBlackboardWriting_b0026 {
 // Writes the group's blackboard to `file` with the group marked as the one being written; when it
 // is written, the group is unflagged.
 void fn_7101048b94(UnkSectionGroup_b0026* self, base::global::CRntFile* file) {
-    reinterpret_cast<UnkBlackboardWriting_b0026*>(self->owner)->writing = self;
-    auto* object = reinterpret_cast<base::reflection::ReflectedObject*>(self->owner);
+    reinterpret_cast<UnkBlackboardWriting_b0026*>(self->blackboard)->writing = self;
+    auto* object = reinterpret_cast<base::reflection::ReflectedObject*>(self->blackboard);
     UnkWriteContext_b0026 ctx;
     UnkWriteStack_b0026 stack;
     {
@@ -450,7 +432,7 @@ void fn_7101048b94(UnkSectionGroup_b0026* self, base::global::CRntFile* file) {
     UnkWriter_b0026 writer;
     InitRntFileWriterAndWriteHeader(reinterpret_cast<UnkVersionWriter_A1b71*>(&writer), file,
                   reinterpret_cast<UnkVersionEntry*>(const_cast<base::reflection::CClass*>(
-                      reinterpret_cast<base::reflection::ReflectedObject*>(self->owner)->refl_GetDynamicClass())));
+                      reinterpret_cast<base::reflection::ReflectedObject*>(self->blackboard)->refl_GetDynamicClass())));
     if (stack.count) {
         const UnkParseCallbacks* callbacks = &g_unk_71729fd068;
         ctx.callbacks.words[0] = callbacks->words[0];
@@ -465,7 +447,7 @@ void fn_7101048b94(UnkSectionGroup_b0026* self, base::global::CRntFile* file) {
                           static_cast<base::reflection::ReflectedObject*>(fn_71000edd0c(&writer))))
             self->field_0x60 = false;
     }
-    reinterpret_cast<UnkBlackboardWriting_b0026*>(self->owner)->writing = nullptr;
+    reinterpret_cast<UnkBlackboardWriting_b0026*>(self->blackboard)->writing = nullptr;
     for (u64 i = 0; i < stack.count; ++i) {
         fn_71000a1c60(&stack.entries[i].c);
         fn_71000a1c60(&stack.entries[i].b);

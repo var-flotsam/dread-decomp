@@ -15,6 +15,7 @@
 #include "game/UnkMeshListener.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkObject_71005452b4.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU39.h"
@@ -70,16 +71,10 @@ struct UnkSighting_l541974 {
     }
 };
 
-struct UnkSwitch_l541974 {
-    void** vtable;
-
-    void vf_0x20(bool on) { reinterpret_cast<void (*)(UnkSwitch_l541974*, bool)>(vtable[0x20 / 8])(this, on); }
-};
-
 struct UnkAlerts_l541974 {
-    UnkSwitch_l541974 first;
+    UnkObject_71005452b4 first;
     u8 pad_0x8[0xf8];
-    UnkSwitch_l541974 second;  // 0x100
+    UnkObject_71005452b4 second;  // 0x100
     u8 pad_0x108[0x2b8];
     UnkSighting_l541974 sighting;  // 0x3c0
     UnkSighting_l541974 saved;     // 0x3e0

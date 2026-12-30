@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharacterMovement.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkEmmyObject_0x29ee0.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkPath442.h"
@@ -56,13 +57,9 @@ struct UnkSettings_l55aaa0 {
     f32 narrow_length;  // 0x190
 };
 
-struct UnkSettingsSource_l55aaa0 {
-    void** vtable;
-
-    UnkSettings_l55aaa0* Get() {
-        return reinterpret_cast<UnkSettings_l55aaa0* (*)(UnkSettingsSource_l55aaa0*)>(vtable[0xd8 / 8])(this);
-    }
-};
+static inline UnkSettings_l55aaa0* Settings(UnkEmmyObject_0x29ee0* object) {
+    return reinterpret_cast<UnkSettings_l55aaa0*>(object->vf_0xd8());
+}
 
 struct UnkNarrowing_l55aaa0 {
     bool found;
@@ -70,7 +67,7 @@ struct UnkNarrowing_l55aaa0 {
     u32 grade;  // 0x8
     u32 field_0xc;
     CVector2D point;                      // 0x10
-    UnkSettingsSource_l55aaa0* settings;  // 0x18
+    UnkEmmyObject_0x29ee0* settings;      // 0x18
 
     void Set(u32 new_grade, f32 x, f32 y) {
         found = true;
@@ -175,7 +172,7 @@ void fn_710055aaa0(UnkEmmyAI_l55aaa0* self, bool skip_first, u32* out_grade) {
             fn_710055ae70(reinterpret_cast<UnkEmmyAI_l55ae70*>(self), next_cell, next_side, along > 0.0f, &next_length,
                           &next_grade_a, &next_grade_b, &next_end_cell, &next_end_side);
             more = false;
-            if (next_grade_b == 1 && next_length < self->narrowing.settings->Get()->narrow_length) {
+            if (next_grade_b == 1 && next_length < Settings(self->narrowing.settings)->narrow_length) {
                 after = 1;
                 grade_b = 1;
                 more = StepAcross(mesh, next_cell, next_side, along > 0.0f, reach, &cell, &side);

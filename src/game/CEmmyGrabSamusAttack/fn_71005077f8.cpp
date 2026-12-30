@@ -17,7 +17,9 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEmmyGrabSamusAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkEmmyAI2_b57a3.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkObject_710050cd98.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
 
@@ -132,16 +134,6 @@ struct UnkGrabId_b59a3 {
     }
 };
 
-struct UnkGrabAI_b59a3 {
-    void** vtable;
-    u8 pad_0x8[0x29ef0 - 0x8];
-    s32 field_0x29ef0;
-
-    const base::reflection::CType* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CType* (*)(UnkGrabAI_b59a3*)>(vtable[0])(this);
-    }
-};
-
 struct UnkGrabAttack_b59a3 {
     u8 pad_0x0[0x8];
     UnkActor* owner;
@@ -157,9 +149,10 @@ bool fn_710050a500(UnkGrabAttack_b59a3* self, const UnkGrabId_b59a3* id) {
     mask1.id = base::global::timeline::AllLayers().bits;
     bool sent = CAnimationComponent_SendActionToTrack(target, hash1, 0xf4061ff25a2163d6, &mode1, &g_action_blend_time_default, &g_anim_time_ref_start,
                               &mask1);
-    auto* ai = static_cast<UnkGrabAI_b59a3*>(self->owner->field_0x240);
+    auto* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
     // The gotos skip the declarations below, so they get no lifetime markers and keep slots of their own.
-    if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710053b934()) || ai->field_0x29ef0 != 0)
+    if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()) ||
+        reinterpret_cast<UnkEmmyAI2_b57a3*>(ai)->field_0x29ef0 != 0)
         goto plain;
     u64 hash;
     {
@@ -246,31 +239,16 @@ UnkStrId_71005077f8 CEmmyGrabSamusAttack_GetAnimIdOfGrabKind(u32 kind) {
     return ids[kind];
 }
 
-struct UnkKindSource_l50cd98 {
-    u8 pad_0x0[0x10];
-    u32 field_0x10;
-};
-
-struct UnkGrabAttack_l50cd98 {
-    u8 pad_0x0[0x38];
-    UnkKindSource_l50cd98* field_0x38;
-    u8 pad_0x40[0x6b4 - 0x40];
-    f32 field_0x6b4;
-    f32 field_0x6b8;
-    f32 field_0x6bc;
-    f32 field_0x6c0;
-};
-
 struct UnkEmmyGrabAttack_l50ed80;
 void CEmmyGrabSamusAttack_PlayGrabHandTwoRumble(UnkEmmyGrabAttack_l50ed80* self);
 
 void fn_710050cd98(UnkSelf_710050ccc8* self_) {
-    auto* self = reinterpret_cast<UnkGrabAttack_l50cd98*>(self_);
+    auto* self = reinterpret_cast<UnkObject_710050cd98*>(self_);
     self->field_0x6b4 = 0.0f;
     self->field_0x6b8 = -1.0f;
     self->field_0x6bc = -1.0f;
     self->field_0x6c0 = -1.0f;
-    u32 kind = self->field_0x38 ? self->field_0x38->field_0x10 : 14;
+    u32 kind = self->field_0x38 ? self->field_0x38->id : 14;
     UnkStrId_71005077f8 id = CEmmyGrabSamusAttack_BuildAnimationIdForKind(reinterpret_cast<UnkStruct_71005077f8*>(self), kind);
     StringPoolEntry* data = reinterpret_cast<StringPoolEntry*>(id.data);
     if (data != &g_string_pool->empty)

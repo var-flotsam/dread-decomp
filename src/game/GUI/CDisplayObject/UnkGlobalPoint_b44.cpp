@@ -6,28 +6,18 @@
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2747.h"
+#include "reflected/GUI/CDisplayObject.h"
 #include "types.h"
-
-// The placement fields read here.
-struct UnkGuiPlacement_b44a3 {
-    u8 pad_0x0[0x40];
-    f32 x;      // 0x40
-    f32 y;      // 0x44
-    f32 angle;  // 0x48
-    u8 pad_0x4c[8];
-    f32 scale_x;  // 0x54
-    f32 scale_y;  // 0x58
-};
 
 UnkVec2Result fn_71011cf0a8(UnkGuiDisplayObject* self, const UnkVec2Result& point) {
     UnkVec2Result r(point);
     if (self->field_0x183)
         fn_71011cee40(self);
-    UnkGuiPlacement_b44a3* p = reinterpret_cast<UnkGuiPlacement_b44a3*>(self);
-    f32 x = p->x + r.x;
-    f32 y = p->y + r.y;
-    r.x = x * p->scale_x;
-    r.y = y * p->scale_y;
+    const GUI::DisplayState* p = &reinterpret_cast<const GUI::CDisplayObject*>(self)->derived_state;
+    f32 x = p->position.x + r.x;
+    f32 y = p->position.y + r.y;
+    r.x = x * p->scale.x;
+    r.y = y * p->scale.y;
     // The turned point is dropped: the result is the unturned one.
     RotateVec2ByAngle(r, p->angle);
     return r;

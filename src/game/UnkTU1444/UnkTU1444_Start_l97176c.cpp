@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkObjectBlock_71002b57bc.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU1440.h"
 #include "game/UnkTU1444.h"
@@ -43,17 +44,6 @@ struct UnkOwner_l97176c {
     UnkAnimationComponent* animation;  // 0x220
     u8 pad_0x228[0x18];
     UnkAI_l97176c* ai;  // 0x240
-};
-
-// The stored object's working copy (fn_71002b57bc builds it, fn_71002b6094 destroys it).
-struct UnkPayload_l97176c {
-    u8 pad_0x0[0x38];
-    base::global::StringPoolEntry* name;  // 0x38
-    u8 pad_0x40[0xc0];
-
-    UnkPayload_l97176c() { fn_71002b57bc(Object()); }
-    ~UnkPayload_l97176c() { fn_71002b6094(Object()); }
-    UnkObject_0x100* Object() { return reinterpret_cast<UnkObject_0x100*>(this); }
 };
 
 // The state's bookkeeping, cleared on start.
@@ -100,11 +90,12 @@ void fn_710097176c(UnkState_l97176c* self) {
         if (movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_710095629c()) && movement->field_0x1b8)
             fn_71009719e0(self);
     }
-    UnkPayload_l97176c payload;
+    // The stored object's working copy.
+    UnkObjectBlock_71002b57bc payload;
     UnkTrackQuery query;
     if (self->hasStored)
         fn_71002b5c90(payload.Object(), &self->stored);
-    if (!self->hasStored || payload.name == &g_string_pool->empty) {
+    if (!self->hasStored || payload.field_0x38 == &g_string_pool->empty) {
         self->state.field_0x200 = true;
         self->state.field_0x201 = true;
         self->state.done = true;

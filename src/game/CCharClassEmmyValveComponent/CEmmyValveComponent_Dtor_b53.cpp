@@ -7,42 +7,15 @@
 // CCharClassEmmyValveComponent_b44.cpp) and frees the component.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkStrIdTable.h"
-#include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassEmmyValveComponent.h"
+#include "game/UnkBlackboardIdList.h"
 #include "game/UnkComponent.h"
 #include "types.h"
 
 extern char g_unk_7101a70788[];
 
 void fn_71007b4578(void* member);
-
-using base::global::StringPoolEntry;
-using base::global::StringPool;
-
-struct UnkValveRecord_b53 {
-    u64 field_0x0;
-    StringPoolEntry* field_0x8;  // CStrId
-    UnkOwnedStrIdTable field_0x10;
-};
-
-// fn_71007b4578's body, inlined into the deleting destructor.
-static inline void DestroyValveRecord_b53(UnkValveRecord_b53* self) {
-    self->field_0x10.~UnkOwnedStrIdTable();
-    if (StringPool* pool = g_string_pool) {
-        StringPoolEntry** id = &self->field_0x8;
-        if (*id && *id != &pool->empty) {
-            --(*id)->ref_count;
-            if ((*id)->ref_count == 0) {
-                StringPool_Release(pool, *id);
-                pool = g_string_pool;
-            }
-        }
-        *id = &pool->empty;
-    }
-}
 
 struct UnkEmmyValveHolderTag_b53;
 using UnkEmmyValveHolder_b53 = base::UnkValueHolder<UnkEmmyValveHolderTag_b53>;
@@ -76,8 +49,8 @@ struct UnkEmmyValveComponent_b53 {
 template <bool Inline>
 static inline void DestroyEmmyValve_b53(UnkEmmyValveComponent_b53* self) {
     self->vtable = g_unk_7101a70560 + 0x10;
-    if (Inline)
-        DestroyValveRecord_b53(reinterpret_cast<UnkValveRecord_b53*>(self->field_0x258));
+    if (Inline)  // fn_71007b4578's body, inlined into the deleting destructor
+        reinterpret_cast<UnkBlackboardIdList*>(self->field_0x258)->~UnkBlackboardIdList();
     else
         fn_71007b4578(self->field_0x258);
     DestroyHolder_b53(&self->holders[2]);

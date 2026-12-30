@@ -11,6 +11,7 @@
 #include "base/global/CStrId.h"
 #include "game/CGameManager/CTunableGameManager.h"
 #include "game/PropertyBag.h"
+#include "game/UnkBlock_7100fc41e4.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMainMenuSlots.h"
 #include "game/UnkSaveCommand_b0235.h"
@@ -30,39 +31,6 @@ struct UnkSaveProfile_lfc3cc0 {
     u8 pad_0x60[0x60];
     CRntString description;  // 0xc0
 };
-
-// A string built with a reserved size.
-struct UnkSizedString_lfc41e4 {
-    alignas(8) u8 storage[sizeof(CRntString)];
-
-    explicit UnkSizedString_lfc41e4(u32 size) {
-        fn_710007eba0(reinterpret_cast<UnkString_7100fc4b34*>(this), size);
-    }
-    ~UnkSizedString_lfc41e4() { reinterpret_cast<CRntString*>(this)->~CRntString(); }
-};
-
-// A zeroed text with the word that follows it.
-struct alignas(4) UnkSlotText_lfc41e4 {
-    u8 text[0x25];
-    u32 field_0x28;
-
-    UnkSlotText_lfc41e4() : field_0x28(0) { __builtin_memset(text, 0, sizeof(text)); }
-};
-
-// A save slot's data (game/UnkEntryData_b0235.h), as the constructor fills it.
-struct UnkSlotData_lfc41e4 {
-    bool used = false;
-    UnkSlotText_lfc41e4 field_0x4;
-    u8 field_0x30[0x16];
-    u8 field_0x48[7] __attribute__((aligned(8))) = {};
-    bool field_0x4f = true;
-    u8 field_0x50[0x1a] = {};
-    u8 field_0x6c[0x14] __attribute__((aligned(4))) = {};
-    UnkSizedString_lfc41e4 name{0};  // 0x80
-
-    UnkSlotData_lfc41e4() { __builtin_memset(field_0x30, 0, sizeof(field_0x30)); }
-};
-static_assert(sizeof(UnkSlotData_lfc41e4) == 0xb0, "UnkSlotData_lfc41e4 layout");
 
 struct UnkStruct_0x28;
 
@@ -107,14 +75,14 @@ static inline void AssignBag(PropertyBag* self, const PropertyBag* other) {
                   reinterpret_cast<const UnkStruct_0x28*>(&other->names));
 }
 
-static inline void AssignSlot(UnkMenuSaveSlot* slot, const PropertyBag* bag, const UnkSlotData_lfc41e4* data) {
+static inline void AssignSlot(UnkMenuSaveSlot* slot, const PropertyBag* bag, const UnkBlock_7100fc41e4* data) {
     AssignBag(reinterpret_cast<PropertyBag*>(slot->bag), bag);
     fn_7100e0552c(&slot->entry, data);
 }
 
 // Copies a slot's bag and data into the main menu's slot `index`.
 static inline void SetMenuSlot(UnkMainMenuMode* menu, u32 index, const PropertyBag* bag,
-                               const UnkSlotData_lfc41e4* data) {
+                               const UnkBlock_7100fc41e4* data) {
     switch (index) {
     case 0:
         AssignSlot(&menu->slot0, bag, data);
@@ -152,7 +120,7 @@ s32 fn_7100fc3cc0(UnkNoArg, UnkSaveCommand_b0235* command) {
             slot = 2;
         else
             slot = 0;
-        UnkSlotData_lfc41e4 data;
+        UnkBlock_7100fc41e4 data;
         SetMenuSlot(menu, slot, &bag, &data);
     }
     return 0;

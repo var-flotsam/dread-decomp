@@ -4,7 +4,9 @@
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkBillboardComponent_7100724408.h"
 #include "game/UnkCircle2D.h"
+#include "game/UnkHolder_1161_b43a2.h"
 #include "game/UnkTU1159.h"
 #include "game/UnkTU357.h"
 #include "game/UnkTU55.h"
@@ -12,6 +14,7 @@
 #include "game/UnkVec3Result.h"
 #include "game/UnkVec3fOps.h"
 #include "game/malloc.h"
+#include "reflected/CCharClassBillboardComponent.h"
 #include "types.h"
 #include "base/UnkCountedArray.h"
 
@@ -54,37 +57,9 @@ struct UnkShape_l724668 {
     f32 radius;  // 0xa8
 };
 
-struct UnkBillboardDef_l724668 {
-    virtual const base::reflection::CType* GetClass();
-    u8 pad_0x8[0x58];
-    f32 margin;  // 0x60
-};
-
-struct UnkBillboardItem_l724668 {
-    u8 pad_0x0[0xb8];
-    UnkUnit2560Element** keys;  // 0xb8
-    u32 keyCount;                // 0xc0
-    u8 pad_0xc4[0x84];
-};
-static_assert(sizeof(UnkBillboardItem_l724668) == 0x148, "UnkBillboardItem_l724668 layout");
-
-struct UnkBillboardSetData_l724668 {
-    u8 pad_0x0[0x10];
-    UnkBillboardDef_l724668* def;  // 0x10
-    u8 pad_0x18[0x38];
-    UnkBillboardItem_l724668* items;  // 0x50
-    u8 pad_0x58[0xb8];
-    s32 count;  // 0x110
-};
-
-struct UnkBillboardSet_l724668 {
-    u8 pad_0x0[0x10];
-    UnkBillboardSetData_l724668* data;  // 0x10
-};
-
 struct UnkBillboardCollision_l724668 {
     u8 pad_0x0[0x130];
-    UnkBillboardSet_l724668* billboards;  // 0x130
+    UnkBillboardComponentRef_7100724408* billboards;  // 0x130
 };
 
 struct UnkQuery_l724668 {
@@ -150,23 +125,24 @@ UnkQueryResult_l724668 fn_7100724668(UnkBillboardCollision_l724668* self, UnkQue
         shapeCircle.radius = size;
     }
     UnkCircle2D keyCircle = {0.0f, 0.0f, 0.0f};
-    UnkBillboardDef_l724668* def = self->billboards->data->def;
-    UnkBillboardDef_l724668* billboard = fn_710009d50c(def->GetClass(), fn_710072be34()) ? def : nullptr;
-    keyCircle.radius = billboard->margin;
+    base::reflection::ReflectedObject* def = self->billboards->field_0x10->field_0x10;
+    auto* billboard = reinterpret_cast<CCharClassBillboardComponent*>(
+        fn_710009d50c(def->refl_GetDynamicClass(), fn_710072be34()) ? def : nullptr);
+    keyCircle.radius = billboard->fBillboardRadius;
 
-    UnkBillboardSetData_l724668* data = self->billboards->data;
-    UnkBillboardItem_l724668* item = nullptr;
-    if (data->count > index) {
-        if (data->items)
-            item = &data->items[index];
+    UnkBillboardComponent_7100724408* data = self->billboards->field_0x10;
+    UnkHolder_1161_b43a2* item = nullptr;
+    if (data->iNumGroups > index) {
+        if (data->field_0x50)
+            item = &data->field_0x50[index];
     }
-    if (item->keyCount == 0)
+    if (item->items.count == 0)
         return 2;
 
     UnkContactPoint_l724668 best = UnkContactPoint_l724668();
     f32 bestDist = 3.4028235e38f;
-    for (u64 i = 0; i < item->keyCount; ++i) {
-        UnkUnit2560Element* key = item->keys[i];
+    for (u64 i = 0; i < item->items.count; ++i) {
+        auto* key = static_cast<UnkUnit2560Element*>(item->items.data[i]);
         if (key && !fn_7100744e1c(key))
             continue;
         {

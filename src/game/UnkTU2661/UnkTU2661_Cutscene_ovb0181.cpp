@@ -9,6 +9,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CSceneComponent.h"
+#include "game/UnkElement_7101068980.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU253.h"
 #include "game/UnkTU2661.h"
@@ -184,28 +185,16 @@ struct UnkSceneObject_b0181 {
     u8 field_0x10[0x8];  // what the render pool names the node after (fn_7100b74b9c)
 };
 
-// An entry (0x18 bytes) that owns a scene node: dropped from the render manager when destroyed.
-struct UnkNodeEntry_b0181 {
-    UnkSceneObject_b0181* owner;
-    u32 field_0x8;
-    u32 field_0xc;
-    UnkSceneNode* node;  // 0x10
-
-    UnkNodeEntry_b0181(UnkNodeEntry_b0181&& other) = default;
-    ~UnkNodeEntry_b0181() {
-        fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(node), 0);
-        node = nullptr;
-    }
-};
-
+struct UnkNodeEntry_b0181;
 UnkSceneNode* fn_7100b74b9c(UnkRenderPool* pool, void* name, UnkSceneNode** out, const CStrId* id);
 
 // Appends an entry whose node the render pool creates for the owner, and returns it.
-UnkNodeEntry_b0181* fn_7101068980(base::global::CRntVector<UnkNodeEntry_b0181>* self, UnkSceneObject_b0181* owner,
-                                  const u32* a, const u32* b) {
+UnkElement_7101068980* fn_7101068980(base::global::CRntVector<UnkNodeEntry_b0181>* self_, UnkSceneObject_b0181* owner,
+                                     const u32* a, const u32* b) {
+    auto* self = reinterpret_cast<base::global::CRntVector<UnkElement_7101068980>*>(self_);
     u32 n = self->count;
     u32 new_capacity;
-    UnkNodeEntry_b0181* end;
+    UnkElement_7101068980* end;
     if (n == self->capacity) {
         if (self->step == 0)
             goto hang;
@@ -213,14 +202,14 @@ UnkNodeEntry_b0181* fn_7101068980(base::global::CRntVector<UnkNodeEntry_b0181>* 
         if ((s32)n >= (s32)new_capacity)
             goto hang;
         if (n < new_capacity) {
-            UnkNodeEntry_b0181* p = static_cast<UnkNodeEntry_b0181*>(
-                self->allocator->Allocate((u64)new_capacity * sizeof(UnkNodeEntry_b0181), 8, self->flags));
+            UnkElement_7101068980* p = static_cast<UnkElement_7101068980*>(
+                self->allocator->Allocate((u64)new_capacity * sizeof(UnkElement_7101068980), 8, self->flags));
             if (self->data) {
-                UnkNodeEntry_b0181* src = self->data;
-                UnkNodeEntry_b0181* dst = p;
+                UnkElement_7101068980* src = self->data;
+                UnkElement_7101068980* dst = p;
                 for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
-                    new (dst) UnkNodeEntry_b0181(static_cast<UnkNodeEntry_b0181&&>(*src));
-                    src->~UnkNodeEntry_b0181();
+                    new (dst) UnkElement_7101068980(static_cast<UnkElement_7101068980&&>(*src));
+                    src->~UnkElement_7101068980();
                 }
                 self->allocator->Free(self->data);
             }
@@ -230,10 +219,10 @@ UnkNodeEntry_b0181* fn_7101068980(base::global::CRntVector<UnkNodeEntry_b0181>* 
         }
     }
     {
-        UnkNodeEntry_b0181* entry = &self->data[n];
+        UnkElement_7101068980* entry = &self->data[n];
         u32 first = *a;
         u32 second = *b;
-        entry->owner = owner;
+        entry->field_0x0 = owner;
         entry->field_0x8 = first;
         entry->field_0xc = second;
         UnkRenderManager* manager = g_unk_7101d47300;

@@ -26,7 +26,7 @@ struct UnkPoint_l290b20 {
 
     UnkPoint_l290b20() : x(0.0f), y(0.0f) {}
     UnkPoint_l290b20(const UnkPoint_l290b20& other) : x(other.x), y(other.y) {}
-    UnkPoint_l290b20& operator=(const CVector2D& v) {
+    UnkPoint_l290b20& operator=(CVector2D v) {
         x = v.x;
         y = v.y;
         return *this;
@@ -100,7 +100,7 @@ inline bool IsClose_l290b20(const CVector2D& a, const CVector2D& b) {
 }
 
 // The unit direction from one point to another; zero when they are the same.
-static inline CVector2D Direction_l290b20(const CVector2D& from, const CVector2D& to) {
+inline CVector2D Direction_l290b20(const CVector2D& from, const CVector2D& to) {
     CVector2D direction = to - from;
     f32 length = Length(direction);
     if (length != 0.0f)
@@ -115,8 +115,8 @@ void fn_7100290b20(UnkNoArg, UnkPart_l291390* part, base::UnkVtableList<UnkNode3
     auto* turning = reinterpret_cast<UnkJoinList_l290b20*>(b);
     auto* straight = reinterpret_cast<UnkJoinList_l290b20*>(c);
     for (auto* link = reinterpret_cast<UnkLinkNode_l290b20*>(a->head); link; link = link->next) {
-        UnkJoin_l290b20 join;
         const UnkPolygon2D* end = outline->polygons + outline->count;
+        UnkJoin_l290b20 join;
         for (const UnkPolygon2D* polygon = outline->polygons; polygon != end; ++polygon) {
             GetDefaultAllocator();
             for (u32 i = 0; i < polygon_edges::EdgeCount(polygon); ++i) {

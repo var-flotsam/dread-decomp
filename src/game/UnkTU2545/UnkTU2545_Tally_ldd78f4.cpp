@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include "base/UnkStrIdPathRecord_b48.h"
 
+#include "game/UnkAssetLink_7100027464.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
 #include "game/UnkGuiTextFromString.h"
@@ -12,23 +13,15 @@
 #include "game/UnkTU0.h"
 #include "game/UnkTU2545.h"
 #include "game/UnkTU2747.h"
-#include "game/UnkTU32.h"
 #include "game/UnkTU58.h"
 #include "game/sound/CSoundManager.h"
 #include "types.h"
 
 struct UnkPanel_b0277;
-struct UnkIdPair;
 struct UnkDropTarget;
 using UnkGuiObj = UnkGuiDisplayObject;
 
 extern UnkStrIdPathRecord_b48 g_unk_71727bdfa8 __attribute__((visibility("hidden")));
-
-struct UnkTallyIds_ldd78f4 {
-    UnkStrIdPathRecord_b48 record;
-    UnkTallyIds_ldd78f4(const UnkStrIdPathRecord_b48* src) { fn_7100027464(&record, src); }
-    ~UnkTallyIds_ldd78f4() { fn_7100026f70(reinterpret_cast<UnkIdPair*>(this)); }
-};
 
 struct UnkTallyRow_ldd78f4 {
     UnkGuiObj* label;  // the row's remaining time
@@ -120,7 +113,7 @@ void fn_7100dd78f4(UnkTally_ldd78f4* self, f32 dt) {
         }
         if (ticked) {
             UnkDropTarget* target = g_unk_7101d47318;
-            UnkTallyIds_ldd78f4 ids(&g_unk_71727bdfa8);
+            UnkAssetLink_7100027464 ids(&g_unk_71727bdfa8);
             CSoundManager_PlayPresetFromIdPath(target, reinterpret_cast<const UnkStrIdPathPair*>(&ids), nullptr, false);
         }
     }

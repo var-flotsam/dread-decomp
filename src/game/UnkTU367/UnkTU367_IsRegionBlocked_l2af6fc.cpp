@@ -5,34 +5,14 @@
 #include "game/UnkTU1376.h"
 #include "game/UnkTU367.h"
 #include "game/UnkTU372.h"
+#include "game/navmesh/UnkNavMeshItem_0x124.h"
 #include "types.h"
-
-struct UnkLinkTarget_l2af6fc {
-    u8 pad_0x0[0x10];
-    UnkWeakTarget* target;  // 0x10
-};
-
-struct UnkLink_l2af6fc {
-    u64 field_0x0;
-    UnkLinkTarget_l2af6fc* link;  // 0x8
-    u8 pad_0x10[0x8];
-};
-
-struct UnkTile_l2af6fc {
-    u8 pad_0x0[0x124];
-    u32 link_count;  // 0x124
-    u8 link_storage[sizeof(UnkLink_l2af6fc)];  // 0x128: room for the links, built in place as they are added
-
-    const UnkLink_l2af6fc* begin() const { return reinterpret_cast<const UnkLink_l2af6fc*>(link_storage); }
-    const UnkLink_l2af6fc* end() const { return begin() + link_count; }
-};
-static_assert(__builtin_offsetof(UnkTile_l2af6fc, link_storage) == 0x128, "UnkTile_l2af6fc layout");
 
 struct UnkRegionView_l2af6fc {
     u8 pad_0x0[0x60];
     u8 blocked;  // 0x60
     u8 pad_0x61[0x7];
-    UnkTile_l2af6fc* tile;  // 0x68
+    UnkNavMeshItem_0x124* tile;  // 0x68
 
     // `result`, or whether the tile's query object is in `state`; false without one.
     bool TileInState(bool result, u32 state) const {
@@ -46,10 +26,10 @@ struct UnkRegionView_l2af6fc {
 };
 
 // Whether the link leads to a door that is locked.
-inline bool IsLocked_l2af6fc(const UnkLink_l2af6fc& link) {
-    if (!link.link || !link.link->target)
+static inline bool IsLocked_l2af6fc(const UnkNavMeshItemEntry& link) {
+    if (!link.handle || !link.handle->target)
         return false;
-    UnkDoorLock* door = fn_71002af860(link.link->target);
+    UnkDoorLock* door = fn_71002af860(link.handle->target);
     return door && fn_71008d0db4(reinterpret_cast<UnkDoorLife_l8d0250*>(door));
 }
 
@@ -65,8 +45,8 @@ bool fn_71002af6fc(UnkRegion_710027a41c* region_, u32 flags) {
         if (!result && (flags & 8))
             result = region->TileInState(result, 2);
         if (!result && (flags & 0x10)) {
-            if (const UnkTile_l2af6fc* tile = region->tile) {
-                for (const UnkLink_l2af6fc& link : *tile) {
+            if (UnkNavMeshItem_0x124* tile = region->tile) {
+                for (const UnkNavMeshItemEntry& link : tile->entries) {
                     if (IsLocked_l2af6fc(link)) {
                         result = true;
                         break;

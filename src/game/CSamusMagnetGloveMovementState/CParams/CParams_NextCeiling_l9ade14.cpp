@@ -5,6 +5,7 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/UnkPolygon2D.h"
+#include "game/UnkObject_71009ade14.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU109.h"
 #include "game/logic/collision/UnkPolygonShape_ee29a0.h"
@@ -45,26 +46,6 @@ static inline UnkSegment2D PrevEdge(const UnkPolygon2D* polygon, u32 i) {
     return UnkSegment2D(first.start, first.start);
 }
 
-struct UnkMagnetShape_l9ade14 {
-    u8 pad_0x0[0x158];
-    UnkPolygonShape_ee29a0* collection;
-};
-
-struct UnkMagnetFloor_l9ade14 {
-    u8 pad_0x0[0x10];
-    UnkMagnetShape_l9ade14* shape;
-};
-
-struct UnkMagnetState_l9ade14 {
-    u8 pad_0x0[0x1d0];
-    CVector2D start;  // 0x1d0
-    CVector2D end;    // 0x1d8
-    u8 pad_0x1e0[4];
-    u32 handle;  // 0x1e4: polygon index in the high half, edge index in the low one
-    u8 pad_0x1e8[8];
-    UnkMagnetFloor_l9ade14* floor;  // 0x1f0
-};
-
 // The request to act on the next surface, an ActionInsertRequest to the callers.
 struct UnkMagnetSurface_l9ade14 {
     s64 action;
@@ -80,13 +61,16 @@ static inline bool Near(f32 value, f32 target) {
     return value - 0.001f <= target && value + 0.001f >= target;
 }
 
-bool fn_71009ade14(UnkMagnetState_l9ade14* self, const CVector2D* dir, UnkMagnetSurface_l9ade14* surface,
+struct UnkMagnetState_l9ade14;
+
+bool fn_71009ade14(UnkMagnetState_l9ade14* state, const CVector2D* dir, UnkMagnetSurface_l9ade14* surface,
                    u32* outHandle) {
-    UnkPolygonShape_ee29a0* collection = self->floor->shape->collection;
+    UnkObject_71009ade14* self = reinterpret_cast<UnkObject_71009ade14*>(state);
+    UnkPolygonShape_ee29a0* collection = self->field_0x1f0->field_0x10->field_0x158;
     UnkPolygonShape_ee29a0* polygons = collection && collection->Kind() == 16 ? collection : nullptr;
     UnkPolygon2D* polygon = reinterpret_cast<UnkPolygon2D*>(
-        ResolveHandleToPoolSlot(reinterpret_cast<UnkPool_0x48*>(&polygons->field_0xa8), self->handle));
-    u32 index = (u16)self->handle;
+        ResolveHandleToPoolSlot(reinterpret_cast<UnkPool_0x48*>(&polygons->field_0xa8), self->field_0x1e4));
+    u32 index = (u16)self->field_0x1e4;
 
     UnkSegment2D seg;
     seg.start.x = 0.0f;
@@ -111,14 +95,14 @@ bool fn_71009ade14(UnkMagnetState_l9ade14* self, const CVector2D* dir, UnkMagnet
     if (vertical >= 0.0f)
         return false;
 
-    f32 selfMid = (self->start.y + self->end.y) * 0.5f;
+    f32 selfMid = (self->field_0x1d0.y + self->field_0x1d8.y) * 0.5f;
     f32 segMid = (seg.start.y + seg.end.y) * 0.5f;
     if (Near(vertical, -1.0f))
         surface->action = selfMid < segMid ? (s64)0xcd689c62224cd1f9ULL : (s64)0x022b946302af74ceULL;
     else
         surface->action = selfMid < segMid ? (s64)0x794c92cd300789fbULL : (s64)0xdf6388e1f98e5a60ULL;
     surface->flags |= 1;
-    *outHandle = (self->handle >> 16) << 16 |
+    *outHandle = (self->field_0x1e4 >> 16) << 16 |
                  (u16)fn_710011884c(polygon, index,
                                     reinterpret_cast<const UnkVec2Result*>(dir));
     return true;

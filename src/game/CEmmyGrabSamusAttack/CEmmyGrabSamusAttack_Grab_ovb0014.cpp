@@ -28,12 +28,15 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/GetOrGrowOwnedListAt.h"
 #include "game/UnkActor.h"
+#include "game/UnkEmmyGrabSamusAttack.h"
 #include "game/UnkFadeColor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGrabAnswer_ovb0014.h"
 #include "game/UnkGrabVec_b58a3.h"
 #include "game/UnkKraidCreatureVec.h"
 #include "game/UnkNavMeshCell.h"
+#include "game/UnkObject_710050cd98.h"
+#include "game/UnkPlayerObject.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSceneObject.h"
 #include "game/UnkStrId_71005077f8.h"
@@ -50,6 +53,7 @@
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CCameraComponent.h"
+#include "reflected/CLifeComponent.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -59,29 +63,14 @@ struct UnkStruct_71005077f8;
 struct UnkGrabAttack_b59a3;
 struct UnkGrabId_b59a3;
 
-struct UnkKindSource_ovb0014 {
-    u8 pad_0x0[0x10];
-    u32 field_0x10;
-};
-
-struct UnkGrabAttack_ovb0014 {
-    u8 pad_0x0[0x38];
-    UnkKindSource_ovb0014* field_0x38;
-    u8 pad_0x40[0x6b4 - 0x40];
-    f32 field_0x6b4;
-    f32 field_0x6b8;
-    f32 field_0x6bc;
-    f32 field_0x6c0;
-};
-
 // Resets the grab timers and sends the id of the current kind (14 without a kind source) unless it is
 // the empty id, then releases it.
-static inline void ResetAndSend(UnkGrabAttack_ovb0014* self) {
+static inline void ResetAndSend(UnkObject_710050cd98* self) {
     self->field_0x6b4 = 0.0f;
     self->field_0x6b8 = -1.0f;
     self->field_0x6bc = -1.0f;
     self->field_0x6c0 = -1.0f;
-    u32 kind = self->field_0x38 ? self->field_0x38->field_0x10 : 14;
+    u32 kind = self->field_0x38 ? self->field_0x38->id : 14;
     UnkStrId_71005077f8 id = CEmmyGrabSamusAttack_BuildAnimationIdForKind(reinterpret_cast<UnkStruct_71005077f8*>(self), kind);
     StringPoolEntry* data = id.data;
     if (data != &g_string_pool->empty)
@@ -97,8 +86,10 @@ static inline void ResetAndSend(UnkGrabAttack_ovb0014* self) {
     }
 }
 
+struct UnkGrabAttack_ovb0014;
+
 void CEmmyGrabSamusAttack_ResetTimersAndSendKindAnim(UnkGrabAttack_ovb0014* self) {
-    ResetAndSend(self);
+    ResetAndSend(reinterpret_cast<UnkObject_710050cd98*>(self));
 }
 
 struct UnkGrabFx4_b61;
@@ -117,7 +108,7 @@ struct UnkGrabAttack2_ovb0014 {
 };
 
 void fn_710050c914(UnkGrabAttack2_ovb0014* self) {
-    ResetAndSend(reinterpret_cast<UnkGrabAttack_ovb0014*>(self));
+    ResetAndSend(reinterpret_cast<UnkObject_710050cd98*>(self));
     self->field_0x6b1 = false;
     fn_710050afd0(reinterpret_cast<UnkGrabFx4_b61*>(self), &g_unk_71726de598);
     auto* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
@@ -151,7 +142,7 @@ static inline UnkGrabVec_b58a3 Dir(const base::math::Matrix44& m) {
 }
 
 void fn_710050ef1c(UnkGrabAttack3_ovb0014* self) {
-    ResetAndSend(reinterpret_cast<UnkGrabAttack_ovb0014*>(self));
+    ResetAndSend(reinterpret_cast<UnkObject_710050cd98*>(self));
     UnkActor* owner = self->owner;
     fn_7100daeb50(g_unk_71726af0a8, 1, Addr(Pos(owner)),
                   Addr(Dir(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38)))));
@@ -180,7 +171,7 @@ struct UnkEmmyAI_ovb0014 : UnkReflObjectD8_ovb0014 {
 };
 
 void fn_710050e384(UnkGrabAttack2_ovb0014* self) {
-    ResetAndSend(reinterpret_cast<UnkGrabAttack_ovb0014*>(self));
+    ResetAndSend(reinterpret_cast<UnkObject_710050cd98*>(self));
     self->field_0x6b1 = false;
     fn_710050afd0(reinterpret_cast<UnkGrabFx4_b61*>(self), &g_unk_71726de5a0);
     auto* ai = static_cast<UnkEmmyAI_ovb0014*>(self->owner->field_0x240);
@@ -207,7 +198,7 @@ struct UnkGrabAttack7_ovb0014 {
 };
 
 void fn_710050d510(UnkGrabAttack7_ovb0014* self) {
-    ResetAndSend(reinterpret_cast<UnkGrabAttack_ovb0014*>(self));
+    ResetAndSend(reinterpret_cast<UnkObject_710050cd98*>(self));
     auto* object = static_cast<UnkEmmyAI_ovb0014*>(self->owner->field_0x240);
     UnkEmmyAI_ovb0014* ai = nullptr;
     if (object && fn_710009d50c(object->vf_0x0(), fn_710053b934()))
@@ -273,13 +264,13 @@ void CEmmyGrabSamusAttack_UpdateEffectsFromCountdown(UnkGrabSm_b61* sm) {
 
 struct UnkGrabKindAttack_ovb0014 {
     u8 pad_0x0[0x38];
-    UnkKindSource_ovb0014* field_0x38;
+    UnkGrabState_l507d24* field_0x38;
 };
 
 void fn_710050af84(UnkGrabKindAttack_ovb0014* self) {
     if (!self->field_0x38)
         return;
-    switch (self->field_0x38->field_0x10) {
+    switch (self->field_0x38->id) {
     case 1:
         fn_710050afd0(reinterpret_cast<UnkGrabFx4_b61*>(self), &g_unk_71726de598);
         break;
@@ -457,21 +448,6 @@ struct UnkPlayer;
 struct UnkOwner;
 struct UnkGrabAttack_b58a3;
 
-struct UnkGrabPart_ovb0014 {
-    void** vtable;
-    u8 pad_0x8[0x54];
-    bool field_0x5c;
-
-    void vf_0x180(u32 a, u32 b) {
-        reinterpret_cast<void (*)(UnkGrabPart_ovb0014*, u32, u32)>(vtable[0x180 / 8])(this, a, b);
-    }
-};
-
-struct UnkGrabPlayer_ovb0014 {
-    u8 pad_0x0[0x1c0];
-    UnkGrabPart_ovb0014* field_0x1c0;
-};
-
 struct UnkGrabAttack10_ovb0014 {
     u8 pad_0x0[0x8];
     UnkActor* owner;  // 0x8
@@ -487,9 +463,9 @@ void fn_710050c06c(UnkGrabAttack10_ovb0014* self) {
     void* target = fn_7100defcd4(g_unk_7101d47310);
     if (target != player &&
         !fn_7100df34c8(g_unk_7101d47310, nullptr, nullptr, nullptr, nullptr, true, false)) {
-        UnkGrabPart_ovb0014* part = reinterpret_cast<UnkGrabPlayer_ovb0014*>(fn_7100dec788(g_unk_7101d47310))->field_0x1c0;
-        if (!part->field_0x5c)
-            part->vf_0x180(0, 0);
+        CLifeComponent* life = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))->field_0x1c0;
+        if (!life->bCurrentLifeLocked)
+            reinterpret_cast<UnkPlayerObject*>(life)->vf_0x180(0, 0);
         fn_7100507d24(reinterpret_cast<UnkGrabAttack_b58a3*>(self));
         return;
     }

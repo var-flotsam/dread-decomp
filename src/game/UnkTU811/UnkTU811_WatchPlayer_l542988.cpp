@@ -9,6 +9,7 @@
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkEmmyObject_0x29ee0.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU811.h"
 #include "types.h"
@@ -93,19 +94,15 @@ struct UnkSettings_l542988 {
     bool discharges;    // 0x1de
 };
 
-struct UnkSettingsSource_l542988 {
-    void** vtable;
-
-    UnkSettings_l542988* Get() {
-        return reinterpret_cast<UnkSettings_l542988* (*)(UnkSettingsSource_l542988*)>(vtable[0xd8 / 8])(this);
-    }
-};
+static inline UnkSettings_l542988* Settings(UnkEmmyObject_0x29ee0* object) {
+    return reinterpret_cast<UnkSettings_l542988*>(object->vf_0xd8());
+}
 
 struct UnkEmmyAI_l542988 {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
     u8 pad_0x38[0x29ee0 - 0x38];
-    UnkSettingsSource_l542988* settings;  // 0x29ee0
+    UnkEmmyObject_0x29ee0* settings;  // 0x29ee0
     u8 pad_0x29ee8[0x29f14 - 0x29ee8];
     bool discharging;  // 0x29f14
     u8 pad_0x29f15[0x29f1c - 0x29f15];
@@ -183,9 +180,9 @@ void fn_7100542988(UnkEmmyAI_l542988* self, f32 dt) {
             (spread < tracker.loose_spread && tracker.loose_time > tracker.max_loose_time)) {
             self->stays_put = stays_put = true;
             if (!has_vantage) {
-                if (self->settings->Get()->uses_vantage && fn_7100544198(reinterpret_cast<UnkEmmyAI_l544198*>(self)))
+                if (Settings(self->settings)->uses_vantage && fn_7100544198(reinterpret_cast<UnkEmmyAI_l544198*>(self)))
                     return;
-                if (self->settings->Get()->discharges)
+                if (Settings(self->settings)->discharges)
                     self->discharging = true;
                 return;
             }

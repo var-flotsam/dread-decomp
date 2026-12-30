@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
+#include "game/UnkObject_71006dd8a4.h"
 #include "game/UnkTU55.h"
 #include "types.h"
 
@@ -57,21 +58,11 @@ struct UnkVulkranPatterns_l6dd3f8 {
     u32 count;  // 0x698
 };
 
-struct UnkVulkranTarget_l6dd3f8 {
-    void** vtable;
-    u8 pad_0x8[0x68];
-    u8 field_0x70[0xc];
-
-    Vector3 vf_0x280() {
-        return reinterpret_cast<Vector3 (*)(UnkVulkranTarget_l6dd3f8*)>(vtable[0x280 / 8])(this);
-    }
-};
-
 struct UnkVulkranOwner_l6dd3f8 {
     u8 pad_0x0[0x38];
     Matrix44 transform;  // 0x38
     u8 pad_0x78[0x1a0];
-    UnkVulkranTarget_l6dd3f8* target;  // 0x218
+    UnkObject_71006dd8a4* target;  // 0x218
 };
 static_assert(__builtin_offsetof(UnkVulkranOwner_l6dd3f8, target) == 0x218, "layout");
 
@@ -81,7 +72,7 @@ struct UnkVulkranAI_l6dd3f8 {
     u8 pad_0x38[0x14690];
     UnkVulkranPatterns_l6dd3f8* patterns;  // 0x146c8
 
-    UnkVulkranTarget_l6dd3f8* Target() const { return owner ? owner->target : nullptr; }
+    UnkObject_71006dd8a4* Target() const { return owner ? owner->target : nullptr; }
 };
 static_assert(__builtin_offsetof(UnkVulkranAI_l6dd3f8, patterns) == 0x146c8, "layout");
 
@@ -93,7 +84,7 @@ static inline bool InRange(f32 value, f32 lo, f32 hi) {
 
 // Returns whether a pattern was picked (the flag's lowest bit).
 bool fn_71006dd3f8(UnkVulkranAI_l6dd3f8* self, UnkVulkranPattern_l6dd3f8* out, bool* mirrored) {
-    UnkVulkranTarget_l6dd3f8* target = self->Target();
+    UnkObject_71006dd8a4* target = self->Target();
     f32 angle = -1.0f;
     bool side = false;
     if (!target || !fn_71006dd640(self, &angle, &side))
@@ -138,7 +129,7 @@ static inline f32 Dot(const CVector2D& a, const CVector2D& b) {
 }
 
 bool fn_71006dd640(UnkVulkranAI_l6dd3f8* self, f32* angle, bool* side) {
-    UnkVulkranTarget_l6dd3f8* target = self->Target();
+    UnkObject_71006dd8a4* target = self->Target();
     if (!target)
         return false;
 
@@ -148,7 +139,7 @@ bool fn_71006dd640(UnkVulkranAI_l6dd3f8* self, f32* angle, bool* side) {
         fn_710007b430(&up, &axis);
     }
     if (self->owner) {
-        UnkVulkranTarget_l6dd3f8* current = self->owner->target;
+        UnkObject_71006dd8a4* current = self->owner->target;
         if (current && NearlyEqual(up.x, 0.0f) && NearlyEqual(up.y, 0.0f))
             fn_710007b444(&up, reinterpret_cast<const UnkVec3*>(current->field_0x70));
     }

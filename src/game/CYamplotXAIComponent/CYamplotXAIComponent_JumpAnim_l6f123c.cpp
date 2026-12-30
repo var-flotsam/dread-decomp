@@ -22,6 +22,7 @@
 #include "game/UnkTU2689.h"
 #include "game/UnkTU57.h"
 #include "game/logic/collision/COBoxShape2D.h"
+#include "game/logic/collision/UnkOBoxShape2D_7100d68324.h"
 #include "reflected/CCharClassYamplotXConcatSLTrack.h"
 #include "types.h"
 
@@ -85,17 +86,6 @@ static_assert(__builtin_offsetof(UnkJumpInfo_l6f123c, anim) == 0x38, "layout");
 struct UnkYamplotXAI_l6f19fc;
 bool fn_71006f19fc(UnkYamplotXAI_l6f19fc* self, u32 direction, UnkVec2Result place, f32* distance);
 
-// A box shape on the stack.
-struct UnkBoxShape_l6f123c {
-    void** vtable;
-    u8 body[0xd0];
-
-    explicit UnkBoxShape_l6f123c(const UnkRotatedShapeDesc_a48fe0& desc) {
-        fn_7100d68324(reinterpret_cast<UnkRotatedShape_a48fe0*>(this), &desc);
-    }
-    ~UnkBoxShape_l6f123c() { fn_7100d6845c(reinterpret_cast<UnkRotatedShape_a48fe0*>(this)); }
-};
-
 // The segment fn_7100d5c518 tests: its two ends and the vector between them.
 struct UnkSegment_l6f123c {
     UnkVec2Result start;
@@ -146,7 +136,7 @@ void fn_71006f123c(UnkYamplotXAI_l6f123c* self, UnkJumpInfo_l6f123c* info, CStrI
                 desc.size = {300.0f, 200.0f};
                 desc.angle = 0.0f;
                 desc.field_0x24 = 0;
-                UnkBoxShape_l6f123c box(desc);
+                UnkOBoxShape2D_7100d68324 box(desc);
                 Matrix44 identity;
                 base::math::CopyMatrix(&identity, g_unk_7101a1a680);
                 if (fn_7100d57ca0(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(&box), &identity, body, nullptr, 0)) {

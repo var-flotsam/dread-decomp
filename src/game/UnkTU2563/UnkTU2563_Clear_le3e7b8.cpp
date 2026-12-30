@@ -6,6 +6,8 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CMinimapData.h"
+#include "game/UnkElement_7100e493f4.h"
+#include "game/UnkElement_7100e4a1d0.h"
 #include "game/UnkTU2563.h"
 #include "types.h"
 
@@ -37,24 +39,10 @@ struct UnkOpaqueTable_le3e7b8 {
     base::IAllocator* allocator;
 };
 
-// An array of array pairs, destroyed out of line.
-struct UnkPairArrayEntry_le3e7b8 {
-    UnkSecondPtrArray<UnkFreedVectorPair> array;
-
-    ~UnkPairArrayEntry_le3e7b8() { fn_7100e493f4(&array); }
-};
-
-// A 0x60-byte record, destroyed out of line.
-struct UnkRecord60Entry_le3e7b8 {
-    u8 bytes[0x60];
-
-    ~UnkRecord60Entry_le3e7b8() { fn_7100e4a1d0(reinterpret_cast<UnkRecord60*>(this)); }
-};
-
 struct UnkMinimapTables_le3e7b8 {
     u8 pad_0x0[0x5fd8];
     base::global::CRntVector<UnkFreedVectorPair> field_0x5fd8;
-    base::global::CRntSmallDictionary<CStrId, UnkPairArrayEntry_le3e7b8> field_0x6000;
+    base::global::CRntSmallDictionary<CStrId, UnkElement_7100e493f4> field_0x6000;
     UnkOpaqueTable_le3e7b8 field_0x6028;
     UnkOpaqueTable_le3e7b8 field_0x6050;
     UnkOpaqueTable_le3e7b8 field_0x6078;
@@ -62,7 +50,7 @@ struct UnkMinimapTables_le3e7b8 {
     UnkOpaqueTable_le3e7b8 field_0x60c8;
     UnkOpaqueTable_le3e7b8 field_0x60f0;
     UnkOpaqueTable_le3e7b8 field_0x6118;
-    base::global::CRntSmallDictionary<CStrId, UnkRecord60Entry_le3e7b8> field_0x6140;
+    base::global::CRntSmallDictionary<CStrId, UnkElement_7100e4a1d0> field_0x6140;
     UnkOpaqueTable_le3e7b8 field_0x6168;
     UnkOpaqueTable_le3e7b8 field_0x6190;
     UnkOpaqueTable_le3e7b8 field_0x61b8;

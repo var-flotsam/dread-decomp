@@ -5,21 +5,11 @@
 #include "base/core/CBaseObject.h"
 #include "base/global/CStrId.h"
 #include "game/CActorComponentDef.h"
+#include "reflected/CActorComponentDef.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-
-
-struct UnkComponentDefEntry_b59 {
-    void* vtable;
-    CStrId id_0x8;
-    CStrId id_0x10;
-    u64 field_0x18;
-    bool flag_0x20;
-    bool flag_0x21;
-    void* field_0x28;
-};
 
 static inline void CopyId(CStrId* id, StringPoolEntry* data) {
     id->data = data;
@@ -28,16 +18,17 @@ static inline void CopyId(CStrId* id, StringPoolEntry* data) {
 }
 
 void fn_7100254584(void* obj) {
-    UnkComponentDefEntry_b59* self = static_cast<UnkComponentDefEntry_b59*>(obj);
+    auto* self = static_cast<CActorComponentDef*>(obj);
     fn_7100023838(self);
-    self->vtable = g_unk_7101a20ba8 + 0x10;
+    *reinterpret_cast<void**>(self) = g_unk_7101a20ba8 + 0x10;
     StringPoolEntry* empty = base::global::CStrId::Empty().data;
-    CopyId(&self->id_0x8, empty);
-    CopyId(&self->id_0x10, empty);
-    self->field_0x18 = 0;
-    self->flag_0x20 = true;
-    self->flag_0x21 = true;
-    self->field_0x28 = nullptr;
+    CopyId(&self->name, empty);
+    CopyId(&self->type, empty);
+    self->priority = 0;
+    self->updates_per_second = 0;
+    self->bStartEnabled = true;
+    self->field_0x21 = true;
+    self->owner = nullptr;
     // The vtable is read back as any type could have changed it (after a count update).
     typedef void (*Slot)(void*);
     typedef Slot* VtablePtr;

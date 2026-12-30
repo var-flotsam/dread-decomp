@@ -5,6 +5,7 @@
 #include "base/UnkCountedDeferredSet.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
+#include "game/UnkCountedDeferredWalk_710117ecb0.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU127.h"
 #include "game/UnkXformNode.h"
@@ -19,15 +20,8 @@ struct UnkAnimEffect;
 
 __attribute__((visibility("hidden"))) extern u32 g_unk_7172a0ae60;  // flag bits a new matrix clears
 
-void fn_710117ecb0(base::UnkCountedDeferredWalk<void>* walk);
 void fn_710117eb1c(base::UnkCountedDeferredSet<void>* self, void* value);
 
-// A walk over the component's listeners (+0x438); ending the last one applies the changes made
-// meanwhile (fn_710117ecb0).
-struct UnkAnimListenersWalk_a190 : base::UnkCountedDeferredWalk<void> {
-    using UnkCountedDeferredWalk::UnkCountedDeferredWalk;
-    ~UnkAnimListenersWalk_a190() { fn_710117ecb0(this); }
-};
 struct UnkPairOwner;
 struct UnkValueSource;
 UnkValueSource** fn_71002dba48(UnkPairOwner* self);
@@ -125,7 +119,7 @@ struct UnkRowMatrix_a190 {
 
 // Sends the message to every listener and drops those that are done.
 static inline void TellListeners(base::UnkCountedDeferredSet<void>* listeners, UnkAnimEventMsg_a190* msg) {
-    UnkAnimListenersWalk_a190 walk(listeners);
+    UnkCountedDeferredWalk_710117ecb0 walk(listeners);
     void** end = listeners->items.data + listeners->items.count;
     for (void** it = listeners->items.data; it != end; ++it) {
         UnkAnimListener_a190* listener = static_cast<UnkAnimListener_a190*>(*it);

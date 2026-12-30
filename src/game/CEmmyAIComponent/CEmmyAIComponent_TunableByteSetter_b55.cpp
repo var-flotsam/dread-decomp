@@ -3,17 +3,13 @@
 // kind 1) goes to the tunables the provider at +0x29ee0 returns from vf_0xd8, at TunableOffset, and then
 // to the component itself at SelfOffset. It returns an empty result of kind 2.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkEmmyObject_0x29ee0.h"
 #include "game/UnkEmmyStateAI_b0193.h"
 #include "game/UnkResult_0x18_gdo.h"
 #include "game/UnkValueSource_gdo.h"
 #include "types.h"
 
 struct UnkValueSource_b55;
-
-struct UnkProvider_b55 {
-    void** vtable;
-    char* vf_0xd8() { return reinterpret_cast<char* (*)(UnkProvider_b55*)>(vtable[27])(this); }
-};
 
 struct UnkOwner_b55 {
     u8 unk_0x0[8];
@@ -32,7 +28,7 @@ static inline UnkResult_0x18_gdo SetByte_b55(UnkOwner_b55* owner,
     if (src->kind == 1 || src->set->count >= 9)
         v = static_cast<const u8*>(src->holder);
     u8 value = *v;
-    char* tunables = reinterpret_cast<UnkProvider_b55*>(ai->settings)->vf_0xd8();
+    char* tunables = reinterpret_cast<char*>(reinterpret_cast<UnkEmmyObject_0x29ee0*>(ai->settings)->vf_0xd8());
     *reinterpret_cast<u8*>(tunables + TunableOffset) = value;
     *own = value;
     UnkResult_0x18_gdo result = {};

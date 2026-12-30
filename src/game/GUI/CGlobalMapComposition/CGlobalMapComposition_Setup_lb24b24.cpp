@@ -26,25 +26,6 @@ using base::global::CRntString;
 using base::global::CRntVector;
 using base::global::CStrId;
 using base::global::StrIdBase;
-using base::global::StringPoolEntry;
-
-// The id the lookup returns: starts as the pool's empty entry (making the pool if there is none yet)
-// and is released and assigned like a CStrId.
-struct UnkScenarioId {
-    StringPoolEntry* data;
-
-    UnkScenarioId() {
-        data = nullptr;
-        if (!g_string_pool)
-            base::global::EnsureStringPool();
-        data = &g_string_pool->empty;
-    }
-    ~UnkScenarioId() { reinterpret_cast<CStrId*>(this)->Reset(); }
-    UnkScenarioId& operator=(const StrIdBase& id) {
-        *reinterpret_cast<CStrId*>(this) = static_cast<const CStrId&>(id);
-        return *this;
-    }
-};
 
 struct UnkMapRegion_ovb0109;
 using UnkMapRegions_ovb0109 = CRntSmallDictionary<base::UnkStrIdMember, UnkMapRegion_ovb0109>;
@@ -52,8 +33,8 @@ struct UnkGlobalMapLayout_lb259c8;
 struct UnkPopUpComposition_b5ea20;
 
 // The scenario id of a map-name id ("MAP_CAV", ...), or the empty id for any other name.
-UnkScenarioId fn_7100b22910(const CStrId& map) {
-    UnkScenarioId result;
+CStrId fn_7100b22910(const CStrId& map) {
+    CStrId result;
     const StrIdBase* scenario;
     if (map == CStrId("MAP_CAV", true))
         scenario = &g_unk_71727c7fe8;
@@ -75,7 +56,7 @@ UnkScenarioId fn_7100b22910(const CStrId& map) {
         scenario = &g_unk_71727c8028;
     else
         return result;
-    result = *scenario;
+    result = static_cast<const CStrId&>(*scenario);
     return result;
 }
 
@@ -231,7 +212,7 @@ void fn_7100b24b24(UnkMapComposition_lb24b24* self) {
     for (UnkListLink_l200790* link = self->areas->children; link; link = link->next) {
         CStrId map = link->item->field_0x130;
         if (auto* area = static_cast<UnkMapContainer_lb24b24*>(CastTo<fn_7100b21170>(link->item))) {
-            UnkScenarioId scenario = fn_7100b22910(map);
+            CStrId scenario = fn_7100b22910(map);
             UnkMapRegion_lb24b24 region(area);
             for (UnkListLink_l200790* mark = area->children; mark; mark = mark->next) {
                 UnkMovableStrId_lb24b24 name = mark->item->field_0x130;
@@ -270,7 +251,7 @@ void fn_7100b24b24(UnkMapComposition_lb24b24* self) {
                     }
                 }
             }
-            self->regions.Add(reinterpret_cast<const CStrId&>(scenario), region);
+            self->regions.Add(scenario, region);
         }
     }
 }

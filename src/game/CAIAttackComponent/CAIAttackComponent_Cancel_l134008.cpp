@@ -2,20 +2,8 @@
 // forwards to the attack object's virtual slot 0x38.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFrozenComponent.h"
+#include "game/UnkCharClassAttack_7101134008.h"
 #include "types.h"
-
-struct UnkAttackInner_l134008 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual bool vf_0x48();
-};
 
 struct UnkAttackObject_l134008 {
     virtual void vf_0x0();
@@ -27,7 +15,7 @@ struct UnkAttackObject_l134008 {
     virtual void vf_0x30();
     virtual void vf_0x38();
     u8 pad_0x8[0x18];
-    UnkAttackInner_l134008* inner;
+    UnkCharClassAttack_7101134008* inner;
 };
 
 struct UnkOwner_l134008 {
@@ -43,7 +31,7 @@ struct UnkAttackAI_l134008 {
 };
 
 static inline bool IsActiveAndFrozen(UnkAttackObject_l134008* attack, UnkOwner_l134008* owner) {
-    UnkAttackInner_l134008* inner = attack->inner;
+    UnkCharClassAttack_7101134008* inner = attack->inner;
     void* frostbite = owner->frostbite;
     bool active = inner->vf_0x48();
     return frostbite && active && fn_71007f9f20(frostbite);

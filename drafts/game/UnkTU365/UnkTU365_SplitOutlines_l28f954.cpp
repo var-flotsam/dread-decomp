@@ -112,7 +112,9 @@ struct UnkSplitPoints_l28f954 {
             for (;;) {
             }
         UnkSplitPoint_l28f954* p;
-        if (cap < new_capacity) {
+        if (!(cap < new_capacity)) {
+            p = data;
+        } else {
             p = static_cast<UnkSplitPoint_l28f954*>(
                 allocator->Allocate((u64)new_capacity * sizeof(UnkSplitPoint_l28f954), 8, flags));
             if (data) {
@@ -125,8 +127,6 @@ struct UnkSplitPoints_l28f954 {
             n = count;
             data = p;
             capacity = new_capacity;
-        } else {
-            p = data;
         }
         new (&p[n]) UnkSplitPoint_l28f954(value);
         ++count;
@@ -165,7 +165,7 @@ static inline bool NearEps(f32 a, f32 b) {
 
 static inline bool Near1(f32 a, f32 b) { return a - 1.0f <= b && a + 1.0f >= b; }
 
-static inline bool Near1(const CVector2D& a, const CVector2D& b) { return Near1(a.x, b.x) && Near1(a.y, b.y); }
+inline bool Near1(const CVector2D& a, const CVector2D& b) { return Near1(a.x, b.x) && Near1(a.y, b.y); }
 
 static inline f32 DistSq(const CVector2D& a, const CVector2D& b) {
     f32 dx = a.x - b.x;
@@ -293,7 +293,7 @@ static inline void InsertByDistance(UnkPointList_l28f954& list, const CVector2D&
 }
 
 // Whether p splits the segment: on it, away from its ends and from the points already found.
-static inline bool Splits(const UnkSegment2D& seg, const CVector2D& p, const UnkPointList_l28f954& list) {
+static inline bool Splits(UnkSegment2D seg, const CVector2D& p, const UnkPointList_l28f954& list) {
     return !list.Contains(p) && !Near1(seg.start, p) && !Near1(seg.end, p) &&
            fn_7100125c64(&seg, &p, false, 1.0f);
 }
@@ -307,7 +307,7 @@ struct UnkCrossing_l28f954 {
     u32 flags;
 };
 
-static inline bool Contains(const UnkTileOutline* outline, const CVector2D& p) {
+static inline bool Contains(const UnkTileOutline* outline, CVector2D p) {
     return p.x >= outline->min.x && p.x <= outline->max.x && p.y >= outline->min.y && p.y <= outline->max.y;
 }
 

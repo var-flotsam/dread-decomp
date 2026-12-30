@@ -4,24 +4,18 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/UnkPooledStrId.h"
-#include "base/global/CStrId.h"
-#include "game/GUI/UnkMissionLogIdArray.h"
+#include "game/GUI/UnkMissionLogElement_7100b5ba48.h"
 #include "game/GUI/UnkMissionLogRecords.h"
 #include "types.h"
 
-struct UnkMissionLogRecord_b5c910 {
-    u32 field_0x0;
-    base::UnkPooledStrId<g_string_pool> id;
-    UnkMissionLogIdArray ids;
-};
-static_assert(sizeof(UnkMissionLogRecord_b5c910) == sizeof(UnkElem38), "record size");
+struct UnkMissionLogRecord_b5c910;
 
-static inline UnkMissionLogRecord_b5c910* Records_b5c910(UnkElem38Array* self) {
-    return reinterpret_cast<UnkMissionLogRecord_b5c910*>(self->data);
+static inline UnkMissionLogElement_7100b5ba48* Records_b5c910(UnkElem38Array* self) {
+    return reinterpret_cast<UnkMissionLogElement_7100b5ba48*>(self->data);
 }
 
-void fn_7100b5c910(UnkElem38Array* self, UnkMissionLogRecord_b5c910* value, u32 index) {
+void fn_7100b5c910(UnkElem38Array* self, UnkMissionLogRecord_b5c910* value_, u32 index) {
+    auto* value = reinterpret_cast<UnkMissionLogElement_7100b5ba48*>(value_);
     if (index == self->count) {
         u32 n = self->count;
         u32 new_capacity = self->capacity;
@@ -32,7 +26,7 @@ void fn_7100b5c910(UnkElem38Array* self, UnkMissionLogRecord_b5c910* value, u32 
             }
         fn_7100b5c28c(self, new_capacity);
         new (&Records_b5c910(self)[self->count])
-            UnkMissionLogRecord_b5c910(static_cast<UnkMissionLogRecord_b5c910&&>(*value));
+            UnkMissionLogElement_7100b5ba48(static_cast<UnkMissionLogElement_7100b5ba48&&>(*value));
     } else {
         u32 n = self->count;
         u32 new_capacity = self->capacity;
@@ -40,14 +34,14 @@ void fn_7100b5c910(UnkElem38Array* self, UnkMissionLogRecord_b5c910* value, u32 
             new_capacity = (n / self->step + 1) * self->step;
         fn_7100b5c28c(self, new_capacity);
         for (u32 i = self->count - 1; i >= index;) {
-            UnkMissionLogRecord_b5c910* e = &Records_b5c910(self)[i];
-            new (&e[1]) UnkMissionLogRecord_b5c910(static_cast<UnkMissionLogRecord_b5c910&&>(*e));
-            Records_b5c910(self)[i].~UnkMissionLogRecord_b5c910();
+            UnkMissionLogElement_7100b5ba48* e = &Records_b5c910(self)[i];
+            new (&e[1]) UnkMissionLogElement_7100b5ba48(static_cast<UnkMissionLogElement_7100b5ba48&&>(*e));
+            Records_b5c910(self)[i].~UnkMissionLogElement_7100b5ba48();
             if (i-- == 0)
                 break;
         }
         new (&Records_b5c910(self)[index])
-            UnkMissionLogRecord_b5c910(static_cast<UnkMissionLogRecord_b5c910&&>(*value));
+            UnkMissionLogElement_7100b5ba48(static_cast<UnkMissionLogElement_7100b5ba48&&>(*value));
     }
     ++self->count;
 }

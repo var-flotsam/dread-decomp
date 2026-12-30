@@ -19,6 +19,7 @@
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU39.h"
+#include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
 
 extern char g_unk_7101a86a98[];
@@ -55,16 +56,6 @@ struct UnkSlideParams_l9e1fd4 {
     }
 };
 static_assert(sizeof(UnkSlideParams_l9e1fd4) == 0x48, "layout");
-
-// The track a query resolves, as it fills in a request.
-struct UnkSlideTrack_l9e1fd4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(ActionInsertRequest* request);
-    u8 pad_0x8[0x10];
-    base::global::CStrId sources;  // 0x18
-};
 
 // The can't-floor-slide track: whether to block the slide.
 struct UnkCantSlideTrack_l9e1fd4 {
@@ -141,8 +132,7 @@ static inline void FindTrack_l9e1fd4(UnkSlideOwner_l9e1fd4* owner, UnkTrackQuery
 }
 
 static inline bool HasSources_l9e1fd4(const UnkTrackQuery& query) {
-    return query.result &&
-           reinterpret_cast<UnkSlideTrack_l9e1fd4*>(query.result)->sources.data != &g_string_pool->empty;
+    return query.result && static_cast<UnkTrackRecord*>(query.result)->sAction.data != &g_string_pool->empty;
 }
 
 static inline bool IsSpinJumping_l9e1fd4(UnkAnimationComponent* animation) {
@@ -202,7 +192,7 @@ bool fn_71009e1fd4(UnkGroundPlayer_b52* player) {
         UnkTrackQuery tweak = {fn_7100c57edc(), nullptr, -1.0f};
         FindTrack_l9e1fd4(self->owner, &tweak);
         if (HasSources_l9e1fd4(tweak)) {
-            reinterpret_cast<UnkSlideTrack_l9e1fd4*>(tweak.result)->vf_0x18(&params.request);
+            reinterpret_cast<UnkTrackRecord_ovb0082*>(tweak.result)->vf_0x18(&params.request);
         } else {
             f32 speed = self->speed;
             if (!IsNearZero_l9e1fd4(speed) && speed < 0.0f &&!IsSpinJumping_l9e1fd4(self->owner->animation))

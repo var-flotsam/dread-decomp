@@ -10,6 +10,7 @@
 #include "game/UnkGuiLabel.h"
 #include "game/UnkGuiTextFromString.h"
 #include "game/UnkHms.h"
+#include "game/UnkObject_7100dd8540.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU58.h"
 #include "game/nn/time.h"
@@ -103,17 +104,6 @@ inline const UnkMask& UnkMaskAll4() {
 
 struct UnkInputHolder;
 
-struct UnkInput_b0277 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual bool IsPressed(u32 button, u32 mask);
-};
-
 static inline UnkInputHolder* InputHolder_b0277() {
     if (!g_unk_7101d47340) {
         auto* h = static_cast<UnkInputHolder*>(AllocateObject(0x48, 0x3f));
@@ -138,8 +128,8 @@ void fn_7100dd60fc(UnkPanel_b0277* self) {
     fn_7100fd7b44(static_cast<UnkMusicMgr_b0019*>(music), UnkMaskAll4(), UnkMaskOf<UnkMusicMaskTag>::All(), 0.0f);
     if (self->field_0x269)
         return;
-    auto* input = *reinterpret_cast<UnkInput_b0277**>(InputHolder_b0277());
-    if (input->IsPressed(1, 0xfd) || input->IsPressed(0x400, 0xfd) || input->IsPressed(0x800, 0xfd) ||
-        input->IsPressed(2, 0xfd))
+    auto* input = *reinterpret_cast<UnkObject_7100dd8540**>(InputHolder_b0277());
+    if (input->vf_0x38(1, 0xfd) || input->vf_0x38(0x400, 0xfd) || input->vf_0x38(0x800, 0xfd) ||
+        input->vf_0x38(2, 0xfd))
         self->field_0x269 = true;
 }

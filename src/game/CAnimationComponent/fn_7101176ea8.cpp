@@ -3,31 +3,13 @@
 #include "base/global/timeline/TLayers.h"
 #include "game/AnimTime.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkAnimationComponent.h"
 #include "types.h"
 #include "game/UnkFlags_7101176ea8.h"
 
-struct UnkEntry_7101176ea8 {
-    char pad[0x70];
-    void* field_0x70;
-};
-
-struct UnkMap_7101176ea8 {
-    char pad[0xc8];
-    UnkEntry_7101176ea8** values;
-    u64* keys;
-    u32 count;
-
-    UnkEntry_7101176ea8** Find(u64 key) {
-        for (u32 i = 0; i < count; ++i)
-            if (keys[i] == key)
-                return &values[i];
-        return values + count;
-    }
-};
-
 struct UnkStruct_7101176ea8 {
     char pad[0x40];
-    UnkMap_7101176ea8* field_0x40;
+    UnkTrackSet* field_0x40;
 };
 
 struct UnkRequest_7101176ea8 {
@@ -40,9 +22,9 @@ struct UnkRequest_7101176ea8 {
 static inline bool Send_7101176ea8(UnkStruct_7101176ea8* self, void* id, u64 key, UnkFlags_7101176ea8 flags,
                                    const ActionBlendTime& time, const AnimTimeRef& start, UnkFlags_7101176ea8 mask) {
     void* r = fn_7101176d34(self, id);
-    UnkMap_7101176ea8* m = self->field_0x40;
-    UnkEntry_7101176ea8** it = m->Find(key);
-    UnkEntry_7101176ea8** end = m->values + m->count;
+    UnkTrackSet* m = self->field_0x40;
+    UnkTrackEntry** it = m->field_0xc8.Find(key);
+    UnkTrackEntry** end = m->field_0xc8.End();
     void* data = (it != end && *it) ? (*it)->field_0x70 : nullptr;
     return fn_7101177044(self, r, -1, data, flags, time, start, mask);
 }

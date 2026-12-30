@@ -1,8 +1,8 @@
 // CLogicCamera's unit (tools/tu_map.py unit 2655): the counted weak reference to the logic camera that a
 // reflected property value holds, directly or through a pointer.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/CountedRef.h"
 #include "base/UnkCloneHelpers.h"
+#include "base/UnkDestructors.h"
 #include "base/UnkResolvedValue.h"
 #include "base/reflection/CPointerType.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -16,14 +16,6 @@ using namespace base::reflection;
 
 // CLogicCamera's class (initialised by CLogicCamera::refl_GetClass).
 extern char g_unk_71729fe020[] __attribute__((visibility("hidden")));
-
-struct UnkCameraRef_ovb0070 {
-    UnkCountedCamera_ovb0070* ptr;
-    ~UnkCameraRef_ovb0070() {
-        if (ptr && --ptr->ref_count == 0)
-            ptr->Delete();
-    }
-};
 
 // The address of the value: inline when it fits in 8 bytes, else through data.
 static inline void* DataOf(UnkReflValue& value) {
@@ -55,7 +47,7 @@ inline UnkReflTypedPtr PointeeOf(const UnkTypedRef& ref) {
 
 // The reference to the object the reflected value `member` reads as (a logic camera, directly or through
 // a pointer), or null.
-UnkCameraRef_ovb0070 fn_7101052a30(void* member) {
+base::UnkRefPtrMember fn_7101052a30(void* member) {
     UnkResolvedValue read = fn_7100ad7cc0(static_cast<UnkReflPath_ovb0106*>(member));
     UnkReflValue& value = read.value;
     if (value.type) {
@@ -80,12 +72,12 @@ UnkCameraRef_ovb0070 fn_7101052a30(void* member) {
         }
         if (WeakHandle* handle = GetWeakHandle(object)) {
             UnkCountedCamera_ovb0070* counted = reinterpret_cast<UnkCountedCamera_ovb0070*>(handle);
-            UnkCameraRef_ovb0070 held = {counted};
+            base::UnkRefPtrMember held = {counted};
             ++counted->ref_count;
-            UnkCameraRef_ovb0070 result = {counted};
+            base::UnkRefPtrMember result = {counted};
             ++counted->ref_count;
             return result;
         }
     }
-    return UnkCameraRef_ovb0070{nullptr};
+    return base::UnkRefPtrMember{nullptr};
 }

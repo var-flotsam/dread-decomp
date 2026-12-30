@@ -22,6 +22,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "base/snd/UnkSound.h"
 #include "game/GUI/CAmiiboComposition.h"
@@ -154,21 +155,11 @@ void fn_7100b2b660(UnkMapRegions_ovb0109* self, u32 n) {
 
 // ---- The composition ----
 
-// A handle on a sound: the reference and the serial it was taken with.
-struct UnkMapSoundHandle_ovb0109 {
-    base::snd::SoundSlot* ref;
-    s64 serial;
-
-    UnkSound* Get() const {
-        if (ref && ref->serial == serial && serial != -1)
-            return ref->object;
-        return nullptr;
-    }
-    void FadeOut() const {
-        if (UnkSound* sound = Get())
-            fn_7100105a80(sound, 0.2f, 0.0f);
-    }
-};
+// Fades out the sound a handle is on, if there is one.
+static inline void FadeOut_ovb0109(const base::snd::SoundHandle& handle) {
+    if (UnkSound* sound = handle.Get())
+        fn_7100105a80(sound, 0.2f, 0.0f);
+}
 
 // A registration in a deferred set: the set, removed from it by the entry's address.
 struct UnkMapRegistration_ovb0109 {
@@ -214,8 +205,8 @@ struct UnkMapComposition_ovb0109 {
     CStrId selected_area;  // 0x6f8
     CStrId hovered_area;   // 0x700
     u8 pad_0x708[0x8];
-    UnkMapSoundHandle_ovb0109 open_sound;   // 0x710
-    UnkMapSoundHandle_ovb0109 close_sound;  // 0x720
+    base::snd::SoundHandle open_sound;   // 0x710
+    base::snd::SoundHandle close_sound;  // 0x720
     u8 pad_0x730[0x10];
     UnkMapRegistration_ovb0109 registration_a;  // 0x740
     u8 pad_0x748[0x10];
@@ -359,8 +350,8 @@ UnkVec2Result CGlobalMapComposition_GetAreaPosition(UnkMapComposition_ovb0109* s
 // ---- State ----
 
 void fn_7100b289f4(UnkMapComposition_ovb0109* self) {
-    self->open_sound.FadeOut();
-    self->close_sound.FadeOut();
+    FadeOut_ovb0109(self->open_sound);
+    FadeOut_ovb0109(self->close_sound);
     self->selected_area.Reset();
     self->hovered_area.Reset();
     self->registration_a.Remove();

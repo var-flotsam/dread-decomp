@@ -9,6 +9,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimResRef_b52.h"
 #include "game/UnkAssetRef_117d4d0.h"
+#include "game/UnkAssetRef_7101175df4.h"
 #include "game/UnkCountedRefArraysCopy.h"
 #include "game/UnkCountedRef_l2a6d38.h"
 #include "game/UnkTU365.h"
@@ -18,28 +19,6 @@ const base::reflection::CClass* fn_71011abbd4();  // CCharClass::refl_GetClass
 
 void fn_710117c430(UnkAssetRef_117d4d0* first, UnkAssetRef_117d4d0* last, UnkSortCmp compare);
 void fn_7101178b00(UnkAnimationComponent* self, bool sync, f32 time);
-
-// A counted resource with the flags it requires.
-struct UnkAnimEntry_l1787dc : base::core::CAsset {
-    u8 pad_0x58[0x8];
-    u32 required_flags;  // 0x60
-};
-static_assert(__builtin_offsetof(UnkAnimEntry_l1787dc, required_flags) == 0x60, "layout");
-
-struct UnkAnimEntryRef_l1787dc {
-    UnkAnimEntry_l1787dc* ptr;
-
-    UnkAnimEntryRef_l1787dc(const base::core::CAsset* const& other) {
-        ptr = static_cast<UnkAnimEntry_l1787dc*>(const_cast<base::core::CAsset*>(other));
-        if (ptr)
-            ++ptr->ref_count;
-    }
-    ~UnkAnimEntryRef_l1787dc() {
-        if (ptr && --ptr->ref_count == 0)
-            fn_710001737c(ptr);
-    }
-};
-
 
 struct UnkCharClass_l1787dc {
     u8 pad_0x0[0xd0];
@@ -63,7 +42,7 @@ static_assert(__builtin_offsetof(UnkAnimComponent_l1787dc, allowed_flags) == 0x7
 
 // Appends a new reference to the entry.
 static inline void PushEntry(base::global::CRntVector<UnkAnimResRef_b52>* vec,
-                             const UnkAnimEntryRef_l1787dc& entry) {
+                             const UnkAssetRef_7101175df4& entry) {
     u32 n = vec->count;
     u32 new_capacity = vec->capacity;
     if (new_capacity <= n && vec->step != 0)
@@ -102,8 +81,9 @@ void fn_71011787dc(UnkAnimTags_ovb0010* tags, bool flag) {
     UnkCountedRefArraysCopy all(&AsCharClass(self->owner->char_class)->entries);
     UnkCountedRef_l2a6d38* values = all.Get()->values;
     for (u64 i = all.Get()->count; i != 0; --i) {
-        UnkAnimEntryRef_l1787dc entry(values[i - 1].ptr);
-        if ((self->allowed_flags & entry.ptr->required_flags) == entry.ptr->required_flags)
+        UnkAssetRef_7101175df4 entry(values[i - 1].ptr);
+        // The flags the entry requires are at its +0x60.
+        if ((self->allowed_flags & entry.ptr->field_0x60) == entry.ptr->field_0x60)
             PushEntry(&self->entries, entry);
     }
     fn_710117c430(reinterpret_cast<UnkAssetRef_117d4d0*>(self->entries.begin()),

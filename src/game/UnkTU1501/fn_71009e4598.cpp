@@ -14,17 +14,8 @@
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2689.h"
+#include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
-
-// The track a query resolves, as it fills in a request.
-struct UnkStealthTrack_l9e4598 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(ActionInsertRequest* request);
-    u8 pad_0x8[0x10];
-    base::global::CStrId sources;  // 0x18
-};
 
 struct UnkStealthTunable_l9e4598 {
     u8 pad_0x0[0x38];
@@ -60,8 +51,8 @@ static inline bool HasSources_l9e4598(const UnkTrackQuery& query) {
     return query.result && static_cast<UnkTrackRecord*>(query.result)->sAction.data != &g_string_pool->empty;
 }
 
-static inline UnkStealthTrack_l9e4598* Track_l9e4598(const UnkTrackQuery& query) {
-    return reinterpret_cast<UnkStealthTrack_l9e4598*>(query.result);
+static inline UnkTrackRecord_ovb0082* Track_l9e4598(const UnkTrackQuery& query) {
+    return reinterpret_cast<UnkTrackRecord_ovb0082*>(query.result);
 }
 
 void fn_71009e4598(UnkSamusMovementUpdate* movement) {

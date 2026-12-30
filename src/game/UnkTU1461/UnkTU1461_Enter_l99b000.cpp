@@ -7,16 +7,10 @@
 #include "game/UnkSmMachine_b60.h"
 #include "game/UnkSmState_b60.h"
 #include "game/UnkTU2523.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 extern const u64 g_unk_710164b368;
-
-struct UnkGrappleRef_l99b000 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();  // destroys it
-    s32 refcount;
-};
 
 struct UnkGrappleMovement_l99b000 {
     u8 pad_0x0[0x30];
@@ -24,7 +18,7 @@ struct UnkGrappleMovement_l99b000 {
     u8 pad_0x38[0x150];
     UnkSmMachine_b60 machine;  // 0x188
     u8 pad_0x238[0x8e0];
-    UnkGrappleRef_l99b000* field_0xb18;
+    UnkRefObject* field_0xb18;
     u8 pad_0xb20[0x68];
     u64 field_0xb88;
 };
@@ -68,10 +62,10 @@ void fn_710099b000(UnkGrappleMovement_l99b000* self, void* arg) {
     fn_71009b0ce4(reinterpret_cast<CSamusAirMovementState*>(self), arg);
     fn_7100d7c94c(self->owner, &g_unk_710164b368);
     RequestState_l99b000<5>(&self->machine, 1);
-    UnkGrappleRef_l99b000* ref = self->field_0xb18;
+    UnkRefObject* ref = self->field_0xb18;
     if (ref) {
-        if (--ref->refcount == 0)
-            ref->vf_0x10();
+        if (--ref->ref_count == 0)
+            ref->vf_0x10();  // destroys it
         self->field_0xb18 = nullptr;
     }
     self->field_0xb88 = 0;
