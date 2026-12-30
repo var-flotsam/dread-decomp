@@ -10,23 +10,12 @@
 #include "game/CCharacterMovement.h"
 #include "game/CDrop.h"
 #include "game/CDropComponent.h"
+#include "game/Unk2_7100703fec.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
-
-// Copied member by member.
-struct UnkDropSpawnVec3_ovb0096 {
-    f32 x, y, z;
-    UnkDropSpawnVec3_ovb0096(const UnkDropSpawnVec3_ovb0096& o) : x(o.x), y(o.y), z(o.z) {}
-    UnkDropSpawnVec3_ovb0096& operator=(const UnkDropSpawnVec3_ovb0096& o) {
-        x = o.x;
-        y = o.y;
-        z = o.z;
-        return *this;
-    }
-};
 
 // The settings' name: copied like CStrId, released in two steps (the original reloads `data` and the
 // count after the decrement, then the pool).
@@ -68,8 +57,8 @@ struct UnkDropName_ovb0096 : base::global::StrIdBase {
 struct UnkDropSpawnParams_ovb0096 {
     u8 field_0x0[0x5c];
     UnkDropName_ovb0096 name;
-    UnkDropSpawnVec3_ovb0096 field_0x68;
-    UnkDropSpawnVec3_ovb0096 field_0x74;
+    Unk2_7100703fec field_0x68;
+    Unk2_7100703fec field_0x74;
     u32 kind;  // 9: pick the direction (1..6) from where the player is
     u8 field_0x84[7];
 };

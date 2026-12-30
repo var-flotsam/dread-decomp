@@ -9,6 +9,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CAbilityLayout.h"
 #include "game/CActorComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/CGrabComponent.h"
@@ -80,12 +81,6 @@ struct UnkGrabComponent_l43f048 {
     ReflectedObject* char_class;  // 0x10
 };
 
-struct UnkGrabPlayerPart_l43f048 {
-    void** vtable;
-
-    void vf_0x180() { reinterpret_cast<void (*)(UnkGrabPlayerPart_l43f048*)>(vtable[0x180 / 8])(this); }
-};
-
 // The commander's AI.
 struct UnkGrabAI_l43f048 {
     u8 pad_0x0[0x15d20];
@@ -112,7 +107,7 @@ struct UnkGrabActor_l43f048 {
     u8 pad_0x268[0x280 - 0x268];
     void* field_0x280;
     u8 pad_0x288[0x2e0 - 0x288];
-    UnkGrabPlayerPart_l43f048* field_0x2e0;
+    CAbilityComponent* field_0x2e0;
     u8 pad_0x2e8[0x3b0 - 0x2e8];
     bool moved;  // 0x3b0
     u8 pad_0x3b1[0x3c0 - 0x3b1];
@@ -213,7 +208,7 @@ void fn_710043f048(UnkUltimateGrab_l43f048* self, u32, f32 distance, bool snap) 
 
     UnkGrabActor_l43f048* held = reinterpret_cast<UnkGrabActor_l43f048*>(fn_7100dec788(g_unk_7101d47310));
     if (held && held->field_0x210 && held->field_0x2e0)
-        held->field_0x2e0->vf_0x180();
+        held->field_0x2e0->Virtual(0x180);
     fn_7100df31b8(g_unk_7101d47310, true, true, 1, CStrId::Empty(), true);
     if (UnkEntryMovement* tracker = self->owner->tracker) {
         if (void* entry = tracker->vf_0x2a8())

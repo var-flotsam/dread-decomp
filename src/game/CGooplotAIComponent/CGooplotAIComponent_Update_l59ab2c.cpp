@@ -8,6 +8,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/CGooplotAIComponent.h"
 #include "game/UnkBehaviorTree.h"
+#include "game/UnkShape_7100e4466c.h"
 #include "game/UnkTU2704.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -19,14 +20,6 @@ struct UnkQuetzoaArea_A3_b75;
 UnkQuetzoaArea_A3_b75* fn_7101127964(void* spawn_point);
 UnkQuetzoaArea_A3_b75* fn_7101119c90(UnkAIGroup_g* group);
 bool fn_710059ad88(UnkNoArg self);
-
-struct UnkGooplotArea_l59ab2c {
-    void** vtable;
-
-    bool Contains(const CVector2D& point) {
-        return reinterpret_cast<bool (*)(UnkGooplotArea_l59ab2c*, const CVector2D*)>(vtable[0x50 / 8])(this, &point);
-    }
-};
 
 struct UnkGooplotMovement_l59ab2c {
     void** vtable;
@@ -96,7 +89,7 @@ static inline bool IsOutsideArea(UnkGooplotSelf_l59ab2c* self) {
         return false;
     base::math::Vector3 position = self->owner->xform.GetTranslation();
     fn_710007b430(&point, reinterpret_cast<const CVector3D*>(&position));
-    return !reinterpret_cast<UnkGooplotArea_l59ab2c*>(area)->Contains(point);
+    return !reinterpret_cast<UnkShape_7100e4466c*>(area)->vf_0x50(&point);
 }
 
 void fn_710059ab2c(UnkGooplotSelf_l59ab2c* self, f32 dt) {

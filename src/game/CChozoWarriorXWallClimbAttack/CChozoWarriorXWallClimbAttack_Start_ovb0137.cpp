@@ -9,32 +9,18 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
+#include "game/UnkParams_7101a2e208.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSceneObject.h"
 #include "game/UnkTU140.h"
 #include "game/UnkTU252.h"
 #include "game/UnkTrailColor_ovb0137.h"
-#include "game/behaviortree/UnkOptVec3_l5a5b98.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
 
 struct UnkAttackBase;
 struct UnkEffectSink;
-
-struct UnkWallClimbParams_ovb0137 {
-    void** vtable;
-    u8 pad_0x8[4];
-    u8 field_0xc;
-    u8 pad_0xd[7];
-    u8 field_0x14;
-    u8 pad_0x15[3];
-    UnkOptVec3_l5a5b98 field_0x18;
-    UnkOptVec3_l5a5b98 field_0x28;
-    u32 field_0x38;
-    u8 pad_0x3c;
-    u8 field_0x3d;
-};
 
 struct UnkWallClimbAttack_ovb0137 {
     u8 pad_0x0[0x8];
@@ -51,13 +37,15 @@ void fn_710048cbe8(UnkWallClimbAttack_ovb0137* self) {
     if (ai) {
         UnkEffectSink* sink = static_cast<UnkEffectSink*>(self->owner->field_0x218);
         if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_710048db44()) && sink) {
-            UnkWallClimbParams_ovb0137 params;
-            params.field_0xc = 0;
-            params.field_0x14 = 0;
-            params.field_0x18.Clear();
-            params.field_0x28.Clear();
+            UnkParams_7101a2e208 params;
+            params.field_0x8.has = false;
+            params.field_0x10.has = false;
+            params.field_0x18.value = {0.0f, 0.0f, 0.0f};
+            params.field_0x18.has = false;
+            params.field_0x28.value = {0.0f, 0.0f, 0.0f};
+            params.field_0x28.has = false;
             params.vtable = g_unk_7101a2e208 + 2;
-            params.field_0x3d = 0;
+            params.field_0x3d = false;
             params.field_0x38 = 3;
             fn_71010c7e6c(sink, &params, 1);
             const base::math::Matrix44& m =

@@ -10,6 +10,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassAttackComponent.h"
+#include "game/UnkDamageRequest_71008c0c74.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2553.h"
@@ -19,20 +20,7 @@ using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
 struct UnkRequest;
-struct UnkStruct_71008c0c74;
-struct UnkBase_71003cc474;
 struct UnkPlayer;
-
-struct UnkSpikeDamageRequest {
-    u8 pad_0x0[0xb8];
-    union {
-        CStrId id;  // 0xb8
-    };
-    u8 pad_0xc0[0x40];
-
-    UnkSpikeDamageRequest() {}
-    ~UnkSpikeDamageRequest() {}
-};
 
 struct UnkSpikeDamageTarget {
     virtual void vf_0x0();
@@ -84,7 +72,7 @@ struct UnkSpikeDamageTarget {
     virtual void vf_0x170();
     virtual void vf_0x178();
     virtual void vf_0x180();
-    virtual s32 vf_0x188(UnkSpikeDamageRequest* request);
+    virtual s32 vf_0x188(UnkDamageRequest_71008c0c74* request);
 };
 
 struct UnkSpikeGrabObject {
@@ -159,13 +147,11 @@ bool CKraidSpikeMovablePlatformComponent_TryDamagePlayer(UnkKraidSpikePlatform* 
         return result;
     if (self->field_0x26c > 0.0f || player->field_0x1f8->field_0x3a8) {
         if (player->field_0x1b8) {
-            UnkSpikeDamageRequest request;
-            fn_71008c0c74(reinterpret_cast<UnkStruct_71008c0c74*>(&request));
+            UnkDamageRequest_71008c0c74 request;
             fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
                           reinterpret_cast<const UnkTunable_7100608cd4*>(&g_tunable_char_class_attack_component)->field_0x28c);
-            request.id = g_unk_71726f4628;
+            request.damage_id() = g_unk_71726f4628;
             result = player->field_0x1b8->vf_0x188(&request) == 1;
-            fn_71008c1558(reinterpret_cast<UnkBase_71003cc474*>(&request));
         }
     } else {
         self->field_0x269 = true;

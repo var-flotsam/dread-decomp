@@ -18,6 +18,7 @@
 #include "game/UnkVec3Result.h"
 #include "game/UnkXformNode.h"
 #include "game/navmesh/SNavMeshPath.h"
+#include "reflected/SLogicPathNode.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -69,15 +70,9 @@ struct UnkSwarmRouteScratch_l73f888 {
 };
 static_assert(sizeof(UnkSwarmRouteScratch_l73f888) == 0x12a88, "scratch size");
 
-struct UnkSwarmPathPoint_l73f888 {
-    void** vtable;
-    u8 pad_0x8[0x18];
-    ~UnkSwarmPathPoint_l73f888() { reinterpret_cast<void (*)(UnkSwarmPathPoint_l73f888*)>(vtable[1])(this); }
-};
-
 struct UnkSwarmPath_l73f888 {
     u8 pad_0x0[0x8];
-    base::global::CRntVector<UnkSwarmPathPoint_l73f888> points;  // 0x8
+    base::global::CRntVector<SLogicPathNode> points;  // 0x8
 };
 
 struct UnkSwarmMember_l73f888 {

@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkPointTarget.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -15,8 +16,6 @@ using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
 extern "C" f32 tanf(f32 x);
-
-extern void* g_unk_7101a25b60[];
 
 // A direction in the plane with its depth.
 struct UnkLaserDir_l44450c {
@@ -32,16 +31,6 @@ struct UnkLaserDir_l44450c {
 // The two directions the request starts with, picked by the animation's state.
 __attribute__((visibility("hidden"))) extern const UnkLaserDir_l44450c g_unk_7101649670;
 __attribute__((visibility("hidden"))) extern const UnkLaserDir_l44450c g_unk_7101649688;
-
-// A point target (CAIGotoPointNavigationState::SPointTarget's layout).
-struct UnkLaserPointTarget_l44450c {
-    void** vtable;
-    f32 x;
-    f32 y;
-    f32 z;
-
-    UnkLaserPointTarget_l44450c(f32 x_, f32 y_, f32 z_) : vtable(g_unk_7101a25b60 + 2), x(x_), y(y_), z(z_) {}
-};
 
 struct UnkLaserGotoParams_l44450c {
     void** vtable;
@@ -143,7 +132,7 @@ void fn_710044450c(UnkZeroLaserAttack_l443eac* attack) {
     f32 reach = self->scale * self->tunable->reach;
     self->target.x += reach / tanf(self->tunable->angle * 3.141592653589793 / 180.0);
 
-    UnkLaserPointTarget_l44450c point(self->target.x, self->target.y + self->tunable->reach, self->target.z);
+    UnkPointTarget point(base::math::Vector3(self->target.x, self->target.y + self->tunable->reach, self->target.z));
     params.field_0x88 = true;
     params.SetValue(fn_7100701c54(), &point);
     fn_71006f4b0c(self->owner->field_0x298, &params, 1);

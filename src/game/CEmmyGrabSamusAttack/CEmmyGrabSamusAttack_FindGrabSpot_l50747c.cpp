@@ -14,6 +14,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGrabSpot.h"
 #include "game/UnkObject_7100977c88.h"
+#include "game/UnkShape_7100e4466c.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
 #include "game/UnkVec3Bits.h"
@@ -40,17 +41,9 @@ struct UnkAI_l50747c {
     }
 };
 
-struct UnkShapeTest_l50747c {
-    void** vtable;
-
-    bool Contains(const CVector2D* point) {
-        return reinterpret_cast<bool (*)(UnkShapeTest_l50747c*, const CVector2D*)>(vtable[0x50 / 8])(this, point);
-    }
-};
-
 struct UnkTrackerShape_l50747c {
     u8 pad_0x0[0x30];
-    UnkShapeTest_l50747c* shape;  // 0x30
+    UnkShape_7100e4466c* shape;  // 0x30
 };
 
 struct UnkSpotActor_l50747c {
@@ -107,13 +100,13 @@ static inline bool TakeListedSpot(UnkGrabOwner_l50747c* self, UnkEmmyAIState_l50
         auto* tracker = reinterpret_cast<UnkTrackerShape_l50747c*>(fn_710028aca8(target ? target->field_0x10 : nullptr));
         if (!tracker)
             continue;
-        UnkShapeTest_l50747c* shape = tracker->shape;
+        UnkShape_7100e4466c* shape = tracker->shape;
         if (!shape)
             continue;
         const CVector3D position = Pos(self->owner);
         CVector2D flat;
         fn_710007b430(&flat, &position);
-        if (shape->Contains(&flat)) {
+        if (shape->vf_0x50(&flat)) {
             auto* actor = static_cast<UnkSpotActor_l50747c*>(Target(entry->spot_ref)->field_0x10);
             allow = 0;
             spot.head.point = UnkVec3Bits::CopyBits(actor->x, actor->y, actor->z);

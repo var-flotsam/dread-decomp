@@ -26,6 +26,7 @@
 #include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
+#include "game/logic/collision/UnkCollider_7100700734.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -82,15 +83,6 @@ struct UnkHitSegment_l43a4ac {
     }
 };
 
-// The sphere's collider.
-struct UnkSphereCollider_l43a4ac {
-    void** vtable;
-    u8 pad_0x8[0x150];
-    void* field_0x158;
-
-    void* vf_0x70() { return reinterpret_cast<void* (*)(UnkSphereCollider_l43a4ac*)>(vtable[0x70 / 8])(this); }
-};
-
 // What fn_710043abd8 gives for the sphere: its movement component at +0x10.
 struct UnkSphereLogic_l43a4ac {
     void** vtable;
@@ -105,20 +97,20 @@ struct UnkSphereLogic_l43a4ac {
     }
     void vf_0x2c0() { reinterpret_cast<void (*)(UnkSphereLogic_l43a4ac*)>(vtable[0x2c0 / 8])(this); }
     void vf_0x328(const UnkHitVec_l43a4ac* point, const Vector3* extra, UnkCollisionHit_l43a4ac* hit,
-                  UnkSphereCollider_l43a4ac* collider) {
+                  UnkCollider_7100700734* collider) {
         reinterpret_cast<void (*)(UnkSphereLogic_l43a4ac*, const UnkHitVec_l43a4ac*, const Vector3*,
-                                  UnkCollisionHit_l43a4ac*, UnkSphereCollider_l43a4ac*)>(vtable[0x328 / 8])(
+                                  UnkCollisionHit_l43a4ac*, UnkCollider_7100700734*)>(vtable[0x328 / 8])(
             this, point, extra, hit, collider);
     }
     void vf_0x330(UnkActor* target, const CVector3D& at, UnkCollisionHit_l43a4ac* hit,
-                  UnkSphereCollider_l43a4ac* collider) {
+                  UnkCollider_7100700734* collider) {
         CVector3D pos;
         pos.x = at.x;
         pos.y = at.y;
         pos.z = at.z;
         const Vector3 extra(0.0f, 0.0f, 0.0f);
         reinterpret_cast<void (*)(UnkSphereLogic_l43a4ac*, UnkActor*, const CVector3D*, const Vector3*,
-                                  UnkCollisionHit_l43a4ac*, UnkSphereCollider_l43a4ac*)>(vtable[0x330 / 8])(
+                                  UnkCollisionHit_l43a4ac*, UnkCollider_7100700734*)>(vtable[0x330 / 8])(
             this, target, &pos, &extra, hit, collider);
     }
 };
@@ -211,7 +203,8 @@ void fn_710043a4ac(UnkSentenceSphereAttack_l43a4ac* self) {
     void* container = fn_710043acb4(Sphere(self));
     if (!container)
         return;
-    auto* collider = reinterpret_cast<UnkSphereCollider_l43a4ac*>(
+    // The sphere's collider.
+    auto* collider = reinterpret_cast<UnkCollider_7100700734*>(
         fn_71008640a4(static_cast<UnkCollisionContainer*>(container), &g_unk_71726c83b8));
     if (!body || !collider)
         return;
@@ -221,7 +214,8 @@ void fn_710043a4ac(UnkSentenceSphereAttack_l43a4ac* self) {
     CVector2D sphere_xy = {sphere->field_0x44, sphere->field_0x54};
     UnkActor* target = fn_7100d7c990(self->owner);
     UnkNearestHitQuery<UnkCollisionHit_l43a4ac> query(CVector3D{target->field_0x44, target->field_0x54, target->field_0x64});
-    fn_7100d57ca0(static_cast<UnkLavaDropsShape_A2_b71*>(collider->field_0x158), collider->vf_0x70(), body, &query, 0);
+    fn_7100d57ca0(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(collider->shape),
+                  const_cast<UnkBoxTransform*>(collider->vf_0x70()), body, &query, 0);
     if (query.field_0x50) {
         UnkActor* to = fn_7100d7c990(self->owner);
         UnkActor* at = fn_7100d7c990(self->owner);

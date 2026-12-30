@@ -3,6 +3,7 @@
 // and unlinks its listener at +0x2b8.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGameManager.h"
@@ -10,8 +11,6 @@
 #include "game/UnkTU2553.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-using base::reflection::CClass;
 
 struct UnkKraidAI_b57a4;
 void fn_71005fe634(UnkKraidAI_b57a4* self);
@@ -88,15 +87,9 @@ struct UnkPistonMachine_l919254 {
 };
 static_assert(sizeof(UnkPistonMachine_l919254) == 0xb0, "layout");
 
-struct UnkKraidComponent_l919254 {
-    void** vtable;
-
-    const CClass* Type() { return reinterpret_cast<const CClass* (*)(UnkKraidComponent_l919254*)>(vtable[0])(this); }
-};
-
 struct UnkKraidEntity_l919254 {
     u8 pad_0x0[0x240];
-    UnkKraidComponent_l919254* component;  // 0x240
+    base::reflection::ReflectedObject* component;  // 0x240
 };
 
 struct UnkPistonMessage_l919254 {
@@ -127,8 +120,8 @@ bool fn_7100919254(UnkPistonPlatform_l919254* self, const UnkPistonMessage_l9192
         UnkKraidEntity_l919254* kraid =
             reinterpret_cast<UnkKraidEntity_l919254*>(fn_7100debbc8(manager, &key, &flags));
         if (kraid) {
-            UnkKraidComponent_l919254* ai = kraid->component;
-            if (ai && fn_710009d50c(ai->Type(), fn_71005fac74()))
+            base::reflection::ReflectedObject* ai = kraid->component;
+            if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()))
                 fn_71005fe634(reinterpret_cast<UnkKraidAI_b57a4*>(ai));
         }
     } else {

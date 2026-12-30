@@ -13,25 +13,15 @@
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
+#include "game/logic/collision/UnkCollisionShape_71009e4988.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::math::CVector3D;
 
-struct UnkShape_l4ffc38 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual UnkBox3 vf_0x28(void* data);
-
-    u8 field_0x8[8];
-};
-
 struct UnkTracker_l4ffc38 {
     u8 pad_0x0[0x30];
-    UnkShape_l4ffc38* shape;
+    UnkCollisionShape_71009e4988* shape;
 };
 
 struct UnkSancComp_l4ffc38 {
@@ -77,10 +67,10 @@ void fn_71004ffc38(char* self, void* a, void* b) {
     auto* tracker = reinterpret_cast<UnkTracker_l4ffc38*>(fn_710028aca8(area));
     if (!tracker)
         return;
-    UnkShape_l4ffc38* shape = tracker->shape;
+    UnkCollisionShape_71009e4988* shape = tracker->shape;
     if (!shape)
         return;
-    UnkBox3 box = shape->vf_0x28(shape->field_0x8);
+    UnkBox3 box = shape->GetBounds(shape->transform);
     const UnkActor* pos = comp->owner;
     if (pos->field_0x44 >= box.min.x && pos->field_0x44 <= box.max.x &&
         pos->field_0x54 >= box.min.y && pos->field_0x54 <= box.max.y &&

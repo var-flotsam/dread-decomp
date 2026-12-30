@@ -10,6 +10,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkKraidCreatureVec.h"
+#include "game/UnkRawPointTarget.h"
 #include "game/UnkTU2523.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -69,14 +70,6 @@ struct UnkRiseAttack {
     bool field_0x14;
     u8 pad_0x15[0x58 - 0x15];
     u32 state;  // 0x58
-};
-
-// The point handed to the navigation (CAIGotoPointNavigationState::SPointTarget's layout).
-struct UnkRisePoint {
-    void** vtable;
-    f32 x;
-    f32 y;
-    f32 z;
 };
 
 struct UnkRiseDir {
@@ -140,7 +133,7 @@ struct UnkRiseParams {
         field_0x40 = true;
     }
     // Stores the point as the target: in place when the target already holds a compatible type.
-    void SetTarget(const UnkRisePoint& point) {
+    void SetTarget(const UnkRawPointTarget& point) {
         has_target = true;
         const CType* type = fn_7100701c54();
         const void* object = &point;
@@ -183,11 +176,11 @@ void fn_7100425268(UnkAirChargeAttack_A2_b75* attack) {
         fn_710009d50c(o->refl_GetDynamicClass(), fn_710044e708()) ? o : nullptr);
     f32 ceiling = ai->ceiling + fn_7100977bec(self->actor->movement) + 100.0f;
 
-    UnkRisePoint point;
+    UnkRawPointTarget point;  // handed to the navigation
     point.vtable = g_unk_7101a25b60 + 2;
-    point.x = x;
-    point.y = y > ceiling ? y : ceiling;
-    point.z = z;
+    point.point.x = x;
+    point.point.y = y > ceiling ? y : ceiling;
+    point.point.z = z;
     params.SetTarget(point);
 
     params.owner = self;
