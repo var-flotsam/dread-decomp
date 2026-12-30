@@ -71,6 +71,11 @@ struct UnkMapMenuEntryRef_lb46a4c {
     UnkMapMenuScreen_lb46a4c* controller;  // 0x10
 };
 
+// Ids are equal when they share the pooled string.
+static inline bool IsSameEntry_lb46a4c(const void* a, const void* b) {
+    return a == b;
+}
+
 struct UnkAreaRefresh_lb46a4c {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -113,6 +118,8 @@ static inline UnkMapMenuScreen_lb46a4c* MapMenu() {
     return entry ? entry->controller : nullptr;
 }
 
+// NON_MATCHING(minor): the callee-saved registers of self/platform and of the game manager/string pool are swapped;
+// proved equivalent by tools/equiv_test.py.
 void fn_7100b46a4c(UnkAreaRefresh_lb46a4c* self) {
     self->field_0xe8 = static_cast<UnkWorld_lb46a4c*>(g_unk_7101d47310->field_0x2228)->field_0xbc;
     if (self->field_0xec) {
@@ -131,7 +138,7 @@ void fn_7100b46a4c(UnkAreaRefresh_lb46a4c* self) {
         CStrId id(*name.Str(), true);
         self->field_0xf8.ReleaseAndTake(id);
     }
-    if (self->field_0xf8 == self->Target()->second) {
+    if (IsSameEntry_lb46a4c(self->field_0xf8.data, self->Target()->second.data)) {
         UnkTunableLine name =
             ReplaceAllSubstrings(&refl_RntStringOf(self->holder->target->second), "_Platform", g_empty_text);
         CStrId id(*name.Str(), true);

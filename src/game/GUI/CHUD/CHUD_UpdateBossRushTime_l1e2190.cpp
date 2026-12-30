@@ -4,7 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 
-#include "../../../../src/game_aca57c/UnkBufferString.h"
+#include "../../../game_aca57c/UnkBufferString.h"
 #include "base/UnkTimedCurve.h"
 #include "base/global/CRntString.h"
 #include "base/global/timeline/CEvent.h"
@@ -27,6 +27,8 @@
 #include "types.h"
 
 using UnkString20 = UnkBufferString<0x20, g_unk_7101a1b5a0>;
+
+__attribute__((visibility("hidden"))) extern char g_unk_7101cb62b0[];  // "2a": how the two curves are shaped
 
 struct UnkSurvivalConfig_c925c;
 f32 fn_7100dc925c(UnkSurvivalConfig_c925c* self);  // the time left
@@ -175,8 +177,8 @@ void fn_71011e2190(UnkHud_l1e2190* self) {
     }
     fn_71011cd5a0(self->time_label);
 
-    UnkCurveSettings_l1e2190 slow({0.0f, 1.0f, 0.5f}, "2a", 2);
-    UnkCurveSettings_l1e2190 fast({0.5f, 1.0f, 0.5f}, "2a", 2);
+    UnkCurveSettings_l1e2190 slow({0.0f, 1.0f, 0.5f}, g_unk_7101cb62b0, 2);
+    UnkCurveSettings_l1e2190 fast({0.5f, 1.0f, 0.5f}, g_unk_7101cb62b0, 2);
     if (seconds < 60) {
         UnkBlinkCurve_l1e2190& slow_curve = reinterpret_cast<UnkBlinkCurve_l1e2190&>(g_unk_7172a0f7b0);
         UnkBlinkCurve_l1e2190& fast_curve = reinterpret_cast<UnkBlinkCurve_l1e2190&>(g_unk_7172a0f888);
@@ -185,19 +187,24 @@ void fn_71011e2190(UnkHud_l1e2190* self) {
 
         UnkBlinkCurve_l1e2190& curve = rate == 1 ? slow_curve : fast_curve;
         f32 phase = time + (rate == 1 ? 0.65f : 0.75f);
-        f32 glow = rate == 1 ? 0.1f : 0.2f;
         f32 value = fn_7100eb7530(reinterpret_cast<UnkBouncingCurve_b51*>(&curve), (phase - (s32)phase) * rate);
         // The alarm's red, darker while the time blinks slowly.
-        fn_71011cfa34(self->time_bg, rate == 1 ? value * 0.2f : value * 0.4f);
-        fn_71011cfab0(self->time_bg, (rate == 1 ? value * 0.2f : value * 0.4f) * 0.1f);
-        fn_71011cfb2c(self->time_bg, (rate == 1 ? value * 0.2f : value * 0.4f) * 0.0f);
+        if (rate == 1) {
+            fn_71011cfa34(self->time_bg, value * 0.2f);
+            fn_71011cfab0(self->time_bg, value * 0.2f * 0.1f);
+            fn_71011cfb2c(self->time_bg, value * 0.2f * 0.0f);
+        } else {
+            fn_71011cfa34(self->time_bg, value * 0.4f);
+            fn_71011cfab0(self->time_bg, value * 0.4f * 0.1f);
+            fn_71011cfb2c(self->time_bg, value * 0.4f * 0.0f);
+        }
         // From white to red.
         f32 white = 1.0f - value;
         fn_71011cfa34(self->time_label, value + white);
         fn_71011cfab0(self->time_label, value * 0.1f + white);
         fn_71011cfb2c(self->time_label, value * 0.0f + white);
         fn_71011ef71c(self->time_label, true);
-        fn_71011ef728(self->time_label, glow * value);
+        fn_71011ef728(self->time_label, (rate == 1 ? 0.1f : 0.2f) * value);
         fn_71011ef730(self->time_label, 1.5f);
 
         s32 step = (s32)(time * rate);
