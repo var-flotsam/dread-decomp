@@ -13,6 +13,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGrabSpot.h"
+#include "game/UnkObject_7100977c88.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
 #include "game/UnkVec3Bits.h"
@@ -29,12 +30,6 @@ extern base::global::CStrId g_unk_71726de5b0 __attribute__((visibility("hidden")
 struct UnkGrabOwner_l50747c {
     u8 pad_0x0[0x8];
     UnkActor* owner;  // 0x8
-};
-
-struct UnkMovement_l50747c {
-    void** vtable;
-
-    char* GetBody() { return reinterpret_cast<char* (*)(UnkMovement_l50747c*)>(vtable[0x2a8 / 8])(this); }
 };
 
 struct UnkAI_l50747c {
@@ -131,7 +126,7 @@ static inline bool TakeListedSpot(UnkGrabOwner_l50747c* self, UnkEmmyAIState_l50
 UnkGrabSpot fn_710050747c(UnkGrabOwner_l50747c* self, f32 a, f32 b, f32 c, bool allow) {
     UnkActor* player = fn_7100d7c990(self->owner);
     void* player_movement = player->field_0x200;
-    UnkMovement_l50747c* movement = static_cast<UnkMovement_l50747c*>(self->owner->field_0x218);
+    UnkObject_7100977c88* movement = static_cast<UnkObject_7100977c88*>(self->owner->field_0x218);
     UnkAI_l50747c* ai = static_cast<UnkAI_l50747c*>(self->owner->field_0x240);
     UnkEmmyAIState_l50747c* state =
         reinterpret_cast<UnkEmmyAIState_l50747c*>(ai && fn_710009d50c(ai->GetClass(), fn_710053b934()) ? ai : nullptr);
@@ -143,10 +138,10 @@ UnkGrabSpot fn_710050747c(UnkGrabOwner_l50747c* self, f32 a, f32 b, f32 c, bool 
         static_cast<char*>(fn_7101177d2c(static_cast<UnkAnimationComponent*>(self->owner->field_0x220),
                                          0xf4061ff25a2163d6)) +
         0x40));
-    UnkMovement_l50747c* current = reinterpret_cast<UnkMovement_l50747c*>(
+    UnkObject_7100977c88* current = reinterpret_cast<UnkObject_7100977c88*>(
         reinterpret_cast<UnkActor*>(fn_7100defcd4(g_unk_7101d47310))->field_0x200);
-    f32 player_speed = fn_7100977c88(current, current->GetBody());
-    f32 speed = fn_7100977c88(movement, movement->GetBody());
+    f32 player_speed = fn_7100977c88(current, current->vf_0x2a8());
+    f32 speed = fn_7100977c88(movement, movement->vf_0x2a8());
 
     if (kind != 10) {
         {

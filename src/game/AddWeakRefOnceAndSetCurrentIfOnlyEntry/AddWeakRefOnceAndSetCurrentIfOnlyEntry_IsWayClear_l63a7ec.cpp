@@ -7,9 +7,9 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkCollisionHit48.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHitSegment2D.h"
-#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU2510.h"
@@ -24,48 +24,6 @@ using base::math::CVector3D;
 struct UnkNearSelf_l63ab04;
 struct UnkNearEntity_l63ab04;
 bool fn_710063ab04(UnkNearSelf_l63ab04* self, base::math::Vector3 pos, UnkNearEntity_l63ab04* ignore);
-
-// A reference to a counted object (base::RefCounted), released when the count drops to zero.
-struct UnkHitRefA_l63a7ec {
-    base::RefCounted* ptr;
-
-    UnkHitRefA_l63a7ec() : ptr(nullptr) {}
-    ~UnkHitRefA_l63a7ec() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-struct UnkHitRefB_l63a7ec {
-    base::RefCounted* ptr;
-
-    UnkHitRefB_l63a7ec() : ptr(nullptr) {}
-    ~UnkHitRefB_l63a7ec() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-// A collision hit (0x48 bytes).
-struct UnkCollisionHit_l63a7ec {
-    UnkHitRefA_l63a7ec object;
-    UnkHitRefB_l63a7ec field_0x8;
-    s32 id;
-    UnkHitVec_l64b884 point;
-    UnkHitVec_l64b884 field_0x20;
-    UnkHitVec_l64b884 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l63a7ec()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkCollisionHit_l63a7ec) == 0x48, "UnkCollisionHit_l63a7ec layout");
 
 // A point on the plane as a 3D point.
 static inline CVector3D OnPlane_l63a7ec(const CVector2D& p) {
@@ -177,7 +135,7 @@ bool fn_710063a7ec(UnkSelf_l63a7ec* self, UnkNearEntity_l63ab04* ignore, const b
 
     u32 clear = 0;
     {
-        UnkNearestHitQuery<UnkCollisionHit_l63a7ec> query(OnPlane_l63a7ec(from));
+        UnkNearestHitQuery<UnkCollisionHit48> query(OnPlane_l63a7ec(from));
         UnkShape* shape = holder->shape;
         const CVector2D sweep = Scale_l63a7ec(dir, dist + margin);
         if (SweepShapeAgainstCollisionTree(tree, mask, shape, reinterpret_cast<const UnkMtx44*>(&xf),

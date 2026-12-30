@@ -4,46 +4,19 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/global/CStrId.h"
+#include "base/UnkMovableStrId.h"
 #include "game/UnkTU1689.h"
 #include "types.h"
 
-using base::global::StrIdBase;
-using base::global::StringPool;
-
-// A string id that can also be moved from (CStrId's copy; its destructor releases in two steps, as
-// CStrId::Reset does).
-struct UnkMovableStrId_eafcf4 : StrIdBase {
-    UnkMovableStrId_eafcf4(const UnkMovableStrId_eafcf4& other) : StrIdBase(other) {
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
-    }
-    UnkMovableStrId_eafcf4(UnkMovableStrId_eafcf4&& other) : StrIdBase(other) {
-        other.data = &g_string_pool->empty;
-    }
-    ~UnkMovableStrId_eafcf4() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 struct UnkIdValues_eafcf4 {
-    UnkMovableStrId_eafcf4 id;
+    UnkMovableStrId id;
     u32 field_0x8;
     u32 field_0xc;
 
     UnkIdValues_eafcf4(const UnkIdValues_eafcf4& other)
         : id(other.id), field_0x8(other.field_0x8), field_0xc(other.field_0xc) {}
     UnkIdValues_eafcf4(UnkIdValues_eafcf4&& other)
-        : id(static_cast<UnkMovableStrId_eafcf4&&>(other.id)), field_0x8(other.field_0x8), field_0xc(other.field_0xc) {}
+        : id(static_cast<UnkMovableStrId&&>(other.id)), field_0x8(other.field_0x8), field_0xc(other.field_0xc) {}
 };
 
 struct UnkIdValuesArray_eafcf4 {
