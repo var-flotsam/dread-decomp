@@ -9,11 +9,6 @@
 #include "game/UnkTU107.h"
 #include "types.h"
 
-struct UnkRect_b0236 {
-    f32 min_x, min_y, max_x, max_y;
-    UnkRect_b0236(f32 a, f32 b, f32 c, f32 d) : min_x(a), min_y(b), max_x(c), max_y(d) {}
-};
-
 void fn_710010d640(UnkBox_b0236* box, u32 word, const UnkRect_b0236& rect);
 
 // Sets the number of boxes: grows the array if needed and constructs the new ones.

@@ -6,12 +6,12 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-base::math::Vector3 fn_710010df80(void* unused, UnkBoxVector_b0236* boxes, u32 first, u32 last) {
+base::math::Vector3 fn_710010df80(UnkNoArg, UnkBoxVector_b0236* boxes, u32 first, u32 last) {
     base::math::Vector3 sum(0.0f, 0.0f, 0.0f);
     for (u32 i = first; i < last; ++i) {
         const UnkBox_b0236& box = BoxAt(boxes, i);
-        f32 center_x = (box.Float(0) + box.Float(2)) * 0.5f;
-        f32 center_y = (box.Float(1) + box.Float(3)) * 0.5f;
+        f32 center_x = (box.min_x + box.max_x) * 0.5f;
+        f32 center_y = (box.min_y + box.max_y) * 0.5f;
         sum.x += center_x;
         sum.y += center_y;
         sum.z += 0.0f;

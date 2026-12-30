@@ -15,8 +15,9 @@ enum UnkSwizzle_l1604e0 {
 
 extern void (*g_unk_716e29b128)(void* builder, s32 r, s32 g, s32 b, s32 a);
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_71001604e0(void* builder, s32 format) {
+    // The code shows that one or two formats are listed apart with the default's swizzle, not which;
+    // 37 (RGBA8) is a guess.
     switch (format) {
     case 1:
         g_unk_716e29b128(builder, SWIZZLE_R, SWIZZLE_R, SWIZZLE_R, SWIZZLE_ONE);
@@ -30,13 +31,10 @@ void fn_71001604e0(void* builder, s32 format) {
     case 53:
         g_unk_716e29b128(builder, SWIZZLE_R, SWIZZLE_R, SWIZZLE_R, SWIZZLE_A);
         break;
-    case 2 ... 12:
-    case 15 ... 17:
-    case 19 ... 50:
-    case 52:
+    case 37:
         g_unk_716e29b128(builder, SWIZZLE_R, SWIZZLE_G, SWIZZLE_B, SWIZZLE_A);
         break;
-    default:  // an unknown format keeps its components as well
+    default:
         g_unk_716e29b128(builder, SWIZZLE_R, SWIZZLE_G, SWIZZLE_B, SWIZZLE_A);
         break;
     }

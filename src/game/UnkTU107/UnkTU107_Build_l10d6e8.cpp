@@ -6,12 +6,8 @@
 #include "game/UnkTU107.h"
 #include "types.h"
 
-struct UnkBox_710010e470;
 struct UnkItem_l10d6e8;
-using E = UnkBox_710010e470;
-
 char* fn_710010d664(char* p0, char* p1, u32 p2);
-void fn_710010d9fc(base::global::CRntVector<E>* tree, base::global::CRntVector<E>* boxes, u32 first, u32 last);
 
 // Sets the number of boxes, constructing the new ones (ResizeBoxVector, inlined in the original).
 inline void SetBoxCount_l10d6e8(UnkBoxVector_b0236* self, u32 n) {
@@ -46,8 +42,7 @@ void fn_710010d6e8(UnkBoxVector_b0236* tree, base::global::CRntVector<UnkItem_l1
         fn_710010d664(reinterpret_cast<char*>(last), reinterpret_cast<char*>(item), &item - items->begin());
     }
 
-    fn_710010d9fc(reinterpret_cast<base::global::CRntVector<E>*>(tree),
-                  reinterpret_cast<base::global::CRntVector<E>*>(&boxes), 0, boxes.count);
+    fn_710010d9fc(tree, &boxes, 0, boxes.count);
 
     if (boxes.data) {
         boxes.count = 0;
