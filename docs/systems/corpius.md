@@ -108,7 +108,7 @@ defence starts, the head is set to medium at once (**proven**: `fn_7100697ce0`).
 | What | Turned on, off or sized by | Mark | Function, file |
 |---|---|---|---|
 | the boss's own parts in an attack | nothing in Corpius's own classes; a general event such as `CCharClassEnableCollidersEvent` would do it, from the action's file | unresolved | none found in the units of "Types" |
-| weak point | its collision mask is set to `HITTABLE_ENEMY` and `DAMAGE` by each stage's cutscene, and after a title on every update until the component's reset | proven | `fn_710069859c`, `fn_7100698608`, L69; `fn_710069554c`, `Update_l69554c.cpp`; names: `src/game/UnkTU2507/UnkTU2507_ReadShapeKinds_ld4bc00.cpp` |
+| weak point | its collision mask is set to `HITTABLE_ENEMY` and `DAMAGE` by each stage's cutscene, and after a title on every update until the component's reset | proven | `fn_710069859c`, `fn_7100698608`, L69; `fn_710069554c`, `Update_l69554c.cpp`; names: `src/game/UnkTU2507/UnkTU2507_ReadShapeKinds_ld4bc00.cpp`; that slot 0x60 sets the mask: `fn_7100d45fd8`, `src/game/logic/collision/CCollisionImporter/CCollisionImporter_ReadCollider_ld45fd8.cpp` |
 | the gas's hit | a shock wave of `fShockWaveLength` + 84, started by the action's `CCharClassAIAttackNotificationEvent`, over `fShockWaveTimeGrowing`, kept for `fShockWaveTimeAtMaxRadius`; removed when the attack ends. Neither it nor the picture starts if the model lacks its attachment point | proven | `fn_710068a200`, `CScorpiusPoisonousGasAttack_Start_l68a200.cpp`; `fn_7100689ea8`, L68; the event `fn_7100cacfdc`, `src/lifted/lifted_0ca.cpp` |
 | the spit's hit | its collision goes off when it hits; a shock wave of `fExplosionRadius` over `fTimeToReachExplosionRadius`, kept for `fTimeToMaintainExplosionRadius` | proven | `fn_71006993e0`, `CScorpiusPoisonousSpitMovementComponent_Burst_l6993e0.cpp` |
 | the stab stops following; the stab counts | `CCharClassAIAttackNotificationEvent`; `CCharClassAIAttackCheckFinishedEvent` | proven | `fn_71011343f0`; `fn_7101134408`, `src/lifted/lifted_113.cpp` |
@@ -141,7 +141,7 @@ All **proven**, in `fn_7100696f04`, `OnDamage_l696f04.cpp`, in this order:
 |---|---|
 | anything, in a grab | the damage is first multiplied by the weapon's factor in `oGrabDamageSourceFactor` |
 | nothing, or the boss has no collision or animation component | refused |
-| `mask` | only missiles (plain, super, ice), bombs, line bombs and charged beams, else refused. It is added to the count for the head's move, and in stage 2 to the count in a grab (+0x14cc8; also when the boss has no grab component), or outside one to the count since the camouflage (+0x14cc4), which may turn it on again. Then the boss loses life by the base's rules (`fn_71003adaf8`) |
+| `mask` | only missiles (plain, super, ice), bombs, line bombs and charged beams; anything else, power bombs among them, is refused. It is added to the count for the head's move, and in stage 2 to the count in a grab (+0x14cc8; also when the boss has no grab component), or outside one to the count since the camouflage (+0x14cc4), which may turn it on again. Then the boss loses life by the base's rules (`fn_71003adaf8`) |
 | any other part, in stage 0 or without camouflage | refused |
 | `weakpoint` | taken off its count (+0x14cbc), not off the boss's life. Its glow goes from orange to red by the cube of what is left |
 | another part, 140 or nearer to the weak point's middle | as `weakpoint` |
@@ -165,7 +165,7 @@ type is `EForceOpticCamouflageMode`: every frame, `fn_710069554c` calls the firs
 |---|---|---|---|
 | on | entering `STAGE_2`, with no cutscene | proven | `fn_7100693150` |
 | on again | in stage 2, when an attack other than the two defences starts, or the mask is hit outside a grab, if the limit below is met. For a hit also: it doesn't come with the flag +0x28, any Corpius attack running has `CCharClassAttackCanBeAbortedTrack` (the moving gas must also be farther than `fDistanceToStopMoving` + 400 from its end), and the moving gas isn't running, or smash | proven | `fn_7100697ce0`; `fn_7100696f04`; `fn_71006869e8`, `src/clones/clones_02.cpp`; `fn_7100688d1c`, L68 |
-| off | at the start (unresolved: `fn_71006927ec` isn't matched); entering `STAGE_3`, with no cutscene; when `maskbreak_turn` ends on the track `Tail` during `CCharClassScorpiusRegeneratingMaskTrack` | proven | `fn_7100693150`; `fn_710068d050`, `CScorpiusRegereratingMaskAction_Event_l68d050.cpp` |
+| off | at the start (unresolved: `fn_71006927ec` isn't matched); entering `STAGE_3`, with no cutscene; when `maskbreak_turn` ends on the track `Tail` during `CCharClassScorpiusRegeneratingMaskTrack`, but only if `maskregen-tail_taillayer` could then be started on that track | proven | `fn_7100693150`; `fn_710068d050`, `CScorpiusRegereratingMaskAction_Event_l68d050.cpp` |
 
 **The limit** is on the boss's life left (`fCurrentLife`), by how often the tail defence has started (**proven**, in
 both functions). After 1: 1900 or less, or 750 or less if the last grab did more than 250 damage. After 2: only with 400
@@ -179,7 +179,7 @@ or more damage to the mask since the camouflage ended, 750 or less, or 300 to 65
 |---|---|---|
 | It begins when Samus is ahead (more than 0.5 along the way it faces), on the ground or on the magnet, and the boss isn't turning, in a grab, or in (or just failed) an attack without `CCharClassAttackCanBeAbortedTrack`, as above: `maskbroken_walk_init`, the kept back and front limits (+0x14cf0) change places, and the way it faces is stored | proven | `fn_710069554c`, `Update_l69554c.cpp`; `fn_7100695f64`, `Timeline_b59.cpp`; `fn_710069792c`, L69 |
 | 0: at `fStartRegenerationWallDistance` or less from the end of its path: `maskbreak_turn`, and it turns to face the other way | proven | `fn_710068d3b8`, `CScorpiusRegereratingMaskAction_Update_l68d3b8.cpp` |
-| Whenever an action that holds its last frame, but not `relax`, ends during the regenerating track: `maskregen-loop` | proven | `fn_710068d050` |
+| Whenever an action other than `relax` ends during the regenerating track, and the action's field +0x14 is 0: `maskregen-loop`. The field comes from the action's file. What 0 stands for is unresolved: the code shows only that an action with 1 there doesn't end by its time | proven | `fn_710068d050`; `fn_7100b89854`, `src/game/CAction/CAction_Read_lb89854.cpp`; `fn_7100c95f74`, `src/game/CActionInstance/CActionInstance_SetTime_lc95f74.cpp` |
 | 1: after `fTimeRegenTailSlowMovement` it goes on once an attack is running or has failed, or the regenerating track is there | proven | `fn_710068d3b8` |
 | 2: after `fTimeRegenTailFastMovement` + 0.5, with no attack running or failed: Samus behind, `maskbreak_init` and step 1 again (over both times the tail speeds up from 1 to `fRegenTailMaxAnimSpeed`, by the curve `sRegenTailAnimSpeedFunc`); else `relax`, step 3 (which any `relax` that starts leads to: `fn_710068d050`). The update always gives 2, never an end | proven | `fn_710068d3b8` |
 
