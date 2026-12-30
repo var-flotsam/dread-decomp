@@ -147,6 +147,8 @@ static inline s32 PickRope(const UnkGrapple_l983b58* self, UnkGrapplePoint_l983b
     return length_sq < reach * reach ? 1 : 2;
 }
 
+// NON_MATCHING(minor): the scratch registers x8 to x11 are numbered differently where the parameters are filled in, and
+// one address is taken before a store instead of after it.
 void fn_7100983b58(UnkGrapple_l983b58* self) {
     UnkGrappleState_l983b58* state = self->link->state;
     UnkMovement_l983b58* movement = state->movement;

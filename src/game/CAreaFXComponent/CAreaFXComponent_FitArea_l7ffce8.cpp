@@ -23,11 +23,6 @@ using base::math::CVector2D;
 
 UnkAreaFXPointPair_ovb0081 fn_71007fdee0(const UnkAreaFXRecord_A5_b66& rect, void* a, void* b, void* c);
 
-struct UnkAreaFXResultPair_A5_b66 {
-    UnkAreaFXResult_A5_b66 first;
-    UnkAreaFXResult_A5_b66 second;
-};
-
 struct UnkHitRef_l7ffce8 {
     base::RefCounted* ptr;
 

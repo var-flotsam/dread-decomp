@@ -4,6 +4,8 @@
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CAreaFXComponent.h"
+#include "game/UnkAreaFXPoint_ovb0081.h"
+#include "game/UnkAreaFXResult_A5_b66.h"
 #include "game/UnkBox2D.h"
 #include "game/UnkCollisionShape.h"
 #include "game/UnkTU2510.h"
@@ -15,8 +17,6 @@
 using base::math::CVector2D;
 
 struct UnkAreaFXSpawner;
-struct UnkAreaFXResultPair_A5_b66;
-struct UnkAreaFXPointPair_ovb0081;
 void fn_7100801344(UnkAreaFXSpawner* self, const f32* color, bool forced);
 UnkAreaFXResultPair_A5_b66 fn_71007fdff0(const UnkAreaFXRecord_A5_b66* self, void* a, void* b, void* c);
 UnkAreaFXPointPair_ovb0081 fn_71007fe090(UnkAreaFXRecord_A5_b66 record, void* a, void* b, void* c, bool* hit);
