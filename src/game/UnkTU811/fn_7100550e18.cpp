@@ -5,16 +5,16 @@
 #include "game/UnkTU811.h"
 #include "types.h"
 
-// NON_MATCHING(functional): Control flow differs from the original (a branch to another place); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// CLEANUP(steering): barrier: keeps the false result a block of its own, one for all three tests
 u32 fn_7100550e18(UnkEmmyAI_b0193* self) {
-    u32 result = 0;
     if (self->field_0x2a258) {
-        u8* ai = (u8*)self->field_0x30->field_0x218;
-        if (ai != nullptr && fn_71010cc3a4(ai) == 1) {
-            bool r = fn_710054ead0(self);
-            self->field_0x2a258 = !r;
-            result = r;
+        if (self->field_0x30->field_0x218 && fn_71010cc3a4(self->field_0x30->field_0x218) == 1) {
+            const bool on = fn_710054ead0(self);
+            self->field_0x2a258 = !on;
+            return on;
         }
     }
-    return result;
+    // Keeps the false result a block of its own.
+    asm volatile("" ::: "memory");
+    return false;
 }

@@ -6,6 +6,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CBehaviorTreeAIComponent.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkMeshListener.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU1176.h"
@@ -36,23 +37,17 @@ struct UnkMeshListener_l5447a0 {
     UnkMeshListeners_l5447a0* list;
     u8 pad_0x8[0x10];
 
-    void Attach(UnkMeshListeners_l5447a0* to) {
+    void Detach() {
         if (list) {
             // game/UnkMeshListener.h's view of the list and the listener.
             fn_7100566080(reinterpret_cast<UnkMeshListeners*>(list), reinterpret_cast<UnkMeshListener*>(this));
             list = nullptr;
         }
+    }
+    void Attach(UnkMeshListeners_l5447a0* to) {
         list = to;
         fn_7100566210(to, this);
     }
-};
-
-// A listener registered on a weak target, with the owner and the callback it runs.
-struct UnkAnimListener_l5447a0 {
-    u8 link[0x8];
-    void* owner;            // 0x8
-    void (*callback)();     // 0x10
-    WeakHandle* handle;  // 0x18
 };
 
 struct UnkFlagHolder_l5447a0 {
@@ -140,7 +135,7 @@ struct UnkEmmyAI_l5447a0 {
     u8 pad_0x29f27[0x2a254 - 0x29f27];
     u32 field_0x2a254;        // 0x2a254
     u8 pad_0x2a258[0x2a428 - 0x2a258];
-    UnkAnimListener_l5447a0 animListener;  // 0x2a428
+    UnkAnimationLink animListener;  // 0x2a428
     u8 pad_0x2a448[0x2a6b8 - 0x2a448];
     bool field_0x2a6b8;       // 0x2a6b8
     u8 pad_0x2a6b9[0x3];
@@ -164,7 +159,6 @@ static inline UnkNavMeshManager* NavManager() {
     return manager;
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71005447a0(UnkEmmyAI_l5447a0* self) {
     fn_71003696d4(self);
     if (self->patrolPending) {
@@ -172,13 +166,15 @@ void fn_71005447a0(UnkEmmyAI_l5447a0* self) {
         fn_7100544a34(reinterpret_cast<UnkEmmyActor_b55*>(self), g_unk_71726ded60, true);
     }
     UnkSwitch_l5447a0* alert = &self->alert;
-    fn_710054715c(reinterpret_cast<UnkRecord_54715c*>(self->savedRecord),
-                  reinterpret_cast<UnkRecord_54715c*>(alert->record));
+    const UnkRecord_54715c* record = reinterpret_cast<const UnkRecord_54715c*>(alert->record);
+    fn_710054715c(reinterpret_cast<UnkRecord_54715c*>(self->savedRecord), record);
     alert->recordTime = 0;
     self->vf_0x7d0();
 
     if (UnkNavMeshView_l5447a0* mesh = reinterpret_cast<UnkNavMeshView_l5447a0*>(NavManager()->navmesh)) {
+        self->meshListeners[0].Detach();
         self->meshListeners[0].Attach(&mesh->first);
+        self->meshListeners[1].Detach();
         self->meshListeners[1].Attach(&mesh->second);
     }
 
@@ -199,16 +195,9 @@ void fn_71005447a0(UnkEmmyAI_l5447a0* self) {
     self->field_0x2a254 = 0;
 
     if (UnkWeakTarget* animation = self->owner->animation) {
-        UnkAnimListener_l5447a0* listener = &self->animListener;
-        listener->owner = self;
-        listener->callback = fn_71005663c4;
-        if (WeakHandle* handle = listener->handle) {
-            if (handle->target)
-                fn_710117b3f0(handle->target, listener);
-            ResetRef(&listener->handle);
-        }
-        fn_7100316018(animation, reinterpret_cast<UnkWeakRef*>(&listener->handle));
-        fn_710117b3e8(listener->handle ? listener->handle->target : nullptr, listener);
+        self->animListener.context = self;
+        self->animListener.callback = fn_71005663c4;
+        self->animListener.Attach(animation);
     }
 
     fn_7100540dd0(reinterpret_cast<char*>(self));

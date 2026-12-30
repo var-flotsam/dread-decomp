@@ -46,25 +46,12 @@ static inline UnkExtent_558838 ShapeExtent(UnkShape_558838* shape) {
     return UnkExtent_558838(box2.max.x - box2.min.x, box2.max.y - box2.min.y);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 UnkExtent_558838 fn_7100558838(UnkEmmyAI_558838* self, bool useNamed) {
     if (useNamed && self->owner->field_0x2a0) {
-        UnkShape_558838* named =
-            reinterpret_cast<UnkShape_558838*>(fn_71008640a4(self->owner->field_0x2a0, &g_unk_71726e1f68));
-        if (named) {
-            UnkCollisionShape_71009e4988* collider = named->collider;
-            UnkMinMaxBox2D box2;
-            UnkBox3 box = collider->GetBounds(collider->transform);
-            fn_710007b430(&box2.min, &box.min);
-            fn_710007b430(&box2.max, &box.max);
-            UnkExtent_558838 extent;
-            extent.y = box2.max.y - box2.min.y;
-            extent.x = box2.max.x - box2.min.x;
-            return extent;
-        }
+        if (UnkShape_558838* named = reinterpret_cast<UnkShape_558838*>(fn_71008640a4(self->owner->field_0x2a0, &g_unk_71726e1f68)))
+            return ShapeExtent(named);
     }
-    UnkShape_558838* shape = static_cast<UnkMovement_558838*>(self->owner->field_0x218)->GetShape();
-    if (!shape)
-        return UnkExtent_558838(0.0f, 0.0f);
-    return ShapeExtent(shape);
+    if (UnkShape_558838* shape = static_cast<UnkMovement_558838*>(self->owner->field_0x218)->GetShape())
+        return ShapeExtent(shape);
+    return UnkExtent_558838(0.0f, 0.0f);
 }
