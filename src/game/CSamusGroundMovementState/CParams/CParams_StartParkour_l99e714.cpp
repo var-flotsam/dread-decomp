@@ -15,6 +15,7 @@
 #include "game/UnkSplitInsertRequest.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU2689.h"
+#include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -25,14 +26,6 @@ void fn_71003529d4(UnkAimHolder_l992c0c* self, f32 value);
 static inline bool HasAction(const UnkSplitInsertRequest& request) {
     return request.action != -1;
 }
-
-// The track a query finds; slot 0x18 fills in the request for its action.
-struct UnkTrackResult_l99e714 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(UnkSplitInsertRequest* request);
-};
 
 struct UnkAimComponent_l99e714 {
     u8 pad_0x0[0x94];
@@ -69,13 +62,15 @@ void fn_710099e714(UnkGroundState_l99e714* ground_state, f32 distance) {
         UnkTrackQuery query = {fn_7100c5e128(), nullptr, -1.0f};
         fn_710117b08c(self->owner->animation, &query);
         if (query.result)
-            reinterpret_cast<UnkTrackResult_l99e714*>(query.result)->vf_0x18(&request);
+            reinterpret_cast<UnkTrackRecord_ovb0082*>(query.result)
+                ->vf_0x18(reinterpret_cast<ActionInsertRequest*>(&request));
     }
     if (NeedsAction(request.action, PlayerMovementTunable().parkour_near, distance)) {
         UnkTrackQuery query = {fn_7100c5e6c8(), nullptr, -1.0f};
         fn_710117b08c(self->owner->animation, &query);
         if (query.result) {
-            reinterpret_cast<UnkTrackResult_l99e714*>(query.result)->vf_0x18(&request);
+            reinterpret_cast<UnkTrackRecord_ovb0082*>(query.result)
+                ->vf_0x18(reinterpret_cast<ActionInsertRequest*>(&request));
             MoveAim(self->owner->field_0x2b0);
         }
     }
@@ -83,7 +78,8 @@ void fn_710099e714(UnkGroundState_l99e714* ground_state, f32 distance) {
         UnkTrackQuery query = {fn_7100d32498(), nullptr, -1.0f};
         fn_710117b08c(self->owner->animation, &query);
         if (query.result)
-            reinterpret_cast<UnkTrackResult_l99e714*>(query.result)->vf_0x18(&request);
+            reinterpret_cast<UnkTrackRecord_ovb0082*>(query.result)
+                ->vf_0x18(reinterpret_cast<ActionInsertRequest*>(&request));
     }
     if (HasAction(request) && fn_710117ae38(self->owner->animation, request.action, false))
         request.insertFlags.bits |= 2;

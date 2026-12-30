@@ -12,6 +12,7 @@
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkAttackComponent.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU341.h"
 #include "game/UnkXformNode.h"
@@ -29,12 +30,6 @@ struct UnkShelmitTunable_l6bc3f0 {
     f32 distance;  // 0x34
 };
 
-struct UnkShelmitAttack_l6bc3f0 {
-    void** vtable;
-
-    void Stop() { reinterpret_cast<void (*)(UnkShelmitAttack_l6bc3f0*)>(vtable[0x178 / 8])(this); }
-};
-
 struct UnkShelmitOwner_l6bc3f0 {
     void** vtable;
     u8 pad_0x8[0x30];
@@ -42,7 +37,7 @@ struct UnkShelmitOwner_l6bc3f0 {
     u8 pad_0x94[0x220 - 0x94];
     UnkAnimationComponent* animation;  // 0x220
     u8 pad_0x228[0x278 - 0x228];
-    UnkShelmitAttack_l6bc3f0* attack;  // 0x278
+    UnkAttackComponent* attack;  // 0x278
     u8 pad_0x280[0x3b0 - 0x280];
     bool moved;  // 0x3b0
     u8 pad_0x3b1[0x3c0 - 0x3b1];
@@ -83,14 +78,14 @@ static const u64 kAbortTrack = 0xf4061ff25a2163d6;
 static inline f32 AtLeastZero(f32 value) { return value > 0.0f ? value : 0.0f; }
 
 // Whether an attack in the part `sub_mode` is still to be stopped: it has not got to its last part and is not done.
-static inline bool MustStop(UnkShelmitAttack_l6bc3f0* attack, s32 sub_mode) {
+static inline bool MustStop(UnkAttackComponent* attack, s32 sub_mode) {
     return attack && sub_mode != 1 && !fn_7101136308(attack);
 }
 
 u32 fn_71006bc3f0(UnkShelmitAI_l6bc3f0* self, UnkShelmitMsg_l6bc3f0* msg) {
     UnkActor* other = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
     UnkAnimationComponent* animation = self->owner->animation;
-    UnkShelmitAttack_l6bc3f0* attack = self->owner->attack;
+    UnkAttackComponent* attack = self->owner->attack;
     if (msg->field_0x20 && self->mode == 1 && MustStop(attack, self->sub_mode)) {
         fn_7100232c68(self->owner);
         return 0;
@@ -110,7 +105,7 @@ u32 fn_71006bc3f0(UnkShelmitAI_l6bc3f0* self, UnkShelmitMsg_l6bc3f0* msg) {
                                     AtLeastZero(frames - 1.0f));
         }
         if (aborted) {
-            attack->Stop();
+            attack->vf_0x178();
             {
                 CStrId track = self->AttackTrack();
                 UnkSendAction(animation, track.data->Key(), kAbortTrack, 2, base::global::timeline::AllLayers().bits);

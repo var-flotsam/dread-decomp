@@ -3,7 +3,7 @@
 // destroys the seven states (last first) and the state machine at +0x180, releases the track name at +0x178 and
 // runs the base destructor (fn_7100a02c54).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/DeferredSet.h"
+#include "base/UnkDeferredSetEntry.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
@@ -48,29 +48,14 @@ struct UnkWapMachine_la09060 {
     }
 };
 
-struct UnkWapWatch_la09060 {
-    base::DeferredSet<void>* set;
-    u64 field_0x8;
-    u64 field_0x10;
-
-    void Destroy() {
-        if (set) {
-            fn_71004f3ea4(set, &set);
-            set = nullptr;
-        }
-        field_0x10 = 0;
-        field_0x8 = 0;
-    }
-};
-
 struct UnkWeightPlatform_la09060 {
     void** vtable;
     u8 pad_0x8[0x178 - 0x8];
     CStrId track;                    // 0x178
     UnkWapMachine_la09060 machine;   // 0x180
     u8 pad_0x1a8[0x230 - 0x1a8];
-    UnkWapState_la09060 states[7];   // 0x230
-    UnkWapWatch_la09060 watch;       // 0x540
+    UnkWapState_la09060 states[7];  // 0x230
+    UnkDeferredSetEntry watch;      // 0x540
     u8 pad_0x558[0x568 - 0x558];
     CStrId name;                     // 0x568
     UnkOwnedStrIdTable table;        // 0x570
@@ -83,7 +68,7 @@ void fn_7100a09060(UnkWeightPlatform_la09060* self) {
     self->vtable = g_unk_7101a8b3a8 + 2;
     self->table.~UnkOwnedStrIdTable();
     self->name.Reset();
-    self->watch.Destroy();
+    self->watch.~UnkDeferredSetEntry();
     for (int i = 6; i >= 0; --i)
         self->states[i].Destroy();
     self->machine.Destroy();

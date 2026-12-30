@@ -1,7 +1,7 @@
 // GUI::CArchivesInspectorComposition's unit (tools/tu_map.py): the show/hide toggle (fn_7100af25dc) and the
 // destructor (fn_7100af21a8).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/DeferredSet.h"
+#include "base/UnkDeferredSetEntry.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"
@@ -37,22 +37,6 @@ void CArchivesInspectorComposition_ToggleShowHide(UnkArchivesInspector_ovb0043* 
 
 extern void* g_unk_7101a97e00[];
 
-// A callback registered with a deferred set: unregistered when destroyed.
-struct UnkArchivesCallback_ovb0043 {
-    base::DeferredSet<void>* set;
-    void* object;
-    void (*fn)();
-
-    ~UnkArchivesCallback_ovb0043() {
-        if (set) {
-            fn_71004f3ea4(set, &set);
-            set = nullptr;
-        }
-        fn = nullptr;
-        object = nullptr;
-    }
-};
-
 struct UnkArchivesLinked_ovb0043 {
     void* back;
 };
@@ -60,8 +44,8 @@ struct UnkArchivesLinked_ovb0043 {
 struct UnkArchivesInspectorFull_ovb0043 {
     void** vtable;
     u8 pad_0x8[0x228];
-    UnkArchivesCallback_ovb0043 first;  // 0x230
-    UnkArchivesCallback_ovb0043 second;  // 0x248
+    UnkDeferredSetEntry first;  // 0x230
+    UnkDeferredSetEntry second;  // 0x248
     base::global::CRntVector<UnkArchivesLinked_ovb0043*> linked;  // 0x260
     base::global::CRntVector<u64> field_0x288;
     base::global::CRntVector<u64> field_0x2b0;
@@ -81,7 +65,7 @@ void fn_7100af21a8(UnkArchivesInspectorFull_ovb0043* self) {
     self->field_0x2b0.Free();
     self->field_0x288.Free();
     self->linked.Free();
-    self->second.~UnkArchivesCallback_ovb0043();
-    self->first.~UnkArchivesCallback_ovb0043();
+    self->second.~UnkDeferredSetEntry();
+    self->first.~UnkDeferredSetEntry();
     fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(self));
 }

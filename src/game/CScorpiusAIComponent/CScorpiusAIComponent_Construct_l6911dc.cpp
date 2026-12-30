@@ -33,16 +33,6 @@ u32 fn_7100698694(char* p0, char* p1);
 u32 fn_71006986dc(char* p0);
 char* fn_71006986f4(char* p0, char* p1, char* p2);
 
-struct UnkScorpiusCallbackSet_l6911dc : UnkGrownSetBase {
-    void* owner;
-
-    explicit UnkScorpiusCallbackSet_l6911dc(void** derived_vtable) {
-        vtable = derived_vtable + 2;
-        owner = nullptr;
-    }
-};
-static_assert(sizeof(UnkScorpiusCallbackSet_l6911dc) == 0x40, "layout");
-
 template <class Fn>
 static inline UnkCallback_kr MakeCallback_l6911dc(void* object, Fn fn) {
     return UnkCallback_kr{object, reinterpret_cast<void (*)()>(fn)};
@@ -91,14 +81,14 @@ struct UnkScorpiusAIComponent_l6911dc {
     u32 field_0x14d84;
     u32 field_0x14d88;
     u8 pad_0x14d8c[4];
-    UnkScorpiusCallbackSet_l6911dc callbacks_a;  // 0x14d90
-    UnkScorpiusCallbackSet_l6911dc callbacks_b;  // 0x14dd0
-    UnkScorpiusCallbackSet_l6911dc callbacks_c;  // 0x14e10
-    UnkCallbackLink nav_a;                       // 0x14e50
-    UnkCallbackLink nav_b;                       // 0x14e68
-    UnkCallbackLink nav_c;                       // 0x14e80
-    UnkCallbackLink nav_d;                       // 0x14e98
-    UnkCallback_kr callback;                     // 0x14eb0
+    UnkGrownSet<g_unk_7101a33fa0> callbacks_a;  // 0x14d90
+    UnkGrownSet<g_unk_7101a33fa0> callbacks_b;  // 0x14dd0
+    UnkGrownSet<g_unk_7101a33fa0> callbacks_c;  // 0x14e10
+    UnkCallbackLink nav_a;                      // 0x14e50
+    UnkCallbackLink nav_b;                      // 0x14e68
+    UnkCallbackLink nav_c;                      // 0x14e80
+    UnkCallbackLink nav_d;                      // 0x14e98
+    UnkCallback_kr callback;                    // 0x14eb0
 };
 static_assert(__builtin_offsetof(UnkScorpiusAIComponent_l6911dc, field_0x14c3c) == 0x14c3c, "layout");
 static_assert(__builtin_offsetof(UnkScorpiusAIComponent_l6911dc, pool_a) == 0x14c48, "layout");
@@ -148,9 +138,9 @@ void fn_71006911dc(UnkScorpiusAIComponent_l6911dc* self) {
     self->field_0x14d80 = false;
     self->field_0x14d84 = 0;
     self->field_0x14d88 = 0;
-    new (&self->callbacks_a) UnkScorpiusCallbackSet_l6911dc(g_unk_7101a33fa0);
-    new (&self->callbacks_b) UnkScorpiusCallbackSet_l6911dc(g_unk_7101a33fa0);
-    new (&self->callbacks_c) UnkScorpiusCallbackSet_l6911dc(g_unk_7101a33fa0);
+    new (&self->callbacks_a) UnkGrownSet<g_unk_7101a33fa0>;
+    new (&self->callbacks_b) UnkGrownSet<g_unk_7101a33fa0>;
+    new (&self->callbacks_c) UnkGrownSet<g_unk_7101a33fa0>;
     new (&self->nav_a) UnkCallbackLink(MakeCallback_l6911dc(self, fn_710069859c));
     new (&self->nav_b) UnkCallbackLink(MakeCallback_l6911dc(self, fn_7100698608));
     new (&self->nav_c) UnkCallbackLink(MakeCallback_l6911dc(self, fn_7100698694));

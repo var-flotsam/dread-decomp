@@ -2,8 +2,6 @@
 // runs the base handler (fn_71003aea40), resolves the linked spawn point and places the actor it spawned at
 // the owner's position.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include <atomic>
-
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -17,6 +15,7 @@
 #include "game/CCoreXAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkBossAIComponent.h"
+#include "game/UnkCountedObject_7100774318.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMlogMessage_b42a1.h"
 #include "game/UnkTU2704.h"
@@ -27,13 +26,6 @@ using base::global::CStrId;
 
 void fn_71004db4bc(void* component);
 
-// The object the link's handle counts.
-struct UnkQuetzoaXLinkTarget_l63fbec : base::RefCounted {
-    std::atomic<void*> entity;  // 0x10
-
-    void* Get() const { return entity.load(std::memory_order_relaxed); }
-};
-
 // A link to a spawn point, resolved from its key on first use (state 1 -> 2).
 struct UnkQuetzoaXLink_l63fbec {
     u8 key[0x28];
@@ -41,7 +33,7 @@ struct UnkQuetzoaXLink_l63fbec {
     u8 pad_0x2c[4];
     base::CountedRef handle;  // 0x30
 
-    UnkQuetzoaXLinkTarget_l63fbec* Resolve() {
+    UnkCountedObject_7100774318<void>* Resolve() {
         if (state == 1) {
             {
                 UnkRefPtr fresh = fn_710023b580(key);
@@ -49,7 +41,7 @@ struct UnkQuetzoaXLink_l63fbec {
             }
             state = 2;
         }
-        return static_cast<UnkQuetzoaXLinkTarget_l63fbec*>(handle.ptr);
+        return static_cast<UnkCountedObject_7100774318<void>*>(handle.ptr);
     }
 };
 
@@ -69,7 +61,7 @@ void fn_710063fbec(UnkQuetzoaXAI_l63fbec* self, void* arg) {
     fn_7100456b7c(g_unk_7101d47310->field_0x2128, &message);
     fn_71003aea40(reinterpret_cast<UnkBossAIComponent*>(self), arg);
 
-    UnkQuetzoaXLinkTarget_l63fbec* target = self->spawn_link.Resolve();
+    UnkCountedObject_7100774318<void>* target = self->spawn_link.Resolve();
     if (target && target->Get()) {
         if (UnkSpawnRegistered_ovb0065* registered = fn_7100360044(target->Get())) {
             UnkActor* actor = reinterpret_cast<UnkActor*>(

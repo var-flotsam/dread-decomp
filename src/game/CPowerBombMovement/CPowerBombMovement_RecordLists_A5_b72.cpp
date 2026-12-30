@@ -3,22 +3,15 @@
 // a u32 count at +0x8 followed by 0x48-byte records (4-byte aligned), each holding two intrusive references (count at
 // +0x8, released through slot 0x10).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/RefCounted.h"
+#include "base/UnkDestructors.h"
 #include "game/UnkTU437.h"
 #include "types.h"
 
 #pragma pack(push, 4)
-struct UnkPbRef_A5_b72 {
-    base::RefCounted* p;
-    ~UnkPbRef_A5_b72() {
-        if (auto* held = p; held && --held->ref_count == 0)
-            held->Delete();
-    }
-};
 
 struct UnkPbRecord_A5_b72 {
-    UnkPbRef_A5_b72 first;
-    UnkPbRef_A5_b72 second;
+    base::UnkRefPtrMember first;
+    base::UnkRefPtrMember second;
     u8 pad_0x10[0x38];
 };
 

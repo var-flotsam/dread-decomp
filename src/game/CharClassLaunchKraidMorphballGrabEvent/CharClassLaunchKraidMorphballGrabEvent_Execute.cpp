@@ -3,13 +3,12 @@
 // manager and, when its component at +0x240 is of the class fn_71005fac74 returns, hands it to
 // fn_7100600c98.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
-
-using base::reflection::CClass;
 
 struct UnkWeakTarget;
 
@@ -19,14 +18,11 @@ struct UnkKraidNameData {
 };
 extern UnkKraidNameData* g_unk_7172770220 __attribute__((visibility("hidden")));  // a string id's data
 
-struct UnkKraidComponent {
-    void** vtable;
-    const CClass* Type() { return reinterpret_cast<const CClass* (*)(UnkKraidComponent*)>(vtable[0])(this); }
-};
 struct UnkKraidEntity {
     u8 unk_0x0[0x240];
-    UnkKraidComponent* component;
+    base::reflection::ReflectedObject* component;
 };
+struct UnkKraidComponent;
 void fn_7100600c98(UnkKraidComponent* component);
 
 void fn_7100bbaa5c() {
@@ -39,7 +35,7 @@ void fn_7100bbaa5c() {
     UnkKraidEntity* entity = reinterpret_cast<UnkKraidEntity*>(fn_7100debbc8(manager, &key, &flags));
     if (!entity)
         return;
-    UnkKraidComponent* component = entity->component;
-    if (component && fn_710009d50c(component->Type(), fn_71005fac74()))
-        fn_7100600c98(component);
+    base::reflection::ReflectedObject* component = entity->component;
+    if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_71005fac74()))
+        fn_7100600c98(reinterpret_cast<UnkKraidComponent*>(component));
 }

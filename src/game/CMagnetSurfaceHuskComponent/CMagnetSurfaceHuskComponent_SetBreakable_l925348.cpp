@@ -11,6 +11,7 @@
 #include "game/CMagnetSurfaceHuskComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkCollisionNode.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTimelineCalls.h"
@@ -23,13 +24,6 @@
 using base::global::CStrId;
 
 struct UnkMagnetSurfaceHusk_b48;
-
-struct UnkHuskCollider_SetBreakable {
-    void** vtable;
-    void vf_0x60(u32 flags) {
-        reinterpret_cast<void (*)(UnkHuskCollider_SetBreakable*, u32)>(vtable[0x60 / 8])(this, flags);
-    }
-};
 
 struct UnkHuskModelFlag_SetBreakable {
     u8 pad_0x0[0x30];
@@ -95,7 +89,7 @@ void fn_7100925348(UnkMagnetSurfaceHusk_b48* husk, bool breakable) {
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_710164b260, &mask.id, false, -1.0f);
-        auto* collider = reinterpret_cast<UnkHuskCollider_SetBreakable*>(fn_71008640a4(
+        auto* collider = reinterpret_cast<UnkCollisionNode_ovb0107*>(fn_71008640a4(
             static_cast<UnkCollisionContainer*>(fn_710043acb4(self->field_0x18)), &g_unk_7172737ef8));
         if (collider)
             collider->vf_0x60(0x20800);

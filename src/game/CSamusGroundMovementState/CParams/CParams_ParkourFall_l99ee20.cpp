@@ -13,20 +13,13 @@
 #include "game/UnkSamusGroundState_710099e714.h"
 #include "game/UnkSplitInsertRequest.h"
 #include "game/UnkTU1455.h"
+#include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
 
 struct UnkAimHolder_l992c0c;
 void fn_71003529d4(UnkAimHolder_l992c0c* self, f32 value);
-
-// The track a query finds; slot 0x18 fills in the request for its action.
-struct UnkTrackResult_l99ee20 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(UnkSplitInsertRequest* request);
-};
 
 struct UnkAimComponent_l99ee20 {
     u8 pad_0x0[0x94];
@@ -48,7 +41,7 @@ void fn_710099ee20(UnkGroundState_l99ee20* ground_state) {
     fn_710117b08c(self->owner->animation, &query);
     if (!query.result)
         return;
-    reinterpret_cast<UnkTrackResult_l99ee20*>(query.result)->vf_0x18(&request);
+    reinterpret_cast<UnkTrackRecord_ovb0082*>(query.result)->vf_0x18(reinterpret_cast<ActionInsertRequest*>(&request));
     if (request.action != -1 && fn_710117ae38(self->owner->animation, request.action, false))
         request.insertFlags.bits |= 2;
     if (request.action == -1)

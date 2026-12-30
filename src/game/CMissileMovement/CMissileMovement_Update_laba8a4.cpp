@@ -16,6 +16,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU341.h"
 #include "game/logic/collision/CCollider.h"
+#include "game/logic/collision/UnkCollisionShape_7100848390.h"
 #include "reflected/CCharClassAutoaimProjectile3DTrack.h"
 #include "types.h"
 #include "game/CShotManager/CTunableShotManager.h"
@@ -68,16 +69,9 @@ struct UnkMissileTunables_laba8a4 {
     f32 boost_time;  // 0x13c
 };
 
-struct UnkMissileBounds_laba8a4 {
-    void** vtable;
-    bool Contains(const CVector2D* p) {
-        return reinterpret_cast<bool (*)(UnkMissileBounds_laba8a4*, const CVector2D*)>(vtable[0x50 / 8])(this, p);
-    }
-};
-
 struct UnkMissileArea_laba8a4 {
     u8 pad_0x0[0x158];
-    UnkMissileBounds_laba8a4* bounds;  // 0x158
+    UnkCollisionShape_7100848390* bounds;  // 0x158
 };
 
 struct UnkMissilePart_laba8a4 {
@@ -128,14 +122,14 @@ struct UnkMissileMovement_laba8a4 {
     }
 
     // Whether a point is inside the area's bounds (anywhere when there are none).
-    UnkMissileBounds_laba8a4* Bounds() { return area ? area->bounds : nullptr; }
+    UnkCollisionShape_7100848390* Bounds() { return area ? area->bounds : nullptr; }
     bool InBounds(const CVector3D& p) {
-        UnkMissileBounds_laba8a4* b = Bounds();
+        UnkCollisionShape_7100848390* b = Bounds();
         if (!b)
             return true;
         CVector2D flat;
         fn_710007b430(&flat, &p);
-        return b->Contains(&flat);
+        return b->vf_0x50(flat);
     }
 };
 static_assert(__builtin_offsetof(UnkMissileMovement_laba8a4, area) == 0x618, "layout");
@@ -172,7 +166,7 @@ void fn_7100aba8a4(UnkMissileMovement_laba8a4* self, f32 dt) {
 
     // Out of bounds, the missile ends unless the point behind it is still inside.
     if (!self->InBounds(self->position)) {
-        UnkMissileBounds_laba8a4* bounds = self->Bounds();
+        UnkCollisionShape_7100848390* bounds = self->Bounds();
         if (!bounds) {
             fn_7100232c68(self->owner);
             return;
@@ -180,7 +174,7 @@ void fn_7100aba8a4(UnkMissileMovement_laba8a4* self, f32 dt) {
         const CVector3D behind = self->position - self->direction * 200.0f;
         CVector2D flat;
         fn_710007b430(&flat, &behind);
-        if (!bounds->Contains(&flat)) {
+        if (!bounds->vf_0x50(flat)) {
             fn_7100232c68(self->owner);
             return;
         }
