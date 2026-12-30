@@ -5,10 +5,10 @@
 #include "game/UnkAtkTable.h"
 #include "types.h"
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
+// NON_MATCHING(minor): the same instructions in another order; proved equivalent by tools/equiv_test.py.
 void* fn_7101213600(UnkAtkTable* self) {
     UnkAtkEntry* it = self->entries;
-    for (u32 remaining = self->count; remaining != 0; --remaining, ++it) {
+    for (u64 remaining = self->count; remaining != 0; --remaining, ++it) {
         if (it->id == 0x7000)
             return it->offset != 0 ? reinterpret_cast<u8*>(self) + it->offset : nullptr;
     }

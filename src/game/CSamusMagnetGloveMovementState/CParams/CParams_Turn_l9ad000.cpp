@@ -1,6 +1,7 @@
 // CSamusMagnetGloveMovementState (unit 1466): what happens when she moves on along a segment of a magnet surface.
-// Facing the wrong way she falls off it; pushed back against her way she turns onto it, or runs off its end when
-// nothing is there; otherwise the request gets the action for the slope.
+// Pushing down, within a sector set by the side it faces, she falls off; pushing into it she stays. The way
+// she faces she runs along it or, at its end or when something blocks her, goes on to the next surface; the other way
+// she turns round.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 

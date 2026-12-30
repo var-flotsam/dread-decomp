@@ -14,6 +14,7 @@
 #include "base/global/CRntVector.h"
 #include "base/file/CThreadSafeDevice.h"
 #include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkNavEdgeRecord.h"
 #include "game/UnkNavMeshCallback.h"
@@ -104,8 +105,10 @@ static inline bool IsZero(f32 v) { return v - 0.001f <= 0.0f && v + 0.001f >= 0.
 // `half`.
 static inline bool Fits(UnkNavMesh* self, u32 index, u16 cell, const u16& key,
                         const u8& side, f32 half, u32 flags) {
-    if (index < L(self)->cell_count && side < SideCount(&L(self)->cells[cell].cell)) {
+    if (index < L(self)->cell_count) {
         Cell* c = &L(self)->cells[cell].cell;
+        if (side >= SideCount(c))
+            return false;
         Edge* e = fn_71002afbe4(c, &side);
         if (fn_71002afcd8(c, e, flags)) {
             if (IsZero(half))
@@ -125,16 +128,14 @@ static inline bool Fits(UnkNavMesh* self, u32 index, u16 cell, const u16& key,
 // goes on from the neighbour cell (fn_710027c8c8) unless the neighbour's next side is a wall,
 // where it ends; an opening only wide enough for widths->x ends it with no result. Returns whether
 // it ended on a side (`out_cell`, `out_side`).
-// NON_MATCHING(minor): the original masks fn_710027c8c8's result (`and w0, w0, #1`) in the call's
-// own block where this masks the result in the shared epilogue, and it drops the dead store that
-// empties the temporary list after that call; two cell address computations use other scratch
-// registers.
+// NON_MATCHING(minor): the original drops the store that empties the temporary list after the call of
+// fn_710027c8c8 and takes the last `and` with its operands in the other order.
 bool fn_710027c460(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVector2D* widths, u32 flags,
                    u16* out_cell, u8* out_side) {
-    u16 id = cell;
-    u32 index = id;
     *out_cell = 0xffff;
     *out_side = 0xff;
+    u16 id = cell;
+    u32 index = id;
     if (index != 0xffff && side != 0xff) {
         Cell* c = &L(self)->cells[id].cell;
         u8 next = StepSide(self, id, side, forward);
@@ -159,24 +160,23 @@ bool fn_710027c460(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVec
             *out_side = next;
         }
     }
-    return (*out_cell != 0xffff) & (*out_side != 0xff);
+    if (*out_cell != 0xffff && *out_side != 0xff)
+        return true;
+    return false;
 }
 
 // The same walk once it has crossed into another cell: fails when it comes back to a cell it has
 // passed through.
-// NON_MATCHING(minor): the original masks the recursive call's result and the early `false` in a
-// block of their own where this masks the result in the shared epilogue; it keeps `flags` in w21
-// where this spills it to the stack; the visited scan derives its end and its empty test from the
-// byte count where this uses the count.
+// NON_MATCHING(minor): the last `and` has its operands in the other order; proved equivalent by tools/equiv_test.py.
 bool fn_710027c8c8(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVector2D* widths, u32 flags,
                    u16* out_cell, u8* out_side, UnkNavMeshVisited visited) {
     if (visited.Contains(cell))
         return false;
     visited.Push(cell);
-    u16 id = cell;
-    u32 index = id;
     *out_cell = 0xffff;
     *out_side = 0xff;
+    u16 id = cell;
+    u32 index = id;
     if (index != 0xffff && side != 0xff) {
         Cell* c = &L(self)->cells[id].cell;
         u8 next = StepSide(self, id, side, forward);
@@ -201,7 +201,9 @@ bool fn_710027c8c8(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVec
             *out_side = next;
         }
     }
-    return (*out_cell != 0xffff) & (*out_side != 0xff);
+    if (*out_cell != 0xffff && *out_side != 0xff)
+        return true;
+    return false;
 }
 
 // A segment the probe queries the manager with: the start, the end and the difference (taken
@@ -476,13 +478,22 @@ static inline void AlignHit(UnkNavMeshHit* hit, const UnkNavMeshEdge* e,
         hit->point.y = point->y;
 }
 
+// The hit at `i`, constructing the ones up to it first when the list is shorter (as UnkNavMeshHits::At, but with
+// 32-bit indices).
+static inline UnkNavMeshHit& HitAt(UnkNavMeshHits* list, u32 i) {
+    const u32 needed = i + 1;
+    if (list->count < needed) {
+        for (u32 j = list->count; j < needed; ++j)
+            new (&list->items()[j]) UnkNavMeshHit;
+        list->count = needed;
+    }
+    return list->items()[i];
+}
+
 // Adds to `out` the boundary sides of `cell` that it does not hold yet and that pass the filter
 // (their midpoints, aligned with `point`), and for each opening the side the walk round the next
 // corner ends on, or else the side a 100-unit ray along the opening's normal reaches. Fails only
 // for no cell or one fn_71002b005c rejects.
-// NON_MATCHING(minor): the original keeps the growth path of At() in the duplicate scan (never
-// taken: the index is always below the count, so this build drops it) and spills the address of
-// the side count; the scan's loop shape, register allocation and frame layout differ.
 bool fn_710027dab8(UnkNavMesh* mesh, const CVector2D* point, u16 cell, u32 flags, u64 filter_arg, u32 filter_arg2,
                    u32 filter_arg3, const UnkNavMeshCallback<bool, u16, u8, void*, void*, u64, u32, u32>& filter,
                    UnkNavMeshHits* out) {
@@ -493,8 +504,8 @@ bool fn_710027dab8(UnkNavMesh* mesh, const CVector2D* point, u16 cell, u32 flags
         return false;
     for (u8 side = 0; side < c->field_0x10; ++side) {
         bool known = false;
-        for (u64 i = 0; i < out->count; ++i) {
-            if (out->items()[i].cell == cell && out->At(i).side == side) {
+        for (u32 i = 0; i < out->count; ++i) {
+            if (out->items()[i].cell == cell && HitAt(out, i).side == side) {
                 known = true;
                 break;
             }
@@ -513,13 +524,12 @@ bool fn_710027dab8(UnkNavMesh* mesh, const CVector2D* point, u16 cell, u32 flags
             UnkNavMeshHit hit;
             hit.cell = cell;
             hit.side = side;
-            hit.point.x = (seg.start.x + seg.end.x) * 0.5f;
-            hit.point.y = (seg.start.y + seg.end.y) * 0.5f;
+            hit.point = (seg.start + seg.end) * 0.5f;
             AlignHit(&hit, e, point);
             out->Push(hit);
             continue;
         }
-        u8 next = SideCount(c) - 1 == side ? 0 : side + 1;
+        u8 next = side == SideCount(c) - 1 ? 0 : side + 1;
         if (!fn_71002afc84(c, &next, flags))
             continue;
         u16 corner_cell = 0xffff;
@@ -572,8 +582,6 @@ bool fn_710027dab8(UnkNavMesh* mesh, const CVector2D* point, u16 cell, u32 flags
 // one under the point without leaving the box the four probes (up, down, left and right, each at
 // most its length and the best distance so far) span: the visitor measures every side of each
 // cell reached. The hit, if any, is added to `out` (cleared first); returns whether `out` holds one.
-// NON_MATCHING(minor): register allocation (the original keeps `out` in x19 without a spill, so
-// its frame is 0x10 smaller) and the id-list scans compute their end from the byte count.
 bool fn_710027bbf0(UnkNavMesh* mesh, const CVector2D* point, u32 flags, u64 filter_arg, u32 filter_arg2,
                    u32 filter_arg3, UnkDirectionFilter* direction, UnkNavMeshHits* out, const void* arg_0x28,
                    const void* arg_0x30, const void* arg_0x38, f32 up, f32 down, f32 left, f32 right) {
@@ -601,18 +609,15 @@ bool fn_710027bbf0(UnkNavMesh* mesh, const CVector2D* point, u32 flags, u64 filt
         }
         if (reach > 1.0f) {
             if (best.IsValid()) {
-                box.min.x = point->x - reach;
-                box.min.y = point->y - reach;
-                box.max.x = reach + point->x;
-                box.max.y = reach + point->y;
+                box = {{point->x - reach, point->y - reach}, {point->x + reach, point->y + reach}};
             }
             fn_710027a92c(mesh, &box, flags, false, false, &candidates);
             if (candidates.Contains(start) && !done.Contains(start) && !pending.Contains(start))
                 pending.Push(start);
             while (pending.count != 0) {
-                u16 cell = pending.ids[pending.count - 1];
+                u16 cell = pending.begin()[pending.count - 1];
+                --pending.count;
                 done.Push(cell);
-                pending.count--;
                 Cell* c = &L(mesh)->cells[cell].cell;
                 u8 sides = SideCount(c);
                 for (u8 side = 0; side < sides; ++side) {

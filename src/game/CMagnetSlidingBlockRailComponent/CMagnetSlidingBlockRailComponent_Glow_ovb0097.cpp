@@ -67,7 +67,7 @@ void CMagnetSlidingBlockRailComponent_SetMaterialOnState(UnkMagnetSlidingBlockRa
     UnkRailMaterial_ovb0097* mat = FindMaterial(self->owner->model->model, index);
     CColor4F color = MaterialColor(mat);
     color.r = on ? 1.0f : 0.0f;
-    fn_71001c3040(self->owner->model->model->slots, 0x700c49f3f0afc866, 0, &color.r, 1, 0.1f);
+    fn_71001c3040(self->owner->model->model->slots, 0x700c49f3f0afc866, 0, &color.r, 0.1f, 1);
 }
 
 void CMagnetSlidingBlockRailComponent_SetMaterialColorGreen(UnkMagnetSlidingBlockRail_ovb0097* self, f32 alpha) {

@@ -74,7 +74,6 @@ static inline ReflectedObject* AsCharClassAttack(ReflectedObject* attack) {
     return fn_710009d50c(attack->refl_GetDynamicClass(), fn_7100362e04()) ? attack : nullptr;
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_71003667b0(UnkAttackPreset_l3667b0* self, UnkPresetContext_l3667b0* ctx, ReflectedObject* attack) {
     bool enabled = ctx->field_0x1a || self->bEnabled;
     UnkPresetAI_l3667b0* ai = Ai(ctx);
@@ -82,7 +81,7 @@ bool fn_71003667b0(UnkAttackPreset_l3667b0* self, UnkPresetContext_l3667b0* ctx,
         return false;
     bool ready = true;
     // Only a cooldown the AI's id at +0x1780 leaves in force is checked.
-    if (ai && self->cooldown > 0.0f && ai->field_0x1780.data == &g_string_pool->empty) {
+    if (self->cooldown > 0.0f && ai && ai->field_0x1780.data == &g_string_pool->empty) {
         for (UnkPresetRecord_l3667b0* record = ctx->records->head; record; record = record->next) {
             if (AsCharClassAttack(record->slot->attack) == attack) {
                 ready = !(g_unk_7101d47310->field_0x2444 - record->time < self->cooldown);

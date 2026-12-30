@@ -37,10 +37,8 @@ struct UnkTable_926874 {
     UnkEntry_7100926874* entries[50];
 };
 
-// NON_MATCHING(minor): register allocation; the original spills `value` around the search loop and
-// keeps `a` in a register (two extra moves), this build does the opposite.
 void fn_7100926874(UnkTable_926874* self, const UnkKey& key, u32 id, const CVector4D& a, const CVector4D& b, u32 kind,
-                   u32 value, f32 weight) {
+                   f32 weight, u32 value) {
     s32 idx = -1;
     for (u64 i = 0; i < self->count; ++i) {
         UnkEntry_7100926874* e = self->entries[i];

@@ -9,7 +9,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/UnkSubAreaListenerSets.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU1376.h"
@@ -190,7 +190,8 @@ void fn_7100775ac0(UnkCentralUnit_b49* unit, s32 event) {
         fn_71004f3ea4(*slot, slot);
         *slot = nullptr;
     }
-    base::DeferredSet<void>* set = &static_cast<UnkSubAreaListenerSets*>(manager)->field_0x88;
+    base::DeferredSet<void>* set =
+        reinterpret_cast<base::DeferredSet<void>*>(&static_cast<UnkSubAreaMgr_b190*>(manager)->field_0x88);
     *slot = set;
     fn_71004f3cf0(set, slot);
     if (event == 5 && static_cast<u32>(self->mode - 1) >= 2)

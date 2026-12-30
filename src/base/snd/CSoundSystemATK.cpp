@@ -43,6 +43,7 @@
 #include "game/UnkTU99.h"
 #include "game/UnkUnit2771Obj.h"
 #include "game/operator_new.h"
+#include "../../game_aca57c/UnkBufferString.h"
 
 using base::snd::UnkSoundSystemATK;
 
@@ -81,33 +82,38 @@ void fn_71000faac4(UnkSoundSystemATK* self, s32 command, const void* payload) {
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 
-// A string with 0x80 bytes of inline storage (as in src/game/GUI/CIngameMenu/fn_7100b2de48.cpp).
-struct UnkInlineString_CSoundSystemATK {
-    u8 str[0x30];
-    void** vtable;
-    u8 buffer[0x80];
-    u64 field_0xb8;
-    u32 field_0xc0;
+// A string with 0x80 bytes of inline storage.
+using UnkText_CSoundSystemATK = UnkBufferString<0x80, g_unk_7101a1b750>;
 
-    UnkInlineString_CSoundSystemATK() {
-        CRntString_InitWithAllocator(reinterpret_cast<CRntString*>(this), reinterpret_cast<base::IAllocator*>(&vtable));
-        field_0xb8 = 0;
-        field_0xc0 = 0;
-        vtable = &g_unk_7101a1b750[2];
+// Copies `src` into `dst` with A-Z turned into a-z.
+inline void CopyLower_CSoundSystemATK(char* dst, const char* src) {
+    dst[0] = 0;
+    u32 length = static_cast<u32>(strlen(src));
+    if (length) {
+        for (u32 i = 0; i < length; ++i) {
+            char c = src[i];
+            dst[i] = static_cast<u8>(c - 'A') < 26 ? c + 0x20 : c;
+        }
+        dst[length] = 0;
     }
-    // The second string's order of stores differs in the original.
-    explicit UnkInlineString_CSoundSystemATK(int) {
-        CRntString_InitWithAllocator(reinterpret_cast<CRntString*>(this), reinterpret_cast<base::IAllocator*>(&vtable));
-        field_0xb8 = 0;
-        vtable = &g_unk_7101a1b750[2];
-        field_0xc0 = 0;
-    }
-    ~UnkInlineString_CSoundSystemATK() {
-        CRntString_Clear(reinterpret_cast<CRntString*>(this));
-        CRntString_Destroy(reinterpret_cast<CRntString*>(this));
-    }
-};
-static_assert(sizeof(UnkInlineString_CSoundSystemATK) == 0xc8, "UnkInlineString_CSoundSystemATK layout");
+}
+
+// The id's string, counting the read.
+static inline const CRntString* CountedString(const CFilePathStrId& id) {
+    ++id.data->reads;
+    return &id.data->string;
+}
+
+// The string's text, or the empty text.
+inline const char* CStr(const CRntString* str) { return str->data ? str->data : g_empty_text; }
+
+// Picks the constructor that takes the other id's string and leaves it the empty id.
+struct UnkTakePath_CSoundSystemATK {};
+template <>
+inline base::global::CFilePathStrId::CFilePathStrId(UnkTakePath_CSoundSystemATK, const CFilePathStrId& other)
+    : FilePathStrIdBase{other.data} {
+    const_cast<CFilePathStrId&>(other).data = &g_file_path_pool->empty;
+}
 
 // The id map: sanitised ids by the hash of the id they were made from.
 struct UnkIdMap : base::global::CRntDictionary<u64, CFilePathStrId> {};
@@ -116,11 +122,7 @@ using UnkIdNode = UnkIdMap::TNode;
 // The scratch buffer the sanitised name is built in.
 extern char g_unk_7108b6b910[] __attribute__((visibility("hidden")));
 
-// NON_MATCHING(minor): same behaviour; the original builds the new id in a stack slot and moves it into the
-// result with a plain store (no count update, no destructor) where ours copy-constructs it and destroys the
-// local, and swaps two registers (key and old head) in the insertion.
-// The local's destructor is one more call than the original has, of the release fn_71000803a4; it cannot run,
-// since the result holds the same id and its count is at least one after the decrement.
+// NON_MATCHING(minor): two registers (the new entry's key and its bucket's old head) are swapped.
 CFilePathStrId fn_71000f63b0(const CFilePathStrId& id) {
     fn_7100132cd0();
     if (g_unk_7108b6ab60)
@@ -144,47 +146,26 @@ CFilePathStrId fn_71000f63b0(const CFilePathStrId& id) {
             }
         }
     }
-    ++id.data->reads;
-    char lower[128];
-    const CRntString* source_name = &id.data->string;
-    UnkInlineString_CSoundSystemATK text;
-    CRntString_Assign(reinterpret_cast<CRntString*>(&text), source_name);
-    lower[0] = 0;
-    u64 full_length = __builtin_strlen(*reinterpret_cast<const char**>(&text));
-    if (static_cast<int>(full_length) != 0) {
-        u64 length = full_length & 0xffffffff;
-        u64 i = 0;
-        do {
-            u8 c = (*reinterpret_cast<const u8**>(&text))[i];
-            lower[i] = static_cast<u32>(c - 'A') < 26u ? c + 32 : c;
-        } while (++i != length);
-        lower[length] = 0;
-    }
+    char lower[0x80];
+    const CRntString* name = CountedString(id);
+    UnkText_CSoundSystemATK text;
+    CRntString_Assign(text.Str(), name);
+    CopyLower_CSoundSystemATK(lower, text.Str()->data);
     {
-        UnkInlineString_CSoundSystemATK other(0);
-        CRntString_AssignCString(reinterpret_cast<CRntString*>(&other), lower);
-        CRntString_Assign(reinterpret_cast<CRntString*>(&text), reinterpret_cast<CRntString*>(&other));
+        UnkText_CSoundSystemATK other(lower);
+        CRntString_Assign(text.Str(), other.Str());
     }
-    u64 remaining = *reinterpret_cast<u32*>(&text.str[8]);
-    const char* source = "";
-    if (*reinterpret_cast<const char**>(&text))
-        source = *reinterpret_cast<const char**>(&text);
-    strcpy(g_unk_7108b6b910, source);
-    if (remaining != 0) {
-        u8* p = reinterpret_cast<u8*>(g_unk_7108b6b910);
-        do {
-            if (0x19 < static_cast<u32>(*p - 0x61) && 9 < (static_cast<u32>(*p - 0x30) & 0xff))
-                *p = '_';
-            ++p;
-            --remaining;
-        } while (remaining != 0);
+    u32 remaining = text.Str()->length;
+    strcpy(g_unk_7108b6b910, CStr(text.Str()));
+    for (u32 i = 0; i < remaining; ++i) {
+        const u8 c = g_unk_7108b6b910[i];
+        if ((c < 'a' || c > 'z') && (c < '0' || c > '9'))
+            g_unk_7108b6b910[i] = '_';
     }
     CFilePathStrId made(g_unk_7108b6b910, true);
-    if (UnkIdMap* m = g_unk_7101d685c8) {
-        u64 key = id.data->Key();
-        m->Insert(key, made);
-    }
-    return made;
+    if (UnkIdMap* m = g_unk_7101d685c8)
+        m->Insert(id.data->Key(), made);
+    return CFilePathStrId(UnkTakePath_CSoundSystemATK(), made);
 }
 
 // ---- the voices and the sound files ----

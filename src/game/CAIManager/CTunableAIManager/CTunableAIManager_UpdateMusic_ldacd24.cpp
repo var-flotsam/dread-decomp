@@ -18,6 +18,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkMask.h"
 #include "game/UnkSoundHandle_b46a1.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2553.h"
@@ -173,26 +174,16 @@ struct UnkHeldId_ldacd24 {
     }
 };
 
-struct UnkSubAreaIds_ldacd24 {
-    u8 pad_0x0[0xb0];
-    base::global::CRntVector<CStrId> ids;
-
-    bool Has(const StringPoolEntry* id) const {
-        bool found = false;
-        for (const CStrId *it = ids.data, *end = it + ids.count; it != end; ++it) {
-            const bool match = it->data == id;
-            found |= match;
-            if (match)
-                break;
-        }
-        return found;
+static inline bool Has(const UnkSubArea* area, const StringPoolEntry* id) {
+    bool found = false;
+    for (const CStrId *it = area->field_0xb0.data, *end = it + area->field_0xb0.count; it != end; ++it) {
+        const bool match = it->data == id;
+        found |= match;
+        if (match)
+            break;
     }
-};
-
-struct UnkSubAreaView_ldacd24 {
-    u8 pad_0x0[0x3f0];
-    UnkSubAreaIds_ldacd24* current;
-};
+    return found;
+}
 
 struct UnkAreaView_ldacd24 {
     u8 pad_0x0[0x20];
@@ -432,9 +423,9 @@ void fn_7100dacd24(UnkEmmyGroup_ldacd24* self) {
                 fn_7100ee29a0(reinterpret_cast<UnkSubAreaMgr_b190*>(manager), &point, 4, nullptr));
             if (area) {
                 UnkHeldId_ldacd24 id(area->id);
-                if (const UnkSubAreaIds_ldacd24* current =
-                        reinterpret_cast<UnkSubAreaView_ldacd24*>(manager)->current) {
-                    const bool outside = !current->Has(id.data);
+                if (const UnkSubArea* current =
+                        reinterpret_cast<UnkSubAreaMgr_b190*>(manager)->field_0x3f0) {
+                    const bool outside = !Has(current, id.data);
                     const s32 level = fn_7100108c24(g_unk_7101d4d820, 6);
                     const s32 filter = emmy.eEmmyOutsideRoomLowPassFilter;
                     if (self->outside != outside || (self->outside && level != filter)) {

@@ -1,9 +1,8 @@
-// libc++ std::sort helpers instantiated for 0x48-byte entries holding two handles and 13 words,
-// sorted by direction from a point: an entry whose direction (from the comparator's position)
-// lies further along the comparator's axis comes later, and entries within 1e-5 of each other
-// come nearest first. The comparator is out of line (fn_71003cd4fc). The swaps are inlined in the
-// game's copy despite their size, so the entry has its own always-inline swap with std::swap's
-// steps.
+// libc++ std::sort helpers instantiated for 0x48-byte entries holding two handles and 13 words, sorted by
+// direction from a point: an entry whose direction (from the comparator's position) lies further along the
+// comparator's axis comes later, and entries within 1e-5 of each other come nearest first. The comparator
+// is out of line (fn_71003cd4fc). The entry and its handle are local to the file: with std::swap internal
+// too, Clang leaves the entry's copies out of it and inlines it at every call, as in the game.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <cmath>
@@ -11,11 +10,13 @@
 #include "base/math/CVectorOps.h"
 #include "types.h"
 
+namespace {
+
 // A handle: assigned out of line (fn_71002a5d1c), copied by assigning to an empty one.
-struct UnkHandleA_71003cd6e0 {
+struct UnkHandle_71003cd6e0 {
     base::RefCounted* ptr;
 
-    UnkHandleA_71003cd6e0(const UnkHandleA_71003cd6e0& o) {
+    UnkHandle_71003cd6e0(const UnkHandle_71003cd6e0& o) {
         ptr = nullptr;
         base::RefCounted* p = o.ptr;
         if (ptr != p) {
@@ -28,33 +29,8 @@ struct UnkHandleA_71003cd6e0 {
             ptr = p;
         }
     }
-    UnkHandleA_71003cd6e0& operator=(const UnkHandleA_71003cd6e0& o);  // fn_71002a5d1c
-    ~UnkHandleA_71003cd6e0() {
-        base::RefCounted* old = ptr;
-        if (old && --old->ref_count == 0)
-            old->Delete();
-    }
-};
-
-// The same.
-struct UnkHandleB_71003cd6e0 {
-    base::RefCounted* ptr;
-
-    UnkHandleB_71003cd6e0(const UnkHandleB_71003cd6e0& o) {
-        ptr = nullptr;
-        base::RefCounted* p = o.ptr;
-        if (ptr != p) {
-            if (p)
-                ++p->ref_count;
-            if (base::RefCounted* old = ptr) {
-                if (--old->ref_count == 0)
-                    old->Delete();
-            }
-            ptr = p;
-        }
-    }
-    UnkHandleB_71003cd6e0& operator=(const UnkHandleB_71003cd6e0& o);  // fn_71002a5d1c
-    ~UnkHandleB_71003cd6e0() {
+    UnkHandle_71003cd6e0& operator=(const UnkHandle_71003cd6e0& o) asm("fn_71002a5d1c");
+    ~UnkHandle_71003cd6e0() {
         base::RefCounted* old = ptr;
         if (old && --old->ref_count == 0)
             old->Delete();
@@ -64,8 +40,8 @@ struct UnkHandleB_71003cd6e0 {
 using base::math::CVector3D;
 
 struct UnkEntry_71003cd6e0 {
-    UnkHandleA_71003cd6e0 a;
-    UnkHandleB_71003cd6e0 b;
+    UnkHandle_71003cd6e0 a;
+    UnkHandle_71003cd6e0 b;
     u32 field_0x10;
     CVector3D pos;
     u32 field_0x20;
@@ -105,13 +81,6 @@ struct UnkEntry_71003cd6e0 {
 #undef UNK_COPY_71003cd6e0
 };
 
-// std::swap's steps, always inlined (the game's copy inlines it despite its size).
-__attribute__((always_inline)) inline void swap(UnkEntry_71003cd6e0& x, UnkEntry_71003cd6e0& y) {
-    UnkEntry_71003cd6e0 t(x);
-    x = y;
-    y = t;
-}
-
 struct UnkCmp_71003cd6e0 {
     CVector3D pos;
     CVector3D dir;
@@ -139,6 +108,8 @@ s32 UnkCmp_71003cd6e0::operator()(const UnkEntry_71003cd6e0& a, const UnkEntry_7
     return along_a < along_b;
 }
 
+}  // namespace
+
 using E = UnkEntry_71003cd6e0;
 using C = UnkCmp_71003cd6e0;
 template void std::__sort<C&, E*>(E*, E*, C&);
@@ -148,25 +119,19 @@ template unsigned std::__sort5<C&, E*>(E*, E*, E*, E*, E*, C&);
 template bool std::__insertion_sort_incomplete<C&, E*>(E*, E*, C&);
 template void std::__insertion_sort_3<C&, E*>(E*, E*, C&);
 
-// NON_MATCHING(minor): libc++ 9.0.1's std::__sort; the first and last pointers swap registers
-// (x20/x21) and the spilled values take other stack slots. Same behaviour.
+extern "C" {
 void fn_71003cd6e0(E*, E*, C&)
-    __attribute__((alias("_ZNSt3__16__sortIR17UnkCmp_71003cd6e0P19UnkEntry_71003cd6e0EEvT0_S5_T_")));
-// NON_MATCHING(minor): the same operations, but a swap's temporary and handles get other
-// registers, so fewer tails are merged. Same behaviour.
+    __attribute__((alias("_ZNSt3__16__sortIRN12_GLOBAL__N_117UnkCmp_71003cd6e0EPNS1_19UnkEntry_71003cd6e0EEEvT0_S6_T_")));
 unsigned fn_71003ce800(E*, E*, E*, C&)
-    __attribute__((alias("_ZNSt3__17__sort3IR17UnkCmp_71003cd6e0P19UnkEntry_71003cd6e0EEjT0_S5_S5_T_")));
-// NON_MATCHING(minor): the same operations, but a swap's temporary and handles get other
-// registers, so fewer tails are merged. Same behaviour.
+    __attribute__((alias("_ZNSt3__17__sort3IRN12_GLOBAL__N_117UnkCmp_71003cd6e0EPNS1_19UnkEntry_71003cd6e0EEEjT0_S6_S6_T_")));
 unsigned fn_71003cf320(E*, E*, E*, E*, C&)
-    __attribute__((alias("_ZNSt3__17__sort4IR17UnkCmp_71003cd6e0P19UnkEntry_71003cd6e0EEjT0_S5_S5_S5_T_")));
-// NON_MATCHING(minor): the same operations, but a swap's temporary and handles get other
-// registers, so fewer tails are merged. Same behaviour.
+    __attribute__((alias("_ZNSt3__17__sort4IRN12_GLOBAL__N_117UnkCmp_71003cd6e0EPNS1_19UnkEntry_71003cd6e0EEEjT0_S6_S6_S6_T_")));
 unsigned fn_71003cfa30(E*, E*, E*, E*, E*, C&)
-    __attribute__((alias("_ZNSt3__17__sort5IR17UnkCmp_71003cd6e0P19UnkEntry_71003cd6e0EEjT0_S5_S5_S5_S5_T_")));
+    __attribute__((alias("_ZNSt3__17__sort5IRN12_GLOBAL__N_117UnkCmp_71003cd6e0EPNS1_19UnkEntry_71003cd6e0EEEjT0_S6_S6_S6_S6_T_")));
 void fn_71003d0390(E*, E*, C&)
-    __attribute__((alias("_ZNSt3__118__insertion_sort_3IR17UnkCmp_71003cd6e0P19UnkEntry_71003cd6e0EEvT0_S5_T_")));
+    __attribute__((alias("_ZNSt3__118__insertion_sort_3IRN12_GLOBAL__N_117UnkCmp_71003cd6e0EPNS1_19UnkEntry_71003cd6e0EEEvT0_S6_T_")));
 bool fn_71003d0670(E*, E*, C&)
-    __attribute__((alias("_ZNSt3__127__insertion_sort_incompleteIR17UnkCmp_71003cd6e0P19UnkEntry_71003cd6e0EEbT0_S5_T_")));
+    __attribute__((alias("_ZNSt3__127__insertion_sort_incompleteIRN12_GLOBAL__N_117UnkCmp_71003cd6e0EPNS1_19UnkEntry_71003cd6e0EEEbT0_S6_T_")));
 s32 fn_71003cd4fc(const UnkCmp_71003cd6e0*, const E&, const E&)
-    __attribute__((alias("_ZNK17UnkCmp_71003cd6e0clERK19UnkEntry_71003cd6e0S2_")));
+    __attribute__((alias("_ZNK12_GLOBAL__N_117UnkCmp_71003cd6e0clERKNS_19UnkEntry_71003cd6e0ES3_")));
+}

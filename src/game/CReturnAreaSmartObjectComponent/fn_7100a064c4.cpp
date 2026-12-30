@@ -31,7 +31,6 @@ struct UnkReturnAreaEntries_la064c4 {
 };
 #pragma pack(pop)
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100a064c4(UnkReturnAreaSmartObject_la064c4* self) {
     UnkReturnAreaModel_ovb0123* model = self->owner->render->model;
     if (!model)
@@ -51,5 +50,5 @@ void fn_7100a064c4(UnkReturnAreaSmartObject_la064c4* self) {
     fn_71001c2bac(model->slots, key, 0, &color, 1);
     color.a = 1.0f;
     key = reinterpret_cast<UnkReturnAreaKey_ovb0123*>(GameManagerIdTable().field_0x18e8.data)->key;
-    fn_71001c3040(model->slots, key, 0, &color.r, 1, time);
+    fn_71001c3040(model->slots, key, 0, &color.r, time, 1);
 }

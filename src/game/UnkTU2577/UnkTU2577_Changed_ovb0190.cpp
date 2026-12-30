@@ -3,7 +3,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/UnkIdTextData.h"
-#include "game/UnkSubAreaCallbackSets.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2547.h"
 #include "game/UnkTU2577.h"
@@ -57,6 +57,6 @@ void fn_7100eeaa48(CSubAreaManager* self, const CStrId& prev_a, const CStrId& pr
     fn_7100ddb7bc(reinterpret_cast<UnkUnit2547*>(reg), const_cast<CStrId*>(&prev_a), const_cast<CStrId*>(&prev_b),
                   const_cast<CStrId*>(&cur_a), const_cast<CStrId*>(&cur_b), flag);
     UnkSubAreaChange_b190 change(prev_a, prev_b, cur_a, cur_b, flag);
-    fn_7100ef1608(&reinterpret_cast<UnkSubAreaCallbackSets*>(self)->field_0xa60, &change);
+    fn_7100ef1608(&reinterpret_cast<UnkSubAreaMgr_b190*>(self)->field_0xa60, &change);
     fn_7100eeac18(&change);
 }

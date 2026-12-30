@@ -13,28 +13,26 @@ void fn_7100e02498(UnkGameManager* manager, void* actor);
 u64 fn_71011a3574(UnkGameManagerSub_0x608* self, u32 index, const CStrId& id);
 
 u64 fn_71011a3a5c(UnkGameManagerSub_0x608* self, u32 index, const CStrId& from, const CStrId& to) {
-    UnkScenarioLayer_l1a3574* layers = reinterpret_cast<UnkScenarioLayer_l1a3574*>(self);
-    UnkScenarioKey_l1a3574* const* fromKey = reinterpret_cast<UnkScenarioKey_l1a3574* const*>(&from);
-    UnkScenarioKey_l1a3574* const* toKey = reinterpret_cast<UnkScenarioKey_l1a3574* const*>(&to);
-    fn_710025bda0(reinterpret_cast<UnkLinkSets_l25bda0*>(layers[index].field_0x20));
-    if (layers[index].modulus != 0) {
-        UnkScenarioKey_l1a3574* key = *fromKey;
-        u32 slot = (key->lo ^ key->hi) % layers[index].divisor;
-        UnkScenarioEntry_l1a3574** bucket = &layers[index].buckets[slot];
+    UnkScenario* scenario = reinterpret_cast<UnkScenario*>(self);
+    fn_710025bda0(&LinkSets_l25bda0(scenario, index));
+    if (LinkSets_l25bda0(scenario, index).field_0x80.buckets.count != 0) {
+        base::global::StringPoolEntry* key = from.data;
+        u32 slot = key->Hash() % LinkSets_l25bda0(scenario, index).field_0x80.buckets.capacity;
+        UnkScenarioEntry_l1a3574** bucket = &LinkSets_l25bda0(scenario, index).field_0x80.buckets.data[slot];
         if (bucket) {
             UnkScenarioEntry_l1a3574* fromEntry = *bucket;
             if (fromEntry) {
                 UnkGameManager* manager = g_unk_7101d47310;
                 do {
-                    if (fromEntry->key == key) {
-                        UnkScenarioEntry_l1a3574* toEntry = FindEntry_l1a3a5c(&layers[index], *toKey);
+                    if (fromEntry->key.data == key) {
+                        UnkScenarioEntry_l1a3574* toEntry = FindEntry_l1a3a5c(&LinkSets_l25bda0(scenario, index), to);
                         if (!toEntry)
                             return 1;
                         UnkCaterzillaLinks_ovb0054* fromLinks = LinksOf_l1a3a5c(fromEntry);
                         UnkCaterzillaLinks_ovb0054* toLinks = LinksOf_l1a3a5c(toEntry);
-                        u32 fromCount = fromEntry->count;
-                        u32 toCount = toEntry->count;
-                        u32 state = SubAreaManager_l1a3a5c()->ready;
+                        u32 fromCount = fromEntry->value.count;
+                        u32 toCount = toEntry->value.count;
+                        u32 state = SubAreaManager_l1a3a5c()->field_0x110;
                         while (toCount != 0) {
                             --toCount;
                             UnkScenarioActor_l1a3574* actor = LinkedActor_l1a3a5c(toLinks, toCount);
@@ -63,7 +61,7 @@ u64 fn_71011a3a5c(UnkGameManagerSub_0x608* self, u32 index, const CStrId& from, 
                         }
                         return 1;
                     }
-                    fromEntry = fromEntry->next;
+                    fromEntry = fromEntry->bucket_next;
                 } while (fromEntry);
             }
         }

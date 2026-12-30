@@ -1,31 +1,14 @@
-// game::logic::collision::CCollider unit: move assignment of a reflected iterator value (index and a
-// base::global::CRntVector element, held in place or by reference) from another one; unlike
-// base::UnkIterValue's it has no check against assigning to itself.
+// game::logic::collision::CCollider unit: the body of the move assignment of a reflected iterator value
+// (index and a base::global::CRntVector element, held in place or by reference); its caller, fn_7100d431c0,
+// checks for self-assignment.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "types.h"
 
-struct UnkVecIterValue {
-    struct Value {
-        u32 index;
-        base::global::CRntVector<u8> element;
-    };
-    struct Ref {
-        const u32* index;
-        base::global::CRntVector<u8>* element;
-    };
-    union {
-        Value value;
-        Ref ref;
-    };
-    s32 state;  // 0 empty, 1 owns `value`, 2 refers through `ref`
+using UnkVecIterValue_ld431f0 = base::UnkIterValue<base::global::CRntVector<u8>, u32>;
 
-    u32& Index() { return state == 2 ? *const_cast<u32*>(ref.index) : value.index; }
-    base::global::CRntVector<u8>& Element() { return state == 2 ? *ref.element : value.element; }
-};
-
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-void fn_7100d431f0(UnkVecIterValue* self, UnkVecIterValue* other) {
+UnkVecIterValue_ld431f0& fn_7100d431f0(UnkVecIterValue_ld431f0* self, UnkVecIterValue_ld431f0* other) {
     if (other->state == 1) {
         self->Index() = other->value.index;
         self->Element() = static_cast<base::global::CRntVector<u8>&&>(other->value.element);
@@ -33,4 +16,5 @@ void fn_7100d431f0(UnkVecIterValue* self, UnkVecIterValue* other) {
         self->Index() = *other->ref.index;
         self->Element() = static_cast<base::global::CRntVector<u8>&&>(*other->ref.element);
     }
+    return *self;
 }

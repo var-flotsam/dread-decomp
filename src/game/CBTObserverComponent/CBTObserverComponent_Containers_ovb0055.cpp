@@ -31,7 +31,7 @@
 #include "game/UnkIdVecVariant_7100ca9dc8.h"
 #include "game/UnkModel.h"
 #include "game/UnkRenderManager.h"
-#include "game/UnkSubAreaCallbackSets.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU127.h"
 #include "game/UnkTU253.h"
@@ -702,12 +702,12 @@ static inline void* CallbackManager() {
     return manager;
 }
 
-static inline void Attach(void** link, void* manager, base::DeferredSet<void> UnkSubAreaCallbackSets::*member) {
+static inline void Attach(void** link, void* manager, base::DeferredSet<void> UnkSubAreaMgr_b190::*member) {
     if (*link) {
         fn_71005c4828(*link, link);
         *link = nullptr;
     }
-    void* list = &(static_cast<UnkSubAreaCallbackSets*>(manager)->*member);
+    void* list = &(static_cast<UnkSubAreaMgr_b190*>(manager)->*member);
     *link = list;
     fn_71005c41bc(list, reinterpret_cast<UnkCallback_ac3184*>(link));
 }
@@ -736,6 +736,6 @@ void fn_7100ca6ba0(UnkObserverSetUp_ovb0055* self) {
     UnkLinkList* events = reinterpret_cast<UnkLinkList*>(&g_unk_7172795e08);
     *link = events;
     fn_71002b4538(events, link);
-    Attach(&self->link_0xf8, CallbackManager(), &UnkSubAreaCallbackSets::field_0xa60);
-    Attach(&self->link_0x110, CallbackManager(), &UnkSubAreaCallbackSets::field_0x9e0);
+    Attach(&self->link_0xf8, CallbackManager(), &UnkSubAreaMgr_b190::field_0xa60);
+    Attach(&self->link_0x110, CallbackManager(), &UnkSubAreaMgr_b190::field_0x9e0);
 }

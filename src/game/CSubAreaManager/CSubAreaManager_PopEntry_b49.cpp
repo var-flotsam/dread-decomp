@@ -3,6 +3,7 @@
 // out (the slot keeps the empty id), its three bytes at +0x8 are copied, then the slot's id is released.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/UnkReqQueue_b189.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -41,23 +42,20 @@ struct UnkSubAreaEntry_b49a6 {
     }
 };
 
-struct UnkSubAreaRing_b49a6 {
-    u8 pad_0x0[0x10];
-    UnkSubAreaEntry_b49a6* end;
-    u64 count;
-    UnkSubAreaEntry_b49a6 storage[64];
+static inline UnkSubAreaEntry_b49a6& Last(UnkReqQueue_b189* self) {
+    return reinterpret_cast<UnkSubAreaEntry_b49a6&>(self->write == self->storage ? self->storage[63]
+                                                                                 : self->write[-1]);
+}
 
-    UnkSubAreaEntry_b49a6& Last() { return end == storage ? storage[63] : end[-1]; }
-    void PopBack() {
-        UnkSubAreaEntry_b49a6* last = &Last();
-        last->ResetId();
-        end = last;
-        --count;
-    }
-};
+static inline void PopBack(UnkReqQueue_b189* self) {
+    UnkSubAreaEntry_b49a6* last = &Last(self);
+    last->ResetId();
+    self->write = reinterpret_cast<UnkElement_7100eea334*>(last);
+    --self->count;
+}
 
-UnkSubAreaEntry_b49a6 CSubAreaManager_PopBackRingEntry(UnkSubAreaRing_b49a6* self) {
-    UnkSubAreaEntry_b49a6 r(static_cast<UnkSubAreaEntry_b49a6&&>(self->Last()));
-    self->PopBack();
+UnkSubAreaEntry_b49a6 CSubAreaManager_PopBackRingEntry(UnkReqQueue_b189* self) {
+    UnkSubAreaEntry_b49a6 r(static_cast<UnkSubAreaEntry_b49a6&&>(Last(self)));
+    PopBack(self);
     return r;
 }

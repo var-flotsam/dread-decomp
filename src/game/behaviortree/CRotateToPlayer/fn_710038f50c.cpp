@@ -3,17 +3,18 @@
 // the actor's target object (+0x298, fn_71006f4b0c) or else to its effect sink (+0x218, fn_71010c7e6c).
 // Returns 2 (running) when bKeepRunning (+0x2c) is set, 5 (done) otherwise.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include <math.h>
-
 #include "base/math/CVector.h"
+#include "base/math/Vector3.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkVec3fOps.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
 using base::math::CVector3D;
+using base::math::Vector3;
 
 // Clears the value and the flag together (the original zeroes both in one store run).
 template <class T>
@@ -73,27 +74,23 @@ struct UnkRotateToPlayer_l38f50c {
     bool horizontal;  // 0x34
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at the call to 0x71006f4b0c the two builds may differ in v3, which that callee's bound may read and its estimate does not, so the test is inconclusive.
+static inline Vector3 PositionOf(const UnkActor* actor) {
+    return Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
+}
+
 s32 fn_710038f50c(UnkRotateToPlayer_l38f50c* self) {
-    UnkActor* player = fn_7100d7c990(self->actor);
-    UnkActor* actor = self->actor;
-    CVector3D to = {player->field_0x44, player->field_0x54, player->field_0x64};
-    CVector3D from = {actor->field_0x44, actor->field_0x54, actor->field_0x64};
-    CVector3D d = {to.x - from.x, to.y - from.y, to.z - from.z};
-    if (self->horizontal) {
-        d.y = 0.0f;
-        d.z = 0.0f;
-    }
-    f32 inv = 1.0f / (sqrtf(d.x * d.x + d.y * d.y + d.z * d.z) + 0.0001f);
-    CVector3D dir = {d.x * inv, d.y * inv, d.z * inv};
+    Vector3 to_player = PositionOf(fn_7100d7c990(self->actor)) - PositionOf(self->actor);
+    if (self->horizontal)
+        to_player = Vector3(to_player.x, 0.0f, 0.0f);
+    Vector3 dir = Normalized(to_player);
     if (void* target = self->actor->field_0x298) {
         UnkRotateQuery_l38f50c query;
-        query.dir.value = dir;
+        query.dir.value = {dir.x, dir.y, dir.z};
         query.dir.has = true;
         fn_71006f4b0c(target, &query, 0);
     } else if (UnkEffectSink* sink = static_cast<UnkEffectSink*>(self->actor->field_0x218)) {
         UnkRotateSinkParams_l38f50c params;
-        params.dir.value = dir;
+        params.dir.value = {dir.x, dir.y, dir.z};
         params.dir.has = true;
         fn_71010c7e6c(sink, &params, 0);
     }

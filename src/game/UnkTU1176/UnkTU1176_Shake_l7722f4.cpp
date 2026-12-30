@@ -3,20 +3,20 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/UnkRenderManager.h"
-#include "game/UnkScenarioLinks_l1a3a5c.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU2577.h"
 #include "game_s2/UnkChargeComponent.h"
 #include "types.h"
 
-static inline UnkManager* GetManager_l7722f4() {
+static inline UnkSubAreaMgr_b190* GetManager_l7722f4() {
     if (!g_unk_7101d47360) {
         UnkManager* manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = manager;
     }
-    return g_unk_7101d47360;
+    return reinterpret_cast<UnkSubAreaMgr_b190*>(g_unk_7101d47360);
 }
 
 // A value that moves to its target over a time.
@@ -69,7 +69,7 @@ void fn_71007724c4(UnkCentralUnit* unit, f32* level, f32* scale);
 
 void fn_71007722f4(UnkCentralUnit_b46a2* unit, f32 dt) {
     auto* self = reinterpret_cast<UnkCentralUnit_l7722f4*>(unit);
-    const u32 ready = GetManager_l7722f4()->ready;
+    const u32 ready = GetManager_l7722f4()->field_0x110;
     GetManager_l7722f4();
     if (self->mode == 1 || (dt > -0.001f && ready != 0))
         return;

@@ -22,6 +22,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkModelManager.h"
+#include "game/UnkPoolList_deb914.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2538.h"
@@ -105,15 +106,6 @@ void fn_7100c9bf10(void* self);
 void fn_71000d99d0(UnkIdTable<UnkReleasedStrId>* self);
 void fn_7100aebde8(UnkGameBlackboard_ovb0064* self);
 void fn_7100f088c8(UnkPlayerInfo_lf088c8* self);
-
-// The entity lists' nodes come from a pool of their own (as UnkTU2553_Registry_ovb0206.cpp declares them).
-struct UnkPoolListTag_deb914;
-template <>
-struct base::UnkPoolListTraits<UnkPoolListTag_deb914> {
-    static char* vtable() { return g_unk_7101a20a30; }
-    static char* base_vtable() { return g_unk_7101a20a50; }
-};
-using UnkPoolList_deb914 = base::UnkPoolList<UnkPoolListTag_deb914, 0x8, 0x10>;
 
 // An object deleted through its slot 0x8.
 struct UnkDeletable_lde60b0 {

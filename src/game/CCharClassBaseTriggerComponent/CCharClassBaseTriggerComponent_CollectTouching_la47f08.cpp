@@ -234,7 +234,7 @@ void fn_7100a47f08(UnkTrigger_la47f08* self, UnkTriggerOverlapList_la47f08* list
 
     auto* scene = reinterpret_cast<UnkScenario*>(g_unk_7101d47310->field_0x608);
     auto* player = reinterpret_cast<UnkTriggerEntity_la47f08*>(fn_7100dec788(g_unk_7101d47310));
-    for (UnkTriggerNode_la47f08* node = *reinterpret_cast<UnkTriggerNode_la47f08**>(&scene->field_0x2a0[0x10]); node;
+    for (UnkTriggerNode_la47f08* node = reinterpret_cast<UnkTriggerNode_la47f08*>(scene->field_0x2a0.head); node;
          node = node->next) {
         if (!node->entity)
             continue;

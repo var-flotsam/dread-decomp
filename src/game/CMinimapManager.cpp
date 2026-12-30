@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // The minimap manager's unit (CMinimapManager, CTunableMinimapManager; translation unit 2566 of
 // data/tu_map.csv). The owner is the object behind the game manager's world pointer; the unit's
 // statics hold four draw lists the frame fills. Here: drawing a map item's icon and outline
@@ -346,10 +347,12 @@ void fn_7100ea9b04(UnkMinimapModifiers* self, u32 size) {
 void fn_7100205f98(void* xform, f32 fov, f32 near, f32 far, const UnkMinimapVec3* eye);
 void fn_7100145400(UnkMinimapCamera* camera, const UnkMinimapVec3* target);
 
+static inline UnkMinimapVec3 Sum(const UnkMinimapVec3& a, const UnkMinimapVec3& b) {
+    return UnkMinimapVec3(a.x + b.x, a.y + b.y, a.z + b.z);
+}
+
 // Places the map camera 8000 units (times the zoom) above its point, which follows the bounds'
 // centre on a 10-unit grid while the world's object is the player's, then stores the view.
-// NON_MATCHING(minor): the original adds the zoom term first in the eye's x and y sums (ours
-// adds the centre first) and keeps zoom * 8000 in s3 (ours s4); the same commutative adds.
 void fn_7100e90e6c(UnkMinimapOwner* self) {
     UnkMinimapVec3 center;
     const base::global::CStrId* current = fn_7100de9bf8(g_unk_7101d47310);
@@ -366,13 +369,13 @@ void fn_7100e90e6c(UnkMinimapOwner* self) {
         center = self->camera_pos;
     }
     f32 zoom = self->zoom;
-    UnkMinimapVec3 eye(center.x + zoom * 0.0f, center.y + zoom * 0.0f, center.z + zoom * 8000.0f);
-    UnkMinimapVec3 target(center.x, center.y, center.z);
+    UnkMinimapVec3 eye = Sum(UnkMinimapVec3(0.0f, 0.0f, 8000.0f) * zoom, center);
+    UnkMinimapVec3 target = center;
     fn_710002fb70(self->timer);
-    eye.x = self->offset.x + eye.x;
-    eye.y = self->offset.y + eye.y;
-    target.x = self->offset.x + target.x;
-    target.y = self->offset.y + target.y;
+    eye.x += self->offset.x;
+    eye.y += self->offset.y;
+    target.x += self->offset.x;
+    target.y += self->offset.y;
     fn_7100205f98(self->camera->field_0x20, 45.0f, 100.0f, 100000.0f, &eye);
     fn_7100145400(self->camera, &target);
     self->camera->field_0x130->flags->dirty = true;

@@ -1,5 +1,6 @@
 // CSamusMagnetGloveMovementState::CParams unit: fits a magnet surface segment to its neighbours on the polygon it
-// comes from, by the kind of the surface (floor 0, wall 1, ceiling 2); any other kind keeps the segment as it is.
+// comes from, by the kind of the surface (wall 0, ceiling 1, 45-degree ceiling 2); any other kind keeps
+// the segment as it is.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkNoArg.h"
 #include "base/math/CVectorOps.h"

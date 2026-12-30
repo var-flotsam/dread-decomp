@@ -125,7 +125,7 @@ void fn_7100cd5904(UnkMaterialEvent_lcd5904* self, UnkActorRef_lcd5904* ref) {
         u32 id = self->field_0x18;
         base::math::UnkVector4D from = fn_7100030878(&current);
         base::math::UnkVector4D to = fn_7100030878(&target);
-        fn_7100926874(table, key, id, from, to, self->field_0x1c, 0, self->fTime);
+        fn_7100926874(table, key, id, from, to, self->field_0x1c, self->fTime, 0);
         return;
     }
 
@@ -137,6 +137,6 @@ void fn_7100cd5904(UnkMaterialEvent_lcd5904* self, UnkActorRef_lcd5904* ref) {
         u32 id = self->field_0x18;
         base::math::UnkVector4D from = fn_7100030878(&current);
         base::math::UnkVector4D to = fn_7100030878(&target);
-        fn_7100926874(table, key, id, from, to, self->field_0x1c, 0, self->fTime);
+        fn_7100926874(table, key, id, from, to, self->field_0x1c, self->fTime, 0);
     }
 }

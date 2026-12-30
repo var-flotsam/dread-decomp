@@ -68,7 +68,7 @@ drafts/                          functions that neither match nor are verified; 
 port/                            the PC port layer: CMake project, runtime stubs (see docs/PORT_PLAN.md)
 lib/lua/, lib/dlmalloc/, lib/libcxx/   vendored upstream code with READMEs; lib/nnsdk, lib/musl submodules (headers only)
 data/                            metadata only, never code bytes: functions/ CSVs, names.csv, reflection_types.csv, reflection_fields.csv, tu_map.csv, tu_status.csv, equivalence.csv, data_map.csv, library_symbols.csv, hashes, pins
-docs/                            this page, decisions-history.md, HANDOFF.md, PORT_PLAN.md, JOURNAL.md (older parts: JOURNAL_through_2026-11-22.md, JOURNAL_through_2026-11-24.md, JOURNAL_through_2026-12-02.md, JOURNAL_through_2026-12-04.md, JOURNAL_through_2026-12-07.md), recon.md, compiler.md, references.md, maintaining.md; commands.md (local, gitignored)
+docs/                            this page, decisions-history.md, HANDOFF.md, PORT_PLAN.md, JOURNAL.md (older parts: JOURNAL_through_2026-11-22.md, JOURNAL_through_2026-11-24.md, JOURNAL_through_2026-12-02.md, JOURNAL_through_2026-12-04.md, JOURNAL_through_2026-12-07.md), recon.md, compiler.md, references.md, maintaining.md; systems/ (what the code proves about the systems that mods build on, one page each); commands.md (local, gitignored)
 ```
 
 ## Rebuilding everything from scratch (Windows)

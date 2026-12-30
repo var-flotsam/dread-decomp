@@ -511,9 +511,9 @@ address,size,name,name_source,subsystem,status
 0x710081cb98,192,fn_710081cb98,unknown,game/components?,O
 0x710081cc58,116,fn_710081cc58,unknown,game/components?,O
 0x710081ccd0,6468,fn_710081ccd0,unknown,game/components?,m
-0x710081e620,3788,fn_710081e620,unknown,game/components?,m
-0x710081f4f0,2508,fn_710081f4f0,unknown,game/components?,m
-0x710081fec0,3316,fn_710081fec0,unknown,game/components?,m
+0x710081e620,3788,fn_710081e620,unknown,game/components?,O
+0x710081f4f0,2508,fn_710081f4f0,unknown,game/components?,O
+0x710081fec0,3316,fn_710081fec0,unknown,game/components?,O
 0x7100820bc0,1204,fn_7100820bc0,unknown,game/components?,O
 0x7100821080,2208,fn_7100821080,unknown,game/components?,O
 0x7100821920,8,CGrappleBeamComponent::CTunableGrappleBeamComponent::refl_Equals,reflection,game/components,O
@@ -1277,7 +1277,7 @@ address,size,name,name_source,subsystem,status
 0x7100835bbc,24,fn_7100835bbc,unknown,game?,O
 0x7100835bd4,4,fn_7100835bd4,unknown,game?,O
 0x7100835bd8,68,fn_7100835bd8,unknown,game?,O
-0x7100835c1c,120,fn_7100835c1c,unknown,game?,m
+0x7100835c1c,120,fn_7100835c1c,unknown,game?,O
 0x7100835c94,164,fn_7100835c94,unknown,game?,O
 0x7100835d38,160,fn_7100835d38,unknown,game?,O
 0x7100835dd8,444,fn_7100835dd8,unknown,game?,M
@@ -2389,7 +2389,7 @@ address,size,name,name_source,subsystem,status
 0x71008724f8,408,fn_71008724f8,unknown,game/components?,O
 0x7100872690,456,fn_7100872690,unknown,game/components?,O
 0x7100872858,8,fn_7100872858,unknown,game/components?,O
-0x7100872860,168,fn_7100872860,unknown,game/components?,M
+0x7100872860,168,fn_7100872860,unknown,game/components?,O
 0x7100872908,192,fn_7100872908,unknown,game/components?,O
 0x71008729c8,808,fn_71008729c8,unknown,game/components?,O
 0x7100872cf0,8,fn_7100872cf0,unknown,game/components?,O
