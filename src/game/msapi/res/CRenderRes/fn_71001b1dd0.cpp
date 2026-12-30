@@ -12,6 +12,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkTU204.h"
 #include "game/msapi/res/CRenderRes.h"
+#include "game/msapi/res/UnkStatics_716e5543a0.h"
 #include "types.h"
 
 extern "C" [[noreturn]] void __assert_fail(const char* expr, const char* file, int line, const char* func);
@@ -74,15 +75,8 @@ void fn_71001b2e44();
 void fn_71001b2e4c();
 void fn_71001b2e54();
 
-// This file's statics (laid out together by the compiler).
-struct UnkResStatics {
-    CFilePathStrId field_0x0;
-    CFilePathStrId field_0x8;
-    UnkResPathVec paths;  // 0x10
-    UnkResFactory* factory[1];  // 0x38: used by address only
-};
-extern UnkResStatics g_unk_716e5543a0 __attribute__((visibility("hidden")));
-#define FACTORY reinterpret_cast<UnkResFactory*>(&g_unk_716e5543a0.factory)
+extern UnkStatics_716e5543a0 g_unk_716e5543a0 __attribute__((visibility("hidden")));
+#define FACTORY reinterpret_cast<UnkResFactory*>(&g_unk_716e5543a0.field_0x38)
 
 // NON_MATCHING(minor): in the last type's copy loop the original keeps the vector's count in a
 // register across iterations (one load before the loop); ours reloads it with the capacity at the
