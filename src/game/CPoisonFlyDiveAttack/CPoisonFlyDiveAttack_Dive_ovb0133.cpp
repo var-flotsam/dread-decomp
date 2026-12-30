@@ -26,6 +26,7 @@
 #include "game/UnkAttack.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkParams_7101a25b10.h"
+#include "game/UnkPoisonFlyDiveAttack_710063302c.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU958.h"
 #include "game/UnkXformNode.h"
@@ -146,15 +147,7 @@ bool fn_71006312bc(UnkPoisonFlyDive6_ovb0133* self, void* arg, u32 mode) {
 struct UnkPoisonFlyDive_b61;
 void CPoisonFlyDiveAttack_SetState(UnkPoisonFlyDive_b61* self, u32 state);
 
-struct UnkPoisonFlyDive_ovb0133 {
-    u8 pad_0x0[0x8];
-    UnkActor* owner;
-    u8 pad_0x10[0x48 - 0x10];
-    u32 field_0x48;
-    u32 field_0x4c;
-    u32 field_0x50;
-    u32 state;  // 0x54
-};
+struct UnkPoisonFlyDive_ovb0133;
 
 void fn_71006314b4(UnkPoisonFlyDive_ovb0133* self);
 
@@ -166,7 +159,7 @@ static inline bool AiAgrees(void* ai) {
 }
 
 // State 4, as fn_7100632204 sets it.
-static inline void EnterState4(UnkPoisonFlyDive_ovb0133* self) {
+static inline void EnterState4(UnkPoisonFlyDiveAttack_710063302c* self) {
     self->state = 4;
     void* target = self->owner->field_0x298;
     UnkParams_7101a25b10 params;
@@ -187,7 +180,8 @@ static inline void EnterState4(UnkPoisonFlyDive_ovb0133* self) {
     fn_71006f4b0c(target, &params, 1);
 }
 
-void fn_710063302c(UnkPoisonFlyDive_ovb0133* self) {
+void fn_710063302c(UnkPoisonFlyDive_ovb0133* self_) {
+    auto* self = reinterpret_cast<UnkPoisonFlyDiveAttack_710063302c*>(self_);
     switch (self->state) {
     case 2: {
         UnkManager_71726af468* m = g_unk_71726af468;
@@ -200,7 +194,7 @@ void fn_710063302c(UnkPoisonFlyDive_ovb0133* self) {
         if (AiAgrees(self->owner->field_0x240)) {
             f32 r = reach * 1.5f;
             if (fn_710063c10c(m->field_0x80, self->owner) > r * r) {
-                fn_71006314b4(self);
+                fn_71006314b4(self_);
                 self->state = 3;
                 return;
             }

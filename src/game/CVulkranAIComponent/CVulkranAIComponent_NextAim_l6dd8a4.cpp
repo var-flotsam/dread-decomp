@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
+#include "game/UnkObject_71006dd8a4.h"
 #include "game/UnkTU55.h"
 #include "types.h"
 
@@ -15,21 +16,11 @@ using base::math::CVector3D;
 using base::math::Matrix44;
 using base::math::Vector3;
 
-struct UnkPoseSource_l6dd8a4 {
-    void** vtable;
-    u8 pad_0x8[0x68];
-    u8 field_0x70[0xc];
-
-    Vector3 vf_0x280() {
-        return reinterpret_cast<Vector3 (*)(UnkPoseSource_l6dd8a4*)>(vtable[0x280 / 8])(this);
-    }
-};
-
 struct UnkOwner_l6dd8a4 {
     u8 pad_0x0[0x38];
     Matrix44 transform;
     u8 pad_0x78[0x1a0];
-    UnkPoseSource_l6dd8a4* field_0x218;
+    UnkObject_71006dd8a4* field_0x218;
 };
 static_assert(__builtin_offsetof(UnkOwner_l6dd8a4, field_0x218) == 0x218, "UnkOwner_l6dd8a4 layout");
 
@@ -95,7 +86,7 @@ bool fn_71006dd8a4(UnkVulkranAI_l6dd8a4* self, u32* index, f32* value, f32* angl
         fn_710007b430(&point, &axis);
     }
     if (self->owner) {
-        UnkPoseSource_l6dd8a4* source = self->owner->field_0x218;
+        UnkObject_71006dd8a4* source = self->owner->field_0x218;
         if (source && NearlyEqual_l6dd8a4(point.x, 0.0f) && NearlyEqual_l6dd8a4(point.y, 0.0f))
             fn_710007b444(&point, reinterpret_cast<const UnkVec3*>(source->field_0x70));
     }

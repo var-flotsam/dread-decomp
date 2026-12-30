@@ -7,6 +7,7 @@
 #include "game/CPoisonFlyDiveAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkParams_7101a25b10.h"
+#include "game/UnkPoisonFlyDiveAttack_710063302c.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -16,17 +17,10 @@ struct UnkPoisonFlyTrack_b61 {
 };
 extern UnkPoisonFlyTrack_b61* g_unk_71726f98b0 __attribute__((visibility("hidden")));
 
-struct UnkPoisonFlyDive_b61 {
-    u8 pad_0x0[0x8];
-    UnkActor* owner;
-    u8 pad_0x10[0x48 - 0x10];
-    u32 field_0x48;
-    u32 field_0x4c;
-    u32 field_0x50;
-    u32 state;
-};
+struct UnkPoisonFlyDive_b61;
 
-void CPoisonFlyDiveAttack_SetState(UnkPoisonFlyDive_b61* self, u32 state) {
+void CPoisonFlyDiveAttack_SetState(UnkPoisonFlyDive_b61* self_, u32 state) {
+    auto* self = reinterpret_cast<UnkPoisonFlyDiveAttack_710063302c*>(self_);
     // Declared past a goto (no lifetime markers), so each keeps its own slot.
     goto start;
     base::reflection::UnkReflTypeIdArg mode1;

@@ -14,6 +14,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkCollisionHit48.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkElement_710060b344.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHitSegment2D.h"
 #include "game/UnkNailongThorn.h"
@@ -39,13 +40,6 @@ struct UnkThornDefType_l60ce44 {
     u32 id;
 };
 
-// A thorn node: its id, its position relative to the owner and its direction on the plane.
-struct UnkThornNode_l60ce44 {
-    CStrId id;
-    CVector2D offset;  // 0x8
-    CVector2D dir;     // 0x10
-};
-
 // A direction on the plane as a 3D one (z = 0), copied word by word as base::math::Vector3 copies.
 static inline void FlatToVec3(base::math::Vector3* out, const CVector2D& v) {
     ((a_u32*)out)[0] = ((const a_u32*)&v)[0];
@@ -55,8 +49,8 @@ static inline void FlatToVec3(base::math::Vector3* out, const CVector2D& v) {
 
 struct UnkThornAI_l60ce44 : ReflectedObject {
     u8 pad_0x8[0x14868];
-    UnkThornNode_l60ce44* nodes;  // 0x14870
-    u32 node_count;               // 0x14878
+    UnkElement_710060b344* nodes;  // 0x14870
+    u32 node_count;                // 0x14878
     u8 pad_0x1487c[0x4c];
     u32 mode;  // 0x148c8
 };
@@ -73,8 +67,8 @@ void fn_710060ce44(UnkThornsAttack_l60ce44* self_, bool flag) {
     UnkThornAI_l60ce44* ai = fn_710009d50c(ai_object->refl_GetDynamicClass(), fn_710061f464())
                                  ? static_cast<UnkThornAI_l60ce44*>(ai_object)
                                  : nullptr;
-    UnkThornNode_l60ce44* end = ai->nodes + ai->node_count;
-    for (UnkThornNode_l60ce44* node = ai->nodes; node != end; ++node) {
+    UnkElement_710060b344* end = ai->nodes + ai->node_count;
+    for (UnkElement_710060b344* node = ai->nodes; node != end; ++node) {
         base::math::Vector3 dir;
         FlatToVec3(&dir, node->dir);
         f32 inv = 1.0f / (__builtin_sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z) + 0.0001f);
