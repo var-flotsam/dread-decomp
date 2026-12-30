@@ -8,7 +8,7 @@
 #include "types.h"
 
 struct UnkGraphicsSystem;
-// The display settings the creator passes on (all optional; src/engine/UnkGraphicsSystem.cpp).
+// The display settings the creator passes on (all optional; engine/UnkGfxSettings.h).
 struct UnkGfxSettings;
 
 // The constructor.
