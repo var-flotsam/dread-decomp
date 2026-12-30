@@ -2286,11 +2286,11 @@ address,size,name,name_source,subsystem,status
 0x710058a2b8,176,fn_710058a2b8,unknown,game?,O
 0x710058a368,308,fn_710058a368,unknown,game?,O
 0x710058a49c,36,fn_710058a49c,unknown,game?,O
-0x710058a4c0,312,fn_710058a4c0,unknown,game?,U
+0x710058a4c0,312,fn_710058a4c0,unknown,game?,O
 0x710058a5f8,112,fn_710058a5f8,unknown,game?,O
 0x710058a668,124,CGoliathXBurstProjectionBombMovement_ResetState,inferred,game?,O
 0x710058a6e4,792,CGoliathXBurstProjectionBombMovement_SpawnBombOrTrackerFxAtOwner,inferred,game?,O
-0x710058a9fc,2736,fn_710058a9fc,unknown,game?,U
+0x710058a9fc,2736,fn_710058a9fc,unknown,game?,O
 0x710058b4ac,320,fn_710058b4ac,unknown,game?,O
 0x710058b5ec,956,CGoliathXBurstProjectionBombMovement_RecordOwnerPositionAndShowNextModel,inferred,game?,O
 0x710058b9a8,424,fn_710058b9a8,unknown,game?,O

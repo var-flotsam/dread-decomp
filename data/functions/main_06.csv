@@ -2655,7 +2655,7 @@ address,size,name,name_source,subsystem,status
 0x710066aee8,236,fn_710066aee8,unknown,game/ai?,O
 0x710066afd4,1420,fn_710066afd4,unknown,game/ai?,m
 0x710066b560,216,fn_710066b560,unknown,game/ai?,O
-0x710066b638,4096,fn_710066b638,unknown,game/ai?,U
+0x710066b638,4096,fn_710066b638,unknown,game/ai?,O
 0x710066c638,308,fn_710066c638,unknown,game/ai?,O
 0x710066c76c,68,fn_710066c76c,unknown,game/ai?,O
 0x710066c7b0,28,fn_710066c7b0,unknown,game/ai?,O
@@ -4398,7 +4398,7 @@ address,size,name,name_source,subsystem,status
 0x71006b4594,308,fn_71006b4594,unknown,game/ai?,O
 0x71006b46c8,568,fn_71006b46c8,unknown,game/ai?,O
 0x71006b4900,648,CShelmitPlasmaRayAttack_RemovePlasmaRayColliderAndEffects,inferred,game/ai?,O
-0x71006b4b88,2840,fn_71006b4b88,unknown,game/ai?,U
+0x71006b4b88,2840,fn_71006b4b88,unknown,game/ai?,O
 0x71006b56a0,1376,fn_71006b56a0,unknown,game/ai?,O
 0x71006b5c00,528,fn_71006b5c00,unknown,game/ai?,O
 0x71006b5e10,476,fn_71006b5e10,unknown,game/ai?,O
