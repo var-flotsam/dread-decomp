@@ -15,6 +15,7 @@
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkXformNode.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -62,18 +63,9 @@ struct UnkAutsharpAI_l3cbed0 {
 };
 static_assert(__builtin_offsetof(UnkAutsharpAI_l3cbed0, field_0x14780) == 0x14780, "layout");
 
-// The shape that was touched: vf_0x18 gives its kind; kind 0x10 holds polygons at +0xa8.
-struct UnkContactShape_l3cbed0 {
-    void** vtable;
-    u8 pad_0x8[0xa0];
-    u8 polygons[0x10];  // 0xa8
-
-    s32 Kind() { return reinterpret_cast<s32 (*)(UnkContactShape_l3cbed0*)>(vtable[0x18 / 8])(this); }
-};
-
 struct UnkContactEntity_l3cbed0 {
     u8 pad_0x0[0x158];
-    UnkContactShape_l3cbed0* shape;
+    UnkShape_ee29a0* shape;
 };
 
 struct UnkContactCollider_l3cbed0 {
@@ -94,8 +86,8 @@ struct UnkBox;
 // ---- helpers ----
 
 // The shape the contact touched when it is of `kind`, otherwise null.
-static inline UnkContactShape_l3cbed0* ShapeOfKind(UnkContact_l3cbed0* contact, s32 kind) {
-    UnkContactShape_l3cbed0* shape = contact->collider->entity->shape;
+static inline UnkShape_ee29a0* ShapeOfKind(UnkContact_l3cbed0* contact, s32 kind) {
+    UnkShape_ee29a0* shape = contact->collider->entity->shape;
     return shape->Kind() == kind ? shape : nullptr;
 }
 
@@ -149,9 +141,9 @@ inline void SendKind5(UnkAutsharpAI_l3cbed0* self) {
 void fn_71003cbed0(UnkAutsharpAI_l3cbed0* self, UnkContact_l3cbed0* contact) {
     if (self->state == 2 && !self->field_0x14780) {
         UnkContactSink_l3cbed0* sink = self->owner->sink;
-        if (UnkContactShape_l3cbed0* shape = ShapeOfKind(contact, 0x10)) {
+        if (auto* shape = static_cast<UnkPolygonShape_ee29a0*>(ShapeOfKind(contact, 0x10))) {
             UnkSegment2D edge =
-                fn_710012436c(reinterpret_cast<const UnkPolygonCollection2D*>(shape->polygons), contact->edge);
+                fn_710012436c(reinterpret_cast<const UnkPolygonCollection2D*>(&shape->field_0xa8), contact->edge);
             if (self->has_target && !IsAtTarget(self, contact)) {
                 if (IsClimbable(self, edge))
                     Climb(self, sink, contact);

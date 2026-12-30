@@ -3,6 +3,7 @@
 // offset and an angle) under "LastCheckpointOffset" in the current scenario's section of the game
 // manager's blackboard, then hands the game manager the owner's name twice with the flag (fn_7100dfaf88).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
@@ -120,24 +121,9 @@ struct UnkStartPointRecord_l16c870 {
     UnkStartPointRecord_l16c870() : offset(0.0f, 0.0f, 0.0f), angle(0.0f, 0.0f, 0.0f) {}
 };
 
-// A section's values by key (at +0x20 of the section).
-struct UnkSectionValues_l16c870 {
-    UnkReflValue* values;  // 0x20
-    CStrId* keys;  // 0x28
-    u32 count;  // 0x30
-
-    UnkReflValue* End() { return &values[count]; }
-    UnkReflValue* Find(const CStrId& key) {
-        for (u64 i = 0; i < count; ++i)
-            if (keys[i].data == key.data)
-                return &values[i];
-        return End();
-    }
-};
-
 struct UnkSection_l16c870 {
     u8 pad_0x0[0x20];
-    UnkSectionValues_l16c870 values;  // 0x20
+    base::global::CRntSmallDictionary<CStrId, UnkReflValue> values;  // 0x20
 };
 
 struct UnkStartPointActor_l16c870 {
@@ -195,7 +181,7 @@ static_assert(__builtin_offsetof(UnkSpawned_l16c870, look) == 0x1f8, "layout");
 // Reads the value stored under `key` in the section into `out`, as the checkpoint's type; false when the key is
 // missing or the value is empty.
 static inline bool GetSectionValue(CBlackboard::CSection* section, const CStrId& key, void* out) {
-    UnkSectionValues_l16c870& values = reinterpret_cast<UnkSection_l16c870*>(section)->values;
+    auto& values = reinterpret_cast<UnkSection_l16c870*>(section)->values;
     UnkReflValue* v = values.Find(key);
     if (v == values.End())
         return false;

@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
+#include "game/UnkBlock_7100ebfa7c.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkObject_7100977c88.h"
@@ -74,17 +75,6 @@ static inline UnkSweep2D SweepDown_l43f9cc(const Vector3& start, f32 depth) {
     const f32 end_y = start.y - depth;
     return {{start.x, start.y}, {start.x, end_y}, {start.x - start.x, end_y - start.y}};
 }
-
-// Where a sweep meets the mesh: the cell and side crossed and the points.
-struct UnkGrabSweepHit_l43f9cc {
-    u16 cell;
-    u8 side;
-    Vector3 point;  // 0x4
-    f32 field_0x10[8];
-
-    UnkGrabSweepHit_l43f9cc() : cell(0xffff), side(0xff), point(0.0f, 0.0f, 0.0f), field_0x10{} {}
-};
-static_assert(sizeof(UnkGrabSweepHit_l43f9cc) == 0x30, "hit");
 
 inline Vector3 Add(Vector3 a, Vector3 b) {
     return Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
@@ -155,11 +145,11 @@ void fn_710043f9cc(UnkUltimateGrab_l43f048* attack, UnkGrabPoints_l43f048* point
     out->forward = forward;
 
     const UnkSweep2D down = SweepDown_l43f9cc(position, 10000.0f);
-    UnkGrabSweepHit_l43f9cc hit;
+    UnkBlock_7100ebfa7c hit;
     if (!fn_7100ebfa7c(NavMeshManager(), &down, reinterpret_cast<Result*>(&hit), 60.0f, 0, -1.0f))
         return;
-    out->ground = hit.point;
-    out->base = hit.point;
+    out->ground = reinterpret_cast<const Vector3&>(hit.point);
+    out->base = reinterpret_cast<const Vector3&>(hit.point);
     const Vector3 side(Sign(out->back.x) * 300.0f, 0.0f, 0.0f);
     const Vector3 own_lift = Add(side, Vector3(0.0f, fn_7100977c88(body, own_base), 0.0f));
     const Vector3 player_lift = Add(side, Vector3(0.0f, fn_7100977c88(player_body, player_base), 0.0f));

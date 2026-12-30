@@ -5,8 +5,7 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"
-#include "game/UnkBallHitRef_l5cf2e8.h"
-#include "game/UnkHitVec_l64b884.h"
+#include "game/UnkCollisionHit_7101a20ed8.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkSweep2D.h"
 #include "game/UnkTU2510.h"
@@ -23,25 +22,9 @@ using base::math::Vector3;
 struct UnkVectorHolder110;
 f32 fn_7100125a3c(const UnkVectorHolder110* self);
 
-struct UnkSweepHit_l32e328 {
-    UnkBallHitRef_l5cf2e8 object;
-    UnkBallHitRef_l5cf2e8 field_0x8;
-    s32 id;
-    UnkHitVec_l64b884 point;
-    UnkHitVec_l64b884 field_0x20;
-    UnkHitVec_l64b884 normal;
-    f32 fraction;  // 0x38: how far along the cast the hit is
-    u32 flags;
-    u32 field_0x40;
-
-    UnkSweepHit_l32e328()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), fraction(0),
-          flags(0), field_0x40(0) {}
-};
-
 struct UnkSweepQuery_l32e328 {
     void** vtable;
-    UnkSweepHit_l32e328 hit;
+    UnkCollisionHit_7101a20ed8 hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;

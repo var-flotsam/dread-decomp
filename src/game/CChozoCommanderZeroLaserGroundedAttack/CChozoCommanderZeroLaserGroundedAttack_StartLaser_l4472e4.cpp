@@ -79,19 +79,6 @@ using UnkCreateCollider_l4472e4 = UnkCollider_l4472e4* (*)(UnkCollisionContainer
                                                            const CStrId*, const CStrId*, u32, u32, u32, void*, s32,
                                                            void*, s32, void*, s32, bool, bool, bool);
 
-// An empty string id: the pool's empty string, the pool created on first use.
-struct UnkEmptyId_l4472e4 {
-    base::global::StringPoolEntry* data;
-
-    UnkEmptyId_l4472e4() {
-        data = nullptr;
-        if (!g_string_pool)
-            base::global::EnsureStringPool();
-        data = &g_string_pool->empty;
-    }
-    ~UnkEmptyId_l4472e4() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
-};
-
 struct UnkLaserMovement_l4472e4 {
     u8 pad_0x0[0x3c8];
     u32 mask;  // 0x3c8: the collision layers the movement stops at
@@ -132,10 +119,10 @@ static inline UnkFxObject_ovb0041* SpawnFx(UnkModelManager* manager, const void*
 
 // Creates the laser's collider, registered under the laser's name.
 static inline UnkCollider_l4472e4* CreateCollider(UnkCollisionContainer* collision) {
-    UnkEmptyId_l4472e4 none;
+    CStrId none;
     const CStrId* type = &GameManagerIdTable().field_0x19d0;
     UnkCreateCollider_l4472e4 create = (*reinterpret_cast<UnkCreateCollider_l4472e4**>(collision))[0x168 / 8];
-    return create(collision, &g_unk_71726c8da8, &g_unk_71726c8da8, reinterpret_cast<const CStrId*>(&none), type, 0x100,
+    return create(collision, &g_unk_71726c8da8, &g_unk_71726c8da8, &none, type, 0x100,
                   0, 0, nullptr, -1, nullptr, -1, nullptr, -1, false, false, true);
 }
 

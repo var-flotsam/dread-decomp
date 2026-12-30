@@ -53,19 +53,6 @@ using UnkCreateCollider_l4936f8 = UnkGlaiveCollider_l4936f8* (*)(UnkCollisionCon
                                                                   u32, u32, void*, s32, void*, s32, void*, s32,
                                                                   bool, bool, bool);
 
-// An empty string id: the pool's empty string, the pool created on first use.
-struct UnkEmptyId_l4936f8 {
-    base::global::StringPoolEntry* data;
-
-    UnkEmptyId_l4936f8() {
-        data = nullptr;
-        if (!g_string_pool)
-            base::global::EnsureStringPool();
-        data = &g_string_pool->empty;
-    }
-    ~UnkEmptyId_l4936f8() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
-};
-
 struct UnkChozoWarriorActor_l4936f8 {
     u8 pad_0x0[0x220];
     UnkAnimationComponent* animation;  // 0x220
@@ -124,10 +111,10 @@ void CChozoWarriorAttack_UpdateSweptTriangleCollider(UnkChozoWarriorAttack_l4936
 
     if (!collider) {
         self->last_tip = tip;
-        UnkEmptyId_l4936f8 none;
+        CStrId none;
         const CStrId* type = &GameManagerIdTable().field_0x1f98;  // "POLYCOLLECTION2D"
         UnkCreateCollider_l4936f8 create = (*reinterpret_cast<UnkCreateCollider_l4936f8**>(collision))[0x168 / 8];
-        collider = create(collision, &g_unk_71726d0890, &g_unk_71726d0890, reinterpret_cast<const CStrId*>(&none),
+        collider = create(collision, &g_unk_71726d0890, &g_unk_71726d0890, &none,
                           type, 0x20000100, 0, 1, nullptr, -1, nullptr, -1, nullptr, -1, false, false, true);
         if (!collider)
             return;

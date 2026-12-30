@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassChozoWarriorXUltimateGrabAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkBlock_7100ebfa7c.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGlaiveAI_A2_b70.h"
 #include "game/UnkNavMeshManager.h"
@@ -62,17 +63,6 @@ static inline UnkSweep2D SweepDown_l4885b0(const Vector3& start, f32 depth) {
     const f32 end_y = start.y - depth;
     return {{start.x, start.y}, {start.x, end_y}, {start.x - start.x, end_y - start.y}};
 }
-
-// Where a sweep meets the mesh: the cell and side crossed and the points.
-struct UnkGrabSweepHit_l4885b0 {
-    u16 cell;
-    u8 side;
-    Vector3 point;  // 0x4
-    f32 field_0x10[8];
-
-    UnkGrabSweepHit_l4885b0() : cell(0xffff), side(0xff), point(0.0f, 0.0f, 0.0f), field_0x10{} {}
-};
-static_assert(sizeof(UnkGrabSweepHit_l4885b0) == 0x30, "hit");
 
 // The actor's position (the translation of its transform).
 inline Vector3 Position(const UnkActor* actor) {
@@ -156,11 +146,11 @@ void fn_71004885b0(UnkUltimateGrabAttack_l487bb0* attack, UnkUltimateGrabPlace_l
     out->base = origin;
 
     const UnkSweep2D down = SweepDown_l4885b0(origin, 10000.0f);
-    UnkGrabSweepHit_l4885b0 hit;
+    UnkBlock_7100ebfa7c hit;
     if (!fn_7100ebfa7c(NavMeshManager(), &down, reinterpret_cast<Result*>(&hit), 60.0f, 0, -1.0f))
         return;
-    out->ground = hit.point;
-    out->base = hit.point;
+    out->ground = reinterpret_cast<const Vector3&>(hit.point);
+    out->base = reinterpret_cast<const Vector3&>(hit.point);
     const Vector3 own_lift(0.0f, fn_7100977c88(body, own_base), 0.0f);
     const Vector3 player_lift(0.0f, fn_7100977c88(player_body, player_base), 0.0f);
     out->position = out->base + own_lift;

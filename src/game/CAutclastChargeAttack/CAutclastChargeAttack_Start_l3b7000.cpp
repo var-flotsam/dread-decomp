@@ -12,6 +12,7 @@
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkNavProbeResult.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU2739.h"
 #include "game/UnkTU285.h"
@@ -58,17 +59,6 @@ struct UnkChargeAttack_l3b7000 {
     base::math::CVector2D direction;  // 0x14
     f32 angle;                        // 0x1c
     WeakHandle* owner;                // 0x20
-};
-
-// fn_7100ebfa7c's result: no cell (0xffff), no side (0xff), points cleared.
-struct UnkSweepResult_l3b7000 {
-    u16 cell;
-    u8 side;
-    UnkPlainPoint2D points[5];
-    f32 distance;
-    UnkSweepResult_l3b7000()
-        : cell(0xffff), side(0xff),
-          points{{0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}}, distance(0.0f) {}
 };
 
 static inline UnkNavMeshManager* NavMeshManager_l3b7000() {
@@ -121,7 +111,7 @@ void fn_71003b7000(UnkChargeAttack_l3b7000* self, const base::math::CVector2D* d
     UnkPlainPoint2D start(origin->x, origin->y);
     UnkPlainPoint2D end(reach_x + start.x, reach_y + start.y);
     UnkNavProbeSegment sweep(start, end);
-    UnkSweepResult_l3b7000 result;
+    UnkNavProbeResult result;
     if (fn_7100ebfa7c(NavMeshManager_l3b7000(), reinterpret_cast<const UnkSweep2D*>(&sweep),
                       reinterpret_cast<Result*>(&result), 50.0f, 0, -1.0f)) {
         base::math::CVector2D hit;

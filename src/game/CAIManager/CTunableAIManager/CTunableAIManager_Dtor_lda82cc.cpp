@@ -2,9 +2,8 @@
 // record: its member objects in reverse order, two counted references, six fixed arrays and a node list over a
 // block pool.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/BlockFreeList.h"
 #include "base/RefCounted.h"
-#include "game/UnkPtrListNode.h"
+#include "game/UnkNodeSet_b43a1.h"
 #include "game/UnkTU604.h"
 #include "types.h"
 
@@ -37,29 +36,6 @@ void fn_7100475244(UnkNodeSet695_b43a1* self);
 char* fn_710059c75c(char* p0);
 void fn_7100639d84(char* self);
 
-struct UnkTunableList_lda82cc {
-    void** vtable;
-    u32 count;                    // +0x18
-    UnkPtrListNode* head;         // +0x20
-    UnkPtrListNode* tail;         // +0x28
-    base::IAllocator* allocator;  // +0x30
-    u32 flags;                    // +0x38
-    u8 pad_0x2c[4];
-    char* pool_vtable;                  // +0x40
-    base::IAllocator* pool_allocator;   // +0x48
-    BlockFreeList pool;                 // +0x50
-    u8 pad_0x78[4];
-    bool clearing;                      // +0x7c
-
-    void FreeNodes() {
-        for (UnkPtrListNode* n = head; n;) {
-            UnkPtrListNode* next = n->next;
-            allocator->Free(n);
-            n = next;
-        }
-    }
-};
-
 // A map with two buffers, freed through its allocator after its entries are cleared.
 struct UnkTunableMap_lda82cc {
     void* buckets;                 // +0xbc8
@@ -81,7 +57,7 @@ inline void ReleaseRef_lda82cc(base::RefCounted* ref) {
 struct UnkTunableAIManager_lda82cc {
     base::RefCounted* field_0x0;
     u8 pad_0x8[8];
-    UnkTunableList_lda82cc list;            // +0x10
+    UnkNodeSetList_b43a1 list;            // +0x10
     u8 obj_0x80[0x138 - 0x80];
     u8 obj_0x138[0x228 - 0x138];
     u8 obj_0x228[0x2b8 - 0x228];
@@ -139,25 +115,7 @@ void fn_7100da82cc(UnkTunableAIManager_lda82cc* self) {
     fn_710059c75c(reinterpret_cast<char*>(self->obj_0x138));
     fn_7100639d84(reinterpret_cast<char*>(self->obj_0x80));
 
-    UnkTunableList_lda82cc& list = self->list;
-    list.vtable = g_unk_7101a32660 + 2;
-    list.clearing = true;
-    list.FreeNodes();
-    list.count = 0;
-    list.head = nullptr;
-    list.tail = nullptr;
-    list.allocator = nullptr;
-    list.pool_vtable = g_block_pool_vtable + 0x10;
-    if (void* buffer = list.pool.buffer) {
-        BlockFreeList_Reset(&list.pool);
-        list.pool_allocator->Free(buffer);
-        list.pool_allocator = nullptr;
-    }
-    list.vtable = g_unk_7101a32680 + 2;
-    list.FreeNodes();
-    list.count = 0;
-    list.head = nullptr;
-    list.tail = nullptr;
+    self->list.Destroy(g_unk_7101a32660, g_unk_7101a32680);
 
     ReleaseRef_lda82cc(self->field_0x0);
 }
