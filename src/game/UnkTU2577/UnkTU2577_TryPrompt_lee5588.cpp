@@ -21,6 +21,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkLifeComponentSlot0x180.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU0.h"
@@ -143,17 +144,9 @@ struct UnkShape_lee5588 {
     void vf_0x98() { reinterpret_cast<void (*)(UnkShape_lee5588*)>(vtable[0x98 / 8])(this); }
 };
 
-struct UnkPrompt_lee5588 {
-    void** vtable;
-
-    void vf_0x180(bool a, bool b) {
-        reinterpret_cast<void (*)(UnkPrompt_lee5588*, bool, bool)>(vtable[0x180 / 8])(this, a, b);
-    }
-};
-
 struct UnkPlayer_lee5588 {
     u8 pad_0x0[0x1c0];
-    UnkPrompt_lee5588* field_0x1c0;
+    CLifeComponent* field_0x1c0;
     u8 pad_0x1c8[0x10];
     UnkInputComponent* input;  // 0x1d8
     u8 pad_0x1e0[0x20];
@@ -348,9 +341,9 @@ void fn_7100ee5588(CSubAreaManager* manager) {
     UnkModeGlobals_lee5588* globals = reinterpret_cast<UnkModeGlobals_lee5588*>(g_unk_71726bc570);
     if (globals->field_0xb8 && globals->field_0x18 && globals->field_0x18->field_0x10 == 3)
         return;
-    if (UnkPrompt_lee5588* prompt = player->field_0x1c0) {
+    if (CLifeComponent* prompt = player->field_0x1c0) {
         self->field_0xae1 = true;
         self->field_0xae2 = cell;
-        prompt->vf_0x180(true, false);
+        CallLifeComponentSlot0x180(prompt, true, false);
     }
 }

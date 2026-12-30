@@ -16,6 +16,7 @@
 #include "game/CCameraCtrl.h"
 #include "game/CInputComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkBlock_71010ed98c.h"
 #include "game/UnkMask.h"
 #include "game/UnkCamVec3Pair_71010ea3e4.h"
 #include "game/UnkCamVec3_b0101.h"
@@ -244,24 +245,10 @@ struct UnkDropCameraVec3;
 struct UnkFixedCamera_fc;
 struct UnkArg_fc;
 
-// The camera definition the argument points at (+0x130).
-struct UnkCamDef_b0101 {
-    u8 pad_0x0[0x74];
-    f32 field_0x74;
-    u8 pad_0x78[0x8];
-    f32 field_0x80;
-    u8 pad_0x84[0xc];
-    f32 field_0x90;
-    u8 pad_0x94[0x20];
-    base::math::Vector3 field_0xb4;
-    u8 pad_0xc0[0x5c];
-    base::math::Vector3 field_0x11c;
-};
-
 struct UnkCamArg_b0101 {
     u8 pad_0x0[0x20];
-    UnkXformNode node;      // 0x20
-    UnkCamDef_b0101* def;   // 0x130
+    UnkXformNode node;         // 0x20
+    UnkBlock_71010ed98c* def;  // 0x130: the scene camera's parameters
 };
 
 struct UnkCamStart_b0101 {

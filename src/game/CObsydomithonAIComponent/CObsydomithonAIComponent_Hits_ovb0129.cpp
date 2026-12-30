@@ -19,6 +19,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkKraidCreatureVec.h"
+#include "game/UnkMovementComponentSlots.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTimelineCalls.h"
 #include "types.h"
@@ -74,14 +75,6 @@ void fn_710062e6c4(UnkObsydomithonAI_b0129a* self, UnkActor* actor, UnkObsydomit
 
 extern "C" f32 atan2f(f32 y, f32 x);
 
-struct UnkObsyMover_b0129b {
-    void** vtable;
-    UnkKraidCreatureVec Get() {
-        using Fn = UnkKraidCreatureVec (*)(UnkObsyMover_b0129b*);
-        return reinterpret_cast<Fn>(vtable[0x210 / 8])(this);
-    }
-};
-
 struct UnkObsyCtrl_b0129b {
     u8 pad_0x0[0x80];
     PropertyBag bag;
@@ -89,7 +82,7 @@ struct UnkObsyCtrl_b0129b {
 
 struct UnkObsyOwner_b0129b {
     u8 pad_0x0[0x1f0];
-    UnkObsyMover_b0129b* mover;  // 0x1f0
+    CMovementComponent* mover;  // 0x1f0
     u8 pad_0x1f8[0x220 - 0x1f8];
     UnkObsyCtrl_b0129b* ctrl;  // 0x220
 };
@@ -137,8 +130,8 @@ static inline void AngleToTarget_b0129b(UnkObsydomithonAI_b0129b* self,
 void fn_710062cd74(UnkObsydomithonAI_b0129b* self, f32 angle) {
     UnkObsyFacing_b0129b* facing = &self->facing;
     f32 v = (angle >= 0.0f && angle <= 90.0f) ? angle : 0.0f;
-    if (UnkObsyMover_b0129b* mover = self->owner->mover) {
-        UnkKraidCreatureVec dir = mover->Get();
+    if (CMovementComponent* mover = self->owner->mover) {
+        UnkKraidCreatureVec dir = CallSlot0x210(mover);
         if (dir.x > 0.001f)
             facing->facing = 0.0f - v;
         else if (dir.x < -0.001f)
