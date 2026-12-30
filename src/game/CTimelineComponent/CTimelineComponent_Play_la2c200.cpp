@@ -8,12 +8,10 @@
 
 #include "base/UnkBlockArrayPool.h"
 #include "base/global/CRntSmallDictionary.h"
-#include "base/global/timeline/TLayers.h"
 #include "game/CTimelineComponent.h"
+#include "game/UnkAnimRequest.h"
 #include "game/UnkBoundFunction.h"
-#include "game/UnkFlags_7101176ea8.h"
 #include "game/UnkTU1134.h"
-#include "game/UnkTU1730.h"
 #include "game/operator_new.h"
 #include "types.h"
 
@@ -44,23 +42,6 @@ using UnkTimelineTrackPtr_ovb0089 =
 
 struct UnkTimelineTrackTable_ovb0089;
 void fn_7100a2d678(UnkTimelineTrackTable_ovb0089* self, u32 n);
-
-// What fn_710070dffc is given: the action, its mode, a blend time, a start, a variant index and a mask.
-struct UnkAnimRequest {
-    void* action;
-    UnkFlags_7101176ea8 flags;
-    ActionBlendTime time;
-    AnimTimeRef start;
-    s32 idx;
-    UnkFlags_7101176ea8 layers;
-
-    UnkAnimRequest()
-        : action(nullptr), flags(0), time(g_action_blend_time_zero), start(g_anim_time_ref_start), idx(-1),
-          layers(base::global::timeline::AllLayers().bits) {}
-    UnkAnimRequest(void* a, UnkFlags_7101176ea8 f)
-        : action(a), flags(f), time(g_action_blend_time_zero), start(g_anim_time_ref_start), idx(-1),
-          layers(base::global::timeline::AllLayers().bits) {}
-};
 
 bool fn_710070dffc(UnkTrack* track, UnkAnimRequest* request);
 void fn_710070d7f0(UnkBoneFilter_ovb0138* self, void* skeleton);

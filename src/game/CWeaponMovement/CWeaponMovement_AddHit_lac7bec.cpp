@@ -12,6 +12,7 @@
 #include "game/CWeaponMovement.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkHitInfo.h"
+#include "game/UnkRefBlock_7100ac7bec.h"
 #include "game/UnkTU2523.h"
 #include "game_s2/UnkRefPtr.h"
 #include "game_s2/WeakHandle.h"
@@ -36,26 +37,10 @@ struct UnkHitActor_lac7bec {
     ReflectedObject* collision;  // 0x2a0
 };
 
-// How a hit starts out: the last two words of its entry, copied in as one value.
-struct UnkHitState_lac7bec {
-    s32 field_0x0 = kNoPart;
-    f32 field_0x4 = 3.40282347e+38f;
-};
-
-// One entry of the hit list (game/WeaponHit.h), its actor held as a counted reference.
-struct UnkHitEntry_lac7bec {
-    UnkRefPtr actor;
-    s32 part;
-    UnkHitState_lac7bec state;
-
-    UnkHitEntry_lac7bec(const UnkRefPtr& actor, s32 part, const UnkHitState_lac7bec& state)
-        : actor(actor), part(part), state(state) {}
-};
-static_assert(sizeof(UnkHitEntry_lac7bec) == 0x18, "UnkHitEntry_lac7bec layout");
-
 struct UnkWeaponMovement_lac7bec {
     u8 pad_0x0[0x450];
-    base::global::CRntVector<UnkHitEntry_lac7bec> hits;  // 0x450
+    // The hit list: the entries of game/WeaponHit.h, their actors held as counted references.
+    base::global::CRntVector<UnkRefBlock_7100ac7bec> hits;  // 0x450
 
     // Appends a hit, built in place; grows the list like CRntVector::PushBackCopy (including its hang).
     void AddHit(const UnkRefPtr& actor, s32 part) {
@@ -67,7 +52,8 @@ struct UnkWeaponMovement_lac7bec {
             for (;;) {
             }
         fn_710085c338(reinterpret_cast<base::global::CRntVector<UnkGunShot_ovb0070>*>(&hits), new_capacity);
-        new (&hits.data[hits.count]) UnkHitEntry_lac7bec(actor, part, UnkHitState_lac7bec());
+        // How a hit starts out: the last two words of its entry, copied in as one value.
+        new (&hits.data[hits.count]) UnkRefBlock_7100ac7bec(actor, part, UnkRefBlock_7100ac7bec::Pair());
         ++hits.count;
     }
 };

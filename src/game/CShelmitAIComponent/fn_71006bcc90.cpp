@@ -3,22 +3,10 @@
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/TypeObject.h"
+#include "game/UnkStatics_71006bcc90.h"
 
 using namespace unk_static_init;
 
-struct UnkStatics_71006bcc90 {
-    HeaderIds ids;
-    StrIdBase field_0x18;
-    StrIdBase field_0x20;
-    StrIdBase field_0x28;
-    StrIdBase field_0x30;
-    StrIdBase field_0x38;
-    StrIdBase field_0x40;
-    StrIdBase field_0x48;
-    StrIdBase field_0x50;
-    u8 pad_0x58[0x8];
-    u8 field_0x60[8];
-};
 extern UnkStatics_71006bcc90 g_unk_7172707188 __attribute__((visibility("hidden")));
 enum class EShellState : s32;
 template <> UnkEnumType base::reflection::TypeObject<EShellState, UnkEnumType>::object asm("g_type_EShellState");

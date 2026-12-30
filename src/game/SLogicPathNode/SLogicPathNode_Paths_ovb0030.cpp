@@ -20,6 +20,7 @@
 #include "game/SLogicPathNode.h"
 #include "game/UnkPathBox.h"
 #include "game/UnkPathLink.h"
+#include "game/UnkPathPointInit.h"
 #include "game/UnkPathPoints.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU2563.h"
@@ -144,16 +145,6 @@ void fn_710106111c(UnkPathPointArray* array, u32 count) {
 struct UnkInsertTarget;
 struct UnkArgObj;
 
-// A point as fn_710106146c takes it (not destroyed afterwards).
-struct UnkPathPointInit {
-    void** vtable;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-    u32 field_0x14;
-    f32 field_0x18;
-};
-
 struct UnkPathPointsData {
     u64 field_0x0;
     base::global::CRntVector<UnkPathPointV> points;
@@ -165,6 +156,7 @@ struct UnkPathPointsData {
 ReflectedObject* fn_71010590dc(char* self, u32 index, void* arg) {
     UnkPathPointsData* node = reinterpret_cast<UnkPathPointsData*>(self);
     const u32* pos = static_cast<const u32*>(arg);
+    // A point as fn_710106146c takes it (not destroyed afterwards).
     UnkPathPointInit point;
     point.vtable = reinterpret_cast<void**>(g_unk_7101cac8f0 + 0x10);
     point.field_0x8 = pos[0];

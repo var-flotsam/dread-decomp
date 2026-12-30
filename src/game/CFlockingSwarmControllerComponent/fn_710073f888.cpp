@@ -13,6 +13,7 @@
 #include "game/GetPositionPlusParentTranslationAndOffset.h"
 #include "game/SLogicPathNode.h"
 #include "game/UnkBroadphaseObject.h"
+#include "game/UnkPathPointInit.h"
 #include "game/UnkTU1161.h"
 #include "game/UnkVec3Result.h"
 #include "game/UnkXformNode.h"
@@ -22,15 +23,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-
-struct UnkPathPointInit {
-    void** vtable;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-    u32 field_0x14;
-    f32 field_0x18;
-};
 
 // A node of the swarm's node graph: its group and its index within it.
 struct UnkSwarmNodeKey_l73f888 {

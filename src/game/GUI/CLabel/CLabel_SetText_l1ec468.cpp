@@ -9,6 +9,7 @@
 #include "game/UnkDialogText.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
+#include "game/UnkLayoutText.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2733.h"
@@ -18,19 +19,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
-
-// A text of 32-bit characters (game/UnkGuiLabel.h's UnkGuiText): the characters at +0x8, null when
-// empty, and their count at +0x10.
-struct UnkLayoutText {
-    u8 unk_0x0[0x8];
-    const char32_t* chars;
-    u32 count;
-    u8 unk_0x14[0xc];
-
-    explicit UnkLayoutText(const char32_t* text) { fn_7100066a50(this, text); }
-    ~UnkLayoutText() { fn_7100066e44(this); }
-};
-static_assert(sizeof(UnkLayoutText) == 0x20, "UnkLayoutText placeholder layout");
 
 struct UnkWideTextCmp;
 bool fn_71000671a0(const UnkWideTextCmp* self, const UnkWideTextCmp* other);

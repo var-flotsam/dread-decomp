@@ -14,6 +14,7 @@
 #include "game/UnkGuiRoot.h"
 #include "game/UnkGuiFrames.h"
 #include "game/UnkLabelTextObject.h"
+#include "game/UnkLayoutText.h"
 #include "game/UnkMinimapView.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU135.h"
@@ -196,19 +197,7 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 
-// A text of 32-bit characters (game/UnkGuiLabel.h's UnkGuiText): the characters at +0x8, null when
-// empty, and their count at +0x10.
 struct UnkWideStr_0x20;
-struct UnkLayoutText {
-    u8 unk_0x0[0x8];
-    const char32_t* chars;
-    u32 count;
-    u8 unk_0x14[0xc];
-
-    explicit UnkLayoutText(const char32_t* text) { fn_7100066a50(this, text); }
-    ~UnkLayoutText() { fn_7100066e44(this); }
-};
-static_assert(sizeof(UnkLayoutText) == 0x20, "UnkLayoutText placeholder layout");
 
 // A spacing command appended to a text: kind 9 inserts `count` units of space.
 struct UnkTextCommand {
