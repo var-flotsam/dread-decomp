@@ -120,7 +120,8 @@ struct UnkFlyingChaseTargetAction_l37efb8 {
 };
 static_assert(__builtin_offsetof(UnkFlyingChaseTargetAction_l37efb8, floor) == 0xe0, "layout");
 
-s32 fn_710037a7e4(UnkFlyingChaseTargetAction_l37efb8* self);  // the base update
+class CChaseTargetAction;
+u32 fn_710037a7e4(CChaseTargetAction* self, f32 dt);  // the base update
 
 static inline Transform& XformOf(UnkActor* actor) {
     return *reinterpret_cast<Transform*>(actor->field_0x38);
@@ -146,9 +147,9 @@ static inline bool FacesTarget(UnkFlyingChaseTargetAction_l37efb8* self, UnkActo
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-s32 fn_710037efb8(UnkFlyingChaseTargetAction_l37efb8* self) {
+s32 fn_710037efb8(UnkFlyingChaseTargetAction_l37efb8* self, f32 dt) {
     f32 startHeight = self->owner->field_0x54;
-    s32 status = fn_710037a7e4(self);
+    s32 status = fn_710037a7e4(reinterpret_cast<CChaseTargetAction*>(self), dt);
     if (status != 2)
         return status;
 

@@ -132,7 +132,7 @@ static inline const CStrId* PickAction(UnkMeleeComponent_l92ab38* self, UnkAnima
         } else {
             angle = atan2f(facing->y, fabsf(facing->x));
         }
-        if (!(angle <= g_tunable_aim.field_0xa8) || !(angle >= g_tunable_aim.field_0xb8))
+        if (!(angle <= g_tunable_aim.fFrontUpUp) || !(angle >= g_tunable_aim.fFrontDownDown))
             return &GameManagerIdTable().field_0x1770;
     } else if (NearZero(fabsf(movement->field_0x10c), 0.1f)) {
         return &GameManagerIdTable().field_0x1770;

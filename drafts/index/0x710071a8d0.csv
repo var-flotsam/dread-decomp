@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710071a8d0,2764,drafts/game/CAudioComponent/CAudioComponent_PlayAtNode_l71a8d0.cpp,operations,8.7,631,lanea4,99.5% aligned (8.7% place for place only from a 1-instruction shift): the b argument is spilled later; in anot
+0x710071a8d0,2764,drafts/game/CAudioComponent/CAudioComponent_PlayAtNode_l71a8d0.cpp,operations,8.7,631,rewrites-1,99.8% of the opcodes in order: b is spilled one instruction later and door and is_second swap two registers; the allocator would agree with 3 more instructions before it that leave no code; 500 forms of the append and of the id assignment ruled out

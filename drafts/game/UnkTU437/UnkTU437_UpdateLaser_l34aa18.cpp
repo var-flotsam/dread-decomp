@@ -30,6 +30,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkHitSegment2D.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU133.h"
 #include "game/UnkTU1370.h"
@@ -290,22 +291,8 @@ struct UnkLaserFilteredQuery_l34aa18 : UnkLaserQueryBase_l34aa18 {
     }
 };
 
-// The segment the queries test: its two ends and the vector between them.
-struct UnkLaserSegment_l34aa18 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    template <class V>
-    UnkLaserSegment_l34aa18(const Vector3& s, const V& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = e.x - s.x;
-        delta.y = e.y - s.y;
-    }
-};
+// A point's place in the plane.
+static inline CVector2D Flat(const Vector3& v) { return CVector2D{v.x, v.y}; }
 
 // Everything a shape overlaps.
 struct UnkLaserOverlaps_l34aa18 {
@@ -570,29 +557,57 @@ struct UnkGrapplePoint_l34aa18 : ReflectedObject {
     ReflectedObject* definition;  // 0x10
 };
 
-// A colour whose components are clamped to be non-negative.
-static inline f32 NonNegative(f32 value) { return value <= 0.0f ? 0.0f : value; }
+// Statics of this TU that aren't reconstructed: padding that puts the two sounds at their original offsets.
+namespace {
+alignas(8) char unk_statics_0[0x60];
+char unk_statics_anchor;
+}  // namespace
 
+// CLEANUP(steering): padding: the unit's unwritten 96 bytes of statics between the guards and the sounds
+void refl_UnkStaticsUse_710034aa18(void** out) {
+    out[0] = unk_statics_0;
+    out[1] = &unk_statics_anchor;
+}
+
+static inline f32 NonNegative(f32 value) {
+    return value <= 0.0f ? 0.0f : value;
+}
+
+// A colour whose components are clamped to be non-negative.
 struct UnkLaserColor_l34aa18 : base::color::CColor4F {
-    UnkLaserColor_l34aa18(const CVector3D& rgb, f32 alpha)
-        : CColor4F(NonNegative(rgb.x), NonNegative(rgb.y), NonNegative(rgb.z), NonNegative(alpha)) {}
-    explicit UnkLaserColor_l34aa18(const base::color::CColor4F& other) {
-        r = NonNegative(other.r);
-        g = NonNegative(other.g);
-        b = NonNegative(other.b);
-        a = NonNegative(other.a);
+    UnkLaserColor_l34aa18(const CVector3D& rgb, f32 alpha) {
+        r = NonNegative(rgb.x);
+        g = NonNegative(rgb.y);
+        b = NonNegative(rgb.z);
+        a = NonNegative(alpha);
     }
 };
 
+static inline base::color::CColor4F WithAlpha(CVector3D rgb, f32 alpha) {
+    return base::color::CColor4F(rgb.x, rgb.y, rgb.z, alpha);
+}
+
+static inline base::color::CColor4F Clamped(const base::color::CColor4F& other) {
+    base::color::CColor4F color;
+    color.r = NonNegative(other.r);
+    color.g = NonNegative(other.g);
+    color.b = NonNegative(other.b);
+    color.a = NonNegative(other.a);
+    return color;
+}
 constexpr u64 kLaserPart_l34aa18 = 0x020ebe20de0b0081;
 
 static inline const CGrappleBeamGun::CTunableGrappleBeamGun& GrappleTunable() {
     return reinterpret_cast<const CGrappleBeamGun::CTunableGrappleBeamGun&>(g_tunable_grapple_beam_gun);
 }
-static inline bool IsWithin(f32 value, f32 low, f32 high) { return !(value < low) && !(value > high); }
+static inline bool IsWithin(f32 value, f32 low, f32 high) {
+    return !(value < low) && !(value > high);
+}
 
 // Whether two values differ by no more than `tolerance`.
-static inline bool Near(f32 a, f32 b, f32 tolerance) { return a - tolerance <= b && a + tolerance >= b; }
+static inline bool Near(f32 a, f32 b, f32 tolerance) {
+    return a - tolerance <= b && a + tolerance >= b;
+}
 
 static inline const CStrId& WaitingName_l34aa18() {
     return *reinterpret_cast<const CStrId*>(reinterpret_cast<const char*>(&GameManagerIdTable()) + 0x20a0);
@@ -639,21 +654,9 @@ static inline const UnkLaserTrack_l34aa18* TrackOf(const UnkTrackQuery& query) {
     return reinterpret_cast<const UnkLaserTrack_l34aa18*>(query.result);
 }
 
-// Whether the weapon and the animation let the laser show.
-static inline bool IsAllowed(UnkLaserSelf_l34aa18* self, UnkAnimationComponent* animation, bool locking,
-                             const UnkTrackQuery& ignore_aim) {
-    const bool blocked = animation && fn_710117b348(animation, fn_7100cf0d38());
-    const bool excused =
-        locking && blocked && IsInState(self, 1) && TrackOf(ignore_aim) && TrackOf(ignore_aim)->while_locking;
-    if (!excused && blocked)
-        return false;
-    if (CurrentShot(self) && !CurrentShot(self)->IsReady())
-        return false;
-    if (CurrentMissile(self) && !CurrentMissile(self)->IsReady())
-        return false;
-    return !fn_710117b348(self->owner->animation, CCharClassIgnoreLaserFXTrack::refl_GetClass());
+static inline bool IsSame(const UnkLaserMoveState_l34aa18* current, const UnkLaserMoveState_l34aa18* state) {
+    return state && current == state;
 }
-
 static inline bool IsReady(UnkLaserSelf_l34aa18* self) {
     if (IsInState(self, 2) && self->field_0x67c < 0.12f && self->owner->movement)
         return !fn_71009e6434(reinterpret_cast<UnkHelper*>(self->owner->movement));
@@ -714,8 +717,8 @@ static inline bool InGrappleReach(UnkLaserSelf_l34aa18* self, CGrappleBeamCompon
 }
 
 // Locks on to `entity` when it is near enough or on the screen.
-static inline bool LockOn(UnkLaserSelf_l34aa18* self, UnkLaserEntityRef_l34aa18& target,
-                          UnkLaserEntity_l34aa18* entity, const UnkLaserHit_l34aa18& hit, f32 length, f32 back) {
+static inline bool LockOn(UnkLaserSelf_l34aa18* self, UnkLaserEntityRef_l34aa18& target, UnkLaserEntity_l34aa18* entity,
+                          const UnkLaserHit_l34aa18& hit, f32 length, f32 back) {
     if (length * hit.fraction - back < 1400.0f || fn_7100d7bea0(reinterpret_cast<UnkActor*>(entity), 1)) {
         self->misses = 0;
         target.Set(
@@ -725,6 +728,11 @@ static inline bool LockOn(UnkLaserSelf_l34aa18* self, UnkLaserEntityRef_l34aa18&
     return false;
 }
 
+// Whether `a` is nearer to `from` than `b` is.
+static inline bool IsNearer(const Vector3& from, const Vector3& a, const Vector3& b) {
+    const f32 to_b = DistanceSq(from, b);
+    return DistanceSq(from, a) < to_b;
+}
 static inline void AddPoint(UnkTileOutline& outline, const CVector2D& p) {
     UnkTilePoint point = {p.x, p.y, 0.0f};
     fn_7100118b94(&outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
@@ -734,16 +742,15 @@ static inline UnkLaserEntity_l34aa18* TargetOf(const UnkLaserEntityRef_l34aa18& 
     return ref.ptr ? ref.ptr->target : nullptr;
 }
 
-// Whether one of `refs` has the target of `ref`.
 static inline bool Contains(const UnkLaserRefs_l34aa18& refs, const UnkLaserEntityRef_l34aa18& ref) {
     bool found = false;
     for (UnkLaserEntityRef_l34aa18 *p = refs.data, *end = p + refs.count; p != end; ++p) {
         bool same;
         {
             UnkLaserEntityRef_l34aa18 other(*p);
-            same = TargetOf(other) == TargetOf(ref);
+            same = TargetOf(ref) == TargetOf(other);
+            found |= same;
         }
-        found |= same;
         if (same)
             return true;
     }
@@ -754,7 +761,9 @@ struct UnkLaserPoint_l34aa18 : CVector2D {
     explicit UnkLaserPoint_l34aa18(const Vector3& v) { fn_710007b430(this, reinterpret_cast<const CVector3D*>(&v)); }
 };
 
-static inline f32 Sign(f32 value) { return (value > 0.0f) - (value < 0.0f); }
+static inline f32 Sign(f32 value) {
+    return (value > 0.0f) - (value < 0.0f);
+}
 
 static inline void PlayLockSound(UnkLaserSelf_l34aa18* self, UnkSoundDesc& sound, const CFilePathStrId& path) {
     sound.kind.field_0x0 = 0;
@@ -769,10 +778,13 @@ static inline void PlayLockSound(UnkLaserSelf_l34aa18* self, UnkSoundDesc& sound
 
 static inline void CheckAccepts(const UnkLaserFrame_l34aa18& frame, bool& accepted) {
     UnkLaserLife_l34aa18* life = frame.target.ptr->target->life;
-    if (life && frame.target.ptr->target->collision)
-        accepted = life->Accepts(reinterpret_cast<UnkLaserCollider_l34aa18*>(
-            fn_71008640a4(frame.target.ptr->target->collision, &frame.name)));
+    UnkCollisionContainer* collision = frame.target.ptr->target->collision;
+    if (life && collision)
+        accepted = life->Accepts(reinterpret_cast<UnkLaserCollider_l34aa18*>(fn_71008640a4(collision, &frame.name)));
 }
+
+// NON_MATCHING: register allocation (which of `tree`, `locking` and `hit` keep a register) and the block
+// layout that follows from it
 void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
     UnkAnimationComponent* animation = self->owner->animation;
     UnkEntity* entity = self->owner->entity;
@@ -794,10 +806,9 @@ void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
         reinterpret_cast<UnkLaserLockon_l34aa18*>(fn_7100df59cc(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310)));
     bool locking = lockon && lockon->State() == 6 && !fn_710031c798(reinterpret_cast<UnkMultiLockon_l304c84*>(lockon));
 
-    bool shown = false;
     bool moving = false;
-    shown = true;
     const bool blocked = animation && fn_710117b348(animation, fn_7100cf0d38());
+    bool shown;
     if (locking && blocked && IsInState(self, 1))
         shown = TrackOf(ignore_aim) && TrackOf(ignore_aim)->while_locking;
     else
@@ -824,17 +835,13 @@ void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
                     shown = false;
                 } else if (self->owner->movement) {
                     if (fn_71009e6434(reinterpret_cast<UnkHelper*>(self->owner->movement))) {
-                        shown = PlaysName(self->owner->animation, WaitingName_l34aa18());
-                        if (shown) {
-                            moving = true;
-                            self->moving_time += dt;
-                            shown = self->moving_time >= 0.12f;
-                        }
+                        moving = PlaysName(self->owner->animation, WaitingName_l34aa18());
+                        shown = moving;
                     } else if (self->owner->movement && fn_71009e12d0(self->owner->movement) &&
                                !self->owner->movement->IsBusy()) {
                         UnkLaserMovement_l34aa18* movement = self->owner->movement;
                         UnkLaserMoveState_l34aa18* slide = base::FindState(movement->states, 6);
-                        if (slide && movement->current == slide && slide->time <= 0.233f)
+                        if (IsSame(movement->current, slide) && slide->time <= 0.233f)
                             shown = false;
                     }
                 }
@@ -846,6 +853,9 @@ void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
             self->moving_time = 0.0f;
         else
             self->moving_time = 0.12f;
+    } else {
+        self->moving_time += dt;
+        shown = self->moving_time >= 0.12f;
     }
 
     bool ready = false;
@@ -859,408 +869,411 @@ void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
     }
     self->sound_time += dt;
     if (ready) {
-    const Vector3 reach = position + direction * 3000.0f;
-    if (self->delay <= 0.0f && !(self->laser && self->laser->IsEnabled()))
-        RestartLaser(self);
+        const Vector3 reach = position + direction * 3000.0f;
+        if (self->delay <= 0.0f && !(self->laser && self->laser->IsEnabled()))
+            RestartLaser(self);
 
-    if (self->laser) {
-        bool autofocus = false;
-        if (CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310))
-            autofocus = AsAutofocus(fn_71010e2080(holder)) != nullptr;
-        self->laser->ShowPart(base::global::CName("laser_nm"), !autofocus);
-        self->laser->ShowPart(base::global::CName("laser_sp"), autofocus);
-    }
-
-    // The laser starts at the first wall behind the muzzle.
-    CVector2D end{reach.x, reach.y};
-    UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
-    Vector3 start = position - direction * 120.0f;
-    f32 back = 120.0f;
-    UnkLaserSegment_l34aa18 back_segment(position, start);
-    UnkLaserQuery_l34aa18 back_query(position);
-    if (fn_7100d5c518(tree, 0x80401, reinterpret_cast<const UnkBox*>(&back_segment), &back_query, 2)) {
-        back = Length(back_query.hit.point - position);
-        start = back_query.hit.point;
-    }
-
-    UnkLaserSegment_l34aa18 segment(start, end);
-    UnkLaserIgnored_l34aa18 ignored;
-    ignored.count = 0;
-    {
-        const CClass* track_class = CCharClassIgnoreAimLaserTrack::refl_GetClass();
-        u32 index = ignored.count;
-        ignored.begin()[index] = track_class;
-        ignored.count = index + 1;
-    }
-    UnkLaserFilteredQuery_l34aa18 query(start, self->filter, &ignored);
-    bool has_hit = fn_7100d5c518(tree, 0x81481, reinterpret_cast<const UnkBox*>(&segment), &query, 2);
-    UnkLaserQuery_l34aa18 grapple_query(start);
-    self->target.Reset();
-    self->passed.Clear();
-
-    UnkLaserHit_l34aa18* hit = nullptr;
-    bool grapple = false;
-    bool melee_grapple = false;
-    bool solid = false;
-    bool blocks = true;
-    if (has_hit) {
-        solid = true;
-        if (UnkLaserCollider_l34aa18* collider = ColliderOf(query.hit))
-            solid = !(collider->GetFlags() & 0x1000);
-        end.x = query.hit.point.x;
-        end.y = query.hit.point.y;
-        hit = &query.hit;
-
-        UnkLaserGun_l34aa18* gun = self->owner->gun;
-        auto* grapple_gun = reinterpret_cast<UnkLaserGrappleGun_l34aa18*>(
-            fn_710030c5fc(reinterpret_cast<UnkAuraGunOwner*>(gun), GameManagerIdTable().field_0x1240));
-        if (grapple_gun && grapple_gun->IsUsable() && !self->owner->gun->busy) {
-            auto* beam = reinterpret_cast<CGrappleBeamComponent*>(
-                grapple_gun->beam_component ? grapple_gun->beam_component->target : nullptr);
-            bool armed = IsGrappleArmed(self, grapple_gun);
-            bool boss = fn_7100df5b00(g_unk_7101d47310);
-            if (armed & !boss) {
-                if (IsCollisionBody(query.hit.object.ptr->target->body) && CanGrapple(beam, &query.hit) &&
-                    InGrappleReach(self, beam, query.hit)) {
-                    grapple = true;
-                } else if (fn_7100d5c518(tree, 0x20000, reinterpret_cast<const UnkBox*>(&segment), &grapple_query, 2) &&
-                           InGrappleReach(self, beam, grapple_query.hit) && CanGrapple(beam, &grapple_query.hit)) {
-                    if (DistanceSq(query.hit.point, grapple_query.hit.point) < 1.0f ||
-                        DistanceSq(start, grapple_query.hit.point) < DistanceSq(start, query.hit.point)) {
-                        grapple = true;
-                        hit = &grapple_query.hit;
-                    }
-                }
-            }
-            if (g_tunable_aim_l34aa18.bAutoLockOnForceAutoGrapple && IsInState(self, 3)) {
-                if (auto* point = static_cast<UnkGrapplePoint_l34aa18*>(
-                        fn_710034de30(self->frame.target.ptr ? self->frame.target.ptr->target : nullptr))) {
-                    UnkLaserAI_l34aa18* ai = self->frame.target.ptr->target->ai;
-                    bool enabled = CAIGrapplePointComponent_IsGrappleColliderEnabled(
-                        reinterpret_cast<UnkAIGrapplePoint_b45a2*>(point));
-                    if (ai && enabled) {
-                        ReflectedObject* object = ai->definition;
-                        auto* definition =
-                            static_cast<UnkAIDefinition_l34aa18*>(object ? AsClass(object, fn_7100408b2c) : nullptr);
-                        auto* point_definition = static_cast<UnkGrapplePointDefinition_l34aa18*>(
-                            AsClass(point->definition, CCharClassAIGrapplePointComponent::refl_GetClass));
-                        melee_grapple = definition->grapple_name == point_definition->name;
-                        if (melee_grapple)
-                            grapple = true;
-                    }
-                }
-            }
+        if (self->laser) {
+            bool autofocus = false;
+            if (CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310))
+                autofocus = AsAutofocus(fn_71010e2080(holder)) != nullptr;
+            self->laser->ShowPart(base::global::CName("laser_nm"), !autofocus);
+            self->laser->ShowPart(base::global::CName("laser_sp"), autofocus);
         }
 
-        if (IsCollisionBody(hit->object.ptr->target->body)) {
-            UnkLaserEntity_l34aa18* struck = AsCollisionBody(hit->object.ptr->target->body)->entity;
-            UnkLaserCollider_l34aa18* collider = ColliderOf(*hit);
-            if (collider && (collider->GetFlags() & 0x1080) && struck->ai) {
-                blocks = struck->ai->IsSolid(hit);
-                solid = blocks;
-            }
-            if (struck->ai && fn_710009d50c(struck->ai->refl_GetDynamicClass(), fn_710053b934()))
-                solid = fn_7100d7bea0(reinterpret_cast<UnkActor*>(struck), 1);
-        }
-    }
-
-    if (self->grappling != grapple) {
-        self->grappling = grapple;
-        if (grapple)
-            fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_71016490f0, false);
-        else
-            fn_7100d7c94c(reinterpret_cast<UnkActor*>(self->owner), &g_unk_71016490f0);
-        using Mode = CGrappleBeamGun::ESelectionMode;
-        using Input = CGrappleBeamGun::ESelectionInput;
-        bool switch_gun = melee_grapple;
-        switch (static_cast<Mode>(GrappleTunable().iSelectionMode)) {
-            case Mode::AIM_AUTOMATIC:
-                switch_gun = true;
-                break;
-            case Mode::AIM_AUTOMATIC_DESELECT_HOLDING_INPUT:
-                switch (static_cast<Input>(GrappleTunable().iSelectionInput)) {
-                    case Input::LS:
-                        switch_gun |= GrappleButtonUp(self, 8);
-                        break;
-                    case Input::ZR:
-                        switch_gun |= GrappleButtonUp(self, 4);
-                        break;
-                    case Input::RS:
-                        switch_gun |= GrappleButtonUp(self, 0x10);
-                        break;
-                    default:
-                        break;
-                }
-                break;
-            default:
-                break;
-        }
-        if (switch_gun) {
-            if (self->grappling) {
-                if (melee_grapple) {
-                    if (auto* grapple_gun = static_cast<UnkLaserGrappleGun_l34aa18*>(fn_710034df0c(
-                            reinterpret_cast<char*>(self->owner->gun), &GameManagerIdTable().field_0x1240)))
-                        grapple_gun->field_0x1873 = true;
-                }
-                fn_7100839b00(reinterpret_cast<char*>(self->owner->gun), false);
-                fn_710083cd54(reinterpret_cast<UnkGun_ovb0091*>(self->owner->gun), &GameManagerIdTable().field_0x1240,
-                              1, false);
-            } else {
-                CGunComponent_CancelPendingIdOrPopQueuedId(reinterpret_cast<UnkGun_ovb0091*>(self->owner->gun),
-                                                           GameManagerIdTable().field_0x1240);
-            }
-        }
-    }
-
-    UnkLaserEntity_l34aa18* held = nullptr;
-    UnkLaserFx_l34aa18* fx = nullptr;
-    if (self->laser && self->laser->IsEnabled())
-        fx = self->owner->fx;
-    if (fx) {
-        bool lock = self->grappling;
-        bool update = lock || !blocks;
-        if (IsInState(self, 3)) {
-            lock = Near(self->frame.angle, self->frame.target_angle, 0.3f);
-            update = true;
+        UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
+        CVector2D end = Flat(reach);
+        Vector3 start;
+        f32 back;
+        // The laser starts at the first wall behind the muzzle.
+        UnkHitSegment2D back_segment(Flat(position), Flat(position - direction * 120.0f));
+        UnkLaserQuery_l34aa18 back_query(position);
+        if (fn_7100d5c518(tree, 0x80401, reinterpret_cast<const UnkBox*>(&back_segment), &back_query, 2)) {
+            back = Length(back_query.hit.point - position);
+            start = back_query.hit.point;
         } else {
-            if (solid && ColliderOf(*hit)) {
-                UnkLaserBody_l34aa18* body = ColliderOf(*hit)->body;
-                held = body && IsCollisionBody(body) ? body->entity : nullptr;
-                UnkLaserRequest_l34aa18 request;
-                request.flags = self->weapon_flags;
-                request.collider = ColliderOf(*hit);
-                if (held) {
-                    const f32 length = back + 3000.0f;
-                    if (held->life) {
-                        if (held->life->Accepts(ColliderOf(*hit))) {
-                            if ((held->ai && held->ai->Answer(&request) == 0) || held->field_0x230) {
-                                if (LockOn(self, self->target, held, *hit, length, back)) {
-lock = true;
-update = true;
-}
-                                held = nullptr;
-                            } else if (!(held->ai && held->ai->Answer(&request) != 0)) {
-                                UnkLaserLife_l34aa18* life = held->life;
-                                if (life && fn_710009d50c(life->refl_GetDynamicClass(), fn_71008c94d4()) &&
-                                    fn_71008ca960(life))
+            start = position - direction * 120.0f;
+            back = 120.0f;
+        }
+        UnkHitSegment2D segment(Flat(start), end);
+        UnkLaserIgnored_l34aa18 ignored;
+        ignored.count = 0;
+        ignored.begin()[ignored.count] = CCharClassIgnoreAimLaserTrack::refl_GetClass();
+        ++ignored.count;
+        UnkLaserFilteredQuery_l34aa18 query(start, self->filter, &ignored);
+        bool has_hit = fn_7100d5c518(tree, 0x81481, reinterpret_cast<const UnkBox*>(&segment), &query, 2);
+        UnkLaserQuery_l34aa18 grapple_query(start);
+        self->target.Reset();
+        self->passed.Clear();
+
+        UnkLaserHit_l34aa18* hit = nullptr;
+        bool solid = false;
+        bool grapple = false;
+        bool melee_grapple = false;
+        bool blocks = true;
+        if (has_hit) {
+            solid = true;
+            if (UnkLaserCollider_l34aa18* collider = ColliderOf(query.hit))
+                solid = !(collider->GetFlags() & 0x1000);
+            end.x = query.hit.point.x;
+            end.y = query.hit.point.y;
+            hit = &query.hit;
+
+            UnkLaserGun_l34aa18* gun = self->owner->gun;
+            auto* grapple_gun = reinterpret_cast<UnkLaserGrappleGun_l34aa18*>(
+                fn_710030c5fc(reinterpret_cast<UnkAuraGunOwner*>(gun), GameManagerIdTable().field_0x1240));
+            if (grapple_gun && grapple_gun->IsUsable() && !self->owner->gun->busy) {
+                auto* beam = reinterpret_cast<CGrappleBeamComponent*>(
+                    grapple_gun->beam_component ? grapple_gun->beam_component->target : nullptr);
+                bool armed = IsGrappleArmed(self, grapple_gun);
+                bool boss = fn_7100df5b00(g_unk_7101d47310);
+                if (armed & !boss) {
+                    if (IsCollisionBody(query.hit.object.ptr->target->body) && CanGrapple(beam, &query.hit) &&
+                        InGrappleReach(self, beam, query.hit)) {
+                        grapple = true;
+                    } else if (fn_7100d5c518(tree, 0x20000, reinterpret_cast<const UnkBox*>(&segment), &grapple_query,
+                                             2) &&
+                               InGrappleReach(self, beam, grapple_query.hit) && CanGrapple(beam, &grapple_query.hit)) {
+                        if (DistanceSq(query.hit.point, grapple_query.hit.point) < 1.0f ||
+                            IsNearer(start, grapple_query.hit.point, query.hit.point)) {
+                            grapple = true;
+                            hit = &grapple_query.hit;
+                        }
+                    }
+                }
+                if (g_tunable_aim_l34aa18.bAutoLockOnForceAutoGrapple && IsInState(self, 3)) {
+                    if (auto* point = static_cast<UnkGrapplePoint_l34aa18*>(
+                            fn_710034de30(self->frame.target.ptr ? self->frame.target.ptr->target : nullptr))) {
+                        UnkLaserAI_l34aa18* ai = self->frame.target.ptr->target->ai;
+                        bool enabled = CAIGrapplePointComponent_IsGrappleColliderEnabled(
+                            reinterpret_cast<UnkAIGrapplePoint_b45a2*>(point));
+                        if (ai && enabled) {
+                            ReflectedObject* object = ai->definition;
+                            auto* definition = static_cast<UnkAIDefinition_l34aa18*>(
+                                object ? AsClass(object, fn_7100408b2c) : nullptr);
+                            auto* point_definition = static_cast<UnkGrapplePointDefinition_l34aa18*>(
+                                AsClass(point->definition, CCharClassAIGrapplePointComponent::refl_GetClass));
+                            melee_grapple = definition->grapple_name == point_definition->name;
+                            if (melee_grapple)
+                                grapple = true;
+                        }
+                    }
+                }
+            }
+
+            if (IsCollisionBody(hit->object.ptr->target->body)) {
+                UnkLaserEntity_l34aa18* struck = AsCollisionBody(hit->object.ptr->target->body)->entity;
+                UnkLaserCollider_l34aa18* collider = ColliderOf(*hit);
+                if (collider && (collider->GetFlags() & 0x1080) && struck->ai) {
+                    blocks = struck->ai->IsSolid(hit);
+                    solid = blocks;
+                }
+                if (struck->ai && fn_710009d50c(struck->ai->refl_GetDynamicClass(), fn_710053b934()))
+                    solid = fn_7100d7bea0(reinterpret_cast<UnkActor*>(struck), 1);
+            }
+        }
+
+        if (self->grappling != grapple) {
+            self->grappling = grapple;
+            if (grapple)
+                fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_71016490f0, false);
+            else
+                fn_7100d7c94c(reinterpret_cast<UnkActor*>(self->owner), &g_unk_71016490f0);
+            using Mode = CGrappleBeamGun::ESelectionMode;
+            using Input = CGrappleBeamGun::ESelectionInput;
+            bool switch_gun = melee_grapple;
+            switch (static_cast<Mode>(GrappleTunable().iSelectionMode)) {
+                case Mode::AIM_AUTOMATIC:
+                    switch_gun = true;
+                    break;
+                case Mode::AIM_AUTOMATIC_DESELECT_HOLDING_INPUT:
+                    switch (static_cast<Input>(GrappleTunable().iSelectionInput)) {
+                        case Input::LS:
+                            switch_gun |= GrappleButtonUp(self, 8);
+                            break;
+                        case Input::ZR:
+                            switch_gun |= GrappleButtonUp(self, 4);
+                            break;
+                        case Input::RS:
+                            switch_gun |= GrappleButtonUp(self, 0x10);
+                            break;
+                        default:
+                            break;
+                    }
+                    break;
+                default:
+                    break;
+            }
+            if (switch_gun) {
+                if (self->grappling) {
+                    if (melee_grapple) {
+                        if (auto* grapple_gun = static_cast<UnkLaserGrappleGun_l34aa18*>(fn_710034df0c(
+                                reinterpret_cast<char*>(self->owner->gun), &GameManagerIdTable().field_0x1240)))
+                            grapple_gun->field_0x1873 = true;
+                    }
+                    fn_7100839b00(reinterpret_cast<char*>(self->owner->gun), false);
+                    fn_710083cd54(reinterpret_cast<UnkGun_ovb0091*>(self->owner->gun),
+                                  &GameManagerIdTable().field_0x1240, 1, false);
+                } else {
+                    CGunComponent_CancelPendingIdOrPopQueuedId(reinterpret_cast<UnkGun_ovb0091*>(self->owner->gun),
+                                                               GameManagerIdTable().field_0x1240);
+                }
+            }
+        }
+
+        UnkLaserFx_l34aa18* fx = nullptr;
+        UnkLaserEntity_l34aa18* held = nullptr;
+        if (self->laser && self->laser->IsEnabled())
+            fx = self->owner->fx;
+        if (fx) {
+            bool lock = self->grappling;
+            bool update = lock || !blocks;
+            if (IsInState(self, 3)) {
+                lock = Near(self->frame.angle, self->frame.target_angle, 0.3f);
+                update = true;
+            } else {
+                if (solid && ColliderOf(*hit)) {
+                    UnkLaserBody_l34aa18* body = ColliderOf(*hit)->body;
+                    held = body && IsCollisionBody(body) ? body->entity : nullptr;
+                    UnkLaserRequest_l34aa18 request;
+                    request.flags = self->weapon_flags;
+                    request.collider = ColliderOf(*hit);
+                    if (held) {
+                        const f32 length = back + 3000.0f;
+                        if (held->life) {
+                            if (held->life->Accepts(ColliderOf(*hit))) {
+                                if ((held->ai && held->ai->Answer(&request) == 0) || held->field_0x230) {
                                     if (LockOn(self, self->target, held, *hit, length, back)) {
-lock = true;
-update = true;
-}
+                                        lock = true;
+                                        update = true;
+                                    }
+                                    held = nullptr;
+                                } else if (!(held->ai && held->ai->Answer(&request) != 0)) {
+                                    UnkLaserLife_l34aa18* life = held->life;
+                                    if (life && fn_710009d50c(life->refl_GetDynamicClass(), fn_71008c94d4()) &&
+                                        fn_71008ca960(life))
+                                        if (LockOn(self, self->target, held, *hit, length, back)) {
+                                            lock = true;
+                                            update = true;
+                                        }
+                                    held = nullptr;
+                                }
+                            } else {
                                 held = nullptr;
                             }
                         } else {
+                            if (fn_710031ccb0(held) && fn_7100df5b00(g_unk_7101d47310) &&
+                                fn_710033fe10(reinterpret_cast<UnkAimTarget_ovb0198f*>(ColliderOf(*hit))))
+                                if (LockOn(self, self->target, held, *hit, length, back)) {
+                                    lock = true;
+                                    update = true;
+                                }
                             held = nullptr;
                         }
-                    } else {
-                        if (fn_710031ccb0(held) && fn_7100df5b00(g_unk_7101d47310) &&
-                            fn_710033fe10(reinterpret_cast<UnkAimTarget_ovb0198f*>(ColliderOf(*hit))))
-                            if (LockOn(self, self->target, held, *hit, length, back)) {
-lock = true;
-update = true;
-}
-                        held = nullptr;
                     }
                 }
-            }
-            if (!lock) {
-                // Every third frame without a target, looks for one near the aim.
-                ++self->misses;
-                if (self->misses % 3 == 0 &&
-                    (solid ? blocks & !(Dot(direction, hit->point - position) <= 0.0f) : blocks)) {
-                    UnkLaserFrame_l34aa18 frame(self->frame);
-                    fn_71003460ec(reinterpret_cast<UnkAimUpdate_b49*>(self), &frame, 0xf, 100.0f);
-                    if (frame.target.ptr && frame.target.ptr->target) {
-                        bool accepted = true;
-CheckAccepts(frame, accepted);
-                        if (frame.target.ptr->target->ai) {
-                            UnkLaserRequest_l34aa18 request;
-                            request.flags = self->weapon_flags;
-                            request.collider = hit ? ColliderOf(*hit) : nullptr;
-                            if (frame.target.ptr->target->ai->Answer(&request) == 0)
+                if (!lock) {
+                    // Every third frame without a target, looks for one near the aim.
+                    ++self->misses;
+                    if (self->misses % 3 == 0 &&
+                        (solid ? blocks & !(Dot(direction, hit->point - position) <= 0.0f) : blocks)) {
+                        UnkLaserFrame_l34aa18 frame(self->frame);
+                        fn_71003460ec(reinterpret_cast<UnkAimUpdate_b49*>(self), &frame, 0xf, 100.0f);
+                        if (frame.target.ptr && frame.target.ptr->target) {
+                            bool accepted = true;
+                            CheckAccepts(frame, accepted);
+                            if (frame.target.ptr->target->ai) {
+                                UnkLaserRequest_l34aa18 request;
+                                request.flags = self->weapon_flags;
+                                request.collider = hit ? ColliderOf(*hit) : nullptr;
+                                if (frame.target.ptr->target->ai->Answer(&request) == 0)
+                                    fn_710031d208(reinterpret_cast<base::CountedRef*>(&self->target),
+                                                  reinterpret_cast<const base::CountedRef*>(&frame.target));
+                            } else {
                                 fn_710031d208(reinterpret_cast<base::CountedRef*>(&self->target),
                                               reinterpret_cast<const base::CountedRef*>(&frame.target));
-                        } else {
-                            fn_710031d208(reinterpret_cast<base::CountedRef*>(&self->target),
-                                          reinterpret_cast<const base::CountedRef*>(&frame.target));
+                            }
+                            lock = accepted;
                         }
-                        lock = accepted;
+                        update = true;
                     }
-                    update = true;
                 }
             }
-        }
 
-        static const CFilePathStrId s_lock_sound("weapons/gotcha.wav", true);
-        const CStrId& weapon = *fn_71008407fc(reinterpret_cast<UnkGunComponent*>(self->owner->gun));
-        const bool charge = weapon == GameManagerIdTable().field_0x1240;
-        if (self->locked != lock && update) {
-            self->locked = lock;
-            self->locked_time = 0.0f;
-            if (lock && self->field_0x692 && !self->grappling) {
-                const bool restarted = Near(self->sound_time, 0.0f, 0.001f);
-                if (self->sound_time > 0.433f || restarted) {
+            static const CFilePathStrId s_lock_sound("weapons/gotcha.wav", true);
+            const CStrId& weapon = *fn_71008407fc(reinterpret_cast<UnkGunComponent*>(self->owner->gun));
+            const bool charge = weapon == GameManagerIdTable().field_0x1240;
+            if (self->locked != lock && update) {
+                self->locked = lock;
+                self->locked_time = 0.0f;
+                if (lock && self->field_0x692 && !self->grappling) {
+                    const bool restarted = Near(self->sound_time, 0.0f, 0.001f);
+                    if (self->sound_time > 0.433f || restarted) {
+                        static UnkSoundDesc s_sound;
+                        PlayLockSound(self, s_sound, s_lock_sound);
+                    }
+                }
+            }
+            bool part_on = false;
+            if (self->locked) {
+                const bool on_enemy = !self->grappling;
+                part_on = charge || on_enemy;
+            }
+            fn_710114ffb8(reinterpret_cast<UnkRinkaControl_ruc*>(fx), kLaserPart_l34aa18, part_on, false);
+            if (self->locked) {
+                self->locked_time += dt;
+                self->misses = 2;
+                if (self->field_0x692 && !self->grappling && self->sound_time > 0.433f) {
                     static UnkSoundDesc s_sound;
                     PlayLockSound(self, s_sound, s_lock_sound);
                 }
             }
-        }
-        bool part_on = false;
-        if (self->locked) {
-            const bool on_enemy = !self->grappling;
-            part_on = charge || on_enemy;
-        }
-        fn_710114ffb8(reinterpret_cast<UnkRinkaControl_ruc*>(fx), kLaserPart_l34aa18, part_on, false);
-        if (self->locked) {
-            self->misses = 2;
-            self->locked_time += dt;
-            if (self->field_0x692 && !self->grappling && self->sound_time > 0.433f) {
-                static UnkSoundDesc s_sound;
-                PlayLockSound(self, s_sound, s_lock_sound);
+
+            const CAimComponent::CTunableAim& tunable = g_tunable_aim_l34aa18;
+            const Vector3 to(end.x, end.y, start.z);
+            const f32 length = Length(to - start);
+            const f32 width = lock ? tunable.fLaserLockedScale : tunable.fLaserUnlockedScale;
+            base::color::CColor4F inner(1.0f, 1.0f, 1.0f, 1.0f);
+            base::color::CColor4F outer(1.0f, 1.0f, 1.0f, 1.0f);
+            const bool on_target = lock && !self->grappling;
+            if (charge) {
+                inner = UnkLaserColor_l34aa18(
+                    self->grappling ? tunable.vGrappleLaserLockedColor0 : tunable.vGrappleLaserUnlockedColor0,
+                    self->grappling ? tunable.fLaserLockedAlpha0 : tunable.fLaserUnlockedAlpha0);
+                outer = UnkLaserColor_l34aa18(
+                    self->grappling ? tunable.vGrappleLaserLockedColor2 : tunable.vGrappleLaserUnlockedColor2, 1.0f);
+            } else if (locking) {
+                const UnkLockonTunable_l34aa18& lockon_tunable = g_tunable_ability_multi_lockon;
+                inner = Clamped(on_target ? WithAlpha(lockon_tunable.vColorLocked0, 1.0f)
+                                          : WithAlpha(lockon_tunable.vColorUnLocked0, 0.5f));
+                outer = Clamped(on_target ? WithAlpha(lockon_tunable.vColorLocked2, 1.0f)
+                                          : WithAlpha(lockon_tunable.vColorUnLocked2, 0.5f));
+            } else if (self->own_colors) {
+                const base::color::CColor4F& own_inner = on_target ? self->inner_colors[0] : self->inner_colors[1];
+                const base::color::CColor4F& own_outer = on_target ? self->outer_colors[0] : self->outer_colors[1];
+                inner = Clamped(own_inner);
+                outer = Clamped(own_outer);
+            } else {
+                const CVector3D& color0 = on_target ? tunable.vLaserLockedColor0 : tunable.vLaserUnlockedColor0;
+                const f32 alpha0 = on_target ? tunable.fLaserLockedAlpha0 : tunable.fLaserUnlockedAlpha0;
+                const CVector3D color2 = on_target ? tunable.vLaserLockedColor2 : tunable.vLaserUnlockedColor2;
+                inner = UnkLaserColor_l34aa18(color0, alpha0);
+                outer = UnkLaserColor_l34aa18(color2, 1.0f);
             }
+
+            auto* part = reinterpret_cast<UnkLaserPart_l34aa18*>(
+                fn_7101152b90(reinterpret_cast<UnkWorld*>(fx), kLaserPart_l34aa18));
+            if (part && fn_710114e668(reinterpret_cast<UnkObject*>(fx), part->kind) && self->locked)
+                part->SetColor(0, inner, true);
+            self->light_color = inner;
+
+            // Along the laser, or toward what the aim is held at.
+            Vector3 along = Vector3(end.x, end.y, start.z) - position;
+            if (self->aim_at && self->aim_at->target) {
+                UnkLaserEntity_l34aa18* target = self->aim_at->target;
+                Vector3 at = target->transform.GetTranslation();
+                if (self->aim_at_bone != -1 && target->model)
+                    fn_710117364c(target->model, reinterpret_cast<const u64*>(&self->aim_at_bone),
+                                  reinterpret_cast<UnkGrappleAnswer_b50*>(&at));
+                along = at - position;
+            }
+            const f32 visible_length = length - back;
+            const Vector3 heading = Normalized(along);
+            Vector3 angles(0.0f, 0.0f, atan2f(heading.y, heading.x));
+            if (self->aim_at && self->aim_at->target) {
+                const Vector3 flat = Normalized(Vector3(heading.x, heading.y, 0.0f));
+                angles.y = -(acosf(Dot(heading, flat)) * Sign(heading.z));
+            }
+            {
+                Vector3 at = position - heading * 30.0f;
+                fn_7100145f28(reinterpret_cast<UnkSwitchObject*>(self->laser), &at);
+            }
+            fn_7100145f3c(reinterpret_cast<UnkSwitchObject*>(self->laser), &angles);
+            self->laser->SetScale(Vector3((visible_length - 30.0f) * 0.999f, width, width));
+            self->laser->SetColor(0, inner, true);
+            self->laser->SetColor(2, outer, true);
         }
 
-        const f32 length = Length(Vector3(end.x, end.y, start.z) - start);
-        const CAimComponent::CTunableAim& tunable = g_tunable_aim_l34aa18;
-        const f32 width = lock ? tunable.fLaserLockedScale : tunable.fLaserUnlockedScale;
-        base::color::CColor4F inner(1.0f, 1.0f, 1.0f, 1.0f);
-        base::color::CColor4F outer(1.0f, 1.0f, 1.0f, 1.0f);
-        const bool on_target = lock && !self->grappling;
-        if (charge) {
-            inner = UnkLaserColor_l34aa18(
-                self->grappling ? tunable.vGrappleLaserLockedColor0 : tunable.vGrappleLaserUnlockedColor0,
-                self->grappling ? tunable.fLaserLockedAlpha0 : tunable.fLaserUnlockedAlpha0);
-            outer = UnkLaserColor_l34aa18(
-                self->grappling ? tunable.vGrappleLaserLockedColor2 : tunable.vGrappleLaserUnlockedColor2, 1.0f);
-        } else if (locking) {
-            const UnkLockonTunable_l34aa18& lockon_tunable = g_tunable_ability_multi_lockon;
-            inner = on_target ? UnkLaserColor_l34aa18(lockon_tunable.vColorLocked0, 1.0f)
-                              : UnkLaserColor_l34aa18(lockon_tunable.vColorUnLocked0, 0.5f);
-            outer = on_target ? UnkLaserColor_l34aa18(lockon_tunable.vColorLocked2, 1.0f)
-                              : UnkLaserColor_l34aa18(lockon_tunable.vColorUnLocked2, 0.5f);
-        } else if (self->own_colors) {
-            const base::color::CColor4F& own_inner = on_target ? self->inner_colors[0] : self->inner_colors[1];
-            const base::color::CColor4F& own_outer = on_target ? self->outer_colors[0] : self->outer_colors[1];
-            inner = UnkLaserColor_l34aa18(own_inner);
-            outer = UnkLaserColor_l34aa18(own_outer);
-        } else {
-            const CVector3D& color0 = on_target ? tunable.vLaserLockedColor0 : tunable.vLaserUnlockedColor0;
-            const f32 alpha0 = on_target ? tunable.fLaserLockedAlpha0 : tunable.fLaserUnlockedAlpha0;
-            const CVector3D& color2 = on_target ? tunable.vLaserLockedColor2 : tunable.vLaserUnlockedColor2;
-            inner = UnkLaserColor_l34aa18(color0, alpha0);
-            outer = UnkLaserColor_l34aa18(color2, 1.0f);
-        }
+        self->last_from = self->from;
+        self->last_to = self->to;
+        self->from = start;
+        self->to.x = end.x;
+        self->to.y = end.y;
+        self->to.z = start.z;
+        // What the laser passed over since the last frame, `held` aside.
+        if (self->collecting) {
+            if (self->collecting_ready) {
+                UnkTileOutline outline;
+                UnkLaserPoint_l34aa18 last_from(self->last_from);
+                UnkLaserPoint_l34aa18 last_to(self->last_from + (self->last_to - self->last_from) * 1.3f);
+                const CVector2D corner = UnkLaserPoint_l34aa18(self->to - self->from) * 1.3f + last_to;
+                UnkLaserPoint_l34aa18 to(self->from + (self->to - self->from) * 1.3f);
+                UnkLaserPoint_l34aa18 from(self->from);
+                AddPoint(outline, last_from);
+                AddPoint(outline, last_to);
+                AddPoint(outline, corner);
+                AddPoint(outline, to);
+                AddPoint(outline, from);
+                fn_7100119f98(&outline, true);
+                UnkLaserPolygon_l34aa18 polygon;
+                fn_7100d62d40(reinterpret_cast<UnkTileOutlines*>(&polygon), &outline);
+                polygon.field_0x98 = true;
 
-        auto* part =
-            reinterpret_cast<UnkLaserPart_l34aa18*>(fn_7101152b90(reinterpret_cast<UnkWorld*>(fx), kLaserPart_l34aa18));
-        if (part && fn_710114e668(reinterpret_cast<UnkObject*>(fx), part->kind) && self->locked)
-            part->SetColor(0, inner, true);
-        self->light_color = inner;
-
-        // Along the laser, or toward what the aim is held at.
-        Vector3 along = Vector3(end.x, end.y, start.z) - position;
-        if (self->aim_at && self->aim_at->target) {
-            UnkLaserEntity_l34aa18* target = self->aim_at->target;
-            Vector3 at = target->transform.GetTranslation();
-            if (self->aim_at_bone != -1 && target->model)
-                fn_710117364c(target->model, reinterpret_cast<const u64*>(&self->aim_at_bone),
-                              reinterpret_cast<UnkGrappleAnswer_b50*>(&at));
-            along = at - position;
-        }
-        const Vector3 heading = Normalized(along);
-        const f32 visible_length = length - back;
-        Vector3 angles(0.0f, 0.0f, atan2f(heading.y, heading.x));
-        if (self->aim_at && self->aim_at->target) {
-            const Vector3 flat = Normalized(Vector3(heading.x, heading.y, 0.0f));
-            angles.y = -(acosf(Dot(heading, flat)) * Sign(heading.z));
-        }
-        {
-            Vector3 at = position - heading * 30.0f;
-            fn_7100145f28(reinterpret_cast<UnkSwitchObject*>(self->laser), &at);
-        }
-        fn_7100145f3c(reinterpret_cast<UnkSwitchObject*>(self->laser), &angles);
-        self->laser->SetScale(Vector3((visible_length - 30.0f) * 0.999f, width, width));
-        self->laser->SetColor(0, inner, true);
-        self->laser->SetColor(2, outer, true);
-    }
-
-    self->last_from = self->from;
-    self->last_to = self->to;
-    self->from = start;
-    self->to.x = end.x;
-    self->to.y = end.y;
-    self->to.z = start.z;
-    // What the laser passed over since the last frame, `held` aside.
-    if (self->collecting) {
-        if (self->collecting_ready) {
-            UnkTileOutline outline;
-            UnkLaserPoint_l34aa18 last_from(self->last_from);
-            UnkLaserPoint_l34aa18 last_to(self->last_from + (self->last_to - self->last_from) * 1.3f);
-            const CVector2D corner = UnkLaserPoint_l34aa18(self->to - self->from) * 1.3f + last_to;
-            UnkLaserPoint_l34aa18 to(self->from + (self->to - self->from) * 1.3f);
-            UnkLaserPoint_l34aa18 from(self->from);
-            AddPoint(outline, last_from);
-            AddPoint(outline, last_to);
-            AddPoint(outline, corner);
-            AddPoint(outline, to);
-            AddPoint(outline, from);
-            fn_7100119f98(&outline, true);
-            UnkLaserPolygon_l34aa18 polygon;
-            fn_7100d62d40(reinterpret_cast<UnkTileOutlines*>(&polygon), &outline);
-            polygon.field_0x98 = true;
-
-            UnkLaserOverlaps_l34aa18 overlaps;
-            if (QueryCollisionTreeForTransformedShapeOverlaps(tree, 0x81481, reinterpret_cast<UnkShape*>(&polygon),
-                                                              reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680),
-                                                              &overlaps, 0)) {
-                for (UnkLaserHit_l34aa18* it = overlaps.hits.begin(); it != overlaps.hits.end(); ++it) {
-                    UnkLaserCollider_l34aa18* collider = it->object.ptr ? it->object.ptr->target : nullptr;
-                    if (!collider)
-                        continue;
-                    UnkLaserBody_l34aa18* body = collider->body;
-                    if (!body)
-                        continue;
-                    f32 distance_sq = DistanceSq(it->point, self->from);
-                    if (!IsCollisionBody(body))
-                        continue;
-                    UnkLaserEntity_l34aa18* entity = body->entity;
-                    if (held && entity == held)
-                        continue;
-                    UnkLaserRequest_l34aa18 request;
-                    request.flags = self->weapon_flags;
-                    request.collider = collider;
-                    if (!entity || !fn_7100d7bea0(reinterpret_cast<UnkActor*>(entity), 1))
-                        continue;
-
-                    // Something else in the way hides it.
-                    UnkLaserSegment_l34aa18 segment(self->from, it->point);
-                    UnkLaserQuery_l34aa18 query(self->from);
-                    if (fn_7100d5c518(tree, 0x80481, reinterpret_cast<const UnkBox*>(&segment), &query, 2) &&
-                        ColliderOf(query.hit) != ColliderOf(*it) &&
-                        distance_sq > DistanceSq(query.hit.point, self->from) + 100.0f)
-                        continue;
-                    if (entity->life) {
-                        if (!entity->life->Accepts(collider))
+                UnkLaserOverlaps_l34aa18 overlaps;
+                if (QueryCollisionTreeForTransformedShapeOverlaps(tree, 0x81481, reinterpret_cast<UnkShape*>(&polygon),
+                                                                  reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680),
+                                                                  &overlaps, 0)) {
+                    for (UnkLaserHit_l34aa18* it = overlaps.hits.begin(); it != overlaps.hits.end(); ++it) {
+                        UnkLaserCollider_l34aa18* collider = it->object.ptr ? it->object.ptr->target : nullptr;
+                        if (!collider)
                             continue;
-                        if (entity->ai && entity->ai->Answer(&request) != 0)
+                        UnkLaserBody_l34aa18* body = collider->body;
+                        if (!body)
                             continue;
+                        const Vector3 offset = it->point - self->from;
+                        if (!IsCollisionBody(body))
+                            continue;
+                        UnkLaserEntity_l34aa18* entity = body->entity;
+                        if (held && entity == held)
+                            continue;
+                        UnkLaserRequest_l34aa18 request;
+                        request.flags = self->weapon_flags;
+                        request.collider = collider;
+                        if (!entity || !fn_7100d7bea0(reinterpret_cast<UnkActor*>(entity), 1))
+                            continue;
+
+                        // Something else in the way hides it.
+                        UnkHitSegment2D segment(CVector2D{self->from.x, self->from.y},
+                                                CVector2D{it->point.x, it->point.y});
+                        UnkLaserQuery_l34aa18 query(self->from);
+                        if (fn_7100d5c518(tree, 0x80481, reinterpret_cast<const UnkBox*>(&segment), &query, 2) &&
+                            ColliderOf(query.hit) != ColliderOf(*it)) {
+                            const Vector3 in_the_way = query.hit.point - self->from;
+                            if (LengthSq(offset) > LengthSq(in_the_way) + 100.0f)
+                                continue;
+                        }
+                        if (entity->life) {
+                            if (!entity->life->Accepts(collider))
+                                continue;
+                            if (entity->ai && entity->ai->Answer(&request) != 0)
+                                continue;
+                        }
+
+                        UnkLaserEntityRef_l34aa18 ref(reinterpret_cast<base::RefCounted*>(
+                            fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(entity))));
+                        if (!(self->target.ptr && self->target.ptr->target))
+                            fn_710031d208(reinterpret_cast<base::CountedRef*>(&self->target),
+                                          reinterpret_cast<const base::CountedRef*>(&ref));
+                        if (!Contains(self->passed, ref))
+                            self->passed.PushBack(ref);
                     }
-
-                    UnkLaserEntityRef_l34aa18 ref(
-                        reinterpret_cast<base::RefCounted*>(fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(entity))));
-                    if (!(self->target.ptr && self->target.ptr->target))
-                        fn_710031d208(reinterpret_cast<base::CountedRef*>(&self->target),
-                                      reinterpret_cast<const base::CountedRef*>(&ref));
-                    if (!Contains(self->passed, ref))
-                        self->passed.PushBack(ref);
+                } else if (self->target.ptr && self->target.ptr->target) {
+                    self->passed.PushBack(self->target);
                 }
-            } else if (self->target.ptr && self->target.ptr->target) {
-                self->passed.PushBack(self->target);
+            } else if (self->delay <= 0.0f) {
+                self->collecting_ready = true;
             }
-        } else if (self->delay <= 0.0f) {
-            self->collecting_ready = true;
         }
-    }
     } else {
         fn_7100343eb4(reinterpret_cast<UnkAim_7100343ca8*>(self));
         self->delay = 0.01f;

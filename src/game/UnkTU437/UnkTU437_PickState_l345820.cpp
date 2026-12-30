@@ -252,7 +252,7 @@ u32 fn_7100345820(UnkAim_l347540* self_, u32 current, bool forced) {
         bool leaves;
         UnkAimPlayer_l345820* player = self->owner->player;
         if (player && Sign_l345820(player->side) == Sign_l345820(direction.x)) {
-            leaves = angle > g_tunable_aim.field_0xa8 || angle < g_tunable_aim.field_0xb8;
+            leaves = angle > g_tunable_aim.fFrontUpUp || angle < g_tunable_aim.fFrontDownDown;
         } else if (IsWithin_l345820(direction.x, 0.0f, 0.1f) && IsWithin_l345820(direction.y, 0.0f, 0.1f)) {
             leaves = false;
         } else {

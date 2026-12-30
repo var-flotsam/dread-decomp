@@ -110,7 +110,7 @@ bool fn_710037b5c4(UnkChaseAction_ovb0132* self, void* out);
 struct UnkChaseAction_l37b7b4;
 struct UnkChaseHit_l37b7b4;
 bool fn_710037b7b4(UnkChaseAction_l37b7b4* self, UnkChaseHit_l37b7b4* out);
-void fn_710037bb64(UnkChaseAction_ovb0132* self, CVector3D* a, f32* b, CVector3D* c);
+bool fn_710037bb64(UnkChaseAction_ovb0132* self, CVector3D* a, f32* b, CVector3D* c);
 
 bool fn_710037a680(UnkChaseAction_ovb0132* self, UnkChaseSizeFilter_ovb0132* filter, u32 arg) {
     UnkActor* actor = self->actor;

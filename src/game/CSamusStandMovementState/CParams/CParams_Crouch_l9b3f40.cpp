@@ -166,7 +166,7 @@ void fn_71009b3f40(UnkCrouchState_l9b3f40* self) {
         return;
     if (!(movement->stick_y < 0.0f && !self->field_0x18c))
         return;
-    if (!(StickAngle_l9b3f40(stick_x, movement->stick_y, stick_length) <= g_tunable_aim.field_0xb8))
+    if (!(StickAngle_l9b3f40(stick_x, movement->stick_y, stick_length) <= g_tunable_aim.fFrontDownDown))
         return;
     if (!IsInFirstMode(self->owner->mode)) {
         self->field_0x18c = true;

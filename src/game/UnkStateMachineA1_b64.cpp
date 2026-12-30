@@ -321,7 +321,7 @@ void fn_710032f810(UnkSmShinespark_A1_b64* self, f32 dt) {
     CVector3D dir = {facing.x, facing.y, facing.z};
     f32 angle = atan2f(dir.y, fabsf(dir.x));
     if (self->flag) {
-        f32 limit = g_tunable_aim.field_0xb8;
+        f32 limit = g_tunable_aim.fFrontDownDown;
         if (dir.z <= 0.2f || angle > limit)
             self->flag = false;
     }

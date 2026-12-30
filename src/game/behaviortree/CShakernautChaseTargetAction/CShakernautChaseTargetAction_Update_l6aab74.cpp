@@ -1,8 +1,7 @@
 // behaviortree::CShakernautChaseTargetAction's unit: the action's update. It picks the distance to keep to the
 // target, a goal at that distance inside the owner's limits, and the owner's state (moving, standing, turning),
 // then asks the owner's navigation to go to the goal at 1 or 0 of its speed, or to stand and look, and keeps
-// what it asked for. Names and layouts are placeholders, but for the reflected class's members.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+// what it asked for.
 #include <math.h>
 
 #include "base/global/CStrId.h"
@@ -17,6 +16,7 @@
 #include "game/UnkAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkPointTarget.h"
 #include "game/UnkSluggerPos.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU2702.h"
@@ -36,7 +36,6 @@ void fn_7101105e24(UnkGuiComponent_b0143* self, bool add, base::global::CStrId* 
 
 const base::reflection::CClass* fn_7100c372f8();  // CCharClassImpactedTrack::refl_GetClass
 
-extern void* g_unk_7101a25b60[];
 // The id the AI holds while the owner stands and may ignore its next attack time.
 extern base::global::CStrId g_unk_7172705e78 __attribute__((visibility("hidden")));
 
@@ -51,14 +50,15 @@ struct UnkBounds_l6aab74 {
 
 // A movement's collision shape, with its transform.
 struct UnkShape_l6aab74 {
-    void** vtable;
-    u8 transform[1];
+    virtual void vf_0x0();
+    virtual void vf_0x8();
+    virtual void vf_0x10();
+    virtual void vf_0x18();
+    virtual void vf_0x20();
+    // The shape's box in the world.
+    virtual UnkBounds_l6aab74 GetBounds(const void* transform);
 
-    // The shape's box in the world (slot 5).
-    UnkBounds_l6aab74 GetBounds() {
-        return reinterpret_cast<UnkBounds_l6aab74 (*)(UnkShape_l6aab74*, const void*)>(vtable[0x28 / 8])(this,
-                                                                                                          transform);
-    }
+    u8 transform[1];  // 0x8
 };
 
 struct UnkCollider_l6aab74 {
@@ -190,14 +190,6 @@ struct UnkStandRequest_l6aab74 : UnkNavRequest_l6aab74 {
     }
 };
 
-// A point to go to (CAIGotoPointNavigationState::SPointTarget's layout).
-struct UnkPointTarget_l6aab74 {
-    void** vtable;
-    CVector3D point;
-
-    explicit UnkPointTarget_l6aab74(const CVector3D& point) : vtable(g_unk_7101a25b60 + 2), point(point) {}
-};
-
 // To go to a point.
 struct UnkGotoRequest_l6aab74 : UnkNavRequest_l6aab74 {
     f32 field_0x38;
@@ -240,7 +232,7 @@ struct UnkGotoRequest_l6aab74 : UnkNavRequest_l6aab74 {
     }
 
     // Stores the point as the target: in place when the target already holds a compatible type.
-    void SetTarget(const UnkPointTarget_l6aab74& point) {
+    void SetTarget(const UnkPointTarget& point) {
         has_target = true;
         const CType* type = fn_7100701c54();
         const CType* current = target.type;
@@ -260,12 +252,12 @@ struct UnkPlanar_l6aab74 : CVector2D {
     explicit UnkPlanar_l6aab74(const CVector3D& v) { fn_710007b430(this, &v); }
 };
 
-inline f32 Min(f32 a, f32 b) { return a > b ? b : a; }
-inline f32 Max(f32 a, f32 b) { return a > b ? a : b; }
+inline f32 Min_l6aab74(f32 a, f32 b) { return a > b ? b : a; }
+inline f32 Max_l6aab74(f32 a, f32 b) { return a > b ? a : b; }
 
 inline bool IsNearZero(const CVector3D& v) { return IsNear(v.x, 0.0f) && IsNear(v.y, 0.0f) && IsNear(v.z, 0.0f); }
 // Whether `a` lies within `margin` of `b`.
-inline bool IsWithin(f32 a, f32 b, f32 margin) { return a - margin <= b && a + margin >= b; }
+inline bool IsWithin_l6aab74(f32 a, f32 b, f32 margin) { return a - margin <= b && a + margin >= b; }
 
 // ---- The action ----
 
@@ -316,7 +308,7 @@ inline void UpdateRange(CShakernautChaseTargetAction* self, UnkChaseAI_l6aab74* 
     }
 }
 
-inline CVector3D Position(const UnkActor* actor) {
+inline CVector3D Position_l6aab74(const UnkActor* actor) {
     return CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 
@@ -379,10 +371,10 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
             UnkShape_l6aab74* other_shape = other ? other->GetShape() : nullptr;
             f32 radius = 0.0f;
             if (own_shape && other_shape)
-                radius = TouchDistance(own_shape->GetBounds().Width(), other_shape->GetBounds().Width());
+                radius = TouchDistance(own_shape->GetBounds(own_shape->transform).Width(), other_shape->GetBounds(other_shape->transform).Width());
             f32 farthest = 3.4028234663852886e38f;
             UnkShakernautArea_b65a4* area = reinterpret_cast<UnkShakernautArea_b65a4*>(ai->area);
-            UnkPlanar_l6aab74 at(Position(target));
+            UnkPlanar_l6aab74 at(Position_l6aab74(target));
             reachable = fn_71001176e8(area, &at, reinterpret_cast<u32*>(&farthest), nullptr, 0, radius);
         }
     }
@@ -409,21 +401,22 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
     }
 
     // The goal: that far from the target, on the owner's side, inside the owner's limits.
-    CVector3D place = Position(target);
+    CVector3D place = Position_l6aab74(target);
     CVector3D side = {place.x - Owner(self)->field_0x44 > 0.0f ? 1.0f : -1.0f, 0.0f, 0.0f};
     CVector3D goal = place - side * desired;
     goal.y = place.y;
     f32 limit_a = 0.0f;
     f32 limit_b = 0.0f;
     if (ai->GetLimits(&limit_a, &limit_b)) {
-        goal.x = goal.x <= Min(limit_a, limit_b)
-                     ? Min(limit_a, limit_b)
-                     : (goal.x >= Max(limit_a, limit_b) ? Max(limit_a, limit_b) : goal.x);
+        goal.x = goal.x <= Min_l6aab74(limit_a, limit_b)
+                     ? Min_l6aab74(limit_a, limit_b)
+                     : (goal.x >= Max_l6aab74(limit_a, limit_b) ? Max_l6aab74(limit_a, limit_b) : goal.x);
     }
 
+    Vector3 view;
     CVector3D look = Normalized(CVector3D{target->field_0x44 - fn_71011008a8(ai, 0).x, 0.0f, 0.0f});
-    CVector3D target_place = Position(target);
-    CVector3D owner_place = Position(Owner(self));
+    CVector3D target_place = Position_l6aab74(target);
+    CVector3D owner_place = Position_l6aab74(Owner(self));
 
     // Whether the goal is past either end of the path.
     f32 path_start = 0.0f;
@@ -438,7 +431,7 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
             after_end = true;
     }
 
-    Vector3 view = reinterpret_cast<const Vector3&>(look);
+    view = reinterpret_cast<const Vector3&>(look);
     f32 distance = fabsf(target_place.x - owner_place.x);
     CVector3D move = {0.0f, 0.0f, 0.0f};
     f32 speed = 0.0f;
@@ -447,15 +440,15 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
             bool leave;
             if (reachable) {
                 f32 x = Owner(self)->field_0x44;
-                if ((before_start && IsWithin(fabsf(path_start - x), 0.0f, 1.0f)) ||
-                    (after_end && IsWithin(fabsf(path_end - x), 0.0f, 1.0f)))
+                if ((before_start && IsWithin_l6aab74(fabsf(path_start - x), 0.0f, 1.0f)) ||
+                    (after_end && IsWithin_l6aab74(fabsf(path_end - x), 0.0f, 1.0f)))
                     leave = false;
                 else
                     leave = fabsf(goal.x - x) > self->field_0x54 ||
                             (self->bGotoMovingIfNotInFrustum && fabsf(desired - distance) > self->field_0x54 &&
                              ai->field_0x14f4 == 0.0f);
             } else {
-                leave = !IsWithin(target->field_0x54, Owner(self)->field_0x54, 100.0f) ||
+                leave = !IsWithin_l6aab74(target->field_0x54, Owner(self)->field_0x54, 100.0f) ||
                         distance > self->field_0x54 * 2.0f;
             }
             if (leave) {
@@ -463,8 +456,8 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
                 continue;
             }
         } else if (self->field_0x50 == kMoving) {
-            f32 min;
             f32 max;
+            f32 min;
             if (range) {
                 min = self->field_0x58;
                 max = self->field_0x5c;
@@ -473,7 +466,7 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
                 min = desired - self->field_0x54;
             }
             f32 margin = self->fMovingToIdleLimitsOffset;
-            if (max >= 0.0f && min >= 0.0f && margin > 0.0f) {
+            if (min >= 0.0f && max >= 0.0f && margin > 0.0f) {
                 f32 span = max - min;
                 if (span < margin * 3.0f)
                     margin = span * 0.33f;
@@ -481,9 +474,10 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
 
             speed = 1.0f;
             f32 x = Owner(self)->field_0x44;
-            if ((before_start && IsWithin(fabsf(path_start - x), 0.0f, 1.0f)) ||
-                (after_end && IsWithin(fabsf(path_end - x), 0.0f, 1.0f)) ||
-                fabsf(goal.x - x) <= self->field_0x54) {
+            if ((before_start && IsWithin_l6aab74(fabsf(path_start - x), 0.0f, 1.0f)) ||
+                (after_end && IsWithin_l6aab74(fabsf(path_end - x), 0.0f, 1.0f))) {
+                SetState(self, kStanding);
+            } else if (fabsf(goal.x - x) <= self->field_0x54) {
                 SetState(self, kStanding);
             } else {
                 f32 reached = self->field_0x54;
@@ -498,8 +492,6 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
                     }
                 }
             }
-
-            speed = 1.0f;
 
             // The target is about to jump over the owner: wait for it.
             if (self->bAllowTargetToJumpOver && ((look.x > 0.0f && goal.x < Owner(self)->field_0x44) ||
@@ -532,7 +524,7 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
     // Without a direction to look in, or with nothing to do, the owner keeps the one it has.
     if (IsNearZero(look))
         GetViewDir(movement, view);
-    if (self->bMaintainViewDirOnReached && !reachable &&IsNearZero(move) && IsNear(speed, 0.0f))
+    if (self->bMaintainViewDirOnReached && !reachable && IsNearZero(move) && IsNear(speed, 0.0f))
         GetViewDir(movement, view);
     if (!navigation)
         return 2;
@@ -546,7 +538,7 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
         UnkGotoRequest_l6aab74 request;
         request.SetSpeed(speed);
         request.SetDir(view);
-        request.SetTarget(UnkPointTarget_l6aab74(goal));
+        request.SetTarget(UnkPointTarget(reinterpret_cast<const Vector3&>(goal)));
         request.field_0x3d = false;
         request.field_0x3e = true;
         fn_71006f4b0c(navigation, &request, 1);
@@ -556,3 +548,4 @@ u32 fn_71006aab74(CShakernautChaseTargetAction* self, f32 dt) {
     self->field_0x3c = goal;
     return 2;
 }
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

@@ -1,7 +1,6 @@
 // CAudioComponent unit: plays a sound request at a node of the owner's model (the owner's own position, or its
 // default node, when the model has no such node), with a rumble when it asks for one, and keeps it in a sound
 // slot. Nothing plays out of range or while sub-areas load.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/global/CRntVector.h"
@@ -252,9 +251,10 @@ base::snd::SoundHandle fn_710071a8d0(UnkEntitySoundComponent* component, void* p
     entry->handle = handle;
     entry->rumble = rumble;
     entry->stopped = false;
-    entry->flags = played.keep_slot | (a ? UnkAudioSlot_l71b550::kFlagA : 0) |
+    // The flag 2 is the one that the two other players never set.
+    entry->flags = 2 | played.keep_slot | (a ? UnkAudioSlot_l71b550::kFlagA : 0) |
                    (b ? UnkAudioSlot_l71b550::kFlagB : 0) | (c ? UnkAudioSlot_l71b550::kFlagC : 0);
     entry->volume = volume;
-    entry->flags |= 2;  // plays at a node
     return handle;
 }
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
