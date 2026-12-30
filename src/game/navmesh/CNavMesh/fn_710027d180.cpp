@@ -2,6 +2,7 @@
 // backwards) through crossable edges leads somewhere other than the start edge's neighbour; true for an id
 // out of range or a side that cannot be crossed with `flags`.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkNavEdgeRecord.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/navmesh/UnkNavCellSlot_l27b144.h"
 #include "types.h"
@@ -16,16 +17,9 @@ struct UnkNavMesh_l27d180 {
     u32 cell_count;                     // +0x298
 };
 
-// An edge with the neighbour's side the header leaves in its padding (+0x4).
-struct UnkNavMeshEdgeLayout_l27d180 {
-    u8 index;
-    u8 pad_0x1;
-    u16 neighbour;      // +0x2
-    u8 neighbour_side;  // +0x4
-};
-
-static inline const UnkNavMeshEdgeLayout_l27d180* L(const Edge* e) {
-    return reinterpret_cast<const UnkNavMeshEdgeLayout_l27d180*>(e);
+// An edge with the neighbour's side (+0x4), which UnkNavMeshEdge leaves in its padding.
+static inline const UnkNavEdgeRecord* L(const Edge* e) {
+    return reinterpret_cast<const UnkNavEdgeRecord*>(e);
 }
 
 // The number of sides of a cell: the header's byte is the low byte of a word.
@@ -48,7 +42,7 @@ static inline bool Cross(UnkNavMesh_l27d180* self, u16* cell, u8* side, bool for
     Edge* e = fn_71002afbe4(c, &step);
     bool crossable = fn_71002afcd8(c, e, flags);
     *cell = L(e)->neighbour;
-    *side = L(e)->neighbour_side;
+    *side = L(e)->field_0x4;
     return crossable;
 }
 
@@ -69,7 +63,7 @@ bool fn_710027d180(UnkNavMesh_l27d180* self, const u16* cell, const u8* side, bo
     // Walk round the corner from neighbour to neighbour until back at the start edge's neighbour or at an
     // edge that cannot be crossed.
     u16 next_cell = L(edge)->neighbour;
-    u8 next_side = L(edge)->neighbour_side;
+    u8 next_side = L(edge)->field_0x4;
     u16 current;
     do {
         current = next_cell;

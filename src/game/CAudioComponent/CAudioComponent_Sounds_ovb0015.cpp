@@ -16,6 +16,7 @@
 #include "game/CComponent.h"
 #include "game/UnkHandle.h"
 #include "game/UnkResetPathId.h"
+#include "game/UnkStringRef_710071faf4.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU32.h"
 #include "game/UnkTU50.h"
@@ -53,24 +54,11 @@ struct UnkHandleTarget;
 // The eight sound groups (their bit numbers in a group mask).
 extern const s32 g_unk_710164a8ec[8];
 
-// Ids and the counted resource as the copies see them (as src/game/CAudioComponent/fn_710071faf4.cpp):
-// the count is a plain member, and the pool's empty entry stays in a register across the increments.
-struct UnkIdData_ovb0015 {
-    u8 unk_0x0[0x8];
-    s32 ref_count;
-};
+using UnkStrId_ovb0015 = UnkStringRef_710071faf4<&g_string_pool>;
+using UnkPathIdCopy_ovb0015 = UnkStringRef_710071faf4<&g_file_path_pool>;
 
-template <base::global::StringPool** Pool>
-struct UnkId_ovb0015 {
-    UnkIdData_ovb0015* data;
-    UnkId_ovb0015(const UnkId_ovb0015& other) : data(other.data) {
-        if (&(*Pool)->empty != reinterpret_cast<base::global::StringPoolEntry*>(data))
-            ++data->ref_count;
-    }
-};
-using UnkStrId_ovb0015 = UnkId_ovb0015<&g_string_pool>;
-using UnkPathIdCopy_ovb0015 = UnkId_ovb0015<&g_file_path_pool>;
-
+// The counted resource as the copies see it (as src/game/CAudioComponent/fn_710071faf4.cpp): the count is a plain
+// member.
 struct UnkShared_ovb0015 {
     u8 unk_0x0[0x54];
     s32 ref_count;

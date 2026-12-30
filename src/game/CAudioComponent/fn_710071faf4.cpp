@@ -5,26 +5,11 @@
 
 #include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
+#include "game/UnkStringRef_710071faf4.h"
 #include "types.h"
 
-// String data whose count is a plain member: the original keeps the pool's empty entry in a
-// register across the increments.
-struct UnkIdData_710071faf4 {
-    u8 unk_0x0[0x8];
-    s32 ref_count;
-};
-
-// Pool is the pool's global pointer: g_string_pool for string ids, g_file_path_pool for file-path ids.
-template <base::global::StringPool** Pool>
-struct UnkId_710071faf4 {
-    UnkIdData_710071faf4* data;
-    UnkId_710071faf4(const UnkId_710071faf4& other) : data(other.data) {
-        if (&(*Pool)->empty != reinterpret_cast<base::global::StringPoolEntry*>(data))
-            ++data->ref_count;
-    }
-};
-using UnkStrId_710071faf4 = UnkId_710071faf4<&g_string_pool>;
-using UnkPathId_710071faf4 = UnkId_710071faf4<&g_file_path_pool>;
+using UnkStrId_710071faf4 = UnkStringRef_710071faf4<&g_string_pool>;
+using UnkPathId_710071faf4 = UnkStringRef_710071faf4<&g_file_path_pool>;
 
 // The resource of base/core/CAsset.h, seen with a plain count: the increment may alias
 // anything (the original reloads the pointer it is about to replace after it), the decrement is

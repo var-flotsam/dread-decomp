@@ -19,6 +19,8 @@
 #include "game/UnkCountedRef_A5_b67.h"
 #include "game/UnkCounted_A5_b67.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkOffsetScratch_b65a4.h"
+#include "game/UnkPair_7100739c64.h"
 #include "game/UnkRedenkiArea.h"
 #include "game/UnkRedenkiBillboard.h"
 #include "game/UnkRedenkiGameFlags.h"
@@ -32,7 +34,6 @@
 #include "game/UnkTU2560.h"
 #include "game/UnkTU32.h"
 #include "game/UnkVec3Result.h"
-#include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -362,15 +363,6 @@ void CRedenkiSwarmControllerComponent_InitTimersAndBuildPath(UnkRedenkiStart_ovb
 
 struct UnkSwarmUpdate_b65a4;
 struct UnkParent_71007455dc;
-struct UnkObject_71002ad0dc;
-
-struct UnkRedenkiScratch_ovb0084 {
-    u8 pad_0x0[0x10];
-    u8 path[0x8];  // 0x10, the route found (an UnkRedenkiPath_ovb0084)
-    u8 pad_0x18[0x12a88 - 0x18];
-    UnkRedenkiScratch_ovb0084() { fn_71002acfe4(this); }
-    ~UnkRedenkiScratch_ovb0084() { fn_71002ad0dc(reinterpret_cast<UnkObject_71002ad0dc*>(this)); }
-};
 
 struct UnkRedenkiStateSub_ovb0084 {
     u8 pad_0x0[0x10];
@@ -418,14 +410,15 @@ check:
     UnkRedenkiCheckArea_ovb0084* area = self->mode ? self->Area(0x1b8) : self->Area(0x1b0);
     if (area && !area->Contains(point))
         return false;
-    UnkRedenkiScratch_ovb0084 scratch;
+    UnkOffsetScratch_b65a4 scratch;
     UnkParent_71007455dc* target = fn_7100739c64(reinterpret_cast<UnkSwarmUpdate_b65a4*>(self));
     if (!target)
         return false;
     CVector2D p2;
     UnkVec3Result p = fn_7100745e24(target);
     fn_710007b430(&p2, reinterpret_cast<const base::math::CVector3D*>(&p));
-    return fn_710073cbe4(reinterpret_cast<UnkRedenkiSwarm_ovb0084*>(self), &p2, point, &scratch, flag);
+    return fn_710073cbe4(reinterpret_cast<UnkRedenkiSwarm_ovb0084*>(self), &p2, point,
+                         reinterpret_cast<UnkRedenkiScratch_ovb0084*>(&scratch), flag);
 }
 
 // ---- fn_7100656238: the far check: when the target is ahead on the path by more than 1.5 times the tuned distance
@@ -436,18 +429,11 @@ struct UnkSwarmUpdate_b65a4;
 struct UnkParent_71007455dc;
 struct UnkPathPoints;
 
-// Read as one 64-bit word: the area in the low half, the index in the high half.
-struct UnkRedenkiPathPos_ovb0084 {
-    u64 bits;
-    s32 Area() const { return (s32)bits; }
-    u32 Index() const { return (u32)(bits >> 32); }
-};
-
 // The swarm's target as fn_7100739c64 gives it: its place on the path and its distance from that
 // point.
 struct UnkRedenkiTarget_ovb0084 {
     u8 pad_0x0[0x50];
-    UnkRedenkiPathPos_ovb0084 pathPos;  // 0x50
+    UnkPair_7100739c64 pathPos;  // 0x50: the area in the low half, the index in the high half
     u8 pad_0x58[0xc];
     f32 pathOffset;  // 0x64
 };
@@ -486,12 +472,12 @@ void fn_7100656238(UnkRedenkiClose_ovb0084* self) {
     bool leave = fn_710065634c(reinterpret_cast<UnkDaivoSwarm_b0012*>(self));
     UnkRedenkiTarget_ovb0084* target = reinterpret_cast<UnkRedenkiTarget_ovb0084*>(
         fn_7100739c64(reinterpret_cast<UnkSwarmUpdate_b65a4*>(self)));
-    UnkRedenkiPathPos_ovb0084 pos = target->pathPos;
-    u32 targetIndex = pos.Index();
+    UnkPair_7100739c64 pos = target->pathPos;
+    u32 targetIndex = pos.High();
     u32 index = self->pathIndex;
     if (index < targetIndex) {
         f32 distance = 3.40282347e+38f;
-        if (self->area->vf_0x28() == pos.Area()) {
+        if (self->area->vf_0x28() == pos.Low()) {
             if (self->path.count > targetIndex && self->path.count > index)
                 distance = fn_71010598e0(reinterpret_cast<UnkPathPoints*>(&self->path), targetIndex, index) -
                            target->pathOffset;
@@ -672,20 +658,20 @@ void fn_71006572f0(UnkRedenkiStates_ovb0084* self, u32 state, bool keep) {
 // ---- fn_7100658310: a route from the path's last point to `target` (fn_710073cbe4); its points after the first are added
 // to the path (fn_71010592b0, fn_7100739bdc). ----
 
-struct UnkObject_71002ad0dc;
 struct UnkMinimapPath_CMinimapData;
 
 void CFlockingSwarmControllerComponent_ComputePathPointValueIfUnset(UnkRedenkiSwarm_ovb0084* self, u32 index, UnkRedenkiPath_ovb0084* path);
 
 bool fn_7100658310(UnkRedenkiSwarm_ovb0084* self, UnkRedenkiPath_ovb0084* path, const CVector3D* target, bool flag) {
-    UnkRedenkiScratch_ovb0084 scratch;
+    UnkOffsetScratch_b65a4 scratch;
     CVector2D from;
     fn_710007b430(&from, reinterpret_cast<const CVector3D*>(path->Point(path->Count() - 1)->Position()));
     CVector2D to;
     fn_710007b430(&to, target);
-    bool found = fn_710073cbe4(self, &from, &to, &scratch, flag);
+    bool found = fn_710073cbe4(self, &from, &to, reinterpret_cast<UnkRedenkiScratch_ovb0084*>(&scratch), flag);
     if (found) {
-        UnkRedenkiPath_ovb0084* route = reinterpret_cast<UnkRedenkiPath_ovb0084*>(scratch.path);
+        // The route found.
+        UnkRedenkiPath_ovb0084* route = reinterpret_cast<UnkRedenkiPath_ovb0084*>(scratch.data + 0x10);
         for (u32 i = 1; i < route->Count(); i++) {
             fn_71010592b0(reinterpret_cast<UnkMinimapPath_CMinimapData*>(path),
                           reinterpret_cast<const CVector3D*>(route->Point(i)->Position()));

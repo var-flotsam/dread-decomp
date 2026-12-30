@@ -11,6 +11,7 @@
 #include "base/math/CVector.h"
 #include "game/CGameObject.h"
 #include "game/CNavMeshItemComponent.h"
+#include "game/UnkNavEdgeRecord.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkNavRefreshEntry.h"
@@ -186,13 +187,6 @@ bool fn_710027cc98(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVec
     return true;
 }
 
-struct UnkNavMeshEdgeCd40 {
-    u8 index;
-    u8 pad_0x1;
-    u16 neighbour;      // +0x2
-    u8 neighbour_side;  // +0x4
-};
-
 struct UnkNavMeshCd40 {
     u8 pad_0x0[0x290];
     UnkPaddedNavMeshCell* cells;  // +0x290
@@ -206,10 +200,10 @@ bool fn_710027cd40(UnkNavMesh* self, u16 cell, u8 side, bool forward, const UnkN
     if (fn_710027ce50(self, cell, side, forward, *widths, flags, limit, out_cell, out_side, start_cell, start_side))
         return true;
     auto* mesh = reinterpret_cast<UnkNavMeshCd40*>(self);
-    auto* edge = reinterpret_cast<const UnkNavMeshEdgeCd40*>(fn_71002afc34(&mesh->cells[cell].cell, &start_side));
+    auto* edge = reinterpret_cast<const UnkNavEdgeRecord*>(fn_71002afc34(&mesh->cells[cell].cell, &start_side));
     bool back = !forward;
-    if (fn_710027ce50(self, edge->neighbour, edge->neighbour_side, back, *widths, flags, limit, out_cell, out_side,
-                      edge->neighbour, edge->neighbour_side)) {
+    if (fn_710027ce50(self, edge->neighbour, edge->field_0x4, back, *widths, flags, limit, out_cell, out_side,
+                      edge->neighbour, edge->field_0x4)) {
         *out_forward = back;
         return true;
     }

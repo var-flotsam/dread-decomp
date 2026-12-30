@@ -3,7 +3,9 @@
 // the saved state and, from state 5 on, leaves the actor switched off in its end pose.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
+#include "base/UnkIdKindKey.h"
 #include "base/UnkParallelFind.h"
+#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -17,6 +19,7 @@
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2704.h"
 #include "game/navmesh/SNavMeshPath.h"
+#include "game/navmesh/UnkNavMesh_7100771064.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -40,26 +43,6 @@ struct UnkNamedObj_l770624 {
 
 struct UnkNamedHandle_l770624 : base::RefCounted {
     UnkNamedObj_l770624* object;  // 0x10
-};
-
-struct UnkMeshKey_l770624 {
-    u16 id;
-    u8 kind;
-    u8 pad_0x3;
-};
-
-struct UnkMeshEntry_l770624 {
-    UnkMeshKey_l770624* keys;
-    u32 count;
-    u8 pad_0xc[0x28 - 0xc];
-};
-static_assert(sizeof(UnkMeshEntry_l770624) == 0x28, "layout");
-
-struct UnkMeshGroups_l770624 {
-    u8 pad_0x0[0x310];
-    UnkMeshEntry_l770624* values;  // 0x310
-    CStrId* keys;
-    u32 count;
 };
 
 // The named table an emitter fills from the mesh's entry.
@@ -184,8 +167,8 @@ static inline UnkNavMeshManager* NavMeshManager() {
 }
 
 // The mesh's entry named `name`, or null.
-static inline UnkMeshEntry_l770624* FindEntry(UnkMeshGroups_l770624* mesh, const CStrId& name) {
-    UnkMeshEntry_l770624* slot = UnkParallelFindSlot(mesh, name);
+static inline base::global::CRntVector<UnkIdKindKey>* FindEntry(UnkNavMesh_7100771064* mesh, const CStrId& name) {
+    base::global::CRntVector<UnkIdKindKey>* slot = UnkParallelFindSlot(mesh, name);
     return slot != &mesh->values[mesh->count] ? slot : nullptr;
 }
 
@@ -207,17 +190,17 @@ void fn_7100770624(UnkUnit_l770624* self) {
     fn_7100771064(reinterpret_cast<UnkComponent_l771064*>(self));
 
     for (UnkEmitter_l770624 **it = self->emitters, **end = it + self->emitter_count; it != end; ++it) {
-        auto* mesh = reinterpret_cast<UnkMeshGroups_l770624*>(NavMeshManager()->navmesh);
+        auto* mesh = reinterpret_cast<UnkNavMesh_7100771064*>(NavMeshManager()->navmesh);
         UnkNamedObj_l770624* object = (*it)->Get();
         if (!mesh || !object)
             continue;
-        if (UnkMeshEntry_l770624* entry = FindEntry(mesh, (*it)->Get()->name)) {
+        if (base::global::CRntVector<UnkIdKindKey>* entry = FindEntry(mesh, (*it)->Get()->name)) {
             UnkEmitter_l770624* emitter = *it;
             emitter->table.name = emitter->Get()->name;
             (*it)->table.field_0x8 = (*it)->field_0x50;
             fn_71002b24d0(reinterpret_cast<UnkScaled370_b66a2*>(&(*it)->table), (*it)->scale);
-            for (UnkMeshKey_l770624 *key = entry->keys, *last = key + entry->count; key != last; ++key)
-                fn_71002b26fc(reinterpret_cast<UnkHashTable*>(&(*it)->table), key->id, key->kind);
+            for (const UnkIdKindKey& key : *entry)
+                fn_71002b26fc(reinterpret_cast<UnkHashTable*>(&(*it)->table), key.id, key.kind);
         }
     }
 

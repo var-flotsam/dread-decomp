@@ -11,34 +11,16 @@
 #include "game/CUsableComponent.h"
 #include "game/CWeightActivatedPlatformSmartObjectComponent.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkStateMachine_7100a09cd4.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkWeightActivatedPlatform_7100a0b86c.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkWapUsableLink_la0a2dc {
-    u8 pad_0x0[0x10];
-    UnkUsableComponent_b49a4* usable;
-};
-
-struct UnkWap_la0a2dc {
-    u8 pad_0x0[0xb8];
-    UnkWapUsableLink_la0a2dc* usable_link;  // 0xb8
-    u8 pad_0xc0[0x180 - 0xc0];
-    UnkStateMachine_7100a09cd4 machine;  // 0x180
-    u8 pad_0x230[0x570 - 0x230];
-    UnkStrIdTableValue* values;  // 0x570
-    u64* keys;
-    u32 count;
-};
-
-static_assert(__builtin_offsetof(UnkWap_la0a2dc, machine) == 0x180, "layout");
-static_assert(__builtin_offsetof(UnkWap_la0a2dc, values) == 0x570, "layout");
-
 // The index of the "Finished" property's value (one past the last when it has none).
-inline u64 FinishedIndex(const UnkWap_la0a2dc* self) {
+static inline u64 FinishedIndex(const UnkWeightActivatedPlatform_7100a0b86c* self) {
     u64 index = 0;
     u32 count = self->count;
     if (count) {
@@ -66,7 +48,7 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
 }
 
 void CWeightActivatedPlatformSmartObjectComponent_RequestState6AndClearFinished(UnkWeightPlatform_b49a4* platform) {
-    UnkWap_la0a2dc* self = reinterpret_cast<UnkWap_la0a2dc*>(platform);
+    UnkWeightActivatedPlatform_7100a0b86c* self = reinterpret_cast<UnkWeightActivatedPlatform_7100a0b86c*>(platform);
     self->machine.Request(6);
 
     UnkGameManager* manager = g_unk_7101d47310;
@@ -86,8 +68,8 @@ void CWeightActivatedPlatformSmartObjectComponent_RequestState6AndClearFinished(
         SetSectionBool(blackboard, section, reinterpret_cast<UnkPropertyName*>(&values[index].id), &finished);
     }
 
-    if (UnkWapUsableLink_la0a2dc* link = self->usable_link) {
-        if (UnkUsableComponent_b49a4* usable = link->usable)
+    if (WeakHandle* handle = self->usable_component) {
+        if (auto* usable = reinterpret_cast<UnkUsableComponent_b49a4*>(handle->target))
             fn_7100a9ffcc(usable, false);
     }
 }

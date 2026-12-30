@@ -13,7 +13,9 @@
 #include "game/CEmmyMovement.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkEmmyComponent_l545c8c.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU39.h"
@@ -37,15 +39,6 @@ __attribute__((visibility("hidden"))) extern const u64 g_unk_7101649e90[3];
 __attribute__((visibility("hidden"))) extern const u64 g_unk_7101649ea8[3];
 
 struct UnkInlineString_l545c8c;
-struct UnkEmmyOwner_l545c8c;
-
-struct UnkEmmyComponent_l545c8c {
-    u8 pad_0x0[0x30];
-    UnkEmmyOwner_l545c8c* owner;  // 0x30
-    u8 pad_0x38[0x2a60c - 0x38];
-    bool requested;  // 0x2a60c
-    bool ignoring;  // 0x2a60d
-};
 
 struct UnkEmmyDirection_l546074 {
     u8 pad_0x0[0xfc];
@@ -72,16 +65,7 @@ struct UnkEmmyAI_l546074 {
     bool stunned;                 // 0x29f26
 };
 
-struct UnkEmmyOwner_l546074 {
-    u8 pad_0x0[0x1f0];
-    void* movement;  // 0x1f0
-    u8 pad_0x1f8[0x220 - 0x1f8];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x240 - 0x228];
-    void* ai;  // 0x240
-};
-
-// The component's flags from `ignoring` (0x2a60d) on.
+// The component's flags from 0x2a60d on.
 struct UnkSearchFlags_l546074 {
     bool ignoring;  // 0x0
     bool turning;   // 0x1
@@ -90,7 +74,7 @@ struct UnkSearchFlags_l546074 {
 
 struct UnkEmmyComponent_l546074 {
     u8 pad_0x0[0x30];
-    UnkEmmyOwner_l546074* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x146c8 - 0x38];
     u64 action;  // 0x146c8
 };
@@ -126,12 +110,12 @@ inline bool Spells_l546074(const CRntString& string, const CStrId& id) {
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_7100546074(UnkEmmyComponent_l545c8c* component, UnkInlineString_l545c8c* name, bool* chase) {
     UnkEmmyComponent_l546074* self = reinterpret_cast<UnkEmmyComponent_l546074*>(component);
-    UnkSearchFlags_l546074& search = reinterpret_cast<UnkSearchFlags_l546074&>(component->ignoring);
+    UnkSearchFlags_l546074& search = reinterpret_cast<UnkSearchFlags_l546074&>(component->field_0x2a60d);
     u64& action = self->action;
-    UnkEmmyMovement_l546074* movement = AsMovement_l546074(self->owner->movement);
+    UnkEmmyMovement_l546074* movement = AsMovement_l546074(self->owner->field_0x1f0);
     u32 kind = fn_71010cc3a4(movement);
     UnkEmmyDirection_l546074* direction = kind == 1 ? &movement->direction : nullptr;
-    UnkAnimationComponent* animation = self->owner->animation;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     bool ok;
 
     UnkNavMeshCell* cell = movement->vf_0x2d0();
@@ -187,7 +171,7 @@ bool fn_7100546074(UnkEmmyComponent_l545c8c* component, UnkInlineString_l545c8c*
         }
     }
 
-    UnkEmmyAI_l546074* ai = AsEmmyAI_l546074(self->owner->ai);
+    UnkEmmyAI_l546074* ai = AsEmmyAI_l546074(self->owner->field_0x240);
     if (ai && !fn_710002fb70(ai->timer) && !ai->stunned && ok) {
         if (UnkSendAction(animation, action, 0xf4061ff25a2163d6, 0, base::global::timeline::AllLayers().bits)) {
             search.playing = true;
