@@ -4,6 +4,7 @@
 // The flag at g_unk_71726ec411 marks it done.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkMtx44_b46a2.h"
 #include "types.h"
 
@@ -11,14 +12,9 @@ struct UnkAnimActionSetsOwner;
 struct UnkActorTarget;
 struct UnkStruct_7101176ea8;
 
-struct UnkInfesterOwner_b46a2 {
-    u8 pad_0x0[0x220];
-    UnkAnimActionSetsOwner* anim;
-};
-
 struct UnkInfesterAI_b46a2 {
     u8 pad_0x0[0x30];
-    UnkInfesterOwner_b46a2* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x146e4 - 0x38];
     f32 pos[3];
 };
@@ -27,7 +23,7 @@ static bool g_unk_71726ec411 = false;
 
 void fn_71005cafa4(UnkInfesterAI_b46a2* self) {
     if (g_unk_71726ec411) return;
-    UnkAnimActionSetsOwner* anim = self->owner->anim;
+    UnkAnimActionSetsOwner* anim = static_cast<UnkAnimActionSetsOwner*>(self->owner->field_0x220);
     if (!anim) return;
     fn_710117662c(reinterpret_cast<UnkActorTarget*>(anim), 6, 0, false, false, -1.0f);
     void* entry = fn_7101176d34(reinterpret_cast<UnkStruct_7101176ea8*>(anim),

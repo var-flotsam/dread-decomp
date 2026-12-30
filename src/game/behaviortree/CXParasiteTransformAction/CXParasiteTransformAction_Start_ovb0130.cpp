@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/behaviortree/CBehavior.h"
@@ -26,14 +27,9 @@ struct UnkStringEqualsCondition_A2_b72;
 struct UnkInlineString_A2_b72;
 using UnkResolveFn_ovb0130 = bool (*)(UnkStringEqualsCondition_A2_b72*, CStrId*, UnkInlineString_A2_b72*);
 
-struct UnkXParasiteOwner_ovb0130 {
-    u8 pad_0x0[0x240];
-    ReflectedObject* ai;  // 0x240
-};
-
 struct UnkXParasiteTransform_ovb0130 {
     u8 pad_0x0[0x18];
-    UnkXParasiteOwner_ovb0130* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x10];
     CStrId target;  // 0x30
 };
@@ -45,7 +41,7 @@ struct UnkStrData_ovb0130 {
 
 void fn_71006e3fd8(UnkXParasiteTransform_ovb0130* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    ReflectedObject* o = self->owner->ai;
+    ReflectedObject* o = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (!o || !fn_710009d50c(o->refl_GetDynamicClass(), fn_71006e5f28()))
         return;
     u64 key;

@@ -7,6 +7,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CAttackComponent.h"
 #include "game/CBehaviorTreeAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU127.h"
 #include "game/UnkTU253.h"
 #include "types.h"
@@ -26,14 +27,6 @@ struct UnkNailongModel_l621e8c {
     UnkNailongModelPart_l621e8c* field_0x50;
 };
 
-struct UnkNailongOwner_l621e8c {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-    UnkNailongModel_l621e8c* field_0x228;
-    u8 pad_0x230[0x278 - 0x230];
-    void* field_0x278;
-};
-
 struct UnkNailongState_l621e8c {
     s32 field_0x0;
     u8 pad_0x4[0xc];
@@ -42,7 +35,7 @@ struct UnkNailongState_l621e8c {
 
 struct UnkNailongAI_l621e8c {
     u8 pad_0x0[0x30];
-    UnkNailongOwner_l621e8c* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x148c8 - 0x38];
     UnkNailongState_l621e8c state;
 };
@@ -70,13 +63,16 @@ u32 fn_7100621e8c(UnkNailongAI_l621e8c* self, UnkNailongMessage_l621e8c* msg) {
                 colour.y = 1.0f;
                 colour.z = 1.0f;
                 colour.w = 1.0f;
-                fn_71001c287c(self->owner->field_0x228->field_0x50->field_0x138, 0, 1, &colour, 1);
+                fn_71001c287c(static_cast<UnkNailongModel_l621e8c*>(self->owner->field_0x228)->field_0x50->field_0x138,
+                              0, 1, &colour, 1);
                 colour.w = 0.0f;
-                fn_71001436f4(reinterpret_cast<UnkStruct_71001436f4*>(self->owner->field_0x228->field_0x50), 1,
-                              &colour, 1);
+                fn_71001436f4(reinterpret_cast<UnkStruct_71001436f4*>(
+                                  static_cast<UnkNailongModel_l621e8c*>(self->owner->field_0x228)->field_0x50),
+                              1, &colour, 1);
                 break;
             default: {
-                UnkNailongModelPart_l621e8c* model = self->owner->field_0x228->field_0x50;
+                UnkNailongModelPart_l621e8c* model =
+                    static_cast<UnkNailongModel_l621e8c*>(self->owner->field_0x228)->field_0x50;
                 colour.x = 0.0f;
                 colour.y = 0.0f;
                 colour.z = 0.0f;

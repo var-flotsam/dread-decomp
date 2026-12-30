@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTUProperty.h"
 #include "game/behaviortree/CBehavior.h"
@@ -23,18 +24,13 @@ struct UnkRobotBlackboardOwner_A3_b75 {
     CBlackboard blackboard;
 };
 
-struct UnkRobotActor_A3_b75 {
-    u8 pad_0x0[0x240];
-    UnkRobotBlackboardOwner_A3_b75* field_0x240;
-};
-
 struct UnkRobotAI_A3_b75 {
     u8 pad_0x0[0x30];
-    UnkRobotActor_A3_b75* owner;
+    UnkActor* owner;
 };
 
 void fn_7100661eb8(UnkRobotAI_A3_b75* self) {
-    UnkRobotBlackboardOwner_A3_b75* o = self->owner->field_0x240;
+    UnkRobotBlackboardOwner_A3_b75* o = static_cast<UnkRobotBlackboardOwner_A3_b75*>(self->owner->field_0x240);
     if (!o)
         return;
     CBlackboard* blackboard = &o->blackboard;

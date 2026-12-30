@@ -328,14 +328,9 @@ struct UnkCooldownXDamageTables_ovb0088 {
     u8 table[8];  // 0xc78
 };
 
-struct UnkCooldownXDamageOwner_ovb0088 {
-    u8 pad_0x0[0x260];
-    void* part;  // 0x260
-};
-
 struct UnkCooldownXDamageAI_ovb0088 {
     u8 pad_0x0[0x30];
-    UnkCooldownXDamageOwner_ovb0088* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x149a0 - 0x38];
     UnkCooldownXDamageTables_ovb0088* tables;  // 0x149a0
     u8 pad_0x149a8[0xdb4 - 8];
@@ -352,7 +347,7 @@ static inline bool IsShieldable(const CStrId& id) {
 
 u32 CCooldownXBossAIComponent_ScaleGrabDamageAndCheckSource(UnkCooldownXDamageAI_ovb0088* self, UnkCooldownXDamage_ovb0088* damage) {
     u32 result = fn_71003adaf8(reinterpret_cast<UnkQuetzoaXAI_b58*>(self), reinterpret_cast<UnkQuetzoaXMessage_b58*>(damage));
-    if (self->owner->part && fn_710113d83c(self->owner->part)) {
+    if (self->owner->field_0x260 && fn_710113d83c(self->owner->field_0x260)) {
         f32 value = CDamageSourceFactor_GetFactorForDamageFlags(reinterpret_cast<UnkRobotSoldierTable_A2_b69*>(self->tables->table), damage->flags);
         fn_71008c1538(reinterpret_cast<UnkRequest*>(damage), value * damage->scale);
     }
@@ -374,22 +369,15 @@ extern char g_unk_7101649bb8[];  // the locator's name
 extern CStrId g_unk_71726d86f0 __attribute__((visibility("hidden")));
 extern void* const g_unk_71726d86f8 __attribute__((visibility("hidden")));
 
-struct UnkCooldownXBoundsOwner_ovb0088 {
-    u8 pad_0x0[0x228];
-    UnkEntity* entity;  // 0x228
-    u8 pad_0x230[0x70];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
-
 struct UnkCooldownXBoundsAI_ovb0088 {
     u8 pad_0x0[0x30];
-    UnkCooldownXBoundsOwner_ovb0088* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 void fn_71004d2cc4(UnkCooldownXBoundsAI_ovb0088* self) {
-    UnkCooldownXBoundsOwner_ovb0088* owner = self->owner;
-    UnkCollisionContainer* container = owner->collision;
-    UnkEntity* entity = owner->entity;
+    UnkActor* owner = self->owner;
+    UnkCollisionContainer* container = owner->field_0x2a0;
+    UnkEntity* entity = static_cast<UnkEntity*>(owner->field_0x228);
     if (!container || !entity)
         return;
     base::math::Matrix44 m = {};

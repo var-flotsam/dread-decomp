@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CCharClassObsydomithonAttack.h"
 #include "game/CObsydomithonAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU2702.h"
@@ -54,13 +55,6 @@ struct UnkObsydomithonAI_l629c48 : base::reflection::ReflectedObject {
 };
 static_assert(__builtin_offsetof(UnkObsydomithonAI_l629c48, check) == 0x147a8, "layout");
 
-struct UnkObsydomithonOwner_l629c48 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* anim;  // 0x220
-    u8 pad_0x228[0x240 - 0x228];
-    UnkObsydomithonAI_l629c48* ai;  // 0x240
-};
-
 struct UnkObsydomithonParams_l629c48 {
     u8 pad_0x0[0xf0];
     f32 limit;  // 0xf0
@@ -68,7 +62,7 @@ struct UnkObsydomithonParams_l629c48 {
 
 struct UnkObsydomithonAttack_l629c48 {
     void* vtable;
-    UnkObsydomithonOwner_l629c48* owner;  // 0x8
+    UnkActor* owner;  // 0x8
     u8 pad_0x10[0x28 - 0x10];
     UnkObsydomithonParams_l629c48* params;  // 0x28
     u8 pad_0x30[0x50 - 0x30];
@@ -83,9 +77,9 @@ struct UnkObsydomithonAttack_l629c48 {
 // Interrupts the attack (once per stage 2) when the value of fn_7100629368 lies strictly between -0.001 and
 // the limit and the character class is not playing a CCharClassAttackFailTrack.
 static inline void TryInterrupt_l629c48(UnkObsydomithonAttack_l629c48* self) {
-    UnkObsydomithonOwner_l629c48* owner = self->owner;
-    UnkObsydomithonAI_l629c48* ai = owner ? owner->ai : nullptr;
-    UnkAnimationComponent* anim = ai ? owner->anim : nullptr;
+    UnkActor* owner = self->owner;
+    UnkObsydomithonAI_l629c48* ai = owner ? static_cast<UnkObsydomithonAI_l629c48*>(owner->field_0x240) : nullptr;
+    UnkAnimationComponent* anim = ai ? static_cast<UnkAnimationComponent*>(owner->field_0x220) : nullptr;
     if (self->params && anim && !self->interrupted) {
         f32 value = fn_7100629368(reinterpret_cast<UnkObsydomithonAttack_b39*>(self));
         bool failing = fn_710117b348(anim, fn_7100c0d1d8());
@@ -119,7 +113,8 @@ static inline bool Play_l629c48(UnkObsydomithonAI_l629c48* ai, const CStrId* act
 
 void fn_7100629c48(UnkObsydomithonAttack_l629c48* self, f32 dt) {
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);
-    UnkObsydomithonAI_l629c48* ai = self->owner ? self->owner->ai : nullptr;
+    UnkObsydomithonAI_l629c48* ai =
+        self->owner ? static_cast<UnkObsydomithonAI_l629c48*>(self->owner->field_0x240) : nullptr;
     if (self->stage != self->next) {
         switch (self->next) {
         case 2:
@@ -155,7 +150,7 @@ void fn_7100629c48(UnkObsydomithonAttack_l629c48* self, f32 dt) {
         break;
     }
 
-    UnkObsydomithonAI_l629c48* current = self->owner->ai;
+    UnkObsydomithonAI_l629c48* current = static_cast<UnkObsydomithonAI_l629c48*>(self->owner->field_0x240);
     if (current && fn_710009d50c(current->refl_GetDynamicClass(), fn_710062c51c())) {
         if (UnkObsydomithonCheck_l629c48* check = current->check) {
             bool was = self->check_passing;

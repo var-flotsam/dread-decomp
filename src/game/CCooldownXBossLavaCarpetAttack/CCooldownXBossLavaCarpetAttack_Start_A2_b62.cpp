@@ -15,6 +15,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CCharClassTweakPlayRateTrack.h"
 #include "game/CCooldownXBossAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkTU2772.h"
 #include "game/UnkTU341.h"
@@ -52,13 +53,6 @@ struct UnkCarpetStartRef_b62a2 {
     UnkCarpetStartEntity_b62a2* entity;
 };
 
-struct UnkCarpetStartOwner_b62a2 {
-    u8 pad_0x0[0x220];
-    UnkWeakTarget* field_0x220;
-    u8 pad_0x228[0x240 - 0x228];
-    UnkCarpetStartAI_b62a2* field_0x240;
-};
-
 struct UnkCarpetStartDef_b62a2 {
     u8 pad_0x0[0x108];
     s32 count;
@@ -66,7 +60,7 @@ struct UnkCarpetStartDef_b62a2 {
 
 struct UnkCarpetStart_b62a2 {
     u8 pad_0x0[0x8];
-    UnkCarpetStartOwner_b62a2* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x58 - 0x10];
     u64 field_0x58;
     u8 pad_0x60[0x8];
@@ -92,7 +86,7 @@ void fn_71004c3664(UnkCarpetStart_b62a2* self) {
     UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_71004c5db0;
-    UnkWeakTarget* track = self->owner->field_0x220;
+    UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     if (WeakHandle* handle = self->handle.handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);
@@ -109,7 +103,7 @@ void fn_71004c3664(UnkCarpetStart_b62a2* self) {
         fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
     }
     self->field_0x58 = 0;
-    UnkCarpetStartAI_b62a2* ai = self->owner->field_0x240;
+    UnkCarpetStartAI_b62a2* ai = static_cast<UnkCarpetStartAI_b62a2*>(self->owner->field_0x240);
     if (ai && fn_710009d50c(ai->vf_0x0(), fn_71004cf318())) {
         s32 pattern =
             reinterpret_cast<CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack*>(

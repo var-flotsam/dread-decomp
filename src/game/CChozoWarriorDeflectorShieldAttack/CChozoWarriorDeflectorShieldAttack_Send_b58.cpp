@@ -10,22 +10,15 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/UnkActor.h"
 #include "game_s2/UnkSpitAttack.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
 
-struct UnkDeflectorOwner_b58 {
-    u8 pad_0x0[0x38];
-    u8 field_0x38[0x1e8];
-    void* field_0x220;
-    u8 pad_0x228[0x18];
-    base::reflection::ReflectedObject* field_0x240;
-};
-
 struct UnkDeflector_b58 {
     u8 pad_0x0[0x8];
-    UnkDeflectorOwner_b58* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x38];
     bool field_0x48;
     u8 pad_0x49[3];
@@ -35,7 +28,8 @@ struct UnkDeflector_b58 {
 // `dt` (s0) reaches the base update untouched in the original (tools/forwarded_args.py).
 void fn_7100494210(UnkDeflector_b58* self, f32 dt) {
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);
-    base::reflection::ReflectedObject* component = self->owner->field_0x240;
+    base::reflection::ReflectedObject* component =
+        static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
     if (!component || !fn_710009d50c(component->refl_GetDynamicClass(), fn_7100497f2c()))
         return;
     void* target = self->owner->field_0x220;

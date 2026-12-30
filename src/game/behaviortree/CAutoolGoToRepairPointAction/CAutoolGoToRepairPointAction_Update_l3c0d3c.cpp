@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkActor.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -122,16 +123,9 @@ struct UnkNavigation_l3c0d3c {
     UnkNavTargets_l3c0d3c* targets;  // 0xb0
 };
 
-struct UnkActor_l3c0d3c {
-    u8 pad_0x0[0x240];
-    UnkObject_l3c0d3c* ai;  // 0x240
-    u8 pad_0x248[0x298 - 0x248];
-    UnkNavigation_l3c0d3c* navigation;  // 0x298
-};
-
 struct UnkGoToRepairPoint_l3c0d3c {
     u8 pad_0x0[0x18];
-    UnkActor_l3c0d3c* actor;  // 0x18
+    UnkActor* actor;  // 0x18
     u8 pad_0x20[0x2d0 - 0x20];
     UnkRepairMachine_l3c0d3c machine;  // 0x2d0
 };
@@ -152,12 +146,12 @@ s32 fn_71003c0d3c(UnkGoToRepairPoint_l3c0d3c* self, f32 dt) {
     if (self->machine.current && self->machine.current->id == 5)
         return 5;
 
-    UnkObject_l3c0d3c* object = self->actor->ai;
+    UnkObject_l3c0d3c* object = static_cast<UnkObject_l3c0d3c*>(self->actor->field_0x240);
     if (!object)
         return 6;
     bool is_autool = fn_710009d50c(object->GetClass(), fn_71003c2a94());
     UnkAutoolAI_l3c0d3c* ai = is_autool ? static_cast<UnkAutoolAI_l3c0d3c*>(object) : nullptr;
-    UnkNavigation_l3c0d3c* navigation = self->actor->navigation;
+    UnkNavigation_l3c0d3c* navigation = static_cast<UnkNavigation_l3c0d3c*>(self->actor->field_0x298);
     if (!is_autool || !navigation)
         return 6;
     // The character class is checked but not used.
@@ -175,7 +169,7 @@ s32 fn_71003c0d3c(UnkGoToRepairPoint_l3c0d3c* self, f32 dt) {
         f32 near_distance = reinterpret_cast<const UnkAutoolTunable_l3c0d3c*>(&g_tunable_char_class_autool_ai_component)->near_distance;
         if (point->distance <= near_distance)
             params.SetSpeed(0.0f);
-        fn_71006f4b0c(self->actor->navigation, &params, 0);
+        fn_71006f4b0c(static_cast<UnkNavigation_l3c0d3c*>(self->actor->field_0x298), &params, 0);
     }
     return 2;
 }

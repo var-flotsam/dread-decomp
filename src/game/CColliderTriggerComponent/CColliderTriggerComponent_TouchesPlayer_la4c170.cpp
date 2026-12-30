@@ -4,6 +4,7 @@
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkBvhBox.h"
 #include "game/UnkCollider.h"
 #include "game/UnkColliderBounds.h"
@@ -39,13 +40,6 @@ struct UnkTriggerPlayerBody_la4c170 {
     }
 };
 
-struct UnkTriggerPlayer_la4c170 {
-    u8 pad_0x0[0x200];
-    UnkTriggerPlayerBody_la4c170* body;  // 0x200
-    u8 pad_0x208[0x98];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
-
 struct UnkColliderTrigger_la4c170 {
     u8 pad_0x0[0x58];
     UnkCollider* collider;  // 0x58
@@ -77,15 +71,14 @@ static inline UnkColliderResult TestShapes(UnkShapeTester_A5_b68* tester, void* 
 
 bool fn_7100a4c170(UnkColliderTrigger_la4c170* self, const base::global::CStrId* name,
                    f32* point) {
-    UnkTriggerPlayer_la4c170* player =
-        reinterpret_cast<UnkTriggerPlayer_la4c170*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return false;
     UnkCollider* other;
     if (!(*name == g_empty_str_id)) {
-        other = reinterpret_cast<UnkCollider*>(fn_71008640a4(player->collision, name));
+        other = reinterpret_cast<UnkCollider*>(fn_71008640a4(player->field_0x2a0, name));
     } else {
-        UnkTriggerPlayerBody_la4c170* body = player->body;
+        UnkTriggerPlayerBody_la4c170* body = reinterpret_cast<UnkTriggerPlayerBody_la4c170*>(player->field_0x200);
         if (fn_7100a5f3a8(self))
             other = body->vf_0x3a8();
         else

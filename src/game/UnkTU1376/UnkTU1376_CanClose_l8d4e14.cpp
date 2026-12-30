@@ -26,14 +26,9 @@ struct UnkDoorConfig_l8d4e14 {
     bool ignore_radius;  // 0x128
 };
 
-struct UnkDoorOwner_l8d4e14 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
-
 struct UnkDoor_l8d4e14 {
     u8 pad_0x0[0x30];
-    UnkDoorOwner_l8d4e14* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x644 - 0x38];
     s32 field_0x644;
     s32 field_0x648;
@@ -166,7 +161,7 @@ bool fn_71008d4e14(UnkDoorLife_b44a2* door) {
             return false;
     }
 
-    if (UnkCollisionContainer* collision = self->owner->collision) {
+    if (UnkCollisionContainer* collision = self->owner->field_0x2a0) {
         if (UnkCollisionObject* object = fn_71008640a4(collision, &g_unk_7172731720)) {
             UnkTree* tree = reinterpret_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
             if (Touches(tree, 0x10000000, object, UnkDoorHits_l8d4e14()))

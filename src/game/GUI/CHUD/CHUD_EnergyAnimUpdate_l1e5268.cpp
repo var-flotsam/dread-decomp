@@ -9,6 +9,7 @@
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/GUI/CLabel.h"
 #include "game/GUI/UnkListLink_l200790.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU0.h"
@@ -62,11 +63,6 @@ struct UnkPlayerLife_5268 {
     u8 pad_0x0[0x30c];
     f32 tank_energy;  // 0x30c
 };
-struct UnkPlayer_5268 {
-    u8 pad_0x0[0x1c0];
-    UnkPlayerLife_5268* life;  // 0x1c0
-};
-
 void fn_71011e3464(UnkHud_5268* hud, UnkPlayerLife_5268* life);
 
 // The energy animation.
@@ -94,7 +90,8 @@ static inline void SendEvent(UnkGuiDisplayObject* item, const char* event) {
 }
 
 void fn_71011e5268(UnkEnergyAnim_5268* self) {
-    UnkPlayerLife_5268* life = reinterpret_cast<UnkPlayer_5268*>(fn_7100dec788(g_unk_7101d47310))->life;
+    UnkPlayerLife_5268* life = reinterpret_cast<UnkPlayerLife_5268*>(
+        reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))->field_0x1c0);
     s32 tank_energy = life ? (s32)life->tank_energy : 99;
     s32 count = self->to;
     s32 energy;

@@ -13,6 +13,7 @@
 #include "game/CNavMeshItemComponent.h"
 #include "game/CScenario.h"
 #include "game/CWeightActivableMovablePlatformComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1730.h"
@@ -64,11 +65,6 @@ struct UnkWeightPlayerSub_l953638 {
     UnkWeightLinkHolder_l953638* holder;  // 0x128
 };
 
-struct UnkWeightPlayer_l953638 {
-    u8 pad_0x0[0x200];
-    UnkWeightPlayerSub_l953638* field_0x200;
-};
-
 struct UnkWeightPlatform_l953638 {
     u8 pad_0x0[0x30];
     UnkWeightOwner_l953638* owner;  // 0x30
@@ -103,10 +99,13 @@ void fn_7100953638(UnkWeightPlatform_l953638* self, f32 dt) {
         return;
     if (self->def->id.data == &g_string_pool->empty)
         return;
-    auto* player = reinterpret_cast<UnkWeightPlayer_l953638*>(fn_7100dec788(g_unk_7101d47310));
-    if (!player || !player->field_0x200 || !player->field_0x200->holder || !player->field_0x200->holder->link)
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (!player || !player->field_0x200 ||
+        !reinterpret_cast<UnkWeightPlayerSub_l953638*>(player->field_0x200)->holder ||
+        !reinterpret_cast<UnkWeightPlayerSub_l953638*>(player->field_0x200)->holder->link)
         return;
-    UnkWeightCollision_l953638* collision = player->field_0x200->holder->link->collision;
+    UnkWeightCollision_l953638* collision =
+        reinterpret_cast<UnkWeightPlayerSub_l953638*>(player->field_0x200)->holder->link->collision;
     if (!collision || !fn_710009d50c(collision->vf_0x0(), fn_710085fc44()))
         return;
     UnkWeightOwner_l953638* owner = collision->owner;

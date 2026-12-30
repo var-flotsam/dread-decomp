@@ -15,6 +15,7 @@
 #include "game/CFXComponent.h"
 #include "game/CHecathonAIComponent.h"
 #include "game/CHecathonPlanktonFXComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkSwitchObject.h"
 #include "types.h"
@@ -48,13 +49,6 @@ struct UnkHecathonEffect_ovb0131 {
     UnkHecathonFXSettings_ovb0131* settings;  // 0x160
 };
 
-struct UnkHecathonOwner_ovb0131 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x58];
-    UnkWorld* fx;  // 0x280
-};
-
 struct UnkHecathonMessage_ovb0131 {
     u8 pad_0x0[0x8];
     bool flag;  // 0x8
@@ -72,7 +66,7 @@ struct UnkHecathonMsg_ovb0131 {
     u8 pad_0x0[0x18];
     void* field_0x18;
     u8 pad_0x20[0x10];
-    UnkHecathonOwner_ovb0131* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x147c8 - 0x38];
     UnkHecathonState_ovb0131 state;  // 0x147c8
 };
@@ -92,7 +86,7 @@ u32 fn_71005abb48(UnkHecathonMsg_ovb0131* self, UnkHecathonMessage_ovb0131* msg)
     UnkHecathonState_ovb0131* state = &self->state;
     u32 result = fn_710036974c(reinterpret_cast<UnkSclawkAI_b44a2*>(self),
                                reinterpret_cast<UnkSclawkMessage_b44a2*>(msg));
-    UnkAnimationComponent* animation = self->owner->animation;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     bool flag = msg->flag;
     bool playing = fn_710117b348(animation, fn_7100c50d58());
     if (flag) {
@@ -104,7 +98,7 @@ u32 fn_71005abb48(UnkHecathonMsg_ovb0131* self, UnkHecathonMessage_ovb0131* msg)
                               base::reflection::refl_FindTyped<UnkRefl_fn_71005aad7c>(self->field_0x18)),
                           reinterpret_cast<const UnkHecathonTunable_71005abb48*>(&g_tunable_char_class_hecatho_ai_component)->field_0x28);
         }
-        UnkWorld* fx = self->owner->fx;
+        UnkWorld* fx = static_cast<UnkWorld*>(self->owner->field_0x280);
         auto* effect = reinterpret_cast<UnkHecathonEffect_ovb0131*>(fn_7101152b90(fx, StringCrc64("airexpel", 8)));
         effect = Live(fx, effect);
         state->effect_on = effect->settings->data->flag;
@@ -116,7 +110,7 @@ u32 fn_71005abb48(UnkHecathonMsg_ovb0131* self, UnkHecathonMessage_ovb0131* msg)
             fn_71005ab414(reinterpret_cast<UnkHecathonAI_b60*>(self), false);
         }
         if (state->effect_on) {
-            UnkWorld* fx = self->owner->fx;
+            UnkWorld* fx = static_cast<UnkWorld*>(self->owner->field_0x280);
             auto* effect =
                 reinterpret_cast<UnkHecathonEffect_ovb0131*>(fn_7101152b90(fx, StringCrc64("airexpel", 8)));
             if (effect)

@@ -10,6 +10,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkHandleListener.h"
@@ -33,21 +34,10 @@ struct UnkPatrolOwner_ovb0124 {
     bool field_0x13d2;
 };
 
-struct UnkPatrolActor_ovb0124 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-    u8 pad_0x68[0x218 - 0x68];
-    void* field_0x218;
-};
-
 struct UnkPatrolAction_ovb0124 {
     void** vtable;
     u8 pad_0x8[0x10];
-    UnkPatrolActor_ovb0124* actor;  // 0x18
+    UnkActor* actor;  // 0x18
     u8 pad_0x20[0x10];
     UnkPatrolOwner_ovb0124* owner;  // 0x30
     void* field_0x38;
@@ -161,10 +151,10 @@ s32 fn_7100389a84(UnkPatrolAction_ovb0124* self) {
         self->field_0x50 = false;
     TakeFlag_ovb0124(self, owner);
     if (self->field_0x50) {
-        UnkPatrolActor_ovb0124* actor = self->actor;
-        f32 ax = actor->x;
-        f32 ay = actor->y;
-        f32 az = actor->z;
+        UnkActor* actor = self->actor;
+        f32 ax = actor->field_0x44;
+        f32 ay = actor->field_0x54;
+        f32 az = actor->field_0x64;
         f32 dx = self->x - ax;
         f32 dy = self->y - ay;
         f32 dz = self->z - az;

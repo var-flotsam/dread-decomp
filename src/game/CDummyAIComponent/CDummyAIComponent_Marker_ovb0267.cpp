@@ -28,11 +28,6 @@ struct UnkDummyMarker_ovb0267 {
     UnkSceneObject* effect;
 };
 
-struct UnkDummyActor_ovb0267 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* colliders;
-};
-
 struct UnkDummyCollider_ovb0267 {
     void** vtable;
     u8 pad_0x8[0x38];
@@ -58,12 +53,12 @@ void fn_71003b1a18(UnkDummyComp_ovb0267* self, const f32* color) {
         fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(&marker->effect->field_0x8), 0);
         marker->effect = nullptr;
     }
-    UnkDummyActor_ovb0267* actor = reinterpret_cast<UnkDummyActor_ovb0267*>(self->field_0x30);
-    if (!actor->colliders)
+    UnkActor* actor = self->field_0x30;
+    if (!actor->field_0x2a0)
         return;
     static CStrId s_name("Character", true);
     auto* collider = reinterpret_cast<UnkDummyCollider_ovb0267*>(
-        fn_71008640a4(reinterpret_cast<UnkDummyActor_ovb0267*>(self->field_0x30)->colliders, &s_name));
+        fn_71008640a4(self->field_0x30->field_0x2a0, &s_name));
     if (!collider)
         return;
     if (collider->field_0x60)

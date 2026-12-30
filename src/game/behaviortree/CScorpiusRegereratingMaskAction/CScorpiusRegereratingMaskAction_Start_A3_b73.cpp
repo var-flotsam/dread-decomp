@@ -9,6 +9,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharClassTweakPlayRateTrack.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCoreXLink_A2_b73.h"
 #include "game/behaviortree/CBehavior.h"
@@ -37,14 +38,9 @@ struct UnkMaskTrack_A3_b73 {
     UnkMaskTrackKind_A3_b73* kind;
 };
 
-struct UnkMaskOwner_A3_b73 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* field_0x220;
-};
-
 struct UnkMaskStart_A3_b73 {
     u8 pad_0x0[0x18];
-    UnkMaskOwner_A3_b73* owner;
+    UnkActor* owner;
     u8 pad_0x20[0xc];
     u32 field_0x2c;
     u64 field_0x30;
@@ -67,7 +63,7 @@ static inline void UnhookTrackLink(UnkMaskStart_A3_b73* self, UnkCoreXLink_A2_b7
 
 void fn_710068ce30(UnkMaskStart_A3_b73* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    UnkWeakTarget* track = reinterpret_cast<UnkWeakTarget*>(self->owner->field_0x220);
+    UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_710068db84;
@@ -81,7 +77,8 @@ void fn_710068ce30(UnkMaskStart_A3_b73* self) {
     bool kind = t->kind->kind == 0x9f3eb4d219b29df9;
     self->field_0x30 = 0;
     self->field_0x2c = kind;
-    fn_710033187c(reinterpret_cast<PropertyBag*>(self->owner->field_0x220->field_0x80),
-                                *reinterpret_cast<const base::global::CStrId*>(g_unk_7172703bd8), 1.0f);
+    fn_710033187c(
+        reinterpret_cast<PropertyBag*>(static_cast<UnkAnimationComponent*>(self->owner->field_0x220)->field_0x80),
+        *reinterpret_cast<const base::global::CStrId*>(g_unk_7172703bd8), 1.0f);
     reinterpret_cast<UnkMaskTunable_A3_b73*>(&g_tunable_char_class_tweak_play_rate_track)->field_0xac = 1.0f;
 }

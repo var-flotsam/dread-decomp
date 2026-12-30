@@ -32,16 +32,9 @@ struct UnkEvacTimeline_b61;
 
 struct UnkFootstepStatic_b45a2;
 
-struct UnkFootstepOwner_A5_b63 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0x2a0 - 0x48];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
-
 struct UnkFootstepPlatform_A5_b63 {
     u8 pad_0x0[0x30];
-    UnkFootstepOwner_A5_b63* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x50 - 0x38];
     u8 source[0x28];  // 0x50
     u32 state;        // 0x78
@@ -78,9 +71,10 @@ void fn_71007e7c08(UnkFootstepPlatform_A5_b63* self) {
             fn_7100a2cb7c(timeline, &g_unk_710164ab58, &mask.id, false, -1.0f);
         }
     }
-    if (UnkCollisionContainer* collision = self->owner->collision) {
+    if (UnkCollisionContainer* collision = self->owner->field_0x2a0) {
         Resolve_A5_b63(self);
-        f32 dx = static_cast<UnkCountedFootstep_A5_b63*>(self->handle.ptr)->field_0x10->field_0x44 - self->owner->x;
+        f32 dx =
+            static_cast<UnkCountedFootstep_A5_b63*>(self->handle.ptr)->field_0x10->field_0x44 - self->owner->field_0x44;
         if (auto* a = fn_71008640a4(collision, reinterpret_cast<const base::global::CStrId*>(&g_unk_717271fae0)))
             fn_7100d35a98(reinterpret_cast<UnkEntry*>(a), !(dx > 0.0f));
         if (auto* b = fn_71008640a4(collision, reinterpret_cast<const base::global::CStrId*>(&g_unk_717271fad8)))

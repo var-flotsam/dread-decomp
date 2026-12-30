@@ -94,16 +94,9 @@ struct UnkShakernautState_sna {
     f32 value;  // 0x1480c
 };
 
-struct UnkShakernautActor_sna {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0x210];
-    void* field_0x258;
-};
-
 struct UnkShakernautAI_sna {
     u8 pad_0x0[0x30];
-    UnkShakernautActor_sna* actor;  // 0x30
+    UnkActor* actor;  // 0x30
     u8 pad_0x38[7];
     bool field_0x3f;
     u8 pad_0x40[0x147f8 - 0x40];
@@ -117,14 +110,14 @@ void fn_71006b0e98(UnkShakernautAI_sna* self) {
     fn_71010c424c(reinterpret_cast<UnkParent*>(self));
     if (!fn_7101136308(self->actor->field_0x258)) {
         UnkShakernautState_sna* state = &self->state;
-        UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->actor));
+        UnkActor* target = fn_7100d7c990(self->actor);
         u32 mode;
         if (target && target->field_0x208 && fn_71009e12d0(target->field_0x208)) {
             mode = 2;
         } else if (!self->field_0x3f) {
             mode = 2;
         } else {
-            f32 dx = __builtin_fabsf(self->actor->x - reinterpret_cast<UnkShakernautActor_sna*>(target)->x);
+            f32 dx = __builtin_fabsf(self->actor->field_0x44 - target->field_0x44);
             if (dx < state->params->near_range)
                 mode = state->value >= state->params->threshold ? 2 : 1;
             else
@@ -145,21 +138,16 @@ struct UnkEnemyMovement_sna {
     }
 };
 
-struct UnkShakernautActor2_sna {
-    u8 pad_0x0[0x1f0];
-    UnkEnemyMovement_sna* movement;  // 0x1f0
-};
-
 struct UnkShakernautAI2_sna {
     u8 pad_0x0[0x30];
-    UnkShakernautActor2_sna* actor;  // 0x30
+    UnkActor* actor;  // 0x30
 };
 
 bool fn_71006b1f04(UnkShakernautAI2_sna* self) {
-    UnkEnemyMovement_sna* movement = self->actor->movement;
+    UnkEnemyMovement_sna* movement = static_cast<UnkEnemyMovement_sna*>(self->actor->field_0x1f0);
     if (movement && fn_710009d50c(movement->vf_0x0(), fn_71010c74e0()) && fn_71010cc3a4(movement) == 1) {
         f32 limit = movement->limit;
-        UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->actor));
+        UnkActor* target = fn_7100d7c990(self->actor);
         base::math::CVector2D p;
         UnkActorPosition pos = fn_7100d7b7a8(target);
         fn_710007b430(&p, reinterpret_cast<const base::math::CVector3D*>(&pos));

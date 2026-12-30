@@ -14,6 +14,7 @@
 #include "game/UnkGameManager.h"
 #include "reflected/CCharClassCooldownXBossDeathActionTrack.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -32,14 +33,9 @@ struct UnkMlogMessage_l4d2fc4 {
     UnkMlogMessage_l4d2fc4(CStrId t) : kind(0), text(t) {}
 };
 
-struct UnkCooldownXDefeatOwner_l4d2fc4 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct UnkCooldownXDefeatAI_l4d2fc4 {
     u8 pad_0x0[0x30];
-    UnkCooldownXDefeatOwner_l4d2fc4* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x157ff];
     bool skip_death_track;  // 0x15837
     u8 damage[0x10];        // 0x15838
@@ -56,18 +52,18 @@ void fn_71004d2fc4(UnkCooldownXDefeatAI_l4d2fc4* self, void* arg) {
     fn_71003aea40(reinterpret_cast<UnkBossAIComponent*>(self), arg);
     fn_7100400364(reinterpret_cast<UnkWeaponDamage_ovb0054*>(self->damage),
                   static_cast<const UnkWeaponDamage_ovb0054*>(arg));
-    if (self->owner->animation && !self->skip_death_track) {
+    if (self->owner->field_0x220 && !self->skip_death_track) {
         u64 hash = 0xd99849d4ae9273c3;
         UnkTrackQuery query;
         query.cls = CCharClassCooldownXBossDeathActionTrack::refl_GetClass();
         query.result = nullptr;
         query.value = -1.0f;
-        fn_710117b08c(self->owner->animation, &query);
+        fn_710117b08c(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), &query);
         if (query.result && static_cast<CCharClassCooldownXBossDeathActionTrack*>(query.result)->sAction.data !=
                                 &g_string_pool->empty)
             hash = static_cast<CCharClassCooldownXBossDeathActionTrack*>(query.result)->sAction.data->Key();
         // Sends the hash with mode 0 to the character class; done when it was taken.
-        if (UnkSendAction(self->owner->animation, hash, 0xf4061ff25a2163d6, 0,
+        if (UnkSendAction(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), hash, 0xf4061ff25a2163d6, 0,
                           base::global::timeline::AllLayers().bits))
             return;
     }

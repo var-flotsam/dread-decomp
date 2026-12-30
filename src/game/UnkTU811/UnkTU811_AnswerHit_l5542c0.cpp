@@ -8,6 +8,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CGrabComponent.h"
 #include "game/CHeatableShieldComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
@@ -51,15 +52,6 @@ struct UnkDamageParams_l5542c0 {
     f32 field_0x50;
 };
 
-struct UnkDamageOwner_l5542c0 {
-    u8 pad_0x0[0x1b8];
-    UnkDamageParams_l5542c0* params;      // 0x1b8
-    u8 pad_0x1c0[0x60];
-    UnkStruct_710117af10* animation;      // 0x220
-    u8 pad_0x228[0x38];
-    void* grab;                           // 0x260
-};
-
 struct UnkWeakRef_l5542c0 {
     u8 pad_0x0[0x10];
     void* target;  // 0x10
@@ -86,7 +78,7 @@ struct UnkEmmyRecord_l5542c0 {
 
 struct UnkEmmyAI_l5542c0 {
     u8 pad_0x0[0x30];
-    UnkDamageOwner_l5542c0* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14b40 - 0x38];
     UnkEmmyRecord_l5542c0 record;   // 0x14b40
     u8 pad_0x14b9c[0x27720 - 0x14b40 - sizeof(UnkEmmyRecord_l5542c0)];
@@ -124,12 +116,13 @@ static inline bool PlaysCounterWin(UnkEmmyAI_l5542c0* self) {
             __cxa_guard_release(&statics.guard);
         }
     }
-    return CAnimationComponent_IsPlayingActionNameContaining(self->owner->animation,
-                         reinterpret_cast<UnkCls_710117af10**>(&statics.win), false);
+    return CAnimationComponent_IsPlayingActionNameContaining(
+        static_cast<UnkStruct_710117af10*>(self->owner->field_0x220),
+        reinterpret_cast<UnkCls_710117af10**>(&statics.win), false);
 }
 
 u32 fn_71005542c0(UnkEmmyAI_l5542c0* self, UnkDamageEvent_l5542c0* event) {
-    if (!fn_7100d7bea0(reinterpret_cast<UnkActor*>(self->owner), 1))
+    if (!fn_7100d7bea0(self->owner, 1))
         return 1;
 
     UnkEmmyRecord_l5542c0* record = &self->record;
@@ -151,12 +144,13 @@ u32 fn_71005542c0(UnkEmmyAI_l5542c0* self, UnkDamageEvent_l5542c0* event) {
                     result = 1;
                     break;
                 case 1:
-                    if (self->owner->grab && fn_710113d83c(self->owner->grab)) {
+                    if (self->owner->field_0x260 && fn_710113d83c(self->owner->field_0x260)) {
                         result = 6;
                         break;
                     }
                     if (event->flags & 0x400)
-                        fn_71008c1538(reinterpret_cast<UnkRequest*>(event), self->owner->params->field_0x50);
+                        fn_71008c1538(reinterpret_cast<UnkRequest*>(event),
+                                      static_cast<UnkDamageParams_l5542c0*>(self->owner->field_0x1b8)->field_0x50);
                     result = 0;
                     break;
                 }

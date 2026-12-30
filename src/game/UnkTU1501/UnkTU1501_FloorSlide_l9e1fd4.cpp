@@ -8,6 +8,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CInventoryComponent.h"
 #include "game/CMovementComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -68,13 +69,6 @@ struct UnkSlideSettings_l9e1fd4 {
     bool field_0x79;
 };
 
-struct UnkSlideOwner_l9e1fd4 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x48];
-    UnkInventory* inventory;  // 0x270
-};
-
 struct UnkSlideState_l9e1fd4 {
     u8 pad_0x0[0x10];
     s32 field_0x10;
@@ -95,7 +89,7 @@ struct UnkSlideFlags_l9e1fd4 {
 // The movement, with the fields the floor slide reads.
 struct UnkSlideMovement_l9e1fd4 {
     u8 pad_0x0[0x30];
-    UnkSlideOwner_l9e1fd4* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x1dc - 0x38];
     f32 speed;  // 0x1dc
     u8 pad_0x1e0[0x2cf8 - 0x1e0];
@@ -126,9 +120,9 @@ static inline UnkGroundPlayer_b52* Ground_l9e1fd4(UnkSlideMovement_l9e1fd4* self
 }
 
 // Asks the owner's animation for a track, when there is one to ask.
-static inline void FindTrack_l9e1fd4(UnkSlideOwner_l9e1fd4* owner, UnkTrackQuery* query) {
-    if (owner && owner->animation)
-        fn_710117b08c(owner->animation, query);
+static inline void FindTrack_l9e1fd4(UnkActor* owner, UnkTrackQuery* query) {
+    if (owner && owner->field_0x220)
+        fn_710117b08c(static_cast<UnkAnimationComponent*>(owner->field_0x220), query);
 }
 
 static inline bool HasSources_l9e1fd4(const UnkTrackQuery& query) {
@@ -145,7 +139,7 @@ static inline bool IsNearZero_l9e1fd4(f32 value) {
 
 bool fn_71009e1fd4(UnkGroundPlayer_b52* player) {
     UnkSlideMovement_l9e1fd4* self = reinterpret_cast<UnkSlideMovement_l9e1fd4*>(player);
-    if (UnkInventory* inventory = self->owner->inventory) {
+    if (UnkInventory* inventory = self->owner->field_0x270) {
         if (!fn_71011428bc(inventory, GetQualifiedId_l9e1fd4(g_unk_717275aa18)))
             return false;
     }
@@ -195,12 +189,13 @@ bool fn_71009e1fd4(UnkGroundPlayer_b52* player) {
             reinterpret_cast<UnkTrackRecord_ovb0082*>(tweak.result)->vf_0x18(&params.request);
         } else {
             f32 speed = self->speed;
-            if (!IsNearZero_l9e1fd4(speed) && speed < 0.0f &&!IsSpinJumping_l9e1fd4(self->owner->animation))
+            if (!IsNearZero_l9e1fd4(speed) && speed < 0.0f &&
+                !IsSpinJumping_l9e1fd4(static_cast<UnkAnimationComponent*>(self->owner->field_0x220)))
                 params.request.action = 0x7b802df06f4c5ee9;
             else
                 params.request.action = 0x20ee4036297fa79b;
         }
-        if (IsSpinJumping_l9e1fd4(self->owner->animation)) {
+        if (IsSpinJumping_l9e1fd4(static_cast<UnkAnimationComponent*>(self->owner->field_0x220))) {
             params.request.start = {kAnimTimeAbsolute, kAnimTimeFrames, 3.0f};
             params.request.time = g_action_blend_time_zero;
         }

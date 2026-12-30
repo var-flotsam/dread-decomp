@@ -8,6 +8,7 @@
 #include "base/math/CVector.h"
 #include "game/CAnimationComponent.h"
 #include "game/CAutclastChargeAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkFxObjectVtable_ovb0041.h"
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkModelManager.h"
@@ -24,21 +25,16 @@
 struct UnkShakernautCtrl_b53;
 // As src/game/CPoisonFlyAIComponent/CPoisonFlyAIComponent_Invoke.cpp declares it.
 
-struct UnkShkOwner_ovb0041 {
-    u8 pad_0x0[0x220];
-    UnkShakernautCtrl_b53* ctrl;  // 0x220
-};
-
 struct UnkShkAI_ovb0041 {
     u8 pad_0x0[0x30];
-    UnkShkOwner_ovb0041* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14804 - 0x38];
     s32 mode;  // 0x14804
 };
 
 void fn_71006ae194(UnkShkAI_ovb0041* self) {
     fn_71010ff2b8(reinterpret_cast<char*>(self));
-    UnkShakernautCtrl_b53* ctrl = self->owner->ctrl;
+    UnkShakernautCtrl_b53* ctrl = static_cast<UnkShakernautCtrl_b53*>(self->owner->field_0x220);
     if (self->mode == 0) {
         UnkShakernautId_b53 a;
         a.value = 4;

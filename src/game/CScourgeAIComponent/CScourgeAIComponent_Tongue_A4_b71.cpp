@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CFrozenComponent.h"
 #include "game/CTentacle.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBroadphaseObject.h"
 #include "types.h"
@@ -30,24 +31,17 @@ struct UnkScourgeTongue_A4_b71 {
     f32 z;            // 0x654
 };
 
-struct UnkScourgeOwner_A4_b71 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* cls;  // 0x220
-    u8 pad_0x228[0x2c8 - 0x228];
-    void* field_0x2c8;  // 0x2c8
-};
-
 struct UnkScourgeAI_A4_b71 {
     u8 pad_0x0[0x30];
-    UnkScourgeOwner_A4_b71* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14738 - 0x38];
     UnkScourgeTongue_A4_b71* tongue;  // 0x14738
 };
 
 void fn_71006a052c(UnkScourgeAI_A4_b71* self) {
-    UnkScourgeOwner_A4_b71* owner = self->owner;
+    UnkActor* owner = self->owner;
     UnkScourgeTongue_A4_b71** slot = &self->tongue;
-    UnkAnimationComponent* cls = owner->cls;
+    UnkAnimationComponent* cls = static_cast<UnkAnimationComponent*>(owner->field_0x220);
     UnkScourgeTongue_A4_b71* tongue = *slot;
     if (!cls || !tongue)
         return;
@@ -61,7 +55,7 @@ void fn_71006a052c(UnkScourgeAI_A4_b71* self) {
     } else {
         UnkScourgeTongue_A4_b71* t = *slot;
         u8* target = t->target;
-        UnkScourgeOwner_A4_b71* o = self->owner;
+        UnkActor* o = self->owner;
         CVector2D p;
         CVector3D v = {t->x, t->y, t->z};
         fn_710007b430(&p, &v);

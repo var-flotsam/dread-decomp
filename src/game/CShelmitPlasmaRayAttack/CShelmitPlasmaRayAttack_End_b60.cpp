@@ -12,6 +12,7 @@
 #include "game/CCollisionComponent.h"
 #include "game/CFXComponent.h"
 #include "game/CShelmitPlasmaRayAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkBox3.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkSwitchObject.h"
@@ -49,18 +50,9 @@ struct UnkPlasmaRayEffect_b60a4 {
     u8 id;
 };
 
-struct UnkPlasmaRayOwner_b60a4 {
-    u8 pad_0x0[0x280];
-    UnkWorld* world;
-    u8 pad_0x288[0x2a0 - 0x288];
-    UnkCollisionContainer* collision;
-    u8 pad_0x2a8[0x2e8 - 0x2a8];
-    UnkTimelineComponent* timeline;
-};
-
 struct UnkPlasmaRayAttack_b60a4 {
     u8 pad_0x0[0x8];
-    UnkPlasmaRayOwner_b60a4* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x58 - 0x10];
     UnkSwitchObject* field_0x58;
     UnkSwitchObject* field_0x60;
@@ -74,13 +66,13 @@ static inline bool Active_b60a4(UnkSwitchObject* p) {
 }
 
 void CShelmitPlasmaRayAttack_RemovePlasmaRayColliderAndEffects(UnkPlasmaRayAttack_b60a4* self) {
-    UnkPlasmaRayOwner_b60a4* owner = self->owner;
-    if (!owner || !owner->collision)
+    UnkActor* owner = self->owner;
+    if (!owner || !owner->field_0x2a0)
         return;
-    UnkTimelineComponent* timeline = owner->timeline;
-    UnkWorld* world = owner->world;
+    UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(owner->field_0x2e8);
+    UnkWorld* world = static_cast<UnkWorld*>(owner->field_0x280);
     UnkCollisionObject* collider = fn_71008640a4(
-        owner->collision, reinterpret_cast<const base::global::CStrId*>(g_unk_7172706938));
+        owner->field_0x2a0, reinterpret_cast<const base::global::CStrId*>(g_unk_7172706938));
     if (!collider)
         return;
     if (timeline && !fn_7100a2cfe8(timeline, reinterpret_cast<const u64*>(&g_unk_710164a700))) {
@@ -113,8 +105,8 @@ void CShelmitPlasmaRayAttack_RemovePlasmaRayColliderAndEffects(UnkPlasmaRayAttac
             }
         }
     }
-    if (UnkPlasmaRayOwner_b60a4* o = self->owner) {
-        if (UnkCollisionContainer* collision = o->collision) {
+    if (UnkActor* o = self->owner) {
+        if (UnkCollisionContainer* collision = o->field_0x2a0) {
             if (UnkCollisionObject* c = fn_71008640a4(
                     collision, reinterpret_cast<const base::global::CStrId*>(g_unk_7172706938)))
                 fn_7100863e04(collision, c);

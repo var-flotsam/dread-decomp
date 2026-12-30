@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/UnkParams.h"
@@ -11,17 +12,9 @@
 
 struct UnkStruct_0x68;
 
-struct UnkIdleNavigationOwner {
-    u8 pad_0x0[0x218];
-    void* ai;  // 0x218
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x70];
-    void* navigation;  // 0x298
-};
-
 struct UnkInIdleNavigationAction {
     u8 pad_0x0[0x18];
-    UnkIdleNavigationOwner* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x10];
     void* navigation;  // 0x30
     bool ai_ready;  // 0x38
@@ -30,11 +23,11 @@ struct UnkInIdleNavigationAction {
 
 void fn_710038a590(UnkInIdleNavigationAction* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    UnkIdleNavigationOwner* owner = self->owner;
-    self->navigation = owner->navigation;
+    UnkActor* owner = self->owner;
+    self->navigation = owner->field_0x298;
     if (!self->navigation)
         return;
-    void* ai = owner->ai;
+    void* ai = owner->field_0x218;
     if (ai && fn_71010cc3a4(ai) == 4) {
         self->ai_ready = true;
     } else {
@@ -51,7 +44,7 @@ void fn_710038a590(UnkInIdleNavigationAction* self) {
         *reinterpret_cast<u16*>(&params.pad_0x38) = 0x101;
         fn_71006f4b0c(self->navigation, &params, 1);
     }
-    UnkAnimationComponent* animation = self->owner->animation;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (animation && fn_710117b348(animation, fn_7100d2b3a8()))
         self->turning = true;
     else

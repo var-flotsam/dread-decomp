@@ -7,6 +7,7 @@
 #include "game/CDropterAIComponent.h"
 #include "game/CFXComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU252.h"
@@ -38,18 +39,6 @@ struct UnkDropterEffectHolder_l4ec714 {
     UnkSceneObjectSub* object;  // 0x130
 };
 
-struct UnkDropterOwner_l4ec714 {
-    u8 pad_0x0[0x220];
-    void* animation;  // 0x220
-    UnkFlagTarget* flagTarget;  // 0x228
-    u8 pad_0x230[0x280 - 0x230];
-    UnkWorld* effects;  // 0x280
-    u8 pad_0x288[0x2a0 - 0x288];
-    UnkStruct_7100861148* collision;  // 0x2a0
-    u8 pad_0x2a8[0x2e8 - 0x2a8];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
 struct UnkDropterBlock_l4ec714 {
     UnkDropterConfig_l4ec714* config;  // 0x0
     u8 pad_0x8[0x12c - 0x8];
@@ -64,7 +53,7 @@ struct UnkDropterBlock_l4ec714 {
 
 struct UnkDropterSelf_l4ec714 {
     u8 pad_0x0[0x30];
-    UnkDropterOwner_l4ec714* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14738 - 0x38];
     UnkDropterBlock_l4ec714 block;  // 0x14738
 };
@@ -80,37 +69,37 @@ void fn_71004ec714(UnkDropterSelf_l4ec714* self, u32 state) {
         base::reflection::UnkReflTypeIdArg tmask;
         base::reflection::UnkReflTypeIdArg mode;
         base::reflection::UnkReflTypeIdArg mask;
-        void* animation = self->owner->animation;
+        void* animation = self->owner->field_0x220;
         mode.id = 2;
         mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0xedd258757f06a48dull, 0xf4061ff25a2163d6ull,
                                               &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
-        UnkTimelineComponent* timeline = self->owner->timeline;
+        UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
         tmask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_7101649cc8, &tmask.id, false, -1.0f);
-        fn_710114fe8c(self->owner->effects, 0x1865cf2096e1d55dull, 1, 0);
+        fn_710114fe8c(static_cast<UnkWorld*>(self->owner->field_0x280), 0x1865cf2096e1d55dull, 1, 0);
         break;
     }
     case 3:
         block->value = 0;
-        fn_710114fe8c(self->owner->effects, 0x1865cf2096e1d55dull, 0, 0);
+        fn_710114fe8c(static_cast<UnkWorld*>(self->owner->field_0x280), 0x1865cf2096e1d55dull, 0, 0);
         break;
     case 1: {
-        UnkWorld* effects = self->owner->effects;
+        UnkWorld* effects = static_cast<UnkWorld*>(self->owner->field_0x280);
         fn_710114fe8c(effects, 0x1865cf2096e1d55dull, 0, 0);
         fn_710114fe8c(effects, 0xb1fd954dc1d337abull, 0, 0);
         fn_71004eddc8(self);
         block->value = block->config->stateValue3;
-        UnkTimelineComponent* timeline = self->owner->timeline;
+        UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
         base::reflection::UnkReflTypeIdArg tmask;
         tmask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_7101649cd0, &tmask.id, false, -1.0f);
         fn_7100a2b7b8(timeline, &g_unk_7101649cc8);
-        if (UnkFlagTarget* target = self->owner->flagTarget) {
+        if (UnkFlagTarget* target = static_cast<UnkFlagTarget*>(self->owner->field_0x228)) {
             fn_7101172780(target, reinterpret_cast<const char*>(&g_unk_7101649cc0));
             fn_7101172780(target, reinterpret_cast<const char*>(&g_unk_7101649cb8));
         }
-        fn_7100861148(self->owner->collision);
+        fn_7100861148(reinterpret_cast<UnkStruct_7100861148*>(self->owner->field_0x2a0));
         break;
     }
     case 2:

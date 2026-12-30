@@ -215,16 +215,9 @@ UnkCloneNode_b0143* fn_71011161c8(UnkCloneNode_b0143* src) {
 
 bool fn_71009745f0(void*);
 
-struct UnkMoveOwner_b0143 {
-    u8 pad_0x0[0x1f0];
-    base::reflection::ReflectedObject* field_0x1f0;
-    u8 pad_0x1f8[0x20];
-    void* field_0x218;
-};
-
 struct UnkMoveSelf_b0143 {
     u8 pad_0x0[0x30];
-    UnkMoveOwner_b0143* owner;
+    UnkActor* owner;
 };
 
 bool fn_7101110cb0(UnkMoveSelf_b0143* self) {
@@ -233,7 +226,8 @@ bool fn_7101110cb0(UnkMoveSelf_b0143* self) {
         if (fn_71010cc3a4(animation) == 4)
             return true;
     }
-    base::reflection::ReflectedObject* object = self->owner->field_0x1f0;
+    base::reflection::ReflectedObject* object =
+        static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x1f0);
     if (!object)
         return false;
     if (fn_710009d50c(object->refl_GetDynamicClass(), fn_71009b57c4()))
@@ -267,16 +261,9 @@ bool fn_71010faac0(UnkTrackSelf_b0143* self) {
     return false;
 }
 
-struct UnkTrackOwner2_b0143 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* field_0x220;
-    u8 pad_0x228[0x30];
-    void* field_0x258;
-};
-
 struct UnkTrackSelf2_b0143 {
     u8 pad_0x0[0x30];
-    UnkTrackOwner2_b0143* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x2a];
     bool field_0x62;
 };
@@ -287,17 +274,17 @@ bool fn_7101110268(UnkTrackSelf2_b0143* self) {
         if (fn_7101136308(target))
             return false;
     }
-    UnkAnimationComponent* cls = self->owner->field_0x220;
+    UnkAnimationComponent* cls = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!cls)
         return false;
     if (fn_710117b348(cls, fn_7100cf3508()))
         return false;
-    cls = self->owner->field_0x220;
+    cls = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!cls)
         return false;
     if (fn_710117b348(cls, fn_7100d253f8()))
         return false;
-    cls = self->owner->field_0x220;
+    cls = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!cls)
         return false;
     return !fn_710117b348(cls, fn_7100c34568());
@@ -385,14 +372,9 @@ struct UnkComponent;
 struct UnkRinkaControl_ruc;
 struct UnkPart;
 
-struct UnkEffectOwner_b0143 {
-    u8 pad_0x0[0x280];
-    UnkObject* effects;  // 0x280
-};
-
 struct UnkEffectSelf_b0143 {
     u8 pad_0x0[0x30];
-    UnkEffectOwner_b0143* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x1764];
     u8 field_0x179c;
 };
@@ -406,7 +388,7 @@ void fn_710110cc04(UnkEffectSelf_b0143* self, bool both) {
     if (!self->field_0x179c)
         return;
     self->field_0x179c = 0;
-    UnkObject* effects = self->owner->effects;
+    UnkObject* effects = static_cast<UnkObject*>(self->owner->field_0x280);
     auto* component = reinterpret_cast<UnkEffectComponent_b0143*>(fn_7101152b90(reinterpret_cast<UnkWorld*>(effects),
                                                                                 reinterpret_cast<const base::global::StringPoolEntry*>(g_unk_7172a062e0)->string.key));
     if (!component)
@@ -484,11 +466,6 @@ struct UnkBoundsHolder_b0143 {
     UnkBoundsPart_b0143* field_0x3c0;
 };
 
-struct UnkBoundsOwner_b0143 {
-    u8 pad_0x0[0x218];
-    UnkBoundsHolder_b0143* field_0x218;
-};
-
 struct UnkBoundsShift_b0143 {
     u8 pad_0x0[0x3a4];
     f32 field_0x3a4;
@@ -497,14 +474,14 @@ struct UnkBoundsShift_b0143 {
 
 struct UnkBoundsSelf_b0143 {
     u8 pad_0x0[0x30];
-    UnkBoundsOwner_b0143* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x15d8];
     UnkBoundsShift_b0143* field_0x1610;
 };
 
 UnkVec2_b0143 fn_710110f254(UnkBoundsSelf_b0143* self) {
     UnkVec2_b0143 result;
-    UnkBoundsHolder_b0143* holder = self->owner->field_0x218;
+    UnkBoundsHolder_b0143* holder = static_cast<UnkBoundsHolder_b0143*>(self->owner->field_0x218);
     UnkBoundsPart_b0143* part = nullptr;
     if (holder) {
         part = holder->field_0x3c0;

@@ -16,6 +16,7 @@
 #include "game/GUI/CHUD.h"
 #include "game/GUI/CLabel.h"
 #include "game/GUI/UnkListLink_l200790.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -253,11 +254,6 @@ struct UnkLife_l1e3ff0 {
 };
 static_assert(__builtin_offsetof(UnkLife_l1e3ff0, tanks) == 0x314, "layout");
 
-struct UnkHudPlayer_l1e3ff0 {
-    u8 pad_0x0[0x1c0];
-    UnkLife_l1e3ff0* life;  // 0x1c0
-};
-
 // A callback bound to the HUD, registered in a set of the player's life while `set` is not null.
 struct UnkLifeListener_l1e3ff0 {
     void* set;
@@ -348,8 +344,8 @@ bool fn_71011e3ff0(UnkHud_l1e3ff0* self) {
     self->children_shown = false;
     self->hidden = false;
 
-    if (auto* player = reinterpret_cast<UnkHudPlayer_l1e3ff0*>(fn_7100dec788(g_unk_7101d47310))) {
-        if (UnkLife_l1e3ff0* life = player->life) {
+    if (auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))) {
+        if (UnkLife_l1e3ff0* life = reinterpret_cast<UnkLife_l1e3ff0*>(player->field_0x1c0)) {
             s32 tanks = static_cast<s32>(life->current / life->tank_size);
             if (tanks < 0)
                 tanks = 0;

@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 struct UnkEmmyPatrolAI_b0058 {
@@ -16,18 +17,13 @@ struct UnkEmmyPatrolAI_b0058 {
     f32 field_0x149e8;
 };
 
-struct UnkEmmyPatrolOwner_b0058 {
-    u8 pad_0x0[0x240];
-    UnkEmmyPatrolAI_b0058* ai;
-};
-
 struct UnkEmmyPatrolAction_b0058 {
     u8 pad_0x0[0x18];
-    UnkEmmyPatrolOwner_b0058* owner;
+    UnkActor* owner;
 };
 
 f32 fn_7100514474(UnkEmmyPatrolAction_b0058* self) {
-    UnkEmmyPatrolAI_b0058* ai = self->owner->ai;
+    UnkEmmyPatrolAI_b0058* ai = static_cast<UnkEmmyPatrolAI_b0058*>(self->owner->field_0x240);
     UnkEmmyPatrolAI_b0058* emmy = nullptr;
     if (ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
         emmy = ai;

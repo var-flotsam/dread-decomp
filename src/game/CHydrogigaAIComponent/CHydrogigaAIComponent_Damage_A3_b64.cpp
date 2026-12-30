@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCollisionComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
@@ -30,19 +31,14 @@ struct UnkHydrogigaRequest_A3_b64 {
     u32 field_0xc8;
 };
 
-struct UnkHydrogigaOwner2_A3_b64 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* collision;
-};
-
 struct UnkHydrogigaAI2_A3_b64 {
     u8 pad_0x0[0x30];
-    UnkHydrogigaOwner2_A3_b64* owner;
+    UnkActor* owner;
 };
 
 void fn_71005c05b0(UnkHydrogigaAI2_A3_b64* self, void* arg, UnkHydrogigaRequest_A3_b64* request) {
     fn_7101105c90(reinterpret_cast<UnkKraidAI2*>(self), arg, reinterpret_cast<UnkKraidRequest*>(request));
-    UnkCollisionContainer* collision = self->owner->collision;
+    UnkCollisionContainer* collision = self->owner->field_0x2a0;
     CStrId name(collision ? *fn_7100864018(collision, request->source) : base::global::CStrId::Empty());
     CStrId id(request->source ? request->source->id : base::global::CStrId::Empty());
     const bool name_is_1 = name == g_unk_71726eb430[1];

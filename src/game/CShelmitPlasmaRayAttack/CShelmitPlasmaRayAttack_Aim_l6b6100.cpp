@@ -6,6 +6,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/CShelmitPlasmaRayAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
@@ -107,24 +108,9 @@ struct UnkRayMovement_l6b6100 {
     u32 mask;  // 0x3c8
 };
 
-struct UnkRayOwner_l6b6100 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-    u8 pad_0x68[0x1b0];
-    UnkRayMovement_l6b6100* movement;  // 0x218
-    u8 pad_0x220[0x8];
-    void* model;  // 0x228
-    u8 pad_0x230[0x70];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
-
 struct UnkRayAttack_l6b6100 {
     u8 pad_0x0[0x8];
-    UnkRayOwner_l6b6100* owner;  // 0x8
+    UnkActor* owner;  // 0x8
 };
 
 inline CVector3D Add_l6b6100(const CVector3D& a, const CVector3D& b) {
@@ -137,15 +123,15 @@ inline CVector2D Add_l6b6100(const CVector2D& a, const CVector2D& b) {
     return r;
 }
 
-inline CVector3D Pos_l6b6100(const UnkRayOwner_l6b6100* owner) {
-    CVector3D pos = {owner->x, owner->y, owner->z};
+inline CVector3D Pos_l6b6100(const UnkActor* owner) {
+    CVector3D pos = {owner->field_0x44, owner->field_0x54, owner->field_0x64};
     return pos;
 }
 
 // Moves the position to where the owner's model puts it, when it has one.
-inline void AdjustToModel_l6b6100(UnkRayOwner_l6b6100* owner, CVector3D* pos) {
-    if (owner && owner->model)
-        fn_710117364c(owner->model, &g_unk_710164a708, reinterpret_cast<UnkGrappleAnswer_b50*>(pos));
+inline void AdjustToModel_l6b6100(UnkActor* owner, CVector3D* pos) {
+    if (owner && owner->field_0x228)
+        fn_710117364c(owner->field_0x228, &g_unk_710164a708, reinterpret_cast<UnkGrappleAnswer_b50*>(pos));
 }
 
 // The long segment straight down from `pos`.
@@ -169,11 +155,11 @@ inline void SetSegment_l6b6100(UnkRayShape_l6b6100* shape, CVector2D from, CVect
 
 UnkRayCollider_ovb0126* fn_71006b6100(UnkRayAttack_ovb0126* attack) {
     UnkRayAttack_l6b6100* self = reinterpret_cast<UnkRayAttack_l6b6100*>(attack);
-    UnkRayOwner_l6b6100* owner = self->owner;
-    if (!owner || !owner->collision)
+    UnkActor* owner = self->owner;
+    if (!owner || !owner->field_0x2a0)
         return nullptr;
     UnkRayColliderObj_l6b6100* collider = reinterpret_cast<UnkRayColliderObj_l6b6100*>(fn_71008640a4(
-        owner->collision, reinterpret_cast<const base::global::CStrId*>(g_unk_7172706938)));
+        owner->field_0x2a0, reinterpret_cast<const base::global::CStrId*>(g_unk_7172706938)));
     if (!collider)
         return nullptr;
 
@@ -181,8 +167,8 @@ UnkRayCollider_ovb0126* fn_71006b6100(UnkRayAttack_ovb0126* attack) {
     UnkGameManagerSub_0x608* collision = g_unk_7101d47310->field_0x608;
     UnkTree* tree = collision ? static_cast<UnkTree*>(collision->field_0x820) : nullptr;
     if (tree) {
-        UnkRayOwner_l6b6100* owner = self->owner;
-        u32 mask = owner->movement->mask;
+        UnkActor* owner = self->owner;
+        u32 mask = static_cast<UnkRayMovement_l6b6100*>(owner->field_0x218)->mask;
         UnkRayQuery_l6b6100 query;
         CVector3D pos = Add_l6b6100(Pos_l6b6100(owner), CVector3D{0.0f, -50.0f, 0.0f});
         AdjustToModel_l6b6100(owner, &pos);

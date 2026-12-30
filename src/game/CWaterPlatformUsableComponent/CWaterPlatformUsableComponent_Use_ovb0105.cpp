@@ -12,6 +12,7 @@
 #include "game/CActorComponent.h"
 #include "game/CUsableComponent.h"
 #include "game/CWaterPlatformUsableComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkDropterMatrix_ovb0132.h"
 #include "game/UnkRenderManager.h"
@@ -43,14 +44,9 @@ struct UnkWaterPlatformCollider_b0105 {
     UnkWaterPlatformShape_b0105* shape;  // 0x158
 };
 
-struct UnkWaterPlatformOwner_b0105 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
-
 struct UnkWaterPlatformUsable_b0105 {
     u8 pad_0x0[0x30];
-    UnkWaterPlatformOwner_b0105* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x504];
     base::math::Vector3 position;  // 0x53c
     f32 height;  // 0x548
@@ -66,7 +62,7 @@ static_assert(__builtin_offsetof(UnkWaterPlatformUsable_b0105, bounds) == 0x608,
 void fn_7100aa54c0(UnkWaterPlatformUsable_b0105* self) {
     fn_710024facc(reinterpret_cast<UnkSmBase_b60*>(self));
     auto* body = reinterpret_cast<UnkWaterPlatformCollider_b0105*>(
-        fn_71008640a4(self->owner->collision, &g_unk_71727537e8[0]));
+        fn_71008640a4(self->owner->field_0x2a0, &g_unk_71727537e8[0]));
     auto* xform =
         reinterpret_cast<UnkDropterMatrix_ovb0132* (*)(UnkWaterPlatformCollider_b0105*)>(body->vtable[0x70 / 8])(body);
     self->position = base::math::Vector3(xform->x, xform->y, xform->z);
@@ -75,7 +71,7 @@ void fn_7100aa54c0(UnkWaterPlatformUsable_b0105* self) {
     self->height = size.y;
     self->field_0x5bc = self->field_0x558;
     auto* area = reinterpret_cast<UnkWaterPlatformCollider_b0105*>(
-        fn_71008640a4(self->owner->collision, &g_unk_71727537e8[1]));
+        fn_71008640a4(self->owner->field_0x2a0, &g_unk_71727537e8[1]));
     if (area) {
         if (area->dirty)
             reinterpret_cast<void (*)(UnkWaterPlatformCollider_b0105*)>(area->vtable[0x98 / 8])(area);

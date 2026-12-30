@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU134.h"
 #include "game/behaviortree/CBehavior.h"
@@ -24,14 +25,9 @@ struct UnkEmissionPart_b49 {
     u8 id;
 };
 
-struct UnkEmissionOwner_b49 {
-    u8 pad_0x0[0x280];
-    UnkWorld* world;
-};
-
 struct UnkParticleEnableEmission_b49 {
     u8 pad_0x0[0x18];
-    UnkEmissionOwner_b49* owner;
+    UnkActor* owner;
     u8 pad_0x20[0x10];
     CStrId name;
     bool enable;
@@ -46,7 +42,7 @@ void CParticleEnableEmission_FindFXAndSetEmission(UnkParticleEnableEmission_b49*
     self->done = false;
     if (self->name.data == &g_string_pool->empty || !self->owner)
         return;
-    UnkWorld* world = self->owner->world;
+    UnkWorld* world = static_cast<UnkWorld*>(self->owner->field_0x280);
     if (!world)
         return;
     u64 hash = self->name.data->Key();

@@ -10,6 +10,7 @@
 #include "game/CComponent.h"
 #include "game/CFXComponent.h"
 #include "game/GetScaledBoneChainMatrixById.h"
+#include "game/UnkActor.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU133.h"
 #include "game/UnkTU134.h"
@@ -55,14 +56,9 @@ struct UnkLandState_l48ee3c {
     f32 duration;               // 0x8a4
 };
 
-struct UnkLandOwner_l48ee3c {
-    u8 pad_0x0[0x280];
-    UnkWorld* world;  // 0x280
-};
-
 struct UnkChozoWarriorXAI_l48ee3c {
     u8 pad_0x0[0x30];
-    UnkLandOwner_l48ee3c* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14c58 - 0x38];
     UnkLandState_l48ee3c land;  // 0x14c58
 };
@@ -94,7 +90,7 @@ static inline bool IsPresent(UnkLandEnd_l48ee3c* end) { return end && end->actor
 void fn_710048ee3c(UnkChozoWarriorXAI_l48ee3c* self, f32 dt) {
     fn_71010c424c(reinterpret_cast<UnkParent*>(self));
 
-    UnkWorld* world = self->owner->world;
+    UnkWorld* world = static_cast<UnkWorld*>(self->owner->field_0x280);
     if (!world)
         return;
     UnkSwitchObject* leftBeam = PartOf<fn_710114e680>(world, 0x89f328dc37ac167bull);

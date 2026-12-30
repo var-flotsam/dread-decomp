@@ -10,6 +10,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassAttackComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkDamageRequest_71008c0c74.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1370.h"
@@ -100,15 +101,6 @@ struct UnkSpikeState {
     bool field_0x3a8;
 };
 
-struct UnkSpikePlayer {
-    u8 pad_0x0[0x1b8];
-    UnkSpikeDamageTarget* field_0x1b8;
-    u8 pad_0x1c0[0x38];
-    UnkSpikeState* field_0x1f8;
-    u8 pad_0x200[0x8];
-    UnkSpikeMovement* field_0x208;
-};
-
 struct UnkKraidSpikePlatform {
     u8 pad_0x0[0x30];
     void* entity;  // 0x30
@@ -121,8 +113,8 @@ struct UnkKraidSpikePlatform {
 extern CStrId g_unk_71726f4628 __attribute__((visibility("hidden")));
 bool fn_7100952694();
 
-static inline bool GrabsPlatform(UnkSpikePlayer* player, UnkKraidSpikePlatform* self) {
-    if (UnkSpikeMovement* movement = player->field_0x208)
+static inline bool GrabsPlatform(UnkActor* player, UnkKraidSpikePlatform* self) {
+    if (UnkSpikeMovement* movement = static_cast<UnkSpikeMovement*>(player->field_0x208))
         if (UnkSpikeGrabRecord* grab = movement->grab)
             if (UnkSpikeGrabLink* link = grab->link)
                 if (ReflectedObject* obj = link->object)
@@ -142,16 +134,16 @@ bool CKraidSpikeMovablePlatformComponent_TryDamagePlayer(UnkKraidSpikePlatform* 
     if (fn_7100952694())
         return result;
     result = false;
-    UnkSpikePlayer* player = reinterpret_cast<UnkSpikePlayer*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player || GrabsPlatform(player, self))
         return result;
-    if (self->field_0x26c > 0.0f || player->field_0x1f8->field_0x3a8) {
+    if (self->field_0x26c > 0.0f || static_cast<UnkSpikeState*>(player->field_0x1f8)->field_0x3a8) {
         if (player->field_0x1b8) {
             UnkDamageRequest_71008c0c74 request;
             fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
                           reinterpret_cast<const UnkTunable_7100608cd4*>(&g_tunable_char_class_attack_component)->field_0x28c);
             request.damage_id() = g_unk_71726f4628;
-            result = player->field_0x1b8->vf_0x188(&request) == 1;
+            result = static_cast<UnkSpikeDamageTarget*>(player->field_0x1b8)->vf_0x188(&request) == 1;
         }
     } else {
         self->field_0x269 = true;

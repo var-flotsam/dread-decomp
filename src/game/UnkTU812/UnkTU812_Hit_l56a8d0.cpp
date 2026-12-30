@@ -68,18 +68,9 @@ struct UnkScene_l56a8d0 {
     s32 mode;  // 0x70
 };
 
-struct UnkEmmyOwner_l56a8d0 {
-    u8 pad_0x0[0x1b8];
-    UnkScene_l56a8d0* scene;  // 0x1b8
-    u8 pad_0x1c0[0x80];
-    UnkEmmyAI_l56a8d0* ai;  // 0x240
-    u8 pad_0x248[0x18];
-    void* grab;  // 0x260
-};
-
 struct UnkEmmyAttack_l56a8d0 {
     u8 pad_0x0[0x30];
-    UnkEmmyOwner_l56a8d0* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 struct UnkHitInfo_l56a8d0 {
@@ -129,7 +120,7 @@ static inline const CRntString& StringOf(const CStrId& id) {
 
 s32 fn_710056a8d0(UnkEmmyAttack_l56a8d0* self, UnkTarget_l56a8d0* target, UnkHitInfo_l56a8d0* info, void* a,
                   void* b) {
-    if (fn_710113d83c(self->owner->grab))
+    if (fn_710113d83c(self->owner->field_0x260))
         return 6;
     if (!fn_7100df5c38(g_unk_7101d47310, target)) {
         info->state = 2;
@@ -139,10 +130,10 @@ s32 fn_710056a8d0(UnkEmmyAttack_l56a8d0* self, UnkTarget_l56a8d0* target, UnkHit
         return 6;
     if (target->life && fn_7101167340(target->life))
         return 6;
-    UnkEmmyOwner_l56a8d0* owner = self->owner;
-    if (owner->scene && owner->scene->mode == 2)
+    UnkActor* owner = self->owner;
+    if (owner->field_0x1b8 && static_cast<UnkScene_l56a8d0*>(owner->field_0x1b8)->mode == 2)
         return 6;
-    UnkEmmyAI_l56a8d0* ai = owner->ai;
+    UnkEmmyAI_l56a8d0* ai = static_cast<UnkEmmyAI_l56a8d0*>(owner->field_0x240);
     // The original asks for the class and ignores the answer (what is left of a checked cast).
     IsA<fn_710053b934>(ai);
     UnkEmmyMode_l56a8d0* mode = ai->state->modes->current;
@@ -160,7 +151,7 @@ s32 fn_710056a8d0(UnkEmmyAttack_l56a8d0* self, UnkTarget_l56a8d0* target, UnkHit
     bool ok;
     {
         // The query an attack check takes: built by fn_71002c6f80 from the actor and the parameters.
-        UnkObject_71002c6f80 query(reinterpret_cast<UnkActor*>(self->owner), ai->attack_params);
+        UnkObject_71002c6f80 query(self->owner, ai->attack_params);
         ok = CAttack_vf_0x58(attack, &query, 0);
     }
     if (ok)

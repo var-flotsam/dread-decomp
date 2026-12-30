@@ -7,6 +7,7 @@
 #include "game/UnkCountedObject_7100774318.h"
 #include "game/UnkGameManager.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkActor.h"
 #include "game/UnkObject_7100774b24.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1376.h"
@@ -26,11 +27,6 @@ struct UnkUnitLock_l774d84 {
 struct UnkPlayerInfo_l774d84 {
     u8 pad_0x0[0x7b9];
     u8 flag;
-};
-
-struct UnkPlayerView_l774d84 {
-    u8 pad_0x0[0x200];
-    UnkPlayerInfo_l774d84* info;
 };
 
 static inline void RequestState_l774d84(base::StateMachine* self, s32 id) {
@@ -91,8 +87,8 @@ void fn_7100774d84(UnkUnit_l774d84* self_) {
         fn_71008d498c(reinterpret_cast<UnkDoorLife_b44a2*>(lock), 0, 1, 0);
         return;
     }
-    UnkPlayerView_l774d84* player = reinterpret_cast<UnkPlayerView_l774d84*>(fn_7100dec788(g_unk_7101d47310));
-    if (!player || !player->info || player->info->flag)
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (!player || !player->field_0x200 || reinterpret_cast<UnkPlayerInfo_l774d84*>(player->field_0x200)->flag)
         return;
     RequestState_l774d84(&self->machine, 4);
     if (self->field_0x720) {

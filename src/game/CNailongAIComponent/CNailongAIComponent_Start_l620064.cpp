@@ -14,6 +14,7 @@
 #include "base/math/CVector4D.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkMtx44_b46a2.h"
 #include "game/UnkTU127.h"
@@ -157,12 +158,6 @@ struct UnkNailongRender_l620064 {
     UnkNailongMesh_l620064* mesh;  // 0x50
 };
 
-struct UnkNailongOwner_l620064 {
-    u8 pad_0x0[0x220];
-    void* animation;                   // 0x220
-    UnkNailongRender_l620064* render;  // 0x228
-};
-
 // The attack's definitions, one per kind of enemy, each with the bounds of the wait.
 struct UnkNailongDef_l620064 {
     u8 pad_0x0[0xf0];
@@ -224,7 +219,7 @@ struct UnkNailongState_l620064 {
 
 struct UnkNailongAI_l620064 {
     u8 pad_0x0[0x30];
-    UnkNailongOwner_l620064* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x146e8 - 0x38];
     UnkNailongAttack_l620064 attack;  // 0x146e8
     u8 pad_0x14848[0x14848 - 0x146e8 - sizeof(UnkNailongAttack_l620064)];
@@ -263,7 +258,7 @@ void fn_7100620064(UnkNailongAI_l620064* self) {
 
     UnkNailongAttack_l620064* attack = &self->attack;
     attack->field_0x150 = 0;
-    if (void* animation = self->owner->animation) {
+    if (void* animation = self->owner->field_0x220) {
         void* pose = fn_7101176d34(static_cast<UnkStruct_7101176ea8*>(animation),
                                    reinterpret_cast<void*>(0xe0917ab859ec05b5));
         if (pose) {
@@ -291,15 +286,15 @@ void fn_7100620064(UnkNailongAI_l620064* self) {
 
     if (attack->side == 1) {
         state->direction = 1.0f;
-        UnkSendAction(self->owner->animation, 0x8cb3854fff886ed4, 0xf4061ff25a2163d6, 2,
+        UnkSendAction(self->owner->field_0x220, 0x8cb3854fff886ed4, 0xf4061ff25a2163d6, 2,
                       base::global::timeline::AllLayers().bits);
     } else if (attack->side == 0) {
         state->direction = -1.0f;
-        UnkSendAction(self->owner->animation, 0x89dd56ad066a4a93, 0xf4061ff25a2163d6, 2,
+        UnkSendAction(self->owner->field_0x220, 0x89dd56ad066a4a93, 0xf4061ff25a2163d6, 2,
                       base::global::timeline::AllLayers().bits);
     } else {
         state->direction = 1.0f;
-        UnkSendAction(self->owner->animation, 0xe2ea001660c8ac66, 0xf4061ff25a2163d6, 2,
+        UnkSendAction(self->owner->field_0x220, 0xe2ea001660c8ac66, 0xf4061ff25a2163d6, 2,
                       base::global::timeline::AllLayers().bits);
     }
 
@@ -322,10 +317,11 @@ void fn_7100620064(UnkNailongAI_l620064* self) {
     state->field_0x7d = false;
     if (state->kind == 2) {
         UnkVector4D colour(1.0f, 1.0f, 1.0f, 1.0f);
-        fn_71001c287c(self->owner->render->mesh->target, 0, 1, &colour, 1);
+        fn_71001c287c(static_cast<UnkNailongRender_l620064*>(self->owner->field_0x228)->mesh->target, 0, 1, &colour, 1);
         colour.w = 0.0f;
-        SetColour(self->owner->render->mesh, 1, colour);
+        SetColour(static_cast<UnkNailongRender_l620064*>(self->owner->field_0x228)->mesh, 1, colour);
     } else {
-        SetColour(self->owner->render->mesh, 0, UnkVector4D(0.0f, 0.0f, 0.0f, 1.0f));
+        SetColour(static_cast<UnkNailongRender_l620064*>(self->owner->field_0x228)->mesh, 0,
+                  UnkVector4D(0.0f, 0.0f, 0.0f, 1.0f));
     }
 }

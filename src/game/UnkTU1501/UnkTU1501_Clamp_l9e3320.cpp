@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "game/MovementStep.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkSamusSettings.h"
@@ -27,15 +28,10 @@ struct UnkMsg_l9e3320 {
     ~UnkMsg_l9e3320() { fn_7100287954(reinterpret_cast<UnkMsg_b152*>(this)); }
 };
 
-struct UnkOwner_l9e3320 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct UnkMovement_l9e3320 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkOwner_l9e3320* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 
     void vf_0x2e8(UnkMsg_l9e3320* msg, void* a, void* b, void* c) {
         reinterpret_cast<void (*)(UnkMovement_l9e3320*, UnkMsg_l9e3320*, void*, void*, void*)>(vtable[0x2e8 / 8])(
@@ -46,17 +42,17 @@ struct UnkMovement_l9e3320 {
 struct UnkVelocity_l9e3320;
 
 static inline bool AnyPlaying(UnkMovement_l9e3320* self) {
-    return fn_710117ae38(self->owner->animation, 0x58b21e9778e2956dull, false) ||
-           fn_710117ae38(self->owner->animation, 0x865a58178567e4f7ull, false) ||
-           fn_710117ae38(self->owner->animation, 0x93c0fb74bf1f5e37ull, false) ||
-           fn_710117ae38(self->owner->animation, 0x62197662a106179full, false);
+    return fn_710117ae38(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), 0x58b21e9778e2956dull, false) ||
+           fn_710117ae38(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), 0x865a58178567e4f7ull, false) ||
+           fn_710117ae38(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), 0x93c0fb74bf1f5e37ull, false) ||
+           fn_710117ae38(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), 0x62197662a106179full, false);
 }
 
 void fn_71009e3320(UnkMovement_l9e3320* self, UnkVelocity_l9e3320* velocity) {
     auto* step = reinterpret_cast<MovementStep*>(velocity);
     if (!(g_tunable_samus_movement.field_0x74 > 38.5f))
         return;
-    if (!self->owner->animation)
+    if (!self->owner->field_0x220)
         return;
     if (!AnyPlaying(self))
         return;
@@ -67,13 +63,14 @@ void fn_71009e3320(UnkMovement_l9e3320* self, UnkVelocity_l9e3320* velocity) {
         return;
 
     const u64 key = 0xf4061ff25a2163d6ull;
-    UnkTimeline* timeline = static_cast<UnkTimeline*>(fn_7101177d2c(self->owner->animation, key));
+    UnkTimeline* timeline =
+        static_cast<UnkTimeline*>(fn_7101177d2c(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), key));
     if (!timeline)
         return;
 
     UnkStruct_71007142e8 motion;
     fn_71007142e8(&motion);
-    f32 from = fn_7101177ea0(self->owner->animation, key);
+    f32 from = fn_7101177ea0(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), key);
     f32 to = timeline->frame_count;
     UnkMotionTracks* tracks = timeline->tracks;
     UnkFlags_71007142e8 flags = UnkFlagsAll_71007142e8();

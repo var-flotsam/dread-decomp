@@ -2,6 +2,7 @@
 // record the owner's navigation is on and where the owner is.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkKind.h"
 #include "game/UnkSource.h"
 #include "types.h"
@@ -27,13 +28,6 @@ struct UnkPathRecord_l110fcc {
     bool IsKind(s32 kind) const { return entry && entry->kind && entry->kind->field_0x10 == kind; }
 };
 
-struct UnkOwner_l110fcc {
-    u8 pad_0x0[0x1f0];
-    UnkSource* source;  // 0x1f0
-    u8 pad_0x1f8[0xa0];
-    UnkNavigation* navigation;  // 0x298
-};
-
 static inline void Keep(UnkCopy& out, const UnkPathItem_l110fcc* item, const UnkSource* source) {
     out.field_0x0 = item->id;
     u64 low = source->field_0x40;
@@ -45,9 +39,9 @@ static inline void Keep(UnkCopy& out, const UnkPathItem_l110fcc* item, const Unk
 void fn_7101110fcc(UnkAIComponent* self, u32 state) {
     if (state != 4 && state != 2)
         return;
-    UnkOwner_l110fcc* owner = reinterpret_cast<UnkOwner_l110fcc*>(self->field_0x30);
-    UnkNavigation* navigation = owner->navigation;
-    UnkSource* source = owner->source;
+    UnkActor* owner = self->field_0x30;
+    UnkNavigation* navigation = static_cast<UnkNavigation*>(owner->field_0x298);
+    UnkSource* source = static_cast<UnkSource*>(owner->field_0x1f0);
     if (!navigation || !source)
         return;
     UnkPathRecord_l110fcc* record = static_cast<UnkPathRecord_l110fcc*>(navigation->field_0xb0);

@@ -6,6 +6,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/navmesh/CNavMesh.h"
@@ -28,14 +29,9 @@ struct UnkMovement_l55ae70 {
     UnkMovementVtable_l55ae70* vtable;
 };
 
-struct UnkEntity_l55ae70 {
-    u8 pad_0x0[0x1f0];
-    UnkMovement_l55ae70* movement;  // +0x1f0
-};
-
 struct UnkEmmyAI_l55ae70 {
     u8 pad_0x0[0x30];
-    UnkEntity_l55ae70* entity;  // +0x30
+    UnkActor* entity;  // +0x30
 };
 
 static inline UnkNavMeshManager* NavMeshManager_l55ae70() {
@@ -89,7 +85,7 @@ void fn_710055ae70(UnkEmmyAI_l55ae70* self, u16 cell, u8 side, bool forward, f32
 
     u16 next_cell = 0xffff;
     u8 next_side = 0xff;
-    UnkMovement_l55ae70* movement = self->entity->movement;
+    UnkMovement_l55ae70* movement = static_cast<UnkMovement_l55ae70*>(self->entity->field_0x1f0);
     if (!movement || !IsEnemyMovement(movement))
         return;
     CVector2D limits = {90.0f, 90.0f};

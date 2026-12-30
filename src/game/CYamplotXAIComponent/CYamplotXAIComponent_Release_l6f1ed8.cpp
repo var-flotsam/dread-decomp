@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CMovementComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkMovementVec_71010d08d4.h"
 #include "game/UnkYamplotId_l6f1ed8.h"
@@ -26,14 +27,9 @@ struct UnkYamplotTarget_l6f1ed8 {
     u32 field_0x208;
 };
 
-struct UnkYamplotOwner_l6f1ed8 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* field_0x220;
-};
-
 struct UnkYamplot_l6f1ed8 {
     u8 pad_0x0[0x30];
-    UnkYamplotOwner_l6f1ed8* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x14758 - 0x38];
     u8 field_0x14758;
     u8 pad_0x14759[9];
@@ -47,7 +43,7 @@ static inline void Release(UnkYamplotTarget_l6f1ed8* target) {
 }
 
 void fn_71006f1ed8(UnkYamplot_l6f1ed8* self, UnkYamplotTarget_l6f1ed8* target) {
-    UnkAnimationComponent* anim = self->owner->field_0x220;
+    UnkAnimationComponent* anim = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if ((anim != nullptr) & (self->field_0x14762 != 0)) {
         UnkYamplotId_l6f1ed8 id(*reinterpret_cast<const UnkYamplotId_l6f1ed8*>(fn_7101177ae8(anim, 0xf4061ff25a2163d6)));
         if (reinterpret_cast<const UnkStringEntry_l6f1ed8*>(id.data)->hash == 0x56b5846baf59688c) {

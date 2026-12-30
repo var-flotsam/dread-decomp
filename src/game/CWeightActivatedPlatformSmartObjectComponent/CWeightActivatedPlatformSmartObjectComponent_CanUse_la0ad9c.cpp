@@ -8,6 +8,7 @@
 #include "game/CInputComponent.h"
 #include "game/CUsableComponent.h"
 #include "game/CWeightActivatedPlatformSmartObjectComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1428.h"
 #include "game/UnkTU2553.h"
@@ -30,15 +31,6 @@ struct UnkWapHandle_la0ad9c {
 struct UnkWapManager_la0ad9c {
     u8 pad_0x0[0x29a0];
     UnkWapHandle_la0ad9c* handle;
-};
-
-struct UnkWapPlayer_la0ad9c {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* input;
-    u8 pad_0x1e0[0x210 - 0x1e0];
-    void* field_0x210;
-    u8 pad_0x218[0x220 - 0x218];
-    UnkAnimationComponent* animation;
 };
 
 struct UnkWapLink_la0ad9c {
@@ -70,16 +62,16 @@ bool fn_7100a0ad9c(UnkPlatformUpdate_A5_b76* platform) {
     if ((holder == current) & (self->action.data != &g_string_pool->empty))
         fn_7100df31b8(g_unk_7101d47310, true, false, 2, CStrId(base::global::CStrId::Empty()), false);
 
-    auto* player = reinterpret_cast<UnkWapPlayer_la0ad9c*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     UnkSmartObjectUserA* user = nullptr;
     if (self->link && self->link->object)
         user = fn_71007cfd8c(self->link->object);
-    UnkAnimationComponent* animation = player ? player->animation : nullptr;
+    UnkAnimationComponent* animation = player ? static_cast<UnkAnimationComponent*>(player->field_0x220) : nullptr;
     if (holder != current && user && animation && fn_710117ad58(animation))
         return fn_7100aa1098(reinterpret_cast<UnkUsable_A5_b73*>(user), reinterpret_cast<UnkWeakTarget*>(player));
 
-    if (!fn_710087238c(player->input)) {
-        UnkInputComponent* input = player->input;
+    if (!fn_710087238c(static_cast<UnkInputComponent*>(player->field_0x1d8))) {
+        UnkInputComponent* input = static_cast<UnkInputComponent*>(player->field_0x1d8);
         f32 time = fn_7101178134(animation, self->track) + 0.1f;
         fn_71008724b4(time, input, &g_unk_7172743570, false);
         if (player->field_0x210)

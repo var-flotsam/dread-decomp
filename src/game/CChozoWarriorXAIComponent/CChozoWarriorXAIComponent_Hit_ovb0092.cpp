@@ -14,6 +14,7 @@
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/CChozoWarriorAIComponent.h"
 #include "game/CChozoWarriorXAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkManager_71726af468.h"
 #include "types.h"
 
@@ -46,14 +47,9 @@ struct UnkWarriorXPlayer_ovb0092 {
     ReflectedObject* attack;  // 0x1a0
 };
 
-struct UnkWarriorXOwner_ovb0092 {
-    u8 pad_0x0[0x278];
-    UnkWarriorXPlayer_ovb0092* player;  // 0x278
-};
-
 struct UnkWarriorXAI_ovb0092 {
     u8 pad_0x0[0x30];
-    UnkWarriorXOwner_ovb0092* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14d98];
     u8 entry[8];                      // 0x14dd0
 };
@@ -62,15 +58,16 @@ static_assert(__builtin_offsetof(UnkWarriorXAI_ovb0092, entry) == 0x14dd0, "layo
 void fn_710048f3c4(UnkWarriorXAI_ovb0092* self, f32 dt) {
     fn_71004990ac(reinterpret_cast<UnkChozoWarriorAI_l4990ac*>(self), dt);
     if (fn_7100da9260(Manager_ovb0092()) != 0.0f) {
-        UnkWarriorXPlayer_ovb0092* player = self->owner->player;
+        UnkWarriorXPlayer_ovb0092* player = reinterpret_cast<UnkWarriorXPlayer_ovb0092*>(self->owner->field_0x278);
         bool grabbing = false;
         if (ReflectedObject* attack = player->attack)
             grabbing = fn_710009d50c(attack->refl_GetDynamicClass(), fn_7100486188());
         if (player && !grabbing) {
             fn_710048ecbc(reinterpret_cast<UnkSelf_710048ecbc*>(self));
-            self->owner->player->vf_0x178();
-            fn_7101134420(reinterpret_cast<UnkCommanderPlayer_b67a2*>(self->owner->player), self->entry, 0, 0,
-                          nullptr, -1.0f);
+            reinterpret_cast<UnkWarriorXPlayer_ovb0092*>(self->owner->field_0x278)->vf_0x178();
+            fn_7101134420(reinterpret_cast<UnkCommanderPlayer_b67a2*>(
+                              reinterpret_cast<UnkWarriorXPlayer_ovb0092*>(self->owner->field_0x278)),
+                          self->entry, 0, 0, nullptr, -1.0f);
         }
         fn_7100da928c(Manager_ovb0092());
     }

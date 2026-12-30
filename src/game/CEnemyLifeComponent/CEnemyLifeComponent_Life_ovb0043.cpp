@@ -12,6 +12,7 @@
 #include "game/CFrozenComponent.h"
 #include "game/CLifeComponent.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
+#include "game/UnkActor.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkFxRenderObject_b49a3.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -54,14 +55,9 @@ struct UnkEnemyLifeRequest_ovb0043 {
     f32 damage;  // 0xf8
 };
 
-struct UnkEnemyLifeActor_ovb0043 {
-    u8 pad_0x0[0x2c8];
-    void* frostbite;  // 0x2c8
-};
-
 struct UnkEnemyLifeComponent_ovb0043 {
     u8 pad_0x0[0x30];
-    UnkEnemyLifeActor_ovb0043* actor;  // 0x30
+    UnkActor* actor;  // 0x30
 };
 
 u32 fn_710116046c(UnkEnemyLifeComponent_ovb0043* self, UnkEnemyLifeRequest_ovb0043* request);
@@ -71,7 +67,7 @@ u32 fn_710116046c(UnkEnemyLifeComponent_ovb0043* self, UnkEnemyLifeRequest_ovb00
 u32 fn_710115bd60(UnkEnemyLifeComponent_ovb0043* self, UnkEnemyLifeRequest_ovb0043* request) {
     u32 result = fn_710116046c(self, request);
     if (request->damage == 0.0f) {
-        if (void* frostbite = self->actor->frostbite) {
+        if (void* frostbite = self->actor->field_0x2c8) {
             if (fn_71007fb280(static_cast<UnkFrostbiteComponent*>(frostbite),
                               reinterpret_cast<UnkFrostbiteRequest*>(request)))
                 result = 1;
@@ -122,14 +118,9 @@ struct UnkEnemyLifeAI_ovb0043 {
     VTable* vtable;
 };
 
-struct UnkEnemyLifeActorAI_ovb0043 {
-    u8 pad_0x0[0x240];
-    UnkEnemyLifeAI_ovb0043* ai;  // 0x240
-};
-
 struct UnkEnemyLifeComponentAI_ovb0043 {
     u8 pad_0x0[0x30];
-    UnkEnemyLifeActorAI_ovb0043* actor;  // 0x30
+    UnkActor* actor;  // 0x30
 };
 
 u32 fn_7101158f30(UnkEnemyLifeComponentAI_ovb0043* self, void* a, void* b, void* c);
@@ -137,7 +128,7 @@ u32 fn_7101158f30(UnkEnemyLifeComponentAI_ovb0043* self, void* a, void* b, void*
 // The AI component's value when it gives one, else the base's (fn_7101158f30).
 u32 fn_710115b0f4(UnkEnemyLifeComponentAI_ovb0043* self, void* a, void* b, void* c) {
     u32 value = 0;
-    UnkEnemyLifeAI_ovb0043* ai = self->actor->ai;
+    UnkEnemyLifeAI_ovb0043* ai = static_cast<UnkEnemyLifeAI_ovb0043*>(self->actor->field_0x240);
     if (ai && ai->vtable->GetValue(ai, &value, a, b, c))
         return value;
     value = fn_7101158f30(self, a, b, c);
@@ -154,14 +145,9 @@ struct UnkEnemyLifeAI2_ovb0043 {
     UnkEnemyLifeAIState_ovb0043* state;  // 0x1610
 };
 
-struct UnkEnemyLifeActor2_ovb0043 {
-    u8 pad_0x0[0x240];
-    UnkEnemyLifeAI2_ovb0043* ai;  // 0x240
-};
-
 struct UnkEnemyLifeComponent2_ovb0043 {
     u8 pad_0x0[0x30];
-    UnkEnemyLifeActor2_ovb0043* actor;  // 0x30
+    UnkActor* actor;  // 0x30
 };
 
 // The global instance (0x108 bytes), created on first use.
@@ -180,8 +166,8 @@ static inline char* Instance_ovb0043() {
 bool fn_710115bdcc(UnkEnemyLifeComponent2_ovb0043* self, f32 fraction, bool flag) {
     bool result = fn_7101158d78(reinterpret_cast<UnkCharacterLifeComponent*>(self), fraction, flag);
     if (result) {
-        UnkEnemyLifeActor2_ovb0043* actor = self->actor;
-        UnkEnemyLifeAI2_ovb0043* ai = actor->ai;
+        UnkActor* actor = self->actor;
+        UnkEnemyLifeAI2_ovb0043* ai = static_cast<UnkEnemyLifeAI2_ovb0043*>(actor->field_0x240);
         if (!ai || !ai->state || ai->state->field_0xc4) {
             CTeamManager_AddMember(reinterpret_cast<UnkTeamList*>(Instance_ovb0043()),
                           reinterpret_cast<UnkWeakTarget*>(self->actor));
@@ -196,16 +182,9 @@ struct UnkEnemyLifeAI3_ovb0043 {
     CBlackboard blackboard;  // 0x1260
 };
 
-struct UnkEnemyLifeActor3_ovb0043 {
-    u8 pad_0x0[0x240];
-    UnkEnemyLifeAI3_ovb0043* ai;  // 0x240
-    u8 pad_0x248[0x38];
-    void* field_0x280;
-};
-
 struct UnkEnemyLifeComponent3_ovb0043 {
     u8 pad_0x0[0x30];
-    UnkEnemyLifeActor3_ovb0043* actor;  // 0x30
+    UnkActor* actor;  // 0x30
     u8 pad_0x38[0x18];
     f32 field_0x50;
     f32 fCurrentLife;
@@ -239,7 +218,7 @@ void fn_710115ab50(UnkEnemyLifeComponent3_ovb0043* self) {
     self->field_0x24c = -1.0f;
     self->field_0x250 = 0;
     self->field_0x268 = false;
-    if (UnkEnemyLifeAI3_ovb0043* ai = self->actor->ai) {
+    if (UnkEnemyLifeAI3_ovb0043* ai = static_cast<UnkEnemyLifeAI3_ovb0043*>(self->actor->field_0x240)) {
         CBlackboard* blackboard = &ai->blackboard;
         UnkPropertyName* name = &reinterpret_cast<UnkPropertyName&>(GameManagerIdTable().field_0xf80);
         UnkTypedValue v;

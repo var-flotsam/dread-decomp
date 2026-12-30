@@ -8,6 +8,7 @@
 #include "base/spatial/UnkPolygon2D.h"
 #include "game/CEnemyMovement.h"
 #include "game/GetPathSegmentEntryOrFallback.h"
+#include "game/UnkActor.h"
 #include "game/UnkPointTarget.h"
 #include "game/UnkPolygonEdges.h"
 #include "game/behaviortree/CGoToSideAction.h"
@@ -49,11 +50,6 @@ struct UnkPatrolMovement_l38b6ec {
     u8 field_0x1c08;
 };
 
-struct UnkPatrolOwner_l38b6ec {
-    u8 pad_0x0[0x218];
-    UnkPatrolMovement_l38b6ec* movement;  // 0x218
-};
-
 struct UnkPatrolCallback_l38b6ec {
     void* object;
     void* function;
@@ -69,7 +65,7 @@ struct UnkPatrolStep_l38b6ec {
 
 struct UnkInPathPatrol_l38b6ec {
     u8 pad_0x0[0x18];
-    UnkPatrolOwner_l38b6ec* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x10];
     UnkPatrolAI_l38b6ec* ai;     // 0x30
     void* navigation;            // 0x38
@@ -200,10 +196,11 @@ bool fn_710038b6ec(UnkPatrol_l38bca4* patrol, s32* state) {
     const bool followable = fn_710035e53c(reinterpret_cast<char*>(&self->ai->path));
     if (charClass->mode == 2 && followable) {
         UnkPatrolSideParams_l38b6ec params;
-        UnkPatrolMovement_l38b6ec* movement = self->owner->movement;
+        UnkPatrolMovement_l38b6ec* movement = static_cast<UnkPatrolMovement_l38b6ec*>(self->owner->field_0x218);
         u8 side = movement->field_0x1c08;
         if (movement && fn_71010cc3a4(movement) == 1)
-            side = movement->reversed ^ fn_71010cab0c(self->owner->movement);
+            side =
+                movement->reversed ^ fn_71010cab0c(static_cast<UnkPatrolMovement_l38b6ec*>(self->owner->field_0x218));
         params.side = side;
         params.has_side = true;
         params.speed = self->stopped ? 0.0f : 1.0f;

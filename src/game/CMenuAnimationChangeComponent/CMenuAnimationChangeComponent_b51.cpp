@@ -2,17 +2,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkCoreXLink_A2_b73.h"
 #include "game_s2/WeakHandle.h"
 
-struct UnkMenuAnimOwner {
-    u8 pad_0x0[0x220];
-    UnkWeakTarget* field_0x220;
-};
-
 struct UnkMenuAnimChange {
     u8 pad_0x0[0x30];
-    UnkMenuAnimOwner* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x8];
     UnkCoreXLink_A2_b73 link;    // 0x40
     UnkWeakRef handle;   // 0x58
@@ -35,7 +31,7 @@ static inline void Unhook(UnkMenuAnimChange* self, UnkCoreXLink_A2_b73* link) {
 
 // Registers the change callback with the object the owner tracks (nothing when there is none).
 void fn_7100932b48(UnkMenuAnimChange* self) {
-    UnkWeakTarget* track = self->owner->field_0x220;
+    UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     if (!track)
         return;
     UnkCoreXLink_A2_b73* link = &self->link;

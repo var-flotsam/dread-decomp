@@ -15,6 +15,7 @@
 #include "game/CDemolitionBlockSonarTargetComponent.h"
 #include "game/CFXComponent.h"
 #include "game/CPlasmaBeamGun.h"
+#include "game/UnkActor.h"
 #include "game/UnkComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkModelManager.h"
@@ -195,14 +196,9 @@ struct UnkFXSceneHolder_l150374 {
     void* scene;  // 0x50
 };
 
-struct UnkFXOwner_l150374 {
-    u8 pad_0x0[0x228];
-    UnkFXSceneHolder_l150374* scene_holder;  // 0x228
-};
-
 struct UnkFXComponent_l150374 {
     u8 pad_0x0[0x30];
-    UnkFXOwner_l150374* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x8];
     u32 scene_index;  // 0x40
     u8 pad_0x44[0x8];
@@ -276,7 +272,7 @@ static inline void AddEffect(UnkFXComponent_l150374* self, UnkFXEffect_l150374* 
 // Switches the effect on or off; one of kind 4 is attached to the owner's scene while it is on.
 static inline void Switch(UnkFXComponent_l150374* self, UnkFXEffect_l150374* effect, bool on) {
     if (effect->Kind() == 4 && effect && on != (effect->on != 0)) {
-        void* scene = self->owner->scene_holder->scene;
+        void* scene = static_cast<UnkFXSceneHolder_l150374*>(self->owner->field_0x228)->scene;
         if (on && scene)
             fn_71001457fc(effect, scene, 1);
         else if (scene)
@@ -305,7 +301,7 @@ static inline void EnableSelectedEffect(UnkFXComponent_l150374* self, bool enabl
     self->selected_enabled = enabled;
     if (!enabled && self->selected != -1) {
         self->selected = -1;
-        UnkFXSceneHolder_l150374* holder = self->owner->scene_holder;
+        UnkFXSceneHolder_l150374* holder = static_cast<UnkFXSceneHolder_l150374*>(self->owner->field_0x228);
         if (holder && holder->scene)
             fn_710014580c(ModelManager_l150374()->models[2], holder->scene);
     }

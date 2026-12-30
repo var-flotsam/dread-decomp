@@ -11,6 +11,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkPowerUpLifeType_b52.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
@@ -33,14 +34,9 @@ extern CStrId g_unk_71726f8570 __attribute__((visibility("hidden")));
 
 void* fn_7100625618(void* owner);  // refl_FindTyped of "MOVEMENT".
 
-struct UnkOwner_l6250c0 {
-    u8 pad_0x0[0x228];
-    void* model;  // 0x228
-};
-
 struct UnkAttack_l6250c0 {
     u8 pad_0x0[0x8];
-    UnkOwner_l6250c0* owner;  // 0x8
+    UnkActor* owner;  // 0x8
 };
 
 struct UnkShot_l6250c0 {
@@ -85,8 +81,8 @@ struct UnkBallMovement_l6250c0 {
 
     void SetName(CStrId id) { name = id; }
     void SetPoint(CStrId id) { point = id; }
-    void Attach(UnkOwner_l6250c0* owner) {
-        reinterpret_cast<void (*)(UnkBallMovement_l6250c0*, UnkOwner_l6250c0*)>(vtable[0x290 / 8])(this, owner);
+    void Attach(UnkActor* owner) {
+        reinterpret_cast<void (*)(UnkBallMovement_l6250c0*, UnkActor*)>(vtable[0x290 / 8])(this, owner);
     }
     void Launch() { reinterpret_cast<void (*)(UnkBallMovement_l6250c0*)>(vtable[0x2c0 / 8])(this); }
 };
@@ -126,14 +122,14 @@ void fn_71006250c0(UnkNailAttack_ovb0134* attack, UnkNailPatternEntry_ovb0134* e
     movement->index = index + 1;
 
     Matrix44 m;
-    fn_71011735e8(reinterpret_cast<UnkEntity*>(self->owner->model), &point_key, &m, 0);
+    fn_71011735e8(reinterpret_cast<UnkEntity*>(self->owner->field_0x228), &point_key, &m, 0);
     RotateZ_l6250c0(&m, angle);
     Vector3 direction(m.m[0], m.m[4], m.m[8]);
     CVector3D position;
     position.x = 0.0f;
     position.y = 0.0f;
     position.z = 0.0f;
-    fn_710117364c(self->owner->model, &point_key, reinterpret_cast<UnkGrappleAnswer_b50*>(&position));
+    fn_710117364c(self->owner->field_0x228, &point_key, reinterpret_cast<UnkGrappleAnswer_b50*>(&position));
     Vector3 angles = fn_710007a7f0(direction);
     ball->SetPosition(&position, true);
     ball->SetRotation(&angles, true);

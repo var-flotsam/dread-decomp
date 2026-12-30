@@ -5,6 +5,7 @@
 #include "base/CountedRef.h"
 #include "base/StateMachine.h"
 #include "game/CBossAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkCountedObject_7100774318.h"
 #include "game/UnkGameManager.h"
 #include "base/UnkCountedArray.h"
@@ -28,11 +29,6 @@ struct UnkUnitLock_l774b24 {
 struct UnkPlayerInfo_l774b24 {
     u8 pad_0x0[0x7b9];
     u8 flag;
-};
-
-struct UnkPlayerView_l774b24 {
-    u8 pad_0x0[0x200];
-    UnkPlayerInfo_l774b24* info;
 };
 
 struct UnkModeFlagsView_l774b24 {
@@ -101,8 +97,8 @@ void fn_7100774b24(UnkUnit_l774b24* self_) {
         fn_71008d498c(reinterpret_cast<UnkDoorLife_b44a2*>(lock), 0, 1, 0);
         return;
     }
-    UnkPlayerView_l774b24* player = reinterpret_cast<UnkPlayerView_l774b24*>(fn_7100dec788(g_unk_7101d47310));
-    if (!player || !player->info || player->info->flag)
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (!player || !player->field_0x200 || reinterpret_cast<UnkPlayerInfo_l774b24*>(player->field_0x200)->flag)
         return;
     RequestState_l774b24(&self->machine, 4);
     UnkLinkList** slot = &self->field_0x720;

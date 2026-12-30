@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CShakernautAIComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 #include "game/UnkBehaviorTree.h"
 
@@ -30,11 +31,6 @@ struct UnkAIComponent_sh {
     UnkTuning_sh* tuning;
 };
 
-struct UnkOwner_sh {
-    u8 pad_0x0[0x240];
-    ReflectedObject* ai;
-};
-
 struct UnkTimers_sh {
     f32 timer[2];
     u8 pad_0x8[0x58];
@@ -46,7 +42,7 @@ struct UnkTimers_sh {
 
 struct UnkShakernautAIComponent {
     u8 pad_0x0[0x30];
-    UnkOwner_sh* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x147d0];
     UnkTimers_sh timers;  // 0x14808
 };
@@ -72,7 +68,7 @@ static inline void Step_sh(UnkShakernautAIComponent* self, UnkTimers_sh* t,
 void CShakernautAIComponent_UpdateTimersAndRepeatedActions(UnkShakernautAIComponent* self, f32 dt) {
     UnkTimers_sh* t = &self->timers;
     fn_7100369c44(reinterpret_cast<UnkSelf_7100369c44*>(self), dt);  // with `dt`, as the original
-    ReflectedObject* ai = self->owner->ai;
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     const CClass* cls = ai->refl_GetDynamicClass();
     fn_71006ad0a4();
     UnkAIComponent_sh* comp =

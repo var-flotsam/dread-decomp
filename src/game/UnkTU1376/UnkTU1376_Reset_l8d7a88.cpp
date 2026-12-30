@@ -5,6 +5,7 @@
 #include "base/math/CVector4D.h"
 #include "game/CCharClassLightingComponent.h"
 #include "game/CInputComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkDoorHolder_b0251.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSlots.h"
@@ -26,13 +27,6 @@ struct UnkDoorOwner_l8d7a88 {
     u8 pad_0x0[0x30];
     u8 field_0x30[0x228 - 0x30];
     UnkDoorHolder_b0251* holder;  // 0x228
-};
-
-struct UnkDoorPlayer_l8d7a88 {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* input;  // 0x1d8
-    u8 pad_0x1e0[0x200 - 0x1e0];
-    UnkForcedMovementTarget_A5_b68* movement;  // 0x200
 };
 
 struct UnkDoorConfig_l8d7a88 {
@@ -118,11 +112,12 @@ void fn_71008d7a88(UnkDoorLook_l8d7a88* self) {
     fn_7100d7c48c(self->owner, &g_unk_7172731730, 0.5f, 0.0f);
     if (self->player_held) {
         self->player_held = false;
-        UnkDoorPlayer_l8d7a88* player = reinterpret_cast<UnkDoorPlayer_l8d7a88*>(fn_7100dec788(g_unk_7101d47310));
+        UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
         if (player) {
-            if (UnkInputComponent* input = player->input)
+            if (UnkInputComponent* input = static_cast<UnkInputComponent*>(player->field_0x1d8))
                 fn_7100872460(input, false, false, self->owner->field_0x30);
-            if (UnkForcedMovementTarget_A5_b68* movement = player->movement)
+            if (UnkForcedMovementTarget_A5_b68* movement =
+                    reinterpret_cast<UnkForcedMovementTarget_A5_b68*>(player->field_0x200))
                 fn_71010db850(movement, self->owner->field_0x30);
         }
     }

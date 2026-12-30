@@ -6,6 +6,7 @@
 #include <algorithm>
 #include "base/global/CStrId.h"
 #include "game/PropertyBag.h"
+#include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
 #include "types.h"
 
@@ -36,14 +37,9 @@ struct UnkWarLotusBagOwner_l6e0868 {
     PropertyBag bag;  // 0x80
 };
 
-struct UnkWarLotusOwner_l6e0868 {
-    u8 pad_0x0[0x220];
-    UnkWarLotusBagOwner_l6e0868* bag_owner;  // 0x220
-};
-
 struct UnkWarLotusAI_l6e0868 {
     u8 pad_0x0[0x30];
-    UnkWarLotusOwner_l6e0868* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x146c8 - 0x38];
     UnkWarLotusBump_l6e0868 bump;  // 0x146c8
 };
@@ -83,7 +79,8 @@ void fn_71006e0868(UnkWarLotusAI_l6e0868* self, f32 dt) {
         return;
     if (bump->relaxing || StartRelaxing(bump)) {
         bump->impact_factor = RelaxTowardsZero(bump->impact_factor, bump->relax_rate * dt);
-        if (UnkWarLotusBagOwner_l6e0868* bag_owner = self->owner->bag_owner)
+        if (UnkWarLotusBagOwner_l6e0868* bag_owner =
+                static_cast<UnkWarLotusBagOwner_l6e0868*>(self->owner->field_0x220))
             fn_710033187c(&bag_owner->bag, CStrId("BumpToRelaxToImpactFactor", true), bump->impact_factor);
         if (IsNearZero(bump->impact_factor))
             bump->relaxing = false;

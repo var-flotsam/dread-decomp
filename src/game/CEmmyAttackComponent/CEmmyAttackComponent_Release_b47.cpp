@@ -2,18 +2,14 @@
 // object (+0x2a0) with the component's filter at +0x40, then the base step (fn_71011362e4).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCollisionComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 struct UnkCollisionContainer;
 
-struct UnkEmmyAttackOwner_b47 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* field_0x2a0;
-};
-
 struct UnkEmmyAttackComponent_b47 {
     u8 pad_0x0[0x30];
-    UnkEmmyAttackOwner_b47* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x8];
     u8 field_0x40[0x8];
 };

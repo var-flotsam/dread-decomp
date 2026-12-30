@@ -6,6 +6,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CGrabComponent.h"
 #include "game/CUsableComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkInteractRequest.h"
 #include "game/UnkMatrix4_b0233.h"
 #include "game/UnkTU1730.h"
@@ -46,11 +47,6 @@ static inline void SendParams_la870ec(UnkMoveTarget_la870ec* movement, UnkIntera
         SwitchState_A5_b73<15, true>(machine, *pending, machine->current);
 }
 
-struct UnkMapOwner_la870ec {
-    u8 pad_0x0[0x260];
-    void* field_0x260;
-};
-
 struct UnkMapUser_la870ec {
     u8 pad_0x0[0x208];
     UnkMoveTarget_la870ec* movement;  // 0x208
@@ -62,7 +58,7 @@ struct UnkMapUser_la870ec {
 
 struct UnkMap_la870ec {
     u8 pad_0x0[0x30];
-    UnkMapOwner_la870ec* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0xe8 - 0x38];
     WeakHandle* user;  // 0xe8
     u8 pad_0xf0[0x100 - 0xf0];
@@ -75,7 +71,7 @@ static_assert(__builtin_offsetof(UnkMap_la870ec, machine) == 0x100, "layout");
 bool fn_7100a870ec(UnkMap_la870ec* self, UnkMapUser_la870ec* user) {
     if (!user)
         return false;
-    UnkMapOwner_la870ec* owner = self->owner;
+    UnkActor* owner = self->owner;
     if (void* component = owner->field_0x260) {
         UnkMatrix4_b0233 matrix;
         for (f32& v : matrix.m)

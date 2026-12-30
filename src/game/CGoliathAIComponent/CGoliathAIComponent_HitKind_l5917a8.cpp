@@ -7,17 +7,13 @@
 #include "base/global/CStrId.h"
 #include "game/CCollisionComponent.h"
 #include "game/CGoliathAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGoliathIdData_b55.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkCollisionContainer;
-
-struct UnkGoliathOwner_l5917a8 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* field_0x2a0;
-};
 
 struct UnkGoliathHit_l5917a8 {
     u8 pad_0x0[0x60];
@@ -29,7 +25,7 @@ struct UnkGoliathHit_l5917a8 {
 struct UnkGoliathAI_l5917a8 {
     void* vtable;
     u8 pad_0x8[0x28];
-    UnkGoliathOwner_l5917a8* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 u32 fn_71011061b4(UnkGoliathAI_l5917a8* self, UnkGoliathHit_l5917a8* hit);

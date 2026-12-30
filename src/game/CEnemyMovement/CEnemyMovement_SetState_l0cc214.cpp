@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../UnkSmRequest_A5_b73.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 struct UnkEnemyMovementPeer_l0cc214 {
@@ -10,14 +11,9 @@ struct UnkEnemyMovementPeer_l0cc214 {
     void vf_0x510(u32 id) { reinterpret_cast<void (*)(UnkEnemyMovementPeer_l0cc214*, u32)>(vtable[0x510 / 8])(this, id); }
 };
 
-struct UnkEnemyMovementOwner_l0cc214 {
-    u8 pad_0x0[0x240];
-    UnkEnemyMovementPeer_l0cc214* peer;
-};
-
 struct UnkEnemyMovement_l0cc214 {
     u8 pad_0x0[0x30];
-    UnkEnemyMovementOwner_l0cc214* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x700 - 0x38];
     UnkSmMachine_A5_b73 machine;  // 0x700
 };
@@ -42,6 +38,6 @@ void fn_71010cc214(UnkEffectSink* sink, u32 mode) {
     if ((current ? current->id : 0x7fffffffu) == mode)
         return;
     RequestState_l0cc214(&self->machine, mode);
-    if (UnkEnemyMovementPeer_l0cc214* peer = self->owner->peer)
+    if (UnkEnemyMovementPeer_l0cc214* peer = static_cast<UnkEnemyMovementPeer_l0cc214*>(self->owner->field_0x240))
         peer->vf_0x510(mode);
 }

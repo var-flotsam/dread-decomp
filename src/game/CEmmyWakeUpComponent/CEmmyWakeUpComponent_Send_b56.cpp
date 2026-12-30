@@ -10,17 +10,13 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharClassEventPropComponent.h"
+#include "game/UnkActor.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-struct UnkEmmyWakeUpOwner_b56 {
-    u8 pad_0x0[0x220];
-    UnkWeakTarget* field_0x220;
-};
-
 struct UnkEmmyWakeUp_b56 {
     u8 pad_0x0[0x30];
-    UnkEmmyWakeUpOwner_b56* owner;
+    UnkActor* owner;
     u8 pad_0x38[0xc0 - 0x38];
     u8 link[0x18];
     UnkWeakRef handle;
@@ -51,7 +47,7 @@ void fn_71007d723c(UnkEmmyWakeUp_b56* self) {
     fn_71007dc328(self);
     if (!self->owner)
         return;
-    UnkWeakTarget* track = self->owner->field_0x220;
+    UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     if (!track)
         return;
     if (!SendWalk_b56(track, base::global::CName("walk").hash))

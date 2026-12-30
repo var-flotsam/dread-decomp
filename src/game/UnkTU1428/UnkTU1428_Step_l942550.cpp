@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CActorComponent.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSamusMovement_l9e13b4.h"
 #include "game/UnkSlomoFlags.h"
@@ -60,14 +61,9 @@ struct UnkBallHold_l942550 {
     s32 state;  // 0x70
 };
 
-struct UnkBallOwner_l942550 {
-    u8 pad_0x0[0x1b8];
-    UnkBallHold_l942550* hold;  // 0x1b8
-};
-
 struct UnkBallStep_l942550 {
     u8 pad_0x0[0x30];
-    UnkBallOwner_l942550* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x40 - 0x38];
     f32 field_0x40;
     u8 pad_0x44[0x84 - 0x44];
@@ -207,7 +203,7 @@ void fn_7100942550(UnkBallStep_l942550* self, f32 dt) {
             self->velocity.y = speed >= range.max ? range.max : speed;
     }
 
-    if (self->owner->hold && self->owner->hold->state == 2) {
+    if (self->owner->field_0x1b8 && static_cast<UnkBallHold_l942550*>(self->owner->field_0x1b8)->state == 2) {
         self->velocity.x = 0.0f;
         self->velocity.y = 0.0f;
         self->velocity.z = 0.0f;

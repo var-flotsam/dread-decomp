@@ -20,6 +20,7 @@
 
 #include <new>
 #include "game/CCharClassAIComponent.h"
+#include "game/UnkActor.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
@@ -31,15 +32,10 @@ struct UnkAutclastAI_l3b381c {
     UnkSource_7100286798* field_0x10;
 };
 
-struct UnkAutclastOwner_l3b381c {
-    u8 pad_0x0[0x240];
-    UnkAutclastAI_l3b381c* ai;  // 0x240
-};
-
 struct UnkAutclastAction_l3b3e10;  // The caller's name for the action.
 struct UnkAutclastAction_l3b381c {
     u8 pad_0x0[0x18];
-    UnkAutclastOwner_l3b381c* owner;  // 0x18
+    UnkActor* owner;  // 0x18
 };
 
 // A floor side's segment. The original's segment has no sixth word (UnkSegment2D counts one).
@@ -128,7 +124,7 @@ bool fn_71003b381c(UnkAutclastAction_l3b3e10* action, u32 index, const UnkPolygo
     UnkNavMesh* mesh = NavMeshManager_l3b381c()->navmesh;
     CVector2D along = Direction_l3b381c(PolygonSide_l3b381c(polygon, index));
     UnkVec2Result normal = Normal_l3b381c(PolygonSide_l3b381c(polygon, index));
-    u32 flags = fn_7100413fd0(self->owner->ai->field_0x10);
+    u32 flags = fn_7100413fd0(static_cast<UnkAutclastAI_l3b381c*>(self->owner->field_0x240)->field_0x10);
 
     // Probe the mesh across the side, 100 each way from `pos`.
     UnkNavProbeResult hit;

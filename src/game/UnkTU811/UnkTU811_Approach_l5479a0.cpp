@@ -146,15 +146,10 @@ struct UnkNavSource_l5479a0 {
     bool any_area;  // 0x611
 };
 
-struct UnkOwner_l5479a0 {
-    u8 pad_0x0[0x218];
-    UnkCharacterMovement_b45a2* movement;  // 0x218
-};
-
 // The component's other members the approach reads.
 struct UnkEmmyAI_l5479a0 {
     u8 pad_0x0[0x30];
-    UnkOwner_l5479a0* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14ba8 - 0x38];
     CVector3D goal;  // 0x14ba8
     u8 pad_0x14bb4[4];
@@ -233,16 +228,18 @@ void fn_71005479a0(UnkEmmyRelaxAI_b59* component) {
     if (!self->nav_source->any_area && track.cell != 0xffff) {
         self->area =
             reinterpret_cast<UnkCellArea_l5479a0*>(fn_710027a33c(NavMeshManager()->navmesh, track.cell))->area;
-        if (fn_7100979ecc(self->owner->movement) &&
+        if (fn_7100979ecc(static_cast<UnkCharacterMovement_b45a2*>(self->owner->field_0x218)) &&
             !fn_7100ec1454(NavMeshManager(), reinterpret_cast<UnkModel*>(self->area),
-                           reinterpret_cast<UnkModel*>(fn_7100979ecc(self->owner->movement)),
+                           reinterpret_cast<UnkModel*>(
+                               fn_7100979ecc(static_cast<UnkCharacterMovement_b45a2*>(self->owner->field_0x218))),
                            fn_7100413fd8(reinterpret_cast<UnkSource_7100286798*>(self->nav_source)) | 0x10, true)) {
             u32 index = 0xffffffff;
             CRntVector<UnkPlace_l5479a0> places(0xf);
-            fn_7100ec1710(NavMeshManager(), reinterpret_cast<const CVector2D*>(fn_7100979ecc(self->owner->movement)),
-                          reinterpret_cast<const CVector2D*>(Addr(UnkPoint_l54a3a8(track.position))),
-                          track.cell, &index,
-                          reinterpret_cast<UnkCandidates_ec1710*>(&places));
+            fn_7100ec1710(NavMeshManager(),
+                          reinterpret_cast<const CVector2D*>(
+                              fn_7100979ecc(static_cast<UnkCharacterMovement_b45a2*>(self->owner->field_0x218))),
+                          reinterpret_cast<const CVector2D*>(Addr(UnkPoint_l54a3a8(track.position))), track.cell,
+                          &index, reinterpret_cast<UnkCandidates_ec1710*>(&places));
             if (index != 0xffffffff && index < places.count) {
                 UnkPlace_l5479a0 place = *reinterpret_cast<UnkPlace_l5479a0*>(
                     fn_710054cdac(reinterpret_cast<UnkCandidates_ec1710*>(&places), index));

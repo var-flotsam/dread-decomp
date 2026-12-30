@@ -8,6 +8,7 @@
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "game/CGrabComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkReturnAreaOwner_ovb0123.h"
@@ -101,14 +102,9 @@ void fn_7100a05ec8(UnkReturnAreaSmartObject_ovb0123* self) {
     fn_7100a0610c(self, 2.5f, 1, false);
 }
 
-struct UnkReturnAreaPlayer_ovb0123 {
-    u8 pad_0x0[0x260];
-    void* grabber;  // 0x260
-};
-
 void fn_7100a05fec(UnkReturnAreaSmartObject_ovb0123* self, const CStrId* name) {
-    auto* player = reinterpret_cast<UnkReturnAreaPlayer_ovb0123*>(fn_7100dec788(g_unk_7101d47310));
-    if (!player || !player->grabber)
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (!player || !player->field_0x260)
         return;
     if (name->data != &g_string_pool->empty) {
         if (self->field_0x68.data == &g_string_pool->empty)
@@ -120,5 +116,5 @@ void fn_7100a05fec(UnkReturnAreaSmartObject_ovb0123* self, const CStrId* name) {
     }
     self->grab.field_0x24 = self->field_0x40;
     self->grab.field_0x2b = false;
-    fn_710113d940(player->grabber, reinterpret_cast<UnkKraidGrab_b57a4*>(&self->grab), self->owner);
+    fn_710113d940(player->field_0x260, reinterpret_cast<UnkKraidGrab_b57a4*>(&self->grab), self->owner);
 }

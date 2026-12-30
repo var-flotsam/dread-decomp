@@ -12,6 +12,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CBlackboard.h"
 #include "game/CDoorEmmyFXComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkDoorList_b0193.h"
 #include "game/UnkTypedValue.h"
 #include "game/behaviortree/CBehavior.h"
@@ -50,20 +51,9 @@ struct UnkEmmyAI_l512b94 {
     CBlackboard blackboard;  // 0x1260
 };
 
-struct UnkEmmyChaseOwner_l512b94 {
-    u8 pad_0x0[0x1f0];
-    ReflectedObject* movement;  // 0x1f0
-    u8 pad_0x1f8[0x220 - 0x1f8];
-    UnkActorTarget* field_0x220;
-    u8 pad_0x228[0x240 - 0x228];
-    ReflectedObject* ai;  // 0x240
-    u8 pad_0x248[0x298 - 0x248];
-    void* field_0x298;
-};
-
 struct UnkEmmyChaseAction_l512b94 {
     u8 pad_0x0[0x18];
-    UnkEmmyChaseOwner_l512b94* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x60 - 0x20];
     u8 field_0x60[0x18];
     WeakHandle* field_0x78;
@@ -82,7 +72,7 @@ static inline void SetProperty(CBlackboard* blackboard, UnkPropertyName* name, T
 }
 
 void fn_7100512b94(UnkEmmyChaseAction_l512b94* self, u32 arg) {
-    ReflectedObject* movement = self->owner->movement;
+    ReflectedObject* movement = static_cast<ReflectedObject*>(self->owner->field_0x1f0);
     if (movement)
         movement = fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()) ? movement : nullptr;
     // Faithful to the original: the words are cleared without checking that the cast succeeded.
@@ -104,9 +94,9 @@ void fn_7100512b94(UnkEmmyChaseAction_l512b94* self, u32 arg) {
 
     fn_7100511f04(self, 0, true, 0.0f);
     if (self->owner->field_0x220)
-        fn_7101178e08(self->owner->field_0x220, 10, false, false, -1.0f);
+        fn_7101178e08(static_cast<UnkActorTarget*>(self->owner->field_0x220), 10, false, false, -1.0f);
 
-    ReflectedObject* ai = self->owner->ai;
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (ai)
         ai = fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()) ? ai : nullptr;
     CBlackboard* blackboard = &reinterpret_cast<UnkEmmyAI_l512b94*>(ai)->blackboard;

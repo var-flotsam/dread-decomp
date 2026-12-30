@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkCoreXLink_A2_b73.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/UnkParams.h"
@@ -16,16 +17,9 @@ struct UnkSelf;
 struct UnkStruct_0x68;
 void fn_71006b7db4();
 
-struct UnkShelmitChargeOwner_A3_b73 {
-    u8 pad_0x0[0x220];
-    UnkWeakTarget* field_0x220;
-    u8 pad_0x228[0x298 - 0x228];
-    void* field_0x298;  // the navigation object
-};
-
 struct UnkShelmitCharge_A3_b73 {
     u8 pad_0x0[0x18];
-    UnkShelmitChargeOwner_A3_b73* owner;
+    UnkActor* owner;
     u8 pad_0x20[0x10];
     UnkCoreXLink_A2_b73 link;  // 0x30
     UnkWeakRef handle;                  // 0x48
@@ -35,7 +29,7 @@ struct UnkShelmitCharge_A3_b73 {
 
 void fn_71006b7350(UnkShelmitCharge_A3_b73* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    UnkShelmitChargeOwner_A3_b73* owner = self->owner;
+    UnkActor* owner = self->owner;
     if (owner) {
         if (void* nav = owner->field_0x298) {
             UnkParams params;
@@ -54,7 +48,7 @@ void fn_71006b7350(UnkShelmitCharge_A3_b73* self) {
     }
     self->field_0x50 = 1;
     self->field_0x54 = -1.0f;
-    UnkWeakTarget* track = self->owner ? self->owner->field_0x220 : nullptr;
+    UnkWeakTarget* track = self->owner ? static_cast<UnkWeakTarget*>(self->owner->field_0x220) : nullptr;
     if (track) {
         UnkCoreXLink_A2_b73* link = &self->link;
         link->context = self;

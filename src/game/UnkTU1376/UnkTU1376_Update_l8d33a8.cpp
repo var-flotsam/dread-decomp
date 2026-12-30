@@ -5,6 +5,7 @@
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
 #include "game/CItemLifeComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkSlots.h"
 #include "game/UnkStruct_71727313d4.h"
 #include "game/UnkStruct_7172731404.h"
@@ -40,11 +41,6 @@ struct UnkDoorHolder_l8d33a8 {
     u8 pad_0x0[0x50];
     UnkDoorGfx_l8d33a8* gfx;
 };
-struct UnkDoorOwner_l8d33a8 {
-    u8 pad_0x0[0x228];
-    UnkDoorHolder_l8d33a8* holder;
-};
-
 struct UnkDoorCue_l8d33a8 {
     u8 pad_0x0[0x12b];
     u8 field_0x12b;
@@ -53,7 +49,7 @@ struct UnkDoorCue_l8d33a8 {
 
 struct UnkDoorLife_l8d33a8 {
     u8 pad_0x0[0x30];
-    UnkDoorOwner_l8d33a8* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x408 - 0x38];
     bool cue_pending;  // 0x408
     u8 pad_0x409[3];
@@ -106,7 +102,7 @@ void fn_71008d33a8(UnkDoorLife_l8d33a8* self, f32 dt) {
         UnkDoorCue_l8d33a8* cue = self->cue;
         u32 kind = cue->field_0x12b;
         u32 mode = cue->field_0x12c ? 5 : kind * 4;
-        if (fn_7100d7bea0(reinterpret_cast<UnkActor*>(self->owner), mode) && !self->field_0xaf0) {
+        if (fn_7100d7bea0(self->owner, mode) && !self->field_0xaf0) {
             fn_71008d2690(reinterpret_cast<UnkDoorFlow_b0251*>(self));
             self->cue_pending = false;
         }
@@ -139,7 +135,7 @@ void fn_71008d33a8(UnkDoorLife_l8d33a8* self, f32 dt) {
     self->colour_timer -= dt;
     if (!(self->colour_timer <= 0.0f))
         return;
-    UnkDoorHolder_l8d33a8* holder = self->owner->holder;
+    UnkDoorHolder_l8d33a8* holder = static_cast<UnkDoorHolder_l8d33a8*>(self->owner->field_0x228);
     if (!holder || !holder->gfx)
         return;
     if (IsNear(self->colours.first.r, g_unk_71727313d4.field_0x0)) {
@@ -149,7 +145,7 @@ void fn_71008d33a8(UnkDoorLife_l8d33a8* self, f32 dt) {
         self->colours = FirstColours();
     }
     if (self->colour_slot != 0xffffffff)
-        fn_71001c2764(self->owner->holder->gfx->slots, self->colour_slot, 0,
+        fn_71001c2764(static_cast<UnkDoorHolder_l8d33a8*>(self->owner->field_0x228)->gfx->slots, self->colour_slot, 0,
                       reinterpret_cast<const base::math::CVector4D*>(&self->colours.first), 1, true);
     self->shown = self->colours;
     self->colour_timer = 1.0f / 15.0f;

@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -64,18 +65,9 @@ struct UnkFollowPathPart_l5a1f48 {
     UnkFollowPathStatus_l5a1f48* status;  // 0xb0
 };
 
-struct UnkFollowPathOwner_l5a1f48 {
-    u8 pad_0x0[0x1f0];
-    UnkFollowPathMovement_l5a1f48* movement;  // 0x1f0
-    u8 pad_0x1f8[0x48];
-    ReflectedObject* ai;  // 0x240
-    u8 pad_0x248[0x50];
-    UnkFollowPathPart_l5a1f48* part;  // 0x298
-};
-
 struct UnkFollowPathAction_l5a1f48 {
     u8 pad_0x0[0x18];
-    UnkFollowPathOwner_l5a1f48* owner;  // 0x18
+    UnkActor* owner;  // 0x18
 };
 
 static inline UnkFollowPathAI_l5a1f48* AsGroundShockerAI(ReflectedObject* obj) {
@@ -90,12 +82,13 @@ static inline UnkFollowPathAI_l5a1f48* AsGroundShockerAI(ReflectedObject* obj) {
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71005a1f48(UnkFollowPathAction_l5a1f48* self) {
     fn_7100394bd4(self);
-    UnkFollowPathAI_l5a1f48* ai = AsGroundShockerAI(self->owner->ai);
+    UnkFollowPathAI_l5a1f48* ai = AsGroundShockerAI(static_cast<ReflectedObject*>(self->owner->field_0x240));
     // The cast's result is tested as a pointer, also on the path where there is no AI component.
     asm("" : "+r"(ai));
-    UnkFollowPathPart_l5a1f48* part = self->owner->part;
+    UnkFollowPathPart_l5a1f48* part = static_cast<UnkFollowPathPart_l5a1f48*>(self->owner->field_0x298);
     if (ai && part) {
-        if (UnkFollowPathMovement_l5a1f48* movement = self->owner->movement) {
+        if (UnkFollowPathMovement_l5a1f48* movement =
+                static_cast<UnkFollowPathMovement_l5a1f48*>(self->owner->field_0x1f0)) {
             if (UnkFollowPathInfo_l5a1f48* info = part->status->Following()) {
                 ai->path.path_id = info->path_id;
                 ai->path.point = movement->point;

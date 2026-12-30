@@ -6,22 +6,11 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
-
-struct UnkCameraPlayer_l935a98 {
-    u8 pad_0x0[0x44];
-    f32 field_0x44;
-    u8 pad_0x48[0xc];
-    f32 field_0x54;
-    u8 pad_0x58[0xc];
-    f32 field_0x64;
-    u8 pad_0x68[0x188];
-    base::reflection::ReflectedObject* field_0x1f0;
-};
-static_assert(__builtin_offsetof(UnkCameraPlayer_l935a98, field_0x1f0) == 0x1f0, "layout");
 
 struct UnkMetroidCameraCtrl_l935a98 {
     u8 pad_0x0[0x238];
@@ -48,10 +37,10 @@ void fn_7100935a98(UnkMetroidCameraCtrl_l935a98* self) {
     self->field_0x2fc = false;
     self->field_0x2fd = false;
     self->field_0x300 = 0;
-    auto* player = reinterpret_cast<UnkCameraPlayer_l935a98*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return;
-    base::reflection::ReflectedObject* movement = player->field_0x1f0;
+    base::reflection::ReflectedObject* movement = static_cast<base::reflection::ReflectedObject*>(player->field_0x1f0);
     if (movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_710093b204())) {
         const base::math::Vector3 pos(player->field_0x44, player->field_0x54, player->field_0x64);
         self->eye = self->target = pos;

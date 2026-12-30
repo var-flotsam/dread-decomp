@@ -5,6 +5,7 @@
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
 #include "base/global/CStrId.h"
+#include "game/UnkActor.h"
 
 struct UnkTarget_378d84 {
     virtual void vf_0x0();
@@ -24,13 +25,9 @@ struct UnkIdData_378d84 {
     u8 unk_0x0[0x30];
     u64 key;
 };
-struct UnkOwnerObjects {
-    u8 unk_0x0[0x280];
-    void* field_0x280;
-};
 struct UnkSelf_378d84 {
     u8 unk_0x0[0x18];
-    UnkOwnerObjects* owner;
+    UnkActor* owner;
     u8 unk_0x20[0x10];
     UnkIdData_378d84* id;
     bool field_0x38;
@@ -47,7 +44,7 @@ void fn_7100378d84(UnkSelf_378d84* self) {
     UnkIdData_378d84* id = self->id;
     if ((u64)id == (u64)&g_string_pool->empty)
         return;
-    UnkOwnerObjects* owner = self->owner;
+    UnkActor* owner = self->owner;
     if (!owner || !owner->field_0x280)
         return;
     UnkLookupResult* found = CFXComponent_FindEffectEntryByHash(owner->field_0x280, id->key);

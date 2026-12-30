@@ -10,6 +10,7 @@
 #include "game/CAutclastChargeAttack.h"
 #include "game/CFXComponent.h"
 #include "game/CSpittailMagmaBallMovementComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkFxObjectVtable_ovb0041.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkModel.h"
@@ -28,11 +29,6 @@ struct UnkWorld;
 
 struct UnkGrappleLightning_ovb0047;
 
-struct UnkGrappleOwner_ovb0047 {
-    u8 pad_0x0[0x280];
-    UnkWorld* world;  // 0x280
-};
-
 struct UnkGrappleTarget_ovb0047 {
     u8 pad_0x0[0x10];
     void* field_0x10;
@@ -45,7 +41,7 @@ struct UnkGrappleEffect_ovb0047 {
 
 struct UnkGrappleBeamFx_ovb0047 {
     u8 pad_0x0[0x30];
-    UnkGrappleOwner_ovb0047* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x230 - 0x38];
     UnkGrappleTarget_ovb0047* link;  // 0x230
     u8 pad_0x238[0x720 - 0x238];
@@ -68,10 +64,10 @@ void fn_71008186e8(UnkGrappleBeamFx_ovb0047* self, bool keep) {
         }
     }
     if (self->link && self->link->field_0x10) {
-        fn_710114ffb8(reinterpret_cast<UnkRinkaControl_ruc*>(self->owner->world),
+        fn_710114ffb8(static_cast<UnkRinkaControl_ruc*>(self->owner->field_0x280),
                       self->field_0x720->hash, keep, true);
-        fn_710114fe8c(self->owner->world, self->field_0x730->hash, keep, 0);
-        fn_710114fe8c(self->owner->world, self->field_0x728->hash, keep, 0);
+        fn_710114fe8c(static_cast<UnkWorld*>(self->owner->field_0x280), self->field_0x730->hash, keep, 0);
+        fn_710114fe8c(static_cast<UnkWorld*>(self->owner->field_0x280), self->field_0x728->hash, keep, 0);
     }
 }
 

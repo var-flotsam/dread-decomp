@@ -38,17 +38,9 @@ struct UnkPlasmaRaySink_ovb0126 {
     void vf_0x260() { reinterpret_cast<void (*)(UnkPlasmaRaySink_ovb0126*)>(vtable[0x260 / 8])(this); }
 };
 
-struct UnkPlasmaRayStopOwner_ovb0126 {
-    u8 pad_0x0[0x218];
-    UnkPlasmaRaySink_ovb0126* field_0x218;
-    UnkActorTarget* field_0x220;
-    u8 pad_0x228[0x298 - 0x228];
-    void* navigation;  // 0x298
-};
-
 struct UnkPlasmaRayStop_ovb0126 {
     u8 pad_0x0[0x8];
-    UnkPlasmaRayStopOwner_ovb0126* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x20];
     u32 state;  // 0x30
     u8 pad_0x34[4];
@@ -70,10 +62,10 @@ static inline UnkManager_71726af468* Manager() {
 
 void fn_71006b46c8(UnkPlasmaRayStop_ovb0126* self) {
     fn_71003609b8(reinterpret_cast<UnkAttackBase*>(self));
-    fn_71006bd4f0(reinterpret_cast<u8*>(Manager()) + 0x3f0, reinterpret_cast<UnkActor*>(self->owner));
-    fn_71006bd4f0(reinterpret_cast<u8*>(Manager()) + 0x470, reinterpret_cast<UnkActor*>(self->owner));
+    fn_71006bd4f0(reinterpret_cast<u8*>(Manager()) + 0x3f0, self->owner);
+    fn_71006bd4f0(reinterpret_cast<u8*>(Manager()) + 0x470, self->owner);
     if (self->owner) {
-        if (UnkActorTarget* target = self->owner->field_0x220) {
+        if (UnkActorTarget* target = static_cast<UnkActorTarget*>(self->owner->field_0x220)) {
             if (WeakHandle* handle = self->handle) {
                 if (UnkWeakTarget* t = handle->target)
                     fn_710117b3f0(t, self->link);
@@ -91,9 +83,9 @@ void fn_71006b46c8(UnkPlasmaRayStop_ovb0126* self) {
     if (self->field_0x72)
         CShelmitPlasmaRayAttack_RemovePlasmaRayColliderAndEffects(reinterpret_cast<CShelmitPlasmaRayAttack_b34*>(self));
     if (self->state == 7) {
-        UnkPlasmaRayStopOwner_ovb0126* owner = self->owner;
-        if (owner && owner->navigation) {
-            if (UnkPlasmaRaySink_ovb0126* sink = owner->field_0x218) {
+        UnkActor* owner = self->owner;
+        if (owner && owner->field_0x298) {
+            if (UnkPlasmaRaySink_ovb0126* sink = static_cast<UnkPlasmaRaySink_ovb0126*>(owner->field_0x218)) {
                 UnkParams params;
                 __builtin_memset(params.field_0x8, 0, 13);
                 params.field_0x30 = 0;
@@ -110,7 +102,7 @@ void fn_71006b46c8(UnkPlasmaRayStop_ovb0126* self) {
                 v[1] = sink->field_0x70[1];
                 v[2] = sink->field_0x70[2];
                 params.field_0x8[12] = 1;
-                fn_71006f4b0c(owner->navigation, &params, 1);
+                fn_71006f4b0c(owner->field_0x298, &params, 1);
                 UnkParams_7101a2e208 p3;
                 p3.field_0x8.has = false;
                 p3.field_0x10.has = false;
@@ -164,34 +156,25 @@ struct UnkPlasmaRayPosed_ovb0126 {
     f32 x;
 };
 
-struct UnkPlasmaRayNavOwner_ovb0126 {
-    u8 pad_0x0[0x44];
-    f32 x;
-    u8 pad_0x48[0x218 - 0x48];
-    UnkPlasmaRaySink_ovb0126* field_0x218;
-    u8 pad_0x220[0x298 - 0x220];
-    void* navigation;  // 0x298
-};
-
 struct UnkPlasmaRayNav_ovb0126 {
     u8 pad_0x0[0x8];
-    UnkPlasmaRayNavOwner_ovb0126* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x61];
     bool field_0x71;
 };
 
 void CShelmitPlasmaRayAttack_SendNavigationParamsByTargetXDistance(UnkPlasmaRayNav_ovb0126* self, bool flag) {
-    UnkPlasmaRayNavOwner_ovb0126* owner = self->owner;
+    UnkActor* owner = self->owner;
     if (!owner)
         return;
-    void* navigation = owner->navigation;
-    auto* target = reinterpret_cast<UnkPlasmaRayPosed_ovb0126*>(fn_7100d7c990(reinterpret_cast<UnkActor*>(owner)));
+    void* navigation = owner->field_0x298;
+    auto* target = reinterpret_cast<UnkPlasmaRayPosed_ovb0126*>(fn_7100d7c990(owner));
     owner = self->owner;
-    UnkPlasmaRaySink_ovb0126* sink = owner ? owner->field_0x218 : nullptr;
+    UnkPlasmaRaySink_ovb0126* sink = owner ? static_cast<UnkPlasmaRaySink_ovb0126*>(owner->field_0x218) : nullptr;
     if (!navigation || !target)
         return;
     f32 tx = target->x;
-    f32 ox = owner->x;
+    f32 ox = owner->field_0x44;
     if (__builtin_fabsf(tx - ox) < 20.0f && flag) {
         self->field_0x71 = true;
         UnkParams params;

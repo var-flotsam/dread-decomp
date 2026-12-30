@@ -5,6 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU365.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/UnkParams7.h"
@@ -37,23 +38,18 @@ struct UnkChozoRobotSoldierAI_l46bba0 {
     }
 };
 
-struct UnkPatrolOwner_l46bba0 {
-    u8 pad_0x0[0x240];
-    UnkChozoRobotSoldierAI_l46bba0* ai;  // 0x240
-};
-
 struct UnkChozoRobotSoldierPatrolAction_l46bba0 {
     u8 pad_0x0[0x18];
-    UnkPatrolOwner_l46bba0* owner;  // 0x18
+    UnkActor* owner;  // 0x18
 };
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_710046bba0(UnkChozoRobotSoldierPatrolAction_l46bba0* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    UnkPatrolOwner_l46bba0* owner = self->owner;
+    UnkActor* owner = self->owner;
     if (!owner)
         return;
-    UnkChozoRobotSoldierAI_l46bba0* ai = owner->ai;
+    UnkChozoRobotSoldierAI_l46bba0* ai = static_cast<UnkChozoRobotSoldierAI_l46bba0*>(owner->field_0x240);
     if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710046ea2c()))
         return;
     UnkNavigation* navigation = fn_71010fccf8(reinterpret_cast<UnkAIComponent*>(ai));

@@ -126,13 +126,6 @@ struct UnkShockerNavigation_l5a1c40 {
     ReflectedObject* char_class;  // 0x10
 };
 
-struct UnkShockerOwner_l5a1c40 {
-    u8 pad_0x0[0x240];
-    ReflectedObject* ai;  // 0x240
-    u8 pad_0x248[0x298 - 0x248];
-    UnkShockerNavigation_l5a1c40* navigation;  // 0x298
-};
-
 struct UnkShockerTargetLink_l5a1c40 {
     u8 pad_0x0[0x10];
     UnkActor* actor;  // 0x10
@@ -145,7 +138,7 @@ struct UnkShockerPathHolder_l5a1c40 {
 
 struct UnkShockerFollowPath_l5a1c40 {
     u8 pad_0x0[0x18];
-    UnkShockerOwner_l5a1c40* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x30 - 0x20];
     void* path;       // 0x30
     u32 path_index;   // 0x38
@@ -159,10 +152,10 @@ static inline bool NotZero_l5a1c40(f32 v) {
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71005a1c40(UnkShockerFollowPath_l5a1c40* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    auto* ai = static_cast<UnkShockerAI_l5a1c40*>(self->owner->ai);
+    auto* ai = static_cast<UnkShockerAI_l5a1c40*>(self->owner->field_0x240);
     if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005a2224()))
         ai = nullptr;
-    UnkShockerNavigation_l5a1c40* navigation = self->owner->navigation;
+    UnkShockerNavigation_l5a1c40* navigation = static_cast<UnkShockerNavigation_l5a1c40*>(self->owner->field_0x298);
     if (!navigation)
         return;
     ReflectedObject* char_class = navigation->char_class;

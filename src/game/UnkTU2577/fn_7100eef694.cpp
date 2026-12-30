@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2509.h"
@@ -49,11 +50,6 @@ struct UnkPlayerShape_lef694 {
 };
 static_assert(__builtin_offsetof(UnkPlayerShape_lef694, field_0x158) == 0x158, "layout");
 
-struct UnkPlayerView_lef694 {
-    u8 pad_0x0[0x1f8];
-    UnkFlagged* field_0x1f8;
-};
-
 static inline UnkShapeTester_A5_b68* GetTester_lef694() {
     if (!g_unk_71726a47a0) {
         UnkShapeTester_A5_b68* t = static_cast<UnkShapeTester_A5_b68*>(AllocateObject(8, 0x3f));
@@ -78,11 +74,12 @@ bool fn_7100eef694(UnkManager*) {
     UnkZoneLogicShape_lef694* logic =
         reinterpret_cast<UnkZoneLogicShape_lef694*>(base::reflection::refl_FindTyped<UnkRefl_fn_7100a48b60>(zone));
     void* other = logic->field_0x30;
-    UnkPlayerView_lef694* player = reinterpret_cast<UnkPlayerView_lef694*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return false;
     if (player->field_0x1f8) {
-        UnkPlayerShape_lef694* shape = reinterpret_cast<UnkPlayerShape_lef694*>(fn_7100976588(player->field_0x1f8));
+        UnkPlayerShape_lef694* shape =
+            reinterpret_cast<UnkPlayerShape_lef694*>(fn_7100976588(static_cast<UnkFlagged*>(player->field_0x1f8)));
         void* owner = shape->field_0x158;
         UnkShapeTester_A5_b68* tester = GetTester_lef694();
         UnkColliderResult result = fn_7100d51368(tester, owner, shape->vf_0x70(), other, g_unk_7101a1a680, nullptr, 0);

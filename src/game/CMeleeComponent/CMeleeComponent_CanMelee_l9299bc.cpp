@@ -30,14 +30,6 @@ struct UnkMeleeState_l9299bc {
     u32 field_0x2288;
 };
 
-struct UnkMeleePlayer_l9299bc {
-    u8 pad_0x0[0x200];
-    UnkMeleePlayerPart_l9299bc* field_0x200;
-    UnkMeleeMove_l9299bc* field_0x208;
-    UnkMeleeState_l9299bc* field_0x210;
-};
-static_assert(__builtin_offsetof(UnkMeleePlayer_l9299bc, field_0x210) == 0x210, "layout");
-
 struct UnkMeleeComponent_l9299bc {
     u8 pad_0x0[0x30];
     UnkActor* owner;
@@ -71,12 +63,12 @@ struct UnkMeleeTrack_l9299bc {
 char* fn_71009ed4dc(char* weapon);
 bool fn_71009e69c4(UnkMove_b152* self);
 
-static inline bool IsPlayerReady_l9299bc(UnkMeleePlayer_l9299bc* player) {
-    if (player->field_0x208 &&
-        !(reinterpret_cast<u64>(fn_71009ed4dc(reinterpret_cast<char*>(player->field_0x208))) & 1))
+static inline bool IsPlayerReady_l9299bc(UnkActor* player) {
+    if (static_cast<UnkMeleeMove_l9299bc*>(player->field_0x208) &&
+        !(reinterpret_cast<u64>(fn_71009ed4dc(static_cast<char*>(player->field_0x208))) & 1))
         return false;
     if (!player->field_0x208) {
-        UnkMeleeState_l9299bc* state = player->field_0x210;
+        UnkMeleeState_l9299bc* state = static_cast<UnkMeleeState_l9299bc*>(player->field_0x210);
         if (!state || (state->field_0x2288 | 1) == 3)
             return false;
         if (!fn_7100df34c8(g_unk_7101d47310, nullptr, nullptr, nullptr, nullptr, false, false))
@@ -90,19 +82,19 @@ bool fn_71009299bc(UnkMelee3_ovb0041* component) {
     static CStrId s_scenario("s004_testvisual04", true);
     if (*fn_7100de9bf8(g_unk_7101d47310) == s_scenario)
         return false;
-    UnkMeleePlayer_l9299bc* player =
-        reinterpret_cast<UnkMeleePlayer_l9299bc*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     bool allowed = IsPlayerReady_l9299bc(player);
     if (allowed) {
         const UnkMovementTunable_l9299bc& tunable =
             reinterpret_cast<const UnkMovementTunable_l9299bc&>(g_tunable_player_movement);
-        allowed = tunable.field_0x3b || !player->field_0x200->field_0x7e4;
+        allowed =
+            tunable.field_0x3b || !reinterpret_cast<UnkMeleePlayerPart_l9299bc*>(player->field_0x200)->field_0x7e4;
     }
     UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (allowed && animation)
         allowed = !fn_710117b348(animation, fn_7100d0ebf8());
     if (allowed) {
-        UnkMeleeMove_l9299bc* move = player->field_0x208;
+        UnkMeleeMove_l9299bc* move = static_cast<UnkMeleeMove_l9299bc*>(player->field_0x208);
         if (!move || !move->field_0x51b0 || !fn_71009e69c4(reinterpret_cast<UnkMove_b152*>(move))) {
             const f32 now = g_unk_7101d47310->field_0x2444;
             return !(self->field_0x9c + reinterpret_cast<const UnkMeleeTunables_l9299bc&>(g_tunable_ability_component).field_0x30 >

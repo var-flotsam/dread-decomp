@@ -22,22 +22,18 @@ static inline CVector3D Pos(const UnkActor* actor) {
     return {actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 
-struct UnkNailongHitOwner_l621adc {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;
-};
-
 struct UnkNailongHit_l621adc {
     u8 pad_0x0[0x30];
-    UnkNailongHitOwner_l621adc* owner;
+    UnkActor* owner;
 
-    UnkActor* Actor() { return reinterpret_cast<UnkActor*>(owner); }
+    UnkActor* Actor() { return owner; }
 };
 
 // NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100621adc(UnkNailongHit_l621adc* self, UnkActor* actor) {
     fn_7101105c94(reinterpret_cast<UnkWarLotusAI*>(self));
-    UnkAnimationComponent* animation = self->owner ? self->owner->animation : nullptr;
+    UnkAnimationComponent* animation =
+        self->owner ? static_cast<UnkAnimationComponent*>(self->owner->field_0x220) : nullptr;
     if (!actor)
         return;
     if (fn_7100d7c990(self->Actor()) != actor)

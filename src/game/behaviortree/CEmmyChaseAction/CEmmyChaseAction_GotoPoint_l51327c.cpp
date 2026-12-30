@@ -6,6 +6,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkRawPointTarget.h"
 #include "game/behaviortree/CEmmyChaseAction.h"
 #include "game_s2/UnkParams.h"
@@ -38,15 +39,10 @@ struct UnkEmmyAI_l51327c {
     base::math::CVector3D point;  // 0x14ba8
 };
 
-struct UnkOwner_l51327c {
-    u8 pad_0x0[0x240];
-    UnkEmmyAI_l51327c* ai;  // 0x240
-};
-
 // The members this function reads of UnkEmmyChaseAction3_ovb0001.
 struct UnkGotoAction_l51327c {
     u8 pad_0x0[0x18];
-    UnkOwner_l51327c* owner;  // 0x18
+    UnkActor* owner;  // 0x18
 };
 
 struct UnkGotoParams_l51327c {
@@ -120,7 +116,8 @@ struct UnkGotoParams_l51327c {
 };
 
 bool fn_710051327c(UnkEmmyChaseAction3_ovb0001* self) {
-    UnkEmmyAI_l51327c* component = reinterpret_cast<UnkGotoAction_l51327c*>(self)->owner->ai;
+    UnkEmmyAI_l51327c* component =
+        static_cast<UnkEmmyAI_l51327c*>(reinterpret_cast<UnkGotoAction_l51327c*>(self)->owner->field_0x240);
     UnkEmmyAI_l51327c* ai =
         component && fn_710009d50c(component->vtable->get_class(component), fn_710053b934()) ? component : nullptr;
     bool out = false;

@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCameraComponent.h"
 #include "game/CInventoryComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -26,21 +27,16 @@ static inline const CGameBBPropID& GetQualifiedId_b52(UnkPropertyEx<>& item) {
     return qid;
 }
 
-struct UnkEnergyOwner_b52 {
-    u8 unk_0x0[0x270];
-    UnkInventory* inventory;
-};
-
 struct UnkEnergyGun_b52 {
     u8 unk_0x0[0x30];
-    UnkEnergyOwner_b52* owner;
+    UnkActor* owner;
     u8 unk_0x38[0xf0];
     bool field_0x128;
 };
 
 u64 CSamusGunComponent_GetSecondaryWeaponSelectKey(UnkEnergyGun_b52* self) {
     u64 key = 0x51865f70508a80d2ull;
-    UnkInventory* inventory = self->owner->inventory;
+    UnkInventory* inventory = self->owner->field_0x270;
     if (!inventory)
         return key;
     if (fn_71011428bc(inventory, GetQualifiedId_b52(g_unk_717275ac18))) {

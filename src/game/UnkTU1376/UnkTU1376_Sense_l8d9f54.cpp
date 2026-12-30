@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkBreakableTileHits.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
@@ -47,11 +48,6 @@ struct UnkSenseShape_l8d9f54 {
     }
 };
 
-struct UnkSensePlayer_l8d9f54 {
-    u8 pad_0x0[0x200];
-    UnkFlagged* field_0x200;
-};
-
 struct UnkSenseOwner_l8d9f54 {
     u8 pad_0x0[0x2a0];
     UnkCollisionContainer* collision;
@@ -84,10 +80,11 @@ void fn_71008d9f54(UnkDoorLife_b44a2* door) {
     UnkSenseDoor_l8d9f54* self = reinterpret_cast<UnkSenseDoor_l8d9f54*>(door);
     if (!self->def->enabled)
         return;
-    auto* player = reinterpret_cast<UnkSensePlayer_l8d9f54*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player || !player->field_0x200)
         return;
-    auto* shape = reinterpret_cast<UnkSenseShape_l8d9f54*>(fn_7100976588(player->field_0x200));
+    auto* shape =
+        reinterpret_cast<UnkSenseShape_l8d9f54*>(fn_7100976588(reinterpret_cast<UnkFlagged*>(player->field_0x200)));
     if (!shape)
         return;
     UnkContactBuffer<4> contacts;

@@ -113,11 +113,6 @@ struct UnkAttacks_l63fee0 {
     void* current;  // 0x1a0
 };
 
-struct UnkOwner_l63fee0 {
-    u8 pad_0x0[0x278];
-    UnkAttacks_l63fee0* attacks;  // 0x278
-};
-
 struct UnkFightView_l63fee0 {
     UnkBox_l63fee0 limits;
     UnkBox_l63fee0 box;  // 0x18
@@ -170,7 +165,7 @@ void fn_710063fee0(UnkQuetzoaXAI_l63fee0* self, UnkBox_l63fee0* limits) {
                     UnkVector3_l63fee0(at.x + 150.0f, at.y + 150.0f, at.z));
     }
 
-    UnkAttacks_l63fee0* attacks = reinterpret_cast<UnkOwner_l63fee0*>(self->actor)->attacks;
+    UnkAttacks_l63fee0* attacks = reinterpret_cast<UnkAttacks_l63fee0*>(self->actor->field_0x278);
     if (attacks && attacks->current && attacks->current == self->attack_0x14b28) {
         goal.Extend(PositionOf_l63fee0(self->actor) + offset_500_l63fee0);
         goal.Extend(PositionOf_l63fee0(self->actor) + offset_m500_l63fee0);

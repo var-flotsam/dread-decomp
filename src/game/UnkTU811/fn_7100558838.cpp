@@ -3,6 +3,7 @@
 // movement's shape (zero when there is none).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "game/UnkActor.h"
 #include "game/UnkBox3.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkMinMaxBox2D.h"
@@ -24,16 +25,9 @@ struct UnkMovement_558838 {
     }
 };
 
-struct UnkOwner_558838 {
-    u8 pad_0x0[0x218];
-    UnkMovement_558838* movement;  // 0x218
-    u8 pad_0x220[0x80];
-    UnkCollisionContainer* container;  // 0x2a0
-};
-
 struct UnkEmmyAI_558838 {
     u8 pad_0x0[0x30];
-    UnkOwner_558838* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 struct UnkExtent_558838 {
@@ -54,9 +48,9 @@ static inline UnkExtent_558838 ShapeExtent(UnkShape_558838* shape) {
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 UnkExtent_558838 fn_7100558838(UnkEmmyAI_558838* self, bool useNamed) {
-    if (useNamed && self->owner->container) {
+    if (useNamed && self->owner->field_0x2a0) {
         UnkShape_558838* named =
-            reinterpret_cast<UnkShape_558838*>(fn_71008640a4(self->owner->container, &g_unk_71726e1f68));
+            reinterpret_cast<UnkShape_558838*>(fn_71008640a4(self->owner->field_0x2a0, &g_unk_71726e1f68));
         if (named) {
             UnkCollisionShape_71009e4988* collider = named->collider;
             UnkMinMaxBox2D box2;
@@ -69,7 +63,7 @@ UnkExtent_558838 fn_7100558838(UnkEmmyAI_558838* self, bool useNamed) {
             return extent;
         }
     }
-    UnkShape_558838* shape = self->owner->movement->GetShape();
+    UnkShape_558838* shape = static_cast<UnkMovement_558838*>(self->owner->field_0x218)->GetShape();
     if (!shape)
         return UnkExtent_558838(0.0f, 0.0f);
     return ShapeExtent(shape);

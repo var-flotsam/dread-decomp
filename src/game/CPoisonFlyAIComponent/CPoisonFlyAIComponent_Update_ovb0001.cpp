@@ -73,11 +73,6 @@ struct UnkPoisonFlyStates_ovb0001 {
     UnkPoisonFlyStateSlot_ovb0001* slot;  // 0xb0
 };
 
-struct UnkPoisonFlyOwner_ovb0001 {
-    u8 pad_0x0[0x298];
-    UnkPoisonFlyStates_ovb0001* states;  // 0x298
-};
-
 struct UnkPoisonFlyTarget_ovb0001 {
     bool active;
     u8 pad_0x1[0x3];
@@ -86,7 +81,7 @@ struct UnkPoisonFlyTarget_ovb0001 {
 
 struct UnkPoisonFlyAI1_ovb0001 {
     u8 pad_0x0[0x30];
-    UnkPoisonFlyOwner_ovb0001* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14760 - 0x38];
     UnkPoisonFlyTarget_ovb0001 target;  // 0x14760
 };
@@ -95,7 +90,7 @@ void fn_71006392cc(UnkPoisonFlyAI1_ovb0001* self, f32 dt) {
     UnkPoisonFlyTarget_ovb0001* target = &self->target;
     fn_71010c424c(reinterpret_cast<UnkParent*>(self));
     UnkPoisonFlyState_ovb0001* state = nullptr;
-    if (UnkPoisonFlyStates_ovb0001* states = self->owner->states)
+    if (UnkPoisonFlyStates_ovb0001* states = static_cast<UnkPoisonFlyStates_ovb0001*>(self->owner->field_0x298))
         if (UnkPoisonFlyStateHolder_ovb0001* holder = states->slot->holder)
             state = holder->state;
     if (state && state->kind == 2)
@@ -110,7 +105,7 @@ void fn_71006392cc(UnkPoisonFlyAI1_ovb0001* self, f32 dt) {
     UnkPoisonFlyOffsetEntry_ovb0001* entry = reinterpret_cast<UnkPoisonFlyOffsetEntry_ovb0001*>(fn_710063b770(
         reinterpret_cast<UnkUnit958List*>(g_unk_71726af468->field_0x80), self->owner));
     if (entry) {
-        UnkActor* actor = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
+        UnkActor* actor = fn_7100d7c990(self->owner);
         f32 x = actor->field_0x44 + entry->x;
         f32 y = actor->field_0x54 + entry->y;
         f32 z = actor->field_0x64 + entry->z;

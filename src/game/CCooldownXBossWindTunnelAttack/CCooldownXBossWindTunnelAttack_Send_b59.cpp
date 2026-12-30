@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCooldownXBossWindTunnelAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTimelineCalls.h"
@@ -15,14 +16,9 @@
 struct UnkWeakTarget;
 extern const u64 g_unk_7101649b38;  // reached through the GOT
 
-struct UnkWindTunnelOwner_b59 {
-    u8 pad_0x0[0x2e8];
-    UnkTimelineComponent* field_0x2e8;
-};
-
 struct UnkWindTunnel_b59 {
     u8 pad_0x0[0x8];
-    UnkWindTunnelOwner_b59* owner;
+    UnkActor* owner;
 };
 
 // The pooled string an id points at: its text is at +0x10, and the text's key (the CRC-64) is the
@@ -39,7 +35,7 @@ struct UnkWindTunnelEntity_b59 {
 };
 
 void fn_71004cc644(UnkWindTunnel_b59* self) {
-    if (UnkTimelineComponent* timeline = self->owner->field_0x2e8) {
+    if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         if (fn_7100a2c13c(timeline, &g_unk_7101649b38)) {
             base::reflection::UnkReflTypeIdArg all;
             all.id = base::global::timeline::AllLayers().bits;

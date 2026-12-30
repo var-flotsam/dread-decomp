@@ -7,6 +7,7 @@
 #include "game/CAttackComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkParams_7101a24b80.h"
@@ -20,17 +21,9 @@
 
 struct UnkEffectSink;
 
-struct UnkDashActor_l449e48 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0x218 - 0x48];
-    UnkEffectSink* sink;  // 0x218
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct UnkHyperDashAttackAction_l449e48 {
     u8 pad_0x0[0x18];
-    UnkDashActor_l449e48* actor;  // 0x18
+    UnkActor* actor;  // 0x18
     u8 pad_0x20[0x69 - 0x20];
     bool started;  // 0x69
     u8 pad_0x6a[2];
@@ -46,7 +39,8 @@ void fn_710044a010(UnkHyperDashAttackAction_l449e48* self);
 void fn_710044ae1c(UnkHyperDashAttackAction_l449e48* self);
 
 u32 fn_7100449e48(UnkHyperDashAttackAction_l449e48* self) {
-    if (!self->started && fn_710117b348(self->actor->animation, fn_7100c25518())) {
+    if (!self->started &&
+        fn_710117b348(static_cast<UnkAnimationComponent*>(self->actor->field_0x220), fn_7100c25518())) {
         switch (self->phase) {
         case 1:
         case 2:
@@ -58,13 +52,13 @@ u32 fn_7100449e48(UnkHyperDashAttackAction_l449e48* self) {
         default:
             return 2;
         }
-        UnkDashActor_l449e48* actor = self->actor;
-        f32 x = actor->x;
+        UnkActor* actor = self->actor;
+        f32 x = actor->field_0x44;
         f32 delta = self->target_x - x;
         s32 side = (delta > 0.0f) - (delta < 0.0f);
         if ((f32)side != (f32)self->direction)
             delta = 0.0f;
-        if (UnkEffectSink* sink = actor->sink) {
+        if (UnkEffectSink* sink = static_cast<UnkEffectSink*>(actor->field_0x218)) {
             UnkParams_7101a24b80 params;
             params.vtable = g_unk_7101a24b80 + 2;
             params.field_0x8.has = false;
@@ -98,7 +92,7 @@ u32 fn_7100449e48(UnkHyperDashAttackAction_l449e48* self) {
         return 6;
     }
     if (self->actor) {
-        void* player = fn_71003729a8(reinterpret_cast<UnkActor*>(self->actor));
+        void* player = fn_71003729a8(self->actor);
         if (player && fn_7101136308(player))
             return 2;
     }

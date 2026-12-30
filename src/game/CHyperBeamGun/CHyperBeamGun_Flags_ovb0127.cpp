@@ -7,6 +7,7 @@
 #include "game/CFXComponent.h"
 #include "game/CHydrogigaAIComponent.h"
 #include "game/CHyperBeamGun.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHyperBeamEntry_ovb0127.h"
@@ -27,34 +28,26 @@ bool fn_71009ebf5c(UnkFlagged*);
 bool CSamusMovement_IsGhostAuraInState3To6(UnkFlagged*);
 bool fn_71009ebf7c(UnkFlagged*);
 
-struct UnkHyperBeamPlayer_ovb0127 {
-    u8 pad_0x0[0x208];
-    UnkFlagged* gun;  // 0x208
-};
-
 static inline bool GunVf0x3b8(UnkFlagged* gun) {
     void** vtable = *reinterpret_cast<void***>(gun);
     return reinterpret_cast<bool (*)(UnkFlagged*)>(vtable[0x3b8 / 8])(gun);
 }
 
-struct UnkHyperBeamOwner_ovb0127 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct CHyperBeamGun_ovb0127 {
     u8 pad_0x0[0x18];
-    UnkHyperBeamOwner_ovb0127* owner;  // 0x18
+    UnkActor* owner;  // 0x18
 };
 
 // The reasons the hyper beam can't fire, as flags (0 while the animation forces it to fire).
 u32 CHyperBeamGun_GetChargeBlockFlags(CHyperBeamGun_ovb0127* self) {
-    UnkFlagged* gun = reinterpret_cast<UnkHyperBeamPlayer_ovb0127*>(fn_7100dec788(g_unk_7101d47310))->gun;
-    UnkAnimationComponent* animation = self->owner->animation;
+    UnkFlagged* gun =
+        static_cast<UnkFlagged*>(reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))->field_0x208);
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (animation && fn_710117b348(animation, fn_7100c1e458()))
         return 0;
     bool ignore = animation && fn_710117b348(animation, fn_7100c2fe88());
-    u32 flags = fn_710117b348(self->owner->animation, fn_7100cf0d38()) ? 0x100 : 0;
+    u32 flags =
+        fn_710117b348(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), fn_7100cf0d38()) ? 0x100 : 0;
     if (gun) {
         flags |= fn_71009e75e8(gun);
         if (GunVf0x3b8(gun))
@@ -101,14 +94,9 @@ struct UnkHyperBeamSound_ovb0127 {
     bool IsPlaying() const { return entry && entry->serial == serial && serial != -1 && entry->playing; }
 };
 
-struct UnkHyperBeamOwner2_ovb0127 {
-    u8 pad_0x0[0x280];
-    UnkWorld* parts;  // 0x280
-};
-
 struct CHyperBeamGunState_ovb0127 {
     u8 pad_0x0[0x18];
-    UnkHyperBeamOwner2_ovb0127* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x1880];
     u64 field_0x18a0;
     u8 pad_0x18a8[0x10];
@@ -126,7 +114,8 @@ struct CHyperBeamGunState_ovb0127 {
 };
 
 static inline void DisablePart(CHyperBeamGunState_ovb0127* self, u64 hash) {
-    if (auto* part = reinterpret_cast<UnkHyperBeamPart_ovb0127*>(fn_7101152b90(self->owner->parts, hash)))
+    if (auto* part = reinterpret_cast<UnkHyperBeamPart_ovb0127*>(
+            fn_7101152b90(static_cast<UnkWorld*>(self->owner->field_0x280), hash)))
         part->vf_0x40(false);
 }
 

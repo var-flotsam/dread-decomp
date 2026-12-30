@@ -4,6 +4,7 @@
 #include "base/math/CVector.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CQuetzoaEnergyWaveAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkEnergyWaveAttack_ovb0102.h"
 #include "game/UnkEnergyWaveTunable_l6457c4.h"
 #include "game/UnkGameManager.h"
@@ -102,16 +103,9 @@ struct UnkWaveMask_l6457c4 {
     u32 mask;
 };
 
-struct UnkWaveOwner_l6457c4 {
-    u8 pad_0x0[0x218];
-    UnkWaveMask_l6457c4* flagged;  // 0x218
-    u8 pad_0x220[0x20];
-    UnkQuetzoaPart_l64b884* part;  // 0x240
-};
-
 struct UnkWaveAttack_l6457c4 {
     void** vtable;
-    UnkWaveOwner_l6457c4* owner;  // 0x8
+    UnkActor* owner;  // 0x8
 };
 
 bool fn_71006457c4(UnkEnergyWaveAttack_ovb0102* attack, const UnkVec3_ovb0102* pos, const UnkVec3_ovb0102* dir) {
@@ -123,8 +117,8 @@ bool fn_71006457c4(UnkEnergyWaveAttack_ovb0102* attack, const UnkVec3_ovb0102* p
     if (!collision)
         return false;
     bool result = false;
-    UnkQuetzoaPart_l64b884* part = self->owner->part;
-    UnkWaveMask_l6457c4* flagged = self->owner->flagged;
+    UnkQuetzoaPart_l64b884* part = static_cast<UnkQuetzoaPart_l64b884*>(self->owner->field_0x240);
+    UnkWaveMask_l6457c4* flagged = static_cast<UnkWaveMask_l6457c4*>(self->owner->field_0x218);
     UnkTree* tree = static_cast<UnkTree*>(collision->field_0x820);
     if (part && flagged && tree) {
         const u32 mask = flagged->mask;

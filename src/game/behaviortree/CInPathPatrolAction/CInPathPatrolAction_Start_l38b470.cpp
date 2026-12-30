@@ -4,6 +4,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -18,15 +19,6 @@ u32 fn_710038d520(UnkHandler_38d520* self, UnkMessage* message);
 struct UnkInPathPatrolAI_l38b470 {
     u8 pad_0x0[0x1468a];
     bool field_0x1468a;
-};
-
-struct UnkInPathPatrolOwner_l38b470 {
-    u8 pad_0x0[0x220];
-    UnkStruct_7101176ea8* animation;  // 0x220
-    u8 pad_0x228[0x240 - 0x228];
-    UnkInPathPatrolAI_l38b470* ai;  // 0x240
-    u8 pad_0x248[0x298 - 0x248];
-    void* navigation;  // 0x298
 };
 
 // A listener on an animation: the callback with its context, and the weak handle of what it listens to.
@@ -70,7 +62,7 @@ struct UnkInPathPatrolStep_l38b470 {
 
 struct UnkInPathPatrol_l38b470 {
     u8 pad_0x0[0x18];
-    UnkInPathPatrolOwner_l38b470* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x10];
     UnkInPathPatrolAI_l38b470* ai;  // 0x30
     void* navigation;               // 0x38
@@ -122,12 +114,12 @@ void fn_710038b470(UnkInPathPatrol_l38b470* self) {
     self->wait = -1.0f;
     self->timer = -1.0f;
     self->has_anim = self->anim.data != &g_string_pool->empty;
-    UnkInPathPatrolOwner_l38b470* owner = self->owner;
-    if (!(self->ai = owner->ai))
+    UnkActor* owner = self->owner;
+    if (!(self->ai = static_cast<UnkInPathPatrolAI_l38b470*>(owner->field_0x240)))
         return;
-    if (!(self->navigation = owner->navigation))
+    if (!(self->navigation = owner->field_0x298))
         return;
-    UnkStruct_7101176ea8* animation = owner->animation;
+    UnkStruct_7101176ea8* animation = static_cast<UnkStruct_7101176ea8*>(owner->field_0x220);
     if (!animation)
         return;
     if (self->has_anim) {

@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkBigFistKind_ovb0050.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkShakernautAI_l6a6eac.h"
@@ -18,18 +19,9 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::reflection::ReflectedObject;
 
-struct UnkDetectOwner {
-    u8 pad_0x0[0x1f0];
-    ReflectedObject* movement;  // 0x1f0
-    u8 pad_0x1f8[0x240 - 0x1f8];
-    ReflectedObject* ai;  // 0x240
-    u8 pad_0x248[0x37c - 0x248];
-    f32 radius;  // 0x37c
-};
-
 struct UnkDetectCondition {
     u8 pad_0x0[0x18];
-    UnkDetectOwner* owner;
+    UnkActor* owner;
 };
 
 struct UnkDetectBounds {
@@ -65,12 +57,12 @@ static inline bool Outside(f32 radius, u32 ua, u32 ub, const CVector2D& screen) 
 bool fn_71006abe10(UnkDetectCondition* self) {
     if (!self->owner)
         return false;
-    ReflectedObject* raw = self->owner->ai;
+    ReflectedObject* raw = static_cast<ReflectedObject*>(self->owner->field_0x240);
     UnkShakernautAI_l6a6eac* ai = fn_710009d50c(raw->refl_GetDynamicClass(), fn_71006ad0a4()) ? reinterpret_cast<UnkShakernautAI_l6a6eac*>(raw) : nullptr;
     if (!ai->turn_pending)
         return false;
     f32* tunable = &ai->facing.x;
-    ReflectedObject* movement_raw = self->owner->movement;
+    ReflectedObject* movement_raw = static_cast<ReflectedObject*>(self->owner->field_0x1f0);
     UnkDetectMovement* movement = nullptr;
     if (movement_raw)
         movement = fn_710009d50c(movement_raw->refl_GetDynamicClass(), fn_71010c74e0()) ? reinterpret_cast<UnkDetectMovement*>(movement_raw) : nullptr;
@@ -93,13 +85,13 @@ bool fn_71006abe10(UnkDetectCondition* self) {
     CVector2D screen;
     if (gate > 0.0f) {
         fn_710007b430(&screen, reinterpret_cast<CVector3D*>(&min));
-        f32 radius = self->owner->radius;
+        f32 radius = self->owner->field_0x37c;
         if (Outside(radius, ua, ub, screen))
             return !IsPositionOnScreen(g_unk_7101d47300, &min, 0, 0);
         return false;
     }
     fn_710007b430(&screen, reinterpret_cast<CVector3D*>(&max));
-    f32 radius = self->owner->radius;
+    f32 radius = self->owner->field_0x37c;
     if (Outside(radius, ua, ub, screen))
         return !IsPositionOnScreen(g_unk_7101d47300, &max, 0, 0);
     return false;

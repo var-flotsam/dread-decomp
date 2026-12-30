@@ -5,6 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CWeaponMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkSphereEntry.h"
 #include "game/UnkSphereList.h"
@@ -12,18 +13,9 @@
 
 using base::reflection::ReflectedObject;
 
-struct UnkHyperDashOwner {
-    u8 pad_0x0[0x44];
-    f32 field_0x44;
-    u8 pad_0x48[0x220 - 0x48];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x18];
-    ReflectedObject* ai;  // 0x240
-};
-
 struct UnkHyperDashCondition {
     u8 pad_0x0[0x18];
-    UnkHyperDashOwner* owner;
+    UnkActor* owner;
 };
 
 struct UnkCommanderAI {
@@ -86,11 +78,11 @@ static inline ReflectedObject* Cast(ReflectedObject* p) {
 
 bool fn_710044b9d4(UnkHyperDashCondition* self) {
     f32 base = self->owner->field_0x44;
-    if (fn_710117b348(self->owner->animation, fn_7100c25518()))
+    if (fn_710117b348(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), fn_7100c25518()))
         return false;
     if (!self->owner)
         return false;
-    ReflectedObject* raw = self->owner->ai;
+    ReflectedObject* raw = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (!raw)
         return false;
     if (!fn_710009d50c(raw->refl_GetDynamicClass(), fn_710044e708()))
@@ -102,7 +94,7 @@ bool fn_710044b9d4(UnkHyperDashCondition* self) {
         return false;
     UnkCommanderAI* ai = nullptr;
     if (self->owner) {
-        ReflectedObject* o = self->owner->ai;
+        ReflectedObject* o = static_cast<ReflectedObject*>(self->owner->field_0x240);
         if (o)
             ai = reinterpret_cast<UnkCommanderAI*>(Cast<fn_710044e708>(o));
     }

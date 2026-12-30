@@ -2,6 +2,7 @@
 // actor's navigation (+0x298) has a kind-6 path with a goal, the action ends (2) when fn_7100380e48 sends
 // it there; otherwise it fails (6).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkActor.h"
 #include "types.h"
 
 struct UnkGoToSideAction_ovb0043;
@@ -28,21 +29,16 @@ struct UnkGoToSideNavigation_l380f34 {
     UnkGoToSideRoute_l380f34* route;  // +0xb0
 };
 
-struct UnkGoToSideActor_l380f34 {
-    u8 pad_0x0[0x298];
-    UnkGoToSideNavigation_l380f34* navigation;  // +0x298
-};
-
 struct UnkGoToSideAction_l380f34 {
     u8 pad_0x0[0x18];
-    UnkGoToSideActor_l380f34* actor;  // +0x18
+    UnkActor* actor;  // +0x18
     u8 pad_0x20[0x19];
     bool found;  // +0x39
 };
 
 // NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 u32 fn_7100380f34(UnkGoToSideAction_l380f34* self) {
-    UnkGoToSideNavigation_l380f34* navigation = self->actor->navigation;
+    UnkGoToSideNavigation_l380f34* navigation = static_cast<UnkGoToSideNavigation_l380f34*>(self->actor->field_0x298);
     if (!navigation || !self->found)
         return 6;
     UnkGoToSideRoute_l380f34* route = navigation->route;

@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CEmmyGrabSamusAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkStrId_71005077f8.h"
 #include "game/UnkTU2553.h"
@@ -46,13 +47,6 @@ struct UnkPlayerFlags_A3_b68 {
     bool field_0x5c;
 };
 
-struct UnkPlayer_A3_b68 {
-    u8 pad_0x0[0x1c0];
-    UnkPlayerFlags_A3_b68* field_0x1c0;
-    u8 pad_0x1c8[0x220 - 0x1c8];
-    UnkStruct_7101176ea8* field_0x220;
-};
-
 struct UnkAnimEntry_A3_b68 {
     u8 pad_0x0[0x28];
     f32 field_0x28;
@@ -83,10 +77,10 @@ void fn_710050d07c(UnkGrabAttack_A3_b68* self) {
 
 void fn_710050eca0(UnkGrabAttack_A3_b68* self) {
     fn_710050cd98(reinterpret_cast<UnkSelf_710050ccc8*>(self));
-    auto* player = reinterpret_cast<UnkPlayer_A3_b68*>(fn_7100dec788(g_unk_7101d47310));
-    if (player->field_0x1c0->field_0x5c)
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (reinterpret_cast<UnkPlayerFlags_A3_b68*>(player->field_0x1c0)->field_0x5c)
         return;
-    UnkStruct_7101176ea8* anim = player->field_0x220;
+    UnkStruct_7101176ea8* anim = static_cast<UnkStruct_7101176ea8*>(player->field_0x220);
     u32 kind = self->field_0x38 ? self->field_0x38->field_0x10 : 14;
     UnkStrId_71005077f8 id = CEmmyGrabSamusAttack_BuildAnimationIdForKind(reinterpret_cast<UnkStruct_71005077f8*>(self), kind);
     StringPoolEntry* data = id.data;

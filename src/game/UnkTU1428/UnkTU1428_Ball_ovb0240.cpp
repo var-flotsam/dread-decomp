@@ -19,6 +19,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/CCollisionComponent.h"
 #include "game/CFXComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkFxObjectVtable_ovb0041.h"
 #include "game/UnkGameManager.h"
@@ -240,13 +241,9 @@ struct UnkHitInfo_dcf0 {
     u8 field_0x14[1];  // the query
 };
 
-struct UnkMorphBallActor_dcf0 {
-    u8 pad_0x0[0x2e0];
-    void* field_0x2e0;
-};
 struct UnkMorphBall_dcf0 {
     u8 pad_0x0[0x30];
-    UnkMorphBallActor_dcf0* actor;  // 0x30
+    UnkActor* actor;  // 0x30
 };
 
 struct UnkHitInfo_b152;

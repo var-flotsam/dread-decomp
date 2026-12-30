@@ -11,6 +11,7 @@
 #include "base/reflection.h"
 #include "game/CActorComponent.h"
 #include "game/CBossAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
@@ -54,14 +55,6 @@ struct UnkPlayerSub_0x7b9_lee6884 {
     u8 pad_0x0[0x7b9];
     u8 field_0x7b9;
 };
-struct UnkPlayer_lee6884 {
-    u8 pad_0x0[0x1c0];
-    UnkPlayerSub_0x6c_lee6884* field_0x1c0;
-    u8 pad_0x1c8[0x38];
-    UnkPlayerSub_0x7b9_lee6884* field_0x200;
-};
-static_assert(__builtin_offsetof(UnkPlayer_lee6884, field_0x200) == 0x200, "layout");
-
 struct UnkGuiRoot_lee6884 {
     u8 pad_0x0[0xb14];
     bool field_0xb14;
@@ -108,9 +101,9 @@ void fn_7100ee6884(CSubAreaManager* manager) {
     holder->override_interp = 0.0f;
     holder->override_interp_time = 3.4028235e38f;
     fn_710024fa0c(reinterpret_cast<UnkStruct_710024fa0c*>(holder), false);
-    UnkPlayer_lee6884* player = reinterpret_cast<UnkPlayer_lee6884*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (player && player->field_0x1c0)
-        player->field_0x1c0->field_0x6c = true;
+        reinterpret_cast<UnkPlayerSub_0x6c_lee6884*>(player->field_0x1c0)->field_0x6c = true;
     fn_7100ee6ae4(manager);
     self->field_0x140 = 5;
     if (fn_7101053a0c(effects)) {
@@ -123,7 +116,7 @@ void fn_7100ee6884(CSubAreaManager* manager) {
     if (self->field_0xae0) {
         bool flag = true;
         if (player && player->field_0x200)
-            flag = !player->field_0x200->field_0x7b9;
+            flag = !reinterpret_cast<UnkPlayerSub_0x7b9_lee6884*>(player->field_0x200)->field_0x7b9;
         base::math::Vector3 zero(0.0f, 0.0f, 0.0f);
         fn_7101053850(effects, reinterpret_cast<UnkVec_710048a194*>(&zero), flag, 0.1f, 1.0f);
     }

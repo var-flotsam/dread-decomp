@@ -12,18 +12,14 @@
 #include "game/UnkShootAttack_b56a3.h"
 #include "types.h"
 #include "base/reflection/CClass.h"
+#include "game/UnkActor.h"
 
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
-struct UnkInfesterComponents_l5c6ffc {
-    u8 pad_0x0[0x240];
-    ReflectedObject* field_0x240;
-};
-
 struct UnkInfesterAttack_l5c6ffc {
     u8 pad_0x0[8];
-    UnkInfesterComponents_l5c6ffc* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x30 - 0x10];
     s32 state;
 };
@@ -48,7 +44,7 @@ void fn_71005c6ffc(UnkInfesterAttack_l5c6ffc* self, s32 state) {
     self->state = state;
     if (state != 2)
         return;
-    ReflectedObject* ai = self->owner->field_0x240;
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005ca678())) {
         const CStrId id(g_unk_71726ebbf0);
         fn_71005c70e0(reinterpret_cast<UnkShootAttack_b56a3*>(self), &id);

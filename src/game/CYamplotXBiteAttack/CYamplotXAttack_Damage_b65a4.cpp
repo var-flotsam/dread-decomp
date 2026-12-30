@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassAttackComponent.h"
 #include "game/CFrozenComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU1370.h"
 #include "types.h"
 
@@ -33,16 +34,9 @@ struct UnkYamplotAI_b65a4 {
     UnkYamplotMode_b65a4* field_0x14728;
 };
 
-struct UnkYamplotOwner_b65a4 {
-    u8 pad_0x0[0x240];
-    base::reflection::ReflectedObject* ai;  // 0x240
-    u8 pad_0x248[0x80];
-    void* field_0x2c8;
-};
-
 struct UnkYamplotAttack_b65a4 {
     u8 pad_0x0[0x8];
-    UnkYamplotOwner_b65a4* owner;  // 0x8
+    UnkActor* owner;  // 0x8
 };
 
 struct UnkYamplotRequest_b65a4 {
@@ -56,13 +50,13 @@ static inline void SetUpDamage_b65a4(UnkYamplotAttack_b65a4* self,
                                                                      UnkYamplotRequest_b65a4* request,
                                                                      CStrId* ids) {
     request->id = ids[0];
-    base::reflection::ReflectedObject* ai = self->owner->ai;
+    base::reflection::ReflectedObject* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
     UnkYamplotAI_b65a4* cast = fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ef064())
                                    ? reinterpret_cast<UnkYamplotAI_b65a4*>(ai)
                                    : nullptr;
     fn_71008c1538(reinterpret_cast<UnkRequest*>(request),
                   fn_7100789f5c(cast->field_0x14728->mode == 1 ? &ids[0] : &ids[1]));
-    UnkYamplotOwner_b65a4* owner = self->owner;
+    UnkActor* owner = self->owner;
     if (!owner || !owner->field_0x2c8 || !fn_71007f9f20(owner->field_0x2c8))
         request->field_0xc8 = 1;
 }

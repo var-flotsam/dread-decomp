@@ -4,19 +4,15 @@
 // mode 0 (UnkSpitSend, src/game_s2/UnkSpitSend.h).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
 struct UnkWarLotusAI;
 
-struct UnkSunnapOwner_b55 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
-
 struct UnkSunnapAI_b55 {
     u8 pad_0x0[0x30];
-    UnkSunnapOwner_b55* owner;
+    UnkActor* owner;
 };
 
 void fn_71006cba4c(UnkSunnapAI_b55* self) {

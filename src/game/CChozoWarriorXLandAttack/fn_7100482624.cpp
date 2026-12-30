@@ -17,6 +17,7 @@
 #include "game_s2/WeakHandle.h"
 #include "game/UnkTU2702.h"
 #include "game/CChozoWarriorAIComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 #include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTimeline.h"
@@ -33,23 +34,16 @@ struct UnkWarriorXAI_l482624 : base::reflection::ReflectedObject {
 // The AI's high and low landing heights.
 void fn_71004837a0();
 
-struct UnkLandOwner_l482624 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x18];
-    ReflectedObject* ai;  // 0x240
-};
-
 struct UnkLandAttack_l482624 {
     u8 pad_0x0[0x8];
-    UnkLandOwner_l482624* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x38];
     UnkAnimationLink link;  // 0x48
 };
 
 void fn_7100482624(UnkLandAttack_l482624* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
-    ReflectedObject* object = self->owner->ai;
+    ReflectedObject* object = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (!object)
         return;
     UnkWarriorXAI_l482624* ai = fn_710009d50c(object->refl_GetDynamicClass(), fn_710048db44())
@@ -57,7 +51,7 @@ void fn_7100482624(UnkLandAttack_l482624* self) {
                                     : nullptr;
     if (!ai)
         return;
-    UnkAnimationComponent* animation = self->owner->animation;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!animation)
         return;
 
@@ -77,7 +71,7 @@ void fn_7100482624(UnkLandAttack_l482624* self) {
     f32 middle = (high + low) * 0.5f;
     UnkTimeline* timeline = static_cast<UnkTimeline*>(
         fn_7101176e0c(reinterpret_cast<UnkStruct_7101176ea8*>(animation), track,
-                      fn_7101177be0(self->owner->animation, kind).value));
+                      fn_7101177be0(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), kind).value));
     UnkStruct_71007142e8 motion;
     fn_71007142e8(&motion);
     UnkMotionTracks* tracks = timeline->tracks;

@@ -7,6 +7,7 @@
 #include "base/global/UnkPooledId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CNailongAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkShakernautId.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
@@ -21,14 +22,9 @@ struct UnkNailongIdRecord_l620e0c {
     u8 field_0x8[0x10];
 };
 
-struct UnkNailongOwner_l620e0c {
-    u8 pad_0x0[0x220];
-    UnkShakernautCtrl_b53* ctrl;  // 0x220
-};
-
 struct UnkNailongAI_l620e0c {
     u8 pad_0x0[0x30];
-    UnkNailongOwner_l620e0c* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14848 - 0x38];
     base::global::CRntVector<UnkId_l620e0c> ids;                // 0x14848
     base::global::CRntVector<UnkNailongIdRecord_l620e0c> records;  // 0x14870
@@ -37,7 +33,7 @@ struct UnkNailongAI_l620e0c {
 static_assert(__builtin_offsetof(UnkNailongAI_l620e0c, flag_ids) == 0x14898, "layout");
 
 void fn_7100620e0c(UnkNailongAI_l620e0c* self) {
-    UnkShakernautCtrl_b53* ctrl = self->owner->ctrl;
+    UnkShakernautCtrl_b53* ctrl = static_cast<UnkShakernautCtrl_b53*>(self->owner->field_0x220);
     fn_7100621020(reinterpret_cast<UnkNailongAI_b59a4*>(self));
     self->ids.Clear();
     self->records.Clear();

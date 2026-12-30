@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CNailongAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBreakableTarget.h"
 #include "game/UnkFollowPathRequest.h"
 #include "game/UnkTU365.h"
@@ -195,16 +196,9 @@ struct UnkNailongAI_l60e308 : ReflectedObject {
 static_assert(__builtin_offsetof(UnkNailongAI_l60e308, path_index) == 0x13b8, "layout");
 static_assert(__builtin_offsetof(UnkNailongAI_l60e308, path) == 0x14830, "layout");
 
-struct UnkNailongActor_l60e308 {
-    u8 pad_0x0[0x240];
-    ReflectedObject* ai;  // 0x240
-    u8 pad_0x248[0x298 - 0x248];
-    void* navigation;  // 0x298
-};
-
 struct UnkNailongFollowPath_l60e308 {
     u8 pad_0x0[0x18];
-    UnkNailongActor_l60e308* actor;  // 0x18
+    UnkActor* actor;  // 0x18
 };
 
 // The AI's char class, checked each time it is read.
@@ -218,14 +212,14 @@ static inline UnkNailongCharClass_l60e308* CharClass_l60e308(UnkNailongAI_l60e30
 
 void fn_710060e308(UnkNailongFollowPath_l60e308* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    auto* component = static_cast<UnkNailongAI_l60e308*>(self->actor->ai);
+    auto* component = static_cast<UnkNailongAI_l60e308*>(self->actor->field_0x240);
     if (!component)
         return;
     bool is_nailong = fn_710009d50c(component->refl_GetDynamicClass(), fn_710061f464());
     UnkNailongAI_l60e308* ai = is_nailong ? component : nullptr;
     if (!is_nailong)
         return;
-    void* navigation = self->actor->navigation;
+    void* navigation = self->actor->field_0x298;
     if (!navigation)
         return;
 
@@ -236,7 +230,7 @@ void fn_710060e308(UnkNailongFollowPath_l60e308* self) {
         return;
     UnkWeakTarget* target = UnkHeldRef_l5a5b98(ai->path).Target();
     request.path.Set(reinterpret_cast<u64>(reinterpret_cast<UnkPathHolder_l5a5b98*>(target)->path));
-    request.path_index.Set(static_cast<UnkNailongAI_l60e308*>(self->actor->ai)->path_index);
+    request.path_index.Set(static_cast<UnkNailongAI_l60e308*>(self->actor->field_0x240)->path_index);
     request.speed.Set(1.0f);
     request.field_0x91.Set(false);
     request.field_0x93.Set(false);

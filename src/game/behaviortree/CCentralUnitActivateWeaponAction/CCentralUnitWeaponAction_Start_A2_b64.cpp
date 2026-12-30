@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 using base::reflection::CClass;
@@ -13,13 +14,9 @@ using base::reflection::CClass;
 struct UnkCentralUnitAI_b64a2 {
     virtual const CClass* vf_0x0();
 };
-struct UnkCentralUnitOwner_b64a2 {
-    u8 unk_0x0[0x240];
-    UnkCentralUnitAI_b64a2* component;
-};
 struct UnkCentralUnitWeaponAction_b64a2 {
     u8 unk_0x0[0x18];
-    UnkCentralUnitOwner_b64a2* owner;
+    UnkActor* owner;
     u8 unk_0x20[0xc];
     s32 field_0x2c;
 };
@@ -32,7 +29,7 @@ template <typename AI, typename Id, bool (*Switch)(AI*, Id)>
 static inline u32 Start(UnkCentralUnitWeaponAction_b64a2* self) {
     if (self->field_0x2c < 0)
         return 6;
-    UnkCentralUnitAI_b64a2* component = self->owner->component;
+    UnkCentralUnitAI_b64a2* component = static_cast<UnkCentralUnitAI_b64a2*>(self->owner->field_0x240);
     UnkCentralUnitAI_b64a2* found = nullptr;
     if (component && fn_710009d50c(component->vf_0x0(), fn_71004030f4()))
         found = component;

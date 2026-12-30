@@ -12,16 +12,9 @@
 
 struct UnkInventory;
 
-struct UnkSamusGunOwner_l859c30 {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;  // 0x270
-    u8 pad_0x278[0x68];
-    void* field_0x2e0;        // 0x2e0
-};
-
 struct UnkSamusGun_l859c30 {
     u8 pad_0x0[0x30];
-    UnkSamusGunOwner_l859c30* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x13c];
     f32 charge_limit;  // 0x174
     bool charging;     // 0x178
@@ -64,7 +57,7 @@ void fn_7100859c30(UnkSamusGun_l859c30* self, f32 dt) {
         self->charged = self->charge_time >= self->charge_limit;
         if (self->charge_time >= self->charge_limit &&
             reinterpret_cast<const UnkSpinAttack_l859c30*>(self)->CanStart()) {
-            if (UnkInventory* inventory = self->owner->inventory) {
+            if (UnkInventory* inventory = self->owner->field_0x270) {
                 if (!fn_71011428bc(inventory, GetQualifiedId_l859c30(g_unk_717275a918)))
                     fn_7100859d0c(self);
             }

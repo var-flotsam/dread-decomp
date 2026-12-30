@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CGroundShockerAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game_s2/WeakHandle.h"
 
@@ -27,11 +28,6 @@ struct UnkGroundShockerAttack : UnkAttackBase {
     UnkGroundShockerListener listener;  // 0x40
 };
 
-struct UnkGroundShockerActor {
-    u8 pad_0x0[0x240];
-    ReflectedObject* ai;  // 0x240
-};
-
 void CGroundShockerAttack_Reset(UnkGroundShockerAttack* self) {
     fn_71003609b8(self);
     self->field_0x30 = 0;
@@ -49,7 +45,7 @@ void CGroundShockerAttack_Reset(UnkGroundShockerAttack* self) {
 done:
     self->field_0x38 = -1.0f;
     self->field_0x3c = -1.0f;
-    ReflectedObject* ai = reinterpret_cast<UnkGroundShockerActor*>(self->field_0x8)->ai;
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->field_0x8->field_0x240);
     if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005a4004()))
         fn_71005a50ec(ai);
 }

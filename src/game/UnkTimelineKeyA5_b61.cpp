@@ -9,17 +9,13 @@
 #include "base/UnkDestructors.h"
 #include "base/math/Matrix44.h"
 #include "game/CAutoolAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
-struct UnkTimelineOwnerA5_b61 {
-    u8 pad_0x0[0x2e8];
-    UnkTimelineComponent* timeline;
-};
-
 struct UnkTimelineUserA5_b61 {
     u8 pad_0x0[0x30];
-    UnkTimelineOwnerA5_b61* owner;
+    UnkActor* owner;
 };
 
 static inline void SetAll_A5_b61(UnkTimelineComponent* timeline, const u64* key) {
@@ -29,16 +25,16 @@ static inline void SetAll_A5_b61(UnkTimelineComponent* timeline, const u64* key)
 }
 
 void fn_71008d2c28(UnkTimelineUserA5_b61* self, const u64* key) {
-    UnkTimelineComponent* timeline = self->owner->timeline;
+    UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
     if (timeline && !fn_7100a2cfe8(timeline, key))
         SetAll_A5_b61(timeline, key);
 }
 
 static inline void SetPicked_A5_b61(UnkTimelineUserA5_b61* self, bool on, u64 key_on, u64 key_off) {
-    UnkTimelineOwnerA5_b61* owner = self->owner;
+    UnkActor* owner = self->owner;
     if (!owner)
         return;
-    UnkTimelineComponent* timeline = owner->timeline;
+    UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(owner->field_0x2e8);
     if (!timeline)
         return;
     u64 key = on ? key_on : key_off;
@@ -58,10 +54,10 @@ extern u64 g_unk_710164b1f8;
 extern u64 g_unk_710164b200;
 
 void fn_7100909e78(UnkTimelineUserA5_b61* self, bool on) {
-    UnkTimelineOwnerA5_b61* owner = self->owner;
+    UnkActor* owner = self->owner;
     if (!owner)
         return;
-    UnkTimelineComponent* timeline = owner->timeline;
+    UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(owner->field_0x2e8);
     if (!timeline)
         return;
     SetAll_A5_b61(timeline, on ? &g_unk_710164b1f8 : &g_unk_710164b200);
@@ -113,7 +109,7 @@ extern u64 g_unk_710164ad08;
 
 struct UnkMissileGunA5_b61 {
     u8 pad_0x0[0x18];
-    UnkTimelineOwnerA5_b61* owner;
+    UnkActor* owner;
     u8 pad_0x20[0x1920 - 0x20];
     u32 count;
     u8 entries[0x199c - 0x1924];
@@ -134,7 +130,7 @@ void fn_710084d4e0(UnkMissileGunA5_b61* self) {
     self->count = 0;
     self->field_0x199c = false;
     self->field_0x19b8 = 0;
-    SetAll_A5_b61(self->owner->timeline, &g_unk_710164ad08);
+    SetAll_A5_b61(static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8), &g_unk_710164ad08);
 }
 
 // CElectrifyingAreaComponent's unit: refreshes (fn_71007d17d4), stores fn_71007d191c's result at

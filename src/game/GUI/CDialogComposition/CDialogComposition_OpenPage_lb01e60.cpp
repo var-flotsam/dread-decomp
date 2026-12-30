@@ -12,6 +12,7 @@
 #include "game/GUI/CDialogComposition.h"
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/GUI/CLabel.h"
+#include "game/UnkActor.h"
 #include "game/UnkDlgIdData_ovb0069.h"
 #include "game/UnkDlgId_ovb0069.h"
 #include "game/UnkGameManager.h"
@@ -58,11 +59,6 @@ struct UnkDialogOpen_lb01e60 {
 };
 static_assert(__builtin_offsetof(UnkDialogOpen_lb01e60, field_0x308) == 0x308, "layout");
 
-struct UnkInputPlayer_lb01e60 {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* input;
-};
-
 bool fn_7100b01e60(void* target, const UnkDialogText* text, const CStrId& page, const CStrId& arg3,
                    UnkDialogCallback on_close, const CStrId& id, UnkDialogCallback on_open) {
     auto* self = static_cast<UnkDialogOpen_lb01e60*>(target);
@@ -98,9 +94,9 @@ bool fn_7100b01e60(void* target, const UnkDialogText* text, const CStrId& page, 
     self->field_0x300 = id;
     self->field_0x308 = on_open;
 
-    auto* player = reinterpret_cast<UnkInputPlayer_lb01e60*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (player) {
-        UnkInputComponent* input = player->input;
+        UnkInputComponent* input = static_cast<UnkInputComponent*>(player->field_0x1d8);
         if (input && fn_710087238c(input))
             fn_71008724b4(0.5f, input, g_unk_717275db98, false);
     }
