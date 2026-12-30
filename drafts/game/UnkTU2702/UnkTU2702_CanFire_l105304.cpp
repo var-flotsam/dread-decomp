@@ -83,9 +83,11 @@ static inline f32 RandomRange(f32 lo, f32 hi) {
 
 // Whether `d` lies inside the window; a bound that is not positive is not checked.
 static inline bool InsideWindow(f32 d, f32 max, f32 min) {
-    bool above_min = !(min > 0 && d <= min);
-    bool below_max = !(max > 0 && d >= max);
-    return above_min && below_max;
+    bool check_min = min > 0;
+    bool check_max = max > 0;
+    bool below_max = !(check_max && d >= max);
+    bool above_min = !(check_min && d <= min);
+    return below_max && above_min;
 }
 
 // x of the path end the owner faces; false when the path has no segment.

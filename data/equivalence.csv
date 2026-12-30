@@ -114,6 +114,7 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x71001a8c38,a3:b63caed66cacf9161d69c6d44caaf616,behaves,13,8 of 8 mutants rejected; similarity 0.0%; control; mutants 14 made; 8 tried; 8 rejected; 0 unjudged; 0 same co,,
 0x71001b387c,a3:6a5a716a3f9dd8eada21b81f3c9b9746,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x71001b39c4,a3:e146ec7eb7d79cc31b4f177ff10f4b68,behaves,13,8 of 8 mutants rejected; similarity 4.5%; control; mutants 17 made; 8 tried; 8 rejected; 0 unjudged; 0 same co,,
+0x71001b5348,a3:961f4038a60894526f35e9a71239f708,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x71001b76ec,a3:0f3d091400c037b84e430ebadda495e6,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x71001b7d80,a3:ab52d1f57276adc6eb5dcff7e41108e6,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x71001b7eb4,a3:63700ecbc4051133dd6001f063ce41ca,tested,13,tested (symbolic proof refused: events: the block at +0x110; the stores after the last call or barrier: the st,,
@@ -718,7 +719,6 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x7100e90e6c,a3:f4b8f18d8ad784ae16bc96239ca349b2,tested,13,tested (renaming not proved: +0xd4 fadd: reads v1 where ours reads v8; which does not hold its value) (symboli,,
 0x7100e91018,a3:2250e8a1deefccc2fae9200c16b2fb35,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100e91d68,a3:de5d4ab01d5ffb71eca4242b6d51fa66,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
-0x7100e94e10,a3:6f4d48d16fa03533bb8f0cf72b1cd5ce,proved,13,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: pas,walk,pass
 0x7100e9748c,a3:5ac95107200ac7fa2c395ae483a0c16f,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100e98768,a3:a8589363ac65cab2af8ae9ff5bae2d2c,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100e98a38,a3:4d6d1edf97e55197752395c4afe63722,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
@@ -822,6 +822,7 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x71011063a4,a3:612b3f3ffee06ba0de3b99a7a07e877d,behaves,13,8 of 8 mutants rejected; similarity 0.0%; operations; mutants 35 made; 8 tried; 8 rejected; 0 unjudged; 1 same,,
 0x7101106af8,a3:59c767c98f70fac18e24e2533bbc2a57,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x710110a164,a3:fe98d3fe72a952ee1fd12dfffaa7e3cd,proved,14,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc,walk,inconclusive
+0x710110bc0c,a3:407b6d7e2afe0a0880231d31d4f2f98d,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x710110f744,a3:79769451020a62ce80f7972da07c1730,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x710110f8ac,a3:604ae5e2a31ea6cdd50dbf2f1c48691b,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x710110f97c,a3:348019c92fb7a7a82923b2a81280274d,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive

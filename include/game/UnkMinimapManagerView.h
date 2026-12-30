@@ -55,6 +55,7 @@ struct UnkMinimapVec2 {
     f32 y;
     UnkMinimapVec2() {}
     UnkMinimapVec2(f32 x_, f32 y_) : x(x_), y(y_) {}
+    UnkMinimapVec2 operator*(f32 s) const { return UnkMinimapVec2(x * s, y * s); }
     UnkMinimapVec2(const UnkMinimapVec2& o) {
         ((a_u32*)this)[0] = ((const a_u32*)&o)[0];
         ((a_u32*)this)[1] = ((const a_u32*)&o)[1];

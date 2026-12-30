@@ -16,6 +16,7 @@
 #include "game/UnkTU1161.h"
 #include "game/UnkTU67.h"
 #include "game/UnkVec3Result.h"
+#include "game/UnkVec3fOps.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "game_s2/UnkItem50.h"
 #include "types.h"
@@ -23,6 +24,7 @@
 using base::global::CRntVector;
 using base::math::CVector2D;
 using base::math::CVector3D;
+using base::math::Vector3;
 
 struct Result;
 struct UnkFlockingSwarm_fsc;
@@ -59,7 +61,8 @@ struct UnkPathPoint_l73a2b0 {
     f32 weight;  // 0x18
 
     UnkPathPoint_l73a2b0()
-        : vtable(reinterpret_cast<void**>(g_unk_7101cac8f0 + 0x10)), pos(0.0f, 0.0f, 0.0f), radius(0.0f), weight(1.0f) {}
+        : vtable(reinterpret_cast<void**>(g_unk_7101cac8f0 + 0x10)), pos(0.0f, 0.0f, 0.0f), radius(0.0f),
+          weight(1.0f) {}
     explicit UnkPathPoint_l73a2b0(const UnkVec3Result& p)
         : vtable(reinterpret_cast<void**>(g_unk_7101cac8f0 + 0x10)), pos(p), radius(0.0f), weight(1.0f) {}
     UnkPathPoint_l73a2b0(const UnkPathPoint_l73a2b0& o)
@@ -99,6 +102,15 @@ struct UnkPath_l73a2b0 {
         fn_71010592b0(reinterpret_cast<UnkMinimapPath_CMinimapData*>(this), point);
     }
     void RemoveAt(u32 i) { fn_7101059a58(reinterpret_cast<UnkPathPointVec*>(this), i); }
+    // Adds another path's points at the end.
+    void Append(const UnkPath_l73a2b0& other) {
+        for (u32 i = 0; i < other.points.count; ++i)
+            fn_7101059278(reinterpret_cast<char*>(this), Count(), reinterpret_cast<char*>(&other.points.data[i]));
+    }
+    void RemoveLast(u32 n) {
+        for (u32 i = 0; i < n; ++i)
+            RemoveAt(Count() - 1);
+    }
 };
 
 // A path on the stack.
@@ -133,10 +145,10 @@ struct UnkMember_l73a2b0 {
     bool field_0x68;
     bool changing_group;  // 0x69
     u8 pad_0x6a[6];
-    CVector3D velocity;  // 0x70
+    Vector3 velocity;  // 0x70
     u8 pad_0x7c[0xc];
-    CVector3D heading;  // 0x88
-    CVector3D side;     // 0x94
+    Vector3 heading;  // 0x88
+    CVector3D side;   // 0x94
     u8 pad_0xa0[0xa8];
 };
 static_assert(sizeof(UnkMember_l73a2b0) == 0x148, "member size");
@@ -189,11 +201,16 @@ struct UnkSwarm_l73a2b0 {
         fn_710073912c(reinterpret_cast<UnkFlockingSwarm_l73f888*>(this),
                       reinterpret_cast<UnkSwarmMember_l73f888*>(member), to);
     }
-    // Puts a member between two points of a group's path.
-    void Place(UnkMember_l73a2b0* member, const UnkPlace_l73a2b0& place, const UnkPlace_l73a2b0& next) {
+    // Moves a member to a point of a group's path.
+    void SetPlace(UnkMember_l73a2b0* member, const UnkPlace_l73a2b0& place) {
         if (place.group != member->place.group)
             MoveToGroup(member, member->place.group, place.group);
         member->place = place;
+    }
+
+    // Puts a member between two points of a group's path.
+    void Place(UnkMember_l73a2b0* member, const UnkPlace_l73a2b0& place, const UnkPlace_l73a2b0& next) {
+        SetPlace(member, place);
         member->next = next;
         member->changing_group = place.group != next.group;
     }
@@ -232,6 +249,9 @@ struct UnkNavHit_l73a2b0 {
           field_0x1c{0.0f, 0.0f, 0.0f}, fraction(0.0f), field_0x2c(0.0f) {}
 };
 
+static inline const Vector3& ToVector3_73a2b0(const UnkVec3Result& v) {
+    return reinterpret_cast<const Vector3&>(v);
+}
 static inline const UnkVec3Result& ToVec_73a2b0(const CVector3D& v) {
     return reinterpret_cast<const UnkVec3Result&>(v);
 }
@@ -247,16 +267,21 @@ static inline f32 Manhattan_73a2b0(const CVector2D& a, const CVector2D& b) {
     return __builtin_fabsf(a.x - b.x) + __builtin_fabsf(a.y - b.y);
 }
 template <class A, class B>
-static inline f32 Manhattan3_73a2b0(const A& a, const B& b) {
+inline f32 Manhattan3_73a2b0(const A& a, const B& b) {
     return __builtin_fabsf(a.x - b.x) + __builtin_fabsf(a.y - b.y) + __builtin_fabsf(a.z - b.z);
 }
 
 static inline bool IsZero_73a2b0(f32 v) {
     return v - 0.1f <= 0.0f && v + 0.1f >= 0.0f;
 }
-static inline bool IsZero_73a2b0(const CVector3D& v) {
+inline bool IsZero_73a2b0(Vector3 v) {
     return IsZero_73a2b0(v.x) && IsZero_73a2b0(v.y) && IsZero_73a2b0(v.z);
 }
+
+// A 3D point's x and y.
+struct UnkXY_l73a2b0 : CVector2D {
+    explicit UnkXY_l73a2b0(const CVector3D& v) { fn_710007b430(this, &v); }
+};
 
 static inline f32 DistanceXY_73a2b0(const CVector3D& a, const CVector3D& b) {
     CVector2D p;
@@ -264,13 +289,6 @@ static inline f32 DistanceXY_73a2b0(const CVector3D& a, const CVector3D& b) {
     CVector2D q;
     fn_710007b430(&q, &b);
     return Length(p - q);
-}
-static inline f32 ManhattanXY_73a2b0(const CVector3D& a, const CVector3D& b) {
-    CVector2D p;
-    fn_710007b430(&p, &a);
-    CVector2D q;
-    fn_710007b430(&q, &b);
-    return Manhattan_73a2b0(p, q);
 }
 
 static inline UnkNavMeshManager* NavMeshManager_73a2b0() {
@@ -283,7 +301,8 @@ static inline UnkNavMeshManager* NavMeshManager_73a2b0() {
     return manager;
 }
 
-static inline bool Probe_73a2b0(UnkNavMeshManager* manager, const UnkNavSweep_l73a2b0& sweep, UnkNavHit_l73a2b0* hit, f32 width) {
+static inline bool Probe_73a2b0(UnkNavMeshManager* manager, const UnkNavSweep_l73a2b0& sweep, UnkNavHit_l73a2b0* hit,
+                                f32 width) {
     return fn_7100ebfa7c(manager, reinterpret_cast<const UnkSweep2D*>(&sweep), reinterpret_cast<Result*>(hit), width, 0,
                          -1.0f);
 }
@@ -306,6 +325,10 @@ static inline void EnsureRadius_73a2b0(UnkSwarm_l73a2b0* self, UnkPath_l73a2b0* 
     point.radius = fn_71007399c4(reinterpret_cast<UnkFlockingSwarm_fsc*>(self), &xy);
 }
 
+static inline Vector3 Norm_73a2b0(const Vector3& v) {
+    return v * (1.0f / (Length(v) + 0.0001f));
+}
+
 // The angle whose cosine is given, 0 for one that is not a number.
 static inline f32 AngleOf_73a2b0(f32 cosine) {
     f32 angle;
@@ -318,6 +341,13 @@ static inline f32 AngleOf_73a2b0(f32 cosine) {
     return angle == angle ? angle : 0.0f;
 }
 
+// A list on the stack, freed at its end.
+template <class T>
+struct UnkLocalList_l73a2b0 : CRntVector<T> {
+    explicit UnkLocalList_l73a2b0(u32 flags) : CRntVector<T>(flags) {}
+    ~UnkLocalList_l73a2b0() { this->Free(); }
+};
+
 bool fn_710073a2b0(UnkSwarm_l73a2b0* self, const CVector3D* goal, UnkPath_l73a2b0* target, bool any_side) {
     auto* update = reinterpret_cast<UnkSwarmUpdate_b65a4*>(self);
     auto* leader = reinterpret_cast<UnkMember_l73a2b0*>(fn_7100739c64(update));
@@ -326,7 +356,7 @@ bool fn_710073a2b0(UnkSwarm_l73a2b0* self, const CVector3D* goal, UnkPath_l73a2b
 
     // How many members stand in each group, and another group than the current one that has some.
     const u32 group_count = current + 1;
-    CRntVector<u32> counts(0xf);
+    UnkLocalList_l73a2b0<u32> counts(0xf);
     if (group_count != 0) {
         counts.Reserve(group_count);
         for (u32 i = 0; i < group_count; ++i)
@@ -341,11 +371,11 @@ bool fn_710073a2b0(UnkSwarm_l73a2b0* self, const CVector3D* goal, UnkPath_l73a2b
                 continue;
             u32 group = member->place.group;
             ++*fn_710008c504(&counts, group);
-            if (group != current && other == current)
+            if (current != group && other == current)
                 other = group;
             group = member->next.group;
             ++*fn_710008c504(&counts, group);
-            if (group != current && other == current)
+            if (current != group && other == current)
                 other = group;
         }
     }
@@ -367,25 +397,27 @@ bool fn_710073a2b0(UnkSwarm_l73a2b0* self, const CVector3D* goal, UnkPath_l73a2b
             UnkPlace_l73a2b0 place = member->place;
             if (current != place.group)
                 places.PushBackCopy(place);
-            UnkPlace_l73a2b0 next = member->next;
+            const UnkPlace_l73a2b0& next = member->next;
             if (current != next.group)
                 places.PushBackCopy(next);
         }
         if (places.count != 0) {
             UnkPlaceOrder_l73a2b0 order = {&from};
             reinterpret_cast<void (*)(UnkPlace_l73a2b0*, UnkPlace_l73a2b0*, UnkPlaceOrder_l73a2b0&)>(fn_7100743340)(
-                places.data, places.data + places.count, order);
+                places.begin(), places.end(), order);
 
-            const u32 first = places.data[0].index;
+            UnkPlace_l73a2b0* start = &places.data[0];
+            const u32 first = start->index;
             const u32 base = self->path.points.count;
             const u32 group = from.group;
             UnkPath_l73a2b0* old_path = self->PathOf(group);
             const u32 old_count = old_path->Count();
-            if (UnkPathPoint_l73a2b0* point = self->PointAt(&places.data[0]))
+            if (UnkPathPoint_l73a2b0* point = self->PointAt(start))
                 self->path.Add(UnkPathPoint_l73a2b0(*point));
-            u32 last = places.data[0].index;
+            u32 last = start->index;
             for (u32 i = 1; i < places.count; ++i) {
-                while (places.data[i].index != last) {
+                const UnkPlace_l73a2b0& stop = places.data[i];
+                while (stop.index != last) {
                     last = last + 1 < old_count ? last + 1 : 0;
                     self->path.Add(UnkPathPoint_l73a2b0(old_path->points.data[last]));
                 }
@@ -396,17 +428,21 @@ bool fn_710073a2b0(UnkSwarm_l73a2b0* self, const CVector3D* goal, UnkPath_l73a2b
                     continue;
                 if (current != member->place.group && group == member->place.group) {
                     u32 index = member->place.index;
-                    index = base - first + index + (first > index ? old_count : 0);
+                    index = index + base - first + (first > index ? old_count : 0);
                     self->MoveToGroup(member, group, current);
                     member->place = UnkPlace_l73a2b0(current, index);
                 }
                 if (current != member->next.group && group == member->next.group) {
                     u32 index = member->next.index;
-                    index = base - first + index + (first > index ? old_count : 0);
+                    index = index + base - first + (first > index ? old_count : 0);
                     member->next = UnkPlace_l73a2b0(current, index);
                     member->changing_group = current != member->place.group;
                 }
             }
+        }
+        if (places.data) {
+            places.allocator->Free(places.data);
+            places.Clear();
         }
     }
 
@@ -423,38 +459,37 @@ bool fn_710073a2b0(UnkSwarm_l73a2b0* self, const CVector3D* goal, UnkPath_l73a2b
         self->start_index = -1;
         order = 1;
         rank = 0;
-        CVector3D dir = leader->velocity;
-        if (IsZero_73a2b0(dir)) {
+        const Vector3& velocity = leader->velocity;
+        Vector3 dir;
+        if (IsZero_73a2b0(velocity)) {
             dir = leader->heading;
             if (IsZero_73a2b0(dir))
                 return false;
         } else {
-            dir = Normalized(dir);
+            dir = Norm_73a2b0(velocity);
         }
-        CVector3D front = dir * 20.0f + ToVec_73a2b0(pos);
-        CVector3D back = ToVec_73a2b0(pos) - dir * 50.0f;
+        Vector3 front = dir * 20.0f + ToVector3_73a2b0(pos);
+        Vector3 back = ToVector3_73a2b0(pos) - dir * 50.0f;
         target->Clear();
-        target->AddPosition(&back);
-        target->AddPosition(&front);
+        target->AddPosition(reinterpret_cast<const CVector3D*>(&back));
+        target->AddPosition(reinterpret_cast<const CVector3D*>(&front));
 
-        const CVector3D line = front - back;
-        const f32 line_sq = LengthSq(line);
-        const CVector3D ahead = Normalized(line);
+        const Vector3 line = front - back;
+        const Vector3 ahead = Norm_73a2b0(line);
         const CVector3D side = {-ahead.y, ahead.x, 0.0f};
         for (s32 i = 0; i < self->holder->members->count; ++i) {
             UnkMember_l73a2b0* member = self->Members()->At(i);
             if (!member->active)
                 continue;
             UnkVec3Result at = PositionOf_73a2b0(member);
-            CVector3D way = front - ToVec_73a2b0(at);
+            Vector3 way = front - ToVector3_73a2b0(at);
             f32 distance = Length(way);
             member->heading = way * (1.0f / distance);
             member->distance = distance;
 
-            CVector3D off = ToVec_73a2b0(at) - back;
-            f32 off_sq = LengthSq(off);
-            f32 angle = AngleOf_73a2b0(Dot(line, off) / (sqrtf(off_sq) * sqrtf(line_sq)));
-            f32 lateral = __builtin_fabsf(sinf(angle) * sqrtf(off_sq));
+            Vector3 off = ToVector3_73a2b0(at) - back;
+            f32 angle = AngleOf_73a2b0(Dot(line, off) / (Length(off) * Length(line)));
+            f32 lateral = __builtin_fabsf(sinf(angle) * Length(off));
             member->side = side;
             member->lateral = lateral;
             self->Place(member, UnkPlace_l73a2b0(current, 0), UnkPlace_l73a2b0(current, 1));
@@ -495,24 +530,26 @@ bool fn_710073a2b0(UnkSwarm_l73a2b0* self, const CVector3D* goal, UnkPath_l73a2b
         UnkPathPoint_l73a2b0 point(path->points.data[rank]);
         target->Add(point);
         u32 i = rank + 1 == path_count ? 0 : rank + 1;
-        u32 left = order;
-        while (i != order) {
-            if (i >= path->Count())
-                break;
-            const UnkPathPoint_l73a2b0& source = path->points.data[i];
-            point.pos.x = source.pos.x;
-            point.pos.y = source.pos.y;
-            point.pos.z = source.pos.z;
-            const UnkVec3Result* p = target->At(target->Count() - 1)->Pos();
-            CVector3D last = ToVec_73a2b0(*p);
-            i = i + 1 == path_count ? 0 : i + 1;
-            const CVector3D* q = reinterpret_cast<const CVector3D*>(fn_7101059090(reinterpret_cast<char*>(&point)));
-            if (IsZero_73a2b0(Manhattan3_73a2b0(last, *q)))
-                --left;
-            else
-                target->Add(point);
+        if (i != order) {
+            u32 left = order;
+            while (i != order) {
+                if (i >= path->Count())
+                    break;
+                const UnkPathPoint_l73a2b0& source = path->points.data[i];
+                point.pos.x = source.pos.x;
+                point.pos.y = source.pos.y;
+                point.pos.z = source.pos.z;
+                const UnkVec3Result* p = target->At(target->Count() - 1)->Pos();
+                CVector3D last = ToVec_73a2b0(*p);
+                i = i + 1 == path_count ? 0 : i + 1;
+                const CVector3D* q = reinterpret_cast<const CVector3D*>(fn_7101059090(reinterpret_cast<char*>(&point)));
+                if (IsZero_73a2b0(Manhattan3_73a2b0(last, *q)))
+                    --left;
+                else
+                    target->Add(point);
+            }
+            order = left;
         }
-        order = left;
     } else {
         if (rank != 0) {
             // Keep the points from the swarm's rank to its order.
@@ -520,13 +557,9 @@ bool fn_710073a2b0(UnkSwarm_l73a2b0* self, const CVector3D* goal, UnkPath_l73a2b
             for (u32 i = rank; i < order; i = i < target->Count() ? i + 1 : 1)
                 kept.Add(UnkPathPoint_l73a2b0(target->points.data[i]));
             target->Clear();
-            for (u32 i = 0; i < kept.points.count; ++i)
-                fn_7101059278(reinterpret_cast<char*>(target), target->Count(),
-                              reinterpret_cast<char*>(&kept.points.data[i]));
+            target->Append(kept);
         } else if (order != 0 && order < target->Count()) {
-            const u32 extra = target->Count() - order;
-            for (u32 i = 0; i < extra; ++i)
-                target->RemoveAt(target->Count() - 1);
+            target->RemoveLast(target->Count() - order);
         } else {
             target->Clear();
             UnkMembers_l73a2b0* members = self->Members();
@@ -540,7 +573,8 @@ bool fn_710073a2b0(UnkSwarm_l73a2b0* self, const CVector3D* goal, UnkPath_l73a2b
             const UnkVec3Result* p = target->points.data[i].Pos();
             CVector3D kept = ToVec_73a2b0(*p);
             while (i + 1 < target->Count()) {
-                if (Manhattan3_73a2b0(*target->points.data[i + 1].Pos(), kept) > 10.0f)
+                const CVector3D gap = ToVec_73a2b0(*target->points.data[i + 1].Pos()) - kept;
+                if (__builtin_fabsf(gap.x) + __builtin_fabsf(gap.y) + __builtin_fabsf(gap.z) > 10.0f)
                     break;
                 if (i < rank)
                     --rank;
@@ -560,7 +594,7 @@ bool fn_710073a2b0(UnkSwarm_l73a2b0* self, const CVector3D* goal, UnkPath_l73a2b
                         UnkPlace_l73a2b0 before(place.group, place.index - 1);
                         member->place = before;
                         member->next = place;
-                        member->changing_group = before.group != place.group;
+                        member->changing_group = member->place.group != member->next.group;
                     }
                 }
                 target->RemoveAt(i + 1);
@@ -583,13 +617,15 @@ bool fn_710073a2b0(UnkSwarm_l73a2b0* self, const CVector3D* goal, UnkPath_l73a2b
         // Where the way beside the path is blocked, put in a point clear of the obstacle.
         UnkNavMeshManager* manager = NavMeshManager_73a2b0();
         UnkNavMesh* mesh = manager->navmesh;
-        u32 added = 0;
         u32 i = old_count;
+        u32 added = 0;
         while (static_cast<s32>(i) < static_cast<s32>(target->Count())) {
             if (static_cast<s32>(i) > 0) {
                 {
-                    const UnkVec3Result* p = target->points.data[i - 1].Pos();
-                    const UnkVec3Result* q = target->points.data[i].Pos();
+                    UnkPathPoint_l73a2b0& before = target->points.data[i - 1];
+                    UnkPathPoint_l73a2b0& after = target->points.data[i];
+                    const UnkVec3Result* p = before.Pos();
+                    const UnkVec3Result* q = after.Pos();
                     if (Manhattan3_73a2b0(*p, *q) < 10.0f) {
                         target->RemoveAt(i);
                         continue;
@@ -612,7 +648,7 @@ bool fn_710073a2b0(UnkSwarm_l73a2b0* self, const CVector3D* goal, UnkPath_l73a2b
                     UnkNavSweep_l73a2b0 sweep(ToVec_73a2b0(pa), end_a);
                     UnkNavHit_l73a2b0 hit;
                     if (Probe_73a2b0(manager, sweep, &hit, 10.0f)) {
-                        end_a = hit.point;
+                        end_a = {hit.point.x, hit.point.y, hit.point.z};
                         ra = DistanceXY_73a2b0(ToVec_73a2b0(pa), end_a);
                         a.radius = ra;
                     }
@@ -622,7 +658,7 @@ bool fn_710073a2b0(UnkSwarm_l73a2b0* self, const CVector3D* goal, UnkPath_l73a2b
                     UnkNavSweep_l73a2b0 sweep(ToVec_73a2b0(pb), end_b);
                     UnkNavHit_l73a2b0 hit;
                     if (Probe_73a2b0(manager, sweep, &hit, 10.0f)) {
-                        end_b = hit.point;
+                        end_b = {hit.point.x, hit.point.y, hit.point.z};
                         rb = DistanceXY_73a2b0(ToVec_73a2b0(pb), end_b);
                         b.radius = rb;
                     }
@@ -636,7 +672,7 @@ bool fn_710073a2b0(UnkSwarm_l73a2b0* self, const CVector3D* goal, UnkPath_l73a2b
                     UnkNavSweep_l73a2b0 sweep(ToVec_73a2b0(pa), end_a);
                     UnkNavHit_l73a2b0 hit;
                     if (Probe_73a2b0(manager, sweep, &hit, 10.0f)) {
-                        end_a = hit.point;
+                        end_a = {hit.point.x, hit.point.y, hit.point.z};
                         a.radius = DistanceXY_73a2b0(ToVec_73a2b0(pa), end_a);
                     }
                 }
@@ -645,7 +681,7 @@ bool fn_710073a2b0(UnkSwarm_l73a2b0* self, const CVector3D* goal, UnkPath_l73a2b
                     UnkNavSweep_l73a2b0 sweep(ToVec_73a2b0(pb), end_b);
                     UnkNavHit_l73a2b0 hit;
                     if (Probe_73a2b0(manager, sweep, &hit, 10.0f)) {
-                        end_b = hit.point;
+                        end_b = {hit.point.x, hit.point.y, hit.point.z};
                         b.radius = DistanceXY_73a2b0(ToVec_73a2b0(pb), end_b);
                     }
                 }
@@ -665,10 +701,11 @@ bool fn_710073a2b0(UnkSwarm_l73a2b0* self, const CVector3D* goal, UnkPath_l73a2b
                         normal.y = left.delta.x;
                         hit = &left_hit;
                     }
+                    const CVector3D found = hit->point;
+                    f32 along = Dot(dir, found - ToVec_73a2b0(pa));
+                    CVector3D between = ToVec_73a2b0(pa) + dir * along;
                     const u16 cell_index = hit->cell;
                     u8 side_index = hit->side;
-                    f32 along = Dot(dir, hit->point - ToVec_73a2b0(pa));
-                    CVector3D between = ToVec_73a2b0(pa) + dir * along;
                     const UnkNavMeshCell* cell = fn_710027a328(mesh, cell_index);
                     UnkNavMeshSideSegment edge;
                     edge.start = CVector2D{0.0f, 0.0f};
@@ -679,12 +716,14 @@ bool fn_710073a2b0(UnkSwarm_l73a2b0* self, const CVector3D* goal, UnkPath_l73a2b
                     CVector2D normal_xy;
                     fn_710007b430(&normal_xy, &normal);
                     const bool to_start = Dot(edge_dir, normal_xy) > 0.0f;
-                    const CVector2D corner = {to_start ? edge.start.x : edge.end.x, to_start ? edge.start.y : edge.end.y};
-                    between.x += corner.x - hit->point.x;
-                    between.y += corner.y - hit->point.y;
-                    between.z += 0.0f - hit->point.z;
-                    f32 from_a = ManhattanXY_73a2b0(between, ToVec_73a2b0(pa));
-                    f32 from_b = ManhattanXY_73a2b0(between, ToVec_73a2b0(pb));
+                    const CVector2D corner = {to_start ? edge.start.x : edge.end.x,
+                                              to_start ? edge.start.y : edge.end.y};
+                    const CVector3D away = {corner.x - hit->point.x, corner.y - hit->point.y, 0.0f - hit->point.z};
+                    between.x += away.x;
+                    between.y += away.y;
+                    between.z += away.z;
+                    f32 from_a = Manhattan_73a2b0(UnkXY_l73a2b0(between), UnkXY_l73a2b0(ToVec_73a2b0(pa)));
+                    f32 from_b = Manhattan_73a2b0(UnkXY_l73a2b0(between), UnkXY_l73a2b0(ToVec_73a2b0(pb)));
                     if (from_a > 10.0f && from_b > 10.0f) {
                         UnkPathPoint_l73a2b0 point(ToVec_73a2b0(between));
                         fn_71010599cc(reinterpret_cast<char*>(target), i, reinterpret_cast<char*>(&point));
@@ -700,6 +739,7 @@ bool fn_710073a2b0(UnkSwarm_l73a2b0* self, const CVector3D* goal, UnkPath_l73a2b
                 EnsureRadius_73a2b0(self, target, i);
             }
             ++i;
+            added = 0;
         }
     }
 
@@ -712,8 +752,12 @@ bool fn_710073a2b0(UnkSwarm_l73a2b0* self, const CVector3D* goal, UnkPath_l73a2b
         u32 index = current == place.group ? place.index - rank : 0;
         u32 next_index = index + 1;
         if (next_index >= target->Count()) {
-            next_index = index != 0 ? index : 1;
-            index = index != 0 ? index - 1 : 0;
+            if (index == 0) {
+                next_index = 1;
+            } else {
+                next_index = index;
+                --index;
+            }
         }
         self->Place(member, UnkPlace_l73a2b0(current, index), UnkPlace_l73a2b0(current, next_index));
         UnkPathPoint_l73a2b0* here = target->At(index);
@@ -721,9 +765,13 @@ bool fn_710073a2b0(UnkSwarm_l73a2b0* self, const CVector3D* goal, UnkPath_l73a2b
         const UnkVec3Result* q = there->Pos();
         const UnkVec3Result* p = here->Pos();
         CVector3D way;
-        if (__builtin_fabsf(q->x - p->x) + __builtin_fabsf(q->y - p->y) < 1.0f) {
+        if (!(__builtin_fabsf(q->x - p->x) + __builtin_fabsf(q->y - p->y) < 1.0f)) {
+            way = ToVec_73a2b0(*q) - ToVec_73a2b0(*p);
+        } else {
             if (next_index < target->Count() - 1) {
-                self->Place(member, UnkPlace_l73a2b0(current, index + 1), UnkPlace_l73a2b0(current, next_index + 1));
+                self->SetPlace(member, UnkPlace_l73a2b0(current, index + 1));
+                member->changing_group = false;
+                member->next = UnkPlace_l73a2b0(current, next_index + 1);
                 const UnkVec3Result* next = target->At(next_index + 1)->Pos();
                 way = ToVec_73a2b0(*next) - ToVec_73a2b0(PositionOf_73a2b0(member));
             } else {
@@ -731,8 +779,6 @@ bool fn_710073a2b0(UnkSwarm_l73a2b0* self, const CVector3D* goal, UnkPath_l73a2b
                 p = target->At(index)->Pos();
                 way = ToVec_73a2b0(*q) - ToVec_73a2b0(*p);
             }
-        } else {
-            way = ToVec_73a2b0(*q) - ToVec_73a2b0(*p);
         }
         f32 length = Length(way);
         member->side = {-(way.y / length), way.x / length, 0.0f};

@@ -11,7 +11,6 @@
 #include "game/CSwarmControllerComponent.h"
 #include "game/UnkTU1161.h"
 #include "game/UnkVec3Result.h"
-#include "game/UnkVec3fOps.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -116,39 +115,51 @@ struct UnkFlockingSwarm_l73ee48 {
 };
 static_assert(__builtin_offsetof(UnkFlockingSwarm_l73ee48, mode) == 0x390, "layout");
 
-static inline bool IsNearZero_710073ee48(f32 v) {
+// Whether v is in [-0.001, 0.001].
+inline bool IsNearZero_710073ee48(f32 v) {
     return v - 0.001f <= 0.0f && v + 0.001f >= 0.0f;
 }
 
-// The angle of a cosine, clamped to [0, pi].
-static inline f32 SafeAcos_710073ee48(f32 c) {
-    if (c >= 1.0f)
+template <class A, class B>
+inline f32 Distance1_710073ee48(const A& a, const B& b) {
+    return fabsf(a.x - b.x) + fabsf(a.y - b.y) + fabsf(a.z - b.z);
+}
+
+inline bool IsNear_710073ee48(const CVector3D& a, const CVector3D& b) {
+    return fabsf(a.x - b.x) < 0.01f && fabsf(a.y - b.y) < 0.01f && fabsf(a.z - b.z) < 0.01f;
+}
+
+template <class A, class B>
+inline f32 Dot_710073ee48(const A& a, const B& b) {
+    return a.x * b.x + a.y * b.y + a.z * b.z;
+}
+
+template <class T>
+inline f32 Length_710073ee48(const T& v) {
+    return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
+}
+
+template <class A, class B>
+inline f32 AngleBetween_710073ee48(const A& a, const B& b) {
+    f32 cos_angle = Dot_710073ee48(a, b) / (Length_710073ee48(a) * Length_710073ee48(b));
+    if (cos_angle >= 1.0f)
         return 0.0f;
-    if (c <= -1.0f)
+    if (cos_angle <= -1.0f)
         return 3.14159265f;
-    return acosf(c);
+    return acosf(cos_angle);
 }
 
-static inline f32 AngleBetween_710073ee48(const Vector3& a, const Vector3& b) {
-    return SafeAcos_710073ee48(Dot(a, b) / (Length(a) * Length(b)));
-}
-
-static inline Vector3 Divided_710073ee48(const Vector3& v, f32 s) {
-    return Vector3(v.x / s, v.y / s, v.z / s);
-}
-
-static inline f32 Lerp_710073ee48(const f32& from, const f32& to, f32 t) {
-    const f32 end = to;
+inline f32 Lerp_710073ee48(f32 a, f32 b, f32 t) {
     if (t >= 1.0f)
-        return end;
-    const f32 start = from;
+        return b;
     if (t < 0.0f)
-        return start;
-    const f32 rest = 1.0f - t;
-    return end * t + rest * start;
+        return a;
+    return a * (1.0f - t) + b * t;
 }
 
-void fn_710073ee48(UnkFlockingSwarm_l73ee48* self) {
+void fn_710073ee48(UnkController_l6504c0* controller, f32) {
+    // This function's view of the controller.
+    UnkFlockingSwarm_l73ee48* self = reinterpret_cast<UnkFlockingSwarm_l73ee48*>(controller);
     bool found;
     u8 in_graph = 1;
     s32 count = self->holder->swarm->count;
@@ -157,26 +168,28 @@ void fn_710073ee48(UnkFlockingSwarm_l73ee48* self) {
         if (!member->active)
             continue;
         self->rules |= 1;
-        UnkVec3Result at = fn_7100745e24(reinterpret_cast<UnkParent_71007455dc*>(member));
-        const Vector3& pos = reinterpret_cast<const Vector3&>(at);
+        UnkVec3Result pos = fn_7100745e24(reinterpret_cast<UnkParent_71007455dc*>(member));
         UnkSwarmNodeKey_l73ee48 next = member->next_node;
         UnkSwarmNode_l73ee48* node = self->Node(&next);
         if (!node)
             continue;
         Vector3 goal = node->Pos();
         const CVector3D side = member->side;
-        Vector3 forward(side.y, -side.x, 0.0f);
-        Vector3 heading = goal - pos;
-        f32 distance = Length(heading);
-        bool passed = true;
-        if (!(distance + 0.001f >= 0.0f && distance - 0.001f <= 0.0f)) {
-            heading = Divided_710073ee48(heading, distance);
-            passed = Dot(forward, heading) < 0.0f;
+        Vector3 before(side.y, -side.x, 0.0f);
+        Vector3 heading(goal.x - pos.x, goal.y - pos.y, goal.z - pos.z);
+        f32 distance = Length_710073ee48(heading);
+        bool reached;
+        if (IsNearZero_710073ee48(distance)) {
+            reached = true;
+        } else {
+            heading.x /= distance;
+            heading.y /= distance;
+            heading.z /= distance;
+            reached = Dot_710073ee48(before, heading) < 0.0f;
         }
-        UnkSwarmNodeKey_l73ee48 current;
-        if (passed) {
+        if (reached) {
             // Takes the first node after it that is not at the same place.
-            current = member->next_node;
+            UnkSwarmNodeKey_l73ee48 current = member->next_node;
             bool same;
             do {
                 UnkSwarmList_l73ee48* nodes = self->Group(next.group);
@@ -208,8 +221,9 @@ void fn_710073ee48(UnkFlockingSwarm_l73ee48* self) {
                 }
             } while (found && same);
             if (found) {
-                if (member->node.group != current.group) {
-                    fn_7100748370(reinterpret_cast<UnkSwarmController_A5_b68*>(self), member, member->node.group);
+                const u32 group = member->node.group;
+                if (current.group != group) {
+                    fn_7100748370(reinterpret_cast<UnkSwarmController_A5_b68*>(self), member, group);
                     fn_710073912c(reinterpret_cast<UnkFlockingSwarm_l73f888*>(self),
                                   reinterpret_cast<UnkSwarmMember_l73f888*>(member), current.group);
                 }
@@ -217,48 +231,55 @@ void fn_710073ee48(UnkFlockingSwarm_l73ee48* self) {
                 member->next_node = next;
                 member->changing_group = member->next_node.group != member->node.group;
                 node = self->Node(&next);
-                Vector3 way = node->Pos() - goal;
-                f32 moved = fabsf(way.x) + fabsf(way.y);
-                if (moved + 0.001f >= 0.0f && moved - 0.001f <= 0.0f) {
-                    heading = member->heading;
+                const Vector3& place = node->Pos();
+                Vector3 leg(place.x - goal.x, place.y - goal.y, place.z - goal.z);
+                if (IsNearZero_710073ee48(fabsf(leg.x) + fabsf(leg.y))) {
                     distance = 0.0f;
+                    heading = member->heading;
                 } else {
-                    way = Normalized(way);
+                    const f32 inv = 1.0f / (Length_710073ee48(leg) + 0.0001f);
                     goal = node->Pos();
-                    heading = goal - pos;
-                    f32 off = fabsf(goal.x - pos.x) + fabsf(goal.y - pos.y) + fabsf(goal.z - pos.z);
-                    if (off + 0.001f >= 0.0f && off - 0.001f <= 0.0f)
-                        heading = goal - self->Node(&current)->Pos();
-                    distance = Length(heading);
+                    Vector3 way;
+                    if (IsNearZero_710073ee48(Distance1_710073ee48(goal, pos))) {
+                        const Vector3& left = self->Node(&current)->Pos();
+                        way = Vector3(goal.x - left.x, goal.y - left.y, goal.z - left.z);
+                    } else {
+                        way = Vector3(goal.x - pos.x, goal.y - pos.y, goal.z - pos.z);
+                    }
+                    leg.x *= inv;
+                    leg.y *= inv;
+                    leg.z *= inv;
+                    distance = Length_710073ee48(way);
                     member->half_width = node->room;
-                    if (AngleBetween_710073ee48(way, forward) > 1.9634955f)
+                    if (AngleBetween_710073ee48(leg, before) > 1.9634955f)
                         self->OnSharpTurn(member);
-                    heading = Divided_710073ee48(heading, distance);
-                    member->side = CVector3D{-way.y, way.x, 0.0f};
+                    heading = Vector3(way.x / distance, way.y / distance, way.z / distance);
+                    member->side = CVector3D{-leg.y, leg.x, 0.0f};
                 }
             }
         }
         member->distance = distance;
         member->heading = heading;
 
-        current = member->node;
-        UnkSwarmNode_l73ee48* from = self->Node(&current);
-        if (!from)
-            continue;
-        Vector3 way = goal - from->Pos();
-        f32 lateral = member->lateral;
-        if (!IsNearZero_710073ee48(way.x + way.y)) {
-            lateral = fabsf(distance * sinf(AngleBetween_710073ee48(heading, way)));
-            member->lateral = lateral;
+        UnkSwarmNodeKey_l73ee48 key = member->node;
+        if (UnkSwarmNode_l73ee48* from = self->Node(&key)) {
+            const Vector3 start = from->Pos();
+            CVector3D leg = {goal.x - start.x, goal.y - start.y, goal.z - start.z};
+            f32 lateral = member->lateral;
+            if (!IsNearZero_710073ee48(leg.x + leg.y)) {
+                lateral = fabsf(distance * sinf(AngleBetween_710073ee48(heading, leg)));
+                member->lateral = lateral;
+            }
+            f32 room;
+            if (IsNear_710073ee48(leg, g_unk_710164779c)) {
+                room = from->room;
+            } else {
+                const f32 t = 1.0f - distance / Length_710073ee48(leg);
+                room = Lerp_710073ee48(from->room, node->room, t);
+            }
+            room -= lateral;
+            member->size = !(room < 10.0f) ? room : 10.0f;
         }
-        f32 room;
-        if (fabsf(way.x - g_unk_710164779c.x) < 0.01f && fabsf(way.y - g_unk_710164779c.y) < 0.01f &&
-            fabsf(way.z - g_unk_710164779c.z) < 0.01f)
-            room = from->room;
-        else
-            room = Lerp_710073ee48(from->room, node->room, 1.0f - distance / Length(way));
-        f32 size = room - lateral;
-        member->size = size < 10.0f ? 10.0f : size;
     }
     if (!in_graph) {
         self->Call(0x270);

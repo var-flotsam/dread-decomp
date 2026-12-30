@@ -19,11 +19,11 @@ struct BillboardNode;
 struct BillboardInstance {
     base::math::CVector3D position;
     base::color::CColor4F color;
-    f32 field_0x1c;   // the constructor leaves it unset and the drawing does not read it
+    f32 field_0x1c;   // the constructor leaves it unset; the drawing reads the word as a packed colour in mode 3
     u8 cell_column;   // 0x20: the cell of the texture's grid it shows
     u8 cell_row;      // 0x21
     s8 width_scale;   // 0x22
     s8 height_scale;  // 0x23
-    bool field_0x24;  // cleared by the constructor; the drawing does not read it
+    bool field_0x24;  // cleared by the constructor; the drawing reads the byte as a turn, 255 for a full one
 };
 static_assert(sizeof(BillboardInstance) == 0x28, "BillboardInstance layout");

@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 2702 (hint CAIComponent): the AI component's base handler of its owner's death. Notes where it died and
 // the direction the blow came from, plays the death timelines that fit the damage (or lets the drop handler take
 // over), and takes the owner off the manager's list.
@@ -201,10 +202,6 @@ static inline UnkManager_71726af468* GetManager() {
     return g_unk_71726af468;
 }
 
-static inline Vector3 Cross(const Vector3& a, const Vector3& b) {
-    return Vector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
-}
-
 static inline Vector3 Minus(const Vector3& a, const Vector3& b) {
     return Vector3(a.x - b.x, a.y - b.y, a.z - b.z);
 }
@@ -219,11 +216,21 @@ static inline Vector3 Normalized(const V& v) {
     return Vector3(v.x * inv, v.y * inv, v.z * inv);
 }
 
-static inline bool Near(f32 a, f32 b) {
-    return a + 0.1f >= b && a - 0.1f <= b;
+static inline Vector3 Direction(const UnkDeathAI_l10cca4* self) {
+    const Vector3 to = self->owner->xform.GetTranslation();
+    const Vector3& from = self->position;
+    f32 x = to.x - from.x;
+    f32 y = to.y - from.y;
+    f32 z = to.z - from.z;
+    f32 inv = 1.0f / (sqrtf(x * x + y * y + z * z) + 0.0001f);
+    return Vector3(x * inv, y * inv, z * inv);
 }
 
-static inline bool IsStill(const UnkKraidCreatureVec& v) {
+static inline bool Near(f32 a, f32 b) {
+    return a - 0.1f <= b && a + 0.1f >= b;
+}
+
+inline bool IsStill_l10cca4(const UnkKraidCreatureVec& v) {
     return Near(v.x, 0.0f) && Near(v.y, 0.0f) && Near(v.z, 0.0f);
 }
 
@@ -270,6 +277,14 @@ static inline void Retire(UnkDeathAI_l10cca4* self) {
     fn_7100daa4fc(reinterpret_cast<char*>(GetManager()), reinterpret_cast<char*>(self->owner));
 }
 
+static inline void DropShattered(UnkDeathAI_l10cca4* self, bool handled, bool shatters) {
+    if (!handled && shatters) {
+        if (char* drop = fn_71004dad10(reinterpret_cast<UnkActor*>(self->owner)))
+            fn_71007c21e8(drop, drop + 0x40, nullptr);
+        fn_7100d7b054(self->owner, 0.5f);
+    }
+}
+
 // CLEANUP(steering): barrier: keeps the address of the owner in a register from the first load on
 void fn_710110cca4(void* self_, void* message_) {
     auto* self = static_cast<UnkDeathAI_l10cca4*>(self_);
@@ -307,8 +322,8 @@ void fn_710110cca4(void* self_, void* message_) {
 
     u64 timeline_id = kNoTimeline;
     u64 hit_id = kNoTimeline;
-    bool frozen = false;
     bool shatters = false;
+    bool frozen = false;
     if (self->owner->frostbite && fn_71007f9f20(self->owner->frostbite) && !fn_71007f9fd0(self->owner->frostbite)) {
         frozen = true;
         shatters = base::reflection::refl_FindTyped<UnkRefl_fn_710110d9ec>(self->owner) != nullptr;
@@ -326,25 +341,25 @@ void fn_710110cca4(void* self_, void* message_) {
         // The direction of the blow, and the timeline of the hit that goes with it.
         u32 flags = message->flags;
         if (flags & 4) {
-            if (!IsStill(fn_7100d7be08(Target(message->killer))))
+            if (!IsStill_l10cca4(fn_7100d7be08(Target(message->killer))))
                 self->direction = Normalized(fn_7100d7be08(Target(message->killer)));
         } else if (flags & 0x40800) {
             hit_id = 0x93567fb5a0b35e9c;
-            if ((flags & 0x40000) && !IsStill(fn_7100d7be08(Target(message->killer)))) {
+            if ((flags & 0x40000) && !IsStill_l10cca4(fn_7100d7be08(Target(message->killer)))) {
                 self->direction = Normalized(fn_7100d7be08(Target(message->killer)));
                 self->params = self->tuning->pushed;
             } else {
-                self->direction = Normalized(Minus(Position(self->owner), self->position));
+                self->direction = Direction(self);
             }
         } else if (flags & 0x2008000) {
             if (flags & 0x2000000)
                 hit_id = 0x2c8ff81259bc84f0;
             else if (flags & 0x8000)
                 hit_id = 0xb5b26506f5225b78;
-            if (IsStill(fn_7100d7be08(Target(message->killer))))
-                self->direction = Normalized(Minus(Position(self->owner), self->position));
-            else
+            if (!IsStill_l10cca4(fn_7100d7be08(Target(message->killer))))
                 self->direction = Normalized(fn_7100d7be08(Target(message->killer)));
+            else
+                self->direction = Direction(self);
             self->params = self->tuning->pushed;
         } else if (flags & 0x800040) {
             self->direction = Normalized(Minus(
@@ -363,13 +378,18 @@ void fn_710110cca4(void* self_, void* message_) {
         }
     }
 
-    bool handled;
-    if (UnkTimelineComponent* timeline = self->owner->timeline) {
-        if (hit_id != kNoTimeline)
-            Play(timeline, &hit_id);
+    bool handled = false;
+    UnkTimelineComponent* timeline = self->owner->timeline;
+    if (!timeline) {
         handled = fn_710110dba4(reinterpret_cast<UnkDeathAI_l10dba4*>(self),
                                 reinterpret_cast<const UnkDeathMessage_l10dba4*>(message));
-        if (!handled) {
+    } else {
+        if (hit_id != kNoTimeline)
+            Play(timeline, &hit_id);
+        if (fn_710110dba4(reinterpret_cast<UnkDeathAI_l10dba4*>(self),
+                          reinterpret_cast<const UnkDeathMessage_l10dba4*>(message))) {
+            handled = true;
+        } else {
             if (fn_7100a2c13c(timeline, &timeline_id)) {
                 Play(timeline, &timeline_id);
                 if (ordinary)
@@ -380,7 +400,8 @@ void fn_710110cca4(void* self_, void* message_) {
                     const base::math::Matrix44& xform = self->owner->xform.GetMatrix();
                     Vector3 up(xform.m[1], xform.m[5], xform.m[9]);
                     Vector3 forward = self->vf_0x408();
-                    Vector3 side = Cross(up, forward);
+                    Vector3 side(up.y * forward.z - up.z * forward.y, up.z * forward.x - up.x * forward.z,
+                                 up.x * forward.y - up.y * forward.x);
                     base::math::Matrix44 frame;
                     fn_71000769f0(&frame, &side, &up, &forward, g_unk_710164cf5c);
                     Vector3 local = TransformPointByMatrixWithPerspectiveDivide(
@@ -399,15 +420,7 @@ void fn_710110cca4(void* self_, void* message_) {
                 fn_710024fa0c(reinterpret_cast<UnkStruct_710024fa0c*>(movement), false);
             }
         }
-    } else {
-        handled = fn_710110dba4(reinterpret_cast<UnkDeathAI_l10dba4*>(self),
-                                reinterpret_cast<const UnkDeathMessage_l10dba4*>(message));
     }
-
-    if (!handled && shatters) {
-        if (char* drop = fn_71004dad10(reinterpret_cast<UnkActor*>(self->owner)))
-            fn_71007c21e8(drop, drop + 0x40, nullptr);
-        fn_7100d7b054(self->owner, 0.5f);
-    }
+    DropShattered(self, handled, shatters);
     Retire(self);
 }

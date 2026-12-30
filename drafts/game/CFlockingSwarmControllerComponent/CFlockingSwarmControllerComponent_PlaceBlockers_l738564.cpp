@@ -181,12 +181,12 @@ inline UnkTileBlocker_l738564* PlaceBlocker_l738564(UnkFlockingSwarm_l738564* se
     return blocker;
 }
 
-// The slot equal to `slot`, or the end when there is none.
-inline UnkSwarmSlot_l738564* FindSlot_l738564(CRntVector<UnkSwarmSlot_l738564>& slots, const UnkSwarmSlot_l738564& slot) {
-    for (u32 i = 0; i < slots.count; ++i)
-        if (slots.data[i] == slot)
-            return &slots.data[i];
-    return &slots.data[slots.count];
+inline UnkSwarmSlot_l738564* FindSlot_l738564(UnkSwarmSlot_l738564* it, UnkSwarmSlot_l738564* end,
+                                              const UnkSwarmSlot_l738564& slot) {
+    for (; it != end; ++it)
+        if (*it == slot)
+            break;
+    return it;
 }
 
 void fn_7100738564(UnkFlockingSwarm_l738564* self, f32 dt) {
@@ -209,28 +209,31 @@ void fn_7100738564(UnkFlockingSwarm_l738564* self, f32 dt) {
     u32 last = 0;
     for (s32 i = 0; i < members->count; ++i) {
         UnkSwarmMember_l738564& member = members->data[i];
-        if (!member.active)
-            continue;
-        UnkSwarmSlot_l738564 slot = member.slot;
-        UnkSwarmSlot_l738564 next = member.next;
-        if (slot.group == current && next.group == slot.group) {
-            // Moving within the current group: widen the span of path segments to block.
-            if (first > slot.index)
-                first = slot.index;
-            if (last < next.index && next.index < path_count)
-                last = next.index;
-            continue;
-        }
-        UnkSwarmSlot_l738564* seen = FindSlot_l738564(done, slot);
-        if ((slot.group != current && next.group != current) || seen != &done.data[done.count])
-            continue;
-        CVector2D from;
-        CVector2D to;
-        fn_710007b430(&from, NodeAt_l738564(self, &slot)->Position());
-        fn_710007b430(&to, NodeAt_l738564(self, &next)->Position());
-        if (UnkTileBlocker_l738564* blocker = PlaceBlocker_l738564(self, from, to)) {
-            done.PushBackCopy(slot);
-            placed->PushBack(blocker);
+        if (member.active) {
+            UnkSwarmSlot_l738564 slot = member.slot;
+            UnkSwarmSlot_l738564 next = member.next;
+            u32 from_group = slot.group;
+            u32 to_group = next.group;
+            if (slot.group == current && next.group == slot.group) {
+                // Moving within the current group: widen the span of path segments to block.
+                if (first > slot.index)
+                    first = slot.index;
+                if (last < next.index && next.index < path_count)
+                    last = next.index;
+            } else {
+                const bool outside = (from_group != current) & (to_group != current);
+                UnkSwarmSlot_l738564* seen = FindSlot_l738564(done.begin(), done.end(), slot);
+                if (!outside && seen == &done.data[done.count]) {
+                    CVector2D from;
+                    CVector2D to;
+                    fn_710007b430(&from, NodeAt_l738564(self, &slot)->Position());
+                    fn_710007b430(&to, NodeAt_l738564(self, &next)->Position());
+                    if (UnkTileBlocker_l738564* blocker = PlaceBlocker_l738564(self, from, to)) {
+                        done.PushBackCopy(slot);
+                        placed->PushBack(blocker);
+                    }
+                }
+            }
         }
     }
     for (u32 j = first; j < last; ++j) {

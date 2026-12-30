@@ -72,8 +72,8 @@ void fn_71010e560c(CCameraComponent* receiver, PropertyBag* bag, void* target, v
         if (!allowed)
             return;
     }
-    fn_71010ea7cc(ctrl, bag, target, static_cast<const base::global::CFilePathStrId*>(info), nullptr,
-                   Callback_l0e560c(a), Callback_l0e560c(b));
+    fn_71010ea7cc(reinterpret_cast<UnkAnimatedCamera_l0ea7cc*>(ctrl), bag, target,
+                  static_cast<const base::global::CFilePathStrId*>(info), nullptr, Callback_l0e560c(a), Callback_l0e560c(b));
 
     bool flag = false;
     ReadBool_l0e560c(*bag, GameManagerIdTable().field_0x1d40, &flag);

@@ -151,7 +151,9 @@ void fn_7101111c24(UnkCaterzillaAIScale_b49* self, UnkCaterzillaOut_b49* out);
 void fn_71010ff50c(UnkLiquidPoolActorPart_ovb0075* part, bool a, u32);
 UnkSluggerPos fn_71011008a8(void* ai, u32 index);
 void fn_7101105e14(UnkQuetzoaDodgeAI_A3_b76* self, f32 value);
-void fn_710110bc0c(void* self, void* arg, u32 id, u32 kind, s32 amount);
+struct UnkAIComponent_l10bc0c;
+struct UnkAttackList_l10bc0c;
+void fn_710110bc0c(UnkAIComponent_l10bc0c* self, UnkAttackList_l10bc0c& list, u32 id, u32 kind, s32 amount);
 void fn_71010fa790(void* ai);
 struct UnkResetAI_l0fa940;  // an AI component, as its reset reads it
 void fn_71010fa940(UnkResetAI_l0fa940* self);  // resets the AI's placement state

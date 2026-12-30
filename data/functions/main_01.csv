@@ -3710,7 +3710,7 @@ address,size,name,name_source,subsystem,status
 0x71001b5018,352,fn_71001b5018,unknown,unknown,O
 0x71001b5178,360,fn_71001b5178,unknown,unknown,O
 0x71001b52e0,104,fn_71001b52e0,unknown,unknown,O
-0x71001b5348,7532,fn_71001b5348,unknown,engine/reflection?,U
+0x71001b5348,7532,fn_71001b5348,unknown,engine/reflection?,m
 0x71001b70b4,76,fn_71001b70b4,unknown,game?,O
 0x71001b7100,40,fn_71001b7100,unknown,game?,O
 0x71001b7128,48,fn_71001b7128,unknown,unknown,O

@@ -46,55 +46,97 @@ struct UnkAI_1037bc {
     UnkOwner_1037bc* owner;  // 0x30
     u8 pad_0x38[0x30];
     UnkPathPoint_1037bc* points;  // 0x68
-    u32 pointCount;  // 0x70
+    u32 count;                    // 0x70
     u8 pad_0x74[0x20];
     u8 closed;  // 0x94
     u8 pad_0x95[0x133d];
     bool checkLimits;  // 0x13d2
+
+    // The path's points other than a closing one.
+    u32 Open() const {
+        bool open = closed == 0;
+        return (count != 0) & open;
+    }
 };
 
-static inline bool Within(f32 dx, f32 dy) {
+// x of the path's first point.
+static inline void FirstX_l1037bc(const UnkAI_1037bc* self, f32* out) {
+    UnkPathPoint_1037bc* points = self->points;
+    UnkSegment2D seg(points[0].pos, self->count == 1 ? points[0].pos : points[1].pos);
+    *out = seg.start.x;
+}
+
+// x of the end of the path's last segment, 0 when there is none.
+static inline void LastX_l1037bc(const UnkAI_1037bc* self, f32* out) {
+    u32 n = self->count - self->Open();
+    if (n == 0) {
+        *out = 0.0f;
+        return;
+    }
+    u32 last = n - 1;
+    UnkPathPoint_1037bc* points = self->points;
+    UnkSegment2D seg(points[last].pos, self->Open() ? points[n].pos : points[0].pos);
+    *out = seg.end.x;
+}
+
+// x of the path's end the owner faces; false when the path has no segment (fn_71010fc39c, inlined).
+static inline bool FacedEndX_l1037bc(const UnkAI_1037bc* self, f32* out) {
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
+    if (m.m[2] > 0) {
+        if (self->count == self->Open())
+            return false;
+        f32 x;
+        LastX_l1037bc(self, &x);
+        *out = x;
+    } else {
+        if (self->count == self->Open())
+            return false;
+        FirstX_l1037bc(self, out);
+    }
+    return true;
+}
+
+static inline bool Within_l1037bc(f32 dx, f32 dy) {
     return dx * dx + dy * dy < g_unk_7101cb1dc4 * g_unk_7101cb1dc4;
 }
 
-// Whether the owner stands near the end of its path it faces, or the limits put the chase target near.
-static inline bool NearPathEnd(UnkAI_1037bc* self, UnkChaseState_1037bc* chase) {
-    const base::math::Matrix44& transform = fn_710002614c(&self->owner->transform);
-    u32 count = self->pointCount;
-    u32 open = (self->closed == 0) & (count != 0);
-    f32 edgeX;
-    if (transform.m[2] > 0.0f) {
-        u32 last = count - open;
-        if (last == 0)
-            return false;
-        UnkSegment2D seg(self->points[last - 1].pos, open ? self->points[last].pos : self->points[0].pos);
-        edgeX = seg.end.x;
-    } else {
-        if (count == open)
-            return false;
-        UnkSegment2D seg(self->points[0].pos, count == 1 ? self->points[0].pos : self->points[1].pos);
-        edgeX = seg.start.x;
-    }
-    f32 x = self->owner->transform.m[3];
-    if (!(fabsf(x - edgeX) > -0.001f))
+static inline bool PathLimits_l1037bc(UnkAI_1037bc* self, const UnkChaseState_1037bc* chase, base::math::CVector3D* low,
+                                      base::math::CVector3D* high) {
+    *low = {};
+    *high = {};
+    if (!chase)
         return false;
-    f32 d = x - edgeX;
+    u32 kind = 1;
+    return fn_71010fc864(
+        reinterpret_cast<UnkBigFistAI3_ovb0050*>(self), reinterpret_cast<UnkBigFistKind_ovb0050*>(&kind),
+        reinterpret_cast<UnkBigFistLimit_ovb0050*>(low), reinterpret_cast<UnkBigFistLimit_ovb0050*>(high));
+}
+
+static inline bool NearLimit_l1037bc(UnkAI_1037bc* self, const UnkChaseState_1037bc* chase, base::math::CVector3D& low,
+                                     base::math::CVector3D& high) {
+    base::math::CVector2D p;
+    if (!PathLimits_l1037bc(self, chase, &low, &high))
+        return false;
+    fn_710007b430(&p, chase->useHigh ? &high : &low);
+    return Within_l1037bc(p.x - chase->pos.x, p.y - chase->pos.y);
+}
+
+static inline u32 NearEdge_l1037bc(UnkAI_1037bc* self, const UnkChaseState_1037bc* chase, f32 d,
+                                   base::math::CVector3D& low, base::math::CVector3D& high) {
     if (d * d < g_unk_7101cb1dc4 * g_unk_7101cb1dc4)
         return true;
     if (!self->checkLimits)
         return false;
-    base::math::CVector3D low = {};
-    base::math::CVector3D high = {};
-    if (!chase)
-        return false;
-    u32 kind = 1;
-    if (!fn_71010fc864(reinterpret_cast<UnkBigFistAI3_ovb0050*>(self), reinterpret_cast<UnkBigFistKind_ovb0050*>(&kind),
-                       reinterpret_cast<UnkBigFistLimit_ovb0050*>(&low),
-                       reinterpret_cast<UnkBigFistLimit_ovb0050*>(&high)))
-        return false;
-    base::math::CVector2D p;
-    fn_710007b430(&p, chase->useHigh ? &high : &low);
-    return Within(p.x - chase->pos.x, p.y - chase->pos.y);
+    return NearLimit_l1037bc(self, chase, low, high);
+}
+
+// Whether the owner stands near the path's end at x `edge`, or near the limit the chase heads for.
+static inline bool AtEnd_l1037bc(UnkAI_1037bc* self, const UnkChaseState_1037bc* chase, f32 edge,
+                                 base::math::CVector3D& low, base::math::CVector3D& high) {
+    f32 x = self->owner->transform.m[3];
+    if (fabsf(x - edge) > -0.001f)
+        return NearEdge_l1037bc(self, chase, x - edge, low, high);
+    return false;
 }
 
 f32 fn_71011037bc(UnkAI_1037bc* self, const base::math::CVector3D* request) {
@@ -104,8 +146,12 @@ f32 fn_71011037bc(UnkAI_1037bc* self, const base::math::CVector3D* request) {
     if (!(g_unk_7101cb1dc0 < value))
         return value;
 
-    bool near = NearPathEnd(self, chase);
-    if (chase && !near && chase->hasTarget != 0)
-        near = Within(chase->target.x - chase->pos.x, chase->target.y - chase->pos.y);
+    base::math::CVector3D low;
+    base::math::CVector3D high;
+    f32 edge;
+    u32 near = FacedEndX_l1037bc(self, &edge) && AtEnd_l1037bc(self, chase, edge, low, high);
+    bool skip = !chase || near;
+    if (!skip && chase->hasTarget != 0)
+        near |= Within_l1037bc(chase->target.x - chase->pos.x, chase->target.y - chase->pos.y);
     return near ? g_unk_7101cb1dc0 : value;
 }

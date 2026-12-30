@@ -91,7 +91,8 @@ static inline void MoveToFront(UnkChozoList_l455f7c* list, u64 v) {
 void CChozoCommanderAIComponent_PrioritizeAttacksInList(UnkChozoCommanderAI_l455f7c* self, UnkChozoOther_l455f7c* other, u32 id) {
     if (self->field_0x15d70)
         other->list.Clear();
-    fn_710110bc0c(self, other, id, 2, 5);
+    fn_710110bc0c(reinterpret_cast<UnkAIComponent_l10bc0c*>(self),
+                  *reinterpret_cast<UnkAttackList_l10bc0c*>(other), id, 2, 5);
     UnkChozoList_l455f7c* list = &other->list;
 
     u64 first = reinterpret_cast<u64>(self->attack_0x14b90);
