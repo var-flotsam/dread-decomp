@@ -15,7 +15,8 @@ using base::global::CStrId;
 
 struct UnkPolyVector;
 struct UnkArraysRecord;
-void fn_7100e62e24(void*, u32);
+struct UnkMinimapEntry_0x138;
+void fn_7100e62e24(base::global::CRntVector<UnkMinimapEntry_0x138>* self, u32 n);
 
 // A moving magnet surface (include/game/CMinimapData.h).
 using UnkRecord138_ovb0222 = CMinimapData::SMovingMagnetSurfaceData;
@@ -42,7 +43,7 @@ void fn_7100e62084(base::global::CRntVector<UnkRecord138_ovb0222>* self, const u
                 self->capacity = grown;
             }
         }
-        fn_7100e62e24(self, index + 1);
+        fn_7100e62e24(reinterpret_cast<base::global::CRntVector<UnkMinimapEntry_0x138>*>(self), index + 1);
     }
     UnkRecord138_ovb0222* dst = &self->data[index];
     *reinterpret_cast<CStrId*>(&dst->sMoveEntityID) = *reinterpret_cast<const CStrId*>(&item->sMoveEntityID);

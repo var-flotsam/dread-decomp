@@ -106,7 +106,8 @@ struct UnkFingSwarm {
 
 struct UnkParent_71007455dc;
 struct UnkSphereShape_ovb0135;
-void fn_7100745f10(UnkFingGroup* group, f32 radius);
+struct UnkSwarmMember_l73f888;
+void fn_7100745f10(UnkSwarmMember_l73f888* self, f32 radius);
 extern u8 g_unk_7101649f58[];
 
 static inline bool IsNear(f32 a, f32 b, f32 epsilon) {
@@ -232,7 +233,7 @@ void fn_71005796a0(UnkFingSwarm* self, s32 index, f32 dt) {
                 spread = spread > distSq ? spread : distSq;
             }
 
-            fn_7100745f10(group, sqrtf(farthest));
+            fn_7100745f10(reinterpret_cast<UnkSwarmMember_l73f888*>(group), sqrtf(farthest));
             const UnkVec3Result centre = fn_7100745e24(reinterpret_cast<UnkParent_71007455dc*>(group));
             group->centre = average + reinterpret_cast<const CVector3D&>(centre);
             UnkFingShape* shape = group->field_0xb0->shape;
@@ -241,5 +242,5 @@ void fn_71005796a0(UnkFingSwarm* self, s32 index, f32 dt) {
             return;
         }
     }
-    fn_7100745f10(group, 10.0f);
+    fn_7100745f10(reinterpret_cast<UnkSwarmMember_l73f888*>(group), 10.0f);
 }

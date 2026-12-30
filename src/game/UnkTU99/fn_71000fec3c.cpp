@@ -107,7 +107,7 @@ struct UnkSoundFileMap {
 // The members of the sound system the functions below touch (base/snd/UnkSoundSystemATK.h spells
 // out the queue's): the channels' masks and levels, the lists of voices, the files and the mutex
 // that guards them.
-struct UnkSoundSystemVoices {
+struct UnkSoundSystemVoices_l0fec3c {
     u8 pad_0x0[0xe8];
     u32 muted_groups;  // 0xe8
     u8 pad_0xec[4];
@@ -143,7 +143,7 @@ static inline bool Contains(const CRntVector<UnkSoundVoice*>& voices, const UnkS
 
 // Fades out every requested, not stopped voice of the second list and keeps it in the faded list, or
 // (`on` false) fades the voices of that list in again and empties it.
-void fn_71000fec3c(UnkSoundSystemVoices* self, bool on) {
+void fn_71000fec3c(UnkSoundSystemVoices_l0fec3c* self, bool on) {
     if (g_unk_7108b6ab60)
         return;
     fn_7100132cd0();

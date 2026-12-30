@@ -23,7 +23,8 @@ using base::reflection::ReflectedObject;
 
 struct UnkHud_3060;
 void fn_71011e3060(UnkHud_3060* self, f32 duration);
-void fn_71011e3204(UnkHud_3060* self, f32 duration);
+struct UnkHud_3204;
+void fn_71011e3204(UnkHud_3204* self, f32 duration);
 
 struct UnkItemTable_l14477c {
     u8 pad_0x0[0x50];
@@ -110,7 +111,7 @@ void fn_710114477c(UnkSuppliesOwner_l14477c* self, f32 amount) {
         if (amount > 0.0f) {
             auto* hud = reinterpret_cast<UnkHud_3060*>(fn_7100deac84(mgr)->field_0x2d0);
             fn_71011e3060(hud, amount);
-            fn_71011e3204(hud, amount);
+            fn_71011e3204(reinterpret_cast<UnkHud_3204*>(hud), amount);
         }
         auto* info = reinterpret_cast<UnkReserveTankInfo_b49a6*>(mgr->field_0x1f0);
         if (fn_7100f10960(info))

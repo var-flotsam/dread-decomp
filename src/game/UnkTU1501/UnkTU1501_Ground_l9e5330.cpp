@@ -382,7 +382,7 @@ bool fn_71009e69c4(UnkMove_b152* self);
 bool fn_71009e6b00(UnkMovement_l9e6b00* self, UnkStep_l9e6b00* step);
 void fn_7100c9fe00(UnkBreakableTile* self, s32 kind, s32 mode, bool flag, bool force);
 char* fn_7100d60010(char* p0, char* p1, char* p2);
-Vector3 fn_71010d252c(bool flag, const UnkContact_ovb0048* contact);
+base::math::Vector3 fn_71010d252c(bool flag, const UnkContact_ovb0048* contact);
 bool fn_71010d9774(UnkRefHolder_l0d9774* self, UnkHolderArg_l0d9774* arg, bool flag);
 void fn_71010db764(char* p0);
 

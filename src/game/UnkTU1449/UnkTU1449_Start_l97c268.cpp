@@ -124,7 +124,9 @@ struct UnkGrappleStart_l97c268 {
 };
 static_assert(__builtin_offsetof(UnkGrappleStart_l97c268, machine) + __builtin_offsetof(UnkSmMachine_b60, pending) == 0xd4, "pending");
 
-base::math::Vector3 fn_710097c53c(UnkPositionSource_b0249* source, UnkUnit1452Owner_b56* owner);
+struct UnkFollower_b0197;
+struct UnkFollowTarget_b0197;
+base::math::Vector3 fn_710097c53c(UnkFollower_b0197* self, const UnkFollowTarget_b0197* target);
 bool fn_710097c738(UnkGrappleStart_l97c268* self, base::math::Vector3* point);
 
 static inline void Request_l97c268(UnkGrappleStart_l97c268* self, u32 id) {
@@ -138,7 +140,8 @@ void fn_710097c268(UnkGrappleStart_l97c268* self) {
     UnkGrappleState_b65a6* grapple = self->field_0x8 ? self->field_0x8->state : nullptr;
     UnkUnit1452Owner_b56* owner = fn_710097f1b8(reinterpret_cast<UnkUnit1452_b56*>(self));
     UnkPositionSource_b0249* source = fn_710097f1e0(reinterpret_cast<UnkUnit1452_b56*>(self));
-    self->field_0x230 = fn_710097c53c(source, owner);
+    self->field_0x230 = fn_710097c53c(reinterpret_cast<UnkFollower_b0197*>(source),
+                                        reinterpret_cast<const UnkFollowTarget_b0197*>(owner));
 
     {
         const UnkGrappleTunable_l97c268& tunable = GrappleTunable();
