@@ -8,32 +8,23 @@
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkOffsetScratch_b65a4.h"
 #include "game/UnkRedenkiPath_ovb0084.h"
 #include "game/UnkTU1161.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkVec3Result.h"
 #include "game/logic/collision/UnkBvhTree.h"
-#include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
 
-struct UnkObject_71002ad0dc;
 struct UnkParent_71007455dc;
 struct UnkNavPoint_l652df0;
 
 bool fn_7100652df0(const UnkNavPoint_l652df0* pos, const UnkNavPoint_l652df0* target, f32 scale, u32 count,
                    const UnkNavPoint_l652df0* dir, u32* steps);
-
-struct UnkRedenkiScratch_ovb0084 {
-    u8 pad_0x0[0x10];
-    u8 path[0x8];  // 0x10, the route found (an UnkRedenkiPath_ovb0084)
-    u8 pad_0x18[0x12a88 - 0x18];
-    UnkRedenkiScratch_ovb0084() { fn_71002acfe4(this); }
-    ~UnkRedenkiScratch_ovb0084() { fn_71002ad0dc(reinterpret_cast<UnkObject_71002ad0dc*>(this)); }
-};
 
 struct UnkRedenkiTuning_l652f9c {
     u8 pad_0x0[0x58];
@@ -105,7 +96,7 @@ inline bool FromStart_l652f9c(UnkRedenkiPath_ovb0084* route, const Vector3& star
 
 bool fn_7100652f9c(UnkRedenkiSwarm_l652f9c* self, UnkParent_71007455dc* target, u32 count, Vector3* pos,
                    Vector3* dir, f32* scale, u32* steps) {
-    UnkRedenkiScratch_ovb0084 scratch;
+    UnkOffsetScratch_b65a4 scratch;
     UnkVec3Result start = fn_7100745e24(target);
     CVector2D goal;
     {
@@ -127,12 +118,13 @@ bool fn_7100652f9c(UnkRedenkiSwarm_l652f9c* self, UnkParent_71007455dc* target, 
         CVector2D from;
         fn_710007b430(&from, reinterpret_cast<const CVector3D*>(&start));
         Vec2 to = reinterpret_cast<const Vec2&>(goal);
-        if (!fn_710073cbe4(reinterpret_cast<UnkRedenkiSwarm_ovb0084*>(self), &from, reinterpret_cast<CVector2D*>(&to), &scratch, flag))
+        if (!fn_710073cbe4(reinterpret_cast<UnkRedenkiSwarm_ovb0084*>(self), &from, reinterpret_cast<CVector2D*>(&to),
+                           reinterpret_cast<UnkRedenkiScratch_ovb0084*>(&scratch), flag))
             return false;
     }
 
     // The route as the query fills it.
-    UnkRedenkiPath_ovb0084* route = reinterpret_cast<UnkRedenkiPath_ovb0084*>(scratch.path);
+    UnkRedenkiPath_ovb0084* route = reinterpret_cast<UnkRedenkiPath_ovb0084*>(scratch.data + 0x10);
     if (!(route->Count() >= 2))
         return false;
 

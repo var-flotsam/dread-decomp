@@ -4,6 +4,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CDropComponent.h"
 #include "game/CHydrogigaAIComponent.h"
+#include "game/SDropProbabilities.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2562.h"
 #include "types.h"
@@ -11,6 +12,7 @@
 struct UnkDropArea_7c21e8;
 struct UnkDropComp3_ovb0096;
 struct UnkDropPart_7c21e8;
+struct UnkDropPart_7c36a8;
 struct UnkDropRange_7c2928;
 struct UnkDropCounts_7c2928;
 struct UnkDropVec3_b44a2;
@@ -30,13 +32,6 @@ struct UnkDropComp_7c36a8 {
     bool enabled;  // 0x20
     u8 pad_0x21[0xf];
     UnkActor* owner;  // 0x30
-};
-
-struct UnkDropPart_7c36a8 {
-    s32 total;  // 0x0
-    s32 count;  // 0x4
-    u8 pad_0x8[0x8];
-    f32 chance;  // 0x10
 };
 
 struct UnkDropCounts_7c36a8 {
@@ -75,7 +70,7 @@ static inline f32 RandomRange_l7c36a8(const f32& min, const f32& max) {
 }
 
 // Whether this try drops nothing: only while the owner's life is high and the chance roll says so.
-static inline bool SkipsTry_l7c36a8(UnkDropComp_7c36a8* self, const UnkDropPart_7c36a8* part,
+static inline bool SkipsTry_l7c36a8(UnkDropComp_7c36a8* self, const SDropProbabilities* part,
                             const UnkDropCounts_7c36a8& counts, s32 count, s32 i) {
     UnkActor* target = fn_7100d7c990(self->owner);
     UnkDropLife_7c36a8* life = target ? static_cast<UnkDropLife_7c36a8*>(target->field_0x1b8) : nullptr;
@@ -84,14 +79,15 @@ static inline bool SkipsTry_l7c36a8(UnkDropComp_7c36a8* self, const UnkDropPart_
     s32 left = -count;
     for (s32 k = 0; k < 6; k++)
         left -= counts.dropped[k];
-    left += part->total;
+    left += part->iMinNumOfDroppedItems;
     if (i + left >= 0)
         return false;
     f32 roll = RandomRange_l7c36a8(0.0f, 1.0f);
-    return part->chance >= roll;
+    return part->fNothingProbability >= roll;
 }
 
-void fn_71007c36a8(UnkDropComp_7c36a8* self, const UnkDropVec3_b44a2* pos, UnkDropPart_7c36a8* part) {
+void fn_71007c36a8(UnkDropComp_7c36a8* self, const UnkDropVec3_b44a2* pos, UnkDropPart_7c36a8* part_) {
+    SDropProbabilities* part = reinterpret_cast<SDropProbabilities*>(part_);
     if (g_tunable_drop_component.bForceNoDrop)
         return;
     UnkDropAI_7c36a8* ai = static_cast<UnkDropAI_7c36a8*>(self->owner->field_0x240);
@@ -106,8 +102,8 @@ void fn_71007c36a8(UnkDropComp_7c36a8* self, const UnkDropVec3_b44a2* pos, UnkDr
     UnkDropArea_7c36a8 area;
     fn_71007c2ac8(self->owner, reinterpret_cast<UnkDropPart_7c21e8*>(part), reinterpret_cast<UnkDropArea_7c21e8*>(&area));
 
-    for (s32 i = 0; part->count > i; i++) {
-        if (SkipsTry_l7c36a8(self, part, counts, part->count, i))
+    for (s32 i = 0; part->iMaxNumOfDroppedItems > i; i++) {
+        if (SkipsTry_l7c36a8(self, part, counts, part->iMaxNumOfDroppedItems, i))
             continue;
         fn_71007c3874(reinterpret_cast<UnkDropComp3_ovb0096*>(self->owner), pos, &DropManager_l7c36a8()->field_0x7848, part,
                       reinterpret_cast<u32*>(&area), &counts);

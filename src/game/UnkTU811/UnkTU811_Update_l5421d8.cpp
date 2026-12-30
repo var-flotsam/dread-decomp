@@ -14,6 +14,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/CGrabComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkEmmyObject_0x29ee0.h"
 #include "game/UnkSlots.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2523.h"
@@ -110,13 +111,9 @@ struct UnkSettings_l5421d8 {
     bool charges;     // 0x1dc
 };
 
-struct UnkSettingsSource_l5421d8 {
-    void** vtable;
-
-    UnkSettings_l5421d8* Get() {
-        return reinterpret_cast<UnkSettings_l5421d8* (*)(UnkSettingsSource_l5421d8*)>(vtable[0xd8 / 8])(this);
-    }
-};
+static inline UnkSettings_l5421d8* Settings(UnkEmmyObject_0x29ee0* object) {
+    return reinterpret_cast<UnkSettings_l5421d8*>(object->vf_0xd8());
+}
 
 // The model component's way to the material slots.
 struct UnkMaterials_l5421d8 {
@@ -142,7 +139,7 @@ struct UnkEmmyAI_l5421d8 : base::reflection::ReflectedObject {
     u8 pad_0x14c10[0x27720 - 0x14c10];
     bool barrier;  // 0x27720
     u8 pad_0x27721[0x29ee0 - 0x27721];
-    UnkSettingsSource_l5421d8* settings;  // 0x29ee0
+    UnkEmmyObject_0x29ee0* settings;  // 0x29ee0
     u8 pad_0x29ee8[0x29f14 - 0x29ee8];
     bool discharging;  // 0x29f14
     f32 level;         // 0x29f18
@@ -189,13 +186,13 @@ void fn_71005421d8(UnkEmmyAI_l5421d8* self, f32 dt) {
     self->alert.sense.Update(dt);
     self->alert.speed = fn_71005414c8(reinterpret_cast<UnkEmmyAI_b0194*>(self));
 
-    if (self->settings->Get()->charges) {
+    if (Settings(self->settings)->charges) {
         fn_7100542988(reinterpret_cast<UnkEmmyAI_l542988*>(self), dt);
         const f32 sign = self->discharging ? 1.0f : -1.0f;
-        self->level += sign * (self->settings->Get()->charge_rate * dt);
+        self->level += sign * (Settings(self->settings)->charge_rate * dt);
         void* movement = self->owner->field_0x218;
-        const f32& max = movement && fn_71010cc3a4(movement) == 4 ? self->settings->Get()->grabbed_max
-                                                                  : self->settings->Get()->max;
+        const f32& max = movement && fn_71010cc3a4(movement) == 4 ? Settings(self->settings)->grabbed_max
+                                                                  : Settings(self->settings)->max;
         self->level = Clamp_l5421d8(self->level, max);
         self->alert.speed = Min(self->level + self->alert.speed, 4.0f);
     }

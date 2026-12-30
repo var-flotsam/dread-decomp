@@ -5,12 +5,14 @@
 #include "base/UnkCountedArray.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "base/math/UnkPlainPoint2D.h"
 #include "game/CBlackboard.h"
 #include "game/CCharClassAIComponent.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/UnkActor.h"
 #include "game/UnkAirMoveState_B71a6.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkNavProbeResult.h"
 #include "game/UnkSweep2D.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2702.h"
@@ -63,28 +65,22 @@ inline const UnkNavFilter_l549ed8& DefaultFilter_l549ed8() {
     return s_value;
 }
 
-struct UnkNavPoint_l549ed8 {
-    f32 x;
-    f32 y;
-    UnkNavPoint_l549ed8() : x(0.0f), y(0.0f) {}
-    UnkNavPoint_l549ed8(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkNavPoint_l549ed8(const UnkNavPoint_l549ed8& o) : x(o.x), y(o.y) {}
-};
-
 // The probe's result: the cell and side reached (none at first), points on the way and the filter.
 struct UnkNavResult_l549ed8 {
     u16 cell;
     u8 side;
-    UnkNavPoint_l549ed8 points[5];
+    UnkNavProbePoint points[5];
     UnkNavFilter_l549ed8 filter;
-    UnkNavResult_l549ed8() : cell(0xffff), side(0xff) {}
+    UnkNavResult_l549ed8()
+        : cell(0xffff), side(0xff),
+          points{{0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}} {}
 };
 
 struct UnkSegment_l549ed8 {
-    UnkNavPoint_l549ed8 start;
-    UnkNavPoint_l549ed8 end;
-    UnkNavPoint_l549ed8 delta;
-    UnkSegment_l549ed8(const UnkNavPoint_l549ed8& s, const UnkNavPoint_l549ed8& e)
+    UnkPlainPoint2D start;
+    UnkPlainPoint2D end;
+    UnkPlainPoint2D delta;
+    UnkSegment_l549ed8(const UnkPlainPoint2D& s, const UnkPlainPoint2D& e)
         : start(s), end(e), delta(e.x - s.x, e.y - s.y) {}
     UnkSegment_l549ed8& operator=(const UnkSegment_l549ed8& other) asm("fn_71001259f4");
 };
@@ -205,14 +201,14 @@ bool fn_7100549ed8(UnkEmmyAI_l549ed8* self) {
             const CVector3D position = Position_l549ed8(target);
             fn_710007b430(&point, &position);
         }
-        UnkSegment_l549ed8 segment(UnkNavPoint_l549ed8(point.x, point.y),
-                                   UnkNavPoint_l549ed8(point.x - 400.0f, point.y));
+        UnkSegment_l549ed8 segment(UnkPlainPoint2D(point.x, point.y),
+                                   UnkPlainPoint2D(point.x - 400.0f, point.y));
         UnkNavResult_l549ed8 result;
         if (self->Probe(segment, result) && self->Reaches(result)) {
             covered = 0;
         } else {
-            segment = UnkSegment_l549ed8(UnkNavPoint_l549ed8(point.x, point.y),
-                                         UnkNavPoint_l549ed8(point.x + 400.0f, point.y));
+            segment = UnkSegment_l549ed8(UnkPlainPoint2D(point.x, point.y),
+                                         UnkPlainPoint2D(point.x + 400.0f, point.y));
             result.filter = DefaultFilter_l549ed8();
             covered = !(self->Probe(segment, result) && self->Reaches(result));
         }

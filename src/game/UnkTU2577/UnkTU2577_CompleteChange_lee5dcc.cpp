@@ -3,6 +3,7 @@
 // render items, music, environment and camera, runs the listeners, tells everyone and fades back in.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
+#include "base/UnkPtrArrayHead.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CActorComponent.h"
@@ -37,14 +38,6 @@ struct UnkSetupEntry_lee5dcc {
     CStrId id;  // 0x18
 };
 
-struct UnkRenderItems_lee5dcc {
-    void** data;
-    u32 count;
-
-    void** begin() { return data; }
-    void** end() { return data + count; }
-};
-
 struct UnkSubAreaMgr_lee5dcc {
     u8 pad_0x0[0x8];
     UnkBoolListeners_lee5dcc field_0x8;
@@ -61,7 +54,7 @@ struct UnkSubAreaMgr_lee5dcc {
     bool field_0x408;
     bool field_0x409;
     u8 pad_0x40a[0x52e];
-    UnkRenderItems_lee5dcc field_0x938;  // fading in
+    UnkPtrArrayHead field_0x938;  // the render items fading in
     u8 pad_0x948[0x198];
     bool field_0xae0;
 
@@ -151,7 +144,7 @@ void fn_7100ee5dcc(CSubAreaManager* manager) {
     fn_7100facb08(reinterpret_cast<UnkSubareaRenderOwner*>(self->field_0x3f0), 1,
                   reinterpret_cast<UnkSubareaRenderSetup*>(self->field_0x3f8), true,
                   reinterpret_cast<UnkSubareaRenderOut*>(&self->field_0x938));
-    for (void** it = self->field_0x938.begin(); it != self->field_0x938.end(); ++it)
+    for (void** it = self->field_0x938.data; it != self->field_0x938.data + self->field_0x938.count; ++it)
         fn_7100219560(g_unk_7101d47300, *it, 1.0f, false);
     self->field_0x938.count = 0;
     fn_7100fd63b0(MusicManager(), 0, false);

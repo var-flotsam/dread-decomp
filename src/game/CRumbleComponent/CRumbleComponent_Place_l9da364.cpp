@@ -9,6 +9,7 @@
 #include "base/global/StringPool.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkRumbleEntry_ovb0083.h"
 #include "game/UnkRumbleStrId_ovb0083.h"
@@ -23,17 +24,6 @@ using base::global::StringPoolEntry;
 using base::global::StringPool;
 
 static_assert(sizeof(UnkRumbleEntry_ovb0083) == 0x68, "UnkRumbleEntry_ovb0083 layout");
-
-struct UnkRumbleOwner_l9da364 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-    u8 pad_0x68[0x228 - 0x68];
-    void* field_0x228;
-};
 
 // The id table's slot at +0x2128 (a string id; UnkGameManagerIdTable has no member for it yet).
 static inline const CStrId& IdTableSlot2128() {
@@ -51,7 +41,7 @@ void CRumbleComponent_UpdateRumblePositions(UnkRumbleComponent_l9da364* self) {
         if (!it->restart)
             continue;
         base::math::Vector3 point(0.0f, 0.0f, 0.0f);
-        void* target = self->owner->field_0x228;
+        void* target = reinterpret_cast<UnkActor*>(self->owner)->field_0x228;
         bool found = false;
         // The name gives a point of its own when it is set and is neither of two ids of the table.
         if (target && !SameId(it->name, base::global::CStrId::Empty()) && !SameId(it->name, GameManagerIdTable().field_0xd40) &&
@@ -62,8 +52,8 @@ void CRumbleComponent_UpdateRumblePositions(UnkRumbleComponent_l9da364* self) {
         if (found) {
             it->field_0x24 = point;
         } else {
-            UnkRumbleOwner_l9da364* owner = self->owner;
-            it->field_0x24 = base::math::Vector3(owner->x, owner->y, owner->z);
+            auto* owner = reinterpret_cast<UnkActor*>(self->owner);
+            it->field_0x24 = base::math::Vector3(owner->field_0x44, owner->field_0x54, owner->field_0x64);
         }
         if (void* rumble = it->Get())
             fn_7100072484(static_cast<char*>(rumble), reinterpret_cast<char*>(&it->field_0x24));

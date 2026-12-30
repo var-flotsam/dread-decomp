@@ -5,24 +5,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSoldierList.h"
 #include "types.h"
 
 struct UnkEntity_4744a4 {
     u8 pad_0x0[0x30];
     UnkActor* field_0x30;
-};
-
-struct UnkEntry_71004744a4 {
-    u8 pad_0x0[0x10];
-    UnkEntity_4744a4* field_0x10;
-};
-
-struct UnkEntryList {
-    UnkEntry_71004744a4** data;
-    u32 count;
-
-    UnkEntry_71004744a4** begin() { return data; }
-    UnkEntry_71004744a4** end() { return data + count; }
 };
 
 extern char g_unk_71726cca00[] __attribute__((visibility("hidden")));
@@ -33,10 +21,10 @@ bool fn_71004744a4(UnkEntity_4744a4* self) {
     UnkActor* target = fn_7100d7c990(self->field_0x30);
     if (!target)
         return false;
-    UnkEntryList* list = reinterpret_cast<UnkEntryList*>(
+    UnkSoldierList* list = reinterpret_cast<UnkSoldierList*>(
         fn_7100de94cc(g_unk_7101d47310, reinterpret_cast<const u64*>(g_unk_71726cca00)));
-    for (UnkEntry_71004744a4* entry : *list) {
-        UnkEntity_4744a4* other = entry ? entry->field_0x10 : nullptr;
+    for (UnkSoldierEntry* entry : *list) {
+        UnkEntity_4744a4* other = entry ? static_cast<UnkEntity_4744a4*>(entry->ai) : nullptr;
         if (other == self)
             continue;
         UnkActor* me = self->field_0x30;

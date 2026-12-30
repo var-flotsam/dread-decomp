@@ -12,9 +12,9 @@
 #include "game/UnkHitSegment2D.h"
 #include "game/UnkSegmentHitQuery_ovb0198u.h"
 #include "game/UnkTU2510.h"
-#include "game/behaviortree/CSwitchBetweenAIModesAction.h"
-#include "game/behaviortree/UnkOpt_l5a5b98.h"
+#include "game/UnkTurnQuery.h"
 #include "game_s2/UnkParams.h"
+#include "reflected/CCharClassFulmiteBellyMineAIComponent.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -33,18 +33,9 @@ struct UnkBellyMineOwner_l57e7c4 {
     }
 };
 
-struct UnkBellyMineTuning_l57e7c4 {
-    u8 pad_0x0[0x53c];
-    f32 scale_x;  // 0x53c
-    f32 scale_y;  // 0x540
-    u8 pad_0x544[0xc];
-    f32 max_x;  // 0x550
-    f32 max_y;  // 0x554
-};
-
 struct UnkBellyMineRebound_l57e7c4 {
-    UnkBellyMineOwner_l57e7c4* owner;    // 0x0
-    UnkBellyMineTuning_l57e7c4* tuning;  // 0x8
+    UnkBellyMineOwner_l57e7c4* owner;               // 0x0
+    CCharClassFulmiteBellyMineAIComponent* tuning;  // 0x8
     u8 pad_0x10[0x23];
     bool handed_over;  // 0x33
     u8 pad_0x34[0x4];
@@ -71,21 +62,6 @@ struct UnkBellyMineHit_l57e7c4 {
     CVector3D normal;  // 0x20
     f32 side;          // 0x2c
 };
-
-// The facing query handed to the actor's +0x298 (vtable g_unk_7101a24b58).
-struct UnkFaceQuery_l57e7c4 {
-    void** vtable;
-    UnkOpt_l5a5b98<CVector3D> dir;  // 0x8
-    u8 pad_0x18[4];
-    bool field_0x1c;
-    u8 pad_0x1d[3];
-    u64 field_0x20;
-    u64 field_0x28;
-    bool field_0x30;
-    u8 pad_0x31[3];
-    u32 field_0x34;
-};
-static_assert(sizeof(UnkFaceQuery_l57e7c4) == 0x38, "layout");
 
 void fn_710057e7c4(UnkBellyMineAI_l57e7c4* self, const UnkBellyMineHit_l57e7c4* hit) {
     UnkBellyMineRebound_l57e7c4& rebound = self->rebound;
@@ -115,10 +91,10 @@ void fn_710057e7c4(UnkBellyMineAI_l57e7c4* self, const UnkBellyMineHit_l57e7c4* 
     rebound.push.z = velocity.z;
     f32 z = rebound.push.z;
     f32 abs_x = fabsf(rebound.push.x);
-    UnkBellyMineTuning_l57e7c4* tuning = rebound.tuning;
-    f32 limit_x = abs_x > tuning->max_x ? tuning->max_x : abs_x;
+    CCharClassFulmiteBellyMineAIComponent* tuning = rebound.tuning;
+    f32 limit_x = abs_x > tuning->fImpulseVelocityXLimit ? tuning->fImpulseVelocityXLimit : abs_x;
     f32 abs_y = fabsf(rebound.push.y);
-    f32 limit_y = abs_y > tuning->max_y ? tuning->max_y : abs_y;
+    f32 limit_y = abs_y > tuning->fImpulseVelocityYLimit ? tuning->fImpulseVelocityYLimit : abs_y;
 
     CVector3D normal = hit->normal;
     normal = base::math::Normalized(normal);
@@ -127,22 +103,16 @@ void fn_710057e7c4(UnkBellyMineAI_l57e7c4* self, const UnkBellyMineHit_l57e7c4* 
     f32 side = base::math::Dot(CVector3D{-normal.y, normal.x, 0.0f}, heading);
     rebound.push = CVector3D{side - normal.x, side - normal.y, side - normal.z};
 
-    rebound.push.x = rebound.push.x * (limit_x * fabsf(rebound.tuning->scale_x));
-    rebound.push.y = rebound.push.y * (limit_y * fabsf(rebound.tuning->scale_y));
+    rebound.push.x = rebound.push.x * (limit_x * fabsf(rebound.tuning->fWallImpulseXFactor));
+    rebound.push.y = rebound.push.y * (limit_y * fabsf(rebound.tuning->fWallImpulseYFactor));
     rebound.push.z = z;
 
     rebound.dir.x = -rebound.dir.x;
     rebound.dir.y = -rebound.dir.y;
 
-    UnkFaceQuery_l57e7c4 face;
-    face.vtable = g_unk_7101a24b58 + 2;
-    face.field_0x1c = false;
-    face.field_0x20 = 0;
-    face.field_0x28 = 0;
-    face.field_0x30 = false;
-    face.field_0x34 = 0;
-    face.dir.value = {rebound.dir.x, rebound.dir.y, 0.0f};
-    face.dir.has = true;
+    // The facing query handed to the actor's +0x298.
+    UnkTurnQuery face;
+    face.Set({rebound.dir.x, rebound.dir.y, 0.0f});
     fn_71006f4b0c(self->actor->field_0x298, &face, 1);
 
     rebound.push_set = true;

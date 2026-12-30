@@ -5,17 +5,20 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "base/math/UnkPlainPoint2D.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/UnkActor.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkNavProbeResult.h"
 #include "game/UnkSweep2D.h"
 #include "game/UnkTU2568.h"
 #include "game/UnkTU357.h"
 #include "game/malloc.h"
 #include "game/navmesh/SNavMeshPath.h"
+#include "game/navmesh/UnkNavProbeSegment.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -54,31 +57,6 @@ struct alignas(8) UnkQuery_l544198 {
     UnkQuery_l544198() { fn_710028659c(Query()); }
     ~UnkQuery_l544198() { fn_7100286624(reinterpret_cast<UnkStruct_7100286624*>(this)); }
     UnkNavQuery* Query() { return reinterpret_cast<UnkNavQuery*>(this); }
-};
-
-struct UnkNavPoint_l544198 {
-    f32 x;
-    f32 y;
-    UnkNavPoint_l544198() : x(0.0f), y(0.0f) {}
-    UnkNavPoint_l544198(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkNavPoint_l544198(const UnkNavPoint_l544198& o) : x(o.x), y(o.y) {}
-};
-
-// A probe's result: the cell and side reached (none at first), points on the way and the filter.
-struct UnkNavResult_l544198 {
-    u16 cell;
-    u8 side;
-    UnkNavPoint_l544198 points[5];
-    f32 field_0x2c;
-    UnkNavResult_l544198() : cell(0xffff), side(0xff), field_0x2c(0.0f) {}
-};
-
-struct UnkSegment_l544198 {
-    UnkNavPoint_l544198 start;
-    UnkNavPoint_l544198 end;
-    UnkNavPoint_l544198 delta;
-    UnkSegment_l544198(const UnkNavPoint_l544198& s, const UnkNavPoint_l544198& e)
-        : start(s), end(e), delta(e.x - s.x, e.y - s.y) {}
 };
 
 // A list of points.
@@ -172,9 +150,9 @@ bool fn_7100544198(UnkEmmyAI_l544198* self) {
                 fn_710007b430(&point, part->GetPoint());
 
                 // The floor below the point.
-                UnkSegment_l544198 down(UnkNavPoint_l544198(point.x, point.y),
-                                        UnkNavPoint_l544198(point.x, point.y - 1000.0f));
-                UnkNavResult_l544198 result;
+                UnkNavProbeSegment down(UnkPlainPoint2D(point.x, point.y),
+                                        UnkPlainPoint2D(point.x, point.y - 1000.0f));
+                UnkNavProbeResult result;
                 if (!fn_7100ebfa7c(NavMeshManager_l544198(), reinterpret_cast<const UnkSweep2D*>(&down),
                                    reinterpret_cast<Result*>(&result), 60.0f, 0, -1.0f))
                     continue;

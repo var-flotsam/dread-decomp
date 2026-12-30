@@ -1,6 +1,7 @@
 // CAbilityShinespark's unit: probes the ground below the actor, switches the actor's timeline ids as the
 // height (+0x398) crosses the tunable's threshold, and aims the bone control at the hit point.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -10,6 +11,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHandleRef_lc77fec.h"
+#include "game/UnkHitSegmentDelta2D.h"
 #include "game/UnkHitVec_l64b884.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2523.h"
@@ -23,6 +25,7 @@
 #include "reflected/CCharClassApplyDC_ShinesparkLogicTrack.h"
 #include "types.h"
 
+using base::math::CVector2D;
 using base::math::Vector3;
 
 extern const u64 g_unk_7101648f48;
@@ -92,23 +95,6 @@ struct UnkGroundQuery_l329114 {
     ~UnkGroundQuery_l329114() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
-struct UnkPoint_l329114 {
-    f32 x;
-    f32 y;
-
-    UnkPoint_l329114(const f32& x_, const f32& y_) : x(x_), y(y_) {}
-    UnkPoint_l329114(const UnkPoint_l329114& o) : x(o.x), y(o.y) {}
-};
-
-struct UnkHitSegment_l329114 {
-    UnkPoint_l329114 start;
-    UnkPoint_l329114 end;
-    UnkPoint_l329114 delta;
-
-    UnkHitSegment_l329114(const UnkPoint_l329114& s, const UnkPoint_l329114& e)
-        : start(s), end(e), delta(e.x - s.x, e.y - s.y) {}
-};
-
 static inline void PlayTimeline_l329114(UnkShinesparkActor_l329114* actor, const u64* id) {
     fn_7100d7c828(reinterpret_cast<UnkActor*>(actor), id, false);
 }
@@ -122,9 +108,9 @@ void fn_7100329114(UnkShinespark_l329114* self) {
     UnkShinesparkMask_l329114* move = actor->field_0x1f8;
     const f32 length = tunable->probe_length;
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
-    const UnkPoint_l329114 start(actor->transform.m[0][3], actor->transform.m[1][3]);
-    const UnkPoint_l329114 end(length * 0.0f + start.x, start.y - length);
-    UnkHitSegment_l329114 segment(start, end);
+    const CVector2D start = {actor->transform.m[0][3], actor->transform.m[1][3]};
+    const CVector2D end = {length * 0.0f + start.x, start.y - length};
+    UnkHitSegmentDelta2D segment(start, end);
     UnkGroundQuery_l329114 query;
     fn_7100d5c518(tree, move->mask, reinterpret_cast<const UnkBox*>(&segment), &query, 1);
 

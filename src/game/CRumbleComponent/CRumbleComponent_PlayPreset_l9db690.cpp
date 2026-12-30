@@ -7,7 +7,6 @@
 #include "base/core/CAsset.h"
 #include "base/core/CAssetLink.h"
 #include "base/global/CFilePathStrId.h"
-#include "base/global/CStrId.h"
 #include "base/input/UnkRumbleDesc.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkReflCast.h"
@@ -21,22 +20,11 @@
 
 using base::core::CAsset;
 using base::core::CAssetLink;
-using base::global::CStrId;
 
 struct CRumbleComponent;
 struct UnkHyperBeamEffectDesc;
 struct UnkSoundDef;
 struct UnkRumbleDesc_l9dae9c;
-
-// The part of an audio preset the rumble reads.
-struct UnkAudioPreset_l9db690 {
-    u8 pad_0x0[0x60];
-    CStrId name;  // 0x60
-    u8 pad_0x68[0x55d];
-    bool named;  // 0x5c5
-    bool flag_a;  // 0x5c6
-    bool flag_b;  // 0x5c7
-};
 
 UnkHandle fn_71009db690(CRumbleComponent* self, void* a, void* b, void* c, u32 index) {
     // A reference to a preset: its ids and the loaded object.
@@ -48,17 +36,18 @@ UnkHandle fn_71009db690(CRumbleComponent* self, void* a, void* b, void* c, u32 i
     CAsset* object = ref->resource;
     if (!object || !fn_710009d50c(object->refl_GetDynamicClass(), sound::CAudioPreset::refl_GetClass()))
         return g_unk_7101d586c0;
-    UnkAudioPreset_l9db690* preset = reinterpret_cast<UnkAudioPreset_l9db690*>(object);
+    auto* preset = reinterpret_cast<sound::CAudioPreset*>(object);
 
     // fn_71009dae9c does not read its first argument (src/game/CRumbleComponent/).
-    using FillFn = void (*)(UnkNoArg, UnkAudioPreset_l9db690*, f32*, u32, UnkRumbleDesc*);
+    using FillFn = void (*)(UnkNoArg, sound::CAudioPreset*, f32*, u32, UnkRumbleDesc*);
     reinterpret_cast<FillFn>(&fn_71009dae9c)(UnkNoArg(), preset, scales, index, &desc);
     desc.offset = *static_cast<const UnkRumbleOffset*>(b);
-    if (preset->named) {
+    if (preset->bAttachToActor) {
         UnkHyperBeamEffectHandle handle =
-            fn_71009da8f4(self, reinterpret_cast<const UnkHyperBeamEffectDesc*>(&desc), &preset->name,
-                          preset->flag_a, preset->flag_b, false);
+            fn_71009da8f4(self, reinterpret_cast<const UnkHyperBeamEffectDesc*>(&desc), &preset->sNodeToAttach,
+                          preset->bStpChgAnim, preset->bStpEntDead, false);
         return reinterpret_cast<const UnkHandle&>(handle);
     }
-    return fn_71009dacbc(self, reinterpret_cast<const UnkRumbleParams*>(&desc), preset->flag_a, preset->flag_b, false);
+    return fn_71009dacbc(self, reinterpret_cast<const UnkRumbleParams*>(&desc), preset->bStpChgAnim,
+                         preset->bStpEntDead, false);
 }
