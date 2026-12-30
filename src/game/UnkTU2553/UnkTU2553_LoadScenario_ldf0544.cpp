@@ -37,6 +37,7 @@
 #include "game/UnkItemProperties.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkScenario.h"
 #include "game/UnkSubAreaGuiCache.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1102.h"
@@ -246,12 +247,6 @@ static_assert(__builtin_offsetof(UnkGameManagerLoad_ldf0544, cameras) == 0x2290,
 static_assert(__builtin_offsetof(UnkGameManagerLoad_ldf0544, restore_volume) == 0x231c, "layout");
 static_assert(__builtin_offsetof(UnkGameManagerLoad_ldf0544, cooldown) == 0x2441, "layout");
 static_assert(__builtin_offsetof(UnkGameManagerLoad_ldf0544, player) == 0x29b8, "layout");
-
-// The scenario's flag this function reads.
-struct UnkScenarioState_ldf0544 {
-    u8 pad_0x0[0x928];
-    bool field_0x928;
-};
 
 // The scenario's parts registered under one sub-area.
 struct UnkPartList_ldf0544 {
@@ -668,7 +663,7 @@ void fn_7100df0544(UnkGameManager* manager, const CFilePathStrId& resources) {
     self->area = CStrId::Empty();
     self->field_0x2238 = CStrId::Empty();
     if (player && self->scenario_object &&
-        reinterpret_cast<UnkScenarioState_ldf0544*>(self->scenario_object)->field_0x928) {
+        reinterpret_cast<UnkScenario*>(self->scenario_object)->field_0x928) {
         auto* music = static_cast<UnkSmDelayedOwner_b61*>(MusicManager());
         CRntString character(AsCharClass(player->definition)->name.Text());
         CRntString scenario(Text(self->scenario));

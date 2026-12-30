@@ -4,11 +4,11 @@
 #include "base/reflection.h"
 #include "game/UnkBoundMap_b260.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkScenario.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
 
-struct UnkScenario_l1a1e34;
-void CScenario_ClearActorLists(UnkScenario_l1a1e34* self);
+void CScenario_ClearActorLists(UnkScenario* self);
 
 // Detaches the objects still attached to the map and removes them from the game manager.
 static inline void ReleaseObjects(UnkBoundMap_b260* self) {
@@ -30,15 +30,10 @@ struct UnkScenarioLayer_l1a19a4 {
 };
 static_assert(sizeof(UnkScenarioLayer_l1a19a4) == 0xc8, "UnkScenarioLayer_l1a19a4 layout");
 
-struct UnkScenario_l1a19a4 {
-    u8 pad_0x0[0x28];
-    UnkScenarioLayer_l1a19a4 layers[3];  // 0x28
-};
-
 void fn_71011a19a4(void* scenario) {
-    UnkScenario_l1a19a4* self = static_cast<UnkScenario_l1a19a4*>(scenario);
-    CScenario_ClearActorLists(reinterpret_cast<UnkScenario_l1a1e34*>(self));
-    for (UnkScenarioLayer_l1a19a4& layer : self->layers) {
+    UnkScenario* self = static_cast<UnkScenario*>(scenario);
+    CScenario_ClearActorLists(self);
+    for (UnkScenarioLayer_l1a19a4& layer : reinterpret_cast<UnkScenarioLayer_l1a19a4(&)[3]>(self->field_0x20[8])) {
         for (UnkBoundMap_b260 *it = layer.entries, *end = layer.entries + layer.count; it != end; ++it)
         {
             ReleaseObjects(it);

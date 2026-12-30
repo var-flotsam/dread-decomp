@@ -15,6 +15,7 @@
 #include "base/reflection.h"
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkScenario.h"
 #include "game/UnkStrIdText_ovb0032.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU341.h"
@@ -41,22 +42,9 @@ struct UnkScenarioObject_ovb0032 {
 };
 static_assert(__builtin_offsetof(UnkScenarioObject_ovb0032, field_0x1a8) == 0x1a8, "UnkScenarioObject_ovb0032 layout");
 
-struct UnkScenario_ovb0032 {
-    u8 pad_0x0[0x2a0];
-    UnkScenarioList_ovb0032 list_0x2a0;
-    u8 pad_0x2d0[0x40];
-    UnkScenarioList_ovb0032 list_0x310;
-    u8 pad_0x340[0x40];
-    UnkScenarioList_ovb0032 list_0x380;
-    u8 pad_0x3b0[0x40];
-    bool field_0x3f0;
-};
-static_assert(__builtin_offsetof(UnkScenario_ovb0032, field_0x3f0) == 0x3f0, "UnkScenario_ovb0032 layout");
-
 // The moves between the lists at +0x310 and +0x380 (src/game/CScenario/CScenario_Lists_b52.cpp).
-struct UnkScenarioLists_b52;
-void CScenario_MoveObjectFromList380ToList310(UnkScenarioLists_b52* self, void* object);
-void fn_71011a2c40(UnkScenarioLists_b52* self, void* object);
+void CScenario_MoveObjectFromList380ToList310(UnkScenario* self, void* object);
+void fn_71011a2c40(UnkScenario* self, void* object);
 
 // Removes the first node holding `value` and frees it (as src/game/CScenario/CScenario_Lists_b52.cpp).
 static inline void Remove_ovb0032(UnkScenarioList_ovb0032& list, u64 value) {
@@ -106,20 +94,20 @@ static inline s32 IndexOf_ovb0032(const UnkScenarioList_ovb0032& list, u64 value
 // Adds `object`: while +0x3f0 is set, moves it from +0x380 to +0x310 instead; otherwise takes it off
 // +0x380 and, unless +0x1a8 is set, adds it to +0x2a0 once and tells it (fn_71002337d0).
 void fn_71011a2770(UnkGameManagerSub_0x608* scenario, void* object_) {
-    auto* self = reinterpret_cast<UnkScenario_ovb0032*>(scenario);
+    auto* self = reinterpret_cast<UnkScenario*>(scenario);
     auto* object = static_cast<UnkScenarioObject_ovb0032*>(object_);
     if (!object)
         return;
     if (self->field_0x3f0) {
-        CScenario_MoveObjectFromList380ToList310(reinterpret_cast<UnkScenarioLists_b52*>(self), object);
+        CScenario_MoveObjectFromList380ToList310(self, object);
         return;
     }
     u64 value = reinterpret_cast<u64>(object);
-    Remove_ovb0032(self->list_0x380, value);
+    Remove_ovb0032(reinterpret_cast<UnkScenarioList_ovb0032&>(self->field_0x380), value);
     if (object->field_0x1a8)
         return;
-    if (IndexOf_ovb0032(self->list_0x2a0, value) < 0) {
-        self->list_0x2a0.PushBack(value);
+    if (IndexOf_ovb0032(reinterpret_cast<UnkScenarioList_ovb0032&>(self->field_0x2a0), value) < 0) {
+        reinterpret_cast<UnkScenarioList_ovb0032&>(self->field_0x2a0).PushBack(value);
         fn_71002337d0(object, self);
     }
 }
@@ -127,18 +115,18 @@ void fn_71011a2770(UnkGameManagerSub_0x608* scenario, void* object_) {
 // Removes `object`: while +0x3f0 is set, moves it from +0x310 to +0x380 instead; otherwise takes it
 // off all three lists and tells it (fn_71002337d0 with no scenario).
 void fn_71011a2a24(UnkGameManagerSub_0x608* scenario, void* object_) {
-    auto* self = reinterpret_cast<UnkScenario_ovb0032*>(scenario);
+    auto* self = reinterpret_cast<UnkScenario*>(scenario);
     auto* object = static_cast<UnkScenarioObject_ovb0032*>(object_);
     if (!object)
         return;
     if (self->field_0x3f0) {
-        fn_71011a2c40(reinterpret_cast<UnkScenarioLists_b52*>(self), object);
+        fn_71011a2c40(self, object);
         return;
     }
     u64 value = reinterpret_cast<u64>(object);
-    Remove_ovb0032(self->list_0x2a0, value);
-    Remove_ovb0032(self->list_0x380, value);
-    Remove_ovb0032(self->list_0x310, value);
+    Remove_ovb0032(reinterpret_cast<UnkScenarioList_ovb0032&>(self->field_0x2a0), value);
+    Remove_ovb0032(reinterpret_cast<UnkScenarioList_ovb0032&>(self->field_0x380), value);
+    Remove_ovb0032(reinterpret_cast<UnkScenarioList_ovb0032&>(self->field_0x310), value);
     fn_71002337d0(object, nullptr);
 }
 
@@ -175,12 +163,13 @@ struct UnkStartPointKey;
 // The nearest actor of the list at +0x2a0 to the point `key` that fn_7100774014 accepts and whose
 // name doesn't start with "ST_DEBUG_", or null.
 UnkStartPoint_CGameManager* CScenario_FindNearestNonDebugActorToPoint(UnkGameManagerSub_0x608* scenario, const UnkStartPointKey* key) {
-    auto* self = reinterpret_cast<UnkScenario_ovb0032*>(scenario);
+    auto* self = reinterpret_cast<UnkScenario*>(scenario);
     auto* point = reinterpret_cast<const base::math::Vector3*>(key);
     const CStrId& prefix = DebugPrefix_ovb0032();
     UnkScenarioObject_ovb0032* best = nullptr;
     f32 best_distance = 1.7446743745805418e+19f;
-    for (UnkScenarioList_ovb0032::Node* n = self->list_0x2a0.head; n; n = n->next) {
+    for (UnkScenarioList_ovb0032::Node* n = reinterpret_cast<UnkScenarioList_ovb0032&>(self->field_0x2a0).head; n;
+         n = n->next) {
         auto* actor = reinterpret_cast<UnkScenarioObject_ovb0032*>(n->value);
         if (!fn_7100774014(actor))
             continue;

@@ -23,6 +23,7 @@
 #include "game/UnkMusicMode.h"
 #include "game/UnkPlayerLifeTunable.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkScenario.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
@@ -67,14 +68,9 @@ struct UnkCompositionRef_l18b488 {
 };
 void fn_7100b890b0(UnkComposition_l18b488* self, void* action);
 
-struct UnkScenario_l18b488 {
-    u8 pad_0x0[0x928];
-    bool field_0x928;
-};
-
 struct UnkGame_l18b488 {
     u8 pad_0x0[0x608];
-    UnkScenario_l18b488* scenario;  // 0x608
+    UnkScenario* scenario;  // 0x608
     u8 pad_0x610[0x2258 - 0x610];
     UnkCompositionRef_l18b488* popup;  // 0x2258
     u8 pad_0x2260[0x10];

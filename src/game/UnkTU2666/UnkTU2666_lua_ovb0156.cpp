@@ -10,6 +10,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkProfileSaveArg.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkScenario.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2656.h"
@@ -133,26 +134,15 @@ s32 SetSafeFarPlaneFactor(lua_State* L) {
 }
 }  // namespace lua_bind
 
-struct UnkSceneInner_ovb0156 {
-    u8 pad_0x0[0x10];
-    const char* field_0x10;
-    u8 pad_0x18[0x2c];
-    s32 field_0x44;
-};
-struct UnkSceneHolder_ovb0156 {
-    u8 pad_0x0[0x18];
-    UnkSceneInner_ovb0156* field_0x18;
-};
-
 namespace lua_bind {
 s32 GetScenarioID(lua_State* L) {
-    UnkSceneHolder_ovb0156* holder = reinterpret_cast<UnkSceneHolder_ovb0156*>(g_unk_7101d47310->field_0x608);
+    UnkScenario* holder = reinterpret_cast<UnkScenario*>(g_unk_7101d47310->field_0x608);
     if (!holder)
         return 0;
     // Counts the use through an untyped store so the inner pointer is read again afterwards.
-    s32 uses = holder->field_0x18->field_0x44 + 1;
-    holder->field_0x18->field_0x44 = uses;
-    const char* name = holder->field_0x18->field_0x10;
+    s32 uses = holder->sScenarioID.data->reads + 1;
+    holder->sScenarioID.data->reads = uses;
+    const char* name = holder->sScenarioID.data->string.data;
     return fn_71010c0b40(L, "s", name ? name : g_empty_text);
 }
 }  // namespace lua_bind
