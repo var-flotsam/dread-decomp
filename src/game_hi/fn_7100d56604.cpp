@@ -1,8 +1,9 @@
 // Dispatches a query against a collision shape by the shape's type, forwarding to the
 // type-specific query; one type is handled inline with the query box moved into the shape's space.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "game/UnkLocalQuery.h"
 #include "game/UnkQueryBox.h"
+#include "game/UnkSinkHolder_7101aa8870.h"
+#include "game/UnkXformNode.h"
 #include "game/logic/collision/UnkBvhTree.h"
 #include "game/logic/collision/UnkShapeQuery_d56604.h"
 #include "types.h"
@@ -29,12 +30,17 @@ UnkFlags_d56604 fn_7100d56b08(UnkWorld* self, const UnkQueryBox* box, UnkShape4*
 UnkFlags_d56604 fn_7100d56ec8(UnkWorld* self, const UnkQueryBox* box, UnkShape8* shape, const UnkMtx34* xf, void* arg, u32 arg2);
 UnkFlags_d56604 fn_7100d570cc(UnkWorld* self, const UnkQueryBox* box, UnkShape40* shape, const UnkMtx34* xf, void* arg, u32 arg2);
 
-// fn_7100d65b70 with this file's result and shape types.
+// fn_7100d65b70 with this file's result, shape and query types.
 using UnkQueryShape10_d56604 = UnkFlags_d56604 (*)(UnkShape10_d56604* shape, const UnkQueryBox* box,
-                                                   UnkLocalQuery* query);
+                                                   UnkSinkHolder_7101aa8870* query);
 
-// NON_MATCHING(minor): in the inline type-0x10 case the local box translation, the query object's
-// field stores and the vtable load are scheduled in a different order; same instructions otherwise.
+static inline void MoveBack(UnkQueryBox* box, f32 dx, f32 dy) {
+    box->minX -= dx;
+    box->minY -= dy;
+    box->maxX -= dx;
+    box->maxY -= dy;
+}
+
 UnkFlags_d56604 fn_7100d56604(UnkWorld* self, const UnkQueryBox* box, UnkShape_7100d56604* shape_, const UnkMtx34* xf,
                              void* arg, u32 arg2) {
     UnkShape* shape = reinterpret_cast<UnkShape*>(shape_);
@@ -53,17 +59,11 @@ UnkFlags_d56604 fn_7100d56604(UnkWorld* self, const UnkQueryBox* box, UnkShape_7
         UnkShape10_d56604* s = ShapeCast<UnkShape10_d56604, 0x10>(shape);
         UnkFlags_d56604 result = NoFlags_d56604();
         UnkQueryBox local = *box;
-        Vec3_d56604 t = xf->GetTranslation();
-        local.minX -= t.x;
-        local.minY -= t.y;
-        local.maxX -= t.x;
-        local.maxY -= t.y;
-        base::math::CVector3D offset;
-        offset.x = t.x;
-        offset.y = t.y;
-        offset.z = t.z;
-        UnkLocalQuery q(offset, s->field_0xa8, arg);
-        result = reinterpret_cast<UnkQueryShape10_d56604>(&fn_7100d65b70)(s, &local, &q);
+        const Transform* placement = reinterpret_cast<const Transform*>(xf);
+        const base::math::Vector3 at = placement->GetTranslation();
+        MoveBack(&local, at.x, at.y);
+        UnkSinkHolder_7101aa8870 query(placement->GetTranslation(), 0, s->field_0xa8, static_cast<UnkContactSink*>(arg));
+        result = reinterpret_cast<UnkQueryShape10_d56604>(&fn_7100d65b70)(s, &local, &query);
         return UnkFlags_d56604(result);
     }
     }
