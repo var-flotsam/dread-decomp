@@ -1,10 +1,10 @@
 #pragma once
 
-// A collider group or a collider as far as the collision component's code touches them (unit 1319,
-// CCollisionComponent): the owner and name a group is created with (fn_71008625a0; the group is the
-// 0x330-byte object fn_7100d45754 constructs, game::logic::collision::CColliderGroup by its class
-// getter's reflection), the groups a collider is in, the colliders a group holds, a flag word the
-// members' vf_0x58 adds to and two flags passed on.
+// A collider group or a collider as far as the collision component's code (unit 1319, CCollisionComponent)
+// and src/game/UnkTU365/fn_7100289ec0.cpp touch them: the owner and name a group is created with
+// (fn_71008625a0; the group is the 0x330-byte object fn_7100d45754 constructs,
+// game::logic::collision::CColliderGroup by its class getter's reflection), the groups a collider is in,
+// the colliders a group holds, a flag word the members' vf_0x58 adds to and two flags passed on.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "types.h"
