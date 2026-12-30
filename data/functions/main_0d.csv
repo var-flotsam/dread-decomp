@@ -2377,7 +2377,7 @@ address,size,name,name_source,subsystem,status
 0x7100d3fecc,128,fn_7100d3fecc,unknown,engine/reflection?,O
 0x7100d3ff4c,16,fn_7100d3ff4c,unknown,engine/reflection?,O
 0x7100d3ff5c,16,fn_7100d3ff5c,unknown,engine/reflection?,O
-0x7100d3ff6c,284,fn_7100d3ff6c,unknown,engine/reflection?,m
+0x7100d3ff6c,284,fn_7100d3ff6c,unknown,engine/reflection?,O
 0x7100d40088,12,fn_7100d40088,unknown,engine/reflection?,O
 0x7100d40094,36,fn_7100d40094,unknown,engine/reflection?,O
 0x7100d400b8,260,fn_7100d400b8,unknown,engine/reflection?,O
@@ -2408,7 +2408,7 @@ address,size,name,name_source,subsystem,status
 0x7100d40ed8,164,"base::reflection::KeyElementValue<base::global::CRntDictionary<base::global::CStrId, base::global::CWeakPtr<game::logic::collision::CCollider>>>::refl_Destroy",reflection,engine/reflection,O
 0x7100d40f7c,264,"base::reflection::KeyElementValue<base::global::CRntDictionary<base::global::CStrId, base::global::CWeakPtr<game::logic::collision::CCollider>>>::refl_CopyAssign",reflection,engine/reflection,O
 0x7100d41084,48,"base::reflection::KeyElementValue<base::global::CRntDictionary<base::global::CStrId, base::global::CWeakPtr<game::logic::collision::CCollider>>>::refl_MoveAssign",reflection,engine/reflection,O
-0x7100d410b4,228,fn_7100d410b4,unknown,engine/reflection?,m
+0x7100d410b4,228,fn_7100d410b4,unknown,engine/reflection?,O
 0x7100d41198,404,fn_7100d41198,unknown,engine/reflection?,O
 0x7100d4132c,80,fn_7100d4132c,unknown,engine/reflection?,O
 0x7100d4137c,84,fn_7100d4137c,unknown,engine/reflection?,O
@@ -2421,7 +2421,7 @@ address,size,name,name_source,subsystem,status
 0x7100d414b0,164,"base::reflection::ConstKeyElementValue<base::global::CRntDictionary<base::global::CStrId, base::global::CWeakPtr<game::logic::collision::CCollider>>>::refl_Destroy",reflection,engine/reflection,O
 0x7100d41554,8,"base::reflection::ConstKeyElementValue<base::global::CRntDictionary<base::global::CStrId, base::global::CWeakPtr<game::logic::collision::CCollider>>>::refl_CopyAssign",reflection,engine/reflection,O
 0x7100d4155c,8,"base::reflection::ConstKeyElementValue<base::global::CRntDictionary<base::global::CStrId, base::global::CWeakPtr<game::logic::collision::CCollider>>>::refl_MoveAssign",reflection,engine/reflection,O
-0x7100d41564,228,fn_7100d41564,unknown,engine/reflection?,m
+0x7100d41564,228,fn_7100d41564,unknown,engine/reflection?,O
 0x7100d41648,80,fn_7100d41648,unknown,engine/reflection?,O
 0x7100d41698,84,fn_7100d41698,unknown,engine/reflection?,O
 0x7100d416ec,8,"base::reflection::CollectionTypeMapper<base::global::CRntDictionary<base::global::CStrId, base::global::CWeakPtr<game::logic::collision::CCollider>>>::Count",reflection,engine/reflection,O
@@ -2493,7 +2493,7 @@ address,size,name,name_source,subsystem,status
 0x7100d42d28,20,base::reflection::CollectionTypeMapper<base::global::CRntVector<game::logic::collision::CCollider*>>::End,reflection,engine/reflection,O
 0x7100d42d3c,168,base::reflection::CollectionTypeMapper<base::global::CRntVector<game::logic::collision::CCollider*>>::ConstBegin,reflection,engine/reflection,O
 0x7100d42de4,176,base::reflection::CollectionTypeMapper<base::global::CRntVector<game::logic::collision::CCollider*>>::ConstEnd,reflection,engine/reflection,O
-0x7100d42e94,224,base::reflection::KeyElementValue<base::global::CRntVector<base::global::CRntVector<game::logic::collision::CCollider*>>>::refl_Equals,reflection,engine/reflection,m
+0x7100d42e94,224,base::reflection::KeyElementValue<base::global::CRntVector<base::global::CRntVector<game::logic::collision::CCollider*>>>::refl_Equals,reflection,engine/reflection,O
 0x7100d42f74,8,base::reflection::KeyElementValue<base::global::CRntVector<base::global::CRntVector<game::logic::collision::CCollider*>>>::refl_Hash,reflection,engine/reflection,O
 0x7100d42f7c,12,base::reflection::KeyElementValue<base::global::CRntVector<base::global::CRntVector<game::logic::collision::CCollider*>>>::refl_TypeOf,reflection,engine/reflection,O
 0x7100d42f88,8,base::reflection::KeyElementValue<base::global::CRntVector<base::global::CRntVector<game::logic::collision::CCollider*>>>::refl_Construct,reflection,engine/reflection,O
@@ -3960,7 +3960,7 @@ address,size,name,name_source,subsystem,status
 0x7100d83f38,128,fn_7100d83f38,unknown,engine/reflection?,O
 0x7100d83fb8,16,fn_7100d83fb8,unknown,engine/reflection?,O
 0x7100d83fc8,16,fn_7100d83fc8,unknown,engine/reflection?,O
-0x7100d83fd8,284,fn_7100d83fd8,unknown,engine/reflection?,m
+0x7100d83fd8,284,fn_7100d83fd8,unknown,engine/reflection?,O
 0x7100d840f4,12,fn_7100d840f4,unknown,engine/reflection?,O
 0x7100d84100,36,fn_7100d84100,unknown,engine/reflection?,O
 0x7100d84124,260,fn_7100d84124,unknown,engine/reflection?,O
@@ -4117,7 +4117,7 @@ address,size,name,name_source,subsystem,status
 0x7100d87fb0,96,fn_7100d87fb0,unknown,engine/reflection?,O
 0x7100d88010,16,fn_7100d88010,unknown,engine/reflection?,O
 0x7100d88020,16,fn_7100d88020,unknown,engine/reflection?,O
-0x7100d88030,168,fn_7100d88030,unknown,engine/reflection?,m
+0x7100d88030,168,fn_7100d88030,unknown,engine/reflection?,O
 0x7100d880d8,16,fn_7100d880d8,unknown,engine/reflection?,O
 0x7100d880e8,36,fn_7100d880e8,unknown,engine/reflection?,O
 0x7100d8810c,68,fn_7100d8810c,unknown,engine/reflection?,O

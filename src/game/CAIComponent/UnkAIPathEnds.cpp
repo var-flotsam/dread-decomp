@@ -32,17 +32,20 @@ bool CAIComponent_GetPathFirstLegStartX(UnkAIPath_010fc31c* self, u32* out) {
     return true;
 }
 
-// NON_MATCHING(minor): the original keeps a second, unreachable test of the leg count (storing 0 and
-// returning true) and its registers differ; the behaviour is the same.
 bool fn_71010fc284(UnkAIPath_010fc31c* self, u32* out) {
     u32 n = self->count;
-    u32 open = IsOpen(self, n);
-    u32 legs = n - open;
-    if (legs == 0)
+    bool is_open = self->loop == 0;
+    u32 open = (n != 0) & is_open;
+    if (n == open)
         return false;
-    const UnkPolygonVertex* points = self->points;
-    const UnkPolygonVertex* end = open ? &points[legs] : points;
-    UnkSegment2D seg(points[legs - 1].pos, end->pos);
-    *out = *reinterpret_cast<const u32*>(&seg.end);
+    u32 legs = n - open;
+    u32 value = 0;
+    if (legs != 0) {
+        const u32 last = legs - 1;
+        const UnkPolygonVertex* points = self->points;
+        UnkSegment2D seg(points[last].pos, (open ? &points[legs] : &points[0])->pos);
+        value = *reinterpret_cast<const u32*>(&seg.end);
+    }
+    *out = value;
     return true;
 }
