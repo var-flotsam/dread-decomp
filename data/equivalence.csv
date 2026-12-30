@@ -126,6 +126,8 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x71001bad24,a3:443acd0a392c6d020fb35bc893e4833f,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x71001bb1cc,a3:6d2494bb52f828e1b5b9adad00580f0f,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x71001bcdf0,a3:51f61921b4a7756d16d0dfc372726b35,inconclusive,13,only 37% of the original's instructions ran on inputs that were compared,,
+0x71001be46c,a3:714f471abcf7aaaf2234fa038335f09b,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
+0x71001bf158,a3:4312f50fbd51e656e5f1b8c7110a0796,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x71001c12a8,a3:5fe04fdc5fcb5e96dbf734a7a229ef27,behaves,13,8 of 8 mutants rejected; similarity 25.6%; control; mutants 18 made; 8 tried; 8 rejected; 0 unjudged; 0 same c,,
 0x71001c3cdc,a3:d3d5425f23dab5b5833e92c1f5418885,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x71001c75e0,a3:8f466e3ff6fc61c91a7e9704413df6b2,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass

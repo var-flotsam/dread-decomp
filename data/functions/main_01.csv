@@ -3823,11 +3823,11 @@ address,size,name,name_source,subsystem,status
 0x71001be1cc,604,fn_71001be1cc,unknown,engine?,O
 0x71001be428,8,fn_71001be428,unknown,unknown,O
 0x71001be430,60,fn_71001be430,unknown,unknown,O
-0x71001be46c,2680,fn_71001be46c,unknown,unknown,U
+0x71001be46c,2680,fn_71001be46c,unknown,unknown,m
 0x71001beee4,80,fn_71001beee4,unknown,unknown,O
 0x71001bef34,308,fn_71001bef34,unknown,unknown,O
 0x71001bf068,240,fn_71001bf068,unknown,unknown,O
-0x71001bf158,3052,fn_71001bf158,unknown,unknown,U
+0x71001bf158,3052,fn_71001bf158,unknown,unknown,m
 0x71001bfd44,24,fn_71001bfd44,unknown,unknown,O
 0x71001bfd5c,328,PassXformTranslationToSphereOnMatrixChange,inferred,engine?,O
 0x71001bfea4,132,fn_71001bfea4,unknown,game?,O
