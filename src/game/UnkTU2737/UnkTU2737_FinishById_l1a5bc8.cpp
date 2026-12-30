@@ -1,27 +1,15 @@
 // UnkTU2737 (unit 2737): finishes every object with a given id and drops the waiting ones with that id.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/global/CRntVector.h"
+#include "game/UnkObj_71011a50cc.h"
 #include "game/UnkTU2737.h"
 #include "types.h"
-#include "game/UnkObj_71011a50cc.h"
 
 struct UnkScheduler_b0253;
 struct UnkTimed_b0253;
 
 struct UnkTimed_71011a5bc8 {
     u32 id;  // 0x0
-};
-
-struct Unk0_71011a5bc8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48(void* node);
 };
 
 struct Unk2_71011a5bc8 {
@@ -36,7 +24,7 @@ struct UnkScheduler_71011a5bc8 {
     u32 count;                     // 0x38
     Unk2_71011a5bc8* pendingHead;  // 0x40
     Unk2_71011a5bc8* pendingTail;  // 0x48
-    Unk0_71011a5bc8* allocator;    // 0x50
+    base::IAllocator* allocator;   // 0x50
 };
 
 void fn_71011a5bc8(UnkObj_71011a50cc* scheduler, u32 id) {
@@ -74,7 +62,7 @@ void fn_71011a5bc8(UnkObj_71011a50cc* scheduler, u32 id) {
                 self->pendingHead = nullptr;
                 self->pendingTail = nullptr;
             }
-            self->allocator->vf_0x48(node);
+            self->allocator->Free(node);
             node = next;
         } else {
             node = node->next;

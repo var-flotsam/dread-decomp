@@ -2,6 +2,7 @@
 // group of every object it touches (both sides are told; a group left empty goes too).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkGroupArray_ovb0244.h"
+#include "game/UnkHeldHandle.h"
 #include "game/UnkTU2506.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -15,26 +16,9 @@ char* fn_7100d4b638(char* p0, char* p1);
 void fn_7100d4b4b0(UnkSlotGroup_ovb0244* self);
 UnkSlotGroup_ovb0244* fn_7100d47434(UnkGroupArray_ovb0244* self, UnkSlotGroup_ovb0244* group);
 
-// A counted reference to a weak handle; two of them are equal when they reach the same object.
-struct UnkWeakRef_ld47038 {
-    WeakHandle* handle;
-
-    explicit UnkWeakRef_ld47038(WeakHandle* h) : handle(h) {
-        if (handle)
-            ++handle->ref_count;
-    }
-    ~UnkWeakRef_ld47038() {
-        if (handle) {
-            if (--handle->ref_count == 0)
-                handle->vf_0x10();
-        }
-    }
-    UnkWeakTarget* Get() const { return handle ? handle->target : nullptr; }
-};
-
 // A contact with the object of the first reference; what the listeners are told starts at the second.
 struct UnkSlotRecord_ld47038 {
-    UnkWeakRef_ld47038 object;
+    UnkHeldHandle object;
     u8 event[0x60];  // 0x8
     f32 value;       // 0x68
     u32 field_0x6c;
@@ -65,14 +49,15 @@ struct UnkSlotGroup_ld47038 {
 };
 static_assert(sizeof(UnkSlotGroup_ld47038) == 0x3804);
 
-// Groups keyed by a weak reference, in two parallel arrays; Find gives End() when there is none.
+// Groups keyed by a counted reference to a weak handle, in two parallel arrays; two keys are equal when they
+// reach the same object. Find gives End() when there is none.
 struct UnkGroupMap_ld47038 {
     UnkSlotGroup_ld47038* groups;
-    UnkWeakRef_ld47038* keys;
+    UnkHeldHandle* keys;
     u32 count;
 
     UnkSlotGroup_ld47038* End() { return &groups[count]; }
-    UnkSlotGroup_ld47038* Find(const UnkWeakRef_ld47038& key) {
+    UnkSlotGroup_ld47038* Find(const UnkHeldHandle& key) {
         for (u32 i = 0; i < count; ++i) {
             if (keys[i].Get() == key.Get())
                 return &groups[i];
@@ -110,7 +95,7 @@ void fn_7100d47038(UnkTU2506Owner_ld46ca0* self, UnkCollider_ld46ca0* collider) 
     if (group == map.End())
         return;
 
-    UnkWeakRef_ld47038 key(GetWeakHandle(object));
+    UnkHeldHandle key(GetWeakHandle(object));
     for (UnkSlotRecord_ld47038& record : *group) {
         UnkSlotGroup_ld47038* other = map.FindTouched(record);
         if (other == map.End())

@@ -14,6 +14,7 @@
 #include "game/CGrabComponent.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
+#include "game/UnkCollisionNode.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkNavMeshHit.h"
@@ -35,23 +36,6 @@ bool fn_71005540d8(UnkPathAI_b0193* self);
 
 // The names of the three colliders used in tunnels, and of a fourth collider.
 extern const CStrId g_unk_71726e1f88 __attribute__((visibility("hidden")));
-
-// A collider, as far as its collision mask is set here.
-struct UnkCollider_l553154 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void SetMask(u32 mask);  // 0x60
-};
 
 // The owner's part at +0x1f8: vf_0x2d8 answers a navigation-mesh hit.
 struct UnkMover_l553154;
@@ -117,8 +101,9 @@ struct UnkMoveParams_l553154 : UnkMoveRequest_l553154 {
     UnkMoveParams_l553154() : field_0x44(0.0f, 0.0f, 0.0f), has_0x44(false) { kind = 1; }
 };
 
-inline UnkCollider_l553154* FindCollider_l553154(UnkCollisionContainer* collision, const CStrId& name) {
-    return reinterpret_cast<UnkCollider_l553154*>(fn_71008640a4(collision, &name));
+// A collider, as far as its collision mask is set here (vf_0x60).
+inline UnkCollisionNode_ovb0107* FindCollider_l553154(UnkCollisionContainer* collision, const CStrId& name) {
+    return reinterpret_cast<UnkCollisionNode_ovb0107*>(fn_71008640a4(collision, &name));
 }
 
 inline bool IsPlaying_l553154(const UnkActor* owner, const CStrId& name) {
@@ -181,22 +166,22 @@ bool fn_7100553154(UnkEmmyAI_l553154* self, bool on) {
     self->field_0x2a6bc = 0;
 
     if (self->owner->field_0x2a0) {
-        UnkCollider_l553154* left = FindCollider_l553154(self->owner->field_0x2a0, g_unk_71726e1f70[0]);
-        UnkCollider_l553154* right = FindCollider_l553154(self->owner->field_0x2a0, g_unk_71726e1f70[2]);
-        UnkCollider_l553154* middle = FindCollider_l553154(self->owner->field_0x2a0, g_unk_71726e1f70[1]);
+        UnkCollisionNode_ovb0107* left = FindCollider_l553154(self->owner->field_0x2a0, g_unk_71726e1f70[0]);
+        UnkCollisionNode_ovb0107* right = FindCollider_l553154(self->owner->field_0x2a0, g_unk_71726e1f70[2]);
+        UnkCollisionNode_ovb0107* middle = FindCollider_l553154(self->owner->field_0x2a0, g_unk_71726e1f70[1]);
         if (left && middle) {
             if (on) {
-                left->SetMask(0x100000);
-                right->SetMask(0);
-                middle->SetMask(0);
+                left->vf_0x60(0x100000);
+                right->vf_0x60(0);
+                middle->vf_0x60(0);
             } else {
-                left->SetMask(0);
-                right->SetMask(0);
-                middle->SetMask(0);
+                left->vf_0x60(0);
+                right->vf_0x60(0);
+                middle->vf_0x60(0);
             }
         }
-        if (UnkCollider_l553154* body = FindCollider_l553154(self->owner->field_0x2a0, g_unk_71726e1f88))
-            body->SetMask(on ? 0x10002000 : 0);
+        if (UnkCollisionNode_ovb0107* body = FindCollider_l553154(self->owner->field_0x2a0, g_unk_71726e1f88))
+            body->vf_0x60(on ? 0x10002000 : 0);
     }
 
     if (self->owner->field_0x260 && fn_710113d83c(self->owner->field_0x260))

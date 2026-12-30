@@ -29,20 +29,6 @@ extern UnkPropertyName g_unk_71726df1b0;
 extern const u64 g_unk_7101649d88[] __attribute__((visibility("hidden")));
 
 
-// An empty string id, built in place (CStrId has no default constructor; the original's is inline).
-struct UnkEmptyStrId_l518684 {
-    alignas(8) u8 storage[sizeof(CStrId)];
-
-    UnkEmptyStrId_l518684() {
-        Id().data = nullptr;
-        if (!g_string_pool)
-            base::global::EnsureStringPool();
-        Id().data = &g_string_pool->empty;
-    }
-    ~UnkEmptyStrId_l518684() { Id().~CStrId(); }
-    CStrId& Id() { return *reinterpret_cast<CStrId*>(storage); }
-};
-
 struct UnkEmmyAI_l518684 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x1258];
     CBlackboard blackboard;  // 0x1260
@@ -89,8 +75,7 @@ void fn_7100518684(UnkEmmySearchingAction_l518684* self) {
     if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
         ai = nullptr;
 
-    UnkEmptyStrId_l518684 empty;
-    CStrId& id = empty.Id();
+    CStrId id;
     // The cleared id's typed value keeps a slot of its own for the whole function.
     UnkTypedValue value;
     CBlackboard* blackboard = &ai->blackboard;

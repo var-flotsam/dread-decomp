@@ -43,14 +43,8 @@ static inline base::file::UnkFileDevice* FileDevice_lb72b30() {
     return g_unk_7101d4d828;
 }
 
-// A file-path id made from a string (fn_710001a270), released as CFilePathStrId is.
-struct UnkScenePathId_lb72b30 : base::global::FilePathStrIdBase {
-    explicit UnkScenePathId_lb72b30(const CRntString& str) { fn_710001a270(this, str, true); }
-    ~UnkScenePathId_lb72b30() { reinterpret_cast<base::global::CFilePathStrId*>(this)->~CFilePathStrId(); }
-};
-
-static inline void Load_lb72b30(base::file::UnkFileDevice* device, const UnkScenePathId_lb72b30& path) {
-    fn_7100089cf8(device, reinterpret_cast<const base::global::CFilePathStrId&>(path));
+static inline void Load_lb72b30(base::file::UnkFileDevice* device, const base::global::CFilePathStrId& path) {
+    fn_7100089cf8(device, path);
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
@@ -70,7 +64,7 @@ void fn_7100b72b30(UnkScene3D_lb72b30* self, const CStrId& model) {
                                                   "/"),
                                    self->name),
                     ".bmssd"));
-    Load_lb72b30(FileDevice_lb72b30(), UnkScenePathId_lb72b30(path));
+    Load_lb72b30(FileDevice_lb72b30(), base::global::CFilePathStrId(path, true));
     fn_71000898c4(FileDevice_lb72b30());
     fn_71002198cc(g_unk_7101d47300, g_empty_text, "c50_gui", self->name.data, self->frame, true);
 }

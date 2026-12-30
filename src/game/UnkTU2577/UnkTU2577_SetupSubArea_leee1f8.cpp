@@ -10,6 +10,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkMask.h"
+#include "game/UnkObjB_b189.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
@@ -42,47 +43,26 @@ struct UnkSubAreaEntry_leee1f8 {
 static_assert(sizeof(UnkSubAreaEntry_leee1f8) == 0x188, "layout");
 static_assert(__builtin_offsetof(UnkSubAreaEntry_leee1f8, loaded) == 0x105, "layout");
 
-// What a node of the collision object list refers to: a named object.
-struct UnkNamedObject_leee1f8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual u32 Flags();
-    u8 pad_0x8[0x18];
-    CStrId id;  // 0x20
-};
-
 // The collision object itself, with its shape.
-struct UnkAreaObject_leee1f8 : UnkNamedObject_leee1f8 {
-    u8 pad_0x28[0x130];
-    UnkShape_ee29a0* shape;  // 0x158
-
+struct UnkAreaObject_leee1f8 : UnkObjB_b189 {
     bool Contains(const base::math::CVector2D* point) const {
-        UnkShape_ee29a0* own = shape;
+        UnkShape_ee29a0* own = field_0x158;
         auto* polygons = own->Kind() == 0x10 ? static_cast<UnkPolygonShape_ee29a0*>(own) : nullptr;
         return fn_7100d65fb0(&polygons->field_0xa8, point);
     }
 };
-static_assert(__builtin_offsetof(UnkAreaObject_leee1f8, shape) == 0x158, "layout");
 
 struct UnkAreaNode_leee1f8 {
     u8 pad_0x0[0x10];
-    UnkNamedObject_leee1f8* object;  // 0x10
+    // 0x10: what a node of the collision object list refers to, a named object.
+    UnkObjB_b189* object;
 };
 
-static inline UnkNamedObject_leee1f8* ObjectOf(const WeakHandle* handle) {
-    return handle ? reinterpret_cast<UnkNamedObject_leee1f8*>(handle->target) : nullptr;
+static inline UnkObjB_b189* ObjectOf(const WeakHandle* handle) {
+    return handle ? reinterpret_cast<UnkObjB_b189*>(handle->target) : nullptr;
 }
 
-static inline UnkNamedObject_leee1f8* ObjectOf(const UnkAreaNode_leee1f8* node) {
+static inline UnkObjB_b189* ObjectOf(const UnkAreaNode_leee1f8* node) {
     return node ? node->object : nullptr;
 }
 
@@ -145,15 +125,15 @@ inline Iter FindIf_leee1f8(Iter first, Iter last, const Pred& pred) {
 
 // The last sub-area object, other than `followed`, that holds the point and whose sub-area is not loaded.
 static inline UnkAreaObject_leee1f8* FindAreaObjectAt(UnkSubAreaMgr_leee1f8* self, const base::math::CVector2D& point,
-                                                      const UnkNamedObject_leee1f8* followed) {
+                                                      const UnkObjB_b189* followed) {
     UnkAreaObject_leee1f8* best = nullptr;
     for (UnkAreaNode_leee1f8* node : *self->areas) {
-        UnkNamedObject_leee1f8* named = ObjectOf(node);
+        UnkObjB_b189* named = ObjectOf(node);
         auto* object = static_cast<UnkAreaObject_leee1f8*>(named);
-        u32 flags = object->Flags();
+        u32 flags = object->vf_0x58();
         if (named != followed && (flags & 4) && object->Contains(&point)) {
             auto* area = reinterpret_cast<UnkSubAreaEntry_leee1f8*>(
-                fn_7100ee2aa0(reinterpret_cast<UnkSubAreaMgr_lee2aa0*>(self), &object->id));
+                fn_7100ee2aa0(reinterpret_cast<UnkSubAreaMgr_lee2aa0*>(self), &object->field_0x20));
             if (area && !area->loaded)
                 best = object;
         }
@@ -199,7 +179,7 @@ void fn_7100eee1f8(void* manager, CStrId* subArea, const CStrId* setup, bool a, 
     CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
     if (!holder || !holder->camera_collision || !holder->camera_collision->target)
         return;
-    UnkSubAreaEntry_leee1f8* area = FindSubArea(self, &ObjectOf(holder->camera_collision)->id);
+    UnkSubAreaEntry_leee1f8* area = FindSubArea(self, &ObjectOf(holder->camera_collision)->field_0x20);
     if (!area) {
         if (!g_unk_7101d47310->field_0x608)
             return;
@@ -208,7 +188,7 @@ void fn_7100eee1f8(void* manager, CStrId* subArea, const CStrId* setup, bool a, 
         UnkAreaObject_leee1f8* object = FindAreaObjectAt(self, point, ObjectOf(holder->camera_collision));
         if (!object)
             return;
-        area = FindSubArea(self, &object->id);
+        area = FindSubArea(self, &object->field_0x20);
         if (!area)
             return;
     }

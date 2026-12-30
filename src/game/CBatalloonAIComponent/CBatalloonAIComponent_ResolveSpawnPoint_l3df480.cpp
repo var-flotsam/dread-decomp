@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBatalloonAIComponent.h"
 #include "game/HeldHandle.h"
+#include "game/UnkRef_c3.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -19,21 +20,6 @@ using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
-
-// A counted reference to a weak handle; assigning another one refers to the handle of its target.
-struct UnkRef_c3 {
-    WeakHandle* ptr;
-
-    inline UnkRef_c3& operator=(const UnkRef_c3& other) {
-        if (this != &other)
-            CopyWeakRef(&ptr, other.ptr);
-        return *this;
-    }
-    ~UnkRef_c3() {
-        if (ptr && --ptr->ref_count == 0)
-            ptr->vf_0x10();
-    }
-};
 
 // The address of the value: inline when it fits in 8 bytes, else through data.
 static inline void* DataOf(UnkReflValue& value) {
@@ -86,11 +72,11 @@ UnkRef_c3 fn_71003df480(void* key) {
         }
         if (WeakHandle* handle = GetWeakHandle(spawn_point)) {
             HeldHandle held(handle);
-            result.ptr = handle;
+            result.p = reinterpret_cast<UnkRefObj_c3*>(handle);
             ++handle->ref_count;
             return result;
         }
     }
-    result.ptr = nullptr;
+    result.p = nullptr;
     return result;
 }
