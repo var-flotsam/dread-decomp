@@ -19,16 +19,14 @@ static inline f32 ColumnLength(const Transform* x, int c) {
     return sqrtf(a * a + b * b + d * d);
 }
 
-// NON_MATCHING(minor): register allocation: m21 and m22 swap registers (the original spills m21
-// across the square roots, ours m22), and m01/m02 are loaded after the first column's sum.
 base::math::Vector3 fn_7100076acc(const Transform* x) {
-    f32 m22 = x->m[2][2];
-    f32 m02 = x->m[0][2];
     f32 m00 = x->m[0][0];
     f32 m10 = x->m[1][0];
     f32 m20 = x->m[2][0];
     f32 m01 = x->m[0][1];
     f32 m21 = x->m[2][1];
+    f32 m02 = x->m[0][2];
+    f32 m22 = x->m[2][2];
     f32 sx = ColumnLength(x, 0);
     f32 sy = ColumnLength(x, 1);
     f32 sz = ColumnLength(x, 2);
@@ -73,15 +71,13 @@ static inline bool NearlyEqual(f32 v, f32 target) {
     return v - 1e-7f <= target && v + 1e-7f >= target;
 }
 
-// NON_MATCHING(minor): scheduling: the first row's loads pair m01 with m02 (the original m00 with
-// m01) and come before the other loads.
 void fn_7100077038(const Transform* x, base::math::Vector3* a, base::math::Vector3* b, f32 z) {
-    f32 m02 = x->m[0][2];
-    f32 m21 = x->m[2][1];
     f32 m00 = x->m[0][0];
     f32 m10 = x->m[1][0];
     f32 m20 = x->m[2][0];
     f32 m01 = x->m[0][1];
+    f32 m21 = x->m[2][1];
+    f32 m02 = x->m[0][2];
     f32 m22 = x->m[2][2];
     f32 sx = ColumnLength(x, 0);
     f32 sy = ColumnLength(x, 1);
