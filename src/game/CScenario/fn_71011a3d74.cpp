@@ -5,20 +5,10 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkScenario.h"
 
-struct UnkScenarioGroup_011a3d74 {
-    u8 data[0x60];
-};
+void* fn_71002636b0(UnkBoundMap_b260* group, const u64* key);
 
-struct UnkScenarioGroups_011a3d74 {
-    UnkScenarioGroup_011a3d74* data;
-    u8 pad_0x8[8];
-    u32 count;
-};
-
-void* fn_71002636b0(UnkScenarioGroup_011a3d74* group, const u64* key);
-
-static inline void* Find(UnkScenarioGroups_011a3d74* groups, const u64* key) {
-    for (UnkScenarioGroup_011a3d74 *g = groups->data, *end = g + groups->count; g != end; ++g)
+static inline void* Find(UnkLinkSets_l25bda0* groups, const u64* key) {
+    for (UnkBoundMap_b260 *g = groups->field_0x8.values, *end = g + groups->field_0x8.count; g != end; ++g)
         if (void* found = fn_71002636b0(g, key))
             return found;
     return nullptr;
@@ -27,9 +17,9 @@ static inline void* Find(UnkScenarioGroups_011a3d74* groups, const u64* key) {
 // NON_MATCHING(functional): Control flow differ from the original (an empty third array returns through its own copy of the epilogue, where the original shares one); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void* fn_71011a3d74(UnkGameManagerSub_0x608* points, const u64* key) {
     auto* self = reinterpret_cast<UnkScenario*>(points);
-    if (void* found = Find(reinterpret_cast<UnkScenarioGroups_011a3d74*>(&self->field_0x20[8]), key))
+    if (void* found = Find(&self->field_0x20[0], key))
         return found;
-    if (void* found = Find(reinterpret_cast<UnkScenarioGroups_011a3d74*>(&self->field_0xe8[8]), key))
+    if (void* found = Find(&self->field_0x20[1], key))
         return found;
-    return Find(reinterpret_cast<UnkScenarioGroups_011a3d74*>(&self->field_0x1b0[8]), key);
+    return Find(&self->field_0x20[2], key);
 }

@@ -21,6 +21,7 @@
 #include "game/UnkSmMachine_b61.h"
 #include "game/UnkSmOwner_b61.h"
 #include "game/UnkSmState_b61.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
@@ -132,10 +133,6 @@ void fn_710050add4(UnkGrabSm_b61* self) {
         RequestState_b61<13, 14>(&self->machine, 12);
 }
 
-struct UnkGrabManager_b61 {
-    u8 pad_0x0[0x110];
-    s32 state;
-};
 struct UnkManager;
 struct UnkInputComponent;
 
@@ -164,7 +161,7 @@ void fn_710050be58(UnkGrabSm_b61* self, f32 dt) {
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
-    if (static_cast<UnkGrabManager_b61*>(manager)->state == 2)
+    if (static_cast<UnkSubAreaMgr_b190*>(manager)->field_0x110 == 2)
         return;
     if (auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310)))
         if (player->field_0x1d8)

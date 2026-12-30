@@ -11,6 +11,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/ChainedHashSet.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU2577.h"
@@ -70,11 +71,6 @@ struct UnkFactoryIter_ecab20 {
         }
         node = nullptr;
     }
-};
-
-struct UnkSubAreaPaths_ecab20 {
-    u8 pad_0x0[0x388];
-    base::global::CRntVector<CFilePathStrId> paths;  // 0x388
 };
 
 struct UnkLoader_ecab20 {
@@ -137,8 +133,8 @@ void fn_7100ecab20(UnkLoader_ecab20* self, const CFilePathStrId* path) {
             fn_7100ecaed8(reinterpret_cast<UnkOwner_caed8*>(self), reinterpret_cast<UnkEntry_caed8*>(entry));
     }
 
-    UnkSubAreaPaths_ecab20* sub = reinterpret_cast<UnkSubAreaPaths_ecab20*>(Manager_ecab20());
-    for (const CFilePathStrId *it = sub->paths.data, *end = it + sub->paths.count; it != end; ++it) {
+    UnkSubAreaMgr_b190* sub = reinterpret_cast<UnkSubAreaMgr_b190*>(Manager_ecab20());
+    for (const CFilePathStrId *it = sub->field_0x388.data, *end = it + sub->field_0x388.count; it != end; ++it) {
         fn_7100089864(FileDevice_ecab20(), it);
         Append_ecab20(&self->loaded, it);
     }

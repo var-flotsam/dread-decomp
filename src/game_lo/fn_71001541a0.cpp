@@ -20,8 +20,6 @@ struct UnkObj_71001541a0 {
 
 extern void (*g_unk_716e29b078)(void* data);   // finaliser
 
-// NON_MATCHING(minor): the finaliser pointer's GOT load is scheduled before the store that clears
-// field 0x0 instead of after it.
 void fn_71001541a0(UnkObj_71001541a0* obj) {
     if (!obj || g_unk_716e29ab40 == 0)
         return;
@@ -29,7 +27,8 @@ void fn_71001541a0(UnkObj_71001541a0* obj) {
     if (slot >= 0x4000)
         return;
     obj->field_0x0 = nullptr;
-    g_unk_716e29b078(&obj->field_0x38);
+    void* data = &obj->field_0x38;
+    g_unk_716e29b078(data);
     fn_7100153a88((obj->flags & 1) == 0 ? g_unk_716e29ab50 : g_unk_716e29ab58, obj->block);
     obj->block = nullptr;
     u32 last = --g_unk_716e29ab40;

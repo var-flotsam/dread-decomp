@@ -112,24 +112,6 @@ void fn_71011a2500(UnkGameManagerSub_0x608* self) {
 #include "game/UnkTypedValue.h"
 
 // The scenario's members this part reads.
-struct UnkScenarioNode {
-    u8 pad_0x0[0x8];
-    void* object;
-    UnkScenarioNode* next;
-};
-struct UnkScenarioGroup {
-    u8 pad_0x0[0x50];
-    UnkScenarioNode* nodes;
-    u8 pad_0x58[0x8];
-};
-static_assert(sizeof(UnkScenarioGroup) == 0x60, "UnkScenarioGroup placeholder layout");
-struct UnkScenarioGroups {
-    UnkScenarioGroup* data;
-    void* keys;
-    u32 count;
-    u8 pad_0x14[0xb4];
-};
-static_assert(sizeof(UnkScenarioGroups) == 0xc8, "UnkScenarioGroups placeholder layout");
 // "NumTanksPickedUpMax", a property of type s32 (src/game_s7/fn_7100ae39e0.cpp builds it).
 
 // The language singleton (as src/game/UnkAdamDialog.cpp declares it): created on first use, it
@@ -306,11 +288,11 @@ void fn_71011a4050(UnkGameManagerSub_0x608* scenario) {
     }
     if (nav->navmesh)
         fn_710027a24c(nav->navmesh);
-    for (UnkScenarioGroups& groups : reinterpret_cast<UnkScenarioGroups(&)[3]>(self->field_0x20[8])) {
-        UnkScenarioGroup* end = groups.data + groups.count;
-        for (UnkScenarioGroup* g = groups.data; g != end; ++g) {
-            for (UnkScenarioNode* n = g->nodes; n;) {
-                void* object = n->object;
+    for (UnkLinkSets_l25bda0& groups : self->field_0x20) {
+        UnkBoundMap_b260* end = groups.field_0x8.values + groups.field_0x8.count;
+        for (UnkBoundMap_b260* g = groups.field_0x8.values; g != end; ++g) {
+            for (auto* n = g->map.first; n;) {
+                void* object = n->value;
                 n = n->next;
                 if (object)
                     fn_71002326d0(object);

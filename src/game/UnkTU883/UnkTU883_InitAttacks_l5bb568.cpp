@@ -9,7 +9,7 @@
 #include "game/UnkBossAIComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkStrIdHandle.h"
-#include "game/UnkSubAreaCallbackSets.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU883.h"
@@ -56,7 +56,7 @@ struct UnkHydrogigaAttackList_l5bb568 {
 struct UnkHydrogigaLink_l5bb568 {
     void* list;
 
-    void Connect(UnkSubAreaCallbackSets* manager) {
+    void Connect(UnkSubAreaMgr_b190* manager) {
         if (list) {
             fn_71005c4828(list, &list);
             list = nullptr;
@@ -94,14 +94,14 @@ static inline ReflectedObject* Data(u8* part) {
     return reinterpret_cast<ReflectedObject*>(part);
 }
 
-static inline UnkSubAreaCallbackSets* SubAreaManager() {
+static inline UnkSubAreaMgr_b190* SubAreaManager() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
         manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
-    return static_cast<UnkSubAreaCallbackSets*>(manager);
+    return static_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 // `arg` reaches the base step untouched.

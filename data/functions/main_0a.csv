@@ -108,7 +108,7 @@ address,size,name,name_source,subsystem,status
 0x7100a06334,308,fn_7100a06334,unknown,game/components?,O
 0x7100a06468,4,fn_7100a06468,unknown,game/components?,O
 0x7100a0646c,88,fn_7100a0646c,unknown,game/components?,O
-0x7100a064c4,520,fn_7100a064c4,unknown,game/components?,m
+0x7100a064c4,520,fn_7100a064c4,unknown,game/components?,O
 0x7100a066cc,28,CReturnAreaSmartObjectComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100a066e8,132,fn_7100a066e8,unknown,game/components?,O
 0x7100a0676c,8,CReturnAreaSmartObjectComponent::refl_Equals,reflection,game/components,O
@@ -4530,10 +4530,10 @@ address,size,name,name_source,subsystem,status
 0x7100abbc48,44,CMissileMovement::refl_Construct,reflection,game,O
 0x7100abbc74,12,CMissileMovement::refl_Destroy,reflection,game,O
 0x7100abbc80,192,fn_7100abbc80,unknown,game?,O
-0x7100abbd40,5032,fn_7100abbd40,unknown,game?,m
-0x7100abd0f0,3152,fn_7100abd0f0,unknown,game?,m
-0x7100abdd40,2060,fn_7100abdd40,unknown,game?,m
-0x7100abe550,2728,fn_7100abe550,unknown,game?,m
+0x7100abbd40,5032,fn_7100abbd40,unknown,game?,O
+0x7100abd0f0,3152,fn_7100abd0f0,unknown,game?,O
+0x7100abdd40,2060,fn_7100abdd40,unknown,game?,O
+0x7100abe550,2728,fn_7100abe550,unknown,game?,O
 0x7100abf000,900,fn_7100abf000,unknown,game?,O
 0x7100abf390,1748,fn_7100abf390,unknown,game?,O
 0x7100abfa70,300,CMissileMovement_InitStatics,inferred,game?,O

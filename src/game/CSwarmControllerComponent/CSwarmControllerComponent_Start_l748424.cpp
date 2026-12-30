@@ -6,7 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
-#include "game/UnkSubAreaCallbackSets.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU883.h"
@@ -175,7 +175,7 @@ void fn_7100748424(UnkSwarmController_l748424* self) {
         fn_71005c4828(*link, link);
         *link = nullptr;
     }
-    void* list = &static_cast<UnkSubAreaCallbackSets*>(manager)->field_0xa60;
+    void* list = &static_cast<UnkSubAreaMgr_b190*>(manager)->field_0xa60;
     *link = list;
     fn_71005c41bc(list, reinterpret_cast<UnkCallback_ac3184*>(link));
 }

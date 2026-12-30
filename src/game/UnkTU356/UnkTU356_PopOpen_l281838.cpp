@@ -25,14 +25,13 @@ static inline void Resize(UnkNavOpenList_l281838& list, u32 count) {
     list.count = count;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+static inline bool IsCostlier_l281838(const UnkNavOpenNode_l281838* a, const UnkNavOpenNode_l281838* b) {
+    f32 totalA = a->Total();
+    f32 totalB = b->Total();
+    return totalA > totalB || (totalA == totalB && a->cost < b->cost);
+}
+
 void fn_7100281838(UnkNavOpenList_l281838* open) {
-    // A min-heap on the total, ties going to the larger cost so far.
-    auto greater = [](const UnkNavOpenNode_l281838* a, const UnkNavOpenNode_l281838* b) {
-        f32 totalA = a->Total();
-        f32 totalB = b->Total();
-        return totalA > totalB || (totalA == totalB && a->cost < b->cost);
-    };
-    std::pop_heap(open->begin(), open->end(), greater);
+    std::pop_heap(open->begin(), open->end(), IsCostlier_l281838);
     Resize(*open, open->count - 1);
 }

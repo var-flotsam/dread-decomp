@@ -23,12 +23,11 @@ using base::global::CRntVector;
 using base::global::CStrId;
 
 struct CSubAreaManager;
-struct UnkSubAreaPaths_b49a6;
 bool fn_7100089668(base::file::UnkFileDevice* self, const base::file::UnkPathRequestArgs& args);
 u32 fn_7100089a90(char* p0);
 void fn_7100ee48ec(CSubAreaManager* self);
 void fn_7100ee7e74(void* source, UnkResPathVec* out);
-void fn_7100ef1580(UnkSubAreaPaths_b49a6* self);
+void fn_7100ef1580(UnkSubAreaMgr_b190* self);
 
 static_assert(sizeof(UnkSubArea) == 0x188, "layout");
 

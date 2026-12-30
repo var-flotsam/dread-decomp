@@ -77,45 +77,48 @@ static inline bool UnkGetSlot(UnkSlots* self, u32 id, u32 kind, CColor4F* out, u
     return ok;
 }
 
-// Starts a blend of the slot registered under `key` (kind, mode) from its current value (each
-// component made non-negative) to `target` over `duration`. A running blend of the same slot is
-// restarted; otherwise a free one is taken, if fewer than nine run. False when the slot is unknown,
-// its value can't be read or no blend is free.
-// NON_MATCHING(minor): with no blend running the original still tests the count and the flag (the
-// new blend is taken directly here), and it branches on the two conditions where this combines
-// them; the index and flag registers are swapped.
-bool fn_71001c3040(UnkSlots* self, u64 key, u32 kind, const CColor4F* target, u32 mode, f32 duration) {
-    u32 id = 0;
-    CColor4F from(1.0f, 1.0f, 1.0f, 1.0f);
-    if (!fn_7100199d88(self->info, &key, &id))
-        return false;
-    if (!UnkGetSlot(self, id, kind, &from, mode))
-        return false;
-    u32 found = id;
+// Starts the blend of the slot `id` (kind, mode): a running blend of the same slot is restarted; otherwise a
+// free one is taken, if fewer than nine run. False when no blend is free.
+static inline bool StartBlend(UnkSlots* self, u32 id, u32 kind, const CColor4F* from, const CColor4F* to,
+                              f32 duration, u32 mode) {
     u32 count = self->count;
-    s32 index = count;
+    const bool room = count < 9;
     bool running = false;
-    for (u64 i = 0; i < count; ++i) {
+    s32 index = count;
+    for (u32 i = 0; i < count; ++i) {
         UnkSlotBlend* blend = UnkBlendAt(self, i);
-        if (blend->id == found && blend->kind == kind) {
+        if (blend->id == id && blend->kind == kind) {
             bool same = blend->mode == mode;
             if (same)
                 index = i;
             running |= same;
         }
     }
-    if (count < 9 || running) {
+    bool ok = room || running;
+    if (ok) {
         if (!running)
             self->count = count + 1;
         UnkSlotBlend* blend = UnkBlendAt(self, index);
-        blend->from = from;
-        blend->to = *target;
+        blend->from = *from;
+        blend->to = *to;
         blend->time = duration;
         blend->duration = duration;
-        blend->id = found;
+        blend->id = id;
         blend->kind = kind;
         blend->mode = mode;
-        return true;
     }
-    return false;
+    return ok;
+}
+
+// Starts a blend of the slot registered under `key` (kind, mode) from its current value (each
+// component made non-negative) to `target` over `duration`. False when the slot is unknown, its
+// value can't be read or no blend is free.
+bool fn_71001c3040(UnkSlots* self, u64 key, u32 kind, const CColor4F* target, f32 duration, u32 mode) {
+    u32 id = 0;
+    CColor4F from(1.0f, 1.0f, 1.0f, 1.0f);
+    if (!fn_7100199d88(self->info, &key, &id))
+        return false;
+    if (!UnkGetSlot(self, id, kind, &from, mode))
+        return false;
+    return StartBlend(self, id, kind, &from, target, duration, mode);
 }

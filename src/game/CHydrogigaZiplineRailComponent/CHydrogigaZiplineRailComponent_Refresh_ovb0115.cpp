@@ -70,5 +70,5 @@ void CHydrogigaZiplineRailComponent_ApplyDeadState(UnkZiplineRail_b49* rail) {
     }
     const f32* values = dead ? g_unk_710164b228 : g_unk_710164b238;
     fn_71001c3040(static_cast<UnkZiplineModelComponent_ovb0115*>(self->owner->field_0x228)->model->slots,
-                  0xb712c6b2c8a50af6, 0, values, 1, 0.2f);
+                  0xb712c6b2c8a50af6, 0, values, 0.2f, 1);
 }

@@ -6,6 +6,7 @@
 #include "base/reflection.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMask.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2611.h"
 #include "game/UnkTU2656.h"
@@ -14,29 +15,13 @@
 struct UnkObj_7100e01680;
 bool fn_7100e01d74(UnkObj_7100e01680* self);
 
-struct UnkSubAreaRec_leece10 {
-    u8 pad_0x0[0x188];
-};
-struct UnkMaskMgr_leece10 {
-    u8 pad_0x0[0x110];
-    u32 field_0x110;
-    u8 pad_0x114[0x2dc];
-    UnkSubAreaRec_leece10* field_0x3f0;
-    UnkSubAreaRec_leece10* field_0x3f8;
-    u8 pad_0x400[0x460];
-    UnkSubAreaRec_leece10* recs;
-    u32 count;
-    u8 pad_0x86c[0x16c];
-    UnkMask mask;  // 0x9d8
+struct UnkMaskMgr_leece10;
 
-    // A sub-area other than the current one (and the previous one while changing) takes the mask's settings.
-    void ApplyMaskIfInactive(UnkSubAreaRec_leece10* rec) {
-        if (rec != field_0x3f0 && (field_0x110 == 0 || rec != field_0x3f8))
-            fn_7100fac120(reinterpret_cast<UnkSubArea*>(rec), mask, true, true, field_0x3f0, false);
-    }
-};
-static_assert(__builtin_offsetof(UnkMaskMgr_leece10, recs) == 0x860, "layout");
-static_assert(__builtin_offsetof(UnkMaskMgr_leece10, mask) == 0x9d8, "layout");
+// A sub-area other than the current one (and the previous one while changing) takes the mask's settings.
+static inline void ApplyMaskIfInactive(UnkSubAreaMgr_b190* self, UnkSubArea* rec) {
+    if (rec != self->field_0x3f0 && (self->field_0x110 == 0 || rec != self->field_0x3f8))
+        fn_7100fac120(rec, self->field_0x9d8, true, true, self->field_0x3f0, false);
+}
 
 void fn_7100eed068(UnkMaskMgr_leece10* self);
 
@@ -60,11 +45,12 @@ static inline UnkEnvMgr_leece10* EnvManager() {
     return static_cast<UnkEnvMgr_leece10*>(g_unk_7101d47368);
 }
 
-void fn_7100eece10(UnkMaskMgr_leece10* self) {
-    if (self->count != 0) {
-        for (UnkSubAreaRec_leece10* rec = self->recs; rec != self->recs + self->count; ++rec) {
-            self->ApplyMaskIfInactive(rec);
-            fn_7100facf04(reinterpret_cast<UnkSubArea*>(rec), self->mask, true);
+void fn_7100eece10(UnkMaskMgr_leece10* mgr) {
+    auto* self = reinterpret_cast<UnkSubAreaMgr_b190*>(mgr);
+    if (self->field_0x860.count != 0) {
+        for (UnkSubArea* rec = self->field_0x860.data; rec != self->field_0x860.data + self->field_0x860.count; ++rec) {
+            ApplyMaskIfInactive(self, rec);
+            fn_7100facf04(rec, self->field_0x9d8, true);
         }
     }
 
@@ -88,5 +74,5 @@ void fn_7100eece10(UnkMaskMgr_leece10* self) {
         black.z = 0.0f;
         fn_7101053c14(effects, 0.033f, 1.0f, &black, 1.0f);
     }
-    fn_7100eed068(self);
+    fn_7100eed068(mgr);
 }

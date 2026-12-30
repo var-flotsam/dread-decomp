@@ -20,14 +20,15 @@ struct UnkEntry_2b22ac {
 
 void fn_71002b2330(void* table, u32 count, u32 size);
 
-// NON_MATCHING(functional): Operations differ from the original (the scale select is made with the opposite condition and operand order, fcsel ls instead of hi); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71002b22ac(UnkEntry_2b22ac* self, const CStrId* name, f32 value, f32 scale) {
     new (&self->field_0x0) CStrId(*name);
     self->field_0x8 = value;
     self->field_0xc = 1.0f;
     self->field_0x10 = 1.0f;
     fn_71002b2330(self->field_0x18, 0x800, 4);
-    f32 s = !(scale <= 0.0f) ? scale : 1.0f;
+    f32 s = 1.0f;
+    if (!(scale <= 0.0f))
+        s = scale;
     self->field_0xc = s;
     self->field_0x10 = 1.0f / s;
 }

@@ -5,6 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkNamedIds.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
@@ -16,17 +17,9 @@ using base::global::CStrId;
 using base::global::StringPool;
 using base::global::StringPoolEntry;
 
-struct UnkSubAreaRecord;
-struct UnkSubAreaRecords;
-UnkSubAreaRecord* CSubAreaManager_FindRecordByKey(UnkSubAreaRecords* self, const u64* key);
+UnkSubArea* CSubAreaManager_FindRecordByKey(UnkSubAreaMgr_b190* self, const u64* key);
 
 struct UnkChangeStageItem_b49a4;
-
-// A sub-area record: the ids of its named entries.
-struct UnkNavSubArea_l9b9f6c {
-    u8 pad_0x0[0x150];
-    CRntVector<CStrId> names;
-};
 
 // A named entry: its id at 0x50.
 struct UnkNavNamedEntry_l9b9f6c {
@@ -110,11 +103,11 @@ bool fn_71009b9f6c(UnkChangeStageItem_b49a4* item) {
 
     UnkNavIdMap_l9b9f6c& map = self->map;
     for (UnkNavIdMapIter_l9b9f6c it(map.keys, map.values); it.ref.key != &map.keys[map.count]; it.Next()) {
-        UnkNavSubArea_l9b9f6c* subArea = reinterpret_cast<UnkNavSubArea_l9b9f6c*>(CSubAreaManager_FindRecordByKey(
-            reinterpret_cast<UnkSubAreaRecords*>(manager), reinterpret_cast<const u64*>(it.Key())));
+        UnkSubArea* subArea = CSubAreaManager_FindRecordByKey(reinterpret_cast<UnkSubAreaMgr_b190*>(manager),
+                                                              reinterpret_cast<const u64*>(it.Key()));
         if (!subArea)
             continue;
-        for (UnkNavNameCursor_l9b9f6c name(subArea->names); name.at != subArea->names.begin();
+        for (UnkNavNameCursor_l9b9f6c name(subArea->field_0x150); name.at != subArea->field_0x150.begin();
              --name.at) {
             UnkNavNamedEntry_l9b9f6c* entry = reinterpret_cast<UnkNavNamedEntry_l9b9f6c*>(
                 fn_7100fab838(reinterpret_cast<UnkSubareaNamedList*>(subArea), name.at - 1));

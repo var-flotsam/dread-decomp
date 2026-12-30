@@ -13,6 +13,7 @@
 #include "game/CCutsceneComponent.h"
 #include "game/CGrabComponent.h"
 #include "game/CUsableComponent.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU2615.h"
 #include "reflected/CSamusInteractMovementState/CParams.h"
 #include "game/UnkGameManager.h"
@@ -53,19 +54,14 @@ struct UnkCutscene_la69c70 {
 };
 void fn_71007a93cc(UnkCutsceneComponent_b43a2* component, bool reset);
 
-struct UnkSubArea_la69c70 {
-    u8 pad_0x0[0xae0];
-    bool field_0xae0;
-};
-
-static inline UnkSubArea_la69c70* SubAreaManager_la69c70() {
+static inline UnkSubAreaMgr_b190* SubAreaManager_la69c70() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
         manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
-    return static_cast<UnkSubArea_la69c70*>(manager);
+    return static_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 static inline void* DialogManager_la69c70() {

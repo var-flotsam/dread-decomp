@@ -10,6 +10,7 @@
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CSwarmControllerComponent.h"
 #include "game/UnkPathPoints.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkSwarmPoint_b65a4.h"
 #include "game/UnkSwarmRecord_b65a4.h"
 #include "game/UnkTU0.h"
@@ -33,20 +34,19 @@ struct UnkSubAreaRef_l6554a0 {
     u64 id;  // 0x10
 };
 
-struct UnkSubAreaManager_l6554a0;
 
-static inline UnkSubAreaManager_l6554a0* SubAreaManager_l6554a0() {
+static inline UnkSubAreaMgr_b190* SubAreaManager_l6554a0() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
         manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
-    return static_cast<UnkSubAreaManager_l6554a0*>(manager);
+    return static_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 // Collects the sub-area records at a position.
-static inline bool RecordsAt_l6554a0(UnkSubAreaManager_l6554a0* manager, base::global::CRntVector<UnkRecB_b189*>* records,
+static inline bool RecordsAt_l6554a0(UnkSubAreaMgr_b190* manager, base::global::CRntVector<UnkRecB_b189*>* records,
                              const CVector3D& position) {
     CVector2D position2;
     fn_710007b430(&position2, &position);
@@ -178,7 +178,7 @@ static inline bool StartChase_l6554a0(UnkSpreadSwarm_l6554a0* self, const UnkVec
 
 bool fn_71006554a0(UnkSpreadSwarm_l6554a0* self, UnkSubAreaRef_l6554a0* ref) {
     base::global::CRntVector<UnkRecB_b189*> records(0xf);
-    UnkSubAreaManager_l6554a0* manager = SubAreaManager_l6554a0();
+    UnkSubAreaMgr_b190* manager = SubAreaManager_l6554a0();
     if (RecordsAt_l6554a0(manager, &records, Translation_l6554a0(self->transform))) {
         bool found = false;
         for (u32 i = 0; i < records.count && !found; ++i)

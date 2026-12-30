@@ -47,7 +47,7 @@ bool fn_71004ea914(UnkDropterDive_ovb0132* self);
 
 static inline f32 Sign(f32 v) { return (s32)((v > 0.0f) - (v < 0.0f)); }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
+// NON_MATCHING(minor): the same instructions in another order; proved equivalent by tools/equiv_test.py.
 void fn_71004ea104(UnkDropterDive_ovb0132* self, f32 dt) {
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);
     switch (self->state) {
@@ -71,9 +71,9 @@ void fn_71004ea104(UnkDropterDive_ovb0132* self, f32 dt) {
             params.kind = 5;
             params.field_0x18 = 0;
             params.field_0x1c = true;
-            params.has_dir = true;
             params.dir_x = x * inv;
             params.dir_y = y * inv;
+            params.has_dir = true;
             params.dir_z = z * inv;
             fn_71006f4b0c(navigation, &params, 1);
         }
@@ -81,8 +81,8 @@ void fn_71004ea104(UnkDropterDive_ovb0132* self, f32 dt) {
     case 1: {
         UnkActor* owner = self->owner;
         f32 ox = owner->field_0x44;
-        f32 oy = owner->field_0x54;
         f32 dx = self->point[0] - ox;
+        f32 oy = owner->field_0x54;
         f32 dy = self->point[1] - oy;
         f32 distance = dx * dx + dy * dy;
         f32 dz = self->point[2] - owner->field_0x64;

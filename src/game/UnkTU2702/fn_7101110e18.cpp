@@ -52,7 +52,6 @@ struct UnkTimerSelf2_r {
     UnkTimerRamp_r ramp;
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_7101110e18(UnkTimerSelf2_r* self, f32 dt) {
     UnkFrostbiteComponent* comp = self->owner->field_0x2c8;
     if (comp && fn_71007f9f20(comp) && !fn_71007f9fd0(comp))
@@ -79,7 +78,7 @@ void fn_7101110e18(UnkTimerSelf2_r* self, f32 dt) {
 #endif
     f32 lo = v + -0.001f;
     f32 hi = v + 0.001f;
-    if (!(hi >= next && lo <= next)) {
+    if (!((hi >= next) & (lo <= next))) {
         UnkTypedValue tv;
         f32 out = next;
         if (CBlackboard::CSection* s = fn_71010472e0(bb, g_unk_71726b7cb8)) {

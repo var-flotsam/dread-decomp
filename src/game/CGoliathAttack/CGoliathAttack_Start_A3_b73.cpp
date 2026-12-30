@@ -12,6 +12,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game/UnkCoreXLink_A2_b73.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2702.h"
@@ -25,11 +26,6 @@ struct UnkAttackBase;
 void fn_710058f630();
 
 struct UnkManager;
-
-struct UnkGoliathManager_A3_b73 {
-    u8 pad_0x0[0x3f0];
-    CStrId* field_0x3f0;
-};
 
 struct UnkGoliathAttack_A3_b73 {
     u8 pad_0x0[0x8];
@@ -70,7 +66,7 @@ void fn_710058e67c(UnkGoliathAttack_A3_b73* self) {
         fn_7100ee1f34(p);
         g_unk_7101d47360 = static_cast<UnkManager*>(p);
     }
-    UnkGoliathManager_A3_b73* manager = reinterpret_cast<UnkGoliathManager_A3_b73*>(g_unk_7101d47360);
-    CStrId* id = manager->field_0x3f0;
-    self->id = id ? *id : base::global::CStrId::Empty();
+    UnkSubAreaMgr_b190* manager = reinterpret_cast<UnkSubAreaMgr_b190*>(g_unk_7101d47360);
+    UnkSubArea* area = manager->field_0x3f0;
+    self->id = area ? area->field_0x0 : base::global::CStrId::Empty();
 }

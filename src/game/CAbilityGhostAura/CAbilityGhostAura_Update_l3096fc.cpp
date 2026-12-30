@@ -6,7 +6,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAllSet.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkScenarioLinks_l1a3a5c.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
@@ -69,14 +69,14 @@ struct UnkAuraSelf_l3096fc {
 static_assert(__builtin_offsetof(UnkAuraSelf_l3096fc, field_0x45c) == 0x45c, "layout");
 static_assert(__builtin_offsetof(UnkAuraSelf_l3096fc, rate) == 0x474, "layout");
 
-static inline UnkManager* Manager() {
+static inline UnkSubAreaMgr_b190* Manager() {
     UnkManager* manager = g_unk_7101d47360;
     if (!manager) {
         manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = manager;
     }
-    return manager;
+    return reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 void fn_71003096fc(UnkGhostAura_b0040* aura, f32 time) {
@@ -97,7 +97,7 @@ void fn_71003096fc(UnkGhostAura_b0040* aura, f32 time) {
             }
         }
     }
-    if (Manager()->ready == 2 || Manager()->ready == 3)
+    if (Manager()->field_0x110 == 2 || Manager()->field_0x110 == 3)
         return;
     const auto& tunables = reinterpret_cast<const UnkAuraTunables_l3096fc&>(g_tunable_ability_ghost_aura);
     f32 span = tunables.field_0x54 * self->field_0x45c;

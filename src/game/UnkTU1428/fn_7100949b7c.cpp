@@ -55,19 +55,19 @@ static_assert(__builtin_offsetof(UnkMorphBallMovement_l949b7c, field_0x2430) == 
 static_assert(__builtin_offsetof(UnkMorphBallMovement_l949b7c, field_0x2474) == 0x2474, "layout");
 
 inline bool IsNear_l949b7c(const f32& a, const f32& b) {
-    f32 low = a - g_unk_7101647774;
-    f32 high = a + g_unk_7101647774;
-    return high >= b && low <= b;
+    const bool above = a - g_unk_7101647774 <= b;
+    const bool below = a + g_unk_7101647774 >= b;
+    return above && below;
 }
 
-// (x, y, z) scaled to about unit length (kept finite at zero).
-static inline base::math::Vector3 Direction(f32 x, f32 y, f32 z) {
-    base::math::Vector3 v(x, y, z);
-    f32 inv = InvLengthEps(v);
-    return base::math::Vector3(v.x * inv, inv * v.y, inv * v.z);
+// Scales `v` to about unit length (kept finite at zero).
+inline void NormalizeInPlace_l949b7c(base::math::Vector3& v) {
+    const f32 inv = InvLengthEps(v);
+    v.x *= inv;
+    v.y *= inv;
+    v.z *= inv;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 base::math::Vector3 fn_7100949b7c(UnkMorphBallMovement_l949b7c* self) {
     base::math::Vector3 dir(0.0f, 1.0f, 0.0f);
     CVector2D pos = {self->owner->field_0x44, self->owner->field_0x54};
@@ -87,12 +87,15 @@ base::math::Vector3 fn_7100949b7c(UnkMorphBallMovement_l949b7c* self) {
         CVector2D origin = *from;
         f32 x = self->owner->field_0x44;
         f32 y = self->owner->field_0x54;
-        dir = Direction(x - origin.x, y - origin.y, 0.0f);
+        dir = base::math::Vector3(x - origin.x, y - origin.y, 0.0f);
+        NormalizeInPlace_l949b7c(dir);
     } else if (self->field_0x128 && self->field_0x128->field_0x10) {
-        if (self->field_0xf9)
-            dir = Direction(pos.x - self->field_0x13c, pos.y - self->field_0x140, 0.0f);
-        else
+        if (self->field_0xf9) {
+            dir = base::math::Vector3(pos.x - self->field_0x13c, pos.y - self->field_0x140, 0.0f);
+            NormalizeInPlace_l949b7c(dir);
+        } else {
             dir = base::math::Vector3(-self->field_0x148.x, -self->field_0x148.y, -self->field_0x148.z);
+        }
     }
     return dir;
 }

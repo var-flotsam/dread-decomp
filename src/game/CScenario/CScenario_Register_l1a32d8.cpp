@@ -35,42 +35,42 @@ static UnkScenarioActor_l1a3574* ResolveActor_l1a32d8(UnkScenarioLink_l1a3574* l
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 u64 fn_71011a32d8(UnkGameManagerSub_0x608* self, u32 index, const base::global::CStrId& name, bool flag) {
-    UnkScenarioLayer_l1a3574* layers = reinterpret_cast<UnkScenarioLayer_l1a3574*>(self);
+    UnkScenario* scenario = reinterpret_cast<UnkScenario*>(self);
     UnkGameManager* manager = g_unk_7101d47310;
-    fn_710025bda0(reinterpret_cast<UnkLinkSets_l25bda0*>(layers[index].field_0x20));
-    if (layers[index].modulus == 0)
+    fn_710025bda0(&LinkSets_l25bda0(scenario, index));
+    if (LinkSets_l25bda0(scenario, index).field_0x80.buckets.count == 0)
         return 1;
     // The string id's pool entry, its hash read as two words.
-    UnkScenarioKey_l1a3574* k = reinterpret_cast<UnkScenarioKey_l1a3574*>(name.data);
-    u32 hash = k->lo ^ k->hi;
-    u32 slot = hash % layers[index].divisor;
-    UnkScenarioEntry_l1a3574** bucket = &layers[index].buckets[slot];
+    base::global::StringPoolEntry* k = name.data;
+    u32 hash = k->Hash();
+    u32 slot = hash % LinkSets_l25bda0(scenario, index).field_0x80.buckets.capacity;
+    UnkScenarioEntry_l1a3574** bucket = &LinkSets_l25bda0(scenario, index).field_0x80.buckets.data[slot];
     if (!bucket)
         return 1;
     UnkScenarioEntry_l1a3574* entry = *bucket;
     if (!entry)
         return 1;
-    while (entry->key != k) {
-        entry = entry->next;
+    while (entry->key.data != k) {
+        entry = entry->bucket_next;
         if (!entry)
             return 1;
     }
-    for (s32 i = (s32)entry->count - 1; i != -1; --i) {
+    for (s32 i = (s32)entry->value.count - 1; i != -1; --i) {
         UnkScenarioLink_l1a3574* link = reinterpret_cast<UnkScenarioLink_l1a3574*>(
-            fn_7100247340(reinterpret_cast<UnkCaterzillaLinks_ovb0054*>(entry->links), i));
+            fn_7100247340(LinksOf_l1a3a5c(entry), i));
         UnkScenarioActor_l1a3574* actor = ResolveActor_l1a32d8(link);
         if (!actor)
             continue;
         if (flag) {
-            if (actor->field_0x1a8 != layers && !fn_71004067a4(actor))
-                fn_71011a2770(reinterpret_cast<UnkGameManagerSub_0x608*>(layers), actor);
+            if (actor->field_0x1a8 != self && !fn_71004067a4(actor))
+                fn_71011a2770(self, actor);
             u64 id = actor->name->id;
             alignas(8) u32 flags = 4;
             if (!fn_7100deba8c(manager, &id, &flags) && !fn_71004067a4(actor))
                 fn_7100dea774(manager, actor);
         } else {
-            if (actor->field_0x1a8 != layers)
-                fn_71011a2770(reinterpret_cast<UnkGameManagerSub_0x608*>(layers), actor);
+            if (actor->field_0x1a8 != self)
+                fn_71011a2770(self, actor);
             u64 id = actor->name->id;
             alignas(8) u32 flags = 4;
             if (!fn_7100deba8c(manager, &id, &flags))

@@ -175,7 +175,7 @@ void fn_71005c18dc(UnkHydrogigaAI_b0166* self, UnkActorWith_b0166* actor) {
         UnkMaterialKey_b0166 key(i);
         base::math::UnkVector4D a = fn_7100030878(&color);
         base::math::UnkVector4D b = fn_7100030878(&color);
-        fn_7100926874(table, reinterpret_cast<const UnkKey&>(key), 2, a, b, 1, 0, 0.0f);
+        fn_7100926874(table, reinterpret_cast<const UnkKey&>(key), 2, a, b, 1, 0.0f, 0);
     }
 }
 

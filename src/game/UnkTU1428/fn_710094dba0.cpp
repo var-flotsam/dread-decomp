@@ -73,7 +73,6 @@ static inline UnkShape_l94dba0* AsKind10(UnkShape_l94dba0* shape) {
     return shape->Kind() == 0x10 ? shape : nullptr;
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710094dba0(UnkMorphBall_l94dba0* self, UnkContact_l94dba0* contact) {
     u64 result = 0;
     if (fn_71010d9638(reinterpret_cast<UnkMove_b152*>(self), reinterpret_cast<UnkHitInfo_b152*>(contact),
@@ -101,8 +100,8 @@ void fn_710094dba0(UnkMorphBall_l94dba0* self, UnkContact_l94dba0* contact) {
                 fn_7100943f3c(self, contact, true);
             }
         } else {
-            self->field_0x2480 = 0;
             self->touched.shape = nullptr;
+            self->field_0x2480 = 0;
             self->touched.element = nullptr;
         }
     }
