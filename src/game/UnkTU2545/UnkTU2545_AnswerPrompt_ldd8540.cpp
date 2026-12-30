@@ -8,6 +8,7 @@
 #include "game/GUI/CPopUpComposition.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkObject_7100dd8540.h"
 #include "game/UnkStateMachine_7100dd6990.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2747.h"
@@ -44,17 +45,6 @@ static inline void PlaySound(const UnkStrIdPathRecord_b48* sound) {
     UnkCopiedIds_ldd8540 ids(sound);
     CSoundManager_PlayPresetFromIdPath(target, reinterpret_cast<const UnkStrIdPathPair*>(&ids), nullptr, false);
 }
-
-struct UnkInput_ldd8540 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual bool IsPressed(u32 button, u32 mask);
-};
 
 static inline UnkInputHolder* InputHolder() {
     if (!g_unk_7101d47340) {
@@ -122,9 +112,9 @@ void fn_7100dd8540(UnkFlow_ldd8540* self, f32 dt) {
     bool idle = self->field_0xb8 < 0.001f && self->field_0xb4 == 0;
     fn_71011cdc30(self->field_0x178, true);
     fn_71011cdc30(self->field_0x180, true);
-    auto* input = *reinterpret_cast<UnkInput_ldd8540**>(InputHolder());
-    bool accept = input->IsPressed(1, 0xfd);
-    bool back = input->IsPressed(2, 0xfd);
+    auto* input = *reinterpret_cast<UnkObject_7100dd8540**>(InputHolder());
+    bool accept = input->vf_0x38(1, 0xfd);
+    bool back = input->vf_0x38(2, 0xfd);
     if ((accept || back) && !self->skip) {
         if (accept) {
             PlaySound(&g_unk_71727bdfb8);

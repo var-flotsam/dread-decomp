@@ -8,6 +8,7 @@
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkRedenkiPath_ovb0084.h"
 #include "game/UnkTU1161.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkVec3Result.h"
@@ -32,24 +33,6 @@ struct UnkRedenkiScratch_ovb0084 {
     u8 pad_0x18[0x12a88 - 0x18];
     UnkRedenkiScratch_ovb0084() { fn_71002acfe4(this); }
     ~UnkRedenkiScratch_ovb0084() { fn_71002ad0dc(reinterpret_cast<UnkObject_71002ad0dc*>(this)); }
-};
-
-struct UnkRedenkiPathPoint_l652f9c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual const Vector3* Position();  // 0x18
-};
-
-// The route as the query fills it: its point count (vf_0x28) and points (vf_0x30).
-struct UnkRedenkiPath_l652f9c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual u32 Count();                                 // 0x28
-    virtual UnkRedenkiPathPoint_l652f9c* Point(u32 i);  // 0x30
 };
 
 struct UnkRedenkiTuning_l652f9c {
@@ -106,8 +89,8 @@ static inline bool Fits_l652f9c(const Vector3* pos, const Vector3& end, f32 scal
 }
 
 // The swarm's place when it is not on the first leg: at `start`, facing back along that leg.
-inline bool FromStart_l652f9c(UnkRedenkiPath_l652f9c* route, const Vector3& start, f32 reach, const f32& scale, u32 rings,
-                              Vector3* pos, Vector3* dir, u32* steps, Vector3& end) {
+inline bool FromStart_l652f9c(UnkRedenkiPath_ovb0084* route, const Vector3& start, f32 reach, const f32& scale,
+                              u32 rings, Vector3* pos, Vector3* dir, u32* steps, Vector3& end) {
     *pos = start;
     const Vector3* first = route->Point(0)->Position();
     const Vector3* second = route->Point(1)->Position();
@@ -148,7 +131,8 @@ bool fn_7100652f9c(UnkRedenkiSwarm_l652f9c* self, UnkParent_71007455dc* target, 
             return false;
     }
 
-    UnkRedenkiPath_l652f9c* route = reinterpret_cast<UnkRedenkiPath_l652f9c*>(scratch.path);
+    // The route as the query fills it.
+    UnkRedenkiPath_ovb0084* route = reinterpret_cast<UnkRedenkiPath_ovb0084*>(scratch.path);
     if (!(route->Count() >= 2))
         return false;
 

@@ -22,6 +22,8 @@
 #include "game/UnkRedenkiArea.h"
 #include "game/UnkRedenkiBillboard.h"
 #include "game/UnkRedenkiGameFlags.h"
+#include "game/UnkRedenkiPath_ovb0084.h"
+#include "game/UnkRedenkiSubList_ovb0084.h"
 #include "game/UnkSwarmPoint_b65a4.h"
 #include "game/UnkSwarmRecord_b65a4.h"
 #include "game/UnkTU1159.h"
@@ -43,36 +45,6 @@ using base::math::CVector3D;
 // (+0x488, +0x500) and flags (+0x4d8) resized to the group count, +0x338 from g_unk_71726fc5ac. ----
 
 struct UnkRedenkiSwarmController;
-
-// The layout of a base::global::CRntVector, freed in place.
-struct UnkRedenkiSubList_ovb0084 {
-    void* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool growable;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    void Free() {
-        if (data) {
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
-
-// An array of those lists; growing it is out of line.
-struct UnkRedenkiSubLists_ovb0084 {
-    UnkRedenkiSubList_ovb0084* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool growable;
-    u32 flags;
-    base::IAllocator* allocator;
-};
 
 void fn_710065b1b0(UnkRedenkiSubLists_ovb0084* self, u32 n);
 void fn_710065b2f0(UnkRedenkiSubLists_ovb0084* self, u32 n);
@@ -703,37 +675,20 @@ void fn_71006572f0(UnkRedenkiStates_ovb0084* self, u32 state, bool keep) {
 struct UnkObject_71002ad0dc;
 struct UnkMinimapPath_CMinimapData;
 
-struct UnkRedenkiPathPoint_ovb0084 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual const CVector3D* Position();  // 0x18
-};
-
-// A path as the queries see it: its point count (vf_0x28) and points (vf_0x30).
-struct UnkRedenkiPath_ovb0084 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual u32 Count();  // 0x28
-    virtual UnkRedenkiPathPoint_ovb0084* Point(u32 i);  // 0x30
-};
-
 void CFlockingSwarmControllerComponent_ComputePathPointValueIfUnset(UnkRedenkiSwarm_ovb0084* self, u32 index, UnkRedenkiPath_ovb0084* path);
 
 bool fn_7100658310(UnkRedenkiSwarm_ovb0084* self, UnkRedenkiPath_ovb0084* path, const CVector3D* target, bool flag) {
     UnkRedenkiScratch_ovb0084 scratch;
     CVector2D from;
-    fn_710007b430(&from, path->Point(path->Count() - 1)->Position());
+    fn_710007b430(&from, reinterpret_cast<const CVector3D*>(path->Point(path->Count() - 1)->Position()));
     CVector2D to;
     fn_710007b430(&to, target);
     bool found = fn_710073cbe4(self, &from, &to, &scratch, flag);
     if (found) {
         UnkRedenkiPath_ovb0084* route = reinterpret_cast<UnkRedenkiPath_ovb0084*>(scratch.path);
         for (u32 i = 1; i < route->Count(); i++) {
-            fn_71010592b0(reinterpret_cast<UnkMinimapPath_CMinimapData*>(path), route->Point(i)->Position());
+            fn_71010592b0(reinterpret_cast<UnkMinimapPath_CMinimapData*>(path),
+                          reinterpret_cast<const CVector3D*>(route->Point(i)->Position()));
             CFlockingSwarmControllerComponent_ComputePathPointValueIfUnset(self, path->Count() - 1, path);
         }
     }
