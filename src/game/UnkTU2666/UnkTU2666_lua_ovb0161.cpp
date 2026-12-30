@@ -128,15 +128,10 @@ s32 DebugGetEnvironmentMultiplier(lua_State* L) {
 struct UnkInventory;
 struct UnkPlayer;
 
-struct UnkSuitPlayer_b0161 {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;
-};
-
 s32 fn_7101093740(lua_State* L) {
-    UnkSuitPlayer_b0161* player = reinterpret_cast<UnkSuitPlayer_b0161*>(fn_7100dec788(g_unk_7101d47310));
-    if (player && player->inventory) {
-        UnkInventory* inventory = player->inventory;
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (player && player->field_0x270) {
+        UnkInventory* inventory = player->field_0x270;
         UnkPropertyEx<>& item = g_unk_717275a898;
         CGameBBPropID& qid = ItemQualifiedId(item);
         if (qid.id.data == &g_string_pool->empty)
@@ -315,8 +310,8 @@ s32 RestorePadVibration(lua_State*) {
 s32 fn_71010866b0(lua_State* L) {
     s32 added = 0;
     if (fn_71010c0270(L, "i", &added)) {
-        if (UnkSuitPlayer_b0161* player = reinterpret_cast<UnkSuitPlayer_b0161*>(fn_7100dec788(g_unk_7101d47310))) {
-            if (UnkInventory* inventory = player->inventory) {
+        if (UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))) {
+            if (UnkInventory* inventory = player->field_0x270) {
                 UnkPropertyEx<>& count_item = g_unk_7172759fd8;
                 CGameBBPropID& count_id = ItemQualifiedId(count_item);
                 if (count_id.id.data == &g_string_pool->empty)
@@ -523,16 +518,12 @@ struct UnkRequestTarget_b0161 {
         reinterpret_cast<void (*)(UnkRequestTarget_b0161*, UnkPlayerRequest_b0161*)>(vtable[0x188 / 8])(this, request);
     }
 };
-struct UnkRequestPlayer_b0161 {
-    u8 pad_0x0[0x1b8];
-    UnkRequestTarget_b0161* field_0x1b8;
-};
 
 namespace lua_bind {
 s32 ImpactPlayerLeft(lua_State* L) {
     const char* name;
     if (fn_71010c0270(L, "s", &name)) {
-        UnkRequestPlayer_b0161* player = reinterpret_cast<UnkRequestPlayer_b0161*>(fn_7100dec788(g_unk_7101d47310));
+        UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
         if (player->field_0x1b8) {
             UnkPlayerRequest_b0161 request;
             request.field_0x18 = true;
@@ -543,7 +534,7 @@ s32 ImpactPlayerLeft(lua_State* L) {
                 CStrId id(name, true);
                 request.field_0xc8 = CEnumType_GetValueByNameIdOrMinusOne(reinterpret_cast<const base::reflection::CEnumType*>(&base::reflection::TypeObject<EDamageStrength, UnkEnumType>::object), &id);
             }
-            player->field_0x1b8->vf_0x188(&request);
+            static_cast<UnkRequestTarget_b0161*>(player->field_0x1b8)->vf_0x188(&request);
         }
     }
     return 0;
@@ -552,7 +543,7 @@ s32 ImpactPlayerLeft(lua_State* L) {
 s32 ImpactPlayerRight(lua_State* L) {
     const char* name;
     if (fn_71010c0270(L, "s", &name)) {
-        UnkRequestPlayer_b0161* player = reinterpret_cast<UnkRequestPlayer_b0161*>(fn_7100dec788(g_unk_7101d47310));
+        UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
         if (player->field_0x1b8) {
             UnkPlayerRequest_b0161 request;
             request.field_0x18 = true;
@@ -563,7 +554,7 @@ s32 ImpactPlayerRight(lua_State* L) {
                 CStrId id(name, true);
                 request.field_0xc8 = CEnumType_GetValueByNameIdOrMinusOne(reinterpret_cast<const base::reflection::CEnumType*>(&base::reflection::TypeObject<EDamageStrength, UnkEnumType>::object), &id);
             }
-            player->field_0x1b8->vf_0x188(&request);
+            static_cast<UnkRequestTarget_b0161*>(player->field_0x1b8)->vf_0x188(&request);
         }
     }
     return 0;
@@ -647,13 +638,6 @@ static inline UnkWeakTarget* FindById_b0161(UnkGameManager* manager, const CStrI
 struct UnkVtable_b0161 {
     void* slots[0x80];
 };
-struct UnkVirtual_b0161 {
-    UnkVtable_b0161* vtable;
-};
-struct UnkEntity_b0161 {
-    u8 pad_0x0[0x1b8];
-    UnkVirtual_b0161* field_0x1b8;
-};
 struct UnkSlotTarget_b0161 {
     UnkVtable_b0161* vtable;
     u8 pad_0x8[0x48];
@@ -676,7 +660,7 @@ s32 RecoverEntityLife(lua_State* L) {
         entity = FindById_b0161(manager, id, key, flags, g_unk_71727bebb8);
     }
     if (entity) {
-        if (UnkSlotTarget_b0161* target = reinterpret_cast<UnkSlotTarget_b0161*>(reinterpret_cast<UnkEntity_b0161*>(entity)->field_0x1b8))
+        if (auto* target = static_cast<UnkSlotTarget_b0161*>(reinterpret_cast<UnkActor*>(entity)->field_0x1b8))
             reinterpret_cast<SlotFn_b0161>(target->vtable->slots[0x168 / 8])(target, true, target->field_0x50);
     }
     return 0;
@@ -696,7 +680,7 @@ s32 SetEntityLife(lua_State* L) {
         entity = FindById_b0161(manager, id, key, flags, g_unk_71727bebb8);
     }
     if (entity) {
-        if (UnkSlotTarget_b0161* target = reinterpret_cast<UnkSlotTarget_b0161*>(reinterpret_cast<UnkEntity_b0161*>(entity)->field_0x1b8))
+        if (auto* target = static_cast<UnkSlotTarget_b0161*>(reinterpret_cast<UnkActor*>(entity)->field_0x1b8))
             reinterpret_cast<SlotFn_b0161>(target->vtable->slots[0x168 / 8])(target, true, value);
     }
     return 0;
@@ -716,7 +700,7 @@ s32 SetEntityLifePct(lua_State* L) {
         entity = FindById_b0161(manager, id, key, flags, g_unk_71727bebb8);
     }
     if (entity) {
-        if (UnkSlotTarget_b0161* target = reinterpret_cast<UnkSlotTarget_b0161*>(reinterpret_cast<UnkEntity_b0161*>(entity)->field_0x1b8))
+        if (auto* target = static_cast<UnkSlotTarget_b0161*>(reinterpret_cast<UnkActor*>(entity)->field_0x1b8))
             reinterpret_cast<SlotFn_b0161>(target->vtable->slots[0x168 / 8])(target, true, target->field_0x50 * value);
     }
     return 0;

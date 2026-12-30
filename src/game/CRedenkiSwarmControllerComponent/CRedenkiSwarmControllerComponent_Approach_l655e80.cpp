@@ -12,6 +12,7 @@
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/CSwarmControllerComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRedenkiBillboard.h"
 #include "game/UnkRedenkiGameFlags.h"
@@ -88,15 +89,12 @@ struct UnkRedenkiPlayerPart_l655e80 {
     UnkRedenkiPlayerMode_l655e80* mode;  // 0x2d08
 };
 
-struct UnkRedenkiPlayer_l655e80 {
-    u8 pad_0x0[0x208];
-    UnkRedenkiPlayerPart_l655e80* part;  // 0x208
-};
-
 static inline bool PlayerFlag() {
-    UnkRedenkiPlayer_l655e80* player =
-        reinterpret_cast<UnkRedenkiPlayer_l655e80*>(fn_7100dec788(g_unk_7101d47310));
-    if (!player || !player->part || !player->part->mode || player->part->mode->state != 6)
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (!player || !player->field_0x208)
+        return false;
+    auto* part = static_cast<UnkRedenkiPlayerPart_l655e80*>(player->field_0x208);
+    if (!part->mode || part->mode->state != 6)
         return false;
     UnkRedenkiGameFlags* flags = reinterpret_cast<UnkRedenkiGameFlags*>(g_unk_7101d47310);
     if (flags->field_0xc5)
