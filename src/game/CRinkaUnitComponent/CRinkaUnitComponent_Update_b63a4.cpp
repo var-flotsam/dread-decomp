@@ -8,36 +8,23 @@
 #include "base/UnkCountedArray.h"
 #include "types.h"
 
-struct UnkSmMachine_B63a4 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::UnkUpdatedState* previous, base::UnkUpdatedState* next);
-    virtual void vf_0x28(base::UnkUpdatedState* current, base::UnkUpdatedState* next);
-
-    u64 field_0x8;
-    base::UnkUpdatedState* current;
-    base::UnkUpdatedState* previous;
-    base::UnkCountedArray<base::UnkUpdatedState*, 16> states;
-    u32 pending;
-    bool busy;
-};
-
 template <u32 Offset>
 struct UnkSmOwner_B63a4 {
     u8 pad_0x0[Offset];
-    UnkSmMachine_B63a4 machine;
+    base::UnkUpdatedStateMachine<base::UnkUpdatedState, 3, 4> machine;
 };
 
-static inline bool FindState_B63a4(UnkSmMachine_B63a4* self, u32 id, base::UnkUpdatedState*& out) {
+template <u32 Last, u32 None>
+static inline bool FindState_B63a4(base::UnkUpdatedStateMachine<base::UnkUpdatedState, Last, None>* self, u32 id,
+                                   base::UnkUpdatedState*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 // Switches to state `id` (the b59 "apply pending" body) and clears the pending id.
-template <u32 None>
-static inline void SwitchState_B63a4(UnkSmMachine_B63a4* self, u32 id, base::UnkUpdatedState* current) {
+template <u32 Last, u32 None>
+static inline void SwitchState_B63a4(base::UnkUpdatedStateMachine<base::UnkUpdatedState, Last, None>* self, u32 id,
+                                     base::UnkUpdatedState* current) {
     if (!current || current->id != id) {
         base::UnkUpdatedState* found;
         base::UnkUpdatedState* next;
@@ -70,15 +57,15 @@ done:
 }
 
 template <u32 Last, u32 None>
-static inline void Apply_B63a4(UnkSmMachine_B63a4* self) {
+static inline void Apply_B63a4(base::UnkUpdatedStateMachine<base::UnkUpdatedState, Last, None>* self) {
     u32 id = self->pending;
     if (id > Last)
         return;
-    SwitchState_B63a4<None>(self, id, self->current);
+    SwitchState_B63a4<Last, None>(self, id, self->current);
 }
 
 template <u32 Last, u32 None>
-static inline void Update_B63a4(UnkSmMachine_B63a4* self, f32 dt) {
+static inline void Update_B63a4(base::UnkUpdatedStateMachine<base::UnkUpdatedState, Last, None>* self, f32 dt) {
     self->busy = true;
     if (self->pending != None)
         Apply_B63a4<Last, None>(self);

@@ -46,19 +46,6 @@ using UnkCreateCollider_l4c19d0 = UnkCollider_l4c19d0* (*)(UnkCollisionContainer
                                                            const CStrId*, const CStrId*, u32, u32, u32, void*, s32,
                                                            void*, s32, void*, s32, bool, bool, bool);
 
-// An empty string id: the pool's empty string, the pool created on first use.
-struct UnkEmptyId_l4c19d0 {
-    base::global::StringPoolEntry* data;
-
-    UnkEmptyId_l4c19d0() {
-        data = nullptr;
-        if (!g_string_pool)
-            base::global::EnsureStringPool();
-        data = &g_string_pool->empty;
-    }
-    ~UnkEmptyId_l4c19d0() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
-};
-
 struct UnkCooldownOwner_l4c19d0 {
     u8 pad_0x0[0x44];
     f32 x;  // 0x44
@@ -90,11 +77,11 @@ void fn_71004c19d0(UnkCooldownBeam_l4c19d0* self) {
     if (!self->collider) {
         UnkCollisionContainer* collision = self->owner->collision;
         {
-            UnkEmptyId_l4c19d0 none;
+            CStrId none;
             const CStrId* type = &GameManagerIdTable().field_0x19d0;
             UnkCreateCollider_l4c19d0 create = (*reinterpret_cast<UnkCreateCollider_l4c19d0**>(collision))[0x168 / 8];
             self->collider = create(collision, &g_unk_71726d7890, &g_unk_71726d7890,
-                                    reinterpret_cast<const CStrId*>(&none), type, 0x100, 0, 1, nullptr, -1, nullptr,
+                                    &none, type, 0x100, 0, 1, nullptr, -1, nullptr,
                                     -1, nullptr, -1, false, false, true);
         }
         if (!self->collider)

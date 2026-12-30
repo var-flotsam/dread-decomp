@@ -6,36 +6,14 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CAbilityLayout.h"
 #include "game/CInputComponent.h"
 #include "game/CMeleeComponent.h"
 #include "game/UnkComponent.h"
-#include "game_s2/WeakHandle.h"
+#include "game/UnkHandleListener.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-// A listener on a counted link; it detaches itself from the link's owner on destruction.
-struct UnkMeleeListener_l928e9c {
-    void** vtable;
-    u8 pad_0x8[0x10];
-    WeakHandle* link;  // 0x18
-
-    ~UnkMeleeListener_l928e9c() {
-        vtable = &g_unk_7101a22d48[2];
-        if (WeakHandle* l = link) {
-            if (UnkWeakTarget* owner = l->target) {
-                fn_710117b3f0(owner, this);
-                l = link;
-                if (!l)
-                    return;
-            }
-            if (--l->ref_count == 0)
-                l->vf_0x10();
-        }
-    }
-};
 
 struct UnkMeleeInputOwner_l928e9c {
     u8 pad_0x0[0x1d8];
@@ -48,7 +26,7 @@ struct UnkMeleeComponent_l928e9c {
     UnkAbilityInputListener input;  // 0x40
     UnkBaseComponent* target;       // 0x88; the component whose actor's input component has the listener
     u8 pad_0x90[0x18];
-    UnkMeleeListener_l928e9c listener;  // 0xa8
+    UnkHandleListener listener;  // 0xa8
     u8 pad_0xc8[8];
     CStrId name;  // 0xd0
     CStrId field_0xd8;
@@ -89,7 +67,7 @@ void fn_7100928e9c(UnkMeleeComponent_l928e9c* self) {
     self->field_0xe0 = 0;
     self->field_0xd8.~CStrId();
     self->name.~CStrId();
-    self->listener.~UnkMeleeListener_l928e9c();
+    self->listener.~UnkHandleListener();
     self->input.vtable = g_unk_7101a22858 + 2;
     if (self->target && self->target->field_0x30 && InputOf(self->target))
         fn_7100872908(InputOf(self->target), &self->input);

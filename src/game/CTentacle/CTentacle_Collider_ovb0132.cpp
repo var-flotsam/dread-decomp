@@ -72,19 +72,6 @@ using UnkTentacleCreateCollider_ovb0132 = UnkCollisionObject* (*)(UnkCollisionCo
                                                                   u32, u32, void*, s32, void*, s32, void*, s32,
                                                                   bool, bool, bool);
 
-// An empty string id: the pool's empty string, the pool created on first use.
-struct UnkTentacleEmptyId_ovb0132 {
-    base::global::StringPoolEntry* data;
-
-    UnkTentacleEmptyId_ovb0132() {
-        data = nullptr;
-        if (!g_string_pool)
-            base::global::EnsureStringPool();
-        data = &g_string_pool->empty;
-    }
-    ~UnkTentacleEmptyId_ovb0132() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
-};
-
 struct UnkTentacleOwner_ovb0132 {
     u8 pad_0x0[0x2a0];
     UnkCollisionContainer* collision;  // +0x2a0
@@ -108,11 +95,11 @@ UnkCollisionObject* fn_7100709c8c(UnkTentacleCollider_ovb0132* self, UnkTentacle
         fn_7100863e04(collision, old);
     UnkCollisionObject* collider;
     {
-        UnkTentacleEmptyId_ovb0132 none;
+        CStrId none;
         const CStrId* type = &GameManagerIdTable().field_0x1f98;  // "POLYCOLLECTION2D"
         UnkTentacleCreateCollider_ovb0132 create =
             (*reinterpret_cast<UnkTentacleCreateCollider_ovb0132**>(collision))[0x168 / 8];
-        collider = create(collision, &self->name, group, reinterpret_cast<const CStrId*>(&none), type, flags, 0, 1, nullptr, -1, nullptr, -1,
+        collider = create(collision, &self->name, group, &none, type, flags, 0, 1, nullptr, -1, nullptr, -1,
                           nullptr, -1, false, false, true);
     }
     if (collider)

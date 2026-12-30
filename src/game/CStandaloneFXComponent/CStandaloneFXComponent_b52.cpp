@@ -7,30 +7,9 @@
 #include "game/UnkModelManager.h"
 #include "game/UnkTU2739.h"
 
-using base::global::StringPoolEntry;
-using base::global::StringPool;
+using base::global::CFilePathStrId;
 
-// A file-path id copied in: `data` is read before `other.data`, and the released id is reloaded
-// for the release call (as UnkFilePathId_710000e1b8 of base/animation/UnkBlendTarget_710000e1b8.h).
-struct UnkStandaloneFxPath {
-    StringPoolEntry* data;
-
-    UnkStandaloneFxPath& operator=(const UnkStandaloneFxPath& other) {
-        if (data != other.data) {
-            StringPoolEntry* d = other.data;
-            StringPool* pool = g_file_path_pool;
-            if (d != &pool->empty)
-                ++d->ref_count;
-            if (data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0)
-                    StringPool_Release(pool, data);
-            }
-            data = d;
-        }
-        return *this;
-    }
-};
+struct UnkStandaloneFxPath;
 
 struct UnkStandaloneFxOwner {
     u8 unk_0x0[0x40];
@@ -39,7 +18,7 @@ struct UnkStandaloneFxOwner {
 
 struct UnkStandaloneFx {
     UnkStandaloneFxOwner* owner;  // 0x0
-    UnkStandaloneFxPath path;     // 0x8
+    CFilePathStrId path;          // 0x8
     u8 unk_0x10[0x28];
     void* field_0x38;             // the effect the model manager holds for it
 };
@@ -53,7 +32,8 @@ static inline UnkModelManager* GetManager() {
     return g_unk_71726b0cd8;
 }
 
-void fn_7100811e18(UnkStandaloneFx* self, const UnkStandaloneFxPath* path) {
+void fn_7100811e18(UnkStandaloneFx* self, const UnkStandaloneFxPath* path_) {
+    const CFilePathStrId* path = reinterpret_cast<const CFilePathStrId*>(path_);
     if (self->path.data == path->data) return;
     if (self->field_0x38) {
         fn_71011a91c4(GetManager(), self->field_0x38, self->owner->field_0x40);

@@ -14,6 +14,7 @@
 #include "game/CBreakableVignetteComponent.h"
 #include "game/CPickableItemComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -121,20 +122,13 @@ static inline CVector2D Offset_71009d2558(const CVector2D& point, f32 x, f32 y) 
     return {point.x + x, point.y + y};
 }
 
-struct UnkPickOwner_l9d2558 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-
-    CVector3D Position() const { return {x, y, z}; }
-};
+static inline CVector3D Position_71009d2558(const UnkActor* actor) {
+    return {actor->field_0x44, actor->field_0x54, actor->field_0x64};
+}
 
 struct UnkPickable_l9d2558 {
     u8 pad_0x0[0x18];
-    UnkPickOwner_l9d2558* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x10];
     void* entity;  // 0x30
     u8 pad_0x38[0xf3];
@@ -265,7 +259,7 @@ void fn_71009d2558(UnkPickableSpringBall_ov110* pickable, CBlackboard* blackboar
                 // The shape has to cover the point a little above the owner's position.
                 if (vignette && IsVignette_71009d2558(vignette) &&
                     vignette->shape->Contains(
-                        Offset_71009d2558(UnkPlanePoint_l9d2558(self->owner->Position()), 0.0f, 50.0f))) {
+                        Offset_71009d2558(UnkPlanePoint_l9d2558(Position_71009d2558(self->owner)), 0.0f, 50.0f))) {
                     covered = !vignette->field_0x39;
                     u64 key = vignette->key;
                     UnkTree_9cf440* added = AddEntry_71009d2558(&self->pool, key);

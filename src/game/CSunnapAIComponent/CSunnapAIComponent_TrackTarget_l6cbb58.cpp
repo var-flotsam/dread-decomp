@@ -16,8 +16,8 @@
 #include "game/CLifeComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkBehaviorTree.h"
+#include "game/UnkCollisionHit_7101a20ed8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
 #include "game/UnkMatrix44_7100078c9c.h"
@@ -39,26 +39,10 @@ struct UnkWeightKey_b46a3;
 extern UnkWeightKey_b46a3 g_unk_710164a798;
 void fn_71006cc484(UnkWeightTarget_b46a3* target, const UnkWeightKey_b46a3* key, f32 weight);
 
-struct UnkCollisionHit_l6cbb58 {
-    UnkBallHitRef_l5cf2e8 object;
-    UnkBallHitRef_l5cf2e8 field_0x8;
-    s32 id;
-    Vector3 point;
-    Vector3 field_0x20;
-    Vector3 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l6cbb58()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-
 // The query's callback object: the closest hit so far and the point the shape is cast from.
 struct UnkCastQuery_l6cbb58 {
     void** vtable;
-    UnkCollisionHit_l6cbb58 hit;
+    UnkCollisionHit_7101a20ed8 hit;
     bool field_0x50;
     u32 field_0x54;
     Vector3 origin;

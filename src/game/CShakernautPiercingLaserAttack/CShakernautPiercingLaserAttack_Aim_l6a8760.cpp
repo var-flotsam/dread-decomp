@@ -9,8 +9,8 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU365.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -20,26 +20,6 @@ using base::math::Matrix44;
 extern const u64 g_unk_710164a660;  // the laser node's id
 
 namespace {
-
-// The segment query's callback object.
-struct UnkLaserQuery {
-    void** vtable;
-    UnkBallHit_l5cf2e8 hit;  // the closest hit found by the query
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkLaserQuery(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkLaserQuery() { vtable = g_unk_7101a20ed8 + 2; }
-};
 
 // The segment tested: its two ends and the vector between them.
 struct UnkLaserSegment {
@@ -109,7 +89,7 @@ void fn_71006a8760(UnkLaserAttack* self) {
     }
 
     UnkLaserSegment segment(self->origin, self->direction * 4000.0f + self->origin);
-    UnkLaserQuery query(self->origin);
+    UnkNearestHitQuery<UnkBallHit_l5cf2e8> query(self->origin);
     if (fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
         self->hit.x = query.hit.point.x;
         self->hit.y = query.hit.point.y;

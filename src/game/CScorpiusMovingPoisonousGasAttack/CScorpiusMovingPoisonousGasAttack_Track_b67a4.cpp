@@ -4,9 +4,9 @@
 // gets a kind-5 parameter block (game_s2/UnkParams.h) facing along the third column of the owner's
 // matrix. Always answers true.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
+#include "game/UnkBlock_7101a25b10.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -28,28 +28,6 @@ struct UnkGasTrackEvent_b67a4 {
     UnkGasTrackSource_b67a4* source;  // 0x8
 };
 
-// The kind-5 block with its first fields seen as a vector.
-struct UnkGasTrackParams_b67a4 {
-    void** vtable;
-    base::math::CVector3D field_0x8;
-    u8 field_0x14;
-    u8 pad_0x15[3];
-    u32 field_0x18;
-    u8 field_0x1c;
-    u8 pad_0x1d[3];
-    void* field_0x20;
-    void* field_0x28;
-    u8 field_0x30;
-    u8 pad_0x31[3];
-    u32 field_0x34;
-    u8 pad_0x38;
-    u8 field_0x39;
-    u8 pad_0x3a;
-    u8 field_0x3b;
-    u8 pad_0x3c;
-    u8 field_0x3d;
-};
-
 struct UnkGasTrackAttack_b67a4 {
     u8 pad_0x0[0x8];
     UnkActor* owner;  // 0x8
@@ -60,10 +38,10 @@ bool CScorpiusMovingPoisonousGasAttack_OnEventSendFacingToTarget(UnkGasTrackAtta
         UnkActor* owner = self->owner;
         if (owner) {
             if (void* target = owner->field_0x298) {
-                UnkGasTrackParams_b67a4 params;
+                UnkBlock_7101a25b10 params;
                 params.field_0x1c = 0;
-                params.field_0x8 = {};
-                params.field_0x14 = 0;
+                params.field_0x8.value = {};
+                params.field_0x8.has_value = false;
                 params.field_0x30 = 0;
                 params.field_0x20 = nullptr;
                 params.field_0x28 = nullptr;
@@ -76,10 +54,10 @@ bool CScorpiusMovingPoisonousGasAttack_OnEventSendFacingToTarget(UnkGasTrackAtta
                 f32 x = m.m[2];
                 f32 y = m.m[6];
                 f32 z = m.m[10];
-                params.field_0x8.x = x;
-                params.field_0x8.y = y;
-                params.field_0x8.z = z;
-                params.field_0x14 = 1;
+                params.field_0x8.value.x = x;
+                params.field_0x8.value.y = y;
+                params.field_0x8.value.z = z;
+                params.field_0x8.has_value = true;
                 fn_71006f4b0c(target, &params, 0);
             }
         }

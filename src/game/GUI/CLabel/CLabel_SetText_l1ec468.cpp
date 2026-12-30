@@ -3,9 +3,9 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
 #include "game/GUI/CLabel.h"
+#include "game/UnkBuiltId.h"
 #include "game/UnkDialogText.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
@@ -16,9 +16,6 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::CStrId;
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 
 struct UnkWideTextCmp;
 bool fn_71000671a0(const UnkWideTextCmp* self, const UnkWideTextCmp* other);
@@ -33,28 +30,6 @@ struct UnkLabelTexts {
     UnkLayoutText text;   // 0x238
     u8 unk_0x258[0xa4];
     u8 replace_keys;  // 0x2fc, nonzero when keys are replaced
-};
-
-// A string id built from a string's text, out of line (fn_7100000850).
-struct UnkTextKeyId_l1ec468 {
-    StringPoolEntry* data;
-
-    explicit UnkTextKeyId_l1ec468(const CRntString& text) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), text, true);
-    }
-    ~UnkTextKeyId_l1ec468() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-    const CStrId& Id() const { return *reinterpret_cast<const CStrId*>(this); }
 };
 
 static inline const char32_t* EmptyText() {
@@ -112,7 +87,7 @@ void fn_71011ec468(UnkGuiLabel* self, const UnkGuiText& newText, bool force) {
         char32_t c = Chars(text)[i];
         if (inKey) {
             if (c == '#' || c == '+') {
-                Append(shown, fn_710119d040(Language(), UnkTextKeyId_l1ec468(ToString(key)).Id()));
+                Append(shown, fn_710119d040(Language(), UnkBuiltId(ToString(key)).id));
                 inKey = false;
             } else {
                 fn_7100067430(&key, c);
@@ -127,7 +102,7 @@ void fn_71011ec468(UnkGuiLabel* self, const UnkGuiText& newText, bool force) {
     }
     if (inKey) {
         UnkDialogText translated =
-            fn_710119d040(Language(), UnkTextKeyId_l1ec468(ToString(key)).Id());
+            fn_710119d040(Language(), UnkBuiltId(ToString(key)).id);
         Append(shown, translated);
     }
 

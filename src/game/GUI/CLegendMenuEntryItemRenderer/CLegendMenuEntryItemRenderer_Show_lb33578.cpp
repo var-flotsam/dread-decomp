@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "game/GUI/CLabel.h"
 #include "game/GUI/CompositionMembers.h"
+#include "game/UnkBuiltId.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiSprite.h"
@@ -15,8 +16,6 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 
 static inline const CStrId& TableId(u32 offset) {
     return *reinterpret_cast<const CStrId*>(reinterpret_cast<u8*>(&GameManagerIdTable()) + offset);
@@ -62,28 +61,6 @@ struct UnkLegendEntryItemRenderer_lb33578 {
     UnkGuiDisplayObject* sprite;    // 0x238
 };
 
-// A string id built from a string's text, out of line (fn_7100000850), released as ~CStrId does.
-struct UnkLegendImageId_lb33578 {
-    StringPoolEntry* data;
-
-    explicit UnkLegendImageId_lb33578(const CRntString& text) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), text, true);
-    }
-    ~UnkLegendImageId_lb33578() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-    const CStrId& Id() const { return *reinterpret_cast<const CStrId*>(this); }
-};
-
 void fn_7100b33578(UnkLegendEntryItemRenderer_lb33578* self, UnkLegendEntryData_lb33578* data, u32 index) {
     if (!data || data->Count() <= index) {
         self->label->text->SetStyle(TableId(0xe10), true, true);
@@ -91,7 +68,7 @@ void fn_7100b33578(UnkLegendEntryItemRenderer_lb33578* self, UnkLegendEntryData_
     }
     self->label->text->SetStyle(TableId(0xf00), true, true);
     CRntString text(data->At(index)->text);
-    UnkLegendImageId_lb33578 image(CRntString(data->At(index)->image));
+    UnkBuiltId image(CRntString(data->At(index)->image));
     fn_71011ec424(reinterpret_cast<UnkGuiDisplayObject*>(self->label), text);
-    fn_71011f8bdc(static_cast<UnkGuiSprite*>(self->sprite), image.Id());
+    fn_71011f8bdc(static_cast<UnkGuiSprite*>(self->sprite), image.id);
 }

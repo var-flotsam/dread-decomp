@@ -11,11 +11,10 @@
 #include "game/CFXComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitObject_7101a20fa8.h"
 #include "game/UnkMtx44_b46a2.h"
-#include "game/UnkSegmentHit_ld5b268.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU253.h"
-#include "game/UnkTU365.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -53,24 +52,6 @@ struct UnkPlaceEffect_l154024 {
     virtual void vf_0x18();
     virtual void vf_0x20();
     virtual Vector3 GetPosition();  // 0x28
-};
-
-// The segment query's callback object: the closest hit and the segment's origin.
-struct UnkGroundQuery_l154024 {
-    void** vtable;
-    UnkHit_ld5b268 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkGroundQuery_l154024(CVector3D o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin = o;
-        field_0x68 = 0;
-    }
-    ~UnkGroundQuery_l154024() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
 // The segment fn_7100d5c518 tests: its two ends and the vector between them.
@@ -121,7 +102,8 @@ static inline void PlaceAt_l154024(void* self, void* effect, u32 part, Vector3 o
 }
 
 // Whether the segment hits the tree.
-static inline bool Hits_l154024(UnkTree* tree, const UnkGroundSegment_l154024& segment, UnkGroundQuery_l154024* query) {
+static inline bool Hits_l154024(UnkTree* tree, const UnkGroundSegment_l154024& segment,
+                                UnkHitObject_7101a20fa8* query) {
     return fn_7100d5c518(tree, 9, reinterpret_cast<const UnkBox*>(&segment), query, 2);
 }
 
@@ -188,7 +170,7 @@ void fn_7101154024(void* object, void* effect_, u32 part, const CVector3D& offse
         CVector2D start;
         fn_710007b430(&start, &position);
         start.y = start.y + 5.0f;
-        UnkGroundQuery_l154024 query(position);
+        UnkHitObject_7101a20fa8 query(position);
         if (Hits_l154024(tree, UnkGroundSegment_l154024(start.x, start.y, 500.0f), &query)) {
             Vector3 at = effect->GetPosition();
             place = Vector3(at.x, query.hit.point.y, at.z);

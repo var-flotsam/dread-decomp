@@ -15,6 +15,7 @@
 #include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU2510.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "game/malloc.h"
 #include "types.h"
 
@@ -27,18 +28,9 @@ struct UnkInfesterBallAI_ovb0128;
 struct UnkInfesterPoint_ovb0128;
 void CInfesterBallAIComponent_StartMovingToPoint(UnkInfesterBallAI_ovb0128* self, UnkInfesterPoint_ovb0128* point);
 
-// The shape that was hit: vf_0x18 gives its kind; kind 0x10 holds polygons at +0xa8.
-struct UnkBallShape_l5d013c {
-    void** vtable;
-    u8 pad_0x8[0xa0];
-    u8 polygons[0x10];  // 0xa8
-
-    s32 Kind() { return reinterpret_cast<s32 (*)(UnkBallShape_l5d013c*)>(vtable[0x18 / 8])(this); }
-};
-
 struct UnkBallEntity_l5d013c {
     u8 pad_0x0[0x158];
-    UnkBallShape_l5d013c* shape;
+    UnkShape_ee29a0* shape;
 };
 
 struct UnkBallCollider_l5d013c : base::RefCounted {
@@ -119,10 +111,10 @@ void fn_71005d013c(UnkBallAI_l5d013c* self) {
     if (fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
         UnkBallHit_l5cf2e8& hit = query.hit;
         if (static_cast<UnkBallCollider_l5d013c*>(hit.object.ptr)->entity->shape->Kind() == 0x10) {
-            UnkBallShape_l5d013c* shape = static_cast<UnkBallCollider_l5d013c*>(hit.object.ptr)->entity->shape;
+            UnkShape_ee29a0* shape = static_cast<UnkBallCollider_l5d013c*>(hit.object.ptr)->entity->shape;
             UnkSegment2D edge = fn_710012436c(
                 reinterpret_cast<const UnkPolygonCollection2D*>(
-                    (shape->Kind() == 0x10 ? shape : nullptr)->polygons),
+                    &static_cast<UnkPolygonShape_ee29a0*>(shape->Kind() == 0x10 ? shape : nullptr)->field_0xa8),
                 hit.id);
             UnkVec2Result current = fn_7100125e78(&self->edge);
             UnkVec2Result found = fn_7100125e78(&edge);

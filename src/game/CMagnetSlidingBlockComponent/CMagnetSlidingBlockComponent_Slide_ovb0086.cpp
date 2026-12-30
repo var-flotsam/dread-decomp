@@ -10,6 +10,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/input/UnkRumbleManager.h"
+#include "base/input/UnkRumblePathId.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/CCollisionComponent.h"
 #include "game/CComponent.h"
@@ -24,8 +25,6 @@
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 using base::input::UnkRumbleManager;
 using base::color::CColor4F;
 using base::math::CVector3D;
@@ -54,44 +53,9 @@ static inline UnkRumbleManager* RumbleManager() {
     return g_unk_7101d47348;
 }
 
-// A file-path id (pool g_file_path_pool).
-struct UnkMagnetPathId_b0086 {
-    StringPoolEntry* data;
-
-    explicit UnkMagnetPathId_b0086(const base::global::FilePathStrIdBase& other) : data(other.data) {
-        if (&g_file_path_pool->empty != data)
-            ++data->ref_count;
-    }
-    UnkMagnetPathId_b0086& operator=(const base::global::FilePathStrIdBase& other) {
-        if (other.data != data) {
-            StringPoolEntry* d = other.data;
-            StringPool* pool = g_file_path_pool;
-            if (d != &pool->empty)
-                ++d->ref_count;
-            if (data != &pool->empty) {
-                if (--data->ref_count == 0)
-                    StringPool_Release(pool, data);
-            }
-            data = d;
-        }
-        return *this;
-    }
-    ~UnkMagnetPathId_b0086() {
-        if (StringPool* pool = g_file_path_pool) {
-            if (data && data != &pool->empty) {
-                if (--data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_file_path_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 // What a rumble is played from (the UnkRumbleParams of src/game/CRumbleComponent.cpp).
 struct UnkMagnetRumbleParams_b0086 {
-    UnkMagnetPathId_b0086 path;
+    UnkRumblePathId path;
     u64 field_0x8;
     u32 field_0x10;
     CVector3D field_0x14;
@@ -188,7 +152,7 @@ void fn_710091feb4(UnkMagnetSlidingBlock_b0086* self) {
 void CMagnetSlidingBlockComponent_StartLoopRumble(UnkMagnetSlidingBlock_b0086* self) {
     self->StopRumble();
     UnkMagnetRumbleParams_b0086 params;
-    params.path = g_unk_71727375f0;
+    params.path = reinterpret_cast<const UnkRumblePathId&>(g_unk_71727375f0);
     params.field_0x20[2] = 0.3f;
     params.field_0x10 = 0;
     self->rumble = fn_7100074354(RumbleManager(), reinterpret_cast<const UnkRumbleParams*>(&params));

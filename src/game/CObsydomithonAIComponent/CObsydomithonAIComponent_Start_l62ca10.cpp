@@ -5,14 +5,12 @@
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkReflStatics.h"
-#include "game/CAbilityGhostAura.h"
-#include "game/CAnimationComponent.h"
 #include "game/CObsydomithonAIComponent.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU55.h"
-#include "game_s2/UnkRefPtr.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -90,35 +88,6 @@ struct UnkOwner_l62ca10 {
     UnkCollisionContainer* collision;  // 0x2a0
 };
 
-// A callback registered with an animation track, which it refers to weakly.
-struct UnkTrackLink_l62ca10 {
-    u8 pad_0x0[0x8];
-    void* context;
-    void (*callback)();
-    UnkRefPtr track;  // 0x18: the track's weak handle
-
-    void SetCallback(void* object, void (*function)()) {
-        context = object;
-        callback = function;
-    }
-
-    // Unregisters from the track the link follows now.
-    void Disconnect() {
-        if (UnkRefObject* handle = track.ptr) {
-            if (UnkWeakTarget* target = static_cast<WeakHandle*>(handle)->target)
-                fn_710117b3f0(target, this);
-            ResetRef(&track.ptr);
-        }
-    }
-
-    // Follows `target` and registers with it.
-    void Connect(UnkWeakTarget* target) {
-        UnkWeakRef* ref = reinterpret_cast<UnkWeakRef*>(&track);
-        fn_7100316018(target, ref);
-        fn_710117b3e8(ref->handle ? ref->handle->target : nullptr, this);
-    }
-};
-
 struct UnkObsydomithonAI_l62ca10 {
     u8 pad_0x0[0x30];
     UnkOwner_l62ca10* owner;  // 0x30
@@ -127,7 +96,7 @@ struct UnkObsydomithonAI_l62ca10 {
     u8 pad_0x1220[0x15d0 - 0x1220];
     u8 field_0x15d0;
     u8 pad_0x15d1[0x14738 - 0x15d1];
-    UnkTrackLink_l62ca10 link;  // 0x14738
+    UnkAnimationLink link;  // 0x14738
     u8 field_0x14758;
     u8 pad_0x14759[3];
     f32 field_0x1475c;
@@ -154,11 +123,9 @@ void fn_710062ca10(UnkObsydomithonAI_l62ca10* self) {
     self->field_0x14760 = 0.0f;
 
     if (self->owner->animation) {
-        self->link.SetCallback(self, fn_710062fe50);
-        UnkWeakTarget* track = self->owner->animation;
-        self->link.Disconnect();
-        if (track)
-            self->link.Connect(track);
+        self->link.context = self;
+        self->link.callback = fn_710062fe50;
+        self->link.Attach(self->owner->animation);
         void* animation = self->owner->animation;
         mode.id = 2;
         mask.id = base::global::timeline::AllLayers().bits;

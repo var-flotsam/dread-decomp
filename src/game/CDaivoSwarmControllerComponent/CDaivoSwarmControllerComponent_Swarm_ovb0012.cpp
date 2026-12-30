@@ -12,6 +12,7 @@
 #include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/CRinkaUnitComponent.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkNavProbeResult.h"
 #include "game/UnkTU1161.h"
 #include "game/UnkVec3Result.h"
 #include "game/UnkZeroVec_b0012.h"
@@ -257,17 +258,6 @@ struct Result;
 
 struct UnkNavPoint_b0012;
 
-// fn_7100ebfa7c's result: no cell (0xffff), no side (0xff), points cleared.
-struct UnkNavResult_b0012 {
-    u16 cell;
-    u8 side;
-    UnkPlainPoint2D points[5];
-    f32 distance;
-    UnkNavResult_b0012()
-        : cell(0xffff), side(0xff),
-          points{{0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}}, distance(0.0f) {}
-};
-
 static inline UnkNavMeshManager* NavMeshManager() {
     UnkNavMeshManager* manager = g_unk_71726a4510;
     if (!manager) {
@@ -289,7 +279,7 @@ bool fn_71004e05d8(const UnkNavPoint_b0012* pos, const UnkNavPoint_b0012* dir, c
     UnkPlainPoint2D start(from->x, from->y);
     UnkPlainPoint2D end(x + start.x, y + start.y);
     UnkNavProbeSegment segment(start, end);
-    UnkNavResult_b0012 result;
+    UnkNavProbeResult result;
     return !fn_7100ebfa7c(NavMeshManager(), reinterpret_cast<const UnkSweep2D*>(&segment), reinterpret_cast<Result*>(&result),
                           40.0f, 0, -1.0f);
 }
