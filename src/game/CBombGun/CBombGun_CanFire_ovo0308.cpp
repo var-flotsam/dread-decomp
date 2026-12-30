@@ -12,6 +12,7 @@
 #include "game/CInventoryComponent.h"
 #include "game/CPrimaryGun.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBombLaying.h"
 #include "game/UnkBufferStringPool.h"
@@ -47,14 +48,9 @@ static inline UnkSubAreaGuiCache* GuiCache_ovb0266() {
     return cache;
 }
 
-struct UnkBombGunOwner_b0266 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct UnkBombGun_b0266 {
     u8 pad_0x0[0x18];
-    UnkBombGunOwner_b0266* owner;  // 0x18
+    UnkActor* owner;  // 0x18
 };
 
 struct UnkKraidAI_b0266 {
@@ -70,7 +66,7 @@ bool fn_7100830d38(UnkBombGun_b0266* self) {
     query.value = -1.0f;
     bool no_track = true;
     if (self->owner) {
-        if (UnkAnimationComponent* animation = self->owner->animation) {
+        if (UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220)) {
             fn_710117b08c(animation, &query);
             no_track = query.result == nullptr;
         }

@@ -10,6 +10,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CBlackboard.h"
 #include "game/CBossAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTypedValue.h"
@@ -44,25 +45,13 @@ struct UnkCentralUnitHit_l40484c {
 };
 static_assert(__builtin_offsetof(UnkCentralUnitHit_l40484c, damage) == 0xf8, "UnkCentralUnitHit_l40484c layout");
 
-struct UnkCentralUnitDamageOwner_l40484c {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44: the transform's translation column
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-    u8 pad_0x68[0x1b8];
-    void* field_0x220;
-};
-static_assert(__builtin_offsetof(UnkCentralUnitDamageOwner_l40484c, field_0x220) == 0x220, "layout");
-
-static inline base::math::CVector3D Pos(const UnkCentralUnitDamageOwner_l40484c* owner) {
-    return {owner->x, owner->y, owner->z};
+static inline base::math::CVector3D Pos(const UnkActor* owner) {
+    return {owner->field_0x44, owner->field_0x54, owner->field_0x64};
 }
 
 struct UnkCentralUnitDamageAI_l40484c {
     u8 pad_0x0[0x30];
-    UnkCentralUnitDamageOwner_l40484c* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x1260 - 0x38];
     CBlackboard blackboard;  // 0x1260
     u8 pad_0x1350[0x146c8 - 0x1350];

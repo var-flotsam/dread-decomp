@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CBigkranXSpitAttack.h"
+#include "game/UnkActor.h"
 
 using base::global::StrIdBase;
 
@@ -17,23 +18,16 @@ struct UnkSpitOwnerTarget {
     s32 field_0x14518;
 };
 
-struct UnkSpitOwner {
-    u8 pad_0x0[0x218];
-    UnkSpitOwnerState* field_0x218;
-    u8 pad_0x220[0x20];
-    UnkSpitOwnerTarget* field_0x240;
-};
-
 struct UnkSpitAttackIds {
     void* vtable;
-    UnkSpitOwner* field_0x8;
+    UnkActor* field_0x8;
 };
 
 const StrIdBase* CBigkranXSpitAttack_GetAttackInitAnimId(UnkSpitAttackIds* self) {
-    UnkSpitOwner* owner = self->field_0x8;
+    UnkActor* owner = self->field_0x8;
     if (owner) {
-        UnkSpitOwnerState* state = owner->field_0x218;
-        UnkSpitOwnerTarget* target = owner->field_0x240;
+        UnkSpitOwnerState* state = static_cast<UnkSpitOwnerState*>(owner->field_0x218);
+        UnkSpitOwnerTarget* target = static_cast<UnkSpitOwnerTarget*>(owner->field_0x240);
         if (state && target) {
             const StrIdBase* ids = g_unk_71726c2888;
             if (state->field_0x6f8 == 6 || state->field_0x6f8 == 1)

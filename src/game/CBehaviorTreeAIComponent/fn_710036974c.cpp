@@ -4,6 +4,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CBehaviorTreeAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
@@ -14,14 +15,9 @@ struct UnkStruct_710036974c_Msg {
     bool field_0x8;
 };
 
-struct UnkStruct_710036974c_Owner {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* field_0x220;
-};
-
 struct UnkStruct_710036974c {
     u8 pad_0x0[0x30];
-    UnkStruct_710036974c_Owner* field_0x30;
+    UnkActor* field_0x30;
     u8 pad_0x38[0x14674];
     f32 field_0x146ac;
 };
@@ -31,7 +27,7 @@ void fn_710110cc04(UnkStruct_710036974c* self, bool flag);
 
 u32 fn_710036974c(UnkStruct_710036974c* self, UnkStruct_710036974c_Msg* msg) {
     u32 r = CAIComponent_ResetTimeSinceLastFrozenUnlessMsgFlagSet(self, msg);
-    UnkAnimationComponent* ai = self->field_0x30->field_0x220;
+    UnkAnimationComponent* ai = static_cast<UnkAnimationComponent*>(self->field_0x30->field_0x220);
     bool is_track = ai && fn_710117b348(ai, fn_7100cf3508());
     if (msg->field_0x8) {
         if (is_track)

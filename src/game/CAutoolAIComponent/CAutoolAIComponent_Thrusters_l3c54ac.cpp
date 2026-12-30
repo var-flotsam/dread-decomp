@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCollisionComponent.h"
 #include "game/CFXComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU134.h"
 #include "types.h"
@@ -27,19 +28,9 @@ struct UnkAutoolMotion_l3c54ac {
     f32 y;  // 0x44
 };
 
-struct UnkAutoolOwner_l3c54ac {
-    u8 pad_0x0[0x218];
-    UnkAutoolMotion_l3c54ac* motion;  // 0x218
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x58];
-    UnkWorld* effects;  // 0x280
-    u8 pad_0x288[0x18];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
-
 struct UnkAutoolAI_l3c54ac {
     u8 pad_0x0[0x30];
-    UnkAutoolOwner_l3c54ac* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x1477c - 0x38];
     f32 speed;  // 0x1477c
 };
@@ -54,7 +45,7 @@ struct UnkAutoolThrusterTrack_l3c54ac {
 // thruster `which` (0 right, 1 left, 2 bottom) gets its collider stopped in mode 0 and started
 // otherwise, and its two effects: both off in mode 0, the second on in mode 1, the first on in mode 2.
 inline void AutoolSetThruster_l3c54ac(UnkAutoolAI_l3c54ac* self, u32 which, u32 mode) {
-    if (!self->owner->collision)
+    if (!self->owner->field_0x2a0)
         return;
     const CStrId* name = nullptr;
     u64 b = ~0ull;
@@ -78,11 +69,11 @@ inline void AutoolSetThruster_l3c54ac(UnkAutoolAI_l3c54ac* self, u32 which, u32 
     }
     u32 flags = 0x100;
     if (mode)
-        fn_71008635a4(self->owner->collision, name, &flags);
+        fn_71008635a4(self->owner->field_0x2a0, name, &flags);
     else
-        fn_7100863730(self->owner->collision, name, &flags);
-    UnkPart* first = fn_7101152b90(self->owner->effects, a);
-    UnkPart* second = fn_7101152b90(self->owner->effects, b);
+        fn_7100863730(self->owner->field_0x2a0, name, &flags);
+    UnkPart* first = fn_7101152b90(static_cast<UnkWorld*>(self->owner->field_0x280), a);
+    UnkPart* second = fn_7101152b90(static_cast<UnkWorld*>(self->owner->field_0x280), b);
     fn_7100146dac(reinterpret_cast<UnkSwitchObject*>(first), mode == 2);
     fn_7100146dac(reinterpret_cast<UnkSwitchObject*>(second), mode == 1);
 }
@@ -92,8 +83,8 @@ static inline u32 ThrusterMode(base::global::timeline::CTrack* track) {
 }
 
 void fn_71003c54ac(UnkAutoolAI_l3c54ac* self) {
-    UnkAutoolMotion_l3c54ac* motion = self->owner->motion;
-    UnkAnimationComponent* animation = self->owner->animation;
+    UnkAutoolMotion_l3c54ac* motion = static_cast<UnkAutoolMotion_l3c54ac*>(self->owner->field_0x218);
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!motion || !animation)
         return;
 

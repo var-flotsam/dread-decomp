@@ -6,6 +6,7 @@
 
 #include "base/global/CRntVector.h"
 #include "game/CDizzeanSwarmControllerComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkEntry_bbd.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkPointerArray_7100727c94.h"
@@ -23,11 +24,6 @@ struct UnkBillboardOwners_l727c94 {
     UnkPointerArray_7100727c94 list;
 };
 
-struct UnkBillboardActor_l727c94 {
-    u8 pad_0x0[0x2a0];
-    void* field_0x2a0;
-};
-
 struct UnkBillboardEntry_l727c94 {
     u8 pad_0x0[0x10];
     void* data;  // 0x10
@@ -37,7 +33,7 @@ struct UnkBillboardEntry_l727c94 {
 
 struct UnkBillboard_l727c94 {
     u8 pad_0x0[0x30];
-    UnkBillboardActor_l727c94* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x10];
     u32 id[2];  // 0x48
     UnkEntry_bbd* entries;  // 0x50

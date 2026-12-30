@@ -7,6 +7,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CAutsniperAIComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimTreeNodeMap.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkEffectParams_b0117.h"
@@ -155,14 +156,6 @@ struct UnkAutsniperShape_l3da7a4 {
     virtual base::math::Vector3 vf_0x360();
 };
 
-struct UnkAutsniperOwner_l3da7a4 {
-    u8 pad_0x0[0x1f0];
-    ReflectedObject* movement;  // 0x1f0
-    u8 pad_0x1f8[0x218 - 0x1f8];
-    UnkAutsniperShape_l3da7a4* shape;  // 0x218
-    UnkActorTarget* animation;         // 0x220
-};
-
 struct UnkAutsniperBlend_l3da7a4 {
     void* params;                 // 0x0
     UnkCallback_l3da7a4 on_change;  // 0x8
@@ -201,7 +194,7 @@ struct UnkAnimationLink_l3da7a4 {
 
 struct UnkAutsniperAI_l3da7a4 {
     u8 pad_0x0[0x30];
-    UnkAutsniperOwner_l3da7a4* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x62 - 0x38];
     bool field_0x62;
     u8 pad_0x63[0x27230 - 0x63];
@@ -233,9 +226,9 @@ void fn_71003da7a4(UnkAutsniperAI_l3da7a4* self) {
     fn_7100369650(reinterpret_cast<char*>(self));
     fn_71003daa70(reinterpret_cast<UnkAutsniperAI_l3daa70*>(self), true);
     // The shape's extent, asked for and not used.
-    base::math::Vector3 extent = self->owner->shape->vf_0x360();
+    base::math::Vector3 extent = static_cast<UnkAutsniperShape_l3da7a4*>(self->owner->field_0x218)->vf_0x360();
 
-    ReflectedObject* movement = self->owner->movement;
+    ReflectedObject* movement = static_cast<ReflectedObject*>(self->owner->field_0x1f0);
     if (movement)
         movement = fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()) ? movement : nullptr;
 
@@ -264,13 +257,13 @@ void fn_71003da7a4(UnkAutsniperAI_l3da7a4* self) {
     self->blend.state = 0;
     self->blend.field_0x18 = false;
 
-    if (UnkActorTarget* animation = self->owner->animation) {
+    if (UnkActorTarget* animation = static_cast<UnkActorTarget*>(self->owner->field_0x220)) {
         fn_7101178e08(animation, 11, false, false, -1.0f);
         fn_710117662c(animation, 6, 0, true, true, -1.0f);
         ForwardToLayer(reinterpret_cast<UnkAnimation_l3da7a4*>(animation), self->blend.weight);
 
         self->link.SetCallback(self, reinterpret_cast<void*>(fn_71003db714));
-        UnkWeakTarget* track = reinterpret_cast<UnkWeakTarget*>(self->owner->animation);
+        UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
         self->link.Disconnect();
         if (track)
             self->link.Connect(track);

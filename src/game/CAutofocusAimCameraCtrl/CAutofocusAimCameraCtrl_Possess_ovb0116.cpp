@@ -21,6 +21,7 @@
 #include "game/CAutsharpAIComponent.h"
 #include "game/CCameraCtrl.h"
 #include "game/GetHighestCentralUnitValueAndId.h"
+#include "game/UnkActor.h"
 #include "game/UnkEmmyRegistry_b55.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
@@ -60,11 +61,6 @@ struct UnkAutofocusTunable_afc {
 
 struct UnkEmmyActor_afc;
 void fn_7100540810(UnkEmmyActor_afc* actor, bool on);
-
-struct UnkPlayerAim_afc {
-    u8 pad_0x0[0x2b0];
-    char* aim;  // 0x2b0
-};
 
 struct UnkAutofocusDef_afc {
     u8 pad_0x0[0xb4];
@@ -139,15 +135,16 @@ void CAutofocusAimCameraCtrl_OnPossess(UnkAutofocusCtrl_afc* self, UnkAutofocusA
     self->pending = false;
     self->field_0x230 = 0;
     fn_71010ed98c(reinterpret_cast<UnkFixedCamera_fc*>(self), reinterpret_cast<UnkArg_fc*>(arg), 1);
-    UnkPlayerAim_afc* player = reinterpret_cast<UnkPlayerAim_afc*>(fn_7100dec788(g_unk_7101d47310));
-    if (player && player->aim) {
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (player && player->field_0x2b0) {
         const UnkAimColours_afc* t = reinterpret_cast<const UnkAimColours_afc*>(&g_tunable_aim);
         UnkColour_afc lock_inner(t->lock_inner, 1.0f);
         UnkColour_afc lock_outer(t->lock_outer, 0.5f);
         UnkColour_afc aim_inner(t->aim_inner, 1.0f);
         UnkColour_afc aim_outer(t->aim_outer, 0.5f);
-        fn_71003440dc(player->aim, 1, reinterpret_cast<char*>(&lock_inner), reinterpret_cast<char*>(&lock_outer),
-                      reinterpret_cast<char*>(&aim_inner), reinterpret_cast<char*>(&aim_outer));
+        fn_71003440dc(static_cast<char*>(player->field_0x2b0), 1, reinterpret_cast<char*>(&lock_inner),
+                      reinterpret_cast<char*>(&lock_outer), reinterpret_cast<char*>(&aim_inner),
+                      reinterpret_cast<char*>(&aim_outer));
     }
     const UnkAutofocusTunable_afc* tunable = reinterpret_cast<const UnkAutofocusTunable_afc*>(&g_tunable_autofocus_aim_camera_ctrl);
     fn_7100ddbabc(Registry_afc(), 1, tunable->field_0x48);
@@ -162,10 +159,10 @@ void CAutofocusAimCameraCtrl_OnUnPossess(UnkAutofocusCtrl_afc* self) {
     self->field_0x218 = 0;
     self->field_0x210 = 0;
     fn_710021a0b4(g_unk_7101d47300, &g_unk_710164a910, &g_unk_7101a6cfe8);
-    UnkPlayerAim_afc* player = reinterpret_cast<UnkPlayerAim_afc*>(fn_7100dec788(g_unk_7101d47310));
-    if (player && player->aim) {
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (player && player->field_0x2b0) {
         char* neutral = reinterpret_cast<char*>(const_cast<base::math::CVector4D*>(&g_unk_71016477b4));
-        fn_71003440dc(player->aim, 0, neutral, neutral, neutral, neutral);
+        fn_71003440dc(static_cast<char*>(player->field_0x2b0), 0, neutral, neutral, neutral, neutral);
     }
     fn_7100ddbb7c(Registry_afc(), 1);
 }

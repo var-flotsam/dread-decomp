@@ -7,6 +7,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/CBehaviorTreeAIComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -73,16 +74,9 @@ struct UnkBehaviorTreeNamer_l3697f0 {
     virtual CStrId vf_0x1d0();
 };
 
-struct UnkBehaviorTreeOwner_l3697f0 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-    u8 pad_0x228[0x240 - 0x228];
-    UnkBehaviorTreeNamer_l3697f0* field_0x240;
-};
-
 struct UnkBehaviorTreeAI_l3697f0 {
     u8 pad_0x0[0x30];
-    UnkBehaviorTreeOwner_l3697f0* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x146b0 - 0x38];
     bool sent;
 };
@@ -93,8 +87,10 @@ void fn_71003697f0(UnkStruct_710036974c* component) {
     if (self->sent)
         return;
     void* target = self->owner->field_0x220;
-    if (self->owner->field_0x240 && !(self->owner->field_0x240->vf_0x1d0() == base::global::CStrId::Empty())) {
-        CStrId name = self->owner->field_0x240->vf_0x1d0();
+    if (self->owner->field_0x240 &&
+        !(static_cast<UnkBehaviorTreeNamer_l3697f0*>(self->owner->field_0x240)->vf_0x1d0() ==
+          base::global::CStrId::Empty())) {
+        CStrId name = static_cast<UnkBehaviorTreeNamer_l3697f0*>(self->owner->field_0x240)->vf_0x1d0();
         u64 hash = name.data->Key();
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 1;
