@@ -36,7 +36,7 @@ state), whose registers or order differ.
 
 | Type | What it is | Source |
 |---|---|---|
-| `CSamusMagnetGloveMovementState` | movement state 13; the number is proven (`fn_71009a6104`); the object is made by `fn_71009a610c` (vtable 0x7101a87520), not proved yet | `src/lifted/lifted_09a.cpp`, `fn_71009a610c.cpp` |
+| `CSamusMagnetGloveMovementState` | movement state 13; the number is proven (`fn_71009a6104`); the object is made by `fn_71009a610c` (vtable 0x7101a87520) | `src/lifted/lifted_09a.cpp`, `fn_71009a610c.cpp` |
 | `CSamusMagnetGloveMovementState::CParams` | the request to enter it (0xa8 bytes, vtable 0x7101a874f0): surface kind +0x48, hang point +0x4c, direction into the surface +0x58 (straight up for a 45° ceiling), edge +0x64, entity +0x80, collider +0x88 | `FindSurface_l9a64cc.cpp` fills it |
 | `ESurfaceType` | `WALL` 0, `CEILING` 1, `CEILING_45` 2 (the game's own names) | `include/reflected/`, `data/reflection_enum_values.csv` |
 | `CTunableSamusMagnetGloveMovementState` | 17 tunables, "Values" below | `src/reflection/CSamusMagnetGloveMovementState_CParams.cpp` |
