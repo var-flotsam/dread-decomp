@@ -11,6 +11,7 @@
 #include "game/CWaterPlatformUsableComponent.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkGameBlackboard.h"
+#include "game/UnkKeyedValsFindProperty.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU315.h"
@@ -32,34 +33,12 @@ struct UnkWaterPlatformOwner_laa6c2c {
     void* animation;  // 0x220
 };
 
-// A table of values keyed by property name.
-struct UnkWaterPlatformTable_laa6c2c {
-    CGameBBPropID* values;
-    u64* keys;
-    u32 count;
-
-    // The value stored under `property`'s name (one past the end when there is none).
-    CGameBBPropID* Find(const UnkProperty& property) {
-        u64 index = 0;
-        u32 n = count;
-        if (n) {
-            u64* k = keys;
-            u64 key = (u64)property.name.data;
-            for (; index != n; ++index) {
-                if (k[index] == key)
-                    break;
-            }
-        }
-        return &values[index];
-    }
-};
-
 struct UnkWaterPlatform_laa6c2c {
     void** vtable;
     u8 pad_0x8[0x28];
     UnkWaterPlatformOwner_laa6c2c* owner;  // 0x30
     u8 pad_0x38[0x4d0 - 0x38];
-    UnkWaterPlatformTable_laa6c2c properties;  // 0x4d0
+    UnkKeyedVals<CGameBBPropID> properties;  // 0x4d0
     u8 pad_0x4e8[0x568 - 0x4e8];
     UnkTimedCurve curve;  // 0x568
     u8 pad_0x5b8[0x5c5 - 0x5b8];
@@ -97,7 +76,8 @@ void fn_7100aa6c2c(UnkWaterPlatform_laa6c2c* self, CBlackboard* blackboard) {
     Ease(&self->curve, 0.0f, 0.2f, 0.0f, CRntString(g_empty_text));
     bool completed = false;
     bool found = fn_710006d11c(
-        section, &self->properties.Find(*reinterpret_cast<UnkProperty*>(g_unk_7172753170))->id, &completed);
+        section, &FindByPropertyName(self->properties, *reinterpret_cast<UnkProperty*>(g_unk_7172753170))->id,
+        &completed);
     if (completed && found) {
         self->used = true;
         UnkSendAction(self->owner->animation, 0x9923746b468b51e5, 0x94b6e812cbf3fb75, 2, g_action_blend_time_zero,

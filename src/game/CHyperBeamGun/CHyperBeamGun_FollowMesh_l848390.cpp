@@ -12,9 +12,11 @@
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkNavMeshPoint_b0252.h"
+#include "game/UnkNavProbeResult.h"
 #include "game/UnkPointers_7100848f74.h"
 #include "game/UnkTU362.h"
 #include "game/UnkTU363.h"
+#include "game/logic/collision/UnkCollisionShape_7100848390.h"
 #include "game/malloc.h"
 #include "game/navmesh/CNavMesh.h"
 #include "types.h"
@@ -35,20 +37,6 @@ f32 fn_7100287748(UnkNavMeshPoint_b0252* self, UnkNavMesh* mesh);
 
 struct UnkBeamLeg_l848f74;
 using UnkBeamLegs_l848f74 = base::global::CRntVector<UnkBeamLeg_l848f74>;
-
-struct UnkBeamTarget_l848f74 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual bool vf_0x50(const CVector2D& point);  // whether the beam may pass the point
-};
 
 // One step of the walk (CHyperBeamGun_Walk_l848f74.cpp).
 struct UnkBeamWalk_l848f74;
@@ -80,17 +68,6 @@ struct UnkBeamSweep_l848390 {
         : start(hit.position.x + hit.normal.x, hit.position.y + hit.normal.y),
           end(hit.position.x - hit.normal.x, hit.position.y - hit.normal.y),
           delta(end.x - start.x, end.y - start.y) {}
-};
-
-// fn_7100ebfa7c's result: no cell (0xffff), no side (0xff), points cleared.
-struct UnkBeamSweepResult_l848390 {
-    u16 cell;
-    u8 side;
-    UnkPlainPoint2D points[5];
-    f32 distance;
-    UnkBeamSweepResult_l848390()
-        : cell(0xffff), side(0xff),
-          points{{0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}}, distance(0.0f) {}
 };
 
 // A segment and its length, measured on demand: UnkSegment2D without its last word, which the constructor leaves
@@ -235,7 +212,7 @@ static inline UnkBeamMeshCursor_l848390 WalkMesh_l848390(UnkNavMesh* mesh, const
 
 f32 fn_7100848390(UnkShape* shape, const UnkBeamHit_l847740* from, const UnkBeamHit_l847740* to,
                   UnkHyperBeamEntries_ovb0127* path) {
-    UnkBeamTarget_l848f74* target = reinterpret_cast<UnkBeamTarget_l848f74*>(shape);
+    UnkCollisionShape_7100848390* target = reinterpret_cast<UnkCollisionShape_7100848390*>(shape);
     UnkBeamLegs_l848f74* legs = reinterpret_cast<UnkBeamLegs_l848f74*>(path);
     f32 length = -1.0f;
     UnkNavMesh* mesh = NavMeshManager_l848390()->navmesh;
@@ -245,9 +222,9 @@ f32 fn_7100848390(UnkShape* shape, const UnkBeamHit_l847740* from, const UnkBeam
     const UnkBeamContact_l848390& to_contact = reinterpret_cast<const UnkBeamHit_l848390*>(to)->contact;
     const UnkBeamContact_l848390& from_contact = reinterpret_cast<const UnkBeamHit_l848390*>(from)->contact;
     UnkBeamSweep_l848390 from_sweep(from_contact);
-    UnkBeamSweepResult_l848390 from_result;
+    UnkNavProbeResult from_result;
     UnkBeamSweep_l848390 to_sweep(to_contact);
-    UnkBeamSweepResult_l848390 to_result;
+    UnkNavProbeResult to_result;
     if (fn_7100ebfa7c(NavMeshManager_l848390(), reinterpret_cast<const UnkSweep2D*>(&from_sweep),
                       reinterpret_cast<Result*>(&from_result), 0.0f, 0, -1.0f) &&
         fn_7100ebfa7c(NavMeshManager_l848390(), reinterpret_cast<const UnkSweep2D*>(&to_sweep),
@@ -270,7 +247,8 @@ f32 fn_7100848390(UnkShape* shape, const UnkBeamHit_l847740* from, const UnkBeam
         WalkMesh_l848390(mesh, start, fn_7100287748(reinterpret_cast<UnkNavMeshPoint_b0252*>(&start), mesh), direction, CVector2D{45.0f, 45.0f}, 0,
                          // The walk's state, all by reference (`goal`: the side the walk ends at and the point on it).
                          UnkPointers_7100848f74{reinterpret_cast<const bool*>(&direction), legs, &length,
-                                                reinterpret_cast<const UnkNavMeshHit*>(&goal), &last, target,
+                                                reinterpret_cast<const UnkNavMeshHit*>(&goal), &last,
+                                                reinterpret_cast<UnkBeamTarget_l848f74*>(target),
                                                 &budget});
     }
     return length;

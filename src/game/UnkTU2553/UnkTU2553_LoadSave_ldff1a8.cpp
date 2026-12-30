@@ -13,11 +13,11 @@
 #include "base/global/StringPoolInternals.h"
 #include "game/CBlackboard.h"
 #include "game/CBossAIComponent.h"
-#include "game/UnkClearedPtrList.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkPtrList.h"
 #include "game/UnkPtrListNode.h"
+#include "game/UnkScenarioLoadEntry.h"
 #include "game/UnkString_7100fc7c7c.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
@@ -60,22 +60,7 @@ struct UnkGameManagerSave_ldff1a8 {
 static_assert(__builtin_offsetof(UnkGameManagerSave_ldff1a8, field_0x7f0) == 0x7f0, "layout");
 static_assert(__builtin_offsetof(UnkGameManagerSave_ldff1a8, field_0xd40) == 0xd40, "layout");
 
-// The load request (src/game/UnkScenarioLoadRequest.cpp) and its entries.
-struct UnkScenarioLoadEntry {
-    CRntString scenario;            // 0x0
-    CRntString name;                // 0x30
-    CRntString project;             // 0x60
-    CRntString s2;                  // 0x90
-    CRntString s3;                  // 0xc0
-    UnkClearedPtrList blackboards;  // 0xf0
-    CRntString c;                   // 0x120
-    u8 unk_0x150[0x88];
-    CRntString field_0x1d8;
-
-    inline ~UnkScenarioLoadEntry() {}
-};
-static_assert(sizeof(UnkScenarioLoadEntry) == 0x208, "UnkScenarioLoadEntry placeholder layout");
-
+// The load request (src/game/UnkScenarioLoadRequest.cpp).
 struct UnkLoadRequest_ldff1a8 {
     u32 kind;
     bool flag;

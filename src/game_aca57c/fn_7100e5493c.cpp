@@ -10,34 +10,9 @@
 #include "base/UnkCollectionIter.h"
 #include "base/UnkFreedVectorPair.h"
 #include "base/global/CRntVector.h"
-#include "game/UnkPart48.h"
+#include "game/UnkRecord60_7100e5493c.h"
 #include "game/UnkTU2563.h"
-#include "game/UnkTU83.h"
-#include "game/UnkU16Array.h"
 #include "types.h"
-
-inline UnkPart48::UnkPart48(const UnkPart48& other) { fn_71000cbae4(this, &other); }
-
-struct UnkRecord60_7100e5493c {
-    UnkPart48 field_0x0;
-    UnkU16Array field_0x28;
-    // Floats (a bounds' minimum and maximum, by the defaults), copied as words.
-    u32 field_0x50 = 0x7f7fffff;  // FLT_MAX
-    u32 field_0x54 = 0x7f7fffff;
-    u32 field_0x58 = 0xff7fffff;  // -FLT_MAX
-    u32 field_0x5c = 0xff7fffff;
-
-    UnkRecord60_7100e5493c() = default;
-
-    UnkRecord60_7100e5493c(const UnkRecord60_7100e5493c& other)
-        : field_0x0(other.field_0x0), field_0x28(other.field_0x28), field_0x50(other.field_0x50),
-          field_0x54(other.field_0x54), field_0x58(other.field_0x58), field_0x5c(other.field_0x5c) {}
-    UnkRecord60_7100e5493c(UnkRecord60_7100e5493c&& other)
-        : field_0x0(static_cast<UnkPart48&&>(other.field_0x0)),
-          field_0x28(static_cast<UnkU16Array&&>(other.field_0x28)), field_0x50(other.field_0x50),
-          field_0x54(other.field_0x54), field_0x58(other.field_0x58), field_0x5c(other.field_0x5c) {}
-};
-static_assert(sizeof(UnkRecord60_7100e5493c) == 0x60, "UnkRecord60_7100e5493c layout");
 
 struct UnkRecord60Array {
     UnkRecord60_7100e5493c* data;

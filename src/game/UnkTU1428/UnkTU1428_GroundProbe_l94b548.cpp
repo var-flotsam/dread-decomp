@@ -7,7 +7,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
-#include "game/UnkHandleRef_lc77fec.h"
+#include "game/UnkCollisionHit_7100977e50.h"
 #include "game/UnkTU1428.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkXformNode.h"
@@ -24,17 +24,6 @@ using base::math::CVector3D;
 struct UnkCharacterMovement;
 struct UnkCollisionHit;
 struct UnkMorphBall_eb64;
-
-// The collision hit fn_7100977e50 fills in (0x48 bytes).
-struct UnkProbeHit_l94b548 {
-    UnkHandleRef_lc77fec object;
-    UnkHandleRef_lc77fec field_0x8;
-    s32 id;
-    f32 values[12];
-
-    UnkProbeHit_l94b548() : id(-1), values() {}
-};
-static_assert(sizeof(UnkProbeHit_l94b548) == 0x48, "layout");
 
 struct UnkMorphBallTuning_l94b548 {
     u8 pad_0x0[0x98];
@@ -77,8 +66,8 @@ struct UnkMorphBall_l94b548 {
     UnkCharacterMovement* vf_0x2a8() {
         return reinterpret_cast<UnkCharacterMovement* (*)(UnkMorphBall_l94b548*)>(vtable[0x2a8 / 8])(this);
     }
-    void vf_0x218(UnkProbeHit_l94b548* hit) {
-        reinterpret_cast<void (*)(UnkMorphBall_l94b548*, UnkProbeHit_l94b548*)>(vtable[0x218 / 8])(this, hit);
+    void vf_0x218(UnkCollisionHit_7100977e50* hit) {
+        reinterpret_cast<void (*)(UnkMorphBall_l94b548*, UnkCollisionHit_7100977e50*)>(vtable[0x218 / 8])(this, hit);
     }
 };
 
@@ -89,7 +78,7 @@ void fn_710094b548(UnkMorphBall_l94b548* self, UnkOther_l94b548* other, s32 kind
     if (kind == 2 && (self->mask & other->vf_0x58()))
         return;
 
-    UnkProbeHit_l94b548 hit;
+    UnkCollisionHit_7100977e50 hit;
     bool alive = self->field_0x178 && self->field_0x178->target;
     base::math::Vector3 dir = alive ? self->field_0x198 : base::math::Vector3(0.0f, -1.0f, 0.0f);
     bool found;
@@ -107,7 +96,7 @@ void fn_710094b548(UnkMorphBall_l94b548* self, UnkOther_l94b548* other, s32 kind
         u64 result = 0;
         if (!fn_71010d9638(reinterpret_cast<UnkMove_b152*>(self), reinterpret_cast<UnkHitInfo_b152*>(&hit),
                            &result)) {
-            self->field_0x2540 = !hit.object.Target();
+            self->field_0x2540 = !hit.field_0x0.Target();
             self->field_0x2438 = -1;
             self->vf_0x218(&hit);
             return;
@@ -115,8 +104,8 @@ void fn_710094b548(UnkMorphBall_l94b548* self, UnkOther_l94b548* other, s32 kind
     }
     self->field_0x2540 = true;
     {
-        UnkProbeHit_l94b548 none;
-        fn_710097a664(self, &none);
+        UnkCollisionHit_7100977e50 none;
+        fn_710097a664(self, reinterpret_cast<UnkProbeHit_l94b548*>(&none));
     }
     fn_710093ed64(reinterpret_cast<UnkMorphBall_eb64*>(self));
 }

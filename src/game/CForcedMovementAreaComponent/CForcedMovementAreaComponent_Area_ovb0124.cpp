@@ -22,14 +22,14 @@
 #include "game/CChozoCommanderSentenceSphereAttack.h"
 #include "game/CForcedMovementAreaComponent.h"
 #include "game/UnkActor.h"
-#include "game/UnkBallHitRef_l5cf2e8.h"
+#include "game/UnkActorTranslation.h"
+#include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkBvhBox.h"
 #include "game/UnkColliderBounds.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkEntityPositionWords.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkSubAreaListenerSets.h"
 #include "game/UnkTU0.h"
@@ -425,26 +425,10 @@ struct UnkTree;
 struct UnkShape;
 struct UnkMtx44;
 
-struct UnkAreaCollisionHit_ovb0124 {
-    UnkBallHitRef_l5cf2e8 object;
-    UnkBallHitRef_l5cf2e8 field_0x8;
-    s32 id;
-    UnkHitVec_l64b884 point;
-    UnkHitVec_l64b884 field_0x20;
-    UnkHitVec_l64b884 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkAreaCollisionHit_ovb0124()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-
 // A hit query from a point (as in game/UnkNearestHitQuery.h).
 struct UnkAreaHitQuery_ovb0124 {
     void** vtable;
-    UnkAreaCollisionHit_ovb0124 hit;
+    UnkBallHit_l5cf2e8 hit;
     bool field_0x50;
     u32 field_0x54;
     base::math::Vector3 origin;
@@ -459,20 +443,9 @@ struct UnkAreaHitQuery_ovb0124 {
     ~UnkAreaHitQuery_ovb0124() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
-struct UnkAreaPosOwner_ovb0124 {
-    u8 pad_0x0[0x44];
-    f32 x;
-    u8 pad_0x48[0xc];
-    f32 y;
-    u8 pad_0x58[0xc];
-    f32 z;
-
-    base::math::Vector3 Position() const { return base::math::Vector3(x, y, z); }
-};
-
 struct UnkForcedAreaQuery_ovb0124 {
     u8 pad_0x0[0x18];
-    UnkAreaPosOwner_ovb0124* owner;  // 0x18
+    UnkActor* owner;  // 0x18
 };
 
 struct UnkAreaShaped_ovb0124 {
@@ -483,8 +456,8 @@ struct UnkAreaShaped_ovb0124 {
 bool CForcedMovementAreaComponent_QueryNamedColliderHit(UnkForcedAreaQuery_ovb0124* self, const CStrId* name) {
     UnkGameManagerSub_0x608* scenario = g_unk_7101d47310->field_0x608;
     UnkTree* tree = scenario ? static_cast<UnkTree*>(scenario->field_0x820) : nullptr;
-    UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(self->owner->Position());
-    UnkAreaHitQuery_ovb0124 query(self->owner->Position());
+    UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(ActorTranslation(self->owner));
+    UnkAreaHitQuery_ovb0124 query(ActorTranslation(self->owner));
     void* object = fn_710043acb4(self->owner);
     if (!object)
         return false;

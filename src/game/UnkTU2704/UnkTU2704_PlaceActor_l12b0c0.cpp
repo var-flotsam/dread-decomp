@@ -12,10 +12,12 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkBallHitRef_l5cf2e8.h"
+#include "game/UnkCharacterMovementSlots.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2704.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
+#include "reflected/CCharacterMovement.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -68,16 +70,6 @@ struct UnkProbeHit_l12b0c0 {
 };
 static_assert(sizeof(UnkProbeHit_l12b0c0) == 0x48, "layout");
 
-struct UnkSpawnMovement_l12b0c0 {
-    void** vtable;
-    u8 pad_0x8[0x3d0 - 0x8];
-    u32 collision_mask;  // 0x3d0
-
-    UnkCharacterMovement* vf_0x2a8() {
-        return reinterpret_cast<UnkCharacterMovement* (*)(UnkSpawnMovement_l12b0c0*)>(vtable[0x2a8 / 8])(this);
-    }
-};
-
 struct UnkSpawnAIClass_l12b0c0 : ReflectedObject {
     u8 pad_0x8[0xec - 0x8];
     s32 field_0xec;
@@ -101,7 +93,7 @@ struct UnkSpawnActor_l12b0c0 {
     UnkSpawnMover_l12b0c0* mover;  // 0x1f0
     UnkFlagged* shape;             // 0x1f8
     u8 pad_0x200[0x18];
-    UnkSpawnMovement_l12b0c0* movement;  // 0x218
+    CCharacterMovement* movement;  // 0x218
     u8 pad_0x220[0x20];
     UnkSpawnAI_l12b0c0* ai;  // 0x240
 
@@ -148,9 +140,9 @@ static inline bool ProbesAround(UnkSpawnActor_l12b0c0* actor) {
     return ai_class && ai_class->field_0xec == 2;
 }
 
-static inline bool Probe(UnkSpawnMovement_l12b0c0* movement, f32 reach, const Vector3& from, UnkProbeHit_l12b0c0* hit,
+static inline bool Probe(CCharacterMovement* movement, f32 reach, const Vector3& from, UnkProbeHit_l12b0c0* hit,
                          const CVector3D* direction) {
-    return fn_7100977e50(movement->vf_0x2a8(), 1.0f, reach, 3.40282347e+38f, 0.0f, movement->collision_mask,
+    return fn_7100977e50(CallSlot0x2a8(movement), 1.0f, reach, 3.40282347e+38f, 0.0f, movement->ground_mask,
                          reinterpret_cast<const CVector3D*>(&from), nullptr, reinterpret_cast<UnkCollisionHit*>(hit),
                          direction);
 }
@@ -168,7 +160,7 @@ void fn_710112b0c0(CSpawnPointComponent* component, UnkActor* spawned) {
         position = reinterpret_cast<const Vector3&>(static_cast<const UnkGroundPoint&>(
             fn_7100d7b540(reinterpret_cast<UnkGroundEntity*>(actor), reinterpret_cast<const UnkGroundPoint*>(&position))));
 
-    UnkSpawnMovement_l12b0c0* movement;
+    CCharacterMovement* movement;
     if (self->align_to_ground && (movement = actor->movement) && fn_71010c8f4c(reinterpret_cast<char*>(movement))) {
         UnkProbeHit_l12b0c0 hit;
         bool found = false;
@@ -177,9 +169,9 @@ void fn_710112b0c0(CSpawnPointComponent* component, UnkActor* spawned) {
                     Probe(movement, 50.0f, spawn_position, &hit, &g_unk_710164cf94) ||
                     Probe(movement, 50.0f, spawn_position, &hit, &g_unk_710164cfa0) ||
                     Probe(movement, 50.0f, spawn_position, &hit, &g_unk_710164cfac);
-        } else if (movement->vf_0x2a8()) {
-            UnkCharacterMovement* character = movement->vf_0x2a8();
-            u32 mask = movement->collision_mask;
+        } else if (CallSlot0x2a8(movement)) {
+            UnkCharacterMovement* character = CallSlot0x2a8(movement);
+            u32 mask = movement->ground_mask;
             f32 height = fn_7100977bec(reinterpret_cast<UnkFlagged*>(movement));
             Vector3 from(spawn_position.x - height * 0.0f, spawn_position.y - height * -1.0f,
                          spawn_position.z - height * 0.0f);

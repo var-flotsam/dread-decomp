@@ -2,24 +2,13 @@
 // vertices and the triangle indices, rebased onto the vertices already there, to two arrays.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
-#include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "types.h"
 
 using base::global::CRntVector;
-using base::math::CVector2D;
-using base::math::CVector3D;
 using base::math::Vector3;
 
-// The caller's view of the vertex array (src/game/UnkTU2563/UnkTU2563_Records_ovb0223.cpp).
-struct UnkBoundsRec_b0223 {
-    CVector3D* points;  // 0x0
-    u32 count;          // 0x8
-    u8 unk_0xc[0x1c];
-    u8 field_0x28[0x28];
-    CVector2D min;  // 0x50
-    CVector2D max;  // 0x58
-};
+struct UnkBoundsRec_b0223;
 
 // A polygon of the list (0x48 bytes).
 struct UnkPolygonShape {
