@@ -22,6 +22,7 @@
 #include "game/CComponent.h"
 #include "game/AnimTime.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkCountedDeferredWalk_710117ecb0.h"
 #include "game/UnkFlags_7101176ea8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiRoot.h"
@@ -725,12 +726,6 @@ f32 fn_710117a994(UnkAnimComponent_a994* self, const UnkAnimTiming* timing, f32 
 
 // ---- Events -----------------------------------------------------------------------------------
 
-// A walk over the component's listeners (+0x438); ending the last one applies the changes made
-// meanwhile (fn_710117ecb0).
-struct UnkAnimListenersWalk : base::UnkCountedDeferredWalk<void> {
-    using UnkCountedDeferredWalk::UnkCountedDeferredWalk;
-    ~UnkAnimListenersWalk() { fn_710117ecb0(this); }
-};
 struct UnkPairOwner;
 struct UnkValueSource;
 
@@ -794,7 +789,7 @@ void fn_710117a4a4(UnkAnimComponent_a4a4* self, UnkAnimSource* source, UnkAnimEv
         return;
     UnkAnimEventMsg msg(event->data,
                         *reinterpret_cast<CStrId*>(fn_71002dba48(reinterpret_cast<UnkPairOwner*>(source))));
-    UnkAnimListenersWalk walk(&self->listeners);
+    UnkCountedDeferredWalk_710117ecb0 walk(&self->listeners);
     void** end = self->listeners.items.data + self->listeners.items.count;
     for (void** it = self->listeners.items.data; it != end; ++it) {
         UnkAnimListener* listener = static_cast<UnkAnimListener*>(*it);

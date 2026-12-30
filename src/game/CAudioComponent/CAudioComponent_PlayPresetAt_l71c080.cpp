@@ -8,7 +8,6 @@
 #include "base/core/CAsset.h"
 #include "base/core/CAssetLink.h"
 #include "base/global/CFilePathStrId.h"
-#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -20,6 +19,7 @@
 #include "game/UnkAudioElementArray_710071c080.h"
 #include "game/UnkBlock_71010247e4.h"
 #include "game/UnkCopiedAssetRef.h"
+#include "game/UnkDictionary_710071e27c.h"
 #include "game/UnkElement_710071e27c.h"
 #include "game/UnkFadeRamp.h"
 #include "game/UnkGameManager.h"
@@ -132,39 +132,6 @@ struct UnkAudioLinks_l71c080 {
     }
 };
 
-// The fades by preset: the time since it last played, the volume and the ramp the volume follows.
-struct UnkFades_l71c080 : base::global::CRntSmallDictionary<const base::core::CAsset*, UnkElement_710071e27c> {
-    void Reserve(u32 new_capacity) {
-        if (count >= new_capacity)
-            return;
-        UnkElement_710071e27c* new_values = static_cast<UnkElement_710071e27c*>(
-            allocator->Allocate((u64)new_capacity * sizeof(UnkElement_710071e27c), 8, flags));
-        const base::core::CAsset** new_keys = static_cast<const base::core::CAsset**>(
-            allocator->Allocate((u64)new_capacity * sizeof(const base::core::CAsset*), 8, flags));
-        if (UnkElement_710071e27c* src = values) {
-            UnkElement_710071e27c* dst = new_values;
-            for (u32 i = 0; i < count; ++i, ++src, ++dst)
-                new (dst) UnkElement_710071e27c(*src);
-            allocator->Free(values);
-        }
-        if (keys) {
-            __builtin_memcpy(new_keys, keys, (u64)count * sizeof(const base::core::CAsset*));
-            allocator->Free(keys);
-        }
-        values = new_values;
-        keys = new_keys;
-        capacity = new_capacity;
-    }
-
-    void Add(const base::core::CAsset* key, const UnkElement_710071e27c& value) {
-        if (count == capacity)
-            Reserve(count + step);
-        keys[count] = key;
-        values[count] = value;
-        ++count;
-    }
-};
-
 inline bool IsNear_l71c080(f32 a, f32 b) {
     f32 low = a - 1e-5f;
     f32 high = a + 1e-5f;
@@ -180,7 +147,8 @@ struct UnkAudio_l71c080 {
     void* field_0x40;             // the vtable of its sound callback
     UnkAudioElementArray_710071c080 slots;  // 0x48
     UnkAudioLinks_l71c080 links;  // 0x70
-    UnkFades_l71c080 fades;       // 0x98
+    // 0x98: the fades by preset: the time since it last played, the volume and the ramp the volume follows
+    UnkDictionary_710071e27c fades;
     bool fades_volumes;           // 0xc0
     u8 pad_0xc1[0x2b];
     f32 bus_volumes[11];  // 0xec

@@ -3,18 +3,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkTU53.h"
+#include "game/UnkVec3_71001262e0.h"
 #include "types.h"
 
 using base::math::CVector2D;
-
-// A 3D vector built in place from a 2D one (z = 0) or from three components.
-struct UnkVec3_71001262e0 {
-    f32 x;
-    f32 y;
-    f32 z;
-    UnkVec3_71001262e0(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    explicit UnkVec3_71001262e0(const CVector2D& v) : x(v.x), y(v.y), z(0.0f) {}
-};
 
 // Squared distance from p to the segment a-b; closest point and parameter are optional.
 
