@@ -41,7 +41,7 @@ struct UnkEmmyStateAI_b0193;
 struct UnkNamedObject_lee29a0;
 struct UnkRangeAI_b0193;
 struct UnkSoundSystemATK;
-struct UnkSubAreaMgr_lee29a0;
+struct UnkSubAreaMgr_b190;
 
 extern UnkTunable g_tunable_input_component;
 // The paths of the two group sounds.
@@ -58,7 +58,7 @@ struct UnkEmmyAI_l559f64;
 bool fn_7100559f64(UnkEmmyAI_l559f64* self, bool force, u32 slot);
 void fn_7100d7c5d0(void* actor, UnkMask mask, f32 value);
 void fn_7100dadb30(UnkNoArg, f32 level, const CFilePathStrId* path, base::snd::SoundHandle* handle);
-UnkAreaObject_lee29a0* fn_7100ee29a0(UnkSubAreaMgr_lee29a0* self, const base::math::CVector2D* point, u32 mask,
+UnkAreaObject_lee29a0* fn_7100ee29a0(UnkSubAreaMgr_b190* self, const base::math::CVector2D* point, u32 mask,
                                      const UnkNamedObject_lee29a0* skipped);
 
 // The state an E.M.M.I. reports, and the group's strongest one.
@@ -429,7 +429,7 @@ void fn_7100dacd24(UnkEmmyGroup_ldacd24* self) {
             UnkManager* manager = SubAreaManager();
             const UnkHeading2D point(Position(owner));
             const auto* area = reinterpret_cast<const UnkAreaView_ldacd24*>(
-                fn_7100ee29a0(reinterpret_cast<UnkSubAreaMgr_lee29a0*>(manager), &point, 4, nullptr));
+                fn_7100ee29a0(reinterpret_cast<UnkSubAreaMgr_b190*>(manager), &point, 4, nullptr));
             if (area) {
                 UnkHeldId_ldacd24 id(area->id);
                 if (const UnkSubAreaIds_ldacd24* current =

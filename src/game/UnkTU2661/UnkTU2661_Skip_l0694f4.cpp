@@ -13,6 +13,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkMask.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1643.h"
 #include "game/UnkTU2577.h"
@@ -83,11 +84,6 @@ static_assert(__builtin_offsetof(UnkCutscene_l0694f4, actors) == 0x150, "layout"
 static_assert(__builtin_offsetof(UnkCutscene_l0694f4, state) == 0x4b0, "layout");
 static_assert(__builtin_offsetof(UnkCutscene_l0694f4, field_0x523) == 0x523, "layout");
 
-struct UnkSubAreaManager_l0694f4 {
-    u8 pad_0x0[0x3f0];
-    UnkSubArea* area;
-};
-
 template <class T, u64 Size, void (*Ctor)(void*)>
 static inline T* Singleton(T*& instance) {
     T* object = instance;
@@ -137,8 +133,8 @@ static inline void ShowActors(UnkCutscene_l0694f4* self, bool show) {
 
 // The current area's environment preset, or the default one.
 static inline const CStrId* EnvironmentPreset() {
-    UnkSubArea* area = reinterpret_cast<UnkSubAreaManager_l0694f4*>(
-                           Singleton<UnkManager, 0xae8, fn_7100ee1f34>(g_unk_7101d47360))->area;
+    UnkSubArea* area = reinterpret_cast<UnkSubAreaMgr_b190*>(
+                           Singleton<UnkManager, 0xae8, fn_7100ee1f34>(g_unk_7101d47360))->field_0x3f0;
     if (area)
         return fn_7100fac818(area, 6);
     return &GameManagerIdTable().field_0xd88;

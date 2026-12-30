@@ -18,6 +18,7 @@
 #include "game/UnkGrappleAnswer_b50.h"
 #include "game/UnkHandle.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2553.h"
@@ -40,37 +41,18 @@ s32 fn_71011735b8(void* model);                              // the model's defa
 struct UnkFlagTarget;
 const CStrId* fn_7101173584(UnkFlagTarget* target, u32 index);  // a node's name
 
-// The sub-area manager: its state, and the counts of its request arrays.
-struct UnkSubAreaManager_l71a8d0 {
-    u8 pad_0x0[0x110];
-    u32 state;  // 0x110
-    u8 pad_0x114[0x160 - 0x114];
-    u32 count_0x160;
-    u8 pad_0x164[0x188 - 0x164];
-    u32 count_0x188;
-    u8 pad_0x18c[0x1b0 - 0x18c];
-    u32 count_0x1b0;
-    u8 pad_0x1b4[0x1d8 - 0x1b4];
-    u32 count_0x1d8;
-    u8 pad_0x1dc[0x200 - 0x1dc];
-    u32 count_0x200;
-    u8 pad_0x204[0x228 - 0x204];
-    u32 count_0x228;
+static inline bool HasRequests(const UnkIdSet& set) {
+    return set.field_0x28.count != 0 || set.field_0x0.count != 0 || set.field_0x50.count != 0 ||
+           set.field_0x78.count != 0 || set.field_0xc8.count != 0 || set.field_0xa0.count != 0;
+}
 
-    bool HasRequests() const {
-        return count_0x188 != 0 || count_0x160 != 0 || count_0x1b0 != 0 || count_0x1d8 != 0 || count_0x228 != 0 ||
-               count_0x200 != 0;
-    }
-};
-static_assert(__builtin_offsetof(UnkSubAreaManager_l71a8d0, count_0x228) == 0x228, "layout");
-
-static inline UnkSubAreaManager_l71a8d0* SubAreaManager_l71a8d0() {
+static inline UnkSubAreaMgr_b190* SubAreaManager_l71a8d0() {
     if (g_unk_7101d47360)
-        return reinterpret_cast<UnkSubAreaManager_l71a8d0*>(g_unk_7101d47360);
+        return reinterpret_cast<UnkSubAreaMgr_b190*>(g_unk_7101d47360);
     void* manager = AllocateObject(0xae8, 0x3f);
     fn_7100ee1f34(manager);
     g_unk_7101d47360 = static_cast<UnkManager*>(manager);
-    return reinterpret_cast<UnkSubAreaManager_l71a8d0*>(g_unk_7101d47360);
+    return reinterpret_cast<UnkSubAreaMgr_b190*>(g_unk_7101d47360);
 }
 
 // The id table's entry at +0x2128.
@@ -155,8 +137,9 @@ base::snd::SoundHandle fn_710071a8d0(UnkEntitySoundComponent* component, void* p
     bool is_second = self->owner == second;
     const bool is_local = is_player || is_second;
     // Not while the sub-area manager is in its second state with requests left.
-    if (fn_7101053a0c(effects) && !fn_7101053a74(effects) && SubAreaManager_l71a8d0()->state != 1 &&
-        SubAreaManager_l71a8d0()->state == 2 && SubAreaManager_l71a8d0()->HasRequests() && !door && !request->keep_slot)
+    if (fn_7101053a0c(effects) && !fn_7101053a74(effects) && SubAreaManager_l71a8d0()->field_0x110 != 1 &&
+        SubAreaManager_l71a8d0()->field_0x110 == 2 && HasRequests(SubAreaManager_l71a8d0()->field_0x158) && !door &&
+        !request->keep_slot)
         return g_unk_7108b6c460;
     if (!is_local && fn_7100df5c94(g_unk_7101d47310) && self->owner != second)
         return g_unk_7108b6c460;

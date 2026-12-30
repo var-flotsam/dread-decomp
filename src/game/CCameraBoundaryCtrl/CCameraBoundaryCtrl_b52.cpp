@@ -14,8 +14,8 @@
 
 using base::global::CStrId;
 
-struct UnkSubAreaManagerView;
-void fn_7100eeb834(UnkSubAreaManagerView* self);
+struct UnkSubAreaMgr_b190;
+void fn_7100eeb834(UnkSubAreaMgr_b190* self);
 struct UnkManager;
 
 struct UnkCameraBoundaryNamed {
@@ -33,13 +33,13 @@ struct UnkCameraBoundaryCtrl {
     UnkCameraBoundaryOwner* owner;
 };
 
-static inline UnkSubAreaManagerView* SubAreaManager() {
+static inline UnkSubAreaMgr_b190* SubAreaManager() {
     if (!g_unk_7101d47360) {
         void* m = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(m);
         g_unk_7101d47360 = static_cast<UnkManager*>(m);
     }
-    return reinterpret_cast<UnkSubAreaManagerView*>(g_unk_7101d47360);
+    return reinterpret_cast<UnkSubAreaMgr_b190*>(g_unk_7101d47360);
 }
 
 void fn_7100766934(UnkCameraBoundaryCtrl* self) {

@@ -5,6 +5,7 @@
 #include "game/UnkTU2510.h"
 #include "game/logic/collision/CCircleShape2D.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
+#include "game/UnkScenario.h"
 #include "game/logic/collision/UnkBvhTree.h"
 
 struct UnkPulse_7100572908 {
@@ -22,14 +23,9 @@ struct UnkSegment_7100572908 {
     base::math::CVector2D field_0x10;  // 0x10
 };
 
-struct UnkWorld_7100572908 {
-    u8 pad_0x0[0x820];
-    UnkTree* field_0x820;  // 0x820
-};
-
 struct UnkRoot_7100572908 {
     u8 pad_0x0[0x608];
-    UnkWorld_7100572908* field_0x608;  // 0x608
+    UnkScenario* field_0x608;  // 0x608
 };
 
 static inline base::math::CVector2D Subtract(const base::math::CVector2D& a, const base::math::CVector2D& b) {
@@ -43,8 +39,8 @@ bool fn_7100572908(UnkPulse_7100572908* self, UnkBvhCollider* collider, const bo
     if (fn_7100d57ca0(&shape, shape.body, collider, nullptr, 0)) {
         const bool* flag = check ? check : &self->field_0x34;
         if (*flag) {
-            UnkWorld_7100572908* world = reinterpret_cast<UnkRoot_7100572908*>(g_unk_7101d47310)->field_0x608;
-            UnkTree* tree = world ? world->field_0x820 : nullptr;
+            UnkScenario* world = reinterpret_cast<UnkRoot_7100572908*>(g_unk_7101d47310)->field_0x608;
+            UnkTree* tree = world ? reinterpret_cast<UnkTree*>(world->field_0x820) : nullptr;
             if (collider->boundsDirty)
                 collider->UpdateBounds();
             UnkSegment_7100572908 seg;
