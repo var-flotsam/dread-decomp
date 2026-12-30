@@ -11,9 +11,7 @@ static inline base::math::Vector3 Normalized(const base::math::Vector3& v) {
     return base::math::Vector3(v.x * inv, v.y * inv, inv * v.z);
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 base::math::Matrix44 fn_710007966c(const void* value, f32 angle) {
-    base::math::Matrix44 r;
     base::math::Vector3 axis = Normalized(*static_cast<const base::math::Vector3*>(value));
     f32 x = axis.x;
     f32 y = axis.y;
@@ -21,28 +19,14 @@ base::math::Matrix44 fn_710007966c(const void* value, f32 angle) {
     f32 c = cosf(angle);
     f32 s = sinf(angle);
     f32 t = 1.0f - c;
-
-    r.m[3] = 0.0f;
-    r.m[4] = 0.0f;
-    r.m[5] = 0.0f;
-    r.m[6] = 0.0f;
-    r.m[7] = 0.0f;
-    r.m[8] = 0.0f;
-    r.m[9] = 0.0f;
-    r.m[10] = 0.0f;
-    r.m[11] = 0.0f;
-    r.m[12] = 0.0f;
-    r.m[13] = 0.0f;
-    r.m[14] = 0.0f;
-    f32 xz = x * z * t;
-    f32 xy = x * y * t;
+    base::math::Matrix44 r = {};
     r.m[0] = c + x * x * t;
-    r.m[1] = xy - z * s;
-    r.m[2] = xz + y * s;
-    r.m[4] = xy + z * s;
+    r.m[1] = x * y * t - z * s;
+    r.m[2] = x * z * t + y * s;
+    r.m[4] = x * y * t + z * s;
     r.m[5] = c + y * y * t;
     r.m[6] = y * z * t - x * s;
-    r.m[8] = xz - y * s;
+    r.m[8] = x * z * t - y * s;
     r.m[9] = y * z * t + x * s;
     r.m[10] = c + z * z * t;
     r.m[15] = 1.0f;

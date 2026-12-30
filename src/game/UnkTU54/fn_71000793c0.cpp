@@ -7,7 +7,6 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 base::math::Matrix44 fn_71000793c0(const base::math::Vector3& translation, const base::math::Vector3& angle) {
     base::math::Vector3 t = translation;
     base::math::Matrix44 move;
@@ -21,7 +20,7 @@ base::math::Matrix44 fn_71000793c0(const base::math::Vector3& translation, const
     move.m[11] = t.z;
 
     f32 a = angle.x, b = angle.y, c = angle.z;
-    f32 m0, m1, m2, m4, m5, m6, m8, m9, m10;
+    f32 rot[3][3];
     if (fabsf(a) > 0.0001f || fabsf(b) > 0.0001f || fabsf(c) > 0.0001f) {
         f32 sc = sinf(c);
         f32 cc = cosf(c);
@@ -30,43 +29,43 @@ base::math::Matrix44 fn_71000793c0(const base::math::Vector3& translation, const
         f32 sa = sinf(a);
         f32 ca = cosf(a);
         f32 sbsa = sb * sa;
+        rot[0][0] = cc * cb;
+        rot[0][1] = cc * sbsa - sc * ca;
         f32 sbca = sb * ca;
-        m0 = cc * cb;
-        m1 = cc * sbsa - sc * ca;
-        m2 = sc * sa + cc * sbca;
-        m4 = sc * cb;
-        m5 = sc * sbsa + cc * ca;
-        m6 = sc * sbca - cc * sa;
-        m8 = -sb;
-        m9 = cb * sa;
-        m10 = cb * ca;
+        rot[0][2] = cc * sbca + sc * sa;
+        rot[1][0] = sc * cb;
+        rot[1][1] = sc * sbsa + cc * ca;
+        rot[1][2] = sc * sbca - cc * sa;
+        rot[2][0] = -sb;
+        rot[2][1] = cb * sa;
+        rot[2][2] = cb * ca;
     } else {
-        m0 = 1.0f;
-        m1 = 0.0f;
-        m2 = 0.0f;
-        m4 = 0.0f;
-        m5 = 1.0f;
-        m6 = 0.0f;
-        m8 = 0.0f;
-        m9 = 0.0f;
-        m10 = 1.0f;
+        rot[0][0] = 1.0f;
+        rot[0][1] = 0.0f;
+        rot[0][2] = 0.0f;
+        rot[1][0] = 0.0f;
+        rot[1][1] = 1.0f;
+        rot[1][2] = 0.0f;
+        rot[2][0] = 0.0f;
+        rot[2][1] = 0.0f;
+        rot[2][2] = 1.0f;
     }
     base::math::Matrix44 rotation;
-    rotation.m[15] = 1.0f;
-    rotation.m[0] = m0;
-    rotation.m[1] = m1;
-    rotation.m[2] = m2;
+    rotation.m[0] = rot[0][0];
+    rotation.m[1] = rot[0][1];
+    rotation.m[2] = rot[0][2];
+    rotation.m[4] = rot[1][0];
+    rotation.m[5] = rot[1][1];
+    rotation.m[6] = rot[1][2];
+    rotation.m[8] = rot[2][0];
+    rotation.m[9] = rot[2][1];
+    rotation.m[10] = rot[2][2];
     rotation.m[3] = 0.0f;
-    rotation.m[4] = m4;
-    rotation.m[5] = m5;
-    rotation.m[6] = m6;
     rotation.m[7] = 0.0f;
-    rotation.m[8] = m8;
-    rotation.m[9] = m9;
-    rotation.m[10] = m10;
     rotation.m[11] = 0.0f;
     rotation.m[12] = 0.0f;
     rotation.m[13] = 0.0f;
     rotation.m[14] = 0.0f;
+    rotation.m[15] = 1.0f;
     return fn_71000127c8(move, rotation);
 }

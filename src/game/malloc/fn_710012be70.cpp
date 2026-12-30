@@ -2,7 +2,7 @@
 // at a shared endpoint. On a hit, optionally fills a contact: the point (offset by the first
 // segment's start) and the two segments' normals.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/malloc.h"
 #include "types.h"
@@ -35,13 +35,6 @@ struct UnkContact_710012be70 {
     }
 };
 
-static inline CVector2D UnkSub(const CVector2D& l, const CVector2D& r) {
-    CVector2D v;
-    v.x = l.x - r.x;
-    v.y = l.y - r.y;
-    return v;
-}
-
 static inline CVector2D UnkCopy(const CVector2D& v) {
     CVector2D r;
     r.x = v.x;
@@ -49,25 +42,21 @@ static inline CVector2D UnkCopy(const CVector2D& v) {
     return r;
 }
 
-// NON_MATCHING(minor): the spill of the start point's x is scheduled later, and the two
-// products of the denominator get swapped registers.
 bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_710012be70* out,
                    bool collinear, f32 tolerance) {
-    CVector2D s = a->start;
+    const CVector2D s = UnkCopy(a->start);
     const CVector2D origin = {0.0f, 0.0f};
-    const CVector2D da = UnkSub(a->end, s);
-    const CVector2D b0 = UnkSub(b->start, s);
-    const CVector2D b1 = UnkSub(b->end, s);
+    const CVector2D da = a->end - s;
+    const CVector2D b0 = b->start - s;
+    const CVector2D b1 = b->end - s;
     UnkSegment2D sa(origin, da);
     UnkSegment2D sb(b0, b1);
     f32 dax = da.x;
     f32 day = da.y;
     f32 ny = b1.y - b0.y;
     f32 nx = b0.x - b1.x;
-    f32 denom = dax * ny + day * nx;
+    f32 denom = day * nx + dax * ny;
     f32 t = ny * b0.x + b0.y * nx;
-    f32 hx = dax * t / denom;
-    f32 hy = day * t / denom;
     if (denom == 0.0f && !collinear)
         return false;
     if (denom == 0.0f && collinear) {
@@ -90,7 +79,7 @@ bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_7100
             return true;
         }
     }
-    CVector2D hit = {hx, hy};
+    CVector2D hit = {dax * t / denom, day * t / denom};
     if (!fn_7100126018(&sa, &hit, nullptr, tolerance))
         return false;
     if (!fn_7100126018(&sb, &hit, nullptr, tolerance))

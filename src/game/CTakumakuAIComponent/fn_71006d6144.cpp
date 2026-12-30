@@ -16,12 +16,13 @@ struct UnkTakumaku_71006d6144 {
     u8 flag_0x14746;
 };
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 u8 fn_71006d6144(UnkTakumaku_71006d6144* self) {
     void* busy = self->owner->busy;
     if (busy) {
-        if (fn_7101136308(busy))
-            return self->flag_0x14746;
+        const bool is_busy = fn_7101136308(busy);
+        const u8 flag = self->flag_0x14746;
+        if (is_busy)
+            return flag;
     }
     return 0;
 }
