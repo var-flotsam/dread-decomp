@@ -5,6 +5,8 @@
 
 #include "base/CountedRef.h"
 #include "base/reflection.h"
+#include "game/UnkLinkSets_l25bda0.h"
+#include "game/UnkScenario.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU341.h"
@@ -14,12 +16,6 @@
 struct UnkManager {
     u8 unk_0x0[0x110];
     u32 ready;
-};
-
-struct UnkScenarioKey_l1a3574 {
-    u8 pad_0x0[0x30];
-    u32 lo;  // 0x30
-    u32 hi;  // 0x34
 };
 
 struct UnkScenarioActorName_l1a3574 {
@@ -50,23 +46,7 @@ struct UnkScenarioLink_l1a3574 {
     UnkScenarioActorTarget_l1a3574* target;  // 0x38
 };
 
-struct UnkScenarioEntry_l1a3574 {
-    UnkScenarioKey_l1a3574* key;
-    u8 links[8];  // 0x8
-    u32 count;  // 0x10
-    u8 pad_0x14[0x2c];
-    UnkScenarioEntry_l1a3574* next;  // 0x40
-};
-
-struct UnkScenarioLayer_l1a3574 {
-    u8 pad_0x0[0x20];
-    u8 field_0x20[0x90];
-    UnkScenarioEntry_l1a3574** buckets;  // 0xb0
-    u32 modulus;  // 0xb8 (count)
-    u32 divisor;  // 0xbc
-    u8 pad_0xc0[8];
-};
-static_assert(sizeof(UnkScenarioLayer_l1a3574) == 0xc8, "UnkScenarioLayer layout");
+using UnkScenarioEntry_l1a3574 = decltype(UnkLinkSets_l25bda0::field_0x80)::TNode;
 
 // The sub-area manager, created on first use.
 static inline UnkManager* SubAreaManager_l1a3a5c() {
@@ -80,13 +60,12 @@ static inline UnkManager* SubAreaManager_l1a3a5c() {
 }
 
 // The entry of the layer stored under `key`, or null.
-static inline UnkScenarioEntry_l1a3574* FindEntry_l1a3a5c(UnkScenarioLayer_l1a3574* layer,
-                                                          UnkScenarioKey_l1a3574* key) {
-    u32 slot = (key->lo ^ key->hi) % layer->divisor;
-    UnkScenarioEntry_l1a3574** bucket = &layer->buckets[slot];
+static inline UnkScenarioEntry_l1a3574* FindEntry_l1a3a5c(UnkLinkSets_l25bda0* layer, const CStrId& key) {
+    u32 slot = key.Hash() % layer->field_0x80.buckets.capacity;
+    UnkScenarioEntry_l1a3574** bucket = &layer->field_0x80.buckets.data[slot];
     if (!bucket)
         return nullptr;
-    for (UnkScenarioEntry_l1a3574* entry = *bucket; entry; entry = entry->next) {
+    for (UnkScenarioEntry_l1a3574* entry = *bucket; entry; entry = entry->bucket_next) {
         if (entry->key == key)
             return entry;
     }
@@ -94,7 +73,7 @@ static inline UnkScenarioEntry_l1a3574* FindEntry_l1a3a5c(UnkScenarioLayer_l1a35
 }
 
 static inline UnkCaterzillaLinks_ovb0054* LinksOf_l1a3a5c(UnkScenarioEntry_l1a3574* entry) {
-    return reinterpret_cast<UnkCaterzillaLinks_ovb0054*>(entry->links);
+    return reinterpret_cast<UnkCaterzillaLinks_ovb0054*>(&entry->value);
 }
 
 // The actor link `index` points at, resolving a pending link first; null when it has none.

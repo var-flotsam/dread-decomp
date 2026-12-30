@@ -190,48 +190,14 @@ UnkStartPoint_CGameManager* CScenario_FindNearestNonDebugActorToPoint(UnkGameMan
 
 // --- The layers ---
 
-struct UnkScenarioKey_ovb0032 {
-    u8 pad_0x0[0x30];
-    u32 lo;  // 0x30
-    u32 hi;  // 0x34
-};
-
-struct UnkScenarioNode_ovb0032 {
-    UnkScenarioKey_ovb0032* key;
-    u8 value[0x38];  // 0x8
-    UnkScenarioNode_ovb0032* next;  // 0x40
-};
-
-// A layer: something fn_710025bda0 brings up to date at +0x20 and a chained map (base/UnkChainedMap.h)
-// whose buckets are at +0xb0.
-struct UnkScenarioLayer_ovb0032 {
-    u8 pad_0x0[0x20];
-    u8 field_0x20[0x90];
-    UnkScenarioNode_ovb0032** buckets;  // 0xb0
-    u32 bucket_count;  // 0xb8
-    u32 modulus;  // 0xbc
-    u8 pad_0xc0[0x8];
-};
-static_assert(sizeof(UnkScenarioLayer_ovb0032) == 0xc8, "UnkScenarioLayer_ovb0032 layout");
-
 // The value stored under `*key` in layer `index`, or null.
 void* fn_71011a3234(UnkScenarioLayer_ovb0032* layers, u32 index, UnkScenarioKey_ovb0032* const* key) {
-    UnkScenarioLayer_ovb0032* layer = &layers[index];
-    fn_710025bda0(reinterpret_cast<UnkLinkSets_l25bda0*>(layer->field_0x20));
-    UnkScenarioNode_ovb0032* node = nullptr;
-    if (layer->bucket_count) {
-        UnkScenarioKey_ovb0032* k = *key;
-        u32 hash = k->lo ^ k->hi;
-        u32 slot = hash % layers[index].modulus;
-        UnkScenarioNode_ovb0032** bucket = &layers[index].buckets[slot];
-        if (bucket) {
-            for (node = *bucket; node; node = node->next) {
-                if (node->key == k)
-                    break;
-            }
-        }
-    }
-    return node ? node->value : nullptr;
+    UnkScenario* self = reinterpret_cast<UnkScenario*>(layers);
+    UnkLinkSets_l25bda0* layer = &self->field_0x20[index];
+    fn_710025bda0(layer);
+    const CStrId& id = *reinterpret_cast<const CStrId*>(key);
+    auto* node = layer->field_0x80.FindNode(id);
+    return node ? &node->value : nullptr;
 }
 
 // --- The script call ---

@@ -12,10 +12,6 @@
 struct UnkScenarioObject_ovb0032;
 // As src/game/CScenario/CScenario_Actors_ovb0032.cpp declares it.
 
-struct UnkLayerEntry_l1a1e34 {
-    u8 pad_0x0[0x60];
-};
-
 struct UnkActorDef_l1a1e34 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x58];
     u8 field_0x60;
@@ -58,19 +54,11 @@ struct UnkScenarioActor_l1a1e34 {
     u8 pad_0x8[0x20];
     base::reflection::ReflectedObject* def;  // 0x28
     u8 pad_0x30[0x98];
-    UnkLayerEntry_l1a1e34* layer_entry;  // 0xc8
+    UnkBoundMap_b260* layer_entry;  // 0xc8
     u8 pad_0xd0[0xe5];
     u8 field_0x1b5;
 };
 static_assert(__builtin_offsetof(UnkScenarioActor_l1a1e34, field_0x1b5) == 0x1b5, "UnkScenarioActor_l1a1e34 layout");
-
-struct UnkScenarioLayer_l1a1e34 {
-    UnkLayerEntry_l1a1e34* entries;
-    u8 pad_0x8[0x8];
-    u32 count;  // 0x10
-    u8 pad_0x14[0xb4];
-};
-static_assert(sizeof(UnkScenarioLayer_l1a1e34) == 0xc8, "UnkScenarioLayer_l1a1e34 layout");
 
 struct UnkScenarioListTag_l1a1e34;
 using UnkScenarioList_l1a1e34 = base::UnkSList<UnkScenarioListTag_l1a1e34>;
@@ -79,15 +67,16 @@ static inline UnkActorDef_l1a1e34* AsActorDef(base::reflection::ReflectedObject*
     return fn_710009d50c(obj->refl_GetDynamicClass(), fn_7100254b14()) ? static_cast<UnkActorDef_l1a1e34*>(obj) : nullptr;
 }
 
-static inline bool IsInLayer(const UnkScenarioLayer_l1a1e34& layer, const UnkScenarioActor_l1a1e34* actor) {
-    for (const UnkLayerEntry_l1a1e34 *it = layer.entries, *end = layer.entries + layer.count; it != end; ++it)
+static inline bool IsInLayer(const UnkLinkSets_l25bda0& layer, const UnkScenarioActor_l1a1e34* actor) {
+    for (const UnkBoundMap_b260 *it = layer.field_0x8.values, *end = layer.field_0x8.values + layer.field_0x8.count;
+         it != end; ++it)
         if (it == actor->layer_entry)
             return true;
     return false;
 }
 
 static inline bool IsPlaced(UnkScenario* self, UnkScenarioActor_l1a1e34* actor) {
-    for (const UnkScenarioLayer_l1a1e34& layer : reinterpret_cast<UnkScenarioLayer_l1a1e34(&)[3]>(self->field_0x20[8]))
+    for (const UnkLinkSets_l25bda0& layer : self->field_0x20)
         if (IsInLayer(layer, actor))
             return true;
     return false;
@@ -113,7 +102,7 @@ static inline void FreeNodes(UnkScenarioList_l1a1e34& list) {
 
 void CScenario_ClearActorLists(UnkScenario* self) {
     self->field_0x3f0 = true;
-    for (UnkScenarioList_l1a1e34::Node* n = reinterpret_cast<UnkScenarioList_l1a1e34&>(self->field_0x2a0).head; n;
+    for (UnkScenarioList_l1a1e34::Node* n = reinterpret_cast<UnkScenarioList_l1a1e34::Node*>(self->field_0x2a0.head); n;
          n = n->next) {
         UnkScenarioActor_l1a1e34* actor = reinterpret_cast<UnkScenarioActor_l1a1e34*>(n->value);
         fn_71002337d0(reinterpret_cast<UnkScenarioObject_ovb0032*>(actor), nullptr);
@@ -123,7 +112,7 @@ void CScenario_ClearActorLists(UnkScenario* self) {
     FreeNodes(reinterpret_cast<UnkScenarioList_l1a1e34&>(self->field_0x2a0));
 
     self->field_0x3f0 = false;
-    for (UnkScenarioList_l1a1e34::Node* n = reinterpret_cast<UnkScenarioList_l1a1e34&>(self->field_0x310).head; n;
+    for (UnkScenarioList_l1a1e34::Node* n = reinterpret_cast<UnkScenarioList_l1a1e34::Node*>(self->field_0x310.head); n;
          n = n->next) {
         UnkScenarioActor_l1a1e34* actor = reinterpret_cast<UnkScenarioActor_l1a1e34*>(n->value);
         if (!actor->field_0x1b5 && !IsPlaced(self, actor) && !IsShownDef(actor))

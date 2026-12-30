@@ -12,6 +12,7 @@
 #include "game/CScenario.h"
 #include "game/UnkCallbackSet_7101a20950.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkScenario.h"
 #include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
@@ -32,26 +33,6 @@ void* fn_71011a3220(UnkScenarioLayer_ovb0032* layers, u32 index, UnkScenarioKey_
 UnkHashNode_b189* fn_7100eecb08(UnkHashMap_b189* m, const base::UnkStrIdMember* key);  // Erases a key.
 void fn_7100ef1abc(UnkListIter_b55<2>* self);
 u32 fn_7100faf7d0(u32 kind);  // where a sub-area's object keeps its group of a kind
-
-// A scenario's group: its name and its objects.
-struct UnkGroup_leebbd4 {
-    u8 pad_0x0[0x8];
-    CStrId id;                              // 0x8
-    CRntDictionary<CStrId, void*> objects;  // 0x10
-    u8 pad_0x58[0x8];
-};
-static_assert(sizeof(UnkGroup_leebbd4) == 0x60, "layout");
-
-// The groups of one kind (a scenario layer, game/CScenario.h).
-struct UnkGroupLayer_leebbd4 {
-    u8 pad_0x0[0x20];
-    u8 link_sets[0x8];           // 0x20: what fn_710025bda0 brings up to date
-    UnkGroup_leebbd4* groups;    // 0x28
-    u8 pad_0x30[0x8];
-    u32 group_count;             // 0x38
-    u8 pad_0x3c[0xc8 - 0x3c];
-};
-static_assert(sizeof(UnkGroupLayer_leebbd4) == 0xc8, "layout");
 
 // What a sub-area sets up: the group it takes of each kind.
 struct UnkSubAreaSetup_leebbd4 {
@@ -275,16 +256,18 @@ static inline UnkLinkSet_leebbd4* OrphanLinks(UnkScenarioLayer_ovb0032* layers, 
 }
 
 void fn_7100eebbd4(UnkSubAreaMgr_b190* self) {
-    auto* layers = reinterpret_cast<UnkScenarioLayer_ovb0032*>(g_unk_7101d47310->field_0x608);
+    auto* scenario = reinterpret_cast<UnkScenario*>(g_unk_7101d47310->field_0x608);
+    auto* layers = reinterpret_cast<UnkScenarioLayer_ovb0032*>(scenario);
     for (u32 kind : g_unk_710164bf1c) {
         UnkGroupObjects_leebbd4 orphans;
-        UnkGroupLayer_leebbd4* layer = &reinterpret_cast<UnkGroupLayer_leebbd4*>(layers)[kind];
-        for (UnkGroup_leebbd4 *group = layer->groups, *end = group + layer->group_count; group != end; ++group) {
-            u32 object_count = group->objects.count;
-            UnkGroupObjects_leebbd4::TNode* node = orphans.Add(group->id);
+        UnkLinkSets_l25bda0* layer = &scenario->field_0x20[kind];
+        for (UnkBoundMap_b260 *group = layer->field_0x8.values, *end = group + layer->field_0x8.count; group != end;
+             ++group) {
+            u32 object_count = group->map.count;
+            UnkGroupObjects_leebbd4::TNode* node = orphans.Add(group->name);
             UnkObjectList_leebbd4& objects = node->value;
             objects.Reserve(object_count);
-            for (auto* entry = group->objects.first; entry; entry = entry->next) {
+            for (auto* entry = group->map.first; entry; entry = entry->next) {
                 void* object = entry->value;
                 objects.PushBack(object);
             }
@@ -301,7 +284,7 @@ void fn_7100eebbd4(UnkSubAreaMgr_b190* self) {
 
             if (objects.count == 0)
                 fn_7100eecb08(reinterpret_cast<UnkHashMap_b189*>(&orphans),
-                              reinterpret_cast<const base::UnkStrIdMember*>(&group->id));
+                              reinterpret_cast<const base::UnkStrIdMember*>(&group->name));
         }
 
         if (orphans.count != 0) {
@@ -321,8 +304,7 @@ void fn_7100eebbd4(UnkSubAreaMgr_b190* self) {
                     links->Append(static_cast<UnkCallbackSet_7101a20950&&>(link));
                 }
             }
-            fn_710025bda0(reinterpret_cast<UnkLinkSets_l25bda0*>(
-                reinterpret_cast<UnkGroupLayer_leebbd4*>(layers)[kind].link_sets));
+            fn_710025bda0(&LinkSets_l25bda0(scenario, kind));
         }
     }
 }
