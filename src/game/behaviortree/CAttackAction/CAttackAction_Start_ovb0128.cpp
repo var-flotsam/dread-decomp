@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAIAttackComponent.h"
 #include "game/CAttackComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "game/behaviortree/CAttackAction.h"
 #include "game/behaviortree/CBehavior.h"
@@ -24,14 +25,9 @@ struct UnkAttackAI_ovb0128 {
     void* attack;  // 0x1148
 };
 
-struct UnkAttackActor_ovb0128 {
-    u8 pad_0x0[0x240];
-    UnkAttackAI_ovb0128* ai;  // 0x240
-};
-
 struct UnkAttackAction_ovb0128 {
     u8 pad_0x0[0x18];
-    UnkAttackActor_ovb0128* actor;  // 0x18
+    UnkActor* actor;  // 0x18
     u8 pad_0x20[0x10];
     CRntString name;  // 0x30
     CStrId name_property;  // 0x60
@@ -56,7 +52,7 @@ void CAttackAction_StartAttack(UnkAttackAction_ovb0128* self) {
     if (self->name_property.data != &g_string_pool->empty)
         CBehavior_ReadStringProperty(reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self), &self->name_property,
                       reinterpret_cast<UnkInlineString_A2_b72*>(&name));
-    UnkAttackAI_ovb0128* ai = self->actor ? self->actor->ai : nullptr;
+    UnkAttackAI_ovb0128* ai = self->actor ? static_cast<UnkAttackAI_ovb0128*>(self->actor->field_0x240) : nullptr;
     void* attack;
     const char* text = name.Str()->data;
     if (text && text[0])
