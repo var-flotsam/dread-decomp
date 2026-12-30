@@ -1,9 +1,11 @@
+// build-flags: debug-info
 // behaviortree::CXParasiteGoToPointAction (unit 1095): its update. Steers the X parasite owner toward the
 // current target point with a speed-limited, turn-limited velocity kept in the AI component, and returns
 // 2 (running), 5 (arrived) or 6 (failed).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
+#include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -15,11 +17,18 @@
 
 using base::math::Vector3;
 
-bool fn_71006e2b9c(void* self);
+struct UnkGoToPoint_l6e2b9c;
+bool fn_71006e2b9c(UnkGoToPoint_l6e2b9c* self);
 
 struct UnkXParasiteAI_l6e2e6c : base::reflection::ReflectedObject {
     u8 pad_0x8[0x146f0 - 0x8];
     Vector3 velocity;  // 0x146f0
+};
+
+// The actor's byte behind the part game/UnkActor.h declares.
+struct UnkActorView_l6e2e6c {
+    u8 pad_0x0[0x3b0];
+    bool field_0x3b0;
 };
 
 struct UnkGoToPoint_l6e2e6c {
@@ -38,8 +47,7 @@ struct UnkGoToPoint_l6e2e6c {
     bool turning;     // 0x70
     u8 pad_0x71[3];
     f32 maxTurn;      // 0x74 (degrees)
-    UnkVec3_cs* path; // 0x78
-    u32 pathCount;    // 0x80
+    base::global::CRntVector<Vector3> path;  // 0x78
 };
 
 static inline Vector3 Pos_l6e2e6c(const UnkActor* a) {
@@ -67,18 +75,26 @@ static inline f32 Blend_l6e2e6c(f32 from, f32 to, f32 t) {
     return to * t + from * (1.0f - t);
 }
 
+// Brings v to length one, in place.
+inline void Normalize_l6e2e6c(Vector3& v) {
+    const f32 inverse = InvLengthEps(v);
+    v.x *= inverse;
+    v.y *= inverse;
+    v.z *= inverse;
+}
+
 u32 fn_71006e2e6c(UnkGoToPoint_l6e2e6c* self, f32 dt) {
     UnkXParasiteAI_l6e2e6c* ai = static_cast<UnkXParasiteAI_l6e2e6c*>(
         static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240));
     if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006e5f28()))
         return 6;
-    if (self->pathCount == 0 && !fn_71006e2b9c(self))
+    if (self->path.count == 0 && !fn_71006e2b9c(reinterpret_cast<UnkGoToPoint_l6e2b9c*>(self)))
         return 6;
 
     // The velocity wanted: towards the target, slower inside the radius on the last leg.
     Vector3 away = self->target - Pos_l6e2e6c(self->owner);
     f32 near = Clamp_l6e2e6c(Length(away) / self->radius, 0.0f, 1.0f);
-    f32 blend = Blend_l6e2e6c(self->pathCount == 0 ? 0.1f : 1.0f, 1.0f, near);
+    f32 blend = Blend_l6e2e6c(self->path.count == 0 ? 0.1f : 1.0f, 1.0f, near);
     Vector3 way = Normalized(away);
     Vector3 wanted = Scaled_l6e2e6c(blend, Scaled_l6e2e6c(self->maxSpeed, way));
 
@@ -90,7 +106,7 @@ u32 fn_71006e2e6c(UnkGoToPoint_l6e2e6c* self, f32 dt) {
     Vector3 heading = Normalized(current);
 
     f32 accel = self->accel;
-    if (self->field_0x40 && self->pathCount == 0 && blend < 1.0f) {
+    if (self->field_0x40 && self->path.count == 0 && blend < 1.0f) {
         accel = self->accelNear;
         self->turning = false;
     } else if (Dot(wanted, heading) <= 0.0f) {
@@ -108,10 +124,9 @@ u32 fn_71006e2e6c(UnkGoToPoint_l6e2e6c* self, f32 dt) {
     }
 
     Vector3 next = current + Scaled_l6e2e6c(accel, push) * dt;
-    if (Length(next) > self->maxSpeed)
-    {
-        Vector3 along = Normalized(next);
-        next = Scaled_l6e2e6c(self->maxSpeed, along);
+    if (Length(next) > self->maxSpeed) {
+        Normalize_l6e2e6c(next);
+        next = Scaled_l6e2e6c(self->maxSpeed, next);
     }
     ai->velocity = next;
 
@@ -123,12 +138,16 @@ u32 fn_71006e2e6c(UnkGoToPoint_l6e2e6c* self, f32 dt) {
     if (!(LengthSq(rest) <= 400.0f) && !(Dot(rest, self->dir) < 0.0f))
         return 2;
 
-    if (self->pathCount != 0) {
+    if (self->path.count != 0) {
         self->target = *reinterpret_cast<Vector3*>(fn_71000cc374(&self->path, 0));
-        if (self->pathCount != 0) {
-            for (u64 i = 0; i < self->pathCount - 1; ++i)
-                self->path[i] = self->path[i + 1];
-            --self->pathCount;
+        if (self->path.count != 0) {
+            // The later points move down; the array is read again after each copy.
+            Vector3* points = self->path.data;
+            for (u64 i = 0; i < self->path.count - 1; ++i) {
+                points[i] = points[i + 1];
+                points = self->path.data;
+            }
+            self->path.count = self->path.count - 1;
         }
         self->dir = self->target - Pos_l6e2e6c(self->owner);
         return 2;
@@ -140,7 +159,7 @@ u32 fn_71006e2e6c(UnkGoToPoint_l6e2e6c* self, f32 dt) {
         actor->field_0x44 = at.x;
         actor->field_0x54 = at.y;
         actor->field_0x64 = at.z;
-        *reinterpret_cast<u8*>(reinterpret_cast<u8*>(actor) + 0x3b0) = 1;
+        reinterpret_cast<UnkActorView_l6e2e6c*>(actor)->field_0x3b0 = true;
     }
     return 5;
 }

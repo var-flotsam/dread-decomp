@@ -85,12 +85,12 @@ static inline void PushUnique(base::global::CRntVector<T>& v, const T& value) {
 // The finished sounds, and their ids: arrays that free their storage at exit.
 struct UnkSoundVector_lfb040 : base::global::CRntVector<void*> {
     explicit UnkSoundVector_lfb040(u32 flags) : base::global::CRntVector<void*>(flags) {}
-    ~UnkSoundVector_lfb040();  // fn_7100100e38
+    ~UnkSoundVector_lfb040() asm("fn_7100100e38");
 };
 
 struct UnkIdVector_lfb040 : base::global::CRntVector<u32> {
     explicit UnkIdVector_lfb040(u32 flags) : base::global::CRntVector<u32>(flags) {}
-    ~UnkIdVector_lfb040();  // fn_7100100dfc
+    ~UnkIdVector_lfb040() asm("fn_7100100dfc");
 };
 
 // Statics of this unit that aren't reconstructed: padding that puts the two arrays at their original offsets

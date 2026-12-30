@@ -36,7 +36,7 @@ extern char g_unk_7101cb1390[];
 extern char g_unk_7101cb1510[];
 extern char g_unk_7101cb1530[];
 extern char g_unk_7172a045f0[] __attribute__((visibility("hidden")));
-void fn_71010e560c(CCameraComponent* receiver, PropertyBag* bag, void* target, void* info, const UnkBagPair& a, const UnkBagPair& b);
+void fn_71010e560c(CCameraComponent* receiver, PropertyBag* bag, void* target, void* info, UnkBagPair a, UnkBagPair b);
 void fn_71010e51e4(CCameraComponent* self);
 void fn_71010e530c(CCameraComponent* self, char* p1);
 char* fn_71010e217c(CCameraComponent* self);

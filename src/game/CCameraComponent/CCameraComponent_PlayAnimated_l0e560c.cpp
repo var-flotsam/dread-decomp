@@ -58,8 +58,8 @@ static inline void ReadBool_l0e560c(PropertyBag& bag, const CStrId& id, bool* ou
     }
 }
 
-void fn_71010e560c(CCameraComponent* receiver, PropertyBag* bag, void* target, void* info, const UnkBagPair& a,
-                   const UnkBagPair& b) {
+void fn_71010e560c(CCameraComponent* receiver, PropertyBag* bag, void* target, void* info, UnkBagPair a,
+                   UnkBagPair b) {
     if (!bag)
         return;
     auto* ctrl = reinterpret_cast<UnkAnimatedCtrl_l0e560c*>(
