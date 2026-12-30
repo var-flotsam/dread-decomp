@@ -1,6 +1,6 @@
 // CSamusMagnetGloveMovementState::CParams unit (tools/tu_map.py unit 1466): where Samus goes to hold a magnet surface
 // from a point: the point on the segment, or the segment's nearer end when the point misses it or is on an end, moved
-// off the surface by its kind (floor 0, wall 1, ceiling 2).
+// off the surface by its kind (wall 0, ceiling 1, 45-degree ceiling 2).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
@@ -87,7 +87,7 @@ UnkVec2Result fn_71009a768c(UnkMagnetState_l9a64cc*, const CVector2D* point, con
         *found = fn_7100126018(seg, point, &position, 1.0f / fn_7100125fbc(seg));
     }
     if (*surface == 2) {
-        // A ceiling: where the vertical line through the point meets the segment.
+        // A 45-degree ceiling: where the vertical line through the point meets the segment.
         const UnkVec2Result snapped = SnapX_l9a768c(from, seg);
         const UnkSweep2D sweep = UnkSweep2DFromPoints(Below_l9a768c(snapped, CVector2D{0.0f, 200.0f}),
                                                       Above_l9a768c(snapped, CVector2D{0.0f, 200.0f}));
