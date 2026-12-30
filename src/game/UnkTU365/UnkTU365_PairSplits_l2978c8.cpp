@@ -14,7 +14,7 @@ struct UnkNavGenerator_ovb0229;
 
 struct UnkPolygon2D;
 
-struct UnkNavPortal_l2a554c;
+struct UnkEdgePair_l2a554c;
 
 // What a pair is looked up by: its edges, with no points.
 struct UnkPairKey_l2978c8 {
@@ -51,8 +51,8 @@ static inline UnkCorner_l297468 CornerAt_l2978c8(const UnkCorner_l297468& at) {
 static inline s32 IndexOf_l2978c8(const UnkEdgePairs_l2a3088* pairs, const UnkPairKey_l2978c8& key) {
     u32 i = 0;
     for (UnkEdgePair_l2a3088* pair = pairs->head; pair; pair = pair->next, ++i)
-        if (fn_71002a554c(reinterpret_cast<const UnkNavPortal_l2a554c*>(pair),
-                          reinterpret_cast<const UnkNavPortal_l2a554c*>(&key)))
+        if (fn_71002a554c(reinterpret_cast<const UnkEdgePair_l2a554c*>(pair),
+                          reinterpret_cast<const UnkEdgePair_l2a554c*>(&key)))
             return i;
     return -1;
 }

@@ -15,8 +15,8 @@
 
 namespace base {
 
-// K is the key's type: u32 (the element's index) for arrays, the key (e.g. a string id) for keyed
-// collections, which `index` holds too.
+// K is the type of `index`: the element's index (u32 or u64) for arrays, the key (e.g. a string id) for keyed
+// collections.
 template <class T, class K = u32>
 struct UnkIterValue {
     struct Value {
@@ -136,7 +136,7 @@ struct UnkCollectionIter;
 template <class T, class K>
 void refl_IterSync(UnkCollectionIter<T, K>* it);
 
-// K is u32 in every instance: only a vector's iterator has this layout.
+// K is u32 or u64 in every instance.
 template <class T, class K = u32>
 struct UnkCollectionIter {
     K index;
