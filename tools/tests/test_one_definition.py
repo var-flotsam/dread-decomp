@@ -665,6 +665,44 @@ class Reuse(unittest.TestCase):
         self.assertFalse(self.reused(start_ns=0))
         self.assertFalse(self.reused())
 
+    def test_an_input_changed_while_it_is_recorded(self):
+        inner, digest = self.dir / "second" / "inner.h", check.input_digest
+
+        def late(path, scan=True):   # the header is edited just after its digest is taken
+            d = digest(path, scan)
+            if Path(path) == inner and inner.stat().st_size < 40:
+                inner.write_text("inline int f() { return 2; } // edited while the run was recording it\n")
+            return d
+        with mock.patch.object(check, "input_digest", late):
+            self.reused(start_ns=time.time_ns())
+        self.assertFalse(od.record_path(self.obj).exists())
+
+    def test_only_reuse_reuses(self):
+        """The command line: --reuse takes the results again, another compiler's bytes or no --reuse does not."""
+        cxx = self.dir / "clang++"
+        cxx.write_text(f'#!/bin/sh\nexec "{CXX}" "$@"\n')
+        cxx.chmod(0o755)
+        past = time.time_ns() - 10**12   # (the inputs count as older than the run)
+
+        def main(*args):
+            check.new_run()
+            argv = ["one_definition.py", "--cxx", str(cxx), "--objects", str(self.dir / "objs"), *args]
+            out = io.StringIO()
+            with mock.patch.object(sys, "argv", argv), mock.patch.object(port_sweep, "sources", return_value=[self.src]), \
+                    mock.patch.object(od, "flags", return_value=self.flags), \
+                    mock.patch.object(od.time, "time_ns", return_value=past + 2 * 10**12), \
+                    mock.patch.object(od, "stale_samples", return_value=[]), \
+                    mock.patch.object(od, "stale_rows", return_value=[]), contextlib.redirect_stdout(out):
+                self.assertEqual(od.main(), 0, out.getvalue())
+            return "1 sources reused" in out.getvalue()
+        self.assertFalse(main("--reuse"))
+        self.assertTrue(main("--reuse"))
+        cxx.write_text(cxx.read_text() + "# another build of it\n")
+        self.assertFalse(main("--reuse"))
+        self.assertTrue(main("--reuse"))
+        self.assertFalse(main())
+        self.assertFalse(od.record_path(self.obj).exists())
+
     def test_a_cold_run_reuses_and_leaves_nothing(self):
         self.reused()
         self.assertFalse(self.reused(tools=None))

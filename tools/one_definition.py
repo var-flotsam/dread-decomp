@@ -87,12 +87,14 @@ With --reuse (which keeps the folder), a source's IR and object from an earlier 
 compiled, when everything that went into them is the same (reusable), in tools/check.py's way: the content of the
 source and of every header it opened, nested and system ones too (clang -MD); where each name they include is found,
 so a header added earlier in the search order counts (check.include_key); the commands of both steps; the compiler's
-bytes, those of the shared libraries it loads, and what its driver makes of the commands (toolchain); and the bytes
-of the IR and the object themselves. Anything of that not known or not recorded: the source is compiled. Only
-compiles are skipped: every IR and object is read and every name compared again in each run, so this file's own code
-is in no key. Without --reuse nothing is reused or recorded: that is the cold run. The
+bytes, those of the shared libraries it loads, and what its driver makes of the commands (toolchain); this file's own
+bytes; and those of the IR and the object themselves. Anything of that not known or not recorded: the source is
+compiled. Only compiles are skipped: every IR and object is read and every name compared again in each run. Without
+--reuse nothing is reused or recorded: that is the cold run. One --reuse run at a time holds a folder (a lock); let no
+other run compile into it meanwhile, and move no folder of headers into place during one (its files keep their old
+times, by which a run knows what changed under it). The
 target is x86_64-linux-gnu whatever the host, so the objects are ELF on every system; standard library only (it
-imports tools/port_sweep.py for the flags).
+imports tools/port_sweep.py for the flags), but for --reuse, which needs what tools/check.py imports.
 
 Usage:
   python tools/one_definition.py                         # compile src/ at -O0 and check
@@ -1281,6 +1283,8 @@ def record(cmd: list[str], tools: str, obj: Path, dep: Path, start_ns: int) -> N
     try:
         inputs = {check.key_path(p) for p in check.depfile_inputs(dep.read_text(encoding="utf-8"))}
         dep.unlink()
+        # Read first, dated after: a change in between has a new time.
+        digests = {p: check.input_digest(check.input_file(p)) for p in inputs}
         includes = check.include_key(cmd, inputs)
         if not inputs or includes is None:
             return
@@ -1292,9 +1296,9 @@ def record(cmd: list[str], tools: str, obj: Path, dep: Path, start_ns: int) -> N
                 return
     except OSError:
         return
-    m = {"cmd": cmd, "tools": tools, "inputs": {p: check.input_digest(check.input_file(p)) for p in inputs},
-         "includes": includes, "object": check.digest(obj), "ir": check.digest(ir_path(obj))}
-    if None not in (*m["inputs"].values(), m["object"], m["ir"]):
+    m = {"cmd": cmd, "tools": tools, "inputs": digests, "includes": includes, "object": check.digest(obj),
+         "ir": check.digest(ir_path(obj))}
+    if None not in (*digests.values(), m["object"], m["ir"]):
         check.write_json(record_path(obj), m)
 
 
@@ -1361,7 +1365,19 @@ def main() -> int:
 
     if args.base:
         return base_check(args.base)
+    if not args.reuse:
+        return run(args)
+    from dread import runlock  # noqa: E402
+    try:
+        with runlock.RunLock(Path(args.objects) if args.objects else default_objects(), "one_definition.py --reuse",
+                             wait=0, worktree=ROOT, name="one_definition.lock", export=False):
+            return run(args)
+    except runlock.Busy as e:
+        print(e, flush=True)
+        return runlock.EXIT_BUSY
 
+
+def run(args: argparse.Namespace) -> int:
     partial = bool(args.only)
     srcs = port_sweep.sources(args.only)
     obj_dir = Path(args.objects) if args.objects else default_objects()
@@ -1369,6 +1385,7 @@ def main() -> int:
     if not args.no_compile:
         start_ns = time.time_ns()
         cxx = args.cxx or port_sweep.host_cxx()
+        cxx = shutil.which(cxx) or cxx   # (a full path: check.py's key takes a bare name for a file of the repository)
         fl = flags()
         tools = toolchain(cxx, fl) if args.reuse else None
         print(f"one definition: {len(srcs)} sources at -O0, target {TARGET}, {port_sweep.compiler_version(cxx)},"
