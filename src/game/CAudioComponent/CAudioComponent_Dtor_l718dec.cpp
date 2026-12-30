@@ -6,6 +6,7 @@
 #include "game/CAudioComponent.h"
 #include "game/UnkComponent.h"
 #include "base/snd/SoundSlot.h"
+#include "game/UnkResetPathId.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU32.h"
 #include "game/UnkTU50.h"
@@ -13,7 +14,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::StringPool;
 
 struct UnkAudioSound_ovb0015;
 void fn_710071f878(UnkAudioSound_ovb0015* self);
@@ -25,24 +25,6 @@ static inline UnkSound* Resolve_l718dec(const base::snd::SoundHandle* handle) {
         return handle->ref->object;
     return nullptr;
 }
-
-// CStrId::Reset on the file-path pool.
-struct UnkAudioPathId_l718dec {
-    base::global::StringPoolEntry* data;
-
-    void Reset() {
-        if (StringPool* pool = g_file_path_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_file_path_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
 
 // A sound slot (0xd0 bytes): the playing sound and its rumble.
 struct UnkAudioSlot_l718dec {
@@ -57,7 +39,7 @@ static_assert(sizeof(UnkAudioSlot_l718dec) == 0xd0, "layout");
 struct UnkAudioLink_l718dec {
     u8 pad_0x0[0x38];
     CStrId field_0x38;
-    UnkAudioPathId_l718dec field_0x40;
+    UnkResetPathId field_0x40;
     u8 pad_0x48[0x48];
     u8 field_0x90[0x18];  // the id pair (UnkIdPair)
     u8 pad_0xa8[0x8];

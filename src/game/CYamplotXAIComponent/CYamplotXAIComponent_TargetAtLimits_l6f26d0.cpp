@@ -15,20 +15,11 @@
 #include "game/UnkTU2689.h"
 #include "game/UnkTU2702.h"
 #include "game/logic/collision/COBoxShape2D.h"
+#include "game/logic/collision/UnkOBoxShape2D_7100d68324.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkBoxShape_l6f26d0 {
-    void** vtable;
-    u8 body[0xd0];
-
-    explicit UnkBoxShape_l6f26d0(const UnkRotatedShapeDesc_a48fe0& desc) {
-        fn_7100d68324(reinterpret_cast<UnkRotatedShape_a48fe0*>(this), &desc);
-    }
-    ~UnkBoxShape_l6f26d0() { fn_7100d6845c(reinterpret_cast<UnkRotatedShape_a48fe0*>(this)); }
-};
 
 struct UnkYamplotXAI_l6f26d0 {
     u8 pad_0x0[0x30];
@@ -47,7 +38,8 @@ inline UnkRotatedShapeDesc_a48fe0 BoxAt_l6f26d0(const UnkBigFistLimit_ovb0050& p
         Project_l6f26d0(point), {1.0f, 0.0f}, {-0.0f, 1.0f}, {200.0f, 200.0f}, 0.0f, 0};
 }
 
-static inline bool Overlaps_l6f26d0(UnkBoxShape_l6f26d0* shape, void* body, UnkHitQuery<UnkCollisionHit_l64b884>* query) {
+static inline bool Overlaps_l6f26d0(UnkOBoxShape2D_7100d68324* shape, void* body,
+                                    UnkHitQuery<UnkCollisionHit_l64b884>* query) {
     return fn_7100d57ca0(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(shape), &g_unk_7101a1a680, body, query, 0);
 }
 
@@ -68,13 +60,13 @@ bool fn_71006f26d0(UnkYamplotXAI_l6f26d0* self) {
     if (found) {
         if (void* body = fn_71010d7a6c(fn_7100d7c990(owner)->field_0x200)) {
             UnkRotatedShapeDesc_a48fe0 min_desc = BoxAt_l6f26d0(min);
-            UnkBoxShape_l6f26d0 min_box(min_desc);
+            UnkOBoxShape2D_7100d68324 min_box(min_desc);
             UnkHitQuery<UnkCollisionHit_l64b884> min_query;
             if (Overlaps_l6f26d0(&min_box, body, &min_query))
                 return true;
 
             UnkRotatedShapeDesc_a48fe0 max_desc = BoxAt_l6f26d0(max);
-            UnkBoxShape_l6f26d0 max_box(max_desc);
+            UnkOBoxShape2D_7100d68324 max_box(max_desc);
             UnkHitQuery<UnkCollisionHit_l64b884> max_query;
             if (Overlaps_l6f26d0(&max_box, body, &max_query))
                 return true;

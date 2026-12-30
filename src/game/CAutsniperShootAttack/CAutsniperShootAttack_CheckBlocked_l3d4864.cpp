@@ -7,6 +7,7 @@
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2689.h"
 #include "game/logic/collision/COBoxShape2D.h"
+#include "game/logic/collision/UnkOBoxShape2D_7100d68324.h"
 #include "types.h"
 #include <math.h>
 
@@ -25,17 +26,6 @@ struct UnkAutsniperAttack_l3d4864 {
     UnkAutsniperTunables_l3d4864* tunables;  // 0x28
     u8 pad_0x30[0x84];
     f32 aim_angle;  // 0xb4
-};
-
-// A rotated shape on the stack.
-struct UnkAutsniperShape_l3d4864 {
-    void** vtable;
-    u8 body[0xd0];
-
-    UnkAutsniperShape_l3d4864(const UnkRotatedShapeDesc_a48fe0& desc) {
-        fn_7100d68324(reinterpret_cast<UnkRotatedShape_a48fe0*>(this), &desc);
-    }
-    ~UnkAutsniperShape_l3d4864() { fn_7100d6845c(reinterpret_cast<UnkRotatedShape_a48fe0*>(this)); }
 };
 
 inline CVector3D Translation(const UnkActor* actor) {
@@ -80,8 +70,8 @@ void fn_71003d4864(UnkAutsniperShootAttack_ovb0122* attack, u8* blocked) {
         CVector2D center;
         PlanePos(&center, owner);
         SetSquare(desc, center, size, 0.0f);
-        UnkAutsniperShape_l3d4864 shape(desc);
-        if (fn_7100d57ca0(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(&shape), shape.body, body, nullptr, 0))
+        UnkOBoxShape2D_7100d68324 shape(desc);
+        if (fn_7100d57ca0(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(&shape), shape.field_0x8, body, nullptr, 0))
             *blocked = true;
     }
     if (!*blocked) {

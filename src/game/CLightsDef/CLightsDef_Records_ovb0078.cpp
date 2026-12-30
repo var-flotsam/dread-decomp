@@ -10,46 +10,28 @@
 #include "game/CLightsDef.h"
 #include "game/UnkClearedArray_untyped.h"
 #include "game/UnkLightsArray_b42a3.h"
+#include "game/UnkLightsElem_7100d9b18c.h"
 #include "game/UnkLightsElem_b42a3.h"
-#include "game/UnkStrIdField.h"
-#include "game/UnkTU2528.h"
 #include "types.h"
 
-// The element's move constructor (src/game_aca57c/fn_7100d9b18c.cpp).
-struct UnkIdRecord60;
-
-// The element as the reallocation sees it: moved by fn_7100d9b18c, its two ids released after.
-struct UnkLightsRecord_ovb0078 {
-    u8 pad_0x0[0x8];
-    UnkStrIdField field_0x8;
-    UnkStrIdField field_0x10;
-    u8 pad_0x18[0x48];
-
-    UnkLightsRecord_ovb0078(UnkLightsRecord_ovb0078&& other) {
-        fn_7100d9b18c(reinterpret_cast<UnkIdRecord60*>(this), reinterpret_cast<UnkIdRecord60*>(&other));
-    }
-    ~UnkLightsRecord_ovb0078() {
-        field_0x10.Release();
-        field_0x8.Release();
-    }
-};
-
 void fn_7100da1508(UnkLightsArray_b42a3* self, u32 capacity) {
-    reinterpret_cast<base::global::CRntVector<UnkLightsRecord_ovb0078>*>(self)->Reserve(capacity);
+    reinterpret_cast<base::global::CRntVector<UnkLightsElem_7100d9b18c>*>(self)->Reserve(capacity);
 }
 
 // Shrinks the array to `count` records (it never grows it).
 void fn_7100da0870(UnkClearedArray* self, u32 count) {
     if (self->count > count) {
         for (u64 i = count; i < self->count; ++i)
-            static_cast<UnkLightsRecord_ovb0078*>(self->data)[i].~UnkLightsRecord_ovb0078();
+            static_cast<UnkLightsElem_7100d9b18c*>(self->data)[i].~UnkLightsElem_7100d9b18c();
     }
     self->count = count;
 }
 
-static inline UnkLightsRecord_ovb0078* Records(UnkLightsArray_b42a3* self) {
-    return reinterpret_cast<UnkLightsRecord_ovb0078*>(self->data);
+static inline UnkLightsElem_7100d9b18c* Records(UnkLightsArray_b42a3* self) {
+    return reinterpret_cast<UnkLightsElem_7100d9b18c*>(self->data);
 }
+
+struct UnkLightsRecord_ovb0078;
 
 // Moves `value` in at `index`, shifting the later records up (base::global::CRntVector::Insert, with the
 // reallocation out of line).
@@ -70,13 +52,14 @@ void fn_7100da18e4(UnkLightsArray_b42a3* self, UnkLightsRecord_ovb0078* value, u
             cap = (n / self->step + 1) * self->step;
         fn_7100da1508(self, cap);
         for (u32 i = self->count - 1; i >= index; --i) {
-            UnkLightsRecord_ovb0078* q = &Records(self)[i];
-            new (q + 1) UnkLightsRecord_ovb0078(static_cast<UnkLightsRecord_ovb0078&&>(*q));
-            Records(self)[i].~UnkLightsRecord_ovb0078();
+            UnkLightsElem_7100d9b18c* q = &Records(self)[i];
+            new (q + 1) UnkLightsElem_7100d9b18c(static_cast<UnkLightsElem_7100d9b18c&&>(*q));
+            Records(self)[i].~UnkLightsElem_7100d9b18c();
             if (i == 0)
                 break;
         }
     }
-    new (&Records(self)[index]) UnkLightsRecord_ovb0078(static_cast<UnkLightsRecord_ovb0078&&>(*value));
+    auto* from = reinterpret_cast<UnkLightsElem_7100d9b18c*>(value);
+    new (&Records(self)[index]) UnkLightsElem_7100d9b18c(static_cast<UnkLightsElem_7100d9b18c&&>(*from));
     ++self->count;
 }

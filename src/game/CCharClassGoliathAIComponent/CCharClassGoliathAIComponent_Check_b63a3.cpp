@@ -7,17 +7,8 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkGoliathAI_7100590414.h"
 #include "types.h"
-
-struct UnkGoliathAI_b63a3 {
-    void** vtable;
-    const base::reflection::CClass* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CClass* (*)(UnkGoliathAI_b63a3*)>(vtable[0])(this);
-    }
-    bool vf_0x868(void* arg) {
-        return reinterpret_cast<bool (*)(UnkGoliathAI_b63a3*, void*)>(vtable[0x868 / 8])(this, arg);
-    }
-};
 
 struct UnkGoliathCharClass_b63a3 {
     u8 pad_0x0[0x50c];
@@ -33,7 +24,7 @@ struct UnkGoliathInfo_b63a3 {
 
 u32 fn_710059049c(UnkGoliathCharClass_b63a3* self, UnkActor* actor, void* arg, UnkGoliathInfo_b63a3* info) {
     u32 result = fn_7100414168();
-    UnkGoliathAI_b63a3* ai = static_cast<UnkGoliathAI_b63a3*>(actor->field_0x240);
+    UnkGoliathAI_7100590414* ai = static_cast<UnkGoliathAI_7100590414*>(actor->field_0x240);
     if (ai && fn_710009d50c(ai->vf_0x0(), fn_71005908ac())) {
         if (ai->vf_0x868(info->field_0x60))
             result = 3;

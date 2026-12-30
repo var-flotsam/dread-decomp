@@ -16,6 +16,7 @@
 #include "base/snd/SoundSlot.h"
 #include "game/CAudioComponent.h"
 #include "game/UnkAudioElementArray_710071c080.h"
+#include "game/UnkCopiedAssetRef.h"
 #include "game/UnkFadeRamp.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHandle.h"
@@ -82,25 +83,11 @@ struct UnkSoundLevels_l71ce1c {
     bool active = true;
 };
 
-// A counted reference to an asset.
-struct UnkAssetRef_l71ce1c {
-    base::core::CAsset* ptr;
-
-    UnkAssetRef_l71ce1c(const UnkAssetRef_l71ce1c& other) : ptr(nullptr) {
-        if (base::core::CAsset* asset = other.ptr) {
-            ++asset->ref_count;
-            if (base::core::CAsset* held = ptr; held && --held->ref_count == 0)
-                fn_710001737c(held);
-            ptr = asset;
-        }
-    }
-};
-
 // A sound link's own copy of the asset link it plays.
 struct UnkPresetLink_l71ce1c {
     CStrId id;
     CFilePathStrId path;
-    UnkAssetRef_l71ce1c preset;
+    UnkCopiedAssetRef preset;
 
     ~UnkPresetLink_l71ce1c();  // fn_7100026f70
 };

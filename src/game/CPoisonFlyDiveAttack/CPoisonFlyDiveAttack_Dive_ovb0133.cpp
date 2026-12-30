@@ -25,6 +25,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkParams_7101a25b10.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU958.h"
 #include "game/UnkXformNode.h"
@@ -145,30 +146,6 @@ bool fn_71006312bc(UnkPoisonFlyDive6_ovb0133* self, void* arg, u32 mode) {
 struct UnkPoisonFlyDive_b61;
 void CPoisonFlyDiveAttack_SetState(UnkPoisonFlyDive_b61* self, u32 state);
 
-// The kind-5 block (game_s2/UnkParams.h) with its first fields seen as words.
-struct UnkPoisonFlyParams_ovb0133 {
-    void** vtable;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-    u8 field_0x14;
-    u8 pad_0x15[3];
-    u32 field_0x18;
-    u8 field_0x1c;
-    u8 pad_0x1d[3];
-    void* field_0x20;
-    void* field_0x28;
-    u8 field_0x30;
-    u8 pad_0x31[3];
-    u32 field_0x34;
-    u8 pad_0x38;
-    u8 field_0x39;
-    u8 pad_0x3a;
-    u8 field_0x3b;
-    u8 pad_0x3c;
-    u8 field_0x3d;
-};
-
 struct UnkPoisonFlyDive_ovb0133 {
     u8 pad_0x0[0x8];
     UnkActor* owner;
@@ -192,7 +169,7 @@ static inline bool AiAgrees(void* ai) {
 static inline void EnterState4(UnkPoisonFlyDive_ovb0133* self) {
     self->state = 4;
     void* target = self->owner->field_0x298;
-    UnkPoisonFlyParams_ovb0133 params;
+    UnkParams_7101a25b10 params;
     params.field_0x30 = 0;
     params.field_0x20 = nullptr;
     params.field_0x28 = nullptr;

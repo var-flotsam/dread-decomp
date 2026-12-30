@@ -7,11 +7,10 @@
 #include "base/math/Vector3.h"
 #include "game/CComponent.h"
 #include "game/CMovementComponent.h"
+#include "game/UnkBlock_71010d0754.h"
 #include "types.h"
 
 using base::math::Vector3;
-
-struct WeakHandle;
 
 struct UnkMoveState_l0d482c;
 
@@ -37,19 +36,6 @@ struct UnkMoveRecord_l0d482c {
     u8 bytes[0x5c];
 
     UnkMoveRecord_l0d482c() { fn_7100025624(this); }
-};
-
-// As include/game/CollisionHit.h's CollisionHit, with its constructor.
-struct UnkMoveHit_l0d482c {
-    WeakHandle* object = nullptr;
-    WeakHandle* field_0x8 = nullptr;
-    s32 field_0x10 = -1;
-    Vector3 point{0.0f, 0.0f, 0.0f};
-    Vector3 field_0x20{0.0f, 0.0f, 0.0f};
-    Vector3 normal{0.0f, 0.0f, 0.0f};
-    u32 field_0x38 = 0;
-    u32 field_0x3c = 0;
-    u32 field_0x40 = 0;
 };
 
 // A scale factor per axis, all one at first.
@@ -80,11 +66,11 @@ struct UnkMoveState_l0d482c : UnkMoveBase_l0d482c {
     Vector3 measured_velocity{0.0f, 0.0f, 0.0f};
     f32 measured_speed;
     Vector3 last_measured_velocity{0.0f, 0.0f, 0.0f};
-    UnkMoveHit_l0d482c floor;  // 0x128
+    UnkBlock_71010d0754 floor;  // 0x128
     bool field_0x170 = false;
     bool field_0x171 = false;
     f32 floor_slope = 0.0f;
-    UnkMoveHit_l0d482c last_valid_floor;  // 0x178
+    UnkBlock_71010d0754 last_valid_floor;  // 0x178
     bool field_0x1c0 = false;
     bool field_0x1c1 = false;
     f32 last_floor_slope = 0.0f;
