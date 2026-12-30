@@ -1,5 +1,6 @@
-// CScorpiusAIComponent's unit: enters a stage of the boss. Sets a flag, tells the target's state machine,
-// resets the audio component mask, restores the music and registers the owner once.
+// CScorpiusAIComponent's unit: turns the optic camouflage on (EForceOpticCamouflageMode ForceEnabled calls it every
+// frame). Sets a flag and swaps two ids of the owner's model when `start`, sets the audio masks and the music, and the
+// first time plays two timeline ids and adds the owner's collision to the player's list.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAudioComponent.h"

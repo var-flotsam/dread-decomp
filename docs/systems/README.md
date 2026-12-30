@@ -3,10 +3,12 @@
 What the decompiled code proves about the systems that modding projects build on, one page per system, for issue #1478.
 Matching comes first; these pages don't rename anything and don't change what a function counts as.
 
-**Every value has one of three marks:**
+**Every value has one of four marks:**
 
 - **proven**: the code says it, in a function that matches or is proved the same (`data/equivalence.csv`).
 - **default**: the code sets it at startup, and the game's data files may replace it ("Where data takes over" below).
+- **observed**: a single value read from the game's data files (*data*) or measured while playing (*play*), in version
+  2.1.0, with its unit, its source and how to get it again. The code can't show it, so it is never proven.
 - **unresolved**: this repository can't show it. Where a draft (`drafts/`) suggests an answer, the row says so: a
   draft is a close reading that doesn't match yet, not proof.
 
@@ -36,7 +38,8 @@ animation or data files decide, what is unresolved, and the smallest check that 
 | minimap; its symbols | `CMinimapData`; `CMinimapDef` (`src/game_s7/fn_7100e63280.cpp`, `fn_7100e72680.cpp`) | `.bmmap`; `.bmmdef` |
 | animation blending | `animtree::CAnimTreeRes` (`src/game/animtree/CAnimTreeRes/fn_71002e0370.cpp`) | `.bmsat` |
 
-None of these files is in this repository, and none may be added.
+None of these files is in this repository, and none may be added. A single observed value in a row is all that a page
+may take from them: no table, record or list of a class's values.
 
 ## The split
 
@@ -78,7 +81,7 @@ The two tables in turn; a batch is one page with its check, or one part of it th
 is finished first.
 
 1. Spider Magnet: [`spider-magnet.md`](spider-magnet.md).
-2. Corpius.
+2. Corpius: [`corpius.md`](corpius.md).
 3. Rooms, then camera bounds (continues the views of `CSubAreaManager` and `CScenario`).
 4. E.M.M.I. senses and states.
 5. Colliders and movement surfaces, then spawning, then the navigation mesh.
