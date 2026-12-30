@@ -100,14 +100,9 @@ struct UnkLauncherMessage_A5_b64 {
     UnkLauncherMessageData_A5_b64* data;
 };
 
-struct UnkLauncherOwner_A5_b64 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;  // what the request goes to
-};
-
 struct UnkLauncher_A5_b64 {
     u8 pad_0x0[0x30];
-    UnkLauncherOwner_A5_b64* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x208 - 0x38];
     UnkSmMachine_b60 machine;
     u8 pad_0x2b8[0x2f8 - 0x2b8];

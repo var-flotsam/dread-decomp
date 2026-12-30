@@ -10,6 +10,7 @@
 #include "game/CAbilitySpeedBooster.h"
 #include "game/CMeleeComponent.h"
 #include "game/CWeaponMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkKraidCreatureVec.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
@@ -98,11 +99,6 @@ struct UnkDamageHandler_lac82c0 {
     }
 };
 
-struct UnkWeaponOwner_lac82c0 {
-    u8 pad_0x0[0x258];
-    UnkDamageHandler_lac82c0* damage_handler;  // 0x258
-};
-
 struct UnkLife_lac82c0 {
     void** vtable;
     u8 pad_0x8[0x68];
@@ -126,7 +122,7 @@ struct UnkHitTarget_lac82c0 {
 struct UnkWeaponMovement_lac82c0 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkWeaponOwner_lac82c0* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x230 - 0x38];
     WeakHandle* field_0x230;
     u8 pad_0x238[0x348 - 0x238];
@@ -180,14 +176,14 @@ s32 fn_7100ac82c0(UnkSplash_b59a4* self_, void* other_) {
 
     UnkDamageRequest_lac82c0 request(self->request);
     s32 result;
-    if (self->owner->damage_handler) {
+    if (self->owner->field_0x258) {
         UnkHit_lac82c0 hit(self->request.params);
         SetWeakRefAt0ToObjectHandle(reinterpret_cast<UnkWeakRefAt<0>*>(&hit),
                                     static_cast<UnkWeakTarget*>(self->request.field_0x60));
         fn_710092f0b4(reinterpret_cast<UnkWeakTargetSlot_A5_b63*>(&hit),
                       static_cast<UnkWeakTarget*>(self->request.field_0x98));
-        result = self->owner->damage_handler->Take(Target(self->request.mover), &hit, self->request.field_0x98,
-                                                   false);
+        result = static_cast<UnkDamageHandler_lac82c0*>(self->owner->field_0x258)
+                     ->Take(Target(self->request.mover), &hit, self->request.field_0x98, false);
     } else {
         UnkWeakTarget* mover = Target(self->request.mover);
         UnkMover_lac82c0* state_owner = reinterpret_cast<UnkMover_lac82c0*>(mover);

@@ -6,19 +6,15 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CNavMeshItemComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU372.h"
 #include "types.h"
 
 struct UnkWeakTarget;
 
-struct UnkChainReactionOwner_b54 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
-
 struct UnkChainReactionSwitcher_b54 {
     u8 pad_0x0[0x30];
-    UnkChainReactionOwner_b54* owner;
+    UnkActor* owner;
 };
 
 static inline u64 StrIdHash_b54(const base::global::CStrId& id) {
