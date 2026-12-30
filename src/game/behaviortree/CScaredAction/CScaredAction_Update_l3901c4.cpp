@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
@@ -12,16 +13,9 @@ struct UnkScaredAI_l3901c4 {
     f32 field_0x1128;
 };
 
-struct UnkScaredOwner_l3901c4 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;
-    u8 pad_0x228[0x18];
-    UnkScaredAI_l3901c4* ai;
-};
-
 struct UnkScaredAction_l3901c4 {
     u8 pad_0x0[0x18];
-    UnkScaredOwner_l3901c4* owner;
+    UnkActor* owner;
     u8 pad_0x20[0xc];
     f32 fMaxTimeScared;
     u32 state;
@@ -29,9 +23,9 @@ struct UnkScaredAction_l3901c4 {
 };
 
 u32 fn_71003901c4(UnkScaredAction_l3901c4* self, f32 dt) {
-    UnkScaredOwner_l3901c4* owner = self->owner;
-    UnkAnimationComponent* animation = owner ? owner->animation : nullptr;
-    UnkScaredAI_l3901c4* ai = owner ? owner->ai : nullptr;
+    UnkActor* owner = self->owner;
+    UnkAnimationComponent* animation = owner ? static_cast<UnkAnimationComponent*>(owner->field_0x220) : nullptr;
+    UnkScaredAI_l3901c4* ai = owner ? static_cast<UnkScaredAI_l3901c4*>(owner->field_0x240) : nullptr;
     bool has_animation = animation != nullptr;
     if (has_animation && fn_710117b348(animation, fn_7100d2b3a8()))
         return 2;

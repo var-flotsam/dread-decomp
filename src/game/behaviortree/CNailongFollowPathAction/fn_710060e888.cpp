@@ -6,6 +6,7 @@
 // object at +0x14678. Then hands a default parameter block to fn_71006f4b0c. Always returns state 7.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkKind.h"
 #include "game/UnkSource.h"
 #include "game_s2/UnkParams.h"
@@ -26,22 +27,15 @@ struct UnkRecord_60e888 {
     UnkValue_60e888* field_0x10;
 };
 
-struct UnkOwner_710060e888 {
-    u8 pad_0x0[0x1f0];
-    UnkSource* field_0x1f0;
-    u8 pad_0x1f8[0x48];
-    UnkAIComponent* field_0x240;
-};
-
 struct UnkComponent_710060e888 {
     u8 pad_0x0[0x18];
-    UnkOwner_710060e888* field_0x18;
+    UnkActor* field_0x18;
 };
 
 u32 fn_710060e888(UnkComponent_710060e888* self) {
-    UnkAIComponent* object = self->field_0x18->field_0x240;
+    UnkAIComponent* object = static_cast<UnkAIComponent*>(self->field_0x18->field_0x240);
     UnkNavigation* target = fn_71010fccf8(object);
-    UnkSource* source = self->field_0x18->field_0x1f0;
+    UnkSource* source = static_cast<UnkSource*>(self->field_0x18->field_0x1f0);
     if (object && target && source) {
         UnkRecord_60e888* record = static_cast<UnkRecord_60e888*>(target->field_0xb0);
         if (record->field_0x0 && record->field_0x0->field_0x10 && record->field_0x0->field_0x10->field_0x10 == 2 &&

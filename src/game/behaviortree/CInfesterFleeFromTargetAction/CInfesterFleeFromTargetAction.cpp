@@ -5,19 +5,15 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
 #include "game_s2/UnkParams.h"
 
 using base::reflection::ReflectedObject;
 
-struct UnkOwner_CInfesterFleeFromTargetAction {
-    u8 pad_0x0[0x1f0];
-    ReflectedObject* field_0x1f0;
-};
-
 struct UnkFleeAction {
     u8 pad_0x0[0x18];
-    UnkOwner_CInfesterFleeFromTargetAction* field_0x18;
+    UnkActor* field_0x18;
     u8 pad_0x20[0x18];
     void* field_0x38;
     u8 pad_0x40[0x19];
@@ -27,9 +23,9 @@ struct UnkFleeAction {
 
 void fn_71005c8780(UnkFleeAction* self) {
     fn_7100394bd4(self);
-    UnkOwner_CInfesterFleeFromTargetAction* owner = self->field_0x18;
+    UnkActor* owner = self->field_0x18;
     *reinterpret_cast<u16*>(&self->field_0x59) = 0;
-    ReflectedObject* movement = owner->field_0x1f0;
+    ReflectedObject* movement = static_cast<ReflectedObject*>(owner->field_0x1f0);
     ReflectedObject* cast = nullptr;
     if (movement)
         cast = fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()) ? movement : nullptr;

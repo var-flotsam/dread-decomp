@@ -3,6 +3,7 @@
 // navigation which way round to go (kind 6), called back through fn_71006d8494.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "game/behaviortree/CGoToSideAction.h"
 #include "game/behaviortree/CVulkranChaseAction.h"
 #include "game_s2/UnkParams.h"
@@ -11,13 +12,6 @@
 bool fn_71006d75dc(UnkVulkranChaseAction* self, void* out, bool* side);
 char* fn_71006d8494(char* p0);
 
-struct UnkVulkranOwner_l6d7f78 {
-    u8 pad_0x0[0x218];
-    void* movement;  // 0x218
-    u8 pad_0x220[0x298 - 0x220];
-    void* navigation;  // 0x298
-};
-
 struct UnkVulkranAI_l6d7f78 {
     u8 pad_0x0[0x14733];
     bool wants_goal;  // 0x14733
@@ -25,7 +19,7 @@ struct UnkVulkranAI_l6d7f78 {
 
 struct UnkVulkranChase_l6d7f78 {
     u8 pad_0x0[0x18];
-    UnkVulkranOwner_l6d7f78* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x30 - 0x20];
     UnkVulkranAI_l6d7f78* ai;  // 0x30
     u8 pad_0x38[0x48 - 0x38];
@@ -65,8 +59,8 @@ bool fn_71006d7f78(UnkVulkranChaseAction* self) {
     auto* chase = reinterpret_cast<UnkVulkranChase_l6d7f78*>(self);
     if (!chase->chasing)
         return true;
-    void* movement = chase->owner->movement;
-    void* navigation = chase->owner->navigation;
+    void* movement = chase->owner->field_0x218;
+    void* navigation = chase->owner->field_0x298;
     if (fn_71010cab0c(movement) || fn_71010cc3a4(movement) == 4 || fn_71010cc3a4(movement) == 2)
         return true;
     if (chase->ai && chase->ai->wants_goal)

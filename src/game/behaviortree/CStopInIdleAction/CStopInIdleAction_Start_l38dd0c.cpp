@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1730.h"
 #include "game/behaviortree/CBehavior.h"
@@ -23,19 +24,9 @@ struct UnkIdleAI_l38dd0c {
     bool field_0x14677;
 };
 
-struct UnkIdleOwner_l38dd0c {
-    u8 pad_0x0[0x218];
-    void* movement;                    // 0x218
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x18];
-    UnkIdleAI_l38dd0c* ai;  // 0x240
-    u8 pad_0x248[0x50];
-    void* navigation;  // 0x298
-};
-
 struct UnkStopInIdleAction_l38dd0c {
     u8 pad_0x0[0x18];
-    UnkIdleOwner_l38dd0c* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x10];
     void* navigation;  // 0x30
     bool hit;          // 0x38
@@ -65,20 +56,22 @@ void fn_710038dd0c(UnkStopInIdleAction_l38dd0c* self) {
     self->hit = false;
     self->turning = false;
     self->field_0x40 = 0;
-    self->navigation = self->owner->navigation;
+    self->navigation = self->owner->field_0x298;
     if (!self->navigation)
         return;
 
-    UnkIdleOwner_l38dd0c* owner = self->owner;
-    if ((owner->movement && fn_71010cc3a4(owner->movement) == 4) ||
-        (self->owner->ai && self->owner->ai->field_0x14676)) {
-        UnkAnimationComponent* animation = self->owner->animation;
+    UnkActor* owner = self->owner;
+    if ((owner->field_0x218 && fn_71010cc3a4(owner->field_0x218) == 4) ||
+        (static_cast<UnkIdleAI_l38dd0c*>(self->owner->field_0x240) &&
+         static_cast<UnkIdleAI_l38dd0c*>(self->owner->field_0x240)->field_0x14676)) {
+        UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
         if ((animation && fn_710117b348(animation, fn_7100bf4588())) ||
-            (self->owner->ai && self->owner->ai->field_0x14677))
+            (static_cast<UnkIdleAI_l38dd0c*>(self->owner->field_0x240) &&
+             static_cast<UnkIdleAI_l38dd0c*>(self->owner->field_0x240)->field_0x14677))
             self->field_0x39 = true;
         self->hit = true;
     }
-    UnkAnimationComponent* animation = self->owner->animation;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (animation && fn_710117b348(animation, fn_7100d2b3a8())) {
         self->turning = true;
         return;
@@ -104,7 +97,7 @@ void fn_710038dd0c(UnkStopInIdleAction_l38dd0c* self) {
                       reinterpret_cast<UnkInlineString_A2_b72*>(&name));
     const char* str = name.Str()->data;
     if (str && *str && self->owner) {
-        if (UnkAnimationComponent* target = self->owner->animation) {
+        if (UnkAnimationComponent* target = static_cast<UnkAnimationComponent*>(self->owner->field_0x220)) {
             base::reflection::UnkReflTypeIdArg mode;
             mode.id = 1;
             u64 key = name.Str()->key;

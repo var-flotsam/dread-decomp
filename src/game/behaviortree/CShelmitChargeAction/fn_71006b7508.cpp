@@ -8,6 +8,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
@@ -24,16 +25,9 @@ struct UnkShelmitChargeAI_l6b7508 : base::reflection::ReflectedObject {
     base::reflection::ReflectedObject* charClass;
 };
 
-struct UnkShelmitChargeOwner_l6b7508 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;
-    u8 pad_0x228[0x240 - 0x228];
-    base::reflection::ReflectedObject* field_0x240;
-};
-
 struct UnkShelmitChargeAction_l6b7508 {
     u8 pad_0x0[0x18];
-    UnkShelmitChargeOwner_l6b7508* owner;
+    UnkActor* owner;
     u8 pad_0x20[0x30];
     s32 stage;  // 0x50
     f32 timer;  // 0x54
@@ -44,9 +38,10 @@ u32 fn_71006b7508(UnkShelmitChargeAction_l6b7508* self, f32 dt) {
     UnkAnimationComponent* animation = nullptr;
     UnkShelmitChargeAI_l6b7508* ai = nullptr;
     bool isShelmit = false;
-    if (UnkShelmitChargeOwner_l6b7508* owner = self->owner) {
-        animation = owner->animation;
-        base::reflection::ReflectedObject* component = owner->field_0x240;
+    if (UnkActor* owner = self->owner) {
+        animation = static_cast<UnkAnimationComponent*>(owner->field_0x220);
+        base::reflection::ReflectedObject* component =
+            static_cast<base::reflection::ReflectedObject*>(owner->field_0x240);
         if (component) {
             isShelmit = fn_710009d50c(component->refl_GetDynamicClass(), fn_71006b98c0());
             if (isShelmit) {
