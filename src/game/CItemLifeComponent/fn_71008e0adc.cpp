@@ -23,6 +23,7 @@
 #include "types.h"
 #include "game/UnkTU883.h"
 #include "game/CDropComponent.h"
+#include "game/UnkActor.h"
 
 using base::global::StringPoolEntry;
 
@@ -31,9 +32,7 @@ struct UnkPowerBombColliders_ovb0127;
 struct UnkPowerBombPartList_ovb0127;
 struct UnkPowerBombPart_ovb0127;
 struct UnkHitInfo_A5_b63;
-struct UnkActor;
 struct UnkWeakTarget;
-struct UnkItemLifeOwner_l8e0adc;
 
 
 struct UnkItemLifePart_l8e0adc {
@@ -66,15 +65,10 @@ struct UnkItemLifeCollider_l8e0adc {
     StringPoolEntry* name;  // 0x20
 };
 
-struct UnkItemLifeOwner_l8e0adc {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* colliders;  // 0x2a0
-};
-
 struct UnkPowerUpLifeBase_ovb0126 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkItemLifeOwner_l8e0adc* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x268 - 0x38];
     CGameBBPropID* values;  // 0x268
     u64* keys;              // 0x270
@@ -99,7 +93,7 @@ struct UnkPowerUpLifeBase_ovb0126 {
     }
 };
 
-static inline UnkItemLifeModel_l8e0adc* ModelOf(UnkItemLifeOwner_l8e0adc* owner) {
+static inline UnkItemLifeModel_l8e0adc* ModelOf(UnkActor* owner) {
     return reinterpret_cast<UnkItemLifeModel_l8e0adc*>(
         fn_7100233684(reinterpret_cast<UnkStruct_7100233684*>(owner)));
 }
@@ -137,7 +131,7 @@ void fn_71008e0adc(UnkPowerUpLifeBase_ovb0126* self, CBlackboard* blackboard) {
             }
         }
     }
-    if (UnkCollisionContainer* colliders = self->owner->colliders) {
+    if (UnkCollisionContainer* colliders = self->owner->field_0x2a0) {
         for (u32 i = 0; i < colliders->records.count; ++i) {
             auto* collider = reinterpret_cast<UnkItemLifeCollider_l8e0adc*>(
                 fn_710086420c(reinterpret_cast<UnkPowerBombColliders_ovb0127*>(colliders), i));
@@ -157,7 +151,7 @@ void fn_71008e0adc(UnkPowerUpLifeBase_ovb0126* self, CBlackboard* blackboard) {
         keep = true;
     if (!keep) {
         fn_7100232c68(self->owner);
-        if (char* ai = fn_71004dad10(reinterpret_cast<UnkActor*>(self->owner))) {
+        if (char* ai = fn_71004dad10(self->owner)) {
             if (self->field_0x338) {
                 fn_71007c1ce0(ai, self->field_0x338);
                 self->field_0x338 = nullptr;

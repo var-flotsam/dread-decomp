@@ -10,6 +10,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CAnimationComponent.h"
 #include "game/CBlackboard.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU811.h"
 #include "game/UnkTimelineCalls.h"
@@ -36,16 +37,9 @@ struct UnkEmmyActor_b55 {
     u8 field_0x29f25;
 };
 
-struct UnkEmmyEntity_l544a34 {
-    u8 pad_0x0[0x220];
-    UnkActorTarget* animation;  // 0x220
-    u8 pad_0x228[0x2e8 - 0x228];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
 struct UnkEmmyAI_l544a34 {
     u8 pad_0x0[0x30];
-    UnkEmmyEntity_l544a34* entity;  // 0x30
+    UnkActor* entity;  // 0x30
     u8 pad_0x38[0x1260 - 0x38];
     CBlackboard blackboard;  // 0x1260
     u8 pad_after_blackboard[0x27720 - 0x1260 - sizeof(CBlackboard)];
@@ -80,32 +74,34 @@ void fn_7100544a34(UnkEmmyActor_b55* actor, char* data, bool on) {
         return;
 
     SetSectionString_l544a34(&self->blackboard, GameManagerIdTable().field_0x1b58, g_unk_71726e20a8, action.Text());
-    if (!self->entity->animation)
+    if (!self->entity->field_0x220)
         return;
 
     if (action == Id(g_unk_71726ded60)) {
-        fn_7101178e08(self->entity->animation, 7, false, false, -1.0f);
-        fn_7101178e08(self->entity->animation, 8, false, false, -1.0f);
-        fn_7101178e08(self->entity->animation, 9, false, false, -1.0f);
-        fn_710117662c(self->entity->animation, 6, g_unk_7101649db8, false, false, -1.0f);
+        fn_7101178e08(static_cast<UnkActorTarget*>(self->entity->field_0x220), 7, false, false, -1.0f);
+        fn_7101178e08(static_cast<UnkActorTarget*>(self->entity->field_0x220), 8, false, false, -1.0f);
+        fn_7101178e08(static_cast<UnkActorTarget*>(self->entity->field_0x220), 9, false, false, -1.0f);
+        fn_710117662c(static_cast<UnkActorTarget*>(self->entity->field_0x220), 6, g_unk_7101649db8, false, false,
+                      -1.0f);
     } else if (action == Id(g_unk_71726df1a0)) {
-        fn_7101178e08(self->entity->animation, 6, false, false, -1.0f);
-        fn_7101178e08(self->entity->animation, 8, false, false, -1.0f);
-        fn_7101178e08(self->entity->animation, 9, false, false, -1.0f);
-        fn_710117662c(self->entity->animation, 7, g_unk_7101649db8, false, false, -1.0f);
+        fn_7101178e08(static_cast<UnkActorTarget*>(self->entity->field_0x220), 6, false, false, -1.0f);
+        fn_7101178e08(static_cast<UnkActorTarget*>(self->entity->field_0x220), 8, false, false, -1.0f);
+        fn_7101178e08(static_cast<UnkActorTarget*>(self->entity->field_0x220), 9, false, false, -1.0f);
+        fn_710117662c(static_cast<UnkActorTarget*>(self->entity->field_0x220), 7, g_unk_7101649db8, false, false,
+                      -1.0f);
     } else if (action == Id(g_unk_71726debd0)) {
-        fn_7101178e08(self->entity->animation, 6, false, false, -1.0f);
-        fn_7101178e08(self->entity->animation, 7, false, false, -1.0f);
-        UnkActorTarget* animation = self->entity->animation;
+        fn_7101178e08(static_cast<UnkActorTarget*>(self->entity->field_0x220), 6, false, false, -1.0f);
+        fn_7101178e08(static_cast<UnkActorTarget*>(self->entity->field_0x220), 7, false, false, -1.0f);
+        UnkActorTarget* animation = static_cast<UnkActorTarget*>(self->entity->field_0x220);
         const u32 layer = g_unk_7101649db8;
         fn_710117662c(animation, 8, layer, false, false, -1.0f);
         if (!self->field_0x27720)
-            fn_710117662c(self->entity->animation, 9, layer + 1, false, false, -1.0f);
+            fn_710117662c(static_cast<UnkActorTarget*>(self->entity->field_0x220), 9, layer + 1, false, false, -1.0f);
         if (on && (current == Id(g_unk_71726ded60) || current == Id(g_unk_71726df1a0)) && self->field_0x27720 &&
-            self->entity->timeline) {
+            static_cast<UnkTimelineComponent*>(self->entity->field_0x2e8)) {
             u64 id = 0xe2bddc93bcc7c84a;
-            if (fn_7100a2c13c(self->entity->timeline, &id)) {
-                UnkTimelineComponent* timeline = self->entity->timeline;
+            if (fn_7100a2c13c(static_cast<UnkTimelineComponent*>(self->entity->field_0x2e8), &id)) {
+                UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->entity->field_0x2e8);
                 u32 layers = base::global::timeline::AllLayers().bits;
                 fn_7100a2cb7c(timeline, &id, &layers, false, -1.0f);
             }

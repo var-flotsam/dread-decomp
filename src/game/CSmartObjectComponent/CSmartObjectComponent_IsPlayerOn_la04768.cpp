@@ -11,6 +11,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/CCollisionComponent.h"
 #include "game/CSmartObjectComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -85,11 +86,6 @@ struct UnkSmartMovement_la04768 : ReflectedObject {
 };
 static_assert(__builtin_offsetof(UnkSmartMovement_la04768, body_override) == 0x3c0, "layout");
 
-struct UnkSmartPlayer_la04768 {
-    u8 pad_0x0[0x1f0];
-    ReflectedObject* movement;  // 0x1f0
-};
-
 struct UnkSmartOwner_la04768 {
     u8 pad_0x0[0x2a0];
     UnkCollisionContainer* collision;  // 0x2a0
@@ -108,11 +104,11 @@ struct UnkRecordList_la04768 : base::global::CRntVector<UnkStruct_71008651c8_Ent
 
 bool fn_7100a04768(UnkPlatformSm_A5_b72* component) {
     auto* self = reinterpret_cast<UnkSmartObject_la04768*>(component);
-    auto* player = reinterpret_cast<UnkSmartPlayer_la04768*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return false;
 
-    ReflectedObject* object = player->movement;
+    ReflectedObject* object = static_cast<ReflectedObject*>(player->field_0x1f0);
     auto* movement = object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100975b3c())
                          ? static_cast<UnkSmartMovement_la04768*>(object)
                          : nullptr;

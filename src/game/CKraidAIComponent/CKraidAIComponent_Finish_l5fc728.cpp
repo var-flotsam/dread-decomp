@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CInputComponent.h"
 #include "game/CKraidAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkFlagListS7.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -37,11 +38,6 @@ struct UnkKraidFinishManager_l5fc728 {
     UnkKraidFinishRef_l5fc728* field_0x29a0;
 };
 
-struct UnkKraidFinishPlayer_l5fc728 {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* input;
-};
-
 struct UnkKraidAI_l5fc728 {
     u8 pad_0x0[0x14e08];
     u8 field_0x14e08[0x18];
@@ -67,9 +63,8 @@ void fn_71005fc728(UnkKraidAI_l5fc728* self) {
     UnkKraidFinishManager_l5fc728* manager = reinterpret_cast<UnkKraidFinishManager_l5fc728*>(g_unk_7101d47310);
     if (void* target = manager->field_0x29a0->target->field_0x220)
         SendWithMode_l5fc728(target, GameManagerIdTable().field_0x1d78.data->Key(), 0xf4061ff25a2163d6, 1);
-    UnkKraidFinishPlayer_l5fc728* player =
-        reinterpret_cast<UnkKraidFinishPlayer_l5fc728*>(fn_7100dec788(g_unk_7101d47310));
-    if (player && player->input)
-        fn_7100872460(player->input, false, false, &g_unk_71726f37a0);
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (player && player->field_0x1d8)
+        fn_7100872460(static_cast<UnkInputComponent*>(player->field_0x1d8), false, false, &g_unk_71726f37a0);
     fn_7101199818(g_unk_7101d47330, self);
 }

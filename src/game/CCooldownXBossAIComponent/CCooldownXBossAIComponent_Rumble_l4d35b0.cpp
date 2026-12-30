@@ -7,6 +7,7 @@
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "game/CCentralUnitAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
@@ -50,13 +51,6 @@ struct UnkCooldownLinked_l4d35b0 {
     void* target;  // 0x200
 };
 
-struct UnkCooldownEntity_l4d35b0 {
-    u8 pad_0x0[0x220];
-    void* animation;  // 0x220
-    u8 pad_0x228[0xc0];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
 struct UnkCooldownXBossAI_l4d35b0 {
     u8 pad_0x0[0x30];
     void* owner;  // 0x30
@@ -94,21 +88,21 @@ void fn_71004d35b0(UnkCooldownXBossAI_l4d35b0* self, void* target, u32 skip) {
     base::reflection::UnkReflTypeIdArg mode;
     base::reflection::UnkReflTypeIdArg mask;
     u32 flags_value = g_unk_71727bebb8;
-    UnkCooldownEntity_l4d35b0* entity;
+    UnkActor* entity;
     {
         u64 key = g_unk_71726d8748.data->Key();
         flags = flags_value;
-        entity = reinterpret_cast<UnkCooldownEntity_l4d35b0*>(fn_7100debbc8(manager, &key, &flags));
+        entity = reinterpret_cast<UnkActor*>(fn_7100debbc8(manager, &key, &flags));
     }
     if (!entity)
         return;
-    if (void* animation = entity->animation) {
+    if (void* animation = entity->field_0x220) {
         mode.id = 0;
         mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0x3d73722bcf353a54, 0xf4061ff25a2163d6, &mode,
                                               &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
     }
-    if (UnkTimelineComponent* timeline = entity->timeline) {
+    if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(entity->field_0x2e8)) {
         all.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_7101649b60, &all.id, false, -1.0f);
     }

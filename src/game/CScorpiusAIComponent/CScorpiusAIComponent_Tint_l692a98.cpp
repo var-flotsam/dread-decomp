@@ -2,6 +2,7 @@
 // colours by the cubed amount, when the owner's world accepts the part.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFXComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU39.h"
 #include "game/UnkV4_b47.h"
@@ -18,20 +19,15 @@ struct UnkGlowPart_l692a98 {
     u8 field_0xb;
 };
 
-struct UnkGlowOwner_l692a98 {
-    u8 pad_0x0[0x280];
-    UnkWorld* world;  // 0x280
-};
-
 struct UnkScorpiusAI_l692a98 {
     u8 pad_0x0[0x30];
-    UnkGlowOwner_l692a98* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 struct UnkMissilePart;
 
 void CScorpiusAIComponent_SetPartColorFromCubedAmount(UnkScorpiusAI_l692a98* self, f32 amount) {
-    UnkWorld* world = self->owner->world;
+    UnkWorld* world = static_cast<UnkWorld*>(self->owner->field_0x280);
     UnkGlowPart_l692a98* part = reinterpret_cast<UnkGlowPart_l692a98*>(fn_7101152b90(world, 0x7eced1a36c46400full));
     if (!part)
         return;

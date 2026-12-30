@@ -5,17 +5,14 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkAIComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 using base::reflection::CClass;
 
-struct UnkOwner_7100402ee4 {
-    u8 unk_0x0[0x240];
-    UnkAIComponent* component;
-};
 struct UnkSelf_7100402ee4 {
     u8 unk_0x0[0x18];
-    UnkOwner_7100402ee4* owner;
+    UnkActor* owner;
     u8 unk_0x20[0xc];
     s32 iSpawnPointIndex;
     u32 eRinkaType;
@@ -24,7 +21,7 @@ struct UnkSelf_7100402ee4 {
 u32 CRinkaShootAction_ForwardSpawnPointAndTypeToCentralUnitAI(UnkSelf_7100402ee4* self) {
     if (self->iSpawnPointIndex < 0)
         return 6;
-    UnkAIComponent* component = self->owner->component;
+    UnkAIComponent* component = static_cast<UnkAIComponent*>(self->owner->field_0x240);
     UnkAIComponent* found = nullptr;
     if (component && fn_710009d50c(component->vf_0x0(), fn_71004030f4()))
         found = component;

@@ -7,6 +7,7 @@
 #include "base/snd/CSoundSystem.h"
 #include "engine/scene/UnkToggle.h"
 #include "game/CBossAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkMask.h"
@@ -47,11 +48,6 @@ struct UnkPlayerLink_l189e6c {
     u8 pad_0x0[0x50];
     UnkPlayerFlags_l189e6c* flags;
 };
-struct UnkPlayerView_l189e6c {
-    u8 pad_0x0[0x228];
-    UnkPlayerLink_l189e6c* link;
-};
-
 struct UnkPromptHolder_l189e6c {
     u8 pad_0x0[0x10];
     UnkGuiDisplayObjectContainer* prompt;
@@ -126,7 +122,8 @@ void fn_7101189e6c(UnkMenu_l18a284* self) {
     self->field_0x2b8 = -1.0f;
 
     UnkPlayerFlags_l189e6c* flags =
-        reinterpret_cast<UnkPlayerView_l189e6c*>(fn_7100dec788(g_unk_7101d47310))->link->flags;
+        static_cast<UnkPlayerLink_l189e6c*>(reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))->field_0x228)
+            ->flags;
     if (flags->field_0x11c)
         flags->field_0x114 = false;
 

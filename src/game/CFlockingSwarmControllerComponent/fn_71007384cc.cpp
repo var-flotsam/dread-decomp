@@ -2,12 +2,8 @@
 // container (fn_7100863e04) and empties the list, then clears a counter in each swarm entry.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCollisionComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
-
-struct UnkSwarmOwner_l7384cc {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* field_0x2a0;
-};
 
 // A fixed-capacity list whose elements live in raw storage after the count.
 struct UnkTileBlockers_l7384cc {
@@ -35,7 +31,7 @@ struct UnkSwarmEntries_l7384cc {
 
 struct UnkFlockingSwarm_l7384cc {
     u8 pad_0x0[0x30];
-    UnkSwarmOwner_l7384cc* field_0x30;
+    UnkActor* field_0x30;
     u8 pad_0x38[0x140 - 0x38];
     UnkSwarmEntries_l7384cc entries;
     u8 pad_0x150[0x3e0 - 0x150];

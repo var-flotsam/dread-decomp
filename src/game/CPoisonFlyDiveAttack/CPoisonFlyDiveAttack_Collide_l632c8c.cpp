@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CPoisonFlyDiveAttack.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 struct UnkWeakTarget;
@@ -46,14 +47,9 @@ struct UnkDiveHit_l632c8c {
     UnkDiveVec_l632c8c normal;
 };
 
-struct UnkDiveOwner_l632c8c {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
-
 struct UnkPoisonFlyDive_l632c8c {
     u8 pad_0x0[0x8];
-    UnkDiveOwner_l632c8c* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x38];
     UnkDiveVec_l632c8c dir;
     u32 field_0x54;

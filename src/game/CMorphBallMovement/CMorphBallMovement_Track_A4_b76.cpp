@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -11,18 +12,13 @@
 
 using base::global::CStrId;
 
-struct UnkMorphBallOwner_A4_b76 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* field_0x220;
-};
-
 struct UnkMorphBallMovement_A4_b76 {
     u8 pad_0x0[0x30];
-    UnkMorphBallOwner_A4_b76* owner;
+    UnkActor* owner;
 };
 
 void fn_71009432e4(UnkMorphBallMovement_A4_b76* self) {
-    if (UnkAnimationComponent* target = self->owner->field_0x220) {
+    if (UnkAnimationComponent* target = static_cast<UnkAnimationComponent*>(self->owner->field_0x220)) {
         const CStrId& id = *fn_7101177ae8(target, 0xf4061ff25a2163d6);
         fn_7100df31b8(g_unk_7101d47310, true, false, 0, id, false);
     }

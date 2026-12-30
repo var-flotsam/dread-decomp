@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "game/CSpecialEnergyComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -50,18 +51,9 @@ struct UnkHud_la1fa98 {
     bool field_0x234;
 };
 
-struct UnkEnergyActor_la1fa98 {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;
-    u8 pad_0x278[0x68];
-    CAbilityComponent* ability;
-    UnkTimelineComponent* timeline;
-};
-static_assert(__builtin_offsetof(UnkEnergyActor_la1fa98, timeline) == 0x2e8, "");
-
 struct UnkSpecialEnergyComponent_la1fa98 {
     u8 pad_0x0[0x30];
-    UnkEnergyActor_la1fa98* actor;
+    UnkActor* actor;
     u8 pad_0x38[0x8];
     f32 max;
     f32 energy;
@@ -113,14 +105,13 @@ void fn_7100a1fa98(UnkLifeComponent* life, bool notify, bool effects, f32 value)
         fn_7100a1fa98(life, notify, effects, refill);
     } else {
         self->energy = energy;
-        UnkEnergyActor_la1fa98* actor =
-            reinterpret_cast<UnkEnergyActor_la1fa98*>(fn_7100dec788(g_unk_7101d47310));
+        UnkActor* actor = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
         if (actor || (actor = self->actor)) {
-            if (UnkInventory* inventory = actor->inventory)
+            if (UnkInventory* inventory = actor->field_0x270)
                 fn_7101142a28(inventory, ItemId_la1fa98(g_unk_717275a198), self->energy, true, true, true, 0.0f);
         }
         if (self->actor) {
-            if (CAbilityComponent* ability = self->actor->ability)
+            if (CAbilityComponent* ability = static_cast<CAbilityComponent*>(self->actor->field_0x2e0))
                 fn_7100301810(ability, self->energy);
         }
     }
@@ -135,7 +126,7 @@ void fn_7100a1fa98(UnkLifeComponent* life, bool notify, bool effects, f32 value)
 
     if (previous > 0.0f && effects && IsNear_la1fa98(self->energy, self->max) &&
         !IsNear_la1fa98(previous, self->max)) {
-        UnkTimelineComponent* timeline = self->actor->timeline;
+        UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->actor->field_0x2e8);
         if (timeline && fn_7100a2c13c(timeline, &g_unk_710164b508)) {
             if (!IsPlaying_la1fa98(timeline, 0x7063960bf5e7f4bc) && fn_7100deac84(g_unk_7101d47310) &&
                 fn_7100deac84(g_unk_7101d47310)->field_0x2d0 &&

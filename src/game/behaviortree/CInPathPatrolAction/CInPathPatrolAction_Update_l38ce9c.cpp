@@ -10,6 +10,7 @@
 #include "game/CBlackboard.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTypedValue.h"
 #include "game/behaviortree/CBehavior.h"
@@ -39,16 +40,9 @@ static inline const T* Ptr(const T& v) {
     return &v;
 }
 
-struct UnkInPathPatrolOwner_l38ce9c {
-    u8 pad_0x0[0x218];
-    void* movement;  // 0x218
-    u8 pad_0x220[0x240 - 0x220];
-    UnkAIComponent* ai;  // 0x240
-};
-
 struct UnkInPathPatrol_l38ce9c {
     u8 pad_0x0[0x18];
-    UnkInPathPatrolOwner_l38ce9c* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x10];
     UnkInPathPatrolAI_l38ce9c* ai;  // 0x30
     u8 pad_0x38[0x70 - 0x38];
@@ -83,7 +77,7 @@ static inline void SetFlag_l38ce9c(CBlackboard* blackboard, const CStrId& sectio
 }
 
 u32 fn_710038ce9c(UnkInPathPatrol_l38ce9c* self) {
-    if (void* movement = self->owner->movement)
+    if (void* movement = self->owner->field_0x218)
         if (fn_71010cc3a4(movement) == 4)
             return 3;
     // The play flags, reset for each play.
@@ -94,8 +88,8 @@ u32 fn_710038ce9c(UnkInPathPatrol_l38ce9c* self) {
                       Ptr(UnkAnimKey_l38ce9c(GameManagerIdTable().field_0x10c0)),
                       &(flags = UnkAnimFlags_l38ce9c(0)), -1.0f, 0.0f);
     }
-    if (UnkInPathPatrolOwner_l38ce9c* owner = self->owner) {
-        if (UnkAIComponent* ai = owner->ai) {
+    if (UnkActor* owner = self->owner) {
+        if (UnkAIComponent* ai = static_cast<UnkAIComponent*>(owner->field_0x240)) {
             if (self->field_0x98) {
                 if (UnkNavigation* navigation = fn_71010fccf8(ai)) {
                     UnkParams params;

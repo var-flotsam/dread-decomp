@@ -6,6 +6,7 @@
 #include "base/math/CVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkCollisionHit_7101a20ed8.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
@@ -97,18 +98,6 @@ struct UnkPlayerShape_l951bf4 {
     UnkShape* shape;
 };
 
-struct UnkPlatformPlayer_l951bf4 {
-    u8 pad_0x0[0x44];
-    f32 x;
-    u8 pad_0x48[0xc];
-    f32 y;
-    u8 pad_0x58[0xc];
-    f32 z;
-    u8 pad_0x68[0x198];
-    UnkPlayerMovement_l951bf4* movement;  // +0x200
-};
-static_assert(__builtin_offsetof(UnkPlatformPlayer_l951bf4, movement) == 0x200, "");
-
 struct UnkPlatformOwner_l951bf4 {
     u8 pad_0x0[0x2a0];
     UnkCollisionContainer* collision;
@@ -129,18 +118,17 @@ struct UnkMovablePlatform_l951bf4 {
 bool fn_7100951bf4(UnkMovablePlatform_l951bf4* self, const CVector3D* delta, CVector3D* out) {
     const Vector3& move = *reinterpret_cast<const Vector3*>(delta);
     AsVector3(out) = move;
-    UnkPlatformPlayer_l951bf4* player =
-        reinterpret_cast<UnkPlatformPlayer_l951bf4*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (player) {
-        f32 x = player->x;
-        f32 y = player->y;
-        f32 z = player->z;
+        f32 x = player->field_0x44;
+        f32 y = player->field_0x54;
+        f32 z = player->field_0x64;
         Vector3 dir = Normalized(move);
         UnkGameManagerSub_0x608* world = g_unk_7101d47310->field_0x608;
         UnkTree* tree = world ? static_cast<UnkTree*>(world->field_0x820) : nullptr;
         if (tree) {
-            UnkPlayerShape_l951bf4* shape = reinterpret_cast<UnkPlayerShape_l951bf4*>(
-                fn_7100976588(reinterpret_cast<UnkFlagged*>(player->movement)));
+            UnkPlayerShape_l951bf4* shape = reinterpret_cast<UnkPlayerShape_l951bf4*>(fn_7100976588(
+                reinterpret_cast<UnkFlagged*>(player->field_0x200)));
             UnkMatrix44_7100078c9c xf =
                 BuildTranslationMatrixFromVec3(Vector3(x, y, z) - dir);
             Vector3 sweep = dir + move;
@@ -149,7 +137,8 @@ bool fn_7100951bf4(UnkMovablePlatform_l951bf4* self, const CVector3D* delta, CVe
             UnkCollisionContainer* collision = self->owner->collision;
             UnkCollisionObject* own = collision ? fn_71008640a4(collision, &self->desc->collider_name) : nullptr;
             UnkSweepQuery_l951bf4 query(UnkSweepRay_l951bf4(origin, sweep_dir, own));
-            if (Sweep(tree, player->movement->mask, shape->shape, xf, UnkSweepOffset_l951bf4(sweep), &query)) {
+            if (Sweep(tree, reinterpret_cast<UnkPlayerMovement_l951bf4*>(player->field_0x200)->mask, shape->shape, xf,
+                      UnkSweepOffset_l951bf4(sweep), &query)) {
                 AsVector3(out) = query.hit.fraction * sweep;
                 AsVector3(out) -= dir;
                 return false;

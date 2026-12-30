@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkUpdatedStateMachine.h"
 #include "game/CGunComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU437.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -36,14 +37,9 @@ struct UnkAimGun_l347540 {
     bool field_0x130;
 };
 
-struct UnkAimOwner_l347540 {
-    u8 pad_0x0[0x2a8];
-    UnkAimGun_l347540* gun;  // 0x2a8
-};
-
 struct UnkAim_l347540 {
     u8 pad_0x0[0x30];
-    UnkAimOwner_l347540* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x8];
     UnkAimStates_l347540 states;  // 0x40
     u8 pad_0xf0[0x680 - 0xf0];
@@ -64,9 +60,9 @@ bool fn_7100347540(UnkAimUpdate_b49* aim_update) {
     if (next == 3) {
         u32 forced = fn_7100345820(self, 3, true);
         if (forced != 0 && forced != kNoState && forced != self->states.CurrentId()) {
-            if (self->owner->gun) {
-                fn_710083ec2c(self->owner->gun);
-                self->owner->gun->field_0x130 = false;
+            if (self->owner->field_0x2a8) {
+                fn_710083ec2c(static_cast<UnkAimGun_l347540*>(self->owner->field_0x2a8));
+                static_cast<UnkAimGun_l347540*>(self->owner->field_0x2a8)->field_0x130 = false;
             }
             ResetRef(&self->target);
             self->states.RequestChecked(forced);

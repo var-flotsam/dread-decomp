@@ -2,6 +2,7 @@
 // owner's path; falls back to the base movement's lookup.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "game/UnkActor.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkPath442.h"
@@ -23,16 +24,9 @@ struct UnkOwnerActor_l0cd610 {
     u32 segment;  // 0x984
 };
 
-struct UnkOwner_l0cd610 {
-    u8 pad_0x0[0x218];
-    UnkOwnerActor_l0cd610* actor;  // 0x218
-    u8 pad_0x220[0x20];
-    UnkPathFollower_l702ec4* follower;  // 0x240
-};
-
 struct UnkEnemyMovement_l0cd610 {
     u8 pad_0x0[0x30];
-    UnkOwner_l0cd610* owner;
+    UnkActor* owner;
 };
 
 static inline UnkNavMeshManager* NavManager() {
@@ -47,10 +41,10 @@ static inline UnkNavMeshManager* NavManager() {
 // NON_MATCHING(functional): Calls differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71010cd610(UnkEnemyMovement_l0cd610* self) {
     UnkNavMesh* mesh = NavManager()->navmesh;
-    UnkOwner_l0cd610* owner = self->owner;
-    UnkPathFollower_l702ec4* follower = owner->follower;
+    UnkActor* owner = self->owner;
+    UnkPathFollower_l702ec4* follower = static_cast<UnkPathFollower_l702ec4*>(owner->field_0x240);
     if (mesh && follower) {
-        UnkOwnerActor_l0cd610* actor = owner->actor;
+        UnkOwnerActor_l0cd610* actor = static_cast<UnkOwnerActor_l0cd610*>(owner->field_0x218);
         if (actor && actor->field_0x848 && actor->field_0x848->kind == 1) {
             UnkPath442* line = reinterpret_cast<UnkPath442*>(&follower->path);
             u32 index = actor->segment;

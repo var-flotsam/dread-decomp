@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/snd/UnkSound.h"
 #include "game/CFXComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkSwitchObject.h"
 #include "types.h"
@@ -17,13 +18,6 @@ struct UnkComponent_484910 {
 
 struct UnkObject;
 
-struct UnkOwner_484910 {
-    u8 pad_0x0[0x280];
-    UnkObject* field_0x280;
-    u8 pad_0x288[0x18];
-    UnkCollisionContainer* field_0x2a0;
-};
-
 struct UnkHandle_484910 {
     UnkSound* field_0x0;
     u64 field_0x8;
@@ -31,7 +25,7 @@ struct UnkHandle_484910 {
 
 struct UnkSelf_484910 {
     u8 pad_0x0[8];
-    UnkOwner_484910* field_0x8;
+    UnkActor* field_0x8;
     u8 pad_0x10[0x88];
     UnkHandle_484910* field_0x98;
     u64 field_0xa0;
@@ -45,7 +39,7 @@ void fn_7100484910(UnkSelf_484910* self) {
         fn_7100863a8c(object, g_unk_71726cf1e0);
         fn_7100863a8c(object, g_unk_71726cf1e0 + 1);
     }
-    if (UnkObject* object = self->field_0x8->field_0x280) {
+    if (UnkObject* object = static_cast<UnkObject*>(self->field_0x8->field_0x280)) {
         UnkComponent_484910* a = reinterpret_cast<UnkComponent_484910*>(fn_7101152b90(reinterpret_cast<UnkWorld*>(object),
                                                                         0x8db4647a121a9a23ull));
         if (a)

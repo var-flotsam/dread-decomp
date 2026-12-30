@@ -6,6 +6,7 @@
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
@@ -28,21 +29,9 @@ struct UnkSubAreaMgr_l6328c0 {
     UnkSubAreaRec_l6328c0* current;
 };
 
-struct UnkOwner_l6328c0 {
-    u8 pad_0x0[0x44];
-    f32 pos_x;
-    u8 pad_0x48[0xc];
-    f32 pos_y;
-    u8 pad_0x58[0xc];
-    f32 pos_z;
-    u8 pad_0x68[0x190];
-    void* movement;
-};
-static_assert(__builtin_offsetof(UnkOwner_l6328c0, movement) == 0x1f8, "UnkOwner_l6328c0 layout");
-
 struct UnkDiveAttack_l6328c0 {
     u8 pad_0x0[8];
-    UnkOwner_l6328c0* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x38];
     f32 direction;
 };
@@ -63,10 +52,10 @@ static inline bool IsCurrent(const UnkRecB_b189* area) {
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_71006328c0(UnkDiveAttack_l6328c0* self) {
-    f32 distance = fn_7100977b20(self->owner->movement);
+    f32 distance = fn_7100977b20(self->owner->field_0x1f8);
     bool right = self->direction > 0.0f;
-    UnkOwner_l6328c0* owner = self->owner;
-    base::math::CVector3D position = {owner->pos_x, owner->pos_y, owner->pos_z};
+    UnkActor* owner = self->owner;
+    base::math::CVector3D position = {owner->field_0x44, owner->field_0x54, owner->field_0x64};
     distance += 100.0f;
     // The x axis, or its negative.
     base::math::CVector3D facing = {right ? 1.0f : -1.0f, right ? 0.0f : -0.0f, right ? 0.0f : -0.0f};

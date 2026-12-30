@@ -4,22 +4,16 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
 
-struct UnkOwner_l36f800 {
-    u8 pad_0x0[0x1f0];
-    ReflectedObject* movement;  // 0x1f0
-    u8 pad_0x1f8[0x28];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct UnkSelf_l36f800 {
     u8 pad_0x0[0x18];
-    UnkOwner_l36f800* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x68];
     bool field_0x88;
     u8 pad_0x89;
@@ -51,9 +45,9 @@ static inline bool Checks(bool has_part, bool wanted) {
 void fn_710036f800(UnkSelf_l36f800* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
     self->field_0x88 = false;
-    UnkOwner_l36f800* owner = self->owner;
-    UnkAnimationComponent* animation = owner ? owner->animation : nullptr;
-    UnkEnemyMovement_l36f800* movement = ToEnemyMovement(owner->movement);
+    UnkActor* owner = self->owner;
+    UnkAnimationComponent* animation = owner ? static_cast<UnkAnimationComponent*>(owner->field_0x220) : nullptr;
+    UnkEnemyMovement_l36f800* movement = ToEnemyMovement(static_cast<ReflectedObject*>(owner->field_0x1f0));
 
     if ((Checks(movement, self->bCheckInSmartlink) && fn_71010cc3a4(movement) == 4) ||
         (Checks(animation, self->bCheckInTurn) && fn_710117b348(animation, fn_7100d2b3a8()))) {

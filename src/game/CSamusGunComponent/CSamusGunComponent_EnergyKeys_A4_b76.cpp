@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCameraComponent.h"
 #include "game/CInventoryComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -36,14 +37,9 @@ static inline const CGameBBPropID& GetQualifiedId_A4_b76(UnkPropertyEx<>& item) 
     return qid;
 }
 
-struct UnkEnergyOwner_A4_b76 {
-    u8 unk_0x0[0x270];
-    UnkInventory* inventory;
-};
-
 struct UnkEnergyGun_A4_b76 {
     u8 unk_0x0[0x30];
-    UnkEnergyOwner_A4_b76* owner;
+    UnkActor* owner;
     u8 unk_0x38[0xf0];
     bool field_0x128;
 };
@@ -51,7 +47,7 @@ struct UnkEnergyGun_A4_b76 {
 template <const u64& None, const u64& Some, const u64& Set, const u64& Clear>
 inline u64 EnergyKey(UnkEnergyGun_A4_b76* self) {
     const u64* key = &None;
-    UnkInventory* inventory = self->owner->inventory;
+    UnkInventory* inventory = self->owner->field_0x270;
     if (!inventory)
         return *key;
     if (fn_71011428bc(inventory, GetQualifiedId_A4_b76(g_unk_717275ac18))) {

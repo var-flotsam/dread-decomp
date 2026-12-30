@@ -19,6 +19,7 @@
 #include "game/CInventoryComponent.h"
 #include "game/CSpawnGroupComponent.h"
 #include "game/CThermalReactionComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -442,15 +443,10 @@ s32 SetSendReports(lua_State* L) {
 struct UnkInventory;
 struct UnkPlayer;
 
-struct UnkSuitPlayer_b0158 {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;
-};
-
 static inline f64 ItemAmount_b0158(UnkPropertyEx<>& item) {
     f64 amount = 0.0;
-    if (UnkSuitPlayer_b0158* player = reinterpret_cast<UnkSuitPlayer_b0158*>(fn_7100dec788(g_unk_7101d47310))) {
-        if (UnkInventory* inventory = player->inventory) {
+    if (UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))) {
+        if (UnkInventory* inventory = player->field_0x270) {
             CGameBBPropID& qid = ItemQualifiedId(item);
             if (qid.id.data == &g_string_pool->empty)
                 fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());

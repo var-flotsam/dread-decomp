@@ -14,6 +14,7 @@
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAbilityShinespark.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkSlomoFlags.h"
@@ -46,11 +47,6 @@ void fn_7100872690(UnkInputComponent_l872690* self, f32 dt, void* arg, const Unk
 
 __attribute__((visibility("hidden"))) extern char g_unk_71727394b8[];
 
-struct UnkBallActor_l94a6f4 {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent_l872690* input;  // 0x1d8
-};
-
 struct UnkBallContact_l94a6f4 {
     u8 pad_0x0[0x10];
     void* object;  // 0x10
@@ -58,7 +54,7 @@ struct UnkBallContact_l94a6f4 {
 
 struct UnkBallJump_l94a6f4 {
     u8 pad_0x0[0x30];
-    UnkBallActor_l94a6f4* actor;  // 0x30
+    UnkActor* actor;  // 0x30
     u8 pad_0x38[0x128 - 0x38];
     UnkBallContact_l94a6f4* contact;  // 0x128
     u8 pad_0x130[0x148 - 0x130];
@@ -169,7 +165,7 @@ void fn_710094a6f4(UnkBallJump_l94a6f4* self) {
         self->field_0x23d7 = true;
         self->field_0x23d8 = true;
         if (dir.y < 0.95f)
-            fn_7100872690(self->actor->input, 0.2f, g_unk_71727394b8,
+            fn_7100872690(static_cast<UnkInputComponent_l872690*>(self->actor->field_0x1d8), 0.2f, g_unk_71727394b8,
                           reinterpret_cast<const UnkInputValueList_l872690*>(self->input_values), true, true, false,
                           false);
         self->field_0x23d4 = true;

@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CFrozenComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU57.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/UnkAnimNameText.h"
@@ -15,16 +16,9 @@
 
 using base::global::CStrId;
 
-struct UnkSetAnimOwner_l36d290 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0xa0];
-    void* field_0x2c8;
-};
-
 struct UnkSetAnimAction_l36d290 {
     u8 pad_0x0[0x18];
-    UnkSetAnimOwner_l36d290* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x10];
     CStrId name;           // 0x30
     CStrId name_property;  // 0x38
@@ -53,7 +47,7 @@ u32 CSetAnimAction_WaitForAnimEnd(UnkSetAnimAction_l36d290* self) {
     if (self->number >= 0)
         fn_710007f634(name.Str(), self->number);
     if (self->owner) {
-        UnkAnimationComponent* animation = self->owner->animation;
+        UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
         if (animation) {
             const CStrId* current = fn_7101177ae8(animation, 0xf4061ff25a2163d6);
             ++current->data->reads;

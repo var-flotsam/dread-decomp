@@ -10,6 +10,7 @@
 #include "game/CInventoryComponent.h"
 #include "game/CPlaythrough.h"
 #include "game/GUI/CPopUpComposition.h"
+#include "game/UnkActor.h"
 #include "game/UnkAmiiboCallback_laf0d38.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -64,13 +65,6 @@ struct UnkPickableLife_l9d0e28 {
     f32 shards;  // 0x318
 };
 
-struct UnkPickablePlayer_l9d0e28 {
-    u8 pad_0x0[0x1c0];
-    UnkPickableLife_l9d0e28* life;  // 0x1c0
-    u8 pad_0x1c8[0xa8];
-    UnkInventory* inventory;  // 0x270
-};
-
 struct UnkPickableGuiHolder_l9d0e28 {
     u8 pad_0x0[0x10];
     UnkAmiiboMessages_laf0d38* messages;  // 0x10
@@ -119,11 +113,11 @@ static inline bool Has_71009d0e28(UnkInventory* inventory, const CStrId& id) {
 void fn_71009d0e28(UnkPickableItem_l9d0e28* self) {
     if (IsEmpty_71009d0e28(self->info->message))
         return;
-    auto* player = reinterpret_cast<UnkPickablePlayer_l9d0e28*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     CStrId message = self->info->message;
     bool isNew = true;
     if (self->checkTank && Contains_71009d0e28(self->kind, "tank")) {
-        if (UnkInventory* inventory = player->inventory) {
+        if (UnkInventory* inventory = player->field_0x270) {
             UnkTunableLine line(StringOf_71009d0e28(self->name));
             line = ReplaceAllSubstrings(line.Str(), "_MAX", g_empty_text);
             line = ReplaceAllSubstrings(line.Str(), "_CURRENT", g_empty_text);
@@ -144,11 +138,11 @@ void fn_71009d0e28(UnkPickableItem_l9d0e28* self) {
         }
     }
     if (self->itemId == CStrId("fLifeShards", true)) {
-        if (UnkInventory* inventory = player->inventory) {
+        if (UnkInventory* inventory = player->field_0x270) {
             f32 shards = fn_7101142988(inventory, ItemId_71009d0e28(g_unk_717275a0d8), 0.0f) + 1.0f;
             fn_7101142a28(inventory, ItemId_71009d0e28(g_unk_717275a0d8), shards, true, true, true, 0.0f);
         }
-        if (UnkPickableLife_l9d0e28* life = player->life) {
+        if (UnkPickableLife_l9d0e28* life = reinterpret_cast<UnkPickableLife_l9d0e28*>(player->field_0x1c0)) {
             switch ((static_cast<s32>(life->shards) + 1) % 4) {
             case 0:
                 message = self->info->shardMessages[3];

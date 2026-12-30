@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CCollisionComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkOBoxShape_71004c19d0.h"
@@ -46,19 +47,6 @@ using UnkCreateCollider_l4c19d0 = UnkCollider_l4c19d0* (*)(UnkCollisionContainer
                                                            const CStrId*, const CStrId*, u32, u32, u32, void*, s32,
                                                            void*, s32, void*, s32, bool, bool, bool);
 
-struct UnkCooldownOwner_l4c19d0 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-    u8 pad_0x68[0x1c0];
-    UnkEntity* model;  // 0x228
-    u8 pad_0x230[0x70];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
-
 struct UnkCooldownDef_l4c19d0 {
     u8 pad_0x0[0xec];
     f32 width;  // 0xec
@@ -66,7 +54,7 @@ struct UnkCooldownDef_l4c19d0 {
 
 struct UnkCooldownBeam_l4c19d0 {
     void** vtable;
-    UnkCooldownOwner_l4c19d0* owner;  // 0x8
+    UnkActor* owner;  // 0x8
     u8 pad_0x10[0x18];
     UnkCooldownDef_l4c19d0* def;    // 0x28
     UnkCooldownXBossAttackBox box;  // 0x30
@@ -75,7 +63,7 @@ struct UnkCooldownBeam_l4c19d0 {
 
 void fn_71004c19d0(UnkCooldownBeam_l4c19d0* self) {
     if (!self->collider) {
-        UnkCollisionContainer* collision = self->owner->collision;
+        UnkCollisionContainer* collision = self->owner->field_0x2a0;
         {
             CStrId none;
             const CStrId* type = &GameManagerIdTable().field_0x19d0;
@@ -88,15 +76,15 @@ void fn_71004c19d0(UnkCooldownBeam_l4c19d0* self) {
             return;
     }
 
-    UnkCooldownOwner_l4c19d0* owner = self->owner;
-    Vector3 pos(owner->x, owner->y, owner->z);
+    UnkActor* owner = self->owner;
+    Vector3 pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     base::math::Matrix44 m = {};
     m.m[15] = 1.0f;
     m.m[10] = 1.0f;
     m.m[5] = 1.0f;
     m.m[0] = 1.0f;
     Vector3 dir;
-    if (fn_71011735e8(owner->model, g_unk_7101649a48, &m, 0)) {
+    if (fn_71011735e8(static_cast<UnkEntity*>(owner->field_0x228), g_unk_7101649a48, &m, 0)) {
         dir = Vector3(m.m[0], m.m[4], m.m[8]);
         pos = Vector3(m.m[3], m.m[7], m.m[11]);
     } else {

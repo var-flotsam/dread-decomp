@@ -17,6 +17,7 @@
 #include "game/CInventoryComponent.h"
 #include "game/CPlayerInfo.h"
 #include "game/CPullOffGrapplePointComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBreakableTarget.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -134,11 +135,6 @@ void fn_7100a270f4(UnkHeatRoom_ovb0083* self) {
     fn_7100a45cec(self);
 }
 
-struct UnkSuitPlayer_ovb0083 {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;  // 0x270
-};
-
 // An item's qualified id, built on first use.
 static inline const CGameBBPropID& ItemId(UnkPropertyEx<>& item) {
     CGameBBPropID& qid = ItemQualifiedId(item);
@@ -149,9 +145,9 @@ static inline const CGameBBPropID& ItemId(UnkPropertyEx<>& item) {
 
 // Whether the room hurts: never with the varia or gravity suit, else while the normal set is in use.
 bool CHeatRoomComponent_IsPlayerExposedToHeat(UnkHeatRoom_ovb0083* self) {
-    auto* player = reinterpret_cast<UnkSuitPlayer_ovb0083*>(fn_7100dec788(g_unk_7101d47310));
-    if (player && player->inventory) {
-        UnkInventory* inventory = player->inventory;
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (player && player->field_0x270) {
+        UnkInventory* inventory = player->field_0x270;
         if (fn_71011428bc(inventory, ItemId(g_unk_717275a498)) ||  // ITEM_VARIA_SUIT
             fn_71011428bc(inventory, ItemId(g_unk_717275a458)))    // ITEM_GRAVITY_SUIT
             return false;

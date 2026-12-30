@@ -9,6 +9,7 @@
 #include "base/math/CVectorOps.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkOffset_d5925c.h"
@@ -49,12 +50,6 @@ static_assert(sizeof(UnkSweepHit_l9518d8) == 0x38, "");
 struct UnkSweptShape_l9518d8 {
     u8 pad_0x0[0x158];
     UnkShape* shape;
-};
-
-struct UnkPlatformPlayer_l9518d8 {
-    u8 pad_0x0[0x1f8];
-    void* field_0x1f8;
-    UnkFlagged* movement;  // +0x200
 };
 
 struct UnkPlatformOwner_l9518d8 {
@@ -194,14 +189,13 @@ bool fn_71009518d8(UnkMovablePlatform_l9518d8* self, const CVector3D* delta, CVe
         return true;
     if (!self->vf_0x298())
         return true;
-    UnkPlatformPlayer_l9518d8* player =
-        reinterpret_cast<UnkPlatformPlayer_l9518d8*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player || !player->field_0x1f8)
         return true;
 
     UnkCollisionContainer* collision = self->owner->collision;
     UnkCollisionObject* collider = collision ? fn_71008640a4(collision, &self->desc->collider_name) : nullptr;
-    UnkShape* shape = fn_7100976588(player->movement);
+    UnkShape* shape = fn_7100976588(reinterpret_cast<UnkFlagged*>(player->field_0x200));
     if (collider && shape) {
         CVector3D dir = Normalized(*delta);
         CVector2D move;

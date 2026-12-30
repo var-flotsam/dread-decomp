@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "game/CCollisionComponent.h"
 #include "game/CGoliathAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGoliathIdData_b55.h"
 #include "types.h"
 
@@ -12,14 +13,9 @@ using base::global::CStrId;
 
 struct UnkCollisionContainer;
 
-struct UnkGoliathOwner_l591c50 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
-
 struct UnkGoliathAI_l591c50 {
     u8 pad_0x0[0x30];
-    UnkGoliathOwner_l591c50* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 // The text of the unit's id, counting the read.
@@ -39,7 +35,7 @@ static inline bool IsPartName(const CStrId& id) {
 }
 
 bool fn_7100591c50(UnkGoliathAI_l591c50* self, void* object) {
-    UnkCollisionContainer* collision = self->owner->collision;
+    UnkCollisionContainer* collision = self->owner->field_0x2a0;
     bool result = false;
     if (object && collision) {
         CStrId id(*fn_7100864018(collision, object));

@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFrozenComponent.h"
 #include "game/CShelmitAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
@@ -28,16 +29,11 @@ struct UnkShelmitEvent_l6bb110 {
     u32 flags;  // 0xb4
 };
 
-struct UnkShelmitOwner_l6bb110 {
-    u8 pad_0x0[0x2c8];
-    UnkFrostbiteComponent* frozen;  // 0x2c8
-};
-
 struct UnkShelmitState_l6bb110 {
     void** vtable;
 
-    u32 Take(UnkShelmitOwner_l6bb110* owner, void* object, UnkShelmitEvent_l6bb110* event) {
-        return reinterpret_cast<u32 (*)(UnkShelmitState_l6bb110*, UnkShelmitOwner_l6bb110*, void*,
+    u32 Take(UnkActor* owner, void* object, UnkShelmitEvent_l6bb110* event) {
+        return reinterpret_cast<u32 (*)(UnkShelmitState_l6bb110*, UnkActor*, void*,
                                         UnkShelmitEvent_l6bb110*)>(vtable[0x70 / 8])(this, owner, object, event);
     }
 };
@@ -50,7 +46,7 @@ struct UnkShelmitStateBlock_l6bb110 {
 
 struct UnkShelmitDamageAI_l6bb110 {
     u8 pad_0x0[0x30];
-    UnkShelmitOwner_l6bb110* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x146c8 - 0x38];
     UnkShelmitStateBlock_l6bb110 block;  // 0x146c8
 };
@@ -59,7 +55,7 @@ static_assert(__builtin_offsetof(UnkShelmitDamageAI_l6bb110, block) == 0x146c8, 
 u32 fn_71006bb110(UnkShelmitDamageAI_l6bb110* self, UnkShelmitEvent_l6bb110* event) {
     UnkShelmitStateBlock_l6bb110* block = &self->block;
     u32 result = fn_7101105e44(reinterpret_cast<UnkSluggerAI*>(self), reinterpret_cast<UnkSluggerEvent*>(event));
-    UnkFrostbiteComponent* frozen = self->owner->frozen;
+    UnkFrostbiteComponent* frozen = static_cast<UnkFrostbiteComponent*>(self->owner->field_0x2c8);
     bool thawing = frozen && fn_71007f9f20(frozen) && !fn_71007f9fd0(frozen);
     u32 flags = event->flags;
     u32 mode = block->mode;
@@ -75,7 +71,7 @@ u32 fn_71006bb110(UnkShelmitDamageAI_l6bb110* self, UnkShelmitEvent_l6bb110* eve
     if (ready) {
         UnkShelmitState_l6bb110* state = block->state;
         if (state) {
-            UnkShelmitOwner_l6bb110* owner = self->owner;
+            UnkActor* owner = self->owner;
             UnkShelmitEventObject_l6bb110* object = event->object;
             u32 taken = state->Take(owner, object ? object->field_0x10 : nullptr, event);
             ready = !(taken == 1 || taken == 2) && ready;

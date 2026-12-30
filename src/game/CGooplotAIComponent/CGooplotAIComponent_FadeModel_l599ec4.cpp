@@ -6,6 +6,7 @@
 #include "base/math/CVector4D.h"
 #include "game/CCharClassGooplotAIComponent.h"
 #include "game/CFXComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 using base::math::CVector4D;
@@ -69,16 +70,9 @@ struct UnkGooplotShape_l599ec4 {
     UnkGooplotModel_l599ec4* model;  // 0x50
 };
 
-struct UnkGooplotOwner_l599ec4 {
-    u8 pad_0x0[0x228];
-    UnkGooplotShape_l599ec4* shape;  // 0x228
-    u8 pad_0x230[0x50];
-    UnkObject* fx;  // 0x280
-};
-
 struct UnkGooplotAI_l599ec4 {
     u8 pad_0x0[0x30];
-    UnkGooplotOwner_l599ec4* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x147f8 - 0x38];
     s32 field_0x147f8;
 };
@@ -91,7 +85,7 @@ static inline UnkGooplotFxPart_l599ec4* ShownPart(UnkObject* fx, u64 hash) {
 
 void fn_7100599ec4(UnkGooplotAI_A3_b66* ai) {
     UnkGooplotAI_l599ec4* self = reinterpret_cast<UnkGooplotAI_l599ec4*>(ai);
-    UnkGooplotModel_l599ec4* model = self->owner->shape->model;
+    UnkGooplotModel_l599ec4* model = static_cast<UnkGooplotShape_l599ec4*>(self->owner->field_0x228)->model;
     u32 count = model->materials->list->count;
     if (count != 0) {
         const UnkGooplotTunable_l599ec4& tunable =
@@ -104,7 +98,7 @@ void fn_7100599ec4(UnkGooplotAI_A3_b66* ai) {
         }
     }
 
-    if (UnkObject* fx = self->owner->fx) {
+    if (UnkObject* fx = static_cast<UnkObject*>(self->owner->field_0x280)) {
         UnkGooplotFxPart_l599ec4* part = ShownPart(fx, StringCrc64("gooplottail", 11));
         UnkVector4D color(part->Material(0)->color);
         part->Material(0)->SetColor(color);

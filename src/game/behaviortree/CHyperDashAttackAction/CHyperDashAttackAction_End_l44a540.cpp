@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
@@ -65,18 +66,9 @@ struct UnkDashAI_l44a540 {
     const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkDashAI_l44a540*)>(vtable[0])(this); }
 };
 
-struct UnkDashActor_l44a540 {
-    u8 pad_0x0[0x218];
-    UnkEffectSink* sink;  // 0x218
-    u8 pad_0x220[0x20];
-    UnkDashAI_l44a540* ai;  // 0x240
-    u8 pad_0x248[0x2e8 - 0x248];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
 struct UnkHyperDashAttackAction_l44a540 {
     u8 pad_0x0[0x18];
-    UnkDashActor_l44a540* actor;  // 0x18
+    UnkActor* actor;  // 0x18
     u8 pad_0x20[0x70 - 0x20];
     bool dashing;  // 0x70
     u8 pad_0x71[0x88 - 0x71];
@@ -89,7 +81,7 @@ void fn_710044a540(UnkHyperDashAttackAction_l44a540* self, s32 status) {
     fn_7100395474(reinterpret_cast<UnkSelf*>(self), g_unk_71726c8f08, false);
     UnkDashAI_l44a540* commander = nullptr;
     if (self->actor) {
-        UnkDashAI_l44a540* ai = self->actor->ai;
+        UnkDashAI_l44a540* ai = static_cast<UnkDashAI_l44a540*>(self->actor->field_0x240);
         if (ai && fn_710009d50c(ai->vf_0x0(), fn_710044e708()))
             commander = ai;
     }
@@ -99,7 +91,7 @@ void fn_710044a540(UnkHyperDashAttackAction_l44a540* self, s32 status) {
         return;
     self->dashing = false;
     if (commander && commander->mode != 1) {
-        if (UnkEffectSink* sink = self->actor->sink) {
+        if (UnkEffectSink* sink = static_cast<UnkEffectSink*>(self->actor->field_0x218)) {
             UnkSinkParams_l44a540 params;
             params.field_0xc = 0;
             params.field_0x14 = 0;
@@ -125,7 +117,7 @@ void fn_710044a540(UnkHyperDashAttackAction_l44a540* self, s32 status) {
     }
     if (status == 5)
         return;
-    if (UnkTimelineComponent* timeline = self->actor->timeline) {
+    if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->actor->field_0x2e8)) {
         if (!fn_7100a2be94(timeline, &g_unk_71016496a8)) {
             base::reflection::UnkReflTypeIdArg mask;
             mask.id = base::global::timeline::AllLayers().bits;

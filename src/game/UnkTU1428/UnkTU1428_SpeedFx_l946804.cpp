@@ -7,6 +7,7 @@
 #include "base/math/Vector3.h"
 #include "game/CAbilitySpeedBooster.h"
 #include "game/CFXComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSlomoFlags.h"
 #include "game/UnkSwitchObject.h"
@@ -32,11 +33,6 @@ struct UnkFxName_l946804 {
     u64 hash;  // 0x30
 };
 
-struct UnkFxOwner_l946804 {
-    u8 pad_0x0[0x280];
-    UnkWorld* world;  // 0x280
-};
-
 struct UnkBody_l946804 {
     u8 pad_0x0[0x10];
     void* field_0x10;
@@ -44,7 +40,7 @@ struct UnkBody_l946804 {
 
 struct UnkSpeedBall_l946804 {
     u8 pad_0x0[0x30];
-    UnkFxOwner_l946804* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0xf9 - 0x38];
     bool field_0xf9;
     u8 pad_0xfa[0x128 - 0xfa];
@@ -86,7 +82,8 @@ void fn_7100949a4c(UnkBallFx_l949a4c* self, const base::math::Vector3* position,
 
 static inline void Start(UnkSpeedBall_l946804* self, UnkSwitchObject*& fx, UnkFxName_l946804* const& name) {
     if (!fx)
-        fx = reinterpret_cast<UnkSwitchObject*>(fn_7101152b90(self->owner->world, name->hash));
+        fx = reinterpret_cast<UnkSwitchObject*>(
+            fn_7101152b90(static_cast<UnkWorld*>(self->owner->field_0x280), name->hash));
     if (fx)
         fn_7100146dac(fx, true);
 }

@@ -4,6 +4,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCollisionComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU2553.h"
@@ -42,11 +43,6 @@ struct UnkSmartObject_la04514 {
     UnkSmartObjectOwner_la04514* owner;  // 0x30
 };
 
-struct UnkSmartObjectPlayer_la04514 {
-    u8 pad_0x0[0x210];
-    void* field_0x210;
-};
-
 // Whether the container lists `target` among its records of the kind; `found` receives them.
 static inline u32 IsListed(UnkSmartObject_la04514* self, const UnkSmartObjectTarget_la04514* target, const CStrId& kind,
                            UnkRecordList_la04514& found) {
@@ -60,8 +56,7 @@ static inline u32 IsListed(UnkSmartObject_la04514* self, const UnkSmartObjectTar
 }
 
 static inline void* PlayerObject_la04514() {
-    UnkSmartObjectPlayer_la04514* player =
-        reinterpret_cast<UnkSmartObjectPlayer_la04514*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return nullptr;
     return player->field_0x210;

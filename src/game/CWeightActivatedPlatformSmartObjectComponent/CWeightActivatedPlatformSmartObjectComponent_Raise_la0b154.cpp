@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CElectricReactionComponent.h"
 #include "game/CFXComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -22,11 +23,6 @@ struct UnkCharacterMovementTarget;
 struct UnkWeakTarget;
 void CCharacterMovement_SetWeakTarget(UnkCharacterMovementTarget* self, UnkWeakTarget* target);
 extern const u64 g_unk_710164b4d0;
-
-struct UnkWapPlayer_la0b154 {
-    u8 pad_0x0[0x1f8];
-    UnkCharacterMovementTarget* movement;  // 0x1f8
-};
 
 struct UnkWapUser_la0b154 {
     u8 pad_0x0[0xf8];
@@ -81,9 +77,10 @@ void fn_7100a0b154(UnkWap_la0b154* self) {
         }
     }
 
-    UnkWapPlayer_la0b154* player = reinterpret_cast<UnkWapPlayer_la0b154*>(fn_7100dec788(g_unk_7101d47310));
-    if (player && player->movement)
-        CCharacterMovement_SetWeakTarget(player->movement, reinterpret_cast<UnkWeakTarget*>(self->owner));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (player && player->field_0x1f8)
+        CCharacterMovement_SetWeakTarget(static_cast<UnkCharacterMovementTarget*>(player->field_0x1f8),
+                                         reinterpret_cast<UnkWeakTarget*>(self->owner));
     fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_710164b4d0, false);
     self->field_0x5a8 = true;
 }

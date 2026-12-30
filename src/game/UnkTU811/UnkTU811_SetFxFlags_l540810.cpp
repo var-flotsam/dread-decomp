@@ -5,6 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 extern u64 g_unk_7101649ef0;
@@ -12,15 +13,10 @@ __attribute__((visibility("hidden"))) extern u64 g_unk_7101649ef8;
 __attribute__((visibility("hidden"))) extern u64 g_unk_7101649f00[2];
 __attribute__((visibility("hidden"))) extern u64 g_unk_7101649f10[2];
 
-struct UnkOwner_540810 {
-    u8 pad_0x0[0x228];
-    UnkEnergyWaveFxComp_b49* effects;  // 0x228
-};
-
 struct UnkEmmyActor_afc {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkOwner_540810* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x276e8];
     u8 active;  // 0x27720
     u8 pad_0x27721[0x27cf];
@@ -33,7 +29,7 @@ void fn_7100540810(UnkEmmyActor_afc* self, bool flag) {
     reinterpret_cast<SlotFn>(self->vtable[0x860 / 8])(self, &value);
     if (self && fn_710009d50c(reinterpret_cast<base::reflection::ReflectedObject*>(self)->refl_GetDynamicClass(), fn_71004fa488()))
         return;
-    UnkEnergyWaveFxComp_b49* fx = self->owner->effects;
+    UnkEnergyWaveFxComp_b49* fx = static_cast<UnkEnergyWaveFxComp_b49*>(self->owner->field_0x228);
     if (!fx)
         return;
     fn_71011738f8(fx, &g_unk_7101649ef0, value);

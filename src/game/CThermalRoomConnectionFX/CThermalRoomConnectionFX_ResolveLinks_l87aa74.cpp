@@ -9,15 +9,11 @@
 #include "game/CActorComponent.h"
 #include "game/CCollisionMaterialCacheComponent.h"
 #include "game/CGameLink.h"
+#include "game/UnkActor.h"
 #include "game/UnkActorActiveState.h"
 #include "game/UnkTU367.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-struct UnkThermalRoomOwner_l87aa74 {
-    u8 pad_0x0[0x2e8];
-    UnkWeakTarget* field_0x2e8;
-};
 
 // The part of the state that says whether it still waits for something.
 struct UnkThermalRoomWait_l87aa74 {
@@ -39,7 +35,7 @@ static_assert(__builtin_offsetof(UnkThermalRoomTarget_l87aa74, field_0x70) == 0x
 struct UnkThermalRoomConnectionFX_l87aa74 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkThermalRoomOwner_l87aa74* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x48];
     CGameLink<UnkWeakTarget> link_a;  // 0x80
     CGameLink<UnkWeakTarget> link_b;  // 0xc0
@@ -79,7 +75,7 @@ void fn_710087aa74(UnkThermalRoomConnectionFX_l87aa74* self) {
     if (UnkWeakTarget* target = self->link_a.Target()) {
         if (UnkDoorLock* lock = fn_71002af860(target))
             AssignRef(&self->field_0x100, GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(lock)));
-        if (UnkWeakTarget* component = self->owner->field_0x2e8)
+        if (UnkWeakTarget* component = static_cast<UnkWeakTarget*>(self->owner->field_0x2e8))
             AssignRef(&self->field_0x118, GetWeakHandle(component));
         if (IsAlive(self->field_0x100) && IsAlive(self->field_0x118))
             self->field_0x121 = false;

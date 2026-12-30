@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CLifeComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU365.h"
@@ -71,14 +72,9 @@ struct UnkLifeHolderView_10c504 {
     UnkBodyHandle_10c504* handle;  // 0x48
 };
 
-struct UnkAIOwner_10c504 {
-    u8 pad_0x0[0x1b8];
-    UnkLifeHolderView_10c504* holder;  // 0x1b8
-};
-
 struct UnkAI_10c504 {
     u8 pad_0x0[0x30];
-    UnkAIOwner_10c504* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 // The actor's movement component: a reflected object whose vf_0x2a8 gives its collider.
@@ -144,7 +140,7 @@ static inline bool AnyAreaHolds(UnkColliderShape_10c504* areas, UnkActor_10c504*
 }
 
 bool fn_710110c504(UnkAI_10c504* self, UnkActor_10c504* actor, u32 needContact) {
-    UnkLifeHolderView_10c504* holder = self->owner->holder;
+    UnkLifeHolderView_10c504* holder = static_cast<UnkLifeHolderView_10c504*>(self->owner->field_0x1b8);
     if (!holder)
         return true;
     if (!holder->handle || !holder->handle->body) {

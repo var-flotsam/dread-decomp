@@ -9,16 +9,10 @@
 #include "../UnkNamedSend_b54.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CShotManager/CTunableShotManager.h"
+#include "game/UnkActor.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
-
-struct UnkSPBGunOwner_b57 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-    u8 pad_0x228[0x2e8 - 0x228];
-    UnkTimelineComponent* field_0x2e8;
-};
 
 struct UnkSPBGun_b57 {
     virtual void vf_0x0();
@@ -36,7 +30,7 @@ struct UnkSPBGun_b57 {
     virtual bool vf_0x60();
 
     u8 pad_0x8[0x10];
-    UnkSPBGunOwner_b57* owner;
+    UnkActor* owner;
     u8 pad_0x20[0x1874 - 0x20];
     u32 id;
     u8 pad_0x1878[8];
@@ -51,7 +45,7 @@ void fn_710085e918(UnkSPBGun_b57* self) {
     // Every local at function scope: none of their stack slots is shared, as in the original.
     u64 key;
     base::reflection::UnkReflTypeIdArg mode, mask, mode2, mask2;
-    if (UnkTimelineComponent* timeline = self->owner->field_0x2e8) {
+    if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         key = 0xef56c664609e1641;
         fn_7100a2b7b8(timeline, &key);
     }

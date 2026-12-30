@@ -8,6 +8,7 @@
 #include "game/CAimComponent.h"
 #include "game/CInventoryComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -162,11 +163,6 @@ static inline const CGameBBPropID& GetQualifiedId_ovb0198f(UnkPropertyEx<>& item
     return qid;
 }
 
-struct UnkAimPlayer_ovb0198f {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;  // 0x270
-};
-
 struct UnkAimIdSlot_ovb0198f {
     u8 pad_0x0[0x30];
     u64 id;  // 0x30
@@ -208,10 +204,10 @@ bool fn_710033fe10(UnkAimTarget_ovb0198f* target) {
         return false;
     if (flags & 0x80)
         return true;
-    UnkAimPlayer_ovb0198f* player = reinterpret_cast<UnkAimPlayer_ovb0198f*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return false;
-    UnkInventory* inventory = player->inventory;
+    UnkInventory* inventory = player->field_0x270;
     if (!inventory)
         return false;
     if (!fn_71011428bc(inventory, GetQualifiedId_ovb0198f(g_unk_717275ac18)))

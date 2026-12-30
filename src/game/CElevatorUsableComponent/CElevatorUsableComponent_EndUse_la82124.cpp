@@ -21,6 +21,7 @@
 #include "game/CInputComponent.h"
 #include "game/CScenario.h"
 #include "game/CUsableComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
@@ -44,11 +45,6 @@ struct UnkLinkGroups;
 struct UnkInputComponent;
 
 extern u8 g_unk_7172750910[] __attribute__((visibility("hidden")));
-
-struct UnkElevatorPlayer_la82124 {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* input;  // 0x1d8
-};
 
 struct UnkElevatorClass_la82124 {
     u8 pad_0x0[0x1b8];
@@ -131,8 +127,8 @@ static inline const CRntString& UseName(const CStrId& id) {
 }
 
 void fn_7100a82124(UnkElevatorUsable_la82124* self, bool show) {
-    auto* player = reinterpret_cast<UnkElevatorPlayer_la82124*>(fn_7100dec788(g_unk_7101d47310));
-    UnkInputComponent* input = player ? player->input : nullptr;
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    UnkInputComponent* input = player ? static_cast<UnkInputComponent*>(player->field_0x1d8) : nullptr;
     void* component = fn_71004067a4(self->field_0x18);
     {
         CRntString call = CRntString_ConcatCStringFirst("CurrentScenario.ElevatorEndUse_", &UseName(self->owner->name));

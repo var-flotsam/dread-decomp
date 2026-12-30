@@ -7,6 +7,7 @@
 #include "game/CLifeComponent.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CWaterTriggerChangeComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU372.h"
 #include "game/UnkTU883.h"
@@ -25,11 +26,6 @@ struct UnkItemLifeIds_l8e1cbc {
     u64 id;
 };
 __attribute__((visibility("hidden"))) extern UnkItemLifeIds_l8e1cbc* g_unk_7172732460;
-
-struct UnkItemLifeOwner_l8e1cbc {
-    u8 pad_0x0[0x220];
-    UnkWeakTarget* animation;  // 0x220
-};
 
 // A listener that calls back into its owner, with the handle of what it is hooked up to.
 struct UnkItemLifeListener_l8e1cbc {
@@ -57,7 +53,7 @@ struct UnkItemLifeListener_l8e1cbc {
 struct UnkItemLife_l8e1cbc {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkItemLifeOwner_l8e1cbc* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x318 - 0x38];
     UnkItemLifeListener_l8e1cbc listener;  // 0x318
     UnkHitInfo_A5_b63* info;               // 0x338
@@ -69,7 +65,7 @@ void fn_71008e1cbc(UnkItemLife_l8e1cbc* self, u32 kind, UnkHitInfo_A5_b63* info)
         fn_7100a68480(reinterpret_cast<UnkWaterTriggerChange_la68480*>(object), true);
     if (void* target = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner)))
         fn_71009c0f1c(target, g_unk_7172732460->id);
-    if (UnkWeakTarget* animation = self->owner->animation) {
+    if (UnkWeakTarget* animation = static_cast<UnkWeakTarget*>(self->owner->field_0x220)) {
         self->listener.owner = self;
         self->listener.callback = fn_71008e2a74;
         self->listener.Connect(animation);

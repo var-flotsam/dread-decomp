@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/color/CColor4F.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkReturnAreaEntry_la064c4.h"
@@ -22,12 +23,6 @@ struct UnkReturnAreaSmartObject_la064c4 {
     UnkReturnAreaOwner_ovb0123* owner;  // 0x30
 };
 
-// The player as this unit reads it: its actions (+0x220).
-struct UnkReturnAreaPlayer_la064c4 {
-    u8 pad_0x0[0x220];
-    UnkStruct_7101176ea8* actions;  // 0x220
-};
-
 // The entries fn_7101176ce8 finds: a count and, packed after it, the entries.
 #pragma pack(push, 4)
 struct UnkReturnAreaEntries_la064c4 {
@@ -42,10 +37,9 @@ void fn_7100a064c4(UnkReturnAreaSmartObject_la064c4* self) {
     if (!model)
         return;
     f32 time = 2.5f;
-    UnkReturnAreaPlayer_la064c4* player =
-        reinterpret_cast<UnkReturnAreaPlayer_la064c4*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     UnkStruct_7101176ea8* actions;
-    if (player && (actions = player->actions)) {
+    if (player && (actions = static_cast<UnkStruct_7101176ea8*>(player->field_0x220))) {
         UnkReturnAreaEntries_la064c4 entries;
         entries.count = 0;
         u64 key = reinterpret_cast<UnkReturnAreaKey_ovb0123*>(GameManagerIdTable().field_0x22b8.data)->key;

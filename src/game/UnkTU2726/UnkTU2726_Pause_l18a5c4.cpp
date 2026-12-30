@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBossAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkMask.h"
@@ -40,11 +41,6 @@ struct UnkPlayerLink_l18a5c4 {
     u8 pad_0x0[0x50];
     UnkPlayerFlags_l18a5c4* flags;
 };
-struct UnkPlayerView_l18a5c4 {
-    u8 pad_0x0[0x228];
-    UnkPlayerLink_l18a5c4* link;
-};
-
 struct UnkPromptHolder_l18a5c4 {
     u8 pad_0x0[0x10];
     UnkGuiDisplayObjectContainer* prompt;
@@ -95,7 +91,9 @@ void fn_710118a5c4(UnkMenu_l18a284* self) {
     }
     fn_7100fd7b44(static_cast<UnkMusicMgr_b0019*>(music), UnkMaskAll4(), UnkMaskOf<UnkMusicMaskTag>::All(), 0.5f);
 
-    UnkPlayerFlags_l18a5c4* flags = reinterpret_cast<UnkPlayerView_l18a5c4*>(fn_7100dec788(g_unk_7101d47310))->link->flags;
+    UnkPlayerFlags_l18a5c4* flags =
+        static_cast<UnkPlayerLink_l18a5c4*>(reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))->field_0x228)
+            ->flags;
     if (flags->field_0x11c)
         flags->field_0x114 = 0;
 

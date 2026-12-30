@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "game/CCharClassAttackComponent.h"
 #include "game/CFrozenComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU1370.h"
 #include "types.h"
 
@@ -16,14 +17,9 @@ extern CStrId g_unk_71726d1710 __attribute__((visibility("hidden")));
 
 struct UnkRequest;
 
-struct UnkPoisonClawsOwner_A2_b71 {
-    u8 pad_0x0[0x2c8];
-    void* field_0x2c8;
-};
-
 struct UnkPoisonClawsAttack_A2_b71 {
     u8 pad_0x0[0x8];
-    UnkPoisonClawsOwner_A2_b71* owner;  // 0x8
+    UnkActor* owner;  // 0x8
 };
 
 struct UnkPoisonClawsRequest_A2_b71 {

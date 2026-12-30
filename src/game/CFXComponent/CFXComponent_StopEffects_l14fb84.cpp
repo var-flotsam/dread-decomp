@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFXComponent.h"
 #include "game/IsPositionOnScreen.h"
+#include "game/UnkActor.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSwitchObject.h"
@@ -78,11 +79,6 @@ struct UnkFXStopScene {
     void* scene;  // 0x50
 };
 
-struct UnkFXStopOwner {
-    u8 pad_0x0[0x228];
-    UnkFXStopScene* field_0x228;
-};
-
 struct UnkFXStopNode {
     u8 pad_0x0[0x8];
     UnkSceneNode node;  // 0x8
@@ -90,7 +86,7 @@ struct UnkFXStopNode {
 
 struct UnkFXStopComponent {
     u8 pad_0x0[0x30];
-    UnkFXStopOwner* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x8];
     u32 field_0x40;
     u8 pad_0x44[0xc];
@@ -126,7 +122,7 @@ static inline void SetOn(UnkFXStopEffect* effect, bool on) {
 
 // Detaches an effect from the owner's scene, if there is one.
 static inline void DetachFromScene(UnkFXStopComponent* self, void* effect) {
-    if (void* scene = self->owner->field_0x228->scene)
+    if (void* scene = static_cast<UnkFXStopScene*>(self->owner->field_0x228)->scene)
         fn_710014580c(effect, scene);
 }
 
@@ -167,7 +163,7 @@ void fn_710114fb84(UnkFXComponent_b0052* component) {
     }
     if (self->field_0x10c != -1) {
         self->field_0x10c = -1;
-        UnkFXStopScene* owner_scene = self->owner->field_0x228;
+        UnkFXStopScene* owner_scene = static_cast<UnkFXStopScene*>(self->owner->field_0x228);
         if (owner_scene && owner_scene->scene)
             fn_710014580c(Manager()->models[2], owner_scene->scene);
     }

@@ -4,6 +4,7 @@
 // (UnkSpitSend, src/game_s2/UnkSpitSend.h) and slot 0xf0 runs with 3.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/UnkActor.h"
 #include "game_s2/UnkSpitAttack.h"
 #include "types.h"
 
@@ -13,16 +14,9 @@ struct UnkRodotukSuckAI_b57a4 {
     bool field_0x121e;
 };
 
-struct UnkRodotukSuckOwner_b57a4 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-    u8 pad_0x228[0x18];
-    UnkRodotukSuckAI_b57a4* field_0x240;
-};
-
 struct UnkRodotukSuckAttack_b57a4 {
     void** vtable;
-    UnkRodotukSuckOwner_b57a4* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x50];
     u32 field_0x60;
 
@@ -38,8 +32,8 @@ void CRodotukSuckAttack_Update(UnkRodotukSuckAttack_b57a4* self, f32 dt) {
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);
     if (self->field_0x60 != 1)
         return;
-    UnkRodotukSuckOwner_b57a4* owner = self->owner;
-    if (owner->field_0x240->field_0x121e) {
+    UnkActor* owner = self->owner;
+    if (static_cast<UnkRodotukSuckAI_b57a4*>(owner->field_0x240)->field_0x121e) {
         self->vf_0xe8(dt);
         return;
     }

@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CGrabComponent.h"
 #include "game/CPlayerLifeComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTimelineCalls.h"
@@ -48,16 +49,6 @@ struct UnkLifeTarget_l0da978 {
     }
 };
 
-struct UnkRecoverOwner_l0da978 {
-    u8 pad_0x0[0x30];
-    u8 field_0x30[0x190];
-    UnkLifeTarget_l0da978* life;  // 0x1c0
-    u8 pad_0x1c8[0x98];
-    void* grab;  // 0x260
-    u8 pad_0x268[0x80];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
 struct UnkRecoverAnimInner_l0da978 {
     u8 pad_0x0[0x30];
     u64 id;  // 0x30
@@ -75,7 +66,7 @@ struct UnkRecoverEntry_l0da978 {
 
 struct UnkRecover_l0da978 {
     u8 pad_0x0[0x30];
-    UnkRecoverOwner_l0da978* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x370];
     bool field_0x3a8;
     u8 pad_0x3a9[0x417];
@@ -123,7 +114,7 @@ static inline bool IsQuietKind(s32 kind) {
 
 // Sends the owner's timeline the id of the current animation.
 static inline void SendStart_l0da978(UnkRecover_l0da978* self) {
-    if (UnkTimelineComponent* timeline = self->owner->timeline) {
+    if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         u64 id = self->anim->inner->id;
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = base::global::timeline::AllLayers().bits;
@@ -135,7 +126,7 @@ void fn_71010da978(UnkRecover_l0da978* self, f32 dt) {
     UnkPlayerMovementD_b0204* movement = reinterpret_cast<UnkPlayerMovementD_b0204*>(self);
     if (!self->active) {
         self->elapsed += dt;
-    } else if (self->owner->grab && fn_710113d83c(self->owner->grab)) {
+    } else if (self->owner->field_0x260 && fn_710113d83c(self->owner->field_0x260)) {
         fn_71010d7d0c(movement, 2);
     }
     if (!self->active)
@@ -149,7 +140,7 @@ void fn_71010da978(UnkRecover_l0da978* self, f32 dt) {
         for (u32 i = 0; self->entry_count != i; ++i) {
             if (!IsQuietKind(self->Entry(i).kind)) {
                 self->quiet_time = 0.0f;
-                if (UnkTimelineComponent* timeline = self->owner->timeline) {
+                if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
                     base::reflection::UnkReflTypeIdArg mask;
                     mask.id = base::global::timeline::AllLayers().bits;
                     fn_7100a2cb7c(timeline, &g_unk_710164cf18, &mask.id, false, -1.0f);
@@ -178,8 +169,8 @@ void fn_71010da978(UnkRecover_l0da978* self, f32 dt) {
             request.field_0x21 = true;
             request.field_0x29 = true;
             request.field_0x2c = self->damage_timer;
-            self->owner->life->vf_0x188(&request);
-            fn_710116a168(self->owner->life, self->owner->field_0x30);
+            reinterpret_cast<UnkLifeTarget_l0da978*>(self->owner->field_0x1c0)->vf_0x188(&request);
+            fn_710116a168(reinterpret_cast<UnkLifeTarget_l0da978*>(self->owner->field_0x1c0), self->owner->field_0x30);
         } else {
             self->damage_timer -= dt;
             if (self->damage_timer < 0.0f)

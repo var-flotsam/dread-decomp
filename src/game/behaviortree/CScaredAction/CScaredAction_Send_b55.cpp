@@ -5,19 +5,15 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBehaviorTree.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-struct UnkScaredOwner_b55 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* field_0x220;
-};
-
 struct UnkScaredAction_b55 {
     u8 pad_0x0[0x18];
-    UnkScaredOwner_b55* owner;
+    UnkActor* owner;
     u8 pad_0x20[0x10];
     u32 field_0x30;
     u8 pad_0x34[0x4];
@@ -33,7 +29,7 @@ void fn_7100390034(UnkScaredAction_b55* self) {
         ResetRef(&self->field_0x50);
     }
     if (self->owner)
-        if (UnkAnimationComponent* target = self->owner->field_0x220)
+        if (UnkAnimationComponent* target = static_cast<UnkAnimationComponent*>(self->owner->field_0x220))
             if (fn_710117b348(target, fn_7100c49938()) && (self->field_0x30 & ~1u) == 2)
                 UnkSpitSend(target, 0x40cef973c887bdc4, 0xf4061ff25a2163d6);
     self->field_0x30 = 0;

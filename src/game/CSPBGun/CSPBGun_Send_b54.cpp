@@ -4,21 +4,17 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
-struct UnkSPBGunOwner_b54 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* field_0x220;
-};
-
 struct UnkSPBGun_b54 {
     u8 pad_0x0[0x18];
-    UnkSPBGunOwner_b54* owner;
+    UnkActor* owner;
 };
 
 bool fn_710085e7e8(UnkSPBGun_b54* self) {
-    UnkAnimationComponent* target = self->owner->field_0x220;
+    UnkAnimationComponent* target = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!target || fn_710117b348(target, fn_7100bf36f8()))
         return false;
     base::reflection::UnkReflTypeIdArg mode;

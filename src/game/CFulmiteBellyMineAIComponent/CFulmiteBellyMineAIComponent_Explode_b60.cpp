@@ -6,6 +6,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/UnkTimelineComponent.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -26,16 +27,9 @@ struct UnkBellyMineInfester_b60 {
     UnkBellyMineInfesterAI_b60* ai;
 };
 
-struct UnkBellyMineOwner_b60 {
-    u8 pad_0x0[0x298];
-    void* field_0x298;
-    u8 pad_0x2a0[0x2e8 - 0x2a0];
-    void* field_0x2e8;
-};
-
 struct UnkBellyMineAI_b60 {
     u8 pad_0x0[0x30];
-    UnkBellyMineOwner_b60* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x146f0 - 0x38];
     UnkBellyMineInfester_b60* infester;
     bool done;

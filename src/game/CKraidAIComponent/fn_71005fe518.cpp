@@ -25,14 +25,9 @@ struct Unk2_71005fe518 {
     Unk3_71005fe518* field_0x50;  // 0x50
 };
 
-struct UnkKraidOwner_71005fe518 {
-    u8 pad_0x0[0x228];
-    Unk2_71005fe518* field_0x228;  // 0x228
-};
-
 struct UnkKraidAI_71005fe518 {
     u8 pad_0x0[0x30];
-    UnkKraidOwner_71005fe518* field_0x30;  // 0x30
+    UnkActor* field_0x30;  // 0x30
     u8 pad_0x38[0x149b0 - 0x38];
     f32 field_0x149b0;  // 0x149b0
     u8 pad_0x149b4[0xc];
@@ -59,7 +54,7 @@ static inline f32 EaseInOut_71005fe518(f32 t) {
 // Stores the value at +0x149b0 and sets the model's slot to the eased grey level for it.
 static inline void SetValue_71005fe518(UnkKraidAI_71005fe518* self, f32 value) {
     self->field_0x149b0 = value;
-    Unk3_71005fe518* model = self->field_0x30->field_0x228->field_0x50;
+    Unk3_71005fe518* model = static_cast<Unk2_71005fe518*>(self->field_0x30->field_0x228)->field_0x50;
     u64 key = 0x6b084cde3ed5995e;
     u32 id = 0xffffffff;
     if (model && fn_7100199d88(model->field_0x138->info, &key, &id)) {

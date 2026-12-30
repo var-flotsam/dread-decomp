@@ -9,6 +9,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2544.h"
@@ -27,11 +28,6 @@ void fn_7100dcd278(UnkRushSurvival_dcd278* self);
 struct UnkPlayerLife_dccd90 {
     u8 pad_0x0[0x70];
     s32 state;  // 2: dead
-};
-
-struct UnkPlayer_dccd90 {
-    u8 pad_0x0[0x1c0];
-    UnkPlayerLife_dccd90* life;
 };
 
 struct UnkBossRush_dccd90 {
@@ -67,8 +63,8 @@ static inline void StoreFlag(CBlackboard* data, const CStrId& section_id, UnkPro
 
 void fn_7100dccd90(UnkBossRush_dccd90* self) {
     if (self->survival) {
-        UnkPlayer_dccd90* player = reinterpret_cast<UnkPlayer_dccd90*>(fn_7100dec788(g_unk_7101d47310));
-        if (!player || !player->life || player->life->state == 2)
+        UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+        if (!player || !player->field_0x1c0 || reinterpret_cast<UnkPlayerLife_dccd90*>(player->field_0x1c0)->state == 2)
             return;
         self->finished = true;
         fn_7100deac9c(g_unk_7101d47310, CRntString("BOSSRUSHREWARDS"));

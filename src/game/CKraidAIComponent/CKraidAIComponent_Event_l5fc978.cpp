@@ -6,6 +6,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimTreeNodeMap.h"
 #include "game/animtree/CLayerNode.h"
 #include "types.h"
@@ -19,14 +20,9 @@ struct UnkKraidTree_l5fc978 {
     UnkAnimTreeNodeMap* map;       // 0x40
 };
 
-struct UnkKraidOwner_l5fc978 {
-    u8 pad_0x0[0x220];
-    UnkKraidTree_l5fc978* tree;  // 0x220
-};
-
 struct UnkKraidAI_l5fc978 {
     u8 pad_0x0[0x30];
-    UnkKraidOwner_l5fc978* owner;
+    UnkActor* owner;
 };
 
 struct UnkKraidIdNode_l5fc978 {
@@ -64,7 +60,7 @@ static inline UnkLayerNode* FindLayer_l5fc978(UnkKraidTree_l5fc978* tree) {
 }
 
 bool fn_71005fc978(UnkKraidAI_l5fc978* self, UnkKraidEvent_l5fc978* event) {
-    UnkKraidTree_l5fc978* tree = self->owner->tree;
+    UnkKraidTree_l5fc978* tree = static_cast<UnkKraidTree_l5fc978*>(self->owner->field_0x220);
     if (!tree || event->track->hash != 0xf4061ff25a2163d6)
         return true;
     if (event->ref->holder->node->hash != 0xdd97b56941457ece)

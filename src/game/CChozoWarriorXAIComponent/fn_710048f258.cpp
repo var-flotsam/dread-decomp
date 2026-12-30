@@ -4,6 +4,7 @@
 // told. Returns what the base returned.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CChozoWarriorAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1370.h"
 #include "types.h"
@@ -17,14 +18,9 @@ struct UnkRequest {
     u8 field_0x20;
 };
 
-struct UnkOwnerObject_48f258 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* field_0x220;
-};
-
 struct UnkChecker {
     u8 pad_0x0[0x30];
-    UnkOwnerObject_48f258* field_0x30;
+    UnkActor* field_0x30;
 };
 
 struct UnkChozoWarriorAI_l499a88;
@@ -35,7 +31,7 @@ u32 fn_710048f258(UnkChecker* self, UnkRequest* request) {
     u32 result = fn_7100499a88(reinterpret_cast<UnkChozoWarriorAI_l499a88*>(self), request);
     if (result)
         return result;
-    if (UnkAnimationComponent* target = self->field_0x30->field_0x220) {
+    if (UnkAnimationComponent* target = static_cast<UnkAnimationComponent*>(self->field_0x30->field_0x220)) {
         if (fn_710117ae38(target, reinterpret_cast<u64>(fn_710049b3cc(self)->vtable[6]), false)) {
             fn_71008c1538(request, 0.0f);
             request->field_0x20 = 1;

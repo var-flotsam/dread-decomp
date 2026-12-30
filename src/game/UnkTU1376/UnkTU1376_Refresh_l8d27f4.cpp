@@ -5,6 +5,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -44,16 +45,9 @@ struct UnkDoorDef_l8d27f4 {
     bool open;      // 0x129
 };
 
-struct UnkDoorOwner_l8d27f4 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x2a0 - 0x228];
-    UnkCollisionContainer* collisions;  // 0x2a0
-};
-
 struct UnkDoorLife_l8d27f4 {
     u8 pad_0x0[0x30];
-    UnkDoorOwner_l8d27f4* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x41b - 0x38];
     bool open;  // 0x41b
     u8 pad_0x41c[0x41f - 0x41c];
@@ -77,7 +71,7 @@ void fn_71008d27f4(UnkDoorLife_l8d27f4* self) {
     UnkDoorDef_l8d27f4* def = self->def;
     if (def->use_open) {
         self->open = def->open;
-        if (UnkCollisionContainer* collisions = self->owner->collisions) {
+        if (UnkCollisionContainer* collisions = self->owner->field_0x2a0) {
             auto* collider =
                 reinterpret_cast<UnkDoorCollider_l8d27f4*>(fn_71008640a4(collisions, &g_unk_7172731770));
             if (collider) {
@@ -96,7 +90,7 @@ void fn_71008d27f4(UnkDoorLife_l8d27f4* self) {
         }
     }
 
-    UnkAnimationComponent* animation = self->owner->animation;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!animation)
         return;
     const u64 kind = 0xf4061ff25a2163d6;

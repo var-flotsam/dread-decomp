@@ -10,6 +10,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CSamusGunComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
@@ -18,20 +19,15 @@ using base::reflection::ReflectedObject;
 struct UnkEnergyGun_b52;
 u64 CSamusGunComponent_GetSecondaryWeaponSelectKey(UnkEnergyGun_b52* self);
 
-struct UnkSamusGunOwner_b58 {
-    u8 pad_0x0[0x220];
-    ReflectedObject* field_0x220;
-};
-
 struct UnkSamusGun_b58 {
     u8 pad_0x0[0x30];
-    UnkSamusGunOwner_b58* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x384 - 0x38];
     u32 field_0x384;
 };
 
 void fn_710085a2f4(UnkSamusGun_b58* self, bool secondary) {
-    ReflectedObject* target = self->owner->field_0x220;
+    ReflectedObject* target = static_cast<ReflectedObject*>(self->owner->field_0x220);
     if (target && fn_710009d50c(target->refl_GetDynamicClass(), fn_7100713bb0())) {
         self->field_0x384 = 0;
         u64 hash = secondary ? CSamusGunComponent_GetSecondaryWeaponSelectKey(reinterpret_cast<UnkEnergyGun_b52*>(self))
@@ -44,7 +40,7 @@ void fn_710085a2f4(UnkSamusGun_b58* self, bool secondary) {
                       &mask);
         u64 key = secondary ? base::global::CName("onsecondaryweaponselected").hash
                             : base::global::CName("onprimaryweaponselected").hash;
-        fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &key, false);
+        fn_7100d7c828(self->owner, &key, false);
     }
     if (secondary)
         fn_7100859938(self);

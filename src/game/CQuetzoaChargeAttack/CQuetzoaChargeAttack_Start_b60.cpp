@@ -10,6 +10,7 @@
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTimelineCalls.h"
 #include "game_s2/UnkParams.h"
@@ -25,25 +26,13 @@ struct UnkQuetzoaChargeFacing_b60a4 {
     bool flag;
 };
 
-struct UnkQuetzoaChargeOwner_b60a4 {
-    u8 pad_0x0[0x38];
-    u8 xform[0x220 - 0x38];  // 0x38
-    UnkAnimationComponent* field_0x220;
-    u8 pad_0x228[0x240 - 0x228];
-    base::reflection::ReflectedObject* field_0x240;
-    u8 pad_0x248[0x298 - 0x248];
-    void* field_0x298;
-    u8 pad_0x2a0[0x2e8 - 0x2a0];
-    UnkTimelineComponent* field_0x2e8;
-};
-
 struct UnkQuetzoaChargeAttack_b60a4 {
     u8 pad_0x0[0x8];
-    UnkQuetzoaChargeOwner_b60a4* owner;
+    UnkActor* owner;
 };
 
 void fn_7100644780(UnkQuetzoaChargeAttack_b60a4* self) {
-    UnkAnimationComponent* anim = self->owner->field_0x220;
+    UnkAnimationComponent* anim = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     void* nav = self->owner->field_0x298;
     if (!anim || !nav || fn_710117ae38(anim, 0x350329412d24f034, false))
         return;
@@ -67,17 +56,18 @@ start:
     params.field_0x3b = 0;
     params.field_0x3d = 0;
     params.field_0x34 = 5;
-    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->xform));
+    const base::math::Matrix44& m =
+        fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     UnkQuetzoaChargeFacing_b60a4* facing = reinterpret_cast<UnkQuetzoaChargeFacing_b60a4*>(params.field_0x8);
     facing->x = m.m[2] >= 0.0f ? 1.0f : -1.0f;
     facing->y = 0.0f;
     facing->z = 0.0f;
     facing->flag = true;
     fn_71006f4b0c(nav, &params, 0);
-    base::reflection::ReflectedObject* ai = self->owner->field_0x240;
+    base::reflection::ReflectedObject* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
     if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710063efe4())) {
         fn_71006407e0(ai, true);
-        if (UnkTimelineComponent* timeline = self->owner->field_0x2e8) {
+        if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
             timeline_mask.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a3a8), &timeline_mask.id, false, -1.0f);
         }

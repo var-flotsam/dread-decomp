@@ -421,11 +421,6 @@ struct UnkFlagged;
 struct UnkShape;
 struct UnkBox2D;
 
-struct UnkSensorPlayer_b61 {
-    u8 pad_0x0[0x200];
-    UnkFlagged* field_0x200;
-};
-
 struct UnkSensorTunables_b61 {
     u8 pad_0x0[0x58];
     f32 field_0x58;
@@ -444,10 +439,10 @@ struct UnkSensorDoorA5_b61 {
 };
 
 static inline bool PlayerInside_A5_b61(UnkSensorDoorA5_b61* self, bool& inside) {
-    auto* player = reinterpret_cast<UnkSensorPlayer_b61*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player || !player->field_0x200)
         return false;
-    auto* shape = reinterpret_cast<UnkCollider*>(fn_7100976588(player->field_0x200));
+    auto* shape = reinterpret_cast<UnkCollider*>(fn_7100976588(reinterpret_cast<UnkFlagged*>(player->field_0x200)));
     if (!shape)
         return false;
     UnkContactBuffer<4> contacts;

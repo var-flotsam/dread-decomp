@@ -10,6 +10,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CGunComponent.h"
 #include "game/CInputComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU437.h"
 #include "game_s2/UnkRefPtr.h"
 #include "game_s2/WeakHandle.h"
@@ -85,18 +86,9 @@ struct UnkAimLink_l344190 {
     }
 };
 
-struct UnkAimOwner_l344190 {
-    u8 pad_0x0[0x1d8];
-    UnkEnergyWaveTargetComp_b49* input;  // 0x1d8
-    u8 pad_0x1e0[0x220 - 0x1e0];
-    UnkWeakTarget* animation;  // 0x220
-    u8 pad_0x228[0x2a8 - 0x228];
-    UnkWeakTarget* gun;  // 0x2a8
-};
-
 struct UnkAimBind_l344190 {
     u8 pad_0x0[0x30];
-    UnkAimOwner_l344190* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x2e0 - 0x38];
     u8 input_listener[0x48];        // 0x2e0
     UnkAimBind_l344190* listening;  // 0x328: the component whose owner's input has the listener
@@ -110,43 +102,48 @@ static_assert(__builtin_offsetof(UnkAimBind_l344190, field_0x848) == 0x848, "lay
 
 void fn_7100344190(UnkAimBind_l344190* self) {
     self->field_0x848 = 0;
-    if (self->owner->animation) {
+    if (self->owner->field_0x220) {
         using Kind = UnkAimTrackKind_l344190;
-        fn_710117b598(self->owner->animation, SingletonKey_l344190<UnkAimTrackA_l344190>(),
-                      SingletonKey_l344190<Kind>(), &g_unk_71726b1740, false);
-        fn_710117b598(self->owner->animation, SingletonKey_l344190<UnkAimTrackB_l344190>(),
-                      SingletonKey_l344190<Kind>(), &g_unk_71726b174c, false);
-        fn_710117b598(self->owner->animation, SingletonKey_l344190<UnkAimTrackC_l344190>(),
-                      SingletonKey_l344190<Kind>(), &g_unk_71726b1758, false);
-        fn_710117b598(self->owner->animation, SingletonKey_l344190<UnkAimTrackD_l344190>(),
-                      SingletonKey_l344190<Kind>(), &g_unk_71726b1764, false);
-        fn_710117b598(self->owner->animation, SingletonKey_l344190<UnkAimTrackE_l344190>(),
-                      SingletonKey_l344190<Kind>(), &g_unk_71726b1770, false);
-        fn_710117b598(self->owner->animation, 0x548ed9651a046f0b, SingletonKey_l344190<Kind>(),
-                      &g_unk_71726b177c, false);
+        fn_710117b598(static_cast<UnkWeakTarget*>(self->owner->field_0x220),
+                      SingletonKey_l344190<UnkAimTrackA_l344190>(), SingletonKey_l344190<Kind>(), &g_unk_71726b1740,
+                      false);
+        fn_710117b598(static_cast<UnkWeakTarget*>(self->owner->field_0x220),
+                      SingletonKey_l344190<UnkAimTrackB_l344190>(), SingletonKey_l344190<Kind>(), &g_unk_71726b174c,
+                      false);
+        fn_710117b598(static_cast<UnkWeakTarget*>(self->owner->field_0x220),
+                      SingletonKey_l344190<UnkAimTrackC_l344190>(), SingletonKey_l344190<Kind>(), &g_unk_71726b1758,
+                      false);
+        fn_710117b598(static_cast<UnkWeakTarget*>(self->owner->field_0x220),
+                      SingletonKey_l344190<UnkAimTrackD_l344190>(), SingletonKey_l344190<Kind>(), &g_unk_71726b1764,
+                      false);
+        fn_710117b598(static_cast<UnkWeakTarget*>(self->owner->field_0x220),
+                      SingletonKey_l344190<UnkAimTrackE_l344190>(), SingletonKey_l344190<Kind>(), &g_unk_71726b1770,
+                      false);
+        fn_710117b598(static_cast<UnkWeakTarget*>(self->owner->field_0x220), 0x548ed9651a046f0b,
+                      SingletonKey_l344190<Kind>(), &g_unk_71726b177c, false);
     }
 
     void* listener = self->input_listener;
     if (UnkAimBind_l344190* old = self->listening) {
-        if (UnkAimOwner_l344190* owner = old->owner) {
-            if (UnkEnergyWaveTargetComp_b49* input = owner->input)
+        if (UnkActor* owner = old->owner) {
+            if (UnkEnergyWaveTargetComp_b49* input = static_cast<UnkEnergyWaveTargetComp_b49*>(owner->field_0x1d8))
                 fn_7100872908(input, listener);
         }
         self->listening = nullptr;
     }
-    if (UnkAimOwner_l344190* owner = self->owner) {
-        if (UnkEnergyWaveTargetComp_b49* input = owner->input)
+    if (UnkActor* owner = self->owner) {
+        if (UnkEnergyWaveTargetComp_b49* input = static_cast<UnkEnergyWaveTargetComp_b49*>(owner->field_0x1d8))
             fn_7100872860(input, listener);
     }
     self->listening = self;
 
-    if (UnkWeakTarget* gun = self->owner->gun) {
+    if (UnkWeakTarget* gun = static_cast<UnkWeakTarget*>(self->owner->field_0x2a8)) {
         self->gun_link.Disconnect([](UnkWeakTarget* target, UnkAimLink_l344190* link) {
             fn_710083b0bc(target, reinterpret_cast<UnkListener_b40*>(link));
         });
         self->gun_link.ConnectGun(gun);
     }
-    if (UnkWeakTarget* animation = self->owner->animation) {
+    if (UnkWeakTarget* animation = static_cast<UnkWeakTarget*>(self->owner->field_0x220)) {
         self->animation_link.Disconnect(fn_710117b3f0);
         self->animation_link.ConnectAnimation(animation);
     }

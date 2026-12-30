@@ -12,6 +12,7 @@
 #include "game/CCollisionComponent.h"
 #include "game/CComponent.h"
 #include "game/CGunComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -34,14 +35,9 @@ struct UnkMorphBallLauncherLink_b57 {
     UnkMorphBallLauncherActor_b57* actor;
 };
 
-struct UnkMorphBallLauncherOwner_b57 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* collision;
-};
-
 struct UnkMorphBallLauncher_b57 {
     u8 pad_0x0[0x30];
-    UnkMorphBallLauncherOwner_b57* owner;
+    UnkActor* owner;
     u8 pad_0x38[8];
     u8 field_0x40[0x310 - 0x40];
     UnkMorphBallLauncherLink_b57* link;
@@ -59,7 +55,7 @@ void fn_7100886a00(UnkMorphBallLauncher_b57* self) {
     fn_71010c422c(self);
     if (self->link && self->link->actor && self->link->actor->field_0x2a8)
         fn_710083b0bc(self->link->actor->field_0x2a8, reinterpret_cast<UnkListener_b40*>(self->field_0x368));
-    fn_71008659c4(self->owner->collision, 0x10000, 0x10, self->field_0x40);
+    fn_71008659c4(self->owner->field_0x2a0, 0x10000, 0x10, self->field_0x40);
     if (!self->link || !self->link->actor)
         return;
     if (!fn_710117b348(self->link->actor->field_0x220, fn_7100c4041c()))

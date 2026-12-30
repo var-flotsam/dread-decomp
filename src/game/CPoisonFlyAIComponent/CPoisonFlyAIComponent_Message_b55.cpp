@@ -29,14 +29,9 @@ struct UnkSclawkMessage_b44a2;
 
 struct UnkEffectSink;
 
-struct UnkPoisonFlyOwner_b55 {
-    u8 pad_0x0[0x218];
-    UnkEffectSink* field_0x218;
-};
-
 struct UnkPoisonFlyAI_b55 {
     u8 pad_0x0[0x30];
-    UnkPoisonFlyOwner_b55* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x11e6];
     bool field_0x121e;
     u8 pad_0x121f[0x41];
@@ -75,9 +70,9 @@ u32 fn_71006394d0(UnkPoisonFlyAI_b55* self, UnkPoisonFlyMessage_b55* msg) {
         fn_7100da7e2c(manager);
         g_unk_71726af468 = manager;
     }
-    fn_710063a748(manager->pad_0x0 + 0x80, reinterpret_cast<UnkActor*>(self->owner));
+    fn_710063a748(manager->pad_0x0 + 0x80, self->owner);
     if (msg->field_0x8) {
-        UnkEffectSink* sink = self->owner->field_0x218;
+        UnkEffectSink* sink = static_cast<UnkEffectSink*>(self->owner->field_0x218);
         UnkPoisonFlyParams_b55 params;
         params.field_0x14 = 0;
         params.field_0x18 = {};

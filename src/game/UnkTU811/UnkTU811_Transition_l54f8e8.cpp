@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 struct UnkRanges_l54f8e8 {
@@ -29,11 +30,6 @@ struct UnkMovement_l54f8e8 : base::reflection::ReflectedObject {
     base::math::CVector2D direction;  // 0x9dc
 };
 
-struct UnkOwner_l54f8e8 {
-    u8 pad_0x0[0x1f0];
-    UnkMovement_l54f8e8* movement;
-};
-
 struct UnkTransition_l54f8e8 {
     bool pending;
     s32 state;     // 0x4
@@ -45,7 +41,7 @@ struct UnkTransition_l54f8e8 {
 
 struct UnkEmmyAI_l54f8e8 {
     u8 pad_0x0[0x30];
-    UnkOwner_l54f8e8* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x29ec8 - 0x38];
     UnkTransition_l54f8e8 transition;  // 0x29ec8
 };
@@ -65,7 +61,7 @@ void fn_710054f8e8(UnkEmmyAI_l54f8e8* self) {
     UnkTransition_l54f8e8& transition = self->transition;
     if (!transition.pending)
         return;
-    UnkMovement_l54f8e8* movement = self->owner->movement;
+    UnkMovement_l54f8e8* movement = static_cast<UnkMovement_l54f8e8*>(self->owner->field_0x1f0);
     if (!movement || !fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()) ||
         fn_71010cc3a4(movement) != 1)
         return;

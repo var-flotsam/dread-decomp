@@ -10,6 +10,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
 #include "game/CComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU437.h"
 #include "reflected/CCharClassOverrideAnalogAimInvalidAnglesTrack.h"
@@ -108,14 +109,9 @@ struct UnkAimTrackInfo_l34eb70 {
     s32 steps;  // 0x24
 };
 
-struct UnkAimOwner_l34eb70 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct UnkAim_l34eb70 {
     u8 pad_0x0[0x30];
-    UnkAimOwner_l34eb70* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x8];
     base::UnkUpdatedStateMachine<base::UnkUpdatedState, 4, 5> machine;  // 0x40
     u8 pad_0xf0[0x2b0 - 0xf0];
@@ -200,13 +196,13 @@ void fn_710034eb70(UnkAim_l34eb70* self, f32 dt) {
     query.cls = CCharClassOverrideAnalogAimInvalidAnglesTrack::refl_GetClass();
     query.result = nullptr;
     query.value = -1.0f;
-    if (UnkAnimationComponent* animation = self->owner->animation) {
+    if (UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220)) {
         fn_710117b08c(animation, &query);
         if (auto* track = reinterpret_cast<UnkAimAnglesTrack_l34eb70*>(query.result)) {
             f32 from = track->from;
             f32 to = track->to;
             auto* info = static_cast<UnkAimTrackInfo_l34eb70*>(
-                fn_7101177d2c(self->owner->animation, 0xf4061ff25a2163d6));
+                fn_7101177d2c(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), 0xf4061ff25a2163d6));
             const f32 kTurn = 6.2831855f;
             f32 steps = static_cast<f32>(info->steps);
             // Each limit is taken to the track's step units and back.

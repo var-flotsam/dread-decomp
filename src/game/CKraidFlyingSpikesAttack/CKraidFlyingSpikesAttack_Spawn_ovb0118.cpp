@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CKraidAIComponent.h"
 #include "game/CKraidAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkKraidAttackNode.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
@@ -43,14 +44,9 @@ struct UnkKraidAI_ovb0118 : ReflectedObject {
     u8 other_attacks[2][0x68];  // 0x14c00, 0x14c68
 };
 
-struct UnkKraidOwner_ovb0118 {
-    u8 unk_0x0[0x240];
-    UnkKraidAI_ovb0118* ai;  // 0x240
-};
-
 struct UnkKraidSpikesAttack_ovb0118 {
     u8 unk_0x0[0x8];
-    UnkKraidOwner_ovb0118* owner;  // 0x8
+    UnkActor* owner;  // 0x8
     u8 unk_0x10[0x28];
     s32 spawned;  // 0x38: how many spikes were spawned
 };
@@ -98,7 +94,7 @@ bool fn_71005f513c(UnkKraidSpikesAttack_ovb0118* self, void* a, void* b) {
     UnkSelf_kt41* base = reinterpret_cast<UnkSelf_kt41*>(self);
     if (!fn_71005f2014(base, a, b) || fn_71005f2024(base) || fn_71005f2084(base) || fn_71005f20e4(base))
         return false;
-    UnkKraidAI_ovb0118* ai = self->owner->ai;
+    UnkKraidAI_ovb0118* ai = static_cast<UnkKraidAI_ovb0118*>(self->owner->field_0x240);
     if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()))
         return true;
     if (ai->busy || fn_71005ff8c0(ai) || !fn_71005fdb70(ai) || ai->attack_count == 0)

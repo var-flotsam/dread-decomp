@@ -117,11 +117,6 @@ struct UnkBraidCollider_ovb0132 {
     void Refresh() { reinterpret_cast<void (*)(UnkBraidCollider_ovb0132*)>(vtable[0x48 / 8])(this); }
 };
 
-struct UnkBraidOwnerView_ovb0132 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* collision;  // +0x2a0
-};
-
 struct UnkBraidAttack_ovb0132 {
     u8 pad_0x0[0x8];
     UnkActor* owner;  // +0x8
@@ -133,7 +128,7 @@ void fn_71005b2fe0(UnkBraidAttack_ovb0132* self);
 // the node 0xd8e6f43e2dc84f93 of its shape, up to 200 above the owner.
 void CHydrogigaBraidAttack_UpdateCollider(UnkBraidAttack_ovb0132* self) {
     fn_71005b2fe0(self);
-    UnkCollisionContainer* collision = reinterpret_cast<UnkBraidOwnerView_ovb0132*>(self->owner)->collision;
+    UnkCollisionContainer* collision = self->owner->field_0x2a0;
     if (!collision)
         return;
     UnkBraidCollider_ovb0132* collider =

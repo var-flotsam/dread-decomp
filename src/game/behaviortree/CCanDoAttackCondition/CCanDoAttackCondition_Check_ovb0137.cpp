@@ -41,13 +41,6 @@ struct UnkCanAttackAI_ovb0137 {
     u8 params[8];  // 0x1168, the attack parameters
 };
 
-struct UnkCanAttackActor_ovb0137 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x18];
-    UnkCanAttackAI_ovb0137* ai;  // 0x240
-};
-
 // The condition's attack name (a string: its text first).
 struct UnkCanAttackName_ovb0137 {
     const char* data;
@@ -55,7 +48,7 @@ struct UnkCanAttackName_ovb0137 {
 
 struct UnkCanDoAttack_ovb0137 {
     u8 pad_0x0[0x18];
-    UnkCanAttackActor_ovb0137* actor;  // 0x18
+    UnkActor* actor;  // 0x18
     u8 pad_0x20[0x18];
     UnkCanAttackName_ovb0137 name;  // 0x38
 };
@@ -64,9 +57,10 @@ struct UnkCanDoAttack_ovb0137 {
 // 0x58) holds on a query for the actor in the AI's mode, and the actor is not turning (or is aborting
 // a turn).
 bool CCanDoAttackCondition_CheckAttackCanBeDone(UnkCanDoAttack_ovb0137* self) {
-    UnkActor* target = self->actor ? fn_7100d7c990(reinterpret_cast<UnkActor*>(self->actor)) : nullptr;
-    UnkCanAttackAI_ovb0137* ai = self->actor ? self->actor->ai : nullptr;
-    UnkAnimationComponent* animation = self->actor ? self->actor->animation : nullptr;
+    UnkActor* target = self->actor ? fn_7100d7c990(self->actor) : nullptr;
+    UnkCanAttackAI_ovb0137* ai = self->actor ? static_cast<UnkCanAttackAI_ovb0137*>(self->actor->field_0x240) : nullptr;
+    UnkAnimationComponent* animation =
+        self->actor ? static_cast<UnkAnimationComponent*>(self->actor->field_0x220) : nullptr;
     UnkCanAttackAttack_ovb0137* attack;
     if (self->name.data && self->name.data[0]) {
         if (!ai)
@@ -82,12 +76,12 @@ bool CCanDoAttackCondition_CheckAttackCanBeDone(UnkCanDoAttack_ovb0137* self) {
         return false;
     bool ok;
     {
-        UnkCanAttackQuery_ovb0137 query(reinterpret_cast<UnkActor*>(self->actor), ai->params);
+        UnkCanAttackQuery_ovb0137 query(self->actor, ai->params);
         ok = attack->vf_0x58(&query, ai->mode);
     }
     if (!ok)
         return false;
     if (!fn_710117b348(animation, fn_7100d2b3a8()))
         return true;
-    return fn_710117b348(self->actor->animation, fn_7100bfac38());
+    return fn_710117b348(static_cast<UnkAnimationComponent*>(self->actor->field_0x220), fn_7100bfac38());
 }

@@ -25,6 +25,7 @@
 #include "game/CGameObject.h"
 #include "game/CInventoryComponent.h"
 #include "game/CReserveTankInfo.h"
+#include "game/UnkActor.h"
 #include "game/UnkCentralUnitEntry.h"
 #include "game/UnkCentralUnitList.h"
 #include "game/UnkGameBlackboard.h"
@@ -303,11 +304,6 @@ s32 SetIAmACheater(lua_State*) {
 struct UnkInventory;
 struct UnkPlayer;
 
-struct UnkInventoryOwner_b0162 {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;
-};
-
 namespace lua_bind {
 s32 RecoverMissiles(lua_State*) {
     CBlackboard* blackboard = &g_unk_7101d47310->field_0x968;
@@ -318,8 +314,8 @@ s32 RecoverMissiles(lua_State*) {
         if (CBlackboard::CSection* section = fn_7101047270(blackboard, id))
             fn_7100395b34(section, &max_item, &amount);
     }
-    if (UnkInventoryOwner_b0162* player = reinterpret_cast<UnkInventoryOwner_b0162*>(fn_7100dec788(g_unk_7101d47310))) {
-        if (UnkInventory* inventory = player->inventory)
+    if (UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))) {
+        if (UnkInventory* inventory = player->field_0x270)
             fn_7101142a28(inventory, GetQualifiedId_b0162(g_unk_717275a1d8), amount, true, true, true, 0.0f);
     }
     return 0;

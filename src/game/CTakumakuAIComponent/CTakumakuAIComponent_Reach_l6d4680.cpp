@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkMat4f.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkStruct_71007142e8.h"
@@ -17,14 +18,9 @@ struct UnkMotionTracks;
 
 extern __attribute__((visibility("hidden"))) const base::math::Vector3 g_unk_710164a7f0;
 
-struct UnkTakumakuOwner_l6d4680 {
-    u8 pad_0x0[0x220];
-    UnkStruct_7101176ea8* animation;  // 0x220
-};
-
 struct UnkTakumakuAI_b64a4 {
     u8 pad_0x0[0x30];
-    UnkTakumakuOwner_l6d4680* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 // The rotation from g_unk_710164a7f0 to straight up.
@@ -40,8 +36,8 @@ void fn_71006d4680(UnkTakumakuAI_b64a4* self, f32* reach) {
 
     // Each of the two animations: the motion over its whole timeline, rotated; its sideways distance counts
     // when it is positive.
-    UnkTimeline* first = static_cast<UnkTimeline*>(
-        fn_7101176d34(self->owner->animation, reinterpret_cast<void*>(0x546ac4ff46008fa7ull)));
+    UnkTimeline* first = static_cast<UnkTimeline*>(fn_7101176d34(
+        static_cast<UnkStruct_7101176ea8*>(self->owner->field_0x220), reinterpret_cast<void*>(0x546ac4ff46008fa7ull)));
     if (first) {
         UnkStruct_71007142e8 motion;
         fn_71007142e8(&motion);
@@ -56,8 +52,8 @@ void fn_71006d4680(UnkTakumakuAI_b64a4* self, f32* reach) {
             *reach += offset.x;
     }
 
-    UnkTimeline* second = static_cast<UnkTimeline*>(
-        fn_7101176d34(self->owner->animation, reinterpret_cast<void*>(0x996409c2b11b8fd0ull)));
+    UnkTimeline* second = static_cast<UnkTimeline*>(fn_7101176d34(
+        static_cast<UnkStruct_7101176ea8*>(self->owner->field_0x220), reinterpret_cast<void*>(0x996409c2b11b8fd0ull)));
     if (second) {
         UnkStruct_71007142e8 motion;
         fn_71007142e8(&motion);

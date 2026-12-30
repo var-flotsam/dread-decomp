@@ -5,6 +5,7 @@
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "types.h"
@@ -64,16 +65,9 @@ struct UnkGobblerCollider_l5821e4 {
     UnkGobblerShape_l5821e4* shape;  // 0x158
 };
 
-struct UnkGobblerActor_l5821e4 {
-    u8 pad_0x0[0x228];
-    UnkEntity* model;  // 0x228
-    u8 pad_0x230[0x70];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
-
 struct UnkGobblerAIComponent_l5821e4 {
     u8 pad_0x0[0x30];
-    UnkGobblerActor_l5821e4* actor;  // 0x30
+    UnkActor* actor;  // 0x30
 };
 
 // Whether the node was found; its transform goes to `out`, the identity until then.
@@ -93,8 +87,8 @@ static inline void SetBox_l5821e4(UnkGobblerShape_l5821e4* box, const UnkGobbler
 }
 
 void fn_71005821e4(UnkGobblerAIComponent_l5821e4* self) {
-    UnkEntity* model = self->actor->model;
-    UnkCollisionContainer* collision = self->actor->collision;
+    UnkEntity* model = static_cast<UnkEntity*>(self->actor->field_0x228);
+    UnkCollisionContainer* collision = self->actor->field_0x2a0;
     if (!model || !collision)
         return;
     auto* collider = reinterpret_cast<UnkGobblerCollider_l5821e4*>(fn_71008640a4(collision, &g_unk_71726e5138));

@@ -11,6 +11,7 @@
 #include "game/AnimTime.h"
 #include "game/CAnimationComponent.h"
 #include "game/CGrabComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1730.h"
@@ -46,20 +47,6 @@ struct UnkUsablePlayerMode_laa0b04 {
     UnkUsablePlayerState_laa0b04* state;
 };
 
-struct UnkUsablePlayer_laa0b04 {
-    u8 pad_0x0[0x208];
-    UnkUsablePlayerMode_laa0b04* mode;  // 0x208
-    u8 pad_0x210[0x10];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x38];
-    void* grabber;  // 0x260
-};
-
-struct UnkUsableOwner_laa0b04 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 // The record handed to the grabber.
 struct UnkUsableGrab_laa0b04 {
     u8 pad_0x0[0x10];
@@ -82,7 +69,7 @@ struct UnkUsableUse_laa0b04 {
 struct UnkUsableStart_laa0b04 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkUsableOwner_laa0b04* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x8];
     UnkUsableGrab_laa0b04 grab;  // 0x40
     u8 pad_0x78[0x98];
@@ -94,17 +81,17 @@ bool fn_7100aa0b04(UnkUsableVirt_A6_b62* component, u64 user_anim_ptr, u64 own_a
     UnkUsableStart_laa0b04* self = reinterpret_cast<UnkUsableStart_laa0b04*>(component);
     const CStrId& user_anim = *reinterpret_cast<const CStrId*>(user_anim_ptr);
     const CStrId& own_anim = *reinterpret_cast<const CStrId*>(own_anim_ptr);
-    auto* player = reinterpret_cast<UnkUsablePlayer_laa0b04*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return false;
     auto* user_entry = user_anim.data;
     if (user_entry == &g_string_pool->empty)
         return false;
     UnkUsableAnimEntry_laa0b04* entry = nullptr;
-    if (!fn_7101176e78(reinterpret_cast<UnkStruct_7101176ea8*>(player->animation),
+    if (!fn_7101176e78(static_cast<UnkStruct_7101176ea8*>(player->field_0x220),
                        reinterpret_cast<void*>(user_entry->Key()), reinterpret_cast<void**>(&entry)))
         return false;
-    if (player->grabber && entry->HasTrack(fn_7100cff148())) {
+    if (player->field_0x260 && entry->HasTrack(fn_7100cff148())) {
         UnkUsableGrab_laa0b04& grab = self->grab;
         grab.field_0x24 = 0;
         grab.user_anim = user_anim;
@@ -113,7 +100,7 @@ bool fn_7100aa0b04(UnkUsableVirt_A6_b62* component, u64 user_anim_ptr, u64 own_a
         grab.field_0x2b = false;
         if (user_anim.data != own_anim.data)
             grab.field_0x30 = 2;
-        fn_710113d940(player->grabber, reinterpret_cast<UnkKraidGrab_b57a4*>(&grab), self->owner);
+        fn_710113d940(player->field_0x260, reinterpret_cast<UnkKraidGrab_b57a4*>(&grab), self->owner);
         return true;
     }
 
@@ -122,13 +109,13 @@ bool fn_7100aa0b04(UnkUsableVirt_A6_b62* component, u64 user_anim_ptr, u64 own_a
     // Use kind 7 plays nothing on the player unless its mode state is 0xc.
     bool blocked = false;
     if (self->use && self->use->kind == 7) {
-        if (UnkUsablePlayerMode_laa0b04* mode = player->mode) {
+        if (UnkUsablePlayerMode_laa0b04* mode = static_cast<UnkUsablePlayerMode_laa0b04*>(player->field_0x208)) {
             UnkUsablePlayerState_laa0b04* state = mode->state;
             blocked = !state || state->kind != 0xc;
         }
     }
     if (!blocked) {
-        if (UnkAnimationComponent* animation = player->animation) {
+        if (UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(player->field_0x220)) {
             u32 mode = fn_710117ae38(animation, user_anim.data->Key(), false) ? 0 : 2;
             const ActionBlendTime* desc =
                 fn_7101053a0c(g_unk_7101d47310->field_0x1040) ||
@@ -144,7 +131,7 @@ bool fn_7100aa0b04(UnkUsableVirt_A6_b62* component, u64 user_anim_ptr, u64 own_a
         }
     }
 
-    if (UnkAnimationComponent* animation = self->owner->animation) {
+    if (UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220)) {
         const CStrId& anim = own_anim.data == &g_string_pool->empty ? user_anim : own_anim;
         if (anim.data != &g_string_pool->empty) {
             u32 mode = fn_710117ae38(animation, anim.data->Key(), false) ? 0 : 2;

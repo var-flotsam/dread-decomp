@@ -3,6 +3,7 @@
 // back or the front by the owner's distance.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkSList.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
@@ -59,14 +60,9 @@ struct UnkRangeComponent_l4d4ec4 {
     f32 distance;  // 0x54
 };
 
-struct UnkCooldownOwner_l4d4ec4 {
-    u8 pad_0x0[0x1b8];
-    UnkRangeComponent_l4d4ec4* range;  // 0x1b8
-};
-
 struct UnkCooldownAI_l4d4ec4 {
     u8 pad_0x0[0x30];
-    UnkCooldownOwner_l4d4ec4* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x1108];
     s32 state;  // 0x1140
     u8 pad_0x1144[0x15130 - 0x1144];
@@ -146,7 +142,7 @@ void fn_71004d4ec4(UnkCooldownAI_l4d4ec4* self, UnkCooldownOther_l4d4ec4* other,
 
     if (!(self->value > 0.0f))
         return;
-    UnkRangeComponent_l4d4ec4* range = self->owner->range;
+    UnkRangeComponent_l4d4ec4* range = static_cast<UnkRangeComponent_l4d4ec4*>(self->owner->field_0x1b8);
     bool medium = range && range->distance < 6500.0f && range->distance > 2500.0f;
     bool close = false;
     if (range && range->distance <= 2500.0f)

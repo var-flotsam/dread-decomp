@@ -3,6 +3,7 @@
 // cleared (fn_7101178564) and the other set (fn_71011785a8), as CShakernautAIComponent_Flip_b53.cpp sends them.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 #include "game/UnkShakernautId.h"
 
@@ -10,11 +11,6 @@
 struct UnkShakernautCtrl_b53;
 // As src/game/CAnimationComponent/CAnimationComponent_Flags_b47a3.cpp defines it.
 struct UnkAnimFlagsHolder_b47a3;
-
-struct UnkSideEnemyOwner_A4_b74 {
-    u8 pad_0x0[0x220];
-    UnkShakernautCtrl_b53* ctrl;  // 0x220
-};
 
 struct UnkSideEnemyConfig_A4_b74 {
     u8 pad_0x0[0x160];
@@ -24,7 +20,7 @@ struct UnkSideEnemyConfig_A4_b74 {
 
 struct UnkSideEnemyMovement_A4_b74 {
     u8 pad_0x0[0x30];
-    UnkSideEnemyOwner_A4_b74* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x1c20 - 0x38];
     UnkSideEnemyConfig_A4_b74* config;  // 0x1c20
 };
@@ -38,7 +34,7 @@ void fn_71009b6b6c(UnkSideEnemyMovement_A4_b74* self) {
 start:
     if (!self->owner)
         return;
-    UnkShakernautCtrl_b53* ctrl = self->owner->ctrl;
+    UnkShakernautCtrl_b53* ctrl = static_cast<UnkShakernautCtrl_b53*>(self->owner->field_0x220);
     if (!ctrl)
         return;
     if (fn_7101178524(reinterpret_cast<UnkAnimFlagsHolder_b47a3*>(ctrl), self->config->bit_a)) {

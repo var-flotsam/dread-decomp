@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CBlackboard.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -18,14 +19,9 @@
 
 using base::global::CStrId;
 
-struct UnkLavapumpOwner_b57 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
-
 struct UnkLavapumpSend_b57 {
     u8 pad_0x0[0x30];
-    UnkLavapumpOwner_b57* owner;
+    UnkActor* owner;
 };
 
 void fn_7100a29890(UnkLavapumpSend_b57* self) {

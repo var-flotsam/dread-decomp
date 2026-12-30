@@ -12,6 +12,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
@@ -34,16 +35,9 @@ struct UnkBigFistSlot2_ovb0078 {
     UnkBigFistAttack2_ovb0078* field_0x1a0;
 };
 
-struct UnkBigFistOwner2_ovb0078 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* field_0x220;
-    u8 pad_0x228[0x50];
-    UnkBigFistSlot2_ovb0078* field_0x278;
-};
-
 struct UnkBigFistAI2_ovb0078 {
     u8 pad_0x0[0x30];
-    UnkBigFistOwner2_ovb0078* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x14a28 - 0x38];
     bool field_0x14a28;
 };
@@ -57,7 +51,8 @@ extern UnkGuardedId_ovb0078 g_unk_71726c1108 __attribute__((visibility("hidden")
 
 void CBigFistAIComponent_FlagAttackWhileInAttackInit(UnkBigFistAI2_ovb0078* self, void* arg0, void* arg1) {
     fn_71011088ec(self, arg0, arg1);
-    UnkBigFistAttack2_ovb0078* attack = self->owner->field_0x278->field_0x1a0;
+    UnkBigFistAttack2_ovb0078* attack =
+        reinterpret_cast<UnkBigFistSlot2_ovb0078*>(self->owner->field_0x278)->field_0x1a0;
     if (!attack || !fn_710009d50c(attack->refl_GetDynamicClass(), fn_71003e05e0())) {
         self->field_0x14a28 = true;
         return;
@@ -74,8 +69,8 @@ void CBigFistAIComponent_FlagAttackWhileInAttackInit(UnkBigFistAI2_ovb0078* self
                        reinterpret_cast<UnkCls_710117af10**>(g_unk_71726c1108.id), false))
         return;
     const u64 key = 0xf4061ff25a2163d6;
-    if (!(fn_7101177ea0(self->owner->field_0x220, key) < 30.0f))
+    if (!(fn_7101177ea0(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), key) < 30.0f))
         return;
     attack->field_0x58 = true;
-    fn_7101178010(self->owner->field_0x220, key, false, 30.0f);
+    fn_7101178010(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), key, false, 30.0f);
 }

@@ -5,6 +5,7 @@
 #include "base/math/IsNear.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharClassScorpiusAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTimelineComponent.h"
 #include "reflected/CCharClassScorpiusAvoidMediumHeadPositionTrack.h"
@@ -29,23 +30,16 @@ struct UnkScorpiusProgress_l696570 {
     f32 elapsed;  // 0x8c
 };
 
-struct UnkScorpiusOwner_l696570 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0xc0];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
 struct UnkScorpiusAI_l696570 {
     u8 pad_0x0[0x30];
-    UnkScorpiusOwner_l696570* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14c2c - 0x38];
     UnkScorpiusProgress_l696570 progress;  // 0x14c2c
 };
 
 bool fn_7100696570(UnkScorpiusAI_l696570* self) {
-    UnkScorpiusOwner_l696570* owner = self->owner;
-    if (UnkTimelineComponent* timeline = owner->timeline) {
+    UnkActor* owner = self->owner;
+    if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(owner->field_0x2e8)) {
         if (fn_7100a2be94(timeline, &g_unk_710164a5e0) || fn_7100a2be94(timeline, &g_unk_710164a5d8) ||
             fn_7100a2be94(timeline, &g_unk_710164a5d0) || fn_7100a2be94(timeline, &g_unk_710164a5c8) ||
             fn_7100a2be94(timeline, &g_unk_710164a5c0) || fn_7100a2be94(timeline, &g_unk_710164a5b8))
@@ -55,8 +49,9 @@ bool fn_7100696570(UnkScorpiusAI_l696570* self) {
     UnkScorpiusProgress_l696570* progress = &self->progress;
     const auto* tunables = reinterpret_cast<const UnkScorpiusTunables_l696570*>(&g_tunable_char_class_scorpius_ai_component);
     if (progress->elapsed >= tunables->field_0x40 ||
-        (owner->animation &&
-         fn_710117b348(owner->animation, CCharClassScorpiusAvoidMediumHeadPositionTrack::refl_GetClass()) &&
+        (static_cast<UnkAnimationComponent*>(owner->field_0x220) &&
+         fn_710117b348(static_cast<UnkAnimationComponent*>(owner->field_0x220),
+                       CCharClassScorpiusAvoidMediumHeadPositionTrack::refl_GetClass()) &&
          progress->state == 2)) {
         f32 target = 0.0f;
         if (progress->state == 2)

@@ -19,6 +19,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 
 using base::global::CStrId;
 
@@ -27,17 +28,10 @@ struct UnkWeakTarget;
 
 __attribute__((visibility("hidden"))) extern const u64 g_unk_710164b198;
 
-struct UnkPowerBombRestoreOwner_l8e3410 {
-    u8 pad_0x0[0x220];
-    void* animation;  // 0x220
-    u8 pad_0x228[0x2a0 - 0x228];
-    UnkPowerBombColliders_ovb0127* colliders;  // 0x2a0
-};
-
 struct UnkPowerBombBlockLifeRestore_l8e3410 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkPowerBombRestoreOwner_l8e3410* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x250 - 0x38];
     UnkStrIdTable properties;  // 0x250
 };
@@ -71,7 +65,8 @@ void fn_71008e3410(UnkPowerBombBlockLifeRestore_l8e3410* self, CBlackboard* blac
     if (void* target = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner)))
         fn_71009c0f1c(target, g_unk_7172732638.data->Key());
 
-    if (UnkPowerBombColliders_ovb0127* colliders = self->owner->colliders) {
+    if (UnkPowerBombColliders_ovb0127* colliders =
+            reinterpret_cast<UnkPowerBombColliders_ovb0127*>(self->owner->field_0x2a0)) {
         for (u32 i = 0; i < colliders->count; ++i) {
             UnkPowerBombCollider_ovb0127* collider = fn_710086420c(colliders, i);
             UnkPowerBombNameEntry_ovb0127* const& name = collider->name;
@@ -86,7 +81,7 @@ void fn_71008e3410(UnkPowerBombBlockLifeRestore_l8e3410* self, CBlackboard* blac
         }
     }
 
-    if (void* animation = self->owner->animation) {
+    if (void* animation = self->owner->field_0x220) {
         const u64 hash = 0xc567047b7a4bf0cf;
         if (fn_7101176e78(static_cast<UnkStruct_7101176ea8*>(animation), reinterpret_cast<void*>(hash), nullptr)) {
             base::reflection::UnkReflTypeIdArg mode;
@@ -96,5 +91,5 @@ void fn_71008e3410(UnkPowerBombBlockLifeRestore_l8e3410* self, CBlackboard* blac
             CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_end, &mask);
         }
     }
-    fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_710164b198, false);
+    fn_7100d7c828(self->owner, &g_unk_710164b198, false);
 }

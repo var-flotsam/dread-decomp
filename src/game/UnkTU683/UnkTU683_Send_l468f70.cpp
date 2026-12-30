@@ -5,22 +5,16 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CCharClassChozoRobotSoldierDashSlashAttack.h"
 #include "game/CChozoRobotSoldierCannonShotAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "reflected/CCharClassChozoRobotSoldierDashSlashAttack/CTunableCharClassChozoRobotSoldierDashSlashAttack.h"
 #include "types.h"
 
 struct UnkGoliathAI_b58a3;
 
-struct UnkDashSlashSendOwner_l468f70 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-    u8 pad_0x228[0x18];
-    UnkGoliathAI_b58a3* field_0x240;
-};
-
 struct UnkDashSlashSend_l468f70 {
     void** vtable;
-    UnkDashSlashSendOwner_l468f70* owner;  // 0x8
+    UnkActor* owner;  // 0x8
 };
 
 struct UnkDashSlashParams_l468f70 {
@@ -41,7 +35,7 @@ void fn_7100468f70(UnkDashSlashSend_l468f70* self) {
         const CCharClassChozoRobotSoldierDashSlashAttack::CTunableCharClassChozoRobotSoldierDashSlashAttack&>(
         g_tunable_char_class_chozo_robot_soldier_dash_slash_attack);
     f32 limit = tunable.fMaxTraveledDistance;
-    if (UnkGoliathAI_b58a3* ai = self->owner->field_0x240) {
+    if (UnkGoliathAI_b58a3* ai = static_cast<UnkGoliathAI_b58a3*>(self->owner->field_0x240)) {
         f32 value = 0.0f;
         fn_71010fc68c(ai, &value);
         limit = (value < limit || limit < 0.0f) ? value : limit;

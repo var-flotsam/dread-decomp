@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU811.h"
 #include "types.h"
@@ -40,16 +41,9 @@ struct UnkEmmyShapeSource_A3_b66 {
     }
 };
 
-struct UnkEmmyOwner_A3_b66 {
-    u8 pad_0x0[0x218];
-    UnkEmmyShapeSource_A3_b66* field_0x218;
-    u8 pad_0x220[0x80];
-    UnkCollisionContainer* collision;  // +0x2a0
-};
-
 struct UnkEmmyHeightAI_A3_b66 {
     u8 pad_0x0[0x30];
-    UnkEmmyOwner_A3_b66* owner;
+    UnkActor* owner;
 };
 
 struct UnkEmmyBox_A3_b66 {
@@ -67,12 +61,12 @@ static inline UnkEmmyBox_A3_b66 Project_A3_b66(UnkEmmyShape_A3_b66* shape) {
 
 f32 fn_7100556d40(UnkEmmyHeightAI_A3_b66* self, bool use_collision) {
     UnkCollisionObject* object;
-    if (use_collision && self->owner->collision &&
-        (object = fn_71008640a4(self->owner->collision, &g_unk_71726e1f68))) {
+    if (use_collision && self->owner->field_0x2a0 &&
+        (object = fn_71008640a4(self->owner->field_0x2a0, &g_unk_71726e1f68))) {
         UnkEmmyBox_A3_b66 box = Project_A3_b66(reinterpret_cast<UnkEmmyShapeHolder_A3_b66*>(object)->shape);
         return -box.a.y;
     }
-    UnkEmmyShapeHolder_A3_b66* holder = self->owner->field_0x218->vf_0x2a8();
+    UnkEmmyShapeHolder_A3_b66* holder = static_cast<UnkEmmyShapeSource_A3_b66*>(self->owner->field_0x218)->vf_0x2a8();
     if (!holder)
         return 0.0f;
     UnkEmmyBox_A3_b66 box = Project_A3_b66(holder->shape);

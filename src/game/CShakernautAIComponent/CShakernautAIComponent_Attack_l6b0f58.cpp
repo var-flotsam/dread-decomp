@@ -28,16 +28,9 @@ struct UnkShakernautState_sna {
     f32 value;  // 0x1480c
 };
 
-struct UnkShakernautActor_sna {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0x210];
-    void* field_0x258;
-};
-
 struct UnkShakernautAI_sna {
     u8 pad_0x0[0x30];
-    UnkShakernautActor_sna* actor;  // 0x30
+    UnkActor* actor;  // 0x30
     u8 pad_0x38[7];
     bool field_0x3f;
     u8 pad_0x40[0x147f8 - 0x40];
@@ -142,18 +135,18 @@ static inline ReflectedObject* AsShakernautAI(ReflectedObject* object) {
 }
 
 // The actor's AI component when it is a Shakernaut's.
-static inline UnkAttackingAI_l6b0f58* GetShakernautAI(UnkShakernautActor_sna* actor) {
+static inline UnkAttackingAI_l6b0f58* GetShakernautAI(UnkActor* actor) {
     return reinterpret_cast<UnkAttackingAI_l6b0f58*>(
-        AsShakernautAI(static_cast<ReflectedObject*>(reinterpret_cast<UnkActor*>(actor)->field_0x240)));
+        AsShakernautAI(static_cast<ReflectedObject*>(actor->field_0x240)));
 }
 
 // Starts the mode's attack on the target when its check holds on a query for the actor. Non-zero: it did.
 static inline u32 StartAttack(UnkShakernautAI_sna* self, UnkShakernautOwnAI_l6b0f58* ai, UnkActor* target) {
     UnkShakernautAttack_l6b0f58* first = &ai->attack_0x146d0;
     UnkShakernautAttack_l6b0f58* second = &ai->attack_0x14738;
-    UnkShakernautQuery_l6b0f58 query(reinterpret_cast<UnkActor*>(self->actor), ai->params);
+    UnkShakernautQuery_l6b0f58 query(self->actor, ai->params);
     query.field_0x19 = true;
-    f32 distance = __builtin_fabsf(self->actor->x - target->field_0x44);
+    f32 distance = __builtin_fabsf(self->actor->field_0x44 - target->field_0x44);
     query.distance_min = distance;
     query.distance_max = distance;
     switch (self->state.mode) {
@@ -174,7 +167,7 @@ static inline u32 StartAttack(UnkShakernautAI_sna* self, UnkShakernautOwnAI_l6b0
 }
 
 bool fn_71006b0f58(UnkShakernautAI_sna* self) {
-    UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->actor));
+    UnkActor* target = fn_7100d7c990(self->actor);
     UnkAttackingAI_l6b0f58* ai = GetShakernautAI(self->actor);
     if (target && ai && ai->can_attack && !fn_71011057fc(reinterpret_cast<UnkRobotSoldierAI_A2_b69*>(ai))) {
         if (StartAttack(self, static_cast<UnkShakernautOwnAI_l6b0f58*>(ai), target))

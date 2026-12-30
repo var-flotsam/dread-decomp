@@ -53,13 +53,6 @@ struct UnkCooldownXLife_l4d3aac {
     }
 };
 
-struct UnkCooldownXOwner_l4d3aac {
-    u8 pad_0x0[0x1b8];
-    UnkCooldownXLife_l4d3aac* life;  // 0x1b8
-    u8 pad_0x1c0[0x60];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct UnkCooldownXEvent_l4d3aac {
     u8 pad_0x0[0x10];
     CStrId id;  // 0x10
@@ -67,7 +60,7 @@ struct UnkCooldownXEvent_l4d3aac {
 
 struct UnkCooldownXAI_l4d3aac {
     u8 pad_0x0[0x30];
-    UnkCooldownXOwner_l4d3aac* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x15150 - 0x38];
     UnkCooldownXLavaDrops_l4d3aac* attack;  // 0x15150
     u8 pad_0x15158[0x15650 - 0x15158];
@@ -136,8 +129,8 @@ static inline base::math::Vector3 Position(const UnkActor* actor) {
 void fn_71004d3aac(UnkCooldownXAI_l4d3aac* self, const UnkCooldownXEvent_l4d3aac* event) {
     fn_71003ad45c(reinterpret_cast<UnkSelf_71003ad45c*>(self), event);
     self->field_0x15650 = 0;
-    UnkAnimationComponent* animation = self->owner->animation;
-    UnkCooldownXLife_l4d3aac* life = self->owner->life;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
+    UnkCooldownXLife_l4d3aac* life = static_cast<UnkCooldownXLife_l4d3aac*>(self->owner->field_0x1b8);
     if (!animation || !life)
         return;
 
@@ -173,7 +166,7 @@ void fn_71004d3aac(UnkCooldownXAI_l4d3aac* self, const UnkCooldownXEvent_l4d3aac
         life->SetLow(LowLife(self->phase), true);
         self->field_0x1582c = 0.0f;
         self->field_0x15830 = 0.0f;
-        self->position = Position(fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner)));
+        self->position = Position(fn_7100d7c990(self->owner));
         self->field_0x15654 = true;
         self->leave_grab = false;
     }

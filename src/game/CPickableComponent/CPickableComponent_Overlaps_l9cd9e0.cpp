@@ -4,6 +4,7 @@
 #include "base/global/CRntVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCollisionComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkEntityBox.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkStruct_71008651c8_Entry.h"
@@ -11,7 +12,7 @@
 #include "types.h"
 
 struct UnkPickableComponent2_ovb0023;
-struct UnkPickablePlayer_ovb0023;
+struct UnkActor;
 
 struct UnkPickerActor_l9cd9e0 {
     u8 pad_0x0[0x2a0];
@@ -19,7 +20,7 @@ struct UnkPickerActor_l9cd9e0 {
 };
 
 struct UnkPickable_l9cd9e0;
-using UnkPickFilter_l9cd9e0 = bool (*)(void* context, UnkPickablePlayer_ovb0023* player);
+using UnkPickFilter_l9cd9e0 = bool (*)(void* context, UnkActor* player);
 
 struct UnkPickable_l9cd9e0 {
     void** vtable;
@@ -29,8 +30,8 @@ struct UnkPickable_l9cd9e0 {
     void* filter_context;
     UnkPickFilter_l9cd9e0 filter;
 
-    bool CanBePickedBy(UnkPickablePlayer_ovb0023* player) {
-        return reinterpret_cast<bool (*)(UnkPickable_l9cd9e0*, UnkPickablePlayer_ovb0023*)>(vtable[0x178 / 8])(
+    bool CanBePickedBy(UnkActor* player) {
+        return reinterpret_cast<bool (*)(UnkPickable_l9cd9e0*, UnkActor*)>(vtable[0x178 / 8])(
             this, player);
     }
 };
@@ -74,7 +75,7 @@ inline bool AnyColliderOverlaps_l9cd9e0(const UnkOut_71008651c8& colliders, cons
 }
 
 // Whether the two boxes touch and one of the player's colliders of the id table's id overlaps ours.
-static inline u32 TouchesCollider_l9cd9e0(UnkPickable_l9cd9e0* self, UnkPickablePlayer_ovb0023* player) {
+static inline u32 TouchesCollider_l9cd9e0(UnkPickable_l9cd9e0* self, UnkActor* player) {
     UnkEntityBox mine = fn_7100d7bc70(self->owner);
     if (!BoxesTouch_l9cd9e0(mine, fn_7100d7bc70(reinterpret_cast<const UnkEntityBounds*>(player))))
         return 0;
@@ -85,7 +86,7 @@ static inline u32 TouchesCollider_l9cd9e0(UnkPickable_l9cd9e0* self, UnkPickable
     return AnyColliderOverlaps_l9cd9e0(found, mine);
 }
 
-bool fn_71009cd9e0(UnkPickableComponent2_ovb0023* component, UnkPickablePlayer_ovb0023* player) {
+bool fn_71009cd9e0(UnkPickableComponent2_ovb0023* component, UnkActor* player) {
     UnkPickable_l9cd9e0* self = reinterpret_cast<UnkPickable_l9cd9e0*>(component);
     if (self->filter && !self->filter(self->filter_context, player))
         return false;

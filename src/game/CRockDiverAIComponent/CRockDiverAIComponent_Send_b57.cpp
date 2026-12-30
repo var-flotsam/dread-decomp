@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CActorComponent.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
@@ -16,16 +17,9 @@
 struct UnkStruct_710024fa0c;
 extern char g_unk_71726fd808[] __attribute__((visibility("hidden")));
 
-struct UnkRockDiverOwner_b57a4 {
-    u8 pad_0x0[0x1f0];
-    UnkStruct_710024fa0c* field_0x1f0;
-    u8 pad_0x1f8[0x28];
-    UnkAnimationComponent* field_0x220;
-};
-
 struct UnkRockDiverAI_b57a4 {
     u8 pad_0x0[0x30];
-    UnkRockDiverOwner_b57a4* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x15d0 - 0x38];
     bool field_0x15d0;
 };
@@ -35,8 +29,8 @@ void fn_7100663b90(UnkRockDiverAI_b57a4* self, void* arg) {
     fn_710110cca4(self, arg);
     if (self->field_0x15d0)
         return;
-    UnkAnimationComponent* target = self->owner->field_0x220;
-    UnkStruct_710024fa0c* comp = self->owner->field_0x1f0;
+    UnkAnimationComponent* target = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
+    UnkStruct_710024fa0c* comp = static_cast<UnkStruct_710024fa0c*>(self->owner->field_0x1f0);
     if (!target || !comp)
         return;
     if (fn_710117b348(target, fn_7100d2ee28())) {

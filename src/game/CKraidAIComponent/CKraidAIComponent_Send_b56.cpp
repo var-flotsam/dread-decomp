@@ -5,18 +5,14 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "game/CKraidAIComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkKraidOwner_b56a3 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
-
 struct UnkKraidAI_b56a3 {
     u8 pad_0x0[0x30];
-    UnkKraidOwner_b56a3* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x149a0 - 0x38];
     u64 field_0x149a0;
     u64 field_0x149a8;
@@ -45,7 +41,7 @@ struct UnkKraidTimerSource_b56a3 {
 
 struct UnkKraidAITimer_b56a3 {
     u8 pad_0x0[0x30];
-    UnkKraidOwner_b56a3* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x149a0 - 0x38];
     f32 field_0x149a0;
     f32 field_0x149a4;

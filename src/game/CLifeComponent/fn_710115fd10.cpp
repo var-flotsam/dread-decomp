@@ -4,15 +4,11 @@
 #include "base/global/CStrId.h"
 #include "game/CInventoryComponent.h"
 #include "game/CLifeComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkItemProperties.h"
 #include "base/UnkPooledStrId.h"
 #include "game/UnkTUProperty.h"
-
-struct UnkLifeOwner_710115fd10 {
-    u8 pad_0x0[0x270];
-    UnkInventory* field_0x270;  // 0x270
-};
 
 struct UnkLifeComponent_710115fd10 {
     virtual void vf_0x0();
@@ -64,7 +60,7 @@ struct UnkLifeComponent_710115fd10 {
     virtual void vf_0x170(f32 value);
 
     u8 pad_0x8[0x28];
-    UnkLifeOwner_710115fd10* field_0x30;  // 0x30
+    UnkActor* field_0x30;  // 0x30
     u8 pad_0x38[0x18];
     f32 field_0x50;  // 0x50
 };

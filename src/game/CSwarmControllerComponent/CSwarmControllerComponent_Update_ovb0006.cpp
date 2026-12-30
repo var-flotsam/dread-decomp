@@ -17,6 +17,7 @@
 #include "game/CComponent.h"
 #include "game/CFlockingSwarmControllerComponent.h"
 #include "game/CSwarmControllerComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkGameManager.h"
@@ -247,11 +248,6 @@ void fn_710074a200(UnkSwarmController_ovb6* self, f32 dt) {
 
 struct UnkPlayer;
 
-struct UnkSwarmPlayer_ovb6 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 // Plays the pending sound and returns every group's weight and weighted centre
 // (CSwarmControllerComponent_Targets_l74ab2c.cpp, which has its own view of the controller).
 struct UnkSwarmController_l74ab2c;
@@ -260,8 +256,8 @@ void fn_710074a360(UnkSwarmController_ovb6* self, f32 dt);
 
 void fn_710074a0d4(UnkSwarmController_ovb6* self, f32 dt) {
     fn_71010c4234(reinterpret_cast<char*>(self));
-    UnkSwarmPlayer_ovb6* player = reinterpret_cast<UnkSwarmPlayer_ovb6*>(fn_7100dec788(g_unk_7101d47310));
-    if (UnkAnimationComponent* animation = player->animation) {
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(player->field_0x220)) {
         if (!fn_710117b348(animation, fn_7100d1ab58()))  // CCharClassMeleeTrack
             self->field_0x1fc = true;
     }

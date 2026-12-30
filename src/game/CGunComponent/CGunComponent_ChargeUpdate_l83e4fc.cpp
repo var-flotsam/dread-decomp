@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CGunComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
@@ -39,11 +40,6 @@ struct UnkGunWeapon_l83e4fc {
 
 using UnkGunWeaponGroup_l83e4fc = base::global::CRntVector<UnkGunWeapon_l83e4fc*>;
 
-struct UnkGunActor_l83e4fc {
-    u8 pad_0x0[0x2e8];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
 struct UnkGunComponent_l83e4fc {
     virtual void vf_0x0(); virtual void vf_0x8(); virtual void vf_0x10(); virtual void vf_0x18(); virtual void vf_0x20(); virtual void vf_0x28();
     virtual void vf_0x30(); virtual void vf_0x38(); virtual void vf_0x40(); virtual void vf_0x48(); virtual void vf_0x50(); virtual void vf_0x58();
@@ -57,7 +53,7 @@ struct UnkGunComponent_l83e4fc {
     virtual void OnChargeFull();  // 0x190
 
     u8 pad_0x8[0x28];
-    UnkGunActor_l83e4fc* actor;  // 0x30
+    UnkActor* actor;  // 0x30
     u8 pad_0x38[0xb8];
     base::global::CRntVector<UnkGunWeaponGroup_l83e4fc> secondary;  // 0xf0
     UnkGunWeapon_l83e4fc* alt;   // 0x118
@@ -137,7 +133,8 @@ void fn_710083e4fc(UnkGunComponent_l83e4fc* self, f32 dt) {
 
     if (!self->secondary_on)
         return;
-    UnkTimelineComponent* timeline = self->actor ? self->actor->timeline : nullptr;
+    UnkTimelineComponent* timeline =
+        self->actor ? static_cast<UnkTimelineComponent*>(self->actor->field_0x2e8) : nullptr;
     UnkGunWeapon_l83e4fc* weapon = FindWeapon(self->secondary, GameManagerIdTable().field_0x4c8);
     if (!weapon)
         return;

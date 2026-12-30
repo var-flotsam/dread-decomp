@@ -10,6 +10,7 @@
 #include "game/CBombMovement.h"
 #include "game/CGun.h"
 #include "game/CInventoryComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkFanBombList_ovb0122.h"
 #include "game/UnkGameBlackboard.h"
@@ -34,14 +35,9 @@ struct UnkLineBombMovement_l84b078 {
 };
 static_assert(__builtin_offsetof(UnkLineBombMovement_l84b078, field_0x498) == 0x498, "layout");
 
-struct UnkLineBombOwner_l84b078 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct UnkLineBombGun_l84b078 {
     u8 pad_0x0[0x18];
-    UnkLineBombOwner_l84b078* owner;  // 0x18
+    UnkActor* owner;  // 0x18
 };
 
 // The property's qualified id, built on first use.
@@ -83,7 +79,7 @@ bool fn_710084b078(UnkLineBombGun_l84b078* self) {
     query.value = -1.0f;
     bool no_track = true;
     if (self->owner) {
-        if (UnkAnimationComponent* animation = self->owner->animation) {
+        if (UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220)) {
             fn_710117b08c(animation, &query);
             no_track = query.result == nullptr;
         }

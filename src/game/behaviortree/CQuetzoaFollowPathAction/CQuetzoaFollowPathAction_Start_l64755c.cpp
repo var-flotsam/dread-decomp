@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CMovementComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkFollowPathRequest.h"
 #include "game/UnkKraidCreatureVec.h"
 #include "game/UnkTU2523.h"
@@ -70,18 +71,9 @@ struct UnkMovement_l64755c {
     f32 TopSpeed() { return fn_71010d0c64(reinterpret_cast<UnkMovement_l6fe9d4*>(this)); }
 };
 
-struct UnkOwner_l64755c {
-    u8 pad_0x0[0x1f0];
-    UnkMovement_l64755c* movement;  // 0x1f0
-    u8 pad_0x1f8[0x240 - 0x1f8];
-    ReflectedObject* ai;  // 0x240
-    u8 pad_0x248[0x298 - 0x248];
-    UnkNavigation_l64755c* navigation;  // 0x298
-};
-
 struct UnkQuetzoaFollowPath_l64755c {
     u8 pad_0x0[0x18];
-    UnkOwner_l64755c* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x2c - 0x20];
     bool turning_to_path;  // 0x2c
     f32 speed_factor;      // 0x30
@@ -105,11 +97,11 @@ void fn_710064755c(UnkQuetzoaFollowPath_l64755c* self) {
         self->last_velocity[2] = velocity.z;
     }
 
-    auto* ai = static_cast<UnkQuetzoaAI_l64755c*>(self->owner->ai);
+    auto* ai = static_cast<UnkQuetzoaAI_l64755c*>(self->owner->field_0x240);
     if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100649630()))
         ai = nullptr;
-    UnkNavigation_l64755c* navigation = self->owner->navigation;
-    UnkMovement_l64755c* movement = self->owner->movement;
+    UnkNavigation_l64755c* navigation = static_cast<UnkNavigation_l64755c*>(self->owner->field_0x298);
+    UnkMovement_l64755c* movement = static_cast<UnkMovement_l64755c*>(self->owner->field_0x1f0);
     if (!ai || !navigation || !movement)
         return;
 

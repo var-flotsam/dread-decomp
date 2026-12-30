@@ -11,6 +11,7 @@
 #include "game/CNavMeshItemComponent.h"
 #include "game/CScenario.h"
 #include "game/CWeightActivableMovablePlatformComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1730.h"
@@ -39,14 +40,9 @@ struct UnkWeightAnimation_b0266 {
     u32 field_0x2c8;
 };
 
-struct UnkWeightOwner_b0266 {
-    u8 pad_0x0[0x220];
-    UnkWeightAnimation_b0266* animation;  // 0x220
-};
-
 struct UnkWeightPlatform_b0266 {
     u8 pad_0x0[0x30];
-    UnkWeightOwner_b0266* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x218];
     UnkWeightDef_b0266* def;            // 0x250
     u8 pad_0x258[0x20];
@@ -77,8 +73,8 @@ void fn_71009533fc(UnkWeightPlatform_b0266* self) {
     if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id)) {
         bool* on = &self->on;
         if (fn_710006d11c(section, &values[index].id, on) && *on) {
-            self->owner->animation->field_0x2c8 = 1;
-            UnkWeightAnimation_b0266* animation = self->owner->animation;
+            static_cast<UnkWeightAnimation_b0266*>(self->owner->field_0x220)->field_0x2c8 = 1;
+            UnkWeightAnimation_b0266* animation = static_cast<UnkWeightAnimation_b0266*>(self->owner->field_0x220);
             u64 hash = self->def->holder->hash;
             base::reflection::UnkReflTypeIdArg mode;
             mode.id = 0;

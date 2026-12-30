@@ -8,6 +8,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/GetPathSegmentEntryOrFallback.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/behaviortree/CInfesterFleeFromTargetAction.h"
 #include "game_s2/UnkParams.h"
@@ -20,14 +21,6 @@ using base::reflection::ReflectedObject;
 struct UnkPolyline108_b67a1;
 struct UnkSelf_if41;
 bool IsPolylineClockwiseXY(const UnkPolyline108_b67a1* self);
-
-struct UnkInfesterActor_l5c885c {
-    u8 pad_0x0[0x1f0];
-    ReflectedObject* movement;  // 0x1f0
-    u8 pad_0x1f8[0x20];
-    void* field_0x218;
-    UnkAnimationComponent* animation;  // 0x220
-};
 
 struct UnkInfesterAI_l5c885c : ReflectedObject {
     u8 pad_0x8[0x60];
@@ -72,7 +65,7 @@ struct UnkInfesterMovement_l5c885c : ReflectedObject {
 
 struct UnkInfesterFlee_l5c885c {
     u8 pad_0x0[0x18];
-    UnkInfesterActor_l5c885c* actor;  // 0x18
+    UnkActor* actor;  // 0x18
     u8 pad_0x20[0x10];
     UnkInfesterAI_l5c885c* ai;                  // 0x30
     UnkInfesterNavigation_l5c885c* navigation;  // 0x38
@@ -98,8 +91,8 @@ static inline void Flee_l5c885c(UnkInfesterFlee_l5c885c* self, u32 arg) {
 }
 
 // The actor's movement as a CEnemyMovement, or null.
-static inline UnkInfesterMovement_l5c885c* Movement_l5c885c(UnkInfesterActor_l5c885c* actor) {
-    ReflectedObject* movement = actor->movement;
+static inline UnkInfesterMovement_l5c885c* Movement_l5c885c(UnkActor* actor) {
+    ReflectedObject* movement = static_cast<ReflectedObject*>(actor->field_0x1f0);
     if (movement && !fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()))
         movement = nullptr;
     return static_cast<UnkInfesterMovement_l5c885c*>(movement);
@@ -111,8 +104,9 @@ static inline bool IsReacting_l5c885c(UnkInfesterNavigation_l5c885c* navigation)
     return state->node && state->node->leaf && state->node->leaf->kind == 5 && state->field_0x28;
 }
 
-static inline bool CanTurn_l5c885c(UnkInfesterActor_l5c885c* actor) {
-    return actor && actor->animation && !fn_710117b348(actor->animation, fn_7100d2b3a8());
+static inline bool CanTurn_l5c885c(UnkActor* actor) {
+    return actor && actor->field_0x220 &&
+           !fn_710117b348(static_cast<UnkAnimationComponent*>(actor->field_0x220), fn_7100d2b3a8());
 }
 
 static inline bool IsReady_l5c885c(UnkInfesterAI_l5c885c* ai) {
@@ -165,8 +159,8 @@ u32 fn_71005c885c(UnkInfesterFlee_l5c885c* self, f32 dt) {
                     UnkParams params;
                     InitKind5_l5c885c(&params);
                     fn_71006f4b0c(self->navigation, &params, 1);
-                    UnkSendAction(self->actor->animation, 0xe2ea001660c8ac66, 0xf4061ff25a2163d6, 2,
-                                  base::global::timeline::AllLayers().bits);
+                    UnkSendAction(static_cast<UnkAnimationComponent*>(self->actor->field_0x220), 0xe2ea001660c8ac66,
+                                  0xf4061ff25a2163d6, 2, base::global::timeline::AllLayers().bits);
                 }
                 return 2;
             }
@@ -202,8 +196,8 @@ u32 fn_71005c885c(UnkInfesterFlee_l5c885c* self, f32 dt) {
         UnkParams params;
         InitKind5_l5c885c(&params);
         fn_71006f4b0c(self->navigation, &params, 1);
-        UnkSendAction(self->actor->animation, 0xe2ea001660c8ac66, 0xf4061ff25a2163d6, 2,
-                      base::global::timeline::AllLayers().bits);
+        UnkSendAction(static_cast<UnkAnimationComponent*>(self->actor->field_0x220), 0xe2ea001660c8ac66,
+                      0xf4061ff25a2163d6, 2, base::global::timeline::AllLayers().bits);
     }
     if (self->field_0x5c && self->reached)
         return 5;

@@ -3,6 +3,7 @@
 #include "game/UnkTU1501.h"
 #include "game/UnkSamusSettings.h"
 #include "../../game_s7/PropertyBagS7.h"
+#include "game/UnkActor.h"
 
 extern "C" float powf(float, float);
 
@@ -13,14 +14,9 @@ struct UnkAnim_71009e801c {
     PropertyBag field_0x80;  // 0x80
 };
 
-struct Unk0_71009e801c {
-    u8 pad_0x0[0x220];
-    UnkAnim_71009e801c* field_0x220;  // 0x220
-};
-
 struct UnkMove_71009e801c {
     u8 pad_0x0[0x30];
-    Unk0_71009e801c* field_0x30;  // 0x30
+    UnkActor* field_0x30;  // 0x30
     u8 pad_0x38[0x230c];
     f32 field_0x2344;  // 0x2344
     bool field_0x2348;  // 0x2348
@@ -53,5 +49,6 @@ void fn_71009e801c(UnkMove_71009e801c* self, f32 dt) {
         self->field_0x2344 = 0.0f;
         self->field_0x2348 = false;
     }
-    fn_710033187c(&self->field_0x30->field_0x220->field_0x80, g_unk_7172740fe8, value);
+    fn_710033187c(&static_cast<UnkAnim_71009e801c*>(self->field_0x30->field_0x220)->field_0x80, g_unk_7172740fe8,
+                  value);
 }

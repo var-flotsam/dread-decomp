@@ -11,6 +11,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/CVulkranAttackManager/CTunableVulkranAttackManager.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU2702.h"
@@ -71,14 +72,9 @@ struct UnkVulkranTuning_ovb0121;
 const CStrId* fn_71006dac64(UnkVulkranTuning_ovb0121* tuning);
 const CStrId* fn_71006dac58(UnkVulkranTuning_ovb0121* tuning);
 
-struct UnkVulkranOwner_ovb0121b {
-    u8 pad_0x0[0x220];
-    UnkTakumakuComponent* animation;  // 0x220
-};
-
 struct UnkVulkranAI_ovb0121b {
     u8 pad_0x0[0x30];
-    UnkVulkranOwner_ovb0121b* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x146c8 - 0x38];
     UnkVulkranTuning_ovb0121* tuning;  // 0x146c8
 };
@@ -87,12 +83,12 @@ void fn_71006dc870(UnkVulkranAI_ovb0121b* self, s32 kind, void* /*unused*/, CStr
     *out = base::global::CStrId::Empty();
     if (kind != 6)
         return;
-    UnkTakumakuComponent* animation = self->owner->animation;
+    UnkTakumakuComponent* animation = static_cast<UnkTakumakuComponent*>(self->owner->field_0x220);
     if (!animation)
         return;
     if (fn_7101178e6c(animation, 0xb))
         *out = *fn_71006dac64(self->tuning);
-    else if (fn_7101178e6c(self->owner->animation, 8))
+    else if (fn_7101178e6c(static_cast<UnkTakumakuComponent*>(self->owner->field_0x220), 8))
         *out = *fn_71006dac58(self->tuning);
     else
         *out = base::global::CStrId::Empty();

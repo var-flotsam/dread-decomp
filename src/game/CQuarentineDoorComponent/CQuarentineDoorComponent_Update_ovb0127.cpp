@@ -8,6 +8,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/CQuarentineDoorComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBreakableTileHits.h"
 #include "game/UnkGameManager.h"
@@ -31,11 +32,6 @@ struct UnkQuarentineShape_ovb0127 {
         typedef void (*Fn)(UnkQuarentineShape_ovb0127*);
         (*reinterpret_cast<Fn**>(this))[0x98 / 8](this);
     }
-};
-
-struct UnkQuarentinePlayer_ovb0127 {
-    u8 pad_0x0[0x200];
-    UnkFlagged* field_0x200;
 };
 
 struct UnkQuarentineUpdateOwner_ovb0127 {
@@ -74,10 +70,11 @@ void fn_71007df4e4(UnkQuarentineUpdateDoor_ovb0127* self) {
         ApplyDoorOpenState(reinterpret_cast<UnkQuarentineDoor_b54*>(self), true);
         self->field_0x2a1 = false;
     }
-    auto* player = reinterpret_cast<UnkQuarentinePlayer_ovb0127*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player || !player->field_0x200)
         return;
-    auto* shape = reinterpret_cast<UnkQuarentineShape_ovb0127*>(fn_7100976588(player->field_0x200));
+    auto* shape = reinterpret_cast<UnkQuarentineShape_ovb0127*>(
+        fn_7100976588(reinterpret_cast<UnkFlagged*>(player->field_0x200)));
     if (!shape)
         return;
     UnkContactBuffer<4> outer_contacts;

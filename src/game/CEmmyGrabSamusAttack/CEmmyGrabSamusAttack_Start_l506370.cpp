@@ -91,11 +91,6 @@ struct UnkModeHolder_l506370 {
     UnkModeHolderVtable_l506370* vtable;
 };
 
-struct UnkGrabPlayer_l506370 {
-    u8 pad_0x0[0x1c0];
-    void* field_0x1c0;
-};
-
 struct UnkEmmyGrabAttack_l506370 : UnkAttackBase {
     u8 pad_0x20[0x8];
     UnkGrabStateMachine_l507d24 state_machine;  // 0x28
@@ -195,7 +190,7 @@ void fn_7100506370(UnkEmmyGrabAttack_l506370* self) {
         self->state_machine.Request(3);
     }
 
-    if (auto* player = reinterpret_cast<UnkGrabPlayer_l506370*>(fn_7100dec788(g_unk_7101d47310))) {
+    if (auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))) {
         if (player->field_0x1c0)
             fn_710116a150(player->field_0x1c0, &g_unk_71726de5c8);
     }

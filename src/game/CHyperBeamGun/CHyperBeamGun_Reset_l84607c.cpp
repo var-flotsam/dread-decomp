@@ -7,6 +7,7 @@
 #include "game/CAutclastChargeAttack.h"
 #include "game/CHyperBeamGun.h"
 #include "game/CInventoryComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -30,11 +31,6 @@ struct UnkHyperBeamGun_l84607c {
     u8 field_0x18fa;
 };
 static_assert(__builtin_offsetof(UnkHyperBeamGun_l84607c, field_0x18fa) == 0x18fa, "layout");
-
-struct UnkPlayer_l84607c {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;  // 0x270
-};
 
 // The overlay-model manager, created on first use.
 static inline UnkModelManager* Manager() {
@@ -67,10 +63,10 @@ void CHyperBeamGun_LoadSwitchObjectsAndClearInventoryItems(UnkHyperBeamGun_l8460
     self->field_0x1898 = glow;
     if (glow)
         fn_7100145e94(static_cast<UnkSwitchObject*>(glow), false);
-    UnkPlayer_l84607c* player = reinterpret_cast<UnkPlayer_l84607c*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return;
-    UnkInventory* inventory = player->inventory;
+    UnkInventory* inventory = player->field_0x270;
     if (!inventory)
         return;
     Clear(inventory, g_unk_717275a1d8);

@@ -16,18 +16,6 @@
 
 using base::global::CStrId;
 
-struct UnkStaggerOwner_l54efb0 {
-    u8 pad_0x0[0x1f8];
-    void* field_0x1f8;
-    u8 pad_0x200[0x218 - 0x200];
-    void* field_0x218;
-    void* field_0x220;
-    u8 pad_0x228[0x260 - 0x228];
-    void* field_0x260;
-    u8 pad_0x268[0x280 - 0x268];
-    void* field_0x280;
-};
-
 // The stagger request state at +0x294e0.
 struct UnkStaggerState_l54efb0 {
     u32 sides;  // 0x0
@@ -42,7 +30,7 @@ struct UnkStaggerState_l54efb0 {
 
 struct UnkStaggerAI_l54efb0 {
     u8 pad_0x0[0x30];
-    UnkStaggerOwner_l54efb0* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x29350 - 0x38];
     UnkGuiKeyList field_0x29350;
     u8 pad_0x29350b[0x29418 - 0x29350 - sizeof(UnkGuiKeyList)];
@@ -57,7 +45,7 @@ f32 fn_710003013c(char* p0);
 void fn_710054efb0(UnkEmmyMsgAI_A3_b64* ai, u32 kind, f32 dt) {
     UnkStaggerAI_l54efb0* self = reinterpret_cast<UnkStaggerAI_l54efb0*>(ai);
     UnkStaggerState_l54efb0* state = &self->stagger;
-    UnkStaggerOwner_l54efb0* owner = self->owner;
+    UnkActor* owner = self->owner;
     void* movement = owner->field_0x218;
     void* fx = owner->field_0x280;
     bool blocked = fn_71010cc3a4(movement) != 1 || fn_71010cab0c(movement) || !self->owner->field_0x260 ||

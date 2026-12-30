@@ -12,6 +12,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkManager_71726af468.h"
@@ -26,21 +27,11 @@ struct UnkAttackBase;
 void fn_710069cd7c();
 void fn_710069f43c(ReflectedObject* ai);
 
-struct UnkScourgeOwner_A3_b73;
-void SetWeakTargetUnlessCurrentAlive(void* registry, UnkScourgeOwner_A3_b73* owner);
-
-struct UnkScourgeOwner_A3_b73 {
-    u8 pad_0x0[0x220];
-    UnkWeakTarget* field_0x220;
-    u8 pad_0x228[0x18];
-    ReflectedObject* field_0x240;
-    u8 pad_0x248[0x298 - 0x248];
-    void* field_0x298;  // the navigation object
-};
+void SetWeakTargetUnlessCurrentAlive(void* registry, UnkActor* owner);
 
 struct UnkScourgeAttack_A3_b73 {
     u8 pad_0x0[0x8];
-    UnkScourgeOwner_A3_b73* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x20];
     u32 field_0x30;
     u32 field_0x34;
@@ -61,7 +52,7 @@ void fn_710069b178(UnkScourgeAttack_A3_b73* self) {
         UnkCoreXLink_A2_b73* link = &self->link;
         link->context = self;
         link->callback = fn_710069cd7c;
-        UnkWeakTarget* track = self->owner->field_0x220;
+        UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
         if (WeakHandle* handle = self->handle.handle) {
             if (UnkWeakTarget* target = handle->target)
                 fn_710117b3f0(target, link);
@@ -92,7 +83,7 @@ void fn_710069b178(UnkScourgeAttack_A3_b73* self) {
         params.field_0x1c = 1;
         fn_71006f4b0c(nav, &params, 1);
     }
-    if (ReflectedObject* ai = self->owner->field_0x240) {
+    if (ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240)) {
         if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_710069ef44())) {
             const UnkScourgeAimDefaults_l69f728& pair = reinterpret_cast<UnkScourgeAI_l69f728*>(ai)->aimDefaults;
             self->field_0x64 = pair.angle;

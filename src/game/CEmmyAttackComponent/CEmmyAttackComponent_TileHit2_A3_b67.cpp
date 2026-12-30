@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/CGrabComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkEmmyAttackComponent_A3_b64.h"
 #include "types.h"
 
@@ -22,14 +23,9 @@ struct UnkTileQuery_A3_b67 {
 
 struct UnkTileHit_A3_b67;
 
-struct UnkTileHitOwner_A3_b67 {
-    u8 pad_0x0[0x260];
-    void* field_0x260;
-};
-
 struct UnkEmmyAttackComponent_A3_b67 {
     u8 pad_0x0[0x30];
-    UnkTileHitOwner_A3_b67* owner;
+    UnkActor* owner;
 };
 
 bool fn_7101137df8(UnkEmmyAttackComponent_A3_b67* self, UnkTileHit_A3_b67* hit);

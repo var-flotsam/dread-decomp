@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
+#include "game/UnkActor.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU2523.h"
@@ -17,19 +18,9 @@ struct UnkInfesterBallKey_b60;
 extern UnkInfesterBallKey_b60 g_unk_710164a120;  // reached through the GOT
 extern base::global::CStrId g_unk_71726ecb78 __attribute__((visibility("hidden")));
 
-struct UnkInfesterBallOwner_b60 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-    u8 pad_0x228[0x298 - 0x228];
-    void* field_0x298;
-    UnkCollisionContainer* field_0x2a0;
-    u8 pad_0x2a8[0x2e8 - 0x2a8];
-    void* field_0x2e8;
-};
-
 struct UnkInfesterBallDeathAI_b60 {
     u8 pad_0x0[0x30];
-    UnkInfesterBallOwner_b60* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x14704 - 0x38];
     bool dead;
     u8 pad_0x14705[3];
@@ -61,7 +52,7 @@ void fn_71005d0530(UnkInfesterBallDeathAI_b60* self) {
     *reinterpret_cast<u16*>(&params.pad_0x3a) = 0x101;
     fn_71006f4b0c(self->owner->field_0x298, &params, 0);
     self->dead = true;
-    UnkInfesterBallOwner_b60* owner = self->owner;
+    UnkActor* owner = self->owner;
     if (auto* timeline = static_cast<UnkTimelineComponent*>(owner->field_0x2e8)) {
         mask1.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a120), &mask1.id, false, -1.0f);

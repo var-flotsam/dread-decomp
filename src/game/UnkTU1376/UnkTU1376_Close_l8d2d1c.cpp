@@ -7,6 +7,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "../CSensorDoorComponent/UnkDoorStateMachine_b58.h"
 #include "base/math/CVector.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -17,11 +18,6 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkDoorOwner_l8d2d1c {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
 
 struct UnkDoorConfig_l8d2d1c {
     u8 pad_0x0[0x11c];
@@ -44,7 +40,7 @@ struct UnkDoorPlayer_l8d2d1c {
 
 struct UnkDoor_l8d2d1c {
     u8 pad_0x0[0x30];
-    UnkDoorOwner_l8d2d1c* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x418 - 0x38];
     bool field_0x418;
     u8 pad_0x419[0x41c - 0x419];
@@ -62,7 +58,7 @@ struct UnkDoor_l8d2d1c {
 void fn_71008d2d1c(UnkDoor_l8d2d1c* self) {
     if (!self->field_0x41c)
         return;
-    UnkAnimationComponent* animation = self->owner->animation;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!animation || self->field_0x418)
         return;
     if (fn_710117ae38(animation, GameManagerIdTable().field_0xb10.data->Key(), false))

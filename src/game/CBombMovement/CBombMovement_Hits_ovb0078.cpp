@@ -127,19 +127,14 @@ void fn_7100aaa6d0(UnkBombMovementState_ovb0078* self) {
 
 struct UnkPlayer;
 
-struct UnkBombHitActor_ovb0078 {
-    u8 pad_0x0[0x1f0];
-    base::reflection::ReflectedObject* field_0x1f0;  // the movement
-};
-
 struct UnkBombHitMovement_ovb0078;
 void fn_710094b89c(base::reflection::ReflectedObject* movement, const base::math::Vector3* pos);
 
 struct UnkBombHitMovementVtbl_ovb0078 {
     void* slots[0x2a8 / 8];
-    void (*vf_0x2a8)(UnkBombHitMovement_ovb0078* self, UnkBombHitActor_ovb0078* actor, void* info);
+    void (*vf_0x2a8)(UnkBombHitMovement_ovb0078* self, UnkActor* actor, void* info);
     void* slots_0x2b0[2];
-    void (*vf_0x2c0)(UnkBombHitMovement_ovb0078* self, UnkBombHitActor_ovb0078* actor, void* a2, void* a3,
+    void (*vf_0x2c0)(UnkBombHitMovement_ovb0078* self, UnkActor* actor, void* a2, void* a3,
                      void* info);
 };
 
@@ -149,16 +144,16 @@ struct UnkBombHitMovement_ovb0078 {
     UnkActor* owner;  // 0x30
 };
 
-void fn_7100aabc9c(UnkBombHitMovement_ovb0078* self, UnkBombHitActor_ovb0078* actor, void* a2, void* a3,
+void fn_7100aabc9c(UnkBombHitMovement_ovb0078* self, UnkActor* actor, void* a2, void* a3,
                    void* info) {
-    if (reinterpret_cast<UnkBombHitActor_ovb0078*>(fn_7100dec788(g_unk_7101d47310)) != actor) {
+    if (reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310)) != actor) {
         self->vtbl->vf_0x2c0(self, actor, a2, a3, info);
         return;
     }
     if (fn_7100ac79d8(self, actor, info))
         return;
     self->vtbl->vf_0x2a8(self, actor, info);
-    base::reflection::ReflectedObject* movement = actor->field_0x1f0;
+    base::reflection::ReflectedObject* movement = static_cast<base::reflection::ReflectedObject*>(actor->field_0x1f0);
     if (movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_710093b204())) {
         UnkActor* owner = self->owner;
         base::math::Vector3 pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);

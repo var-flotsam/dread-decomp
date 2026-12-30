@@ -7,20 +7,13 @@
 #include "game/CCharClassLifeComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/CShelmitAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkShelmitObject_b56a3.h"
 #include "types.h"
 
 // Declared with this type in src/game/CCharClassCentralUnitAIComponent/fn_7100408770.cpp.
 struct UnkGroupIds;
-
-struct UnkShelmitOwner_l6ba298 {
-    u8 pad_0x0[0x1b8];
-    UnkShelmitObject_b56a3* field_0x1b8;
-    u8 pad_0x1c0[0x60];
-    void* field_0x220;
-    UnkFlagTarget* flags;  // 0x228
-};
 
 struct UnkShelmitTarget_l6ba298 {
     u8 pad_0x0[0x638];
@@ -42,7 +35,7 @@ struct UnkShelmitMode_l6ba298 {
 
 struct UnkShelmitAI_l6ba298 {
     u8 pad_0x0[0x30];
-    UnkShelmitOwner_l6ba298* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x15d0 - 0x38];
     bool field_0x15d0;
     u8 pad_0x15d1[0x146c8 - 0x15d1];
@@ -56,12 +49,12 @@ void fn_71006ba298(UnkShelmitAI_l6ba298* self) {
     void* target = nullptr;
     if (self->owner) {
         target = self->owner->field_0x220;
-        object = self->owner->field_0x1b8;
+        object = static_cast<UnkShelmitObject_b56a3*>(self->owner->field_0x1b8);
     }
     const char* on = mode->mode == 0 ? g_unk_710164a730 : g_unk_710164a738;
     const char* off = mode->mode == 0 ? g_unk_710164a738 : g_unk_710164a730;
-    fn_7101172764(self->owner->flags, on);
-    fn_7101172780(self->owner->flags, off);
+    fn_7101172764(static_cast<UnkFlagTarget*>(self->owner->field_0x228), on);
+    fn_7101172780(static_cast<UnkFlagTarget*>(self->owner->field_0x228), off);
     mode->previous_mode = mode->mode;
     mode->field_0xe0 = 1.0f;
     if (mode->target) {

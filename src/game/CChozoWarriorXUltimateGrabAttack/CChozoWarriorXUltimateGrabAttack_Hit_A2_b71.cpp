@@ -8,6 +8,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CChozoWarriorXUltimateGrabAttack.h"
 #include "game/CPlayerLifeComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
@@ -50,11 +51,6 @@ struct UnkGrabLife_A2_b71 {
     }
 };
 
-struct UnkGrabPlayer_A2_b71 {
-    u8 pad_0x0[0x1c0];
-    UnkGrabLife_A2_b71* life;  // 0x1c0
-};
-
 struct UnkGrabTunables_A2_b71 {
     u8 pad_0x0[0xec];
     f32 damage;  // 0xec
@@ -70,10 +66,10 @@ struct UnkGrabAttack_A2_b71 {
 };
 
 bool fn_710048a070(UnkGrabAttack_A2_b71* self) {
-    auto* player = reinterpret_cast<UnkGrabPlayer_A2_b71*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return true;
-    UnkGrabLife_A2_b71* life = player->life;
+    UnkGrabLife_A2_b71* life = reinterpret_cast<UnkGrabLife_A2_b71*>(player->field_0x1c0);
     if (!life)
         return true;
     UnkGrabRequest_A2_b71 request;

@@ -40,6 +40,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "base/snd/SoundHandle.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -75,14 +76,6 @@ struct UnkDemolitionHuskCollider_l8c5ad0 {
     CStrId name;  // 0x20
 };
 
-// The block's owner (actor) as this function sees it.
-struct UnkDemolitionLoadOwner_l8c5ad0 {
-    u8 pad_0x0[0x220];
-    void* animation;  // 0x220
-    u8 pad_0x228[0x2a0 - 0x228];
-    UnkCollisionContainer* colliders;  // 0x2a0
-};
-
 // The phase the block's definition starts in.
 struct UnkDemolitionPhaseDef_l8c5ad0 {
     u8 pad_0x0[0x12c];
@@ -92,7 +85,7 @@ struct UnkDemolitionPhaseDef_l8c5ad0 {
 
 struct UnkDemolitionBlockLoad_l8c5ad0 {
     u8 pad_0x0[0x30];
-    UnkDemolitionLoadOwner_l8c5ad0* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x268 - 0x38];
     CGameBBPropID* values;  // 0x268
     u64* keys;              // 0x270
@@ -148,7 +141,7 @@ static inline UnkDemolitionPart_l8c5ad0* PartAt_l8c5ad0(UnkModelSlots_ovb0032* s
         fn_71001c1450(reinterpret_cast<UnkPowerBombPartList_ovb0127*>(slots), index));
 }
 
-static inline UnkModelUpdater_ovb0032* ModelOf_l8c5ad0(UnkDemolitionLoadOwner_l8c5ad0* owner) {
+static inline UnkModelUpdater_ovb0032* ModelOf_l8c5ad0(UnkActor* owner) {
     return reinterpret_cast<UnkModelUpdater_ovb0032*>(fn_7100233684(reinterpret_cast<UnkStruct_7100233684*>(owner)));
 }
 
@@ -273,7 +266,7 @@ void fn_71008c5ad0(UnkDemolitionBlockLoad_l8c5ad0* self, CBlackboard* blackboard
         }
         if (void* target = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner)))
             fn_71009c0f1c(target, g_unk_7172730d30.destroyed.data->Key());
-        if (UnkCollisionContainer* colliders = self->owner->colliders) {
+        if (UnkCollisionContainer* colliders = self->owner->field_0x2a0) {
             for (u32 i = 0; i < colliders->records.count; ++i) {
                 auto* collider = reinterpret_cast<UnkDemolitionCollider_l8c5ad0*>(
                     fn_710086420c(reinterpret_cast<UnkPowerBombColliders_ovb0127*>(colliders), i));
@@ -287,19 +280,19 @@ void fn_71008c5ad0(UnkDemolitionBlockLoad_l8c5ad0* self, CBlackboard* blackboard
                 fn_7100d35a98(reinterpret_cast<UnkEntry*>(collider), enabled);
             }
         }
-        if (void* animation = self->owner->animation) {
+        if (void* animation = self->owner->field_0x220) {
             u64 hash = 0xc567047b7a4bf0cf;
             if (fn_7101176e78(static_cast<UnkStruct_7101176ea8*>(animation), reinterpret_cast<void*>(hash), nullptr)) {
                 UnkSendAction(animation, hash, 0xf4061ff25a2163d6, 0, g_action_blend_time_default, g_anim_time_ref_end,
                           base::global::timeline::AllLayers().bits);
             }
         }
-        fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_710164b010, false);
+        fn_7100d7c828(self->owner, &g_unk_710164b010, false);
         bool held = fn_71005c1008(reinterpret_cast<u64>(self->owner)) != nullptr;
         if (held || has_debris)
             return;
         fn_7100232864(reinterpret_cast<UnkEntityState*>(self->owner), false);
-        if (char* drops = fn_71004dad10(reinterpret_cast<UnkActor*>(self->owner))) {
+        if (char* drops = fn_71004dad10(self->owner)) {
             if (self->drop) {
                 fn_71007c1ce0(drops, self->drop);
                 self->drop = nullptr;
@@ -318,7 +311,7 @@ void fn_71008c5ad0(UnkDemolitionBlockLoad_l8c5ad0* self, CBlackboard* blackboard
             self->phase = 3;
         } else if (phase == 3) {
             self->level = 1;
-            fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_710164b018, false);
+            fn_7100d7c828(self->owner, &g_unk_710164b018, false);
             self->phase = 4;
         }
         ApplyLevelColor_l8c5ad0(self);
@@ -338,10 +331,10 @@ void fn_71008c5ad0(UnkDemolitionBlockLoad_l8c5ad0* self, CBlackboard* blackboard
     if (self->def->husk_removed || husk_removed) {
         SetPhaseTwo_l8c5ad0(self);
         CStrId name = g_empty_str_id;
-        if (UnkCollisionObject* husk = FindCollider_l8c5ad0(self->owner->colliders, CStrId("HUSK", true))) {
+        if (UnkCollisionObject* husk = FindCollider_l8c5ad0(self->owner->field_0x2a0, CStrId("HUSK", true))) {
             name = reinterpret_cast<UnkDemolitionHuskCollider_l8c5ad0*>(husk)->name;
             fn_7100d35a98(reinterpret_cast<UnkEntry*>(husk), false);
-            fn_7100d7c548(reinterpret_cast<UnkActor*>(self->owner), &self->dissolve, 0.2f, 0.0f);
+            fn_7100d7c548(self->owner, &self->dissolve, 0.2f, 0.0f);
             self->sound = fn_7100d7c45c(reinterpret_cast<UnkEntityWithSound*>(self->owner), &self->dissolve_sound,
                                         nullptr, 0);
         }
@@ -374,7 +367,7 @@ void fn_71008c5ad0(UnkDemolitionBlockLoad_l8c5ad0* self, CBlackboard* blackboard
 
     UnkDemolitionPhaseDef_l8c5ad0* def = self->def;
     if (def->phase == 0 && !def->husk_removed) {
-        if (!FindCollider_l8c5ad0(self->owner->colliders, CStrId("HUSK", true)) || husk_removed)
+        if (!FindCollider_l8c5ad0(self->owner->field_0x2a0, CStrId("HUSK", true)) || husk_removed)
             SetPhaseTwo_l8c5ad0(self);
     }
 }

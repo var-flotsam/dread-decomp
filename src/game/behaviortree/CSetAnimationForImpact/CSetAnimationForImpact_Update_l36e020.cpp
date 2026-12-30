@@ -5,21 +5,15 @@
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CFrozenComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
 
-struct UnkImpactOwner_l36e020 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0xa0];
-    void* frozen;  // 0x2c8
-};
-
 struct UnkSetAnimationForImpact_l36e020 {
     u8 pad_0x0[0x18];
-    UnkImpactOwner_l36e020* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x20];
     CStrId animation_name;  // 0x40
     bool wait_animation;    // 0x48
@@ -33,16 +27,16 @@ static inline const CRntString& Str(const CStrId& id) {
     return id.data->String();
 }
 
-static inline bool IsFrozen_l36e020(UnkImpactOwner_l36e020* owner) {
-    return owner && owner->frozen && fn_71007f9f20(owner->frozen);
+static inline bool IsFrozen_l36e020(UnkActor* owner) {
+    return owner && owner->field_0x2c8 && fn_71007f9f20(owner->field_0x2c8);
 }
 
 u32 fn_710036e020(UnkSetAnimationForImpact_l36e020* self) {
     if (!self->started)
         return 6;
     if (self->wait_animation) {
-        if (self->owner && self->owner->animation) {
-            UnkAnimationComponent* animation = self->owner->animation;
+        if (self->owner && self->owner->field_0x220) {
+            UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
             const u64 track = 0xf4061ff25a2163d6;
             const CRntString& current = Str(*fn_7101177ae8(animation, track));
             const CRntString& wanted = Str(self->animation_name);

@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"
 #include "game/CUsableComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2523.h"
 #include "game/sound/UnkSoundDesc.h"
 #include "base/snd/SoundHandle.h"
@@ -18,14 +19,9 @@ using base::global::CStrId;
 
 struct UnkWorld;
 
-struct UnkTotalRechargeOwner_la972d0 {
-    u8 pad_0x0[0x280];
-    UnkWorld* world;  // 0x280
-};
-
 struct UnkTotalRecharge_la972d0 {
     u8 pad_0x0[0x30];
-    UnkTotalRechargeOwner_la972d0* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x508];
     CStrId effect_0x540;
     CStrId effect_0x548;
@@ -39,7 +35,7 @@ struct UnkAmmoRecharge_la77790;
 
 void fn_7100a972d0(UnkTotalRecharge_la972d0* self) {
     fn_7100aa2850(reinterpret_cast<UnkAmmoRecharge_la77790*>(self));
-    UnkWorld* world = self->owner->world;
+    UnkWorld* world = static_cast<UnkWorld*>(self->owner->field_0x280);
     fn_710114fe8c(world, self->effect_0x548.data->Key(), 1, 1);
     fn_710114fe8c(world, self->effect_0x540.data->Key(), 1, 1);
     fn_710114fe8c(world, self->effect_0x550.data->Key(), 1, 1);

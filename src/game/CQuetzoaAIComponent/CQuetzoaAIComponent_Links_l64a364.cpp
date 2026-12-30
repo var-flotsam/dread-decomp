@@ -6,6 +6,7 @@
 #include "base/CountedRef.h"
 #include "game/CBossAIComponent.h"
 #include "game/CGameLink.h"
+#include "game/UnkActor.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
 #include "game/behaviortree/CGoToWallFronPathAction.h"
@@ -31,14 +32,9 @@ static inline UnkActor* Actor(CGameLink<CActor>& link) {
     return reinterpret_cast<UnkActor*>(link.Target());
 }
 
-struct UnkQuetzoaOwner_l64a364 {
-    u8 pad_0x0[0x2e8];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
 struct UnkQuetzoaAI_l64a364 {
     u8 pad_0x0[0x30];
-    UnkQuetzoaOwner_l64a364* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14a30 - 0x38];
     CGameLink<CActor> first_link;   // 0x14a30
     u8 pad_0x14a70[0x8];
@@ -59,7 +55,7 @@ void fn_710064a364(UnkQuetzoaAI_l64a364* self) {
         auto* found = reinterpret_cast<UnkWeakTarget*>(fn_7100382150(Actor(self->second_link)));
         AssignRef(&self->second, GetWeakHandle(found));
     }
-    if (UnkTimelineComponent* timeline = self->owner->timeline) {
+    if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_710164a3c8), &mask.id, false, -1.0f);

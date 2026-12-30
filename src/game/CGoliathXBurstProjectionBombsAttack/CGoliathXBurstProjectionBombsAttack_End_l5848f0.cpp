@@ -6,6 +6,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
 #include "game/CWeaponMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game/UnkFlags_7101176ea8.h"
 #include "game/UnkShakernautId.h"
@@ -103,16 +104,9 @@ struct UnkNavigation_l5848f0 {
     UnkMoveSlots_l5848f0* slots;
 };
 
-struct UnkBombsOwner_l5848f0 {
-    u8 pad_0x0[0x220];
-    UnkShakernautCtrl_b53* animation;  // 0x220
-    u8 pad_0x228[0x70];
-    UnkNavigation_l5848f0* navigation;  // 0x298
-};
-
 struct UnkBombsAttack_l5848f0 {
     void** vtable;
-    UnkBombsOwner_l5848f0* owner;  // 0x8
+    UnkActor* owner;  // 0x8
     u8 pad_0x10[0x4];
     bool field_0x14;
     u8 pad_0x15[0x5b];
@@ -141,7 +135,7 @@ static inline UnkBombMovement_l5848f0* AsBomb(UnkSphereEntry* entry) {
 void fn_71005848f0(UnkBombsAttack_l5848f0* self) {
     fn_71003609b8(reinterpret_cast<UnkAttackBase*>(self));
     self->field_0x14 = false;
-    if (UnkNavigation_l5848f0* navigation = self->owner->navigation) {
+    if (UnkNavigation_l5848f0* navigation = static_cast<UnkNavigation_l5848f0*>(self->owner->field_0x298)) {
         UnkMoveSlots_l5848f0* slots = navigation->slots;
         if (slots->move && slots->move->info && slots->move->info->kind == 1 && slots->target)
             Stop(navigation, UnkBombsParams_l5848f0());
@@ -151,7 +145,7 @@ void fn_71005848f0(UnkBombsAttack_l5848f0* self) {
         if (UnkBombMovement_l5848f0* bomb = AsBomb(*it))
             fn_7100232c68(bomb->owner);
     }
-    if (UnkShakernautCtrl_b53* animation = self->owner->animation) {
+    if (UnkShakernautCtrl_b53* animation = static_cast<UnkShakernautCtrl_b53*>(self->owner->field_0x220)) {
         ClearFlags(animation, 0x40);
     }
     if (WeakHandle* handle = self->handle) {

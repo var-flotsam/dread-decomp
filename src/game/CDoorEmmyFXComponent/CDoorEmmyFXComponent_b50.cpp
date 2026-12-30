@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CDoorEmmyFXComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -24,11 +25,6 @@ struct UnkEmmyState_b50 {
     bool field_0x7ba;
 };
 
-struct UnkEmmyPlayer_b50 {
-    u8 pad_0x0[0x200];
-    UnkEmmyState_b50* field_0x200;
-};
-
 struct UnkDoorEmmyFX_b50 {
     u8 pad_0x0[0x70];
     u8 field_0x70[0xb0];
@@ -39,10 +35,10 @@ struct UnkDoorEmmyFX_b50 {
 struct UnkDoorEmmyFX_l7b5f58;
 
 void CDoorEmmyFXComponent_SetEmmyChaseKey(UnkDoorEmmyFX_b50* self, bool add) {
-    UnkEmmyPlayer_b50* player = reinterpret_cast<UnkEmmyPlayer_b50*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return;
-    UnkEmmyState_b50* state = player->field_0x200;
+    UnkEmmyState_b50* state = reinterpret_cast<UnkEmmyState_b50*>(player->field_0x200);
     if (!state || (state->field_0x7b9 && state->field_0x7ba))
         return;
     UnkGuiKeyList* list = self->keys();

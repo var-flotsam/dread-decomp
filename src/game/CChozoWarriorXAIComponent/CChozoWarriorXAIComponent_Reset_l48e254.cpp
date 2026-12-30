@@ -3,16 +3,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFXComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkSwitchObject.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-struct UnkChozoXOwner_l48e254 {
-    u8 pad_0x0[0x228];
-    UnkFlagTarget* model;  // 0x228
-    u8 pad_0x230[0x50];
-    UnkWorld* parts;  // 0x280
-};
 
 struct UnkChozoXPart_l48e254 {
     u8 pad_0x0[0xb];
@@ -21,7 +15,7 @@ struct UnkChozoXPart_l48e254 {
 
 struct UnkChozoWarriorXAI_l48e254 {
     u8 pad_0x0[0x30];
-    UnkChozoXOwner_l48e254* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14999 - 0x38];
     bool field_0x14999;
     u8 pad_0x1499a[0x154e8 - 0x1499a];
@@ -56,9 +50,9 @@ void fn_710048e254(UnkChozoWarriorXAI_l48e254* self) {
     self->field_0x15500 = false;
     self->field_0x15501 = false;
     self->field_0x15502 = true;
-    if (UnkFlagTarget* model = self->owner->model)
+    if (UnkFlagTarget* model = static_cast<UnkFlagTarget*>(self->owner->field_0x228))
         fn_7101172780(model, g_unk_7101649990);
-    if (UnkWorld* parts = self->owner->parts) {
+    if (UnkWorld* parts = static_cast<UnkWorld*>(self->owner->field_0x280)) {
         HideChozoXPart_l48e254(parts, 0xa0cda40259a7a253ull);
         HideChozoXPart_l48e254(parts, 0xa5a377e0a0458614ull);
     }

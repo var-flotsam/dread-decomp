@@ -7,6 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CComponent.h"
+#include "game/UnkActor.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -25,7 +26,6 @@ extern void* const g_unk_71727438f8 __attribute__((visibility("hidden")));  // t
 extern void* g_unk_71727438d0;
 
 struct UnkSonarTargetEntry_la0f964;
-struct UnkSonarOwner_la0f964;
 
 struct UnkFollowPair_b0151;
 void fn_7100a0ed5c(UnkFollowPair_b0151* self, UnkWeakTarget* owner, UnkWeakTarget* shape, u64 value);
@@ -51,7 +51,7 @@ struct UnkSonarTargets_la0f964 {
     u32 step;
 
     // The arguments are taken by reference: they are read only once the room is there.
-    void Append(UnkSonarOwner_la0f964* const& owner, void* const& shape, void* const& value) {
+    void Append(UnkActor* const& owner, void* const& shape, void* const& value) {
         u32 n = count;
         if (n == capacity) {
             u32 new_capacity = n;
@@ -69,14 +69,9 @@ struct UnkSonarTargets_la0f964 {
     }
 };
 
-struct UnkSonarOwner_la0f964 {
-    u8 pad_0x0[0x2a0];
-    UnkStruct_71008651c8* collision;  // 0x2a0
-};
-
 struct UnkSonarTarget_la0f964 {
     u8 pad_0x0[0x30];
-    UnkSonarOwner_la0f964* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x8];
     WeakHandle* block;            // 0x40
     UnkSonarTargets_la0f964 targets;  // 0x48
@@ -90,7 +85,7 @@ void fn_7100a0f964(UnkSonarTarget_la0f964* self) {
     if (!block)
         return;
     AssignRef(&self->block, GetWeakHandle(block));
-    UnkStruct_71008651c8* collision = self->owner->collision;
+    UnkStruct_71008651c8* collision = reinterpret_cast<UnkStruct_71008651c8*>(self->owner->field_0x2a0);
     UnkOut_71008651c8 found(0xf);
     CCollisionComponent_CollectRecordsBySecondaryId(collision, &g_unk_71727438f8, &found);
     for (UnkStruct_71008651c8_Entry* entry : found) {

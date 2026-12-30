@@ -30,18 +30,9 @@ struct UnkWarLotusAI;
 struct UnkCollisionContainer;
 extern u64 g_unk_710164a338;
 
-struct UnkObsydomithonOwner_b0129a {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* collision;  // 0x2a0
-    u8 pad_0x2a8[0x20];
-    void* frost;  // 0x2c8
-    u8 pad_0x2d0[0x18];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
 struct UnkObsydomithonAI_b0129a {
     u8 pad_0x0[0x30];
-    UnkObsydomithonOwner_b0129a* owner;
+    UnkActor* owner;
 };
 
 struct UnkObsydomithonHit_b0129a {
@@ -50,19 +41,19 @@ struct UnkObsydomithonHit_b0129a {
 };
 
 // The owner has a collision container and a timeline, and there is an actor.
-static inline bool Ready(UnkObsydomithonOwner_b0129a& owner, UnkActor* actor) {
-    return !((owner.timeline == nullptr) | (actor == nullptr) | (owner.collision == nullptr));
+static inline bool Ready(UnkActor& owner, UnkActor* actor) {
+    return !((owner.field_0x2e8 == nullptr) | (actor == nullptr) | (owner.field_0x2a0 == nullptr));
 }
 
 void fn_710062e6c4(UnkObsydomithonAI_b0129a* self, UnkActor* actor, UnkObsydomithonHit_b0129a* hit) {
     fn_7101105c94(reinterpret_cast<UnkWarLotusAI*>(self));
-    UnkObsydomithonOwner_b0129a* owner = self->owner;
-    UnkCollisionContainer* collision = owner->collision;
-    UnkTimelineComponent* timeline = owner->timeline;
+    UnkActor* owner = self->owner;
+    UnkCollisionContainer* collision = owner->field_0x2a0;
+    UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(owner->field_0x2e8);
     if (!Ready(*owner, actor))
         return;
-    void* frost = owner->frost;
-    if (fn_7100d7c990(reinterpret_cast<UnkActor*>(owner)) != actor)
+    void* frost = owner->field_0x2c8;
+    if (fn_7100d7c990(owner) != actor)
         return;
     if (frost && fn_71007f9f20(frost))
         return;
@@ -80,13 +71,6 @@ struct UnkObsyCtrl_b0129b {
     PropertyBag bag;
 };
 
-struct UnkObsyOwner_b0129b {
-    u8 pad_0x0[0x1f0];
-    CMovementComponent* mover;  // 0x1f0
-    u8 pad_0x1f8[0x220 - 0x1f8];
-    UnkObsyCtrl_b0129b* ctrl;  // 0x220
-};
-
 struct UnkVec2_b0129b {
     f32 x, y;
 };
@@ -100,7 +84,7 @@ struct UnkObsyFacing_b0129b {
 
 struct UnkObsydomithonAI_b0129b {
     u8 pad_0x0[0x30];
-    UnkObsyOwner_b0129b* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x14724];
     UnkObsyFacing_b0129b facing;  // 0x1475c
 };
@@ -108,12 +92,12 @@ static_assert(__builtin_offsetof(UnkObsydomithonAI_b0129b, facing) == 0x1475c, "
 
 static inline void AngleToTarget_b0129b(UnkObsydomithonAI_b0129b* self,
                                         const UnkVec2_b0129b* offset, f32* angle) {
-    UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
+    UnkActor* target = fn_7100d7c990(self->owner);
     f32 tx = target->field_0x44;
     f32 ty = target->field_0x54;
     f32 x = tx + offset->x;
     f32 y = ty + offset->y;
-    UnkActor* actor = reinterpret_cast<UnkActor*>(self->owner);
+    UnkActor* actor = self->owner;
     f32 ax = actor->field_0x44;
     f32 ay = actor->field_0x54;
     f32 dx = x - ax;
@@ -130,7 +114,7 @@ static inline void AngleToTarget_b0129b(UnkObsydomithonAI_b0129b* self,
 void fn_710062cd74(UnkObsydomithonAI_b0129b* self, f32 angle) {
     UnkObsyFacing_b0129b* facing = &self->facing;
     f32 v = (angle >= 0.0f && angle <= 90.0f) ? angle : 0.0f;
-    if (CMovementComponent* mover = self->owner->mover) {
+    if (CMovementComponent* mover = static_cast<CMovementComponent*>(self->owner->field_0x1f0)) {
         UnkKraidCreatureVec dir = CallSlot0x210(mover);
         if (dir.x > 0.001f)
             facing->facing = 0.0f - v;
@@ -141,11 +125,11 @@ void fn_710062cd74(UnkObsydomithonAI_b0129b* self, f32 angle) {
         else if (facing->facing >= 360.0f)
             facing->facing += -360.0f;
     }
-    if (fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner)))
+    if (fn_7100d7c990(self->owner))
         AngleToTarget_b0129b(self, &facing->offset, &facing->target_angle);
     else
         facing->target_angle = facing->facing;
-    if (UnkObsyCtrl_b0129b* ctrl = self->owner->ctrl)
+    if (UnkObsyCtrl_b0129b* ctrl = static_cast<UnkObsyCtrl_b0129b*>(self->owner->field_0x220))
         fn_710033187c(&ctrl->bag, g_unk_71726f9428, facing->facing);
 }
 

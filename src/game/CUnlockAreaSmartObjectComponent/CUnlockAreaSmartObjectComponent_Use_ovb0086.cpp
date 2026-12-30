@@ -8,6 +8,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CGrabComponent.h"
 #include "game/CInputComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkDialogText.h"
 #include "game/UnkGameManager.h"
@@ -22,19 +23,14 @@ struct UnkIdHolder_b0086ua {
     u64 id;
 };
 
-struct UnkUnlockAreaOwner_b0086 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;
-};
-
 struct UnkUnlockAreaSmartObject_b0086 {
     u8 pad_0x0[0x30];
-    UnkUnlockAreaOwner_b0086* owner;
+    UnkActor* owner;
 };
 
 // Whether the owner's animation is not playing the id table's +0x1d78 track (false without one).
 bool CUnlockAreaSmartObjectComponent_IsNotPlayingRelax(UnkUnlockAreaSmartObject_b0086* self) {
-    UnkAnimationComponent* animation = self->owner->animation;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!animation)
         return false;
     return !fn_710117ae38(animation, reinterpret_cast<UnkIdHolder_b0086ua*>(GameManagerIdTable().field_0x1d78.data)->id, false);
@@ -44,11 +40,6 @@ using base::global::CStrId;
 
 struct UnkPlayer;
 struct UnkKraidGrab_b57a4;
-
-struct UnkUnlockAreaPlayer_b0086 {
-    u8 pad_0x0[0x260];
-    void* grabber;  // 0x260
-};
 
 // The grab request handed to the player's +0x260 (fn_710113d940): a name and a word.
 struct UnkUnlockAreaGrab_b0086 {
@@ -75,8 +66,8 @@ struct UnkUnlockAreaSmartObject2_b0086 {
 static_assert(__builtin_offsetof(UnkUnlockAreaSmartObject2_b0086, field_0x148) == 0x148, "layout");
 
 void CUnlockAreaSmartObjectComponent_SendGrabRequest(UnkUnlockAreaSmartObject2_b0086* self) {
-    auto* player = reinterpret_cast<UnkUnlockAreaPlayer_b0086*>(fn_7100dec788(g_unk_7101d47310));
-    if (player && player->grabber) {
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (player && player->field_0x260) {
         if (self->field_0x148.data != &g_string_pool->empty)
             self->grab.name = self->field_0x148;
         else if (self->field_0x68.data != &g_string_pool->empty)
@@ -85,7 +76,7 @@ void CUnlockAreaSmartObjectComponent_SendGrabRequest(UnkUnlockAreaSmartObject2_b
             return;
         self->grab.field_0x24 = self->field_0x40;
         self->grab.field_0x2b = false;
-        fn_710113d940(player->grabber, reinterpret_cast<UnkKraidGrab_b57a4*>(&self->grab), self->owner);
+        fn_710113d940(player->field_0x260, reinterpret_cast<UnkKraidGrab_b57a4*>(&self->grab), self->owner);
     }
     self->field_0x148 = base::global::CStrId::Empty();
 }
@@ -113,11 +104,6 @@ struct UnkUnlockAreaTunable_b0086 {
     base::global::CRntString text_key;  // 0x28
 };
 
-struct UnkUnlockAreaInputPlayer_b0086 {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* input;  // 0x1d8
-};
-
 struct UnkUnlockAreaOwner3_b0086 {
     u8 pad_0x0[0x1e0];
     void* field_0x1e0;
@@ -141,10 +127,10 @@ struct UnkUnlockAreaSmartObject3_b0086 {
 static_assert(__builtin_offsetof(UnkUnlockAreaSmartObject3_b0086, field_0x150) == 0x150, "layout");
 
 void fn_7100a0746c(UnkUnlockAreaSmartObject3_b0086* self, const CStrId* name) {
-    auto* player = reinterpret_cast<UnkUnlockAreaInputPlayer_b0086*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return;
-    UnkInputComponent* input = player->input;
+    UnkInputComponent* input = static_cast<UnkInputComponent*>(player->field_0x1d8);
     if (!input || !self->owner->field_0x220 || self->vf_0x188(false) || self->field_0x150 ||
         fn_710087238c(input))
         return;

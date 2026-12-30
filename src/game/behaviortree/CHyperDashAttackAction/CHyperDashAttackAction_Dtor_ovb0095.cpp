@@ -6,6 +6,7 @@
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/UnkHandleListener.h"
 #include "game/UnkTU2702.h"
 #include "game/behaviortree/CBaseAction.h"
@@ -36,11 +37,6 @@ using base::reflection::ReflectedObject;
 
 struct UnkScorpiusAI_b69a4;
 
-struct UnkHyperDashActor_ovb0095 {
-    u8 pad_0x0[0x240];
-    ReflectedObject* ai;  // 0x240
-};
-
 struct UnkHyperDashAI_ovb0095 {
     u8 pad_0x0[0x1148];
     ReflectedObject* attack;  // 0x1148
@@ -48,7 +44,7 @@ struct UnkHyperDashAI_ovb0095 {
 
 struct UnkHyperDashNode_ovb0095 {
     u8 pad_0x0[0x18];
-    UnkHyperDashActor_ovb0095* actor;  // 0x18
+    UnkActor* actor;  // 0x18
     u8 pad_0x20[0x10];
     const char* attack_name;  // 0x30
 };
@@ -64,7 +60,7 @@ static inline ReflectedObject* AsGroundAttack(ReflectedObject* attack) {
 ReflectedObject* CHyperDashAttackAction_GetNamedOrCurrentAttack(UnkHyperDashNode_ovb0095* self) {
     ReflectedObject* ai = nullptr;
     if (self->actor) {
-        if (ReflectedObject* component = self->actor->ai)
+        if (ReflectedObject* component = static_cast<ReflectedObject*>(self->actor->field_0x240))
             ai = fn_710009d50c(component->refl_GetDynamicClass(), fn_710044e708()) ? component : nullptr;
     }
     if (self->attack_name && self->attack_name[0])

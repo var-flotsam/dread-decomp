@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/StateMachine.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -25,14 +26,6 @@ struct UnkMeleeCameraPart_ovb0088 {
     bool field_0x188;
 };
 
-struct UnkMeleeCameraPlayer_ovb0088 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* cls;  // 0x220
-    u8 pad_0x228[0x80];
-    UnkMeleeCameraPart_ovb0088* part;  // 0x2a8
-    UnkMeleeCameraMode_ovb0088* mode;  // 0x2b0
-};
-
 struct UnkMeleeCameraCtrl_ovb0088 {
     u8 pad_0x0[0x330];
     bool field_0x330;
@@ -46,22 +39,22 @@ static inline s32 StateId(const base::State* state) { return __atomic_load_n(&st
 bool fn_7100927954(UnkMeleeCameraCtrl_ovb0088* self) {
     if (fn_7100a214fc(self))
         return true;
-    auto* player = reinterpret_cast<UnkMeleeCameraPlayer_ovb0088*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return false;
-    UnkMeleeCameraMode_ovb0088* mode = player->mode;
+    UnkMeleeCameraMode_ovb0088* mode = static_cast<UnkMeleeCameraMode_ovb0088*>(player->field_0x2b0);
     if (!mode)
         return true;
     if (base::State* state = mode->state) {
         if (StateId(state) == 3 && self->field_0x330) {
-            UnkMeleeCameraPart_ovb0088* part = player->part;
+            UnkMeleeCameraPart_ovb0088* part = static_cast<UnkMeleeCameraPart_ovb0088*>(player->field_0x2a8);
             if (part && !part->field_0x181 && !part->field_0x188)
                 return true;
         }
         if (StateId(state) == 2)
             return true;
     }
-    UnkAnimationComponent* cls = player->cls;
+    UnkAnimationComponent* cls = static_cast<UnkAnimationComponent*>(player->field_0x220);
     if (!cls)
         return false;
     return !fn_710117b348(cls, fn_7100d18d48());

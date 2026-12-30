@@ -5,19 +5,15 @@
 #include "game/ActionInsertRequest.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 struct UnkStruct_7101176ea8;
 struct UnkRequest_7101176ea8;
 
-struct UnkPlayOwner_l94fb00 {
-    u8 pad_0x0[0x220];
-    UnkStruct_7101176ea8* animation;  // 0x220
-};
-
 struct UnkPlay_l94fb00 {
     u8 pad_0x0[0x30];
-    UnkPlayOwner_l94fb00* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 void fn_710094fb00(UnkPlay_l94fb00* self) {
@@ -26,6 +22,7 @@ void fn_710094fb00(UnkPlay_l94fb00* self) {
     request.action = GameManagerIdTable().field_0x1d78.data->Key();
     request.time = g_action_blend_time_zero;
     request.insertFlags.bits |= 2;
-    CAnimationComponent_SendActionRequestRecordToTrack(self->owner->animation, reinterpret_cast<const UnkRequest_7101176ea8*>(&request),
-                  0xf4061ff25a2163d6);
+    CAnimationComponent_SendActionRequestRecordToTrack(static_cast<UnkStruct_7101176ea8*>(self->owner->field_0x220),
+                                                       reinterpret_cast<const UnkRequest_7101176ea8*>(&request),
+                                                       0xf4061ff25a2163d6);
 }

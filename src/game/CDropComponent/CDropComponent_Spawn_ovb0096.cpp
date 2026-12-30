@@ -11,6 +11,7 @@
 #include "game/CDrop.h"
 #include "game/CDropComponent.h"
 #include "game/Unk2_7100703fec.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkVec3fOps.h"
@@ -216,14 +217,9 @@ struct UnkDropMovement_ovb0096 {
     void** vtable;
 };
 
-struct UnkDropOwner_ovb0096 {
-    u8 pad_0x0[0x218];
-    UnkDropMovement_ovb0096* movement;
-};
-
 struct UnkDropComp_ovb0096 {
     u8 pad_0x0[0x30];
-    UnkDropOwner_ovb0096* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x128];
     f32 size;
     u8 pad_0x164[4];
@@ -231,14 +227,14 @@ struct UnkDropComp_ovb0096 {
 };
 
 void CDropComponent_ComputeRadiusFromOwnerCollision(UnkDropComp_ovb0096* self) {
-    UnkDropMovement_ovb0096* movement = self->owner->movement;
+    UnkDropMovement_ovb0096* movement = static_cast<UnkDropMovement_ovb0096*>(self->owner->field_0x218);
     if (!movement) {
         self->size = 50.0f;
     } else {
         auto* shape = reinterpret_cast<UnkDropShape_ovb0096*>(
             fn_7100976588(reinterpret_cast<UnkFlagged*>(movement)));
         if (!shape) {
-            UnkDropMovement_ovb0096* m = self->owner->movement;
+            UnkDropMovement_ovb0096* m = static_cast<UnkDropMovement_ovb0096*>(self->owner->field_0x218);
             shape = reinterpret_cast<UnkDropShape_ovb0096* (*)(UnkDropMovement_ovb0096*)>(m->vtable[0x2a8 / 8])(m);
             if (!shape) {
                 self->field_0x168 = 0;

@@ -7,6 +7,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CCollisionComponent.h"
 #include "game/CLifeComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkHandleListener.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
@@ -49,18 +50,9 @@ struct UnkGoliathHitInfo_b55;
 struct UnkGoliathHitTarget_b55;
 struct UnkCollisionContainer;
 
-struct UnkCoreXOwner_ovb0095 {
-    u8 pad_0x0[0x1b8];
-    void* field_0x1b8;
-    u8 pad_0x1c0[0x80];
-    void* field_0x240;
-    u8 pad_0x248[0x58];
-    UnkCollisionContainer* field_0x2a0;
-};
-
 struct UnkCoreXHitAI_ovb0095 {
     u8 pad_0x0[0x30];
-    UnkCoreXOwner_ovb0095* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 struct UnkCoreXHitInfo_ovb0095 {
@@ -80,7 +72,7 @@ u32 fn_71004db51c(UnkCoreXHitAI_ovb0095* self, u32* out, void* arg2, UnkCoreXHit
                   UnkCoreXHitTarget_ovb0095** hit) {
     if (info->flags & 0x5000) {
         if (fn_7101161088(self->owner->field_0x1b8) || !(info->flags & 0x08000400)) {
-            UnkCoreXOwner_ovb0095* owner = self->owner;
+            UnkActor* owner = self->owner;
             if (owner->field_0x240 && owner->field_0x2a0) {
                 static CStrId s_plasma("block_plasma", true);
                 CStrId* id = fn_7100864018(self->owner->field_0x2a0, *hit ? (*hit)->object : nullptr);

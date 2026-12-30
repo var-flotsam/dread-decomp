@@ -14,6 +14,7 @@
 #include "game/sound/CMusicManager.h"
 #include "types.h"
 #include "game/CAIManager/CTunableAIManager.h"
+#include "game/UnkActor.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 
 struct UnkTimedRef;
@@ -23,11 +24,6 @@ struct UnkHydrogigaTargetHolder_l5bfe64 : base::RefCounted {
     UnkWeakTarget* target;  // +0x10
 };
 
-struct UnkHydrogigaOwner_l5bfe64 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
-
 struct UnkHydrogigaEvent_l5bfe64 {
     u8 pad_0x0[0xb4];
     u16 flags;
@@ -35,7 +31,7 @@ struct UnkHydrogigaEvent_l5bfe64 {
 
 struct UnkHydrogigaAI_l5bfe64 {
     u8 pad_0x0[0x30];
-    UnkHydrogigaOwner_l5bfe64* owner;  // +0x30
+    UnkActor* owner;  // +0x30
     u8 pad_0x38[0x14da0 - 0x38];
     u8 source[0x28];  // +0x14da0
     u32 state;        // +0x14dc8

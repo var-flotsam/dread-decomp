@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharacterMovement.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkEmmyObject_0x29ee0.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
@@ -47,11 +48,6 @@ struct UnkMovement_l55aaa0 {
     f32 Reach() { return vtable->vf_0x290(this); }
 };
 
-struct UnkEntity_l55aaa0 {
-    u8 pad_0x0[0x1f0];
-    ReflectedObject* movement;  // 0x1f0
-};
-
 struct UnkSettings_l55aaa0 {
     u8 pad_0x0[0x190];
     f32 narrow_length;  // 0x190
@@ -79,7 +75,7 @@ struct UnkNarrowing_l55aaa0 {
 
 struct UnkEmmyAI_l55aaa0 {
     u8 pad_0x0[0x30];
-    UnkEntity_l55aaa0* entity;  // 0x30
+    UnkActor* entity;  // 0x30
     u8 pad_0x38[0x30];
     UnkPath442 path;  // 0x68
     u8 pad_after_path[0x29ec8 - 0x68 - sizeof(UnkPath442)];
@@ -123,7 +119,7 @@ static inline bool StepAcross(UnkNavMesh* mesh, u16 cell, u8 side, bool forward,
 }
 
 void fn_710055aaa0(UnkEmmyAI_l55aaa0* self, bool skip_first, u32* out_grade) {
-    UnkMovement_l55aaa0* movement = AsEnemyMovement(self->entity->movement);
+    UnkMovement_l55aaa0* movement = AsEnemyMovement(static_cast<ReflectedObject*>(self->entity->field_0x1f0));
     UnkPathWalk_l55aaa0* walk = PathWalk(movement);
     if (fn_7100979ef0(movement) || !walk)
         return;

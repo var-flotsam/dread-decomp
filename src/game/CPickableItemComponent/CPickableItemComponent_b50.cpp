@@ -42,11 +42,6 @@ struct UnkStrIdHandle;
 using base::global::CStrId;
 void fn_7100ae986c(UnkStrIdHandle* self, const CStrId& id);
 
-struct UnkPlayer_71009d377c {
-    u8 pad_0x0[0x270];
-    UnkInventory* field_0x270;  // 0x270
-};
-
 struct UnkPickableItem_71009d377c {
     u8 pad_0x0[0x98];
     base::global::CStrId field_0x98;  // 0x98
@@ -56,7 +51,7 @@ struct UnkPickableItem_71009d377c {
 
 bool fn_71009d377c(char* self) {
     UnkPickableItem_71009d377c* item = reinterpret_cast<UnkPickableItem_71009d377c*>(self);
-    UnkPlayer_71009d377c* player = reinterpret_cast<UnkPlayer_71009d377c*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player || !item->field_0x129)
         return false;
     UnkInventory* inventory = player->field_0x270;
