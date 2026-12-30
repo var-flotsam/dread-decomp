@@ -1,23 +1,17 @@
 // Unit 42: two more passes of the event dispatch of src/base/UnkEventDispatch.cpp (fn_7100068bec),
 // each over one of the set's listener lists: fn_7100068b40 over the list at +0x50 (pass flag 0x20),
 // fn_7100068e08 over the list at +0xa0 (pass flag 0x10), and fn_7100068a40 over the list at +0x28 (pass
-// flag 4; with `exclusive`, listeners with 0x200 are skipped). The types repeat that file's layouts under
-// this file's own names.
+// flag 4; with `exclusive`, listeners with 0x200 are skipped). The types below repeat that file's layouts
+// under this file's own names.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkPair_7100068bec.h"
 #include "types.h"
-
-struct UnkEventDataA1 {
-    u64 field_0x0;
-    u64 field_0x8;
-
-    UnkEventDataA1(const UnkEventDataA1& other) : field_0x0(other.field_0x0), field_0x8(other.field_0x8) {}
-};
 
 struct UnkEventListenerA1 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual void vf_0x18(UnkEventDataA1 data);
+    virtual void vf_0x18(UnkPair_7100068bec data);
     union {
         u32 flags;  // 0x200: skipped by exclusive passes
         u8 kinds;
@@ -40,7 +34,7 @@ struct UnkEventSetA1 {
 
 struct UnkEventDispatchA1 {
     UnkEventSetA1* set;
-    UnkEventDataA1 data;
+    UnkPair_7100068bec data;
     UnkEventListenerA1** first;
     u8 flags;
     u8 pad_0x21[0x3];

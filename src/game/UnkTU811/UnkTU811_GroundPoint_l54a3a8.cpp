@@ -12,6 +12,7 @@
 #include "game/UnkBlock_7100ebfa7c.h"
 #include "game/UnkMeshPlace_l54a3a8.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkSegment_7100ebfa7c.h"
 #include "game/UnkSweep2D.h"
 #include "game/UnkTU363.h"
 #include "game/UnkTU55.h"
@@ -20,14 +21,6 @@
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkSweep_l54a3a8 {
-    UnkPoint_l54a3a8 start;
-    UnkPoint_l54a3a8 end;
-    UnkPoint_l54a3a8 delta;
-
-    UnkSweep_l54a3a8(const UnkPoint_l54a3a8& s, const UnkPoint_l54a3a8& e) : start(s), end(e), delta(e - s) {}
-};
 
 struct UnkEmmyActor_l54a3a8 {
     u8 pad_0x0[0x38];
@@ -86,7 +79,8 @@ static inline bool Near(const CVector3D& a, const CVector3D& b, f32 tolerance) {
            a.z + tolerance >= b.z && a.z - tolerance <= b.z;
 }
 
-static inline bool Sweep(UnkEmmyAI_l54a3a8* self, const UnkSweep_l54a3a8& sweep, UnkBlock_7100ebfa7c* hit, f32 width) {
+static inline bool Sweep(UnkEmmyAI_l54a3a8* self, const UnkSegment_7100ebfa7c& sweep,
+                         UnkBlock_7100ebfa7c* hit, f32 width) {
     return fn_7100ebfa7c(NavMeshManager(), reinterpret_cast<const UnkSweep2D*>(&sweep),
                          reinterpret_cast<Result*>(hit), width, fn_7100413fd0(self->nav_source), -1.0f);
 }
@@ -106,7 +100,7 @@ UnkPoint_l54a3a8 fn_710054a3a8(UnkEmmyAI_l54a3a8* self, UnkTarget_l54a3a8* targe
         return point;
 
     f32 width = self->actor->movement ? fn_7100977b20(self->actor->movement) : -1.0f;
-    UnkSweep_l54a3a8 down(point, point - UnkPoint_l54a3a8(0.0f, kDown));
+    UnkSegment_7100ebfa7c down(point, point - UnkPoint_l54a3a8(0.0f, kDown));
     UnkBlock_7100ebfa7c hit;
     if (!Sweep(self, down, &hit, width))
         return point;
@@ -115,7 +109,7 @@ UnkPoint_l54a3a8 fn_710054a3a8(UnkEmmyAI_l54a3a8* self, UnkTarget_l54a3a8* targe
         UnkTargetMovement_l54a3a8* movement = target->movement;
         if (movement && movement->on_floor && movement->floor && movement->floor->field_0x10 &&
             !Near(movement->floor_point, hit.point, 0.1f)) {
-            UnkSweep_l54a3a8 up(point, point + UnkPoint_l54a3a8(0.0f, kUp));
+            UnkSegment_7100ebfa7c up(point, point + UnkPoint_l54a3a8(0.0f, kUp));
             UnkBlock_7100ebfa7c above;
             if (Sweep(self, up, &above, width)) {
                 f32 distance_down = hit.fraction * kDown;

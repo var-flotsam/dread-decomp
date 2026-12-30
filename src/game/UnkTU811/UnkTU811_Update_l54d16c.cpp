@@ -24,7 +24,9 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBehaviorTree.h"
+#include "game/UnkCharacterMovement_7100550644.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkEmmyObject_0x29ee0.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiRoot.h"
@@ -210,14 +212,6 @@ struct UnkLife_l54d16c {
     }
 };
 
-struct UnkPlace_l54d16c {
-    void** vtable;
-
-    UnkNavMeshCell* GetCell() {
-        return reinterpret_cast<UnkNavMeshCell* (*)(UnkPlace_l54d16c*)>(vtable[0x2d0 / 8])(this);
-    }
-};
-
 struct UnkTargetMovement_l54d16c {
     u8 pad_0x0[0x10c];
     f32 heading;  // 0x10c
@@ -267,7 +261,7 @@ struct UnkActor_l54d16c {
     u8 pad_0x68[0x150];
     UnkLife_l54d16c* life;  // 0x1b8
     u8 pad_0x1c0[0x38];
-    UnkPlace_l54d16c* place;                     // 0x1f8
+    UnkCharacterMovement_7100550644* place;      // 0x1f8
     UnkTargetMovement_l54d16c* target_movement;  // 0x200
     UnkMoveStates_l54d16c* states;               // 0x208
     u8 pad_0x210[0x8];
@@ -288,7 +282,7 @@ struct UnkActor_l54d16c {
     // Whether it stands in a cell of a tunnel.
     bool IsInTunnel() const {
         UnkNavMeshCell* cell;
-        return place && (cell = place->GetCell()) && fn_71002b005c(cell);
+        return place && (cell = place->vf_0x2d0()) && fn_71002b005c(cell);
     }
 };
 static_assert(__builtin_offsetof(UnkActor_l54d16c, life) == 0x1b8, "layout");
@@ -310,13 +304,9 @@ struct UnkTunables_l54d16c {
     f32 field_0xa4;
 };
 
-struct UnkContext_l54d16c {
-    void** vtable;
-
-    UnkTunables_l54d16c* Tunables() {
-        return reinterpret_cast<UnkTunables_l54d16c* (*)(UnkContext_l54d16c*)>(vtable[0xd8 / 8])(this);
-    }
-};
+static inline UnkTunables_l54d16c* Tunables(UnkEmmyObject_0x29ee0* object) {
+    return reinterpret_cast<UnkTunables_l54d16c*>(object->vf_0xd8());
+}
 
 // The E.M.M.I.s' tunables (g_tunable_emmy_ai_component), as far as they are read here.
 struct UnkEmmyTunables_l54d16c {
@@ -472,7 +462,7 @@ struct UnkEmmyAI_l54d16c {
     UnkCentralLink_l54d16c central;  // 0x29558
     u8 field_0x29560[0xb0];
     u8 field_0x29610[0x29ee0 - 0x29610];
-    UnkContext_l54d16c* context;  // 0x29ee0
+    UnkEmmyObject_0x29ee0* context;  // 0x29ee0
     u8 pad_0x29ee8[8];
     u32 mode;  // 0x29ef0
     u8 pad_0x29ef4[4];
@@ -739,7 +729,7 @@ static inline void UpdateLookDistance(UnkEmmyAI_l54d16c* self, UnkAnimationCompo
 // The rate the E.M.M.I. passes a tunnel at.
 static inline f32 TunnelRate(UnkEmmyAI_l54d16c* self) {
     const bool alerted = self->alerted;
-    UnkTunables_l54d16c* tunables = self->context->Tunables();
+    UnkTunables_l54d16c* tunables = Tunables(self->context);
     if (alerted)
         return tunables->slow_in_tunnel_alerted ? EmmyTunables().tunnel_rate_alerted : 1.0f;
     if (!tunables->slow_in_tunnel)
@@ -908,7 +898,7 @@ void fn_710054d16c(UnkEmmyAI_l54d16c* self, f32 dt) {
 
     if (self->marker) {
         bool shown = false;
-        if (self->context->Tunables()->shows_marker && self->sighting.field_0x8 &&
+        if (Tunables(self->context)->shows_marker && self->sighting.field_0x8 &&
             fn_7100543b30(reinterpret_cast<UnkEmmyAIView*>(self))) {
             PlaceMarker(self->marker, self->sighting.position);
             shown = true;
@@ -921,7 +911,7 @@ void fn_710054d16c(UnkEmmyAI_l54d16c* self, f32 dt) {
         fn_71005455e8(reinterpret_cast<UnkEmmyAI_l5455e8*>(self));
     }
     fn_710002fb80(self->field_0x29350, step);
-    if (self->mode == 0 && self->mode_time <= self->context->Tunables()->field_0xa4)
+    if (self->mode == 0 && self->mode_time <= Tunables(self->context)->field_0xa4)
         self->mode_time += dt;
     fn_710054fa58(reinterpret_cast<UnkEmmyAI_l54fa58*>(self), dt);
     fn_710054fcd4(reinterpret_cast<UnkEmmyAI_l54fcd4*>(self));

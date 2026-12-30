@@ -10,12 +10,14 @@
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkCharacterMovement_7100550644.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkPath442.h"
 #include "game/UnkTU363.h"
 #include "game/navmesh/CNavMesh.h"
+#include "game/navmesh/UnkNavMeshCellAt.h"
 #include "game/navmesh/UnkNavMeshCell_0x70.h"
 #include "types.h"
 
@@ -66,19 +68,11 @@ struct UnkMovement_l550644 {
     u32 segment;  // 0x984
 };
 
-struct UnkTracked_l550644 {
-    void** vtable;
-
-    UnkNavMeshCell* GetCell() {
-        return reinterpret_cast<UnkNavMeshCell* (*)(UnkTracked_l550644*)>(vtable[0x2d0 / 8])(this);
-    }
-};
-
 struct UnkOwner_l550644 {
     u8 pad_0x0[0x38];
     base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x1f8 - 0x78];
-    UnkTracked_l550644* tracked;  // 0x1f8
+    UnkCharacterMovement_7100550644* tracked;  // 0x1f8
     u8 pad_0x200[0x18];
     UnkMovement_l550644* movement;  // 0x218
     u8 pad_0x220[0x78];
@@ -90,14 +84,6 @@ struct UnkEmmyAI_l550644 {
     UnkOwner_l550644* owner;  // 0x30
     u8 pad_0x38[0x30];
     UnkPath442 path;  // 0x68
-};
-
-struct UnkMesh_l550644 {
-    u8 pad_0x0[0x290];
-    UnkNavMeshCell_0x70* cells;  // 0x290
-
-    UnkNavMesh* Get() { return reinterpret_cast<UnkNavMesh*>(this); }
-    UnkNavMeshCell_0x70* Cell(u16 id) { return &cells[id]; }
 };
 
 // Where a walk along the sides ends, and how long it is.
@@ -128,11 +114,11 @@ static inline UnkNavMeshManager* NavMeshManager() {
 
 // Walks the sides from the point at `t` of the side `from`, for as long as `step` takes each side.
 template <class Step>
-static inline UnkWalk_l550644 WalkSides(UnkMesh_l550644* mesh, const UnkNavMeshHit& from, f32 t, bool forward,
+static inline UnkWalk_l550644 WalkSides(UnkNavMesh* mesh, const UnkNavMeshHit& from, f32 t, bool forward,
                                         const CVector2D& widths, Step step) {
     UnkWalk_l550644 walk;
     if (from.IsValid()) {
-        UnkNavMeshCell_0x70* cell = mesh->Cell(from.cell);
+        UnkNavMeshCell_0x70* cell = UnkNavMeshCellAt(mesh, from.cell);
         const UnkNavMeshEdge_71002afbe4* edge = cell->Edge(from.side);
         UnkNavMeshSideSegment segment;
         segment = {{0.0f, 0.0f}, {0.0f, 0.0f}, -1.0f};
@@ -150,9 +136,9 @@ static inline UnkWalk_l550644 WalkSides(UnkMesh_l550644* mesh, const UnkNavMeshH
             for (;;) {
                 u16 next_cell = 0xffff;
                 u8 next_side = 0xff;
-                if (!fn_710027c460(mesh->Get(), walk.cell, walk.side, forward, &widths, 0, &next_cell, &next_side))
+                if (!fn_710027c460(mesh, walk.cell, walk.side, forward, &widths, 0, &next_cell, &next_side))
                     break;
-                UnkNavMeshCell_0x70* next = mesh->Cell(next_cell);
+                UnkNavMeshCell_0x70* next = UnkNavMeshCellAt(mesh, next_cell);
                 const UnkNavMeshEdge_71002afbe4* next_edge = next->Edge(next_side);
                 if (!step(next_edge))
                     break;
@@ -196,7 +182,7 @@ bool fn_7100550644(UnkEmmyAI_l550644* self, f32* distance, bool) {
     UnkMovement_l550644* movement = self->owner->movement;
     if (!movement || fn_71010cc3a4(movement) != 1)
         return false;
-    if (!self->owner->tracked->GetCell() || !fn_71002b005c(self->owner->tracked->GetCell()))
+    if (!self->owner->tracked->vf_0x2d0() || !fn_71002b005c(self->owner->tracked->vf_0x2d0()))
         return false;
 
     CVector2D facing;
@@ -218,9 +204,9 @@ bool fn_7100550644(UnkEmmyAI_l550644* self, f32* distance, bool) {
     f32 behind;
     {
         UnkNavMeshHit hit(entry, &movement->position);
-        UnkMesh_l550644* mesh = reinterpret_cast<UnkMesh_l550644*>(NavMeshManager()->navmesh);
+        UnkNavMesh* mesh = NavMeshManager()->navmesh;
         UnkNavMeshCell_0x70* cell =
-            reinterpret_cast<UnkNavMeshCell_0x70*>(fn_710027a328(mesh->Get(), *reinterpret_cast<const u16*>(entry)));
+            reinterpret_cast<UnkNavMeshCell_0x70*>(fn_710027a328(mesh, *reinterpret_cast<const u16*>(entry)));
         UnkNavMeshSideSegment side;
         side = {{0.0f, 0.0f}, {0.0f, 0.0f}, -1.0f};
         fn_71002afea8(cell->Get(), &hit.side, &side);

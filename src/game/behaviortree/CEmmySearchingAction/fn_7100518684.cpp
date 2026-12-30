@@ -13,7 +13,9 @@
 #include "game/CBlackboard.h"
 #include "game/CEmmyMovement.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkCoreXLink_A2_b73.h"
+#include "game/UnkEmmyAI_7100518684.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
@@ -28,25 +30,9 @@ extern UnkPropertyName g_unk_71726df1b0;
 // The animation ids by the movement's direction.
 extern const u64 g_unk_7101649d88[] __attribute__((visibility("hidden")));
 
-
-struct UnkEmmyAI_l518684 : base::reflection::ReflectedObject {
-    u8 pad_0x8[0x1258];
-    CBlackboard blackboard;  // 0x1260
-};
-
-struct UnkEmmyActor_l518684 {
-    u8 pad_0x0[0x1f0];
-    UnkEmmyMovement* movement;  // 0x1f0
-    u8 pad_0x1f8[0x28];
-    UnkWeakTarget* animation;  // 0x220
-    u8 pad_0x228[0x18];
-    UnkEmmyAI_l518684* ai;  // 0x240
-};
-
-
 struct UnkEmmySearchingAction_l518684 {
     u8 pad_0x0[0x18];
-    UnkEmmyActor_l518684* actor;  // 0x18
+    UnkActor* actor;  // 0x18
     u8 pad_0x20[0x10];
     u64 animation;  // 0x30
     u8 pad_0x38[0x8];
@@ -64,14 +50,14 @@ static inline void DetachAnimation_l518684(UnkEmmySearchingAction_l518684* self,
 }
 
 void fn_7100518684(UnkEmmySearchingAction_l518684* self) {
-    UnkEmmyMovement* movement = self->actor->movement;
+    UnkEmmyMovement* movement = static_cast<UnkEmmyMovement*>(self->actor->field_0x1f0);
     if (movement && !fn_710009d50c(movement->vf_0x0(), fn_710057134c()))
         movement = nullptr;
     if (fn_71010cc3a4(movement) != 1)
         return;
 
-    UnkWeakTarget* animation = self->actor->animation;
-    UnkEmmyAI_l518684* ai = self->actor->ai;
+    UnkWeakTarget* animation = static_cast<UnkWeakTarget*>(self->actor->field_0x220);
+    UnkEmmyAI_7100518684* ai = static_cast<UnkEmmyAI_7100518684*>(self->actor->field_0x240);
     if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
         ai = nullptr;
 

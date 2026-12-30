@@ -26,6 +26,7 @@
 #include "game/UnkSweep2D.h"
 #include "game/UnkTU55.h"
 #include "game/navmesh/CNavMesh.h"
+#include "game/navmesh/UnkNavMeshCellAt.h"
 #include "game/navmesh/UnkNavMeshCell_0x70.h"
 #include "types.h"
 
@@ -143,14 +144,6 @@ struct UnkSweepHit_l54c504 {
 };
 static_assert(sizeof(UnkSweepHit_l54c504) == 0x30, "layout");
 
-struct UnkMesh_l54c504 {
-    u8 pad_0x0[0x290];
-    UnkNavMeshCell_0x70* cells;  // 0x290
-
-    UnkNavMesh* Get() { return reinterpret_cast<UnkNavMesh*>(this); }
-    UnkNavMeshCell_0x70* Cell(u16 id) { return &cells[id]; }
-};
-
 // Where a walk along the sides ends.
 struct UnkWalkEnd_l54c504 {
     u16 cell;
@@ -213,12 +206,12 @@ static inline const CVector2D& FarPoint(const UnkNavMeshSideSegment& segment, bo
 // Walks the sides from a point `along` the side of `from`, for as long as `step` takes each side, until the sides end
 // or the walk is `limit` long (0 for no limit).
 template <class Step>
-static inline UnkWalkEnd_l54c504 WalkSides(UnkMesh_l54c504* mesh, const UnkNavMeshHit& from, f32 along, f32 limit,
+static inline UnkWalkEnd_l54c504 WalkSides(UnkNavMesh* mesh, const UnkNavMeshHit& from, f32 along, f32 limit,
                                            const bool& forward, const CVector2D& widths, const u32& flags, Step step) {
     UnkWalkEnd_l54c504 end;
     if (!from.IsValid())
         return end;
-    UnkNavMeshCell_0x70* cell = mesh->Cell(from.cell);
+    UnkNavMeshCell_0x70* cell = UnkNavMeshCellAt(mesh, from.cell);
     const UnkNavMeshEdge_71002afbe4* edge = cell->Edge(from.side);
     UnkNavMeshSideSegment segment;
     segment = {{0.0f, 0.0f}, {0.0f, 0.0f}, -1.0f};
@@ -248,9 +241,9 @@ static inline UnkWalkEnd_l54c504 WalkSides(UnkMesh_l54c504* mesh, const UnkNavMe
         const CVector2D& corner = forward ? next.end : next.start;
         u16 next_cell = 0xffff;
         u8 next_side = 0xff;
-        if (!fn_710027c460(mesh->Get(), at_cell, at_side, forward, &widths, flags, &next_cell, &next_side))
+        if (!fn_710027c460(mesh, at_cell, at_side, forward, &widths, flags, &next_cell, &next_side))
             break;
-        cell = mesh->Cell(next_cell);
+        cell = UnkNavMeshCellAt(mesh, next_cell);
         edge = cell->Edge(next_side);
         if (!step(cell, edge))
             break;
@@ -346,8 +339,8 @@ static inline bool CanWalkToTarget(UnkEmmyAI_l54c504* self, bool any_link) {
     const f32 distance = target.x - point.x;
     const bool to_right = target.x > self->owner->x;
     UnkNavMeshHit hit(reinterpret_cast<const u32*>(&at), &point);
-    UnkMesh_l54c504* mesh = reinterpret_cast<UnkMesh_l54c504*>(NavMeshManager()->navmesh);
-    UnkNavMeshCell_0x70* cell = reinterpret_cast<UnkNavMeshCell_0x70*>(fn_710027a328(mesh->Get(), at.cell));
+    UnkNavMesh* mesh = NavMeshManager()->navmesh;
+    UnkNavMeshCell_0x70* cell = reinterpret_cast<UnkNavMeshCell_0x70*>(fn_710027a328(mesh, at.cell));
     UnkNavMeshSideSegment side;
     side = {{0.0f, 0.0f}, {0.0f, 0.0f}, -1.0f};
     fn_71002afea8(cell->Get(), &hit.side, &side);

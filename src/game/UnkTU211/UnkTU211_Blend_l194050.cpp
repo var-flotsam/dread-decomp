@@ -2,27 +2,11 @@
 // progress of a timed object.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkFloatPair_7100194050.h"
+#include "game/UnkObject_7100194050.h"
 #include "game/UnkTU208.h"
 #include "types.h"
 
-struct UnkTimed_ovb0167;
-
-struct UnkBlendPairTarget_l194050 {
-    u8 pad_0x0[8];
-    UnkTimed_ovb0167* timed_0x8;
-    u8 pad_0x10[8];
-    UnkFloatPair_7100194050* table_0x18;
-};
-
-struct UnkBlendPairKeys_l194050 {
-    u8 pad_0x0[8];
-    UnkBlendPairTarget_l194050* target_0x8;
-    f32 end_0x10;
-    f32 hold_0x14;
-    UnkFloatPair_7100194050 start_0x18;
-    UnkFloatPair_7100194050 middle_0x20;
-    UnkFloatPair_7100194050 last_0x28;
-};
+struct UnkBlendPairKeys_l194050;
 
 static inline UnkFloatPair_7100194050 Blend(const UnkFloatPair_7100194050& from, const UnkFloatPair_7100194050& to,
                                             f32 t) {
@@ -38,32 +22,33 @@ static inline UnkFloatPair_7100194050 Blend(const UnkFloatPair_7100194050& from,
     return UnkFloatPair_7100194050(first, second);
 }
 
-void fn_7100194050(UnkBlendPairKeys_l194050* self, u32 index) {
-    f32 time = fn_710016cdd0(self->target_0x8->timed_0x8, index);
+void fn_7100194050(UnkBlendPairKeys_l194050* self_, u32 index) {
+    auto* self = reinterpret_cast<UnkObject_7100194050*>(self_);
+    f32 time = fn_710016cdd0(self->field_0x8->field_0x8, index);
     UnkFloatPair_7100194050 value;
     if (time <= 0.0f) {
-        value = self->start_0x18;
-    } else if (time < self->end_0x10) {
-        value = Blend(self->start_0x18, self->middle_0x20, time / self->end_0x10);
-    } else if (time < self->hold_0x14) {
-        value = self->middle_0x20;
+        value = self->field_0x18;
+    } else if (time < self->field_0x10) {
+        value = Blend(self->field_0x18, self->field_0x20, time / self->field_0x10);
+    } else if (time < self->field_0x14) {
+        value = self->field_0x20;
     } else {
-        value = self->last_0x28;
+        value = self->field_0x28;
         if (time < 1.0f) {
-            f32 t = (1.0f - time) / (1.0f - self->hold_0x14);
+            f32 t = (1.0f - time) / (1.0f - self->field_0x14);
             if (t >= 1.0f) {
-                value = self->middle_0x20;
+                value = self->field_0x20;
             } else if (!(t < 0.0f)) {
                 f32 first = value.first;
                 f32 second = value.second;
                 f32 rest = 1.0f - t;
                 first *= rest;
                 second *= rest;
-                first += t * self->middle_0x20.first;
-                second += t * self->middle_0x20.second;
+                first += t * self->field_0x20.first;
+                second += t * self->field_0x20.second;
                 value = UnkFloatPair_7100194050(first, second);
             }
         }
     }
-    self->target_0x8->table_0x18[index] = value;
+    self->field_0x8->field_0x18[index] = value;
 }

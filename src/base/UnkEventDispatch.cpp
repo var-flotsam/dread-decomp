@@ -2,21 +2,14 @@
 // enums EEventProps and TEventPropsFlags): sends an event's data to the listeners of a set whose flags
 // the event's mask allows (fn_7100068bec).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkPair_7100068bec.h"
 #include "types.h"
-
-// The event's data, handed to each listener by value (its copy is not trivial).
-struct UnkEventData {
-    u64 field_0x0;
-    u64 field_0x8;
-
-    UnkEventData(const UnkEventData& other) : field_0x0(other.field_0x0), field_0x8(other.field_0x8) {}
-};
 
 struct UnkEventListener {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual void vf_0x18(UnkEventData data);  // receives the event
+    virtual void vf_0x18(UnkPair_7100068bec data);  // receives the event
     union {
         u32 flags;  // 0x100, 0x200: excluded from the passes below
         u8 kinds;   // the low byte: the kinds of event it listens to
@@ -45,7 +38,7 @@ UnkEventRange MakeEntryRangeFromPositionToTableEnd(UnkEventSet* set, UnkEventLis
 
 struct UnkEventDispatch {
     UnkEventSet* set;
-    UnkEventData data;
+    UnkPair_7100068bec data;   // the event's data
     UnkEventListener** first;  // where the set's own listeners start
     u8 flags;  // 1: reach the set's listeners; 8: the global ones
     u8 pad_0x21[0x3];
