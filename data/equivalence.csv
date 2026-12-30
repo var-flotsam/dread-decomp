@@ -301,11 +301,12 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x71004cee70,a3:137454236b685f2cb2b909aa0b1549b4,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x71004d048c,a3:1d28e9589853e1767b9c2ce9b99c35ac,proved,14,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc,walk,inconclusive
 0x71004d24d0,a3:05f1e1a128f62ddb3b45862030dbb4ec,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
-0x71004da7dc,a3:d1d21df37e90052d910d72c04ad907c0,inconclusive,13,a register only the bound holds: call 6 to 0x71007c3a38: argument register v1 (0x5000 vs 0x0); which the calle,,
+0x71004da7dc,a3:d1d21df37e90052d910d72c04ad907c0,inconclusive,14,a register only the bound holds: call 6 to 0x71007c3a38: argument register v1 (0x5000 vs 0x0); which the calle,,
 0x71004dcb40,a3:72fd96c74cf0e8a2ece6e0ed5f594f82,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x71004dccac,a3:195f4330b1f0447f57d418078d3e5623,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x71004dce50,a3:1b8d68f3324b5a61ce8fe283885a7b1e,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x71004dd3d8,a3:86c474bbe634c2d019a321dedd5bb003,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
+0x71004e11c0,a3:33b66d40bcd75192e51daf359b9561bb,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x71004e1d14,a3:50bb0a3affae55705d02d7c8f1673150,proved,14,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc,walk,inconclusive
 0x71004e2000,a3:98a00de1e7717fedbcb9a30086b6b65c,tested,14,tested (symbolic proof refused: live-out: into the block at +0x8c: the original's v2 holds a value no register,,
 0x71004e22d8,a3:b4a8aec5deb158720f30953c5e5db41c,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
