@@ -78,7 +78,7 @@ The two tables in turn; a batch is one page with its check, or one part of it th
 is finished first.
 
 1. Spider Magnet: [`spider-magnet.md`](spider-magnet.md).
-2. Corpius.
+2. Corpius: [`corpius.md`](corpius.md).
 3. Rooms, then camera bounds (continues the views of `CSubAreaManager` and `CScenario`).
 4. E.M.M.I. senses and states.
 5. Colliders and movement surfaces, then spawning, then the navigation mesh.
