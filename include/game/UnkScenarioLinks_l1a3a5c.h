@@ -7,16 +7,12 @@
 #include "base/reflection.h"
 #include "game/UnkLinkSets_l25bda0.h"
 #include "game/UnkScenario.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-struct UnkManager {
-    u8 unk_0x0[0x110];
-    u32 ready;
-};
 
 struct UnkScenarioActorName_l1a3574 {
     u8 pad_0x0[0x30];
@@ -49,14 +45,14 @@ struct UnkScenarioLink_l1a3574 {
 using UnkScenarioEntry_l1a3574 = decltype(UnkLinkSets_l25bda0::field_0x80)::TNode;
 
 // The sub-area manager, created on first use.
-static inline UnkManager* SubAreaManager_l1a3a5c() {
+static inline UnkSubAreaMgr_b190* SubAreaManager_l1a3a5c() {
     UnkManager* manager = g_unk_7101d47360;
     if (!manager) {
         manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = manager;
     }
-    return manager;
+    return reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 // The entry of the layer stored under `key`, or null.

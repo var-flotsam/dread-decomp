@@ -12,6 +12,7 @@
 #include "game/CRedenkiSwarmControllerComponent.h"
 #include "game/CSwarmControllerComponent.h"
 #include "game/SLogicPathNode.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
@@ -187,12 +188,6 @@ struct UnkController_l6504c0 {
 };
 static_assert(__builtin_offsetof(UnkController_l6504c0, field_0x56c) == 0x56c, "UnkController_l6504c0 layout");
 
-// What this file reads of the sub-area manager.
-struct UnkSubAreas_l6504c0 {
-    u8 pad_0x0[0x3f0];
-    UnkRecB_b189* current;  // 0x3f0
-};
-
 inline UnkManager* Manager_l6504c0() {
     UnkManager* manager = g_unk_7101d47360;
     if (!manager) {
@@ -225,7 +220,8 @@ void fn_71006504c0(UnkController_l6504c0* self, f32 dt) {
         self->delay -= dt;
         return;
     }
-    UnkRecB_b189* current = reinterpret_cast<UnkSubAreas_l6504c0*>(Manager_l6504c0())->current;
+    UnkRecB_b189* current =
+        reinterpret_cast<UnkRecB_b189*>(reinterpret_cast<UnkSubAreaMgr_b190*>(Manager_l6504c0())->field_0x3f0);
     if (!current)
         return;
 

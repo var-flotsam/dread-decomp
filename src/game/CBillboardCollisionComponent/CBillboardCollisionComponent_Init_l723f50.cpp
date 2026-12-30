@@ -7,7 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManagerIdTable.h"
-#include "game/UnkSubAreaCallbackSets.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU883.h"
@@ -62,7 +62,7 @@ struct UnkBbLink_l723f50 {
             fn_71005c4828(dispatcher, reinterpret_cast<void**>(this));
             dispatcher = nullptr;
         }
-        void* to = &static_cast<UnkSubAreaCallbackSets*>(manager)->field_0xa60;
+        void* to = &static_cast<UnkSubAreaMgr_b190*>(manager)->field_0xa60;
         dispatcher = to;
         fn_71005c41bc(to, reinterpret_cast<UnkCallback_ac3184*>(this));
     }

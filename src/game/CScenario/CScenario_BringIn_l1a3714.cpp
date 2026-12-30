@@ -32,7 +32,7 @@ u64 fn_71011a3714(UnkGameManagerSub_0x608* self, u32 index, const CStrId& from, 
                         UnkCaterzillaLinks_ovb0054* toLinks = LinksOf_l1a3a5c(toEntry);
                         u32 fromCount = fromEntry->value.count;
                         u32 toCount = toEntry->value.count;
-                        u32 state = SubAreaManager_l1a3a5c()->ready;
+                        u32 state = SubAreaManager_l1a3a5c()->field_0x110;
                         while (toCount != 0) {
                             --toCount;
                             UnkScenarioActor_l1a3574* actor = LinkedActor_l1a3a5c(toLinks, toCount);

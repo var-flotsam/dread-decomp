@@ -32,7 +32,7 @@
 #include "game/UnkMapNamedDef_b49.h"
 #include "game/UnkMinimapRect.h"
 #include "game/UnkStruct_7172731438.h"
-#include "game/UnkSubAreaCallbackSets.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkSubId_7100fc4b34.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU106.h"
@@ -317,14 +317,14 @@ static inline void StoreBounds_le99ff8(CBlackboard* blackboard, const UnkSubId_7
 }
 
 // The sub-area manager, created on first use.
-static inline UnkSubAreaCallbackSets* SubAreaManager_le99ff8() {
+static inline UnkSubAreaMgr_b190* SubAreaManager_le99ff8() {
     UnkManager* manager = g_unk_7101d47360;
     if (!manager) {
         manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = manager;
     }
-    return reinterpret_cast<UnkSubAreaCallbackSets*>(manager);
+    return reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 void fn_7100e99ff8(UnkMinimapManager_le99ff8* self) {
@@ -391,9 +391,9 @@ void fn_7100e99ff8(UnkMinimapManager_le99ff8* self) {
     self->callbacks[16].Register<UnkModeSet_le99ff8>(
         reinterpret_cast<UnkModeSets_le99ff8*>(g_unk_7101d47310->field_0x608), &UnkModeSets_le99ff8::modes);
     reinterpret_cast<UnkMinimapCallback_le99ff8&>(g_unk_71727cbd60)
-        .Register<UnkSubAreaSet_le99ff8>(SubAreaManager_le99ff8(), &UnkSubAreaCallbackSets::field_0x9e0);
+        .Register<UnkSubAreaSet_le99ff8>(SubAreaManager_le99ff8(), &UnkSubAreaMgr_b190::field_0x9e0);
     reinterpret_cast<UnkMinimapCallback_le99ff8&>(g_unk_71727cbd78)
-        .Register<UnkSubAreaSet_le99ff8>(SubAreaManager_le99ff8(), &UnkSubAreaCallbackSets::field_0xa60);
+        .Register<UnkSubAreaSet_le99ff8>(SubAreaManager_le99ff8(), &UnkSubAreaMgr_b190::field_0xa60);
     self->callbacks[19].Register<UnkTileSet_le99ff8>(&g_unk_7172795e08);
     self->callbacks[18].Register<UnkGunSet_le99ff8>(
         reinterpret_cast<UnkGameManagerSets_le99ff8*>(g_unk_7101d47310), &UnkGameManagerSets_le99ff8::guns);

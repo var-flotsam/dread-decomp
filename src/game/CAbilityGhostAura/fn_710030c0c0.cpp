@@ -4,7 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "game/CAbility.h"
-#include "game/UnkScenarioLinks_l1a3a5c.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkSelf_710030c0c0.h"
 #include "game/UnkTU2577.h"
@@ -17,7 +17,7 @@ void fn_710030c0c0(UnkSelf_710030c0c0* self) {
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = manager;
     }
-    if (manager->ready)
+    if (reinterpret_cast<UnkSubAreaMgr_b190*>(manager)->field_0x110)
         return;
     if (self->state - 1 <= 1)
         self->field_0x44c = 0;
