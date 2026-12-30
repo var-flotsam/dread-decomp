@@ -9,14 +9,8 @@
 #include "game/UnkMask.h"
 #include "game/UnkTU2611.h"
 #include "game/UnkSubArea.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "types.h"
-
-struct UnkSubAreaMgr_leed7b0 {
-    u8 pad_0x0[0x860];
-    UnkSubArea* areas;  // 0x860
-    u32 count;          // 0x868
-};
-static_assert(__builtin_offsetof(UnkSubAreaMgr_leed7b0, areas) == 0x860, "layout");
 
 // Whether a sub-area is the one with the name's key.
 struct UnkSubAreaNamed_leed7b0 {
@@ -30,9 +24,9 @@ struct UnkSubAreaNamed_leed7b0 {
 
 void fn_7100eed7b0(void* manager, const base::UnkStrIdMember* name, UnkMask mask, bool enable, bool a,
                    bool b) {
-    UnkSubAreaMgr_leed7b0* self = static_cast<UnkSubAreaMgr_leed7b0*>(manager);
-    UnkIter<UnkSubArea> first = {self->areas};
-    UnkIter<UnkSubArea> last = {self->areas + self->count};
+    UnkSubAreaMgr_b190* self = static_cast<UnkSubAreaMgr_b190*>(manager);
+    UnkIter<UnkSubArea> first = {self->field_0x860.data};
+    UnkIter<UnkSubArea> last = {self->field_0x860.data + self->field_0x860.count};
     UnkIter<UnkSubArea> found = std::find_if(first, last, UnkSubAreaNamed_leed7b0{name});
     if (found != last) {
         UnkMask applied(mask.bits);

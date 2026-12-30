@@ -7,21 +7,10 @@
 #include "base/global/CStrId.h"
 #include "game/UnkMask.h"
 #include "game/UnkSubArea.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2611.h"
 #include "types.h"
-
-struct UnkSubAreaMgr_leed3a4 {
-    u8 pad_0x0[0x110];
-    u32 field_0x110;  // 0x110
-    u8 pad_0x114[0x2dc];
-    UnkSubArea* current;  // 0x3f0
-    u8 pad_0x3f8[0x468];
-    UnkSubArea* areas;  // 0x860
-    u32 count;          // 0x868
-};
-static_assert(__builtin_offsetof(UnkSubAreaMgr_leed3a4, current) == 0x3f0, "layout");
-static_assert(__builtin_offsetof(UnkSubAreaMgr_leed3a4, areas) == 0x860, "layout");
 
 // Whether a sub-area is the one with the name's key.
 struct UnkSubAreaNamed_leed3a4 {
@@ -34,11 +23,11 @@ struct UnkSubAreaNamed_leed3a4 {
 };
 
 void fn_7100eed3a4(void* manager, const base::global::CStrId* id, UnkMask mask, bool flag) {
-    UnkSubAreaMgr_leed3a4* self = static_cast<UnkSubAreaMgr_leed3a4*>(manager);
+    UnkSubAreaMgr_b190* self = static_cast<UnkSubAreaMgr_b190*>(manager);
     if (self->field_0x110 != 0)
         return;
-    UnkIter<UnkSubArea> first = {self->areas};
-    UnkIter<UnkSubArea> last = {self->areas + self->count};
+    UnkIter<UnkSubArea> first = {self->field_0x860.data};
+    UnkIter<UnkSubArea> last = {self->field_0x860.data + self->field_0x860.count};
     UnkIter<UnkSubArea> found = std::find_if(first, last, UnkSubAreaNamed_leed3a4{id});
     if (found == last)
         return;
@@ -46,7 +35,7 @@ void fn_7100eed3a4(void* manager, const base::global::CStrId* id, UnkMask mask, 
     fn_7100facf04(found.p, applied, flag);
     if (flag)
         return;
-    UnkSubArea* current = self->current;
+    UnkSubArea* current = self->field_0x3f0;
     if (current == found.p)
         fn_7100fac120(found.p, applied, true, false, nullptr, false);
     else

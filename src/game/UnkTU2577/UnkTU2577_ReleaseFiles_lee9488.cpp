@@ -6,6 +6,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/snd/CSoundSystem.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU67.h"
 #include "types.h"
@@ -16,11 +17,6 @@ using base::global::CRntVector;
 char* fn_7100089848(char* p0, char* p1);
 char* fn_710008985c(char* p0, char* p1);
 
-struct UnkSubAreaMgrPaths_lee9488 {
-    u8 pad_0x0[0x388];
-    CRntVector<CFilePathStrId> loaded;  // 0x388
-};
-
 struct UnkSubAreaSetup_lee9488 {
     u8 pad_0x0[0xa0];
     CRntVector<UnkPathIdMember> paths;  // 0xa0
@@ -29,7 +25,7 @@ struct UnkSubAreaSetup_lee9488 {
 };
 static_assert(__builtin_offsetof(UnkSubAreaSetup_lee9488, field_0xd0) == 0xd0, "layout");
 
-void fn_7100ee9f1c(UnkSubAreaMgrPaths_lee9488* self, UnkSubAreaSetup_lee9488* setup);
+void fn_7100ee9f1c(UnkSubAreaMgr_b190* self, UnkSubAreaSetup_lee9488* setup);
 
 // Both report whether the path was released; the other users ignore the result.
 static inline bool ReleaseFromDevice(base::file::UnkFileDevice* device, const CFilePathStrId* path) {
@@ -55,7 +51,7 @@ static inline void ErasePath(CRntVector<CFilePathStrId>& paths, u32 index) {
     }
 }
 
-void fn_7100ee9488(UnkSubAreaMgrPaths_lee9488* self, UnkSubAreaSetup_lee9488* setup) {
+void fn_7100ee9488(UnkSubAreaMgr_b190* self, UnkSubAreaSetup_lee9488* setup) {
     base::file::UnkFileDevice* device = g_unk_7101d4d828;
     if (!device) {
         device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
@@ -70,10 +66,10 @@ void fn_7100ee9488(UnkSubAreaMgrPaths_lee9488* self, UnkSubAreaSetup_lee9488* se
         released &= ReleaseFromSound(path);
 
         if (released || !IsOnDevice(device, path)) {
-            u32 count = self->loaded.count;
+            u32 count = self->field_0x388.count;
             for (u64 j = 0; j != count; ++j) {
-                if (self->loaded.data[j] == *path) {
-                    ErasePath(self->loaded, j);
+                if (self->field_0x388.data[j] == *path) {
+                    ErasePath(self->field_0x388, j);
                     break;
                 }
             }

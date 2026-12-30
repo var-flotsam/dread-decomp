@@ -13,6 +13,7 @@
 #include "game/UnkFileRequestArgs.h"
 #include "game/UnkStrIdKeyEqual.h"
 #include "game/UnkSubArea.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU23.h"
 #include "game/operator_new.h"
 #include "types.h"
@@ -29,26 +30,14 @@ void fn_7100ee48ec(CSubAreaManager* self);
 void fn_7100ee7e74(void* source, UnkResPathVec* out);
 void fn_7100ef1580(UnkSubAreaPaths_b49a6* self);
 
-struct UnkSubAreaMgr_lee9bfc {
-    using Iter = UnkIter<UnkSubArea>;
-
-    u8 pad_0x0[0x388];
-    CRntVector<CFilePathStrId> loaded;  // 0x388
-    bool requesting;                    // 0x3b0
-    u8 pad_0x3b1[7];
-    CRntVector<CFilePathStrId> requested;  // 0x3b8
-    u8 pad_0x3e0[0x10];
-    UnkSubArea* current;  // 0x3f0
-    u8 pad_0x3f8[0x468];
-    UnkSubArea* entries;  // 0x860
-    u32 count;            // 0x868
-
-    Iter Begin() const { return Iter{entries}; }
-    Iter End() const { return Iter{entries + count}; }
-};
 static_assert(sizeof(UnkSubArea) == 0x188, "layout");
-static_assert(__builtin_offsetof(UnkSubAreaMgr_lee9bfc, current) == 0x3f0, "layout");
-static_assert(__builtin_offsetof(UnkSubAreaMgr_lee9bfc, entries) == 0x860, "layout");
+
+static inline UnkIter<UnkSubArea> Begin(UnkSubAreaMgr_b190* self) {
+    return UnkIter<UnkSubArea>{self->field_0x860.data};
+}
+static inline UnkIter<UnkSubArea> End(UnkSubAreaMgr_b190* self) {
+    return UnkIter<UnkSubArea>{self->field_0x860.data + self->field_0x860.count};
+}
 
 // std::find_if with the predicate by reference.
 template <class Iter, class Pred>
@@ -92,14 +81,14 @@ static inline void AppendPath(CRntVector<CFilePathStrId>& paths, const CFilePath
 }
 
 void fn_7100ee9bfc(void* manager, const CStrId* id) {
-    auto* self = static_cast<UnkSubAreaMgr_lee9bfc*>(manager);
-    if (self->current && self->current->field_0x0 == *id)
+    auto* self = static_cast<UnkSubAreaMgr_b190*>(manager);
+    if (self->field_0x3f0 && self->field_0x3f0->field_0x0 == *id)
         return;
     fn_7100ee48ec(reinterpret_cast<CSubAreaManager*>(self));
 
     base::file::UnkFileDevice* device = FileDevice();
-    auto found = FindIf_lee9bfc(self->Begin(), self->End(), UnkStrIdKeyEqual{id});
-    if (found == self->End())
+    auto found = FindIf_lee9bfc(Begin(self), End(self), UnkStrIdKeyEqual{id});
+    if (found == End(self))
         return;
 
     UnkResPathVec files(0xf);
@@ -107,15 +96,15 @@ void fn_7100ee9bfc(void* manager, const CStrId* id) {
     fn_7100ee7e74(found.p->field_0x38, &files);
     bool any = false;
     for (const CFilePathStrId& path : files) {
-        if (FindPath(self->loaded, path) != self->loaded.end())
+        if (FindPath(self->field_0x388, path) != self->field_0x388.end())
             continue;
         UnkFileRequestArgs args = {0, 0};
         fn_7100089754(device, &path, false, 9, &args);
-        AppendPath(self->requested, path);
+        AppendPath(self->field_0x3b8, path);
         any = true;
     }
     if (any) {
-        self->requesting = true;
+        self->field_0x3b0 = true;
         base::file::UnkPathRequestArgs args;
         args.field_0x0 = reinterpret_cast<u64>(self);
         args.field_0x8 = reinterpret_cast<u64>(&fn_7100ef1580);

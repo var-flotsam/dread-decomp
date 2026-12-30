@@ -2,6 +2,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -27,21 +28,9 @@ struct UnkFollowActor_b190 {
 static_assert(__builtin_offsetof(UnkFollowActor_b190, pos_x) == 0x44, "layout");
 static_assert(__builtin_offsetof(UnkFollowActor_b190, field_0x220) == 0x220, "layout");
 
-struct UnkSubAreaMgr_b190_ee5bc4 {
-    u8 pad_0x0[0x11c];
-    base::math::Vector3 field_0x11c;
-    u8 pad_0x128[0xc];
-    base::math::Vector3 field_0x134;
-    u8 pad_0x140[8];
-    UnkFollowActor_b190* actor;  // 0x148
-    bool active;                 // 0x150
-};
-static_assert(__builtin_offsetof(UnkSubAreaMgr_b190_ee5bc4, field_0x134) == 0x134, "layout");
-static_assert(__builtin_offsetof(UnkSubAreaMgr_b190_ee5bc4, actor) == 0x148, "layout");
-
-void fn_7100ee5bc4(UnkSubAreaMgr_b190_ee5bc4* self) {
-    UnkFollowActor_b190* actor = self->actor;
-    if (actor && self->active) {
+void fn_7100ee5bc4(UnkSubAreaMgr_b190* self) {
+    UnkFollowActor_b190* actor = reinterpret_cast<UnkFollowActor_b190*>(self->field_0x148);
+    if (actor && self->field_0x150) {
         UnkAnimationComponent* character = actor->field_0x220;
         if (!(character && fn_710117b348(character, fn_7100c4041c()))) {
             const base::math::Vector3& a = self->field_0x11c;
