@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
 #include "game/CGroundShockerAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
@@ -26,18 +27,9 @@ struct UnkGroundShockerState_l5a0f00 {
     s32 field_0x70;
 };
 
-struct UnkGroundShockerActor_l5a0f00 {
-    u8 pad_0x0[0x1b8];
-    UnkGroundShockerState_l5a0f00* state;  // +0x1b8
-    u8 pad_0x1c0[0x60];
-    UnkStruct_7101176ea8* animation;  // +0x220
-    u8 pad_0x228[0x18];
-    ReflectedObject* ai;  // +0x240
-};
-
 struct UnkGroundShockerAttack_l5a0f00 {
     u8 pad_0x0[0x8];
-    UnkGroundShockerActor_l5a0f00* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x20];
     s32 phase;  // +0x30
     s32 next_phase;  // +0x34
@@ -46,10 +38,12 @@ struct UnkGroundShockerAttack_l5a0f00 {
 void fn_71005a0f00(UnkGroundShockerAttack_l5a0f00* self, bool from_end) {
     if (!self->owner)
         return;
-    ReflectedObject* c = self->owner->ai;
+    ReflectedObject* c = static_cast<ReflectedObject*>(self->owner->field_0x240);
     ReflectedObject* ai = c && fn_710009d50c(c->refl_GetDynamicClass(), fn_71005a4004()) ? c : nullptr;
-    UnkStruct_7101176ea8* animation = self->owner ? self->owner->animation : nullptr;
-    UnkGroundShockerState_l5a0f00* state = self->owner ? self->owner->state : nullptr;
+    UnkStruct_7101176ea8* animation =
+        self->owner ? static_cast<UnkStruct_7101176ea8*>(self->owner->field_0x220) : nullptr;
+    UnkGroundShockerState_l5a0f00* state =
+        self->owner ? static_cast<UnkGroundShockerState_l5a0f00*>(self->owner->field_0x1b8) : nullptr;
     if (!ai || !animation || !state)
         return;
     fn_71005a50ec(ai);

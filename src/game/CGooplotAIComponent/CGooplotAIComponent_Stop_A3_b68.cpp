@@ -38,15 +38,6 @@ struct UnkGooplotSwitch_A3_b68 {
     }
 };
 
-struct UnkGooplotOwner_A3_b68 {
-    u8 pad_0x0[0x1b8];
-    UnkGooplotSwitch_A3_b68* field_0x1b8;
-    u8 pad_0x1c0[0x218 - 0x1c0];
-    UnkGooplotMovement_A3_b68* field_0x218;
-    u8 pad_0x220[0x8];
-    UnkFlagTarget* field_0x228;
-};
-
 struct UnkGooplotMode_A3_b68 {
     u8 pad_0x0[0x6f0];
     u32 field_0x6f0;
@@ -54,17 +45,17 @@ struct UnkGooplotMode_A3_b68 {
 
 struct UnkGooplotAI_A3_b68 {
     u8 pad_0x0[0x30];
-    UnkGooplotOwner_A3_b68* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x147f0 - 0x38];
     UnkGooplotMode_A3_b68* field_0x147f0;
 };
 
 void fn_710059aa2c(UnkGooplotAI_A3_b68* self) {
     if (self->field_0x147f0->field_0x6f0 <= 1) {
-        if (char* p = fn_71004dad10(reinterpret_cast<UnkActor*>(self->owner)))
+        if (char* p = fn_71004dad10(self->owner))
             reinterpret_cast<CDropComponent*>(p)->field_0x168 = true;
     }
-    UnkGooplotMovement_A3_b68* movement = self->owner->field_0x218;
+    UnkGooplotMovement_A3_b68* movement = static_cast<UnkGooplotMovement_A3_b68*>(self->owner->field_0x218);
     typedef u32 word;
     const word* src = reinterpret_cast<const word*>(&g_unk_710164779c);
     word* dst = reinterpret_cast<word*>(&movement->velocity);
@@ -75,11 +66,11 @@ void fn_710059aa2c(UnkGooplotAI_A3_b68* self) {
     dst[2] = src[2];
     const CVector3D& v = movement->velocity;
     movement->speed = Length(v);
-    fn_71010d08d4(reinterpret_cast<UnkMovement_71010d08d4*>(self->owner->field_0x218),
+    fn_71010d08d4(static_cast<UnkMovement_71010d08d4*>(self->owner->field_0x218),
                   reinterpret_cast<const UnkMovementVec_71010d08d4*>(&g_unk_710164779c), true);
-    if (UnkFlagTarget* comp = self->owner->field_0x228) {
+    if (UnkFlagTarget* comp = static_cast<UnkFlagTarget*>(self->owner->field_0x228)) {
         fn_7101172780(comp, g_unk_710164a040);
         fn_7101172764(comp, g_unk_710164a048);
     }
-    self->owner->field_0x1b8->vf_0x180(1, false);
+    static_cast<UnkGooplotSwitch_A3_b68*>(self->owner->field_0x1b8)->vf_0x180(1, false);
 }

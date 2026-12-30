@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTU1141.h"
@@ -83,13 +84,6 @@ struct UnkGunMovement_l83dd48 {
 };
 static_assert(__builtin_offsetof(UnkGunMovement_l83dd48, scale) == 0x5258, "");
 
-struct UnkGunOwner_l83dd48 {
-    u8 pad_0x0[0x208];
-    UnkGunMovement_l83dd48* movement;  // 0x208
-    u8 pad_0x210[0x10];
-    UnkStruct_7101176ea8* animation;  // 0x220
-};
-
 struct UnkGunWeapon_l83dd48 {
     void** vtable;
 
@@ -98,7 +92,7 @@ struct UnkGunWeapon_l83dd48 {
 
 struct UnkGunComponent_l83dd48 {
     u8 pad_0x0[0x30];
-    UnkGunOwner_l83dd48* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x118 - 0x38];
     UnkGunWeapon_l83dd48* alt;   // 0x118
     UnkGunWeapon_l83dd48* main;  // 0x120
@@ -120,7 +114,7 @@ void fn_710083dd48(UnkGun_ovb0091* gun, void* value) {
     UnkGunTrack_l83dd48* track = static_cast<UnkGunTrack_l83dd48*>(value);
     if (!track || IsEmpty_l83dd48(track->action))
         return;
-    if (!self->owner || !self->owner->animation)
+    if (!self->owner || !self->owner->field_0x220)
         return;
 
     ActionInsertRequest request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
@@ -130,7 +124,7 @@ void fn_710083dd48(UnkGun_ovb0091* gun, void* value) {
 
     if (!IsEmpty_l83dd48(track->right_near) || !IsEmpty_l83dd48(track->left_near) ||
         !IsEmpty_l83dd48(track->right_far) || !IsEmpty_l83dd48(track->left_far)) {
-        if (UnkGunMovement_l83dd48* movement = self->owner->movement) {
+        if (UnkGunMovement_l83dd48* movement = static_cast<UnkGunMovement_l83dd48*>(self->owner->field_0x208)) {
             bool has_left = !IsEmpty_l83dd48(track->left_near) || !IsEmpty_l83dd48(track->left_far);
             bool has_right = !IsEmpty_l83dd48(track->right_near) || !IsEmpty_l83dd48(track->right_far);
             UnkGunWall_l83dd48 right;
@@ -157,7 +151,8 @@ void fn_710083dd48(UnkGun_ovb0091* gun, void* value) {
                 // Unless the wall is right here, scale the movement by how much of the room the motion covers.
                 if (distance != 0.0f) {
                     UnkTimeline* timeline = static_cast<UnkTimeline*>(
-                        fn_7101176d34(self->owner->animation, reinterpret_cast<void*>(request.action)));
+                        fn_7101176d34(static_cast<UnkStruct_7101176ea8*>(self->owner->field_0x220),
+                                      reinterpret_cast<void*>(request.action)));
                     if (timeline) {
                         // How far its motion goes over the whole duration.
                         UnkStruct_71007142e8 motion;
@@ -177,8 +172,8 @@ void fn_710083dd48(UnkGun_ovb0091* gun, void* value) {
 
     UnkGunWeapon_l83dd48* weapon = self->use_alt ? self->alt : self->main;
     if (weapon && weapon->vf_0x1c0())
-        CAnimationComponent_SendActionRequestRecordToTrack(self->owner->animation,
+        CAnimationComponent_SendActionRequestRecordToTrack(static_cast<UnkStruct_7101176ea8*>(self->owner->field_0x220),
                                                            reinterpret_cast<const UnkRequest_7101176ea8*>(&request),
                                                            0xf4061ff25a2163d6);
-    fn_7101176a88(reinterpret_cast<UnkActorTarget*>(self->owner->animation), true);
+    fn_7101176a88(static_cast<UnkActorTarget*>(self->owner->field_0x220), true);
 }

@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CGunComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
@@ -38,11 +39,6 @@ struct UnkGunWeapon_l839b00 {
     virtual void vf_0xd8(s32 mode, bool cancelled);
 };
 
-struct UnkGunActor_l839b00 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct UnkGunGrab_l839b00 {
     u8 pad_0x0[0x18];
     bool field_0x18;  // 0x18
@@ -50,7 +46,7 @@ struct UnkGunGrab_l839b00 {
 
 struct UnkGunComponent_l839b00 {
     u8 pad_0x0[0x30];
-    UnkGunActor_l839b00* actor;  // 0x30
+    UnkActor* actor;  // 0x30
     u8 pad_0x38[0xe0];
     UnkGunWeapon_l839b00* alt;   // 0x118
     UnkGunWeapon_l839b00* main;  // 0x120
@@ -94,8 +90,8 @@ void fn_7100839b00(char* self_, bool value) {
                 self->field_0x188 = self->grab ? self->grab->field_0x18 : false;
             } else {
                 self->field_0x131 = true;
-                if (UnkGunActor_l839b00* actor = self->actor) {
-                    if (UnkAnimationComponent* animation = actor->animation) {
+                if (UnkActor* actor = self->actor) {
+                    if (UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(actor->field_0x220)) {
                         bool grabbing = fn_710117b348(animation, fn_7100cff148()) ||
                                         fn_710117b348(animation, fn_7100cfe868());
                         bool dissipating = fn_710117b348(animation, fn_7100c14f2c());

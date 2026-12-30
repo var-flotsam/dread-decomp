@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "game/CGrappleBeamGun.h"
 #include "game/CPrimaryGun.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "types.h"
 
@@ -46,15 +47,9 @@ struct UnkGrappleGun_ovb0132 {
     s32 mode;  // +0x138
 };
 
-struct UnkGrappleOwner_ovb0132 {
-    u8 pad_0x0[0x2a8];
-    UnkGrappleGun_ovb0132* gun;  // +0x2a8
-    UnkGrappleOwnerSub_ovb0132* field_0x2b0;
-};
-
 struct UnkGrappleBeamGun_ovb0132 {
     u8 pad_0x0[0x18];
-    UnkGrappleOwner_ovb0132* owner;  // +0x18
+    UnkActor* owner;  // +0x18
     u8 pad_0x20[0x1868];
     UnkGrappleLink_ovb0132* field_0x1888;
     bool field_0x1890;
@@ -67,13 +62,13 @@ bool fn_71008408b0(UnkGrappleGun_ovb0132* gun, UnkGrappleBeamGun_ovb0132* self);
 
 void fn_7100833a58(UnkGrappleBeamGun_ovb0132* self) {
     fn_7100857418(self);
-    UnkGrappleOwner_ovb0132* owner = self->owner;
+    UnkActor* owner = self->owner;
     if (!owner)
         return;
-    UnkGrappleGun_ovb0132* gun = owner->gun;
+    UnkGrappleGun_ovb0132* gun = static_cast<UnkGrappleGun_ovb0132*>(owner->field_0x2a8);
     if (!gun || !fn_710083f7a0(gun))
         return;
-    UnkGrappleOwnerSub_ovb0132* sub = self->owner->field_0x2b0;
+    UnkGrappleOwnerSub_ovb0132* sub = static_cast<UnkGrappleOwnerSub_ovb0132*>(self->owner->field_0x2b0);
     if (gun->mode == 2) {
         UnkGrappleState_ovb0132* state = sub->field_0x50;
         if (state && state->state == 2)
@@ -93,5 +88,6 @@ void fn_7100833a58(UnkGrappleBeamGun_ovb0132* self) {
         if (fn_71008408b0(gun, self))
             return;
     }
-    CGunComponent_CancelPendingIdOrPopQueuedId(reinterpret_cast<UnkGun_ovb0091*>(self->owner->gun), GameManagerIdTable().field_0x1240);
+    CGunComponent_CancelPendingIdOrPopQueuedId(static_cast<UnkGun_ovb0091*>(self->owner->field_0x2a8),
+                                               GameManagerIdTable().field_0x1240);
 }

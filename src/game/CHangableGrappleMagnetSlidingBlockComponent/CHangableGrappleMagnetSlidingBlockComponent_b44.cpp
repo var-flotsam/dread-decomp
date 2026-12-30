@@ -4,6 +4,7 @@
 // fn_7100d35a98).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/UnkActor.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "types.h"
@@ -13,14 +14,9 @@ struct UnkGrappleBlockDef_b44a2 {
     base::global::CStrId collider;
 };
 
-struct UnkGrappleBlockOwner_b44a2 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* collision;
-};
-
 struct UnkGrappleBlock_b44a2 {
     u8 pad_0x0[0x30];
-    UnkGrappleBlockOwner_b44a2* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x68];
     UnkGrappleBlockDef_b44a2* def;
 };
@@ -32,6 +28,6 @@ void fn_71008244c0(UnkGrappleBlock_b44a2* self, bool on) {
     const base::global::CStrId* name = &self->def->collider;
     if (name->data == &g_string_pool->empty)
         return;
-    if (UnkCollisionObject* collider = fn_71008640a4(self->owner->collision, name))
+    if (UnkCollisionObject* collider = fn_71008640a4(self->owner->field_0x2a0, name))
         fn_7100d35a98(reinterpret_cast<UnkEntry*>(collider), on);
 }

@@ -11,6 +11,7 @@
 #include "game/CCharClassTweakPlayRateTrack.h"
 #include "game/CCollisionComponent.h"
 #include "game/CGoliathAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU85.h"
@@ -23,11 +24,6 @@ using base::reflection::UnkReflTypedPtr;
 
 struct UnkCollisionContainer;
 
-struct UnkGoliathOwner2_ovb0106 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* field_0x2a0;
-};
-
 struct UnkGoliathHit2_ovb0106 {
     u8 pad_0x0[0x60];
     void* field_0x60;
@@ -38,7 +34,7 @@ struct UnkGoliathHit2_ovb0106 {
 struct UnkGoliathAI2_ovb0106 {
     virtual void vf_0x0();
     u8 pad_0x8[0x28];
-    UnkGoliathOwner2_ovb0106* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 
     bool IsTarget(void* object) {
         using Fn = bool (*)(UnkGoliathAI2_ovb0106*, void*);

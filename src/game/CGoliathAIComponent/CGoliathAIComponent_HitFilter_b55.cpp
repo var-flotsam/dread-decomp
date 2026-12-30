@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "game/CCollisionComponent.h"
 #include "game/CGoliathAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGoliathIdData_b55.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
@@ -16,14 +17,9 @@ using base::global::CStrId;
 
 struct UnkCollisionContainer;
 
-struct UnkGoliathOwner_b55 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* field_0x2a0;
-};
-
 struct UnkGoliathAI_b55 {
     u8 pad_0x0[0x30];
-    UnkGoliathOwner_b55* owner;
+    UnkActor* owner;
 };
 
 struct UnkGoliathHitInfo_b55 {

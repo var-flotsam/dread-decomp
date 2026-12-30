@@ -9,6 +9,7 @@
 #include "base/math/CVectorOps.h"
 #include "game/CCharClassGooplotAIComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkTUProperty.h"
 #include "reflected/CCharClassGooplotAIComponent/CTunableCharClassGooplotAIComponent.h"
@@ -78,14 +79,9 @@ struct UnkGooplotComp_b49 {
     u8 pad_0x0[0x50];
     UnkGooplotScene_b49* scene;
 };
-struct UnkGooplotOwner_b49 {
-    u8 pad_0x0[0x228];
-    UnkGooplotComp_b49* comp;
-};
-
 struct UnkGooplotAI_b49 {
     u8 pad_0x0[0x30];
-    UnkGooplotOwner_b49* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x14690];
     UnkGooplotState_b49 state;
 };
@@ -96,7 +92,7 @@ void fn_710059a0a8(UnkGooplotAI_b49* self) {
     const auto& tunable = reinterpret_cast<const CCharClassGooplotAIComponent::CTunableCharClassGooplotAIComponent&>(
         g_tunable_char_class_gooplot_ai_component);
     state->field_0x130 = tunable.iMaxJumps;
-    if (UnkGooplotComp_b49* comp = self->owner->comp) {
+    if (UnkGooplotComp_b49* comp = static_cast<UnkGooplotComp_b49*>(self->owner->field_0x228)) {
         fn_7101172780(reinterpret_cast<UnkFlagTarget*>(comp), g_unk_710164a040);
         fn_7101172764(reinterpret_cast<UnkFlagTarget*>(comp), g_unk_710164a048);
     }
@@ -110,7 +106,7 @@ void fn_710059a0a8(UnkGooplotAI_b49* self) {
     state->field_0x1ab = 0;
     state->field_0x0 = 0;
     state->field_0x1a9 = 1;
-    UnkGooplotScene_b49* scene = self->owner->comp->scene;
+    UnkGooplotScene_b49* scene = static_cast<UnkGooplotComp_b49*>(self->owner->field_0x228)->scene;
     u32 n = scene->model->parts->count;
     for (u32 i = 0; i < n; ++i) {
         UnkGooplotPart_b49* part = scene->model->parts->data[i];

@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CInputComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2689.h"
@@ -18,13 +19,6 @@ struct UnkPlayer;
 
 struct UnkInputComponent;
 struct UnkForcedMovementTarget_A5_b68;
-
-struct UnkForcedMovementPlayer_ovb0115 {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* field_0x1d8;
-    u8 pad_0x1e0[0x20];
-    UnkForcedMovementTarget_A5_b68* field_0x200;
-};
 
 struct UnkForcedMovementActor_ovb0115 {
     u8 pad_0x0[0x30];
@@ -44,12 +38,11 @@ struct UnkForcedMovementTarget_A5_b68;
 struct UnkEntityState;
 
 void CForceMovementLogicAction_ApplyToPlayer(UnkForcedMovementAction_ovb0115* self) {
-    UnkForcedMovementPlayer_ovb0115* player =
-        reinterpret_cast<UnkForcedMovementPlayer_ovb0115*>(fn_7100dec788(g_unk_7101d47310));
-    UnkForcedMovementTarget_A5_b68* movement = player->field_0x200;
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    UnkForcedMovementTarget_A5_b68* movement = reinterpret_cast<UnkForcedMovementTarget_A5_b68*>(player->field_0x200);
     if (!movement)
         return;
-    UnkInputComponent* input = player->field_0x1d8;
+    UnkInputComponent* input = static_cast<UnkInputComponent*>(player->field_0x1d8);
     if (!input)
         return;
     if (self->enable) {

@@ -6,6 +6,7 @@
 
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkMat4f.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkStruct_71007142e8.h"
@@ -23,14 +24,9 @@ extern __attribute__((visibility("hidden"))) const base::math::Vector3 g_unk_710
 // As src/game/CSamusFloorSlideMovementState/CParams/CParams_Slide_ovb0004.cpp defines them.
 struct UnkMotionTracks;
 
-struct UnkGoliathOwner_l590cc0 {
-    u8 pad_0x0[0x220];
-    UnkStruct_7101176ea8* animation;  // 0x220
-};
-
 struct UnkGoliathAI_l590cc0 {
     u8 pad_0x0[0x30];
-    UnkGoliathOwner_l590cc0* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14980];
     u8 field_0x149b8[0x70];
     f32 reach;  // 0x14a28
@@ -56,8 +52,9 @@ static inline void Sample(UnkTimeline* timeline, UnkStruct_71007142e8* motion) {
 void fn_7100590cc0(UnkGoliathAI_l590cc0* self) {
     CBaseBigFistAIComponent_ComputeSidewaysAnimationReach(self);
     self->reach = 0.0f;
-    UnkTimeline* timeline = static_cast<UnkTimeline*>(fn_7101176e0c(
-        self->owner->animation, fn_710058e660(self->field_0x149b8)->data->Key(), 0x6d7373f5fd58146aull));
+    UnkTimeline* timeline = static_cast<UnkTimeline*>(
+        fn_7101176e0c(static_cast<UnkStruct_7101176ea8*>(self->owner->field_0x220),
+                      fn_710058e660(self->field_0x149b8)->data->Key(), 0x6d7373f5fd58146aull));
     if (!timeline)
         return;
     UnkMat4f rotation = UpRotation();

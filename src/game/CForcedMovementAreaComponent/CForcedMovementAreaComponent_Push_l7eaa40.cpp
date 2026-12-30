@@ -46,14 +46,6 @@ struct UnkDirection_l7eaa40 {
     }
 };
 
-// The player's own object as far as it is read here.
-struct UnkForcedPlayer_l7eaa40 {
-    u8 pad_0x0[0x2b0];
-    void* field_0x2b0;
-    u8 pad_0x2b8[0x28];
-    UnkAbilitySet* abilities;  // 0x2e0
-};
-
 struct UnkForcedMoveInfo_l7eaa40 {
     u8 pad_0x0[0x10c];
     CVector3D field_0x10c;
@@ -163,8 +155,8 @@ void fn_71007eaa40(UnkForcedAreaTouch_l7e9ee8* area, UnkTouchPos_l7e9ee8* touche
     auto* self = reinterpret_cast<UnkForcedArea_l7eaa40*>(area);
     auto* actor = reinterpret_cast<UnkForcedActor_l7eaa40*>(toucher);
     UnkForcedTarget_l7eaa40* target = actor->field_0x200;
-    UnkForcedPlayer_l7eaa40* player = reinterpret_cast<UnkForcedPlayer_l7eaa40*>(fn_7100dec788(g_unk_7101d47310));
-    if (UnkAbilitySet* abilities = player->abilities) {
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (UnkAbilitySet* abilities = static_cast<UnkAbilitySet*>(player->field_0x2e0)) {
         UnkAbility* ability = fn_71003012f8(abilities, fn_7100308c74());
         if (ability && fn_710009d50c(ability->vf_0x0(), fn_7100306914()) && fn_710030a7b8(ability))
             return;

@@ -1,5 +1,6 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFrozenComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkVec3Zero.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
@@ -36,14 +37,9 @@ struct UnkFrozenTarget {
     u8 links[0x8];  // 0x198
 };
 
-struct UnkFrozenOwner_b34 {
-    u8 unk_0x0[0x1b8];
-    UnkFrozenTarget* target;
-};
-
 struct CFrozenComponent2 {
     u8 unk_0x0[0x30];
-    UnkFrozenOwner_b34* owner;
+    UnkActor* owner;
     u8 unk_0x38[0x360 - 0x38];
     UnkLinkList* link;  // 0x360
     u8 unk_0x368[0x39c - 0x368];
@@ -52,7 +48,7 @@ struct CFrozenComponent2 {
 
 // Relinks the component into its owner's target list, clears 0x39c and restarts from 0.
 void CFrozenComponent_RelinkAndResetLayerWeight(CFrozenComponent2* self) {
-    if (UnkFrozenTarget* target = self->owner->target) {
+    if (UnkFrozenTarget* target = static_cast<UnkFrozenTarget*>(self->owner->field_0x1b8)) {
         UnkLinkList** slot = &self->link;
         if (*slot) {
             fn_71002aeb9c(*slot, slot);

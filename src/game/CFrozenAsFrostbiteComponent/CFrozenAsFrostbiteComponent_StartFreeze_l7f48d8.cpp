@@ -65,15 +65,6 @@ struct UnkFrostbiteSlotsOwner_l7f48d8 {
     UnkStruct_71001436f4* slots;
 };
 
-struct UnkFrostbiteActor_l7f48d8 {
-    u8 pad_0x0[0x228];
-    UnkFrostbiteSlotsOwner_l7f48d8* field_0x228;
-    u8 pad_0x230[0x280 - 0x230];
-    UnkRinkaControl_ovb0090* field_0x280;
-    u8 pad_0x288[0x2a0 - 0x288];
-    UnkCollisionContainer* field_0x2a0;
-};
-
 struct UnkFrostbiteGame_l7f48d8 {
     u8 pad_0x0[0x1c28];
     u8 field_0x1c28[1];
@@ -87,7 +78,7 @@ struct UnkFrostbiteIce_l7f48d8 {
 
 struct UnkFrozenAsFrostbite_l7f48d8 {
     u8 pad_0x0[0x30];
-    UnkFrostbiteActor_l7f48d8* actor;  // 0x30
+    UnkActor* actor;  // 0x30
     u8 pad_0x38[0x3b0 - 0x38];
     UnkFrostbiteDef_l7f48d8* def;  // 0x3b0
     u8 pad_0x3b8[0x3c4 - 0x3b8];
@@ -106,7 +97,7 @@ static inline f32 NonNegative(f32 v) {
 
 // Tints the actor's slots with the tunable's frost colour, its alpha at `ratio` between the two ends.
 static inline void Tint(UnkFrozenAsFrostbite_l7f48d8* self, f32 ratio) {
-    UnkStruct_71001436f4* slots = self->actor->field_0x228->slots;
+    UnkStruct_71001436f4* slots = static_cast<UnkFrostbiteSlotsOwner_l7f48d8*>(self->actor->field_0x228)->slots;
     const auto* tunable =
         reinterpret_cast<const UnkTunableFrostbite_7172720dc0*>(&g_tunable_frozen_as_frostbite_component);
     f32 alpha = tunable->fFrostbiteColorMinA + ratio * (tunable->fFrostbiteColorMaxA - tunable->fFrostbiteColorMinA);
@@ -175,9 +166,9 @@ void fn_71007f48d8(UnkFrozenAsFrostbite_l7f48d8* self, u32 arg) {
         fn_71001463b0(object);
     }
     CFrozenAsFrostbiteComponent_PlaceBarelyIceObjects(reinterpret_cast<UnkFrozenAsFrostbite_ovb0114*>(self));
-    UnkFrostbiteActor_l7f48d8* actor = self->actor;
+    UnkActor* actor = self->actor;
     if (UnkCollisionContainer* container = actor->field_0x2a0) {
-        if (UnkRinkaControl_ovb0090* control = actor->field_0x280) {
+        if (UnkRinkaControl_ovb0090* control = static_cast<UnkRinkaControl_ovb0090*>(actor->field_0x280)) {
             UnkSonarBounds_la0fbd8 bounds = fn_71008653c0(container, 0x80, 0);
             UnkSwitchObject** first = self->objects.data;
             UnkSwitchObject** last = first + self->objects.count;
