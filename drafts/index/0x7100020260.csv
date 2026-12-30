@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100020260,192,drafts/game/MakeResourceFromRegistryFactory/MakeResourceFromRegistryFactory_RemoveKey_l020260.cpp,operations,45.8,25,cloud3,one instruction short (47 against 48; opcodes 94.7% in order): the original masks the found index to 32 bits (

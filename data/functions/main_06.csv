@@ -1583,7 +1583,7 @@ address,size,name,name_source,subsystem,status
 0x710063acc4,352,fn_710063acc4,unknown,game/components?,O
 0x710063ae24,432,fn_710063ae24,unknown,unknown,O
 0x710063afd4,476,fn_710063afd4,unknown,ai/navmesh?,O
-0x710063b1b0,1472,fn_710063b1b0,unknown,unknown,U
+0x710063b1b0,1472,fn_710063b1b0,unknown,unknown,O
 0x710063b770,60,fn_710063b770,unknown,game/ai?,O
 0x710063b7ac,1136,fn_710063b7ac,unknown,unknown,O
 0x710063bc1c,880,fn_710063bc1c,unknown,unknown,O
@@ -1674,7 +1674,7 @@ address,size,name,name_source,subsystem,status
 0x710063fbac,56,fn_710063fbac,unknown,game/ai?,O
 0x710063fbe4,8,fn_710063fbe4,unknown,game/ai?,O
 0x710063fbec,756,fn_710063fbec,unknown,game/ai?,O
-0x710063fee0,1796,fn_710063fee0,unknown,game/ai?,U
+0x710063fee0,1796,fn_710063fee0,unknown,game/ai?,O
 0x71006405e4,40,fn_71006405e4,unknown,game/ai?,O
 0x710064060c,84,fn_710064060c,unknown,game/ai?,O
 0x7100640660,384,fn_7100640660,unknown,game/ai?,O
@@ -4333,7 +4333,7 @@ address,size,name,name_source,subsystem,status
 0x71006ae2dc,420,CShakernautAIComponent_UpdateTimersAndRepeatedActions,inferred,game/ai?,O
 0x71006ae480,928,fn_71006ae480,unknown,game/ai?,O
 0x71006ae820,296,fn_71006ae820,unknown,game/ai?,O
-0x71006ae948,1704,fn_71006ae948,unknown,game/ai?,U
+0x71006ae948,1704,fn_71006ae948,unknown,game/ai?,O
 0x71006aeff0,1096,fn_71006aeff0,unknown,game/ai?,m
 0x71006af438,1040,fn_71006af438,unknown,game/ai?,O
 0x71006af848,164,fn_71006af848,unknown,game/ai?,O
@@ -4347,7 +4347,7 @@ address,size,name,name_source,subsystem,status
 0x71006b0d44,204,CShakernautAIComponent_FlipDirectionAndSide,inferred,game/ai?,O
 0x71006b0e10,136,CShakernautAIComponent_ResetTimerForGivenMember,inferred,game/ai?,O
 0x71006b0e98,192,fn_71006b0e98,unknown,game/ai?,O
-0x71006b0f58,484,fn_71006b0f58,unknown,game/ai?,U
+0x71006b0f58,484,fn_71006b0f58,unknown,game/ai?,O
 0x71006b113c,236,CShakernautAIComponent_TurnDirectionTowardTarget,inferred,game/ai?,O
 0x71006b1228,708,fn_71006b1228,unknown,game/ai?,O
 0x71006b14ec,452,fn_71006b14ec,unknown,game/ai?,O
@@ -4547,7 +4547,7 @@ address,size,name,name_source,subsystem,status
 0x71006bb95c,4,fn_71006bb95c,unknown,game/ai?,O
 0x71006bb960,196,fn_71006bb960,unknown,game/ai?,O
 0x71006bba24,88,fn_71006bba24,unknown,game/ai?,O
-0x71006bba7c,1248,fn_71006bba7c,unknown,game/ai?,U
+0x71006bba7c,1248,fn_71006bba7c,unknown,game/ai?,O
 0x71006bbf5c,56,CShelmitAIComponent_CheckMinGrapplePullTimeToBreak,inferred,game/ai?,O
 0x71006bbf94,72,fn_71006bbf94,unknown,game/ai?,O
 0x71006bbfdc,40,fn_71006bbfdc,unknown,game/ai?,O
@@ -4584,7 +4584,7 @@ address,size,name,name_source,subsystem,status
 0x71006bd074,176,fn_71006bd074,unknown,game/ai?,O
 0x71006bd124,4,fn_71006bd124,unknown,game/ai?,O
 0x71006bd128,184,fn_71006bd128,unknown,game/ai?,O
-0x71006bd1e0,784,fn_71006bd1e0,unknown,game/ai?,U
+0x71006bd1e0,784,fn_71006bd1e0,unknown,game/ai?,O
 0x71006bd4f0,184,fn_71006bd4f0,unknown,game/ai?,O
 0x71006bd5a8,4,fn_71006bd5a8,unknown,game/ai?,O
 0x71006bd5b0,140,fn_71006bd5b0,unknown,unknown,O
@@ -6005,11 +6005,11 @@ address,size,name,name_source,subsystem,status
 0x71006f9980,456,fn_71006f9980,unknown,unknown,O
 0x71006f9b48,336,fn_71006f9b48,unknown,unknown,O
 0x71006f9c98,1124,fn_71006f9c98,unknown,script/bindings?,O
-0x71006fa0fc,1140,fn_71006fa0fc,unknown,script/bindings?,U
+0x71006fa0fc,1140,fn_71006fa0fc,unknown,script/bindings?,O
 0x71006fa570,732,fn_71006fa570,unknown,script/bindings?,O
 0x71006fa84c,72,fn_71006fa84c,unknown,script/bindings?,O
 0x71006fa894,268,CountListsInAllRegistryRecords,inferred,ai/behaviortree?,O
-0x71006fa9a0,796,fn_71006fa9a0,unknown,unknown,U
+0x71006fa9a0,796,fn_71006fa9a0,unknown,unknown,O
 0x71006facbc,308,RefreshRegistryObjectGraphNodeIndices,inferred,game/world?,O
 0x71006fadf0,128,fn_71006fadf0,unknown,game/world?,O
 0x71006fae70,232,fn_71006fae70,unknown,game/world?,O

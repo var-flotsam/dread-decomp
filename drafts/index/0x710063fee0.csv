@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710063fee0,1796,drafts/game/CQuetzoaXAIComponent/CQuetzoaXAIComponent_FrameFight_l63fee0.cpp,operations,28.3,302,laneb5,one spot left; twice: where both corners share z + 0 (the +-200 and +-500 pairs) the original compares z again

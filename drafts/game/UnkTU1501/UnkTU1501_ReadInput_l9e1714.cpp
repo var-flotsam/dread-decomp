@@ -235,6 +235,10 @@ static inline bool IsNear(f32 value, f32 target) {
     return value - 0.001f <= target && value + 0.001f >= target;
 }
 
+inline bool IsBetween_l9e1714(const f32& value, const f32& low, const f32& high) {
+    return value <= high && value >= low;
+}
+
 // Whether a button event starts a move that turns the body round.
 static inline bool StartsMove(const UnkMovement_l9e1714* self, const UnkButtonEvent_l9e1714& event) {
     switch (event.type) {
@@ -294,16 +298,22 @@ void fn_71009e1714(UnkMovement_l9e1714* self, f32 dt) {
     UnkInputState_l9e1714& input = self->input;
 
     const UnkInput_l9e1714* pad = self->owner->input;
-    f32 stick_length = pad ? pad->stick.length : 0.0f;
-    UnkStickDir_l9e1714 stick = pad ? pad->stick.dir : UnkStickDir_l9e1714(0.0f, 0.0f);
+    UnkStickDir_l9e1714 stick(0.0f, 0.0f);
+    f32 push_x = 0.0f;
+    f32 stick_length = 0.0f;
+    if (pad) {
+        stick = pad->stick.dir;
+        push_x = stick.x;
+        stick_length = pad->stick.length;
+    }
 
     if (self->push > 0.0f) {
-        const bool centred = IsNear(stick.x, 0.0f);
-        if (stick.x < 0.0f || centred)
+        const bool centred = IsNear(push_x, 0.0f);
+        if (push_x < 0.0f || centred)
             self->push = 0.0f;
     } else if (self->push < 0.0f) {
-        const bool centred = IsNear(stick.x, 0.0f);
-        if (stick.x > 0.0f || centred)
+        const bool centred = IsNear(push_x, 0.0f);
+        if (push_x > 0.0f || centred)
             self->push = 0.0f;
     }
 
@@ -380,12 +390,10 @@ void fn_71009e1714(UnkMovement_l9e1714* self, f32 dt) {
     f32 high = 0.0f;
     f32 low = 0.0f;
     bool moves = false;
-    if (self->owner->gun && fn_7100345180(self->owner->gun, &high, &low)) {
-        if (angle <= high && angle >= low)
-            moves = true;
-    } else if (angle <= AimLimits().high && angle >= AimLimits().low) {
-        moves = true;
-    }
+    if (self->owner->gun && fn_7100345180(self->owner->gun, &high, &low))
+        moves = IsBetween_l9e1714(angle, low, high);
+    else
+        moves = IsBetween_l9e1714(angle, AimLimits().low, AimLimits().high);
     if (moves) {
         wanted = stick.x > 0.0f ? Vector3(1.0f, 0.0f, 0.0f) : Vector3(-1.0f, 0.0f, 0.0f);
         speed = 1.0f;

@@ -2226,7 +2226,7 @@ address,size,name,name_source,subsystem,status
 0x7100976944,372,fn_7100976944,unknown,game/characters?,O
 0x7100976ab8,476,CCharacterMovement_BuildRequestParamsFromRecordOfClass,inferred,game/characters?,O
 0x7100976c94,320,fn_7100976c94,unknown,game/characters?,m
-0x7100976dd4,1380,fn_7100976dd4,unknown,game/characters?,U
+0x7100976dd4,1380,fn_7100976dd4,unknown,game/characters?,m
 0x7100977338,612,fn_7100977338,unknown,game/characters?,m
 0x710097759c,132,fn_710097759c,unknown,game/characters?,O
 0x7100977620,12,fn_7100977620,unknown,game/characters?,O
@@ -2501,11 +2501,11 @@ address,size,name,name_source,subsystem,status
 0x71009831dc,264,fn_71009831dc,unknown,unknown,O
 0x71009832e4,368,fn_71009832e4,unknown,unknown,O
 0x7100983454,72,fn_7100983454,unknown,unknown,O
-0x710098349c,1236,fn_710098349c,unknown,game/player?,U
+0x710098349c,1236,fn_710098349c,unknown,game/player?,O
 0x7100983970,488,fn_7100983970,unknown,engine/reflection?,O
 0x7100983b58,680,fn_7100983b58,unknown,game/player?,U
 0x7100983e00,1252,fn_7100983e00,unknown,game/player?,O
-0x71009842e4,640,fn_71009842e4,unknown,game/player?,U
+0x71009842e4,640,fn_71009842e4,unknown,game/player?,O
 0x7100984564,504,fn_7100984564,unknown,unknown,O
 0x710098475c,460,fn_710098475c,unknown,unknown,O
 0x7100984928,1020,fn_7100984928,unknown,game/components?,O
@@ -3264,7 +3264,7 @@ address,size,name,name_source,subsystem,status
 0x71009b3d54,56,fn_71009b3d54,unknown,game/player?,O
 0x71009b3d8c,100,fn_71009b3d8c,unknown,game/player?,O
 0x71009b3df0,336,fn_71009b3df0,unknown,game/player?,m
-0x71009b3f40,1360,fn_71009b3f40,unknown,game/player?,U
+0x71009b3f40,1360,fn_71009b3f40,unknown,game/player?,O
 0x71009b4490,280,fn_71009b4490,unknown,game/player?,O
 0x71009b45a8,224,fn_71009b45a8,unknown,game/player?,O
 0x71009b4688,800,fn_71009b4688,unknown,game/player?,O
@@ -4617,7 +4617,7 @@ address,size,name,name_source,subsystem,status
 0x71009f9dc0,232,fn_71009f9dc0,unknown,game/components?,O
 0x71009f9ea8,496,fn_71009f9ea8,unknown,game/components?,O
 0x71009fa098,204,CShotLaunchConfig_SetUpLaunch,inferred,game?,O
-0x71009fa164,1944,fn_71009fa164,unknown,game?,U
+0x71009fa164,1944,fn_71009fa164,unknown,game?,O
 0x71009fa8fc,48,fn_71009fa8fc,unknown,game?,O
 0x71009fa92c,220,base::reflection::refl_GetType<CShotLaunchConfig*>,reflection,engine/reflection,O
 0x71009faa08,220,base::reflection::refl_GetType<CShotLaunchConfig const*>,reflection,engine/reflection,O

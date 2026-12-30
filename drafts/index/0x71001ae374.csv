@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71001ae374,1120,drafts/game/msapi/res/CModelResource/CModelResource_RelocateNode_l1ae374.cpp,control flow,7.0,260,cloud5,opcodes 83% in order (attempt 3; the draft): the original keeps each group slot's address in its own register

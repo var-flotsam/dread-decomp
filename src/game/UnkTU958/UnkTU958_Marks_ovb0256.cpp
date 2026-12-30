@@ -2,6 +2,7 @@
 // marks (a position and a flag, holding a weak handle to the object they belong to) with its growth,
 // the mark's construction and re-targeting, and the reset that clears the owner counters.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkNoArg.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassPoisonFlyAIComponent.h"
@@ -71,7 +72,7 @@ void fn_710063c934(UnkMark_b256* self, const f32* v, WeakHandle** owner, u32 fla
             AssignRef(&self->handle, GetWeakHandle(t));
 }
 
-void fn_710063bf8c(void* unused, UnkWeakTarget* target, UnkMark_b256* mark) {
+void fn_710063bf8c(UnkNoArg, UnkWeakTarget* target, UnkMark_b256* mark) {
     ResetRef(&mark->handle);
     AssignRef(&mark->handle, GetWeakHandle(target));
 }

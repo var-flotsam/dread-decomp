@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71001acd88,1908,drafts/game/msapi/res/CModelResource/CModelResource_Activate_l1acd88.cpp,operations,31.0,329,lanec10,the original keeps the unpack buffer's address in a register across the first two loops; ours rebuilds it
+0x71001acd88,1908,drafts/game/msapi/res/CModelResource/CModelResource_Activate_l1acd88.cpp,match,100.0,0,rewrites2,Every byte matches; no steering form. Held by the ceiling: check.py refuses one reference of class other: the index-size switch's own value table (12 bytes; equal to the original's) whose range check it cannot follow back to a compare with an immediate; besides 3 unresolved of class inline-static (UnkCount_710016e75c's default and its guard)

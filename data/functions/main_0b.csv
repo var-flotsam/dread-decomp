@@ -1138,7 +1138,7 @@ address,size,name,name_source,subsystem,status
 0x7100b26470,612,fn_7100b26470,unknown,gui?,O
 0x7100b266d4,1236,fn_7100b266d4,unknown,gui?,O
 0x7100b26ba8,1464,fn_7100b26ba8,unknown,gui?,O
-0x7100b27160,1836,fn_7100b27160,unknown,gui?,U
+0x7100b27160,1836,fn_7100b27160,unknown,gui?,O
 0x7100b2788c,1120,fn_7100b2788c,unknown,gui?,O
 0x7100b27cec,292,fn_7100b27cec,unknown,gui?,O
 0x7100b27e10,820,fn_7100b27e10,unknown,gui?,O

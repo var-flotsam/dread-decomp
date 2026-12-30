@@ -853,7 +853,7 @@ address,size,name,name_source,subsystem,status
 0x710002002c,16,fn_710002002c,unknown,unknown,O
 0x710002003c,296,fn_710002003c,unknown,unknown,O
 0x7100020164,252,fn_7100020164,unknown,unknown,O
-0x7100020260,192,fn_7100020260,unknown,unknown,U
+0x7100020260,192,fn_7100020260,unknown,unknown,O
 0x7100020320,108,fn_7100020320,unknown,msapi?,O
 0x710002038c,220,MakeResourceFromRegistryFactory,inferred,unknown,O
 0x7100020468,92,fn_7100020468,unknown,engine/base?,O

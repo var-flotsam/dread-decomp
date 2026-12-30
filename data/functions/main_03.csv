@@ -5384,7 +5384,7 @@ address,size,name,name_source,subsystem,status
 0x71003f8b80,364,fn_71003f8b80,unknown,game/ai?,O
 0x71003f8cec,92,fn_71003f8cec,unknown,unknown,O
 0x71003f8d48,36,fn_71003f8d48,unknown,unknown,O
-0x71003f8d6c,1344,fn_71003f8d6c,unknown,game/ai?,U
+0x71003f8d6c,1344,fn_71003f8d6c,unknown,game/ai?,O
 0x71003f92ac,220,fn_71003f92ac,unknown,unknown,O
 0x71003f9388,2000,fn_71003f9388,unknown,game/ai?,O
 0x71003f9b58,436,fn_71003f9b58,unknown,unknown,O
@@ -5441,7 +5441,7 @@ address,size,name,name_source,subsystem,status
 0x71003fe290,8,CCentralUnitCannonAIComponent::refl_Equals,reflection,game/ai,O
 0x71003fe298,8,CCentralUnitCannonAIComponent::refl_Hash,reflection,game/ai,O
 0x71003fe2a0,28,CCentralUnitCannonAIComponent::refl_TypeOf,reflection,game/ai,O
-0x71003fe2bc,580,CCentralUnitCannonAIComponent::refl_Construct,reflection,game/ai,U
+0x71003fe2bc,580,CCentralUnitCannonAIComponent::refl_Construct,reflection,game/ai,O
 0x71003fe500,12,CCentralUnitCannonAIComponent::refl_Destroy,reflection,game/ai,O
 0x71003fe50c,20,base::reflection::ValueOps<CCentralUnitCannonAIComponent::EState>::Equals,reflection,engine/reflection,O
 0x71003fe520,8,base::reflection::ValueOps<CCentralUnitCannonAIComponent::EState>::Hash,reflection,engine/reflection,O

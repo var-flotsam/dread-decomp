@@ -3172,7 +3172,7 @@ address,size,name,name_source,subsystem,status
 0x7100eb3814,476,fn_7100eb3814,unknown,unknown,O
 0x7100eb39f0,536,fn_7100eb39f0,unknown,engine/reflection?,O
 0x7100eb3c08,404,fn_7100eb3c08,unknown,unknown,O
-0x7100eb3d9c,244,fn_7100eb3d9c,unknown,unknown,U
+0x7100eb3d9c,244,fn_7100eb3d9c,unknown,unknown,O
 0x7100eb3e90,508,fn_7100eb3e90,unknown,unknown,O
 0x7100eb408c,316,fn_7100eb408c,unknown,engine/reflection?,O
 0x7100eb41c8,436,fn_7100eb41c8,unknown,unknown,O

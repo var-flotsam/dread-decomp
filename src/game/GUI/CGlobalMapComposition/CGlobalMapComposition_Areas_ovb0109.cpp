@@ -6,8 +6,6 @@
 //   the world (fn_7100e9867c) and clears the composition's flag (fn_71011cdce8).
 // - fn_7100b2adfc is the confirm: after the base handler, while the flag is set, the current area
 //   (or the empty id) goes to the world, the flag is cleared and the confirm sound plays.
-// - fn_7100b29ed0 maps a point inside a rectangle onto a view's frame and into its local space,
-//   in units of the frame's size.
 // - fn_7100b2af40 and fn_7100b2b074 place and read an area of the "AreasComposition" container
 //   (looked up once and kept at +0x5e0).
 // - fn_7100b289f4 fades out the two sounds, resets the selected ids and leaves two deferred sets.
@@ -266,54 +264,9 @@ void fn_7100b2adfc(UnkMapComposition_ovb0109* self, UnkMapInput_ovb0109* input) 
 
 // ---- Points on the map ----
 
-struct UnkMapRect_ovb0109 {
-    f32 x0, y0, x1, y1;
-};
-
-// A frame's size: its width and height times its scale.
-struct UnkMapFrame_ovb0109 {
-    u8 pad_0x0[0x14];
-    f32 width;    // 0x14
-    f32 height;   // 0x18
-    f32 scale_x;  // 0x1c
-    f32 scale_y;  // 0x20
-};
-
-struct UnkMapView_ovb0109 {
-    u8 pad_0x0[0x230];
-    UnkGuiDisplayObject* frame;  // 0x230
-};
-
-static inline UnkMapFrame_ovb0109* Frame(UnkGuiDisplayObject* view) {
-    return reinterpret_cast<UnkMapFrame_ovb0109*>(fn_71011cde14(reinterpret_cast<UnkMapView_ovb0109*>(view)->frame));
-}
-
 // The anchor state of a display object (+0x78), as fn_71011f6240 takes it.
 static inline UnkGuiItemState* AnchorState(UnkGuiDisplayObject* object) {
     return &object->field_0x78;
-}
-
-UnkVec2Result fn_7100b29ed0(void* self, const UnkVec2Result& point, UnkGuiDisplayObject* view,
-                            const UnkMapRect_ovb0109& rect) {
-    UnkVec2Result result(0.0f, 0.0f);
-    if (!view)
-        return result;
-    f32 left = rect.x0;
-    f32 top = rect.y0;
-    f32 u = (point.x - left) / (rect.x1 - left);
-    f32 v = (point.y - top) / (rect.y1 - top);
-    u = u > 0.0f ? u : 0.0f;
-    v = v > 0.0f ? v : 0.0f;
-    UnkMapFrame_ovb0109* frame = Frame(view);
-    UnkGuiPos origin = fn_71011f6240(reinterpret_cast<UnkGuiItemState*>(frame), 2, 3);
-    f32 w = frame->width * frame->scale_x;
-    f32 h = frame->height * frame->scale_y;
-    UnkVec2Result local = fn_71011cf12c(view, UnkVec2Result(u * w + origin.x, origin.y - v * h));
-    f32 x = local.x;
-    f32 y = local.y;
-    frame = Frame(view);
-    result = UnkVec2Result(x / (frame->width * frame->scale_x), y / (frame->height * frame->scale_y));
-    return result;
 }
 
 static inline UnkGuiDisplayObject* AsContainer(UnkGuiDisplayObject* o) {
