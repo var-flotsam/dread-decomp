@@ -2,6 +2,7 @@
 // current language's code (language 7 when fn_710119c9fc says so) or "common", then "/", the stream's
 // name, and ".wav" unless the name has it.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkPathId_lfa6ad0.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -47,13 +48,6 @@ struct UnkInlineString_lfcd380 {
     }
 };
 
-// A file-path id built from a string; returned in memory.
-struct UnkPathId_lfcd380 {
-    base::global::FilePathStrIdBase id;
-    explicit UnkPathId_lfcd380(const CRntString& str) { fn_710001a270(&id, str, true); }
-    UnkPathId_lfcd380(const UnkPathId_lfcd380& other);
-};
-
 // Copies `src` into `dst` with A-Z turned into a-z.
 static inline void CopyLower(char* dst, const char* src) {
     dst[0] = 0;
@@ -79,7 +73,7 @@ struct UnkStream_lfcd380 {
     CStrId name;
 };
 
-UnkPathId_lfcd380 fn_7100fcd380(UnkStream_lfcd380* self, bool localized) {
+UnkPathId_lfa6ad0 fn_7100fcd380(UnkStream_lfcd380* self, bool localized) {
     char lower[0x100];  // declared first: it sits above both strings in the frame
     UnkInlineString_lfcd380 path("streams/localization/");
     if (localized) {
@@ -99,5 +93,5 @@ UnkPathId_lfcd380 fn_7100fcd380(UnkStream_lfcd380* self, bool localized) {
     }
     if (!CRntString_Contains(Text(self->name), ".wav"))
         CRntString_AppendCString(path.Str(), ".wav");
-    return UnkPathId_lfcd380(*path.Str());
+    return UnkPathId_lfa6ad0(*path.Str());
 }

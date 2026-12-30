@@ -8,6 +8,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CComponent.h"
 #include "game/CSpecialEnergyComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1501.h"
 #include "types.h"
@@ -20,18 +21,9 @@ struct UnkEnergyHolder_b48 {
     f32 energy;
 };
 
-struct UnkSpecialEnergyActor_b48 {
-    u8 pad_0x0[0x1f0];
-    UnkEnergyHolder_b48* holder;
-    u8 pad_0x1f8[0x10];
-    void* field_0x208;
-    u8 pad_0x210[0x10];
-    UnkAnimationComponent* animation;
-};
-
 struct UnkSpecialEnergyComponent_b48 {
     u8 pad_0x0[0x30];
-    UnkSpecialEnergyActor_b48* actor;
+    UnkActor* actor;
     u8 pad_0x38[0x8];
     f32 field_0x40;
     f32 field_0x44;
@@ -45,10 +37,10 @@ struct UnkSpecialEnergyComponent_b48 {
     // fn_7100a1f84c.
     bool Fast() {
         if (actor->field_0x208 && fn_71009e1390(actor->field_0x208)) {
-            if (UnkAnimationComponent* animation = actor->animation)
+            if (UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(actor->field_0x220))
                 return fn_710117b348(animation, fn_7100c3d378());
         }
-        if (UnkEnergyHolder_b48* holder = actor->holder)
+        if (UnkEnergyHolder_b48* holder = static_cast<UnkEnergyHolder_b48*>(actor->field_0x1f0))
             return holder->energy > 1.1920929e-07f;
         return false;
     }

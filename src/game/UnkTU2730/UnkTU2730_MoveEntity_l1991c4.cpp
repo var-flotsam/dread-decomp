@@ -4,6 +4,7 @@
 #include <new>
 
 #include "base/UnkLinkedList.h"
+#include "game/UnkHeldRef_ld59994.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2730.h"
 #include "game_s2/WeakHandle.h"
@@ -25,22 +26,6 @@ struct UnkHandleNode_l1991c4 {
     }
 };
 
-// A counted reference held while it is in use.
-struct UnkHandleRef_l1991c4 {
-    WeakHandle* p;
-
-    explicit UnkHandleRef_l1991c4(WeakHandle* handle) : p(handle) {
-        if (p)
-            ++p->ref_count;
-    }
-    ~UnkHandleRef_l1991c4() {
-        if (p) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // A singly linked list of weak handles whose nodes come from its allocator.
 struct UnkHandleList_l1991c4 {
     void* vtable;
@@ -53,10 +38,10 @@ struct UnkHandleList_l1991c4 {
         return nullptr;
     }
 
-    void PushBack(const UnkHandleRef_l1991c4& handle) {
+    void PushBack(const UnkHeldRef_ld59994& handle) {
         void* mem = list.allocator->Allocate(sizeof(UnkHandleNode_l1991c4), 8, list.flags);
         if (mem)
-            list.PushBack(new (mem) UnkHandleNode_l1991c4(handle.p));
+            list.PushBack(new (mem) UnkHandleNode_l1991c4(handle.handle));
     }
 };
 static_assert(sizeof(UnkHandleList_l1991c4) == 0x30, "layout");
@@ -95,10 +80,10 @@ void fn_71011991c4(void* gui, base::reflection::ReflectedObject* entity) {
     if (self->current && KeepsPending(self->current)) {
         if (self->pending.Find(target))
             return;
-        UnkHandleRef_l1991c4 handle(fn_7100d78378(target));
+        UnkHeldRef_ld59994 handle(fn_7100d78378(target));
         self->pending.PushBack(handle);
     } else {
-        UnkHandleRef_l1991c4 handle(fn_7100d78378(target));
+        UnkHeldRef_ld59994 handle(fn_7100d78378(target));
         self->tracked.PushBack(handle);
     }
 }

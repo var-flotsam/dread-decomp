@@ -5,23 +5,27 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/UnkResKey.h"
+#include "base/global/CRntSmallDictionary.h"
 #include "types.h"
 using base::UnkStrIdMember;
-struct UnkResIdTable {  // the head of a larger object
-    base::core::CAsset** refs;
-    UnkStrIdMember* ids;
-    u32 count;
-};
-static inline void Clear(UnkResIdTable* self) {
-    if (self->ids && self->count)
+
+struct UnkResIdTable;
+
+static inline void Clear(base::global::CRntSmallDictionary<UnkStrIdMember, UnkResRef>* self) {
+    if (self->keys && self->count)
         for (u64 i = 0; i < self->count; ++i)
-            self->ids[i].~UnkStrIdMember();
-    if (self->refs && self->count)
+            self->keys[i].~UnkStrIdMember();
+    if (self->values && self->count)
         for (u64 i = 0; i < self->count; ++i)
-            if (base::core::CAsset* p = self->refs[i])
+            if (base::core::CAsset* p = self->values[i].ptr)
                 if (--p->ref_count == 0)
                     fn_710001737c(p);
     self->count = 0;
 }
-void fn_7100eb346c(UnkResIdTable* self) { Clear(self); }
-void fn_71011ac8e8(UnkResIdTable* self) { Clear(self); }
+
+void fn_7100eb346c(UnkResIdTable* self) {
+    Clear(reinterpret_cast<base::global::CRntSmallDictionary<UnkStrIdMember, UnkResRef>*>(self));
+}
+void fn_71011ac8e8(UnkResIdTable* self) {
+    Clear(reinterpret_cast<base::global::CRntSmallDictionary<UnkStrIdMember, UnkResRef>*>(self));
+}

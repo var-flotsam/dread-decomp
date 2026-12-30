@@ -2,13 +2,12 @@
 // the owner's navigation follows a record of kind 2 or 4, resets the owner's animation channels and hands
 // the navigation a parameter block of that kind.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include <atomic>
-
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/math/Vector3.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAIComponent.h"
+#include "game/UnkCountedObject_7100774318.h"
 #include "game/UnkTU2702Component.h"
 #include "game/UnkTU2702ComponentVtbl.h"
 #include "game/UnkTU2702NavOptions.h"
@@ -22,16 +21,9 @@
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
-// The counted handle target through which the navigation holds it; the object is at +0x10.
-struct UnkTU2702NavTarget : base::RefCounted {
-    std::atomic<UnkTU2702NavState*> object;
-
-    UnkTU2702NavState* Get() const { return object.load(std::memory_order_relaxed); }
-};
-
-// The handle target of what the navigation follows, or null.
-static inline UnkTU2702NavTarget* CurrentTarget(UnkNavigation* navigation) {
-    UnkTU2702NavTarget** slot = static_cast<UnkTU2702NavTarget**>(navigation->field_0xb0);
+// The counted handle target through which the navigation holds what it follows, or null; the object is at +0x10.
+static inline UnkCountedObject_7100774318<UnkTU2702NavState>* CurrentTarget(UnkNavigation* navigation) {
+    auto** slot = static_cast<UnkCountedObject_7100774318<UnkTU2702NavState>**>(navigation->field_0xb0);
     return slot ? *slot : nullptr;
 }
 
@@ -42,7 +34,7 @@ void fn_71011113d8(UnkTU2702Component* self) {
         return;
     }
     self->field_0x14688 = false;
-    UnkTU2702NavTarget* target = CurrentTarget(navigation);
+    UnkCountedObject_7100774318<UnkTU2702NavState>* target = CurrentTarget(navigation);
     if (target == nullptr || (target->Get()->kind != 2 && target->Get()->kind != 4)) {
         return;
     }

@@ -7,6 +7,7 @@
 #include "base/tunable/CTunable.h"
 #include "game/SetGraphicsSlotPointer.h"
 #include "game/UnkBindList_b0237.h"
+#include "game/UnkBlendStack.h"
 #include "game/UnkRect_l1da260.h"
 #include "game/UnkTU177.h"
 #include "game/UnkTU179.h"
@@ -91,16 +92,19 @@ struct __attribute__((packed)) UnkRect24_b0237 {
     u64 a, b, c;
 };
 
-struct UnkFlags_b0237 {
-    u64 a, b, c;
-    u16 flags;
-    UnkFlags_b0237(u8 x, u8 y) {
-        b = 0;
-        c = 0;
-        a = 0;
-        flags = static_cast<u16>(x | (y << 8));
-    }
-};
+// A blend state with all but its two flags zero.
+static inline UnkBlendState MakeState(bool enable, u8 field_0x19) {
+    UnkBlendState state;
+    state.field_0x0 = 0;
+    state.field_0x4 = 0;
+    state.field_0x8 = 0;
+    state.mode = 0;
+    state.field_0x10 = 0;
+    state.field_0x14 = 0;
+    state.enable = enable;
+    state.field_0x19 = field_0x19;
+    return state;
+}
 
 struct UnkRenderOwner_l1da83c;
 
@@ -246,8 +250,8 @@ void fn_71001da83c(UnkRenderOwner_l1da83c* self, bool a, bool b, u32* values, f3
     fn_71001d0c84(self->target, self->field_0x30, self->field_0x38, -1, -1);
     fn_71001d1880(self->target, self->field_0xd0, self->field_0xd8, 1);
     fn_71001d1c50(self->target, self->field_0xe0, self->field_0xe8);
-    UnkFlags_b0237 flags(0, 1);
-    PushStencilStateAndApply(&flags);
+    UnkBlendState state = MakeState(false, 1);
+    PushStencilStateAndApply(reinterpret_cast<UnkFlags_b0237*>(&state));
     fn_71001cb604(self->target, 0, nullptr, nullptr, nullptr, nullptr);
     fn_71001cdd6c(self->target, g_unk_716e596078);
     fn_71001da260(reinterpret_cast<UnkRenderOwner_l1da260*>(self));

@@ -5,56 +5,49 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/NamedValues.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "game/UnkKeyNode_b0250.h"
 #include "game/UnkTU39.h"
 
 using base::DeferredCallback;
 using base::DeferredSet;
 using base::global::CStrId;
 
-struct UnkKeyList_b0250_ovb0250 {
-    void** vtable;
-    u32 count;
-    UnkKeyNode_b0250* head;
-    UnkKeyNode_b0250* tail;
-    base::IAllocator* allocator;
-    u32 tag;
-    DeferredSet<DeferredCallback<f32>> on_change;  // 0x30
-};
-
 void MoveConstructFloatCallbackSet(DeferredSet<DeferredCallback<f32>>* self, DeferredSet<DeferredCallback<f32>>* other);
 
 void fn_710002f588(void* dst, const void* src) {
-    UnkKeyList_b0250_ovb0250* self = static_cast<UnkKeyList_b0250_ovb0250*>(dst);
-    const UnkKeyList_b0250_ovb0250* other = static_cast<const UnkKeyList_b0250_ovb0250*>(src);
+    base::NamedValues* self = static_cast<base::NamedValues*>(dst);
+    const base::NamedValues* other = static_cast<const base::NamedValues*>(src);
     self->count = 0;
-    self->vtable = &g_unk_7101a1a090[2];
-    self->head = nullptr;
-    self->tail = nullptr;
+    *reinterpret_cast<void***>(self) = &g_unk_7101a1a090[2];
+    self->first = nullptr;
+    self->last = nullptr;
     self->allocator = other->allocator;
-    self->tag = other->tag;
-    for (const UnkKeyNode_b0250* n = other->head; n; n = n->next) {
-        void* mem = self->allocator->Allocate(sizeof(UnkKeyNode_b0250), 8, self->tag);
+    self->flags = other->flags;
+    for (const base::NamedValues::Entry* n = other->first; n; n = n->next) {
+        void* mem = self->allocator->Allocate(sizeof(base::NamedValues::Entry), 8, self->flags);
         if (!mem)
             continue;
-        UnkKeyNode_b0250* node = new (mem) UnkKeyNode_b0250(n);
+        auto* node = static_cast<base::NamedValues::Entry*>(mem);
+        new (&node->name) CStrId(n->name);
+        node->value = n->value;
+        node->next = nullptr;
         u32 new_count;
         if (self->count == 0) {
-            self->head = node;
-            self->tail = node;
+            self->first = node;
+            self->last = node;
             new_count = 1;
         } else {
-            UnkKeyNode_b0250* last = self->tail;
+            base::NamedValues::Entry* last = self->last;
             last->next = node;
             node->next = nullptr;
-            self->tail = node;
+            self->last = node;
             new_count = self->count + 1;
         }
         self->count = new_count;
     }
-    MoveConstructFloatCallbackSet(&self->on_change, const_cast<DeferredSet<DeferredCallback<f32>>*>(&other->on_change));
+    MoveConstructFloatCallbackSet(&self->callbacks, const_cast<DeferredSet<DeferredCallback<f32>>*>(&other->callbacks));
 }

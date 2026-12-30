@@ -1,6 +1,7 @@
 // Unit 2626: plays a voice stream on the player, unless one for the same file path is known already (then
 // that handle is returned).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkPathId_lfa6ad0.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -17,16 +18,11 @@ using base::global::CStrId;
 struct UnkStream_lfcd380;
 
 // As fn_7100fcd380.cpp declares it: a file-path id returned in memory.
-struct UnkPathId_lfcd380 {
-    base::global::FilePathStrIdBase id;
-    explicit UnkPathId_lfcd380(const CRntString& str) { fn_710001a270(&id, str, true); }
-    UnkPathId_lfcd380(const UnkPathId_lfcd380& other);
-};
-UnkPathId_lfcd380 fn_7100fcd380(UnkStream_lfcd380* self, bool localized);
+UnkPathId_lfa6ad0 fn_7100fcd380(UnkStream_lfcd380* self, bool localized);
 
 // The returned id, released when done with.
 struct UnkPathHolder_lfcdf00 {
-    UnkPathId_lfcd380 path;
+    UnkPathId_lfa6ad0 path;
     ~UnkPathHolder_lfcdf00() { Id().~CFilePathStrId(); }
     CFilePathStrId& Id() { return reinterpret_cast<CFilePathStrId&>(path.id); }
 };
