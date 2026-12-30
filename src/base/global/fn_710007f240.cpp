@@ -12,25 +12,26 @@ struct UnkStringBuffer {
     u32 length;
 };
 
-// Inlined: strcmp that accepts null pointers. Null and "" sort after any other string.
-inline int UnkSafeStrcmp(const char* a, const char* b) {
+// Orders null and empty strings after all others.
+static inline s32 Compare(const char* a, const char* b) {
+    if (a == b)
+        return 0;
     bool a_empty = !a || !*a;
     bool b_empty = !b || !*b;
-    if (a_empty || b_empty)
-        return a_empty ? !(a_empty && b_empty) : -1;
+    if (a_empty && b_empty)
+        return 0;
+    if (a_empty)
+        return 1;
+    if (b_empty)
+        return -1;
     return strcmp(a, b);
 }
 
 }  // namespace base::global
 
-// NON_MATCHING(minor): the original computes the empty-string result with a select before
-// testing `a_empty || b_empty` (tbnz) and shares the final `!= 0` with the equal-pointer case;
-// we branch first (cmp #1, b.eq) and return directly. Same blocks and calls otherwise.
 bool StringBuffer_Differs(char* buffer, const char* str) {
     auto* self = reinterpret_cast<base::global::UnkStringBuffer*>(buffer);
-    if (self->length != (u32)(str ? strlen(str) : 0))
+    if (self->length != (str ? (u32)strlen(str) : 0))
         return true;
-    if (self->str == str)
-        return false;
-    return base::global::UnkSafeStrcmp(self->str, str) != 0;
+    return base::global::Compare(self->str, str) != 0;
 }

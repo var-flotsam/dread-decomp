@@ -16,18 +16,14 @@ struct UnkEmmyAI_551470 {
     u8 flag;
 };
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_7100551470(UnkEmmyAI_551470* self) {
-    bool tracked = false;
-    u32 mode = 0;
-    if (self->owner->field_0x218) {
-        mode = fn_71010cc3a4(self->owner->field_0x218);
-        if (self->owner->field_0x218)
-            tracked = fn_7100979ef0(self->owner->field_0x218);
+    const bool inMode4 = self->owner->field_0x218 ? fn_71010cc3a4(self->owner->field_0x218) == 4 : false;
+    const bool tracked = self->owner->field_0x218 ? fn_7100979ef0(self->owner->field_0x218) : false;
+    if (!inMode4) {
+        const bool idle = !fn_710002fb70(self->timer) && !self->flag;
+        const bool rejected = tracked || idle;
+        if (!rejected)
+            return true;
     }
-    if (mode == 4)
-        return false;
-    bool timerRunning = fn_710002fb70(self->timer);
-    bool flagClear = !timerRunning && self->flag == 0;
-    return !(tracked || flagClear);
+    return false;
 }
