@@ -5,6 +5,7 @@
 // placeholders.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkGuiS7.h"
+#include "game/UnkBoundFunction.h"
 
 using namespace unk_gui;
 
@@ -21,7 +22,7 @@ struct UnkResults_7100b94320 {
     virtual void vf_0x48();
     UnkOwner* owner;
     u8 unk_0x10[0x20];
-    UnkGuiObj* composition;
+    UnkGuiDisplayObjectContainer* composition;
     UnkGuiObj* title;
     UnkGuiObj* time;
     UnkGuiObj* time_diff;
@@ -44,18 +45,31 @@ struct UnkResults_7100b94320 {
     }
 };
 
-// NON_MATCHING(minor): the five calls after the lookup load the composition through the slot's
-// address kept in a register (x22, from the pre-indexed stores that set it); ours addresses it
-// from the object. Same behaviour.
+// The child the composition names as the one that takes its buttons.
+static inline UnkGuiObj* FindButton(UnkGuiDisplayObjectContainer* container) {
+    return fn_71011d9508(container, &container->field_0x190);
+}
+
+extern char g_unk_7101aa03d0[];  // the vtable of a bound handler's callable
+
+// Has `button` call the screen's vf_0x48 for the input `id`, when there is a button.
+static inline void BindInput(UnkGuiObj* button, const s32& id, UnkResults_7100b94320* screen) {
+    if (button)
+        fn_7100b95760(button, &id,
+                      UnkBoundFunction<g_unk_7101aa03d0, void (UnkResults_7100b94320::*)(), UnkResults_7100b94320>(
+                          &UnkResults_7100b94320::vf_0x48, screen)
+                          .As<std::function<void()>>(),
+                      nullptr, 2);
+}
+
 void fn_7100b94320(UnkResults_7100b94320* self) {
     UnkGuiRoot* root = g_unk_717271e8f8;
     self->composition = fn_71011b69d8(root, CRntString("bossrushresults")).Get();
-    UnkGuiObj*& composition = self->composition;
-    fn_71011d968c(g_unk_717271e8f8->root_object, composition);
-    fn_71011cdce8(composition, 1);
-    fn_71011cf2a4(composition, 1);
-    fn_71011cde44(composition, 2);
-    fn_71011b6bbc(g_unk_717271e8f8, composition, false);
+    fn_71011d968c(g_unk_717271e8f8->root_object, self->composition);
+    fn_71011cdce8(self->composition, 1);
+    fn_71011cf2a4(self->composition, 1);
+    fn_71011cde44(self->composition, 2);
+    fn_71011b6bbc(g_unk_717271e8f8, self->composition, false);
 
     bool survival = self->owner->mode->survival;
     self->title = self->Find("RushTittle", fn_71011e8dfc);
@@ -103,19 +117,13 @@ void fn_7100b94320(UnkResults_7100b94320* self) {
     if (survival) {
         self->field_0x94 = 0;
         self->field_0x98 = -1.0f;
-        UnkGuiObj* button = fn_71011d9508(self->composition, &self->composition->field_0x190);
-        s32 id = 0x11;
-        if (button)
-            fn_7100b95760(button, &id, std::bind(&UnkResults_7100b94320::vf_0x48, self), nullptr, 2);
+        BindInput(FindButton(self->composition), 0x11, self);
     } else {
         self->field_0x94 = -1;
         fn_71011cdc30(self->accept, false);
         UnkGuiObj* quit = self->Find("Quit", fn_71011e8dfc);
         fn_71011ec424(quit, CRntString("#GUI_GENERAL_LABEL_BACK"));
         fn_71011cdce8(quit, 1);
-        UnkGuiObj* button = fn_71011d9508(composition, &composition->field_0x190);
-        s32 id = 0x12;
-        if (button)
-            fn_7100b95760(button, &id, std::bind(&UnkResults_7100b94320::vf_0x48, self), nullptr, 2);
+        BindInput(FindButton(self->composition), 0x12, self);
     }
 }
