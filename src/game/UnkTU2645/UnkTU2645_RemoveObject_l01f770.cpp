@@ -1,37 +1,17 @@
 // Unit 2645: removes the entry whose weak handle points at an object from a list of weak handles
 // with a parallel key array (swap with the last entry).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "game/UnkSerialSlot.h"
+#include "game/UnkSerialRef_710101f680.h"
 #include "types.h"
-
-struct UnkWeakEntry_l01f770 {
-    UnkSerialSlot* ref;
-    s64 serial;
-
-    void* Get() const {
-        return ref && (ref->serial == serial) & (serial != -1) ? ref->object : nullptr;
-    }
-};
-
-struct UnkEntryIter_l01f770 {
-    UnkWeakEntry_l01f770* entry;
-
-    UnkWeakEntry_l01f770& operator*() const { return *entry; }
-    UnkEntryIter_l01f770& operator++() {
-        ++entry;
-        return *this;
-    }
-    bool operator!=(const UnkEntryIter_l01f770& other) const { return entry != other.entry; }
-};
 
 struct UnkWeakList_l01f770 {
     u8 pad_0x0[0x8];
-    UnkWeakEntry_l01f770* entries;
+    UnkSerialRef_710101f680* entries;
     u64* keys;
     u32 count;
 
-    UnkEntryIter_l01f770 begin() { return {entries}; }
-    UnkEntryIter_l01f770 end() { return {entries + count}; }
+    UnkSerialRefPointer_710101f680 begin() { return {entries}; }
+    UnkSerialRefPointer_710101f680 end() { return {entries + count}; }
 
     // Moves the last entry into the place of the erased one.
     void EraseAt(u32 index) {
@@ -59,9 +39,9 @@ struct UnkWeakList_l01f770 {
     }
 
     void RemoveObject(void* object) {
-        for (UnkEntryIter_l01f770 it = begin(); it != end(); ++it) {
+        for (UnkSerialRefPointer_710101f680 it = begin(); it != end(); ++it) {
             if ((*it).Get() == object) {
-                Remove(keys[static_cast<u32>(it.entry - entries)]);
+                Remove(keys[static_cast<u32>(it.pointer - entries)]);
                 return;
             }
         }

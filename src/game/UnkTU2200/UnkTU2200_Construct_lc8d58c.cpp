@@ -2,35 +2,15 @@
 // empty id array and an empty id map (step 10, flags 0xe) and a number of -1.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
-#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "game/UnkCutSceneRecord_lc8bec8.h"
+#include "game/UnkElemA0_b42a3.h"
 #include "types.h"
 
 #include <new>
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-
-using UnkIdArray_b239 = base::global::CRntSmallDictionary<CStrId, u32>;
-
-struct UnkElemA0_b42a3 {
-    CStrId field_0x0;
-    CFilePathStrId field_0x8;
-    CStrId field_0x10;
-    CStrId field_0x18;
-    u16 field_0x20;
-    u32 field_0x24;
-    UnkIdArray_b239 field_0x28;
-    u64 field_0x50;
-    CStrId field_0x58;
-    CStrId field_0x60;
-    u32 field_0x68;
-    UnkCutSceneRecordArrays_lc8bec8 field_0x70;
-    CFilePathStrId field_0x98;
-};
-static_assert(sizeof(UnkElemA0_b42a3) == 0xa0, "UnkElemA0_b42a3 layout");
 
 // An empty id, creating the pool first when there is none.
 static inline void MakeEmpty(CStrId* id) {

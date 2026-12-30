@@ -6,40 +6,14 @@
 #include "base/UnkNoArg.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
-#include "base/spatial/UnkPolygon2D.h"
+#include "game/UnkEdgePair_l2a554c.h"
 #include "game/UnkTU365.h"
 #include "types.h"
 
 using base::math::CVector2D;
 
-struct UnkNavPolygon_l2a554c {
-    UnkPolygonVertex* vertices;
-    u32 count;
-
-    UnkSegment2D Edge(u32 i) const {
-        return UnkSegment2D(vertices[i].pos, count - 1 == i ? vertices[0].pos : vertices[i + 1].pos);
-    }
-};
-
-inline const CVector2D& EndOf_l2a554c(const UnkSegment2D& segment) {
-    return segment.end;
-}
-
-// One side of a portal: an edge of a polygon, or a free point when there is no polygon.
-struct UnkNavPortal_l2a554c {
-    UnkNavPolygon_l2a554c* polygon_a;
-    u32 edge_a;
-    UnkNavPolygon_l2a554c* polygon_b;
-    u32 edge_b;
-    CVector2D point_a;
-    CVector2D point_b;
-
-    CVector2D PointA() const { return polygon_a ? EndOf_l2a554c(polygon_a->Edge(edge_a)) : point_a; }
-    CVector2D PointB() const { return polygon_b ? EndOf_l2a554c(polygon_b->Edge(edge_b)) : point_b; }
-};
-
 // A portal in the generator's list.
-struct UnkPortalNode_l2a4e74 : UnkNavPortal_l2a554c {
+struct UnkPortalNode_l2a4e74 : UnkEdgePair_l2a554c {
     UnkPortalNode_l2a4e74* next;  // 0x30
 };
 static_assert(__builtin_offsetof(UnkPortalNode_l2a4e74, next) == 0x30, "UnkPortalNode_l2a4e74 layout");
@@ -48,6 +22,11 @@ struct UnkPortalList_l2a4e74 {
     u8 pad_0x0[0x10];
     UnkPortalNode_l2a4e74* head;  // 0x10
 };
+
+static inline bool PairsJoin_l2a4e74(const UnkEdgePair_l2a554c* a, const UnkEdgePair_l2a554c* b) {
+    return fn_71002a554c(reinterpret_cast<const UnkNavPortal_l2a554c*>(a),
+                         reinterpret_cast<const UnkNavPortal_l2a554c*>(b));
+}
 
 // Whether v lies within a unit of target.
 inline bool Within_l2a4e74(f32 v, f32 target) {
@@ -107,16 +86,16 @@ inline f32 SideAngle_l2a4e74(const UnkSegment2D& segment, const UnkVec2Result& n
 }
 
 // NON_MATCHING(minor): w9 and w10, and s11 and s12, are swapped where the next edge's angle is worked out before the loop.
-UnkPortalNode_l2a4e74* fn_71002a4e74(UnkNoArg, const UnkNavPolygon_l2a554c* polygon, u32 edge,
+UnkPortalNode_l2a4e74* fn_71002a4e74(UnkNoArg, const UnkPolygon_l2a554c* polygon, u32 edge,
                                      u32 next_edge, const CVector2D* from, const CVector2D* to,
-                                     const UnkPortalList_l2a4e74* portals, const UnkNavPortal_l2a554c* exclude, bool) {
+                                     const UnkPortalList_l2a4e74* portals, const UnkEdgePair_l2a554c* exclude, bool) {
     UnkPortalNode_l2a4e74* best = nullptr;
     if (polygon) {
         UnkSegment2D segment(*from, EndOf_l2a554c(polygon->Edge(edge)));
         UnkVec2Result normal = fn_7100125e78(&segment);
         f32 best_angle = TurnAngle_l2a4e74(segment, normal, [&] { return EndOf_l2a554c(polygon->Edge(next_edge)); });
         for (UnkPortalNode_l2a4e74* node = portals->head; node; node = node->next) {
-            if (exclude && fn_71002a554c(exclude, node))
+            if (exclude && PairsJoin_l2a4e74(exclude, node))
                 continue;
             if (node->polygon_a == polygon && node->edge_a == edge) {
                 UnkVec2Result normal = fn_7100125e78(&segment);
@@ -137,7 +116,7 @@ UnkPortalNode_l2a4e74* fn_71002a4e74(UnkNoArg, const UnkNavPolygon_l2a554c* poly
     } else {
         f32 best_angle = 3.4028235e38f;
         for (UnkPortalNode_l2a4e74* node = portals->head; node; node = node->next) {
-            if (exclude && fn_71002a554c(exclude, node))
+            if (exclude && PairsJoin_l2a4e74(exclude, node))
                 continue;
             UnkSegment2D segment(*from, *to);
             if (IsNear_l2a4e74(node->PointA(), *to)) {

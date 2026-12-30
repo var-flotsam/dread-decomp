@@ -16,6 +16,7 @@
 #include "game/UnkPath442.h"
 #include "game/UnkTU363.h"
 #include "game/navmesh/CNavMesh.h"
+#include "game/navmesh/UnkNavMeshCell_0x70.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -91,28 +92,12 @@ struct UnkEmmyAI_l550644 {
     UnkPath442 path;  // 0x68
 };
 
-// A side's edge: its length and direction.
-struct UnkEdge_l550644 {
-    u8 pad_0x0[0x8];
-    f32 length;           // 0x8
-    CVector2D direction;  // 0xc
-};
-
-struct UnkMeshCell_l550644 {
-    u8 data[0x70];
-
-    UnkNavMeshCell* Get() { return reinterpret_cast<UnkNavMeshCell*>(this); }
-    const UnkEdge_l550644* Edge(const u8& side) {
-        return reinterpret_cast<const UnkEdge_l550644*>(fn_71002afbe4(Get(), &side));
-    }
-};
-
 struct UnkMesh_l550644 {
     u8 pad_0x0[0x290];
-    UnkMeshCell_l550644* cells;  // 0x290
+    UnkNavMeshCell_0x70* cells;  // 0x290
 
     UnkNavMesh* Get() { return reinterpret_cast<UnkNavMesh*>(this); }
-    UnkMeshCell_l550644* Cell(u16 id) { return &cells[id]; }
+    UnkNavMeshCell_0x70* Cell(u16 id) { return &cells[id]; }
 };
 
 // Where a walk along the sides ends, and how long it is.
@@ -147,8 +132,8 @@ static inline UnkWalk_l550644 WalkSides(UnkMesh_l550644* mesh, const UnkNavMeshH
                                         const CVector2D& widths, Step step) {
     UnkWalk_l550644 walk;
     if (from.IsValid()) {
-        UnkMeshCell_l550644* cell = mesh->Cell(from.cell);
-        const UnkEdge_l550644* edge = cell->Edge(from.side);
+        UnkNavMeshCell_0x70* cell = mesh->Cell(from.cell);
+        const UnkNavMeshEdge_71002afbe4* edge = cell->Edge(from.side);
         UnkNavMeshSideSegment segment;
         segment = {{0.0f, 0.0f}, {0.0f, 0.0f}, -1.0f};
         fn_71002afea8(cell->Get(), &from.side, &segment);
@@ -167,8 +152,8 @@ static inline UnkWalk_l550644 WalkSides(UnkMesh_l550644* mesh, const UnkNavMeshH
                 u8 next_side = 0xff;
                 if (!fn_710027c460(mesh->Get(), walk.cell, walk.side, forward, &widths, 0, &next_cell, &next_side))
                     break;
-                UnkMeshCell_l550644* next = mesh->Cell(next_cell);
-                const UnkEdge_l550644* next_edge = next->Edge(next_side);
+                UnkNavMeshCell_0x70* next = mesh->Cell(next_cell);
+                const UnkNavMeshEdge_71002afbe4* next_edge = next->Edge(next_side);
                 if (!step(next_edge))
                     break;
                 next_segment = {{0.0f, 0.0f}, {0.0f, 0.0f}, -1.0f};
@@ -234,21 +219,21 @@ bool fn_7100550644(UnkEmmyAI_l550644* self, f32* distance, bool) {
     {
         UnkNavMeshHit hit(entry, &movement->position);
         UnkMesh_l550644* mesh = reinterpret_cast<UnkMesh_l550644*>(NavMeshManager()->navmesh);
-        UnkMeshCell_l550644* cell =
-            reinterpret_cast<UnkMeshCell_l550644*>(fn_710027a328(mesh->Get(), *reinterpret_cast<const u16*>(entry)));
+        UnkNavMeshCell_0x70* cell =
+            reinterpret_cast<UnkNavMeshCell_0x70*>(fn_710027a328(mesh->Get(), *reinterpret_cast<const u16*>(entry)));
         UnkNavMeshSideSegment side;
         side = {{0.0f, 0.0f}, {0.0f, 0.0f}, -1.0f};
         fn_71002afea8(cell->Get(), &hit.side, &side);
-        const UnkEdge_l550644* edge = cell->Edge(hit.side);
+        const UnkNavMeshEdge_71002afbe4* edge = cell->Edge(hit.side);
         const f32 t = Dot(hit.point - side.start, edge->direction) / edge->length;
         const bool forward = Dot(edge->direction, facing) > 0.0f;
         UnkWalk_l550644 walk_ahead =
-            WalkSides(mesh, hit, t, forward, CVector2D{42.0f, 42.0f}, [edge](const UnkEdge_l550644* next) {
+            WalkSides(mesh, hit, t, forward, CVector2D{42.0f, 42.0f}, [edge](const UnkNavMeshEdge_71002afbe4* next) {
                 return Dot(next->direction, edge->direction) > 0.99f;
             });
         ahead = walk_ahead.length;
         UnkWalk_l550644 walk_behind =
-            WalkSides(mesh, hit, t, !forward, CVector2D{42.0f, 42.0f}, [edge](const UnkEdge_l550644* next) {
+            WalkSides(mesh, hit, t, !forward, CVector2D{42.0f, 42.0f}, [edge](const UnkNavMeshEdge_71002afbe4* next) {
                 return Dot(next->direction, edge->direction) > 0.99f;
             });
         behind = walk_behind.length;

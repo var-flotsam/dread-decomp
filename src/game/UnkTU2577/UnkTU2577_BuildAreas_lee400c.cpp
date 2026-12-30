@@ -8,22 +8,12 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkSubAreaRecord_0x188.h"
 #include "game/UnkTU2577.h"
-#include "game/UnkTU2611.h"
 #include "types.h"
 
 using base::global::CRntVector;
 using base::global::CStrId;
-
-struct UnkSubAreaRecord_0x188 {
-    u8 data[0x188];
-    UnkSubAreaRecord_0x188() { fn_7100fa99bc(reinterpret_cast<UnkGeneratorRecord_ovb0120*>(this)); }
-    UnkSubAreaRecord_0x188(UnkSubAreaRecord_0x188&& other) {
-        fn_7100fab18c(reinterpret_cast<UnkGeneratorRecord_ovb0120*>(this),
-                      reinterpret_cast<UnkGeneratorRecord_ovb0120*>(&other));
-    }
-    ~UnkSubAreaRecord_0x188() { fn_7100faa3d8(this); }
-};
 
 struct UnkIdEntry_7100fb534c;
 struct UnkIdEntries_7100fb534c;
