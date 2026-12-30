@@ -1683,7 +1683,7 @@ address,size,name,name_source,subsystem,status
 0x7100e5c454,24,fn_7100e5c454,unknown,engine/reflection?,O
 0x7100e5c46c,224,fn_7100e5c46c,unknown,engine/reflection?,O
 0x7100e5c54c,240,fn_7100e5c54c,unknown,engine/reflection?,O
-0x7100e5c63c,224,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TOccludedIcons>>::refl_Equals",reflection,engine/reflection,m
+0x7100e5c63c,224,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TOccludedIcons>>::refl_Equals",reflection,engine/reflection,O
 0x7100e5c71c,8,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TOccludedIcons>>::refl_Hash",reflection,engine/reflection,O
 0x7100e5c724,12,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TOccludedIcons>>::refl_TypeOf",reflection,engine/reflection,O
 0x7100e5c730,8,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TOccludedIcons>>::refl_Construct",reflection,engine/reflection,O

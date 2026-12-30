@@ -4623,7 +4623,7 @@ address,size,name,name_source,subsystem,status
 0x7100c91ed0,88,fn_7100c91ed0,unknown,unknown,O
 0x7100c91f28,16,fn_7100c91f28,unknown,unknown,O
 0x7100c91f38,16,fn_7100c91f38,unknown,unknown,O
-0x7100c91f48,260,fn_7100c91f48,unknown,unknown,m
+0x7100c91f48,260,fn_7100c91f48,unknown,unknown,O
 0x7100c9204c,16,fn_7100c9204c,unknown,unknown,O
 0x7100c9205c,36,fn_7100c9205c,unknown,unknown,O
 0x7100c92080,208,fn_7100c92080,unknown,game/cutscene?,O
