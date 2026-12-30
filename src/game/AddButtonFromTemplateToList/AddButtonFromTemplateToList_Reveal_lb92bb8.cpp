@@ -78,18 +78,22 @@ static inline void BringIn(UnkGuiDisplayObject*& object) {
     fn_71011ce208(object, 0.2f);
 }
 
+// Plays the step's sound and moves on to the next one.
+static inline void FinishStep(UnkReveal_lb92bb8* self) {
+    fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f0228), self->owner);
+    self->step++;
+}
+
 // Steps 0 and 1: once the delay has passed, the step's object comes in.
 static inline void RevealItem(UnkReveal_lb92bb8* self, UnkGuiDisplayObject*& object, f32 delay, f32 dt) {
     self->timer += dt;
     if (self->timer > delay) {
         self->timer = 0.0f;
         BringIn(object);
-        fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f0228), self->owner);
-        self->step++;
+        FinishStep(self);
     }
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100b92bb8(UnkReveal_lb92bb8* self, f32 dt) {
     switch (self->step) {
     case 0:
@@ -112,8 +116,9 @@ void fn_7100b92bb8(UnkReveal_lb92bb8* self, f32 dt) {
                 unk_gui::fn_7100eb7358(&self->text, 1, 0);
                 fn_71011cfba8(self->label, self->text.value);
             }
+            const bool alternate = self->alternate;
             fn_7100fc9d78(g_unk_717275c380,
-                          reinterpret_cast<UnkStateKey*>(self->alternate ? &g_unk_71729f0278 : &g_unk_71729f0228),
+                          reinterpret_cast<UnkStateKey*>(alternate ? &g_unk_71729f0278 : &g_unk_71729f0228),
                           self->owner);
             self->step = -1;
         }

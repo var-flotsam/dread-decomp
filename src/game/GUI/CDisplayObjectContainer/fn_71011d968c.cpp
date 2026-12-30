@@ -18,19 +18,18 @@ struct UnkGuiContainer_l1d968c : UnkGuiDisplayObject {
 static_assert(__builtin_offsetof(UnkGuiContainer_l1d968c, children) == 0x1c0, "layout");
 
 static inline UnkGuiDisplayObject* FindChild(UnkGuiContainer_l1d968c* self, const base::global::CStrId& id) {
+    UnkGuiDisplayObject* found = nullptr;
     UnkChildList_l1d968c::Node* n = self->children.head;
-    if (!n)
-        return nullptr;
-    UnkGuiDisplayObject* found;
-    do {
+    while (n) {
+        if (found)
+            break;
         UnkGuiDisplayObject* child = reinterpret_cast<UnkGuiDisplayObject*>(n->value);
-        n = n->next;
         found = child->field_0x130 == id ? child : nullptr;
-    } while (n && !found);
+        n = n->next;
+    }
     return found;
 }
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_71011d968c(UnkGuiDisplayObject* container, UnkGuiDisplayObject* child) {
     UnkGuiContainer_l1d968c* self = static_cast<UnkGuiContainer_l1d968c*>(container);
     if (FindChild(self, child->field_0x130))

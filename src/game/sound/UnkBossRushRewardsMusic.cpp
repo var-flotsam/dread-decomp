@@ -1,22 +1,19 @@
 // From unit 1734 of tools/tu_map.py (0x7100b91030-0x7100b95bb8, no reflected class; the boss rush
 // screens of src/game_s7/fn_7100b921e0.cpp and fn_7100b94320.cpp are in it): the constructor of the
 // "BOSSRUSHREWARDS" music trigger (its base, src/game/sound/UnkMusicTrigger.cpp's, names a music
-// entry) with a list of three parts that it registers by id.
+// entry) with a state machine and its three states.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "../../game_aca57c/UnkBufferString.h"
-#include "base/UnkNamedRegistry.h"
+#include "base/StateMachine.h"
+#include "base/UnkAddState.h"
 #include "base/global/CRntString.h"
-#include "game/UnkBufferStringPool.h"
-#include "game/UnkTU1691.h"
+#include "game/UnkOnOffCurveArray.h"
 #include "game/UnkTU1734.h"
 #include "game/UnkTU2725.h"
 #include "types.h"
 
 using base::global::CRntString;
-
-using UnkString20 = UnkBufferString<0x20, g_unk_7101a1b5a0>;
 
 // The music trigger base as this file sees it (src/game/sound/UnkMusicTrigger.cpp defines it and its
 // constructor, fn_7101186780): its vtable, the music entry's name and flags.
@@ -30,143 +27,92 @@ struct UnkMusicTriggerBase {
     u64 field_0x48;
 };
 
-struct UnkRewardsPart;
-typedef UnkRewardsPart* UnkRewardsPartPtr __attribute__((aligned(4)));
-
-// The list of parts: up to 16, each registered once per id.
-struct UnkRewardsPartList {
-    char* vtable;
-    void* owner;  // the trigger
-    u64 field_0x10;
-    u64 field_0x18;
-    u32 count;
-    UnkRewardsPartPtr parts[16];  // 0x24
-    u32 field_0xa4;
-    u16 field_0xa8;
-
-    void Add(UnkRewardsPart* part);
-};
-static_assert(sizeof(UnkRewardsPartList) == 0xb0, "UnkRewardsPartList layout");
-
-// A part: its list and id, then (after each class's own words) a description with an empty name,
-// three scales of 1 and a string with inline storage.
-struct UnkRewardsPart {
-    char* vtable;
-    UnkRewardsPartList* owner;
-    s32 id;  // 0x10
-    u64 field_0x18;
-    u64 field_0x20;
-    s32 field_0x28;
-    s32 field_0x2c;
-    u64 field_0x30;
+// The trigger's state machine, at rest.
+struct UnkRewardsMachine : base::StateMachine {  // vtable g_unk_7101a9cdc0
+    UnkRewardsMachine() {
+        owner = nullptr;
+        current = nullptr;
+        previous = nullptr;
+        count = 0;
+        pending = 4;
+        updating = false;
+        field_0xa9 = false;
+    }
+    ~UnkRewardsMachine() override;
 };
 
-// A string (base::global::CRntString's layout) built from the empty literal by fn_710007e704.
-struct UnkRewardsName {
-    alignas(8) u8 unk_0x0[0x30];
+// A screen of the boss rush: a state with an empty argument.
+struct UnkRewardsStateBase : base::State {  // vtable g_unk_7101a9cd68
+    base::reflection::CTypedValue argument;  // 0x18
+    void* composition;                       // 0x30
 
-    UnkRewardsName() { CRntString_ConstructFromCString(reinterpret_cast<base::UnkNamedEntry*>(this), ""); }
+    explicit UnkRewardsStateBase(u32 state_id) {
+        machine = nullptr;
+        argument.data = nullptr;
+        argument.type = nullptr;
+        argument.alloc_flags = 2;
+        argument.by_reference = 1;
+        composition = nullptr;
+        id = state_id;
+    }
+    ~UnkRewardsStateBase() override;
 };
 
-struct UnkRewardsPartDescBody {
-    u64 field_0x0 = 0;
-    u64 field_0x8 = 0;
-    u32 field_0x10 = 0;
-    UnkRewardsName name;  // 0x18
-    u32 field_0x48 = 0;
-    alignas(8) f32 scale[3] = {1.0f, 1.0f, 1.0f};  // 0x50
-    UnkString20 holder;                            // 0x60
-    u32 field_0xc8 = 0;
-    alignas(8) u32 field_0xd0 = 0;
-    u16 field_0xd4 = 1;
+struct UnkRewardsState1 : UnkRewardsStateBase {  // vtable g_unk_7101aa0190
+    void* objects[10] = {};  // 0x38
+    bool field_0x88 = false;
+    s32 step = -1;       // 0x8c
+    f32 timer = 0.0f;    // 0x90
+    UnkRestingOnOffCurve text;  // 0x98
+
+    UnkRewardsState1() : UnkRewardsStateBase(1) {}
+    ~UnkRewardsState1() override;
 };
 
-struct UnkRewardsPartDesc {
-    bool field_0x0;
-    s32 field_0x4;
-    u32 field_0x8;
-    UnkRewardsPartDescBody body;  // 0x10
-};
-static_assert(sizeof(UnkRewardsPartDesc) == 0xe8, "UnkRewardsPartDesc layout");
+struct UnkRewardsState2 : UnkRewardsStateBase {  // vtable g_unk_7101aa01f0
+    void* objects[9] = {};  // 0x38
+    bool field_0x80 = false;
+    s32 step = -1;       // 0x84
+    f32 timer = 0.0f;    // 0x88
+    UnkRestingOnOffCurve text;  // 0x90
 
-template <u32 N>
-struct UnkRewardsPartN : UnkRewardsPart {
-    u64 field_0x38[N];
-    UnkRewardsPartDesc desc;
+    UnkRewardsState2() : UnkRewardsStateBase(2) {}
+    ~UnkRewardsState2() override;
 };
 
-struct UnkRewardsPart3 : UnkRewardsPartN<11> {
-    u16 field_0x178;
-    bool field_0x17a;
+struct UnkRewardsState3 : UnkRewardsStateBase {  // vtable g_unk_7101aa0250
+    void* objects[11] = {};  // 0x38
+    bool field_0x90 = false;
+    s32 step = -1;       // 0x94
+    f32 timer = 0.0f;    // 0x98
+    UnkRestingOnOffCurve text;  // 0xa0
+    u16 field_0x178 = 0;
+    bool field_0x17a = false;
+
+    UnkRewardsState3() : UnkRewardsStateBase(3) {}
+    ~UnkRewardsState3() override;
 };
 
 struct UnkBossRushRewards : UnkMusicTriggerBase {
-    UnkRewardsPartList parts;  // 0x50
-    UnkRewardsPartN<10> part1;  // 0x100
-    UnkRewardsPartN<9> part2;   // 0x270
-    UnkRewardsPart3 part3;      // 0x3d8
+    UnkRewardsMachine machine;  // 0x50
+    UnkRewardsState1 state1;    // 0x100
+    UnkRewardsState2 state2;    // 0x270
+    UnkRewardsState3 state3;    // 0x3d8
 };
-static_assert(__builtin_offsetof(UnkBossRushRewards, part2) == 0x270, "UnkBossRushRewards layout");
-static_assert(__builtin_offsetof(UnkBossRushRewards, part3) == 0x3d8, "UnkBossRushRewards layout");
+static_assert(__builtin_offsetof(UnkBossRushRewards, state2) == 0x270, "UnkBossRushRewards layout");
+static_assert(__builtin_offsetof(UnkBossRushRewards, state3) == 0x3d8, "UnkBossRushRewards layout");
 static_assert(sizeof(UnkBossRushRewards) == 0x558, "UnkBossRushRewards layout");
 
-inline void UnkRewardsPartList::Add(UnkRewardsPart* part) {
-    UnkRewardsPartPtr* end = parts + count;
-    for (UnkRewardsPartPtr* p = parts; p != end; ++p)
-        if ((*p)->id == part->id)
-            return;
-    part->owner = this;
-    *end = part;
-    ++count;
-}
-
-static inline void InitPart(UnkRewardsPart* part, char* vtable, s32 id) {
-    part->field_0x20 = 0;
-    part->owner = nullptr;
-    part->field_0x30 = 0;
-    part->field_0x18 = 0;
-    part->field_0x28 = 2;
-    part->field_0x2c = 1;
-    part->id = id;
-    part->vtable = vtable + 0x10;
-}
-
-static inline void InitDesc(UnkRewardsPartDesc* d) {
-    d->field_0x0 = false;
-    d->field_0x4 = -1;
-    d->field_0x8 = 0;
-    new (&d->body) UnkRewardsPartDescBody;
-}
-
-template <u32 N>
-static inline void InitPartN(UnkRewardsPartN<N>* part, char* vtable, s32 id) {
-    InitPart(part, vtable, id);
-    for (u32 i = 0; i < N; ++i)
-        part->field_0x38[i] = 0;
-    InitDesc(&part->desc);
-}
-
-// NON_MATCHING(minor): the constant stores are scheduled in another order (and the last word of
-// each part's description is not addressed through the description), and the part registration
-// loops keep other registers; the same stores between the same calls, in the same call order.
 void fn_7100b91030(UnkBossRushRewards* self) {
     fn_7101186780(reinterpret_cast<UnkMusicTrigger*>(self));
     self->vtable = g_unk_7101aa00d8 + 0x10;
-    self->parts.vtable = g_unk_7101a9cdc0 + 0x10;
-    self->parts.owner = nullptr;
-    self->parts.field_0x10 = 0;
-    self->parts.field_0x18 = 0;
-    self->parts.count = 0;
-    self->parts.field_0xa4 = 4;
-    self->parts.field_0xa8 = 0;
-    InitPartN(&self->part1, g_unk_7101aa0190, 1);
-    InitPartN(&self->part2, g_unk_7101aa01f0, 2);
-    InitPartN(&self->part3, g_unk_7101aa0250, 3);
-    self->part3.field_0x178 = 0;
-    self->part3.field_0x17a = false;
+    new (&self->machine) UnkRewardsMachine;
+    new (&self->state1) UnkRewardsState1;
+    new (&self->state2) UnkRewardsState2;
+    new (&self->state3) UnkRewardsState3;
     CRntString_AssignCString(&self->name, "BOSSRUSHREWARDS");
-    self->parts.owner = self;
-    self->parts.Add(&self->part1);
-    self->parts.Add(&self->part2);
-    self->parts.Add(&self->part3);
+    self->machine.owner = self;
+    UnkAddState(&self->machine, &self->state1);
+    UnkAddState(&self->machine, &self->state2);
+    UnkAddState(&self->machine, &self->state3);
 }

@@ -3,6 +3,7 @@
 // best time (coloured by sign), and binds the buttons to vf_0x48 and fn_7100b92b3c.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "UnkGuiS7.h"
+#include "game/UnkBoundFunction.h"
 
 using namespace unk_gui;
 
@@ -18,7 +19,7 @@ struct UnkPractice_7100b921e0 {
     virtual void vf_0x40();
     virtual void vf_0x48();
     u8 unk_0x8[0x28];
-    UnkGuiObj* composition;
+    UnkGuiDisplayObjectContainer* composition;
     UnkGuiObj* title;
     UnkGuiObj* time;
     UnkGuiObj* time_diff;
@@ -40,19 +41,39 @@ struct UnkPractice_7100b921e0 {
     void fn_7100b92b3c();
 };
 
-// NON_MATCHING(minor): the colour's copy differs: the original sinks all four member copies
-// below the branch (one address per member), ours only the last. Same behaviour.
+// Colours a label by the difference it shows: even, ahead or behind.
+static inline void SetDiffColor(UnkGuiObj* object, s32 diff) {
+    UnkColor color = [diff]() -> UnkColor {
+        if (diff == 0)
+            return g_unk_7101aa00b8;
+        return diff < 0 ? g_unk_7101aa00a8 : g_unk_7101aa00c8;
+    }();
+    fn_71011cfc24(object, UnkColor(color), 1);
+}
+
+extern char g_unk_7101aa02e0[];  // the vtable of a bound handler's callable
+
+// Has `button` call `method` of the screen for the input `id`, when there is a button.
+static inline void BindInput(UnkGuiObj* button, const s32& id, void (UnkPractice_7100b921e0::*method)(),
+                             UnkPractice_7100b921e0* screen) {
+    if (button)
+        fn_7100b951f4(button, &id,
+                      UnkBoundFunction<g_unk_7101aa02e0, void (UnkPractice_7100b921e0::*)(), UnkPractice_7100b921e0>(
+                          method, screen)
+                          .As<std::function<void()>>(),
+                      nullptr, 2);
+}
+
 void fn_7100b921e0(UnkPractice_7100b921e0* self) {
     UnkGuiRoot* root = g_unk_717271e8f8;
     self->composition = fn_71011b69d8(root, CRntString("bossrushresults")).Get();
-    UnkGuiObj*& composition = self->composition;
-    fn_71011d968c(g_unk_717271e8f8->root_object, composition);
-    fn_71011cdce8(composition, 1);
-    fn_71011cf2a4(composition, 1);
-    fn_71011cde44(composition, 2);
-    fn_71011b6bbc(g_unk_717271e8f8, composition, false);
+    fn_71011d968c(g_unk_717271e8f8->root_object, self->composition);
+    fn_71011cdce8(self->composition, 1);
+    fn_71011cf2a4(self->composition, 1);
+    fn_71011cde44(self->composition, 2);
+    fn_71011b6bbc(g_unk_717271e8f8, self->composition, false);
 
-    self->title = FindChild(composition, "RushTittle", fn_71011e8dfc);
+    self->title = FindChild(self->composition, "RushTittle", fn_71011e8dfc);
     self->times_defeated = self->Find("TimesDefeated", fn_71011e8dfc);
     self->time = self->Find("RushTime", fn_71011e8dfc);
     fn_71011cdce8(self->time, 0);
@@ -101,25 +122,14 @@ void fn_7100b921e0(UnkPractice_7100b921e0* self) {
     if (best != stats->times.End()) {
         s32 diff = (s32)fn_7100dce130(stats) - (s32)*best;
         fn_71011ec468(static_cast<UnkGuiLabel*>(self->stat_value_diff), fn_7100af45b0(diff, 1), false);
-        if (diff == 0)
-            fn_71011cfc24(self->stat_value_diff, UnkColor(g_unk_7101aa00b8), 1);
-        else
-            fn_71011cfc24(self->stat_value_diff, UnkColor(diff < 0 ? g_unk_7101aa00a8 : g_unk_7101aa00c8), 1);
+        SetDiffColor(self->stat_value_diff, diff);
         fn_71011cfba8(self->stat_value_diff, 0.0f);
     } else {
         fn_71011cdc30(self->stat_value_diff, false);
     }
 
-    {
-        s32 id = 0x12;
-        if (UnkGuiObj* c = composition)
-            fn_7100b951f4(c, &id, std::bind(&UnkPractice_7100b921e0::vf_0x48, self), nullptr, 2);
-    }
-    {
-        s32 id = 0x11;
-        if (UnkGuiObj* c = composition)
-            fn_7100b951f4(c, &id, std::bind(&UnkPractice_7100b921e0::fn_7100b92b3c, self), nullptr, 2);
-    }
+    BindInput(self->composition, 0x12, &UnkPractice_7100b921e0::vf_0x48, self);
+    BindInput(self->composition, 0x11, &UnkPractice_7100b921e0::fn_7100b92b3c, self);
     self->field_0x8c = 0;
     self->field_0x90 = -1.0f;
 }
