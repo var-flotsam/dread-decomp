@@ -40,7 +40,10 @@ struct UnkShinesparkContact_l32d2bc;
 struct UnkMorphBallMovement_l9403c4;
 struct UnkLinked_l0dcab0;
 bool fn_710032bd6c(UnkShinespark_l32bd6c* self, const base::math::Vector3* from, base::math::Vector3* out);
-void fn_710032c000(void* self, const void* a, const void* contact, void* out, s64* id);
+struct UnkShinespark_l32c000;
+struct UnkContact_l32c000;
+void fn_710032c000(UnkShinespark_l32c000* self, const base::math::Vector3* pos, const UnkContact_l32c000* contact,
+                   base::math::Vector3* out, u64* action);
 void fn_710032d2bc(UnkShinespark_l32d2bc* self, UnkShinesparkContact_l32d2bc* contact);
 UnkFrostbiteComponent* fn_710032bc90(UnkLinked_l0dcab0* linked);
 bool fn_71010db7f8(UnkPlayerMovementCache* movement, void* out);
@@ -295,7 +298,9 @@ void fn_710032b448(UnkShinesparkSelf_l32b448* self, UnkHits_l32b448* hits) {
     if (found && actor->target) {
         self->field_0x438 = -1;
         Vector3 adjusted(0.0f, 0.0f, 0.0f);
-        fn_710032c000(self, &point, best, &adjusted, &self->field_0x438);
+        fn_710032c000(reinterpret_cast<UnkShinespark_l32c000*>(self), &point,
+                      reinterpret_cast<const UnkContact_l32c000*>(best), &adjusted,
+                      reinterpret_cast<u64*>(&self->field_0x438));
         if (!(NearZero(adjusted.x) && NearZero(adjusted.y) && NearZero(adjusted.z)))
             point = adjusted;
     }

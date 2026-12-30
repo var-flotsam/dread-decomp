@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // GUI::CMapMenuController's unit (1689): the map menu's per-frame input: the jump to the player's area, the
 // pan from the stick and the zoom from the two triggers.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -29,9 +30,9 @@ struct UnkMapMenu_lb3d404;
 struct UnkMapMenuController_ovb0203;
 struct UnkRecordTable_le91018;
 struct UnkKeyHolder_le91018;
-void fn_7100b3dbe0(UnkMapMenuController_ovb0203* self, const base::math::CVector2D* __attribute__((noescape)) pos);
-void fn_7100b444ec(UnkMapMenuController_ovb0203* self, f32* __attribute__((noescape)) x,
-                   f32* __attribute__((noescape)) y);
+void fn_7100b3dbe0(UnkMapMenuController_ovb0203* controller, const base::math::CVector2D* stick);
+void fn_7100b444ec(UnkMapMenuController_ovb0203* controller, f32* __attribute__((noescape)) stick_x,
+                   f32* __attribute__((noescape)) stick_y);
 void* fn_7100e91018(UnkRecordTable_le91018* self, UnkKeyHolder_le91018** keyRef, u32 index);
 void fn_7100e9867c(void* world, const CStrId& area);
 
@@ -112,11 +113,20 @@ inline const UnkPanTunables_lb3d6b8& Tunables_lb3d6b8() {
     return reinterpret_cast<const UnkPanTunables_lb3d6b8&>(g_tunable_minimap_manager);
 }
 
+static inline CVector2D Scaled_lb3d6b8(const CVector2D& v, f32 s) {
+    CVector2D out;
+    out.x = v.x * s;
+    out.y = v.y * s;
+    return out;
+}
+
+static inline bool IsAtRest_lb3d6b8(CVector2D stick) {
+    return stick.y == 0.0f && stick.x == 0.0f;
+}
+
 inline void PlaySound_lb3d6b8(UnkMapMenuPan_lb3d6b8* self, UnkEnumType* event) {
     fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(event), self);
 }
-
-
 
 void fn_7100b3d6b8(UnkMapMenu_lb3d404* menu, f32 dt) {
     UnkMapMenuPan_lb3d6b8* self = reinterpret_cast<UnkMapMenuPan_lb3d6b8*>(menu);
@@ -158,23 +168,25 @@ void fn_7100b3d6b8(UnkMapMenu_lb3d404* menu, f32 dt) {
     if (!self->held && self->id_count == 0)
         fn_7100b444ec(controller, &x, &y);
 
-    self->pan_length = sqrtf(x * x + y * y);
+    self->pan_length = Length(CVector2D{x, y});
     f32 pan_y = y;
     f32 pan_x = x;
-    const f32 norm = sqrtf(x * x + y * y);
+    const f32 norm = Length(CVector2D{x, y});
     if (norm != 0.0f) {
         pan_x /= norm;
         pan_y /= norm;
     }
     const f32 length = self->pan_length;
     const f32 ease = length * length * (2.0f - length);
+    const f32 zoom_now = world->zoom;
     const f32 max_zoom = world->max_zoom;
     const f32 half_zoom = max_zoom * 0.5f;
-    const CVector2D eased = CVector2D{pan_x, pan_y} * ease;
-    const f32 headroom = (half_zoom - world->zoom) / max_zoom;
-    const f32 extra_zoom = headroom > 0.0f ? headroom : 0.0f;
+    const CVector2D eased = Scaled_lb3d6b8(CVector2D{pan_x, pan_y}, ease);
     const f32 pan_speed = !self->held ? Tunables_lb3d6b8().pan_speed : Tunables_lb3d6b8().pan_speed_held;
-    position = view.offset + eased * (pan_speed * (world->zoom + extra_zoom));
+    const f32 headroom = (half_zoom - zoom_now) / max_zoom;
+    const f32 extra_zoom = headroom > 0.0f ? headroom : 0.0f;
+    const f32 step = zoom_now + extra_zoom;
+    position = view.offset + Scaled_lb3d6b8(eased, pan_speed * step);
     fn_7100e9405c(reinterpret_cast<UnkMinimapOwner_le9405c*>(world), &position);
 
     const bool zoom_in = input->IsDown(0x100000, 0xfd);
@@ -189,7 +201,7 @@ void fn_7100b3d6b8(UnkMapMenu_lb3d404* menu, f32 dt) {
     const f32 zoom = old_zoom + (grow - shrink) * dt * zoom_rate * old_zoom;
     fn_7100e94054(reinterpret_cast<UnkMapTimersView_b43a3*>(world),
                   zoom <= min_zoom ? min_zoom : zoom >= max_zoom ? max_zoom : zoom);
-    if (y == 0.0f && x == 0.0f && self->id.data != &g_string_pool->empty) {
+    if (IsAtRest_lb3d6b8(CVector2D{x, y}) && self->id.data != &g_string_pool->empty) {
         fn_7100e90e6c(reinterpret_cast<UnkMinimapOwner*>(world));
         fn_7100e910fc(reinterpret_cast<UnkMapData*>(world), &self->target);
     }

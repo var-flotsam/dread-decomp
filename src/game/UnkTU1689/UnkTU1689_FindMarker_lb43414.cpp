@@ -52,6 +52,9 @@ struct __attribute__((packed, aligned(4))) UnkMapItem_lb43414 {
 };
 static_assert(sizeof(UnkMapItem_lb43414) == 0x578, "layout");
 
+// fn_7100eb7680 (game/UnkTU2567.h) by the type of the item it builds.
+void fn_7100eb7680_lb43414(UnkMapItem_lb43414* item) asm("_Z13fn_7100eb7680Pv");
+
 // A marker's items, built up to `count` so far.
 struct UnkMapItems_lb43414 {
     u32 count;
@@ -66,7 +69,7 @@ struct UnkMapItems_lb43414 {
                 data()[i].~UnkMapItem_lb43414();
         } else {
             for (u32 i = count; i < size; ++i)
-                fn_7100eb7680(&data()[i]);
+                fn_7100eb7680_lb43414(&data()[i]);
         }
         count = size;
     }
@@ -155,8 +158,8 @@ inline void ScaleBox_lb43414(UnkMinimapRect& box, f32 scale) {
     box.max_y = center.y + to.y;
 }
 
-inline f32 LengthSquared_lb43414(const UnkMapPoint_lb43414& offset) {
-    return offset.x * offset.x + offset.y * offset.y;
+inline f32 LengthSquared_lb43414(UnkMapPoint_lb43414 v) {
+    return v.x * v.x + v.y * v.y;
 }
 
 // How far a point is from a box on each axis, zero inside it.
@@ -194,6 +197,7 @@ void fn_7100b43414(UnkMapMenu_lb3d508* menu, const UnkMapPoint_lb3d508* at, CStr
     id->Reset();
     *mode = 0;
     auto* map = static_cast<UnkMinimap_lb43414*>(g_unk_7101d47310->field_0x2228);
+    const f32 reach_sq = reach * reach;
     f32 nearest = 3.40282347e+38f;
     for (UnkMapMarkerIter_lb43414 it(&map->markers); it.node; it.Next()) {
         UnkMapMarkerNode_lb43414* node = it.node;
@@ -213,13 +217,12 @@ void fn_7100b43414(UnkMapMenu_lb3d508* menu, const UnkMapPoint_lb3d508* at, CStr
             if (first.icon->scaled)
                 ScaleBox_lb43414(box, first.icon->scaled_by_zoom ? map->scale : map->alpha);
             const UnkMapPoint_lb43414 outside = Outside_lb43414(box, point);
-            const f32 outside_y = outside.y * outside.y;
-            const UnkMapPoint_lb43414 offset = FromCenter_lb43414(box, point);
+            const f32 distance = LengthSquared_lb43414(outside);
+            const f32 from_center = LengthSquared_lb43414(FromCenter_lb43414(box, point));
             const bool keeps_pick = self->keeps_pick;
-            const f32 distance = outside.x * outside.x + outside_y;
-            const f32 from_center = LengthSquared_lb43414(offset);
-            const bool better = (on_first && keeps_pick) || from_center < nearest;
-            if (distance < reach * reach && better) {
+            bool better = on_first && keeps_pick;
+            better = better || from_center < nearest;
+            if (distance < reach_sq && better) {
                 *id = node->id;
                 *mode = 0;
                 nearest = from_center;
@@ -229,13 +232,12 @@ void fn_7100b43414(UnkMapMenu_lb3d508* menu, const UnkMapPoint_lb3d508* at, CStr
         }
         if (second.icon && second_shown) {
             const UnkMapPoint_lb43414 outside = Outside_lb43414(second.box, point);
-            const f32 outside_y = outside.y * outside.y;
-            const UnkMapPoint_lb43414 offset = FromCenter_lb43414(second.box, point);
+            const f32 distance = LengthSquared_lb43414(outside);
+            const f32 from_center = LengthSquared_lb43414(FromCenter_lb43414(second.box, point));
             const bool keeps_pick = self->keeps_pick;
-            const f32 distance = outside.x * outside.x + outside_y;
-            const f32 from_center = LengthSquared_lb43414(offset);
-            const bool better = (on_second && keeps_pick) || from_center < nearest;
-            if (distance < reach * reach && better) {
+            bool better = on_second && keeps_pick;
+            better = better || from_center < nearest;
+            if (distance < reach_sq && better) {
                 *id = node->id;
                 *mode = 1;
                 nearest = from_center;

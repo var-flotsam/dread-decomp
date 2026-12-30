@@ -25,7 +25,7 @@ using base::math::Vector3;
 struct UnkCharacterMovement;
 struct UnkCollisionHit;
 
-void fn_710096dfb8(char* self, u32 flag);
+void fn_710096dfb8(char* self, bool keep_place);
 
 __attribute__((visibility("hidden"))) extern const CVector2D g_unk_710164b314;
 
@@ -178,6 +178,13 @@ static inline Vector3 ToVector3_l96fe90(UnkWordVec2_l96fe90 v) {
     return Vector3(v.x, v.y, 0.0f);
 }
 
+static inline CVector2D Scale_l96fe90(const CVector2D& v, f32 s) {
+    CVector2D out;
+    out.x = v.x * s;
+    out.y = v.y * s;
+    return out;
+}
+
 struct UnkWalker_l96fe90 {
     u8 pad_0x0[0x30];
     UnkOwner_l96fe90* owner;
@@ -243,8 +250,9 @@ struct UnkWalker_l96fe90 {
         position.x = corner.x;
         position.y = corner.y;
         if (!turning) {
-            position.x += ahead * direction.x;
-            position.y += ahead * direction.y;
+            CVector2D way = Scale_l96fe90(direction, ahead);
+            position.x = way.x + position.x;
+            position.y = way.y + position.y;
         }
         f32 offset = fn_7100977bec(reinterpret_cast<UnkFlagged*>(movement));
         const CVector2D& up = config->field_0x1b1 ? g_unk_710164b314 : normal;
@@ -324,12 +332,14 @@ void fn_710096fe90(UnkWalker_l96fe90* self) {
     self->reversed = side == 0 || side == 2;
     self->start_offset = 0.0f;
     f32 length = fn_710035e544(reinterpret_cast<const UnkPath442*>(polygon), self->edge);
-    f32 travelled = length * t;
-    f32 left = length - travelled;
-    travelled += 0.0f;
-    self->behind = !self->reversed ? travelled : left;
-    self->ahead = !self->reversed ? left : travelled;
-    fn_710096dfb8(reinterpret_cast<char*>(self), 0);
+    if (!self->reversed) {
+        self->behind = 0.0f + length * t;
+        self->ahead = length - length * t;
+    } else {
+        self->behind = length - length * t;
+        self->ahead = 0.0f + length * t;
+    }
+    fn_710096dfb8(reinterpret_cast<char*>(self), false);
 
     self->last_direction = ToVector3_l96fe90(self->direction);
     self->field_0x13c = false;
