@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimKey_l38ce9c.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -45,11 +46,6 @@ struct UnkPatrolAI_l38c8c0 {
     }
 };
 
-struct UnkPatrolOwner_l38c8c0 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 static inline bool IsAbout_l38c8c0(f32 v, f32 target) {
     return v - 0.001f <= target && v + 0.001f >= target;
 }
@@ -65,7 +61,7 @@ static inline f32 RandomBetween_l38c8c0(f32 min, f32 max) {
 
 struct UnkInPathPatrol_l38c8c0 {
     u8 pad_0x0[0x18];
-    UnkPatrolOwner_l38c8c0* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x10];
     UnkPatrolAI_l38c8c0* ai;  // 0x30
     u8 pad_0x38[0x30];
@@ -102,7 +98,7 @@ struct UnkInPathPatrol_l38c8c0 {
 };
 
 void fn_710038c8c0(UnkInPathPatrol_l38c8c0* self, f32 dt) {
-    UnkAnimationComponent* animation = self->owner->animation;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (animation && !fn_710117b348(animation, fn_7100c219b8()))
         fn_710038cd5c(reinterpret_cast<UnkHandler_38d520*>(self));
     if (!self->active || self->dirty)

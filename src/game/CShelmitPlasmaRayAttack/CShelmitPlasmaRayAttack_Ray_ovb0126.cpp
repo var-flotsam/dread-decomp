@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/CFXComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBox3.h"
 #include "game/logic/collision/UnkCollisionShape_71009e4988.h"
 #include "types.h"
@@ -30,14 +31,9 @@ struct UnkRayObject_ovb0126 {
     virtual void vf_0x20(const CVector3D* scale);
 };
 
-struct UnkRayOwner_ovb0126 {
-    u8 pad_0x0[0x280];
-    UnkWorld* world;
-};
-
 struct UnkRayAttack_ovb0126 {
     u8 pad_0x0[0x8];
-    UnkRayOwner_ovb0126* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x58 - 0x10];
     UnkRayObject_ovb0126* field_0x58;
     UnkRayObject_ovb0126* field_0x60;
@@ -48,7 +44,7 @@ UnkRayCollider_ovb0126* fn_71006b6100(UnkRayAttack_ovb0126* self);
 
 void fn_71006b4594(UnkRayAttack_ovb0126* self) {
     UnkRayCollider_ovb0126* collider = fn_71006b6100(self);
-    UnkWorld* world = self->owner ? self->owner->world : nullptr;
+    UnkWorld* world = self->owner ? static_cast<UnkWorld*>(self->owner->field_0x280) : nullptr;
     asm("" : "+r"(world));
     if (!collider || !world)
         return;

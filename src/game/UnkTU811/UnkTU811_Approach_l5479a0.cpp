@@ -11,6 +11,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "game/CBlackboard.h"
 #include "game/CCharClassAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBlock_7100546a30.h"
 #include "game/UnkMeshPlace_l54a3a8.h"
 #include "game/UnkNavMeshCell.h"
@@ -109,14 +110,9 @@ static_assert(sizeof(UnkPlace_l5479a0) == 0x10, "UnkPlace_l5479a0 layout");
 
 // The component as src/game/CEmmyAIComponent/CEmmyAIComponent_Relax_b59.cpp has it.
 struct UnkActorTarget;
-struct UnkEmmyRelaxOwner_b59 {
-    u8 pad_0x0[0x220];
-    UnkActorTarget* field_0x220;
-};
-
 struct UnkEmmyRelaxAI_b59 {
     u8 pad_0x0[0x30];
-    UnkEmmyRelaxOwner_b59* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x1260 - 0x38];
     CBlackboard blackboard;
     u8 pad_after[0x14b40 - 0x1260 - sizeof(CBlackboard)];

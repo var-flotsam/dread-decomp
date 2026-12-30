@@ -6,6 +6,7 @@
 #include "base/math/Vector3.h"
 #include "game/CCameraComponent.h"
 #include "game/CLandmarkComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
@@ -41,26 +42,10 @@ struct UnkTeleportMovement_l07dfb0 {
     Vector3 direction;  // 0x40
 };
 
-struct UnkTeleportEntity_l07dfb0 {
-    virtual void vf_0x0(); virtual void vf_0x8(); virtual void vf_0x10(); virtual void vf_0x18();
-    virtual void vf_0x20(); virtual void vf_0x28(); virtual void vf_0x30(); virtual void vf_0x38();
-    virtual void vf_0x40(); virtual void vf_0x48(); virtual void vf_0x50(); virtual void vf_0x58();
-    virtual void vf_0x60(); virtual void vf_0x68(); virtual void vf_0x70(); virtual void vf_0x78();
-    virtual void vf_0x80(); virtual void vf_0x88(); virtual void vf_0x90(); virtual void vf_0x98();
-    virtual void vf_0xa0(); virtual void vf_0xa8(); virtual void vf_0xb0(); virtual void vf_0xb8();
-    virtual void vf_0xc0(); virtual void vf_0xc8();
-    virtual void vf_0xd0(const Vector3* position, bool now);
-    virtual void vf_0xd8(const Vector3* angle, bool now);
-
-    u8 pad_0x8[0x1e8];
-    UnkTeleportMovement_l07dfb0* movement;  // 0x1f0
-};
-
-static inline UnkTeleportEntity_l07dfb0* FindById(UnkGameManager* manager, const CStrId& id,
-                                                    u32 flags_value) {
+static inline UnkActor* FindById(UnkGameManager* manager, const CStrId& id, u32 flags_value) {
     u64 key = id.data->Key();
     alignas(8) u32 flags = flags_value;
-    return reinterpret_cast<UnkTeleportEntity_l07dfb0*>(fn_7100debbc8(manager, &key, &flags));
+    return reinterpret_cast<UnkActor*>(fn_7100debbc8(manager, &key, &flags));
 }
 
 inline Vector3 Add(const Vector3& a, const Vector3& b) {
@@ -78,7 +63,7 @@ int fn_710107dfb0(lua_State* L) {
                        &offset.z))
         return 0;
 
-    UnkTeleportEntity_l07dfb0* entity;
+    UnkActor* entity;
     {
         UnkGameManager* manager = g_unk_7101d47310;
         CStrId id(entity_name, true);
@@ -96,7 +81,7 @@ int fn_710107dfb0(lua_State* L) {
 
     Vector3 position = Add(fn_71008a32f8(node), offset);
     if (snap) {
-        if (UnkTeleportMovement_l07dfb0* movement = entity->movement)
+        if (UnkTeleportMovement_l07dfb0* movement = static_cast<UnkTeleportMovement_l07dfb0*>(entity->field_0x1f0))
             position = movement->vf_0x198(&position, 1000.0f, nullptr, nullptr);
     }
     entity->vf_0xd0(&position, true);
@@ -104,7 +89,7 @@ int fn_710107dfb0(lua_State* L) {
         Vector3 angle = fn_71008a3314(node);
         entity->vf_0xd8(&angle, true);
     }
-    if (UnkTeleportMovement_l07dfb0* movement = entity->movement) {
+    if (UnkTeleportMovement_l07dfb0* movement = static_cast<UnkTeleportMovement_l07dfb0*>(entity->field_0x1f0)) {
         Vector3 direction(!(fn_71008a32f8(node).y >= 0.0f) ? -1.0f : 1.0f, 0.0f, 0.0f);
         movement->vf_0x208(&direction);
         movement->direction = direction;

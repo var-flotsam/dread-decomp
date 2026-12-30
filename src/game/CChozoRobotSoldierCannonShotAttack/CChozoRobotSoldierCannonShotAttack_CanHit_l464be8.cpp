@@ -95,14 +95,9 @@ struct UnkCannonOwnerData_l464be8 {
     u32 collision_mask;  // 0x3cc
 };
 
-struct UnkCannonOwner_l464be8 {
-    u8 pad_0x0[0x1f8];
-    UnkCannonOwnerData_l464be8* data;  // 0x1f8
-};
-
 struct UnkCannonShotAttack_l464be8 {
     u8 pad_0x0[0x8];
-    UnkCannonOwner_l464be8* owner;  // 0x8
+    UnkActor* owner;  // 0x8
 };
 
 static inline Matrix44 Identity_l464be8() {
@@ -137,7 +132,7 @@ bool fn_7100464be8(UnkLineOfFire_l477e48* line, const base::math::Vector3* targe
     aim.z = 0.0f;
     if (!fn_710046514c(reinterpret_cast<UnkSelf_710046514c*>(self), reinterpret_cast<UnkVec3_46514c*>(&aim)))
         return false;
-    UnkActor* actor = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
+    UnkActor* actor = fn_7100d7c990(self->owner);
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
     UnkTree* tree = sub ? static_cast<UnkTree*>(sub->field_0x820) : nullptr;
     if (tree) {
@@ -172,7 +167,7 @@ bool fn_7100464be8(UnkLineOfFire_l477e48* line, const base::math::Vector3* targe
         start.m[3] = from.x;
         start.m[7] = from.y;
         start.m[11] = from.z;
-        const u32 mask = self->owner->data->collision_mask;
+        const u32 mask = static_cast<UnkCannonOwnerData_l464be8*>(self->owner->field_0x1f8)->collision_mask;
         {
             UnkCannonQuery_l464be8 query;
             if (SweepShapeAgainstCollisionTree(tree, mask, reinterpret_cast<UnkShape*>(&shape),

@@ -6,6 +6,7 @@
 #include "game/CBlackboard.h"
 #include "game/CDemolitionBlockLifeComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -19,18 +20,13 @@ struct UnkDemolitionCollider_l8c5610 {
     u8 enabled;  // 0x6a
 };
 
-struct UnkDemolitionOwner_l8c5610 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* colliders;  // 0x2a0
-};
-
 struct UnkDemolitionSound_l8c5610 {
     u8 ids[0x18];
 };
 
 struct UnkDemolitionBlock_l8c5610 {
     u8 pad_0x0[0x30];
-    UnkDemolitionOwner_l8c5610* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x268 - 0x38];
     CGameBBPropID* values;  // 0x268
     u64* keys;              // 0x270
@@ -44,7 +40,7 @@ struct UnkDemolitionBlock_l8c5610 {
     base::snd::SoundHandle plain_handle;      // 0x300
 };
 
-static inline void Stop(UnkDemolitionOwner_l8c5610* owner, UnkDemolitionSound_l8c5610* sound) {
+static inline void Stop(UnkActor* owner, UnkDemolitionSound_l8c5610* sound) {
     fn_7100d7c548(reinterpret_cast<UnkActor*>(owner), reinterpret_cast<const UnkStrIdPathPair*>(sound), 0.2f, 0.0f);
 }
 
@@ -93,7 +89,7 @@ void fn_71008c5610(UnkDemolitionBlock_l8c5610* self) {
     if (!IsIntact(self, destroyed))
         return;
     self->intact_handle = Play(self, &self->intact_sound);
-    UnkCollisionContainer* colliders = self->owner->colliders;
+    UnkCollisionContainer* colliders = self->owner->field_0x2a0;
     if (colliders && !IsColliderOff(colliders, "HUSK"))
         self->husk_handle = Play(self, &self->husk_sound);
     else
