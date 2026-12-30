@@ -7,6 +7,7 @@
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
+#include "base/math/UnkTranslationMatrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -23,9 +24,9 @@
 #include "game/UnkTU2702.h"
 #include "game/UnkTU365.h"
 #include "game/UnkXformNode.h"
-#include "game/logic/collision/CCircleShape2D.h"
 #include "game/logic/collision/UnkBvhTree.h"
 #include "game/logic/collision/UnkBvhTreeSweep.h"
+#include "game/logic/collision/UnkCircleShape_7100d61664.h"
 #include "game_s2/UnkSpitAttack.h"
 #include "types.h"
 
@@ -94,33 +95,6 @@ struct UnkThornSweep_l60b344 {
         field_0x68 = 0;
     }
     ~UnkThornSweep_l60b344() { vtable = g_unk_7101a20ed8 + 2; }
-};
-
-// A transform that only translates.
-struct UnkThornPlace_l60b344 {
-    f32 m[16];
-
-    explicit UnkThornPlace_l60b344(const CVector3D& t) {
-        for (int i = 0; i < 16; ++i)
-            m[i] = 0.0f;
-        m[15] = 1.0f;
-        m[10] = 1.0f;
-        m[5] = 1.0f;
-        m[0] = 1.0f;
-        f32 x = t.x, y = t.y, z = t.z;
-        m[3] = x;
-        m[7] = y;
-        m[11] = z;
-    }
-};
-
-// A circle collision shape built and destroyed in place.
-struct UnkThornCircle_l60b344 {
-    u8 data[0xb0];
-
-    UnkThornCircle_l60b344() { fn_7100d61664(this); }
-    ~UnkThornCircle_l60b344() { fn_7100d61750(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(this)); }
-    void SetRadius(f32 radius) { fn_7100d618f8(reinterpret_cast<UnkSphereShape_ovb0135*>(this), radius); }
 };
 
 struct UnkThornAI_l60b344 : ReflectedObject {
@@ -229,11 +203,11 @@ CStrId fn_710060b344(UnkThornsAttack_b68a4* attack) {
             start = from + node->offset;
         }
         f32 radius = ai->mode == 2 ? 20.0f : 10.0f;
-        UnkThornCircle_l60b344 circle;
+        UnkCircleShape_7100d61664 circle;
         circle.SetRadius(radius);
         CVector2D stop = dir * 2500.0f + start;
         CVector2D delta = stop - start;
-        UnkThornPlace_l60b344 start_place(CVector3D{start.x, start.y, 0.0f});
+        UnkTranslationMatrix44 start_place(CVector3D{start.x, start.y, 0.0f});
         UnkThornSweep_l60b344 sweep(CVector3D{start.x, start.y, 0.0f});
         if (SweepShapeAgainstCollisionTree(tree, 0x80429, reinterpret_cast<UnkShape*>(&circle),
                                            reinterpret_cast<const UnkMtx44*>(&start_place),

@@ -1,8 +1,7 @@
-// Unit 1445 (CCharacterMovement): initialises a movement state from a weight and a source's parameter
-// block, keeping a second copy of the parameters, an identity transform and a valid flag.
+// Unit 1445 (CCharacterMovement): starts a MovementStep (game/MovementStep.h) from a time and a source's transform:
+// start and end both that transform, no displacement, an identity rotation and end_valid set.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/math/Matrix44.h"
-#include "base/math/CVector.h"
+#include "game/MovementStep.h"
 #include "types.h"
 
 struct UnkMoveParams_l9788f4 {
@@ -16,39 +15,28 @@ struct UnkMoveParams_l9788f4 {
 };
 static_assert(sizeof(UnkMoveParams_l9788f4) == 0x5c, "layout");
 
+struct UnkMoveState_l9788f4;
+
 struct UnkMoveSource_l9788f4 {
     u8 unk_0x0[0x38];
     UnkMoveParams_l9788f4 params;  // 0x38
 };
 
-struct UnkMoveState_l9788f4 {
-    f32 weight;                      // 0x0
-    UnkMoveParams_l9788f4 params;    // 0x4
-    base::math::CVector3D offset;          // 0x60
-    base::math::CVector3D velocity;        // 0x6c
-    base::math::Matrix44 transform;   // 0x78
-    UnkMoveParams_l9788f4 initial;   // 0xb8
-    u8 field_0x114;
-    u8 field_0x115;
-    u8 valid;                        // 0x116
-};
-static_assert(__builtin_offsetof(UnkMoveState_l9788f4, initial) == 0xb8, "layout");
-static_assert(__builtin_offsetof(UnkMoveState_l9788f4, valid) == 0x116, "layout");
-
-void fn_71009788f4(UnkMoveState_l9788f4* self, f32 weight, const UnkMoveSource_l9788f4* source) {
-    self->weight = weight;
-    self->params = source->params;
-    self->transform = base::math::Matrix44{};
-    self->offset.x = 0.0f;
-    self->offset.y = 0.0f;
-    self->offset.z = 0.0f;
-    self->velocity.x = 0.0f;
-    self->velocity.y = 0.0f;
-    self->velocity.z = 0.0f;
-    self->transform.m[15] = 1.0f;
-    self->transform.m[10] = 1.0f;
-    self->transform.m[5] = 1.0f;
-    self->transform.m[0] = 1.0f;
-    self->initial = source->params;
-    self->valid = 1;
+void fn_71009788f4(UnkMoveState_l9788f4* state, f32 time, const UnkMoveSource_l9788f4* source) {
+    auto* self = reinterpret_cast<MovementStep*>(state);
+    self->time = time;
+    *reinterpret_cast<UnkMoveParams_l9788f4*>(&self->start) = source->params;
+    self->rotation = base::math::Matrix44{};
+    self->full_displacement.x = 0.0f;
+    self->full_displacement.y = 0.0f;
+    self->full_displacement.z = 0.0f;
+    self->displacement.x = 0.0f;
+    self->displacement.y = 0.0f;
+    self->displacement.z = 0.0f;
+    self->rotation.m[15] = 1.0f;
+    self->rotation.m[10] = 1.0f;
+    self->rotation.m[5] = 1.0f;
+    self->rotation.m[0] = 1.0f;
+    *reinterpret_cast<UnkMoveParams_l9788f4*>(&self->end) = source->params;
+    self->end_valid = 1;
 }

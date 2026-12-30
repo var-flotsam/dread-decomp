@@ -6,21 +6,22 @@
 #include <new>
 #include <string.h>
 
+#include "base/UnkChainedMap.h"
+#include "base/UnkCloneHelpers.h"
+#include "base/UnkDestructors.h"
 #include "base/UnkNodeOwner.h"
 #include "base/UnkPooledChainedMap.h"
-#include "base/global/CRntDictionary.h"
-#include "base/UnkChainedMap.h"
-#include "base/UnkDestructors.h"
-#include "base/UnkCloneHelpers.h"
 #include "base/UnkResKey.h"
-#include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
+#include "base/global/CRntDictionary.h"
+#include "base/global/CRntVector.h"
 #include "game/CAutclastChargeAttack.h"
 #include "game/CDemolitionBlockSonarTargetComponent.h"
 #include "game/CFXPool/CDefinition.h"
 #include "game/CHyperBeamGun.h"
 #include "game/CPlasmaBeamGun.h"
 #include "game/UnkFxObjectPool.h"
+#include "game/UnkFxObjectPool_vf_0x10.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU116.h"
@@ -149,11 +150,6 @@ struct UnkFxCache_ovb0192 {
     UnkFxPoolMap_ovb0192 pools;  // 0x38
 };
 
-struct UnkFxPoolVirtual_ovb0192 {
-    void** vtable;
-    void vf_0x10() { reinterpret_cast<void (*)(UnkFxPoolVirtual_ovb0192*)>(vtable[0x10 / 8])(this); }
-};
-
 template <void (*FillPool)(UnkFxObjectPool_ovb0192*, CFilePathStrId*, u32)>
 static inline void Preload(UnkFxCache* cache, const CFilePathStrId* path, u32 count, bool add) {
     UnkFxPoolMap_ovb0192* map = &reinterpret_cast<UnkFxCache_ovb0192*>(cache)->pools;
@@ -167,7 +163,7 @@ static inline void Preload(UnkFxCache* cache, const CFilePathStrId* path, u32 co
         fn_710104da24(reinterpret_cast<UnkFxObjectPool_ovb0135*>(pool));
         found = false;
     }
-    reinterpret_cast<UnkFxPoolVirtual_ovb0192*>(pool)->vf_0x10();
+    UnkFxObjectPool_vf_0x10(reinterpret_cast<UnkFxObjectPool*>(pool));
     if (add) {
         u32 n = reinterpret_cast<UnkFxObjectPool*>(pool)->objects.count + count;
         count = n < 0x20 ? n : 0x20;

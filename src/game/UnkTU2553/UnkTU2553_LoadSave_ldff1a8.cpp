@@ -13,11 +13,12 @@
 #include "base/global/StringPoolInternals.h"
 #include "game/CBlackboard.h"
 #include "game/CBossAIComponent.h"
-#include "game/UnkClearedPtrList.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkPtrList.h"
 #include "game/UnkPtrListNode.h"
+#include "game/UnkScenarioLoadEntry.h"
+#include "game/UnkString_7100fc7c7c.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2571.h"
@@ -59,22 +60,7 @@ struct UnkGameManagerSave_ldff1a8 {
 static_assert(__builtin_offsetof(UnkGameManagerSave_ldff1a8, field_0x7f0) == 0x7f0, "layout");
 static_assert(__builtin_offsetof(UnkGameManagerSave_ldff1a8, field_0xd40) == 0xd40, "layout");
 
-// The load request (src/game/UnkScenarioLoadRequest.cpp) and its entries.
-struct UnkScenarioLoadEntry {
-    CRntString scenario;            // 0x0
-    CRntString name;                // 0x30
-    CRntString project;             // 0x60
-    CRntString s2;                  // 0x90
-    CRntString s3;                  // 0xc0
-    UnkClearedPtrList blackboards;  // 0xf0
-    CRntString c;                   // 0x120
-    u8 unk_0x150[0x88];
-    CRntString field_0x1d8;
-
-    inline ~UnkScenarioLoadEntry() {}
-};
-static_assert(sizeof(UnkScenarioLoadEntry) == 0x208, "UnkScenarioLoadEntry placeholder layout");
-
+// The load request (src/game/UnkScenarioLoadRequest.cpp).
 struct UnkLoadRequest_ldff1a8 {
     u32 kind;
     bool flag;
@@ -102,24 +88,11 @@ struct UnkDirIter_b0235 {
     UnkDirItem_b0235** node;  // 0x10
     u8 pad_0x18[8];
 };
-// A string with inline storage (0x148 bytes), returned by the iterator.
-struct UnkInlineString_b0235 {
-    // A union member: the destructor below clears and destroys it itself.
-    union {
-        CRntString str;
-    };
-    u8 storage[0x118];
-    ~UnkInlineString_b0235() {
-        CRntString_Clear(&str);
-        CRntString_Destroy(&str);
-    }
-};
-static_assert(sizeof(UnkInlineString_b0235) == 0x148, "UnkInlineString_b0235 layout");
 
 UnkDirIter_b0235 fn_7100fc7b3c(UnkSaveCommand_b0235* command);
 bool fn_7100fc7c5c(UnkDirIter_b0235* it);
 bool fn_7100fc7b78(UnkDirIter_b0235* it);
-UnkInlineString_b0235 fn_7100fc7c7c(UnkDirIter_b0235* it);
+UnkString_7100fc7c7c fn_7100fc7c7c(UnkDirIter_b0235* it);
 void fn_7100fc7d88(UnkDirIter_b0235* it, base::global::CRntFile* file);
 
 struct UnkDevicePath_ldff1a8 : UnkStrPair_0x10 {
@@ -152,7 +125,7 @@ static inline const CRntString& IdString(const CStrId& id) {
     return id.data->String();
 }
 
-static inline CRntString Concat(const CRntString& a, const UnkInlineString_b0235& b) {
+static inline CRntString Concat(const CRntString& a, const UnkString_7100fc7c7c& b) {
     return CRntString_Concat(&a, &b.str);
 }
 

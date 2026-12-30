@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
+#include "game/UnkAttackList_7100585e38.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -17,41 +18,10 @@ using base::reflection::ReflectedObject;
 
 extern __attribute__((visibility("hidden"))) CStrId g_unk_71726e55c8;
 
-struct UnkBombsAttack_l585e38;
-
-struct UnkAttackNode_l585e38 {
-    u8 pad_0x0[0x8];
-    UnkBombsAttack_l585e38* attack;  // 0x8
-    u8 pad_0x10[0x8];
-    UnkAttackNode_l585e38* prev;  // 0x18
-    UnkAttackNode_l585e38* next;  // 0x20
-};
-
-// The attacks used so far, oldest first.
-struct UnkAttackHistory_l585e38 {
-    u32 count;
-    UnkAttackNode_l585e38* last;   // 0x8
-    UnkAttackNode_l585e38* first;  // 0x10
-
-    // The entry `n` places before the last one (there must be one), walking from the nearer end.
-    UnkAttackNode_l585e38* FromEnd(u32 n) {
-        UnkAttackNode_l585e38* node;
-        if (n < count / 2) {
-            node = last;
-            for (u32 i = 0; i < n; ++i)
-                node = node->prev;
-        } else {
-            node = first;
-            for (u32 left = count; --left != n;)
-                node = node->next;
-        }
-        return node;
-    }
-};
-
 struct UnkAIComponent_l585e38 : ReflectedObject {
     u8 pad_0x8[0x1168];
-    UnkAttackHistory_l585e38 history;  // 0x1170
+    // 0x1170: the attacks used so far, the last one at its +0x8
+    UnkAttackList_7100585e38 history;
     u8 pad_0x1188[0x5f8];
     CStrId next_attack;  // 0x1780
 };
@@ -92,7 +62,7 @@ f32 fn_7100585e38(UnkBombsAttack_l585e38* self) {
     if (!object || !fn_710009d50c(object->refl_GetDynamicClass(), fn_71010f6b50()))
         return 0.0f;
     UnkAIComponent_l585e38* ai = static_cast<UnkAIComponent_l585e38*>(object);
-    bool usedBefore = ai->history.count >= 2 && ai->history.FromEnd(1)->attack == self;
+    bool usedBefore = ai->history.count >= 2 && ai->history.At(1)->attack == self;
     if (!usedBefore && (TargetAhead(self) < 0.0f || !self->front) && Random01() <= 0.4f)
         ai->next_attack = self->def->next_attack;
     else

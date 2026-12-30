@@ -3,6 +3,7 @@
 // +0xf0 and the member at +0x40 are destroyed, then the component's base destructor runs
 // (fn_71010c4194).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/ErasedValueVector.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"
@@ -17,27 +18,9 @@ extern char g_unk_7101a7cf10[];  // the component's vtable
 extern char g_unk_7101a7d110[];
 extern char g_unk_7101a7d168[];
 
-// A type-erased callback: storage and the manager that destroys it.
-struct UnkCallbackManager_l8a1148 {
-    u8 pad_0x0[0x40];
-    void (*destroy)(void* callback);  // 0x40
-};
-
-struct UnkCallback_l8a1148 {
-    u64 storage;
-    UnkCallbackManager_l8a1148* manager;
-
-    ~UnkCallback_l8a1148() {
-        if (manager) {
-            manager->destroy(this);
-            manager = nullptr;
-        }
-    }
-};
-
 struct UnkCallbackList_l8a1148 {
     void** vtable;
-    base::global::CRntVector<UnkCallback_l8a1148> path;  // +0x8
+    base::global::CRntVector<ErasedValue> path;  // +0x8
     u8 pad_0x30[0x8];
     UnkRefObject* ref;  // +0x38
 };

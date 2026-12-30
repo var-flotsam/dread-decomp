@@ -7,12 +7,11 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAISmartObjectComponent.h"
+#include "game/UnkCountedObject_7100774318.h"
 #include "game/UnkTU2704.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-#include <atomic>
 
 struct UnkWarriorXSend_b58;
 void fn_710048f8b0(UnkWarriorXSend_b58* self);
@@ -61,12 +60,6 @@ struct UnkWarriorXComponent_l49d190 {
     s32 transformationType;  // 0x149cc
 };
 
-// The link's handle target; the object it stands for is at +0x10.
-struct UnkWarriorLinkHandle_l49d190 : base::RefCounted {
-    std::atomic<void*> object;
-    void* Get() const { return object.load(std::memory_order_relaxed); }
-};
-
 struct UnkWarriorLinkOwner_l49d190 {
     u8 pad_0x0[0x30];
     UnkWarriorOwner_l49d190* owner;  // 0x30
@@ -87,7 +80,8 @@ void fn_710049d190(UnkWarriorLinkOwner_l49d190* self) {
         }
         self->linkState = 2;
     }
-    auto* handle = static_cast<UnkWarriorLinkHandle_l49d190*>(self->link.ptr);
+    // The link's handle target; the object it stands for is at +0x10.
+    auto* handle = static_cast<UnkCountedObject_7100774318<void>*>(self->link.ptr);
     if (!handle || !handle->Get())
         return;
     UnkSpawnRegistered_ovb0065* registered = fn_7100360044(handle->Get());

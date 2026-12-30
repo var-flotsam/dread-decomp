@@ -16,6 +16,7 @@
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkNavProbeResult.h"
 #include "game/UnkSlots.h"
 #include "game/UnkTU253.h"
 #include "game/UnkTU2553.h"
@@ -89,17 +90,6 @@ struct UnkRobotSoldierOwner_l46f6a0 {
     UnkRobotSoldierPart_l46f6a0* part;  // 0x1b8
     u8 pad_0x1c0[0x228 - 0x1c0];
     UnkRobotSoldierRender_l46f6a0* render;  // 0x228
-};
-
-// fn_7100ebfa7c's result: no cell (0xffff), no side (0xff), points cleared.
-struct UnkRobotSoldierNavResult_l46f6a0 {
-    u16 cell;
-    u8 side;
-    UnkPlainPoint2D points[5];
-    f32 distance;
-    UnkRobotSoldierNavResult_l46f6a0()
-        : cell(0xffff), side(0xff),
-          points{{0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}, {0.0f, 0.0f}}, distance(0.0f) {}
 };
 
 struct UnkHolder_l46f6a0 {
@@ -191,7 +181,7 @@ void fn_710046f6a0(UnkChozoRobotSoldierAI_l46f6a0* self) {
         const UnkActor* pos = reinterpret_cast<const UnkActor*>(target);
         UnkNavProbeSegment segment(UnkPlainPoint2D(pos->field_0x44 + 0.0f, pos->field_0x54 + 5.0f),
                                    UnkPlainPoint2D(pos->field_0x44 + 0.0f, pos->field_0x54 + -5.0f));
-        UnkRobotSoldierNavResult_l46f6a0 result;
+        UnkNavProbeResult result;
         if (fn_7100ebfa7c(NavMeshManager(), reinterpret_cast<const UnkSweep2D*>(&segment),
                           reinterpret_cast<Result*>(&result), 0.0f, 0, -1.0f)) {
             hit.cell = result.cell;

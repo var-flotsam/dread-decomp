@@ -2,6 +2,7 @@
 // machine, the timing fields, the machine's twelve states and the trailing points.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCallbackStateFields.h"
+#include "base/UnkStateMachineFields.h"
 #include "game/CAbilityGhostAura.h"
 #include "types.h"
 
@@ -20,19 +21,6 @@ struct UnkUltimateGrabListener_43de14 {
     UnkUltimateGrabListener_43de14()
         : vtable(g_unk_7101a22d48 + 2), field_0x8(nullptr), field_0x10(nullptr), owner(nullptr) {}
 };
-
-struct UnkUltimateGrabMachine_43de14 {
-    void** vtable;
-    void* owner;
-    UnkCallbackStateFields* current;
-    UnkCallbackStateFields* previous;
-    u32 count;
-    u32 states[0x20];  // UnkCallbackStateFields* entries, 4-byte aligned
-    u32 pending;       // 0xa4
-    bool busy;         // 0xa8
-    bool field_0xa9;
-};
-static_assert(sizeof(UnkUltimateGrabMachine_43de14) == 0xb0, "layout");
 
 struct UnkUltimateGrabPoint_43de14 {
     f32 x;
@@ -57,7 +45,7 @@ struct UnkUltimateGrab_43de14 {
     u8 pad_0x8[0x40];
     UnkUltimateGrabListener_43de14 listener_a;  // 0x48
     UnkUltimateGrabListener_43de14 listener_b;  // 0x68
-    UnkUltimateGrabMachine_43de14 machine;      // 0x88
+    UnkStateMachineFields machine;              // 0x88
     u8 pad_0x138[0x8];
     f32 field_0x140;
     f32 field_0x144;
@@ -91,14 +79,14 @@ void fn_710043de14(UnkUltimateGrab_43de14* self) {
     new (&self->listener_a) UnkUltimateGrabListener_43de14();
     new (&self->listener_b) UnkUltimateGrabListener_43de14();
 
-    UnkUltimateGrabMachine_43de14& machine = self->machine;
+    UnkStateMachineFields& machine = self->machine;
     machine.vtable = g_unk_7101a364a8 + 2;
-    machine.owner = nullptr;
-    machine.current = nullptr;
-    machine.previous = nullptr;
-    machine.count = 0;
-    machine.pending = 0x7fffffff;
-    machine.busy = false;
+    machine.field_0x8 = nullptr;
+    machine.field_0x10 = nullptr;
+    machine.field_0x18 = nullptr;
+    machine.field_0x20 = 0;
+    machine.field_0xa4 = 0x7fffffff;
+    machine.field_0xa8 = false;
     machine.field_0xa9 = false;
 
     self->field_0x140 = 0.0f;

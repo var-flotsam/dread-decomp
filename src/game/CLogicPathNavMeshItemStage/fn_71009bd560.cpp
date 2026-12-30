@@ -3,6 +3,7 @@
 // (g_unk_7101647780) without a path or points.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "game/UnkObject_71006ff05c.h"
 #include "game/UnkTU55.h"
 #include "game/behaviortree/CGoToWallFronPathAction.h"
 #include "types.h"
@@ -12,13 +13,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 
-struct UnkNavPathPoint_l9bd560 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual const CVector3D* vf_0x18();  // the point's position
-};
-
 struct UnkNavPathSegment_l9bd560 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -26,7 +20,7 @@ struct UnkNavPathSegment_l9bd560 {
     virtual void vf_0x18();
     virtual void vf_0x20();
     virtual u32 vf_0x28();  // the number of points
-    virtual UnkNavPathPoint_l9bd560* vf_0x30(u32 index);
+    virtual UnkObject_71006ff05c* vf_0x30(u32 index);
     u8 pad_0x8[0x48];
 };
 static_assert(sizeof(UnkNavPathSegment_l9bd560) == 0x50, "layout");
@@ -78,6 +72,7 @@ UnkNavDirection_l9bd560 fn_71009bd560(UnkNavStage_l9bd560* self) {
             if (u32 count = path->segments.Count()) {
                 u32 last = count - 1;
                 if (u32 points = path->segments.data[last].vf_0x28()) {
+                    // The point's position.
                     const CVector3D* first = path->segments.data[0].vf_0x30(0)->vf_0x18();
                     f32 x = first->x;
                     f32 y = first->y;

@@ -2,28 +2,16 @@
 // game manager's tutorial composition (+0x2270) unless it is empty, then (unless the message id at +0x18 is empty) logs it as a
 // kind 2 message to the game manager's callback set at +0x2128.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkDestructors.h"
-#include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/GUI/CTutorialComposition.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMlogBlock_7100456b7c.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkTutorialComposition;
-
-struct UnkMlogMessage_b42a1;
-
-struct UnkMlogMessage_ovb0139 {
-    u32 kind;
-    base::global::CStrId text;
-    base::global::CRntVector<base::UnkStrIdMember> args;
-
-    UnkMlogMessage_ovb0139(u32 k, const CStrId& t) : kind(k), text(t), args(0xc) {}
-    inline ~UnkMlogMessage_ovb0139() { args.Free(); }
-};
 
 struct UnkTutorialHolder_ovb0139 {
     u8 pad_0x0[0x10];
@@ -43,7 +31,7 @@ void CCharClassShowTutorialMessageEvent_ShowTextAndLogMissionTuto(UnkShowTutoria
         fn_7100b88f10(holder->composition, &self->tutorial);
     if (self->message.data == &g_string_pool->empty)
         return;
-    UnkMlogMessage_ovb0139 message(2, CStrId(self->message));
+    UnkMlogBlock_7100456b7c message(2, CStrId(self->message));
     fn_7100456b7c(g_unk_7101d47310->field_0x2128,
                   reinterpret_cast<const UnkMlogMessage_b42a1*>(&message));
 }

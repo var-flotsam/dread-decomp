@@ -2,14 +2,13 @@
 // its listeners from their sets, frees its two arrays, drops its counted references and runs the base GUI
 // object's destructor.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/core/CAsset.h"
 #include "base/DeferredSet.h"
-#include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/CGunComponent.h"
 #include "game/GUI/CHUD.h"
+#include "game/UnkAssetLink_7100027044.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkRefSlot_b49a3.h"
 #include "game_s2/UnkOwnedList.h"
@@ -65,19 +64,6 @@ struct UnkHudListener {
     }
 };
 
-// A string id and file path with the resource they resolve to.
-struct UnkHudPathSlot {
-    base::core::CAssetLink value;
-
-    ~UnkHudPathSlot() {
-        fn_7100027044(&value);
-        if (base::core::CAsset* r = value.resource) {
-            if (--r->ref_count == 0)
-                fn_710001737c(r);
-        }
-    }
-};
-
 struct UnkHud {
     void** vtable;
     u8 pad_0x8[0x238];
@@ -102,14 +88,14 @@ struct UnkHud {
     UnkHudListener<UnkHudVoidSet> field_0x488;
     u32 field_0x4a0;
     bool field_0x4a4;
-    UnkHudPathSlot path;  // 0x4a8
+    UnkAssetLink_7100027044 path;  // 0x4a8: a string id and file path with the resource they resolve to
 };
 static_assert(__builtin_offsetof(UnkHud, owned) == 0x340, "layout");
 static_assert(__builtin_offsetof(UnkHud, path) == 0x4a8, "layout");
 
 void fn_71011df8b8(UnkHud* self) {
     self->vtable = &g_unk_7101cb6040[2];
-    self->path.~UnkHudPathSlot();
+    self->path.~UnkAssetLink_7100027044();
     self->field_0x488.~UnkHudListener();
     self->field_0x470.~UnkHudListener();
     self->field_0x458.~UnkHudListener();

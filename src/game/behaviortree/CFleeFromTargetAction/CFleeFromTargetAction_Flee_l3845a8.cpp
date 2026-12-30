@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkActor.h"
+#include "game/UnkRawPointTarget.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -59,14 +60,6 @@ struct UnkFleeAction_l3845a8 {
     bool reached;                        // 0x7c
     u8 pad_0x7d[0x3];
     UnkFleeText_l3845a8* text;  // 0x80
-};
-
-// The target of a goto-point request: a point (CAIGotoPointNavigationState::SPointTarget's layout).
-struct UnkFleePointTarget_l3845a8 {
-    void** vtable;
-    f32 x;
-    f32 y;
-    f32 z;
 };
 
 // The goto-point request block handed to fn_71006f4b0c (the vtable-0x7101a25b38 kind).
@@ -194,11 +187,11 @@ bool fn_71003845a8(UnkFleeFromTarget_l3849ec* action) {
         UnkFleeGotoParams_l3845a8 params;
         params.callback = self->on_arrival;
         params.has_callback = true;
-        UnkFleePointTarget_l3845a8 target;
+        UnkRawPointTarget target;  // the target of the goto-point request
         target.vtable = g_unk_7101a25b60 + 2;
-        target.x = self->point.x;
-        target.y = self->point.y;
-        target.z = self->point.z;
+        target.point.x = self->point.x;
+        target.point.y = self->point.y;
+        target.point.z = self->point.z;
         params.has_value = true;
         params.SetValue(fn_7100701c54(), &target);
         bool field_0x50 = self->field_0x50;

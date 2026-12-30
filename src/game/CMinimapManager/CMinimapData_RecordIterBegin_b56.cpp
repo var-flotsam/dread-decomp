@@ -1,5 +1,5 @@
 // CMinimapData's unit (tools/tu_map.py unit 2563): begin and end over an array of 0x60-byte records
-// (UnkRecord60_7100e5493c of src/game_aca57c/fn_7100e5493c.cpp) with base::UnkCollectionIter iterators: a
+// (UnkRecord60_7100e5493c of game/UnkRecord60_7100e5493c.h) with base::UnkCollectionIter iterators: a
 // temporary (index, element) iterator is built and synced inline, copied to the output unless it is
 // the output, the output synced out of line (fn_7100e46b58), and the temporary's value reset (state
 // 1 owns an index and a record holding two arrays).
@@ -8,7 +8,7 @@
 #include "base/global/CRntVector.h"
 #include "types.h"
 
-struct UnkRecord60_7100e5493c;  // src/game_aca57c/fn_7100e5493c.cpp
+struct UnkRecord60_7100e5493c;  // game/UnkRecord60_7100e5493c.h
 void fn_7100e46b58(base::UnkCollectionIter<UnkRecord60_7100e5493c, u32>* it);
 
 struct UnkRecord60Iter_b56 {

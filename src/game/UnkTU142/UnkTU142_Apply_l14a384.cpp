@@ -1,10 +1,9 @@
 // Unit 142: looks up the keyed pose matrix of the applier, brings the applier's matrix into the
 // bone's parent space and/or the pose's space, then applies it (fn_710014a5c4).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkCloneCalls.h"
 #include "base/math/Matrix44.h"
+#include "game/UnkBoneArray.h"
 #include "game/UnkBoneArrayHolder.h"
-#include "game/UnkBone_0x98.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU54.h"
 #include "types.h"
@@ -13,18 +12,6 @@ struct UnkMatrixApplier_ovb0176;
 struct UnkKeyedEntry;
 
 void fn_710014a5c4(UnkMatrixApplier_ovb0176* self, UnkKeyedEntry* entry, const base::math::Matrix44* matrix);
-
-struct UnkBoneArrayTag;
-
-struct UnkBoneArray {
-    u8 pad_0x0[0x8];
-    union {
-        UnkBone_0x98* bones;
-        base::UnkKeyedArray<UnkBoneArrayTag, u64, UnkBone_0x98> by_id;
-    };
-    u8 pad_0x20[0x10];
-    bool field_0x30;
-};
 
 struct UnkPoseModel {
     u8 pad_0x0[0x70];
@@ -44,8 +31,8 @@ struct UnkPoseApplier {
 };
 
 static inline UnkBone_0x98* FindBone(UnkBoneArray* bones, const u64& id) {
-    UnkBone_0x98* p = bones->by_id.Find(id);
-    return p == bones->by_id.End() ? nullptr : p;
+    UnkBone_0x98* p = bones->by_key.Find(id);
+    return p == bones->by_key.End() ? nullptr : p;
 }
 
 void fn_710014a384(UnkPoseApplier* self, void* matrices) {

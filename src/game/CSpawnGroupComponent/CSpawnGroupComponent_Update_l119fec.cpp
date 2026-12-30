@@ -2,7 +2,6 @@
 // link to the group's owner, registers the group with the game manager once a target's id is known, then builds
 // the group's collider from the named (or the owner's) scene shape.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -11,6 +10,7 @@
 #include "game/CCharClassSoundProofTriggerComponent.h"
 #include "game/CSpawnGroupComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkLinkBase_7100a30a9c.h"
 #include "game/UnkRefObj_c3.h"
 #include "game/UnkRef_c3.h"
 #include "game/UnkTU1102.h"
@@ -35,31 +35,8 @@ struct UnkSpawnLinkHandle_l119fec : base::RefCounted {
     UnkSpawnTarget_l119fec* target;  // 0x10
 };
 
-// The base of a link: its callback array (the key the lookup reads) and its state.
-struct UnkSpawnLinkBase_l119fec {
-    void** vtable;
-    ErasedValueVector path;  // 0x8
-    u32 state;                  // 0x30: 1 until resolved, then 2
-
-    ~UnkSpawnLinkBase_l119fec() {
-        vtable = &g_unk_7101a20998[2];
-        if (path.data) {
-            for (u64 i = 0; i < path.count; ++i) {
-                ErasedValue& v = path.data[i];
-                if (v.type) {
-                    v.type->m_destroy(&v);
-                    v.type = nullptr;
-                }
-            }
-            path.count = 0;
-            path.allocator->Free(path.data);
-            path.capacity = 0;
-        }
-    }
-};
-
 // A link to an object of the scene, resolved on first use (game/CGameLink.h).
-struct UnkSpawnLink_l119fec : UnkSpawnLinkBase_l119fec {
+struct UnkSpawnLink_l119fec : UnkLinkBase_7100a30a9c {
     u32 pad_0x34;
     base::CountedRef handle;  // 0x38
 
@@ -74,7 +51,7 @@ struct UnkSpawnLink_l119fec : UnkSpawnLinkBase_l119fec {
     UnkSpawnTarget_l119fec* Get() {
         if (state == 1) {
             {
-                UnkRef_c3 ref = fn_71003df480(&path);
+                UnkRef_c3 ref = fn_71003df480(&field_0x8);  // the key the lookup reads
                 fn_71006eb8cc(&handle, reinterpret_cast<const base::CountedRef*>(&ref));
             }
             state = 2;

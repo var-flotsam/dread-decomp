@@ -13,7 +13,7 @@
 #include "game/CCharClassAutclastAIComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkNavMeshCell.h"
-#include "game/UnkTU362.h"
+#include "game/UnkNavMeshHit.h"
 #include "game/UnkVec2f_A5.h"
 #include "game/navmesh/CNavMesh.h"
 #include "types.h"
@@ -33,14 +33,6 @@ struct UnkAutclastTunable_l3b5a14 {
     f32 cell_length;  // 0x2c
     u8 pad_0x30[0x24];
     f32 turned_length;  // 0x54
-};
-
-// Where the movement stands on the nav mesh: a cell and a side.
-struct UnkNavPlace_l3b5a14 {
-    u16 cell;
-    u8 side;
-    u8 pad_0x3[0x9];
-    ~UnkNavPlace_l3b5a14() { fn_710028760c(reinterpret_cast<UnkElem_7100286624*>(this)); }
 };
 
 // A point, copied member by member.
@@ -68,8 +60,9 @@ struct UnkAutclastMovement_l3b5a14 {
 
     UnkAutclastMoveParams_l3b5a14* Params() { return fn_71010cc3a4(this) == 1 ? &params : nullptr; }
     const u16* Cell() { return reinterpret_cast<const u16* (*)(UnkAutclastMovement_l3b5a14*)>(vtable[0x2d0 / 8])(this); }
-    UnkNavPlace_l3b5a14 Place() {
-        return reinterpret_cast<UnkNavPlace_l3b5a14 (*)(UnkAutclastMovement_l3b5a14*)>(vtable[0x2d8 / 8])(this);
+    // Where the movement stands on the nav mesh: a cell and a side.
+    UnkNavMeshHit Place() {
+        return reinterpret_cast<UnkNavMeshHit (*)(UnkAutclastMovement_l3b5a14*)>(vtable[0x2d8 / 8])(this);
     }
 };
 

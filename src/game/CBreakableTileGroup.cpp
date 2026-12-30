@@ -15,6 +15,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/CGrabComponent.h"
+#include "game/UnkBlock_7100c9e6ac.h"
 #include "game/UnkCollisionShape.h"
 #include "game/UnkHelper.h"
 #include "game/UnkQueryObj.h"
@@ -50,19 +51,9 @@ static_assert(sizeof(UnkQueryObj) == 0xa8, "UnkQueryObj placeholder layout");
 
 static const u64 kNoRenderObject = 0xffffffff;
 
-// The deferred callbacks told of every state change, with an UnkTileStateEvent.
+// The deferred callbacks told of every state change, with an UnkBlock_7100c9e6ac.
 using UnkTileEventSet = base::DeferredSet<base::DeferredCallback<const void*>>;
 extern UnkTileEventSet g_unk_7172795e08;
-
-struct UnkTileStateEvent {
-    u32 group;
-    u32 tile;
-    s32 old_state;
-    s32 new_state;
-
-    UnkTileStateEvent(u32 group_, u32 tile_, s32 old_state_, s32 new_state_)
-        : group(group_), tile(tile_), old_state(old_state_), new_state(new_state_) {}
-};
 
 void fn_7100c9ea2c(UnkQueryObj* self);
 void fn_7100c9eb08(UnkQueryObj* self, s32 old_state, s32 new_state, bool a, bool b);
@@ -300,7 +291,8 @@ void fn_7100c9e6ac(UnkQueryObj* self, u32 state, bool a, bool b) {
         fn_7100ca7388(g_unk_7101d47310->field_0x1af8, self->field_0x30->field_0x10, self->field_0x8,
                       self->field_0xc);
     }
-    UnkTileStateEvent event(self->field_0x30->field_0x10, self->field_0x0, old_state, self->state);
+    // The event: the group, the tile, the old state and the new one.
+    UnkBlock_7100c9e6ac event(self->field_0x30->field_0x10, self->field_0x0, old_state, self->state);
     fn_7100ca0118(&g_unk_7172795e08, &event);
 }
 

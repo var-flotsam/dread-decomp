@@ -1,6 +1,7 @@
 // Unit 356, fn_7100282c4c: the copy assignment of a settings struct. It copies the leading words, shares
 // the other's weak handle unless assigned to itself, then copies the settings groups after it.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkWordMemberwise.h"
 #include "game_s2/WeakHandle.h"
 
 struct UnkInner_l282c4c {
@@ -10,16 +11,6 @@ struct UnkInner_l282c4c {
 
 UnkInner_l282c4c* fn_7100286420(UnkInner_l282c4c* self, const UnkInner_l282c4c* other);
 
-// A 32-bit value with an assignment of its own.
-struct UnkValue_l282c4c {
-    u32 value;
-
-    UnkValue_l282c4c& operator=(const UnkValue_l282c4c& other) {
-        value = other.value;
-        return *this;
-    }
-};
-
 struct UnkHead_l282c4c {
     u64 field_0x0[11];
 };
@@ -27,12 +18,12 @@ struct UnkHead_l282c4c {
 struct UnkLimits_l282c4c {
     u64 field_0x0;
     u64 field_0x8;
-    UnkValue_l282c4c field_0x10;
-    UnkValue_l282c4c field_0x14;
+    UnkWordMemberwise field_0x10;
+    UnkWordMemberwise field_0x14;
     u64 field_0x18;
     u8 field_0x20;
-    UnkValue_l282c4c field_0x24;
-    UnkValue_l282c4c field_0x28;
+    UnkWordMemberwise field_0x24;
+    UnkWordMemberwise field_0x28;
     u16 field_0x2c;
 };
 
@@ -44,20 +35,20 @@ struct UnkTriple_l282c4c {
 
 struct UnkRange_l282c4c {
     u64 field_0x0;
-    UnkValue_l282c4c field_0x8;
-    UnkValue_l282c4c field_0xc;
+    UnkWordMemberwise field_0x8;
+    UnkWordMemberwise field_0xc;
 };
 
 struct UnkTail_l282c4c {
-    UnkValue_l282c4c field_0x0;
+    UnkWordMemberwise field_0x0;
     u64 field_0x8;
     u64 field_0x10;
     u64 field_0x18;
     u64 field_0x20;
     u64 field_0x28;
     u8 field_0x30;
-    UnkValue_l282c4c field_0x34;
-    UnkValue_l282c4c field_0x38;
+    UnkWordMemberwise field_0x34;
+    UnkWordMemberwise field_0x38;
     u32 field_0x3c;
     u8 field_0x40;
 };

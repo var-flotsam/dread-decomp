@@ -7,7 +7,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CCharacterMovement.h"
 #include "game/CEnemyMovement.h"
-#include "game/UnkBallHitRef_l5cf2e8.h"
+#include "game/UnkCollisionHit_7100977e50.h"
 #include "game/UnkNavStates.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU1130.h"
@@ -237,15 +237,6 @@ struct UnkCollisionHit;
 struct UnkEntityCollided;
 struct UnkRecord_aadc;
 
-struct UnkHit_aadc {
-    UnkBallHitRef_l5cf2e8 object;
-    UnkBallHitRef_l5cf2e8 field_0x8;
-    s32 id;
-    f32 values[12];
-
-    UnkHit_aadc() : id(-1), values() {}
-};
-
 struct UnkMovement_aadc {
     void** vtable;
     u8 pad_0x8[0x120];
@@ -256,8 +247,8 @@ struct UnkMovement_aadc {
     UnkCharacterMovement* vf_0x2a8() {
         return reinterpret_cast<UnkCharacterMovement* (*)(UnkMovement_aadc*)>(vtable[0x2a8 / 8])(this);
     }
-    void vf_0x218(UnkHit_aadc* hit) {
-        reinterpret_cast<void (*)(UnkMovement_aadc*, UnkHit_aadc*)>(vtable[0x218 / 8])(this, hit);
+    void vf_0x218(UnkCollisionHit_7100977e50* hit) {
+        reinterpret_cast<void (*)(UnkMovement_aadc*, UnkCollisionHit_7100977e50*)>(vtable[0x218 / 8])(this, hit);
     }
 };
 
@@ -280,7 +271,7 @@ struct UnkEntity_710096aadc {
 void fn_710096aadc(UnkRecord_aadc* out, UnkCapture_aadc* capture) {
     UnkContext_aadc* context = capture->context;
     if (!*capture->found) {
-        UnkHit_aadc hit;
+        UnkCollisionHit_7100977e50 hit;
         UnkEntity_710096aadc* entity = reinterpret_cast<UnkEntity_710096aadc*>(context->entity);
         const base::math::Matrix44& m = entity->field_0x38.GetMatrix();
         base::math::Vector3 dir(-m.m[1], -m.m[5], -m.m[9]);

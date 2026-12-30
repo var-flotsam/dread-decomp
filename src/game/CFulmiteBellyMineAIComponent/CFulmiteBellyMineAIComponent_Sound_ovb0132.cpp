@@ -1,7 +1,6 @@
 // CFulmiteBellyMineAIComponent's unit (tools/tu_map.py unit 826): the mine's sound (fn_710057dadc).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/global/CFilePathStrId.h"
-#include "base/global/CStrId.h"
+#include "base/global/UnkOneStepStrIdMember.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkResourceRef_l1757f4.h"
 #include "game/UnkSoundRef_ovb0126.h"
@@ -10,9 +9,6 @@
 #include "game/UnkTU32.h"
 #include "types.h"
 
-using base::global::StringPoolEntry;
-using base::global::StringPool;
-
 struct UnkInterp_7100105d34;
 
 namespace base::snd { struct SoundHandle; }
@@ -20,26 +16,9 @@ struct UnkEntityWithSound;
 
 struct UnkStrIdPathRecord_b48;
 
-// A string id released in one step (decrement and test together).
-struct UnkMineSoundId_ovb0132 {
-    StringPoolEntry* data;
-
-    ~UnkMineSoundId_ovb0132() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                if (--data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 // A sound's name and path with the resource the path resolves to.
 struct UnkMineSoundRecord_ovb0132 {
-    UnkMineSoundId_ovb0132 id;
+    UnkOneStepStrIdMember id;
     UnkPathIdTwoStep path;
     UnkResourceRef_l1757f4 resource;
 

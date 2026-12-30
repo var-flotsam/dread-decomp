@@ -4,7 +4,7 @@
 #include <new>
 
 #include "base/UnkAtExit.h"
-#include "base/global/CRntVector.h"
+#include "base/UnkVector_710025d844.h"
 #include "base/global/CStrId.h"
 #include "game/UnkRefRegistry.h"
 #include "types.h"
@@ -34,21 +34,9 @@ template <class V>
 struct UnkIdMap;
 void fn_7100e06048(UnkIdMap<UnkOwnedList>* self, u32 capacity);
 
-// The list each id gets (UnkOwnedList's layout), value-initialised.
-struct UnkIdList_de917c {
-    void* data = nullptr;
-    u32 count = 0;
-    u32 capacity = 0;
-    u32 step = 10;
-    bool field_0x14 = true;
-    u32 flags = 0xf;
-    base::IAllocator* allocator = GetDefaultAllocator();
-};
-static_assert(sizeof(UnkIdList_de917c) == 0x28, "UnkIdList_de917c layout");
-
 struct UnkTU2553Manager {
     u8 pad_0x0[0x2450];
-    UnkIdList_de917c* values;
+    UnkVector_710025d844* values;  // the list each id gets (UnkOwnedList's layout)
     CStrId* keys;
     u32 count;
     u32 capacity;
@@ -63,7 +51,7 @@ void fn_7100de917c(UnkGameManager* manager) {
         if (self->count == self->capacity)
             fn_7100e06048(reinterpret_cast<UnkIdMap<UnkOwnedList>*>(&self->values), self->step + self->count);
         new (&self->keys[self->count]) CStrId(id);
-        new (&self->values[self->count]) UnkIdList_de917c();
+        new (&self->values[self->count]) UnkVector_710025d844();
         ++self->count;
     }
 }

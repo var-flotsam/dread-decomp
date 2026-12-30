@@ -15,17 +15,14 @@
 #include "game/UnkItemProperties.h"
 #include "game/UnkLifeChange_ovb0000.h"
 #include "game/UnkModeFlags.h"
+#include "game/UnkStrIdHandleBox_7100ae986c.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTypedValue.h"
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 
-struct UnkStrIdHandle;
-void fn_7100ae986c(UnkStrIdHandle* self, const CStrId& id);
 void fn_7101144104(UnkInventory* inventory, const CGameBBPropID& item, f32 amount, bool flag);
 
 // CPlayerLifeComponent_Life_ovb0049.cpp's UnkPlayerLife_ovb0049 (its caller) seen with the fields used here;
@@ -47,29 +44,6 @@ struct UnkPlayerLife_l165180 {
 struct UnkPlayerItems_l165180 {
     u8 pad_0x0[0x270];
     UnkInventory* inventory;  // 0x270
-};
-
-// An item's qualified id as fn_7100ae986c builds it in place; only the id is released.
-struct UnkItemHandle_l165180 {
-    StringPoolEntry* id;
-    void* object;
-
-    explicit UnkItemHandle_l165180(const CStrId& name) {
-        fn_7100ae986c(reinterpret_cast<UnkStrIdHandle*>(this), name);
-    }
-    ~UnkItemHandle_l165180() {
-        if (StringPool* pool = g_string_pool) {
-            if (id && id != &pool->empty) {
-                --id->ref_count;
-                if (id->ref_count == 0) {
-                    StringPool_Release(pool, id);
-                    pool = g_string_pool;
-                }
-            }
-            id = &pool->empty;
-        }
-    }
-    const CGameBBPropID& Id() const { return *reinterpret_cast<const CGameBBPropID*>(this); }
 };
 
 static inline const CStrId& Section() {
@@ -130,12 +104,12 @@ void fn_7101165180(UnkPlayerLife_ovb0049* component) {
         SetFlag(game, Section(), DefId(g_unk_717275b148));
         CStrId max_name("ITEM_WEAPON_MISSILE_MAX", true);
         CStrId current_name("ITEM_WEAPON_MISSILE_CURRENT", true);
-        UnkItemHandle_l165180 max(max_name);
-        UnkItemHandle_l165180 current(current_name);
+        UnkStrIdHandleBox_7100ae986c max(max_name);
+        UnkStrIdHandleBox_7100ae986c current(current_name);
         if (UnkPlayer* player = fn_7100dec788(g_unk_7101d47310)) {
             if (UnkInventory* inventory = reinterpret_cast<UnkPlayerItems_l165180*>(player)->inventory) {
-                fn_7101144104(inventory, max.Id(), 10.0f, true);
-                fn_7101144104(inventory, current.Id(), 10.0f, true);
+                fn_7101144104(inventory, *reinterpret_cast<const CGameBBPropID*>(max.get()), 10.0f, true);
+                fn_7101144104(inventory, *reinterpret_cast<const CGameBBPropID*>(current.get()), 10.0f, true);
             }
         }
     }

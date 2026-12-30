@@ -11,6 +11,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/PropertyBag.h"
 #include "game/UnkActor.h"
+#include "game/UnkCollisionNode.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkShakernautId.h"
 #include "game/UnkTU2702.h"
@@ -41,15 +42,6 @@ void fn_71004e7660(UnkDredhedAI_b61a2* self, bool on);
 
 extern CStrId g_unk_71726da328 __attribute__((visibility("hidden")));  // the collider's name
 extern CStrId g_unk_71726da330 __attribute__((visibility("hidden")));  // the animation property's name
-
-// The collider the attack switches.
-struct UnkDiveCollider_l4e4a38 {
-    void** vtable;
-
-    void vf_0x60(u32 flags) {
-        reinterpret_cast<void (*)(UnkDiveCollider_l4e4a38*, u32)>(vtable[0x60 / 8])(this, flags);
-    }
-};
 
 struct UnkDiveAnimation_l4e4a38 {
     u8 pad_0x0[0x80];
@@ -198,7 +190,7 @@ struct UnkDredhedDiveAttack_l4e4a38 {
     }
 
     static void SetColliderFlags(UnkCollisionContainer* collision, u32 flags) {
-        reinterpret_cast<UnkDiveCollider_l4e4a38*>(fn_7100864194(collision, &g_unk_71726da328))->vf_0x60(flags);
+        reinterpret_cast<UnkCollisionNode_ovb0107*>(fn_7100864194(collision, &g_unk_71726da328))->vf_0x60(flags);
     }
 
     // Switches the owner's animation flag and its collider.

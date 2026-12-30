@@ -4,25 +4,13 @@
 // it (fn_71008c1558).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/UnkDamageRequest_71008c0c74.h"
 #include "game/UnkTU1370.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkRequest;
-struct UnkStruct_71008c0c74;
-struct UnkBase_71003cc474;
-
-struct UnkKraidDamageRequest {
-    u8 pad_0x0[0xb8];
-    union {
-        CStrId id;  // 0xb8
-    };
-    u8 pad_0xc0[0x40];
-
-    UnkKraidDamageRequest() {}
-    ~UnkKraidDamageRequest() {}
-};
 
 struct UnkKraidDamageTarget {
     virtual void vf_0x0();
@@ -74,7 +62,7 @@ struct UnkKraidDamageTarget {
     virtual void vf_0x170();
     virtual void vf_0x178();
     virtual void vf_0x180();
-    virtual void vf_0x188(UnkKraidDamageRequest* request);
+    virtual void vf_0x188(UnkDamageRequest_71008c0c74* request);
 };
 
 struct UnkKraidDamageActor {
@@ -93,12 +81,10 @@ extern CStrId g_unk_71726f3770 __attribute__((visibility("hidden")));
 
 bool fn_71005fcf9c(UnkKraidAI3* self) {
     if (self->actor->field_0x1b8) {
-        UnkKraidDamageRequest request;
-        fn_71008c0c74(reinterpret_cast<UnkStruct_71008c0c74*>(&request));
+        UnkDamageRequest_71008c0c74 request;
         fn_71008c1538(reinterpret_cast<UnkRequest*>(&request), self->field_0x1140 ? 250.0f : 500.0f);
-        request.id = g_unk_71726f3770;
+        request.damage_id() = g_unk_71726f3770;
         self->actor->field_0x1b8->vf_0x188(&request);
-        fn_71008c1558(reinterpret_cast<UnkBase_71003cc474*>(&request));
     }
     return true;
 }

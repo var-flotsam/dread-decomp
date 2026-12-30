@@ -6,10 +6,9 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkBlock_71002b5c90.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
-#include "game/UnkObject_0x100.h"
-#include "game/UnkTU376.h"
 #include "game/UnkTU39.h"
 #include "reflected/CCharClassEmmyVisionConeOffTrack.h"
 #include "reflected/CCharClassEmmyVisionConeOnTrack.h"
@@ -17,29 +16,11 @@
 
 struct UnkAim_b0258y;
 
-// A navigation path: the cells it starts and ends in (0xffff for none).
-struct UnkFacingPath_l573734 {
-    u8 pad_0x0[2];
-    u16 from;  // 0x2
-    u8 pad_0x4[0x1e - 0x4];
-    u16 to;  // 0x1e
-    u8 pad_0x20[0x100 - 0x20];
-
-    UnkFacingPath_l573734() { fn_71002b57bc(Object()); }
-    ~UnkFacingPath_l573734() { fn_71002b6094(Object()); }
-    UnkFacingPath_l573734& operator=(const UnkFacingPath_l573734& other) {
-        fn_71002b5c90(Object(), other.Object());
-        return *this;
-    }
-    UnkObject_0x100* Object() { return reinterpret_cast<UnkObject_0x100*>(this); }
-    const UnkObject_0x100* Object() const { return reinterpret_cast<const UnkObject_0x100*>(this); }
-};
-static_assert(sizeof(UnkFacingPath_l573734) == 0x100, "layout");
-
 struct UnkFacingMovement_l573734 {
     u8 pad_0x0[0x1870];
-    UnkFacingPath_l573734 path;  // 0x1870
-    bool has_path;               // 0x1970
+    // 0x1870: a navigation path: the cells it starts (+0x2) and ends (+0x1e) in (0xffff for none).
+    UnkBlock_71002b5c90 path;
+    bool has_path;  // 0x1970
 };
 static_assert(__builtin_offsetof(UnkFacingMovement_l573734, has_path) == 0x1970, "layout");
 
@@ -81,10 +62,10 @@ static inline bool EntersWalkable(UnkFacing_l573734* self) {
     UnkFacingMovement_l573734* movement = static_cast<UnkFacingMovement_l573734*>(actor->field_0x218);
     if (!movement || fn_71010cc3a4(movement) != 4)
         return false;
-    UnkFacingPath_l573734 path;
+    UnkBlock_71002b5c90 path;
     if (movement->has_path)
         path = movement->path;
-    return !Walkable(mesh, path.from) & Walkable(mesh, path.to);
+    return !Walkable(mesh, path.field_0x2) & Walkable(mesh, path.field_0x1e);
 }
 
 bool fn_7100573734(UnkAim_b0258y* aim, bool on_path) {

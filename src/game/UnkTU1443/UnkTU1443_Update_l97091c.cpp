@@ -8,21 +8,12 @@
 #include "game/CCharacterMovement.h"
 #include "game/CFrozenComponent.h"
 #include "game/CMovementComponent.h"
+#include "game/MovementStep.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1440.h"
 #include "game/UnkXformNode.h"
 #include "reflected/CCharClassAllowInterpolationTurnTrack.h"
 #include "types.h"
-
-struct UnkBody_l97091c {
-    u32 field_0x0;
-    Transform xform;  // 0x284
-    base::math::Vector3 offset;   // 0x2e0
-    base::math::Vector3 offset2;  // 0x2ec
-    base::math::Vector3 field_0x2f8;
-    u8 pad_0x304[0x34];
-    Transform xform2;  // 0x338
-};
 
 struct UnkQuad_l97091c {
     f32 v[4];
@@ -40,8 +31,8 @@ struct UnkMovement_l97091c {
     u8 pad_0x11c[0xbc];
     u8 field_0x1d8[0x30];
     u8 field_0x208[0x78];
-    UnkBody_l97091c body;  // 0x280
-    u8 pad_after_body[0x478 - sizeof(UnkBody_l97091c)];
+    MovementStep body;  // 0x280
+    u8 pad_after_body[0x478 - sizeof(MovementStep)];
     u32 field_0x6f8;
 
     void SetTranslation(const base::math::Vector3& t) { translation = t; }
@@ -75,7 +66,7 @@ struct UnkMovement_l97091c {
 };
 static_assert(__builtin_offsetof(UnkMovement_l97091c, body) == 0x280, "UnkMovement_l97091c layout");
 static_assert(__builtin_offsetof(UnkMovement_l97091c, field_0x10c) == 0x10c, "UnkMovement_l97091c layout");
-static_assert(__builtin_offsetof(UnkMovement_l97091c, body.xform2) == 0x338, "UnkBody_l97091c layout");
+static_assert(__builtin_offsetof(UnkMovement_l97091c, body.end) == 0x338, "MovementStep layout");
 
 struct UnkActor_l97091c : base::reflection::ReflectedObject {
     u8 pad_0x8[0x13c];
@@ -136,16 +127,16 @@ inline bool Near_l97091c(f32 a, f32 b) {
 
 void fn_710097091c(UnkState_l97091c* self, f32 dt) {
     fn_7100969148(reinterpret_cast<UnkUnit1444_ovb0177*>(self));
-    UnkBody_l97091c* body = &self->movement->body;
+    MovementStep* body = &self->movement->body;
     fn_7100978aa8(reinterpret_cast<UnkBody_l9e13b4*>(body), reinterpret_cast<UnkOwner_l9e13b4*>(self->owner), dt);
-    self->movement->SetTranslation(body->xform.GetTranslation());
-    self->movement->SetAngle(body->xform.GetAngle());
+    self->movement->SetTranslation(body->start.GetTranslation());
+    self->movement->SetAngle(body->start.GetAngle());
 
     void* frozen = self->owner->frozen;
     if (!(frozen && fn_71007f9f20(frozen))) {
         base::math::Vector3 pos(0.0f, 0.0f, 0.0f);
-        fn_71010d1e88(reinterpret_cast<UnkMovement3_ovb0048*>(self->movement), &body->xform2, &body->offset, dt,
-                      &body->offset2, &body->field_0x2f8, &pos);
+        fn_71010d1e88(reinterpret_cast<UnkMovement3_ovb0048*>(self->movement), &body->end, &body->full_displacement, dt,
+                      &body->displacement, &body->rotation, &pos);
         fn_71010cc6bc(reinterpret_cast<UnkMovement_l96b9e4*>(self->movement), reinterpret_cast<UnkBody_l96b9e4*>(body));
         fn_7100970f2c(reinterpret_cast<UnkMover_970f2c*>(self), reinterpret_cast<UnkMoveState_970f2c*>(body), &pos);
         UnkMovement_l97091c* m = self->movement;
@@ -194,27 +185,27 @@ void fn_710097091c(UnkState_l97091c* self, f32 dt) {
     if (fn_71010ca5d8(reinterpret_cast<UnkMovement_l0ca5d8*>(self->movement))) {
         bool canMove = self->movement->CanMove(false);
         if (!blocked && canMove) {
-            base::math::Vector3 angle = body->xform.GetAngle();
-            body->xform2.SetAngle(angle);
+            base::math::Vector3 angle = body->start.GetAngle();
+            body->end.SetAngle(angle);
         }
     }
     if (!self->movement->IsDone())
         self->movement->Advance(dt, body);
 
-    base::math::Vector3 next = body->xform2.GetTranslation();
-    bool moved = self->movement->Constrain(body->xform.GetTranslation(), base::math::Vector3(next), &next);
-    body->xform2.SetTranslation(next);
+    base::math::Vector3 next = body->end.GetTranslation();
+    bool moved = self->movement->Constrain(body->start.GetTranslation(), base::math::Vector3(next), &next);
+    body->end.SetTranslation(next);
     if (!moved)
         self->movement->field_0x6f8 = 6;
-    base::math::Vector3 translation = body->xform2.GetTranslation();
+    base::math::Vector3 translation = body->end.GetTranslation();
     self->movement->FollowTranslation(&translation);
-    body->xform2.SetTranslation(translation);
+    body->end.SetTranslation(translation);
 
     if (self->movement->IsTurning() && !self->movement->CanTurn())
         return;
     if (frozen && fn_71007f9f20(frozen))
         return;
-    base::math::Vector3 turn = body->xform2.GetAngle();
+    base::math::Vector3 turn = body->end.GetAngle();
     self->movement->FollowAngle(&turn, dt);
-    body->xform2.SetAngle(turn);
+    body->end.SetAngle(turn);
 }

@@ -6,28 +6,22 @@
 #include "base/core/CBaseObject.h"
 #include "game/CComponent.h"
 #include "game/CEmmyWakeUpComponent.h"
-#include "types.h"
+#include "reflected/CEventPropComponent.h"
 
 struct UnkStateObject;
 struct UnkNode;
 extern void* g_unk_7101a72ff8[];
 
-struct UnkProfessorDoorComponent {
-    void** vtable;
-    u8 pad_0x8[0x38];
-    u8 field_0x40[0x38];
-    bool field_0x78;
-    bool field_0x79;
-    bool field_0x7a;
-};
+struct UnkProfessorDoorComponent;
 
-void fn_71007ddd8c(UnkProfessorDoorComponent* self) {
+void fn_71007ddd8c(UnkProfessorDoorComponent* component) {
+    auto* self = reinterpret_cast<CEventPropComponent*>(component);
     fn_71010c4148(reinterpret_cast<UnkStateObject*>(self));
-    self->vtable = g_unk_7101a72d70 + 2;
-    fn_71007d762c(reinterpret_cast<char*>(self->field_0x40));
-    self->field_0x78 = false;
-    self->field_0x79 = false;
-    self->field_0x7a = false;
-    self->vtable = g_unk_7101a72ff8 + 2;
+    *reinterpret_cast<void***>(self) = g_unk_7101a72d70 + 2;
+    fn_71007d762c(reinterpret_cast<char*>(&self->blackboard_ids));
+    self->event_pending = false;
+    self->event_launched = false;
+    self->event_finished = false;
+    *reinterpret_cast<void***>(self) = g_unk_7101a72ff8 + 2;
     CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self));
 }

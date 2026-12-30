@@ -2,20 +2,17 @@
 // plays a sound, sets the rumble, starts a screen effect and plays the escape stream.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
-#include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
-#include "base/global/StringPool.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/input/UnkRumbleManager.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/CBossAIComponent.h"
+#include "game/UnkBlock_7100108620.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMask.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
 #include "game/UnkRenderManager.h"
-#include "game/UnkRumbleStrId_ovb0083.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU315.h"
@@ -26,10 +23,6 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::CStrId;
-using base::global::StringPoolEntry;
-
-using UnkPathMember_l18d308 = base::UnkStrIdMemberOf<g_file_path_pool>;
 
 struct UnkIngameMenu_l18d308 {
     u8 pad_0x0[0x50];
@@ -57,41 +50,6 @@ inline u32 RumbleChannelsAll_l18cdfc() {
 struct UnkGameManagerSets_l18d308 {
     u8 pad_0x0[0x24f8];
     base::DeferredSet<base::DeferredCallback<bool>> callbacks;
-};
-
-// The file path of a string id's text (its use count at +0x44 goes up first).
-struct UnkStreamPath_l18d308 {
-    base::global::StringPoolEntry* data;
-
-    explicit UnkStreamPath_l18d308(const CStrId& id) {
-        StringPoolEntry* entry = id.data;
-        ++entry->reads;
-        fn_710001a270(reinterpret_cast<base::global::FilePathStrIdBase*>(this), entry->string, true);
-    }
-    ~UnkStreamPath_l18d308() { reinterpret_cast<UnkPathMember_l18d308*>(this)->~UnkPathMember_l18d308(); }
-    void operator=(CFilePathStrId&& other) {
-        *reinterpret_cast<CFilePathStrId*>(this) = static_cast<CFilePathStrId&&>(other);
-    }
-};
-
-struct UnkEscapeSoundDesc_l18d308 {
-    s32 group;
-    UnkStreamPath_l18d308 path;                  // 0x8
-    UnkRumbleStrId_ovb0083<g_string_pool> name;  // 0x10
-    s32 direction;                               // 0x18
-    s32 field_0x1c;
-    s32 field_0x20;
-    u32 variant;                 // 0x24
-    u32 field_0x28;
-    f32 volume;                  // 0x2c
-    f32 field_0x30;
-    f32 field_0x34;
-    f32 field_0x38;
-
-    UnkEscapeSoundDesc_l18d308()
-        : group(0), path(base::global::CStrId::Empty()), name(base::global::CStrId::Empty().data),
-          direction(1), field_0x1c(0), field_0x20(-1), variant(0), volume(1.0f), field_0x30(0.0f),
-          field_0x34(0.0f), field_0x38(-1.0f) {}
 };
 
 struct UnkSoundSystemPlayView_ovb0074;
@@ -148,9 +106,9 @@ void fn_710118d308(void* object) {
         fn_7100219ef4(g_unk_7101d47300, rect, 0);
     }
 
-    UnkEscapeSoundDesc_l18d308 desc;
-    desc.group = 5;
-    desc.path = CFilePathStrId("streams/maps/Samus_DeathByEscape.wav", true);
+    UnkBlock_7100108620 desc;
+    desc.field_0x0 = 5;
+    reinterpret_cast<CFilePathStrId&>(desc.path) = CFilePathStrId("streams/maps/Samus_DeathByEscape.wav", true);
     desc.field_0x30 = 0.2f;
     CSoundSystem_PlayOrRestartSound(reinterpret_cast<UnkSoundSystemPlayView_ovb0074*>(g_unk_7101d4d820),
                                     reinterpret_cast<UnkSoundDesc_ovb0074*>(&desc));

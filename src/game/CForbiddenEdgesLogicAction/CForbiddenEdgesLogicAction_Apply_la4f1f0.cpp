@@ -7,47 +7,16 @@
 #include "game/UnkArray_0x4.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU437.h"
+#include "game/navmesh/UnkNavMeshValue_7100a4f1f0.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 void fn_7100288904(void* self, const UnkArray_0x4* entries);
 void fn_71002885e8(void* self, const UnkArray_0x4* entries);
 
-struct UnkNavEntry_la4f1f0 {
-    u8 pad_0x0[0x28];
-};
-
-// The entries by key: two arrays side by side.
-struct UnkNavEntryMap_la4f1f0 {
-    UnkNavEntry_la4f1f0* entries;  // 0x0
-    void** keys;                   // 0x8
-    u32 count;                     // 0x10
-
-    UnkNavEntry_la4f1f0* End() { return &entries[count]; }
-
-    UnkNavEntry_la4f1f0* Find(void* const& key) {
-        for (u64 i = 0; i < count; ++i) {
-            if (keys[i] == key)
-                return &entries[i];
-        }
-        return End();
-    }
-
-    // The entry of the key, or null.
-    UnkNavEntry_la4f1f0* Get(void* const& key) {
-        UnkNavEntry_la4f1f0* entry = Find(key);
-        return entry != End() ? entry : nullptr;
-    }
-};
-
-struct UnkNavMeshTable_la4f1f0 {
-    u8 pad_0x0[0x310];
-    UnkNavEntryMap_la4f1f0 edges;  // 0x310
-};
-
 struct UnkEdgeKeyed_la4f1f0 {
     u8 pad_0x0[0x30];
-    void* key;  // 0x30
+    base::global::CStrId key;  // 0x30
 };
 
 struct UnkEdgeTarget_la4f1f0 {
@@ -118,14 +87,14 @@ static inline UnkNavMeshManager* NavManager_la4f1f0() {
 
 void fn_7100a4f1f0(UnkForbiddenEdges_la4f1f0* self) {
     fn_7100a55ac8(reinterpret_cast<UnkTutoExitAction_b47*>(self));
-    auto* mesh = reinterpret_cast<UnkNavMeshTable_la4f1f0*>(NavManager_la4f1f0()->navmesh);
+    auto* mesh = reinterpret_cast<UnkNavMesh_7100771064*>(NavManager_la4f1f0()->navmesh);
     if (!mesh || !Keyed_la4f1f0(self) || !Target_la4f1f0(self))
         return;
     UnkNavMeshManager* manager = NavManager_la4f1f0();
     void* group = fn_7100ec1344(manager, reinterpret_cast<const base::global::CStrId*>(Target_la4f1f0(self)->name));
     if (!group)
         return;
-    UnkNavEntry_la4f1f0* entry = mesh->edges.Get(Keyed_la4f1f0(self)->key);
+    base::global::CRntVector<UnkIdKindKey>* entry = GetValue_7100a4f1f0(mesh, Keyed_la4f1f0(self)->key);
     if (!entry)
         return;
     switch (self->mode) {

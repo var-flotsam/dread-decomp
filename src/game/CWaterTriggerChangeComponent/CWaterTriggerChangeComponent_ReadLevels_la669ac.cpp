@@ -15,6 +15,7 @@
 #include "game/CWaterNozzleComponent.h"
 #include "game/CWaterTriggerChangeComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkKeyedValsFindProperty.h"
 #include "game/UnkResolvedLink.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU341.h"
@@ -23,6 +24,7 @@
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
 #include "game/UnkUsableValue_b48.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -32,41 +34,9 @@ using base::math::Vector3;
 struct UnkPool_0x48;
 struct UnkStruct_0x48;
 
-// A shape in the collision tree; type 0x10 is a set of polygons.
-struct UnkWaterShape_la669ac {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual u32 GetType();
-    u8 pad_0x8[0xa0];
-    u8 polygons[0x8];  // 0xa8
-};
-
 struct UnkWaterTracker_la669ac {
     u8 pad_0x0[0x30];
-    UnkWaterShape_la669ac* shape;
-};
-
-// A table of the blackboard names, keyed by property name.
-struct UnkWaterNames_la669ac {
-    UnkUsableValue_b48* values;
-    u64* keys;
-    u32 count;
-
-    // The value stored under `property`'s name (one past the end when there is none).
-    UnkUsableValue_b48* Find(const UnkProperty& property) {
-        u64 index = 0;
-        u32 n = count;
-        if (n) {
-            u64* k = keys;
-            u64 key = (u64)property.name.data;
-            for (; index != n; ++index) {
-                if (k[index] == key)
-                    break;
-            }
-        }
-        return &values[index];
-    }
+    UnkPolygonShape_ee29a0* shape;
 };
 
 struct UnkWaterTriggerChange_la669ac {
@@ -76,7 +46,7 @@ struct UnkWaterTriggerChange_la669ac {
     base::reflection::ReflectedObject* first_component;   // 0x58
     base::reflection::ReflectedObject* second_component;  // 0x60
     u8 pad_0x68[0x78 - 0x68];
-    UnkWaterNames_la669ac names;  // 0x78
+    UnkKeyedVals<UnkUsableValue_b48> names;  // 0x78: the blackboard names
     u8 pad_0x90[0xa8 - 0x90];
     UnkResolvedLink<void> first;   // 0xa8
     UnkResolvedLink<void> second;  // 0xe8
@@ -97,9 +67,9 @@ static_assert(__builtin_offsetof(UnkWaterTriggerChange_la669ac, first_end) == 0x
 
 // The collision polygon of a link's target.
 static inline UnkPolygon2D* TargetPolygon(void* target) {
-    UnkWaterShape_la669ac* shape = reinterpret_cast<UnkWaterTracker_la669ac*>(fn_710028aca8(target))->shape;
-    UnkWaterShape_la669ac* polygons = shape->GetType() == 0x10 ? shape : nullptr;
-    return reinterpret_cast<UnkPolygon2D*>(fn_7100124344(reinterpret_cast<UnkPool_0x48*>(polygons->polygons), 0));
+    UnkPolygonShape_ee29a0* shape = reinterpret_cast<UnkWaterTracker_la669ac*>(fn_710028aca8(target))->shape;
+    UnkPolygonShape_ee29a0* polygons = shape->Kind() == 0x10 ? shape : nullptr;
+    return reinterpret_cast<UnkPolygon2D*>(fn_7100124344(reinterpret_cast<UnkPool_0x48*>(&polygons->field_0xa8), 0));
 }
 
 // The points that start an edge: all but the last one, unless the polygon is closed.
@@ -166,13 +136,13 @@ void fn_7100a669ac(UnkWaterTriggerChange_la669ac* self, CBlackboard* blackboard)
         return;
 
     if (self->first.Target()) {
-        if (!fn_7100395b34(section, &self->names.Find(g_unk_717274e778)->name, &self->first_depth)) {
+        if (!fn_7100395b34(section, &FindByPropertyName(self->names, g_unk_717274e778)->name, &self->first_depth)) {
             self->first_depth = BoxSize(self->first_polygon).y;
-            Store(blackboard, scenario, self->names.Find(g_unk_717274e778), &self->first_depth);
+            Store(blackboard, scenario, FindByPropertyName(self->names, g_unk_717274e778), &self->first_depth);
         }
-        if (fn_7100395b34(section, &self->names.Find(g_unk_717274e7a0)->name, &self->first_top)) {
-            fn_7100a68fb0(section, &self->names.Find(g_unk_717274e7c8)->name, &self->first_corners[1]);
-            fn_7100a68fb0(section, &self->names.Find(g_unk_717274e7f0)->name, &self->first_corners[0]);
+        if (fn_7100395b34(section, &FindByPropertyName(self->names, g_unk_717274e7a0)->name, &self->first_top)) {
+            fn_7100a68fb0(section, &FindByPropertyName(self->names, g_unk_717274e7c8)->name, &self->first_corners[1]);
+            fn_7100a68fb0(section, &FindByPropertyName(self->names, g_unk_717274e7f0)->name, &self->first_corners[0]);
         } else {
             for (u32 i = 0; i < EdgeCount(*self->first_polygon); ++i) {
                 CVector2D corner;
@@ -186,19 +156,19 @@ void fn_7100a669ac(UnkWaterTriggerChange_la669ac* self, CBlackboard* blackboard)
                         self->first_corners[0] = i;
                 }
             }
-            Store(blackboard, scenario, self->names.Find(g_unk_717274e7a0), &self->first_top);
-            Store(blackboard, scenario, self->names.Find(g_unk_717274e7c8), &self->first_corners[1]);
-            Store(blackboard, scenario, self->names.Find(g_unk_717274e7f0), &self->first_corners[0]);
+            Store(blackboard, scenario, FindByPropertyName(self->names, g_unk_717274e7a0), &self->first_top);
+            Store(blackboard, scenario, FindByPropertyName(self->names, g_unk_717274e7c8), &self->first_corners[1]);
+            Store(blackboard, scenario, FindByPropertyName(self->names, g_unk_717274e7f0), &self->first_corners[0]);
         }
     }
     if (self->second.Target()) {
-        if (!fn_7100395b34(section, &self->names.Find(g_unk_717274e818)->name, &self->second_depth)) {
+        if (!fn_7100395b34(section, &FindByPropertyName(self->names, g_unk_717274e818)->name, &self->second_depth)) {
             self->second_depth = BoxSize(self->second_polygon).y;
-            Store(blackboard, scenario, self->names.Find(g_unk_717274e818), &self->second_depth);
+            Store(blackboard, scenario, FindByPropertyName(self->names, g_unk_717274e818), &self->second_depth);
         }
-        if (fn_7100395b34(section, &self->names.Find(g_unk_717274e840)->name, &self->second_top)) {
-            fn_7100a68fb0(section, &self->names.Find(g_unk_717274e868)->name, &self->second_corners[1]);
-            fn_7100a68fb0(section, &self->names.Find(g_unk_717274e890)->name, &self->second_corners[0]);
+        if (fn_7100395b34(section, &FindByPropertyName(self->names, g_unk_717274e840)->name, &self->second_top)) {
+            fn_7100a68fb0(section, &FindByPropertyName(self->names, g_unk_717274e868)->name, &self->second_corners[1]);
+            fn_7100a68fb0(section, &FindByPropertyName(self->names, g_unk_717274e890)->name, &self->second_corners[0]);
         } else {
             // Counted over the first pool's polygon, as the original does.
             for (u32 i = 0; i < EdgeCount(*self->first_polygon); ++i) {
@@ -213,9 +183,9 @@ void fn_7100a669ac(UnkWaterTriggerChange_la669ac* self, CBlackboard* blackboard)
                         self->second_corners[0] = i;
                 }
             }
-            Store(blackboard, scenario, self->names.Find(g_unk_717274e840), &self->second_top);
-            Store(blackboard, scenario, self->names.Find(g_unk_717274e868), &self->second_corners[1]);
-            Store(blackboard, scenario, self->names.Find(g_unk_717274e890), &self->second_corners[0]);
+            Store(blackboard, scenario, FindByPropertyName(self->names, g_unk_717274e840), &self->second_top);
+            Store(blackboard, scenario, FindByPropertyName(self->names, g_unk_717274e868), &self->second_corners[1]);
+            Store(blackboard, scenario, FindByPropertyName(self->names, g_unk_717274e890), &self->second_corners[0]);
         }
     }
 }

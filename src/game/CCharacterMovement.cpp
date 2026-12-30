@@ -14,6 +14,7 @@
 #include "game/UnkHitSegment2D.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
+#include "game/logic/collision/UnkCollisionShape_71009e4988.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -43,18 +44,9 @@ struct UnkSegmentHitQuery {
 struct UnkTree;
 struct UnkBox;
 
-// The owner's shape at +0x158: its vf_0x28 gives the bounding box of the shape at its +0x8.
-struct UnkMovementShape {
-    void** vtable;
-    u8 field_0x8[1];
-
-    UnkBox3 GetBounds() {
-        return reinterpret_cast<UnkBox3 (*)(UnkMovementShape*, void*)>(vtable[0x28 / 8])(this, field_0x8);
-    }
-};
 struct UnkCharacterMovement {
     u8 pad_0x0[0x158];
-    UnkMovementShape* shape;
+    UnkCollisionShape_71009e4988* shape;  // 0x158: its vf_0x28 gives its bounding box under the transform at its +0x8
 };
 
 // Casts the probe and, on an accepted hit (dot(dir, normal) <= max_dot), copies it to out_hit and
@@ -68,7 +60,7 @@ bool fn_7100977e50(UnkCharacterMovement* self, f32 max_dot, f32 extra, f32 step,
     UnkGameManager* gm = g_unk_7101d47310;
     UnkTree* tree = gm->field_0x608 ? static_cast<UnkTree*>(gm->field_0x608->field_0x820) : nullptr;
 
-    UnkBox3 bounds = self->shape->GetBounds();
+    UnkBox3 bounds = self->shape->GetBounds(self->shape->transform);
     f32 sum_x = bounds.min.x + bounds.max.x;
     f32 sum_z = bounds.min.z + bounds.max.z;
     f32 center_y = (bounds.min.y + bounds.max.y) * 0.5f;

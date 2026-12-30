@@ -6,7 +6,7 @@
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
-#include "game/UnkBallHitRef_l5cf2e8.h"
+#include "game/UnkCollisionHit_7100977e50.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkXformNode.h"
@@ -15,17 +15,6 @@
 using base::math::CVector3D;
 
 struct UnkMorphBall_eb64;
-
-// The collision hit fn_7100977e50 fills in (0x48 bytes).
-struct UnkGroundHit_ed64 {
-    UnkBallHitRef_l5cf2e8 object;
-    UnkBallHitRef_l5cf2e8 field_0x8;
-    s32 id;
-    f32 values[12];
-
-    UnkGroundHit_ed64() : id(-1), values() {}
-};
-static_assert(sizeof(UnkGroundHit_ed64) == 0x48, "UnkGroundHit_ed64 layout");
 
 struct UnkGroundLink_ed64 {
     u8 pad_0x0[0x10];
@@ -53,8 +42,8 @@ struct UnkMorphBallGround_ed64 {
     u64 field_0x2430;
     s32 field_0x2438;
 
-    void vf_0x218(UnkGroundHit_ed64* hit) {
-        reinterpret_cast<void (*)(UnkMorphBallGround_ed64*, UnkGroundHit_ed64*)>(vtable[0x218 / 8])(this, hit);
+    void vf_0x218(UnkCollisionHit_7100977e50* hit) {
+        reinterpret_cast<void (*)(UnkMorphBallGround_ed64*, UnkCollisionHit_7100977e50*)>(vtable[0x218 / 8])(this, hit);
     }
     f32 vf_0x290() { return reinterpret_cast<f32 (*)(UnkMorphBallGround_ed64*)>(vtable[0x290 / 8])(this); }
     UnkCharacterMovement* vf_0x2a8() {
@@ -63,7 +52,7 @@ struct UnkMorphBallGround_ed64 {
     void vf_0x2b8() { reinterpret_cast<void (*)(UnkMorphBallGround_ed64*)>(vtable[0x2b8 / 8])(this); }
 
     // Whether fn_71010d9638 turns the hit down.
-    bool RejectsHit(UnkGroundHit_ed64* hit) {
+    bool RejectsHit(UnkCollisionHit_7100977e50* hit) {
         u64 info = 0;
         return fn_71010d9638(reinterpret_cast<UnkMove_b152*>(this), reinterpret_cast<UnkHitInfo_b152*>(hit), &info);
     }
@@ -87,7 +76,7 @@ void fn_710093ed64(UnkMorphBall_eb64* ball) {
     if (fn_7100deac04(g_unk_7101d47310))
         return;
 
-    UnkGroundHit_ed64 hit;
+    UnkCollisionHit_7100977e50 hit;
     bool found;
     {
         UnkCharacterMovement* movement = self->vf_0x2a8();
@@ -104,7 +93,7 @@ void fn_710093ed64(UnkMorphBall_eb64* ball) {
 
     if (self->RejectsHit(&hit)) {
         self->SetGrounded(false);
-        UnkGroundHit_ed64 none;
+        UnkCollisionHit_7100977e50 none;
         self->vf_0x218(&none);
     } else {
         if (!self->locked)

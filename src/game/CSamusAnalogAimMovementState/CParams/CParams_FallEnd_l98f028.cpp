@@ -7,8 +7,8 @@
 #include "game/CAnimationComponent.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkBlock_71002878dc.h"
 #include "game/UnkTU1501.h"
-#include "game/UnkTU363.h"
 #include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
 
@@ -16,23 +16,11 @@ struct UnkStruct_7101176ea8;
 struct UnkRequest_7101176ea8;
 struct UnkGroundPlayer_b52;
 
-// A probe result, constructed by fn_71002878dc and destroyed by fn_7100287954.
-struct UnkAimProbe_l98f028 {
-    s16 cell;
-    u8 side;
-    u8 pad_0x3[9];
-    f32 distance;  // 0xc
-
-    UnkAimProbe_l98f028() { fn_71002878dc(reinterpret_cast<UnkMsg_b152*>(this)); }
-    ~UnkAimProbe_l98f028() { fn_7100287954(reinterpret_cast<UnkMsg_b152*>(this)); }
-    bool IsValid() const { return cell != -1 && side != 0xff; }
-};
-
 struct UnkAimMovement_l98f028 {
     void** vtable;
 
-    void Probe(UnkAimProbe_l98f028* first, bool* first_flag, UnkAimProbe_l98f028* second, bool* second_flag) {
-        reinterpret_cast<void (*)(UnkAimMovement_l98f028*, UnkAimProbe_l98f028*, bool*, UnkAimProbe_l98f028*, bool*)>(
+    void Probe(UnkBlock_71002878dc* first, bool* first_flag, UnkBlock_71002878dc* second, bool* second_flag) {
+        reinterpret_cast<void (*)(UnkAimMovement_l98f028*, UnkBlock_71002878dc*, bool*, UnkBlock_71002878dc*, bool*)>(
             vtable[0x2e8 / 8])(this, first, first_flag, second, second_flag);
     }
 };
@@ -73,14 +61,15 @@ void fn_710098f028(UnkAimState_l98f028* self) {
     }
 
     if (request.action == 0x182a3d12989fdcbf) {
-        UnkAimProbe_l98f028 first;
-        UnkAimProbe_l98f028 second;
+        // Two probe results; field_0xc is the distance.
+        UnkBlock_71002878dc first;
+        UnkBlock_71002878dc second;
         self->movement->Probe(&first, nullptr, &second, nullptr);
-        if (second.IsValid() && first.IsValid() && second.distance < 100.0f && first.distance < 100.0f) {
+        if (second.IsSet() && first.IsSet() && second.field_0xc < 100.0f && first.field_0xc < 100.0f) {
             // Both are near: the transition stays as it is.
-        } else if (second.IsValid() && second.distance < 60.0f) {
+        } else if (second.IsSet() && second.field_0xc < 60.0f) {
             request.action = 0xb3ee8895256ad4a1;
-        } else if (first.IsValid() && first.distance < 40.0f) {
+        } else if (first.IsSet() && first.field_0xc < 40.0f) {
             request.action = 0x9771f0ad6931a22d;
         }
     }

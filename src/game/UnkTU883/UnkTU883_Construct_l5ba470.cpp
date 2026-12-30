@@ -6,12 +6,13 @@
 
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkCallbackLink.h"
 #include "game/UnkCallbackSetGrow.h"
 #include "game/UnkCallback_kr.h"
+#include "game/UnkListenerBuild_7101a22d48.h"
+#include "game/UnkListener_7101a22d48.h"
 #include "game/UnkTU883.h"
 #include "types.h"
 
@@ -84,25 +85,6 @@ struct UnkHydrogigaState_l5ba470 {
 };
 static_assert(sizeof(UnkHydrogigaState_l5ba470) == 0xb0, "layout");
 
-struct UnkHydrogigaCallbackSet_l5ba470 : UnkGrownSetBase {
-    void* owner;
-
-    UnkHydrogigaCallbackSet_l5ba470() {
-        vtable = g_unk_7101a33fa0 + 2;
-        owner = nullptr;
-    }
-};
-static_assert(sizeof(UnkHydrogigaCallbackSet_l5ba470) == 0x40, "layout");
-
-struct UnkHydrogigaListener_l5ba470 {
-    void** vtable;
-    void* field_0x8;
-    void* field_0x10;
-    void* link;
-
-    UnkHydrogigaListener_l5ba470() : vtable(g_unk_7101a22d48 + 2), field_0x8(nullptr), field_0x10(nullptr), link(nullptr) {}
-};
-
 struct UnkHydrogigaAIComponent_l5ba470 {
     void** vtable;
     u8 pad_0x8[0x149a8 - 0x8];
@@ -123,10 +105,10 @@ struct UnkHydrogigaAIComponent_l5ba470 {
     UnkHydrogigaValue_l5ba470 value_d;
     UnkHydrogigaValue_l5ba470 value_e;
     UnkHydrogigaValue_l5ba470 value_f;
-    UnkHydrogigaState_l5ba470 state;               // 0x14ca8
-    UnkHydrogigaCallbackSet_l5ba470 callbacks_a;   // 0x14d58
-    UnkHydrogigaCallbackSet_l5ba470 callbacks_b;   // 0x14d98
-    UnkCallbackLink registration;                  // 0x14dd8
+    UnkHydrogigaState_l5ba470 state;            // 0x14ca8
+    UnkGrownSet<g_unk_7101a33fa0> callbacks_a;  // 0x14d58
+    UnkGrownSet<g_unk_7101a33fa0> callbacks_b;  // 0x14d98
+    UnkCallbackLink registration;               // 0x14dd8
     f32 min_x;
     f32 min_y;
     f32 max_x;
@@ -136,8 +118,8 @@ struct UnkHydrogigaAIComponent_l5ba470 {
     u8 part_c[0x14f70 - 0x14ef8];
     u8 part_d[0x14fd8 - 0x14f70];
     u8 part_e[0x15040 - 0x14fd8];
-    UnkHydrogigaListener_l5ba470 listener;  // 0x15040
-    UnkCallbackLink nav;                    // 0x15060
+    UnkListener_7101a22d48 listener;  // 0x15040
+    UnkCallbackLink nav;              // 0x15060
 };
 static_assert(__builtin_offsetof(UnkHydrogigaAIComponent_l5ba470, entries) == 0x149e0, "layout");
 static_assert(__builtin_offsetof(UnkHydrogigaAIComponent_l5ba470, state) == 0x14ca8, "layout");
@@ -165,8 +147,8 @@ void fn_71005ba470(UnkHydrogigaAIComponent_l5ba470* self) {
     new (&self->value_e) UnkHydrogigaValue_l5ba470(5);
     new (&self->value_f) UnkHydrogigaValue_l5ba470(6);
     new (&self->state) UnkHydrogigaState_l5ba470;
-    new (&self->callbacks_a) UnkHydrogigaCallbackSet_l5ba470;
-    new (&self->callbacks_b) UnkHydrogigaCallbackSet_l5ba470;
+    new (&self->callbacks_a) UnkGrownSet<g_unk_7101a33fa0>;
+    new (&self->callbacks_b) UnkGrownSet<g_unk_7101a33fa0>;
     new (&self->registration)
         UnkCallbackLink(UnkCallback_kr{self, reinterpret_cast<void (*)()>(fn_71005c417c)});
     self->min_x = 3.4028235e38f;
@@ -178,6 +160,6 @@ void fn_71005ba470(UnkHydrogigaAIComponent_l5ba470* self) {
     fn_71005b53f0(reinterpret_cast<char*>(self->part_c));
     fn_71005b6e10(reinterpret_cast<char*>(self->part_d));
     fn_71005b78e0(reinterpret_cast<char*>(self->part_e));
-    new (&self->listener) UnkHydrogigaListener_l5ba470;
+    BuildListener_7101a22d48(&self->listener);
     new (&self->nav) UnkCallbackLink(UnkCallback_kr{self, reinterpret_cast<void (*)()>(fn_71005c4188)});
 }

@@ -2,16 +2,16 @@
 // sub-object at +0x220, fn_71005f20e4 doesn't hold, the actor the owner acts against (fn_7100d7c990)
 // has the flag at +0x3a8 of its +0x200 object set and the sub-object is in a track of the class of
 // fn_7100c39158, the sub-object is sent 0xcb39371b86897f5c under the usual track kind with mode 2, its
-// first descriptor a local record (-1, then the float 0.3 and its kind 1) in place of the global one
+// first descriptor a local record (-1, then the float 0.3 and its unit 1) in place of the global one
 // (as src/game/CScorpiusAIComponent/CScorpiusAIComponent_Send_b56.cpp; otherwise UnkSpitSend,
 // src/game_s2/UnkSpitSend.h).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CKraidAttack.h"
+#include "game/UnkActionBlendSeconds.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/UnkSentFloat.h"
 #include "types.h"
 
 struct UnkKraidSwipeOwner_b57a4 {
@@ -28,20 +28,6 @@ struct UnkKraidSwipeState_b57a4 {
     u8 pad_0x0[0x3a8];
     bool field_0x3a8;
 };
-
-struct UnkKraidSwipeArg_b57a4 {
-    s64 field_0x0;
-    UnkSentFloat value;
-
-    UnkKraidSwipeArg_b57a4(UnkSentFloat v) : field_0x0(-1), value(v) {}
-};
-
-static inline UnkSentFloat MakeFloat_b57a4(f32 value) {
-    UnkSentFloat v;
-    v.value = value;
-    v.kind = 1;
-    return v;
-}
 
 struct UnkSelf_kt41;
 // The base attack update, typed as an opaque attack (one declaration for every caller).
@@ -69,7 +55,7 @@ void fn_71005f42c8(UnkKraidSwipe_b57a4* self, f32 dt) {
     void* target = self->owner->field_0x220;
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 2;
-    UnkKraidSwipeArg_b57a4 arg(MakeFloat_b57a4(0.3f));
+    ActionBlendTime arg = UnkBlendSeconds(0.3f);
     base::reflection::UnkReflTypeIdArg mask;
     mask.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(target, 0xcb39371b86897f5c, 0xf4061ff25a2163d6, &mode, &arg, &g_anim_time_ref_start, &mask);

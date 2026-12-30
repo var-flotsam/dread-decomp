@@ -12,6 +12,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/UnkBoolArray_71009d2dc0.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -66,18 +67,6 @@ struct UnkRewardList_ldf8288 : CRntVector<CStrId> {
         if (data) {
             for (u64 i = 0; i < count; ++i)
                 data[i].~CStrId();
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
-
-// One flag per reward, set while it is locked; freed on destruction.
-struct UnkFlagList_ldf8288 : CRntVector<bool> {
-    UnkFlagList_ldf8288() : CRntVector<bool>(0xf) {}
-    ~UnkFlagList_ldf8288() {
-        if (data) {
             count = 0;
             allocator->Free(data);
             capacity = 0;
@@ -217,7 +206,7 @@ void fn_7100df8288(UnkGameManager* self) {
                 }
             }
             if (!rewarded) {
-                UnkFlagList_ldf8288 locked;
+                UnkBoolArray_71009d2dc0 locked;  // one flag per reward, set while it is locked
                 ReadArchive<UnkSlotFlagsTag>(archive, g_unk_717275aeb8, &locked);  // "RewardsLocked"
                 for (u32 i = 3; i < 6 && i < locked.count; ++i) {
                     const bool open = !locked.data[i];

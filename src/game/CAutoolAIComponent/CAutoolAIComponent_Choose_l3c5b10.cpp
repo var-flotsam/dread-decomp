@@ -7,14 +7,10 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkVector_710031d904.h"
 #include "game_s2/UnkRefPtr.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-struct UnkOpticHandlePtr_ovb0059;
-
-void fn_710031d904(base::global::CRntVector<UnkOpticHandlePtr_ovb0059>* self,
-                   const base::global::CRntVector<UnkOpticHandlePtr_ovb0059>* other);
 
 extern base::reflection::UnkTunable g_tunable_char_class_autool_ai_component;
 __attribute__((visibility("hidden"))) extern base::reflection::CClass g_unk_71726be9d8;
@@ -27,21 +23,6 @@ struct UnkAutoolTunable_l3c5b10 {
 struct UnkMember_l3c5b10 {
     u8 pad_0x0[0x240];
     base::reflection::ReflectedObject* ai;  // its autool component, if that is what it is
-};
-
-// The list of members: a CRntVector of counted references, copied by the out-of-line copy constructor.
-struct UnkMemberList_l3c5b10 {
-    typedef base::global::CRntVector<UnkRefPtr> Vector;
-
-    alignas(Vector) u8 storage[sizeof(Vector)];
-
-    Vector& Get() { return *reinterpret_cast<Vector*>(storage); }
-
-    explicit UnkMemberList_l3c5b10(const Vector& other) {
-        fn_710031d904(reinterpret_cast<base::global::CRntVector<UnkOpticHandlePtr_ovb0059>*>(storage),
-                      reinterpret_cast<const base::global::CRntVector<UnkOpticHandlePtr_ovb0059>*>(&other));
-    }
-    ~UnkMemberList_l3c5b10() { Get().Free(); }
 };
 
 struct UnkAutoolGroup_l3c5b10 {
@@ -106,7 +87,7 @@ void fn_71003c5b10(UnkAutoolAI_l3c5b10* self, bool add_delay) {
     UnkAutoolGroupRef_l3c5b10* ref = self->field_0x14760;
     if (ref && ref->group) {
         f32 lowest = FLT_MAX;
-        UnkMemberList_l3c5b10 members(ref->group->members);
+        UnkVector_710031d904 members(ref->group->members);
         for (UnkRefPtr entry : members.Get()) {
             WeakHandle* handle = static_cast<WeakHandle*>(entry.ptr);
             bool more = true;

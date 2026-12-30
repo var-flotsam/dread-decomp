@@ -3,7 +3,7 @@
 // three arrays in reverse order, releases the page id, unregisters both callbacks and runs the GUI container's
 // destructor (fn_71011d8e90).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/DeferredSet.h"
+#include "base/UnkDeferredSetEntry.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -13,22 +13,6 @@
 
 using base::global::CStrId;
 
-// A callback registered with a deferred set: unregistered when destroyed.
-struct UnkDlgCallback_lb0157c {
-    base::DeferredSet<void>* set;
-    void* object;
-    void (*fn)();
-
-    ~UnkDlgCallback_lb0157c() {
-        if (set) {
-            fn_71004f3ea4(set, &set);
-            set = nullptr;
-        }
-        fn = nullptr;
-        object = nullptr;
-    }
-};
-
 struct UnkDlgLinked_lb0157c {
     void* back;
 };
@@ -36,8 +20,8 @@ struct UnkDlgLinked_lb0157c {
 struct UnkDialogComposition_lb0157c {
     void** vtable;
     u8 pad_0x8[0x228];
-    UnkDlgCallback_lb0157c field_0x230;
-    UnkDlgCallback_lb0157c field_0x248;
+    UnkDeferredSetEntry field_0x230;
+    UnkDeferredSetEntry field_0x248;
     CStrId page;  // 0x260
     base::global::CRntVector<UnkDlgLinked_lb0157c*> linked;  // 0x268
     base::global::CRntVector<u64> field_0x290;
@@ -71,7 +55,7 @@ void fn_7100b0157c(UnkDialogComposition_lb0157c* self) {
     self->field_0x290.Free();
     self->linked.Free();
     self->page.~CStrId();
-    self->field_0x248.~UnkDlgCallback_lb0157c();
-    self->field_0x230.~UnkDlgCallback_lb0157c();
+    self->field_0x248.~UnkDeferredSetEntry();
+    self->field_0x230.~UnkDeferredSetEntry();
     fn_71011d8e90(reinterpret_cast<UnkGuiContainer_l1d8e90*>(self));
 }

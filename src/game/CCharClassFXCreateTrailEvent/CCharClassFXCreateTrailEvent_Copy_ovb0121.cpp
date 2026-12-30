@@ -2,14 +2,12 @@
 // ids at +0x28, +0x18 (a file path) and +0x10 released, then the base destructor fn_7100067ed4) and the copy
 // assignment (fn_7100bb1abc).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "base/global/timeline/CEvent.h"
 #include "types.h"
-
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 
 
 extern void* g_unk_7101aa0f28[];
@@ -31,27 +29,6 @@ void fn_7100bb1740(UnkTrailEvent_ovb0121* self) {
 }
 
 
-template <StringPool** Pool>
-struct UnkCopiedId_ovb0121 {
-    StringPoolEntry* data;
-
-    UnkCopiedId_ovb0121& operator=(const UnkCopiedId_ovb0121& other) {
-        if (data != other.data) {
-            StringPoolEntry* d = other.data;
-            StringPool* pool = *Pool;
-            if (d != &pool->empty)
-                ++d->ref_count;
-            if (data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0)
-                    StringPool_Release(pool, data);
-            }
-            data = d;
-        }
-        return *this;
-    }
-};
-
 struct UnkTrailBlock_ovb0121 {
     u64 words[8];
 };
@@ -59,10 +36,10 @@ struct UnkTrailBlock_ovb0121 {
 struct UnkTrailEventData_ovb0121 {
     void* vtable;
     u32 field_0x8;
-    UnkCopiedId_ovb0121<&g_string_pool> a;     // 0x10
-    UnkCopiedId_ovb0121<&g_file_path_pool> path;  // 0x18
+    base::UnkStrIdMemberOf<g_string_pool> a;  // 0x10
+    base::UnkStrIdMemberOf<g_file_path_pool> path;  // 0x18
     u32 eLinkType;
-    UnkCopiedId_ovb0121<&g_string_pool> b;     // 0x28
+    base::UnkStrIdMemberOf<g_string_pool> b;  // 0x28
     UnkTrailBlock_ovb0121 block;                  // 0x30
 };
 

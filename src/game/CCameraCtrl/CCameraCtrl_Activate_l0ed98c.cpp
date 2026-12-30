@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "game/CCameraComponent.h"
 #include "game/CCameraCtrl.h"
+#include "game/UnkBlock_71010ed98c.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
@@ -24,26 +25,11 @@ void fn_71010eea84(void* list, UnkCameraCtrl_ovb0049* const* ctrl);
 struct UnkScreenFadeState_b48a3;
 void fn_71001b7d80(UnkCam_b0258i* self, f32 fov);
 
-// The scene camera's parameters.
-struct UnkCamParams_l0ed98c {
-    u8 pad_0x0[0x74];
-    f32 field_0x74;
-    u8 pad_0x78[0x8];
-    f32 field_0x80;  // 0x80
-    u8 pad_0x84[0xc];
-    f32 field_0x90;  // 0x90
-    u8 pad_0x94[0x20];
-    base::math::Vector3 field_0xb4;  // 0xb4
-    u8 pad_0xc0[0x5c];
-    base::math::Vector3 field_0x11c;  // 0x11c
-};
-static_assert(__builtin_offsetof(UnkCamParams_l0ed98c, field_0x11c) == 0x11c, "layout");
-
 // The scene camera the controller drives (its node's +0xfb marks it changed).
 struct UnkSceneCamera_l0ed98c {
     u8 pad_0x0[0x20];
-    UnkXformNode xform;            // 0x20
-    UnkCamParams_l0ed98c* params;  // 0x130
+    UnkXformNode xform;           // 0x20
+    UnkBlock_71010ed98c* params;  // 0x130: the scene camera's parameters
 
     void SetFov(f32 value) {
         fn_71001b7d80(reinterpret_cast<UnkCam_b0258i*>(params), value);

@@ -9,6 +9,7 @@
 #include "base/reflection.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
+#include "base/reflection/UnkReflValueBlock_71000a1c60.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2704.h"
 #include "game/UnkTU341.h"
@@ -16,16 +17,10 @@
 
 using base::reflection::UnkReflValue;
 
-// A reflected value that is destroyed with its owner.
-struct UnkOwnedValue_l12fe78 {
-    UnkReflValue value;
-    ~UnkOwnedValue_l12fe78() { fn_71000a1c60(&value); }
-};
-
 // CSpawnerActorBlueprint with its value as a member that destroys itself: the element's own destructor
 // only releases what the value holds.
 struct UnkBlueprint_l12fe78 {
-    UnkOwnedValue_l12fe78 held;
+    UnkReflValueBlock_71000a1c60 held;
 
     UnkBlueprint_l12fe78(const UnkBlueprint_l12fe78& other) { fn_71000a179c(&held.value, &other.held.value); }
     ~UnkBlueprint_l12fe78() {

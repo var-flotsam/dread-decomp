@@ -22,7 +22,7 @@
 #include "game/UnkActorComponent.h"
 #include "game/UnkCallbackSetVector.h"
 #include "game/UnkCameraCallbackBase_ovb0070.h"
-#include "game/UnkLinkHandle_b54a1.h"
+#include "game/UnkGameLink_7101a20950.h"
 #include "game/UnkRcObject.h"
 #include "game/UnkRcRef.h"
 #include "game/UnkRcRefArray.h"
@@ -1168,37 +1168,15 @@ void fn_7100240594(UnkPoolList_7100240594* self, const UnkPoolList_7100240594* o
 }
 
 
-// A link, as src/game/CActor/UnkLinkVectorEqual_b54.cpp has it.
-struct UnkLink_7100245c4c {
-    u8 pad_0x0[0x8];
-    u8 key[0x28];
-    u32 state;
-    u32 pad_0x34;
-    UnkLinkHandle_b54a1* handle;
-
-    void* Get() {
-        if (state == 1) {
-            {
-                UnkRefPtr ref = fn_710023b580(key);
-                fn_7100234f78(reinterpret_cast<base::CountedRef*>(&handle),
-                              reinterpret_cast<const base::CountedRef*>(&ref));
-            }
-            state = 2;
-        }
-        return handle ? handle->target : nullptr;
-    }
-};
-static_assert(sizeof(UnkLink_7100245c4c) == 0x40, "UnkLink_7100245c4c layout");
-
 // The cached (index, link) value of an iterator: owning the pair, or referring to it.
 struct UnkIterValue_7100245c4c {
     struct Value {
         u32 index;
-        UnkLink_7100245c4c element;
+        UnkGameLink_7101a20950 element;
     };
     struct Ref {
         const u32* index;
-        UnkLink_7100245c4c* element;
+        UnkGameLink_7101a20950* element;
     };
     union {
         Value value;
@@ -1207,7 +1185,7 @@ struct UnkIterValue_7100245c4c {
     s32 state;  // 0 empty, 1 owns `value`, 2 refers through `ref`
 
     u32 Index() const { return state == 2 ? *ref.index : value.index; }
-    UnkLink_7100245c4c* Element() { return state == 2 ? ref.element : &value.element; }
+    UnkGameLink_7101a20950* Element() { return state == 2 ? ref.element : &value.element; }
 };
 static_assert(sizeof(UnkIterValue_7100245c4c) == 0x50, "UnkIterValue_7100245c4c layout");
 
@@ -1215,19 +1193,19 @@ static_assert(sizeof(UnkIterValue_7100245c4c) == 0x50, "UnkIterValue_7100245c4c 
 bool fn_7100245c4c(UnkIterValue_7100245c4c* a, UnkIterValue_7100245c4c* b) {
     if (a->Index() != b->Index())
         return false;
-    UnkLink_7100245c4c* x = a->Element();
-    UnkLink_7100245c4c* y = b->Element();
-    void* target = y->Get();
-    return x->Get() == target;
+    UnkGameLink_7101a20950* x = a->Element();
+    UnkGameLink_7101a20950* y = b->Element();
+    void* target = y->Target();
+    return x->Target() == target;
 }
 
 bool fn_710024612c(UnkIterValue_7100245c4c* a, UnkIterValue_7100245c4c* b) {
     if (a->Index() != b->Index())
         return false;
-    UnkLink_7100245c4c* x = a->Element();
-    UnkLink_7100245c4c* y = b->Element();
-    void* target = y->Get();
-    return x->Get() == target;
+    UnkGameLink_7101a20950* x = a->Element();
+    UnkGameLink_7101a20950* y = b->Element();
+    void* target = y->Target();
+    return x->Target() == target;
 }
 
 

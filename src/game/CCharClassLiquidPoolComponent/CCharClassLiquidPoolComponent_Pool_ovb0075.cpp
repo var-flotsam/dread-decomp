@@ -40,6 +40,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkXformNode.h"
+#include "game/logic/collision/UnkPolygonShape_ee29a0.h"
 #include "types.h"
 
 struct UnkLiquidPool_b44a2;
@@ -125,6 +126,7 @@ void CCharClassLiquidPoolComponent_ResetLevelAndSurfaceBox(UnkLiquidPoolSelf_ovb
     fn_7100900cf4(reinterpret_cast<UnkLiquidPool_b44a2*>(self));
 }
 
+using base::global::CFilePathStrId;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
@@ -321,30 +323,9 @@ using base::reflection::ReflectedObject;
 struct UnkSteamJetComponent;
 struct UnkSteamJetArg;
 
-// A file-path id copied as CStrId's assignment, on the file-path pool.
-struct UnkLiquidPathId_ovb0075 {
-    StringPoolEntry* data;
-
-    UnkLiquidPathId_ovb0075& operator=(const UnkLiquidPathId_ovb0075& other) {
-        if (data != other.data) {
-            StringPoolEntry* d = other.data;
-            StringPool* pool = g_file_path_pool;
-            if (d != &pool->empty)
-                ++d->ref_count;
-            if (data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0)
-                    StringPool_Release(pool, data);
-            }
-            data = d;
-        }
-        return *this;
-    }
-};
-
 struct UnkCharClassLiquidPool_ovb0075 {
     u8 pad_0x0[0x60];
-    UnkLiquidPathId_ovb0075 paths[4];  // 0x60
+    CFilePathStrId paths[4];  // 0x60
 };
 
 struct UnkLiquidPoolInit_ovb0075 {
@@ -353,7 +334,7 @@ struct UnkLiquidPoolInit_ovb0075 {
     u8 pad_0x18[0x9];
     bool field_0x21;
     u8 pad_0x22[0xc20 - 0x22];
-    UnkLiquidPathId_ovb0075 paths[4];  // 0xc20
+    CFilePathStrId paths[4];  // 0xc20
     u8 pad_0xc40[0x8];
     UnkCharClassLiquidPool_ovb0075* char_class;  // 0xc48
 };
@@ -476,15 +457,9 @@ struct UnkLiquidPoolLevel;
 struct UnkStruct_710024fa0c;
 struct UnkActivatable_b48;
 
-struct UnkLiquidPoolShape_ovb0075 {
-    void** vtable;
-
-    s32 vf_0x18() { return reinterpret_cast<s32 (*)(UnkLiquidPoolShape_ovb0075*)>(vtable[0x18 / 8])(this); }
-};
-
 struct UnkLiquidPoolBody_ovb0075 {
     u8 pad_0x0[0x158];
-    UnkLiquidPoolShape_ovb0075* shape;  // 0x158
+    UnkShape_ee29a0* shape;  // 0x158
 };
 
 struct UnkLiquidPoolOwner2_ovb0075 {
@@ -530,8 +505,8 @@ static inline bool NearlyEqual(f32 a, f32 b) {
 }
 
 static inline bool ShapeIsKind4(UnkLiquidPoolSet_ovb0075* self) {
-    UnkLiquidPoolShape_ovb0075* shape = self->body->shape;
-    return shape && shape->vf_0x18() == 4;
+    UnkShape_ee29a0* shape = self->body->shape;
+    return shape && shape->Kind() == 4;
 }
 
 void fn_710090248c(UnkLiquidPoolSet_ovb0075* self, f32 level) {

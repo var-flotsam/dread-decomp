@@ -2,7 +2,7 @@
 // (each its vtable, four cleared word pairs and its reflected value), a list header (cleared), then the
 // music trigger base's destructor (fn_71011867d4).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/reflection/UnkReflCast.h"
+#include "base/reflection/UnkReflValueFields.h"
 #include "game/UnkTU2595.h"
 #include "game/UnkTU2725.h"
 #include "types.h"
@@ -40,16 +40,11 @@ struct UnkTrigger2595Pair_b44a3 {
     }
 };
 
-struct UnkTrigger2595ValueHolder_b44a3 {
-    base::reflection::UnkReflValue value;
-    ~UnkTrigger2595ValueHolder_b44a3() { fn_71000a1c60(&value); }
-};
-
 // The part base: its vtable and reflected value.
 struct UnkTrigger2595PartBase_b44a3 {
     char* vtable;
     u8 pad_0x8[0x10];
-    UnkTrigger2595ValueHolder_b44a3 value;  // 0x18
+    UnkReflValueFields value;  // 0x18
 
     ~UnkTrigger2595PartBase_b44a3() { vtable = g_unk_7101caa7e8 + 0x10; }
 };

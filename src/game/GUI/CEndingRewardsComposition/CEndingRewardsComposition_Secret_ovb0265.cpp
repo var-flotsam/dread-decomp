@@ -7,6 +7,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/GUI/UnkGuiDisplayObject_0x1e8.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -31,14 +32,6 @@ static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
     return qid;
 }
 
-struct UnkEndingRewardsItem_ovb0265 {
-    void** vtable;
-
-    void vf_0x1e8(const char* name, bool b) {
-        reinterpret_cast<void (*)(UnkEndingRewardsItem_ovb0265*, const char*, bool)>(vtable[0x1e8 / 8])(this, name, b);
-    }
-};
-
 // Stores `value` under `name` in the section `section` names (unless the blackboard is locked).
 static inline void SetBool_ovb0265(CBlackboard* blackboard, const CStrId& section, const CGameBBPropID& name,
                                    const bool& value) {
@@ -52,6 +45,7 @@ static inline void SetBool_ovb0265(CBlackboard* blackboard, const CStrId& sectio
     }
 }
 
+struct UnkEndingRewardsItem_ovb0265;
 void CEndingRewardsComposition_RevealSecretMemoryOnce(void* self, UnkEndingRewardsItem_ovb0265* item) {
     UnkGameManager* gm = g_unk_7101d47310;
     CBlackboard* profile = &gm->field_0x820;
@@ -67,5 +61,5 @@ void CEndingRewardsComposition_RevealSecretMemoryOnce(void* self, UnkEndingRewar
     SetBool_ovb0265(profile, IdTableKey(0x1be8), Qid(g_unk_717275aef8), true);
     UnkProfileSaveArg arg = {nullptr, nullptr};
     fn_7100df99f8(g_unk_7101d47310, 0, &arg, 0);
-    item->vf_0x1e8("SecretMemory_Revealed", false);
+    Call_0x1e8(reinterpret_cast<UnkGuiDisplayObject*>(item), "SecretMemory_Revealed", false);
 }

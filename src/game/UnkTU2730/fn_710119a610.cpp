@@ -8,6 +8,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/ChainedHashSet.h"
+#include "game/UnkBuiltId.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkStruct_71003327a4_Value.h"
 #include "game/UnkSubId_7100fc4b34.h"
@@ -17,16 +18,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 
-
-// A string id built from a string's text.
-struct UnkNameId_l19a610 {
-    StringPoolEntry* data;
-
-    explicit UnkNameId_l19a610(const CRntString& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(this), str, true);
-    }
-    ~UnkNameId_l19a610() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
-};
 
 // The pooled data behind a string id: its text at +0x10 and a count of the reads at +0x44.
 struct UnkIdText_l19a610 {
@@ -94,17 +85,17 @@ const UnkSubId_7100fc4b34& fn_710119a610(UnkQualifiedName* self, const void* pat
     UnkSubIdMap_l19a610& map = owner->sub_ids;
     UnkSubIdNode_l19a610* node = map.Find(*str.Str());
     if (!node) {
-        UnkNameId_l19a610 id(*str.Str());
+        UnkBuiltId id(*str.Str());
         UnkStruct_71003327a4_Value value(reinterpret_cast<UnkStruct_71003327a4*>(owner), str.Str());
         ++map.version;
         node = static_cast<UnkSubIdNode_l19a610*>(map.node_allocator->Allocate(sizeof(UnkSubIdNode_l19a610), 8, map.node_flags));
         if (node) {
-            new (&node->key) CStrId(reinterpret_cast<const CStrId&>(id));
+            new (&node->key) CStrId(id.id);
             new (&node->value.id) CStrId(value.field_0x0);
             node->value.field_0x8 = value.field_0x8;
             node->next = nullptr;
         }
-        u32 index = map.BucketOf(reinterpret_cast<UnkIdText_l19a610*>(id.data)->text.key);
+        u32 index = map.BucketOf(reinterpret_cast<UnkIdText_l19a610*>(id.id.data)->text.key);
         u32 first = map.first_bucket;
         map.first_bucket = index < first ? index : first;
         if (index <= first)

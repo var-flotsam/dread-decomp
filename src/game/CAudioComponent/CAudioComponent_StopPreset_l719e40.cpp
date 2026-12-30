@@ -13,6 +13,7 @@
 #include "base/snd/UnkSound.h"
 #include "game/CAudioComponent.h"
 #include "game/UnkAudioElementArray_710071f878.h"
+#include "game/UnkElement_710071e27c.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU50.h"
 #include "reflected/base/core/CAsset.h"
@@ -44,16 +45,6 @@ struct UnkAudioLink_l719e40 {
 };
 static_assert(sizeof(UnkAudioLink_l719e40) == 0xb0, "layout");
 
-// One preset's state in the component's table.
-struct UnkPresetState_l719e40 {
-    f32 field_0x0;
-    f32 field_0x4;
-    f32 field_0x8;
-    f32 field_0xc;
-    f32 field_0x10;
-    f32 field_0x14;
-};
-
 // What a sound plays: the audio preset it names.
 struct UnkAudioEvent_l719e40 {
     u8 pad_0x0[0x10];
@@ -67,7 +58,7 @@ struct UnkAudioComponent_l719e40 {
     // 0x48: the component's array of sound slots.
     UnkAudioElementArray_710071f878 sounds;
     base::global::CRntVector<UnkAudioLink_l719e40> links;  // 0x70
-    base::global::CRntSmallDictionary<CAsset*, UnkPresetState_l719e40> presets;  // 0x98
+    base::global::CRntSmallDictionary<CAsset*, UnkElement_710071e27c> presets;  // 0x98: each preset's state
 
     // The first live link that plays the event.
     UnkAudioLink_l719e40* FindLink(const UnkAudioEvent_l719e40* event) {
@@ -100,22 +91,22 @@ static inline void ReleasePreset(UnkAudioComponent_l719e40* self, UnkAudioLink_l
     if (self->CountUsers(link->asset) > 1)
         return;
     CAsset* resource = link->asset.resource;
-    UnkPresetState_l719e40* state = self->presets.Find(resource);
-    if (state == &self->presets.values[self->presets.count] || !(state->field_0xc < 1.0f))
+    UnkElement_710071e27c* state = self->presets.Find(resource);
+    if (state == &self->presets.values[self->presets.count] || !(state->ramp.to < 1.0f))
         return;
     if (link->asset.ids.id.data == &g_string_pool->empty || link->asset.ids.path.data == &g_file_path_pool->empty ||
         !resource)
         return;
-    if (!fn_710009d50c(resource->refl_GetDynamicClass(), fn_710102df18()) || !(state->field_0xc < 1.0f))
+    if (!fn_710009d50c(resource->refl_GetDynamicClass(), fn_710102df18()) || !(state->ramp.to < 1.0f))
         return;
     UnkAudioPreset_l719e40* preset = static_cast<UnkAudioPreset_l719e40*>(resource);
     f32 start = state->field_0x4;
     f32 remaining = (1.0f - start) / (1.0f - preset->field_0x5b4);
     f32 level = preset->field_0x5c0 * remaining;
-    state->field_0x8 = start;
-    state->field_0xc = 1.0f;
-    state->field_0x14 = 0.0f;
-    state->field_0x10 = level;
+    state->ramp.from = start;
+    state->ramp.to = 1.0f;
+    state->ramp.elapsed = 0.0f;
+    state->ramp.duration = level;
 }
 
 // Whether a time is within a thousandth of `other`.

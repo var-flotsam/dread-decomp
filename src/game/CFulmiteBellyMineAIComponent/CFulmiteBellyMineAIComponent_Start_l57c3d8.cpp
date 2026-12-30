@@ -11,6 +11,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkParams_7101a24b80.h"
+#include "game/UnkPointNegate.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkXformNode.h"
@@ -103,21 +104,6 @@ struct UnkMineDef_l57c3d8 {
     f32 beep_interval;  // 0x560
 };
 
-// A 2D vector copied component by component.
-struct UnkMineVec2_l57c3d8 {
-    f32 x;
-    f32 y;
-
-    UnkMineVec2_l57c3d8(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkMineVec2_l57c3d8(const UnkMineVec2_l57c3d8& o) : x(o.x), y(o.y) {}
-    UnkMineVec2_l57c3d8& operator=(const UnkMineVec2_l57c3d8& o) {
-        x = o.x;
-        y = o.y;
-        return *this;
-    }
-    UnkMineVec2_l57c3d8 operator-() const { return UnkMineVec2_l57c3d8(-x, -y); }
-};
-
 // What the mine has done so far, cleared together at the start.
 struct UnkMineFlags_l57c3d8 {
     bool field_0x0;
@@ -153,7 +139,7 @@ struct UnkMineAI_l57c3d8 {
     u8 pad_0x146fd[0xf];
     bool pending_move;  // 0x1470c
     u8 pad_0x1470d[3];
-    UnkMineVec2_l57c3d8 direction;  // 0x14710
+    UnkPoint_l54a3a8 direction;  // 0x14710
     f32 field_0x14718;
     bool field_0x1471c;
     u8 pad_0x1471d[0xb];
@@ -195,14 +181,14 @@ void fn_710057c3d8(UnkMineAI_l57c3d8* self) {
     self->in_shape = fn_710057c778(reinterpret_cast<UnkMineAI_A3_b70*>(self));
 
     // Face the way the carrier does; when it faces neither way, go by its up axis.
-    const UnkMineVec2_l57c3d8 right(1.0f, 0.0f);
+    const UnkPoint_l54a3a8 right(1.0f, 0.0f);
     if (IsNearZero(self->carrier->xform.GetMatrix().m[2], 0.01f)) {
         if (self->carrier->xform.GetMatrix().m[1] < 0.0f)
-            self->direction = -right;
+            self->direction = NegatePoint(right);
         else
             self->direction = right;
     } else {
-        self->direction = self->carrier->xform.GetMatrix().m[2] < 0.0f ? right : -right;
+        self->direction = self->carrier->xform.GetMatrix().m[2] < 0.0f ? right : NegatePoint(right);
     }
 
     if (UnkTimelineComponent* timeline = self->owner->timeline) {

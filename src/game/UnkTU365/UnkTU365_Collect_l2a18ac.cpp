@@ -2,6 +2,7 @@
 // tracker of the central units' breakable parts, of the triggers' forbidden-edges actions, and every
 // enabled logic shape.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/global/CRntVector.h"
 #include "game/CLogicShapeComponent.h"
 #include "game/UnkCollector_l2a18ac.h"
 #include "game/navmesh/CNavMesh.h"
@@ -21,15 +22,6 @@ struct UnkNavTablesE5a0;
 void fn_71002a1bbc(UnkCollector_l2a18ac* self, void* item);
 UnkCentralUnitList* fn_7100a5e1c4();
 
-template <class T>
-struct UnkArray_l2a18ac {
-    T* data;
-    u32 count;
-
-    T* begin() const { return data; }
-    T* end() const { return data + count; }
-};
-
 // A breakable part (0x40 bytes).
 struct UnkPart_l2a18ac {
     u8 pad_0x0[0x40];
@@ -43,21 +35,20 @@ struct UnkPartHolder_l2a18ac {
 // A central unit's object, as far as this function reads it.
 struct UnkUnit_l2a18ac {
     u8 pad_0x0[0x5a8];
-    UnkPart_l2a18ac part;                             // 0x5a8
-    UnkArray_l2a18ac<UnkPart_l2a18ac> parts;          // 0x5e8
-    u8 pad_0x5f8[0x18];
-    UnkArray_l2a18ac<UnkPartHolder_l2a18ac*> holders;  // 0x610
+    UnkPart_l2a18ac part;                                      // 0x5a8
+    base::global::CRntVector<UnkPart_l2a18ac> parts;           // 0x5e8
+    base::global::CRntVector<UnkPartHolder_l2a18ac*> holders;  // 0x610
 };
 static_assert(__builtin_offsetof(UnkUnit_l2a18ac, holders) == 0x610, "UnkUnit_l2a18ac layout");
 
 struct UnkActionGroup_l2a18ac {
     u8 pad_0x0[0x30];
-    UnkArray_l2a18ac<base::reflection::ReflectedObject*> actions;  // 0x30
+    base::global::CRntVector<base::reflection::ReflectedObject*> actions;  // 0x30
 };
 
 struct UnkTrigger_l2a18ac {
     u8 pad_0x0[0x250];
-    UnkArray_l2a18ac<UnkActionGroup_l2a18ac*> groups;  // 0x250
+    base::global::CRntVector<UnkActionGroup_l2a18ac*> groups;  // 0x250
 };
 
 struct UnkForbiddenEdges_l2a18ac {
@@ -87,8 +78,8 @@ static inline void* Link(UnkPart_l2a18ac* part) {
 }
 
 // The entries of a component list, for a range-based for.
-static inline UnkArray_l2a18ac<UnkCentralUnitEntry*>& Entries(UnkCentralUnitList* list) {
-    return *reinterpret_cast<UnkArray_l2a18ac<UnkCentralUnitEntry*>*>(list);
+static inline base::global::CRntVector<UnkCentralUnitEntry*>& Entries(UnkCentralUnitList* list) {
+    return *reinterpret_cast<base::global::CRntVector<UnkCentralUnitEntry*>*>(list);
 }
 
 void fn_71002a18ac(void* self, UnkGenerator_l2a18ac* generator) {

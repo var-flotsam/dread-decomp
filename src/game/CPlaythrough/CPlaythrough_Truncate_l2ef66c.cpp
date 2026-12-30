@@ -4,7 +4,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game_s2/UnkRefObject.h"
+#include "game/UnkRefSlot_b49a3.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -28,18 +28,9 @@ inline UnkNamedValue_l2ef66c::~UnkNamedValue_l2ef66c() {
 
 using UnkNamedValues_l2ef66c = base::global::CRntVector<UnkNamedValue_l2ef66c>;
 
-struct UnkCountedRef_l2ef66c {
-    UnkRefObject* ptr;
-
-    ~UnkCountedRef_l2ef66c() {
-        if (auto* held = ptr; held && --held->ref_count == 0)
-            held->vf_0x10();
-    }
-};
-
 struct UnkRecord_l2ef66c {
     u64 field_0x0;
-    UnkCountedRef_l2ef66c ref;
+    UnkRefSlot_b49a3 ref;
     UnkNamedValues_l2ef66c values;
     u64 field_0x38;
 

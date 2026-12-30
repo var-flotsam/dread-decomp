@@ -4,13 +4,13 @@
 // floor too steep (or a refused start) it hides the model instead.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
-#include "base/RefCounted.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/CSpittailMagmaBallMovementComponent.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkShockWavePoolMember.h"
@@ -45,20 +45,10 @@ struct UnkShockWavePoolParams_l9f6110 {
 };
 static_assert(sizeof(UnkShockWavePoolParams_l9f6110) == 0x228, "params layout");
 
-struct UnkShockWavePoolRefSlot_l9f6110 {
-    base::RefCounted* ptr;
-    UnkShockWavePoolRefSlot_l9f6110() : ptr(nullptr) {}
-    ~UnkShockWavePoolRefSlot_l9f6110() {
-        base::RefCounted* held = ptr;
-        if (held && --held->ref_count == 0)
-            held->Delete();
-    }
-};
-
 // A floor query's hit: two references, an id, then the point and the rest of the contact.
 struct UnkShockWavePoolHit_l9f6110 {
-    UnkShockWavePoolRefSlot_l9f6110 slot_a;
-    UnkShockWavePoolRefSlot_l9f6110 slot_b;
+    UnkBallHitRef_l5cf2e8 slot_a;
+    UnkBallHitRef_l5cf2e8 slot_b;
     u32 id;
     base::math::Vector3 point;
     u32 field_0x20[9];

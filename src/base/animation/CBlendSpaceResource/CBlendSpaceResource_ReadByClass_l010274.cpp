@@ -15,6 +15,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
+#include "base/reflection/UnkReflValueBlock_71000a1c60.h"
 #include "types.h"
 
 using base::global::CRntFile;
@@ -27,12 +28,6 @@ using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
 
 const CType* fn_7100010d7c();
-
-struct UnkScopedValue_l010274 {
-    UnkReflValue value;
-
-    ~UnkScopedValue_l010274() { fn_71000a1c60(&value); }
-};
 
 struct UnkReflArg_l010274 {
     UnkReflValue value;
@@ -91,7 +86,7 @@ bool fn_7100010274(CRntFile* file, UnkTypedRef* value) {
         type = value->type;
         cls = is_class ? static_cast<const CClass*>(tested) : nullptr;
     }
-    UnkScopedValue_l010274 attr{CType_GetAttributeValue(
+    UnkReflValueBlock_71000a1c60 attr{CType_GetAttributeValue(
         reinterpret_cast<UnkVersionEntry*>(const_cast<CType*>(type)),
         base::reflection::attr::sBinaryDeserialize())};
     if (cls && attr.value.type) {
@@ -107,7 +102,7 @@ bool fn_7100010274(CRntFile* file, UnkTypedRef* value) {
                 args.EmplaceBack(UnkReflArg_l010274(fn_7100010d7c(), &data));
                 args.EmplaceBack(UnkReflArg_l010274(fn_7100010e58(), &size));
                 UnkReflArgs_l010274 span = {args.data, args.count};
-                UnkScopedValue_l010274 result{func->vf_0x10(value, &span, 0)};
+                UnkReflValueBlock_71000a1c60 result{func->vf_0x10(value, &span, 0)};
                 if (result.value.type) {
                     u64 read;  // unset in the original when the result is not an 8-byte integer
                     if (Holds<fn_7100010e58>(result.value))

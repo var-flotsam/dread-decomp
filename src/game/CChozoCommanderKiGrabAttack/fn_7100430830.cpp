@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkBossCameraCtrl.h"
+#include "game/UnkBox3.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkCommanderAI_l42c1f0.h"
 #include "game/UnkGameManager.h"
@@ -29,18 +30,12 @@ struct UnkSelf_7100430830 {
     UnkOwner_430830* field_0x8;
 };
 
-struct UnkBox_430830 {
-    f32 field_0x0;
-    f32 field_0x4;
-    f32 field_0x8;
-    f32 field_0xc;
-    f32 field_0x10;
-    f32 field_0x14;
-};
+struct UnkBox_430830;
 
 // NON_MATCHING(minor): the last z clamp (fmaxnm) and its store are scheduled before the paired store
 // of the max x/y pair (scheduling only)
-void fn_7100430830(UnkSelf_7100430830* self, UnkBox_430830* box) {
+void fn_7100430830(UnkSelf_7100430830* self, UnkBox_430830* box_) {
+    auto* box = reinterpret_cast<UnkBox3*>(box_);
     CCameraComponent* holder = fn_7100defcec(g_unk_7101d47310);
     if (!holder)
         return;
@@ -60,14 +55,14 @@ void fn_7100430830(UnkSelf_7100430830* self, UnkBox_430830* box) {
     f32 high = region[1];
     if (fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->field_0x8->field_0x38)).m[2] > 0.0f)
         low = region[2];
-    f32 min_x = box->field_0x0 < low ? box->field_0x0 : low;
-    f32 min_y = box->field_0x4 < high ? box->field_0x4 : high;
-    box->field_0x0 = min_x;
-    box->field_0x4 = min_y;
-    box->field_0x8 = __builtin_fminf(box->field_0x8, 0.0f);
-    f32 max_x = box->field_0xc > low ? box->field_0xc : low;
-    f32 max_y = box->field_0x10 > high ? box->field_0x10 : high;
-    box->field_0xc = max_x;
-    box->field_0x10 = max_y;
-    box->field_0x14 = __builtin_fmaxf(box->field_0x14, 0.0f);
+    f32 min_x = box->min.x < low ? box->min.x : low;
+    f32 min_y = box->min.y < high ? box->min.y : high;
+    box->min.x = min_x;
+    box->min.y = min_y;
+    box->min.z = __builtin_fminf(box->min.z, 0.0f);
+    f32 max_x = box->max.x > low ? box->max.x : low;
+    f32 max_y = box->max.y > high ? box->max.y : high;
+    box->max.x = max_x;
+    box->max.y = max_y;
+    box->max.z = __builtin_fmaxf(box->max.z, 0.0f);
 }

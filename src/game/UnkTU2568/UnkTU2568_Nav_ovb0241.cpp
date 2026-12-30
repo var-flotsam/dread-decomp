@@ -18,9 +18,9 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/UnkNavCallback_b0194.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkNavQuery.h"
 #include "game/UnkOffsetScratch_b65a4.h"
 #include "game/UnkTU2568.h"
 #include "game/UnkTU356.h"
@@ -239,26 +239,6 @@ bool fn_7100ec154c(void* self_, const CVector2D* a, const CVector2D* b, u32 flag
 }
 
 // ---- Nearest candidate by navigation distance ----
-
-struct WeakHandle;
-
-// The navigation query as the AI builds it: only the members set here are named.
-struct UnkNavQuery {
-    u8 pad_0x0[0x20];
-    UnkNavCallback_b0194 filter;  // 0x20
-    u8 pad_0x30[0x28];
-    WeakHandle* target;  // 0x58
-    u32 flags;              // 0x60
-    u8 pad_0x64[0xf0];
-    u32 field_0x154;
-    u8 pad_0x158[0x48];
-    u8 field_0x1a0;
-    u8 pad_0x1a1[3];
-    f32 field_0x1a4;
-    f32 field_0x1a8;
-    u8 pad_0x1ac[0xc];
-};
-static_assert(sizeof(UnkNavQuery) == 0x1b8, "UnkNavQuery layout");
 
 struct UnkNavMeshHits;
 struct UnkStruct_7100286624;

@@ -14,9 +14,9 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkCoreXLink_A2_b73.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkParams_7101a2e208.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
-#include "game/behaviortree/UnkOptVec3_l5a5b98.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CSamusMovement.h"
 #include "types.h"
@@ -27,20 +27,6 @@ struct UnkFlagged;
 void fn_710042e2dc();
 
 extern base::global::CStrId g_unk_71726c79c0 __attribute__((visibility("hidden")));
-
-struct UnkHypersparkParams_A2_b73 {
-    void** vtable;
-    u8 pad_0x8[4];
-    u8 field_0xc;
-    u8 pad_0xd[7];
-    u8 field_0x14;
-    u8 pad_0x15[3];
-    UnkOptVec3_l5a5b98 field_0x18;
-    UnkOptVec3_l5a5b98 field_0x28;
-    u32 field_0x38;
-    u8 pad_0x3c;
-    u8 field_0x3d;
-};
 
 struct UnkHypersparkStart_A2_b73 {
     u8 pad_0x0[0x8];
@@ -65,13 +51,15 @@ void fn_710042ce00(UnkHypersparkStart_A2_b73* self) {
     UnkEffectSink* sink = static_cast<UnkEffectSink*>(owner->field_0x218);
     UnkCollisionContainer* collision = owner->field_0x2a0;
     if (sink && collision) {
-        UnkHypersparkParams_A2_b73 params;
-        params.field_0xc = 0;
-        params.field_0x14 = 0;
-        params.field_0x18.Clear();
-        params.field_0x28.Clear();
+        UnkParams_7101a2e208 params;
+        params.field_0x8.has = false;
+        params.field_0x10.has = false;
+        params.field_0x18.value = {0.0f, 0.0f, 0.0f};
+        params.field_0x18.has = false;
+        params.field_0x28.value = {0.0f, 0.0f, 0.0f};
+        params.field_0x28.has = false;
         params.vtable = g_unk_7101a2e208 + 2;
-        params.field_0x3d = 0;
+        params.field_0x3d = false;
         params.field_0x38 = 3;
         fn_71010c7e6c(sink, &params, 1);
         if (UnkCollisionObject* object = fn_71008640a4(collision, &g_unk_71726c79c0))

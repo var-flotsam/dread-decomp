@@ -18,14 +18,6 @@ struct UnkTakumakuDashOverlap {
     void* field_0x30;
 };
 
-// The movement area's box: its lower corner, then its upper corner.
-struct UnkTakumakuDashBounds {
-    f32 x0;
-    f32 y0;
-    f32 x1;
-    f32 y1;
-};
-
 struct UnkCollisionContainer_l864e34;
 struct UnkMtx44;
 bool fn_7100864e34(UnkCollisionContainer_l864e34* container, u32 mask, UnkShape* shape, const UnkMtx44* xform,
@@ -42,10 +34,11 @@ bool fn_71006d0078(UnkTakumakuDashOverlap* self) {
     if (area && collision && fn_71010fc39c(self->field_0x30, &x)) {
         if (area->field_0x60)
             area->vf_0x98();
-        const UnkTakumakuDashBounds& bounds = *reinterpret_cast<const UnkTakumakuDashBounds*>(&area->field_0x40);
+        // The movement area's box.
+        const UnkBox2D& bounds = *reinterpret_cast<const UnkBox2D*>(&area->field_0x40);
         f32 lowX = bounds.x0;
         f32 lowY = bounds.y0;
-        UnkTakumakuDashBounds box;
+        UnkBox2D box;
         box.x1 = bounds.x1;
         box.y1 = bounds.y1;
         f32 facing = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38)).m[2];

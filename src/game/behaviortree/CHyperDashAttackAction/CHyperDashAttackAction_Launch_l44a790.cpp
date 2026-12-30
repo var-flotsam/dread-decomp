@@ -3,7 +3,6 @@
 // action on the owner and listens to the owner's animation.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
-#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -14,6 +13,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationLink.h"
 #include "game/UnkKraidCreatureVec.h"
+#include "game/UnkParams_7101a2e208.h"
 #include "game/UnkTU2523.h"
 #include "game/behaviortree/CHyperDashAttackAction.h"
 #include "game_s2/WeakHandle.h"
@@ -21,24 +21,6 @@
 
 struct UnkCommanderAI_l45488c;
 void CChozoCommanderAIComponent_SetDirectionAndAngleParam(UnkCommanderAI_l45488c* self, const base::math::Vector3* dir);
-
-struct UnkParamsSmall_l44a790 {
-    void** vtable;
-    u8 pad_0x8[4];
-    u8 field_0xc;
-    u8 pad_0xd[7];
-    u8 field_0x14;
-    u8 pad_0x15[3];
-    base::math::CVector3D field_0x18;
-    u8 field_0x24;
-    u8 pad_0x25[3];
-    base::math::CVector3D field_0x28;
-    u8 field_0x34;
-    u8 pad_0x35[3];
-    u32 field_0x38;
-    u8 pad_0x3c;
-    u8 field_0x3d;
-};
 
 struct UnkDashCommander_l44a790 {
     void** vtable;
@@ -99,13 +81,13 @@ bool fn_710044a790(UnkHyperDashAction_l44a790* self) {
     self->field_0x6c = 1;
     self->side = (s32)Sign_l44a790(Xform_l44a790(self->owner).m[2]);
 
-    UnkParamsSmall_l44a790 params;
-    params.field_0xc = 0;
-    params.field_0x14 = 0;
-    params.field_0x18 = {};
-    params.field_0x24 = 0;
-    params.field_0x28 = {};
-    params.field_0x34 = 0;
+    UnkParams_7101a2e208 params;
+    params.field_0x8.has = false;
+    params.field_0x10.has = false;
+    params.field_0x18.value = {};
+    params.field_0x18.has = false;
+    params.field_0x28.value = {};
+    params.field_0x28.has = false;
     params.vtable = g_unk_7101a2e208 + 2;
     params.field_0x38 = 3;
     params.field_0x3d = 0;

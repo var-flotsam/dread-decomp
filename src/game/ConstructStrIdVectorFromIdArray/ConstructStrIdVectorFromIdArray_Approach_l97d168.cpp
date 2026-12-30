@@ -14,40 +14,24 @@
 #include "game/UnkAirMoveState_B71a6.h"
 #include "game/UnkAirRequest_B71a6.h"
 #include "game/UnkGameBlackboard.h"
+#include "game/UnkGrappleParams_710099c920.h"
 #include "game/UnkGunSlot_l97e088.h"
 #include "game/UnkGun_l97e088.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkOwner_l97e088.h"
 #include "game/UnkTU1450.h"
 #include "game/UnkTU1461.h"
+#include "reflected/CSamusGrappleMovementState/CTunableSamusGrappleMovementState.h"
 #include "types.h"
 
 #include <cmath>
 
 struct UnkInventory;
 
-// The grapple movement tunable (g_tunable_samus_grapple_movement_state).
-struct UnkGrappleTunable_l97d168 {
-    u8 pad_0x0[0x24];
-    f32 field_0x24;
-    u8 pad_0x28[0x34 - 0x28];
-    f32 field_0x34;
-    u8 pad_0x38[0x40 - 0x38];
-    base::math::CVector2D field_0x40;
-    u8 pad_0x48[0x4c - 0x48];
-    f32 field_0x4c;
-};
-
-static inline const UnkGrappleTunable_l97d168& GrappleTunable_l97d168() {
-    return reinterpret_cast<const UnkGrappleTunable_l97d168&>(g_tunable_samus_grapple_movement_state);
+static inline const CSamusGrappleMovementState::CTunableSamusGrappleMovementState& GrappleTunable_l97d168() {
+    return reinterpret_cast<const CSamusGrappleMovementState::CTunableSamusGrappleMovementState&>(
+        g_tunable_samus_grapple_movement_state);
 }
-
-struct UnkGrappleSetup_l97d168 {
-    base::math::CVector2D field_0x0;
-    f32 field_0x8;
-    f32 field_0xc;
-    f32 field_0x10;
-};
 
 struct UnkMovement_l97d168 {
     u8 pad_0x0[0x2d18];
@@ -119,13 +103,13 @@ void fn_710097d168(UnkApproach_l97d168* self, UnkMoveData_l97d168* data) {
     }
     f32 distance = std::sqrt(flat.x * flat.x + flat.y * flat.y);
 
-    const UnkGrappleTunable_l97d168& tunable = GrappleTunable_l97d168();
-    UnkGrappleSetup_l97d168 setup;
-    setup.field_0xc = tunable.field_0x4c;
-    setup.field_0x8 = tunable.field_0x24;
-    setup.field_0x10 = tunable.field_0x34;
-    setup.field_0x0.x = tunable.field_0x40.x;
-    setup.field_0x0.y = tunable.field_0x40.y;
+    const CSamusGrappleMovementState::CTunableSamusGrappleMovementState& tunable = GrappleTunable_l97d168();
+    UnkGrappleParams_710099c920 setup;
+    setup.field_0xc = tunable.fHangGoingToGrappleArriveDesiredTime;
+    setup.field_0x8 = tunable.fGrappleInitHangDistance;
+    setup.field_0x10 = tunable.fGoingToGrappleMaxSpeed;
+    setup.field_0x0.x = tunable.fGoingToHangGrappleAccel;
+    setup.field_0x0.y = tunable.fGoingToHangGrapplePerpendicularFriction;
     if (distance < setup.field_0x8 + 10.0f) {
         UnkHandler_l97e088* handler = reinterpret_cast<UnkHandler_l97e088*>(self);
         UnkMovement_l97d168* movement = grapple->movement;

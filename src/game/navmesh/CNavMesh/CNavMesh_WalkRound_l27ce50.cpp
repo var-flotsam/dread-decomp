@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/IsNear.h"
+#include "game/UnkNavEdgeRecord.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/navmesh/CNavMesh.h"
 #include "game/navmesh/UnkNavMeshCellSlot.h"
@@ -15,15 +16,6 @@ struct UnkNavMesh_l27ce50 {
     u8 pad_0x0[0x290];
     UnkPaddedNavMeshCell* cells;        // +0x290
     u32 cell_count;                     // +0x298
-};
-
-struct UnkNavMeshEdge_l27ce50 {
-    u8 index;
-    u8 pad_0x1;
-    u16 neighbour;      // +0x2
-    u8 neighbour_side;  // +0x4
-    u8 pad_0x5[0x3];
-    f32 width;  // +0x8
 };
 
 static inline UnkNavMesh_l27ce50* L(UnkNavMesh* self) { return reinterpret_cast<UnkNavMesh_l27ce50*>(self); }
@@ -53,7 +45,7 @@ static inline bool Fits(UnkNavMesh* self, u32 index, u16 cell, const u16& key,
             if (IsZero(half))
                 return true;
             f32 full = half * 2.0f;
-            if (full <= reinterpret_cast<const UnkNavMeshEdge_l27ce50*>(e)->width)
+            if (full <= reinterpret_cast<const UnkNavEdgeRecord*>(e)->field_0x8)
                 return true;
             if (full <= fn_710027d34c(self, &key, &side, flags, full))
                 return true;
@@ -89,13 +81,13 @@ bool fn_710027ce50(UnkNavMesh* self, u16 cell, u8 side, bool forward, UnkNavWidt
         *out_side = next;
         return true;
     }
-    const UnkNavMeshEdge_l27ce50* e = reinterpret_cast<const UnkNavMeshEdge_l27ce50*>(edge);
-    if (e->neighbour == start_cell && e->neighbour_side == start_side)
+    const UnkNavEdgeRecord* e = reinterpret_cast<const UnkNavEdgeRecord*>(edge);
+    if (e->neighbour == start_cell && e->field_0x4 == start_side)
         return false;
     if (!fn_71002afcd8(c, const_cast<UnkNavMeshEdge*>(edge), flags))
         return false;
     if (!Fits(self, index, cell, id, next, limit, flags))
         return false;
-    return fn_710027ce50(self, e->neighbour, e->neighbour_side, forward, widths, flags, limit, out_cell, out_side,
+    return fn_710027ce50(self, e->neighbour, e->field_0x4, forward, widths, flags, limit, out_cell, out_side,
                          start_cell, start_side);
 }

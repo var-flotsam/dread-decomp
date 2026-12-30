@@ -3,7 +3,7 @@
 // fn_7100712538 clears them on a 0xf4061ff25a2163d6 message of kind 2 and leaves the deferred set it joined
 // (+0x90); fn_710071263c grows the arrays (as CAlternativeActionPlayerComponent_Add_A3_b74.cpp uses it).
 // fn_7100711c88 plays the request the owner's CCharClassTweakAbortAlternativeActionTrack fills in;
-// fn_71007121e0 builds a named request (an ActionInsertRequest and a name) and fn_7100711fe8 plays an
+// fn_71007121e0 builds a request (an ActionInsertRequest and a string id) and fn_7100711fe8 plays an
 // entry's animation once a random draw falls under its building chance.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
@@ -12,10 +12,9 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
-#include "game/ActionInsertRequest.h"
 #include "game/CAlternativeActionPlayerComponent.h"
 #include "game/CAnimationComponent.h"
-#include "game/UnkAltFlags_ovb0115.h"
+#include "game/UnkActionInsertRequest_71007121e0.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
@@ -156,46 +155,12 @@ void fn_7100711c88(UnkAltActionAbort_ovb0115* self) {
                   reinterpret_cast<const UnkRequest_7101176ea8*>(&request), 0xf4061ff25a2163d6);
 }
 
-// An animation request with a name: an ActionInsertRequest's fields (spelled out, as fn_71007121e0 fills
-// them in) followed by the name.
-struct UnkAltNamedRequest_ovb0115;
-void fn_71007121e0(UnkAltNamedRequest_ovb0115* self, const CStrId& name, const UnkAltFlags_ovb0115& flags, ActionBlendTime time,
-                   AnimTimeRef start);
-struct UnkAltNamedRequest_ovb0115 {
-    u64 action;
-    ActionBlendTime time;  // 0x8
-    AnimTimeRef start;     // 0x18
-    u32 insertFlags;       // 0x24
-    u32 layers;           // 0x28
-    u8 pad_0x2c[4];
-    union {
-        CStrId name;  // 0x30
-    };
-
-    UnkAltNamedRequest_ovb0115(const CStrId& name, const UnkAltFlags_ovb0115& flags, ActionBlendTime time,
-                               AnimTimeRef start) {
-        fn_71007121e0(this, name, flags, time, start);
-    }
-    // The name's release, decrement and test in two steps.
-    ~UnkAltNamedRequest_ovb0115() {
-        if (base::global::StringPool* pool = g_string_pool) {
-            if (name.data && name.data != &pool->empty) {
-                --name.data->ref_count;
-                if (name.data->ref_count == 0) {
-                    StringPool_Release(pool, name.data);
-                    pool = g_string_pool;
-                }
-            }
-            name.data = &pool->empty;
-        }
-    }
-};
-
-// Builds a request for the animation `name` (its hash is the id) with an empty name.
-// Weak so that its caller in this file cannot see that it leaves the name alone: the original reloads the
+// Builds a request for the animation `name` (its hash is the id) with an empty string id.
+// Weak so that its caller in this file cannot see that it leaves `name` alone: the original reloads the
 // caller's temporary id after the call.
-__attribute__((weak)) void fn_71007121e0(UnkAltNamedRequest_ovb0115* self, const CStrId& name, const UnkAltFlags_ovb0115& flags, ActionBlendTime time,
-                   AnimTimeRef start) {
+__attribute__((weak)) void fn_71007121e0(UnkAltNamedRequest_ovb0115* request, const CStrId& name,
+                                         const UnkAltFlags_ovb0115& flags, ActionBlendTime time, AnimTimeRef start) {
+    auto* self = reinterpret_cast<UnkActionInsertRequest_71007121e0*>(request);
     u64 id = name.data->Key();
     u32 f = flags.value;
     u32 layers = base::global::timeline::AllLayers().bits;
@@ -204,10 +169,10 @@ __attribute__((weak)) void fn_71007121e0(UnkAltNamedRequest_ovb0115* self, const
     self->start = start;
     self->insertFlags = f;
     self->layers = layers;
-    self->name.data = nullptr;
+    self->field_0x30.data = nullptr;
     if (!g_string_pool)
         base::global::EnsureStringPool();
-    self->name.data = &g_string_pool->empty;
+    self->field_0x30.data = &g_string_pool->empty;
 }
 
 extern "C" int rand();
@@ -250,8 +215,8 @@ void CAlternativeActionPlayerComponent_TryPlayActionByAccumulatedChance(UnkAltAc
         rect->v[3] = chance > max ? max : chance;
         return;
     }
-    UnkAltNamedRequest_ovb0115 request(CStrId(id), UnkAltFlags_ovb0115(), ActionInsertRequest::DefaultTime(),
-                                       ActionInsertRequest::DefaultStart());
+    UnkActionInsertRequest_71007121e0 request(CStrId(id), UnkAltFlags_ovb0115(), ActionInsertRequest::DefaultTime(),
+                                              ActionInsertRequest::DefaultStart());
     CAnimationComponent_SendActionRequestRecordToTrack(self->owner->animation, reinterpret_cast<const UnkRequest_7101176ea8*>(&request),
                   0xf4061ff25a2163d6);
 }

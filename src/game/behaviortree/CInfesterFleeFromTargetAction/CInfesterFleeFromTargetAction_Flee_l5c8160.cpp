@@ -16,6 +16,7 @@
 #include "game/UnkTU2702.h"
 #include "game/UnkVec2f_A5.h"
 #include "game/behaviortree/CGoToSideAction.h"
+#include "game/behaviortree/UnkOptVec3_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -78,31 +79,16 @@ struct UnkPathLimitKind_l5c8160 {
     u32 value;
 };
 
-// A direction and whether it is set.
-struct UnkGotoDirection_l5c8160 {
-    f32 x;
-    f32 y;
-    f32 z;
-    bool set;
-
-    void Clear() {
-        x = 0.0f;
-        y = 0.0f;
-        z = 0.0f;
-        set = false;
-    }
-};
-
 // What the kinds of parameter block for the navigation share.
 struct UnkGotoParams_l5c8160 {
     void** vtable;
-    UnkGotoDirection_l5c8160 direction;  // 0x8
-    f32 speed;                           // 0x18
-    bool has_speed;                      // 0x1c
-    void* context;                       // 0x20
-    void (*callback)(void*);             // 0x28
-    bool has_callback;                   // 0x30
-    u32 kind;                            // 0x34
+    UnkOptVec3_l5a5b98 direction;  // 0x8: a direction and whether it is set
+    f32 speed;                     // 0x18
+    bool has_speed;                // 0x1c
+    void* context;                 // 0x20
+    void (*callback)(void*);       // 0x28
+    bool has_callback;             // 0x30
+    u32 kind;                      // 0x34
 
     void SetSpeed(f32 value) {
         speed = value;

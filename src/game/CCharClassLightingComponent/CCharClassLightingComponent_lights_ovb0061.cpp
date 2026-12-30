@@ -4,12 +4,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/UnkPathIdsFromText.h"
-#include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassLightingComponent.h"
+#include "game/UnkAssetLink_7100027044.h"
 #include "game/UnkComponent.h"
 #include "game/UnkTU2527.h"
 #include "game/UnkTU57.h"
@@ -66,23 +66,11 @@ void fn_71008e8188(UnkLightingComponent_ovb0061* self, const u64* id, void* a, v
 
 extern void* g_unk_7101a7f790[];  // the component's vtable
 
-// The id and path pair at +0x48 with its resource: fn_7100027044, then the resource's count, then the ids.
-struct UnkLightPath_ovb0061 {
-    base::core::CAssetLink value;
-    ~UnkLightPath_ovb0061() {
-        fn_7100027044(&value);
-        if (base::core::CAsset* r = value.resource) {
-            if (--r->ref_count == 0)
-                fn_710001737c(r);
-        }
-    }
-};
-
 struct UnkLightingComponentDtor_ovb0061 {
     void** vtable;
     u8 pad_0x8[0x38];
     base::UnkStrIdMemberOf<g_file_path_pool> field_0x40;
-    UnkLightPath_ovb0061 path;                     // +0x48
+    UnkAssetLink_7100027044 path;                  // +0x48: the id and path pair with its resource
     base::global::CRntVector<UnkLight_ovb0061*> lights;     // +0x60
 };
 static_assert(__builtin_offsetof(UnkLightingComponentDtor_ovb0061, lights) == 0x60, "layout");
@@ -92,7 +80,7 @@ static_assert(__builtin_offsetof(UnkLightingComponentDtor_ovb0061, lights) == 0x
 void fn_71008e8238(UnkLightingComponentDtor_ovb0061* self) {
     self->vtable = &g_unk_7101a7f790[2];
     self->lights.Free();
-    self->path.~UnkLightPath_ovb0061();
+    self->path.~UnkAssetLink_7100027044();
     self->field_0x40.~UnkStrIdMemberOf();
     fn_71010c4194(reinterpret_cast<UnkBaseComponent*>(self));
 }

@@ -14,6 +14,7 @@
 #include "game/UnkTU2702.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/UnkParams.h"
+#include "game_s2/UnkParamsBase_71006f4b0c.h"
 #include "reflected/CAIGotoPointNavigationState/SPointTarget.h"
 #include "types.h"
 
@@ -62,20 +63,13 @@ struct UnkOption_l3d9e00 {
     }
 };
 
-struct UnkOptionCallback_l3d9e00 {
-    void* context;
-    void (*fn)();
-
-    UnkOptionCallback_l3d9e00() : context(nullptr), fn(nullptr) {}
-};
-
 // What every kind of block has.
 struct UnkParamsBase_l3d9e00 {
     void** vtable;
     Vector3 direction;   // 0x8
     bool has_direction;  // 0x14
     UnkOption_l3d9e00<f32> field_0x18;
-    UnkOptionCallback_l3d9e00 on_end;  // 0x20
+    UnkParamsFunction_71006f4b0c on_end;  // 0x20
     bool has_on_end;                   // 0x30
     u32 kind;
 
@@ -95,7 +89,7 @@ struct UnkGotoParams_l3d9e00 : UnkParamsBase_l3d9e00 {
     bool has_field_0x3d;
     bool field_0x3f;
     bool has_field_0x3f;
-    UnkOptionCallback_l3d9e00 field_0x48;
+    UnkParamsFunction_71006f4b0c field_0x48;
     bool has_field_0x48;  // 0x58
     u8 pad_0x59[0xf];
     bool has_field_0x60;  // 0x68

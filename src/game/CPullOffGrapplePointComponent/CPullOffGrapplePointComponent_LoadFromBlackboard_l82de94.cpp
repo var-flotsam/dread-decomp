@@ -12,8 +12,8 @@
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/CPullableGrapplePointComponent.h"
 #include "game/UnkGameBlackboard.h"
+#include "game/UnkKeyedValsFindProperty.h"
 #include "game/UnkTU437.h"
-#include "game/UnkTUProperty.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -37,33 +37,11 @@ struct UnkPullOffHandle_l82de94 {
     UnkPullOffObject_l82de94* object;  // 0x10
 };
 
-// A table of values keyed by property name.
-struct UnkPullOffTable_l82de94 {
-    CGameBBPropID* values;
-    u64* keys;
-    u32 count;
-
-    // The value stored under `property`'s name (one past the end when there is none).
-    CGameBBPropID* Find(const UnkProperty& property) {
-        u64 index = 0;
-        u32 n = count;
-        if (n) {
-            u64* k = keys;
-            u64 key = (u64)property.name.data;
-            for (; index != n; ++index) {
-                if (k[index] == key)
-                    break;
-            }
-        }
-        return &values[index];
-    }
-};
-
 struct UnkPullOffGrapplePoint_l82de94 {
     u8 pad_0x0[0x58];
-    UnkPullOffTable_l82de94 used;  // 0x58
+    UnkKeyedVals<CGameBBPropID> used;  // 0x58
     u8 pad_0x70[0xa0 - 0x70];
-    UnkPullOffTable_l82de94 last_anim;  // 0xa0
+    UnkKeyedVals<CGameBBPropID> last_anim;  // 0xa0
     u8 pad_0xb8[0xd0 - 0xb8];
     u8 source[0x28];        // 0xd0
     s32 state;              // 0xf8
@@ -90,13 +68,13 @@ void fn_710082de94(UnkPullOffGrapplePoint_l82de94* self, CBlackboard* blackboard
     if (!section)
         return;
     bool used = false;
-    if (!fn_710006d11c(section, &self->used.Find(g_unk_71727235d0)->id, &used)) {
+    if (!fn_710006d11c(section, &FindByPropertyName(self->used, g_unk_71727235d0)->id, &used)) {
         fn_710082cee4(reinterpret_cast<UnkPullableGrapplePoint_b54*>(self), true);
         fn_710082cf08(reinterpret_cast<UnkPullableGrapplePoint_b54*>(self), false);
         return;
     }
     CStrId anim = CStrId::Empty();
-    fn_710051d464(section, &self->last_anim.Find(g_unk_7172724fd8)->id, &anim);
+    fn_710051d464(section, &FindByPropertyName(self->last_anim, g_unk_7172724fd8)->id, &anim);
     if (anim.data != &g_string_pool->empty) {
         UnkPullOffHandle_l82de94* handle = self->Handle();
         if (handle && handle->object) {

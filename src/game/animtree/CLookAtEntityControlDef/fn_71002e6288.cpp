@@ -3,21 +3,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/UnkTakenStrId.h"
+#include "game/animtree/UnkAnimTreeElementDef_71002e1dc0.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkRecordBase_2e6288 {
-    u64 field_0x0;
-    CStrId sName;
-
-    UnkRecordBase_2e6288& operator=(const UnkRecordBase_2e6288& other) {
-        sName = other.sName;
-        return *this;
-    }
-};
-
-struct UnkBoneRecord_2e6288 : UnkRecordBase_2e6288 {
+struct UnkBoneRecord_2e6288 : UnkAnimTreeElementDef_71002e1dc0 {
     UnkTakenStrId sBone;
     s32 eSpace;
     bool bAdditive;

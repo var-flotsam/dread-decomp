@@ -5,7 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
-#include "base/global/StringPool.h"
+#include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CDisplayObjectContainer.h"
@@ -18,23 +18,14 @@ using base::global::CRntString;
 
 using UnkGuiObj = UnkGuiDisplayObject;
 
-struct UnkSubtitleId_ovb0114 {
-    base::global::StringPoolEntry* data;
-
-    const char* Text() const {
-        ++data->reads;
-        return data->string.data ? data->string.data : g_empty_text;
-    }
-};
-
-extern UnkSubtitleId_ovb0114 g_unk_71727686a0 __attribute__((visibility("hidden")));
+extern base::global::StrIdBase g_unk_71727686a0 __attribute__((visibility("hidden")));
 
 struct UnkSubtitleLabel_ovb0114 {
     u8 pad_0x0[0x2f8];
     u32 mode;  // 0x2f8
 };
 
-static inline UnkGuiObj* FindLabel(void* self, const UnkSubtitleId_ovb0114& id) {
+static inline UnkGuiObj* FindLabel(void* self, const base::global::StrIdBase& id) {
     UnkGuiObj* obj;
     {
         CRntString path(id.Text());

@@ -3,6 +3,7 @@
 // member at +0x40. Its destructor (fn_710021c808) and deleting destructor (fn_710021c9d8).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
+#include "base/global/CRntVector.h"
 #include "game/UnkTU322.h"
 #include "types.h"
 
@@ -14,21 +15,6 @@ struct UnkShared_b50 {
     void vf_0x10() { reinterpret_cast<void (*)(UnkShared_b50*)>(vtable[2])(this); }
 };
 
-// The allocator behind the array (placeholder slot names).
-class UnkMovieAllocator322_b50 {
-public:
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48(void* p);  // frees
-};
-
 struct UnkMovieUnit322_b50 {
     void** vtable;
     u8 pad_0x8[0x8];
@@ -37,7 +23,7 @@ struct UnkMovieUnit322_b50 {
     u32 field_0x20;  // count
     u32 field_0x24;  // capacity
     u8 pad_0x28[0x10];
-    UnkMovieAllocator322_b50* field_0x38;
+    base::IAllocator* field_0x38;
     u8 field_0x40[0x8];
 };
 
@@ -55,7 +41,7 @@ static inline void Destroy_b50(UnkMovieUnit322_b50* self) {
             }
         }
         self->field_0x20 = 0;
-        self->field_0x38->vf_0x48(self->field_0x18);
+        self->field_0x38->Free(self->field_0x18);
         self->field_0x24 = 0;
     }
     if (base::core::CAsset* res = self->field_0x10) {

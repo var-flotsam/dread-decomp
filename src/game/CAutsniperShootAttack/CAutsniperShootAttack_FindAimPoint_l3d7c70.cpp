@@ -14,8 +14,8 @@
 #include "game/CAutsniperShootAttack.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkCollisionHit_l64b884.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkPlasmaRef_l6b5c00.h"
 #include "game/UnkPoint2D_71003d7c70.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2689.h"
@@ -50,33 +50,10 @@ struct UnkHitObject_l3d7c70 : base::RefCounted {
     UnkHitCollider_l3d7c70* collider;  // 0x10
 };
 
-struct UnkHitVec_l3d7c70 : CVector3D {
-    UnkHitVec_l3d7c70(f32 x_, f32 y_, f32 z_) : CVector3D{x_, y_, z_} {}
-};
-
-// A collision hit (0x48 bytes): the object hit and a second reference, an id, the point, two vectors and
-// flags.
-struct UnkHit_l3d7c70 {
-    UnkPlasmaRef_l6b5c00<UnkHitObject_l3d7c70> object;
-    UnkPlasmaRef_l6b5c00<UnkHitObject_l3d7c70> field_0x8;
-    s32 id;
-    UnkHitVec_l3d7c70 point;
-    UnkHitVec_l3d7c70 field_0x20;
-    UnkHitVec_l3d7c70 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkHit_l3d7c70()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkHit_l3d7c70) == 0x48, "UnkHit_l3d7c70 layout");
-
 // The segment query's callback object: the closest hit so far and the segment's origin.
 struct UnkSegmentQuery_l3d7c70 {
     void** vtable;
-    UnkHit_l3d7c70 hit;
+    UnkCollisionHit_l64b884 hit;
     bool field_0x50;
     u32 field_0x54;
     CVector3D origin;
@@ -184,7 +161,7 @@ UnkPoint2D_71003d7c70 fn_71003d7c70(UnkAutsniperLaser_l3d7348* attack, bool* hit
     if (void* body = fn_71010d7a6c(fn_7100d7c990(self->owner)->field_0x200)) {
         UnkSegmentQuery_l3d7c70 query(self->start);
         bool hit = fn_7100d5c518(tree, 0x80429, reinterpret_cast<const UnkBox*>(&segment), &query, 2);
-        UnkHitObject_l3d7c70* object = query.hit.object.ptr;
+        UnkHitObject_l3d7c70* object = reinterpret_cast<UnkHitObject_l3d7c70*>(query.hit.object.ptr);
         if (object && object->collider) {
             UnkGroupList_l3d7c70 groups(object->collider->groups);
             if (hit && groups.count != 0 && groups.Contains(body))

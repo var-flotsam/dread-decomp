@@ -29,14 +29,13 @@
 #include "game/CMinimapData.h"
 #include "game/UnkCentralUnitList.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkPart48.h"
 #include "game/UnkPathPairTemp_b45a1.h"
+#include "game/UnkRecord60_7100e5493c.h"
 #include "game/UnkTU25.h"
 #include "game/UnkTU110.h"
 #include "game/UnkTU2563.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU56.h"
-#include "game/UnkTU83.h"
 #include "game/malloc.h"
 #include "types.h"
 #include "base/UnkStrPair.h"
@@ -191,8 +190,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::reflection::ReflectedObject;
 
-struct UnkRecord60_7100e5493c;
-
 struct UnkPlaceOwner_b0223 {
     u8 unk_0x0[0x30];
     u64 id;  // 0x30
@@ -202,15 +199,6 @@ struct UnkPlaceOwner_b0223 {
     f32 y;  // 0x54
     u8 unk_0x58[0xc];
     f32 z;  // 0x64
-};
-
-struct UnkBoundsRec_b0223 {
-    CVector3D* points;  // 0x0
-    u32 count;          // 0x8
-    u8 unk_0xc[0x1c];
-    u8 field_0x28[0x28];
-    CVector2D min;  // 0x50
-    CVector2D max;  // 0x58
 };
 
 struct UnkShapeResult_b0223 {
@@ -416,83 +404,11 @@ void fn_7100e531e8(UnkPairArray* self, UnkFreedVectorPair* value, u32 index) {
 }
 
 
-
-inline UnkPart48::UnkPart48(const UnkPart48& other) { fn_71000cbae4(this, &other); }
-
-// base::global::CRntVector<u16>'s layout.
-struct UnkU16Array_b0223 {
-    u16* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-
-    // base::global::CRntVector's defaults.
-    UnkU16Array_b0223()
-        : data(nullptr), count(0), capacity(0), step(10), field_0x14(true), flags(0xf),
-          allocator(GetDefaultAllocator()) {}
-    // Takes the settings, reserves the source's capacity and copies the elements.
-    UnkU16Array_b0223(const UnkU16Array_b0223& other)
-        : data(nullptr), count(0), capacity(0), step(other.step), field_0x14(other.field_0x14),
-          flags(other.flags), allocator(other.allocator) {
-        u32 n = other.capacity;
-        if (capacity < n) {
-            u16* p = static_cast<u16*>(allocator->Allocate((u64)n * sizeof(u16), 8, flags));
-            if (data) {
-                __builtin_memcpy(p, data, (u64)count * sizeof(u16));
-                allocator->Free(data);
-            }
-            data = p;
-            capacity = n;
-        }
-        __builtin_memcpy(data, other.data, (u64)other.count * sizeof(u16));
-        count = other.count;
-    }
-    UnkU16Array_b0223(UnkU16Array_b0223&& other)
-        : data(other.data), count(other.count), capacity(other.capacity), step(other.step),
-          field_0x14(other.field_0x14), flags(other.flags), allocator(other.allocator) {
-        other.data = nullptr;
-        other.count = 0;
-        other.capacity = 0;
-    }
-    ~UnkU16Array_b0223() {
-        if (data) {
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
-
-struct UnkRec60_b0223 {
-    UnkPart48 field_0x0;
-    UnkU16Array_b0223 field_0x28;
-    // Floats (a bounds' minimum and maximum, by the defaults), copied as words.
-    u32 field_0x50 = 0x7f7fffff;  // FLT_MAX
-    u32 field_0x54 = 0x7f7fffff;
-    u32 field_0x58 = 0xff7fffff;  // -FLT_MAX
-    u32 field_0x5c = 0xff7fffff;
-
-    UnkRec60_b0223() = default;
-
-    UnkRec60_b0223(const UnkRec60_b0223& other)
-        : field_0x0(other.field_0x0), field_0x28(other.field_0x28), field_0x50(other.field_0x50),
-          field_0x54(other.field_0x54), field_0x58(other.field_0x58), field_0x5c(other.field_0x5c) {}
-    UnkRec60_b0223(UnkRec60_b0223&& other)
-        : field_0x0(static_cast<UnkPart48&&>(other.field_0x0)),
-          field_0x28(static_cast<UnkU16Array_b0223&&>(other.field_0x28)), field_0x50(other.field_0x50),
-          field_0x54(other.field_0x54), field_0x58(other.field_0x58), field_0x5c(other.field_0x5c) {}
-};
-static_assert(sizeof(UnkRec60_b0223) == 0x60, "UnkRec60_b0223 layout");
-
-
 using base::global::CStrId;
 
 // Records with their ids alongside in a second array.
 struct UnkRec60IdArray_b0223 {
-    UnkRec60_b0223* data;
+    UnkRecord60_7100e5493c* data;
     CStrId* ids;
     u32 count;
     u32 capacity;
@@ -512,7 +428,7 @@ void fn_7100e56634(UnkRec60IdArray_b0223* self, const UnkRec60IdArray_b0223* oth
     fn_7100e56814(self, other->count);
     self->count = other->count;
     for (u64 i = 0; i < self->count; ++i)
-        new (&self->data[i]) UnkRec60_b0223(other->data[i]);
+        new (&self->data[i]) UnkRecord60_7100e5493c(other->data[i]);
     self->count = other->count;
     for (u64 i = 0; i < self->count; ++i) {
         // Stored (the original reloads the count after it), then retained.
@@ -523,16 +439,20 @@ void fn_7100e56634(UnkRec60IdArray_b0223* self, const UnkRec60IdArray_b0223* oth
     }
 }
 
+// The name in fn_7100e54cc4's symbol.
+struct UnkRec60_b0223;
 using UnkRec60Array_b0223 = base::global::CRntSmallDictionary<void*, UnkRec60_b0223>;
 
 struct UnkRecord60Array;
 void fn_7100e54ef0(UnkSecondPtrArray<UnkFreedVectorPair>* self);
 
-UnkRec60Array_b0223* fn_7100e54cc4(UnkRec60Array_b0223* self, const UnkRec60Array_b0223* other) {
-    if (self != other) {
+UnkRec60Array_b0223* fn_7100e54cc4(UnkRec60Array_b0223* to, const UnkRec60Array_b0223* from) {
+    if (to != from) {
+        auto* self = reinterpret_cast<base::global::CRntSmallDictionary<void*, UnkRecord60_7100e5493c>*>(to);
+        auto* other = reinterpret_cast<const base::global::CRntSmallDictionary<void*, UnkRecord60_7100e5493c>*>(from);
         if (self->values)
             for (u64 i = 0; i < self->count; ++i)
-                self->values[i].~UnkRec60_b0223();
+                self->values[i].~UnkRecord60_7100e5493c();
         self->count = 0;
         if (other->count != self->capacity) {
             fn_7100e54ef0(reinterpret_cast<UnkSecondPtrArray<UnkFreedVectorPair>*>(self));
@@ -540,11 +460,11 @@ UnkRec60Array_b0223* fn_7100e54cc4(UnkRec60Array_b0223* self, const UnkRec60Arra
         }
         self->count = other->count;
         for (u64 i = 0; i < self->count; ++i)
-            new (&self->values[i]) UnkRec60_b0223(other->values[i]);
+            new (&self->values[i]) UnkRecord60_7100e5493c(other->values[i]);
         __builtin_memcpy(self->keys, other->keys, (u64)other->count * sizeof(void*));
         self->count = other->count;
     }
-    return self;
+    return to;
 }
 
 void fn_7100e56c64(UnkRec60IdArray_b0223* self);
@@ -558,7 +478,7 @@ UnkRec60IdArray_b0223* fn_7100e56a74(UnkRec60IdArray_b0223* self, const UnkRec60
         }
         self->count = other->count;
         for (u64 i = 0; i < self->count; ++i)
-            new (&self->data[i]) UnkRec60_b0223(other->data[i]);
+            new (&self->data[i]) UnkRecord60_7100e5493c(other->data[i]);
         self->count = other->count;
         for (u64 i = 0; i < self->count; ++i) {
             // Stored (the original reloads the count after it), then retained.

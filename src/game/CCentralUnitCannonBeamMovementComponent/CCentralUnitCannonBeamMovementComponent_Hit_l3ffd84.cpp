@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CProjectileMovement.h"
 #include "game/CWeaponMovement.h"
+#include "game/UnkWeaponHitRecord.h"
 #include "types.h"
 
 struct UnkCannonBeamMovement_l3ffe6c;
@@ -12,30 +13,15 @@ void CCentralUnitCannonBeamMovementComponent_SetBeamDamage(UnkCannonBeamMovement
 
 struct UnkCannonHitInfo_l3ffd84 {
     u8 pad_0x0[0x14];
-    u32 field_0x14;
-    u32 field_0x18;
-    u32 field_0x1c;
-    u32 field_0x20;
-    u32 field_0x24;
-    u32 field_0x28;
-    u32 field_0x2c;
-    u32 field_0x30;
-    u32 field_0x34;
-};
-
-struct UnkCannonHitRecord_l3ffd84 {
-    s32 id;
-    u32 value_0;
-    u32 value_1;
-    u32 value_2;
-    u32 value_3;
-    u32 value_4;
-    u32 value_5;
-    u32 value_6;
-    u32 value_7;
-    u32 value_8;
-    u32 extra;
-    u32 kind;
+    f32 field_0x14;
+    f32 field_0x18;
+    f32 field_0x1c;
+    f32 field_0x20;
+    f32 field_0x24;
+    f32 field_0x28;
+    f32 field_0x2c;
+    f32 field_0x30;
+    f32 field_0x34;
 };
 
 struct UnkCannonHeld_l3ffd84 {
@@ -48,7 +34,7 @@ struct UnkCannonBeamMovement_l3ffd84 {
     UnkCannonHeld_l3ffd84* held;  // 0x230
     u8 pad_0x238[0x110];
     u8 request[0x68];                // 0x348
-    UnkCannonHitRecord_l3ffd84 hit;  // 0x3b0
+    UnkWeaponHitRecord hit;          // 0x3b0
 };
 static_assert(__builtin_offsetof(UnkCannonBeamMovement_l3ffd84, request) == 0x348, "layout");
 static_assert(__builtin_offsetof(UnkCannonBeamMovement_l3ffd84, hit) == 0x3b0, "layout");
@@ -60,26 +46,26 @@ bool fn_71003ffd84(UnkCannonBeamMovement_l3ffd84* self, void* other, void* a2, v
     UnkCannonHeld_l3ffd84* held = self->held;
     if ((held ? held->other : nullptr) == other)
         return false;
-    u32 v0 = info->field_0x14;
-    u32 v1 = info->field_0x18;
-    u32 v2 = info->field_0x1c;
-    u32 v3 = info->field_0x20;
-    u32 v4 = info->field_0x24;
-    u32 v5 = info->field_0x28;
-    u32 v6 = info->field_0x2c;
-    u32 v7 = info->field_0x30;
-    u32 v8 = info->field_0x34;
+    f32 v0 = info->field_0x14;
+    f32 v1 = info->field_0x18;
+    f32 v2 = info->field_0x1c;
+    f32 v3 = info->field_0x20;
+    f32 v4 = info->field_0x24;
+    f32 v5 = info->field_0x28;
+    f32 v6 = info->field_0x2c;
+    f32 v7 = info->field_0x30;
+    f32 v8 = info->field_0x34;
     self->hit.id = -1;
-    self->hit.value_0 = v0;
-    self->hit.value_1 = v1;
-    self->hit.value_2 = v2;
-    self->hit.value_3 = v3;
-    self->hit.value_4 = v4;
-    self->hit.value_5 = v5;
-    self->hit.value_6 = v6;
-    self->hit.value_7 = v7;
-    self->hit.value_8 = v8;
-    self->hit.extra = 0;
+    self->hit.pos_x = v0;
+    self->hit.pos_y = v1;
+    self->hit.pos_z = v2;
+    self->hit.dir_x = v3;
+    self->hit.dir_y = v4;
+    self->hit.dir_z = v5;
+    self->hit.field_0x1c = v6;
+    self->hit.field_0x20 = v7;
+    self->hit.field_0x24 = v8;
+    self->hit.extra = 0.0f;
     self->hit.kind = 0x238;
     CCentralUnitCannonBeamMovementComponent_SetBeamDamage(reinterpret_cast<UnkCannonBeamMovement_l3ffe6c*>(self),
                                                           reinterpret_cast<UnkCannonDamageRequest_l3ffe6c*>(self->request));

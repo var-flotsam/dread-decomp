@@ -11,6 +11,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkAIReach.h"
 #include "game/UnkActor.h"
+#include "game/UnkPointTarget.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -26,7 +27,6 @@ void fn_7100424b54(UnkChozoCommanderAttack* self);
 void fn_710042a7dc();
 
 extern UnkTunable g_tunable_char_class_chozo_commander_beam_burst_attack;
-extern void* g_unk_7101a25b60[];
 
 // A direction in the plane with its depth.
 struct UnkBurstDir_l42880c {
@@ -50,16 +50,6 @@ struct UnkBurstTunable_l42880c {
     u8 pad_0x28[0x18];
     f32 time_shooting;       // 0x40 fTimeShooting
     f32 time_shooting_long;  // 0x44 fTimeShootingLong
-};
-
-// A point target (CAIGotoPointNavigationState::SPointTarget's layout).
-struct UnkBurstPointTarget_l42880c {
-    void** vtable;
-    f32 x;
-    f32 y;
-    f32 z;
-
-    UnkBurstPointTarget_l42880c(f32 x_, f32 y_, f32 z_) : vtable(g_unk_7101a25b60 + 2), x(x_), y(y_), z(z_) {}
 };
 
 struct UnkBurstCallback_l42880c {
@@ -205,7 +195,7 @@ void fn_710042880c(UnkBeamBurstPrepare_l42880c* self) {
         right = arena->right - half;
         left = arena->left + half;
     }
-    UnkBurstPointTarget_l42880c point(x <= left ? left : (x >= right ? right : x), y, z);
+    UnkPointTarget point(base::math::Vector3(x <= left ? left : (x >= right ? right : x), y, z));
     params.field_0x88 = true;
     params.SetValue(fn_7100701c54(), &point);
 

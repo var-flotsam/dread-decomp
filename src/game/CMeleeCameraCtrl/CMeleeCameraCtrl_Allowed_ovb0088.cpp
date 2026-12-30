@@ -4,6 +4,7 @@
 // set and the player's part at +0x2a8 clear at +0x181 and +0x188; otherwise yes unless the player's
 // character class (+0x220) plays a CCharClassMeleeCameraAllowedTrack (no without a class).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
@@ -12,16 +13,9 @@
 
 struct UnkPlayer;
 
-struct UnkMeleeCameraState_ovb0088 {
-    u8 pad_0x0[0x10];
-    s32 kind;  // 0x10, read atomically
-
-    s32 Kind() const { return __atomic_load_n(&kind, __ATOMIC_RELAXED); }
-};
-
 struct UnkMeleeCameraMode_ovb0088 {
     u8 pad_0x0[0x50];
-    UnkMeleeCameraState_ovb0088* state;  // 0x50
+    base::State* state;  // 0x50
 };
 
 struct UnkMeleeCameraPart_ovb0088 {
@@ -46,6 +40,9 @@ struct UnkMeleeCameraCtrl_ovb0088 {
 
 bool fn_7100a214fc(UnkMeleeCameraCtrl_ovb0088* self);
 
+// The state's id, read atomically.
+static inline s32 StateId(const base::State* state) { return __atomic_load_n(&state->id, __ATOMIC_RELAXED); }
+
 bool fn_7100927954(UnkMeleeCameraCtrl_ovb0088* self) {
     if (fn_7100a214fc(self))
         return true;
@@ -55,13 +52,13 @@ bool fn_7100927954(UnkMeleeCameraCtrl_ovb0088* self) {
     UnkMeleeCameraMode_ovb0088* mode = player->mode;
     if (!mode)
         return true;
-    if (UnkMeleeCameraState_ovb0088* state = mode->state) {
-        if (state->Kind() == 3 && self->field_0x330) {
+    if (base::State* state = mode->state) {
+        if (StateId(state) == 3 && self->field_0x330) {
             UnkMeleeCameraPart_ovb0088* part = player->part;
             if (part && !part->field_0x181 && !part->field_0x188)
                 return true;
         }
-        if (state->Kind() == 2)
+        if (StateId(state) == 2)
             return true;
     }
     UnkAnimationComponent* cls = player->cls;

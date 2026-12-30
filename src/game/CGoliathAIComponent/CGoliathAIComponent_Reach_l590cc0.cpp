@@ -23,16 +23,6 @@ extern __attribute__((visibility("hidden"))) const base::math::Vector3 g_unk_710
 // As src/game/CSamusFloorSlideMovementState/CParams/CParams_Slide_ovb0004.cpp defines them.
 struct UnkMotionTracks;
 
-struct UnkGoliathMotion_l590cc0 {
-    UnkStruct_71007142e8 motion;
-
-    // The translation column of the motion's 3x4 matrix.
-    base::math::Vector3 Translation() const {
-        const f32* m = reinterpret_cast<const f32*>(this);
-        return base::math::Vector3(m[3], m[7], m[11]);
-    }
-};
-
 struct UnkGoliathOwner_l590cc0 {
     u8 pad_0x0[0x220];
     UnkStruct_7101176ea8* animation;  // 0x220
@@ -57,7 +47,7 @@ static inline UnkMat4f UpRotation() {
 }
 
 // The motion over the whole timeline, every channel.
-static inline void Sample(UnkTimeline* timeline, UnkGoliathMotion_l590cc0* motion) {
+static inline void Sample(UnkTimeline* timeline, UnkStruct_71007142e8* motion) {
     UnkMotionTracks* tracks = timeline->tracks;
     UnkFlags_71007142e8 flags = UnkFlagsAll_71007142e8();
     fn_7100b8b3bc(timeline, motion, tracks, &flags.bits, 0.0f, timeline->frame_count);
@@ -72,10 +62,10 @@ void fn_7100590cc0(UnkGoliathAI_l590cc0* self) {
         return;
     UnkMat4f rotation = UpRotation();
     fn_7100077bbc(&rotation);
-    UnkGoliathMotion_l590cc0 motion;
-    fn_71007142e8(&motion.motion);
+    UnkStruct_71007142e8 motion;
+    fn_71007142e8(&motion);
     Sample(timeline, &motion);
-    base::math::Vector3 offset = motion.Translation();
+    base::math::Vector3 offset = motion.xform.GetTranslation();
     base::math::Vector3 moved = TransformPointByMatrixWithPerspectiveDivide(&rotation, &offset);
     self->reach += fabsf(moved.x);
 }

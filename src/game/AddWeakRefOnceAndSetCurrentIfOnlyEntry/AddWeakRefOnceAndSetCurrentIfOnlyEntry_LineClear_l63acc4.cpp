@@ -6,9 +6,8 @@
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
-#include "game/CAbilityMultiLockon.h"
 #include "game/UnkActor.h"
-#include "game/UnkHitWithoutRefs.h"
+#include "game/UnkHitObject_7101a23080.h"
 #include "game/UnkQueryBox.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2704.h"
@@ -17,6 +16,7 @@
 #include "types.h"
 
 using base::math::CVector2D;
+using base::math::CVector3D;
 using base::math::Matrix44;
 using base::math::Vector3;
 
@@ -29,24 +29,6 @@ struct UnkLineActor_l63acc4 : UnkActor {
     u8 pad_0x380[0x18];
     UnkLineArea_l63acc4* area;  // 0x398
 };
-
-// The query's result: the nearest hit from the origin, when one is found.
-struct UnkSegmentHitQuery_l63acc4 {
-    void** vtable;
-    UnkHitWithoutRefs hit;
-    bool found;  // 0x38
-    u32 field_0x3c;
-    Vector3 origin;  // 0x40
-    u64 field_0x50;
-
-    explicit UnkSegmentHitQuery_l63acc4(Vector3 from) {
-        vtable = g_unk_7101a23080 + 2;
-        found = false;
-        origin = from;
-        field_0x50 = 0;
-    }
-};
-static_assert(__builtin_offsetof(UnkSegmentHitQuery_l63acc4, origin) == 0x40, "layout");
 
 struct UnkHitSegment_l63acc4 {
     CVector2D start;
@@ -94,11 +76,12 @@ bool fn_710063acc4(UnkNoArg, UnkActor* actor, Vector3 pos) {
                 const UnkActor* target = fn_7100d7c990(actor);
                 const CVector2D from = {target->field_0x44, target->field_0x54};
                 UnkHitSegment_l63acc4 line(from, pos);
-                UnkSegmentHitQuery_l63acc4 query(pos);
+                // The query's result: the nearest hit from the origin, when one is found.
+                UnkHitObject_7101a23080 query(CVector3D{pos.x, pos.y, pos.z});
                 fn_7100d56604(reinterpret_cast<UnkWorld*>(Tester_l63acc4()), reinterpret_cast<const UnkQueryBox*>(&line),
                               reinterpret_cast<UnkShape_7100d56604*>(shape), AsMtx34_l63acc4(Identity_l63acc4()), &query,
                               2);
-                if (query.found)
+                if (query.field_0x38)
                     return false;
             }
         }

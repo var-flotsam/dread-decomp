@@ -13,6 +13,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CActorComponent.h"
 #include "game/CCharClassWaterPoolComponent.h"
+#include "game/UnkActorTranslation.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
 #include "game/UnkOffset_d5925c.h"
 #include "game/UnkShapeHit_A5_b68.h"
@@ -78,20 +79,9 @@ struct UnkPoolList_l81a6fc {
     u32 count;
 };
 
-struct UnkBeamOwner_l81a6fc {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-
-    base::math::Vector3 Position() const { return base::math::Vector3(x, y, z); }
-};
-
 struct UnkGrappleBeam_l81a6fc {
     u8 pad_0x0[0x30];
-    UnkBeamOwner_l81a6fc* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x8];
     base::math::Vector3 dir;  // 0x40
     u8 pad_0x4c[0x4ec];
@@ -154,11 +144,11 @@ void fn_710081a6fc(UnkGrappleBeam_l81a6fc* self) {
             continue;
 
         UnkContact_l81a6fc contact;
-        base::math::Vector3 origin = self->owner->Position();
+        base::math::Vector3 origin = ActorTranslation(self->owner);
         base::math::Vector3 start = origin + self->near_dist * self->dir;
         base::math::Vector3 finish = origin + self->far_dist * self->dir;
 
-        u32 start_flags = TestPoint(Tester(), pool->collider->shape, self->owner->Position(), &contact).flags;
+        u32 start_flags = TestPoint(Tester(), pool->collider->shape, ActorTranslation(self->owner), &contact).flags;
         u32 end_flags = TestPoint(Tester(), pool->collider->shape, finish, &contact).flags;
 
         base::math::CVector2D offset;

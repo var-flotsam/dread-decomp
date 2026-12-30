@@ -10,6 +10,7 @@
 #include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "game/CAudioComponent.h"
+#include "game/UnkElement_710071e27c.h"
 #include "reflected/base/core/CAsset.h"
 #include "types.h"
 
@@ -38,20 +39,10 @@ struct UnkAudioLink_l719af0 {
 };
 static_assert(sizeof(UnkAudioLink_l719af0) == 0xb0, "layout");
 
-// One preset's state in the component's table.
-struct UnkPresetState_l719af0 {
-    f32 field_0x0;
-    f32 field_0x4;
-    f32 field_0x8;
-    f32 field_0xc;
-    f32 field_0x10;
-    f32 field_0x14;
-};
-
 struct UnkAudioComponent_l719af0 {
     u8 pad_0x0[0x70];
     base::global::CRntVector<UnkAudioLink_l719af0> links;  // 0x70
-    base::global::CRntSmallDictionary<CAsset*, UnkPresetState_l719af0> presets;  // 0x98
+    base::global::CRntSmallDictionary<CAsset*, UnkElement_710071e27c> presets;  // 0x98: each preset's state
 
     // How many links use the asset's resource.
     u32 CountUsers(const base::core::CAssetLink& asset) const {
@@ -72,22 +63,22 @@ static inline void ReleasePreset(UnkAudioComponent_l719af0* self, UnkAudioLink_l
     if (self->CountUsers(link->asset) > 1)
         return;
     CAsset* resource = link->asset.resource;
-    UnkPresetState_l719af0* state = self->presets.Find(resource);
-    if (state == &self->presets.values[self->presets.count] || !(state->field_0xc < 1.0f))
+    UnkElement_710071e27c* state = self->presets.Find(resource);
+    if (state == &self->presets.values[self->presets.count] || !(state->ramp.to < 1.0f))
         return;
     if (link->asset.ids.id.data == &g_string_pool->empty || link->asset.ids.path.data == &g_file_path_pool->empty ||
         !resource)
         return;
-    if (!fn_710009d50c(resource->refl_GetDynamicClass(), fn_710102df18()) || !(state->field_0xc < 1.0f))
+    if (!fn_710009d50c(resource->refl_GetDynamicClass(), fn_710102df18()) || !(state->ramp.to < 1.0f))
         return;
     UnkAudioPreset_l719af0* preset = static_cast<UnkAudioPreset_l719af0*>(resource);
     f32 start = state->field_0x4;
     f32 remaining = (1.0f - start) / (1.0f - preset->field_0x5b4);
     f32 level = preset->field_0x5c0 * remaining;
-    state->field_0x8 = start;
-    state->field_0xc = 1.0f;
-    state->field_0x14 = 0.0f;
-    state->field_0x10 = level;
+    state->ramp.from = start;
+    state->ramp.to = 1.0f;
+    state->ramp.elapsed = 0.0f;
+    state->ramp.duration = level;
 }
 
 void fn_7100719af0(UnkAudioComponent_l719af0* self, base::snd::SoundHandle handle, f32 a, f32 b) {

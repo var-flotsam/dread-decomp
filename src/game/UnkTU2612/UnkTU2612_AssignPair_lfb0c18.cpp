@@ -2,6 +2,7 @@
 // reference, state 2) from another such pair.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/UnkValuePairRef.h"
 #include "types.h"
 
 struct UnkStrId2612 {
@@ -27,28 +28,16 @@ struct UnkStrId2612 {
 };
 
 template <class X, class Y>
-struct UnkPairRef2612 {
-    union {
-        struct {
-            X x;
-            Y y;
-        } values;
-        struct {
-            X* x;
-            Y* y;
-        } refs;
-    };
-    s32 state;
-
-    X& GetX() { return state == 2 ? *refs.x : values.x; }
-    Y& GetY() { return state == 2 ? *refs.y : values.y; }
-};
+struct UnkPairRef2612;
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-UnkPairRef2612<u64, UnkStrId2612>* fn_7100fb0c18(UnkPairRef2612<u64, UnkStrId2612>* self, UnkPairRef2612<u64, UnkStrId2612>* other) {
+UnkPairRef2612<u64, UnkStrId2612>* fn_7100fb0c18(UnkPairRef2612<u64, UnkStrId2612>* to,
+                                                 UnkPairRef2612<u64, UnkStrId2612>* from) {
+    auto* self = reinterpret_cast<UnkValuePairRef<u64, UnkStrId2612>*>(to);
+    auto* other = reinterpret_cast<UnkValuePairRef<u64, UnkStrId2612>*>(from);
     if (self != other) {
         self->GetX() = other->GetX();
         self->GetY() = other->GetY();
     }
-    return self;
+    return to;
 }

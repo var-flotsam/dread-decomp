@@ -2,6 +2,7 @@
 // the object at +8 of the call's object (fn_7100ad2fac): one returns it as a value of the list type of the class
 // attribute, the other joins it into a string id.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -22,30 +23,10 @@ using base::global::CStrId;
 struct UnkReflType;
 char* fn_7100ad2fac(char* self, char* source);
 
-struct UnkValue_a5368;
-
-// Function table of a type-erased value; only the destroy slot is named.
-struct UnkValueOps_a5368 {
-    void* field_0x0[8];
-    void (*destroy)(UnkValue_a5368* self);
-};
-
-struct UnkValue_a5368 {
-    void* storage;
-    UnkValueOps_a5368* ops;
-
-    ~UnkValue_a5368() {
-        if (ops) {
-            ops->destroy(this);
-            ops = nullptr;
-        }
-    }
-};
-
 // The values the callee builds in place.
 struct UnkValueList_a5368 {
     union {
-        base::global::CRntVector<UnkValue_a5368> values;
+        base::global::CRntVector<ErasedValue> values;
     };
     UnkValueList_a5368() {}
     ~UnkValueList_a5368() { values.Free(); }
@@ -64,31 +45,10 @@ UnkReflValue fn_7100da5368(void*, char* obj) {
     return r;
 }
 
-
-struct UnkValue_a5184;
-
-// Function table of a type-erased value; only the destroy slot is named.
-struct UnkValueOps_a5184 {
-    void* field_0x0[8];
-    void (*destroy)(UnkValue_a5184* self);
-};
-
-struct UnkValue_a5184 {
-    void* storage;
-    UnkValueOps_a5184* ops;
-
-    ~UnkValue_a5184() {
-        if (ops) {
-            ops->destroy(this);
-            ops = nullptr;
-        }
-    }
-};
-
 // The values the callee builds in place.
 struct UnkValueList_a5184 {
     union {
-        base::global::CRntVector<UnkValue_a5184> values;
+        base::global::CRntVector<ErasedValue> values;
     };
     UnkValueList_a5184() {}
     ~UnkValueList_a5184() { values.Free(); }

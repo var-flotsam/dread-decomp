@@ -8,6 +8,7 @@
 #include "base/input/UnkRumbleManager.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerObject_0x498.h"
 #include "game/UnkTU23.h"
 #include "game/sound/CMusicManager.h"
 #include "types.h"
@@ -21,24 +22,6 @@ struct UnkSoundSystemMasks_ovb0074;
 
 using base::input::UnkRumbleManager;
 struct UnkTunableRumbleManager_b0068;
-
-// The game's mode holder at +0x498.
-struct UnkModeHolder_le033c0 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual bool vf_0x68();
-};
 
 static inline UnkMusicMgr_b0019* MusicManager() {
     if (!g_unk_71726bc560) {
@@ -81,7 +64,7 @@ void fn_7100e033c0(UnkGameManager* self, bool pause, bool keep) {
         fn_7100108b34(g_unk_7101d4d820, 5, true, 0.2f);
         EnableRumble(RumbleManager(), true, UnkChannels_le033c0(0x19));
     } else {
-        UnkModeHolder_le033c0* mode = static_cast<UnkModeHolder_le033c0*>(self->field_0x498);
+        UnkGameManagerObject_0x498* mode = static_cast<UnkGameManagerObject_0x498*>(self->field_0x498);
         if (mode && mode->vf_0x68() && keep)
             return;
         fn_7100fdbbd0(MusicManager(), true);

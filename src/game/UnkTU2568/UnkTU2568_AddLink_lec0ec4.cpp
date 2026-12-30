@@ -7,23 +7,13 @@
 #include "base/UnkLinkedList.h"
 #include "base/UnkResKey.h"
 #include "base/animation/CBlendSpace1D.h"
-#include "base/global/CFilePathStrId.h"
+#include "base/file/UnkPathId_ovb0109.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU2527.h"
 #include "game/UnkTU27.h"
 #include "types.h"
 
-using base::global::CFilePathStrId;
-using base::global::CRntString;
 using base::global::CStrId;
-using base::global::FilePathStrIdBase;
-
-// A file-path id built from a string, released as CFilePathStrId is.
-struct UnkPathFromString_lec0ec4 : FilePathStrIdBase {
-    explicit UnkPathFromString_lec0ec4(const CRntString& str) { fn_710001a270(this, str, true); }
-    ~UnkPathFromString_lec0ec4() { Id().~CFilePathStrId(); }
-    CFilePathStrId& Id() { return static_cast<CFilePathStrId&>(static_cast<FilePathStrIdBase&>(*this)); }
-};
 
 struct UnkLinkNode_lec0ec4 {
     u32 field_0x0;
@@ -61,7 +51,7 @@ UnkLinkNode_lec0ec4* fn_7100ec0ec4(UnkNavLinks_lec0ec4* self, const CStrId* name
     UnkLinkNode_lec0ec4* node = self->links.tail;
     ++name->data->reads;
     UnkResKey key(*reinterpret_cast<const CStrId*>(&g_unk_71727b9930),
-                  UnkPathFromString_lec0ec4(name->data->String()).Id());
+                  UnkPathId_ovb0109(name->data->String()).id);
     node->resource = Resolve(key);
     return node;
 }

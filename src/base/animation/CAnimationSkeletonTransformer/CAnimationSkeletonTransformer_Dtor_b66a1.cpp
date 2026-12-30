@@ -5,15 +5,9 @@
 #include <memory>
 
 #include "base/animation/CAnimationSkeletonTransformer.h"
+#include "base/animation/UnkBlock_7100014e88.h"
 #include "base/global/CRntVector.h"
-#include "game/UnkTU23.h"
 #include "types.h"
-
-struct UnkSkeletonTransformerMember_b66a1 {
-    alignas(8) u8 data[0x38];
-
-    ~UnkSkeletonTransformerMember_b66a1() { fn_7100014e88(this); }
-};
 
 struct UnkSkeletonTransformer_b66a1 {
     char* vtable;
@@ -21,7 +15,7 @@ struct UnkSkeletonTransformer_b66a1 {
     u64 field_0x18;
     u16 field_0x20;
     u8 field_0x22;
-    UnkSkeletonTransformerMember_b66a1 member_0x28;
+    UnkBlock_7100014e88 member_0x28;
 
     ~UnkSkeletonTransformer_b66a1() { vtable = g_unk_7101a190e8 + 0x10; }
 };

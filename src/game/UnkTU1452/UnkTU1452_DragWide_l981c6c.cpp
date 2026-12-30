@@ -7,7 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"
-#include "game/UnkAltFlags_ovb0115.h"
+#include "game/UnkActionInsertRequest_71007121e0.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkMask.h"
@@ -20,41 +20,6 @@ using base::global::CStrId;
 
 struct UnkStruct_7101176ea8;
 struct UnkRequest_7101176ea8;
-
-// An animation request with a name: an ActionInsertRequest's fields (spelled out, as fn_71007121e0 fills
-// them in) followed by the name.
-struct UnkAltNamedRequest_ovb0115;
-void fn_71007121e0(UnkAltNamedRequest_ovb0115* self, const CStrId& name, const UnkAltFlags_ovb0115& flags, ActionBlendTime time,
-                   AnimTimeRef start);
-struct UnkAltNamedRequest_ovb0115 {
-    u64 action;
-    ActionBlendTime time;  // 0x8
-    AnimTimeRef start;     // 0x18
-    u32 insertFlags;       // 0x24
-    u32 layers;           // 0x28
-    u8 pad_0x2c[4];
-    union {
-        CStrId name;  // 0x30
-    };
-
-    UnkAltNamedRequest_ovb0115(const CStrId& name, const UnkAltFlags_ovb0115& flags, ActionBlendTime time,
-                               AnimTimeRef start) {
-        fn_71007121e0(this, name, flags, time, start);
-    }
-    // The name's release, decrement and test in two steps.
-    ~UnkAltNamedRequest_ovb0115() {
-        if (base::global::StringPool* pool = g_string_pool) {
-            if (name.data && name.data != &pool->empty) {
-                --name.data->ref_count;
-                if (name.data->ref_count == 0) {
-                    StringPool_Release(pool, name.data);
-                    pool = g_string_pool;
-                }
-            }
-            name.data = &pool->empty;
-        }
-    }
-};
 
 struct UnkGrappleSource_l981c6c {
     u8 pad_0x0[0x10];
@@ -96,16 +61,17 @@ static inline void Play(UnkUnit1452_b56* self, const UnkActionRequest_l981c6c& r
                                                        0xf4061ff25a2163d6);
 }
 
-// Plays a named request, which ends here.
-static inline void PlayRequest(UnkUnit1452_b56* self, UnkAltNamedRequest_ovb0115 request, bool flag) {
+// Plays a request, which ends here.
+static inline void PlayRequest(UnkUnit1452_b56* self, UnkActionInsertRequest_71007121e0 request, bool flag) {
     Play(self, reinterpret_cast<const UnkActionRequest_l981c6c&>(request), flag);
 }
 
 // Plays the action `name`.
 static inline void PlayNamed(UnkUnit1452_b56* self, const CStrId& name, bool flag) {
     PlayRequest(self,
-                UnkAltNamedRequest_ovb0115(CStrId(name), UnkAltFlags_ovb0115(), ActionInsertRequest::DefaultTime(),
-                                           ActionInsertRequest::DefaultStart()),
+                UnkActionInsertRequest_71007121e0(CStrId(name), UnkAltFlags_ovb0115(),
+                                                  ActionInsertRequest::DefaultTime(),
+                                                  ActionInsertRequest::DefaultStart()),
                 flag);
 }
 
@@ -117,7 +83,7 @@ static inline bool ChangeByTrack(UnkUnit1452_b56* self, UnkTrackQuery query, Act
     return true;
 }
 
-// CLEANUP(steering): union: the request's name is read again after its count is lowered
+// CLEANUP(steering): union: the request's string id is read again after its count is lowered
 void fn_7100981c6c(UnkUnit1452_b56* self, bool flag) {
     UnkGrappleSource_l981c6c* source = reinterpret_cast<UnkGrappleSource_l981c6c*>(fn_710097f1e0(self));
     if (!source)

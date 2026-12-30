@@ -8,6 +8,7 @@
 #include "base/math/CVector.h"
 #include "base/math/UnkPlainPoint2D.h"
 #include "game/UnkActor.h"
+#include "game/UnkActorXY_71010d313c.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkNavProbeResult.h"
 #include "game/UnkXformNode.h"
@@ -19,15 +20,6 @@ struct Result;
 struct UnkProbeMovement_l0d313c {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
-};
-
-// Copies word by word, as base::math::Vector3 does.
-struct UnkProbeStart_l0d313c {
-    f32 x, y;
-    explicit UnkProbeStart_l0d313c(const UnkActor* a) {
-        ((a_u32*)this)[0] = ((const a_u32*)&a->field_0x44)[0];
-        ((a_u32*)this)[1] = ((const a_u32*)&a->field_0x54)[0];
-    }
 };
 
 using base::math::CVector3D;
@@ -46,7 +38,7 @@ static inline UnkNavMeshManager* NavMeshManager() {
 bool fn_71010d313c(UnkProbeMovement_l0d313c* self, const CVector3D* dir, CVector3D* out_point,
                    u16* out_cell, u8* out_side, f32 reach, f32 limit) {
     UnkActor* o = self->owner;
-    UnkProbeStart_l0d313c pos(o);
+    UnkActorXY_71010d313c pos(o);
     f32 len = sqrtf(dir->x * dir->x + dir->y * dir->y + dir->z * dir->z);
     f32 inv = 1.0f / (len + 0.0001f);
     f32 ny = dir->y * inv;

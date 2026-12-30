@@ -4,6 +4,7 @@
 // the string a copy of its id refers to.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "base/global/UnkCopiedStrId.h"
 #include "game/UnkTU143.h"
 #include "types.h"
 
@@ -25,34 +26,13 @@ struct UnkBoneFilterNode_ovb0126 {
     UnkBoneFilter_ovb0126* filter;  // 0x28
 };
 
-using base::global::StringPoolEntry;
-using base::global::StringPool;
-
-// A copy of a bone's name id; its release has no null test (the id was read through).
-struct UnkBoneName_ovb0126 {
-    StringPoolEntry* data;
-
-    explicit UnkBoneName_ovb0126(const CStrId& other) : data(other.data) {
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
-    }
-    ~UnkBoneName_ovb0126() {
-        if (StringPool* pool = g_string_pool) {
-            if (data != &pool->empty) {
-                if (--data->ref_count == 0)
-                    StringPool_Release(pool, data);
-            }
-        }
-    }
-};
-
 void fn_71002e220c(UnkBoneFilterNode_ovb0126* self) {
     for (CStrId *it = self->def->included, *end = it + self->def->included_count; it != end; ++it) {
-        UnkBoneName_ovb0126 name(*it);
+        UnkCopiedStrId name(*it);  // a copy of a bone's name id
         fn_710014a92c(self->filter, name.data->Key());
     }
     for (CStrId *it = self->def->excluded, *end = it + self->def->excluded_count; it != end; ++it) {
-        UnkBoneName_ovb0126 name(*it);
+        UnkCopiedStrId name(*it);  // a copy of a bone's name id
         fn_710014a934(self->filter, name.data->Key());
     }
 }

@@ -6,6 +6,7 @@
 
 #include "base/UnkResKey.h"
 #include "base/core/CAsset.h"
+#include "base/file/UnkPathId_ovb0109.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntString.h"
@@ -27,7 +28,6 @@ using base::global::CRntDictionary;
 using base::global::CRntString;
 using base::global::CRntVector;
 using base::global::CStrId;
-using base::global::FilePathStrIdBase;
 using base::math::CVector4D;
 
 struct UnkMaterial;
@@ -40,13 +40,6 @@ using UnkNameText_l190bb0 = UnkBufferString<0x80, g_unk_7101a1b750>;
 // The first `length` characters of a text.
 struct UnkNamePrefix_l190bb0 : UnkNameText_l190bb0 {
     UnkNamePrefix_l190bb0(const char* text, u32 length) { CRntString_AssignPrefix(Str(), text, length); }
-};
-
-// A file-path id built from a string, released as CFilePathStrId is.
-struct UnkPathFromString_l190bb0 : FilePathStrIdBase {
-    explicit UnkPathFromString_l190bb0(const CRntString& str) { fn_710001a270(this, str, true); }
-    ~UnkPathFromString_l190bb0() { Id().~CFilePathStrId(); }
-    CFilePathStrId& Id() { return static_cast<CFilePathStrId&>(static_cast<FilePathStrIdBase&>(*this)); }
 };
 
 // ---- The definition ----------------------------------------------------------------------------
@@ -220,7 +213,7 @@ UnkDecalResource* fn_7100190bb0(UnkEffectSet_l190bb0* self, const UnkMaterialSou
                 continue;
             CRntString file(names[i].Text());
             CRntString_Append(&file, &extension);
-            UnkResKey key(g_unk_716e4540f8.name, UnkPathFromString_l190bb0(file).Id());
+            UnkResKey key(g_unk_716e4540f8.name, UnkPathId_ovb0109(file).id);
             UnkResKey found = fn_71000ea448(g_unk_7101d472f8, &key, self->field_0x10 + 0x18);
             if (found.type.data != &g_string_pool->empty && found.path.data != &g_file_path_pool->empty) {
                 UnkResRef texture = fn_71000ead80(g_unk_7101d472f8, &found, 1, nullptr);

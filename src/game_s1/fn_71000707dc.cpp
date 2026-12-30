@@ -5,24 +5,17 @@
 
 #include <new>
 
-#include "base/UnkDefaultAllocator.h"
+#include "base/UnkMutex_7100066918.h"
 #include "base/input/UnkHidVibration.h"
 #include "types.h"
 
 extern char unk_7101a1a3a8[];
 
-// A mutex finalized on destruction.
-struct UnkOwnedMutex_71000707dc {
-    nn::os::MutexType mutex;
-
-    ~UnkOwnedMutex_71000707dc() { fn_7100066918(&mutex); }
-};
-
 struct UnkVibrationPlayer_71000707dc : nn::hid::VibrationPlayer {
     nn::hid::VibrationNodeConnection connection_0xf0;
     nn::hid::VibrationNodeConnection connection_0x128;
     u8 pad_0x160[0x50];
-    UnkOwnedMutex_71000707dc mutex;
+    UnkMutex_7100066918 mutex;
 
     ~UnkVibrationPlayer_71000707dc() { vtable = unk_7101a1a3a8 + 0x10; }
 };

@@ -34,6 +34,7 @@
 #include "game/UnkTU25.h"
 #include "game/UnkTU32.h"
 #include "game/UnkTU56.h"
+#include "game/UnkValuePairRef.h"
 #include "game/sound/CSoundManager.h"
 #include "game/sound/SGUISoundEventsSelector.h"
 #include "base/snd/SoundHandle.h"
@@ -224,35 +225,22 @@ void fn_7101029d40(UnkSoundIdTable_b0038* self, const UnkSoundIdTable_b0038* oth
 
 // A pair of values held in place (state 1) or by reference (state 2).
 template <class X, class Y>
-struct UnkSoundPairRef_b0038 {
-    union {
-        struct {
-            X x;
-            Y y;
-        } values;
-        struct {
-            X* x;
-            Y* y;
-        } refs;
-    };
-    s32 state;
-
-    X& GetX() { return state == 2 ? *refs.x : values.x; }
-    Y& GetY() { return state == 2 ? *refs.y : values.y; }
-};
+struct UnkSoundPairRef_b0038;
 
 // Move construction that always holds the values in place: from in-place values (state 1) or
 // from the referents (state 2).
 template <class X, class Y>
-static inline void Emplace(UnkSoundPairRef_b0038<X, Y>* self, X& x, Y& y) {
+static inline void Emplace(UnkValuePairRef<X, Y>* self, X& x, Y& y) {
     self->state = 1;
     new (&self->values.x) X(static_cast<X&&>(x));
     new (&self->values.y) Y(static_cast<Y&&>(y));
 }
 
 template <class X, class Y>
-static inline void MoveConstruct(UnkSoundPairRef_b0038<X, Y>* self,
-                                 UnkSoundPairRef_b0038<X, Y>* other) {
+static inline void MoveConstruct(UnkSoundPairRef_b0038<X, Y>* to,
+                                 UnkSoundPairRef_b0038<X, Y>* from) {
+    auto* self = reinterpret_cast<UnkValuePairRef<X, Y>*>(to);
+    auto* other = reinterpret_cast<UnkValuePairRef<X, Y>*>(from);
     self->state = 0;
     switch (other->state) {
     case 1:
@@ -572,7 +560,9 @@ using UnkSoundIdRecordPair_b0038 = UnkSoundPairRef_b0038<UnkStrIdTwoStep, base::
 
 template <class Y>
 static inline UnkSoundPairRef_b0038<UnkStrIdTwoStep, Y>* MoveAssignSet(
-    UnkSoundPairRef_b0038<UnkStrIdTwoStep, Y>* self, UnkSoundPairRef_b0038<UnkStrIdTwoStep, Y>* other) {
+    UnkSoundPairRef_b0038<UnkStrIdTwoStep, Y>* to, UnkSoundPairRef_b0038<UnkStrIdTwoStep, Y>* from) {
+    auto* self = reinterpret_cast<UnkValuePairRef<UnkStrIdTwoStep, Y>*>(to);
+    auto* other = reinterpret_cast<UnkValuePairRef<UnkStrIdTwoStep, Y>*>(from);
     if (other->state == 1) {
         MoveAssign(&self->GetX(), &other->values.x);
         base::core::CAssetLink* y = &other->values.y;
@@ -583,7 +573,7 @@ static inline UnkSoundPairRef_b0038<UnkStrIdTwoStep, Y>* MoveAssignSet(
         base::core::CAssetLink* y = other->refs.y;
         fn_7100027118(&self->GetY(), y);
     }
-    return self;
+    return to;
 }
 
 UnkSoundIdRecordPair_b0038* fn_7101029308(UnkSoundIdRecordPair_b0038* self, UnkSoundIdRecordPair_b0038* other) {
@@ -593,7 +583,9 @@ UnkSoundIdRecordPair_b0038* fn_7101029308(UnkSoundIdRecordPair_b0038* self, UnkS
 // Move-assignment of a pair of a value and an owning pointer from an in-place or by-reference pair.
 using UnkSoundU32OwnedPair_b0038 = UnkSoundPairRef_b0038<u32, UnkSoundOwnedPtr_b0038>;
 
-UnkSoundU32OwnedPair_b0038* fn_710102ade4(UnkSoundU32OwnedPair_b0038* self, UnkSoundU32OwnedPair_b0038* other) {
+UnkSoundU32OwnedPair_b0038* fn_710102ade4(UnkSoundU32OwnedPair_b0038* to, UnkSoundU32OwnedPair_b0038* from) {
+    auto* self = reinterpret_cast<UnkValuePairRef<u32, UnkSoundOwnedPtr_b0038>*>(to);
+    auto* other = reinterpret_cast<UnkValuePairRef<u32, UnkSoundOwnedPtr_b0038>*>(from);
     if (other->state == 1) {
         self->GetX() = other->values.x;
         self->GetY() = static_cast<UnkSoundOwnedPtr_b0038&&>(other->values.y);
@@ -601,7 +593,7 @@ UnkSoundU32OwnedPair_b0038* fn_710102ade4(UnkSoundU32OwnedPair_b0038* self, UnkS
         self->GetX() = *other->refs.x;
         self->GetY() = static_cast<UnkSoundOwnedPtr_b0038&&>(*other->refs.y);
     }
-    return self;
+    return to;
 }
 
 // Begin and end slots of a CStrId-keyed flat map of 0x18-byte records (destroyed by fn_7100026f70),

@@ -2,14 +2,11 @@
 // owner's anchor, keeps a weak handle to it (+0xe8), hands the user's movement the access params, starts the
 // use (fn_7100aa0b04) and requests state 6 from the state machine at +0x100.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "../../game_s2/UnkSpitSend.h"
 #include "../UnkSmRequest_A5_b73.h"
 #include "base/reflection/UnkReflCast.h"
-#include "game/ActionInsertRequest.h"
-#include "game/CAbilityGhostAura.h"
 #include "game/CGrabComponent.h"
-#include "game/CSamusInteractMovementState/CParams.h"
 #include "game/CUsableComponent.h"
+#include "game/UnkInteractRequest.h"
 #include "game/UnkMatrix4_b0233.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2523.h"
@@ -32,39 +29,11 @@ struct UnkMoveTarget_la870ec {
 };
 static_assert(__builtin_offsetof(UnkMoveTarget_la870ec, machine) == 0x2cf8, "layout");
 
-typedef u64 UnkU64Align4_la870ec __attribute__((aligned(4)));
-
-// The default request: no action, the default time and start, no insert flags and the mask of all timeline
-// layers.
-static inline ActionInsertRequest DefaultRequest_la870ec() {
-    return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                               base::global::timeline::AllLayers().bits);
-}
-
-struct UnkAccessParams_la870ec {
-    void** vtable;
-    ActionInsertRequest request;  // 0x8
-    u32 field_0x38;
-    UnkU64Align4_la870ec field_0x3c;
-    u32 field_0x44;
-
-    UnkAccessParams_la870ec()
-        : vtable(reinterpret_cast<void**>(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10)),
-          request(DefaultRequest_la870ec()) {
-        field_0x38 = 3;
-        field_0x3c = 0;
-        field_0x44 = 0;
-        vtable = reinterpret_cast<void**>(reinterpret_cast<char*>(g_unk_7101a874c0) + 0x10);
-    }
-    u32 State() { return reinterpret_cast<u32 (*)(UnkAccessParams_la870ec*)>(vtable[3])(this); }
-};
-static_assert(sizeof(UnkAccessParams_la870ec) == 0x48, "layout");
-
-static inline void SendParams_la870ec(UnkMoveTarget_la870ec* movement, UnkAccessParams_la870ec* params) {
+static inline void SendParams_la870ec(UnkMoveTarget_la870ec* movement, UnkInteractParams* params) {
     if (!fn_710009d50c(CSamusInteractMovementState::CParams::refl_GetClass(),
                        CSamusMovementState::CParams::refl_GetClass()))
         return;
-    u32 id = params->State();
+    u32 id = params->StateId();
     UnkSmMachine_A5_b73* machine = &movement->machine;
     if (id <= 14) {
         UnkSmState_A5_b73* found;
@@ -122,7 +91,7 @@ bool fn_7100a870ec(UnkMap_la870ec* self, UnkMapUser_la870ec* user) {
     }
     AssignRef(&self->user, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(user)));
     if (UnkMoveTarget_la870ec* movement = user->movement) {
-        UnkAccessParams_la870ec params;
+        UnkInteractParams params;
         SendParams_la870ec(movement, &params);
     }
     self->field_0x7b9 = true;

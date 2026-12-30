@@ -27,6 +27,7 @@
 #include "game/CBreakableTileManager/CTunableBreakableTileManager.h"
 #include "game/CSpittailMagmaBallMovementComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkIdVecVariant_7100ca9dc8.h"
 #include "game/UnkModel.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSubAreaCallbackSets.h"
@@ -403,26 +404,7 @@ void fn_7100caa14c(UnkIdListVariant_ovb0055* self, UnkIdListVariant_ovb0055* oth
     }
 }
 
-// The same variant over the engine's vector, for move-assignment.
-struct UnkIdVecVariant_ovb0055 {
-    union {
-        struct {
-            UnkStrIdMember id;
-            base::global::CRntVector<void*> vec;
-        } named;
-        struct {
-            UnkStrIdMember* id;
-            base::global::CRntVector<void*>* vec;
-        } refs;
-    };
-    s32 state;  // 0x30
-
-    UnkIdVecVariant_ovb0055() {}
-    ~UnkIdVecVariant_ovb0055() {}
-
-    UnkStrIdMember& Id() { return state == 2 ? *refs.id : named.id; }
-    base::global::CRntVector<void*>& Vec() { return state == 2 ? *refs.vec : named.vec; }
-};
+struct UnkIdVecVariant_ovb0055;  // The name in fn_7100ca9dc8's symbol.
 
 // Releases `to`, then takes `from`'s id, leaving the empty string (stored untyped: the original
 // reloads the variant's state afterwards).
@@ -433,7 +415,9 @@ static inline void MoveId(UnkStrIdMember& to, UnkStrIdMember& from) {
     from.data = empty;
 }
 
-UnkIdVecVariant_ovb0055* fn_7100ca9dc8(UnkIdVecVariant_ovb0055* self, UnkIdVecVariant_ovb0055* other) {
+UnkIdVecVariant_ovb0055* fn_7100ca9dc8(UnkIdVecVariant_ovb0055* to, UnkIdVecVariant_ovb0055* from) {
+    auto* self = reinterpret_cast<UnkIdVecVariant_7100ca9dc8*>(to);
+    auto* other = reinterpret_cast<UnkIdVecVariant_7100ca9dc8*>(from);
     switch (other->state) {
     case 1:
         MoveId(self->Id(), other->named.id);
@@ -446,7 +430,7 @@ UnkIdVecVariant_ovb0055* fn_7100ca9dc8(UnkIdVecVariant_ovb0055* self, UnkIdVecVa
         break;
     }
     }
-    return self;
+    return to;
 }
 
 // ---- The observers by id ----

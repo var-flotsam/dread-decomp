@@ -9,6 +9,7 @@
 #include "game/UnkNavCallback.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshHits.h"
+#include "game/UnkNavMeshHits16.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkPath442.h"
 #include "game/UnkSweep2D.h"
@@ -74,15 +75,6 @@ struct UnkPlanNavQuery {
 };
 static_assert(__builtin_offsetof(UnkPlanNavQuery, retry) == 0x1b0, "UnkPlanNavQuery placeholder layout");
 static_assert(sizeof(UnkPlanNavQuery) == 0x1b8, "UnkPlanNavQuery placeholder layout");
-
-// The sides the query starts from (up to 16).
-struct UnkPlanNavHits {
-    UnkNavMeshHits hits;
-    u8 items[0xc4];
-
-    UnkPlanNavHits() { hits.count = 0; }
-    ~UnkPlanNavHits() { hits.Clear(); }
-};
 
 // What the floor probe below the actor reports.
 struct UnkPlanProbePoint {
@@ -248,7 +240,7 @@ void fn_7100706b10(UnkPathPlanner* self, bool snap) {
                               reinterpret_cast<UnkActor_7100286798*>(self->owner));
         fn_7100286920(q, &static_cast<const CVector2D&>(UnkPlanPoint(point)), cell, side);
         BindFilters(query, static_cast<UnkPlanComponent*>(self->owner->field_0x240));
-        UnkPlanNavHits hits;
+        UnkNavMeshHits16 hits;  // the hits given with the query's goal (fn_7100286964)
         self->source->vtable->CollectHits(self->source, query.field_0x60, &hits.hits);
         CVector2D start;
         fn_710007b430(&start, &self->goal);
@@ -301,7 +293,7 @@ void fn_7100706b10(UnkPathPlanner* self, bool snap) {
                               reinterpret_cast<UnkActor_7100286798*>(self->owner));
         fn_7100286920(q, &static_cast<const CVector2D&>(UnkPlanPoint(point)), cell, side);
         BindFilters(query, static_cast<UnkPlanComponent*>(self->owner->field_0x240));
-        UnkPlanNavHits hits;
+        UnkNavMeshHits16 hits;  // the hits given with the query's goal (fn_7100286964)
         self->source->vtable->CollectHits(self->source, query.field_0x60, &hits.hits);
         CVector2D start;
         fn_710007b430(&start, &self->goal);

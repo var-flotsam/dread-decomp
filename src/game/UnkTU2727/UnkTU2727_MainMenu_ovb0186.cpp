@@ -25,6 +25,7 @@
 #include "game/UnkTU57.h"
 #include "base/snd/SoundHandle.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/GUI/CDisplayObject.h"
 #include "types.h"
 
 using base::global::CRntString;
@@ -175,26 +176,18 @@ void* fn_7101190890(UnkMenuEntries_ovb0186* self, CRntString name) {
     return self->field_0x78;
 }
 
-struct UnkMenuItem_ovb0186 {
-    UnkGuiDisplayObject* Object() { return reinterpret_cast<UnkGuiDisplayObject*>(this); }
-    u8 pad_0x0[0x130];
-    CStrId id;  // 0x130
-    u8 pad_0x138[0x4c];
-    bool field_0x184;
-    u8 pad_0x185[0x2];
-    bool field_0x187;
-    bool field_0x188;
-};
-
-void fn_7101192420(UnkGuiRoot* root, UnkMenuItem_ovb0186* item, const CStrId* id, PropertyBag* properties) {
+struct UnkMenuItem_ovb0186;
+void fn_7101192420(UnkGuiRoot* root, UnkMenuItem_ovb0186* item_, const CStrId* id, PropertyBag* properties) {
+    auto* item = reinterpret_cast<GUI::CDisplayObject*>(item_);
     if (!item)
         return;
-    item->id = *id;
+    item->sID = *id;
+    auto* object = reinterpret_cast<UnkGuiDisplayObject*>(item);
     if (properties)
-        fn_71011cd424(item->Object(), properties);
-    if (!item->field_0x187 &&
-        (item->field_0x188 || item->field_0x184 ||
-         (fn_71011cde14(item->Object())->field_0x3c &&
-          (fn_71011ceac0(item->Object()) || fn_71011ceb34(item->Object())))))
-        fn_71011b5598(root, item->Object());
+        fn_71011cd424(object, properties);
+    if (!item->queued_for_update &&
+        (item->keep_updating || item->dirty ||
+         (fn_71011cde14(object)->field_0x3c &&
+          (fn_71011ceac0(object) || fn_71011ceb34(object)))))
+        fn_71011b5598(root, object);
 }

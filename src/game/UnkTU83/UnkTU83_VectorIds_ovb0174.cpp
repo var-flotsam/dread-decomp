@@ -687,21 +687,6 @@ struct UnkRegisteredType_b0174 {
     virtual void vf_0x20();
 };
 
-// Values and their keys' names side by side, as src/base/reflection/Attributes.cpp has it.
-struct UnkReflAttrsMap_b0174 {
-    UnkReflValue* values;
-    CStrId* keys;
-    u32 count;
-
-    UnkReflValue* End() { return &values[count]; }
-    UnkReflValue* Find(const CStrId& key) {
-        for (u64 i = 0; i < count; ++i)
-            if (keys[i].data == key.data)
-                return &values[i];
-        return End();
-    }
-};
-
 void SetUpTypeRegistry(UnkVersionRegistry* self_) {
     auto* self = reinterpret_cast<UnkVersionRegistryLayout_b0174*>(self_);
     for (UnkStartHook_b0174* hook = g_unk_7101d5bdd0; hook; hook = hook->next)
@@ -725,9 +710,9 @@ void SetUpTypeRegistry(UnkVersionRegistry* self_) {
         static_cast<UnkRegisteredType_b0174*>(*p)->vf_0x18();
     for (void** p = self->list_a.data, **e = p + self->list_a.count; p != e; ++p) {
         CType* type = static_cast<CType*>(*p);
-        auto* attrs = reinterpret_cast<UnkReflAttrsMap_b0174*>(TypeAttributes(type));
+        auto& values = TypeAttributes(type)->values;
         const CStrId& version = base::reflection::attr::Version().name;
-        if (attrs->Find(version) != attrs->End())
+        if (values.Find(version) != values.End())
             CType_AddAssetHashAttribute(type);
     }
     for (void** p = self->list_a.data, **e = p + self->list_a.count; p != e; ++p)

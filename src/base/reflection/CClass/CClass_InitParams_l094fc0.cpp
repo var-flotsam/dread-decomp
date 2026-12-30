@@ -6,9 +6,9 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/reflection.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
+#include "base/reflection/UnkReflValueObject_71000a179c.h"
 #include "game/CBlackboard.h"
 #include "types.h"
 
@@ -20,17 +20,6 @@ void fn_7100095d68(UnkPropertyArrays* self, const UnkPropertyArrays* other);
 void fn_7100094fc0(void* self, void* owner, void* x2);
 
 namespace refl_init_params_l094fc0 {
-struct UnkArgValue : UnkReflValue {
-    UnkArgValue() {
-        data = nullptr;
-        type = nullptr;
-        alloc_flags = 2;
-        by_reference = 1;
-    }
-    UnkArgValue(const UnkArgValue& other) { fn_71000a179c(this, &other); }
-    ~UnkArgValue() { fn_71000a1c60(this); }
-};
-
 struct UnkParamAttrs;
 
 struct UnkOwnerFunction {
@@ -54,21 +43,21 @@ struct UnkFunctionEx {
     void* vtable;
     CRntVector<const CType*> params;
     u8 pad_0x30[0xc0 - 0x30];
-    CRntVector<UnkArgValue> values;
+    CRntVector<UnkReflValueObject_71000a179c> values;
     UnkReflValue value;
     CRntVector<void*> attrs;
 };
 static_assert(__builtin_offsetof(UnkFunctionEx, attrs) == 0x100, "layout");
 
 struct UnkValueList {
-    UnkArgValue* data;
+    UnkReflValueObject_71000a179c* data;
     u32 count;
 };
 
 }
 
-static inline void AppendValue(CRntVector<refl_init_params_l094fc0::UnkArgValue>& values,
-                               const refl_init_params_l094fc0::UnkArgValue& value) {
+static inline void AppendValue(CRntVector<UnkReflValueObject_71000a179c>& values,
+                               const UnkReflValueObject_71000a179c& value) {
     u32 n = values.count;
     u32 new_capacity = values.capacity;
     if (new_capacity <= n && values.step != 0)
@@ -77,7 +66,7 @@ static inline void AppendValue(CRntVector<refl_init_params_l094fc0::UnkArgValue>
         for (;;) {
         }
     values.Reserve(new_capacity);
-    new (&values.data[values.count]) refl_init_params_l094fc0::UnkArgValue(value);
+    new (&values.data[values.count]) UnkReflValueObject_71000a179c(value);
     ++values.count;
 }
 
@@ -104,7 +93,7 @@ struct UnkOwnedParamAttrs : UnkParamAttrValues, UnkParamAttrTarget {
                 ids[i].~CStrId();
         if (values)
             for (u64 i = 0; i < count; ++i)
-                static_cast<UnkArgValue*>(values)[i].~UnkArgValue();
+                static_cast<UnkReflValueObject_71000a179c*>(values)[i].~UnkReflValueObject_71000a179c();
         count = 0;
         if (ids)
             allocator->Free(ids);
@@ -123,14 +112,14 @@ void fn_7100094fc0(void* self_ptr, void* owner_ptr, void* args_ptr) {
 
     CRntVector<const CType*> types(owner->params);
     self->values.Reserve(args->count);
-    UnkArgValue* arg = args->data;
+    UnkReflValueObject_71000a179c* arg = args->data;
     const u32 given_count = args->count;
     const s32 attr_count = owner->vf_0x60();
-    const UnkArgValue* const given_end = arg + given_count;
+    const UnkReflValueObject_71000a179c* const given_end = arg + given_count;
     u32 i = 0;
     for (const CType* type : types) {
         if (arg == given_end || !arg->type) {
-            AppendValue(self->values, UnkArgValue());
+            AppendValue(self->values, UnkReflValueObject_71000a179c());
             self->params.PushBack(type);
             if (attr_count > 0) {
                 UnkOwnedParamAttrs attrs(*reinterpret_cast<const UnkOwnedParamAttrs*>(owner->vf_0x50(i)));

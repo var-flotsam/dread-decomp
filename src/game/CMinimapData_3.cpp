@@ -4,27 +4,14 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/global/UnkCopiedStrId_7100968a84.h"
+#include "base/global/UnkEmptyMovedStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/CTypedValue.h"
 #include "game/UnkTU2563.h"
 #include "game/UnkTU83.h"
 #include "game_s2/UnkItem50.h"
 #include "types.h"
-
-// A string id built empty, as the id's default constructor does.
-struct UnkMinimapEmptyStrId {
-    base::global::StringPoolEntry* data;
-
-    UnkMinimapEmptyStrId() {
-        data = nullptr;
-        if (!g_string_pool)
-            base::global::EnsureStringPool();
-        data = &g_string_pool->empty;
-    }
-    UnkMinimapEmptyStrId(UnkMinimapEmptyStrId&& other) : data(other.data) {
-        other.data = &g_string_pool->empty;
-    }
-};
 
 // Two 2D bounds (empty: min at +FLT_MAX, max at -FLT_MAX), two string ids and an array.
 struct UnkMinimapBoundsEntry {
@@ -33,8 +20,8 @@ struct UnkMinimapBoundsEntry {
     f32 max0[2] = {-__FLT_MAX__, -__FLT_MAX__};
     f32 min1[2] = {__FLT_MAX__, __FLT_MAX__};
     f32 max1[2] = {-__FLT_MAX__, -__FLT_MAX__};
-    UnkMinimapEmptyStrId name0;          // +0x28
-    UnkMinimapEmptyStrId name1;          // +0x30
+    UnkEmptyMovedStrId name0;            // +0x28
+    UnkEmptyMovedStrId name1;            // +0x30
     base::global::CRntVector<void*> items{0xf};  // +0x38
 
     __attribute__((always_inline)) UnkMinimapBoundsEntry() {}
@@ -52,7 +39,7 @@ struct UnkMinimapBoundsName {
     u32 field_0x4 = 0;
     f32 min[2] = {__FLT_MAX__, __FLT_MAX__};
     f32 max[2] = {-__FLT_MAX__, -__FLT_MAX__};
-    UnkMinimapEmptyStrId name;  // +0x18
+    UnkEmptyMovedStrId name;  // +0x18
     u16 field_0x20 = 0;
 
 };
@@ -64,12 +51,12 @@ struct UnkMinimapBoundsNameItem {
     u32 field_0x4;
     f32 min[2];
     f32 max[2];
-    UnkMinimapEmptyStrId name;  // +0x18
+    UnkEmptyMovedStrId name;  // +0x18
     u16 field_0x20;
 
     UnkMinimapBoundsNameItem(UnkMinimapBoundsNameItem&& other)
         : field_0x0(other.field_0x0), field_0x4(other.field_0x4), min{other.min[0], other.min[1]},
-          max{other.max[0], other.max[1]}, name(static_cast<UnkMinimapEmptyStrId&&>(other.name)) {
+          max{other.max[0], other.max[1]}, name(static_cast<UnkEmptyMovedStrId&&>(other.name)) {
         field_0x20 = other.field_0x20;
     }
 };
@@ -317,16 +304,6 @@ void fn_7100e55d98(UnkMinimapPathItem* self, UnkMinimapPathItem* other) {
     self->field_0x64 = other->field_0x64;
 }
 
-// A string id, copied in place (taking a reference).
-struct UnkMinimapStrId {
-    base::global::StringPoolEntry* data;
-
-    UnkMinimapStrId(const UnkMinimapStrId& other) : data(other.data) {
-        if (&g_string_pool->empty != data)
-            ++data->ref_count;
-    }
-};
-
 // A path: an array of vectors, an array of 16-bit values and four plain words (0x60 bytes).
 struct UnkMinimapPath {
     u8 points[0x28];               // copied by fn_71000cbae4
@@ -350,7 +327,7 @@ static_assert(sizeof(UnkMinimapPath) == 0x60, "layout");
 
 // A 0x138-byte element: a string id, an item, and two paths among plain fields.
 struct UnkMinimapAreaItem {
-    UnkMinimapStrId name;
+    UnkCopiedStrId_7100968a84 name;
     u32 field_0x8;
     UnkItem item;  // +0x10
     u8 field_0x60;

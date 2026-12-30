@@ -15,6 +15,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/ActionInsertRequest.h"
+#include "game/CAbilityLayout.h"
 #include "game/CActorComponent.h"
 #include "game/CBombGun.h"
 #include "game/CComponent.h"
@@ -106,12 +107,6 @@ struct UnkGrabListener_ovb0057 {
     void vf_0x350() { reinterpret_cast<void (*)(UnkGrabListener_ovb0057*)>(vtable[0x350 / 8])(this); }
 };
 
-// The actor's object at +0x2e0.
-struct UnkGrabNotified_ovb0057 {
-    void** vtable;
-    void vf_0x180() { reinterpret_cast<void (*)(UnkGrabNotified_ovb0057*)>(vtable[0x180 / 8])(this); }
-};
-
 struct UnkGrabActor_ovb0057 : ReflectedObject {
     u8 pad_0x8[0x20];
     ReflectedObject* character;  // 0x28
@@ -125,7 +120,7 @@ struct UnkGrabActor_ovb0057 : ReflectedObject {
     u8 pad_0x248[0x18];
     UnkGrabComponent_ovb0057* grab;  // 0x260
     u8 pad_0x268[0x78];
-    UnkGrabNotified_ovb0057* field_0x2e0;
+    CAbilityComponent* field_0x2e0;
     u8 pad_0x2e8[0xc4];
     f32 field_0x3ac;
 };
@@ -511,11 +506,11 @@ void fn_710113d940(void* grabber, UnkKraidGrab_b57a4* grab, void* owner) {
         fn_710113b8cc(self);
     if (actor->field_0x240)
         actor->field_0x240->vf_0x350();
-    UnkGrabNotified_ovb0057* notified = self->owner->field_0x2e0;
+    CAbilityComponent* notified = self->owner->field_0x2e0;
     if (!notified)
         notified = actor->field_0x2e0;
     if (notified)
-        notified->vf_0x180();
+        notified->Virtual(0x180);
     self->params.state = 1;
     AssignRef(&self->params.grabbed, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(actor)));
     self->params.info = *reinterpret_cast<const UnkGrabInfo_ovb0057*>(grab);

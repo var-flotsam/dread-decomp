@@ -5,6 +5,7 @@
 #include "game/CMeleeComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkRefSlot_b49a3.h"
 #include "game_s2/WeakHandle.h"
 #include "game/CCollisionComponent.h"
 #include "game/CTakumakuAIComponent.h"
@@ -57,22 +58,10 @@ struct UnkMelee_l92b738 {
     bool pending;
 };
 
-// A counted reference to a weak handle, dropped when it goes out of scope.
-struct UnkMeleeRef_l92b738 {
-    WeakHandle* handle;
-
-    ~UnkMeleeRef_l92b738() {
-        if (WeakHandle* h = handle) {
-            if (--h->ref_count == 0)
-                h->vf_0x10();
-        }
-    }
-};
-
 // What fn_71006d4d4c builds: weak references to the collider and the other object, and the settings.
 struct UnkMeleeRequest_l92b738 {
-    UnkMeleeRef_l92b738 owner;
-    UnkMeleeRef_l92b738 other;
+    UnkRefSlot_b49a3 owner;
+    UnkRefSlot_b49a3 other;
     u8 settings[0x38];
 };
 

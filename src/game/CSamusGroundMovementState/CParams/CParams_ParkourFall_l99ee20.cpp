@@ -2,8 +2,6 @@
 // CCharClassTweakParkourFallActionTrack fill in an action request, moves the aim by the aim component's value and plays
 // the action, at once in state 2 and else through the state machine.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/global/timeline/TLayers.h"
-#include "base/math/Vector3.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -11,48 +9,17 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkParams_710032d684.h"
 #include "game/UnkSamusGroundState_710099e714.h"
 #include "game/UnkSplitInsertRequest.h"
 #include "game/UnkTU1455.h"
+#include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
 
-using base::math::Vector3;
 using base::reflection::ReflectedObject;
 
 struct UnkAimHolder_l992c0c;
 void fn_71003529d4(UnkAimHolder_l992c0c* self, f32 value);
-
-// The default request: no action, the default time and start, no insert flags and the mask of all timeline
-// layers.
-static inline UnkSplitInsertRequest DefaultRequest_l99ee20() {
-    return UnkSplitInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                 base::global::timeline::AllLayers().bits);
-}
-
-// CSamusMovementState::CParams (vtable g_unk_7101a22cb8), then the vtable of the class built on it.
-struct UnkParams_l99ee20 {
-    void* vtable;
-    UnkSplitInsertRequest request;  // 0x8
-    u32 field_0x38;
-    Vector3 field_0x3c;
-
-    explicit UnkParams_l99ee20(void* derived_vtable)
-        : vtable(&g_unk_7101a22cb8[2]),
-          request(DefaultRequest_l99ee20()),
-          field_0x38(3),
-          field_0x3c(0.0f, 0.0f, 0.0f) {
-        vtable = derived_vtable;
-    }
-};
-static_assert(sizeof(UnkParams_l99ee20) == 0x48, "layout");
-
-// The track a query finds; slot 0x18 fills in the request for its action.
-struct UnkTrackResult_l99ee20 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18(UnkSplitInsertRequest* request);
-};
 
 struct UnkAimComponent_l99ee20 {
     u8 pad_0x0[0x94];
@@ -69,12 +36,12 @@ static inline void MoveAim(UnkObject_71003529d4* holder) {
 struct UnkGroundState_l99ee20;
 void fn_710099ee20(UnkGroundState_l99ee20* ground_state) {
     auto* self = reinterpret_cast<UnkSamusGroundState_710099e714*>(ground_state);
-    UnkSplitInsertRequest request = DefaultRequest_l99ee20();
+    UnkSplitInsertRequest request = DefaultSplitInsertRequest();
     UnkTrackQuery query = {fn_7100d32a38(), nullptr, -1.0f};
     fn_710117b08c(self->owner->animation, &query);
     if (!query.result)
         return;
-    reinterpret_cast<UnkTrackResult_l99ee20*>(query.result)->vf_0x18(&request);
+    reinterpret_cast<UnkTrackRecord_ovb0082*>(query.result)->vf_0x18(reinterpret_cast<ActionInsertRequest*>(&request));
     if (request.action != -1 && fn_710117ae38(self->owner->animation, request.action, false))
         request.insertFlags.bits |= 2;
     if (request.action == -1)
@@ -89,7 +56,7 @@ void fn_710099ee20(UnkGroundState_l99ee20* ground_state) {
             reinterpret_cast<const UnkRequest_7101176ea8*>(&request), 0xf4061ff25a2163d6);
         return;
     }
-    UnkParams_l99ee20 params(&g_unk_7101a22d18[2]);
+    UnkParams_710032d684 params(&g_unk_7101a22d18[2]);
     params.request = request;
     fn_710098ae04(reinterpret_cast<UnkAirTarget_B71a6*>(self->machine),
                   reinterpret_cast<UnkAirRequest_B71a6*>(&params));

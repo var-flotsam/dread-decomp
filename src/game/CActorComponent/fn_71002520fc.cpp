@@ -15,7 +15,6 @@
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/CGameBlackboard.h"
 #include "game/UnkArrayRecord60.h"
-#include "game/UnkFreedArray.h"
 #include "types.h"
 
 using base::global::StringPoolEntry;
@@ -144,15 +143,6 @@ void fn_710079ce08(const UnkIdRecordTable<u64>* self, base::UnkIterValue<u64, Un
 }
 
 // NON_MATCHING(minor): the two end pointers swap registers.
-
-// Destructor of a keyed record of three arrays.
-struct UnkKeyedThreeArrays {
-    UnkReleasedStrId key;
-    UnkFreedArray field_0x8;
-    u64 field_0x30[4];
-    UnkFreedArray field_0x50;
-    UnkFreedArray field_0x78;
-};
 
 // An iterator value over the 0x60-byte records taking another's reference: its owned pair is
 // destroyed, then the state and the reference are copied.

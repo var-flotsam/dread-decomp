@@ -22,6 +22,7 @@
 #include "../../game_s7/PropertyBagS7.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkLuaVec3_b0164.h"
+#include "game/UnkMlogMessage_b42a1.h"
 #include "game/UnkPtrListNode.h"
 #include "game/UnkStrIdHash_b0164.h"
 #include "game/UnkTU0.h"
@@ -333,16 +334,6 @@ s32 GetActorComponentVariables(lua_State* L) {
 }
 }  // namespace lua_bind
 
-struct UnkMlogMessage_b0164 {
-    u32 kind;
-    base::global::CStrId text;
-    base::global::CRntVector<base::UnkStrIdMember> args;
-
-    UnkMlogMessage_b0164(const CStrId& t) : kind(0), text(t), args(0xc) {}
-    inline ~UnkMlogMessage_b0164() { args.Free(); }
-};
-
-struct UnkMlogMessage_b42a1;
 void fn_7100e00cc0(UnkGameManager* self, bool flag);
 
 namespace lua_bind {
@@ -351,9 +342,8 @@ s32 SetCooldownFlag(lua_State* L) {
     if (fn_71010c0270(L, "b", &flag)) {
         fn_7100e00cc0(g_unk_7101d47310, flag);
         if (!flag) {
-            UnkMlogMessage_b0164 message(CStrId("#MLOG_COOLDOWN_EVENT", true));
-            fn_7100456b7c(g_unk_7101d47310->field_0x2128,
-                          reinterpret_cast<const UnkMlogMessage_b42a1*>(&message));
+            UnkMlogMessage_b42a1 message(CStrId("#MLOG_COOLDOWN_EVENT", true));
+            fn_7100456b7c(g_unk_7101d47310->field_0x2128, &message);
         }
     }
     return 0;

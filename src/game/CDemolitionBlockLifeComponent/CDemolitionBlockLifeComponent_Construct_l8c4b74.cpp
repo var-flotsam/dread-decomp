@@ -3,10 +3,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/global/CFilePathStrId.h"
+#include "base/core/CAssetLink.h"
 #include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
-#include "base/global/UnkPoolCopiedId.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CDemolitionBlockLifeComponent.h"
 #include "game/CGameLink.h"
@@ -19,17 +17,6 @@ using base::global::CRntVector;
 struct CActor;
 
 void fn_71008c8ca8(void* self);
-
-// A name and a file path, both empty, and a cleared word.
-struct UnkDemolitionRecord_l8c4b74 {
-    UnkPoolCopiedId name;
-    UnkPoolCopiedId path;
-    u64 field_0x10;
-
-    UnkDemolitionRecord_l8c4b74()
-        : name(base::global::CStrId::Empty(), g_string_pool), path(g_empty_file_path_id, g_file_path_pool),
-          field_0x10(0) {}
-};
 
 // A cleared value and an index that starts out invalid.
 struct UnkDemolitionSlot_l8c4b74 {
@@ -54,7 +41,7 @@ struct UnkDemolitionBlockLifeComponent_l8c4b74 {
     u64 field_0x248;
     u64 field_0x250;
     u8 field_0x258[0x40];
-    UnkDemolitionRecord_l8c4b74 records[3];  // 0x298
+    base::core::CAssetLink records[3];  // 0x298
     UnkDemolitionSlot_l8c4b74 slots[3];      // 0x2e0
     void* listener_vtable_;                   // 0x310
     u64 field_0x318;
@@ -85,9 +72,9 @@ void fn_71008c4b74(UnkDemolitionBlockLifeComponent_l8c4b74* self) {
     self->field_0x248 = 0;
     self->field_0x250 = 0;
     fn_71008c8ca8(self->field_0x258);
-    new (&self->records[0]) UnkDemolitionRecord_l8c4b74();
-    new (&self->records[1]) UnkDemolitionRecord_l8c4b74();
-    new (&self->records[2]) UnkDemolitionRecord_l8c4b74();
+    new (&self->records[0]) base::core::CAssetLink();
+    new (&self->records[1]) base::core::CAssetLink();
+    new (&self->records[2]) base::core::CAssetLink();
     new (&self->slots[0]) UnkDemolitionSlot_l8c4b74();
     new (&self->slots[1]) UnkDemolitionSlot_l8c4b74();
     new (&self->slots[2]) UnkDemolitionSlot_l8c4b74();

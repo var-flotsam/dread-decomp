@@ -29,14 +29,7 @@ struct UnkLockonMachine_l317808;
 
 struct UnkLockonState_l317808;
 
-// The virtual calls on a state and on the machine (the objects below are laid out by hand).
-struct UnkLockonStateCalls_l317808 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Enter(u32 previous_id);
-    virtual void Exit(u32 next_id);
-};
-
+// The virtual calls on the machine (the objects below are laid out by hand).
 struct UnkLockonMachineCalls_l317808 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -89,12 +82,12 @@ struct UnkLockonMachine_l317808 {
         if (!next)
             return;
         if (current) {
-            reinterpret_cast<UnkLockonStateCalls_l317808*>(current)->Exit(state_id);
+            reinterpret_cast<base::State*>(current)->OnLeave(state_id);
             reinterpret_cast<UnkLockonMachineCalls_l317808*>(this)->OnLeaving(current, next);
         }
         previous = current;
         current = next;
-        reinterpret_cast<UnkLockonStateCalls_l317808*>(next)->Enter(previous ? previous->id : 0x7fffffff);
+        reinterpret_cast<base::State*>(next)->OnEnter(previous ? previous->id : 0x7fffffff);
         reinterpret_cast<UnkLockonMachineCalls_l317808*>(this)->OnEntered(previous, next);
     }
 };

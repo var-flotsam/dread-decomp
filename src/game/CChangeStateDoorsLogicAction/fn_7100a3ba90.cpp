@@ -1,4 +1,5 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 #include "base/UnkCallbackSet.h"
 #include "base/ErasedValueVector.h"
@@ -8,21 +9,14 @@
 #include "game/UnkCameraCallbackBase_ovb0070.h"
 #include "game/UnkCallbackSet_7101a33fa0.h"
 
-struct Unk0_7100a3ba90 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    s32 field_0x8;  // 0x8
-};
-
 // This array's element (UnkCallbackSetElem_7101a33fa0, game/UnkCallbackSet_7101a33fa0.h) as this function
 // builds it: an empty set first, then assigned. The same function for another array of these sets is
 // src/game/CCharClassWaterPoolComponent/fn_710090d1bc.cpp.
 struct UnkSetElem_7100a3ba90 {
     void* vtable;                 // 0x0
-    ErasedValueVector field_0x8;    // 0x8
+    ErasedValueVector field_0x8;  // 0x8
     u32 field_0x30;               // 0x30
-    Unk0_7100a3ba90* field_0x38;  // 0x38
+    UnkRefObject* field_0x38;     // 0x38
     u32 field_0x40;               // 0x40
 };
 
@@ -42,15 +36,15 @@ static inline void ConstructEmpty(UnkSetElem_7100a3ba90* e) {
 }
 
 // Reference-counted pointer assignment: takes a reference on the new object, drops the old one.
-static inline void AssignRef(Unk0_7100a3ba90** dst, Unk0_7100a3ba90* const* from) {
-    Unk0_7100a3ba90* p = *from;
+static inline void AssignRef(UnkRefObject** dst, UnkRefObject* const* from) {
+    UnkRefObject* p = *from;
     if (*dst == p)
         return;
     if (p)
-        p->field_0x8++;
-    Unk0_7100a3ba90* old = *dst;
+        p->ref_count++;
+    UnkRefObject* old = *dst;
     if (old) {
-        if (--old->field_0x8 == 0)
+        if (--old->ref_count == 0)
             old->vf_0x10();
     }
     *dst = p;

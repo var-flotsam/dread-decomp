@@ -4,8 +4,8 @@
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkBoneConstantModel.h"
+#include "game/UnkBoneConstantModelData.h"
 #include "game/UnkBoneConstantOwner.h"
-#include "game/UnkBoneConstantResource.h"
 #include "game/UnkBoneConstantSlots.h"
 #include "game/UnkSlotRecord252.h"
 #include "game/UnkTU218.h"
@@ -13,13 +13,6 @@
 #include "types.h"
 
 using base::math::CVector4D;
-
-struct UnkBoneConstantModelData {
-    u8 pad_0x0[0x138];
-    UnkBoneConstantResource* resource;  // 0x138
-
-    UnkSlotRecord252* Node(u32 index) const { return reinterpret_cast<UnkSlotRecord252*>(resource->slots->nodes[index]); }
-};
 
 struct UnkBoneToConstant {
     u8 pad_0x0[0x30];
@@ -54,18 +47,18 @@ void CBoneToConstantComponent_ApplyBoneTranslationToMaterialConstant(UnkBoneToCo
     const u64* bone = &self->bone;
     f32 m[16] = {};
     m[0] = m[5] = m[10] = m[15] = 1;
-    if (!fn_71001c1694(reinterpret_cast<char*>(data->resource), bone, m))
+    if (!fn_71001c1694(reinterpret_cast<char*>(data->field_0x138), bone, m))
         return;
     base::math::UnkVector4D translation(m[3], m[7], m[11], 1.0f);
     if (self->nodeKey == ~0ull) {
-        UnkBoneConstantSlots* slots = data->resource->slots;
+        UnkBoneConstantSlots* slots = data->field_0x138->slots;
         u32 count = slots->count;
         for (u32 i = 0; i < count; ++i)
-            SetConstant(data->Node(i), self, translation);
+            SetConstant(data->Element(i), self, translation);
     } else {
         u32 index = 0;
-        if (!fn_7100199d88(data->resource->slots, &self->nodeKey, &index))
+        if (!fn_7100199d88(data->field_0x138->slots, &self->nodeKey, &index))
             return;
-        SetConstant(data->Node(index), self, translation);
+        SetConstant(data->Element(index), self, translation);
     }
 }

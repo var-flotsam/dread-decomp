@@ -287,33 +287,18 @@ void fn_71001b7a60(UnkCullView* self) {
 
 // ---- fn_71001ba864: aiming the view at a point ----
 
+#include "game/UnkLookAtView.h"
 #include "game/UnkXformNode.h"
-
-// The same view as the eye, its direction and its target: what fn_71001ba864 sets (the transform
-// node of game/UnkXformNode.h hands it its target position).
-struct UnkLookAtView {
-    u8 pad_0x0[0x9c];
-    f32 distance;  // 0x9c, at least 1
-    u8 pad_0xa0[0x8];
-    base::math::Vector3 eye;  // 0xa8
-    base::math::Vector3 dir;  // 0xb4, unit length
-    u8 pad_0xc0[0x18];
-    base::math::Vector3 target;  // 0xd8
-    u8 pad_0xe4[0x198];
-    bool field_0x27c;
-    u8 pad_0x27d;
-    bool field_0x27e;  // with field_0x27c clear, the view keeps its aim
-};
-static_assert(__builtin_offsetof(UnkLookAtView, field_0x27e) == 0x27e, "UnkLookAtView placeholder layout");
 
 // Aims the view at `pos`: the direction from the eye, its length (at least 1) and the target.
 void fn_71001ba864(UnkXformTarget* target, const base::math::Vector3* pos) {
     auto* self = reinterpret_cast<UnkLookAtView*>(target);
+    // With field_0x27e set and field_0x27c clear, the view keeps its aim.
     if (self->field_0x27e && !self->field_0x27c)
         return;
-    f32 dx = pos->x - self->eye.x;
-    f32 dy = pos->y - self->eye.y;
-    f32 dz = pos->z - self->eye.z;
+    f32 dx = pos->x - self->field_0xa8.x;
+    f32 dy = pos->y - self->field_0xa8.y;
+    f32 dz = pos->z - self->field_0xa8.z;
     self->dir.x = dx;
     self->dir.y = dy;
     self->dir.z = dz;
@@ -327,9 +312,9 @@ void fn_71001ba864(UnkXformTarget* target, const base::math::Vector3* pos) {
     self->dir.x = x;
     self->dir.y = y;
     self->dir.z = z;
-    self->target.x = pos->x;
-    self->target.y = pos->y;
-    self->target.z = pos->z;
+    self->field_0xd8.x = pos->x;
+    self->field_0xd8.y = pos->y;
+    self->field_0xd8.z = pos->z;
     fn_71001b7eb4(self);
 }
 

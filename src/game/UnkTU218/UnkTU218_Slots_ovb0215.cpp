@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkRecord_0x40.h"
 #include "game/UnkSlotsInfo_ovb0176.h"
+#include "game/UnkSndNode_l102a40.h"
 #include "game/UnkTU222.h"
 #include "game/UnkTU58.h"
 #include "types.h"
@@ -88,42 +89,33 @@ struct UnkStringHashView_ovb0215 {
     u64 hash;
 };
 
-struct UnkIdNode_ovb0215 {
-    CStrId key;
-    u64 value;
-    UnkIdNode_ovb0215* next;   // 0x10: the list of all nodes
-    UnkIdNode_ovb0215* prev;   // 0x18
-    UnkIdNode_ovb0215* chain;  // 0x20: the next node in the bucket
-
-    UnkIdNode_ovb0215*& Next() { return next; }
-    UnkIdNode_ovb0215*& Prev() { return prev; }
-};
-
 struct UnkIdMap_ovb0215 {
     base::IAllocator* allocator;
     u32 flags;
     u32 count;
-    UnkIdNode_ovb0215** buckets;  // 0x10 (base::global::CRntVector)
-    u32 bucket_count;             // 0x18
-    u32 bucket_capacity;          // 0x1c
+    UnkSndNode_l102a40<CStrId>** buckets;  // 0x10 (base::global::CRntVector)
+    u32 bucket_count;                      // 0x18
+    u32 bucket_capacity;                   // 0x1c
     u8 pad_0x20[0x18];
-    UnkIdNode_ovb0215* tail;  // 0x38
-    UnkIdNode_ovb0215* head;  // 0x40
+    UnkSndNode_l102a40<CStrId>* tail;  // 0x38
+    UnkSndNode_l102a40<CStrId>* head;  // 0x40
 
-    UnkIdNode_ovb0215** At(u32 i) {
+    UnkSndNode_l102a40<CStrId>** At(u32 i) {
         if (!(i < bucket_count))
             __assert_fail("i < m_iSize", "..\\Base/global/RntVector.h", 0x15b, "operator[]");
         return &buckets[i];
     }
 };
 
+struct UnkIdNode_ovb0215;
+
 UnkIdNode_ovb0215* fn_7100199be0(UnkIdMap_ovb0215* self, const CStrId* key) {
     u64 h = reinterpret_cast<const UnkStringHashView_ovb0215*>(key->data)->hash;
-    UnkIdNode_ovb0215** bucket = self->At(((u32)(h >> 32) ^ (u32)h) % self->bucket_capacity);
-    UnkIdNode_ovb0215* n = *bucket;
+    UnkSndNode_l102a40<CStrId>** bucket = self->At(((u32)(h >> 32) ^ (u32)h) % self->bucket_capacity);
+    UnkSndNode_l102a40<CStrId>* n = *bucket;
     if (!n)
         return nullptr;
-    UnkIdNode_ovb0215* before = nullptr;
+    UnkSndNode_l102a40<CStrId>* before = nullptr;
     while (n->key.data != key->data) {
         before = n;
         n = n->chain;
@@ -137,14 +129,14 @@ UnkIdNode_ovb0215* fn_7100199be0(UnkIdMap_ovb0215* self, const CStrId* key) {
     if (self->tail == n)
         self->tail = n->prev;
     if (n->Prev())
-        n->Prev()->Next() = n->Next();
-    UnkIdNode_ovb0215* r = nullptr;
-    if (n->Next()) {
-        n->Next()->Prev() = n->Prev();
-        r = n->Next();
+        n->Prev()->next = n->next;
+    UnkSndNode_l102a40<CStrId>* r = nullptr;
+    if (n->next) {
+        n->next->Prev() = n->Prev();
+        r = n->next;
     }
     n->key.Reset();
     self->allocator->Free(n);
     --self->count;
-    return r;
+    return reinterpret_cast<UnkIdNode_ovb0215*>(r);
 }

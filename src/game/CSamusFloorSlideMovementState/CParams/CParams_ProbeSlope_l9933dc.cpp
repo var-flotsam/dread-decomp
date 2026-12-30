@@ -17,35 +17,15 @@
 #include "game/UnkBallHit_l5cf2e8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHitSegment2D.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2689.h"
-#include "game/UnkTU365.h"
 #include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// The segment query's callback object: the closest hit and the segment's origin.
-struct UnkSlopeQuery_l9933dc {
-    void** vtable;
-    UnkBallHit_l5cf2e8 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSlopeQuery_l9933dc(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkSlopeQuery_l9933dc() { vtable = g_unk_7101a20ed8 + 2; }
-};
 
 // What fn_71010d7aac returns: the movement's box, refreshed when its flag is set.
 struct UnkSlideBox_l9933dc {
@@ -169,7 +149,7 @@ void fn_71009933dc(UnkFloorSlide_l9931f4* slide) {
     UnkTree* tree = collision ? static_cast<UnkTree*>(collision->field_0x820) : nullptr;
     const CVector3D right{1.0f, 0.0f, 0.0f};
     const CVector3D direction = right * static_cast<f32>(facing);
-    UnkSlopeQuery_l9933dc query(CVector3D{ahead.x, ahead.y, 0.0f});
+    UnkNearestHitQuery<UnkBallHit_l5cf2e8> query(CVector3D{ahead.x, ahead.y, 0.0f});
 
     if (fn_7100d5c518(tree, 0x409, reinterpret_cast<const UnkBox*>(&down), &query, 2)) {
         if (IsRefused(self->movement, &query.hit))

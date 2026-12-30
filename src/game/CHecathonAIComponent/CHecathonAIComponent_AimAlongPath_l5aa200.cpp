@@ -3,18 +3,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/math/CVectorOps.h"
+#include "game/UnkPathPoints.h"
 #include "types.h"
 
 using base::math::CVector3D;
 
 void fn_710110ca7c(void* self);
-
-struct UnkHecathonPoint_l5aa200 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual const CVector3D* GetPos();
-};
 
 struct UnkHecathonPath_l5aa200 {
     virtual void vf_0x0();
@@ -23,7 +17,7 @@ struct UnkHecathonPath_l5aa200 {
     virtual void vf_0x18();
     virtual void vf_0x20();
     virtual s32 GetCount();
-    virtual UnkHecathonPoint_l5aa200* GetPoint(s32 index);
+    virtual UnkLogicPathNode_7101059344* GetPoint(s32 index);
 };
 
 struct UnkHecathonPathSet_l5aa200 {
@@ -92,20 +86,20 @@ void fn_71005aa200(UnkHecathonAIComponent_l5aa200* self) {
 
     const CVector3D pos = self->owner->GetPosition();
 
-    UnkHecathonPoint_l5aa200* first = paths.GetPath(0)->GetPoint(0);
-    UnkHecathonPoint_l5aa200* last = paths.GetPath(0)->GetPoint(paths.GetPath(0)->GetCount() - 1);
+    UnkLogicPathNode_7101059344* first = paths.GetPath(0)->GetPoint(0);
+    UnkLogicPathNode_7101059344* last = paths.GetPath(0)->GetPoint(paths.GetPath(0)->GetCount() - 1);
 
-    const f32 firstDist = DistanceSq(pos, *first->GetPos());
-    const f32 lastDist = DistanceSq(pos, *last->GetPos());
+    const f32 firstDist = DistanceSq(pos, *first->vf_0x18());
+    const f32 lastDist = DistanceSq(pos, *last->vf_0x18());
 
     // From the end's neighbour towards the end itself.
     if (firstDist < lastDist) {
-        const CVector3D from = *paths.GetPath(0)->GetPoint(1)->GetPos();
-        const CVector3D to = *first->GetPos();
+        const CVector3D from = *paths.GetPath(0)->GetPoint(1)->vf_0x18();
+        const CVector3D to = *first->vf_0x18();
         dir = to - from;
     } else {
-        const CVector3D from = *paths.GetPath(0)->GetPoint(paths.GetPath(0)->GetCount() - 2)->GetPos();
-        const CVector3D to = *last->GetPos();
+        const CVector3D from = *paths.GetPath(0)->GetPoint(paths.GetPath(0)->GetCount() - 2)->vf_0x18();
+        const CVector3D to = *last->vf_0x18();
         dir = to - from;
     }
 

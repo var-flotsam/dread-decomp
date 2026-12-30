@@ -16,6 +16,7 @@
 #include "game/StartColorFadeFromToOverTime.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkSwarmArea_b66a4.h"
 #include "game/UnkTU1159.h"
 #include "game/UnkTU1161.h"
 #include "game/UnkTU2560.h"
@@ -97,14 +98,6 @@ struct UnkBillboardOwner_l659a30 {
     UnkBillboardHolder_l659a30* holder;  // 0x10
 };
 
-struct UnkArea_l659a30 {
-    void** vtable;
-
-    bool Contains(const CVector2D* point) {
-        return reinterpret_cast<bool (*)(UnkArea_l659a30*, const CVector2D*)>(vtable[0x50 / 8])(this, point);
-    }
-};
-
 struct UnkTuning_l659a30 {
     u8 pad_0x0[0x58];
     bool field_0x58;
@@ -120,8 +113,8 @@ struct UnkController_l659a30 {
     u8 pad_0x528[0x560 - 0x528];
     UnkTuning_l659a30* tuning;  // 0x560
 
-    UnkArea_l659a30* Area() {
-        return reinterpret_cast<UnkArea_l659a30* (*)(UnkController_l659a30*)>(vtable[0x1b8 / 8])(this);
+    UnkSwarmArea_b66a4* Area() {
+        return reinterpret_cast<UnkSwarmArea_b66a4* (*)(UnkController_l659a30*)>(vtable[0x1b8 / 8])(this);
     }
 };
 static_assert(__builtin_offsetof(UnkController_l659a30, tuning) == 0x560, "UnkController_l659a30 layout");
@@ -241,7 +234,7 @@ void fn_7100659a30(UnkController_l659a30* self, f32 dt, UnkMember_l659a30* membe
             fn_710007b430(&heading, reinterpret_cast<const CVector3D*>(&dir));
             f32 radius = BillboardRadius_l659a30(self);
             ahead = Scaled_l659a30(radius, heading) + from;
-            UnkArea_l659a30* area = self->Area();
+            UnkSwarmArea_b66a4* area = self->Area();
             done = area && !area->Contains(&ahead);
         }
         if (done) {
@@ -288,7 +281,7 @@ void fn_7100659a30(UnkController_l659a30* self, f32 dt, UnkMember_l659a30* membe
         f32 gravity = -1000.0f;
         u16 cell = CNavMesh_FindCellIndexAtPoint(NavMeshManager_l659a30()->navmesh, &ahead, 0);
         if (cell != 0xffff) {
-            UnkArea_l659a30* area = self->Area();
+            UnkSwarmArea_b66a4* area = self->Area();
             if (area && area->Contains(&ahead))
                 fn_710074566c(reinterpret_cast<UnkUnit2560Element*>(member), &pos.x);
             if (self->tuning->field_0x58)

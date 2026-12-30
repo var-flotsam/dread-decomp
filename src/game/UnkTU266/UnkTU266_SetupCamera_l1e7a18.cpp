@@ -2,6 +2,7 @@
 // target's view, or gives the target the parameters through its setters.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
+#include "base/math/UnkCopiedMatrix44.h"
 #include "game/UnkMat4f.h"
 #include "game/UnkMatrix44_197.h"
 #include "game/UnkTU178.h"
@@ -24,12 +25,6 @@ void fn_710015bef0(Matrix44* view, f32 value);  // empty
 void fn_71001b8098(UnkLookAtView* view, f32 fov, f32 near_dist, f32 far_dist);
 bool fn_71001d70ac(UnkGfxOwner_l1e7ec4* self);
 void fn_71001e7ec4(UnkCollector_l1e7ec4* self);
-
-// A matrix that is copied one word at a time.
-struct UnkMatrix_l1e7a18 : Matrix44 {
-    UnkMatrix_l1e7a18(const Matrix44& other) { CopyMatrix(this, other); }
-    UnkMatrix_l1e7a18(const UnkMatrix_l1e7a18& other) { CopyMatrix(this, other); }
-};
 
 inline const UnkVec3_197* AsVec3_l1e7a18(const Vector3& v) {
     return reinterpret_cast<const UnkVec3_197*>(&v);
@@ -129,12 +124,12 @@ bool fn_71001e7a18(UnkLightOwner_l1e7764* owner) {
     offset.z *= distance;
     Vector3 at = offset + eye;
 
-    UnkMatrix_l1e7a18 view = reinterpret_cast<const Matrix44&>(static_cast<const UnkMatrix44_197&>(
+    UnkCopiedMatrix44 view = reinterpret_cast<const Matrix44&>(static_cast<const UnkMatrix44_197&>(
         fn_71000797b4(AsVec3_l1e7a18(eye), AsVec3_l1e7a18(at), AsVec3_l1e7a18(Vector3(0.0f, 1.0f, 0.0f)))));
-    UnkMatrix_l1e7a18 projection = reinterpret_cast<const Matrix44&>(
+    UnkCopiedMatrix44 projection = reinterpret_cast<const Matrix44&>(
         static_cast<const UnkMat4f&>(MakePerspectiveFovMatrix(fov, 1.0f, self->near_0xb8, self->far_0xbc)));
-    UnkMatrix_l1e7a18 pass_view = view;
-    UnkMatrix_l1e7a18 pass_projection = projection;
+    UnkCopiedMatrix44 pass_view = view;
+    UnkCopiedMatrix44 pass_projection = projection;
     fn_710015bef0(&pass_view, 1.0f);
     fn_710015bf00(false, reinterpret_cast<UnkFlipState_b0151*>(&pass_projection));
     CopyMatrix(&self->matrix, fn_71000127c8(pass_projection, pass_view));

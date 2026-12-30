@@ -19,6 +19,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkProfileSaveArg.h"
+#include "game/UnkStrIdHandleBox_7100ae986c.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTypedValue.h"
@@ -27,14 +28,10 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::StringPool;
-using base::global::StringPoolEntry;
 using base::reflection::ReflectedObject;
 
 extern "C" int rand();
 
-struct UnkStrIdHandle;
-void fn_7100ae986c(UnkStrIdHandle* self, const CStrId& id);
 void fn_7101144104(UnkInventory* inventory, const CGameBBPropID& item, f32 amount, bool flag);
 
 // Opens the message `text` in the amiibo menu.
@@ -125,29 +122,6 @@ struct UnkBlock_ldaf6dc {
     }
 };
 
-// An item's qualified id as fn_7100ae986c builds it in place; only the id is released.
-struct UnkItemHandle_ldaf6dc {
-    StringPoolEntry* id;
-    void* object;
-
-    explicit UnkItemHandle_ldaf6dc(const CStrId& name) {
-        fn_7100ae986c(reinterpret_cast<UnkStrIdHandle*>(this), name);
-    }
-    ~UnkItemHandle_ldaf6dc() {
-        if (StringPool* pool = g_string_pool) {
-            if (id && id != &pool->empty) {
-                --id->ref_count;
-                if (id->ref_count == 0) {
-                    StringPool_Release(pool, id);
-                    pool = g_string_pool;
-                }
-            }
-            id = &pool->empty;
-        }
-    }
-    const CGameBBPropID& Id() const { return *reinterpret_cast<const CGameBBPropID*>(this); }
-};
-
 template <class T>
 static inline T* CastTo(ReflectedObject* object) {
     return fn_710009d50c(object->refl_GetDynamicClass(), T::refl_GetClass()) ? reinterpret_cast<T*>(object) : nullptr;
@@ -210,7 +184,8 @@ static inline f32 ItemAmount(UnkInventory* inventory, UnkPropertyEx<>& item) {
 
 static inline void AddItem(CStrId item, f32 amount) {
     UnkInventory* inventory = reinterpret_cast<UnkPlayerItems_ldaf6dc*>(fn_7100dec788(g_unk_7101d47310))->inventory;
-    fn_7101144104(inventory, UnkItemHandle_ldaf6dc(item).Id(), amount, false);
+    fn_7101144104(inventory, *reinterpret_cast<const CGameBBPropID*>(UnkStrIdHandleBox_7100ae986c(item).get()), amount,
+                  false);
 }
 
 static inline f32 RandomIn(f32 min, f32 max) {

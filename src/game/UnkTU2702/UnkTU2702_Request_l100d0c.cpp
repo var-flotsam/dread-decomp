@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Vector3.h"
 #include "game/CTakumakuAIComponent.h"
+#include "game/UnkRefSlot_b49a3.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -44,22 +45,10 @@ struct UnkHitView_l100d0c {
 };
 static_assert(__builtin_offsetof(UnkHitView_l100d0c, other) == 0x98, "UnkHitView_l100d0c layout");
 
-// A counted reference to a weak handle, dropped when it goes out of scope.
-struct UnkRef_l100d0c {
-    WeakHandle* handle;
-
-    ~UnkRef_l100d0c() {
-        if (WeakHandle* h = handle) {
-            if (--h->ref_count == 0)
-                h->vf_0x10();
-        }
-    }
-};
-
 // What fn_71006d4d4c builds: weak references to the collider and the other object, and the settings.
 struct UnkRequest_l100d0c {
-    UnkRef_l100d0c owner;
-    UnkRef_l100d0c other;
+    UnkRefSlot_b49a3 owner;
+    UnkRefSlot_b49a3 other;
     u8 settings[0x30];
     u32 field_0x40;
 };

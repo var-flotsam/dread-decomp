@@ -6,6 +6,7 @@
 #include "game/UnkFadeColor.h"
 #include "game/UnkFadeTarget.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerObject_0x498.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU259.h"
@@ -34,24 +35,6 @@ struct UnkScreenFade_01053aa4 {
 };
 static_assert(__builtin_offsetof(UnkScreenFade_01053aa4, field_0x28) == 0x28, "UnkScreenFade_01053aa4 placeholder layout");
 
-// The game's mode holder (UnkGameManager::field_0x498): vf_0x68 says whether it is set up.
-struct UnkModeHolder {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual bool vf_0x68();
-};
-
 bool fn_7100209960(void* node);
 
 static inline f32 NonNegative(f32 v) {
@@ -61,7 +44,8 @@ static inline f32 NonNegative(f32 v) {
 // Advances an armed fade by `dt`: once its delay has passed, the render manager's layer 0 is reset
 // to opaque red (as the original passes it) and the node fades from the colour (alpha 0) to the
 // colour with its alpha over the duration, and the fade is disarmed. While enabled and its node is
-// active, the target is hidden while the mode holder is set up and shown otherwise.
+// active, the target is hidden while the game manager's object at +0x498 says yes (vf_0x68) and shown
+// otherwise.
 // NON_MATCHING(minor): register allocation and scheduling only: the colour's blue and the zero it
 // is clamped against are in swapped s registers (s2/s3), and the address of the target colour
 // (x1) is formed after the stores instead of before the clamps.
@@ -84,7 +68,7 @@ void fn_7101053aa4(f32 dt, UnkScreenFade_01053aa4* self) {
         }
     }
     if (self->enabled && fn_7100209960(self->target->node)) {
-        UnkModeHolder* holder = static_cast<UnkModeHolder*>(g_unk_7101d47310->field_0x498);
+        UnkGameManagerObject_0x498* holder = static_cast<UnkGameManagerObject_0x498*>(g_unk_7101d47310->field_0x498);
         if (holder && holder->vf_0x68()) {
             if (self->target->hidden)
                 return;

@@ -8,6 +8,7 @@
 #include "game/CAutsharpAIComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMovementComponent.h"
+#include "game/UnkPlainActorTranslation.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2547.h"
@@ -24,21 +25,9 @@ struct UnkBossOwner_b49;
 struct UnkEmmyWaveMovement_l502a30;
 void fn_7100502a30(UnkEmmyWaveMovement_l502a30* self);
 
-// Something placed in the world: its position is the translation column of its transform.
-struct UnkPlaced_l502dd8 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0x54 - 0x48];
-    f32 y;  // 0x54
-    u8 pad_0x58[0x64 - 0x58];
-    f32 z;  // 0x64
-
-    CVector3D Position() const { return CVector3D{x, y, z}; }
-};
-
 struct UnkWaveMovement_l502dd8 {
     u8 pad_0x0[0x30];
-    UnkPlaced_l502dd8* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x40 - 0x38];
     CVector3D direction;  // 0x40
     u8 pad_0x4c[0x5d8 - 0x4c];
@@ -93,16 +82,16 @@ inline void Flat_l502dd8(CVector2D* out, const CVector3D& v) {
 
 inline bool IsPastEnd_l502dd8(UnkWaveMovement_l502dd8* self, const CVector2D& direction) {
     CVector2D pos;
-    Flat_l502dd8(&pos, self->owner->Position());
+    Flat_l502dd8(&pos, PlainActorTranslation(self->owner));
     return Dot(self->end - pos, direction) < 0.0f;
 }
 
 inline bool IsPlayerBehind_l502dd8(UnkWaveMovement_l502dd8* self) {
     CVector2D heading;
     Flat_l502dd8(&heading, self->direction);
-    auto* player = reinterpret_cast<UnkPlaced_l502dd8*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     CVector2D to_player;
-    Flat_l502dd8(&to_player, player->Position() - self->owner->Position());
+    Flat_l502dd8(&to_player, PlainActorTranslation(player) - PlainActorTranslation(self->owner));
     return Dot(heading, to_player) < 0.0f;
 }
 
@@ -119,7 +108,7 @@ void fn_7100502dd8(UnkWaveMovement_l502dd8* self, f32 dt) {
                     for (UnkArea_l502dd8* area = shape->areas.data; area != shape->areas.data + shape->areas.count;
                          ++area) {
                         CVector2D pos;
-                        Flat_l502dd8(&pos, self->owner->Position());
+                        Flat_l502dd8(&pos, PlainActorTranslation(self->owner));
                         if (!fn_7100116de0(reinterpret_cast<UnkEntry*>(area), &pos, 0, 1, 1.0f) && !self->end_started)
                             self->pending_kind = 1;
                     }

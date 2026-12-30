@@ -8,19 +8,12 @@
 #include "game/CBlackboard.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkCountedObject_7100774318.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU437.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
-
-#include <atomic>
-
-// The slot's weak handle (base::RefCounted's layout); its entity is at +0x10.
-struct UnkUnitTarget_l771358 : base::RefCounted {
-    std::atomic<void*> entity;
-    void* Get() const { return entity.load(std::memory_order_relaxed); }
-};
 
 // What fn_71004056fc returns, as this function writes and reads it.
 struct UnkUnitDoor_l771358 {
@@ -119,7 +112,7 @@ void fn_7100771358(UnkUnit_l771358* self) {
     case 5: {
         RequestState_l771358(&self->machine, 5);
         TakeTarget_l771358(self);
-        auto* target = static_cast<UnkUnitTarget_l771358*>(self->target.ptr);
+        auto* target = static_cast<UnkCountedObject_7100774318<void>*>(self->target.ptr);
         if (target && target->Get()) {
             if (auto* door = reinterpret_cast<UnkUnitDoor_l771358*>(fn_71004056fc(target->Get()))) {
                 door->field_0xc48 = false;

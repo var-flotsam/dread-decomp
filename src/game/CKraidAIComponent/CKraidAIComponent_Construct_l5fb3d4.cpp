@@ -28,26 +28,16 @@ char* fn_71005f7cc8(char* p0);
 void fn_71005f2c40(char* p0);
 void fn_71005f5bf8(char* p0);
 
-struct UnkKraidCallbackSet_l5fb3d4 : UnkGrownSetBase {
-    void* owner;
-
-    explicit UnkKraidCallbackSet_l5fb3d4(void** derived_vtable) {
-        vtable = derived_vtable + 2;
-        owner = nullptr;
-    }
-};
-static_assert(sizeof(UnkKraidCallbackSet_l5fb3d4) == 0x40, "layout");
-
 // A callback set with a 2D box that starts empty (min at the largest value, max at the lowest).
 struct UnkKraidBoxedCallbackSet_l5fb3d4 {
-    UnkKraidCallbackSet_l5fb3d4 set;
+    UnkGrownSet<g_unk_7101a20950> set;
     f32 min_x;
     f32 min_y;
     f32 max_x;
     f32 max_y;
 
     UnkKraidBoxedCallbackSet_l5fb3d4()
-        : set(g_unk_7101a20950), min_x(3.4028235e38f), min_y(3.4028235e38f), max_x(-3.4028235e38f),
+        : min_x(3.4028235e38f), min_y(3.4028235e38f), max_x(-3.4028235e38f),
           max_y(-3.4028235e38f) {}
 };
 
@@ -100,11 +90,11 @@ struct UnkKraidAIComponent_l5fb3d4 {
     u8 part_g[0x14c00 - 0x14bc0];
     u8 part_a[0x14c68 - 0x14c00];
     u8 part_h[0x14ca0 - 0x14c68];
-    UnkKraidBoxedCallbackSet_l5fb3d4 callbacks_e;   // 0x14ca0
-    UnkKraidBoxedCallbackSet_l5fb3d4 callbacks_d;   // 0x14cf0
-    UnkKraidCallbackSet_l5fb3d4 callbacks_c;        // 0x14d40
-    UnkKraidCallbackSet_l5fb3d4 callbacks_b;        // 0x14d80
-    UnkKraidCallbackSet_l5fb3d4 callbacks_a;        // 0x14dc0
+    UnkKraidBoxedCallbackSet_l5fb3d4 callbacks_e;  // 0x14ca0
+    UnkKraidBoxedCallbackSet_l5fb3d4 callbacks_d;  // 0x14cf0
+    UnkGrownSet<g_unk_7101a33fa0> callbacks_c;     // 0x14d40
+    UnkGrownSet<g_unk_7101a33fa0> callbacks_b;     // 0x14d80
+    UnkGrownSet<g_unk_7101a33fa0> callbacks_a;     // 0x14dc0
     bool field_0x14e00;
     bool field_0x14e01;
     UnkKraidListener_l5fb3d4 listener;              // 0x14e08
@@ -151,9 +141,9 @@ void fn_71005fb3d4(UnkKraidAIComponent_l5fb3d4* self) {
     fn_71005f5bf8(reinterpret_cast<char*>(self->part_h));
     new (&self->callbacks_e) UnkKraidBoxedCallbackSet_l5fb3d4;
     new (&self->callbacks_d) UnkKraidBoxedCallbackSet_l5fb3d4;
-    new (&self->callbacks_c) UnkKraidCallbackSet_l5fb3d4(g_unk_7101a33fa0);
-    new (&self->callbacks_b) UnkKraidCallbackSet_l5fb3d4(g_unk_7101a33fa0);
-    new (&self->callbacks_a) UnkKraidCallbackSet_l5fb3d4(g_unk_7101a33fa0);
+    new (&self->callbacks_c) UnkGrownSet<g_unk_7101a33fa0>;
+    new (&self->callbacks_b) UnkGrownSet<g_unk_7101a33fa0>;
+    new (&self->callbacks_a) UnkGrownSet<g_unk_7101a33fa0>;
     self->field_0x14e00 = false;
     self->field_0x14e01 = false;
     new (&self->listener) UnkKraidListener_l5fb3d4;

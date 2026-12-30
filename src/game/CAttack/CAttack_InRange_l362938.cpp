@@ -4,20 +4,10 @@
 #include "types.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkAIComponent_7100362938.h"
 #include "game/UnkActor.h"
 #include "reflected/CCharClassAIComponent.h"
 #include "base/reflection/CClass.h"
-
-struct Unk0_7100362938 {
-    void** vtable;
-    u8 pad_0x8[0x8];
-    base::reflection::ReflectedObject* field_0x10;  // 0x10
-
-    // vtable slot 0x670: a distance.
-    f32 vf_0x670() {
-        return reinterpret_cast<f32 (*)(Unk0_7100362938*)>(vtable[0x670 / 8])(this);
-    }
-};
 
 struct UnkAttackLimit_7100362938 {
     u8 pad_0x0[0x118];
@@ -30,7 +20,7 @@ struct UnkAttack_7100362938 {
 };
 
 bool fn_7100362938(UnkAttack_7100362938* self) {
-    Unk0_7100362938* ai = static_cast<Unk0_7100362938*>(self->field_0x8->field_0x240);
+    UnkAIComponent_7100362938* ai = static_cast<UnkAIComponent_7100362938*>(self->field_0x8->field_0x240);
     base::reflection::ReflectedObject* cls = nullptr;
     if (ai) {
         base::reflection::ReflectedObject* obj = ai->field_0x10;

@@ -8,35 +8,22 @@
 
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
+#include "base/global/UnkEmptyMovedStrId.h"
 #include "game/CCharClassSceneModelAnimationComponent.h"
 #include "types.h"
 
 struct UnkEntry_b50a5;
 
-// A string id as the entry's constructors build it: null, then the pool's empty string (the pool
-// created first when missing); a move leaves the empty string behind.
-struct UnkEntryId_b0129 {
-    base::global::StringPoolEntry* data;
-
-    UnkEntryId_b0129() {
-        data = nullptr;
-        if (!g_string_pool)
-            base::global::EnsureStringPool();
-        data = &g_string_pool->empty;
-    }
-    UnkEntryId_b0129(UnkEntryId_b0129&& other) : data(other.data) { other.data = &g_string_pool->empty; }
-};
-
 struct UnkEntry_b0129 {
-    UnkEntryId_b0129 id0;
-    UnkEntryId_b0129 id1;
+    UnkEmptyMovedStrId id0;
+    UnkEmptyMovedStrId id1;
     void* object;
     u8 unk_0x18[0x8];
     std::function<void(void*)> deleter;
 
     UnkEntry_b0129() : object(nullptr) {}
     UnkEntry_b0129(UnkEntry_b0129&& other)
-        : id0(static_cast<UnkEntryId_b0129&&>(other.id0)), id1(static_cast<UnkEntryId_b0129&&>(other.id1)),
+        : id0(static_cast<UnkEmptyMovedStrId&&>(other.id0)), id1(static_cast<UnkEmptyMovedStrId&&>(other.id1)),
           object(Take(other.object)), deleter(static_cast<std::function<void(void*)>&&>(other.deleter)) {}
 
     static void* Take(void*& p) {

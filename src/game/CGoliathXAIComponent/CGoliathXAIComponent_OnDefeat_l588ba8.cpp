@@ -1,8 +1,6 @@
 // CGoliathXAIComponent's unit: on defeat, logs the message, runs the base handler, detonates the burst projection
 // bombs still out, takes the core's handle once and moves the core to the owner.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include <atomic>
-
 #include "base/UnkDestructors.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
@@ -16,6 +14,7 @@
 #include "game/CCoreXAIComponent.h"
 #include "game/CWeaponMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkCountedObject_7100774318.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2704.h"
 #include "game/UnkTU341.h"
@@ -71,12 +70,6 @@ struct UnkCoreActor_l588ba8 {
 };
 static_assert(__builtin_offsetof(UnkCoreActor_l588ba8, collision) == 0x2a0, "layout");
 
-// The core's handle target (base::RefCounted's layout); the object it stands for is at +0x10.
-struct UnkCoreTarget_l588ba8 : base::RefCounted {
-    std::atomic<void*> object;
-    void* Get() const { return object.load(std::memory_order_relaxed); }
-};
-
 struct UnkGoliathX_l588ba8 {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
@@ -125,7 +118,8 @@ void fn_7100588ba8(UnkGoliathX_l588ba8* self, void* arg) {
     }
 
     TakeCore_l588ba8(self);
-    auto* target = static_cast<UnkCoreTarget_l588ba8*>(self->core.ptr);
+    // The core's handle target; the object it stands for is at +0x10.
+    auto* target = static_cast<UnkCountedObject_7100774318<void>*>(self->core.ptr);
     if (target && target->Get()) {
         if (UnkSpawnRegistered_ovb0065* registered = fn_7100360044(target->Get())) {
             UnkCoreActor_l588ba8* actor = PickActor(reinterpret_cast<UnkObj_7101129240*>(registered), false);

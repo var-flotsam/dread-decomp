@@ -15,6 +15,7 @@
 #include "game/UnkLavaDropsShape_A2_b71.h"
 #include "game/UnkRefCounted_aaac80.h"
 #include "game/UnkRef_aaac80.h"
+#include "game/UnkRefSlot_b49a3.h"
 #include "game/UnkSpitVec3_3f3e04.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2510.h"
@@ -52,23 +53,10 @@ struct UnkHitHandle_l853c14 : UnkRefObject {
     UnkHitTarget_l853c14* target;  // 0x10
 };
 
-// A counted reference, dropped when destroyed.
-template <class T>
-struct UnkHitRef_l853c14 {
-    T* ptr;
-
-    ~UnkHitRef_l853c14() {
-        if (T* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
 // One overlap the collision query found.
 struct UnkOverlap_l853c14 {
-    UnkHitRef_l853c14<UnkHitHandle_l853c14> object;
-    UnkHitRef_l853c14<UnkRefObject> field_0x8;
+    UnkRefSlot_b49a3 object;
+    UnkRefSlot_b49a3 field_0x8;
     s32 id;                      // 0x10
     UnkSpitVec3_3f3e04 point;    // 0x14
     UnkSpitVec3_3f3e04 field_0x20;
@@ -234,7 +222,7 @@ void fn_7100853c14(UnkGunSoundOwner_A5_b66* gun, u32 flags, void* at, u32 mode, 
 
     UnkDamagedNames_l853c14 damaged;
     for (UnkOverlap_l853c14* hit = query.hits.begin(); hit != query.hits.end(); ++hit) {
-        UnkHitHandle_l853c14* handle = hit->object.ptr;
+        UnkHitHandle_l853c14* handle = static_cast<UnkHitHandle_l853c14*>(hit->object.ptr);
         if (!handle)
             continue;
         UnkHitTarget_l853c14* target = handle->target;

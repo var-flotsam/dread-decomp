@@ -4,13 +4,14 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "game/CAbilityGhostAura.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CCooldownXBossAIComponent.h"
 #include "game/UnkCallbackLink.h"
 #include "game/UnkCallbackSetGrow.h"
 #include "game/UnkCallback_kr.h"
+#include "game/UnkListenerBuild_7101a22d48.h"
+#include "game/UnkListener_7101a22d48.h"
 #include "game/UnkTU1370.h"
 #include "types.h"
 
@@ -24,26 +25,6 @@ char* fn_71004c9834(char* p0);
 void fn_71004cb480(UnkWindTunnelNode* self);
 void fn_71004c2698(char* p0);
 u32 fn_71004d5584(char* p0);
-
-struct UnkCooldownXCallbackSet_l4cf918 : UnkGrownSetBase {
-    void* owner;
-
-    explicit UnkCooldownXCallbackSet_l4cf918(void** derived_vtable) {
-        vtable = derived_vtable + 2;
-        owner = nullptr;
-    }
-};
-static_assert(sizeof(UnkCooldownXCallbackSet_l4cf918) == 0x40, "layout");
-
-// A listener not yet registered with anything.
-struct UnkCooldownXListener_l4cf918 {
-    void** vtable;
-    void* field_0x8;
-    void* field_0x10;
-    void* link;
-
-    UnkCooldownXListener_l4cf918() : vtable(g_unk_7101a22d48 + 2), field_0x8(nullptr), field_0x10(nullptr), link(nullptr) {}
-};
 
 struct UnkCooldownXBossAIComponent_l4cf918 {
     void** vtable;
@@ -68,16 +49,16 @@ struct UnkCooldownXBossAIComponent_l4cf918 {
     base::IAllocator* records_allocator;
     void* field_0x15680;
     s64 field_0x15688;
-    UnkCooldownXCallbackSet_l4cf918 callbacks_a;  // 0x15690
-    UnkCooldownXCallbackSet_l4cf918 callbacks_b;  // 0x156d0
-    UnkCooldownXCallbackSet_l4cf918 callbacks_c;  // 0x15710
+    UnkGrownSet<g_unk_7101a33fa0> callbacks_a;  // 0x15690
+    UnkGrownSet<g_unk_7101a33fa0> callbacks_b;  // 0x156d0
+    UnkGrownSet<g_unk_7101a33fa0> callbacks_c;  // 0x15710
     u32 field_0x15750;
     bool field_0x15754;
     // The boss's link in a navigation list, with the object it is for and the function it calls.
-    UnkCallbackLink nav;                          // 0x15758
-    UnkCooldownXListener_l4cf918 listener;        // 0x15770
-    UnkCooldownXCallbackSet_l4cf918 callbacks_d;  // 0x15790
-    UnkCooldownXCallbackSet_l4cf918 callbacks_e;  // 0x157d0
+    UnkCallbackLink nav;                        // 0x15758
+    UnkListener_7101a22d48 listener;            // 0x15770
+    UnkGrownSet<g_unk_7101a33fa0> callbacks_d;  // 0x15790
+    UnkGrownSet<g_unk_7101a33fa0> callbacks_e;  // 0x157d0
     void* field_0x15810;
     u32 field_0x15818;
     void* field_0x15820;
@@ -115,15 +96,16 @@ void fn_71004cf918(UnkCooldownXBossAIComponent_l4cf918* self) {
     self->records_allocator = GetDefaultAllocator();
     self->field_0x15680 = nullptr;
     self->field_0x15688 = -1;
-    new (&self->callbacks_a) UnkCooldownXCallbackSet_l4cf918(g_unk_7101a33fa0);
-    new (&self->callbacks_b) UnkCooldownXCallbackSet_l4cf918(g_unk_7101a33fa0);
-    new (&self->callbacks_c) UnkCooldownXCallbackSet_l4cf918(g_unk_7101a33fa0);
+    new (&self->callbacks_a) UnkGrownSet<g_unk_7101a33fa0>;
+    new (&self->callbacks_b) UnkGrownSet<g_unk_7101a33fa0>;
+    new (&self->callbacks_c) UnkGrownSet<g_unk_7101a33fa0>;
     self->field_0x15750 = 0;
     self->field_0x15754 = false;
     new (&self->nav) UnkCallbackLink(UnkCallback_kr{self, reinterpret_cast<void (*)()>(fn_71004d5584)});
-    new (&self->listener) UnkCooldownXListener_l4cf918();
-    new (&self->callbacks_d) UnkCooldownXCallbackSet_l4cf918(g_unk_7101a33fa0);
-    new (&self->callbacks_e) UnkCooldownXCallbackSet_l4cf918(g_unk_7101a33fa0);
+    // A listener not yet registered with anything.
+    BuildListener_7101a22d48(&self->listener);
+    new (&self->callbacks_d) UnkGrownSet<g_unk_7101a33fa0>;
+    new (&self->callbacks_e) UnkGrownSet<g_unk_7101a33fa0>;
     self->field_0x15810 = nullptr;
     self->field_0x15818 = 0;
     self->field_0x15820 = nullptr;

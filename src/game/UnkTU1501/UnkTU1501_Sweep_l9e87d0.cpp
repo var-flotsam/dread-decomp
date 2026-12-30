@@ -8,7 +8,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/CharacterSweep.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/UnkBallHitRef_l5cf2e8.h"
+#include "game/UnkCollisionHit48.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkVec3fOps.h"
@@ -159,28 +159,17 @@ struct UnkSweepResult_l9e87d0 {
 };
 static_assert(sizeof(UnkSweepResult_l9e87d0) == 0x24, "");
 
-// A collision hit (0x48 bytes): what was hit, its id and the hit's values.
-struct UnkSweepHit_l9e87d0 {
-    UnkBallHitRef_l5cf2e8 link;
-    UnkBallHitRef_l5cf2e8 field_0x8;
-    s32 id;
-    f32 values[12];
-
-    UnkSweepHit_l9e87d0() : id(-1), values() {}
-};
-static_assert(sizeof(UnkSweepHit_l9e87d0) == 0x48, "UnkSweepHit_l9e87d0 layout");
-
 // The hits found on the way, behind their count.
 struct UnkSweepHitList_l9e87d0 {
     u32 count;
-    u8 storage[32 * sizeof(UnkSweepHit_l9e87d0)];  // 0x4
+    u8 storage[32 * sizeof(UnkCollisionHit48)];  // 0x4
 
-    UnkSweepHit_l9e87d0* data() { return reinterpret_cast<UnkSweepHit_l9e87d0*>(storage); }
+    UnkCollisionHit48* data() { return reinterpret_cast<UnkCollisionHit48*>(storage); }
 
     UnkSweepHitList_l9e87d0() : count(0) {}
     ~UnkSweepHitList_l9e87d0() {
         for (u64 i = 0; i < count; ++i)
-            data()[i].~UnkSweepHit_l9e87d0();
+            data()[i].~UnkCollisionHit48();
     }
 };
 
@@ -191,7 +180,7 @@ struct UnkSweepHits_l9e87d0 {
     u64 field_0x8[10] = {};
     UnkSweepHitList_l9e87d0 list;  // 0x58
     u32 field_0x95c = 0;
-    UnkSweepHit_l9e87d0 last;  // 0x960
+    UnkCollisionHit48 last;  // 0x960
 
     UnkSweepHits_l9e87d0() {}
     UnkSweepHits_l9e87d0& operator=(const UnkSweepHits_l9e87d0& other) asm("fn_71009e9100");

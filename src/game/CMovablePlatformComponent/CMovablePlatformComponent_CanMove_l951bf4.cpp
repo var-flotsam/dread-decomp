@@ -6,10 +6,9 @@
 #include "base/math/CVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkCollisionHit_7101a20ed8.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkHitRef_l64b884.h"
-#include "game/UnkHitVec_l64b884.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
@@ -27,23 +26,6 @@ using base::math::Vector3;
 
 extern void* g_unk_7101a84990[];  // A vtable.
 
-// A sweep's hit: the fraction of the move done before it at +0x38.
-struct UnkCollisionHit_l951bf4 {
-    UnkHitRef_l64b884 object;
-    UnkHitRef_l64b884 field_0x8;
-    s32 id;
-    UnkHitVec_l64b884 point;
-    UnkHitVec_l64b884 field_0x20;
-    UnkHitVec_l64b884 normal;
-    f32 fraction;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l951bf4()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), fraction(0),
-          flags(0), field_0x40(0) {}
-};
-
 // Where the sweep starts, its direction, the distance it tolerates and the collider it ignores.
 struct UnkSweepRay_l951bf4 {
     Vector3 origin;
@@ -58,7 +40,7 @@ struct UnkSweepRay_l951bf4 {
 // A hit query about one ray; a kind of query names its own vtable once the ray is set.
 struct UnkRayQuery_l951bf4 {
     void** vtable;
-    UnkCollisionHit_l951bf4 hit;
+    UnkCollisionHit_7101a20ed8 hit;
     bool field_0x50;
     UnkSweepRay_l951bf4 ray;
 

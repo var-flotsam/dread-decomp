@@ -12,8 +12,8 @@
 #include "game/UnkCircle2D.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
-#include "game/logic/collision/CCircleShape2D.h"
 #include "game/logic/collision/UnkBvhTreeSweep.h"
+#include "game/logic/collision/UnkCircleShape_7100d616fc.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -35,15 +35,6 @@ struct UnkScourgeHits_l69fe28 {
     f32 fraction;  // 0x40
 };
 
-struct UnkCircleShape_l69fe28 {
-    u8 body[0xb0];
-
-    explicit UnkCircleShape_l69fe28(const UnkCircle2D& circle) {
-        fn_7100d616fc(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(this), &circle);
-    }
-    ~UnkCircleShape_l69fe28() { fn_7100d61750(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(this)); }
-};
-
 // `dir` in the plane, turned by `degrees` (the other way when `cross` is negative).
 inline UnkVec2Result Turned_l69fe28(const CVector3D* dir, f32 cross, f32 degrees) {
     CVector2D flat;
@@ -63,7 +54,7 @@ inline ReflectedObject* ScourgeAI_l69fe28(ReflectedObject* component) {
 }
 
 // Whether the shape hits something when it moves by `delta`.
-inline bool SweepBy_l69fe28(UnkTree* tree, u32 mask, UnkCircleShape_l69fe28* shape, const CVector2D& delta,
+inline bool SweepBy_l69fe28(UnkTree* tree, u32 mask, UnkCircleShape_7100d616fc* shape, const CVector2D& delta,
                             UnkScourgeHits_l69fe28* hits) {
     return SweepShapeAgainstCollisionTree(tree, mask, reinterpret_cast<UnkShape*>(shape),
                                           reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680),
@@ -71,8 +62,8 @@ inline bool SweepBy_l69fe28(UnkTree* tree, u32 mask, UnkCircleShape_l69fe28* sha
 }
 
 // Moves the shape `travel` along `heading`; when it hits something, adds the way it got to `reach`.
-inline bool Sweep_l69fe28(UnkTree* tree, u32 mask, UnkCircleShape_l69fe28* shape, const UnkVec2Result& heading, f32 travel,
-                          UnkScourgeHits_l69fe28* hits, f32& reach) {
+inline bool Sweep_l69fe28(UnkTree* tree, u32 mask, UnkCircleShape_7100d616fc* shape, const UnkVec2Result& heading,
+                          f32 travel, UnkScourgeHits_l69fe28* hits, f32& reach) {
     if (!SweepBy_l69fe28(tree, mask, shape, CVector2D{travel * heading.x, travel * heading.y}, hits))
         return false;
     reach = reach + travel * hits->fraction;
@@ -101,7 +92,7 @@ bool fn_710069fe28(UnkScourgeAI_ovb0115* self, f32 angle, f32 range, f32 width, 
         CVector2D center;
         fn_710007b430(&center, reinterpret_cast<const CVector3D*>(pos));
         f32 reach = width * 0.5f;
-        UnkCircleShape_l69fe28 shape(UnkCircle2D{center.x, center.y, reach});
+        UnkCircleShape_7100d616fc shape(UnkCircle2D{center.x, center.y, reach});
         bool found = false;
         if (QueryCollisionTreeForTransformedShapeOverlaps(tree, mask, reinterpret_cast<UnkShape*>(&shape),
                                                           reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680), hits, 0) ||

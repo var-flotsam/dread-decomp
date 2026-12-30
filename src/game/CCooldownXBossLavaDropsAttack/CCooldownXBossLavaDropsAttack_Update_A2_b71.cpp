@@ -8,8 +8,8 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassAttackComponent.h"
-#include "game/DamageRequest.h"
 #include "game/UnkActor.h"
+#include "game/UnkDamageRequest_71008c0c74.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2510.h"
@@ -23,25 +23,15 @@ using base::global::CStrId;
 extern CStrId g_unk_71726d7cc8 __attribute__((visibility("hidden")));
 
 struct UnkRequest;
-struct UnkStruct_71008c0c74;
-struct UnkBase_71003cc474;
 
 struct UnkPlayerMovementCache;
 
 struct UnkLavaDropsShape_A2_b71;
 
-struct UnkLavaDropsRequest_A2_b71 {
-    u8 raw[0x100];
-
-    UnkLavaDropsRequest_A2_b71() { fn_71008c0c74(reinterpret_cast<UnkStruct_71008c0c74*>(this)); }
-    ~UnkLavaDropsRequest_A2_b71() { fn_71008c1558(reinterpret_cast<UnkBase_71003cc474*>(this)); }
-    CStrId& Id() { return reinterpret_cast<DamageRequest*>(raw)->damage_id; }
-};
-
 struct UnkLavaDropsReceiver_A2_b71 {
     void** vtable;
-    void vf_0x190(UnkActor* actor, UnkLavaDropsRequest_A2_b71* request, void* a, void* b) {
-        reinterpret_cast<void (*)(UnkLavaDropsReceiver_A2_b71*, UnkActor*, UnkLavaDropsRequest_A2_b71*, void*,
+    void vf_0x190(UnkActor* actor, UnkDamageRequest_71008c0c74* request, void* a, void* b) {
+        reinterpret_cast<void (*)(UnkLavaDropsReceiver_A2_b71*, UnkActor*, UnkDamageRequest_71008c0c74*, void*,
                                   void*)>(vtable[0x190 / 8])(this, actor, request, a, b);
     }
 };
@@ -77,12 +67,12 @@ void fn_71004c8428(UnkLavaDropsAttack_A2_b71* self, f32 dt) {
         return;
     UnkLavaDropsShape_A2_b71 shape(self->shape_source, self->tunables->size);
     if (fn_7100d57ca0(&shape, shape.body, body, nullptr, 0)) {
-        UnkLavaDropsRequest_A2_b71 request;
+        UnkDamageRequest_71008c0c74 request;
         fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
                       reinterpret_cast<const CCharClassAttackComponent::CTunableCharClassAttackComponent*>(
                           &g_tunable_char_class_attack_component)
                           ->fDamageCooldownXBossLavaDrop);
-        request.Id() = g_unk_71726d7cc8;
+        request.damage_id() = g_unk_71726d7cc8;
         auto* receiver = static_cast<UnkLavaDropsReceiver_A2_b71*>(self->owner->field_0x258);
         receiver->vf_0x190(actor, &request, nullptr, nullptr);
     }

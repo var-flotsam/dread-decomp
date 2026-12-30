@@ -22,6 +22,8 @@
 #include "game/UnkCollider.h"
 #include "game/UnkGameManager.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkShootActivatorHidrogigaComponent_7100897458.h"
+#include "game/UnkStateMachine_710091ec2c.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2547.h"
@@ -34,36 +36,20 @@
 #include "base/UnkDestructors.h"
 #include "types.h"
 
-struct UnkSmMachineA5_b61 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::State* previous, base::State* next);
-    virtual void vf_0x28(base::State* current, base::State* next);
-
-    u64 field_0x8;
-    base::State* current;
-    base::State* previous;
-    base::UnkCountedArray<base::State*, 16> states;
-    u32 pending;
-    bool busy;
-};
-
 template <u32 Offset>
 struct UnkSmOwnerA5_b61 {
     u8 pad_0x0[Offset];
-    UnkSmMachineA5_b61 machine;
+    UnkStateMachine_710091ec2c machine;
 };
 
-static inline bool FindStateA5_b61(UnkSmMachineA5_b61* self, u32 id, base::State*& out) {
+static inline bool FindStateA5_b61(UnkStateMachine_710091ec2c* self, u32 id, base::State*& out) {
     out = base::FindState(self->states, id);
     return out != nullptr;
 }
 
 // Switches to state `id` (the b59 "apply pending" body) and clears the pending id.
 template <u32 None>
-static inline void SwitchStateA5_b61(UnkSmMachineA5_b61* self, u32 id, base::State* current) {
+static inline void SwitchStateA5_b61(UnkStateMachine_710091ec2c* self, u32 id, base::State* current) {
     if (!current || current->id != id) {
         base::State* found;
         base::State* next;
@@ -96,7 +82,7 @@ done:
 }
 
 template <u32 Last, u32 None>
-static inline void RequestStateA5_b61(UnkSmMachineA5_b61* self, u32 id) {
+static inline void RequestStateA5_b61(UnkStateMachine_710091ec2c* self, u32 id) {
     // Stored through a plain u32 pointer: the original rereads a state id the caller tested after this.
     u32* pending = &self->pending;
     *pending = id;
@@ -126,7 +112,7 @@ struct UnkFrozenSmA5_b61 {
     u8 pad_0x38[0x44 - 0x38];
     f32 field_0x44;
     u8 pad_0x48[0x228 - 0x48];
-    UnkSmMachineA5_b61 machine;
+    UnkStateMachine_710091ec2c machine;
     u8 pad_0x2d8[0x398 - 0x2d8];
     bool field_0x398;
 };
@@ -167,7 +153,7 @@ struct UnkLauncherLinkA5_b61 {
 
 struct UnkLauncherSmA5_b61 {
     u8 pad_0x0[0x208];
-    UnkSmMachineA5_b61 machine;
+    UnkStateMachine_710091ec2c machine;
     u8 pad_0x2b8[0x310 - 0x2b8];
     UnkLauncherLinkA5_b61* field_0x310;
 };
@@ -211,7 +197,7 @@ void fn_710088cfd0(UnkMushroomSmA5_b61*);
 
 struct UnkMushroomSmA5_b61 {
     u8 pad_0x0[0x260];
-    UnkSmMachineA5_b61 machine;
+    UnkStateMachine_710091ec2c machine;
     u8 pad_0x310[0x4f0 - 0x310];
     UnkMushroomSmA5_b61* callback_self;
     void (*callback)(UnkMushroomSmA5_b61*);
@@ -274,7 +260,7 @@ struct UnkHidrogigaPartA5_b61 {
     u8 pad_0x0[0x30];
     UnkActor* actor;
     u8 pad_0x38[0x40 - 0x38];
-    UnkSmMachineA5_b61 machine;
+    UnkStateMachine_710091ec2c machine;
 };
 
 // Signatures copied from CCharClassShootActivatorHidrogigaComponent_b44.cpp.
@@ -299,28 +285,23 @@ struct UnkCountedA5_b61 : base::RefCounted {
 
 using UnkRef = base::UnkRefPtrMember;
 
-struct UnkHidrogigaActivatorA5_b61 {
-    u8 pad_0x0[0x5c8];
-    u8 source[0x28];
-    u32 state;
-    u32 pad_0x5f4;
-    base::CountedRef handle;
-};
+struct UnkHidrogigaActivatorA5_b61;
 
 // The object the lazily resolved handle at +0x5f8 names (resolving it on first use), or null.
-static inline void* GetActivatorObject_A5_b61(UnkHidrogigaActivatorA5_b61* self) {
+static inline void* GetActivatorObject_A5_b61(UnkShootActivatorHidrogigaComponent_7100897458* self) {
     if (self->state == 1) {
         {
-            UnkRef fresh = fn_7100353be8(self->source);
-            fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
+            UnkRef fresh = fn_7100353be8(self->field_0x5c8);
+            fn_710031d208(&self->field_0x5f8, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }
-    auto* c = static_cast<UnkCountedA5_b61*>(self->handle.ptr);
+    auto* c = static_cast<UnkCountedA5_b61*>(self->field_0x5f8.ptr);
     return c ? c->field_0x10 : nullptr;
 }
 
-void fn_7100897f48(UnkHidrogigaActivatorA5_b61* self) {
+void fn_7100897f48(UnkHidrogigaActivatorA5_b61* object) {
+    auto* self = reinterpret_cast<UnkShootActivatorHidrogigaComponent_7100897458*>(object);
     // The getter is called for the test and again for the argument, as the original reloads the object.
     if (!GetActivatorObject_A5_b61(self))
         return;
@@ -336,7 +317,7 @@ s32 fn_71008e22c8(UnkDoorLifeA5_b61* self);
 
 struct UnkDoorLifeA5_b61 {
     u8 pad_0x0[0x420];
-    UnkSmMachineA5_b61 machine;
+    UnkStateMachine_710091ec2c machine;
     u8 pad_0x4d0[0x638 - 0x4d0];
     f32 field_0x638;
 };
@@ -374,7 +355,7 @@ struct UnkCentralUnitTarget_b61 {
 
 struct UnkCentralUnitA5_b61 {
     u8 pad_0x0[0x30];
-    UnkSmMachineA5_b61 machine;
+    UnkStateMachine_710091ec2c machine;
     u8 pad_0xe0[0x500 - 0xe0];
     u8 source[0x28];
     u32 state;
@@ -455,7 +436,7 @@ struct UnkSensorDoorA5_b61 {
     u8 pad_0x0[0x40];
     UnkSensorTunables_b61* tunables;
     u8 box[0x10];
-    UnkSmMachineA5_b61 machine;
+    UnkStateMachine_710091ec2c machine;
     u8 pad_0x108[0x1e9 - 0x108];
     bool cooldown;
     u8 pad_0x1ea[2];

@@ -10,40 +10,8 @@
 #include "base/global/CRntVector.h"
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
+#include "game/UnkLinkPath.h"
 #include "types.h"
-
-using base::global::StringPoolEntry;
-using base::global::StringPool;
-
-// A file path whose move leaves the source empty.
-struct UnkBlendPath_ovb0000 : base::global::FilePathStrIdBase {
-    // The empty path (as CFilePathStrId's default constructor).
-    UnkBlendPath_ovb0000() {
-        data = nullptr;
-        if (!g_file_path_pool)
-            base::global::EnsureFilePathPool();
-        data = &g_file_path_pool->empty;
-    }
-    UnkBlendPath_ovb0000(const UnkBlendPath_ovb0000& other) : FilePathStrIdBase(other) {
-        if (&g_file_path_pool->empty != data)
-            ++data->ref_count;
-    }
-    UnkBlendPath_ovb0000(UnkBlendPath_ovb0000&& other) : FilePathStrIdBase(other) {
-        other.data = &g_file_path_pool->empty;
-    }
-    ~UnkBlendPath_ovb0000() {
-        if (StringPool* pool = g_file_path_pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_file_path_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
 
 // A counted reference to a resource, copied by assignment.
 struct UnkBlendResRef_ovb0000 {
@@ -75,7 +43,7 @@ struct UnkBlendResRef_ovb0000 {
 // The first word is copied bytewise (char alias info), so a move reloads the file-path pool.
 struct UnkBlendEntry_ovb0000 {
     u8 field_0x0[8];
-    UnkBlendPath_ovb0000 path;
+    UnkLinkPath path;
     UnkBlendResRef_ovb0000 resource;
 };
 static_assert(sizeof(UnkBlendEntry_ovb0000) == 0x18, "entry layout");

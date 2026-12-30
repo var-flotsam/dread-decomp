@@ -33,6 +33,7 @@
 #include "game/UnkTU54.h"
 #include "game/UnkTU794.h"
 #include "game/UnkVec_710048a194.h"
+#include "game/logic/collision/UnkCollider_7100700734.h"
 #include "game/sound/UnkSoundDesc.h"
 #include "game_s2/UnkChargeComponent.h"
 #include "types.h"
@@ -102,22 +103,6 @@ struct UnkHitQuery_l501398 {
     ~UnkHitQuery_l501398() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
-struct UnkHitExtra_l501398 {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-
-    UnkHitExtra_l501398() : field_0x0(0), field_0x4(0), field_0x8(0) {}
-};
-
-struct UnkWaveCollider_l501398 {
-    void** vtable;
-    u8 pad_0x8[0x150];
-    void* field_0x158;
-
-    void* vf_0x70() { return reinterpret_cast<void* (*)(UnkWaveCollider_l501398*)>(vtable[0x70 / 8])(this); }
-};
-
 // The wave's movement component.
 struct UnkWaveMovement_l501398 {
     void** vtable;
@@ -134,10 +119,10 @@ struct UnkWaveMovement_l501398 {
         reinterpret_cast<void (*)(UnkWaveMovement_l501398*, UnkActor*)>(vtable[0x290 / 8])(this, shooter);
     }
     void vf_0x2c0() { reinterpret_cast<void (*)(UnkWaveMovement_l501398*)>(vtable[0x2c0 / 8])(this); }
-    void vf_0x330(UnkActor* target, const Vector3* at, const UnkHitExtra_l501398* extra, UnkHit_l501398* hit,
-                  UnkWaveCollider_l501398* collider) {
-        reinterpret_cast<void (*)(UnkWaveMovement_l501398*, UnkActor*, const Vector3*, const UnkHitExtra_l501398*,
-                                  UnkHit_l501398*, UnkWaveCollider_l501398*)>(vtable[0x330 / 8])(this, target, at,
+    void vf_0x330(UnkActor* target, const Vector3* at, const Vector3* extra, UnkHit_l501398* hit,
+                  UnkCollider_7100700734* collider) {
+        reinterpret_cast<void (*)(UnkWaveMovement_l501398*, UnkActor*, const Vector3*, const Vector3*,
+                                  UnkHit_l501398*, UnkCollider_7100700734*)>(vtable[0x330 / 8])(this, target, at,
                                                                                                  extra, hit, collider);
     }
 };
@@ -274,15 +259,16 @@ void fn_7100501398(UnkWaveShooter* self) {
     auto* container = static_cast<UnkCollisionContainer*>(fn_710043acb4(wave));
     if (!container)
         return;
-    auto* collider = reinterpret_cast<UnkWaveCollider_l501398*>(fn_71008640a4(container, &g_unk_71726dda88));
+    auto* collider = reinterpret_cast<UnkCollider_7100700734*>(fn_71008640a4(container, &g_unk_71726dda88));
     if (!body || !collider)
         return;
     UnkHitQuery_l501398 query(Position(fn_7100d7c990(self->actor)));
-    fn_7100d57ca0(static_cast<UnkLavaDropsShape_A2_b71*>(collider->field_0x158), collider->vf_0x70(), body, &query, 0);
+    fn_7100d57ca0(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(collider->shape),
+                  const_cast<UnkBoxTransform*>(collider->vf_0x70()), body, &query, 0);
     if (query.found) {
         UnkActor* to = fn_7100d7c990(self->actor);
         const Vector3 position = Position(fn_7100d7c990(self->actor));
-        const UnkHitExtra_l501398 extra;
+        const Vector3 extra(0.0f, 0.0f, 0.0f);
         movement->vf_0x330(to, &position, &extra, &query.hit, collider);
     }
 }

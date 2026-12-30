@@ -12,6 +12,7 @@
 #include "game/UnkModelManager.h"
 #include "game/UnkTU2739.h"
 #include "game/UnkTU32.h"
+#include "game/UnkWordPairClear.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -30,26 +31,17 @@ static inline UnkModelManager* ModelManager() {
     return m;
 }
 
-struct UnkSonarClearedPair_l334e24 {
-    u64 a, b;
-
-    void Destroy() {
-        a = 0;
-        b = 0;
-    }
-};
-
 // A value holder: a reflected value and four pairs cleared on destruction.
 struct UnkSonarValueHolder_l334e24 {
     void** vtable;
     u64 field_0x8;
     u64 field_0x10;
     base::reflection::UnkReflValue value;
-    UnkSonarClearedPair_l334e24 pairs[4];
+    UnkWordPair pairs[4];
 
     void Destroy() {
         for (int i = 3; i >= 0; --i)
-            pairs[i].Destroy();
+            ClearWordPair(&pairs[i]);
         vtable = &g_unk_7101a225f8[2];
         fn_71000a1c60(&value);
     }

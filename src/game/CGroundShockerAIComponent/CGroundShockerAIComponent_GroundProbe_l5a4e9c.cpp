@@ -6,32 +6,12 @@
 #include "game/UnkCollisionHit48.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHitSegment2D.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU365.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// The segment query's callback object: the closest hit so far and the segment's origin.
-struct UnkProbeQuery_l5a4e9c {
-    void** vtable;
-    UnkCollisionHit48 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkProbeQuery_l5a4e9c(const CVector3D& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-        field_0x68 = 0;
-    }
-    ~UnkProbeQuery_l5a4e9c() { vtable = g_unk_7101a20ed8 + 2; }
-};
 
 struct UnkProbeLayer_l5a4e9c {
     u8 pad_0x0[0x3c8];
@@ -66,7 +46,7 @@ bool fn_71005a4e9c(UnkProbeSelf_l5a4e9c* self, const CVector3D* offset, f32* dis
         const u32 mask = owner->layer->mask;
         const CVector2D top{start.x, start.y};
         UnkHitSegment2D segment(top, top + CVector2D{0.0f, -384.168f});
-        UnkProbeQuery_l5a4e9c query(start);
+        UnkNearestHitQuery<UnkCollisionHit48> query(start);
         if (fn_7100d5c518(tree, mask, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
             point->x = query.hit.point.x;
             point->y = query.hit.point.y;

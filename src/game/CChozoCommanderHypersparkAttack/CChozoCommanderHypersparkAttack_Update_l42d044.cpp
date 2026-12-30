@@ -15,7 +15,7 @@
 #include "game/UnkActionSend.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
-#include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/UnkTurnQueryClearTail.h"
 #include "game/behaviortree/UnkOptVec3_l5a5b98.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -66,34 +66,6 @@ struct UnkHypersparkMover_l42d044 {
     bool field_0xf9;
     u8 pad_0xfa[0x10c - 0xfa];
     f32 speed_x;  // 0x10c
-};
-
-// The turn query handed to the owner's navigation.
-struct UnkHypersparkTurn_l42d044 {
-    void** vtable;
-    CVector3D dir;  // 0x8
-    bool dir_set;   // 0x14
-    u8 pad_0x15[7];
-    bool field_0x1c;
-    u8 pad_0x1d[3];
-    u64 field_0x20;
-    u64 field_0x28;
-    bool field_0x30;
-    u8 pad_0x31[3];
-    u32 field_0x34;
-
-    UnkHypersparkTurn_l42d044() {
-        vtable = g_unk_7101a24b58 + 2;
-        field_0x1c = false;
-        field_0x34 = 0;
-        field_0x20 = 0;
-        field_0x28 = 0;
-        field_0x30 = false;
-    }
-    void SetDir(const CVector3D& d) {
-        dir = d;
-        dir_set = true;
-    }
 };
 
 // A direction that may be unset: its value and flag.
@@ -213,8 +185,10 @@ void fn_710042d044(UnkHypersparkUpdate_l42d044* self, f32 dt) {
                                   base::global::timeline::AllLayers().bits);
                 } else {
                     if (void* navigation = self->owner->field_0x298) {
-                        UnkHypersparkTurn_l42d044 turn;
-                        turn.SetDir(to_target.x > 0.0f ? g_unk_7101649458 : g_unk_7101649464);
+                        UnkTurnQuery turn;
+                        ClearTurnQueryTail(&turn);
+                        turn.field_0x8 = to_target.x > 0.0f ? g_unk_7101649458 : g_unk_7101649464;
+                        turn.field_0x14 = 1;
                         fn_71006f4b0c(navigation, &turn, 1);
                     }
                     UnkSendAction(animation, 0xd27fd22c5ef48669, 0xf4061ff25a2163d6, 1,

@@ -10,7 +10,6 @@
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
-#include "base/math/UnkSegment2D.h"
 #include "base/math/Vector3.h"
 #include "game/CAbility.h"
 #include "game/CAbilityEnergyWave.h"
@@ -26,7 +25,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGhostAuraPoint_l308a90.h"
 #include "game/UnkItemProperties.h"
-#include "game/UnkMoveSpeedParams.h"
+#include "game/UnkParams_7101a22c88.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkVec3fOps.h"
@@ -56,33 +55,7 @@ bool fn_710098abc0(UnkAirState_l989278* self, const UnkAirWords_B71a6* words, Un
                    bool b);
 bool fn_710098afac(UnkGloveState_l9a9784* state, void* a, void* b, void* c);
 
-extern void* g_unk_7101a22c88[];
 extern const CVector2D g_unk_7101648dac __attribute__((visibility("hidden")));
-
-// CSamusHangMovementState::CParams (vtable g_unk_7101a22c88).
-struct UnkHangParams_l30a8fc : UnkMoveSpeedParams {
-    Vector3 position;  // 0x48
-    Vector3 field_0x54;
-    Vector3 field_0x60;
-    void* field_0x70;
-    Vector3 field_0x78;
-    UnkSegment2D segment;  // 0x84
-    u32 field_0x98;
-    u32 field_0x9c;
-
-    UnkHangParams_l30a8fc()
-        : UnkMoveSpeedParams(&g_unk_7101a22c88[2]),
-          position(0.0f, 0.0f, 0.0f),
-          field_0x54(0.0f, 0.0f, 0.0f),
-          field_0x60(0.0f, 0.0f, 0.0f),
-          field_0x70(nullptr),
-          field_0x78(0.0f, 0.0f, 0.0f),
-          segment(g_unk_7101648dac, g_unk_7101648dac) {
-        field_0x98 = 0xffffffff;
-        field_0x9c = 0xffffffff;
-    }
-};
-static_assert(sizeof(UnkHangParams_l30a8fc) == 0xa0, "layout");
 
 struct UnkGhostAuraTunables_l30a8fc {
     u8 pad_0x0[0x5c];
@@ -399,10 +372,10 @@ void fn_710030a8fc(UnkGhostAura_l30ba88* aura) {
     if (UnkAuraMoveState_l30a8fc* air = base::FindState(movement->states, 1)) {
         UnkGhostAuraPoint_l308a90& end = At(trail, Count(trail) - 1);
         UnkGhostAuraPoint_l308a90& before = At(trail, Count(trail) > 1 ? Count(trail) - 2 : 0);
-        UnkHangParams_l30a8fc params;
+        UnkParams_7101a22c88 params(g_unk_7101648dac);
         if (fn_710098afac(reinterpret_cast<UnkGloveState_l9a9784*>(air), &end.pos, &self->direction, &params)) {
             self->to_edge = true;
-            end.pos = params.position;
+            end.pos = params.field_0x48;
             end.distance = before.distance + Distance(end.pos, before.pos);
         }
         UnkAirRequest_B71a6 request;

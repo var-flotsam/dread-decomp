@@ -2,16 +2,10 @@
 // +0x18), the id constructor inlined.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/UnkUnit2545IdPair.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkUnit2545IdPair {
-    u64 field_0x0;
-    u64 field_0x8;
-    CStrId id_0x10;
-    CStrId id_0x18;
-};
 
 // An empty id: the string id constructor for "" (the length folded) inlined.
 static inline void InitEmptyId(CStrId* id) {

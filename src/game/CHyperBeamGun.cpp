@@ -4,6 +4,7 @@
 // game manager (HYPER_BEAM_COMMANDERX) and starts the release effect.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../game_s2/UnkSpitSend.h"
+#include "base/input/UnkRumblePathId.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "base/global/CFilePathStrId.h"
@@ -25,8 +26,6 @@
 #include "game/UnkHyperBeamEffectHandle.h"
 
 using base::global::CStrId;
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 using base::math::CVector3D;
 
 // A handle on a sound: the reference and the serial it was taken with; the sound is gone once the
@@ -49,44 +48,9 @@ struct UnkHyperBeamEffectRef {
 };
 inline void* UnkHyperBeamEffectHandle::Get() const { if (ref && ref->serial == serial && serial != -1) return ref->target; return nullptr; }
 
-// A file-path id (pool g_file_path_pool).
-struct UnkHyperBeamPathId {
-    StringPoolEntry* data;
-
-    explicit UnkHyperBeamPathId(const base::global::FilePathStrIdBase& other) : data(other.data) {
-        if (&g_file_path_pool->empty != data)
-            ++data->ref_count;
-    }
-    UnkHyperBeamPathId& operator=(const base::global::FilePathStrIdBase& other) {
-        if (other.data != data) {
-            StringPoolEntry* d = other.data;
-            StringPool* pool = g_file_path_pool;
-            if (d != &pool->empty)
-                ++d->ref_count;
-            if (data != &pool->empty) {
-                if (--data->ref_count == 0)
-                    StringPool_Release(pool, data);
-            }
-            data = d;
-        }
-        return *this;
-    }
-    ~UnkHyperBeamPathId() {
-        if (StringPool* pool = g_file_path_pool) {
-            if (data && data != &pool->empty) {
-                if (--data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_file_path_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
 // What the release effect is created from (fn_7100d7c614).
 struct UnkHyperBeamEffectDesc {
-    UnkHyperBeamPathId path;
+    UnkRumblePathId path;
     u64 field_0x8;
     u32 field_0x10;
     CVector3D field_0x14;
@@ -219,7 +183,7 @@ void fn_71008449ec(UnkHyperBeamGun* self, bool charged, bool cancelled) {
     if (void* effect = self->field_0x18e8.Get())
         fn_7100072328(effect, 0.2f, 0.0f);
     UnkHyperBeamEffectDesc desc;
-    desc.path = g_unk_71727265a0;
+    desc.path = reinterpret_cast<const UnkRumblePathId&>(g_unk_71727265a0);
     desc.field_0x3c = 1.0f;
     desc.field_0x10 = 0;
     desc.field_0x30 = 0.5f;

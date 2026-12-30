@@ -1,6 +1,7 @@
 // CCharClassMushroomPlatformComponent's unit (tools/tu_map.py unit 1345): whether the player is on the
 // platform, the timed update of its state machine and the destructor.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/StateMachine.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
@@ -179,19 +180,10 @@ static inline void DestroyListener_ov110(UnkAnimationListenerView* self) {
         link->vf_0x10();
 }
 
-struct UnkMushroomMachine_ov110 {
-    void** vtable;
-    u64 field_0x8;
-    void* current;   // 0x10
-    void* previous;  // 0x18
-    u32 count;       // 0x20
-};
-
 struct UnkMushroomPlatformDtor_ov110 {
     void** vtable;
     u8 pad_0x8[0x258];
-    UnkMushroomMachine_ov110 machine;  // 0x260
-    u8 pad_0x288[0x88];
+    base::StateMachine machine;  // 0x260
     UnkMushroomHolder_ov110 holder_0x310;
     UnkMushroomHolder_ov110 holder_0x380;
     u8 pad_0x3f0[0x8];
@@ -223,7 +215,7 @@ void fn_710088c60c(UnkMushroomPlatformDtor_ov110* self) {
     DestroyHolder_ov110(&self->holder_0x3f8);
     DestroyHolder_ov110(&self->holder_0x380);
     DestroyHolder_ov110(&self->holder_0x310);
-    self->machine.vtable = &g_unk_7101a7c4a8[2];
+    *reinterpret_cast<void***>(&self->machine) = &g_unk_7101a7c4a8[2];
     self->machine.current = nullptr;
     self->machine.previous = nullptr;
     self->machine.count = 0;

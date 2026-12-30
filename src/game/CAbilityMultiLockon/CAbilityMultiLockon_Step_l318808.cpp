@@ -18,6 +18,7 @@
 #include "game/CGunComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkCollisionHit48.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkHitSegment2D.h"
@@ -244,38 +245,6 @@ struct UnkShotTargets_l318808 : base::UnkCountedArray<UnkShotTarget_l318808, 5> 
     }
 };
 
-// A reference to a counted object (base::RefCounted), released when the count drops to zero.
-template <int Slot>
-struct UnkHitRef_l318808 {
-    base::RefCounted* ptr;
-
-    UnkHitRef_l318808() : ptr(nullptr) {}
-    ~UnkHitRef_l318808() {
-        if (base::RefCounted* p = ptr) {
-            if (--p->ref_count == 0)
-                p->Delete();
-        }
-    }
-};
-
-// A collision hit (0x48 bytes).
-struct UnkCollisionHit_l318808 {
-    UnkHitRef_l318808<0> object;
-    UnkHitRef_l318808<1> field_0x8;
-    s32 id;
-    Vector3 point;
-    Vector3 field_0x20;
-    Vector3 normal;
-    u32 field_0x38;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkCollisionHit_l318808()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), field_0x38(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkCollisionHit_l318808) == 0x48, "layout");
-
 // The owner's animation component: the bone the shot leaves from.
 struct UnkSamusAnimation_l318808 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x530 - 0x8];
@@ -389,13 +358,13 @@ void fn_7100318808(UnkMultiLockon_l318808* self, f32 dt) {
             if (targets.count == 0) {
                 const Vector3 end = dir * 3000.0f + origin;
                 const UnkHitSegment2D segment(CVector2D{origin.x, origin.y}, CVector2D{end.x, end.y});
-                UnkNearestHitQuery<UnkCollisionHit_l318808> query(CVector3D{origin.x, origin.y, 0.0f});
+                UnkNearestHitQuery<UnkCollisionHit48> query(CVector3D{origin.x, origin.y, 0.0f});
                 UnkGameManagerSub_0x608* world = g_unk_7101d47310->field_0x608;
                 if (world && world->field_0x820) {
                     UnkTree* tree = static_cast<UnkTree*>(world->field_0x820);
                     if (fn_7100d5c518(tree, 0x80401, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
                         UnkShotTarget_l318808 target;
-                        target.SetPoint(query.hit.point - dir * 10.0f);
+                        target.SetPoint(reinterpret_cast<const Vector3&>(query.hit.point) - dir * 10.0f);
                         target.homing = false;
                         targets.PushBack(target);
                     } else {

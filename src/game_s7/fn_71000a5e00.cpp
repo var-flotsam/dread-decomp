@@ -4,30 +4,20 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <cstring>
-#include "base/global/StringPool.h"
+#include "base/UnkPooledStringText.h"
 #include "types.h"
 #include "UnkIter.h"
 
-// A string handle: reading it bumps the data's use count.
-struct UnkStr_71000a5e00 {
-    base::global::StringPoolEntry* data;
-
-    const char* CStr() const {
-        ++data->reads;
-        return data->string.data ? data->string.data : "";
-    }
-};
-
 struct UnkObj_71000a5e00 {
     u8 pad_0x0[0x8];
-    UnkStr_71000a5e00 name;
+    base::UnkPooledString name;
 };
 
 namespace {
 
 struct UnkCmp_71000a5e00 {
     bool operator()(const UnkObj_71000a5e00* a, const UnkObj_71000a5e00* b) const {
-        return strcmp(a->name.CStr(), b->name.CStr()) < 0;
+        return strcmp(UnkPooledStringText(a->name), UnkPooledStringText(b->name)) < 0;
     }
 };
 

@@ -1,38 +1,22 @@
 // CGroundShockerAIComponent: reads the target position for the owner's marker object, hides the marker when
 // there is none, and otherwise moves it there (lifted 5 up) unless it already lies near its area shape.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/CAutomperAutomaticIrradiationAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkPolygonArray_710028f12c.h"
 #include "game/UnkTU108.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// A 2D polygon: its vertices, whether it is closed, and a lazily kept bounding box.
-struct UnkShockerPolygon_l5a49c8 {
-    base::global::CRntVector<CVector3D> vertices{7};
-    u32 field_0x28 = 0;
-    bool closed = false;    // 0x2c
-    bool box_dirty = true;  // 0x2d
-    f32 box_min_x = 3.4028235e38f;
-    f32 box_min_y = 3.4028235e38f;
-    f32 box_max_x = -3.4028235e38f;
-    f32 box_max_y = -3.4028235e38f;
-    u32 field_0x40 = 0;
-
-    ~UnkShockerPolygon_l5a49c8() { vertices.Free(); }
-};
-static_assert(sizeof(UnkShockerPolygon_l5a49c8) == 0x48, "UnkShockerPolygon_l5a49c8 layout");
-
 // An outer polygon and an inner one.
 struct UnkShockerShape_l5a49c8 {
-    UnkShockerPolygon_l5a49c8 outer;
-    UnkShockerPolygon_l5a49c8 inner;
+    UnkPolygon_710028f12c outer;
+    UnkPolygon_710028f12c inner;
     u32 field_0x90 = 0;
 };
 

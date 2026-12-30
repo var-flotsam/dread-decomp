@@ -113,20 +113,9 @@ static_assert(__builtin_offsetof(UnkEmmyAI_l54c504, path) == 0x68, "layout");
 static_assert(__builtin_offsetof(UnkEmmyAI_l54c504, target) == 0x14ba8, "layout");
 
 // The way fn_7100ebfa7c probes: from a point to another.
-struct UnkSweep_l54c504 {
-    CVector2D start;
-    CVector2D end;
-    CVector2D delta;
-
-    UnkSweep_l54c504(const CVector2D& s, const CVector2D& e) {
-        start.x = s.x;
-        start.y = s.y;
-        end.x = e.x;
-        end.y = e.y;
-        delta.x = end.x - start.x;
-        delta.y = end.y - start.y;
-    }
-};
+static inline UnkSweep2D Sweep_l54c504(const CVector2D& s, const CVector2D& e) {
+    return {{s.x, s.y}, {e.x, e.y}, {e.x - s.x, e.y - s.y}};
+}
 
 // What fn_7100ebfa7c finds: no cell (0xffff) and no side (0xff) until then.
 struct UnkSweepHit_l54c504 {
@@ -297,9 +286,9 @@ static inline bool CanWalkToTarget(UnkEmmyAI_l54c504* self, bool any_link) {
             const CVector2D end = link.point;
             const UnkRotation_l54c504 frame(link.angles);
             const CVector2D up = frame.Up();
-            const UnkSweep_l54c504 sweep(end, end - up * 90.0f);
+            const UnkSweep2D sweep = Sweep_l54c504(end, end - up * 90.0f);
             UnkSweepHit_l54c504 result;
-            if (fn_7100ebfa7c(NavMeshManager(), reinterpret_cast<const UnkSweep2D*>(&sweep),
+            if (fn_7100ebfa7c(NavMeshManager(), &sweep,
                               reinterpret_cast<Result*>(&result), 90.0f, 0, -1.0f)) {
                 found = result.normal.y >= 0.99f;
                 fn_710007b444(&point, reinterpret_cast<const UnkVec3*>(&result.point));

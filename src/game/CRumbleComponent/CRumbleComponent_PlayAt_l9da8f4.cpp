@@ -19,8 +19,6 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::StringPool;
-using base::global::StringPoolEntry;
 using base::input::UnkRumbleManager;
 
 // The rumble manager, created on first use.
@@ -33,28 +31,9 @@ static inline UnkRumbleManager* RumbleManager() {
     return g_unk_7101d47348;
 }
 
-// The rumble's file: a CFilePathStrId assigned as CStrId is (on the file-path pool).
-struct UnkRumbleParamsPath : CFilePathStrId {
-    UnkRumbleParamsPath& operator=(const UnkRumbleParamsPath& other) {
-        if (data != other.data) {
-            StringPoolEntry* d = other.data;
-            StringPool* pool = g_file_path_pool;
-            if (d != &pool->empty)
-                ++d->ref_count;
-            if (data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0)
-                    StringPool_Release(pool, data);
-            }
-            data = d;
-        }
-        return *this;
-    }
-};
-
 // What a rumble is played from (0x48 bytes): its file and settings.
 struct UnkRumbleParams {
-    UnkRumbleParamsPath path;
+    CFilePathStrId path;
     u64 field_0x8;
     u32 field_0x10;
     UnkRumbleWords3 field_0x14;

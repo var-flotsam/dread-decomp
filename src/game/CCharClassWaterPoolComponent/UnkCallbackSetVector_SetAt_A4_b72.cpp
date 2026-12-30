@@ -9,42 +9,11 @@
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
-#include "game/CCentralUnitAIComponent.h"
 #include "game/CCharClassWaterPoolComponent.h"
-#include "game/UnkTU341.h"
+#include "game/UnkFlatLink_7101a33fa0.h"
 #include "types.h"
 
-struct UnkSet_A4_b72 {
-    void* vtable;
-    ErasedValue* list_data;  // 0x8, an ErasedValueVector written as flat members
-    u32 list_count;
-    u32 list_capacity;
-    u32 list_step;
-    bool list_grow;
-    u32 list_flags;
-    base::IAllocator* list_allocator;
-    u32 field_0x30;
-    base::CountedRef owner;  // 0x38
-
-    ErasedValueVector* List() { return reinterpret_cast<ErasedValueVector*>(&list_data); }
-    const ErasedValueVector* List() const { return reinterpret_cast<const ErasedValueVector*>(&list_data); }
-
-    UnkSet_A4_b72() {
-        vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10;
-        list_data = nullptr;
-        list_count = 0;
-        list_capacity = 0;
-        list_step = 10;
-        list_grow = true;
-        list_flags = 0xf;
-        list_allocator = GetDefaultAllocator();
-        field_0x30 = 0;
-        vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
-        owner.ptr = nullptr;
-    }
-};
-
-struct UnkSetElem_A4_b72 : UnkSet_A4_b72 {
+struct UnkSetElem_A4_b72 : UnkFlatLink_7101a33fa0 {
     f32 field_0x40 = -1.0f;
 };
 static_assert(sizeof(UnkSetElem_A4_b72) == 0x48, "layout");
@@ -80,11 +49,11 @@ struct UnkSetVector_A4_b72 {
 void fn_710090ca8c(UnkSetVector_A4_b72* self, const u32* index, const UnkSetElem_A4_b72* value) {
     u32 i = *index;
     self->GrowTo(i);
-    const base::CountedRef* src = &value->owner;
+    const base::CountedRef* src = &value->field_0x38;
     UnkSetElem_A4_b72* e = &self->data[i];
-    fn_710031d208(&e->owner, src);
+    fn_710031d208(&e->field_0x38, src);
     e->field_0x30 = value->field_0x30;
-    fn_710023b29c(e->List(), value->List());
+    fn_710023b29c(e->Vector(), value->Vector());
     e->field_0x40 = value->field_0x40;
 }
 
@@ -93,18 +62,18 @@ void fn_710090cc04(UnkSetVector_A4_b72* self, const u32* index, UnkSetElem_A4_b7
     u32 i = *index;
     self->GrowTo(i);
     UnkSetElem_A4_b72* data = self->data;
-    const base::CountedRef* src = &value->owner;
+    const base::CountedRef* src = &value->field_0x38;
     UnkSetElem_A4_b72* e = &data[i];
-    fn_710031d208(&e->owner, src);
-    ErasedValueVector* list = value->List();
+    fn_710031d208(&e->field_0x38, src);
+    ErasedValueVector* list = value->Vector();
     e->field_0x30 = value->field_0x30;
-    fn_710023b29c(e->List(), list);
+    fn_710023b29c(e->Vector(), list);
     value->field_0x30 = 0;
     fn_7100ad3588(list);
-    if (base::RefCounted* p = value->owner.ptr) {
+    if (base::RefCounted* p = value->field_0x38.ptr) {
         if (--p->ref_count == 0)
             p->Delete();
-        value->owner.ptr = nullptr;
+        value->field_0x38.ptr = nullptr;
     }
     data[i].field_0x40 = value->field_0x40;
 }

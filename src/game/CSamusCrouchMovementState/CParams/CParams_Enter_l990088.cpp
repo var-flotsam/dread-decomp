@@ -6,9 +6,9 @@
 #include "game/CSamusGroundMovementState/CParams.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkBlock_71002878dc.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU1501.h"
-#include "game/UnkTU363.h"
 #include "reflected/CCharClassAllowCrouchRepositionTrack.h"
 #include "types.h"
 
@@ -16,19 +16,6 @@
 using UnkGroundEnter_l990088 = void (*)(UnkStandState_A6_b70* self, s32 kind);
 
 extern const base::global::CStrId g_unk_717273b4f8 __attribute__((visibility("hidden")));
-
-// What the movement reports about the floor's edge on one side: the cell (-1 for none), the side (0xff for
-// none) and the distance to it.
-struct UnkCrouchEdge_l990088 {
-    s16 cell;
-    u8 side;
-    u8 pad_0x3[9];
-    f32 distance;  // 0xc
-
-    UnkCrouchEdge_l990088() { fn_71002878dc(reinterpret_cast<UnkMsg_b152*>(this)); }
-    ~UnkCrouchEdge_l990088() { fn_7100287954(reinterpret_cast<UnkMsg_b152*>(this)); }
-    bool IsValid() const { return cell != -1 && side != 0xff; }
-};
 
 struct UnkCrouchMoveState_l990088 {
     u8 pad_0x0[0x10];
@@ -45,8 +32,9 @@ struct UnkCrouchMovement_l990088 {
     void vf_0x2b0(UnkCollisionObject* object) {
         reinterpret_cast<void (*)(UnkCrouchMovement_l990088*, UnkCollisionObject*)>(vtable[0x2b0 / 8])(this, object);
     }
-    void vf_0x2e8(UnkCrouchEdge_l990088* front, bool* front_flag, UnkCrouchEdge_l990088* back, bool* back_flag) {
-        reinterpret_cast<void (*)(UnkCrouchMovement_l990088*, UnkCrouchEdge_l990088*, bool*, UnkCrouchEdge_l990088*, bool*)>(
+    void vf_0x2e8(UnkBlock_71002878dc* front, bool* front_flag, UnkBlock_71002878dc* back, bool* back_flag) {
+        reinterpret_cast<void (*)(UnkCrouchMovement_l990088*, UnkBlock_71002878dc*, bool*, UnkBlock_71002878dc*,
+                                  bool*)>(
             vtable[0x2e8 / 8])(this, front, front_flag, back, back_flag);
     }
 };
@@ -112,15 +100,17 @@ void fn_7100990088(UnkCrouchState_l990088* self, s32 kind) {
     if (!query.result)
         return;
 
-    UnkCrouchEdge_l990088 front;
-    UnkCrouchEdge_l990088 back;
+    // What the movement reports about the floor's edge on each side: field_0x0 is the cell (-1 for none), field_0x2 the
+    // side (0xff for none) and field_0xc the distance to it.
+    UnkBlock_71002878dc front;
+    UnkBlock_71002878dc back;
     self->movement->vf_0x2e8(&front, nullptr, &back, nullptr);
-    if (back.IsValid() && front.IsValid() && back.distance < 78.5f && front.distance < 78.5f) {
+    if (back.IsSet() && front.IsSet() && back.field_0xc < 78.5f && front.field_0xc < 78.5f) {
         // Close on both sides: stay.
-    } else if (back.IsValid() && back.distance < 48.5f) {
-        self->offset = 48.5f - back.distance;
-    } else if (front.IsValid() && front.distance < 30.0f) {
-        self->offset = -(30.0f - front.distance);
+    } else if (back.IsSet() && back.field_0xc < 48.5f) {
+        self->offset = 48.5f - back.field_0xc;
+    } else if (front.IsSet() && front.field_0xc < 30.0f) {
+        self->offset = -(30.0f - front.field_0xc);
     }
 
     if (self->offset > 0.0f &&

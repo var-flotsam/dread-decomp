@@ -4,29 +4,16 @@
 // (fn_71011867d4). Names and layouts are placeholders, as in fn_7101185ea8.cpp.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "base/input/UnkBlock_710119ad3c.h"
 #include "game/CCreditsMode/CTunableCredits.h"
+#include "game/UnkRefSlot_b49a3.h"
 #include "game/UnkTU2725.h"
-#include "game/UnkTU2732.h"
-#include "game_s2/UnkRefObject.h"
 #include "types.h"
-
-struct UnkCreditsRef_b44a3 {
-    UnkRefObject* ptr;
-    ~UnkCreditsRef_b44a3() {
-        if (auto* held = ptr; held && --held->ref_count == 0)
-            held->vf_0x10();
-    }
-};
 
 struct UnkCreditsBase_b44a3 {
     void** vtable;
     u8 unk_0x8[0x88];
     ~UnkCreditsBase_b44a3() { fn_71011867d4(this); }
-};
-
-struct UnkCreditsMember_b44a3 {
-    u64 data[0x9a0 / 8];
-    ~UnkCreditsMember_b44a3() { fn_710119ad3c(this); }
 };
 
 struct UnkCreditsNode_b44a3 {
@@ -57,9 +44,9 @@ struct UnkCreditsNodeList_b44a3 {
 
 struct UnkCreditsObject_b44a3 : UnkCreditsBase_b44a3 {
     UnkCreditsNodeList_b44a3 list;
-    UnkCreditsMember_b44a3 member;
-    UnkCreditsRef_b44a3 field_0xa70;
-    UnkCreditsRef_b44a3 field_0xa78;
+    UnkBlock_710119ad3c member;
+    UnkRefSlot_b49a3 field_0xa70;
+    UnkRefSlot_b49a3 field_0xa78;
 
     ~UnkCreditsObject_b44a3() { vtable = &g_unk_7101cb4ef8[2]; }
 };

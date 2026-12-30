@@ -2,7 +2,8 @@
 // member (fn_71009f3bf8): member by member, the trivial runs copied as blocks, the rest through their own
 // assignments.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/CountedRef.h"
+#include "base/UnkAssignedFloats4.h"
+#include "base/UnkCountedRef_710031d208.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -33,29 +34,10 @@ struct UnkShockWaveString_l9f3bf8 {
     }
 };
 
-struct UnkShockWaveHandle_l9f3bf8 {
-    base::CountedRef handle;
-    UnkShockWaveHandle_l9f3bf8& operator=(const UnkShockWaveHandle_l9f3bf8& other) {
-        fn_710031d208(&handle, &other.handle);
-        return *this;
-    }
-};
-
 struct UnkShockWaveColor_l9f3bf8 {
     base::math::CVector4D value;
     UnkShockWaveColor_l9f3bf8& operator=(const UnkShockWaveColor_l9f3bf8& other) {
         fn_710007b518(&value, &other.value);
-        return *this;
-    }
-};
-
-struct UnkShockWaveVec4_l9f3bf8 {
-    f32 x, y, z, w;
-    UnkShockWaveVec4_l9f3bf8& operator=(const UnkShockWaveVec4_l9f3bf8& other) {
-        x = other.x;
-        y = other.y;
-        z = other.z;
-        w = other.w;
         return *this;
     }
 };
@@ -75,7 +57,7 @@ struct UnkShockWaveData_l9f3bf8 {
     bool field_0x149;
     CFilePathStrId field_0x150;
     UnkShockWaveString_l9f3bf8 field_0x158;
-    UnkShockWaveHandle_l9f3bf8 field_0x188;
+    UnkCountedRef_710031d208 field_0x188;
     bool field_0x190;
     UnkShockWaveColor_l9f3bf8 field_0x194;
     f32 field_0x1a4;
@@ -87,7 +69,7 @@ struct UnkShockWaveData_l9f3bf8 {
     u64 field_0x1d0;
     CFilePathStrId field_0x1d8;
     UnkSpitVec3_3f3e04 field_0x1e0;
-    UnkShockWaveVec4_l9f3bf8 field_0x1ec;
+    UnkAssignedFloats4 field_0x1ec;
     f32 field_0x1fc;
     f32 field_0x200;
     f32 field_0x204;

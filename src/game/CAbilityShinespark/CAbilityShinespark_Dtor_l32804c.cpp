@@ -10,6 +10,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CGameObject.h"
 #include "game/UnkAbilityMember.h"
+#include "game/UnkWordPairClear.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -20,15 +21,6 @@ static inline void Release(UnkRefObject* object) {
         object->vf_0x10();
 }
 
-struct UnkShinesparkPair_l32804c {
-    u64 a, b;
-
-    void Destroy() {
-        a = 0;
-        b = 0;
-    }
-};
-
 // A value holder: a reflected value and pairs cleared on destruction (the states bind their callbacks in
 // three of them).
 template <int N, int Size>
@@ -37,12 +29,12 @@ struct UnkShinesparkHolder_l32804c {
     u64 field_0x8;
     u64 field_0x10;
     base::reflection::UnkReflValue value;
-    UnkShinesparkPair_l32804c pairs[N];
+    UnkWordPair pairs[N];
     u8 pad[Size - 0x30 - N * 0x10];
 
     void Destroy(void** holder_vtable) {
         for (int i = N - 1; i >= 0; --i)
-            pairs[i].Destroy();
+            ClearWordPair(&pairs[i]);
         vtable = holder_vtable;
         fn_71000a1c60(&value);
     }

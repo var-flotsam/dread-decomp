@@ -14,6 +14,7 @@
 #include "game/UnkCameraViewBox.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkShape_7100e4466c.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkTU315.h"
 #include "game/UnkWeakRef398.h"
@@ -32,14 +33,7 @@ struct UnkCamViewBox_l0e54f4;
 void fn_71006e8a18(UnkXParasiteAI* self);
 
 // The shape of the area that activates a spawn point.
-struct UnkActivationArea_l6e8e8c {
-    void** vtable;
-
-    bool Contains(const CVector2D& point) {
-        return reinterpret_cast<bool (*)(UnkActivationArea_l6e8e8c*, const CVector2D*)>(vtable[0x50 / 8])(this, &point);
-    }
-};
-UnkActivationArea_l6e8e8c* fn_7101127b74(CSpawnPointComponent* spawn_point);
+UnkShape_7100e4466c* fn_7101127b74(CSpawnPointComponent* spawn_point);
 
 // The bounds of a view (UnkCameraViewBox), empty at first.
 struct UnkViewBounds_l6e8e8c {
@@ -107,11 +101,11 @@ void fn_71006e8e8c(UnkXParasiteAI* self) {
     fn_71010e53dc(camera, reinterpret_cast<UnkCameraViewBox*>(&view));
     fn_71010e54f4(camera, reinterpret_cast<UnkCamViewBox_l0e54f4*>(&bounds));
     bool in_view = view.Contains(point);
-    if (UnkActivationArea_l6e8e8c* area = fn_7101127b74(spawn_point)) {
+    if (UnkShape_7100e4466c* area = fn_7101127b74(spawn_point)) {
         CVector2D player_point;
         Vector3 position = Position(player);
         fn_710007b430(&player_point, reinterpret_cast<const CVector3D*>(&position));
-        if (!area->Contains(player_point) || fn_7101053a7c(g_unk_7101d47310->field_0x1040))
+        if (!area->vf_0x50(&player_point) || fn_7101053a7c(g_unk_7101d47310->field_0x1040))
             return;
     } else if (!in_view) {
         return;

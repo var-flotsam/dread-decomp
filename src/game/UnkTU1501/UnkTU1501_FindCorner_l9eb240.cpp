@@ -20,6 +20,7 @@
 #include "game/UnkTU2510.h"
 #include "game/UnkVec3fOps.h"
 #include "game/logic/collision/CCircleShape2D.h"
+#include "game/logic/collision/UnkBvhTree.h"
 #include "reflected/CCharClassAIComponent.h"
 #include "types.h"
 
@@ -55,18 +56,11 @@ struct UnkFrozen_l9eb240 {
     bool vf_0x170() { return reinterpret_cast<bool (*)(UnkFrozen_l9eb240*)>(vtable[0x170 / 8])(this); }
 };
 
-struct UnkHitShape_l9eb240 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual u32 GetType();
-};
-
 struct UnkHitTarget_l9eb240 {
     u8 pad_0x0[0x10];
     UnkHitComponent_l9eb240* component;  // 0x10
     u8 pad_0x18[0x140];
-    UnkHitShape_l9eb240* shape;  // 0x158
+    UnkShape* shape;  // 0x158
 };
 
 struct UnkHitHandle_l9eb240 : base::RefCounted {

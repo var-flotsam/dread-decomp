@@ -14,6 +14,7 @@
 #include "game/UnkShakernautId.h"
 #include "game/UnkStoredReflValue.h"
 #include "game/UnkTimelineCalls.h"
+#include "game/UnkTypeIdArg_7101176690.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/UnkParamsBase_71006f4b0c.h"
 #include "game_s2/WeakHandle.h"
@@ -126,22 +127,13 @@ static inline UnkGoliathXAI_l583e74* AsGoliathX(ReflectedObject* object) {
                                                                           : nullptr;
 }
 
-// A send's argument that travels as the address of the caller's copy.
-struct UnkGoliathXSendArg_l583e74 {
-    UnkReflTypeIdArg arg;
-
-    UnkGoliathXSendArg_l583e74() {}
-    UnkGoliathXSendArg_l583e74(u32 bits) { arg.id = bits; }
-    UnkGoliathXSendArg_l583e74(const UnkGoliathXSendArg_l583e74& other) { arg.id = other.arg.id; }
-};
-
 // Sends the action on every layer: `layers` is filled in here, once the mode is in place.
-static inline void SendOnAllLayers(void* animation, u64 id, UnkGoliathXSendArg_l583e74 mode,
-                                   UnkGoliathXSendArg_l583e74 layers) {
-    UnkReflTypeIdArg* modeArg = &mode.arg;
-    layers.arg.id = base::global::timeline::AllLayers().bits;
+static inline void SendOnAllLayers(void* animation, u64 id, UnkTypeIdArg_7101176690 mode,
+                                   UnkTypeIdArg_7101176690 layers) {
+    UnkReflTypeIdArg* modeArg = &mode.field_0x0;
+    layers.field_0x0.id = base::global::timeline::AllLayers().bits;
     CAnimationComponent_SendActionToTrack(animation, id, kTrack, modeArg, &g_action_blend_time_default,
-                                          &g_anim_time_ref_start, &layers.arg);
+                                          &g_anim_time_ref_start, &layers.field_0x0);
 }
 
 static inline void SetMode(void* animation, UnkFlags_7101176ea8 id) {
@@ -205,16 +197,16 @@ void fn_7100583e74(UnkGoliathXBombsAttack_l583e74* self) {
             }
         } else {
             if (distance <= 150.0f) {
-                SendOnAllLayers(animation, 0x800830e9bd22c437, 1, UnkGoliathXSendArg_l583e74());
+                SendOnAllLayers(animation, 0x800830e9bd22c437, 1, UnkTypeIdArg_7101176690());
             } else {
                 f32 side = Sign(delta);
                 f32 facing = Sign(fn_710002614c(owner->Transform()).m[2]);
                 if (side == facing)
                     SendOnAllLayers(animation, reinterpret_cast<UnkGoliathXAnimName_l583e74*>(g_unk_71726e55b8)->id, 1,
-                                    UnkGoliathXSendArg_l583e74());
+                                    UnkTypeIdArg_7101176690());
                 else
                     SendOnAllLayers(animation, reinterpret_cast<UnkGoliathXAnimName_l583e74*>(g_unk_71726e55c0)->id, 1,
-                                    UnkGoliathXSendArg_l583e74());
+                                    UnkTypeIdArg_7101176690());
             }
             fn_7100584590(reinterpret_cast<UnkBombsAttack_l584590*>(self));
         }

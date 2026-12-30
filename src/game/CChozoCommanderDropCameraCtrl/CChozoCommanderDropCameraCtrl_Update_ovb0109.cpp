@@ -6,27 +6,17 @@
 // position kept at +0x270.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCameraBoundaryCtrl.h"
+#include "game/UnkCamVec3Pair_71010ea3e4.h"
 #include "game/UnkCamVec3_b0101.h"
 #include "types.h"
-
-// A camera placement: a position and a direction.
-struct UnkCamPlacement_ovb0109 {
-    UnkCamVec3_b0101 pos;
-    UnkCamVec3_b0101 dir;
-    UnkCamPlacement_ovb0109& operator=(const UnkCamPlacement_ovb0109& o) {
-        pos = o.pos;
-        dir = o.dir;
-        return *this;
-    }
-};
 
 struct UnkDropCameraCtrl_ovb0109 {
     u8 pad_0x0[0x2c];
     f32 progress;  // 0x2c
     u8 pad_0x30[0x8];
-    UnkCamPlacement_ovb0109 field_0x38;
+    UnkCamVec3Pair_71010ea3e4 field_0x38;  // a camera placement: a position and a direction
     u8 pad_0x50[0x18];
-    UnkCamPlacement_ovb0109 field_0x68;
+    UnkCamVec3Pair_71010ea3e4 field_0x68;  // another
     u8 pad_0x80[0x1b8];
     UnkCamVec3_b0101 field_0x238;
     u8 pad_0x244[0x20];
@@ -46,9 +36,9 @@ void fn_71007986ac(UnkDropCameraCtrl_ovb0109* self, bool reset) {
         return;
     }
     UnkCamVec3_b0101 from = self->field_0x238;
-    f32 y = self->field_0x68.pos.y;
-    f32 x = self->field_0x68.pos.x;
-    f32 z = self->field_0x68.pos.z;
+    f32 y = self->field_0x68.field_0x0.y;
+    f32 x = self->field_0x68.field_0x0.x;
+    f32 z = self->field_0x68.field_0x0.z;
     if (reset)
         self->field_0x38 = self->field_0x68;
     if (self->field_0x264) {
@@ -57,5 +47,5 @@ void fn_71007986ac(UnkDropCameraCtrl_ovb0109* self, bool reset) {
     }
     if (reset)
         self->field_0x38 = self->field_0x68;
-    self->field_0x270 = self->field_0x68.pos;
+    self->field_0x270 = self->field_0x68.field_0x0;
 }

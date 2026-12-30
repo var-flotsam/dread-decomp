@@ -18,8 +18,10 @@
 #include "base/global/CStrId.h"
 #include "game/CGameManager/CTunableGameManager.h"
 #include "game/UnkEntryData_b0235.h"
+#include "game/UnkObject_7101d4b5a0.h"
 #include "game/UnkPtrListNode.h"
 #include "game/UnkSaveCommand_b0235.h"
+#include "game/UnkString_7100fc7c7c.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2621.h"
 #include "game/UnkTU2768.h"
@@ -33,12 +35,6 @@ using base::global::CStrId;
 // ---- save registry
 
 
-struct UnkRegistryCurrent_b0235 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual const CStrId& vf_0x18();
-};
 struct UnkRegistryIface_b0235 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -57,7 +53,8 @@ static inline T* Singleton(T*& instance) {
 }
 
 u32 fn_7100fc3828() {
-    auto* current = reinterpret_cast<UnkRegistryCurrent_b0235*>(Singleton<UnkRegistry_0x70, 0x70, fn_7100087388>(g_unk_7101d4b5a0)->field_0x50);
+    auto* current = reinterpret_cast<UnkObject_7101d4b5a0*>(
+        Singleton<UnkRegistry_0x70, 0x70, fn_7100087388>(g_unk_7101d4b5a0)->field_0x50);
     const CStrId& name = current ? current->vf_0x18() : g_unk_7101d592c8;
     bool ok = reinterpret_cast<UnkRegistryIface_b0235*>(Singleton<UnkRegistry_0x70, 0x70, fn_7100087388>(g_unk_7101d4b5a0))->vf_0x18(name);
     return ok ? 2 : 0;
@@ -268,7 +265,7 @@ s32 fn_7100fc36d4(UnkSaveOperation_b0235* self, void (*callback)(s32, s32)) {
         fn_71012037fc(reinterpret_cast<UnkUserDataOwnerFlag_b48a3*>(g_unk_7101d47308), true);
         result = 2;
     } else {
-        auto* current = reinterpret_cast<UnkRegistryCurrent_b0235*>(
+        auto* current = reinterpret_cast<UnkObject_7101d4b5a0*>(
             Singleton<UnkRegistry_0x70, 0x70, fn_7100087388>(g_unk_7101d4b5a0)->field_0x50);
         const CStrId& name = current ? current->vf_0x18() : g_unk_7101d592c8;
         if (name.data != g_unk_7101d592c8.data)
@@ -307,24 +304,10 @@ struct UnkDirIter_b0235 {
     u8 pad_0x18[8];
 };
 
-// A string with inline storage (0x148 bytes), returned by the iterator.
-struct UnkInlineString_b0235 {
-    // A union member: the destructor below clears and destroys it itself.
-    union {
-        CRntString str;
-    };
-    u8 storage[0x118];
-    ~UnkInlineString_b0235() {
-        CRntString_Clear(&str);
-        CRntString_Destroy(&str);
-    }
-};
-static_assert(sizeof(UnkInlineString_b0235) == 0x148, "UnkInlineString_b0235 layout");
-
 UnkDirIter_b0235 fn_7100fc7b3c(UnkSaveCommand_b0235* command);
 bool fn_7100fc7c5c(UnkDirIter_b0235* it);
 bool fn_7100fc7b78(UnkDirIter_b0235* it);
-UnkInlineString_b0235 fn_7100fc7c7c(UnkDirIter_b0235* it);
+UnkString_7100fc7c7c fn_7100fc7c7c(UnkDirIter_b0235* it);
 void fn_7100fc7d88(UnkDirIter_b0235* it, base::global::CRntFile* file);
 bool fn_7100fc7d58(UnkDirIter_b0235* it);
 void fn_7100fc7cfc(UnkDirIter_b0235* it, base::global::CRntFile* file);
@@ -334,7 +317,7 @@ u32 fn_710002f2b8();
 
 // A path: a copy of `root`, with the iterator's current name appended after a separator.
 static inline CRntString JoinPath(const CRntString& root,
-                                  UnkInlineString_b0235&& name) {
+                                  UnkString_7100fc7c7c&& name) {
     char sep = g_unk_710164784b;
     CRntString path(root);
     if (name.str.data && name.str.data[0]) {

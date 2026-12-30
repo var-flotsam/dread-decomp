@@ -4,29 +4,12 @@
 #include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/UnkQueryNodeList.h"
-#include "game/UnkQueryRef_l696088.h"
-#include "game/UnkTU394.h"
+#include "game/UnkObject_71002c6f80.h"
 #include "game_s2/UnkRefObject.h"
 #include "reflected/CCharClassScorpiusAllowDefensiveAttacksTrack.h"
 #include "types.h"
 
-// The query an attack check takes: built by fn_71002c6f80 from the actor and the parameters.
-struct UnkAttackQuery_l696088 {
-    UnkQueryRef_l696088 ref;
-    f32 field_0x8;
-    f32 field_0xc;
-    u8 pad_0x10[9];
-    bool field_0x19;
-    u8 pad_0x1a[0xe];
-    UnkQueryNodeList nodes;  // 0x28
-
-    UnkAttackQuery_l696088(UnkActor* actor, void* params) {
-        fn_71002c6f80(reinterpret_cast<UnkAttackQuery_ovb0115*>(this), actor, params);
-    }
-};
-static_assert(__builtin_offsetof(UnkAttackQuery_l696088, nodes) == 0x28, "layout");
-
+struct UnkAttackQuery_l696088;
 struct UnkScorpiusDefense_l696088;
 bool fn_710068c280(UnkScorpiusDefense_l696088* self, UnkAttackQuery_l696088* query, u32 mode);
 
@@ -69,9 +52,11 @@ bool fn_7100696088(UnkScorpiusAI* ai) {
             return false;
     }
 
-    UnkAttackQuery_l696088 query(self->actor, self->params);
+    // The query an attack check takes.
+    UnkObject_71002c6f80 query(self->actor, self->params);
     query.field_0x19 = false;
     query.field_0x8 = -1.0f;
     query.field_0xc = -1.0f;
-    return fn_710068c280(reinterpret_cast<UnkScorpiusDefense_l696088*>(self->defense), &query, self->mode);
+    return fn_710068c280(reinterpret_cast<UnkScorpiusDefense_l696088*>(self->defense),
+                         reinterpret_cast<UnkAttackQuery_l696088*>(&query), self->mode);
 }
