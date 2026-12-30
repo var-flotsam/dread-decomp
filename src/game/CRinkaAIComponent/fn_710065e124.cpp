@@ -17,7 +17,6 @@ struct UnkRinkaAI_l65e124 {
     UnkActor* owner;  // 0x30
 };
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 u32 fn_710065e124(UnkRinkaAI_l65e124* self, UnkRinkaEvent_l65e124* event) {
     u32 result = fn_7101105e44(reinterpret_cast<UnkSluggerAI*>(self), reinterpret_cast<UnkSluggerEvent*>(event));
     if (result)
@@ -26,7 +25,7 @@ u32 fn_710065e124(UnkRinkaAI_l65e124* self, UnkRinkaEvent_l65e124* event) {
         return 0;
     UnkFrostbiteComponent* frozen = static_cast<UnkFrostbiteComponent*>(self->owner->field_0x2c8);
     bool thawed = !frozen || !fn_71007f9f20(frozen) || fn_71007f9fd0(frozen);
-    if (thawed || !(event->flags & 0x40800))
+    if (!(event->flags & 0x40800) || thawed)
         return 2;
     return 0;
 }

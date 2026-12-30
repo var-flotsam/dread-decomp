@@ -74,14 +74,14 @@ bool fn_71005bf75c(UnkHydrogigaAI_l5bf3cc* self, UnkHydrogigaHit_l5bf3cc* hit) {
                     {
                         CStrId name = timer.name;
                         fn_7100926874(materials, UnkMaterialKey_l5bf75c(name).AsKey(), 0,
-                                      base::math::CVector4D{5.0f, 5.0f, 5.0f, 1.0f}, fn_7100030878(&inner), 1, 1,
-                                      0.1f);
+                                      base::math::CVector4D{5.0f, 5.0f, 5.0f, 1.0f}, fn_7100030878(&inner), 1, 0.1f,
+                                      1);
                     }
                     {
                         CStrId name = timer.name;
                         fn_7100926874(materials, UnkMaterialKey_l5bf75c(name).AsKey(), 1,
-                                      base::math::CVector4D{5.0f, 5.0f, 5.0f, 1.0f}, fn_7100030878(&outer), 1, 1,
-                                      0.1f);
+                                      base::math::CVector4D{5.0f, 5.0f, 5.0f, 1.0f}, fn_7100030878(&outer), 1, 0.1f,
+                                      1);
                     }
                 }
             }

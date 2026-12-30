@@ -1,19 +1,21 @@
-// libc++ std::sort helpers instantiated for 0x48-byte entries holding two handles and 13 words,
-// nearest first: by the squared distance from the comparator's point to the entry's position
-// with z taken as 0, compared through the sign of the difference. The swaps are inlined in the
-// game's copy despite their size, so the entry has its own always-inline swap with std::swap's
-// steps.
+// libc++ std::sort helpers instantiated for 0x48-byte entries holding two handles and 13 words, nearest
+// first: by the squared distance from the comparator's point to the entry's position with z taken as 0,
+// compared through the sign of the difference. The entry and its handle are local to the file: with
+// std::swap internal too, Clang leaves the entry's copies out of it and inlines it at every call, as in the
+// game.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include "base/RefCounted.h"
-#include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "types.h"
 
+namespace {
+
 // A handle: assigned out of line (fn_71002a5d1c), copied by assigning to an empty one.
-struct UnkHandleA_7100354e10 {
+struct UnkHandle_7100354e10 {
     base::RefCounted* ptr;
 
-    UnkHandleA_7100354e10(const UnkHandleA_7100354e10& o) {
+    UnkHandle_7100354e10(const UnkHandle_7100354e10& o) {
         ptr = nullptr;
         base::RefCounted* p = o.ptr;
         if (ptr != p) {
@@ -26,33 +28,8 @@ struct UnkHandleA_7100354e10 {
             ptr = p;
         }
     }
-    UnkHandleA_7100354e10& operator=(const UnkHandleA_7100354e10& o);  // fn_71002a5d1c
-    ~UnkHandleA_7100354e10() {
-        base::RefCounted* old = ptr;
-        if (old && --old->ref_count == 0)
-            old->Delete();
-    }
-};
-
-// The same.
-struct UnkHandleB_7100354e10 {
-    base::RefCounted* ptr;
-
-    UnkHandleB_7100354e10(const UnkHandleB_7100354e10& o) {
-        ptr = nullptr;
-        base::RefCounted* p = o.ptr;
-        if (ptr != p) {
-            if (p)
-                ++p->ref_count;
-            if (base::RefCounted* old = ptr) {
-                if (--old->ref_count == 0)
-                    old->Delete();
-            }
-            ptr = p;
-        }
-    }
-    UnkHandleB_7100354e10& operator=(const UnkHandleB_7100354e10& o);  // fn_71002a5d1c
-    ~UnkHandleB_7100354e10() {
+    UnkHandle_7100354e10& operator=(const UnkHandle_7100354e10& o) asm("fn_71002a5d1c");
+    ~UnkHandle_7100354e10() {
         base::RefCounted* old = ptr;
         if (old && --old->ref_count == 0)
             old->Delete();
@@ -60,8 +37,8 @@ struct UnkHandleB_7100354e10 {
 };
 
 struct UnkEntry_7100354e10 {
-    UnkHandleA_7100354e10 a;
-    UnkHandleB_7100354e10 b;
+    UnkHandle_7100354e10 a;
+    UnkHandle_7100354e10 b;
     u32 field_0x10;
     base::math::CVector3D pos;
     u32 field_0x20;
@@ -101,13 +78,6 @@ struct UnkEntry_7100354e10 {
 #undef UNK_COPY_7100354e10
 };
 
-// std::swap's steps, always inlined (the game's copy inlines it despite its size).
-__attribute__((always_inline)) inline void swap(UnkEntry_7100354e10& x, UnkEntry_7100354e10& y) {
-    UnkEntry_7100354e10 t(x);
-    x = y;
-    y = t;
-}
-
 static inline f32 Sign(f32 x) {
     return (f32)((x > 0.0f) - (x < 0.0f));
 }
@@ -115,20 +85,16 @@ static inline f32 Sign(f32 x) {
 struct UnkCmp_7100354e10 {
     base::math::CVector3D pos;
 
-    // Each position is copied with z = 0 before the distance is taken; that keeps the order the
-    // original loads and computes in.
-    f32 DistSq(const base::math::CVector3D& p) const {
-        return (pos.x - p.x) * (pos.x - p.x) + (pos.y - p.y) * (pos.y - p.y) +
-               (pos.z - p.z) * (pos.z - p.z);
-    }
     bool operator()(const UnkEntry_7100354e10& a, const UnkEntry_7100354e10& b) const {
         base::math::CVector3D pb = {b.pos.x, b.pos.y, 0.0f};
-        f32 db = DistSq(pb);
+        f32 db = DistanceSq(pos, pb);
         base::math::CVector3D pa = {a.pos.x, a.pos.y, 0.0f};
-        f32 da = DistSq(pa);
+        f32 da = DistanceSq(pos, pa);
         return (s32)Sign(db - da) > 0;
     }
 };
+
+}  // namespace
 
 using E = UnkEntry_7100354e10;
 using C = UnkCmp_7100354e10;
@@ -139,23 +105,17 @@ template unsigned std::__sort5<C&, E*>(E*, E*, E*, E*, E*, C&);
 template bool std::__insertion_sort_incomplete<C&, E*>(E*, E*, C&);
 template void std::__insertion_sort_3<C&, E*>(E*, E*, C&);
 
-// NON_MATCHING(minor): libc++ 9.0.1's std::__sort; the first and last pointers swap registers
-// (x20/x21) and the spilled values take other stack slots. Same behaviour.
+extern "C" {
 void fn_7100354e10(E*, E*, C&)
-    __attribute__((alias("_ZNSt3__16__sortIR17UnkCmp_7100354e10P19UnkEntry_7100354e10EEvT0_S5_T_")));
-// NON_MATCHING(minor): the same operations, but a swap's temporary and handles get other
-// registers, so fewer tails are merged. Same behaviour.
+    __attribute__((alias("_ZNSt3__16__sortIRN12_GLOBAL__N_117UnkCmp_7100354e10EPNS1_19UnkEntry_7100354e10EEEvT0_S6_T_")));
 unsigned fn_71003561c0(E*, E*, E*, C&)
-    __attribute__((alias("_ZNSt3__17__sort3IR17UnkCmp_7100354e10P19UnkEntry_7100354e10EEjT0_S5_S5_T_")));
-// NON_MATCHING(minor): the same operations, but a swap's temporary and handles get other
-// registers, so fewer tails are merged. Same behaviour.
+    __attribute__((alias("_ZNSt3__17__sort3IRN12_GLOBAL__N_117UnkCmp_7100354e10EPNS1_19UnkEntry_7100354e10EEEjT0_S6_S6_T_")));
 unsigned fn_7100356e10(E*, E*, E*, E*, C&)
-    __attribute__((alias("_ZNSt3__17__sort4IR17UnkCmp_7100354e10P19UnkEntry_7100354e10EEjT0_S5_S5_S5_T_")));
-// NON_MATCHING(minor): the same operations, but a swap's temporary and handles get other
-// registers, so fewer tails are merged. Same behaviour.
+    __attribute__((alias("_ZNSt3__17__sort4IRN12_GLOBAL__N_117UnkCmp_7100354e10EPNS1_19UnkEntry_7100354e10EEEjT0_S6_S6_S6_T_")));
 unsigned fn_7100357620(E*, E*, E*, E*, E*, C&)
-    __attribute__((alias("_ZNSt3__17__sort5IR17UnkCmp_7100354e10P19UnkEntry_7100354e10EEjT0_S5_S5_S5_S5_T_")));
+    __attribute__((alias("_ZNSt3__17__sort5IRN12_GLOBAL__N_117UnkCmp_7100354e10EPNS1_19UnkEntry_7100354e10EEEjT0_S6_S6_S6_S6_T_")));
 void fn_71003580d0(E*, E*, C&)
-    __attribute__((alias("_ZNSt3__118__insertion_sort_3IR17UnkCmp_7100354e10P19UnkEntry_7100354e10EEvT0_S5_T_")));
+    __attribute__((alias("_ZNSt3__118__insertion_sort_3IRN12_GLOBAL__N_117UnkCmp_7100354e10EPNS1_19UnkEntry_7100354e10EEEvT0_S6_T_")));
 bool fn_7100358460(E*, E*, C&)
-    __attribute__((alias("_ZNSt3__127__insertion_sort_incompleteIR17UnkCmp_7100354e10P19UnkEntry_7100354e10EEbT0_S5_T_")));
+    __attribute__((alias("_ZNSt3__127__insertion_sort_incompleteIRN12_GLOBAL__N_117UnkCmp_7100354e10EPNS1_19UnkEntry_7100354e10EEEbT0_S6_T_")));
+}

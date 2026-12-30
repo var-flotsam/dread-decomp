@@ -529,7 +529,7 @@ u32 fn_71008c6bcc(UnkDemolitionLife_l8c6bcc* self, DamageRequest* hit) {
                             if (node && NameHas_l8c6bcc(node->name, g_unk_7172730d30.material))
                                 fn_7100926874(self->owner->material_fx, UnkMaterialKey_l8c6bcc(j), 0,
                                               CVector4D{0.0f, 0.0f, 0.0f, 0.8f}, CVector4D{0.0f, 0.0f, 0.0f, 0.0f}, 1,
-                                              0, 0.6f);
+                                              0.6f, 0);
                         }
                         UnkDemolitionResource_l8c6bcc* resource = data->resource;
                         Matrix44 bone;

@@ -499,7 +499,7 @@ void fn_7101156238(UnkFXComponent_ovb51* self, UnkFXMessage_ovb51* msg) {
         return;
     u64 hash = HashOf(msg->param);
     u32 n = msg->field_0x20;
-    fn_71001c3040(effect->model, hash, n, values, 1, msg->field_0x3c);
+    fn_71001c3040(effect->model, hash, n, values, msg->field_0x3c, 1);
 }
 
 // Shows one part of a named effect's model, picked at random, and hides the others.

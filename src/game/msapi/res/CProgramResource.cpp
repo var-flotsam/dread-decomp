@@ -22,11 +22,9 @@ static_assert(__builtin_offsetof(UnkProgramResource, variants) == 0x1290, "UnkPr
 
 // The variant for `key`: the last entry with that key, searched down to the second; the first
 // entry otherwise.
-// NON_MATCHING(minor): register allocation; the original keeps the next index (i - 1) live and
-// rebuilds the index from it at the exit (one more add, and the entry size materialised again).
 u32 fn_71001b0f24(const UnkProgramResource* self, s32 key) {
     for (u32 i = self->variant_count - 1; i < self->variant_count; --i)
-        if (i == 0 || self->variants[i].key == key)
+        if ((i == 0) | (self->variants[i].key == key))
             return self->variants[i].variant;
     return self->default_variant;
 }

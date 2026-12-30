@@ -83,7 +83,7 @@ void fn_7100a0610c(UnkReturnAreaSmartObject_ovb0123* self, f32 time, u32 which, 
         fn_71001c28f8(*slots, key, 1, &color, 1);
         fade = self->fade_off;
     }
-    fn_71001c3040(*slots, key, 0, fade, 1, time);
+    fn_71001c3040(*slots, key, 0, fade, time, 1);
 }
 
 // While the component is busy (vf_0x188) and the +0x18e8 glow is full, fades it out over 2.5.
