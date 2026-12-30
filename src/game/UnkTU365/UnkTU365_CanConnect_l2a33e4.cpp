@@ -226,8 +226,8 @@ bool fn_71002a33e4(void* self, const UnkCorner_l297468* corner_a, const UnkCorne
     {
         UnkPortal_l2a33e4 portal(a->outline, a->edge, b->outline, b->edge);
         for (UnkPortalNode_l2a33e4* node = portals->head; node; node = node->next) {
-            if (fn_71002a554c(reinterpret_cast<const UnkNavPortal_l2a554c*>(&node->portal),
-                              reinterpret_cast<const UnkNavPortal_l2a554c*>(&portal)))
+            if (fn_71002a554c(reinterpret_cast<const UnkEdgePair_l2a554c*>(&node->portal),
+                              reinterpret_cast<const UnkEdgePair_l2a554c*>(&portal)))
                 return false;
         }
         if (fn_71002a3dbc(UnkNoArg(), reinterpret_cast<UnkEdgeCursor_b0228*>(&portal),
