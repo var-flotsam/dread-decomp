@@ -13,11 +13,6 @@ static inline UnkObjB_b189* ObjectOf(const UnkObjBRef_7100ee29a0* node) {
     return node ? node->object : nullptr;
 }
 
-struct UnkSubArea_lee29a0 {
-    u8 pad_0x0[0x105];
-    bool loaded;  // 0x105
-};
-
 struct UnkAreaObject_lee29a0;
 struct UnkNamedObject_lee29a0;
 
@@ -29,9 +24,9 @@ UnkAreaObject_lee29a0* fn_7100ee29a0(UnkSubAreaMgr_b190* self, const base::math:
         auto* object = static_cast<UnkObjB_7100ee29a0*>(named);
         u32 flags = object->vf_0x58();
         if (named != reinterpret_cast<const UnkObjB_b189*>(skipped) && (flags & mask) && object->Contains(point)) {
-            auto* area = reinterpret_cast<UnkSubArea_lee29a0*>(
+            auto* area = reinterpret_cast<UnkSubArea*>(
                 fn_7100ee2aa0(self, &object->field_0x20));
-            if (area && !area->loaded)
+            if (area && !area->field_0x105)
                 best = object;
         }
     }
