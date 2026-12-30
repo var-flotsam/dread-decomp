@@ -6,13 +6,14 @@
 #include <string.h>
 
 #include "../../game_aca57c/UnkBufferString.h"
-#include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "game/UnkTU2566.h"
-#include "types.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkTU2566.h"
+#include "game/UnkVec2.h"
+#include "types.h"
 
+using base::global::CRntString;
 using base::global::CStrId;
 
 // As src/game/CMinimapManager/CTunableMinimapManager_Reserve118_b49.cpp and
@@ -24,54 +25,56 @@ void fn_7100eae77c(UnkRecord118Table* self);
 
 namespace {
 
-// A string copied by fn_710007ea60.
-struct UnkCopiedString_leae540 {
-    base::UnkNamedEntry entry;
-
-    UnkCopiedString_leae540(const UnkCopiedString_leae540& other) { CRntString_CopyConstruct(&entry, &other.entry); }
+struct UnkBounds_leae540 {
+    UnkVec2 min;
+    UnkVec2 max;
 };
 
-struct UnkWords5_leae540 {
-    u32 field_0x0[5];
+// The values a curve runs between and how long it takes.
+struct UnkCurveRange_leae540 {
+    f32 off_value;
+    f32 on_value;
+    f32 duration;
 };
-struct UnkWords3_leae540 {
-    u32 field_0x0[3];
+
+// A curve's settings: its range and how it is shaped.
+struct UnkCurveSettings_leae540 {
+    UnkCurveRange_leae540 range;
+    UnkBufferString<0x20, g_unk_7101a1b5a0> modifiers;  // 0x10
+    u32 mode;                                           // 0x78
 };
-struct UnkHalves3_leae540 {
-    u16 field_0x0[3];
+
+// UnkTimedCurve's layout, with its string whole.
+struct UnkCurve_leae540 {
+    f32 start;
+    f32 field_0x4;
+    f32 duration;
+    f32 delta;
+    f32 time;
+    alignas(8) CRntString modifiers;  // 0x18
+    f32 end;                          // 0x48
 };
+
+// A curve that runs between an off and an on value (as fn_7100eb7358 drives it).
+struct UnkModifier_leae540 {
+    UnkCurve_leae540 curve;
+    UnkCurveSettings_leae540 settings;  // 0x50
+    f32 value;                          // 0xd0
+    bool forward;                       // 0xd4
+    bool on;                            // 0xd5
+};
+static_assert(sizeof(UnkModifier_leae540) == 0xd8, "UnkModifier_leae540 layout");
 
 struct UnkRecord118_leae540 {
-    u64 field_0x0;
+    u32 field_0x0;
+    s32 field_0x4;
     CStrId field_0x8;
     CStrId field_0x10;
     CStrId field_0x18;
     u32 field_0x20;
-    u32 field_0x24;
-    u32 field_0x28;
-    u32 field_0x2c;
-    u32 field_0x30;
-    u32 field_0x34;
-    u32 field_0x38;
-    u32 unk_0x3c;
-    UnkWords5_leae540 field_0x40;
-    u32 unk_0x54;
-    UnkCopiedString_leae540 field_0x58;
-    u32 field_0x88;
-    u32 unk_0x8c;
-    UnkWords3_leae540 field_0x90;
-    UnkBufferString<0x20, g_unk_7101a1b5a0> field_0xa0;
-    u32 field_0x108;
-    u32 unk_0x10c;
-    UnkHalves3_leae540 field_0x110;
-
-    UnkRecord118_leae540(const UnkRecord118_leae540& other)
-        : field_0x0(other.field_0x0), field_0x8(other.field_0x8), field_0x10(other.field_0x10),
-          field_0x18(other.field_0x18), field_0x20(other.field_0x20), field_0x24(other.field_0x24),
-          field_0x28(other.field_0x28), field_0x2c(other.field_0x2c), field_0x30(other.field_0x30),
-          field_0x34(other.field_0x34), field_0x38(other.field_0x38), field_0x40(other.field_0x40),
-          field_0x58(other.field_0x58), field_0x88(other.field_0x88), field_0x90(other.field_0x90),
-          field_0xa0(other.field_0xa0), field_0x108(other.field_0x108), field_0x110(other.field_0x110) {}
+    UnkVec2 field_0x24;
+    UnkBounds_leae540 bounds;   // 0x2c
+    UnkModifier_leae540 field_0x40;
 };
 static_assert(sizeof(UnkRecord118_leae540) == 0x118, "UnkRecord118_leae540 layout");
 
@@ -85,7 +88,6 @@ struct UnkKeyed118_leae540 {
     u32 capacity;
 };
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 UnkKeyed118_leae540* fn_7100eae540(UnkKeyed118_leae540* self, const UnkKeyed118_leae540* other) {
     if (self == other)
         return self;
