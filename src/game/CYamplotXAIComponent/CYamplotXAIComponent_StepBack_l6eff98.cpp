@@ -115,6 +115,10 @@ static inline UnkYamplotPolygonShape_l6eff98* AsPolygons_l6eff98(UnkYamplotShape
     return shape->GetKind() == 0x10 ? static_cast<UnkYamplotPolygonShape_l6eff98*>(shape) : nullptr;
 }
 
+// The actions of each side, by the step's length.
+static const u64 s_actions_a_l6eff98[3] asm("g_unk_710164a878") = {0x4238236fad090a8e, 0xf2363575070aac60, 0xeacdeb01ece85851};
+static const u64 s_actions_b_l6eff98[3] asm("g_unk_710164a890") = {0xa76c5a129aa91000, 0xbca413863f42dc58, 0xad9215f288161046};
+
 void fn_71006eff98(UnkYamplotXAI_l6eff98* self) {
     fn_71010c424c(reinterpret_cast<UnkParent*>(self));
     UnkYamplotStep_l6eff98& step = self->step;
@@ -230,35 +234,17 @@ void fn_71006eff98(UnkYamplotXAI_l6eff98* self) {
     u64 action;
     switch (step.side) {
     case 0:
-        switch (step.length) {
-        case STEP_SHORT:
-            action = 0x4238236fad090a8e;
+        if (static_cast<u32>(step.length) <= STEP_LONG) {
+            action = s_actions_a_l6eff98[static_cast<s32>(step.length)];
             break;
-        case STEP_MEDIUM:
-            action = 0xf2363575070aac60;
-            break;
-        case STEP_LONG:
-            action = 0xeacdeb01ece85851;
-            break;
-        default:
-            return;
         }
-        break;
+        return;
     case 1:
-        switch (step.length) {
-        case STEP_SHORT:
-            action = 0xa76c5a129aa91000;
+        if (static_cast<u32>(step.length) <= STEP_LONG) {
+            action = s_actions_b_l6eff98[static_cast<s32>(step.length)];
             break;
-        case STEP_MEDIUM:
-            action = 0xbca413863f42dc58;
-            break;
-        case STEP_LONG:
-            action = 0xad9215f288161046;
-            break;
-        default:
-            return;
         }
-        break;
+        return;
     default:
         return;
     }

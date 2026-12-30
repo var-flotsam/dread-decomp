@@ -100,7 +100,7 @@ static_assert(__builtin_offsetof(UnkMusicState_lfd0398, delayed_state) == 0xb68,
 
 void fn_7100fd0398(UnkMusicState_lfd0398* self, f32 dt) {
     UnkGui_lfd0398* gui =
-        static_cast<UnkGui_lfd0398*>(fn_7100deab70(g_unk_7101d47310, CRntString("INGAME")));
+        reinterpret_cast<UnkGui_lfd0398*>(fn_7100deab70(g_unk_7101d47310, CRntString("INGAME")));
     if (gui->field_0x260 == 0 && self->timer >= 0.0f && self->delay >= 0.0f && self->delayed_state != 0) {
         u32 id = self->delayed_state;
         self->timer += dt;

@@ -57,7 +57,8 @@ void fn_710051857c(UnkEmmySearchingAction_b0068* self);
 void fn_7100518684(UnkEmmySearchingAction_l518684* self);
 void fn_7100518abc(UnkEmmySearchingAction_l518abc* self);
 void fn_7100519048(UnkEmmySearchingAction_l519048* self);
-s32 fn_71005193a0(UnkEmmySearchingAction_b0068* self, bool a, bool b);
+struct UnkEmmySearchingAction_l5193a0;
+s32 fn_71005193a0(UnkEmmySearchingAction_l5193a0* self, bool wait, u32 index);
 void fn_710051d460(void* context);
 
 struct UnkEmmyAI2_b62a3;
@@ -74,9 +75,9 @@ bool fn_710054a798(UnkEmmyAI_l54a798* self, f32 radius);
 bool fn_710054b06c(UnkEmmyNearAI_A3_b64* self, const CVector2D* point, f32 radius);
 bool fn_710054b120(UnkSelf_54b2b0* self, void* a1);
 bool fn_710054abf4(void*);
-void* fn_710054abc4(void* ai, UnkActor* target);
-bool fn_710054b200(void* ai, const CVector2D* point);
-void fn_71005472d0(void* ai);
+struct UnkEmmyAI_l515904;
+bool fn_710054b200(UnkEmmyAI_l515904* ai, const base::math::CVector2D* position);
+void fn_71005472d0(UnkEmmyAI_l515904* ai);
 void fn_710055152c(void* ai);
 void fn_71005553a8(char* self, bool refresh);
 bool fn_7100572908(UnkPulse_7100572908* self, UnkBvhCollider* collider, const bool* check);
@@ -483,7 +484,8 @@ s32 fn_7100517604(UnkSearchingAction_l517604* self, f32 dt) {
     self->noticed = false;
     UnkEmmyAI_l517604* ai = CastTo_l517604<fn_710053b934>(static_cast<UnkEmmyAI_l517604*>(self->actor->field_0x240));
     UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->actor->field_0x220);
-    if (ai->field_0x14c3c > reinterpret_cast<const UnkSearchTunable_l517604*>(&g_tunable_emmy_ai_component)->field_0x60 &&
+    if (ai->field_0x14c3c >
+            reinterpret_cast<const UnkSearchTunable_l517604*>(&g_tunable_emmy_ai_component)->field_0x60 &&
         ai->target.state != 0 &&
         !CEmmySearchingAction_ShouldDeferSearchStart(reinterpret_cast<UnkEmmySearchingAction_A3_b67*>(self))) {
         fn_7100541de4(reinterpret_cast<UnkEmmyActor_b55*>(ai));
@@ -494,7 +496,7 @@ s32 fn_7100517604(UnkSearchingAction_l517604* self, f32 dt) {
 
     const bool saw = self->sees;
     if (UnkActor* target = fn_7100d7c990(self->actor)) {
-        void* collider = fn_710054abc4(ai, target);
+        void* collider = fn_710054abc4(reinterpret_cast<char*>(ai), target);
         if (collider) {
             if (!ai->IsHeld() && fn_710054b120(reinterpret_cast<UnkSelf_54b2b0*>(ai), collider)) {
                 self->sees = true;
@@ -506,8 +508,9 @@ s32 fn_7100517604(UnkSearchingAction_l517604* self, f32 dt) {
                     CVector3D position = PositionOf_l517604(target);
                     fn_710007b430(&at, &position);
                 }
-                fn_7100547428(reinterpret_cast<UnkEmmyActor_b55*>(ai), fn_710054b200(ai, &at) ? 2 : 1, target, false);
-                fn_71005472d0(ai);
+                fn_7100547428(reinterpret_cast<UnkEmmyActor_b55*>(ai),
+                              fn_710054b200(reinterpret_cast<UnkEmmyAI_l515904*>(ai), &at) ? 2 : 1, target, false);
+                fn_71005472d0(reinterpret_cast<UnkEmmyAI_l515904*>(ai));
             } else {
                 bool check = false;
                 if (fn_710054aa5c(reinterpret_cast<UnkEmmyAI2_b62a3*>(ai)) &&
@@ -526,7 +529,7 @@ s32 fn_7100517604(UnkSearchingAction_l517604* self, f32 dt) {
                 }
             }
         }
-        if (saw != true && self->sees && ai->field_0x27720 && ai->field_0x29eec == 0)
+        if (self->sees && saw != true && ai->field_0x27720 && ai->field_0x29eec == 0)
             fn_710055152c(ai);
 
         switch (ai->target.state) {
@@ -601,12 +604,16 @@ s32 fn_7100517604(UnkSearchingAction_l517604* self, f32 dt) {
                                         goal.Assign(&movement->target);
                                     if (movement->has_target && goal.field_0x2 != -1 && goal.field_0x1e != -1 &&
                                         !fn_7100df5740(g_unk_7101d47310)) {
-                                        CVector2D at;
-                                        CVector3D position = PositionOf_l517604(target);
-                                        fn_710007b430(&at, &position);
-                                        f32 fx = ai->target.pos.x - at.x;
-                                        f32 fy = ai->target.pos.y - at.y;
-                                        if (fx * fx + fy * fy > 10000.0f)
+                                        f32 moved;
+                                        {
+                                            CVector2D at;
+                                            CVector3D position = PositionOf_l517604(target);
+                                            fn_710007b430(&at, &position);
+                                            f32 fx = ai->target.pos.x - at.x;
+                                            f32 fy = ai->target.pos.y - at.y;
+                                            moved = fx * fx + fy * fy;
+                                        }
+                                        if (moved > 10000.0f)
                                             arrived = goal.Contains(last.cell, last.side) ? 1 : 0;
                                     }
                                 }
@@ -667,7 +674,7 @@ s32 fn_7100517604(UnkSearchingAction_l517604* self, f32 dt) {
         self->waiting = false;
     }
     if (self->result == 2 && fn_71010cc3a4(self->actor->field_0x218) != 4)
-        self->result = fn_71005193a0(self->Action(), true, false);
+        self->result = fn_71005193a0(reinterpret_cast<UnkEmmySearchingAction_l5193a0*>(self), true, 0);
     self->time += dt;
     return 2;
 }
