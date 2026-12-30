@@ -14,6 +14,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkContactShape_ovb0048.h"
 #include "game/UnkContact_ovb0048.h"
@@ -354,11 +355,6 @@ struct UnkMoveAnim_ovb0048 {
     UnkMotions_ovb0048 motions;  // 0x108
 };
 
-struct UnkMoveOwner3_ovb0048 {
-    u8 pad_0x0[0x220];
-    UnkMoveAnim_ovb0048* animation;  // 0x220
-};
-
 struct UnkMovement3_ovb0048 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -434,11 +430,11 @@ struct UnkMovement3_ovb0048 {
     virtual void vf_0x238(UnkMotions_ovb0048* motions, void* a, void* b, void* c);
     virtual void vf_0x240(UnkMotions_ovb0048* motions, void* a, f32 t, void* d, void* e);
     u8 pad_0x8[0x28];
-    UnkMoveOwner3_ovb0048* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 void fn_71010d1e88(UnkMovement3_ovb0048* self, void* a, void* b, f32 t, void* c, void* d, void* e) {
-    UnkMotions_ovb0048* motions = &self->owner->animation->motions;
+    UnkMotions_ovb0048* motions = &static_cast<UnkMoveAnim_ovb0048*>(self->owner->field_0x220)->motions;
     self->vf_0x238(motions, a, b, c);
     self->vf_0x240(motions, a, t, d, e);
     fn_71010d1f1c(motions);
@@ -457,11 +453,6 @@ struct UnkFoundSide_ovb0048 {
     f32 side;
 };
 
-struct UnkFoundEntity_ovb0048 {
-    u8 pad_0x0[0x1f0];
-    UnkFoundSide_ovb0048* field_0x1f0;
-};
-
 struct UnkObj_71010d3508;
 
 struct UnkMovementSide_ovb0048 {
@@ -474,7 +465,7 @@ struct UnkMovementSide_ovb0048 {
 bool CMovementComponent_HasOppositeSignToNamedEntity(UnkObj_71010d3508* obj, const CRntString& name) {
     UnkMovementSide_ovb0048* self = reinterpret_cast<UnkMovementSide_ovb0048*>(obj);
     UnkGameManager* manager = g_unk_7101d47310;
-    UnkFoundEntity_ovb0048* entity;
+    UnkActor* entity;
     u64 key;
     alignas(8) u32 flags;
     {
@@ -482,11 +473,11 @@ bool CMovementComponent_HasOppositeSignToNamedEntity(UnkObj_71010d3508* obj, con
         u32 flags_value = g_unk_71727bebb8;
         key = reinterpret_cast<UnkNameData_ovb0048*>(built.data)->hash;
         flags = flags_value;
-        entity = reinterpret_cast<UnkFoundEntity_ovb0048*>(fn_7100debbc8(manager, &key, &flags));
+        entity = reinterpret_cast<UnkActor*>(fn_7100debbc8(manager, &key, &flags));
     }
     if (!entity || !entity->field_0x1f0)
         return false;
-    f32 side = entity->field_0x1f0->side;
+    f32 side = static_cast<UnkFoundSide_ovb0048*>(entity->field_0x1f0)->side;
     if (side > 0.0f && self->side < 0.0f)
         return true;
     if (side < 0.0f)

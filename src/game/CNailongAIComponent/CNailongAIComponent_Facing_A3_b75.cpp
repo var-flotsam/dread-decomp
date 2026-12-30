@@ -2,6 +2,7 @@
 // (swapped by the sign of the movement object's (+0x1f0) vector, past +-0.001).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkKraidCreatureVec.h"
 #include "game/UnkMovementComponentSlots.h"
 #include "types.h"
@@ -10,16 +11,9 @@
 // As src/game/CShakernautAIComponent/CShakernautAIComponent_Flip_b53.cpp declares them.
 struct UnkShakernautCtrl_b53;
 
-struct UnkNailongOwner_A3_b75 {
-    u8 pad_0x0[0x1f0];
-    CMovementComponent* mover;  // 0x1f0
-    u8 pad_0x1f8[0x220 - 0x1f8];
-    UnkShakernautCtrl_b53* ctrl;  // 0x220
-};
-
 struct UnkNailongAI_A3_b75 {
     u8 pad_0x0[0x30];
-    UnkNailongOwner_A3_b75* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x1483c - 0x38];
     u32 side;  // 0x1483c
 };
@@ -30,9 +24,9 @@ void fn_7100620ba0(UnkNailongAI_A3_b75* self) {
     goto start;
     UnkShakernautId_b53 a1;
 start:
-    UnkNailongOwner_A3_b75* owner = self->owner;
-    UnkShakernautCtrl_b53* ctrl = owner->ctrl;
-    CMovementComponent* mover = owner->mover;
+    UnkActor* owner = self->owner;
+    UnkShakernautCtrl_b53* ctrl = static_cast<UnkShakernautCtrl_b53*>(owner->field_0x220);
+    CMovementComponent* mover = static_cast<CMovementComponent*>(owner->field_0x1f0);
     if (!ctrl || !mover)
         return;
     f32 x;

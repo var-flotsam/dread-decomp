@@ -4,6 +4,7 @@
 // (fn_7100146c50).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFXComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU134.h"
 #include "types.h"
 
@@ -14,11 +15,6 @@ struct UnkMissilePart {
     u8 field_0xb;
 };
 
-struct UnkMissileOwner {
-    u8 pad_0x0[0x280];
-    UnkWorld* field_0x280;
-};
-
 struct UnkMissileDef {
     u8 pad_0x0[0x30];
     u64 field_0x30;
@@ -26,7 +22,7 @@ struct UnkMissileDef {
 
 struct UnkMissileMovement {
     u8 pad_0x0[0x30];
-    UnkMissileOwner* field_0x30;
+    UnkActor* field_0x30;
     u8 pad_0x38[0x3fc - 0x38];
     u32 field_0x3fc;
     u8 pad_0x400[0x4d8 - 0x400];
@@ -39,8 +35,8 @@ struct UnkObject;
 
 void fn_7100abaee8(UnkMissileMovement* self) {
     bool active = (self->field_0x3fc & 0x8000400) != 0;
-    fn_710114fe8c(self->field_0x30->field_0x280, 0x07133f93f7cc2a9cull, active, 1);
-    UnkWorld* world = self->field_0x30->field_0x280;
+    fn_710114fe8c(static_cast<UnkWorld*>(self->field_0x30->field_0x280), 0x07133f93f7cc2a9cull, active, 1);
+    UnkWorld* world = static_cast<UnkWorld*>(self->field_0x30->field_0x280);
     if (UnkMissilePart* part = reinterpret_cast<UnkMissilePart*>(fn_7101152b90(world, self->field_0x5d8->field_0x30))) {
         if (fn_710114e668(reinterpret_cast<UnkObject*>(world), part->field_0xb))
             fn_7100146c50(part, 0, self->field_0x4d8, 1);

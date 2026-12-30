@@ -6,6 +6,7 @@
 
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 using base::reflection::CClass;
@@ -38,11 +39,6 @@ struct UnkNailongAI_l6218f4 {
 };
 static_assert(__builtin_offsetof(UnkNailongAI_l6218f4, other_def) == 0x14780, "layout");
 
-struct UnkNailongOwner_l6218f4 {
-    u8 pad_0x0[0x240];
-    UnkNailongAI_l6218f4* ai;  // 0x240
-};
-
 struct UnkNailongTimer_l6218f4 {
     f32 elapsed;  // 0x0
     u8 pad_0x4[0x7c];
@@ -58,7 +54,7 @@ struct UnkNailongTimer_l6218f4 {
 
 struct UnkNailongAIComponent_l6218f4 {
     u8 pad_0x0[0x30];
-    UnkNailongOwner_l6218f4* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14690];
     u8 attack[0x178];  // 0x146c8
     UnkNailongTimer_l6218f4 timer;  // 0x14840
@@ -76,7 +72,7 @@ static inline UnkNailongAI_l6218f4* AsNailong(UnkNailongAI_l6218f4* ai) {
 
 void fn_71006218f4(UnkNailongAIComponent_l6218f4* self, void* which) {
     fn_7101106490(reinterpret_cast<UnkShakernautAI_b64a4*>(self), which);
-    UnkNailongAI_l6218f4* ai = AsNailong(self->owner->ai);
+    UnkNailongAI_l6218f4* ai = AsNailong(static_cast<UnkNailongAI_l6218f4*>(self->owner->field_0x240));
     if (which != self->attack)
         self->timer.Restart(ai->other_def->max_delay, ai->other_def->min_delay);
     else

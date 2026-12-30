@@ -9,6 +9,7 @@
 #include "game/CInventoryComponent.h"
 #include "game/CPlayerLifeComponent.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
+#include "game/UnkActor.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -53,14 +54,9 @@ struct UnkTeamManager_l166c6c {
     UnkTeamTarget_l166c6c* target;  // 0x100
 };
 
-struct UnkLifeOwner_l166c6c {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;  // 0x270
-};
-
 struct UnkPlayerLife_l166c6c {
     u8 pad_0x0[0x30];
-    UnkLifeOwner_l166c6c* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x50 - 0x38];
     f32 max_life;  // 0x50
 };
@@ -226,7 +222,7 @@ u32 fn_7101166c6c(UnkGrabLife_A2_b71* life, UnkGrabRequest_A2_b71* damage_reques
     }
 
     u32 result = 0;
-    if (UnkInventory* inventory = self->owner->inventory) {
+    if (UnkInventory* inventory = self->owner->field_0x270) {
         if (fn_71011428bc(inventory, ItemId(g_unk_717275a458))) {  // ITEM_GRAVITY_SUIT
             result = request->flags & 0x12 ? 6 : 0;
             if (request->suit_reduces)

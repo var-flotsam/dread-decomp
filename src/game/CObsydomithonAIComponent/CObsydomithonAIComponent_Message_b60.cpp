@@ -36,15 +36,6 @@ struct UnkObsydomithonState_b60a4 {
     s32 state;
 };
 
-struct UnkObsydomithonOwner_b60a4 {
-    u8 pad_0x0[0x1b8];
-    UnkObsydomithonState_b60a4* field_0x1b8;
-    u8 pad_0x1c0[0x220 - 0x1c0];
-    UnkAnimationComponent* field_0x220;
-    u8 pad_0x228[0x2e8 - 0x228];
-    UnkTimelineComponent* field_0x2e8;
-};
-
 struct UnkObsydomithonListener_b60a4 {
     virtual void vf_0();
     virtual void vf_1();
@@ -68,7 +59,7 @@ struct UnkObsydomithonAttack_b60a4 {
 
 struct UnkObsydomithonAI_b60a4 {
     u8 pad_0x0[0x30];
-    UnkObsydomithonOwner_b60a4* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x146c8 - 0x38];
     UnkObsydomithonAttack_b60a4 field_0x146c8;
     u8 pad_0x14718[0x1475c - 0x14718 - 4];
@@ -99,9 +90,9 @@ u32 fn_710062f9c8(UnkObsydomithonAI_b60a4* self, UnkObsydomithonMessage_b60a4* m
     base::reflection::UnkReflTypeIdArg mask1;
     base::reflection::UnkReflTypeIdArg mask2;
 start:
-    UnkObsydomithonOwner_b60a4* owner = self->owner;
-    UnkTimelineComponent* timeline = owner->field_0x2e8;
-    UnkAnimationComponent* anim = owner->field_0x220;
+    UnkActor* owner = self->owner;
+    UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(owner->field_0x2e8);
+    UnkAnimationComponent* anim = static_cast<UnkAnimationComponent*>(owner->field_0x220);
     if (msg->field_0x8) {
         if (timeline && anim && fn_7101178e6c(reinterpret_cast<UnkTakumakuComponent*>(anim), 0xb))
             SetAll_b60a4(timeline, &g_unk_710164a340, mask1);
@@ -112,7 +103,7 @@ start:
         return result;
     }
     self->field_0x14760 = self->field_0x1475c;
-    if (owner->field_0x1b8 && owner->field_0x1b8->state != 2) {
+    if (owner->field_0x1b8 && static_cast<UnkObsydomithonState_b60a4*>(owner->field_0x1b8)->state != 2) {
         s32 v = self->field_0x146c8.field_0x50;
         if (v != 0 && v != 0x7fffffff)
             fn_710062a268(&self->field_0x146c8, true);

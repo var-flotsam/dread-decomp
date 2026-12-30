@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "game/CAttackComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU127.h"
 #include "game/UnkTU253.h"
 #include "game/UnkTU2702.h"
@@ -24,16 +25,9 @@ struct UnkNailongModel_b46a2 {
     UnkNailongSlots_b46a2* slots;
 };
 
-struct UnkNailongActor_b46a2 {
-    u8 pad_0x0[0x228];
-    UnkNailongModel_b46a2* model;
-    u8 pad_0x230[0x48];
-    void* field_0x278;
-};
-
 struct UnkNailongAI_b46a2 {
     u8 pad_0x0[0x30];
-    UnkNailongActor_b46a2* actor;
+    UnkActor* actor;
     u8 pad_0x38[0x148c8 - 0x38];
     u32 state;
 };
@@ -54,11 +48,14 @@ u32 fn_71006220bc(UnkNailongAI_b46a2* self, UnkNailongMsg_b46a2* msg) {
                 colour.y = 1.0f;
                 colour.z = 1.0f;
                 colour.w = 1.0f;
-                fn_71001c287c(self->actor->model->slots->field_0x138, 0, 1, &colour, 1);
+                fn_71001c287c(static_cast<UnkNailongModel_b46a2*>(self->actor->field_0x228)->slots->field_0x138, 0, 1,
+                              &colour, 1);
                 colour.w = 0.0f;
-                fn_71001436f4(reinterpret_cast<UnkStruct_71001436f4*>(self->actor->model->slots), 1, &colour, 1);
+                fn_71001436f4(reinterpret_cast<UnkStruct_71001436f4*>(
+                                  static_cast<UnkNailongModel_b46a2*>(self->actor->field_0x228)->slots),
+                              1, &colour, 1);
             } else {
-                UnkNailongSlots_b46a2* slots = self->actor->model->slots;
+                UnkNailongSlots_b46a2* slots = static_cast<UnkNailongModel_b46a2*>(self->actor->field_0x228)->slots;
                 CVector4D colour;
                 colour.x = 0.0f;
                 colour.y = 0.0f;
