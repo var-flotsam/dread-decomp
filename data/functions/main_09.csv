@@ -1382,7 +1382,7 @@ address,size,name,name_source,subsystem,status
 0x710093497c,48,fn_710093497c,unknown,game?,O
 0x71009349ac,4,fn_71009349ac,unknown,game?,O
 0x71009349b0,12,fn_71009349b0,unknown,game?,O
-0x71009349bc,3268,fn_71009349bc,unknown,game?,U
+0x71009349bc,3268,fn_71009349bc,unknown,game?,O
 0x7100935680,8,fn_7100935680,unknown,game?,O
 0x7100935688,852,fn_7100935688,unknown,game?,O
 0x71009359dc,116,fn_71009359dc,unknown,game?,O
