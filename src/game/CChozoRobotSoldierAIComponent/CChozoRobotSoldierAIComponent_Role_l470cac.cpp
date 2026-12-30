@@ -2,6 +2,7 @@
 // soldier from the manager's current actor, the attack timers, the other soldiers and the target.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassChozoRobotSoldierAIComponent.h"
+#include "game/IsActor_0x2a0.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkManager_71726af468.h"
@@ -9,14 +10,6 @@
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
-
-// The manager's view this function needs: its current actor.
-struct UnkManagerView_l470cac {
-    u8 pad_0x0[0x2a0];
-    UnkActor* actor;
-
-    bool IsCurrent(const UnkActor* other) const { return actor == other; }
-};
 
 struct UnkRobotSoldierAI_l470cac {
     u8 pad_0x0[0x30];
@@ -55,7 +48,7 @@ static inline UnkManager_71726af468* Manager_l470cac() {
 
 // Whether the manager's current actor is this soldier's.
 static inline bool IsCurrent(UnkRobotSoldierAI_l470cac* self) {
-    return reinterpret_cast<UnkManagerView_l470cac*>(Manager_l470cac())->IsCurrent(self->owner);
+    return IsActor_0x2a0(Manager_l470cac(), self->owner);
 }
 
 static inline bool TargetIsBusy(UnkActor* target) {

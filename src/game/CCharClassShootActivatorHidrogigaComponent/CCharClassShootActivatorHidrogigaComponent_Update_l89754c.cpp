@@ -2,8 +2,6 @@
 // cooldown has passed, fades a value, tints the model by the charge and, for a pending shot, restarts the owner's
 // AI and sends the linked part to state 2.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include <atomic>
-
 #include "../UnkSmRequest_A5_b73.h"
 #include "base/CountedRef.h"
 #include "base/UnkDestructors.h"
@@ -15,6 +13,7 @@
 #include "game/CTeamManager/CTunableTeamManager.h"
 #include "game/CWaterTriggerChangeComponent.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkCountedObject_7100774318.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTU883.h"
 #include "game/UnkWaterTriggerChange_la68480.h"
@@ -33,13 +32,6 @@ char* fn_7100a6777c(char* p0);
 struct UnkSteamJetParts_b49;
 struct UnkSteamJetPart_b49;
 
-// The object a link refers to, while it lives; other threads may clear it.
-struct UnkLinked_l89754c : base::RefCounted {
-    std::atomic<u64> object;  // 0x10
-
-    u64 Object() const { return object.load(std::memory_order_relaxed); }
-};
-
 // A lazily resolved link: while the state is 1 the source is looked up into the handle.
 struct UnkLazyLink_l89754c {
     u8 source[0x28];
@@ -56,9 +48,9 @@ struct UnkLazyLink_l89754c {
             state = 2;
         }
     }
-    const UnkLinked_l89754c* Linked() {
+    const UnkCountedObject_7100774318<void>* Linked() {
         Resolve();
-        return static_cast<const UnkLinked_l89754c*>(handle.ptr);
+        return static_cast<const UnkCountedObject_7100774318<void>*>(handle.ptr);
     }
 };
 
@@ -176,9 +168,9 @@ static inline void Restart(UnkWaterTriggerChange_la68480* owner_ai, UnkHydrogiga
 }
 
 static inline void StopTargetAttack(UnkHydrogigaShooter_l89754c* self) {
-    const UnkLinked_l89754c* target = self->target.Linked();
-    if (target && target->Object()) {
-        if (char* target_ai = fn_71005c1008(target->Object()))
+    const UnkCountedObject_7100774318<void>* target = self->target.Linked();
+    if (target && target->Get()) {
+        if (char* target_ai = fn_71005c1008(reinterpret_cast<u64>(target->Get())))
             fn_7100a6777c(target_ai);
     }
 }
@@ -271,10 +263,10 @@ void fn_710089754c(UnkHydrogigaShooter_l89754c* self, f32 dt) {
             StopTargetAttack(self);
         }
     }
-    const UnkLinked_l89754c* linked = self->part.Linked();
-    if (linked && linked->Object()) {
+    const UnkCountedObject_7100774318<void>* linked = self->part.Linked();
+    if (linked && linked->Get()) {
         if (auto* part = reinterpret_cast<UnkSmOwner_A5_b73<0x40>*>(
-                fn_7100897b0c(reinterpret_cast<void*>(linked->Object()))))
+                fn_7100897b0c(linked->Get())))
             RequestState_A5_b73<4, 5>(&part->machine, 2);
     }
 }

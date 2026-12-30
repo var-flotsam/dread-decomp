@@ -7,6 +7,7 @@
 #include "base/global/CRntStringAssign.h"
 #include "base/global/CStrId.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkObject_71001a080c.h"
 #include "game/UnkTU228.h"
 #include "game/operator_new.h"
 #include "types.h"
@@ -40,22 +41,9 @@ struct UnkResKeySlot_l19ffe8 {
 };
 static_assert(sizeof(UnkResKeySlot_l19ffe8) == sizeof(UnkResKey), "UnkResKeySlot_l19ffe8 layout");
 
-struct UnkDecalSourceBase_l19ffe8 {
-    virtual void vf_0x0();
-    u8 pad_0x8[0x18];
-};
-struct UnkDecalSourceUser_l19ffe8 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual s32 vf_0x20();
-};
-struct UnkDecalSource_l19ffe8 : UnkDecalSourceBase_l19ffe8, UnkDecalSourceUser_l19ffe8 {};
-
 struct UnkDecalMaterial_l19ffe8 {
     u8 pad_0x0[0x390];
-    UnkDecalSource_l19ffe8* source;  // 0x390
+    UnkObject_71001a080c* source;  // 0x390
 };
 
 struct UnkDecalMgr_l19ffe8 {

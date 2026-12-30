@@ -6,6 +6,7 @@
 
 #include "base/UnkCountedArray.h"
 #include "base/math/CVector.h"
+#include "game/UnkNavEdgeRecord.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU367.h"
@@ -36,14 +37,6 @@ struct UnkTreeQuery_l27a92c {
     UnkTreeQuery_l27a92c(const UnkNavMeshBox& box, bool all_, u32 flags_, UnkNavMesh* mesh_, void* result_)
         : min_x(box.min.x), min_y(box.min.y), max_x(box.max.x), max_y(box.max.y), all(all_), flags(flags_),
           mesh(mesh_), result(result_) {}
-};
-
-// An edge record: the cell on the other side and that cell's side (0xff: none).
-struct UnkEdge_l27a92c {
-    u8 index;
-    u8 pad_0x1;
-    u16 neighbour;
-    u8 neighbour_side;
 };
 
 // A list of cell ids over byte storage.
@@ -127,9 +120,10 @@ bool fn_710027a92c(UnkNavMesh* self, const UnkNavMeshBox* box, u32 flags, bool a
                 UnkNavMeshCell* cell = &mesh->cells[id].cell;
                 u8 sides = SideCount_710027a92c(cell);
                 for (u8 side = 0; side < sides; ++side) {
-                    const UnkEdge_l27a92c* edge =
-                        reinterpret_cast<const UnkEdge_l27a92c*>(fn_71002afbe4(cell, &side));
-                    if (edge->neighbour != 0xffff && edge->neighbour_side != 0xff &&
+                    // The cell on the other side and that cell's side (0xff: none).
+                    const UnkNavEdgeRecord* edge =
+                        reinterpret_cast<const UnkNavEdgeRecord*>(fn_71002afbe4(cell, &side));
+                    if (edge->neighbour != 0xffff && edge->field_0x4 != 0xff &&
                         !found->Contains(edge->neighbour) && !pending.Contains(edge->neighbour) &&
                         Accepts_710027a92c(self, box, &mesh->cells[edge->neighbour].cell, flags, all))
                         pending.Push(edge->neighbour);

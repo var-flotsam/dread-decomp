@@ -7,7 +7,7 @@
 
 #include "base/math/CVectorOps.h"
 #include "base/math/IsNear.h"
-#include "base/math/Vector3.h"
+#include "game/UnkAngleBlock_71009fed3c.h"
 #include "game/UnkSegmentHit_ld5b268.h"
 #include "game/UnkTU54.h"
 #include "types.h"
@@ -16,29 +16,8 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
 
-class CShotLaunchConfig;
+struct UnkAngleProblem_l9ff36c;
 struct UnkVariableAngleConfig_ovb0138;
-
-// What this function works out before it tries the two angles.
-struct UnkAngleProblem_l9ff36c {
-    const CShotLaunchConfig* config;
-    base::math::Vector3 angles;  // 0x8
-    f32 min_angle;               // 0x14
-    f32 max_angle;               // 0x18
-    bool clamps;                 // 0x1c
-    f32 speed;                   // 0x20
-    f32 gravity;                 // 0x24
-    base::math::Vector3 origin;  // 0x28
-    base::math::Vector3 target;  // 0x34
-    bool must_hit_player;        // 0x40
-    bool checks_radius;          // 0x41
-    f32 check_radius;            // 0x44
-    f32 max_hit_vertical_speed;  // 0x48
-    f32 a;                       // 0x4c: of a * x * x + b * x + c, where x is the angle's squared cosine
-    f32 b;                       // 0x50
-    bool tries_first;            // 0x54: tries the angle's trajectory before the limits too
-};
-static_assert(__builtin_offsetof(UnkAngleProblem_l9ff36c, tries_first) == 0x54, "layout");
 
 // The angle of one of the equation's roots, whether it is within the limits and whether its trajectory gets there.
 void fn_71009ff36c(const UnkAngleProblem_l9ff36c* problem, f32 root, f32* angle, f32* cosine, bool* in_range,
@@ -92,30 +71,31 @@ bool fn_71009fed3c(UnkVariableAngleConfig_ovb0138* self, const base::math::Vecto
         root = sqrtf(discriminant);
     }
 
-    UnkAngleProblem_l9ff36c problem;
+    UnkAngleBlock_71009fed3c problem;
     problem.config = reinterpret_cast<const CShotLaunchConfig*>(self);
-    problem.angles = *angles;
+    problem.field_0x8 = *angles;
     problem.min_angle = min_angle;
     problem.max_angle = max_angle;
-    problem.clamps = clamps;
-    problem.speed = speed;
-    problem.gravity = gravity;
-    problem.origin = *origin;
-    problem.target = *target;
-    problem.must_hit_player = must_hit_player;
-    problem.checks_radius = checks_radius;
-    problem.check_radius = check_radius;
-    problem.max_hit_vertical_speed = max_hit_vertical_speed;
+    problem.field_0x1c = clamps;
+    problem.field_0x20 = speed;
+    problem.field_0x24 = gravity;
+    problem.field_0x28 = *origin;
+    problem.field_0x34 = *target;
+    problem.field_0x40 = must_hit_player;
+    problem.field_0x41 = checks_radius;
+    problem.field_0x44 = check_radius;
+    problem.field_0x48 = max_hit_vertical_speed;
     problem.a = a;
     problem.b = b;
-    problem.tries_first = false;
+    problem.field_0x54 = false;
     f32 angle = -1.0f;
     f32 cosine = -1.0f;
     bool in_range = false;
     bool reaches = false;
     UnkHit_ld5b268 hit;
     f32 off_middle = FLT_MAX;
-    fn_71009ff36c(&problem, -root, &angle, &cosine, &in_range, &reaches, &hit, &off_middle);
+    fn_71009ff36c(reinterpret_cast<const UnkAngleProblem_l9ff36c*>(&problem), -root, &angle, &cosine, &in_range,
+                  &reaches, &hit, &off_middle);
     bool found = in_range && reaches;
     f32 miss = reaches ? 0.0f : FLT_MAX;
     if (HasObject(hit))
@@ -130,8 +110,8 @@ bool fn_71009fed3c(UnkVariableAngleConfig_ovb0138* self, const base::math::Vecto
         bool other_reaches = false;
         UnkHit_ld5b268 other_hit;
         f32 other_off_middle = FLT_MAX;
-        fn_71009ff36c(&problem, root, &other_angle, &other_cosine, &other_in_range, &other_reaches, &other_hit,
-                      &other_off_middle);
+        fn_71009ff36c(reinterpret_cast<const UnkAngleProblem_l9ff36c*>(&problem), root, &other_angle, &other_cosine,
+                      &other_in_range, &other_reaches, &other_hit, &other_off_middle);
         const bool other_found = other_in_range && other_reaches;
         f32 other_miss = other_reaches ? 0.0f : FLT_MAX;
         if (HasObject(other_hit))

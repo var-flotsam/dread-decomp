@@ -12,38 +12,11 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkParams_7101a22cb8.h"
 #include "game/UnkSplitInsertRequest.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
-
-// The default request: no action, the default time and start, no insert flags and the mask of all timeline
-// layers.
-static inline UnkSplitInsertRequest DefaultRequest_l99506c() {
-    return UnkSplitInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                 base::global::timeline::AllLayers().bits);
-}
-
-// A 64-bit word at a 4-byte aligned offset.
-typedef u64 UnkU64Align4_l99506c __attribute__((aligned(4)));
-
-// CSamusMovementState::CParams (vtable g_unk_7101a22cb8), given the vtable of the state it asks for.
-struct UnkParams_l99506c {
-    void* vtable;
-    UnkSplitInsertRequest request;  // 0x8
-    u32 field_0x38;
-    UnkU64Align4_l99506c field_0x3c;
-    u32 field_0x44;
-
-    explicit UnkParams_l99506c(void* state_vtable)
-        : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10), request(DefaultRequest_l99506c()) {
-        field_0x38 = 3;
-        field_0x3c = 0;
-        field_0x44 = 0;
-        vtable = state_vtable;
-    }
-};
-static_assert(sizeof(UnkParams_l99506c) == 0x48, "layout");
 
 struct UnkSlideEventPart_l99506c {
     u8 pad_0x0[0x14];
@@ -112,7 +85,7 @@ void fn_710099506c(UnkSlideState_l99506c* self, const UnkSlideEvent_l99506c* eve
         self->mode = 2;
         self->start_position = self->owner->Position();
     } else if (fn_710117b348(self->owner->animation, fn_7100c1ae78())) {
-        UnkParams_l99506c params(reinterpret_cast<char*>(g_unk_7101a22d18) + 0x10);
+        UnkParams_7101a22cb8 params(reinterpret_cast<char*>(g_unk_7101a22d18) + 0x10);
         const ActionInsertRequest& request = fn_7100976944(self->movement, false);
         params.request = reinterpret_cast<const UnkSplitInsertRequest&>(request);
         if (params.request.action == -1)

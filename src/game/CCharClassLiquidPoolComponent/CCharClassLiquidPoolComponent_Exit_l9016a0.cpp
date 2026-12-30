@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CCharClassLiquidPoolComponent.h"
 #include "game/CLiquidSimulationComponent.h"
+#include "game/UnkAIComponent_71010ff50c.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkXformNode.h"
@@ -20,7 +21,6 @@ void fn_7100a45cf0(UnkDamageTrigger_b0119* self, void* arg);
 struct UnkLiquidPoolComponent_ovb0075;
 struct UnkLiquidPoolActor_ovb0075;
 struct UnkLiquidPoolMover_ovb0075;
-struct UnkLiquidPoolActorPart_ovb0075;
 
 struct UnkLiquidPoolExit_l9016a0;
 s32 fn_7100f0d5c0(void* list, UnkLiquidPoolExit_l9016a0* self, const base::math::Vector3* pos, s32 kind, u32 param);
@@ -30,15 +30,9 @@ struct UnkLiquidPoolOwner_l9016a0 {
     bool field_0x1b5;
 };
 
-struct UnkLiquidPoolAI_l9016a0 {
-    void** vtable;
-
-    bool vf_0x638() { return reinterpret_cast<bool (*)(UnkLiquidPoolAI_l9016a0*)>(vtable[0x638 / 8])(this); }
-};
-
 struct UnkLiquidPoolActor_l9016a0 {
     u8 pad_0x0[0x240];
-    UnkLiquidPoolAI_l9016a0* ai;  // 0x240
+    UnkAIComponent_71010ff50c* ai;  // 0x240
 };
 
 struct UnkLiquidPoolMover_l9016a0 {
@@ -101,7 +95,7 @@ void fn_71009016a0(UnkLiquidPoolExit_l9016a0* self, UnkLiquidPoolActor_l9016a0* 
         mover->vf_0x2e8(pos, self->vf_0x258(), self->field_0xc08);
         self->SetRatio(&pos->x, 1, true);
         fn_71009014a8(reinterpret_cast<UnkLiquidPoolComponent_ovb0075*>(self), *pos);
-    } else if (UnkLiquidPoolAI_l9016a0* ai = actor->ai) {
+    } else if (UnkAIComponent_71010ff50c* ai = actor->ai) {
         if (ai->vf_0x638())
             fn_71010ff50c(reinterpret_cast<UnkLiquidPoolActorPart_ovb0075*>(ai), true, self->vf_0x258());
     }

@@ -24,6 +24,7 @@
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkModelManager.h"
+#include "game/UnkPoint2D_71003d7c70.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2689.h"
@@ -31,6 +32,7 @@
 #include "game/UnkTU285.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/COBoxShape2D.h"
+#include "game/logic/collision/UnkOBoxShape2D_7100d68324.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -53,26 +55,11 @@ struct UnkAutsniperLaser_l3d7348 {
 };
 static_assert(__builtin_offsetof(UnkAutsniperLaser_l3d7348, origin) == 0x58, "layout");
 
-// A point in the plane, copied component by component.
-struct UnkLaserPoint_l3d7348 {
-    f32 x;
-    f32 y;
-
-    UnkLaserPoint_l3d7348(const UnkLaserPoint_l3d7348& o) : x(o.x), y(o.y) {}
-    // The projection of a point in space.
-    explicit UnkLaserPoint_l3d7348(const Vector3& v) {
-        fn_710007b430(reinterpret_cast<CVector2D*>(this), reinterpret_cast<const CVector3D*>(&v));
-    }
-    UnkLaserPoint_l3d7348& operator=(const UnkLaserPoint_l3d7348& o) {
-        x = o.x;
-        y = o.y;
-        return *this;
-    }
-};
+struct UnkLaserPoint_l3d7348;
 
 // Traces the shot: whether it reaches the target, its direction, and where it ends. The original's unit defines it,
 // so the compiler knows it keeps neither pointer; noescape says so here.
-UnkLaserPoint_l3d7348 fn_71003d7c70(UnkAutsniperLaser_l3d7348* self, bool* __attribute__((noescape)) hit,
+UnkPoint2D_71003d7c70 fn_71003d7c70(UnkAutsniperLaser_l3d7348* self, bool* __attribute__((noescape)) hit,
                                     UnkLaserPoint_l3d7348* __attribute__((noescape)) direction);
 void CAutsniperShootAttack_SendLaserDamageRequest(UnkSniperShoot_A2_b71* self);
 
@@ -120,23 +107,12 @@ static inline const UnkAbility_l3d7348* Shinespark(UnkAbilitySet* abilities) {
 
 // ---- the box around the owner ----
 
-// A rotated shape on the stack.
-struct UnkLaserShape_l3d7348 {
-    void** vtable;
-    u8 body[0xd0];
-
-    UnkLaserShape_l3d7348(const UnkRotatedShapeDesc_a48fe0& desc) {
-        fn_7100d68324(reinterpret_cast<UnkRotatedShape_a48fe0*>(this), &desc);
-    }
-    ~UnkLaserShape_l3d7348() { fn_7100d6845c(reinterpret_cast<UnkRotatedShape_a48fe0*>(this)); }
-};
-
 static inline Vector3 Position(const UnkActor* actor) {
     return Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
 // Describes a square around `center`, turned by `angle`.
-static inline void SetSquare(UnkRotatedShapeDesc_a48fe0& desc, const UnkLaserPoint_l3d7348& center, f32 size,
+static inline void SetSquare(UnkRotatedShapeDesc_a48fe0& desc, const UnkPoint2D_71003d7c70& center, f32 size,
                              f32 angle) {
     desc.center = {center.x, center.y};
     desc.axis_x = {cosf(angle), sinf(angle)};
@@ -226,7 +202,7 @@ static inline UnkFxObject_ovb0041* SpawnEffect(UnkModelManager* manager, const u
     return fx;
 }
 
-static inline f32 Distance(const UnkLaserPoint_l3d7348& a, const UnkLaserPoint_l3d7348& b) {
+static inline f32 Distance(const UnkPoint2D_71003d7c70& a, const UnkPoint2D_71003d7c70& b) {
     f32 dx = a.x - b.x;
     f32 dy = a.y - b.y;
     return sqrtf(dx * dx + dy * dy);
@@ -234,13 +210,13 @@ static inline f32 Distance(const UnkLaserPoint_l3d7348& a, const UnkLaserPoint_l
 
 void fn_71003d7348(UnkSelf_3d69b0* attack) {
     UnkAutsniperLaser_l3d7348* self = reinterpret_cast<UnkAutsniperLaser_l3d7348*>(attack);
-    UnkLaserPoint_l3d7348 direction = reinterpret_cast<const UnkLaserPoint_l3d7348&>(g_unk_7101647780);
+    UnkPoint2D_71003d7c70 direction = reinterpret_cast<const UnkPoint2D_71003d7c70&>(g_unk_7101647780);
     bool hit = false;
-    UnkLaserPoint_l3d7348 end = fn_71003d7c70(self, &hit, &direction);
+    UnkPoint2D_71003d7c70 end = fn_71003d7c70(self, &hit, reinterpret_cast<UnkLaserPoint_l3d7348*>(&direction));
     Vector3 impact;
     f32 distance;
     {
-        UnkLaserPoint_l3d7348 start(self->origin);
+        UnkPoint2D_71003d7c70 start(self->origin);
         impact = Vector3(end.x, end.y, 0.0f);
         distance = Distance(start, end);
     }
@@ -263,10 +239,10 @@ void fn_71003d7348(UnkSelf_3d69b0* attack) {
     if (void* body = fn_71010d7a6c(fn_7100d7c990(self->owner)->field_0x200)) {
         // The target is right in front of the owner: the shot goes along the muzzle.
         UnkRotatedShapeDesc_a48fe0 desc;
-        SetSquare(desc, UnkLaserPoint_l3d7348(Position(self->owner)), 800.0f, 0.0f);
-        UnkLaserShape_l3d7348 shape(desc);
+        SetSquare(desc, UnkPoint2D_71003d7c70(Position(self->owner)), 800.0f, 0.0f);
+        UnkOBoxShape2D_7100d68324 shape(desc);
         UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
-        if (fn_7100d57ca0(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(&shape), shape.body, body, nullptr, 0)) {
+        if (fn_7100d57ca0(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(&shape), shape.field_0x8, body, nullptr, 0)) {
             base::math::Matrix44 muzzle;
             fn_71011735e8(static_cast<UnkEntity*>(self->owner->field_0x228), &g_unk_71016492a8, &muzzle, 0);
             f32 ux = muzzle.m[1];
@@ -282,7 +258,7 @@ void fn_71003d7348(UnkSelf_3d69b0* attack) {
             UnkLaserSegment_l3d7348 segment(from, to);
             UnkLaserQuery_l3d7348 query(CVector3D{self->origin.x, self->origin.y, self->origin.z});
             if (fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
-                end = UnkLaserPoint_l3d7348(query.hit.point);
+                end = UnkPoint2D_71003d7c70(query.hit.point);
                 impact = Vector3(end.x, end.y, 0.0f);
             }
         }

@@ -14,6 +14,7 @@
 #include "base/spatial/UnkPolygon2D.h"
 #include "game/UnkNavRegion.h"
 #include "game/UnkPolygonEdges.h"
+#include "game/UnkRegionArray_l29668c.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU2506.h"
@@ -158,18 +159,7 @@ static inline UnkOutlineSet_l29668c& Set_l29668c(UnkRegionOutlines_l29668c& outl
     return reinterpret_cast<UnkOutlineSet_l29668c&>(outlines.list);
 }
 
-struct UnkRegions_l29668c : base::global::CRntVector<UnkRegion_l29668c> {
-    UnkRegions_l29668c() : base::global::CRntVector<UnkRegion_l29668c>(0xf) {}
-    ~UnkRegions_l29668c() {
-        if (data) {
-            Clear();
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
-
-static inline UnkRegion_l29668c& RegionAt_l29668c(UnkRegions_l29668c& regions, u32 index) {
+static inline UnkRegion_l29668c& RegionAt_l29668c(UnkRegionArray_l29668c& regions, u32 index) {
     return *reinterpret_cast<UnkRegion_l29668c*>(
         fn_71002970ec(reinterpret_cast<UnkNavRegions_ovb0229*>(&regions), index));
 }
@@ -235,7 +225,7 @@ static inline void Checkpoint_l29668c() {
 }
 
 u32 fn_710029668c(UnkNavGenerator_ovb0229* self, UnkPart_l291390* part, UnkPart_l291390* out) {
-    UnkRegions_l29668c regions;
+    UnkRegionArray_l29668c regions;
     fn_7100295d28(UnkNoArg(), part, reinterpret_cast<UnkNavRegions_ovb0229*>(&regions));
     Checkpoint_l29668c();
     base::global::CRntVector<CVector2D> points(0xf);

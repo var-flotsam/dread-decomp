@@ -19,7 +19,9 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CLightManager.h"
 #include "game/UnkLightManager.h"
+#include "game/UnkLightValueRef_7100e0a9dc.h"
 #include "game/UnkPathPairTemp_b45a1.h"
+#include "game/UnkReadTarget_7100e0a9dc.h"
 #include "game/UnkTU25.h"
 #include "game/UnkTU2528.h"
 #include "game/UnkTU56.h"
@@ -40,34 +42,9 @@ struct UnkLightManager_le0adac;
 // A device path: the device's name and the path on it.
 struct UnkLightPath_le0adac;
 
-// A counted reference to an entry's value.
-struct UnkLightHandle_le0adac {
-    UnkLightValue_ovb0060* res;
-
-    explicit UnkLightHandle_le0adac(UnkLightValue_ovb0060* value) : res(nullptr) {
-        if (value) {
-            ++value->users;
-            res = value;
-        }
-    }
-    UnkLightHandle_le0adac(const UnkLightHandle_le0adac& other);
-};
-
-// The file and the read target, each released when it goes out of scope.
+// The file, released when it goes out of scope.
 struct UnkFileScope_le0adac : UnkFileReader {
     ~UnkFileScope_le0adac() { fn_710007c0e4(&file); }
-};
-
-struct UnkTargetScope_le0adac : UnkReadTarget {
-    ~UnkTargetScope_le0adac() {
-        for (u64 i = 0; i < count; ++i) {
-            UnkReadEntry& e = entries[i];
-            if (e.ops) {
-                e.ops->destroy(e.storage);
-                e.ops = nullptr;
-            }
-        }
-    }
 };
 
 // This unit's parser callbacks.
@@ -80,11 +57,11 @@ static inline s32 ParseResult(UnkFileReader* reader, UnkReadTarget* target) {
 
 // CLEANUP(steering): union: UnkPathId_ovb0109 holds its id in one, so the id is built and released as here.
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-UnkLightHandle_le0adac fn_7100e0adac(UnkLightManager_le0adac* manager, const UnkLightPath_le0adac& path) {
+UnkLightValueRef_7100e0a9dc fn_7100e0adac(UnkLightManager_le0adac* manager, const UnkLightPath_le0adac& path) {
     UnkLightManager* self = reinterpret_cast<UnkLightManager*>(manager);
     const UnkIdPathPair& ids = reinterpret_cast<const UnkIdPathPair&>(path);
     if (ids.id.data == &g_string_pool->empty || ids.path.data == &g_file_path_pool->empty)
-        return UnkLightHandle_le0adac(nullptr);
+        return UnkLightValueRef_7100e0a9dc(nullptr);
     CFilePathStrId key = fn_7100d9b3e0(fn_710008dd5c(reinterpret_cast<const UnkDevicePath_ovb0109*>(
         &static_cast<const UnkPathPairTemp_b45a1&>(fn_710001ab24(const_cast<UnkLightPath_le0adac*>(&path))))));
     u32 users = self->entries.Find(key.data) ? self->entries.Find(key.data)->value.users : 0;
@@ -103,7 +80,7 @@ UnkLightHandle_le0adac fn_7100e0adac(UnkLightManager_le0adac* manager, const Unk
         if (opened)
             fn_710000ccd8(&reader);
     }
-    UnkTargetScope_le0adac target;
+    UnkReadTarget_7100e0a9dc target;
     {
         base::reflection::UnkReflValue value;
         value.data = nullptr;
@@ -120,9 +97,9 @@ UnkLightHandle_le0adac fn_7100e0adac(UnkLightManager_le0adac* manager, const Unk
                 s32 kept = static_cast<s32>(users - found->users);
                 found->users += kept > 1 ? kept : 1;
                 fn_7100d9ec74(reinterpret_cast<char*>(found));
-                return UnkLightHandle_le0adac(found);
+                return UnkLightValueRef_7100e0a9dc(found);
             }
         }
     }
-    return UnkLightHandle_le0adac(nullptr);
+    return UnkLightValueRef_7100e0a9dc(nullptr);
 }

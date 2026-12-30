@@ -10,61 +10,25 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/GUI/CButton.h"
-#include "game/GUI/UnkListLink_l200790.h"
+#include "game/GUI/UnkButtonSlot_0x270.h"
+#include "game/GUI/UnkList_7101200c78.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent.h"
 #include "game/UnkTU1674.h"
+#include "reflected/GUI/CButton.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkListButton_l200c78;
-
-struct UnkListButtonVtable_l200c78 {
-    void* slots[0x4e];
-    void (*ResetLabel)(UnkListButton_l200c78* self, u32 state);  // 0x270
-};
-
-// A button entry: its id and the label ids of its states.
-struct UnkListButton_l200c78 {
-    UnkListButtonVtable_l200c78* vtable;
-    u8 pad_0x8[0x128];
-    CStrId name;  // 0x130
-    u8 pad_0x138[0xf8];
-    CStrId labels[4];  // 0x230
-};
-static_assert(__builtin_offsetof(UnkListButton_l200c78, labels) == 0x230, "labels");
-
-struct UnkList_l200c78 {
-    void** vtable;
-    u8 pad_0x8[0xb0];
-    u8 handlers[0x110];  // 0xb8
-    u32 count;           // 0x1c8
-    u8 pad_0x1cc[0x4];
-    UnkListLink_l200790* head;  // 0x1d0
-    u8 pad_0x1d8[0x6c];
-    s32 selected;  // 0x244
-    s32 previous;  // 0x248
-    u8 pad_0x24c[0x14];
-    bool bDebugBehaviour;  // 0x260
-
-    UnkListLink_l200790* LinkAt(u32 index) {
-        UnkListLink_l200790* link = head;
-        for (u32 i = 0; i < index; ++i)
-            link = link->next;
-        return link;
-    }
-};
-static_assert(__builtin_offsetof(UnkList_l200c78, bDebugBehaviour) == 0x260, "bDebugBehaviour");
-
 struct UnkGuiEventData_ovb0182;
+struct UnkList_l200c78;
 struct UnkButtonLabels_l1c06a4;
 
 // The entry as a button, or null when it is not one.
-static inline UnkListButton_l200c78* AsButton(UnkGuiDisplayObject* item) {
+static inline GUI::CButton* AsButton(UnkGuiDisplayObject* item) {
     if (item && fn_710009d50c(item->GetClass(), fn_71011be400()))
-        return reinterpret_cast<UnkListButton_l200c78*>(item);
+        return reinterpret_cast<GUI::CButton*>(item);
     return nullptr;
 }
 
@@ -75,15 +39,16 @@ inline const char* Text(const CStrId& id) {
     return text ? text : g_empty_text;
 }
 
-void fn_7101200c78(UnkList_l200c78* self) {
+void fn_7101200c78(UnkList_l200c78* self_) {
+    auto* self = reinterpret_cast<UnkList_7101200c78*>(self_);
     if (self->count == 0)
         return;
-    if (self->selected < 0)
-        self->selected = 0;
-    UnkListButton_l200c78* button = AsButton(self->LinkAt(self->selected)->item);
+    if (self->field_0x244 < 0)
+        self->field_0x244 = 0;
+    GUI::CButton* button = AsButton(self->LinkAt(self->field_0x244)->item);
     if (self->bDebugBehaviour) {
         PropertyBag bag;
-        fn_710050e4dc(&bag, GameManagerIdTable().field_0x1f60, Text(button->name));
+        fn_710050e4dc(&bag, GameManagerIdTable().field_0x1f60, Text(button->sID));
         {
             const CStrId& key = GameManagerIdTable().field_0x658;
             base::UnkNamedEntry direction;
@@ -95,18 +60,18 @@ void fn_7101200c78(UnkList_l200c78* self) {
         s32 kind = 0x11;
         UnkGuiEvent ev;
         fn_710120235c(&ev, reinterpret_cast<UnkGuiDisplayObject*>(self), &kind, &bag);
-        DispatchEventToHandlersForKey(self->handlers, reinterpret_cast<UnkGuiEventData_ovb0182*>(&ev));
+        DispatchEventToHandlersForKey(self->field_0xb8, reinterpret_cast<UnkGuiEventData_ovb0182*>(&ev));
         fn_7101202488(&ev);
         return;
     }
     if (!button)
         return;
-    if (button->labels[2].data == &g_string_pool->empty) {
-        button->vtable->ResetLabel(button, 0);
+    if (button->sLeftNeighbour.data == &g_string_pool->empty) {
+        CallButtonSlot_0x270(button, 0);
         return;
     }
     if (fn_71011c06a4(reinterpret_cast<UnkButtonLabels_l1c06a4*>(button), 3)) {
-        self->previous = self->selected;
+        self->field_0x248 = self->field_0x244;
         fn_71011bf744(reinterpret_cast<UnkGuiButtonIds*>(button), 3);
     }
 }

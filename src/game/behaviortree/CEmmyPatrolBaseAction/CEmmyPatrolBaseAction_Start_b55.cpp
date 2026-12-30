@@ -6,34 +6,8 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/behaviortree/CEmmyPatrolBaseAction.h"
+#include "game/behaviortree/UnkNodeList_7100515cc8.h"
 #include "types.h"
-
-struct UnkNodeAllocator_b55 {
-    void** vtable;
-    void Free(void* node) { reinterpret_cast<void (*)(UnkNodeAllocator_b55*, void*)>(vtable[9])(this, node); }
-};
-
-template <class Node>
-struct UnkNodeList_b55 {
-    u32 count;
-    u8 pad_0x4[4];
-    Node* head;
-    Node* tail;
-    UnkNodeAllocator_b55* allocator;
-
-    // `ends` is &head, passed in so a caller can pin its address.
-    void Clear(Node** ends) {
-        for (Node* node = ends[0]; node;) {
-            Node* next = node->next;
-            allocator->Free(node);
-            node = next;
-        }
-        count = 0;
-        ends[0] = nullptr;
-        ends[1] = nullptr;
-    }
-    void Clear() { Clear(&head); }
-};
 
 struct UnkPatrolNode_b55 {
     u8 pad_0x0[8];
@@ -47,7 +21,7 @@ struct UnkEmmyNode_b55 {
 
 struct UnkEmmyNodeSet_b55 {
     u8 pad_0x0[0x58];
-    UnkNodeList_b55<UnkEmmyNode_b55> list;
+    UnkNodeList_7100515cc8<UnkEmmyNode_b55> list;
 };
 
 struct UnkEmmyAI_b55 : base::reflection::ReflectedObject {
@@ -66,7 +40,7 @@ struct UnkPatrolBase_b55 {
     u8 pad_0x20[0xc];
     s32 field_0x2c;
     u8 pad_0x30[8];
-    UnkNodeList_b55<UnkPatrolNode_b55> list;  // 0x38
+    UnkNodeList_7100515cc8<UnkPatrolNode_b55> list;  // 0x38
     u8 pad_0x58[0x50];
     u32 field_0xa8;
     u8 pad_0xac[0x24];

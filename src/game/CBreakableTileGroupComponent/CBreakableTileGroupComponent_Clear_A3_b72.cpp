@@ -4,16 +4,10 @@
 // cleared; then the id at +0x10 is released.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/UnkBreakablePart.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkTileGroupElement_A3_b72 {
-    void** vtable;
-    u8 pad_0x8[0x38];
-
-    void vf_0x0() { reinterpret_cast<void (*)(UnkTileGroupElement_A3_b72*)>(vtable[0])(this); }
-};
 
 struct UnkTileGroupAllocator_A3_b72 {
     void** vtable;
@@ -26,7 +20,7 @@ struct UnkTileGroupAllocator_A3_b72 {
 struct UnkTileGroupRecord_A3_b72 {
     u8 pad_0x0[0x10];
     CStrId id;                            // 0x10
-    UnkTileGroupElement_A3_b72* data;     // 0x18
+    UnkBreakablePart* data;               // 0x18
     u32 count;                            // 0x20
     u32 capacity;                         // 0x24
     u8 pad_0x28[0x10];
@@ -37,7 +31,7 @@ void fn_710075da30(UnkTileGroupRecord_A3_b72* self) {
     if (self->data) {
         for (u64 i = 0; i < self->count; ++i)
             self->data[i].vf_0x0();
-        UnkTileGroupElement_A3_b72* data = self->data;
+        UnkBreakablePart* data = self->data;
         self->count = 0;
         self->alloc->vf_0x48(data);
         self->capacity = 0;

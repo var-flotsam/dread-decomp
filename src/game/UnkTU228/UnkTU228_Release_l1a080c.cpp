@@ -1,6 +1,7 @@
 // Unit 228: releases a decal resource back to its manager: frees the manager's slots its texture
 // bindings hold, drops the in-use count, empties and destroys it and returns it to the pool.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkObject_71001a080c.h"
 #include "game/UnkTU228.h"
 #include "game/msapi/material/SAlpha.h"
 #include "game/operator_new.h"
@@ -51,19 +52,6 @@ struct UnkDecalPassList_l1a080c {
     UnkDecalPass_l1a080c* end() { return data + count; }
 };
 
-struct UnkDecalSourceBase_l1a080c {
-    virtual void vf_0x0();
-    u8 pad_0x8[0x18];
-};
-struct UnkDecalSourceUser_l1a080c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual s32 vf_0x20();
-};
-struct UnkDecalSource_l1a080c : UnkDecalSourceBase_l1a080c, UnkDecalSourceUser_l1a080c {};
-
 struct UnkDecalMaterial_l1a080c {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -72,7 +60,7 @@ struct UnkDecalMaterial_l1a080c {
     u8 pad_0x340[0x18];
     UnkDecalPassList_l1a080c passes;  // +0x358
     u8 pad_0x368[0x28];
-    UnkDecalSource_l1a080c* source;  // +0x390
+    UnkObject_71001a080c* source;  // +0x390
 };
 static_assert(__builtin_offsetof(UnkDecalMaterial_l1a080c, bindings) == 0x330, "");
 static_assert(__builtin_offsetof(UnkDecalMaterial_l1a080c, passes) == 0x358, "");

@@ -5,6 +5,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/UnkBreakableTarget.h"
 #include "game/UnkCentralUnitEntry.h"
 #include "game/UnkCentralUnitList.h"
@@ -21,19 +22,6 @@ using base::math::CVector3D;
 using base::reflection::ReflectedObject;
 
 struct UnkBoundsRec_b0223;
-
-struct UnkMinimapPlace_le4074c {
-    u8 pad_0x0[0x30];
-    u64 id;  // 0x30
-    u8 pad_0x38[0xc];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-
-    CVector3D Position() const { return {x, y, z}; }
-};
 
 struct UnkMinimapShape_le4074c {
     virtual void vf_0x0();
@@ -104,16 +92,16 @@ static_assert(__builtin_offsetof(UnkMinimapData_le4074c, bounds) == 0x6348, "lay
 
 struct UnkCentralUnitComp_le4074c : ReflectedObject {
     u8 pad_0x8[0x10];
-    UnkMinimapPlace_le4074c* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x588];
     u8 field_0x5a8[8];
 };
 
-inline void Rebuild(UnkMinimapRecord_le4074c* rec, UnkMinimapPlace_le4074c* place) {
+inline void Rebuild(UnkMinimapRecord_le4074c* rec, UnkActor* place) {
     CVector3D* v = rec->points;
     CVector3D* e = v + rec->count;
     if (v != e) {
-        CVector3D offset = place->Position();
+        CVector3D offset = {place->field_0x44, place->field_0x54, place->field_0x64};
         for (; v != e; ++v) {
             if (fn_7100deabe4(g_unk_7101d47310)) {
                 v->x += offset.x;
@@ -141,12 +129,11 @@ void fn_7100e4074c(UnkMinimapData_le4074c* self) {
         if (!object || !fn_710009d50c(object->refl_GetDynamicClass(), fn_710076cf58()))
             continue;
         UnkCentralUnitComp_le4074c* comp = static_cast<UnkCentralUnitComp_le4074c*>(object);
-        UnkMinimapRecord_le4074c* rec =
-            reinterpret_cast<UnkMinimapRecord_le4074c*>(fn_7100e44f58(&self->records, &comp->owner->id));
+        UnkMinimapRecord_le4074c* rec = reinterpret_cast<UnkMinimapRecord_le4074c*>(
+            fn_7100e44f58(&self->records, reinterpret_cast<const u64*>(comp->owner->field_0x30)));
 
         UnkBreakableTarget* target = *fn_71002a76a4(reinterpret_cast<UnkBreakablePart*>(comp->field_0x5a8));
-        UnkMinimapPlace_le4074c* place =
-            target ? static_cast<UnkMinimapPlace_le4074c*>(target->field_0x10) : nullptr;
+        UnkActor* place = target ? static_cast<UnkActor*>(target->field_0x10) : nullptr;
         UnkMinimapShape_le4074c* shape = reinterpret_cast<UnkMinimapTracker_le4074c*>(fn_710028aca8(place))->shape;
         if (shape && shape->vf_0x18() == 0x10)
             fn_7100131020(shape->field_0xa8, reinterpret_cast<UnkBoundsRec_b0223*>(rec), rec->field_0x28, true);

@@ -6,21 +6,15 @@
 
 #include "base/global/CFilePathStrId.h"
 #include "game/CAudioComponent.h"
+#include "game/UnkActor_7100d7cd4c.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU56.h"
 #include "types.h"
 
-struct UnkCueEntity {
-    u8 pad_0x0[0x208];
-    void* field_0x208;
-    void* field_0x210;
-    u8 pad_0x218[0xa0];
-    void* field_0x2b8;
-};
-
 struct UnkPlayer;
 struct UnkEntitySoundComponent;
+struct UnkCueEntity;
 
 bool fn_7100d7cd4c(UnkCueEntity* self, void* stream) {
     f32 value;
@@ -28,7 +22,7 @@ bool fn_7100d7cd4c(UnkCueEntity* self, void* stream) {
     CRntFile_ReadFormat(stream, "sf", buffer, &value);
     base::global::CFilePathStrId path(buffer, true);
     f32 amount = value;
-    UnkCueEntity* entity = self;
+    auto* entity = reinterpret_cast<UnkActor_7100d7cd4c*>(self);
     for (;;) {
         if (entity->field_0x2b8) {
             fn_710071a524(static_cast<UnkEntitySoundComponent*>(entity->field_0x2b8), &path, amount, 0.0f);
@@ -36,7 +30,7 @@ bool fn_7100d7cd4c(UnkCueEntity* self, void* stream) {
         }
         if (!entity->field_0x208 && !entity->field_0x210)
             break;
-        entity = reinterpret_cast<UnkCueEntity*>(fn_7100dec788(g_unk_7101d47310));
+        entity = reinterpret_cast<UnkActor_7100d7cd4c*>(fn_7100dec788(g_unk_7101d47310));
         if (!entity)
             break;
     }

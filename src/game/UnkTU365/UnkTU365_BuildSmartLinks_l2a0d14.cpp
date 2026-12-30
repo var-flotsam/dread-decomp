@@ -11,42 +11,23 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CActorDef.h"
-#include "game/UnkBreakablePart.h"
+#include "game/UnkActor_71002a0d14.h"
+#include "game/UnkActor_l28a764.h"
 #include "game/UnkBreakableTarget.h"
 #include "game/UnkGameManagerIdTable.h"
-#include "game/UnkLinkPath.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkSmartLinkRulesSet_71002a0d14.h"
 #include "game/UnkTU315.h"
 #include "game/UnkTU365.h"
 #include "game/navmesh/CDynamicSmartLinkGroup.h"
 #include "game/navmesh/CDynamicSmartLinkRules.h"
 #include "game/navmesh/CNavMesh.h"
-#include "game/UnkActor_l28a764.h"
 #include "types.h"
 
 using namespace base::global;
 
 struct UnkSmartLinkEntry_ovb0128;
-
-// A dynamic smart link as the walk below copies it: its path and a counted reference to its rules.
-struct UnkSmartLinkObject_l2a0d14 {
-    base::core::CAsset* ptr;
-
-    UnkSmartLinkObject_l2a0d14(const UnkSmartLinkObject_l2a0d14& other) : ptr(other.ptr) {
-        if (ptr)
-            ++ptr->ref_count;
-    }
-    ~UnkSmartLinkObject_l2a0d14() {
-        base::core::CAsset* p = ptr;
-        if (p && --p->ref_count == 0)
-            fn_710001737c(p);
-    }
-};
-struct UnkSmartLink_l2a0d14 {
-    UnkLinkPath path;
-    UnkSmartLinkObject_l2a0d14 object;
-};
 
 struct UnkActorDef345;
 struct UnkActorDefEntry345;
@@ -61,39 +42,6 @@ struct UnkTU356LinkSource;
 using UnkNavLoadCellRecordMap = UnkNavLoadMap<base::global::CRntVector<UnkNavLoadSlot360>>;
 void fn_710027f348(UnkNavLoadMap<UnkNavLoadCellRecordMap>* self, u32 capacity);
 void fn_710027f54c(UnkIdMap<UnkOwnedList>* self, u32 capacity);
-
-// The scenario an actor is in: its id at +0x30.
-struct UnkNavScenario_l2a0d14 {
-    u8 pad_0x0[0x30];
-    CStrId id;  // 0x30
-};
-
-struct UnkNavActor_l2a0d14 {
-    u8 pad_0x0[0x30];
-    UnkNavScenario_l2a0d14* scenario;  // 0x30
-    u8 pad_0x38[0x10];
-    CStrId type;  // 0x48
-    u8 pad_0x50[0x1b8 - 0x50];
-    UnkBreakablePart part;  // 0x1b8
-};
-
-struct UnkNavActorSlot_l2a0d14 {
-    u8 pad_0x0[0x10];
-    UnkNavActor_l2a0d14* actor;  // 0x10
-};
-
-// The game's actors, an array of slots with gaps.
-struct UnkNavActorList_l2a0d14 {
-    UnkNavActorSlot_l2a0d14** slots;
-    u32 count;
-
-    UnkNavActorSlot_l2a0d14** begin() const { return slots; }
-    UnkNavActorSlot_l2a0d14** end() const { return slots + count; }
-};
-struct UnkActorList_l28a764;
-static inline const UnkNavActorList_l2a0d14& Actors_l2a0d14() {
-    return *reinterpret_cast<const UnkNavActorList_l2a0d14*>(fn_71011267fc());
-}
 
 // An actor definition (a counted resource) and the type it defines.
 struct UnkNavActorDef_l2a0d14 : base::core::CAsset {
@@ -265,8 +213,8 @@ static inline UnkNavActorDef_l2a0d14* FindDef_l2a0d14(const UnkNavActorDefList_l
 }
 
 // The object of the target of the actor's breakable part, or null.
-static inline UnkNavTargetObject_l2a0d14* TargetObject_l2a0d14(UnkNavActor_l2a0d14* actor) {
-    UnkBreakableTarget* target = *fn_71002a76a4(&actor->part);
+static inline UnkNavTargetObject_l2a0d14* TargetObject_l2a0d14(UnkActor_71002a0d14* actor) {
+    UnkBreakableTarget* target = *fn_71002a76a4(&actor->field_0x1b8);
     return target ? static_cast<UnkNavTargetObject_l2a0d14*>(target->field_0x10) : nullptr;
 }
 
@@ -282,26 +230,29 @@ void fn_71002a0d14(UnkRecordBuilder_l29a3c0* builder, UnkCellTables_l29a3c0* out
     auto* self = reinterpret_cast<UnkNavGenerator_l2a0d14*>(builder);
     auto* tables = reinterpret_cast<UnkNavScenarioRules_l2a0d14*>(out);
     auto* cells = reinterpret_cast<const UnkNavCellSet_l2a0d14*>(only);
-    for (UnkNavActorSlot_l2a0d14* slot : Actors_l2a0d14()) {
-        UnkNavActor_l2a0d14* actor = slot ? slot->actor : nullptr;
+    // The game's actors, an array of slots with gaps.
+    for (UnkActorEntry_l28a764* slot : *fn_71011267fc()) {
+        auto* actor = reinterpret_cast<UnkActor_71002a0d14*>(slot ? slot->actor : nullptr);
         if (actor && TargetObject_l2a0d14(actor)) {
             UnkNavActorDefRef_l2a0d14 def;
-            def.Take(FindDef_l2a0d14(*self->defs, actor->type));
+            def.Take(FindDef_l2a0d14(*self->defs, actor->field_0x48));
             if (def.ptr) {
                 auto* object = reinterpret_cast<UnkNavAIComponentDef_l2a0d14*>(
                     fn_7100255368(reinterpret_cast<const UnkActorDef345*>(def.ptr), AIComponentId_l2a0d14()));
                 UnkNavAIComponentDef_l2a0d14* component =
                     object && IsA_l2a0d14<fn_7100408b2c>(object) ? object : nullptr;
                 if (component && component->links) {
-                    alignas(8) u8 links_storage[sizeof(base::global::CRntVector<UnkSmartLink_l2a0d14>)];
-                    auto* links = reinterpret_cast<base::global::CRntVector<UnkSmartLink_l2a0d14>*>(links_storage);
+                    alignas(8) u8 links_storage[sizeof(base::global::CRntVector<UnkSmartLinkRulesSet_71002a0d14>)];
+                    auto* links =
+                        reinterpret_cast<base::global::CRntVector<UnkSmartLinkRulesSet_71002a0d14>*>(links_storage);
                     fn_71002681a8(reinterpret_cast<base::global::CRntVector<UnkSmartLinkEntry_ovb0128>*>(links),
                                   fn_710026626c(component->links));
-                    for (UnkSmartLink_l2a0d14 link : *links) {
-                        base::core::CAsset* asset = link.object.ptr;
+                    for (UnkSmartLinkRulesSet_71002a0d14 link : *links) {
+                        base::core::CAsset* asset = link.object.p;
                         base::core::CAsset* rules =
                             asset && IsA_l2a0d14<fn_710026cad8>(asset) ? asset : nullptr;
-                        CStrId scenario = actor->scenario->id;
+                        // The scenario the actor is in: its id at +0x30.
+                        CStrId scenario = actor->field_0x30->field_0x30;
                         if (tables->Find(scenario) != tables->End())
                             continue;
                         tables->Add(scenario, UnkNavRuleTables_l2a0d14(0xe));

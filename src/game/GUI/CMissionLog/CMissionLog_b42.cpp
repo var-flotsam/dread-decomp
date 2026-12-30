@@ -8,12 +8,10 @@
 // (src/game/CCutSceneDef/CCutSceneDef_b42.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
-#include "base/global/CStrId.h"
+#include "game/GUI/MissionLogEntry.h"
 #include "game/UnkTU83.h"
 #include "game/GUI/UnkMissionLogRecords.h"
 #include "types.h"
-
-using base::global::CStrId;
 
 // The element and array types of src/game/GUI/CMissionLog/fn_7100b5bfdc.cpp (same names, same
 // layouts), so the reserve keeps that file's signature.
@@ -23,12 +21,7 @@ struct UnkMissionLogRecord;
 UnkMissionLogRecord* fn_7100b5b31c(UnkMissionLogRecord* self, UnkMissionLogRecord* other);
 // The id array's copy assignment, as src/game/CGameManager.cpp declares it.
 struct UnkStruct_0x28;
-
-struct UnkMissionLogRecord_b42a3 {
-    u32 field_0x0;
-    CStrId id;
-    u8 ids[0x28];
-};
+struct UnkMissionLogRecord_b42a3;
 
 static inline void Grow_b42a3(UnkElem38Array* self, u32 index) {
     u32 capacity = self->capacity;
@@ -42,16 +35,18 @@ static inline void Grow_b42a3(UnkElem38Array* self, u32 index) {
     self->count = n;
 }
 
-void fn_7100b5bd74(UnkElem38Array* self, const u32* index, const UnkMissionLogRecord_b42a3* value) {
+void fn_7100b5bd74(UnkElem38Array* self, const u32* index, const UnkMissionLogRecord_b42a3* value_) {
+    auto* value = reinterpret_cast<const GUI::MissionLogEntry*>(value_);
     u32 i = *index;
     if (self->field_0x14 && self->count <= i)
         Grow_b42a3(self, i);
     UnkElem38* data = self->data;
-    u32 v = value->field_0x0;
-    auto* e = reinterpret_cast<UnkMissionLogRecord_b42a3*>(&data[i]);
-    e->field_0x0 = v;
-    e->id = value->id;
-    fn_71000ce19c(reinterpret_cast<UnkStruct_0x28*>(e->ids), reinterpret_cast<const UnkStruct_0x28*>(value->ids));
+    s32 v = value->type;
+    auto* e = reinterpret_cast<GUI::MissionLogEntry*>(&data[i]);
+    e->type = v;
+    e->text = value->text;
+    fn_71000ce19c(reinterpret_cast<UnkStruct_0x28*>(&e->captions),
+                  reinterpret_cast<const UnkStruct_0x28*>(&value->captions));
 }
 
 void fn_7100b5beb4(UnkElem38Array* self, const u32* index, UnkMissionLogRecord* value) {

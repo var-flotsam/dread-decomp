@@ -13,6 +13,7 @@
 #include "game/CAudioComponent.h"
 #include "game/CPositionalSoundComponent.h"
 #include "game/UnkAudio_l199ac4.h"
+#include "game/UnkEntity_7101199e2c.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMask.h"
 #include "game/UnkPositionalSound_l14bfac.h"
@@ -35,16 +36,6 @@ struct UnkSoundCtl_l199ac4 {
     u8 pad_0xb48[0x10];
     f32 field_0xb58;
 };
-
-struct UnkSoundActor_l199ac4 : base::reflection::ReflectedObject {
-    u8 pad_0x8[0x28];
-    UnkSoundId_l199ac4* field_0x30;
-    u8 pad_0x38[0x218];
-    UnkPositionalSound_l14bfac* positional;  // 0x250
-    u8 pad_0x258[0x60];
-    UnkAudio_l199ac4* audio;  // 0x2b8
-};
-static_assert(__builtin_offsetof(UnkSoundActor_l199ac4, audio) == 0x2b8, "layout");
 
 // One actor whose volume was changed: a counted reference to its weak handle and its earlier volumes.
 struct UnkVolumeEntry_l199ac4 {
@@ -75,6 +66,7 @@ struct UnkVolumeEntry_l199ac4 {
 static_assert(sizeof(UnkVolumeEntry_l199ac4) == 0x38, "layout");
 
 struct UnkRefElem_b0188;
+struct UnkSoundActor_l199ac4;
 
 void fn_710119a874(base::global::CRntVector<UnkRefElem_b0188>* v, u32 n);
 UnkSoundCtl_l199ac4* fn_7101199e2c(UnkSoundActor_l199ac4* actor);
@@ -108,7 +100,7 @@ static inline void SetControllerVolume(UnkSoundCtl_l199ac4* controller, f32 volu
     fn_7101181564(controller, volume, time);
 }
 
-static inline bool NamesActor(u64 id, const UnkSoundActor_l199ac4* actor) { return actor->field_0x30->id == id; }
+static inline bool NamesActor(u64 id, const UnkEntity_7101199e2c* actor) { return actor->field_0x30->id == id; }
 
 static inline void* FindObject(UnkGameManager* manager, const u64* id, UnkMask kind) {
     return fn_7100deba8c(manager, id, &kind.bits);
@@ -121,20 +113,20 @@ void fn_7101199ac4(void* gui, void* target, const u32* mask, f32 volume, f32 tim
         WeakHandle* handle = reinterpret_cast<WeakHandle*>(entry.ref);
         if (!handle)
             continue;
-        UnkSoundActor_l199ac4* actor = reinterpret_cast<UnkSoundActor_l199ac4*>(handle->target);
+        auto* actor = reinterpret_cast<UnkEntity_7101199e2c*>(handle->target);
         if (!actor || !NamesActor(*id, actor))
             continue;
-        if (UnkAudio_l199ac4* audio = actor->audio) {
+        if (UnkAudio_l199ac4* audio = actor->field_0x2b8) {
             SetAudioVolume(audio, *mask, volume, time);
             entry.setting.time = time;
             return;
         }
-        if (UnkPositionalSound_l14bfac* positional = actor->positional) {
+        if (UnkPositionalSound_l14bfac* positional = actor->field_0x250) {
             fn_710114bfac(positional, volume, time);
             entry.setting.time = time;
             return;
         }
-        if (UnkSoundCtl_l199ac4* controller = fn_7101199e2c(actor)) {
+        if (UnkSoundCtl_l199ac4* controller = fn_7101199e2c(reinterpret_cast<UnkSoundActor_l199ac4*>(actor))) {
             SetControllerVolume(controller, volume, time);
             entry.setting.time = time;
             return;
@@ -145,19 +137,19 @@ void fn_7101199ac4(void* gui, void* target, const u32* mask, f32 volume, f32 tim
     if (!object || !fn_710009d50c(object->refl_GetDynamicClass(), fn_7100d70c20()))
         return;
 
-    UnkSoundActor_l199ac4* actor = static_cast<UnkSoundActor_l199ac4*>(object);
+    auto* actor = static_cast<UnkEntity_7101199e2c*>(object);
     UnkVolumeEntry_l199ac4 entry;
     entry.SetRef(reinterpret_cast<base::RefCounted*>(fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(actor))));
-    if (UnkAudio_l199ac4* audio = actor->audio) {
+    if (UnkAudio_l199ac4* audio = actor->field_0x2b8) {
         for (u32 i = 0; i < 11; ++i)
             entry.setting.volumes.values[i] = audio->volumes.values[i];
         SetAudioVolume(audio, *mask, volume, time);
         entry.setting.time = time;
-    } else if (UnkPositionalSound_l14bfac* positional = actor->positional) {
+    } else if (UnkPositionalSound_l14bfac* positional = actor->field_0x250) {
         entry.setting.volumes.values[0] = positional->volume;
         fn_710114bfac(positional, volume, time);
         entry.setting.time = time;
-    } else if (UnkSoundCtl_l199ac4* controller = fn_7101199e2c(actor)) {
+    } else if (UnkSoundCtl_l199ac4* controller = fn_7101199e2c(reinterpret_cast<UnkSoundActor_l199ac4*>(actor))) {
         entry.setting.volumes.values[0] = controller->field_0xb34;
         entry.setting.volumes.values[1] = controller->field_0xb44;
         entry.setting.volumes.values[2] = controller->field_0xb58;

@@ -2,35 +2,18 @@
 // modifier take the animation's settings (each added to the item the first time) and head for their on or
 // off value.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/global/CRntSmallDictionary.h"
 #include "game/UnkCurveSettings.h"
 #include "game/UnkOnOffCurveArray.h"
 #include "game/UnkTU2567.h"
+#include "game/minimap/UnkCurveSettingsPair_71729ce018.h"
 #include "types.h"
 
-// What an icon animation does to an item.
-struct UnkAnimSettings_eb7ff0 {
-    UnkCurveSettings alpha;
-    UnkCurveSettings size;  // 0x80
-};
-
-// The settings of every icon animation, by its id (EIconAnimID).
-struct UnkAnimTable_eb7ff0 {
-    UnkAnimSettings_eb7ff0* values;
-    u32* keys;
-    u32 count;
-
-    const UnkAnimSettings_eb7ff0& Get(u32 id) const {
-        u64 i = 0;
-        for (; i != count; ++i) {
-            if (keys[i] == id)
-                break;
-        }
-        return values[i];
-    }
-};
-
-static inline const UnkAnimTable_eb7ff0& AnimTable_eb7ff0() {
-    return reinterpret_cast<const UnkAnimTable_eb7ff0&>(g_unk_71729ce018);
+// The settings of every icon animation, by its id (EIconAnimID): what it does to an item's alpha (+0x0) and
+// size (+0x80).
+static inline const base::global::CRntSmallDictionary<u32, UnkCurveSettingsPair_71729ce018>& AnimTable_eb7ff0() {
+    return reinterpret_cast<const base::global::CRntSmallDictionary<u32, UnkCurveSettingsPair_71729ce018>&>(
+        g_unk_71729ce018);
 }
 
 struct UnkMinimapItem_eb7ff0 {
@@ -50,11 +33,11 @@ void fn_7100eb7ff0(void* object, u32 animation, bool on, bool immediately) {
         u32 index = item->alpha_modifiers.count;
         item->alpha_index = index;
         item->alpha_modifiers.Add();
-        const UnkCurveSettings& settings = AnimTable_eb7ff0().Get(animation).alpha;
+        const UnkCurveSettings& settings = AnimTable_eb7ff0().Find(animation)->field_0x0;
         item->alpha_modifiers.new_data()[index].Configure(settings);
     } else {
         UnkTimedOnOffCurve& modifier = item->alpha_modifiers.At(item->alpha_index);
-        modifier.Configure(AnimTable_eb7ff0().Get(animation).alpha);
+        modifier.Configure(AnimTable_eb7ff0().Find(animation)->field_0x0);
     }
     fn_7100eb7358(&item->alpha_modifiers.At(item->alpha_index), on, immediately);
 
@@ -62,11 +45,11 @@ void fn_7100eb7ff0(void* object, u32 animation, bool on, bool immediately) {
         u32 index = item->size_modifiers.count;
         item->size_index = index;
         item->size_modifiers.Add();
-        const UnkCurveSettings& settings = AnimTable_eb7ff0().Get(animation).size;
+        const UnkCurveSettings& settings = AnimTable_eb7ff0().Find(animation)->field_0x80;
         item->size_modifiers.new_data()[index].Configure(settings);
     } else {
         UnkTimedOnOffCurve& modifier = item->size_modifiers.At(item->size_index);
-        modifier.Configure(AnimTable_eb7ff0().Get(animation).size);
+        modifier.Configure(AnimTable_eb7ff0().Find(animation)->field_0x80);
     }
     fn_7100eb7358(&item->size_modifiers.At(item->size_index), on, immediately);
 }

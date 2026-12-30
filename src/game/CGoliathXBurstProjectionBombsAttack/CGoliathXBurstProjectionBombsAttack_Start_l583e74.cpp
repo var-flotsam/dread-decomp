@@ -15,6 +15,7 @@
 #include "game/UnkStoredReflValue.h"
 #include "game/UnkTimelineCalls.h"
 #include "game_s2/UnkParams.h"
+#include "game_s2/UnkParamsBase_71006f4b0c.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -62,53 +63,7 @@ struct UnkGoliathXActor_l583e74 {
 };
 static_assert(__builtin_offsetof(UnkGoliathXActor_l583e74, timeline) == 0x2e8, "layout");
 
-// The parameter block's options: a value and whether it was given.
-template <class T>
-struct UnkOption_l583e74 {
-    T value;
-    bool set;
-
-    UnkOption_l583e74() : set(false) {}
-    void Set(const T& v) {
-        value = v;
-        set = true;
-    }
-};
-
-struct UnkOptionVec_l583e74 {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    UnkOptionVec_l583e74() : x(0.0f), y(0.0f), z(0.0f) {}
-    UnkOptionVec_l583e74(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-};
-
-struct UnkOptionCallback_l583e74 {
-    void* context;
-    void (*fn)();
-
-    UnkOptionCallback_l583e74() : context(nullptr), fn(nullptr) {}
-    UnkOptionCallback_l583e74(void* context_, void (*fn_)()) : context(context_), fn(fn_) {}
-};
-
-// What every kind of block has.
-struct UnkParamsBase_l583e74 {
-    void** vtable;
-    UnkOption_l583e74<UnkOptionVec_l583e74> direction;      // 0x8
-    UnkOption_l583e74<f32> field_0x18;
-    UnkOptionCallback_l583e74 on_end;  // 0x20
-    bool has_on_end;                       // 0x30
-    u32 kind;
-
-    explicit UnkParamsBase_l583e74(void** vtable_) : vtable(vtable_), has_on_end(false) {}
-    void SetOnEnd(const UnkOptionCallback_l583e74& callback) {
-        on_end = callback;
-        has_on_end = true;
-    }
-};
-
-struct UnkGotoParams_l583e74 : UnkParamsBase_l583e74 {
+struct UnkGotoParams_l583e74 : UnkParamsBase_71006f4b0c {
     // The options, each with the flag that says whether it was given.
     f32 field_0x38;
     bool has_field_0x38;
@@ -116,18 +71,18 @@ struct UnkGotoParams_l583e74 : UnkParamsBase_l583e74 {
     bool has_field_0x3d;
     bool field_0x3f;
     bool has_field_0x3f;
-    UnkOptionCallback_l583e74 field_0x48;
+    UnkParamsFunction_71006f4b0c field_0x48;
     bool has_field_0x48;  // 0x58
     u8 pad_0x59[0xf];
     bool has_field_0x60;  // 0x68
     bool field_0x69;
     bool has_field_0x69;
-    UnkOption_l583e74<UnkStoredReflValue> target;  // 0x70
+    UnkParamsOption_71006f4b0c<UnkStoredReflValue> target;  // 0x70
 
     UnkGotoParams_l583e74()
-        : UnkParamsBase_l583e74(g_unk_7101a25b38 + 2), has_field_0x38(false), has_field_0x3d(false),
+        : UnkParamsBase_71006f4b0c(g_unk_7101a25b38 + 2), has_field_0x38(false), has_field_0x3d(false),
           has_field_0x3f(false), has_field_0x48(false), has_field_0x60(false), has_field_0x69(false) {
-        kind = 1;
+        field_0x34 = 1;
     }
     ~UnkGotoParams_l583e74() {
         vtable = g_unk_7101a25b38 + 2;
@@ -233,7 +188,7 @@ void fn_7100583e74(UnkGoliathXBombsAttack_l583e74* self) {
                     goal = side * 20.0f + x;
                 UnkGotoParams_l583e74 params;
                 const base::math::Matrix44& m = fn_710002614c(mover->Transform());
-                params.direction.Set(UnkOptionVec_l583e74(m.m[2], m.m[6], m.m[10]));
+                params.field_0x8.Set(UnkParamsVector3_71006f4b0c(m.m[2], m.m[6], m.m[10]));
                 params.field_0x3f = false;
                 params.has_field_0x3f = true;
                 params.field_0x38 = 20.0f;
@@ -245,7 +200,7 @@ void fn_7100583e74(UnkGoliathXBombsAttack_l583e74* self) {
                 point.point.z = 0.0f;
                 params.target.set = true;
                 params.target.value.Store(fn_7100701c54(), &point);
-                params.SetOnEnd(UnkOptionCallback_l583e74(self, fn_71005865c0));
+                params.SetField_0x20(UnkParamsFunction_71006f4b0c(self, fn_71005865c0));
                 fn_71006f4b0c(navigation, &params, 1);
             }
         } else {

@@ -8,9 +8,9 @@
 #include "base/math/Vector3.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkHitObject_7101a20fa8.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkSegmentHit_ld5b268.h"
-#include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CAABoxShape2D.h"
@@ -24,24 +24,6 @@ using base::math::Vector3;
 struct UnkUniformScaledBoxShape2D;
 
 void CAABoxShape2D_ScaleUniformAboutCentre(UnkUniformScaledBoxShape2D* self, f32 scale);
-
-// The sweep's callback object: the closest hit so far and the sweep's origin.
-struct UnkCeilingQuery_l99245c {
-    void** vtable;
-    UnkHit_ld5b268 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkCeilingQuery_l99245c(CVector3D from) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin = from;
-        field_0x68 = 0;
-    }
-    ~UnkCeilingQuery_l99245c() { vtable = g_unk_7101a20ed8 + 2; }
-};
 
 // The swept axis-aligned box: slot 16 recomputes it after its extents change.
 struct UnkCeilingBox_l99245c {
@@ -120,7 +102,7 @@ void fn_710099245c(UnkCeilingState_l99245c* self, void* a1, void* a2, const UnkC
             CAABoxShape2D_ScaleUniformAboutCentre(reinterpret_cast<UnkUniformScaledBoxShape2D*>(&box), 0.999f);
             f32 distance = self->height * 0.5f + self->width;
             CVector2D sweep = {0.0f, distance};
-            UnkCeilingQuery_l99245c query(reinterpret_cast<const CVector3D&>(bottom));
+            UnkHitObject_7101a20fa8 query(reinterpret_cast<const CVector3D&>(bottom));
             if (SweepShapeAgainstCollisionTree(tree, self->movement->mask, reinterpret_cast<UnkShape*>(&box),
                                                reinterpret_cast<const UnkMtx44*>(&xf),
                                                reinterpret_cast<const Vec2*>(&sweep), &query, false) &&

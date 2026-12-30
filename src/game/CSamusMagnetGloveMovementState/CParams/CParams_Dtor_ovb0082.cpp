@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/CSamusMovementState/CParams.h"
+#include "game/UnkBlock_71009a610c.h"
 #include "game/logic/collision/CCapsuleShape2D.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -18,14 +19,6 @@ struct UnkMagnetRef_ovb0082 {
     }
 };
 
-struct UnkMagnetSegment_ovb0082 {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-    u32 field_0xc;
-    f32 field_0x10 = -1.0f;
-};
-
 struct UnkMagnetPlainVec3_ovb0082 {
     u32 x, y, z;
 };
@@ -37,7 +30,7 @@ struct UnkMagnetVec3_ovb0082 {
 struct UnkMagnetTarget_ovb0082 {
     u32 field_0x0;
     UnkMagnetPlainVec3_ovb0082 field_0x4;
-    UnkMagnetSegment_ovb0082 field_0x10;
+    UnkBlock_71009a610c field_0x10;
     u32 field_0x24;
     UnkMagnetRef_ovb0082 field_0x28;
     UnkMagnetRef_ovb0082 field_0x30;

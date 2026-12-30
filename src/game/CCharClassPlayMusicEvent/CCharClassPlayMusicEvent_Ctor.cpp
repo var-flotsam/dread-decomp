@@ -6,28 +6,20 @@
 
 #include "base/global/CFilePathStrId.h"
 #include "base/global/timeline/CEvent.h"
-#include "types.h"
+#include "reflected/CCharClassPlayMusicEvent.h"
 
 using base::global::CFilePathStrId;
 
 extern char g_unk_7101aa5e68[];
 
-struct UnkPlayMusicEvent {
-    void* vtable;
-    u8 unk_0x8[0x8];
-    CFilePathStrId path;  // 0x10
-    u32 field_0x18;
-    f32 volume;  // 0x1c
-    bool bLoop;
-    f32 fFadeInTime;
-};
-
-void fn_7100ccb6f0(UnkPlayMusicEvent* self) {
+struct UnkPlayMusicEvent;
+void fn_7100ccb6f0(UnkPlayMusicEvent* event) {
+    auto* self = reinterpret_cast<CCharClassPlayMusicEvent*>(event);
     fn_7100067ea4(self);
-    self->vtable = g_unk_7101aa5e68 + 0x10;
-    new (&self->path) CFilePathStrId("", true);
-    self->field_0x18 = 5;
-    self->volume = 1.0f;
+    *reinterpret_cast<void**>(self) = g_unk_7101aa5e68 + 0x10;
+    new (&self->sPath) CFilePathStrId("", true);
+    self->ePriority = SMusicPriority::EVENT;
+    self->fVolume = 1.0f;
     self->bLoop = false;
     self->fFadeInTime = -1.0f;
 }

@@ -3,12 +3,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdio.h>
 
-#include "base/global/timeline/CEvent.h"
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
+#include "game/UnkGuiTextFromString.h"
 #include "game/UnkHms.h"
+#include "game/UnkLanguageText.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTU58.h"
 #include "types.h"
@@ -68,14 +69,6 @@ static_assert(__builtin_offsetof(UnkResults_ldd6ba8, field_0x114) == 0x114, "Unk
 static_assert(__builtin_offsetof(UnkResults_ldd6ba8, rows) == 0x198, "UnkResults_ldd6ba8 layout");
 static_assert(__builtin_offsetof(UnkResults_ldd6ba8, rowCount) == 0x260, "UnkResults_ldd6ba8 layout");
 
-struct UnkRowText_ldd6ba8 {
-    UnkGuiText text;
-
-    explicit UnkRowText_ldd6ba8(const char* str) { fn_7100066b38(reinterpret_cast<UnkWideStr_0x20*>(this), str); }
-    explicit UnkRowText_ldd6ba8(const char32_t* str) { fn_7100066a50(this, str); }
-    ~UnkRowText_ldd6ba8() { fn_7100066e44(this); }
-};
-
 static const u32 kMaxSeconds = 359999;  // 99:59:59
 
 static inline void Show(UnkGuiDisplayObject* object, bool value) {
@@ -87,8 +80,12 @@ static inline void SplitSeconds(u32 seconds, UnkHms* hms) {
     fn_7100081040(seconds < kMaxSeconds ? seconds : kMaxSeconds, hms);
 }
 
-static inline void SetText(UnkGuiDisplayObject* label, const UnkRowText_ldd6ba8& text) {
-    fn_71011ec468(static_cast<UnkGuiLabel*>(label), text.text, false);
+static inline const UnkGuiText& AsGuiText(const UnkLanguageText& text) {
+    return reinterpret_cast<const UnkGuiText&>(text);
+}
+
+static inline void SetText(UnkGuiDisplayObject* label, const UnkGuiText& text) {
+    fn_71011ec468(static_cast<UnkGuiLabel*>(label), text, false);
 }
 
 static inline void SetPosition(UnkGuiDisplayObject* object, const CVector2D& position) {
@@ -109,7 +106,7 @@ static inline CVector2D GetRowPosition(const UnkResults_ldd6ba8* self, f32 x) {
 }
 
 // The next row's label, showing `text` in its place.
-static inline UnkGuiDisplayObject* StartRow(UnkResults_ldd6ba8* self, const UnkRowText_ldd6ba8& text) {
+static inline UnkGuiDisplayObject* StartRow(UnkResults_ldd6ba8* self, const UnkGuiText& text) {
     UnkGuiDisplayObject* label = self->rows[self->rowCount].label;
     Show(label, false);
     SetText(label, text);
@@ -124,7 +121,7 @@ __attribute__((always_inline)) static inline void FinishRow(UnkResults_ldd6ba8* 
                                                             const char32_t* const& text) {
     UnkGuiDisplayObject* caption = self->rows[self->rowCount].caption;
     Show(caption, false);
-    SetText(caption, UnkRowText_ldd6ba8(text));
+    SetText(caption, AsGuiText(UnkLanguageText(text)));
     Show(caption, true);
     SetPosition(caption, GetRowPosition(self, kCaptionX));
     Show(caption, true);
@@ -147,8 +144,8 @@ void fn_7100dd6ba8(UnkResults_ldd6ba8* self) {
             SplitSeconds(static_cast<u32>(seconds), &hms);
             char buf[0x80];
             sprintf(buf, "+%02u:%02u:%02u", hms.hours, hms.minutes, hms.seconds);
-            UnkRowText_ldd6ba8 text(buf);
-            SetColor(StartRow(self, text), UnkColor_ldd6ba8{0.44787085f, 0.8433697f, 0.9075472f, 1.0f});
+            UnkGuiTextFromString text(buf);
+            SetColor(StartRow(self, text.text), UnkColor_ldd6ba8{0.44787085f, 0.8433697f, 0.9075472f, 1.0f});
         }
         FinishRow(self, g_unk_7101aa96d8);
         if (self->field_0xc0 > 0.001f) {
@@ -158,8 +155,8 @@ void fn_7100dd6ba8(UnkResults_ldd6ba8* self) {
                 SplitSeconds(static_cast<u32>(self->rows[self->rowCount].seconds), &hms);
                 char buf[0x80];
                 sprintf(buf, "+%02u:%02u:%02u", hms.hours, hms.minutes, hms.seconds);
-                UnkRowText_ldd6ba8 text(buf);
-                SetColor(StartRow(self, text), UnkColor_ldd6ba8{1.0f, 0.0f, 0.0f, 1.0f});
+                UnkGuiTextFromString text(buf);
+                SetColor(StartRow(self, text.text), UnkColor_ldd6ba8{1.0f, 0.0f, 0.0f, 1.0f});
             }
             FinishRow(self, g_unk_7101aa96e0);
         }
@@ -171,8 +168,8 @@ void fn_7100dd6ba8(UnkResults_ldd6ba8* self) {
                 SplitSeconds(static_cast<u32>(self->field_0x114), &hms);
                 char buf[0x80];
                 sprintf(buf, "+%02u:%02u:%02u", hms.hours, hms.minutes, hms.seconds);
-                UnkRowText_ldd6ba8 text(buf);
-                SetColor(StartRow(self, text), g_unk_7101aa9740);
+                UnkGuiTextFromString text(buf);
+                SetColor(StartRow(self, text.text), g_unk_7101aa9740);
             }
             FinishRow(self, g_unk_7101aa96e8);
         }
@@ -183,8 +180,8 @@ void fn_7100dd6ba8(UnkResults_ldd6ba8* self) {
                 SplitSeconds(static_cast<u32>(self->field_0x118), &hms);
                 char buf[0x80];
                 sprintf(buf, "+%02u:%02u:%02u", hms.hours, hms.minutes, hms.seconds);
-                UnkRowText_ldd6ba8 text(buf);
-                SetColor(StartRow(self, text), g_unk_7101aa9740);
+                UnkGuiTextFromString text(buf);
+                SetColor(StartRow(self, text.text), g_unk_7101aa9740);
             }
             FinishRow(self, g_unk_7101aa96f0);
         }
@@ -196,8 +193,8 @@ void fn_7100dd6ba8(UnkResults_ldd6ba8* self) {
             SplitSeconds(static_cast<u32>(self->field_0x11c), &hms);
             char buf[0x80];
             sprintf(buf, "+%02u:%02u:%02u", hms.hours, hms.minutes, hms.seconds);
-            UnkRowText_ldd6ba8 text(buf);
-            SetColor(StartRow(self, text), g_unk_7101aa9740);
+            UnkGuiTextFromString text(buf);
+            SetColor(StartRow(self, text.text), g_unk_7101aa9740);
         }
         FinishRow(self, g_unk_7101aa96f8);
     }

@@ -9,6 +9,7 @@
 #include "base/math/Vector3.h"
 #include "base/spatial/COBox2D.h"
 #include "game/UnkActor.h"
+#include "game/UnkFacingSource.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkVec3fOps.h"
@@ -35,15 +36,6 @@ struct UnkPatrolBoxShape_l38c28c {
 
     bool Touches(void* other) {
         return fn_7100d57ca0(reinterpret_cast<UnkLavaDropsShape_A2_b71*>(this), body, other, nullptr, 0);
-    }
-};
-
-// The owner's facing source at +0x218: vtable slot 0x370 gives its facing direction.
-struct UnkPatrolFacing_l38c28c {
-    void** vtable;
-
-    Vector3 Direction() {
-        return reinterpret_cast<Vector3 (*)(UnkPatrolFacing_l38c28c*)>(vtable[0x370 / 8])(this);
     }
 };
 
@@ -96,10 +88,10 @@ bool fn_710038c28c(UnkInPathPatrolAction_l38c28c* self) {
             UnkPatrolBoxShape_l38c28c shape(box);
             bool touches = shape.Touches(body);
 
-            UnkPatrolFacing_l38c28c* facing = static_cast<UnkPatrolFacing_l38c28c*>(self->owner->field_0x218);
+            UnkFacingSource* facing = static_cast<UnkFacingSource*>(self->owner->field_0x218);
             Vector3 toTarget = Translation(target) - Translation(self->owner);
             Vector3 direction = Normalized(toTarget);
-            bool facesAway = Dot(direction, facing->Direction()) < 0.001f;
+            bool facesAway = Dot(direction, facing->vf_0x370()) < 0.001f;
             goesOn |= touches && facesAway;
         }
     }

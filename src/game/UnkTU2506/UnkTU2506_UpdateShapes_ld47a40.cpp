@@ -3,8 +3,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkBounds_ld47a40.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkRecordIter_ld47a40.h"
 #include "game/UnkScenarioSub.h"
+#include "game/UnkShapeGroups_ld47a40.h"
 #include "game/UnkShapeRecord_ld47a40.h"
 #include "game/UnkTU2178.h"
 #include "game/UnkTU2506.h"
@@ -45,40 +45,6 @@ struct UnkShape_ld47a40 {
     bool enabled;                    // 0x6a
 };
 
-#pragma pack(push, 4)
-struct UnkRecordList_ld47a40 {
-    UnkShapeRecord_ld47a40** data;
-    u32 count;
-
-    UnkRecordIter_ld47a40 Records() const { return UnkRecordIter_ld47a40{data, data + count}; }
-};
-
-struct UnkShapeGroup_ld47a40 {
-    u8 pad_0x0[0x10];
-    UnkRecordList_ld47a40 records;  // 0x10
-    u8 pad_0x1c[0x1c];
-    bool iterating;                 // 0x38
-    u8 pad_0x39[0x3];
-    u32 iteration_depth;            // 0x3c
-    u8 pad_0x40[0x50];
-};
-static_assert(sizeof(UnkShapeGroup_ld47a40) == 0x90, "layout");
-
-struct UnkTracker_ld47a40 {
-    u8 pad_0x0[0x58];
-    bool pending;                  // 0x58
-    u8 pad_0x59[0x37];
-    UnkRecordList_ld47a40 loose;   // 0x90
-    u8 pad_0x9c[0x1c];
-    u32 group_count;               // 0xb8
-    u8 storage[0x90];              // 0xbc, group_count groups
-
-    UnkShapeGroup_ld47a40* begin() { return reinterpret_cast<UnkShapeGroup_ld47a40*>(storage); }
-    UnkShapeGroup_ld47a40* end() { return begin() + group_count; }
-};
-static_assert(__builtin_offsetof(UnkTracker_ld47a40, storage) == 0xbc, "layout");
-#pragma pack(pop)
-
 struct UnkWorld_ld47a40 {
     u8 pad_0x0[0xa0];
     u32* values;       // 0xa0
@@ -93,7 +59,7 @@ static_assert(__builtin_offsetof(UnkWorld_ld47a40, updating) == 0x140, "layout")
 void fn_7100d4a418(UnkRefContainer* self);
 void fn_7100d49508(UnkWorld_ld47a40* self, f32 time);
 
-static inline void UpdateShape(UnkWorld_ld47a40* self, UnkTracker_ld47a40* tracker, UnkShape_ld47a40* shape,
+static inline void UpdateShape(UnkWorld_ld47a40* self, UnkShapeGroups_ld47a40* groups, UnkShape_ld47a40* shape,
                                f32 time) {
     if (!shape || !shape->enabled)
         return;
@@ -105,7 +71,8 @@ static inline void UpdateShape(UnkWorld_ld47a40* self, UnkTracker_ld47a40* track
         const u32 mask = *layer;
         const u32 pair = *value;
         if (shape->vf_0x58() & mask)
-            fn_7100d497b0(self, tracker, time, shape, 0, mask, pair, &bounds);
+            fn_7100d497b0(self, reinterpret_cast<UnkTracker_ld47a40*>(groups), time, shape, 0, mask, pair,
+                          &bounds);
     }
 }
 
@@ -113,25 +80,26 @@ void fn_7100d47a40(UnkTU2506World_ld4787c* world) {
     UnkWorld_ld47a40* self = reinterpret_cast<UnkWorld_ld47a40*>(world);
     self->updating = true;
     if (UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608) {
-        if (UnkTracker_ld47a40* tracker = static_cast<UnkTracker_ld47a40*>(sub->field_0x820)) {
+        if (UnkShapeGroups_ld47a40* groups = static_cast<UnkShapeGroups_ld47a40*>(sub->field_0x820)) {
             fn_7100d4a418(reinterpret_cast<UnkRefContainer*>(self->refs));
             const f32 time = g_unk_7101d47310->field_0x2444;
 
-            for (UnkShapeGroup_ld47a40& group : *tracker) {
-                group.iterating = true;
-                ++group.iteration_depth;
-                for (UnkRecordIter_ld47a40 it = group.records.Records(); it.FindLive(); ++it.it)
-                    UpdateShape(self, tracker, (*it.it)->shape, time);
+            for (UnkShapeGroup_ld47a40& group : *groups) {
+                group.field_0x38 = true;
+                ++group.field_0x3c;
+                for (UnkRecordIter_ld47a40 it = group.field_0x10.Records(); it.FindLive(); ++it.it)
+                    UpdateShape(self, groups, (*it.it)->shape, time);
                 fn_7100c78914(&group);
             }
 
-            const bool pending = tracker->pending;
-            tracker->pending = false;
-            for (UnkRecordIter_ld47a40 it = tracker->loose.Records(); it.FindLive(); ++it.it)
-                UpdateShape(self, tracker, (*it.it)->shape, time);
-            tracker->pending = pending;
+            const bool pending = groups->field_0x58;
+            groups->field_0x58 = false;
+            // The array at +0x90, outside the groups.
+            for (UnkRecordIter_ld47a40 it = groups->field_0x90.Records(); it.FindLive(); ++it.it)
+                UpdateShape(self, groups, (*it.it)->shape, time);
+            groups->field_0x58 = pending;
             if (pending)
-                fn_7100d59dd8(reinterpret_cast<UnkScenarioSub*>(tracker));
+                fn_7100d59dd8(reinterpret_cast<UnkScenarioSub*>(groups));
 
             fn_7100d49508(self, time);
         }

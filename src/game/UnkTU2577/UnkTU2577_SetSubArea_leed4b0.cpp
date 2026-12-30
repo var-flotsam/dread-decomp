@@ -6,6 +6,7 @@
 #include "../../game_s7/UnkIter.h"
 #include "base/global/CStrId.h"
 #include "game/UnkMask.h"
+#include "game/UnkStrIdKeyEqual.h"
 #include "game/UnkSubArea.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
@@ -19,21 +20,12 @@ struct UnkSubAreaMgr_leed4b0 {
 };
 static_assert(__builtin_offsetof(UnkSubAreaMgr_leed4b0, areas) == 0x860, "layout");
 
-// Whether a sub-area is the one with the name's key.
-struct UnkSubAreaNamed_leed4b0 {
-    const CStrId* name;
-
-    bool operator()(const UnkSubArea& area) const {
-        u64 key = name->data->Key();
-        return area.field_0x0.data->Key() == key;
-    }
-};
-
 void fn_7100eed4b0(void* manager, const CStrId* id, UnkMask mask, bool enable, bool instant) {
     UnkSubAreaMgr_leed4b0* self = static_cast<UnkSubAreaMgr_leed4b0*>(manager);
     UnkIter<UnkSubArea> first = {self->areas};
     UnkIter<UnkSubArea> last = {self->areas + self->count};
-    UnkIter<UnkSubArea> found = std::find_if(first, last, UnkSubAreaNamed_leed4b0{id});
+    // The sub-area with the name's key.
+    UnkIter<UnkSubArea> found = std::find_if(first, last, UnkStrIdKeyEqual{id});
     if (found != last)
         fn_7100eed550(manager, found.p, UnkMask(mask.bits), enable, instant);
 }

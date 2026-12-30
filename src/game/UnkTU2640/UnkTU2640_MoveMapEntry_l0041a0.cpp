@@ -4,16 +4,11 @@
 #include "base/UnkCollectionIter.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkMapNode_ovb0214.h"
 #include "game/UnkTU2640.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkMapNode_ovb0214 {
-    CStrId key;
-    u8 value[0x30];  // an UnkMapValue_b0213
-    UnkMapNode_ovb0214* next;
-};
 
 namespace {
 

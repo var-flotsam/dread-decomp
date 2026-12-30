@@ -15,6 +15,7 @@
 #include "game/UnkTU2508.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkVec3fOps.h"
+#include "game/logic/collision/UnkCollisionShape_71009e4988.h"
 #include "reflected/CCharClassTweakGravityTrack.h"
 #include "types.h"
 
@@ -107,18 +108,9 @@ struct UnkSurface_l9e4988 {
     UnkSurface_l9e4988(const UnkSurface_l9e4988& other);
 };
 
-struct UnkCollisionShape_l9e4988 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual UnkBox3 GetBounds(const void* transform);  // vf_0x28
-    u8 transform[0x40];  // 0x8
-};
 struct UnkCollider_l9e4988 {
     u8 pad_0x0[0x158];
-    UnkCollisionShape_l9e4988* shape;  // 0x158
+    UnkCollisionShape_71009e4988* shape;  // 0x158
 };
 
 struct UnkOwner_l9e4988 {
@@ -156,7 +148,7 @@ struct UnkMovement_l9e4988 {
     u8 pad_0x2338[0x2390 - 0x2338];
     UnkHit_l9e4988 wall;  // 0x2390
 
-    UnkCollisionShape_l9e4988* Shape() const {
+    UnkCollisionShape_71009e4988* Shape() const {
         if (used_collider)
             return used_collider->shape;
         if (collider)
@@ -255,7 +247,7 @@ bool fn_71009e4988(UnkMovement_l9e4988* self, UnkHit_l9e4988* hit, UnkHitGroup_l
     if (CAbilityComponent* abilities = self->owner->abilities)
         fn_71002fded4(abilities, hit, b, step, start, state, self->slots);
 
-    UnkCollisionShape_l9e4988* shape = self->Shape();
+    UnkCollisionShape_71009e4988* shape = self->Shape();
     if (!using_ability) {
         const f32 min_up = self->vtable->vf_0x290(self);
         const f32 up = Dot(hit->normal, -Vector3(0.0f, -1.0f, 0.0f));

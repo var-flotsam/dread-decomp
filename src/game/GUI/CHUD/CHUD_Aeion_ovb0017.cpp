@@ -13,6 +13,7 @@
 #include "game/GUI/CHUD.h"
 #include "game/GUI/CPopUpComposition.h"
 #include "game/GUI/UnkAeionIdList_ovb0017.h"
+#include "game/GUI/UnkHudOwnedPtr.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -238,53 +239,30 @@ void fn_71011df420(UnkHudIdValueVector_ovb0017* self, std::initializer_list<UnkH
     }
 }
 
-struct UnkHudOwned_ovb0017 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-};
-
-// An owning pointer, as src/game/GUI/CHUD/CHUD_PushOwned.cpp spells it.
-struct UnkHudOwnedRef_ovb0017 {
-    UnkHudOwned_ovb0017* ptr;
-    UnkHudOwnedRef_ovb0017(UnkHudOwnedRef_ovb0017&& other) {
-        UnkHudOwned_ovb0017* p = other.ptr;
-        other.ptr = nullptr;
-        ptr = p;
-    }
-    ~UnkHudOwnedRef_ovb0017() {
-        UnkHudOwned_ovb0017* old = ptr;
-        ptr = nullptr;
-        if (old)
-            old->vf_0x10();
-    }
-};
-
-struct UnkHudOwnedPtr;
-
-using UnkHudOwnedVector_ovb0017 = base::global::CRntVector<UnkHudOwnedRef_ovb0017>;
+struct UnkHudOwnedRef_ovb0017;
 
 // base::global::CRntVector's Insert on the array of owned tasks, appending through the out-of-line
 // EmplaceBack (fn_71011e7700).
-void fn_71011e755c(UnkHudOwnedVector_ovb0017* self, UnkHudOwnedRef_ovb0017* value, u32 index) {
+void fn_71011e755c(base::global::CRntVector<UnkHudOwnedRef_ovb0017>* tasks, UnkHudOwnedRef_ovb0017* task, u32 index) {
+    auto* self = reinterpret_cast<base::global::CRntVector<UnkHudOwnedPtr>*>(tasks);
+    auto* value = reinterpret_cast<UnkHudOwnedPtr*>(task);
     u32 n = self->count;
     if (n == index) {
-        fn_71011e7700(reinterpret_cast<base::global::CRntVector<UnkHudOwnedPtr>*>(self),
-                      reinterpret_cast<UnkHudOwnedPtr*>(value));
+        fn_71011e7700(self, value);
         return;
     }
     u32 cap = self->capacity;
     if (cap <= n && self->step != 0) {
         u32 grown = self->GrownCapacity(n);
         if (cap < grown) {
-            auto* p = static_cast<UnkHudOwnedRef_ovb0017*>(
-                self->allocator->Allocate((u64)grown * sizeof(UnkHudOwnedRef_ovb0017), 8, self->flags));
+            auto* p = static_cast<UnkHudOwnedPtr*>(
+                self->allocator->Allocate((u64)grown * sizeof(UnkHudOwnedPtr), 8, self->flags));
             if (self->data) {
-                UnkHudOwnedRef_ovb0017* src = self->data;
-                UnkHudOwnedRef_ovb0017* dst = p;
+                UnkHudOwnedPtr* src = self->data;
+                UnkHudOwnedPtr* dst = p;
                 for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
-                    new (dst) UnkHudOwnedRef_ovb0017(static_cast<UnkHudOwnedRef_ovb0017&&>(*src));
-                    src->~UnkHudOwnedRef_ovb0017();
+                    new (dst) UnkHudOwnedPtr(static_cast<UnkHudOwnedPtr&&>(*src));
+                    src->~UnkHudOwnedPtr();
                 }
                 self->allocator->Free(self->data);
             }
@@ -294,12 +272,12 @@ void fn_71011e755c(UnkHudOwnedVector_ovb0017* self, UnkHudOwnedRef_ovb0017* valu
         }
     }
     for (u32 i = n - 1; i >= index; --i) {
-        UnkHudOwnedRef_ovb0017* q = &self->data[i];
-        new (q + 1) UnkHudOwnedRef_ovb0017(static_cast<UnkHudOwnedRef_ovb0017&&>(*q));
-        self->data[i].~UnkHudOwnedRef_ovb0017();
+        UnkHudOwnedPtr* q = &self->data[i];
+        new (q + 1) UnkHudOwnedPtr(static_cast<UnkHudOwnedPtr&&>(*q));
+        self->data[i].~UnkHudOwnedPtr();
         if (i == 0)
             break;
     }
-    new (&self->data[index]) UnkHudOwnedRef_ovb0017(static_cast<UnkHudOwnedRef_ovb0017&&>(*value));
+    new (&self->data[index]) UnkHudOwnedPtr(static_cast<UnkHudOwnedPtr&&>(*value));
     ++self->count;
 }

@@ -6,19 +6,18 @@
 #include "base/UnkStrIdPathRecord_b48.h"
 #include "base/global/CStrId.h"
 #include "game/GUI/CPopUpComposition.h"
+#include "game/UnkAssetLink_7100027464.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkObject_7100dd8540.h"
 #include "game/UnkStateMachine_7100dd6990.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2747.h"
-#include "game/UnkTU32.h"
 #include "game/nn/time.h"
 #include "game/sound/CSoundManager.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkIdPair;
 
 template <u32 Offset>
 struct UnkSmOwner_b61;
@@ -33,28 +32,11 @@ extern UnkStrIdPathRecord_b48 g_unk_71727bdfc0 __attribute__((visibility("hidden
 // The pop-up's accept, back and question texts.
 extern CStrId g_unk_71727bdfc8[3] __attribute__((visibility("hidden")));  // accept, back, question
 
-struct UnkCopiedIds_ldd8540 {
-    UnkStrIdPathRecord_b48 record;
-    UnkCopiedIds_ldd8540(const UnkStrIdPathRecord_b48* src) { fn_7100027464(&record, src); }
-    ~UnkCopiedIds_ldd8540() { fn_7100026f70(reinterpret_cast<UnkIdPair*>(this)); }
-};
-
 static inline void PlaySound(const UnkStrIdPathRecord_b48* sound) {
     UnkDropTarget* target = g_unk_7101d47318;
-    UnkCopiedIds_ldd8540 ids(sound);
+    UnkAssetLink_7100027464 ids(sound);
     CSoundManager_PlayPresetFromIdPath(target, reinterpret_cast<const UnkStrIdPathPair*>(&ids), nullptr, false);
 }
-
-struct UnkInput_ldd8540 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual bool IsPressed(u32 button, u32 mask);
-};
 
 static inline UnkInputHolder* InputHolder() {
     if (!g_unk_7101d47340) {
@@ -122,9 +104,9 @@ void fn_7100dd8540(UnkFlow_ldd8540* self, f32 dt) {
     bool idle = self->field_0xb8 < 0.001f && self->field_0xb4 == 0;
     fn_71011cdc30(self->field_0x178, true);
     fn_71011cdc30(self->field_0x180, true);
-    auto* input = *reinterpret_cast<UnkInput_ldd8540**>(InputHolder());
-    bool accept = input->IsPressed(1, 0xfd);
-    bool back = input->IsPressed(2, 0xfd);
+    auto* input = *reinterpret_cast<UnkObject_7100dd8540**>(InputHolder());
+    bool accept = input->vf_0x38(1, 0xfd);
+    bool back = input->vf_0x38(2, 0xfd);
     if ((accept || back) && !self->skip) {
         if (accept) {
             PlaySound(&g_unk_71727bdfb8);

@@ -13,29 +13,13 @@
 #include "game/UnkPtrListNode.h"
 #include "game/logic/collision/CBroadphaseObject.h"
 #include "game/logic/collision/CCollider.h"
-#include "game/logic/collision/UnkColliderShape_b46a3.h"
+#include "game/logic/collision/UnkColliderDtor.h"
 #include "types.h"
 
-struct UnkColliderDtor;
+struct UnkCollider_ovb0034;
 
-struct UnkCollider_ovb0034 {
-    void** vtable;
-    u8 pad_0x8[0x128 - 0x8];
-    void** list_vtable;                       // 0x128
-    u32 count;                                // 0x130
-    UnkPtrListNode* head;                     // 0x138
-    UnkPtrListNode* tail;                     // 0x140
-    base::IAllocator* allocator;            // 0x148
-    u8 pad_0x150[0x8];
-    UnkColliderShape_b46a3* field_0x158;
-    bool field_0x160;
-    u32 field_0x164;
-
-    void vf_0x38() { reinterpret_cast<void (*)(UnkCollider_ovb0034*)>(vtable[7])(this); }
-};
-static_assert(__builtin_offsetof(UnkCollider_ovb0034, field_0x164) == 0x164, "UnkCollider_ovb0034 layout");
-
-void CCollider_DestroyAndDelete(UnkCollider_ovb0034* self) {
+void CCollider_DestroyAndDelete(UnkCollider_ovb0034* self_) {
+    auto* self = reinterpret_cast<UnkColliderDtor*>(self_);
     self->vtable = reinterpret_cast<void**>(g_unk_7101aa85b0 + 0x10);
     if (self->field_0x160) {
         if (self->field_0x158) {
@@ -46,7 +30,7 @@ void CCollider_DestroyAndDelete(UnkCollider_ovb0034* self) {
         }
     } else if (self->field_0x158) {
         self->field_0x158 = nullptr;
-        fn_7100d35a74(reinterpret_cast<UnkColliderDtor*>(self));
+        fn_7100d35a74(self);
     }
     self->field_0x164 = 0;
     self->list_vtable = reinterpret_cast<void**>(g_unk_7101aa8660 + 0x10);
@@ -58,7 +42,7 @@ void CCollider_DestroyAndDelete(UnkCollider_ovb0034* self) {
     self->count = 0;
     self->head = nullptr;
     self->tail = nullptr;
-    fn_7100d35944(reinterpret_cast<UnkColliderDtor*>(self));
+    fn_7100d35944(self);
     fn_7100083c00(self);
 }
 

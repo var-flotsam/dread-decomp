@@ -5,6 +5,8 @@
 #include "game/UnkAtkEntryIndex_b0148.h"
 #include "game/UnkAtkListLink_b0148.h"
 #include "game/UnkAtkSlot_b0148.h"
+#include "game/UnkBlock_7101206ca0.h"
+#include "game/UnkBlock_7101230604.h"
 #include "game/UnkTU2772.h"
 #include "game/UnkTU99.h"
 #include "types.h"
@@ -351,23 +353,8 @@ void fn_7101212e14(UnkAtkBytes_b0148* dst, UnkAtkBytes_b0148* src) {
 
 // ---- 71012126dc ----
 struct UnkAtkArchive_b0148;
-struct UnkAtkEntryInfo_b0148 {
-    u32 id;  // 0x0
-    u32 field_0x4;
-    u16 field_0x8;
-    u8 pad_0xa[6];
-};
-
 struct UnkAtkBankView_b0148 {
     u8 storage[0x10];
-};
-
-struct UnkAtkLookup_b0148 {
-    u32 index;  // 0x0
-    u32 field_0x4;
-    u32 field_0x8;
-    u8 field_0xc;
-    u8 pad_0xd[0xb];
 };
 
 struct UnkAtkLoaderObject_b0148;
@@ -386,21 +373,21 @@ void fn_71012126dc(UnkAtkLoaderObject_b0148* self, s32 key, void* out) {
     UnkAtkEntryIndex_b0148 index;
     if (!fn_7101206ad8(self->archive, &index, key))
         return;
-    UnkAtkEntryInfo_b0148 info;
+    UnkBlock_7101206ca0 info;
     info.field_0x4 = 0;
     info.field_0x8 = 0;
-    if (!fn_7101206ca0(self->archive, key, &info))
+    if (!fn_7101206ca0(self->archive, key, reinterpret_cast<UnkAtkEntryInfo_b0148*>(&info)))
         return;
     void* data = self->vtable->get_data(self, index.index);
     if (!data)
         return;
     UnkAtkBankView_b0148 view;
     fn_71012304b4(&view, data);
-    UnkAtkLookup_b0148 lookup;
+    UnkBlock_7101230604 lookup;
     lookup.field_0xc = 0;
     lookup.field_0x8 = 0;
-    if (fn_7101230604(&view, &lookup, info.id, 0))
-        fn_710121279c(self, lookup.index, out);
+    if (fn_7101230604(&view, reinterpret_cast<UnkAtkLookup_b0148*>(&lookup), info.field_0x0, 0))
+        fn_710121279c(self, lookup.field_0x0, out);
 }
 
 // ---- channel pool lists ----

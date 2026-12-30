@@ -3,6 +3,7 @@
 // one, restores the faded render items and runs the listeners.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
+#include "base/UnkPtrArrayHead.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -41,14 +42,6 @@ struct UnkSubArea_lee62bc {
 };
 static_assert(__builtin_offsetof(UnkSubArea_lee62bc, field_0x181) == 0x181, "layout");
 
-struct UnkRenderItems_lee62bc {
-    void** data;
-    u32 count;
-
-    void** begin() { return data; }
-    void** end() { return data + count; }
-};
-
 struct UnkSubAreaMgr_lee62bc {
     u8 pad_0x0[0x8];
     UnkBoolListeners_lee62bc field_0x8;
@@ -60,9 +53,9 @@ struct UnkSubAreaMgr_lee62bc {
     UnkSubArea_lee62bc* field_0x3f0;  // the current sub-area
     UnkSubArea_lee62bc* field_0x3f8;  // the previous one
     u8 pad_0x400[0x538];
-    UnkRenderItems_lee62bc field_0x938;  // fading in
+    UnkPtrArrayHead field_0x938;  // the render items fading in
     u8 pad_0x948[0x18];
-    UnkRenderItems_lee62bc field_0x960;  // fading out
+    UnkPtrArrayHead field_0x960;  // the render items fading out
     u8 pad_0x970[0x18];
     f32 field_0x988;
     u8 pad_0x98c[0x154];
@@ -182,9 +175,9 @@ void fn_7100ee62bc(CSubAreaManager* manager, UnkSubArea* keep) {
     sub->field_0x58 = true;
     fn_7100d59dd8(sub);
     self->field_0x988 = 0.0f;
-    for (void** it = self->field_0x960.begin(); it != self->field_0x960.end(); ++it)
+    for (void** it = self->field_0x960.data; it != self->field_0x960.data + self->field_0x960.count; ++it)
         fn_7100219560(g_unk_7101d47300, *it, 0.0f, false);
-    for (void** it = self->field_0x938.begin(); it != self->field_0x938.end(); ++it)
+    for (void** it = self->field_0x938.data; it != self->field_0x938.data + self->field_0x938.count; ++it)
         fn_7100219560(g_unk_7101d47300, *it, 1.0f, false);
     if (self->HasStateListeners()) {
         bool value = fn_7100eea7b0(self);

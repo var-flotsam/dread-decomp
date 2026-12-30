@@ -5,22 +5,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CTakumakuAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkCollider.h"
 #include "game/UnkTU2689.h"
 #include "types.h"
 
 // As src/game/CPlayerMovement/CPlayerMovement_CachedComponent.cpp defines it.
 struct UnkPlayerMovementCache;
-
-struct UnkTakumakuBounds_b66a4 {
-    virtual void vf_0x0();
-    u8 pad_0x8[0x44 - 0x8];
-    f32 min_y;  // 0x44
-    u8 pad_0x48[4];
-    f32 max_y;  // 0x4c
-    u8 pad_0x50[0x10];
-    bool dirty;  // 0x60
-    void Refresh() { reinterpret_cast<void (*)(UnkTakumakuBounds_b66a4*)>((*reinterpret_cast<void***>(this))[0x98 / 8])(this); }
-};
 
 struct UnkTakumakuAI_b66a4 {
     u8 pad_0x0[0x30];
@@ -38,10 +28,10 @@ bool fn_71006d57f8(UnkTakumakuAI_b66a4* self) {
     f32 y = target->field_0x54;
     UnkPlayerMovementCache* cache = target->field_0x200;
     if (cache) {
-        if (auto* b = static_cast<UnkTakumakuBounds_b66a4*>(fn_71010d7aac(cache))) {
+        if (auto* b = static_cast<UnkCollider*>(fn_71010d7aac(cache))) {
             if (b->dirty)
-                b->Refresh();
-            y = (b->min_y + b->max_y) * 0.5f;
+                b->UpdateBounds();
+            y = (b->minY + b->maxY) * 0.5f;
         }
     }
     return self->owner->field_0x54 - y >= g_unk_7101a67de8;

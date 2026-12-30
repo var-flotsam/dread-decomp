@@ -6,31 +6,17 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <cfloat>
 #include <new>
-#include "game/CCameraBoundaryCtrl.h"
 #include "game/CMetroidCameraCtrl.h"
+#include "game/UnkObject_7100763ed4.h"
 #include "game/UnkTU39.h"
 #include "types.h"
-
-struct UnkStruct_7100763ed4;
 
 struct UnkMetroidCameraMember_A5_b69 {
     u64 unk_0x0[0xb0 / 8];
     UnkMetroidCameraMember_A5_b69() { fn_710002f4e4(this); }
 };
 
-struct UnkMetroidCameraBase_A5_b69 {
-    void* vtable;
-    u8 unk_0x8[0x20];
-    u32 priority;
-    u8 unk_0x2c[0x9c - 0x2c];
-    u32 update_mode;
-    u8 unk_0xa0[4];
-    u32 update_period;
-    u8 unk_0xa8[0x2a0 - 0xa8];
-    UnkMetroidCameraBase_A5_b69() { fn_7100763ed4(reinterpret_cast<UnkStruct_7100763ed4*>(this)); }
-};
-
-struct UnkMetroidCameraCtrl_A5_b69 : UnkMetroidCameraBase_A5_b69 {
+struct UnkMetroidCameraCtrl_A5_b69 : UnkObject_7100763ed4 {
     u64 field_0x2a0;
     u64 field_0x2a8 = 0;
     u64 field_0x2b0 = 0;
@@ -62,9 +48,9 @@ struct UnkMetroidCameraCtrl_A5_b69 : UnkMetroidCameraBase_A5_b69 {
 // The vtable is stored before the members are set (the comma in the first initialiser).
 inline UnkMetroidCameraCtrl_A5_b69::UnkMetroidCameraCtrl_A5_b69()
     : field_0x2a0((vtable = g_unk_7101a83ad0 + 0x10, 0)) {
-    priority = 1;
-    update_mode = 1;
-    update_period = 0;
+    field_0x28 = 1;  // the priority
+    field_0x9c = 1;  // the update mode
+    field_0xa4 = 0;  // the update period
 }
 
 void fn_7100935f60(UnkMetroidCameraCtrl_A5_b69* self) {

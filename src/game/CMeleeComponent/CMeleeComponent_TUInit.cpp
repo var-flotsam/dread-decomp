@@ -5,26 +5,11 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CMeleeComponent.h"
+#include "game/UnkMeleeTU.h"
 #include "game/UnkTUInit.h"
 #include "base/reflection/TypeObject.h"
 
 using base::global::CFilePathStrId;
-
-// The unit's data (its statics, merged into one block).
-struct UnkMeleeTU {
-    UnkTUHeader header;
-    CStrId mb2;                    // 0x18
-    CStrId climb2;                 // 0x20
-    CFilePathStrId block_fx;       // 0x28
-    CStrId melee_run;              // 0x30
-    CStrId melee_mb_run;           // 0x38
-    CStrId melee_trail;            // 0x40
-    CStrId melee_trail_dash;       // 0x48
-    CStrId melee_trail_end;        // 0x50
-    CStrId melee_trail_end_dash;   // 0x58
-    u8 field_0x60[0x290 - 0x60];
-    UnkReflType type;              // 0x290
-};
 
 namespace CMeleeComponent { enum class EMeleeTrailFXType : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<CMeleeComponent::EMeleeTrailFXType>::object asm("g_type_CMeleeComponent_EMeleeTrailFXType");

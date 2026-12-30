@@ -10,6 +10,7 @@
 #include "game/UnkQuetzoaVec_A3_b76.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CBehavior.h"
+#include "game/behaviortree/UnkActor_7100646760.h"
 #include "game/behaviortree/UnkQuetzoaFollowInPath_l646760.h"
 #include "game_s2/UnkParams.h"
 #include "reflected/CAIGotoPointNavigationState/SPointTarget.h"
@@ -27,15 +28,6 @@ void fn_71006469ac(UnkQuetzoaFollowInPath_l646760* self);
 void fn_7100647090(UnkQuetzoaFollowInPath_l646760* self);
 
 bool fn_710064ac98(UnkQuetzoaAI_l646760* ai);
-
-struct UnkQuetzoaOwner_l646760 {
-    u8 pad_0x0[0x38];
-    Transform xform;  // 0x38
-    u8 pad_0x9c[0x240 - 0x38 - sizeof(Transform)];
-    ReflectedObject* ai;  // 0x240
-    u8 pad_0x248[0x298 - 0x248];
-    void* navigation;  // 0x298
-};
 
 struct UnkGotoPoint_l646760 {
     f32 x, y, z;
@@ -123,31 +115,31 @@ void fn_7100646760(UnkQuetzoaFollowInPath_l646760* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
     self->distance = 3.4028235e38f;
     self->arrived = false;
-    f32 forward = self->owner->xform.GetMatrix().m[2];
+    f32 forward = Actor_0x18(self)->xform.GetMatrix().m[2];
     self->facing = static_cast<f32>((forward > 0.0f) - (forward < 0.0f));
 
-    ReflectedObject* o = self->owner->ai;
+    ReflectedObject* o = Actor_0x18(self)->ai;
     if (!o)
         return;
     auto* ai = reinterpret_cast<UnkQuetzoaAI_l646760*>(
         fn_710009d50c(o->refl_GetDynamicClass(), fn_7100649630()) ? o : nullptr);
     if (!ai)
         return;
-    void* navigation = self->owner->navigation;
+    void* navigation = Actor_0x18(self)->navigation;
     if (!navigation)
         return;
 
     if (ai->following) {
         fn_71006469ac(self);
     } else {
-        const Transform& xform = self->owner->xform;
+        const Transform& xform = Actor_0x18(self)->xform;
         UnkQuetzoaVec_A3_b76 point = fn_710064b0b4(
             reinterpret_cast<UnkQuetzoaDodgeAI_A3_b76*>(ai),
             UnkQuetzoaPos_A3_b76(*reinterpret_cast<const u32*>(&xform.m[0][3]),
                                  *reinterpret_cast<const u32*>(&xform.m[1][3]),
                                  *reinterpret_cast<const u32*>(&xform.m[2][3])));
         UnkGotoParams_l646760 params;
-        const f32 ahead = self->owner->xform.GetMatrix().m[2];
+        const f32 ahead = Actor_0x18(self)->xform.GetMatrix().m[2];
         params.dir = UnkGotoPoint_l646760{ahead >= 0.0f ? 1.0f : -1.0f, 0.0f, 0.0f};
         params.has_direction = true;
         params.radius = 20.0f;

@@ -16,11 +16,11 @@
 #include "game/CPlayerInfo.h"
 #include "game/UnkActorPosition.h"
 #include "game/UnkFlags_7101176ea8.h"
-#include "game/UnkFxObjectVtable_ovb0041.h"
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkKraidCreatureVec.h"
 #include "game/UnkModelManager.h"
+#include "game/UnkObject_7100846678.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU134.h"
@@ -79,18 +79,6 @@ struct UnkGameManagerView_lf0c248 {
     u8 pad_0x0[0x29a0];
     UnkActorLink_lf0c248* other;
 };
-
-// The glow effect (fn_7100846678's object).
-struct UnkGlowFx_lf0c248 {
-    UnkFxObjectVtable_ovb0041* vtable;
-    u8 pad_0x8[0x11d];
-    bool field_0x125;
-    u8 pad_0x126[0x12];
-    f32 field_0x138;
-    u8 pad_0x13c[0x24];
-    UnkSlots* slots;  // 0x160
-};
-static_assert(__builtin_offsetof(UnkGlowFx_lf0c248, slots) == 0x160, "layout");
 
 // A loaded model's node in the model manager's map.
 struct UnkModelNode_lf0c248 {
@@ -189,9 +177,9 @@ static inline void PlayFx(UnkModelManager* manager, const CFilePathStrId& path, 
     }
 }
 
-// The same with the glow's own loader; returns the glow.
-static inline UnkGlowFx_lf0c248* PlayGlow(UnkModelManager* manager, const CFilePathStrId& path, Vector3 position,
-                                          Vector3 rotation, Vector3 scale) {
+// The same through fn_7100846678 and fn_7100145e94; returns the object.
+static inline UnkObject_7100846678* PlayGlow(UnkModelManager* manager, const CFilePathStrId& path, Vector3 position,
+                                             Vector3 rotation, Vector3 scale) {
     UnkFxObject_ovb0041* fx = static_cast<UnkFxObject_ovb0041*>(fn_7100846678(manager, &path, 0, 1));
     if (fx) {
         fx->vtable->set_position(fx, &position);
@@ -202,7 +190,7 @@ static inline UnkGlowFx_lf0c248* PlayGlow(UnkModelManager* manager, const CFileP
         fx->vtable->set_speed(fx, 1.0f);
         fn_71011a9bb4(manager, fx);
     }
-    return reinterpret_cast<UnkGlowFx_lf0c248*>(fx);
+    return reinterpret_cast<UnkObject_7100846678*>(fx);
 }
 
 // 0 up to a vertical speed of 200, 1 from 900.
@@ -259,8 +247,8 @@ void fn_7100f0c248(UnkPlayerInfo_ovb0071* info, const CVector3D* pos, f32 time) 
                     UnkActor_lf0c248* current = View(fn_7100dec788(g_unk_7101d47310));
                     if (current && current->movement && current->movement->field_0x10c < 0.0f)
                         rotation.y = 3.14159265f;
-                    UnkGlowFx_lf0c248* glow = PlayGlow(ModelManager(), g_unk_71729db9a8, Vector3(at.x, at.y, at.z),
-                                                       rotation, Vector3(1.0f, 1.0f, 1.0f));
+                    UnkObject_7100846678* glow = PlayGlow(ModelManager(), g_unk_71729db9a8, Vector3(at.x, at.y, at.z),
+                                                          rotation, Vector3(1.0f, 1.0f, 1.0f));
                     CColor4F from(0.0f, 0.0f, 0.0f, 0.0f);
                     CColor4F to(0.0f, 0.0f, 0.0f, 0.95f);
                     glow->field_0x138 = 0.6f;

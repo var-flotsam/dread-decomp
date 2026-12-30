@@ -10,8 +10,11 @@
 #include "base/math/UnkProjected2D.h"
 #include "game/CCharClassAIComponent.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkBlock_7100ebfa7c.h"
+#include "game/UnkMeshPlace_l54a3a8.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkSegment_7100ebfa7c.h"
 #include "game/UnkTU356.h"
 #include "game/UnkTU362.h"
 #include "game/UnkTU39.h"
@@ -19,27 +22,14 @@
 #include "types.h"
 
 using base::math::CVector2D;
-using base::math::CVector3D;
 
 // Constructs a hit from a cell, a side and a point.
 void fn_71002875d8(UnkNavMeshHit* self, u16 cell, u8 side, const CVector2D* at);
 
-struct UnkPoint_l556e20 {
-    f32 x;
-    f32 y;
-
-    UnkPoint_l556e20(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkPoint_l556e20(const UnkPoint_l556e20& o) : x(o.x), y(o.y) {}
-
-    UnkPoint_l556e20 operator+(const UnkPoint_l556e20& o) const { return UnkPoint_l556e20(x + o.x, y + o.y); }
-    UnkPoint_l556e20 operator-(const UnkPoint_l556e20& o) const { return UnkPoint_l556e20(x - o.x, y - o.y); }
-    UnkPoint_l556e20 operator*(f32 s) const { return UnkPoint_l556e20(x * s, y * s); }
-};
-
 // A side of a cell and a point on it.
 struct UnkSideHit_l556e20 {
     UnkNavGoalSide at;
-    UnkPoint_l556e20 point;
+    UnkPoint_l54a3a8 point;
 
     UnkSideHit_l556e20(const UnkSideHit_l556e20& other) : at(other.at), point(other.point) {}
 };
@@ -78,31 +68,6 @@ struct UnkSideHits_l556e20 {
         ++count;
     }
 };
-
-// A segment with its direction (end - start).
-struct UnkSegment_l556e20 {
-    UnkPoint_l556e20 start;
-    UnkPoint_l556e20 end;
-    UnkPoint_l556e20 delta;
-
-    UnkSegment_l556e20(const UnkPoint_l556e20& s, const UnkPoint_l556e20& e) : start(s), end(e), delta(e - s) {}
-};
-
-// What fn_7100ebfa7c finds: no cell (0xffff) and no side (0xff) until then.
-struct UnkProbeResult_l556e20 {
-    u16 cell;
-    u8 side;
-    CVector3D point;
-    CVector3D field_0x10;
-    CVector3D field_0x1c;
-    f32 fraction;
-    f32 field_0x2c;
-
-    UnkProbeResult_l556e20()
-        : cell(0xffff), side(0xff), point{0.0f, 0.0f, 0.0f}, field_0x10{0.0f, 0.0f, 0.0f},
-          field_0x1c{0.0f, 0.0f, 0.0f}, fraction(0.0f), field_0x2c(0.0f) {}
-};
-static_assert(sizeof(UnkProbeResult_l556e20) == 0x30, "UnkProbeResult_l556e20 layout");
 
 // A function that accepts or refuses a side, with its first argument.
 struct UnkSideFilter_l556e20 {
@@ -187,9 +152,9 @@ void fn_7100556e20(UnkEmmyAI_l556e20* self, void* arg, UnkSideQuery_l556e20* que
 
         const f32 sign = (edge->field_0x10 < 0.0f) - (edge->field_0x10 > 0.0f);
         const f32 width = self->actor->movement ? fn_7100977b20(self->actor->movement) : -1.0f;
-        const UnkPoint_l556e20 across = UnkPoint_l556e20(1.0f, 0.0f) * sign;
-        UnkSegment_l556e20 segment(across + hit.point, across * 650.0f + hit.point);
-        UnkProbeResult_l556e20 result;
+        const UnkPoint_l54a3a8 across = UnkPoint_l54a3a8(1.0f, 0.0f) * sign;
+        UnkSegment_7100ebfa7c segment(across + hit.point, across * 650.0f + hit.point);
+        UnkBlock_7100ebfa7c result;
         if (!fn_7100ebfa7c(NavMeshManager(), reinterpret_cast<const UnkSweep2D*>(&segment),
                            reinterpret_cast<Result*>(&result), width, fn_7100413fd0(self->nav_source), -1.0f))
             continue;

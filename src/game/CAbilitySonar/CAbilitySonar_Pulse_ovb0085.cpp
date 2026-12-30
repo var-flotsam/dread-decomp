@@ -20,6 +20,7 @@
 #include "game/CFXComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkModelManager.h"
+#include "game/UnkObject_7100336474.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSonarModel_ovb0085.h"
 #include "game/UnkSoundHandle_A3_b70.h"
@@ -74,14 +75,6 @@ void fn_710033462c(UnkSonarTunable_ovb0085* self) {
     InitEmptyId(&self->field_0x80);
 }
 
-struct UnkSonarItem_ovb0085 {
-    struct VTable {
-        void* slots[4];
-        void (*vf_0x20)(UnkSonarItem_ovb0085* self);
-    };
-    VTable* vtable;
-};
-
 struct UnkSonarSoundRef_ovb0085 {
     UnkSoundHandle_A3_b70* handle;
     u64 handle_id;
@@ -92,7 +85,7 @@ struct UnkAbilitySonar_ovb0085 {
     UnkSwitchObject* field_0x398;
     u8 pad_0x3a0[0x3d0 - 0x3a0];
     u32 field_0x3d0;
-    base::UnkCountedArray<UnkSonarItem_ovb0085*, 1> items;  // capacity unknown
+    base::UnkCountedArray<UnkObject_7100336474*, 1> items;  // capacity unknown
     u8 pad_0x3e0[0x790 - 0x3e0];
     UnkSonarSoundRef_ovb0085 sound_0x790;
     UnkSonarSoundRef_ovb0085 sound_0x7a0;
@@ -107,7 +100,7 @@ static inline void FadeOut(const UnkSonarSoundRef_ovb0085& ref) {
 
 void fn_7100335458(UnkAbilitySonar_ovb0085* self, bool flag) {
     self->field_0x3d0 = 0;
-    for (UnkSonarItem_ovb0085 **it = self->items.begin(), **end = self->items.end(); it != end; ++it)
+    for (UnkObject_7100336474 **it = self->items.begin(), **end = self->items.end(); it != end; ++it)
         (*it)->vtable->vf_0x20(*it);
     self->items.count = 0;
     FadeOut(self->sound_0x790);

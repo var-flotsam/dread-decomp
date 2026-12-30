@@ -9,29 +9,16 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CChozoRobotSoldierAIComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkChozoRobotSoldierDashSlashAttack_7100468c94.h"
 #include "game/UnkTU1730.h"
-#include "types.h"
 
-struct UnkCrsDashOwner_b58 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* field_0x220;
-    u8 pad_0x228[0x18];
-    base::reflection::ReflectedObject* field_0x240;
-};
-
-struct UnkCrsDash_b58 {
-    u8 pad_0x0[0x8];
-    UnkCrsDashOwner_b58* owner;
-    u8 pad_0x10[0x30];
-    u32 field_0x40;
-    bool field_0x44;
-};
-
-void fn_7100468de0(UnkCrsDash_b58* self, void* arg) {
-    base::reflection::ReflectedObject* component = self->owner->field_0x240;
+struct UnkCrsDash_b58;
+void fn_7100468de0(UnkCrsDash_b58* attack, void* arg) {
+    auto* self = reinterpret_cast<UnkChozoRobotSoldierDashSlashAttack_7100468c94*>(attack);
+    auto* component = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
     if (!component || !fn_710009d50c(component->refl_GetDynamicClass(), fn_710046ea2c()) || !fn_71004745a8(component, arg))
         return;
-    UnkAnimationComponent* target = self->owner->field_0x220;
+    auto* target = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!target)
         return;
     if (!self->field_0x44) {

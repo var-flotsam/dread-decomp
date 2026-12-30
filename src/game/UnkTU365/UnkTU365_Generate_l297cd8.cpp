@@ -12,6 +12,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkNavRegion.h"
+#include "game/UnkRegionArray_l29668c.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU2506.h"
@@ -101,17 +102,6 @@ struct UnkGenerator_l297cd8 {
 };
 static_assert(__builtin_offsetof(UnkGenerator_l297cd8, busy) == 0x4c, "layout");
 
-struct UnkRegions_l297cd8 : base::global::CRntVector<UnkRegion_l29668c> {
-    UnkRegions_l297cd8() : base::global::CRntVector<UnkRegion_l29668c>(0xf) {}
-    ~UnkRegions_l297cd8() {
-        if (data) {
-            Clear();
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
-
 // A list on the stack that no one frees.
 struct UnkScratchList_l297cd8 : base::UnkVtableList<UnkNode30_l291390> {
     UnkScratchList_l297cd8() {
@@ -185,7 +175,7 @@ static inline UnkNavMeshManager* NavMeshManager_l297cd8() {
     return manager;
 }
 
-static inline UnkRegion_l29668c& RegionAt_l297cd8(UnkRegions_l297cd8& regions, u32 index) {
+static inline UnkRegion_l29668c& RegionAt_l297cd8(UnkRegionArray_l29668c& regions, u32 index) {
     return *reinterpret_cast<UnkRegion_l29668c*>(
         fn_71002970ec(reinterpret_cast<UnkNavRegions_ovb0229*>(&regions), index));
 }
@@ -237,7 +227,7 @@ void fn_7100297cd8(UnkNavGenerator_ovb0229* self, UnkNavMesh* mesh) {
         UnkPart_l291390 clean;
         fn_710029668c(self, &merged, &clean);
         Checkpoint_l297cd8();
-        UnkRegions_l297cd8 regions;
+        UnkRegionArray_l29668c regions;
         fn_7100297250(self, &clean, reinterpret_cast<UnkNavRegions_ovb0229*>(&regions));
         Checkpoint_l297cd8();
         bool failed = false;

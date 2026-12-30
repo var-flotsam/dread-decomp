@@ -12,9 +12,9 @@
 #include "game/CPlayerInfo.h"
 #include "game/UnkBuiltId.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkObject_71008fc748.h"
 #include "types.h"
 
-using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
@@ -33,20 +33,11 @@ struct UnkLavaPoolCharClass_l8fc90c {
     u8 field_0x98[1];
 };
 
-struct UnkLavaPoolActor_l8fc90c {
-    u8 pad_0x0[0x28];
-    ReflectedObject* char_class;              // 0x28
-    base::global::StringPoolEntry* resource;  // 0x30
-
-    const CRntString& ResourceName() {
-        ++resource->reads;
-        return resource->string;
-    }
-};
+struct UnkLavaPoolActor_l8fc90c;
 
 struct UnkLavaPoolEnter_l8fc90c {
     u8 pad_0x0[0x30];
-    UnkLavaPoolActor_l8fc90c* owner;  // 0x30
+    UnkObject_71008fc748* owner;  // 0x30: its +0x28 is tested against CCharClass, its +0x30 is a string id's entry
 };
 
 static inline UnkLavaPoolCharClass_l8fc90c* CharClass(ReflectedObject* obj) {
@@ -56,17 +47,18 @@ static inline UnkLavaPoolCharClass_l8fc90c* CharClass(ReflectedObject* obj) {
                                                          : nullptr;
 }
 
-void fn_71008fc90c(UnkLavaPoolEnter_l8fc90c* self, UnkLavaPoolActor_l8fc90c* actor, const base::math::Vector3* pos) {
+void fn_71008fc90c(UnkLavaPoolEnter_l8fc90c* self, UnkLavaPoolActor_l8fc90c* actor_, const base::math::Vector3* pos) {
+    auto* actor = reinterpret_cast<UnkObject_71008fc748*>(actor_);
     fn_7100901dd4(reinterpret_cast<UnkLiquidPoolComponent_ovb0075*>(self),
                   reinterpret_cast<UnkLiquidPoolActor_ovb0075*>(actor), pos);
     if (!fn_7100df5c38(g_unk_7101d47310, actor))
         return;
     void* info = g_unk_7101d47310->field_0x38;
-    UnkTunableLine key(self->owner->ResourceName());
-    CRntString_Append(key.Str(), &actor->ResourceName());
+    UnkTunableLine key(self->owner->String_0x30());
+    CRntString_Append(key.Str(), &actor->String_0x30());
     {
         UnkBuiltId id(*key.Str());
         fn_7100f0ecf4(info, reinterpret_cast<const CStrId*>(&id));
     }
-    fn_7100f0e98c(info, CharClass(self->owner->char_class)->field_0x98, &self->owner->resource, &actor->resource);
+    fn_7100f0e98c(info, CharClass(self->owner->field_0x28)->field_0x98, &self->owner->field_0x30, &actor->field_0x30);
 }

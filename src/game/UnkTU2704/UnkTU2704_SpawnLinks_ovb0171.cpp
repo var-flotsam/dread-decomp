@@ -10,6 +10,7 @@
 #include "game/CBatalloonAIComponent.h"
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/CSpawnPointComponent.h"
+#include "game/Unk2_7100a48de8.h"
 #include "game/UnkCameraCallbackBase_ovb0070.h"
 #include "game/UnkRef_c3.h"
 #include "game/UnkTU1102.h"
@@ -59,30 +60,14 @@ void fn_7101132a20(UnkSpawnIdList_ovb0171* self, u32 n) {
 
 struct UnkManager_7100863a8c;
 
-struct UnkSpawnCollider_ovb0171 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30(bool on);
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60(u32 mode);
-};
-
 struct UnkSpawnOwner_ovb0171 {
     u8 pad_0x0[0x30];
     base::global::CStrId name;  // 0x30
 };
 
 // The collider as this function uses it.
-static UnkSpawnCollider_ovb0171* Collider(CSpawnPointComponent* self) {
-    return static_cast<UnkSpawnCollider_ovb0171*>(self->field_0x118);
+static Unk2_7100a48de8* Collider(CSpawnPointComponent* self) {
+    return static_cast<Unk2_7100a48de8*>(self->field_0x118);
 }
 
 struct UnkStruct_71007e44b8;

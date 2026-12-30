@@ -8,6 +8,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBehaviorTree.h"
+#include "game/UnkEmmyObject_0x29ee0.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU794.h"
 #include "game/UnkTU811.h"
@@ -47,13 +48,9 @@ struct UnkTunables_l540430 {
     u32 field_0x1ec;
 };
 
-struct UnkTunableSource_l540430 {
-    void** vtable;
-
-    UnkTunables_l540430* Tunables() {
-        return reinterpret_cast<UnkTunables_l540430* (*)(UnkTunableSource_l540430*)>(vtable[0xd8 / 8])(this);
-    }
-};
+static inline UnkTunables_l540430* Tunables(UnkEmmyObject_0x29ee0* object) {
+    return reinterpret_cast<UnkTunables_l540430*>(object->vf_0xd8());
+}
 
 // The three kinds of switches the AI holds; each resets through its vtable.
 struct UnkSwitch_l540430 {
@@ -133,7 +130,7 @@ struct UnkEmmyAI_l540430 {
     UnkTimedSwitch_l540430 timed_switches[3];  // 0x14980
     UnkSwitchState_l540430 field_0x14ad0;
     u8 pad_0x14c40[0x29ee0 - 0x14c40];
-    UnkTunableSource_l540430* tunables;  // 0x29ee0
+    UnkEmmyObject_0x29ee0* tunables;     // 0x29ee0
     u8 pad_0x29ee8[0x8];
     u32 grabMode;                        // 0x29ef0
     u8 pad_0x29ef4[0x3c];
@@ -220,10 +217,10 @@ void fn_7100540430(UnkEmmyAI_l540430* self) {
     self->field_0x2a60c = false;
     self->field_0x2a60e = false;
 
-    f32 nearRange = self->tunables->Tunables()->nearRange;
-    f32 farRange = self->tunables->Tunables()->farRange;
-    u32 b = self->tunables->Tunables()->field_0x1ec;
-    self->field_0x2a190 = self->tunables->Tunables()->field_0x1e8;
+    f32 nearRange = Tunables(self->tunables)->nearRange;
+    f32 farRange = Tunables(self->tunables)->farRange;
+    u32 b = Tunables(self->tunables)->field_0x1ec;
+    self->field_0x2a190 = Tunables(self->tunables)->field_0x1e8;
     self->nearRangeSq = nearRange * nearRange;
     self->farRangeSq = farRange * farRange;
     self->field_0x2a194 = b;

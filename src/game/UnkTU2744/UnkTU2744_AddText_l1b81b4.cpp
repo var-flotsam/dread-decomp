@@ -2,6 +2,7 @@
 // map, replacing one already there, then loads the object for the path.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntDictionary.h"
+#include "game/UnkGuiValue_71011bd280.h"
 #include "game/UnkTU2744.h"
 
 #include <new>
@@ -16,21 +17,12 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using FilePathId = base::UnkStrIdMemberOf<g_file_path_pool>;
-
-// The entry a node takes over.
-struct UnkGuiEntry_b0209 {
-    FilePathId path;
-    base::global::CRntString text;  // 0x8
-    u32 field_0x38;
-    u8 field_0x3c;
-};
 
 // The text entries by name.
-using UnkGuiTextMap_b0209 = base::global::CRntDictionary<CStrId, UnkGuiEntry_b0209>;
+using UnkGuiTextMap_b0209 = base::global::CRntDictionary<CStrId, UnkGuiValue_71011bd280>;
 using UnkGuiTextNode_b0209 = UnkGuiTextMap_b0209::TNode;
 
-UnkGuiTextNode_b0209* fn_71011bd280(UnkGuiTextMap_b0209* self, const CStrId* key, UnkGuiEntry_b0209* entry);
+UnkGuiTextNode_b0209* fn_71011bd280(UnkGuiTextMap_b0209* self, const CStrId* key, UnkGuiValue_71011bd280* entry);
 UnkGuiTextNode_b0209* fn_71011b8344(UnkGuiTextMap_b0209* self, const CStrId* key);
 
 struct UnkGuiPathCache;
@@ -59,7 +51,7 @@ void fn_71011b81b4(UnkGuiRoot* root, const CStrId& id, const CFilePathStrId& pat
         fn_71011b8344(texts, &id);
     {
         UnkGuiEntryArgs_l1b81b4 entry(path, name, mode, flag);
-        fn_71011bd280(texts, &id, reinterpret_cast<UnkGuiEntry_b0209*>(&entry));
+        fn_71011bd280(texts, &id, reinterpret_cast<UnkGuiValue_71011bd280*>(&entry));
     }
     for (int i = 0; i < 5; i++)
         fn_71011b8470(reinterpret_cast<UnkGuiPathCache*>(root), &path);

@@ -9,33 +9,12 @@
 #include "game/GUI/CMainMenu.h"
 #include "game/GUI/CMainMenuComposition.h"
 #include "game/GUI/CSlotSelectedComposition.h"
-#include "game/GUI/UnkGuiObjectSub_0x118.h"
+#include "game/GUI/UnkGuiObject_7100b364dc.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkMenuPanelInfo_lb364dc {
-    s32 count;
-};
-
-struct UnkMenuPanelHandle_lb364dc {
-    UnkMenuPanelInfo_lb364dc* info;
-    u8 pad_0x8[9];
-    bool field_0x11;
-};
-
-struct UnkMenuPanel_lb364dc {
-    virtual const base::reflection::CClass* GetClass();
-    u8 pad_0x8[0x28];
-    UnkMenuPanelHandle_lb364dc* handle;  // 0x30
-
-    UnkGuiObjectSub_0x118* GetFocusTarget() {
-        using Fn = UnkGuiObjectSub_0x118* (*)(UnkMenuPanel_lb364dc*);
-        return (*reinterpret_cast<Fn**>(this))[0x1f8 / 8](this);
-    }
-};
 
 struct UnkMenuAnimated_lb364dc {
     virtual void vf_0x0();
@@ -57,43 +36,45 @@ struct UnkMenuHidden_lb364dc {
     u8 pad_0x27c[4];
     u32 mode;   // 0x280
     u8 pad_0x284[0x358 - 0x284];
-    UnkMenuPanel_lb364dc* main_panel;  // 0x358
+    UnkGuiObject_7100b364dc* main_panel;  // 0x358
     u8 pad_0x360[0x3a0 - 0x360];
-    UnkMenuPanel_lb364dc* slot_panel;  // 0x3a0
+    UnkGuiObject_7100b364dc* slot_panel;  // 0x3a0
 };
 
 template <const base::reflection::CClass* (*Class)()>
-static inline UnkMenuPanel_lb364dc* As(UnkMenuPanel_lb364dc* obj) {
+static inline UnkGuiObject_7100b364dc* As(UnkGuiObject_7100b364dc* obj) {
     return obj && fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(obj->GetClass()),
                                 reinterpret_cast<const base::reflection::CType*>(Class()))
                ? obj
                : nullptr;
 }
 
+struct UnkMenuPanel_lb364dc;
 void fn_7100b36fe4(UnkMenuPanel_lb364dc* panel);
 void fn_7100b7ce94(UnkMenuPanel_lb364dc* panel);
 
 void fn_7100b364dc(UnkMenuTarget* target) {
     UnkMenuHidden_lb364dc* self = reinterpret_cast<UnkMenuHidden_lb364dc*>(target);
     fn_71011cf2a4(self->display, false);
-    UnkMenuPanel_lb364dc* panel;
+    UnkGuiObject_7100b364dc* panel;
     if (self->mode == 4 && self->state == 3) {
-        fn_7100b36fe4(As<fn_7100b369a0>(self->main_panel));
+        fn_7100b36fe4(reinterpret_cast<UnkMenuPanel_lb364dc*>(As<fn_7100b369a0>(self->main_panel)));
         panel = self->main_panel;
     } else if (self->mode == 3 && self->state == 4) {
-        fn_7100b7ce94(As<fn_7100b7c7d4>(self->slot_panel));
+        fn_7100b7ce94(reinterpret_cast<UnkMenuPanel_lb364dc*>(As<fn_7100b7c7d4>(self->slot_panel)));
         panel = self->slot_panel;
     } else {
         reinterpret_cast<UnkMenuAnimated_lb364dc*>(self->display)->Play("OnHide", false);
-        panel = reinterpret_cast<UnkMenuPanel_lb364dc*>(fn_71011d94d4(self->display, CStrId("Content", true)));
+        panel = reinterpret_cast<UnkGuiObject_7100b364dc*>(fn_71011d94d4(self->display, CStrId("Content", true)));
         if (!panel)
-            panel = reinterpret_cast<UnkMenuPanel_lb364dc*>(fn_71011d94d4(self->display, CStrId("Logo", true)));
+            panel = reinterpret_cast<UnkGuiObject_7100b364dc*>(fn_71011d94d4(self->display, CStrId("Logo", true)));
     }
     fn_710002ffb4(&g_unk_717271e8f8->field_0xca8, &g_unk_7172763718);
-    if (panel && panel->handle && panel->handle->info->count >= 2 && !panel->handle->field_0x11 && !self->focus) {
+    if (panel && panel->field_0x30 && panel->field_0x30->field_0x0->field_0x0 >= 2 &&
+        !panel->field_0x30->field_0x11 && !self->focus) {
         fn_710002fd10(&g_unk_717271e8f8->field_0xca8, &g_unk_7172763718);
         self->field_0x260 = true;
-        UnkGuiObjectSub_0x118* focus_target = panel->GetFocusTarget();
+        UnkGuiObjectSub_0x118* focus_target = panel->vf_0x1f8();
         if (self->focus) {
             fn_71004f3ea4(self->focus, &self->focus);
             self->focus = nullptr;

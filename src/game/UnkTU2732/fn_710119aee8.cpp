@@ -4,6 +4,7 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
+#include "game/UnkElement_710119aee8.h"
 #include "game/UnkTU2732.h"
 #include "types.h"
 
@@ -24,23 +25,9 @@ struct UnkHeader_l19aee8 {
           allocator(GetDefaultAllocator()), flags(flags) {}
 };
 
-struct UnkSlot_l19aee8 {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-    f32 field_0xc[32];
-    u32 field_0x8c;
-
-    UnkSlot_l19aee8() : field_0x0(0), field_0x4(0), field_0x8(0), field_0x8c(0xfe) {
-        for (f32& value : field_0xc)
-            value = 0.0f;
-    }
-};
-static_assert(sizeof(UnkSlot_l19aee8) == 0x90, "UnkSlot_l19aee8 layout");
-
 struct UnkObject_l19aee8 {
     UnkHeader_l19aee8 header;
-    UnkSlot_l19aee8 slots[60];  // 0x30
+    UnkElement_710119aee8 slots[60];  // 0x30
     u32 field_0x21f0;
     bool field_0x21f4;
     f32 field_0x21f8;

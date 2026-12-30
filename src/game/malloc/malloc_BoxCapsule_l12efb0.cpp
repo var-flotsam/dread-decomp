@@ -3,31 +3,12 @@
 // them, whose contact replaces a circle's only for a hit on one of its sides.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
-#include "game/malloc.h"
+#include "game/UnkCapsule2D_710012ed30.h"
 #include "game/UnkCapsuleContact.h"
+#include "game/malloc.h"
 #include "types.h"
 
-using base::math::CVector2D;
 using base::math::CVector3D;
-
-// The type-8 shape: an upright capsule, its centre, the half height of its straight part and its radius.
-struct UnkShape8Geometry;
-struct UnkCapsule2D_l12efb0 {
-    CVector2D center;
-    f32 half_height;
-    f32 radius;
-
-    // From the centre to the top circle's centre.
-    CVector2D Up() const {
-        CVector2D v = {0.0f, half_height};
-        return v;
-    }
-    // The half size of the box between the two circles.
-    CVector2D Extent() const {
-        CVector2D v = {radius, half_height};
-        return v;
-    }
-};
 
 // Whether `x` lies in [low, high].
 inline bool InRange(f32 x, f32 low, f32 high) {
@@ -49,7 +30,7 @@ static inline bool HitCircle(const void* b, void* x5, const UnkCapsuleCircle& ci
 }
 
 bool fn_710012efb0(const void* b, void* x5, const UnkShape8Geometry* a, UnkContactPoint* out) {
-    const UnkCapsule2D_l12efb0* capsule = reinterpret_cast<const UnkCapsule2D_l12efb0*>(a);
+    const UnkCapsule2D_710012ed30* capsule = reinterpret_cast<const UnkCapsule2D_710012ed30*>(a);
     UnkCapsuleContact* result = reinterpret_cast<UnkCapsuleContact*>(out);
 
     bool hit = false;

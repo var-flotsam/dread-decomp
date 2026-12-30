@@ -4,6 +4,7 @@
 // (fn_710114fe8c).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFXComponent.h"
+#include "game/UnkFXObject_71011a9c2c.h"
 #include "game/UnkTU132.h"
 #include "types.h"
 
@@ -42,16 +43,6 @@ UnkComponent* fn_7101152b90(UnkObject* self, u64 hash) {
 
 // ---- fn_710114fe8c: switching an effect on or off ----
 
-// An effect as the switch reads it: its kind (+0xb; 4 is attached to the scene) and whether it is
-// on (+0x119), with its virtual setter (vf_0x40) and its restart (vf_0x118).
-struct UnkFXEffect {
-    void** vtable;
-    u8 pad_0x8[0x3];
-    u8 kind;  // 0xb
-    u8 pad_0xc[0x10d];
-    u8 on;  // 0x119, tested as a byte
-};
-
 struct UnkFXOwnerScene {
     u8 pad_0x0[0x50];
     void* scene;
@@ -62,9 +53,11 @@ struct UnkFXOwner {
 };
 
 // Switches `effect` on or off (attaching a scene-bound effect to the owner's scene when turning it on,
-// detaching it when turning it off), and restarts it when `restart` is set.
-static inline void Switch(UnkObject* self, UnkFXEffect* effect, u32 on, u32 restart) {
-    if (effect && effect->kind == 4 && (((effect->on != 0) ^ on) & 1)) {
+// detaching it when turning it off), and restarts it when `restart` is set. It reads the effect's kind
+// (+0xb; 4 is attached to the scene) and whether it is on (+0x119), and calls its virtual setter (vf_0x40)
+// and its restart (vf_0x118).
+static inline void Switch(UnkObject* self, UnkFXObject_71011a9c2c* effect, u32 on, u32 restart) {
+    if (effect && effect->TopByte() == 4 && (((effect->field_0x119 != 0) ^ on) & 1)) {
         void* scene = reinterpret_cast<UnkFXOwner*>(reinterpret_cast<char**>(self)[6])->field_0x228->scene;
         if (!scene || !(on & 1)) {
             if (scene)
@@ -73,15 +66,15 @@ static inline void Switch(UnkObject* self, UnkFXEffect* effect, u32 on, u32 rest
             fn_71001457fc(effect, scene, 1);
         }
     }
-    reinterpret_cast<void (*)(UnkFXEffect*, bool)>(effect->vtable[0x40 / 8])(effect, on & 1);
+    effect->vtable->vf_0x40(effect, on & 1);
     if (restart & 1)
-        reinterpret_cast<void (*)(UnkFXEffect*)>(effect->vtable[0x118 / 8])(effect);
+        effect->vtable->vf_0x118(effect);
 }
 
 // NON_MATCHING(minor): the original compares the kind shifted into the top byte and keeps the flag
 // test as an exclusive or; the order of the scene tests differs too. Same behaviour.
 void fn_7101152c0c(UnkObject* self, void* effect, u32 on, u32 restart) {
-    Switch(self, static_cast<UnkFXEffect*>(effect), on, restart);
+    Switch(self, static_cast<UnkFXObject_71011a9c2c*>(effect), on, restart);
 }
 
 // Switches the effect `hash` names on or off (attaching a scene-bound effect to the owner's scene
@@ -97,5 +90,5 @@ void fn_710114fe8c(UnkObject* self, u64 hash, u32 on, u32 restart) {
     }();
     if (slot == &self->values[self->count] || !slot)
         return;
-    Switch(self, reinterpret_cast<UnkFXEffect*>(slot->effect), on, restart);
+    Switch(self, reinterpret_cast<UnkFXObject_71011a9c2c*>(slot->effect), on, restart);
 }

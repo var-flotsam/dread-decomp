@@ -14,6 +14,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkEmmyComponent_l545c8c.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTypedValue.h"
 #include "game/behaviortree/CBehavior.h"
@@ -57,23 +58,6 @@ struct UnkEmmyAI_l545c8c {
     bool chasing;  // 0x27720
 };
 static_assert(__builtin_offsetof(UnkEmmyAI_l545c8c, timer) == 0x14afc, "UnkEmmyAI_l545c8c layout");
-
-struct UnkEmmyOwner_l545c8c {
-    u8 pad_0x0[0x1f0];
-    void* movement;  // 0x1f0
-    u8 pad_0x1f8[0x220 - 0x1f8];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x240 - 0x228];
-    void* ai;  // 0x240
-};
-
-struct UnkEmmyComponent_l545c8c {
-    u8 pad_0x0[0x30];
-    UnkEmmyOwner_l545c8c* owner;  // 0x30
-    u8 pad_0x38[0x2a60c - 0x38];
-    bool requested;  // 0x2a60c
-    bool ignoring;  // 0x2a60d
-};
 
 bool fn_7100546074(UnkEmmyComponent_l545c8c* self, UnkInlineString_l545c8c* name, bool* chase);
 
@@ -119,8 +103,8 @@ static inline void ReadName(CBlackboard* blackboard, UnkTunableLine* name) {
 }
 
 bool fn_7100545c8c(UnkEmmyComponent_l545c8c* self, bool* chase) {
-    UnkEmmyAI_l545c8c* ai = AsEmmyAI(self->owner->ai);
-    UnkAnimationComponent* anim = self->owner->animation;
+    UnkEmmyAI_l545c8c* ai = AsEmmyAI(self->field_0x30->field_0x240);
+    UnkAnimationComponent* anim = static_cast<UnkAnimationComponent*>(self->field_0x30->field_0x220);
     if (ai->timer.mode != 2) {
         UnkChaseTimer_l545c8c* timer = &ai->timer;
         if (!timer->enabled)
@@ -131,13 +115,13 @@ bool fn_7100545c8c(UnkEmmyComponent_l545c8c* self, bool* chase) {
     }
 
     UnkTunableLine name;
-    if (ai->chasing || self->requested) {
+    if (ai->chasing || self->field_0x2a60c) {
         ReadName(&ai->blackboard, &name);
     } else {
         bool request = false;
         CBlackboard::CSection* s = fn_7101047270(&ai->blackboard, g_unk_71726b7cb8);
         if (s && GetFlag(s, &g_unk_71726df1a8, &request)) {
-            self->requested = true;
+            self->field_0x2a60c = true;
             bool off = false;
             SetValue(&ai->blackboard, &g_unk_71726df1a8, &off);
             ReadName(&ai->blackboard, &name);
@@ -150,9 +134,9 @@ bool fn_7100545c8c(UnkEmmyComponent_l545c8c* self, bool* chase) {
     if (!text->data || !*text->data || fn_7101178e6c(reinterpret_cast<UnkTakumakuComponent*>(anim), 10)) {
         *chase = false;
     } else {
-        void* movement = AsMovement(self->owner->movement);
+        void* movement = AsMovement(self->field_0x30->field_0x1f0);
         if (fn_710117b348(anim, fn_7100c35eb8()) || fn_71010cc3a4(movement) == 4)
-            self->ignoring = true;
+            self->field_0x2a60d = true;
         if (fn_71010cc3a4(movement) == 1 || *chase) {
             if (fn_71011782ec(anim, 0xf4061ff25a2163d6) ||
                 (!fn_710117b348(anim, fn_7100d2b3a8()) && !fn_710117b348(anim, fn_7100c35eb8()))) {

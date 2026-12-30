@@ -1,7 +1,6 @@
 // CShakernautAIComponent's unit: the matrix for an aim angle, taken from a cache of per-angle samples
 // (added on a miss when the cache may grow), turned by the owner's rotation and moved to its translation.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/CChozoRobotSoldierCannonShotAttack.h"
 #include "game/UnkAimMatrix.h"
@@ -9,13 +8,7 @@
 #include "game/UnkTU54.h"
 #include "types.h"
 
-using base::math::CVector2D;
-
-struct UnkShakernautAim {
-    void* field_0x0;
-    void* field_0x8;
-    CVector2D* field_0x10;
-};
+struct UnkShakernautAim;
 
 extern bool g_unk_7172706401;
 extern UnkAimSamples_b8fb48 g_unk_7172706408;  // UnkAimSampleArray

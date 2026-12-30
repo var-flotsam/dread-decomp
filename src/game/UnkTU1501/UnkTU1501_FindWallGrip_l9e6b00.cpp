@@ -16,6 +16,7 @@
 #include "game/UnkTU1728.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
+#include "game/logic/collision/UnkCollisionShape_71009e4988.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -102,18 +103,9 @@ struct UnkGrip_l9e6b00 {
     UnkHit_l9e6b00 hit;  // 0x28
 };
 
-struct UnkCollisionShape_l9e6b00 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual UnkBox3 GetBounds(const void* transform);  // vf_0x28
-    u8 transform[0x40];  // 0x8
-};
 struct UnkCollider_l9e6b00 {
     u8 pad_0x0[0x158];
-    UnkCollisionShape_l9e6b00* shape;  // 0x158
+    UnkCollisionShape_71009e4988* shape;  // 0x158
 };
 
 struct UnkOwner_l9e6b00 {
@@ -193,7 +185,7 @@ static inline bool IsMovablePlatform(const UnkHitCollider_l9e6b00* collider) {
 }
 
 // Whether the body can go the way an animation's motion takes it; where it ends is not asked for.
-static inline bool IsMotionClear(UnkMovement_l9e6b00* self, const u64& key, UnkCollisionShape_l9e6b00* shape,
+static inline bool IsMotionClear(UnkMovement_l9e6b00* self, const u64& key, UnkCollisionShape_71009e4988* shape,
                                  const Vector3& from, Vector3 end) {
     return fn_71009eaf78(reinterpret_cast<UnkSamusMovement_l9eaf78*>(self), &key, shape, self->field_0x3d0, &from,
                          &end);

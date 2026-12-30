@@ -6,6 +6,7 @@
 
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharClassChozoRobotSoldierAIComponent.h"
+#include "game/IsActor_0x2a0.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkManager_71726af468.h"
@@ -14,14 +15,6 @@
 struct UnkActorLife_l4706d4 {
     u8 pad_0x0[0x70];
     s32 state;
-};
-
-// The manager's view this function needs: its current actor.
-struct UnkManagerView_l4706d4 {
-    u8 pad_0x0[0x2a0];
-    UnkActor* actor;
-
-    bool IsCurrent(const UnkActor* other) const { return actor == other; }
 };
 
 struct UnkRobotSoldierAI_l4706d4 {
@@ -50,13 +43,13 @@ struct UnkRobotSoldierAI_l473450;
 bool fn_7100473450(UnkRobotSoldierAI_l473450* self);
 void fn_71004737c0(UnkRobotSoldierAI_l4706d4* self);
 
-static inline UnkManagerView_l4706d4* Manager_l4706d4() {
+static inline UnkManager_71726af468* Manager_l4706d4() {
     if (!g_unk_71726af468) {
         UnkManager_71726af468* m = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(m);
         g_unk_71726af468 = m;
     }
-    return reinterpret_cast<UnkManagerView_l4706d4*>(g_unk_71726af468);
+    return g_unk_71726af468;
 }
 
 static inline f32 RandomUnit_l4706d4() {
@@ -101,7 +94,7 @@ void fn_71004706d4(UnkRobotSoldierAI_l4706d4* self, f32 dt) {
             fn_71004737c0(self);
     }
 
-    if (Manager_l4706d4()->IsCurrent(self->owner)) {
+    if (IsActor_0x2a0(Manager_l4706d4(), self->owner)) {
         if ((self->TimerRunning() || self->TimerDone()) && self->field_0x3f && self->field_0x111c < 0.1f)
             self->field_0x111c = 0.1f;
     }

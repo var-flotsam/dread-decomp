@@ -197,7 +197,7 @@ static inline UnkManager_7100863a8c* Manager() {
 
 static inline bool Near(f32 a, f32 b, f32 tolerance) { return a - tolerance <= b && a + tolerance >= b; }
 
-static inline bool PointsNear(const CVector2D& a, const CVector2D& b, f32 tolerance) {
+inline bool PointsNear(const CVector2D& a, const CVector2D& b, f32 tolerance) {
     return Near(a.x, b.x, tolerance) && Near(a.y, b.y, tolerance);
 }
 
@@ -216,7 +216,7 @@ static inline const CVector2D* FindPoint(const CRntVector<CVector2D>& points, co
 }
 
 // The point `length` along `dir` from `from`.
-static inline CVector2D Toward(const CVector2D& from, const CVector2D& dir, f32 length) {
+inline CVector2D Toward(const CVector2D& from, const CVector2D& dir, f32 length) {
     return CVector2D{from.x + length * dir.x, from.y + length * dir.y};
 }
 
@@ -233,12 +233,13 @@ void fn_710028b724(UnkNavGenerator_ovb0229* self, UnkCollisionObject* entry, Unk
     UnkShape_l28b724* shape = reinterpret_cast<UnkObject_l28b724*>(entry)->shape;
     if (shape && shape->GetKind() == 16) {
         UnkTree* tree = reinterpret_cast<UnkTree*>(tracker);
+        const f32 reach = value + 5.0f;
         UnkPolygons_l28b724* polygons = &shape->polygons;
         for (const UnkPolygon_l28b724& polygon : *polygons) {
             for (u32 i = 0; i < polygon.SegmentCount(); ++i) {
                 UnkSegment2D segment = polygon.Segment(i);
-                UnkSegment2D before = polygon.SegmentBefore(i);
                 CVector2D point = segment.start;
+                UnkSegment2D before = polygon.SegmentBefore(i);
                 if (only && only->count != 0 && FindPoint(*only, point) == &only->data[only->count])
                     continue;
                 bool right = fn_71001269ac(&before, &segment, &g_unk_7101648cbc);
@@ -248,7 +249,7 @@ void fn_710028b724(UnkNavGenerator_ovb0229* self, UnkCollisionObject* entry, Unk
                 if (right) {
                     const CVector2D direction = {1.0f, 0.0f};
                     UnkRayQuery_l28b724 query(CVector3D{point.x, point.y, 0.0f});
-                    UnkRay_l28b724 ray(Toward(point, direction, 1.0f), Toward(point, direction, value + 5.0f));
+                    UnkRay_l28b724 ray(Toward(point, direction, 1.0f), Toward(point, direction, reach));
                     if (fn_7100d5c518(tree, 1, reinterpret_cast<const UnkBox*>(&ray), &query, 2)) {
                         CVector2D end;
                         fn_710007b430(&end, &query.hit.point);
@@ -281,14 +282,14 @@ void fn_710028b724(UnkNavGenerator_ovb0229* self, UnkCollisionObject* entry, Unk
                                 fn_7100125b44(&along, &step);
                             }
                         }
-                        UnkCut_l28b724 cut = {UnkCutEnd_l28b724(&polygon, i, segment.start), UnkCutEnd_l28b724(other, index, end)};
+                        UnkCut_l28b724 cut = {UnkCutEnd_l28b724(&polygon, i, point), UnkCutEnd_l28b724(other, index, end)};
                         fn_710028ce1c(UnkNoArg(), &cut, list);
                     }
                 }
                 if (left) {
                     const CVector2D direction = {-1.0f, 0.0f};
                     UnkRayQuery_l28b724 query(CVector3D{point.x, point.y, 0.0f});
-                    UnkRay_l28b724 ray(Toward(point, direction, 1.0f), Toward(point, direction, value + 5.0f));
+                    UnkRay_l28b724 ray(Toward(point, direction, 1.0f), Toward(point, direction, reach));
                     if (fn_7100d5c518(tree, 1, reinterpret_cast<const UnkBox*>(&ray), &query, 2)) {
                         CVector2D end;
                         fn_710007b430(&end, &query.hit.point);
@@ -321,14 +322,14 @@ void fn_710028b724(UnkNavGenerator_ovb0229* self, UnkCollisionObject* entry, Unk
                                 fn_7100125b44(&along, &step);
                             }
                         }
-                        UnkCut_l28b724 cut = {UnkCutEnd_l28b724(&polygon, i, segment.start), UnkCutEnd_l28b724(other, index, end)};
+                        UnkCut_l28b724 cut = {UnkCutEnd_l28b724(&polygon, i, point), UnkCutEnd_l28b724(other, index, end)};
                         fn_710028ce1c(UnkNoArg(), &cut, list);
                     }
                 }
                 if (up) {
                     const CVector2D direction = {0.0f, 1.0f};
                     UnkRayQuery_l28b724 query(CVector3D{point.x, point.y, 0.0f});
-                    UnkRay_l28b724 ray(Toward(point, direction, 1.0f), Toward(point, direction, value + 5.0f));
+                    UnkRay_l28b724 ray(Toward(point, direction, 1.0f), Toward(point, direction, reach));
                     if (fn_7100d5c518(tree, 1, reinterpret_cast<const UnkBox*>(&ray), &query, 2)) {
                         CVector2D end;
                         fn_710007b430(&end, &query.hit.point);
@@ -361,14 +362,14 @@ void fn_710028b724(UnkNavGenerator_ovb0229* self, UnkCollisionObject* entry, Unk
                                 fn_7100125b44(&along, &step);
                             }
                         }
-                        UnkCut_l28b724 cut = {UnkCutEnd_l28b724(&polygon, i, segment.start), UnkCutEnd_l28b724(other, index, end)};
+                        UnkCut_l28b724 cut = {UnkCutEnd_l28b724(&polygon, i, point), UnkCutEnd_l28b724(other, index, end)};
                         fn_710028ce1c(UnkNoArg(), &cut, list);
                     }
                 }
                 if (down) {
                     const CVector2D direction = {0.0f, -1.0f};
                     UnkRayQuery_l28b724 query(CVector3D{point.x, point.y, 0.0f});
-                    UnkRay_l28b724 ray(Toward(point, direction, 1.0f), Toward(point, direction, value + 5.0f));
+                    UnkRay_l28b724 ray(Toward(point, direction, 1.0f), Toward(point, direction, reach));
                     if (fn_7100d5c518(tree, 1, reinterpret_cast<const UnkBox*>(&ray), &query, 2)) {
                         CVector2D end;
                         fn_710007b430(&end, &query.hit.point);
@@ -401,7 +402,7 @@ void fn_710028b724(UnkNavGenerator_ovb0229* self, UnkCollisionObject* entry, Unk
                                 fn_7100125b44(&along, &step);
                             }
                         }
-                        UnkCut_l28b724 cut = {UnkCutEnd_l28b724(&polygon, i, segment.start), UnkCutEnd_l28b724(other, index, end)};
+                        UnkCut_l28b724 cut = {UnkCutEnd_l28b724(&polygon, i, point), UnkCutEnd_l28b724(other, index, end)};
                         fn_710028ce1c(UnkNoArg(), &cut, list);
                     }
                 }

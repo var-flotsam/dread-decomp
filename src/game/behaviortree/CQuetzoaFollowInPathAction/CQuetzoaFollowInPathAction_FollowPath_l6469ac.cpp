@@ -9,6 +9,7 @@
 #include "game/UnkFollowPathRequest.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CQuetzoaFollowInPathAction.h"
+#include "game/behaviortree/UnkActor_7100646760.h"
 #include "game/behaviortree/UnkHeldRef_l5a5b98.h"
 #include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "game/behaviortree/UnkQuetzoaFollowInPath_l646760.h"
@@ -69,21 +70,12 @@ struct UnkQuetzoaAI_l6469ac : ReflectedObject {
     UnkPathState_l6469ac path;  // 0x14ac0
 };
 
-struct UnkQuetzoaOwner_l646760 {
-    u8 pad_0x0[0x38];
-    Transform xform;  // 0x38
-    u8 pad_0x9c[0x240 - 0x38 - sizeof(Transform)];
-    ReflectedObject* ai;  // 0x240
-    u8 pad_0x248[0x298 - 0x248];
-    void* navigation;  // 0x298
-};
-
 void fn_71006469ac(UnkQuetzoaFollowInPath_l646760* self) {
     self->arrived = true;
-    auto* ai = static_cast<UnkQuetzoaAI_l6469ac*>(self->owner->ai);
+    auto* ai = static_cast<UnkQuetzoaAI_l6469ac*>(Actor_0x18(self)->ai);
     if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100649630()))
         ai = nullptr;
-    void* navigation = self->owner->navigation;
+    void* navigation = Actor_0x18(self)->navigation;
     UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
     if (!ai || !navigation || !target)
         return;
@@ -100,7 +92,7 @@ void fn_71006469ac(UnkQuetzoaFollowInPath_l646760* self) {
         request.field_0x51.Set(true);
         const Vector3 point = state->point;
         request.start.Set(point);
-        f32 side = target->field_0x44 - self->owner->xform.m[0][3] >= 0.0f ? 1.0f : -1.0f;
+        f32 side = target->field_0x44 - Actor_0x18(self)->xform.m[0][3] >= 0.0f ? 1.0f : -1.0f;
         request.direction.Set(Vector3{side, 0.0f, 0.0f});
         fn_71006f4b0c(navigation, &request, 1);
     }

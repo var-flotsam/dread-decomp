@@ -9,28 +9,15 @@
 #include "base/reflection/CType.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflTypedPtr.h"
+#include "game/UnkReflField.h"
 #include "game/UnkReflFieldObject.h"
 #include "game/UnkReflValueArg.h"
 #include "game/UnkTU85.h"
 
 using namespace base::reflection;
 
-struct UnkFieldAccessor_l0e79a8 {
-    virtual void vf_0x0() {}
-    virtual void vf_0x8() {}
-    virtual UnkReflValue vf_0x10(const void* obj_ref, const void* index, u32 flags) = 0;
-};
-
-struct UnkReflField_l0e79a8 {
-    u8 pad_0x0[8];
-    u32 offset;
-    const CType* type;
-    UnkFieldAccessor_l0e79a8* accessor;
-};
-
-bool fn_71000e79a8(::UnkReflField* field_, const UnkReflFieldObject* obj, UnkReflValueArg* dst) {
-    UnkReflField_l0e79a8* field = reinterpret_cast<UnkReflField_l0e79a8*>(field_);
-    UnkFieldAccessor_l0e79a8* accessor = field->accessor;
+bool fn_71000e79a8(::UnkReflField* field, const UnkReflFieldObject* obj, UnkReflValueArg* dst) {
+    UnkFunction_71000e78e0* accessor = field->getter;
     if (accessor) {
         UnkReflValueArg arg;
         UnkReflValue value;

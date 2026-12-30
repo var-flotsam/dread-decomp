@@ -9,21 +9,13 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypeGlobals.h"
 #include "game/CBeamBoxComponent.h"
+#include "game/UnkBeamBoxTU_l8ac5f0.h"
 #include "game/UnkTUInit.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTUSymbols.h"
 
 // The shared helpers see a reflected type through the placeholder layout (UnkReflType).
 static inline UnkReflType* AsUnk(base::reflection::CType* t) { return reinterpret_cast<UnkReflType*>(t); }
-
-// The unit's data (its statics, merged into one block).
-struct UnkBeamBoxTU_l8ac5f0 {
-    UnkTUHeader header;
-    u64 field_0x18;
-    CStrId light;       // 0x20
-    CStrId collision;   // 0x28
-    UnkReflType type;   // 0x30, the component's class
-};
 
 extern base::global::CStrId g_unk_717272e160;
 extern void* g_unk_7101a7d6e0[];  // the property's vtable

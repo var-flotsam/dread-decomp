@@ -6,6 +6,7 @@
 #include "game/UnkActionEntry_lc976e4.h"
 #include "game/UnkActionPlayback.h"
 #include "game/UnkEntryCall.h"
+#include "game/UnkObject_7100c976e4.h"
 #include "game/UnkRefObj_b257a.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkWalkVisit.h"
@@ -16,19 +17,6 @@ char* fn_7100c79950(u32 p0, char* p1);
 
 struct UnkActionInstance_lc965a0;
 void fn_7100c965a0(UnkActionInstance_lc965a0* self, UnkActionInstance_lc965a0** out);
-
-struct UnkActionDef_lc95f74 {
-    u8 pad_0x0[0x10];
-    s32 field_0x10;
-    s32 field_0x14;
-    u8 pad_0x18[0xc];
-    s32 field_0x24;
-    f32 field_0x28;
-    u8 pad_0x2c[0x16c];
-    UnkActionEntry_lc976e4* entries;  // 0x198
-    u32 entry_count;  // 0x1a0
-};
-static_assert(__builtin_offsetof(UnkActionDef_lc95f74, entries) == 0x198, "");
 
 struct UnkRestartArgs_lc95f74 {
     UnkRefObj_b257a* obj;
@@ -54,14 +42,14 @@ static inline f32 ValueAt_lc95f74(const UnkPlaybackSegment* segment, f32 frame) 
     return Clamp_lc95f74(lo + segment->length * ratio, lo, hi);
 }
 
-static inline UnkActionDef_lc95f74* Def_lc95f74(const UnkPlaybackInstance* self) {
-    return reinterpret_cast<UnkActionDef_lc95f74*>(self->def);
+static inline UnkObject_7100c976e4* Def_lc95f74(const UnkPlaybackInstance* self) {
+    return reinterpret_cast<UnkObject_7100c976e4*>(self->def);
 }
 
 struct UnkActionInstance_ovb0073;
 
 static inline void FireEntries_lc95f74(UnkPlaybackInstance* self, f32 frame) {
-    UnkActionDef_lc95f74* def = Def_lc95f74(self);
+    UnkObject_7100c976e4* def = Def_lc95f74(self);
     UnkActionEntry_lc976e4* end = def->entries + def->entry_count;
     for (UnkActionEntry_lc976e4* e = def->entries; e != end; ++e) {
         u32 bit = 1u << e->bit;
@@ -101,7 +89,7 @@ void fn_7100c95f74(UnkActionInstance_ovb0073* instance, bool from_start, bool to
         fn_7100068950(&self->action_events, key, from_start, to_end, false))
         return;
 
-    UnkActionDef_lc95f74* def = Def_lc95f74(self);
+    UnkObject_7100c976e4* def = Def_lc95f74(self);
     if (def->field_0x10 == 0 && def->field_0x14 != 1 && self->time >= def->field_0x28 && self->field_0xa8 == 0) {
         UnkRestartArgs_lc95f74 args;
         args.wrapped = self->wrapped;

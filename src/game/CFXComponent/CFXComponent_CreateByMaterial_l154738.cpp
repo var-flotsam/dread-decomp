@@ -18,6 +18,7 @@
 #include "game/UnkTU1428.h"
 #include "game/UnkTU2739.h"
 #include "game/UnkTU57.h"
+#include "reflected/ICharClassFXCreateAndLinkEvent.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -141,24 +142,6 @@ struct UnkCreateComponent_l154738 {
 };
 static_assert(__builtin_offsetof(UnkCreateComponent_l154738, current) == 0xa0, "UnkCreateComponent_l154738 layout");
 
-// The FX object to get.
-struct UnkPlacedEffectDesc_l154738 {
-    u8 pad_0x0[0x10];
-    CStrId name;          // 0x10
-    u32 id;               // 0x18
-    CFilePathStrId path;  // 0x20
-    u32 part;             // 0x28
-    CStrId place;         // 0x30
-    Vector3 offset;       // 0x38
-    Vector3 rotation;     // 0x44
-    CVector3D scale;      // 0x50
-    CStrId anchor;        // 0x60
-    bool field_0x68;      // the place's name is not used
-    f32 delay;            // 0x6c
-};
-static_assert(__builtin_offsetof(UnkPlacedEffectDesc_l154738, anchor) == 0x60, "layout");
-static_assert(__builtin_offsetof(UnkPlacedEffectDesc_l154738, delay) == 0x6c, "layout");
-
 static inline UnkModelManager* ModelManager() {
     if (!g_unk_71726b0cd8) {
         UnkModelManager* m = static_cast<UnkModelManager*>(AllocateObject(0x1e8, 0x3f));
@@ -247,12 +230,12 @@ static inline void Hide(UnkCreateComponent_l154738* self, UnkFXObject_71011a9c2c
 struct UnkLandingWorld_ovb0131;
 struct UnkMaterialFXLinkEvent_ovb0131;
 
-void fn_7101154738(UnkLandingWorld_ovb0131* component, UnkMaterialFXLinkEvent_ovb0131* event) {
+void fn_7101154738(UnkLandingWorld_ovb0131* component, UnkMaterialFXLinkEvent_ovb0131* fx_event) {
     auto* self = reinterpret_cast<UnkCreateComponent_l154738*>(component);
-    auto* desc = reinterpret_cast<UnkPlacedEffectDesc_l154738*>(event);
+    auto* event = reinterpret_cast<ICharClassFXCreateAndLinkEvent*>(fx_event);
     if (self->owner->blocked)
         return;
-    const CFilePathStrId& path = desc->path;
+    const CFilePathStrId& path = event->sPath;
     if (path.data == &g_file_path_pool->empty)
         return;
     if (!fn_710094c9ac(reinterpret_cast<UnkEventOwner_m_ovb0137*>(self->owner)))
@@ -261,10 +244,10 @@ void fn_7101154738(UnkLandingWorld_ovb0131* component, UnkMaterialFXLinkEvent_ov
     const u32 current = fn_7100798e88();
     ModelManager();
     auto* variants = reinterpret_cast<UnkVariantList_l154738*>(fn_71011a7fcc(&path));
-    const CRntString& name = StringOf(desc->name);
+    const CRntString& name = StringOf(event->sName);
     const bool unnamed = IsEmpty(name);
-    const Vector3 offset = desc->offset;
-    const Vector3 rotation = desc->rotation;
+    const Vector3 offset(event->fPositionOffsetX, event->fPositionOffsetY, event->fPositionOffsetZ);
+    const Vector3 rotation(event->fAngleOffsetX, event->fAngleOffsetY, event->fAngleOffsetZ);
     UnkGroupBuilder_l154738 group(0xf);
     if (unnamed) {
         const u32 count = variants->count;
@@ -272,30 +255,34 @@ void fn_7101154738(UnkLandingWorld_ovb0131* component, UnkMaterialFXLinkEvent_ov
         for (UnkVariant_l154738* variant = variants->data; variant != end; ++variant) {
             if (static_cast<u32>(variant->material) != current)
                 continue;
-            UnkFXObject_71011a9c2c* effect = NewEffect(self, desc->id, variant->path);
+            UnkFXObject_71011a9c2c* effect = NewEffect(self, static_cast<u32>(event->eType), variant->path);
             if (effect) {
-                if (desc->field_0x68)
-                    Place(self, effect, desc->part, offset, rotation, TextOrNull(desc->anchor));
+                if (event->bDropToFloor)  // the target's name is not used
+                    Place(self, effect, static_cast<u32>(event->eLinkType), offset, rotation,
+                          TextOrNull(event->sAdditional));
                 else
-                    PlaceAt(self, effect, desc->part, desc->place, offset, rotation, TextOrNull(desc->anchor));
-                SetScale(effect, desc->scale);
-                AddNamed(self, effect, &desc->name);
+                    PlaceAt(self, effect, static_cast<u32>(event->eLinkType), event->sTarget, offset, rotation,
+                            TextOrNull(event->sAdditional));
+                SetScale(effect, {event->fScaleX, event->fScaleY, event->fScaleZ});
+                AddNamed(self, effect, &event->sName);
                 Show(self, effect);
                 effect->vtable->vf_0x118(effect);
-                if (desc->delay > 0.0f)
-                    effect->vtable->vf_0x140(effect, desc->delay);
+                if (event->fLifeTime > 0.0f)
+                    effect->vtable->vf_0x140(effect, event->fLifeTime);
             }
             self->current = effect;
         }
     } else {
         for (UnkVariant_l154738& variant : *variants) {
-            UnkFXObject_71011a9c2c* effect = NewEffect(self, desc->id, variant.path);
+            UnkFXObject_71011a9c2c* effect = NewEffect(self, static_cast<u32>(event->eType), variant.path);
             if (effect) {
-                if (desc->field_0x68)
-                    Place(self, effect, desc->part, offset, rotation, TextOrNull(desc->anchor));
+                if (event->bDropToFloor)  // the target's name is not used
+                    Place(self, effect, static_cast<u32>(event->eLinkType), offset, rotation,
+                          TextOrNull(event->sAdditional));
                 else
-                    PlaceAt(self, effect, desc->part, desc->place, offset, rotation, TextOrNull(desc->anchor));
-                SetScale(effect, desc->scale);
+                    PlaceAt(self, effect, static_cast<u32>(event->eLinkType), event->sTarget, offset, rotation,
+                            TextOrNull(event->sAdditional));
+                SetScale(effect, {event->fScaleX, event->fScaleY, event->fScaleZ});
                 CStrId part_name(Concat(Concat(name, "_"), MaterialName(variant.material)), true);
                 AddNamed(self, effect, &part_name);
                 if (static_cast<u32>(variant.material) == current)
@@ -304,12 +291,12 @@ void fn_7101154738(UnkLandingWorld_ovb0131* component, UnkMaterialFXLinkEvent_ov
                     Hide(self, effect);
                 effect->vtable->vf_0x118(effect);
                 group.Push(UnkGroupPart_l154738(variant.material, part_name));
-                if (desc->delay > 0.0f)
-                    effect->vtable->vf_0x140(effect, desc->delay);
+                if (event->fLifeTime > 0.0f)
+                    effect->vtable->vf_0x140(effect, event->fLifeTime);
             }
             self->current = effect;
         }
         if (group.count != 0)
-            self->groups.Add(desc->name, static_cast<UnkGroup_l154738&&>(group));
+            self->groups.Add(event->sName, static_cast<UnkGroup_l154738&&>(group));
     }
 }

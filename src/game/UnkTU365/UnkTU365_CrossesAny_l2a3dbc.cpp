@@ -1,5 +1,6 @@
 // Unit 365: whether an edge crosses any edge of a list somewhere other than at their ends.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkNoArg.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkContact2D.h"
@@ -9,7 +10,6 @@
 using base::math::CVector2D;
 
 struct UnkEdgeCursor_b0228;
-struct UnkOwner_2a3dbc;
 
 UnkSegment2D fn_7100289128(UnkEdgeCursor_b0228* self);
 
@@ -32,7 +32,7 @@ inline bool IsNear_l2a3dbc(const CVector2D& a, const CVector2D& b) {
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-bool fn_71002a3dbc(UnkOwner_2a3dbc* self, UnkEdgeCursor_b0228* edge, UnkEdgeList_2a3dbc* list) {
+bool fn_71002a3dbc(UnkNoArg, UnkEdgeCursor_b0228* edge, UnkEdgeList_2a3dbc* list) {
     for (UnkEdgeNode_2a3dbc* node = list->head; node != nullptr; node = node->next) {
         UnkSegment2D other = fn_7100289128(node->Cursor());
         UnkSegment2D seg = fn_7100289128(edge);

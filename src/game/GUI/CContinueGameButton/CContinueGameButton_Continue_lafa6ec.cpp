@@ -40,12 +40,6 @@ struct UnkSaveSlotInfo_lafa6ec {
     CRntString profile_id;  // 0x80
 };
 
-// The copy of a slot's entry, read through that view.
-struct UnkSaveSlotCopy_lafa6ec : UnkSaveSlotEntryCopy {
-    using UnkSaveSlotEntryCopy::UnkSaveSlotEntryCopy;
-    UnkSaveSlotInfo_lafa6ec* operator->() { return reinterpret_cast<UnkSaveSlotInfo_lafa6ec*>(storage); }
-};
-
 // The game manager's current profile name.
 struct UnkGameManagerProfile_lafa6ec {
     u8 pad_0x0[0x7f0];
@@ -101,7 +95,9 @@ void fn_7100afa6ec(UnkContinueGameButton_lafa6ec* self) {
         slot = 0;
     UnkMenuSaveSlot& data = menu->GetSlot(slot);
 
-    UnkSaveSlotCopy_lafa6ec info(data.entry);
+    UnkSaveSlotEntryCopy copy(data.entry);
+    // The copy of the slot's entry, read through this file's view.
+    auto* info = reinterpret_cast<UnkSaveSlotInfo_lafa6ec*>(copy.Data());
     // The profile gets a new id (a UUID), stored in the profile blackboard and in `info`.
     char text[0x40];
     if (info->valid && self->field_0x2a4 > 0.0f) {

@@ -4,20 +4,15 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
+#include "game/UnkElement_71003ee090.h"
 #include "types.h"
 
-// Two words that start at zero and a value that starts at -1.
-struct UnkKeyValue_l3edea4 {
-    f32 field_0x0 = 0.0f;
-    f32 field_0x4 = 0.0f;
-    f32 value = -1.0f;
-
-    ~UnkKeyValue_l3edea4() {}
-};
-
+struct UnkKeyValue_l3edea4;
 using UnkKeyValueVector_l3edea4 = base::global::CRntVector<UnkKeyValue_l3edea4>;
 
-void fn_71003edea4(UnkKeyValueVector_l3edea4* self, const UnkKeyValueVector_l3edea4* other) {
+void fn_71003edea4(UnkKeyValueVector_l3edea4* self_, const UnkKeyValueVector_l3edea4* other_) {
+    auto* self = reinterpret_cast<base::global::CRntVector<UnkElement_71003ee090>*>(self_);
+    auto* other = reinterpret_cast<const base::global::CRntVector<UnkElement_71003ee090>*>(other_);
     self->data = nullptr;
     self->count = 0;
     self->capacity = 0;
@@ -26,7 +21,7 @@ void fn_71003edea4(UnkKeyValueVector_l3edea4* self, const UnkKeyValueVector_l3ed
     self->flags = other->flags;
     self->allocator = other->allocator;
     self->Reserve(other->capacity);
-    for (const UnkKeyValue_l3edea4 *it = other->data, *end = it + other->count; it != end; ++it) {
+    for (const UnkElement_71003ee090 *it = other->data, *end = it + other->count; it != end; ++it) {
         // Append, growing to the next multiple of the step when full.
         u32 n = self->count;
         u32 cap = self->capacity;
@@ -40,7 +35,7 @@ void fn_71003edea4(UnkKeyValueVector_l3edea4* self, const UnkKeyValueVector_l3ed
             self->Reserve(new_capacity);
             n = self->count;
         }
-        new (&self->data[n]) UnkKeyValue_l3edea4(*it);
+        new (&self->data[n]) UnkElement_71003ee090(*it);
         ++self->count;
     }
 }

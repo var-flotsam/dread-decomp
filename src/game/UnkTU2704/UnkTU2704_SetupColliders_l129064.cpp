@@ -7,6 +7,7 @@
 #include "base/reflection/CClass.h"
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/CSpawnPointComponent.h"
+#include "game/Unk2_7100a48de8.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2704.h"
@@ -18,30 +19,14 @@
 
 struct UnkManager_7100863a8c;
 
-struct UnkSpawnCollider_l129064 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30(bool on);
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60(u32 mode);
-};
-
 struct UnkSpawnOwner_l129064 {
     u8 pad_0x0[0x30];
     base::global::CStrId name;  // 0x30
 };
 
 // The collider as this function uses it.
-static UnkSpawnCollider_l129064* Collider(CSpawnPointComponent* self) {
-    return static_cast<UnkSpawnCollider_l129064*>(self->field_0x168);
+static Unk2_7100a48de8* Collider(CSpawnPointComponent* self) {
+    return static_cast<Unk2_7100a48de8*>(self->field_0x168);
 }
 
 struct UnkStruct_71007e44b8;

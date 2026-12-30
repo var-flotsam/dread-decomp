@@ -9,10 +9,10 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkSamusAim_710034f8dc.h"
 #include "game/UnkSamusInputMovement.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
-#include "game/UnkTU437.h"
 #include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
 
@@ -83,13 +83,6 @@ struct UnkJumpLink_l9ed058 {
     bool IsFree() const { return field_0x134 != 2 || field_0x194 == 0; }
 };
 
-struct UnkJumpAim_l9ed058 {
-    u8 pad_0x0[0x360];
-    bool field_0x360;
-
-    bool IsAiming() { return field_0x360 && !fn_710034f8dc(reinterpret_cast<UnkAimComponent_34f8dc*>(this)); }
-};
-
 struct UnkJumpOwner_l9ed058 {
     u8 pad_0x0[0x38];
     base::math::Matrix44 transform;  // 0x38
@@ -97,7 +90,7 @@ struct UnkJumpOwner_l9ed058 {
     UnkAnimationComponent* animation;  // 0x220
     u8 pad_0x228[0x2a8 - 0x228];
     UnkJumpLink_l9ed058* link;  // 0x2a8
-    UnkJumpAim_l9ed058* aim;    // 0x2b0
+    UnkSamusAim* aim;           // 0x2b0
 };
 static_assert(__builtin_offsetof(UnkJumpOwner_l9ed058, link) == 0x2a8, "layout");
 
@@ -155,8 +148,8 @@ static inline UnkGroundPlayer_b52* Ground_l9ed058(UnkJumpMovement_l9ed058* self)
 
 // Whether Samus aims without the ground check that keeps her from jumping in place.
 static inline bool IsAimingFree_l9ed058(UnkJumpMovement_l9ed058* self) {
-    UnkJumpAim_l9ed058* aim = self->owner->aim;
-    return aim && aim->IsAiming() && !fn_71010d1598(Ground_l9ed058(self));
+    UnkSamusAim* aim = self->owner->aim;
+    return aim && UnkSamusAim_Test_710034f8dc(aim) && !fn_71010d1598(Ground_l9ed058(self));
 }
 
 bool fn_71009ed058(UnkGroundMovement_ovb0138* movement, UnkGroundRequest_ovb0138* req) {

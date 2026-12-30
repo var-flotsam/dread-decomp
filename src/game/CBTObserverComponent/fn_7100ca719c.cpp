@@ -3,14 +3,8 @@
 // 32-bit words), or null.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkParallelFind.h"
-
-struct UnkObserverEntryMap {
-    u8 pad_0x0[0x90];
-    void** values;  // 0x90
-    u32* keys;      // 0x98
-    u32 count;      // 0xa0
-};
+#include "game/UnkObject_7100ca719c.h"
 
 void* fn_7100ca719c(void* manager, u32 id) {
-    return UnkParallelFindByValue(static_cast<UnkObserverEntryMap*>(manager), id);
+    return UnkParallelFindByValue(static_cast<UnkObject_7100ca719c*>(manager), id);
 }

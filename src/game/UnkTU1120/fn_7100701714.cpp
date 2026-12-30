@@ -3,6 +3,7 @@
 // target or frame source, or a raised restart flag, restarts the path query, and the optional frame and
 // ranges are applied.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkObject_7100701560.h"
 #include "game/UnkOptional.h"
 #include "game/UnkTU1124.h"
 #include "game/UnkTU1130.h"
@@ -25,23 +26,6 @@ struct UnkRequest_l701714 {
     }
 };
 
-struct UnkFrameWords_l701714 {
-    u32 x;
-    u32 y;
-    u32 z;
-};
-
-// A frame source, as fn_7100701560 steps through it.
-struct UnkFrameSource_l701714 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual const UnkFrameWords_l701714* GetWords();      // 0x18
-    virtual void vf_0x20();
-    virtual u32 GetCount();                               // 0x28
-    virtual UnkFrameSource_l701714* GetChild(u32 index);  // 0x30
-};
-
 struct UnkRange_l701714 {
     f32 field_0x0;
     f32 field_0x4;
@@ -55,7 +39,7 @@ struct UnkParams_l701714 {
     u8 pad_0x8[0x2c];
     u32 kind;                                     // 0x34
     UnkOptional<void*> target;                    // 0x38
-    UnkOptional<UnkFrameSource_l701714*> source;  // 0x48
+    UnkOptional<UnkObject_7100701560*> source;    // 0x48
     u8 pad_0x58[0x3];
     UnkRequest_l701714 restart_target;            // 0x5b
     UnkRequest_l701714 restart_source;            // 0x5d
@@ -73,7 +57,7 @@ void fn_7100388570(UnkParams_l701714* self, UnkParams_l701714* other, bool reset
 
 struct UnkUnit1120Object_l701714 {
     u8 pad_0x0[0x38];
-    UnkFrameWords_l701714 words;  // 0x38
+    UnkWords_7100701560 words;    // 0x38
     u8 pad_0x44[0x6c];
     UnkParams_l701714 params;     // 0xb0
     u8 query[0x38040];            // 0x150
@@ -103,7 +87,7 @@ void fn_7100701714(UnkUnit1120Object_l701714* self, UnkParams_l701714* params, b
         return;
 
     void* old_target = self->params.target.ValueOr(nullptr);
-    UnkFrameSource_l701714* old_source = self->params.source.ValueOr(nullptr);
+    UnkObject_7100701560* old_source = self->params.source.ValueOr(nullptr);
     fn_7100388570(&self->params, params, reset);
 
     void* target = self->params.target.ValueOr(nullptr);
@@ -111,17 +95,17 @@ void fn_7100701714(UnkUnit1120Object_l701714* self, UnkParams_l701714* params, b
     if (Changed(old_target, target) || !settled)
         self->Restart();
 
-    UnkFrameSource_l701714* source = self->params.source.ValueOr(nullptr);
+    UnkObject_7100701560* source = self->params.source.ValueOr(nullptr);
     settled = self->params.restart_source.Settled();
     if (Changed(old_source, source) || !settled)
         self->Restart();
 
     if (self->params.frame.has_value) {
         self->frame = self->params.frame.value;
-        const UnkFrameWords_l701714* words = source->GetChild(0)->GetChild(self->frame)->GetWords();
-        self->words.x = words->x;
-        self->words.y = words->y;
-        self->words.z = words->z;
+        const UnkWords_7100701560* words = source->vf_0x30(0)->vf_0x30(self->frame)->vf_0x18();
+        self->words.field_0x0 = words->field_0x0;
+        self->words.field_0x4 = words->field_0x4;
+        self->words.field_0x8 = words->field_0x8;
     }
     if (self->params.range_a.has_value)
         self->range_a = self->params.range_a.value;

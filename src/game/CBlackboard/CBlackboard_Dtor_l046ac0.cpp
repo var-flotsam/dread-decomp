@@ -40,7 +40,7 @@ struct UnkGroupSections_l046ac0 {
     ~UnkGroupSections_l046ac0() { fn_7101046d58(&table); }
 };
 
-// A named group of sections (UnkSectionGroup_b0026 of CBlackboard_Sections_ovb0026.cpp, with what its
+// A named group of sections (UnkSectionGroup_b0026 of game/UnkSectionGroup_b0026.h, with what its
 // destructor does).
 struct UnkSectionGroup_l046ac0 {
     CBlackboard* owner;

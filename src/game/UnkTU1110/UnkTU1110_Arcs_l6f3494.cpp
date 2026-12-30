@@ -8,8 +8,9 @@
 
 using base::math::Vector3;
 
-void fn_7100c66c60(f32 startAngle, f32 step, f32 radius, f32 offset, const Vector3* center,
-                   const Vector3* axisA, const Vector3* axisB, u32 flags, UnkTileOutlines* out, u32 count);
+void fn_7100c66c60(const Vector3* center, const Vector3* axisA, const Vector3* axisB, u32 flags,
+                   f32 startAngle, f32 step, f32 radius, f32 offset, UnkTileOutlines* out,
+                   u32 count);
 
 struct UnkArcCache {
     u8 pad_0x0[0x8];
@@ -34,7 +35,6 @@ static inline bool IsNear(f32 v, f32 cached) {
     return lo <= cached && cached <= hi;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_71006f3494(UnkArcCache* self, const Vector3* pos, UnkTileOutlines* outA, UnkTileOutlines* outB) {
     fn_7100d633ec(outA);
     fn_7100d633ec(outB);
@@ -42,22 +42,24 @@ bool fn_71006f3494(UnkArcCache* self, const Vector3* pos, UnkTileOutlines* outA,
     u32 stamp = CurrentStamp();
     if (self->field_0x248 != stamp ||!IsNear(pos->x, self->field_0x24c.x) ||
         !IsNear(pos->y, self->field_0x24c.y) || !IsNear(pos->z, self->field_0x24c.z)) {
-        fn_7100d633ec(reinterpret_cast<UnkTileOutlines*>(self->field_0x8));
-        fn_7100d633ec(reinterpret_cast<UnkTileOutlines*>(self->field_0x128));
+        UnkTileOutlines* right = reinterpret_cast<UnkTileOutlines*>(self->field_0x8);
+        UnkTileOutlines* left = reinterpret_cast<UnkTileOutlines*>(self->field_0x128);
+        fn_7100d633ec(right);
+        fn_7100d633ec(left);
 
         f32 step = 3.1415927f / (f32)self->field_0x25c;
 
         Vector3 center1 = *pos;
         Vector3 axisA1(1.0f, 0.0f, 0.0f);
         Vector3 axisB1(-0.0f, -1.0f, -0.0f);
-        fn_7100c66c60(-1.5707964f, step, self->field_0x258, 0.0f, &center1, &axisA1, &axisB1, 0x80409,
-                      reinterpret_cast<UnkTileOutlines*>(self->field_0x128), 20);
+        fn_7100c66c60(&center1, &axisA1, &axisB1, 0x80409, -1.5707964f, step, self->field_0x258,
+                      0.0f, left, 20);
 
         Vector3 center2 = *pos;
         Vector3 axisA2(-1.0f, -0.0f, -0.0f);
         Vector3 axisB2(0.0f, 1.0f, 0.0f);
-        fn_7100c66c60(1.5707964f, step, self->field_0x258, 0.0f, &center2, &axisA2, &axisB2, 0x80409,
-                      reinterpret_cast<UnkTileOutlines*>(self->field_0x8), 20);
+        fn_7100c66c60(&center2, &axisA2, &axisB2, 0x80409, 1.5707964f, step, self->field_0x258,
+                      0.0f, right, 20);
 
         self->field_0x248 = CurrentStamp();
         self->field_0x24c = *pos;

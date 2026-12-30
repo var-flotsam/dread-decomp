@@ -1,15 +1,9 @@
 // Unit 2557 (tools/tu_map.py): the loading screen's constructor (fn_7100e0f89c): an array of 17 entries
 // of 0x18 bytes, a few flags and a block of seven words, all cleared.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkElement_7100e0f89c.h"
 #include "game/UnkTU2557.h"
 #include "types.h"
-
-struct UnkLoadEntry_e0f89c {
-    u64 field_0x0;
-    u64 field_0x8;
-    s32 field_0x10;
-    s32 pad_0x14;
-};
 
 // Seven words cleared together.
 struct UnkLoadWords_e0f89c {
@@ -20,7 +14,7 @@ struct UnkLoadingScreen_e0f89c {
     s32 field_0x0;
     u64 field_0x8;
     u64 field_0x10;
-    UnkLoadEntry_e0f89c entries[17];  // 0x18
+    UnkElement_7100e0f89c entries[17];  // 0x18
     u64 field_0x1b0;
     u64 field_0x1b8;
     f32 field_0x1c0;

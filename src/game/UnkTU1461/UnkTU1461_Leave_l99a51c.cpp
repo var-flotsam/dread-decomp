@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCountedArray.h"
 #include "game/UnkSmState_b60.h"
+#include "game_s2/UnkRefObject.h"
 #include "types.h"
 
 struct UnkGrappleMachine_l99a51c {
@@ -56,27 +57,20 @@ struct UnkGrappleMachine_l99a51c {
 };
 static_assert(__builtin_offsetof(UnkGrappleMachine_l99a51c, pending) == 0xa4, "layout");
 
-struct UnkGrappleRef_l99a51c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();  // destroys it
-    s32 refcount;
-};
-
 struct UnkGrappleMovement_l99a51c {
     u8 pad_0x0[0x188];
     UnkGrappleMachine_l99a51c machine;  // 0x188
     u8 pad_0x238[0xb18 - 0x238];
-    UnkGrappleRef_l99a51c* field_0xb18;
+    UnkRefObject* field_0xb18;
 };
 static_assert(__builtin_offsetof(UnkGrappleMovement_l99a51c, field_0xb18) == 0xb18, "layout");
 
 void fn_710099a51c(UnkGrappleMovement_l99a51c* self) {
     self->machine.RequestState(1);
     self->machine.ApplyPending();
-    if (UnkGrappleRef_l99a51c* ref = self->field_0xb18) {
-        if (--ref->refcount == 0)
-            ref->vf_0x10();
+    if (UnkRefObject* ref = self->field_0xb18) {
+        if (--ref->ref_count == 0)
+            ref->vf_0x10();  // destroys it
         self->field_0xb18 = nullptr;
     }
 }

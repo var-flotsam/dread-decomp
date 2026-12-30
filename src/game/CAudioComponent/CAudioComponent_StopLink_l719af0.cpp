@@ -2,6 +2,7 @@
 // its audio preset, starts the preset's release ramp in the component's preset table.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAssetLink.h"
+#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -47,25 +48,10 @@ struct UnkPresetState_l719af0 {
     f32 field_0x14;
 };
 
-// Values and keys in two arrays sharing one count.
-struct UnkPresetTable_l719af0 {
-    UnkPresetState_l719af0* values;  // 0x0
-    CAsset** keys;                   // 0x8
-    u32 count;                       // 0x10
-
-    UnkPresetState_l719af0* Find(CAsset* key) {
-        for (u32 i = 0; i < count; ++i) {
-            if (keys[i] == key)
-                return &values[i];
-        }
-        return &values[count];
-    }
-};
-
 struct UnkAudioComponent_l719af0 {
     u8 pad_0x0[0x70];
     base::global::CRntVector<UnkAudioLink_l719af0> links;  // 0x70
-    UnkPresetTable_l719af0 presets;                        // 0x98
+    base::global::CRntSmallDictionary<CAsset*, UnkPresetState_l719af0> presets;  // 0x98
 
     // How many links use the asset's resource.
     u32 CountUsers(const base::core::CAssetLink& asset) const {

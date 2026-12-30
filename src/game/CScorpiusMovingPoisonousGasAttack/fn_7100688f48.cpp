@@ -4,25 +4,16 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CScorpiusMovingPoisonousGasAttack.h"
 #include "game/CScorpiusPoisonousGasAttack.h"
-#include "types.h"
+#include "game/UnkScorpiusMovingPoisonousGasAttack_7101a60790.h"
 
-struct UnkMovingGasAttack_7100688f48 {
-    void** vtable;
-    u8 pad_0x8[0x28];
-    u8 field_0x30;
-    u8 pad_0x31[0x47];
-    void** listenerVtable;  // 0x78
-    u64 field_0x80;
-    u64 field_0x88;
-    u64 field_0x90;
-};
-
-void fn_7100688f48(UnkMovingGasAttack_7100688f48* self) {
+struct UnkMovingGasAttack_7100688f48;
+void fn_7100688f48(UnkMovingGasAttack_7100688f48* attack) {
+    auto* self = reinterpret_cast<UnkScorpiusMovingPoisonousGasAttack_7101a60790*>(attack);
     fn_7100689a80((char*)self);
     self->vtable = g_unk_7101a60790 + 2;
     self->field_0x80 = 0;
     self->field_0x88 = 0;
-    self->listenerVtable = g_unk_7101a22d48 + 2;
+    self->vtable_0x78 = g_unk_7101a22d48 + 2;
     self->field_0x90 = 0;
     self->field_0x30 = 0;
 }

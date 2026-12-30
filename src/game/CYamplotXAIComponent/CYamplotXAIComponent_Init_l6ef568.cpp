@@ -8,6 +8,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkEntryMovement.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTU1141.h"
@@ -34,16 +35,9 @@ struct UnkYamplotListener_l6ef568 {
     UnkYamplotCallback_l6ef568 callback;  // 0x19d0
 };
 
-struct UnkYamplotTarget_l6ef568 {
-    void** vtable;
-    void vf_0x2b0(UnkCollisionObject* object) {
-        reinterpret_cast<void (*)(UnkYamplotTarget_l6ef568*, UnkCollisionObject*)>(vtable[0x2b0 / 8])(this, object);
-    }
-};
-
 struct UnkYamplotOwner_l6ef568 {
     u8 pad_0x0[0x1f8];
-    UnkYamplotTarget_l6ef568* field_0x1f8;
+    UnkEntryMovement* field_0x1f8;
     u8 pad_0x200[0x18];
     UnkYamplotListener_l6ef568* listener;  // 0x218
     UnkStruct_7101176ea8* actions;          // 0x220

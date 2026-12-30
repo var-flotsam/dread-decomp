@@ -1,5 +1,6 @@
 // CEmmyGrabSamusAttack unit (tools/tu_map.py): an update. After fn_7100507d24, either fn_710050802c (flag at
-// +0x6b0) or, for the player's part at +0x1c0 whose flag at +0x5c is clear, its slot 0x180 with (0, 0).
+// +0x6b0) or, for the player's life component (+0x1c0) whose flag at +0x5c is clear, its slot 0x180 with
+// (0, 0).
 // When the owner's AI component (+0x240) is a CEmmyAIComponent (fn_710053b934) and the owner has its
 // animation (+0x220), sends a request with mode 0x81 under kind 0x7c5476647f60cdaa (descriptors as
 // UnkSpitSend_974c, src/game/UnkNamedSend_b54.h) whose hash depends on the AI's state at +0x29ef0 (0 or
@@ -12,42 +13,20 @@
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CEmmyGrabSamusAttack.h"
+#include "game/UnkEmmyAI2_b57a3.h"
 #include "game/UnkEmmyGrabSamusAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "../UnkNamedSend_b54.h"
 #include "game/UnkGrabVec_b58a3.h"
+#include "game/UnkPlayerObject.h"
 #include "game/UnkTU2553.h"
+#include "reflected/CLifeComponent.h"
 #include "types.h"
 
 struct UnkPlayer;
 
 struct UnkEmmyRegistry_b55;
-
-struct UnkGrabPart_b58a3 {
-    void** vtable;
-    u8 pad_0x8[0x54];
-    bool field_0x5c;
-
-    void vf_0x180(u32 a, u32 b) {
-        reinterpret_cast<void (*)(UnkGrabPart_b58a3*, u32, u32)>(vtable[0x180 / 8])(this, a, b);
-    }
-};
-
-struct UnkGrabPlayer_b58a3 {
-    u8 pad_0x0[0x1c0];
-    UnkGrabPart_b58a3* field_0x1c0;
-};
-
-struct UnkGrabAI_b58a3 {
-    void** vtable;
-    u8 pad_0x8[0x29ef0 - 0x8];
-    s32 field_0x29ef0;
-
-    const base::reflection::CType* vf_0x0() {
-        return reinterpret_cast<const base::reflection::CType* (*)(UnkGrabAI_b58a3*)>(vtable[0])(this);
-    }
-};
 
 void fn_710050802c(UnkGrabAttack_b58a3* self);
 
@@ -68,16 +47,16 @@ void fn_7100507a28(UnkGrabAttack_b58a3* self) {
     if (self->field_0x6b0) {
         fn_710050802c(self);
     } else {
-        UnkGrabPart_b58a3* part = reinterpret_cast<UnkGrabPlayer_b58a3*>(fn_7100dec788(g_unk_7101d47310))->field_0x1c0;
-        if (!part->field_0x5c)
-            part->vf_0x180(0, 0);
+        CLifeComponent* life = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))->field_0x1c0;
+        if (!life->bCurrentLifeLocked)
+            reinterpret_cast<UnkPlayerObject*>(life)->vf_0x180(0, 0);
     }
-    auto* ai = static_cast<UnkGrabAI_b58a3*>(self->owner->field_0x240);
-    if (ai && fn_710009d50c(ai->vf_0x0(), fn_710053b934())) {
+    auto* ai = static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
+    if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934())) {
         if (void* target = self->owner->field_0x220) {
             // Declarations a case label jumps over get no lifetime markers: each send keeps its own
             // slots, as in the original.
-            switch (ai->field_0x29ef0) {
+            switch (reinterpret_cast<UnkEmmyAI2_b57a3*>(ai)->field_0x29ef0) {
             case 0:
                 base::reflection::UnkReflTypeIdArg mode;
                 mode.id = 0x81;

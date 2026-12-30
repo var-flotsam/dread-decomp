@@ -9,6 +9,7 @@
 #include "base/math/UnkZeroVector3.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/CRumbleComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkHandleTarget.h"
 #include "game/UnkRumbleWord.h"
@@ -85,20 +86,9 @@ struct UnkRumbleRecords_l9da8f4 : base::global::CRntVector<UnkRumbleRecord_l9da8
 
 struct UnkRumbleRecords;
 
-struct UnkRumbleOwner_l9da8f4 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-    u8 pad_0x68[0x228 - 0x68];
-    void* field_0x228;
-};
-
 struct UnkRumbleComponent_l9da8f4 {
     u8 pad_0x0[0x30];
-    UnkRumbleOwner_l9da8f4* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x40 - 0x38];
     u8 field_0x40[8];
     UnkRumbleRecords_l9da8f4 records;  // 0x48
@@ -155,8 +145,8 @@ UnkHyperBeamEffectHandle fn_71009da8f4(CRumbleComponent* component, const UnkHyp
         }
     }
     if (!found) {
-        UnkRumbleOwner_l9da8f4* owner = self->owner;
-        point = base::math::CVector3D{owner->x, owner->y, owner->z};
+        UnkActor* owner = self->owner;
+        point = base::math::CVector3D{owner->field_0x44, owner->field_0x54, owner->field_0x64};
     }
 
     UnkHandle handle = fn_7100074354(RumbleManager(), params);

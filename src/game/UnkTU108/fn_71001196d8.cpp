@@ -1,30 +1,17 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
-#include "base/math/UnkSegment2D.h"
+#include "game/UnkPolygon2D_7100119800.h"
 #include "types.h"
 
 using base::math::CVector2D;
 
-struct UnkPolyPoint_1196d8 {
-    f32 x, y, z;
-};
-struct UnkPolygonBase_71001196d8 {
-    UnkPolyPoint_1196d8* vertices;
-    u32 count;
-    UnkSegment2D Edge(u32 i) const {
-        UnkPolyPoint_1196d8* v = vertices;
-        const UnkPolyPoint_1196d8* cur = &v[i];
-        const UnkPolyPoint_1196d8* next = count - 1 == i ? v : &v[i + 1];
-        return UnkSegment2D(*reinterpret_cast<const CVector2D*>(cur), *reinterpret_cast<const CVector2D*>(next));
-    }
-};
-struct UnkPolygon2D_71001196d8 : UnkPolygonBase_71001196d8 {};
+struct UnkPolygon2D_71001196d8;
 
 bool fn_7100119800(UnkPolygon2D_71001196d8* polygon, u32 vertex, const CVector2D* point, bool flag, f32 tolerance, void* a, void* b);
 
 bool fn_71001196d8(UnkPolygon2D_71001196d8* polygon, u32 vertex, const CVector2D* point, bool flag, f32 tolerance, void* a,
                    void* b) {
-    UnkSegment2D seg = polygon->Edge(vertex);
+    UnkSegment2D seg = reinterpret_cast<const UnkPolygon2D_7100119800*>(polygon)->Edge(vertex);
     f32 sx = seg.start.x;
     f32 px = point->x - sx;
     f32 sy = seg.start.y;

@@ -6,6 +6,7 @@
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/snd/SoundHandle.h"
 #include "base/snd/SoundSlot.h"
 #include "base/snd/UnkSound.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -86,21 +87,11 @@ struct UnkMapRegion_lb29784 {
 };
 static_assert(sizeof(UnkMapRegion_lb29784) == 0x58, "UnkMapRegion_lb29784 size");
 
-// A handle on a sound: the reference and the serial it was taken with.
-struct UnkMapSoundHandle_lb29784 {
-    base::snd::SoundSlot* ref;
-    s64 serial;
-
-    UnkSound* Get() const {
-        if (ref && ref->serial == serial && serial != -1)
-            return ref->object;
-        return nullptr;
-    }
-    void FadeOut() const {
-        if (UnkSound* sound = Get())
-            fn_7100105a80(sound, 0.2f, 0.0f);
-    }
-};
+// Fades out the sound a handle is on, if there is one.
+static inline void FadeOut_lb29784(const base::snd::SoundHandle& handle) {
+    if (UnkSound* sound = handle.Get())
+        fn_7100105a80(sound, 0.2f, 0.0f);
+}
 
 // A registration in a deferred set: the set, removed from it by the entry's address.
 struct UnkMapRegistration_lb29784 {
@@ -136,9 +127,9 @@ struct UnkMapComposition_lb29784 {
     s32 from_index;                          // 0x618
     s32 to_index;                            // 0x61c
     u8 pad_0x620[0xf0];
-    UnkMapSoundHandle_lb29784 open_sound;       // 0x710
-    UnkMapSoundHandle_lb29784 close_sound;      // 0x720
-    UnkMapSoundHandle_lb29784 travel_sound;     // 0x730
+    base::snd::SoundHandle open_sound;       // 0x710
+    base::snd::SoundHandle close_sound;      // 0x720
+    base::snd::SoundHandle travel_sound;     // 0x730
     UnkMapRegistration_lb29784 registration_a;  // 0x740
     UnkMapRegistration_lb29784 registration_b;  // 0x758
     UnkMapTarget_lb29784 target;                // 0x770
@@ -160,9 +151,9 @@ static_assert(__builtin_offsetof(UnkMapComposition_lb29784, target) == 0x770, "U
 static_assert(__builtin_offsetof(UnkMapComposition_lb29784, marker) == 0x798, "UnkMapComposition_lb29784 layout");
 
 void fn_7100b29784(UnkMapComposition_lb29784* self) {
-    self->open_sound.FadeOut();
-    self->close_sound.FadeOut();
-    self->travel_sound.FadeOut();
+    FadeOut_lb29784(self->open_sound);
+    FadeOut_lb29784(self->close_sound);
+    FadeOut_lb29784(self->travel_sound);
     self->registration_a.Remove();
     self->registration_b.Remove();
     if (self->line) {

@@ -9,6 +9,7 @@
 #include "game/CYamplotXAIComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkEntryMovement.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU1444.h"
 #include "game/UnkTU2702.h"
@@ -44,17 +45,9 @@ struct UnkYamplotMovement_l6f0cc4 {
 };
 static_assert(__builtin_offsetof(UnkYamplotMovement_l6f0cc4, has_link) == 0x1970, "movement layout");
 
-struct UnkYamplotSink_l6f0cc4 {
-    void** vtable;
-
-    void vf_0x2b0(UnkCollisionObject* object) {
-        reinterpret_cast<void (*)(UnkYamplotSink_l6f0cc4*, UnkCollisionObject*)>(vtable[0x2b0 / 8])(this, object);
-    }
-};
-
 struct UnkYamplotOwner_l6f0cc4 {
     u8 pad_0x0[0x1f8];
-    UnkYamplotSink_l6f0cc4* field_0x1f8;
+    UnkEntryMovement* field_0x1f8;
     u8 pad_0x200[0x18];
     UnkYamplotMovement_l6f0cc4* movement;  // 0x218
     UnkAnimationComponent* animation;      // 0x220

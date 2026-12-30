@@ -7,6 +7,7 @@
 #include "game/CFXComponent.h"
 #include "game/UnkMeshListener.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkObject_71005452b4.h"
 #include "game/UnkTU1176.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU39.h"
@@ -45,20 +46,14 @@ struct UnkRumbleHandle_l5452b4 {
     }
 };
 
-struct UnkSwitch_l5452b4 {
-    void** vtable;
-
-    void vf_0x20(bool on) { reinterpret_cast<void (*)(UnkSwitch_l5452b4*, bool)>(vtable[0x20 / 8])(this, on); }
-};
-
 // The alert switches and the record they keep.
 struct UnkAlerts_l5452b4 {
-    UnkSwitch_l5452b4 first;
+    UnkObject_71005452b4 first;
     u8 pad_0x8[0xf8];
-    UnkSwitch_l5452b4 second;  // 0x100
+    UnkObject_71005452b4 second;  // 0x100
     u8 pad_0x108[0x2b8];
-    u8 record[0x8];            // 0x3c0
-    u32 recordTime;            // 0x3c8
+    u8 record[0x8];               // 0x3c0
+    u32 recordTime;               // 0x3c8
 };
 
 struct UnkContext_l5452b4 {

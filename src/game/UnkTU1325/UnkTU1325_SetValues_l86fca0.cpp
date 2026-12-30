@@ -1,27 +1,15 @@
 // UnkTU1325: resets (or adds) the timed entry of a key, copies a list of flag values into it and sets
 // its two flags.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "game/UnkInputValueList_l872690.h"
 #include "types.h"
 #include "base/global/CStrId.h"
 #include "game/UnkFlagListS7.h"
+#include "game/UnkKeyedList_710086f9e0.h"
 #include "game/UnkTU1325.h"
 
 using base::global::CStrId;
 using unk_flag_list::UnkFlagList;
 using unk_flag_list::UnkFlagListKey;
-
-// Frees the nodes and leaves the list empty.
-static inline void Clear(UnkInputValueList_l872690* self) {
-    for (UnkInputValueList_l872690::Node* n = self->head; n;) {
-        UnkInputValueList_l872690::Node* next = n->next;
-        self->allocator->Free(n);
-        n = next;
-    }
-    self->count = 0;
-    self->head = nullptr;
-    self->tail = nullptr;
-}
 
 // Replaces the values with a copy of `other`'s.
 static inline void Assign(UnkInputValueList_l872690* self, const UnkFlagList& other) {
@@ -32,26 +20,7 @@ static inline void Assign(UnkInputValueList_l872690* self, const UnkFlagList& ot
         self->PushBack(n->value);
 }
 
-struct UnkEntry_l86fca0 {
-    CStrId key;                // 0x0
-    f32 timer;                 // 0x8
-    // The list of flag values of a timed entry (its vtable is g_unk_7101a46040 + 2).
-    UnkInputValueList_l872690 values;  // 0x10
-    bool field_0x40;           // 0x40
-    bool field_0x41;           // 0x41
-
-    explicit UnkEntry_l86fca0(const CStrId& k) : key(k), field_0x40(false), field_0x41(false) {}
-
-    // Back to an entry with no timer, no values and no flags.
-    void Reset() {
-        timer = -1.0f;
-        Clear(&values);
-        field_0x40 = false;
-        field_0x41 = false;
-    }
-};
-
-struct UnkEntryNode_l86fca0 : UnkEntry_l86fca0 {
+struct UnkEntryNode_l86fca0 : UnkKeyedList_710086f9e0 {
     UnkEntryNode_l86fca0* next;  // 0x48
 };
 
@@ -72,15 +41,15 @@ void fn_710086fca0(UnkInputBlock_l8724f8* self, UnkFlagListKey* key, UnkFlagList
         node->Reset();
     } else {
         {
-            UnkEntry_l86fca0 entry(id);
-            entry.timer = -1.0f;
+            UnkKeyedList_710086f9e0 entry(id);
+            entry.field_0x8 = -1.0f;
             fn_710086f9e0(reinterpret_cast<UnkTimedList_b0169*>(self), reinterpret_cast<UnkTimedEntry_b0169*>(&entry));
         }
         node = self->tail;
         if (!node)
             return;
     }
-    Assign(&node->values, values);
+    Assign(&node->field_0x10, values);
     node->field_0x40 = a;
     node->field_0x41 = b;
 }

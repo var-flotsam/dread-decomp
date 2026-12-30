@@ -3,17 +3,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "game/UnkFacingSource.h"
+#include "game/UnkObject_71006ff05c.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
-
-// An item of the list: its position.
-struct UnkPickItem_l6ff05c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual const base::math::CVector3D* vf_0x18();
-};
 
 // A list-like object: ready, size and element accessors.
 struct UnkPickList_l6ff05c {
@@ -25,7 +18,8 @@ struct UnkPickList_l6ff05c {
     virtual s32 vf_0x28();
     virtual UnkPickList_l6ff05c* vf_0x30(s32 index);
 
-    UnkPickItem_l6ff05c* Item(s32 index) { return reinterpret_cast<UnkPickItem_l6ff05c*>(vf_0x30(index)); }
+    // An item of the list: its position.
+    UnkObject_71006ff05c* Item(s32 index) { return reinterpret_cast<UnkObject_71006ff05c*>(vf_0x30(index)); }
 };
 
 struct UnkPickOwner_l6ff05c {

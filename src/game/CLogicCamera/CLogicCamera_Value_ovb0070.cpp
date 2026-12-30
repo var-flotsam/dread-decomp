@@ -7,6 +7,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
+#include "base/UnkDestructors.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CLogicCamera.h"
 #include "game/UnkCameraCallbackBase_ovb0070.h"
@@ -21,15 +22,7 @@ struct UnkEnumType;
 UnkEnumType* fn_71010510b4();
 base::CountedRef* fn_7101052314(base::CountedRef* self, const base::CountedRef* other);
 
-struct UnkCameraRef_ovb0070 {
-    UnkCountedCamera_ovb0070* ptr;
-    ~UnkCameraRef_ovb0070() {
-        if (ptr && --ptr->ref_count == 0)
-            ptr->Delete();
-    }
-};
-
-UnkCameraRef_ovb0070 fn_7101052a30(void* from);
+base::UnkRefPtrMember fn_7101052a30(void* from);
 
 struct UnkCameraHolder_ovb0070;
 
@@ -37,12 +30,12 @@ UnkReflValue fn_7101052e7c(UnkCameraHolder_ovb0070* self) {
     auto* holder = reinterpret_cast<UnkResolvedLink<void>*>(self);
     if (holder->state == 1) {
         {
-            UnkCameraRef_ovb0070 fresh = fn_7101052a30(holder->source);
+            base::UnkRefPtrMember fresh = fn_7101052a30(holder->source);
             fn_7101052314(&holder->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         holder->state = 2;
     }
-    UnkCameraRef_ovb0070 ref;
+    base::UnkRefPtrMember ref;
     ref.ptr = nullptr;
     if (auto* p = static_cast<UnkCountedCamera_ovb0070*>(holder->handle.ptr)) {
         ++p->ref_count;
@@ -67,7 +60,7 @@ struct UnkCameraCallbackSet_ovb0070_ovb0070 : UnkCameraCallbackBase_ovb0070 {
         handle.ptr = nullptr;
         if (state == 1) {
             {
-                UnkCameraRef_ovb0070 fresh = fn_7101052a30(&path);
+                base::UnkRefPtrMember fresh = fn_7101052a30(&path);
                 fn_7101052314(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             if (handle.ptr && static_cast<UnkCountedCamera_ovb0070*>(handle.ptr)->field_0x10)

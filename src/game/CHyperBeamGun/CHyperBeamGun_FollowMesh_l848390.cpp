@@ -12,6 +12,7 @@
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkNavMeshPoint_b0252.h"
+#include "game/UnkPointers_7100848f74.h"
 #include "game/UnkTU362.h"
 #include "game/UnkTU363.h"
 #include "game/malloc.h"
@@ -49,26 +50,8 @@ struct UnkBeamTarget_l848f74 {
     virtual bool vf_0x50(const CVector2D& point);  // whether the beam may pass the point
 };
 
-// The side the walk ends at and the point on it.
-struct UnkBeamGoal_l848f74 {
-    u16 cell;
-    u8 side;
-    u8 pad_0x3;
-    CVector2D point;
-};
-
-// The walk's state, all by reference.
-struct UnkBeamWalk_l848f74 {
-    const bool* reversed;
-    UnkBeamLegs_l848f74* legs;
-    f32* length;
-    const UnkBeamGoal_l848f74* goal;
-    CVector2D* last;
-    UnkBeamTarget_l848f74* target;
-    s32* budget;
-};
-
 // One step of the walk (CHyperBeamGun_Walk_l848f74.cpp).
+struct UnkBeamWalk_l848f74;
 bool fn_7100848f74(UnkBeamWalk_l848f74* walk, const UnkNavMeshCell* cell, const u8* side);
 
 // Which way a walk goes round the mesh: towards the start of each side or towards its end.
@@ -197,7 +180,8 @@ static inline const UnkBeamMeshEdge_l848390* CellEdge_l848390(UnkNavMeshCell* ce
 // `walk` wants to go on and there is a next side.
 static inline UnkBeamMeshCursor_l848390 WalkMesh_l848390(UnkNavMesh* mesh, const UnkBeamMeshPoint_l848390& from,
                                                          f32 fraction, UnkBeamDirection_l848390 direction,
-                                                         const CVector2D& widths, u32 flags, UnkBeamWalk_l848f74 walk) {
+                                                         const CVector2D& widths, u32 flags,
+                                                         UnkPointers_7100848f74 walk) {
     UnkBeamMeshCursor_l848390 at;
     if (from.IsValid()) {
         UnkNavMeshCell* cell = MeshCell_l848390(mesh, from.cell);
@@ -213,7 +197,7 @@ static inline UnkBeamMeshCursor_l848390 WalkMesh_l848390(UnkNavMesh* mesh, const
         at.point.y = y + fraction * (end_y - segment.start.y);
         at.cell = from.cell;
         at.side = from.side;
-        if (fn_7100848f74(&walk, cell, &edge->index)) {
+        if (fn_7100848f74(reinterpret_cast<UnkBeamWalk_l848f74*>(&walk), cell, &edge->index)) {
             const f32 length = edge->length;
             at.distance = (direction ? 1.0f - fraction : fraction) * length;
             const CVector2D& point = direction ? segment.end : segment.start;
@@ -231,7 +215,7 @@ static inline UnkBeamMeshCursor_l848390 WalkMesh_l848390(UnkNavMesh* mesh, const
                 const CVector2D& corner = direction ? next.end : next.start;
                 cell = MeshCell_l848390(mesh, next_cell);
                 edge = CellEdge_l848390(cell, &next_side);
-                if (!fn_7100848f74(&walk, cell, &edge->index))
+                if (!fn_7100848f74(reinterpret_cast<UnkBeamWalk_l848f74*>(&walk), cell, &edge->index))
                     break;
                 next = UnkNavMeshSideSegment{};
                 next.field_0x10 = -1.0f;
@@ -284,9 +268,10 @@ f32 fn_7100848390(UnkShape* shape, const UnkBeamHit_l847740* from, const UnkBeam
         s32 budget = 100;
         UnkProjected2D last(from_contact.position);
         WalkMesh_l848390(mesh, start, fn_7100287748(reinterpret_cast<UnkNavMeshPoint_b0252*>(&start), mesh), direction, CVector2D{45.0f, 45.0f}, 0,
-                         UnkBeamWalk_l848f74{reinterpret_cast<const bool*>(&direction), legs, &length,
-                                             reinterpret_cast<const UnkBeamGoal_l848f74*>(&goal), &last, target,
-                                             &budget});
+                         // The walk's state, all by reference (`goal`: the side the walk ends at and the point on it).
+                         UnkPointers_7100848f74{reinterpret_cast<const bool*>(&direction), legs, &length,
+                                                reinterpret_cast<const UnkNavMeshHit*>(&goal), &last, target,
+                                                &budget});
     }
     return length;
 }

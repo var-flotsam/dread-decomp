@@ -6,6 +6,7 @@
 
 #include "game/CBatalloonAIComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkRef_c3.h"
 #include "game/UnkTU54.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -13,20 +14,11 @@
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkParams.h"
 
-// A counted reference to a weak handle; assigning another one refers to the handle of its target.
-struct UnkRef_c3 {
-    WeakHandle* ptr;
-
-    inline UnkRef_c3& operator=(const UnkRef_c3& other) {
-        if (this != &other)
-            CopyWeakRef(&ptr, other.ptr);
-        return *this;
-    }
-    ~UnkRef_c3() {
-        if (ptr && --ptr->ref_count == 0)
-            ptr->vf_0x10();
-    }
-};
+// Assigning another counted reference refers to the handle of its target.
+static inline void Assign(UnkRef_c3* self, const UnkRef_c3& other) {
+    if (self != &other)
+        CopyWeakRef(reinterpret_cast<WeakHandle**>(&self->p), reinterpret_cast<WeakHandle*>(other.p));
+}
 
 struct UnkBatalloonLink_ovb0132 {
     u8 pad_0x0[0x8];
@@ -46,7 +38,10 @@ UnkSwifterActor_ovb0114** fn_71003df2d0(UnkSwifterMember_ovb0114* member) {
     case 0:
         return reinterpret_cast<UnkSwifterActor_ovb0114**>(&self->handle);
     case 1:
-        self->handle = fn_71003df480(self->key);
+        {
+            const UnkRef_c3& target = fn_71003df480(self->key);
+            Assign(&self->handle, target);
+        }
         self->state = 2;
         return reinterpret_cast<UnkSwifterActor_ovb0114**>(&self->handle);
     case 2:

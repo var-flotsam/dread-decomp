@@ -5,19 +5,12 @@
 #include "base/core/CBaseObject.h"
 #include "base/global/CStrId.h"
 #include "game/CActorComponentDef.h"
+#include "reflected/CActorComponentDef.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkComponentDefEntry {
-    void* vtable;
-    CStrId id_0x8;
-    CStrId id_0x10;
-    u64 field_0x18;
-    bool flag_0x20;
-    bool flag_0x21;
-    void* field_0x28;
-};
+struct UnkComponentDefEntry;
 
 using base::global::StringPoolEntry;
 
@@ -28,14 +21,16 @@ static inline void CopyId(CStrId* id, StringPoolEntry* data) {
         ++data->ref_count;
 }
 
-void fn_71002536b0(UnkComponentDefEntry* self) {
+void fn_71002536b0(UnkComponentDefEntry* self_) {
+    auto* self = reinterpret_cast<CActorComponentDef*>(self_);
     fn_7100023838(self);
-    self->vtable = g_unk_7101a20ba8 + 0x10;
+    *reinterpret_cast<void**>(self) = g_unk_7101a20ba8 + 0x10;
     StringPoolEntry* empty = base::global::CStrId::Empty().data;
-    CopyId(&self->id_0x8, empty);
-    CopyId(&self->id_0x10, empty);
-    self->field_0x18 = 0;
-    self->flag_0x20 = true;
-    self->flag_0x21 = true;
-    self->field_0x28 = nullptr;
+    CopyId(&self->name, empty);
+    CopyId(&self->type, empty);
+    self->priority = 0;
+    self->updates_per_second = 0;
+    self->bStartEnabled = true;
+    self->field_0x21 = true;
+    self->owner = nullptr;
 }

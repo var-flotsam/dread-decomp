@@ -9,14 +9,8 @@
 #include "game/CCollisionComponent.h"
 #include "game/CQuarentineDoorComponent.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkQuarentineDoor_b54.h"
 #include "types.h"
-
-struct UnkQuarentineDoor_b54;
-
-struct UnkQuarentineOwner_ovb0127 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
 
 // The owner as its collision is read (a second view: through the first, the compiler would drop the
 // owner check before the send).
@@ -25,27 +19,19 @@ struct UnkQuarentineBody_ovb0127 {
     UnkCollisionContainer* collision;  // 0x2a0
 };
 
-struct UnkQuarentineDoor_ovb0127 {
-    u8 pad_0x0[0x30];
-    UnkQuarentineOwner_ovb0127* owner;
-    u8 pad_0x38[0x42];
-    bool field_0x7a;
-    u8 pad_0x7b[0x2a0 - 0x7b];
-    bool field_0x2a0;
-    bool field_0x2a1;
-};
-
 struct UnkQuarentineSendParams_ovb0127 {
     s64 field_0x0;
     f32 field_0x8;
     u32 field_0xc;
 };
 
-void fn_71007df218(UnkQuarentineDoor_ovb0127* self) {
+struct UnkQuarentineDoor_ovb0127;
+void fn_71007df218(UnkQuarentineDoor_ovb0127* door) {
+    auto* self = reinterpret_cast<UnkQuarentineDoor_b54*>(door);
     if (self->field_0x7a || self->field_0x2a0)
         return;
-    if (self->owner) {
-        if (void* target = self->owner->field_0x220) {
+    if (self->entity) {
+        if (void* target = self->entity->field_0x220) {
             u64 hash = base::global::CName("close").hash;
             base::reflection::UnkReflTypeIdArg mode;
             mode.id = 0x200;
@@ -58,7 +44,7 @@ void fn_71007df218(UnkQuarentineDoor_ovb0127* self) {
             CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &params, &g_anim_time_ref_start, &mask);
         }
     }
-    if (auto* collision = reinterpret_cast<UnkQuarentineBody_ovb0127*>(self->owner)->collision)
+    if (auto* collision = reinterpret_cast<UnkQuarentineBody_ovb0127*>(self->entity)->collision)
         CCollisionComponent_SyncAnimationColliderTracks(collision);
-    ApplyDoorOpenState(reinterpret_cast<UnkQuarentineDoor_b54*>(self), false);
+    ApplyDoorOpenState(self, false);
 }

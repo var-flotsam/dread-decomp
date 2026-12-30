@@ -1,6 +1,7 @@
 // navmesh::CNavMeshGenerator's unit: empties the list `out`, then walks every sub-area's objects and adds
 // to it, once each, the key of the component each linked entry's object carries.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -135,7 +136,7 @@ static inline void AddUnique(UnkKeyList_l292e20* list, void* key) {
     }
 }
 
-void fn_7100292e20(void* self, UnkKeyList_l292e20* out) {
+void fn_7100292e20(UnkNoArg, UnkKeyList_l292e20* out) {
     for (UnkKeyNode_l292e20* node = out->head; node;) {
         UnkKeyNode_l292e20* next = node->next;
         out->allocator->Free(node);

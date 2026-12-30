@@ -14,6 +14,7 @@
 #include "game/CLogicShapeComponent.h"
 #include "game/UnkCentralUnitEntry.h"
 #include "game/UnkCentralUnitList.h"
+#include "game/UnkShape_7100e4466c.h"
 #include "game/UnkTU2563.h"
 #include "types.h"
 
@@ -45,20 +46,6 @@ struct UnkRect28_le43acc {
 };
 static_assert(sizeof(UnkRect28_le43acc) == 0x28, "UnkRect28_le43acc layout");
 
-struct UnkShape_le43acc {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual bool Contains(const CVector2D* point);  // 0x50
-};
-
 struct UnkOwner_le43acc {
     u8 unk_0x0[0x30];
     CStrId id;
@@ -68,7 +55,7 @@ struct UnkVignette_le43acc : ReflectedObject {
     u8 unk_0x8[0x10];
     UnkOwner_le43acc* owner;  // 0x18
     u8 unk_0x20[0x10];
-    UnkShape_le43acc* shape;  // 0x30
+    UnkShape_7100e4466c* shape;  // 0x30
 };
 
 using UnkIdLists_le43acc = CRntSmallDictionary<CStrId, UnkStrIdVec>;
@@ -124,9 +111,9 @@ static inline CVector2D Scale_le43acc(const CVector2D& a, f32 s) { return {a.x *
 
 // Whether the centre of a record's bounds lies inside `shape`.
 template <class Rect>
-inline bool CentreInside_le43acc(UnkShape_le43acc* shape, const Rect& rect) {
+inline bool CentreInside_le43acc(UnkShape_7100e4466c* shape, const Rect& rect) {
     CVector2D centre = Scale_le43acc(Add_le43acc(rect.min, rect.max), 0.5f);
-    return shape->Contains(&centre);
+    return shape->vf_0x50(&centre);
 }
 
 // What an iterator stands at, as the map's own code reads it: a key and a record, held or referred to.
@@ -188,7 +175,7 @@ void fn_7100e43acc(UnkMinimapRects_le43acc* self) {
             continue;
         UnkVignette_le43acc* vignette = static_cast<UnkVignette_le43acc*>(target);
         UnkStrIdVec& ids = AddIdList_le43acc(self->field_0x6320, vignette->owner->id);
-        UnkShape_le43acc* shape = vignette->shape;
+        UnkShape_7100e4466c* shape = vignette->shape;
         // The key of every record whose centre lies inside the shape: the doors, then the other tables.
         for (UnkRectIter_le43acc<UnkRect60_le43acc> it = Begin_le43acc(self->field_0x6140);
              it != End_le43acc(self->field_0x6140); ++it)

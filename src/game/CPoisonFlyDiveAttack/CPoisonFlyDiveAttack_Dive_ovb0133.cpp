@@ -25,6 +25,8 @@
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkParams_7101a25b10.h"
+#include "game/UnkPoisonFlyDiveAttack_710063302c.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU958.h"
 #include "game/UnkXformNode.h"
@@ -145,39 +147,7 @@ bool fn_71006312bc(UnkPoisonFlyDive6_ovb0133* self, void* arg, u32 mode) {
 struct UnkPoisonFlyDive_b61;
 void CPoisonFlyDiveAttack_SetState(UnkPoisonFlyDive_b61* self, u32 state);
 
-// The kind-5 block (game_s2/UnkParams.h) with its first fields seen as words.
-struct UnkPoisonFlyParams_ovb0133 {
-    void** vtable;
-    u32 field_0x8;
-    u32 field_0xc;
-    u32 field_0x10;
-    u8 field_0x14;
-    u8 pad_0x15[3];
-    u32 field_0x18;
-    u8 field_0x1c;
-    u8 pad_0x1d[3];
-    void* field_0x20;
-    void* field_0x28;
-    u8 field_0x30;
-    u8 pad_0x31[3];
-    u32 field_0x34;
-    u8 pad_0x38;
-    u8 field_0x39;
-    u8 pad_0x3a;
-    u8 field_0x3b;
-    u8 pad_0x3c;
-    u8 field_0x3d;
-};
-
-struct UnkPoisonFlyDive_ovb0133 {
-    u8 pad_0x0[0x8];
-    UnkActor* owner;
-    u8 pad_0x10[0x48 - 0x10];
-    u32 field_0x48;
-    u32 field_0x4c;
-    u32 field_0x50;
-    u32 state;  // 0x54
-};
+struct UnkPoisonFlyDive_ovb0133;
 
 void fn_71006314b4(UnkPoisonFlyDive_ovb0133* self);
 
@@ -189,10 +159,10 @@ static inline bool AiAgrees(void* ai) {
 }
 
 // State 4, as fn_7100632204 sets it.
-static inline void EnterState4(UnkPoisonFlyDive_ovb0133* self) {
+static inline void EnterState4(UnkPoisonFlyDiveAttack_710063302c* self) {
     self->state = 4;
     void* target = self->owner->field_0x298;
-    UnkPoisonFlyParams_ovb0133 params;
+    UnkParams_7101a25b10 params;
     params.field_0x30 = 0;
     params.field_0x20 = nullptr;
     params.field_0x28 = nullptr;
@@ -210,7 +180,8 @@ static inline void EnterState4(UnkPoisonFlyDive_ovb0133* self) {
     fn_71006f4b0c(target, &params, 1);
 }
 
-void fn_710063302c(UnkPoisonFlyDive_ovb0133* self) {
+void fn_710063302c(UnkPoisonFlyDive_ovb0133* self_) {
+    auto* self = reinterpret_cast<UnkPoisonFlyDiveAttack_710063302c*>(self_);
     switch (self->state) {
     case 2: {
         UnkManager_71726af468* m = g_unk_71726af468;
@@ -223,7 +194,7 @@ void fn_710063302c(UnkPoisonFlyDive_ovb0133* self) {
         if (AiAgrees(self->owner->field_0x240)) {
             f32 r = reach * 1.5f;
             if (fn_710063c10c(m->field_0x80, self->owner) > r * r) {
-                fn_71006314b4(self);
+                fn_71006314b4(self_);
                 self->state = 3;
                 return;
             }

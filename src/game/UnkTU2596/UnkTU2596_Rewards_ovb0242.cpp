@@ -10,11 +10,11 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "base/global/timeline/CEvent.h"
 #include "game/CBossAIComponent.h"
 #include "game/CInputComponent.h"
 #include "game/CPhotoModeCameraCtrl.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGuiTextFromString.h"
 #include "game/UnkMusicMode.h"
 #include "game/UnkRewardsMode_b0242.h"
 #include "game/UnkTU0.h"
@@ -73,17 +73,11 @@ static inline u8* Timer() {
     return t;
 }
 
-struct UnkWideStr_0x20;
 u32 fn_7100ec73d4(u8* self);
 u32 fn_7100ec74c8(u8* self);
 u32 fn_7100ec7768(u8* self);
 u32 fn_7100ec6c3c(u8* self, s32 index);
 u32 fn_7100ec78a0(u8* self);
-
-struct UnkRewardText_b0242 {
-    u8 raw[0x20];
-    explicit UnkRewardText_b0242(const char* str) { fn_7100066b38(reinterpret_cast<UnkWideStr_0x20*>(this), str); }
-};
 
 void fn_7100f167c0(UnkRewardsMode_b0242* self, f32 dt);
 void fn_7100f16a30(UnkRewardsMode_b0242* self, f32 dt);
@@ -273,7 +267,7 @@ extern UnkKeyData_b0242* g_unk_71729dc3a8 __attribute__((visibility("hidden")));
 extern UnkKeyData_b0242* g_unk_71729dc3b0 __attribute__((visibility("hidden")));
 extern UnkKeyData_b0242* g_unk_71729dc3b8 __attribute__((visibility("hidden")));
 
-UnkRewardText_b0242 fn_7100f159e0(const char* name) {
+UnkGuiTextFromString fn_7100f159e0(const char* name) {
     u64 key = StringCrc64(name, strlen(name));
     u32 value = 0;
     if (g_unk_71729dc388->hash == key)
@@ -284,10 +278,10 @@ UnkRewardText_b0242 fn_7100f159e0(const char* name) {
         value = fn_7100ec7768(Timer());
     char buf[0x80];
     sprintf(buf, "%u", value);
-    return UnkRewardText_b0242(buf);
+    return UnkGuiTextFromString(buf);
 }
 
-UnkRewardText_b0242 fn_7100f15b10(const char* name) {
+UnkGuiTextFromString fn_7100f15b10(const char* name) {
     char buf[0x80];
     if (Timer()[8]) {
         u64 key = StringCrc64(name, strlen(name));
@@ -305,7 +299,7 @@ UnkRewardText_b0242 fn_7100f15b10(const char* name) {
         buf[0] = '-';
         buf[1] = 0;
     }
-    return UnkRewardText_b0242(buf);
+    return UnkGuiTextFromString(buf);
 }
 
 bool fn_7100f15054(CStrId* id);

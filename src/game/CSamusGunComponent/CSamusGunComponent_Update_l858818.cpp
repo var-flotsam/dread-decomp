@@ -19,6 +19,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkElement_710085b80c.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -201,21 +202,6 @@ struct UnkAimCameraCtrl_l858818 {
     bool field_0x240;
 };
 
-// An entry of the array at +0x348: a counted reference and two words.
-struct UnkGunShot_l858818 {
-    UnkRefObject* ref;
-    u64 field_0x8;
-    u32 field_0x10;
-
-    ~UnkGunShot_l858818() {
-        if (UnkRefObject* p = ref) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-static_assert(sizeof(UnkGunShot_l858818) == 0x18, "UnkGunShot_l858818 layout");
-
 struct UnkSamusGun_l858818 {
     void** vtable;
     u8 pad_0x8[0x28];
@@ -227,7 +213,7 @@ struct UnkSamusGun_l858818 {
     u8 pad_0x331[0xf];
     bool field_0x340;  // a reset is pending
     f32 field_0x344;   // how long it has been pending
-    UnkGunShot_l858818* shots;
+    UnkElement_710085b80c* shots;
     u32 shot_count;
     u8 pad_0x354[0x2c];
     bool field_0x380;
@@ -275,7 +261,7 @@ static inline void ApplyReset_l858818(UnkSamusGun_l858818* self) {
         self->field_0x340 = false;
         self->field_0x344 = 0;
         for (u64 i = 0; i < self->shot_count; ++i)
-            self->shots[i].~UnkGunShot_l858818();
+            self->shots[i].~UnkElement_710085b80c();
         self->shot_count = 0;
         if (self->owner) {
             fn_7100d7c94c(OwnerActor(self), &g_unk_710164ad68);

@@ -26,8 +26,8 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkCooldownXMsgAI_ovb0088.h"
 #include "game/UnkCooldownXMsgEntry_ovb0088.h"
-#include "game/UnkCooldownXMsgOwner_ovb0088.h"
 #include "game/UnkCooldownXMsgTarget_ovb0088.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1370.h"
@@ -238,18 +238,6 @@ void fn_71004d3944(UnkCooldownXHitAI_ovb0088* self) {
 
 struct UnkShakernautCtrl_b53;
 
-struct UnkCooldownXMsgAI_ovb0088 {
-    u8 pad_0x0[0x30];
-    UnkCooldownXMsgOwner_ovb0088* owner;  // 0x30
-    u8 pad_0x38[0x15130 - 0x38];
-    u8 entry_0x15130[0x15654 - 0x15130];
-    bool pending;  // 0x15654
-    UnkCooldownXMsgEntry_ovb0088* entries __attribute__((packed, aligned(4)));  // 0x15658
-    u8 pad_0x15660[8];
-    u32 count;  // 0x15668
-};
-static_assert(__builtin_offsetof(UnkCooldownXMsgAI_ovb0088, count) == 0x15668, "layout");
-
 struct UnkCooldownXMsgKind_ovb0088 {
     u8 pad_0x0[0x30];
     u64 id;  // 0x30
@@ -273,27 +261,27 @@ void fn_71004d1b38(UnkCooldownXMsgAI_ovb0088* self, bool flag);
 bool fn_71004d4814(UnkCooldownXMsgAI_ovb0088* self, const UnkCooldownXMsg_ovb0088* msg) {
     if (msg->type != 1)
         return true;
-    if (self->pending) {
+    if (self->field_0x15654) {
         fn_71004d1b38(self, true);
-        if (UnkShakernautCtrl_b53* ctrl = self->owner->ctrl)
+        if (UnkShakernautCtrl_b53* ctrl = self->field_0x30->ctrl)
             fn_710117774c(ctrl);
         fn_71004d0cf4(self, true, false);
-        self->pending = false;
+        self->field_0x15654 = false;
     }
     switch (msg->source->action->kind->id) {
     case 0xe39d7ff99f9491a8:
     case 0xa437051034736e9c: {
-        UnkCooldownXMsgEntry_ovb0088* end = self->entries + self->count;
-        for (UnkCooldownXMsgEntry_ovb0088* it = self->entries; it != end; ++it) {
+        UnkCooldownXMsgEntry_ovb0088* end = self->field_0x15658 + self->count;
+        for (UnkCooldownXMsgEntry_ovb0088* it = self->field_0x15658; it != end; ++it) {
             if (it->target && it->target->state)
                 fn_7100232864(it->target->state, true);
         }
         fn_71004d2258(reinterpret_cast<UnkCooldownXBoss_l4d2258*>(self), 0.0f);
-        fn_7101134420(self->owner->player, self->entry_0x15130, 1, 0, nullptr, -1.0f);
+        fn_7101134420(self->field_0x30->player, self->field_0x15130, 1, 0, nullptr, -1.0f);
         break;
     }
     case 0x1103a527ce41749b: {
-        UnkShakernautCtrl_b53* ctrl = self->owner->ctrl;
+        UnkShakernautCtrl_b53* ctrl = self->field_0x30->ctrl;
         fn_71004d1b38(self, false);
         UnkShakernautId_b53 id;
         id.value = 0x80;

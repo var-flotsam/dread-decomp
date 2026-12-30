@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
+#include "game/UnkBlendStack.h"
 #include "game/UnkGfx_71001cea20.h"
 #include "game/UnkRenderTargetA1.h"
 #include "game/UnkTU177.h"
@@ -16,13 +17,6 @@
 #include "game/UnkTU180.h"
 
 extern UnkRegistry_710014c790* g_unk_710b372d68;
-
-struct UnkStencilRequest_l1ced1c {
-    u64 a;
-    u64 b;
-    u64 c;
-    u16 flags;
-};
 
 // Uploads the colour uniform of the occlusion program.
 static inline void SetOcclusionColor(UnkGfx_71001cea20* self, const base::math::UnkVector4D& color) {
@@ -59,11 +53,15 @@ void fn_71001ced1c(UnkRenderTargetA1* target) {
     self->field_0x317af7c = 0;
     fn_710015a3e0(0);
     self->field_0x318366d = 0;
-    UnkStencilRequest_l1ced1c request;
-    request.flags = 1;
-    request.c = 0x400000007;
-    request.a = 0;
-    request.b = 0x300000000;
+    UnkBlendState request;
+    request.enable = true;
+    request.field_0x19 = 0;
+    request.field_0x10 = 7;
+    request.field_0x14 = 4;
+    request.field_0x0 = 0;
+    request.field_0x4 = 0;
+    request.field_0x8 = 0;
+    request.mode = 3;
     PushStencilStateAndApply(reinterpret_cast<UnkFlags_b0237*>(&request));
     fn_710015a860(1);
     fn_710015aa20(0);

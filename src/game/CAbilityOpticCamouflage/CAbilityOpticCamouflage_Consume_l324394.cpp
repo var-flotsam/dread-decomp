@@ -5,6 +5,7 @@
 #include "game/CLifeComponent.h"
 #include "game/CSpecialEnergyComponent.h"
 #include "game/UnkCameraCtrl.h"
+#include "reflected/CSpecialEnergyComponent.h"
 #include "types.h"
 
 struct UnkTarget429;
@@ -30,14 +31,6 @@ struct UnkOpticLife_l324394 {
     bool field_0x5c;
 };
 
-struct UnkOpticEnergy_l324394 {
-    u8 pad_0x0[0x44];
-    f32 energy;  // 0x44
-    u8 pad_0x48[0x8];
-    f32 recover_time_fast;  // 0x50
-    f32 recover_time;       // 0x54
-};
-
 struct UnkOpticActor_l324394 {
     u8 pad_0x0[0x1b8];
     UnkOpticLife_l324394* life;  // 0x1b8
@@ -45,7 +38,7 @@ struct UnkOpticActor_l324394 {
 
 struct UnkOpticPart_l324394 {
     u8 pad_0x0[0x10];
-    UnkOpticEnergy_l324394* energy;  // 0x10
+    CSpecialEnergyComponent* energy;  // 0x10
 };
 
 struct UnkOpticOwner_l324394 {
@@ -70,10 +63,10 @@ struct UnkOpticAbility_l324394 {
 
 void fn_7100324394(UnkOpticAbility_l324394* self, UnkCameraCtrl* gun) {
     UnkOpticOwner_l324394* owner = self->owner;
-    UnkOpticEnergy_l324394* energy = nullptr;
+    CSpecialEnergyComponent* energy = nullptr;
     if (owner->part)
         energy = owner->part->energy;
-    const f32& left = energy->energy;
+    const f32& left = energy->fEnergy;
     if (!(left <= 0.0f)) {
         fn_7100a1feac(reinterpret_cast<UnkTarget429*>(energy), fn_71003245a4(self, gun));
     } else {
@@ -94,6 +87,6 @@ void fn_7100324394(UnkOpticAbility_l324394* self, UnkCameraCtrl* gun) {
         }
     }
     const UnkEnergyTunable_l324394& tunable = reinterpret_cast<const UnkEnergyTunable_l324394&>(g_tunable_special_energy_component);
-    energy->recover_time_fast = tunable.recover_time_fast;
-    energy->recover_time = tunable.recover_time;
+    energy->recover_time_moving = tunable.recover_time_fast;
+    energy->recover_time_still = tunable.recover_time;
 }
