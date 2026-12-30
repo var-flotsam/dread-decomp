@@ -207,6 +207,8 @@ struct UnkBorder_l29e710 {
 };
 static_assert(sizeof(UnkBorder_l29e710) == 0x30, "UnkBorder_l29e710 layout");
 
+inline void fn_71002a0680(UnkRegion_l29e710* self);
+
 // A connected group of cells.
 struct UnkRegion_l29e710 {
     u32 index = 0xffffffff;
@@ -214,13 +216,13 @@ struct UnkRegion_l29e710 {
     CRntVector<UnkBorder_l29e710> borders{0xf};  // 0x30
     bool flag = false;                           // 0x58
 
-    ~UnkRegion_l29e710() asm("fn_71002a0680");
+    ~UnkRegion_l29e710() { fn_71002a0680(this); }
 };
 static_assert(sizeof(UnkRegion_l29e710) == 0x60, "UnkRegion_l29e710 layout");
 
-inline UnkRegion_l29e710::~UnkRegion_l29e710() {
-    borders.Free();
-    cells.Free();
+inline void fn_71002a0680(UnkRegion_l29e710* self) {
+    self->borders.Free();
+    self->cells.Free();
 }
 
 // The array's out-of-line reserve, append and element access.
