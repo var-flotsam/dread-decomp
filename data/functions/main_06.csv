@@ -5111,7 +5111,7 @@ address,size,name,name_source,subsystem,status
 0x71006d3360,384,base::reflection::refl_InitType<CCharClassTakumakuAIComponent::ESubspecies>,reflection,engine/reflection,O
 0x71006d34e0,56,fn_71006d34e0,unknown,game/characters?,O
 0x71006d3518,64,fn_71006d3518,unknown,game/characters?,O
-0x71006d3558,504,fn_71006d3558,unknown,game/characters?,U
+0x71006d3558,504,fn_71006d3558,unknown,game/characters?,O
 0x71006d3750,168,fn_71006d3750,unknown,game/characters?,O
 0x71006d37f8,4,fn_71006d37f8,unknown,game/characters?,O
 0x71006d37fc,8,fn_71006d37fc,unknown,game/characters?,O
@@ -5519,10 +5519,10 @@ address,size,name,name_source,subsystem,status
 0x71006e1a54,2092,behaviortree::CXParasiteGoToPointAction::refl_AddFields,reflection,ai/behaviortree,O
 0x71006e2280,388,behaviortree::CXParasiteGoToPointAction::refl_InitClass,reflection,ai/behaviortree,O
 0x71006e2404,404,fn_71006e2404,unknown,ai/behaviortree?,O
-0x71006e2598,1540,fn_71006e2598,unknown,ai/behaviortree?,U
-0x71006e2b9c,716,fn_71006e2b9c,unknown,ai/behaviortree?,U
+0x71006e2598,1540,fn_71006e2598,unknown,ai/behaviortree?,O
+0x71006e2b9c,716,fn_71006e2b9c,unknown,ai/behaviortree?,O
 0x71006e2e68,4,fn_71006e2e68,unknown,ai/behaviortree?,O
-0x71006e2e6c,1652,fn_71006e2e6c,unknown,ai/behaviortree?,U
+0x71006e2e6c,1652,fn_71006e2e6c,unknown,ai/behaviortree?,O
 0x71006e34e0,8,fn_71006e34e0,unknown,ai/behaviortree?,O
 0x71006e34e8,28,behaviortree::CXParasiteGoToPointAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x71006e3504,228,fn_71006e3504,unknown,ai/behaviortree?,O
@@ -5830,7 +5830,7 @@ address,size,name,name_source,subsystem,status
 0x71006efbb4,204,fn_71006efbb4,unknown,game/ai?,O
 0x71006efc80,408,fn_71006efc80,unknown,game/ai?,O
 0x71006efe18,384,fn_71006efe18,unknown,game/ai?,O
-0x71006eff98,2612,fn_71006eff98,unknown,game/ai?,U
+0x71006eff98,2612,fn_71006eff98,unknown,game/ai?,O
 0x71006f09cc,232,fn_71006f09cc,unknown,game/ai?,M
 0x71006f0ab4,188,fn_71006f0ab4,unknown,game/ai?,O
 0x71006f0b70,80,fn_71006f0b70,unknown,game/ai?,O
