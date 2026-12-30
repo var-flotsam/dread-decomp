@@ -8,6 +8,7 @@
 
 #include <new>
 
+#include "base/UnkArrayObject_71002f7850.h"
 #include "base/global/CRntVector.h"
 #include "types.h"
 
@@ -18,17 +19,11 @@ void fn_7100022bd0(void* set);
 void fn_7100021e7c(void* set);
 void fn_7100021128(void* set);
 
-struct UnkSetHolder_7100022518 {
-    char* vtable;
-    void* data;
-    u32 count;
-    u32 capacity;
-    u8 pad_0x18[0x10];
-    base::IAllocator* allocator;
-};
+struct UnkSetHolder_7100022518;
 
 template <char* Vtable, void (*Clear)(void*)>
-static inline void DeleteSetHolder(UnkSetHolder_7100022518* self) {
+static inline void DeleteSetHolder(UnkSetHolder_7100022518* holder) {
+    auto* self = reinterpret_cast<UnkArrayObject_71002f7850*>(holder);
     self->vtable = Vtable + 0x10;
     Clear(&self->data);
     if (self->data) {

@@ -17,6 +17,7 @@
 #include "game/CShakernautPiercingLaserAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttackComponent.h"
+#include "game/UnkCopiedWords13.h"
 #include "game/UnkShakernautAI_l6a6eac.h"
 #include "types.h"
 
@@ -117,17 +118,6 @@ struct UnkShakernautListener_ovb0037 {
     }
 };
 
-// Words copied one by one.
-struct UnkShakernautWords_ovb0037 {
-    u32 w[13];
-
-    UnkShakernautWords_ovb0037& operator=(const UnkShakernautWords_ovb0037& other) {
-        for (int i = 0; i < 13; i++)
-            w[i] = other.w[i];
-        return *this;
-    }
-};
-
 struct UnkShakernautPiercingLaserAttackAssign_ovb0037 : CAttack {
     ~UnkShakernautPiercingLaserAttackAssign_ovb0037() override;
     u64 field_0x28;
@@ -137,7 +127,7 @@ struct UnkShakernautPiercingLaserAttackAssign_ovb0037 : CAttack {
     u64 field_0x60;
     u64 field_0x68;
     u32 field_0x70;
-    UnkShakernautWords_ovb0037 field_0x74;
+    UnkCopiedWords13 field_0x74;
     u64 field_0xa8;
     u64 field_0xb0;
     u64 field_0xb8;

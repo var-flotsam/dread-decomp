@@ -6,6 +6,7 @@
 #include "base/CountedRef.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkParamsBase_71009a3048.h"
 #include "game/UnkTU365.h"
 #include "game/malloc.h"
 #include "types.h"
@@ -33,17 +34,7 @@ struct UnkSlot_A4_b72 {
 
 using base::math::CVector3D;
 
-// Polymorphic, so a derived class reuses its tail padding (+0x2c).
-struct UnkMagnetRecordBase_A4_b72 {
-    virtual void vf0();
-    void* field_0x8;
-    void* field_0x10;
-    void* field_0x18;
-    void* field_0x20;
-    u32 field_0x28;
-};
-
-struct UnkMagnetParams_A4_b72 : UnkMagnetRecordBase_A4_b72 {
+struct UnkMagnetParams_A4_b72 : UnkParamsBase_71009a3048 {
     u32 field_0x2c;
     u32 field_0x30;
     u32 field_0x34;  // not copied
@@ -69,7 +60,7 @@ struct UnkMagnetParams_A4_b72 : UnkMagnetRecordBase_A4_b72 {
 
     inline UnkMagnetParams_A4_b72& operator=(const UnkMagnetParams_A4_b72& other) {
         if (this != &other) {
-            UnkMagnetRecordBase_A4_b72::operator=(other);
+            UnkParamsBase_71009a3048::operator=(other);
             field_0x2c = other.field_0x2c;
             field_0x30 = other.field_0x30;
             field_0x38 = other.field_0x38;

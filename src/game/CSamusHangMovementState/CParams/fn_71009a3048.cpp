@@ -1,6 +1,7 @@
 // Copy-assignment of a polymorphic record of plain fields (the vtable is kept). fn_71009a3140 is
 // an identical copy.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkParamsBase_71009a3048.h"
 #include "types.h"
 
 struct UnkSub_0x14 {
@@ -9,17 +10,7 @@ struct UnkSub_0x14 {
     UnkSub_0x14& operator=(const UnkSub_0x14& other);  // fn_7100125b44
 };
 
-// Polymorphic, so a derived class reuses its tail padding (+0x2c).
-struct UnkRecordBase {
-    virtual void vf0();
-    void* field_0x8;
-    void* field_0x10;
-    void* field_0x18;
-    void* field_0x20;
-    u32 field_0x28;
-};
-
-struct UnkRecord_0xa0 : UnkRecordBase {
+struct UnkRecord_0xa0 : UnkParamsBase_71009a3048 {
     u32 field_0x2c;
     u32 field_0x30;
     u32 field_0x34;  // not copied
@@ -45,7 +36,7 @@ struct UnkRecord_0xa0 : UnkRecordBase {
 
     UnkRecord_0xa0& operator=(const UnkRecord_0xa0& other) {
         if (this != &other) {
-            UnkRecordBase::operator=(other);
+            UnkParamsBase_71009a3048::operator=(other);
             field_0x2c = other.field_0x2c;
             field_0x30 = other.field_0x30;
             field_0x38 = other.field_0x38;
