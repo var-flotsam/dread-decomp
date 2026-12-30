@@ -5,13 +5,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
-#include "base/UnkMovableStrId.h"
-#include "base/global/CRntVector.h"
+#include "base/global/CRntSmallDictionary.h"
+#include "base/global/CStrId.h"
 #include "game/UnkArray_untyped.h"
 #include "game/UnkBounds.h"
 #include "types.h"
 
-using namespace base::global;
+using base::global::CStrId;
 
 struct UnkRecordA8 {
     UnkArray field_0x0;
@@ -37,69 +37,63 @@ struct UnkRecordA8 {
 };
 static_assert(sizeof(UnkRecordA8) == 0xa8, "UnkRecordA8 layout");
 
-struct UnkRecordIdArray {
-    UnkRecordA8* records;
-    UnkMovableStrId* ids;
-    u32 count;
-    u32 capacity;
-    u32 field_0x18;
-    u32 flags;
-    base::IAllocator* allocator;
-};
+using UnkRecordIdArray = base::global::CRntSmallDictionary<CStrId, UnkRecordA8>;
 
-// NON_MATCHING(minor): the original keeps a 32-bit record counter (ours is widened to 64 bits),
-// and in the ids loop x8 and x9 are swapped.
-void fn_7100e5f348(UnkRecordIdArray* self, u32 n) {
+void fn_7100e5f348(void* array, u32 n) {
+    UnkRecordIdArray* self = static_cast<UnkRecordIdArray*>(array);
     if (self->capacity >= n)
         return;
     auto* records = static_cast<UnkRecordA8*>(self->allocator->Allocate((u64)n * sizeof(UnkRecordA8), 8, self->flags));
-    auto* ids = static_cast<UnkMovableStrId*>(
-        self->allocator->Allocate((u64)n * sizeof(UnkMovableStrId), 8, self->flags));
-    if (UnkRecordA8* old = self->records) {
-        for (u32 i = 0; i < self->count; ++i) {
-            new (&records[i]) UnkRecordA8(static_cast<UnkRecordA8&&>(old[i]));
-            old[i].~UnkRecordA8();
-        }
-        self->allocator->Free(self->records);
-    }
-    if (UnkMovableStrId* old = self->ids) {
-        UnkMovableStrId* dst = ids;
+    auto* ids = static_cast<CStrId*>(self->allocator->Allocate((u64)n * sizeof(CStrId), 8, self->flags));
+    if (UnkRecordA8* old = self->values) {
+        UnkRecordA8* dst = records;
         for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
-            new (dst) UnkMovableStrId(static_cast<UnkMovableStrId&&>(*old));
-            old->~UnkMovableStrId();
+            new (dst) UnkRecordA8(static_cast<UnkRecordA8&&>(*old));
+            old->~UnkRecordA8();
         }
-        self->allocator->Free(self->ids);
+        self->allocator->Free(self->values);
     }
-    self->records = records;
-    self->ids = ids;
+    if (CStrId* old = self->keys) {
+        CStrId* dst = ids;
+        for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
+            CStrId::MoveConstruct(dst, *old);
+            old->Reset();
+        }
+        self->allocator->Free(self->keys);
+    }
+    self->values = records;
+    self->keys = ids;
     self->capacity = n;
 }
 
-// NON_MATCHING(minor): as fn_7100e5f348 for the record counter; in the ids loop the original
-// steps a pointer to the old id alongside the index, ours addresses it by the index.
-void fn_7100e5f748(UnkRecordIdArray* self) {
+// The array's type as its caller (src/game_aca57c/fn_7100e5f64c.cpp) declares it.
+template <u32 Size>
+struct UnkRecordIdArray_7100e5f64c;
+
+void fn_7100e5f748(UnkRecordIdArray_7100e5f64c<0xa8>* array) {
+    UnkRecordIdArray* self = reinterpret_cast<UnkRecordIdArray*>(array);
     if (self->count == self->capacity)
         return;
     auto* records = static_cast<UnkRecordA8*>(
         self->allocator->Allocate((u64)self->count * sizeof(UnkRecordA8), 8, self->flags));
-    auto* ids = static_cast<UnkMovableStrId*>(
-        self->allocator->Allocate((u64)self->count * sizeof(UnkMovableStrId), 8, self->flags));
-    if (UnkRecordA8* old = self->records) {
-        for (u32 i = 0; i < self->count; ++i) {
-            new (&records[i]) UnkRecordA8(static_cast<UnkRecordA8&&>(old[i]));
-            old[i].~UnkRecordA8();
-        }
-        self->allocator->Free(self->records);
-    }
-    if (UnkMovableStrId* old = self->ids) {
-        UnkMovableStrId* dst = ids;
+    auto* ids = static_cast<CStrId*>(self->allocator->Allocate((u64)self->count * sizeof(CStrId), 8, self->flags));
+    if (UnkRecordA8* old = self->values) {
+        UnkRecordA8* dst = records;
         for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
-            new (dst) UnkMovableStrId(*old);
-            old->~UnkMovableStrId();
+            new (dst) UnkRecordA8(static_cast<UnkRecordA8&&>(*old));
+            old->~UnkRecordA8();
         }
-        self->allocator->Free(self->ids);
+        self->allocator->Free(self->values);
     }
-    self->records = records;
-    self->ids = ids;
+    if (CStrId* old = self->keys) {
+        CStrId* dst = ids;
+        for (u32 i = 0; i < self->count; ++i, ++old, ++dst) {
+            new (dst) CStrId(*old);
+            old->Reset();
+        }
+        self->allocator->Free(self->keys);
+    }
+    self->values = records;
+    self->keys = ids;
     self->capacity = self->count;
 }

@@ -2,6 +2,7 @@
 // missile or power bomb pickups by item, a generic item otherwise, or a life pickup by its kind.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/ComponentKinds.h"
 #include "game/UnkActor.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU2564.h"
@@ -10,13 +11,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-
-// The icons (string ids of this unit).
-
-inline const CStrId& StaticName_71726a47a8() {
-    static CStrId s("LIFE", true);
-    return s;
-}
 
 struct UnkMinimapSource_e3c6a0 {
     u8 pad_0x0[0x18];
@@ -41,15 +35,14 @@ struct UnkMinimapMarker_e3c6a0 {
 
     // A box 2 * half wide and height tall, standing on the marker's position.
     void SetBounds(f32 half, f32 height) {
-        f32 px = x;
-        f32 py = y;
-        f32 left = px - half;
-        f32 right = px + half;
-        f32 top = py + height;
-        min_y = py;
-        min_x = left;
-        max_x = right;
-        max_y = top;
+        f32 x1 = x - half;
+        f32 y1 = y;
+        f32 x2 = x + half;
+        f32 y2 = y + height;
+        min_y = y1;
+        min_x = x1;
+        max_x = x2;
+        max_y = y2;
     }
 };
 
@@ -60,7 +53,6 @@ static inline const CStrId& ItemId(UnkPropertyEx<>& item) {
     return qid.id;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at the call to 0x71000803a4 the two builds may differ in v2, which that callee's bound may read and its estimate does not, so the test is inconclusive.
 void fn_7100e3c6a0(UnkMinimapSource_e3c6a0* self, UnkMinimapMarker_e3c6a0* marker) {
     UnkActor* owner = self->owner;
     f32 a = owner->field_0x44;
@@ -80,7 +72,7 @@ void fn_7100e3c6a0(UnkMinimapSource_e3c6a0* self, UnkMinimapMarker_e3c6a0* marke
             marker->SetBounds(100.0f, 200.0f);
         }
     } else {
-        if (!(self->pickup == StaticName_71726a47a8()))
+        if (!(self->pickup == Kind_LIFE()))
             return;
         if (self->kind == 2)
             marker->icon = g_unk_71727c8328;

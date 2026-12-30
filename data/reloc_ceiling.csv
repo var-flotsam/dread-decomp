@@ -6240,6 +6240,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100e1a27c,section,1,"classes: own-static 29, own-table 1; own-table compared: 0x7100e1a27c: all 20 two-byte entries of the switch's jump table are byte-equal with the original's at 0x710164bdd6; by: Claude; on: 2026-12-24; why: claude/lanec11-20261224: every instruction matches: the function's own six guarded statics and GameManagerIdTable's, as in 0x7100e68f44, and its own switch table, as in 0x71001421e0"
 0x7100e1a27c,unresolved,29,"classes: own-static 29, own-table 1; own-table compared: 0x7100e1a27c: all 20 two-byte entries of the switch's jump table are byte-equal with the original's at 0x710164bdd6; by: Claude; on: 2026-12-24; why: claude/lanec11-20261224: every instruction matches: the function's own six guarded statics and GameManagerIdTable's, as in 0x7100e68f44, and its own switch table, as in 0x71001421e0"
 0x7100e1b2e0,unresolved,4,
+0x7100e3c6a0,unresolved,5,classes: inline-static-dtor 5; by: Claude; on: 2026-12-30; why: claude/written2-20261230: byte matches whose only unchecked references are inline statics or the function's own statics and their guards
 0x7100e3e25c,unresolved,4,
 0x7100e3ec2c,unresolved,6,"classes: own-static 6; by: Claude; on: 2026-12-23; why: claude/lanec4-20261223: every instruction matches; the function's own statics and guards, as 0x71006619f8 (0x7100e68f44), 0x71006b1228 (0x7100a6ef4c) and 0x71008d07f8 (0x7100e3ec2c); rumble channel statics (0x7100074e3c); EnsureStringPool's s_holder (0x7100197ef0)"
 0x7100e4466c,unresolved,8,"classes: inline-static-dtor 8; by: Claude; on: 2026-12-29; why: claude/rewrites1-20261229: a byte match whose only unchecked references are EnsureStringPool's s_holder and its guard, as 0x710009deb0"
@@ -6247,6 +6248,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100e453f8,unresolved,4,
 0x7100e4f6c4,unresolved,4,
 0x7100e4fba4,unresolved,7,
+0x7100e50c98,unresolved,4,classes: inline-static-dtor 4; by: Claude; on: 2026-12-30; why: claude/written2-20261230: byte matches whose only unchecked references are inline statics or the function's own statics and their guards
 0x7100e68844,unresolved,4,"classes: own-static 4; by: Claude; on: 2026-12-29; why: lane c, byte matches held before: each function names its own statics and guards, 0x7100df492c also the ids of the shared inline accessors, as 0x7100728a34 and 0x71007b046c do"
 0x7100e68f44,unresolved,28,"classes: inline-static-dtor 4, own-static 24; by: Claude; on: 2026-12-23; why: claude/lanec4-20261223: every instruction matches; the function's own statics and guards, as 0x71006619f8 (0x7100e68f44), 0x71006b1228 (0x7100a6ef4c) and 0x71008d07f8 (0x7100e3ec2c); rumble channel statics (0x7100074e3c); EnsureStringPool's s_holder (0x7100197ef0)"
 0x7100e6dfbc,unresolved,11,

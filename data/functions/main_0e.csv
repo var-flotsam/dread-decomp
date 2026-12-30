@@ -697,9 +697,9 @@ address,size,name,name_source,subsystem,status
 0x7100e3c240,388,base::reflection::ConstKeyElementValue<base::global::CRntVector<CMinimapData::SMovingMagnetSurfaceData>>::refl_InitClass,reflection,engine/reflection,O
 0x7100e3c3c4,220,fn_7100e3c3c4,unknown,unknown,O
 0x7100e3c4a0,500,base::reflection::refl_InitType<base::global::CRntVector<CMinimapData::SMovingMagnetSurfaceData>>,reflection,engine/reflection,O
-0x7100e3c6a0,812,fn_7100e3c6a0,unknown,game/core?,m
+0x7100e3c6a0,812,fn_7100e3c6a0,unknown,game/core?,O
 0x7100e3c9d0,1296,fn_7100e3c9d0,unknown,game/components?,O
-0x7100e3cee0,408,fn_7100e3cee0,unknown,unknown,m
+0x7100e3cee0,408,fn_7100e3cee0,unknown,unknown,O
 0x7100e3d080,2088,fn_7100e3d080,unknown,unknown,O
 0x7100e3d8a8,356,fn_7100e3d8a8,unknown,game/world?,O
 0x7100e3da0c,560,fn_7100e3da0c,unknown,unknown,m
@@ -777,7 +777,7 @@ address,size,name,name_source,subsystem,status
 0x7100e46a64,116,fn_7100e46a64,unknown,unknown,O
 0x7100e46ad8,64,fn_7100e46ad8,unknown,unknown,O
 0x7100e46b18,64,fn_7100e46b18,unknown,unknown,O
-0x7100e46b58,236,fn_7100e46b58,unknown,engine/reflection?,m
+0x7100e46b58,236,fn_7100e46b58,unknown,engine/reflection?,O
 0x7100e46c44,364,fn_7100e46c44,unknown,engine/reflection?,O
 0x7100e46db0,60,fn_7100e46db0,unknown,engine/reflection?,O
 0x7100e46dec,4,fn_7100e46dec,unknown,unknown,O
@@ -791,7 +791,7 @@ address,size,name,name_source,subsystem,status
 0x7100e46e7c,116,fn_7100e46e7c,unknown,unknown,O
 0x7100e46ef0,64,fn_7100e46ef0,unknown,unknown,O
 0x7100e46f30,64,fn_7100e46f30,unknown,unknown,O
-0x7100e46f70,236,fn_7100e46f70,unknown,unknown,m
+0x7100e46f70,236,fn_7100e46f70,unknown,unknown,O
 0x7100e4705c,364,"base::reflection::refl_InitType<base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<uint64, SGeoData>>::TElementIterator>",reflection,engine/reflection,O
 0x7100e471c8,96,fn_7100e471c8,unknown,engine/reflection?,O
 0x7100e47228,12,fn_7100e47228,unknown,unknown,O
@@ -1273,8 +1273,8 @@ address,size,name,name_source,subsystem,status
 0x7100e4e894,4,operator.delete,symbol,unknown,O
 0x7100e4e898,368,fn_7100e4e898,unknown,unknown,O
 0x7100e4ea08,388,fn_7100e4ea08,unknown,unknown,O
-0x7100e4eb8c,388,fn_7100e4eb8c,unknown,engine/reflection?,m
-0x7100e4ed10,336,fn_7100e4ed10,unknown,engine/reflection?,m
+0x7100e4eb8c,388,fn_7100e4eb8c,unknown,engine/reflection?,O
+0x7100e4ed10,336,fn_7100e4ed10,unknown,engine/reflection?,O
 0x7100e4ee60,320,fn_7100e4ee60,unknown,engine/reflection?,O
 0x7100e4efa0,312,fn_7100e4efa0,unknown,engine/reflection?,O
 0x7100e4f0d8,12,SGeoData::refl_Equals,reflection,game,O
@@ -1339,10 +1339,10 @@ address,size,name,name_source,subsystem,status
 0x7100e50b74,4,CMinimapData::SMovingMagnetSurfaceData::refl_Destroy,reflection,game/world,O
 0x7100e50b78,240,CMinimapData::SMovingMagnetSurfaceData::refl_CopyAssign,reflection,game/world,O
 0x7100e50c68,48,CMinimapData::SMovingMagnetSurfaceData::refl_MoveAssign,reflection,game/world,O
-0x7100e50c98,392,fn_7100e50c98,unknown,game/world?,M
+0x7100e50c98,392,fn_7100e50c98,unknown,game/world?,O
 0x7100e50e20,600,fn_7100e50e20,unknown,game/world?,O
 0x7100e51078,480,fn_7100e51078,unknown,game/world?,m
-0x7100e51258,688,fn_7100e51258,unknown,game/world?,M
+0x7100e51258,688,fn_7100e51258,unknown,game/world?,O
 0x7100e51508,52,fn_7100e51508,unknown,game/world?,O
 0x7100e5153c,12,CMinimapData::STransportSignData::refl_Equals,reflection,game/world,O
 0x7100e51548,8,CMinimapData::STransportSignData::refl_Hash,reflection,game/world,O
@@ -1463,7 +1463,7 @@ address,size,name,name_source,subsystem,status
 0x7100e54804,4,fn_7100e54804,unknown,engine/reflection?,O
 0x7100e54808,48,fn_7100e54808,unknown,engine/reflection?,O
 0x7100e54838,260,fn_7100e54838,unknown,engine/reflection?,O
-0x7100e5493c,412,fn_7100e5493c,unknown,engine/reflection?,m
+0x7100e5493c,412,fn_7100e5493c,unknown,engine/reflection?,O
 0x7100e54ad8,492,ReserveRecord60AndPointerArrays,inferred,engine/reflection?,O
 0x7100e54cc4,556,fn_7100e54cc4,unknown,engine/reflection?,O
 0x7100e54ef0,492,fn_7100e54ef0,unknown,engine/reflection?,O
@@ -1570,7 +1570,7 @@ address,size,name,name_source,subsystem,status
 0x7100e5851c,48,fn_7100e5851c,unknown,engine/reflection?,O
 0x7100e5854c,448,fn_7100e5854c,unknown,engine/reflection?,O
 0x7100e5870c,452,fn_7100e5870c,unknown,engine/reflection?,O
-0x7100e588d0,456,fn_7100e588d0,unknown,engine/reflection?,m
+0x7100e588d0,456,fn_7100e588d0,unknown,engine/reflection?,O
 0x7100e58a98,324,fn_7100e58a98,unknown,engine/reflection?,O
 0x7100e58bdc,416,fn_7100e58bdc,unknown,engine/reflection?,O
 0x7100e58d7c,12,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TColliderGeoDatasMap>>::Begin",reflection,engine/reflection,O
@@ -1621,7 +1621,7 @@ address,size,name,name_source,subsystem,status
 0x7100e59ce8,48,fn_7100e59ce8,unknown,engine/reflection?,O
 0x7100e59d18,568,fn_7100e59d18,unknown,engine/reflection?,O
 0x7100e59f50,452,fn_7100e59f50,unknown,engine/reflection?,O
-0x7100e5a114,584,fn_7100e5a114,unknown,engine/reflection?,m
+0x7100e5a114,584,fn_7100e5a114,unknown,engine/reflection?,O
 0x7100e5a35c,324,fn_7100e5a35c,unknown,engine/reflection?,O
 0x7100e5a4a0,344,fn_7100e5a4a0,unknown,engine/reflection?,O
 0x7100e5a5f8,520,fn_7100e5a5f8,unknown,engine/reflection?,O
@@ -1776,9 +1776,9 @@ address,size,name,name_source,subsystem,status
 0x7100e5f24c,88,fn_7100e5f24c,unknown,engine/reflection?,O
 0x7100e5f2a4,48,fn_7100e5f2a4,unknown,engine/reflection?,O
 0x7100e5f2d4,116,fn_7100e5f2d4,unknown,engine/reflection?,O
-0x7100e5f348,772,fn_7100e5f348,unknown,engine/reflection?,m
+0x7100e5f348,772,fn_7100e5f348,unknown,engine/reflection?,O
 0x7100e5f64c,252,fn_7100e5f64c,unknown,engine/reflection?,O
-0x7100e5f748,772,fn_7100e5f748,unknown,engine/reflection?,m
+0x7100e5f748,772,fn_7100e5f748,unknown,engine/reflection?,O
 0x7100e5fa4c,432,fn_7100e5fa4c,unknown,engine/reflection?,O
 0x7100e5fbfc,876,fn_7100e5fbfc,unknown,engine/reflection?,O
 0x7100e5ff68,12,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::SMagnetSurfaceData>>::Begin",reflection,engine/reflection,O

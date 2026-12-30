@@ -22,8 +22,6 @@ struct UnkRecord60Array {
     u32 field_0x18;
     u32 flags;
     base::IAllocator* allocator;
-
-    __attribute__((always_inline)) UnkRecord60Array(const UnkRecord60Array& other);
 };
 
 // Reserve: moves the records into new storage (destroying the old ones) and copies the pointer
@@ -51,22 +49,20 @@ void ReserveRecord60AndPointerArrays(UnkRecord60Array* self, u32 capacity) {
     self->capacity = capacity;
 }
 
-inline UnkRecord60Array::UnkRecord60Array(const UnkRecord60Array& other)
-    : data(nullptr), field_0x8(nullptr), count(0), capacity(0), field_0x18(other.field_0x18),
-      flags(other.flags), allocator(other.allocator) {
-    ReserveRecord60AndPointerArrays(this, other.count);
-    count = other.count;
-    for (u64 i = 0; i < count; ++i)
-        new (&data[i]) UnkRecord60_7100e5493c(other.data[i]);
-    __builtin_memcpy(field_0x8, other.field_0x8, (u64)other.count * sizeof(void*));
-    count = other.count;
-}
-
-// NON_MATCHING(minor): the loop addresses each record from its u16 array's count (offset 0x30)
-// in the original and from its last field (0x5c) in ours, so the zeroing of the u16 array's
-// pointer and count is not paired.
 void fn_7100e5493c(UnkRecord60Array* self, const UnkRecord60Array& other) {
-    new (self) UnkRecord60Array(other);
+    self->data = nullptr;
+    self->field_0x8 = nullptr;
+    self->count = 0;
+    self->capacity = 0;
+    self->field_0x18 = other.field_0x18;
+    self->flags = other.flags;
+    self->allocator = other.allocator;
+    ReserveRecord60AndPointerArrays(self, other.count);
+    self->count = other.count;
+    for (u32 i = 0; i < self->count; ++i)
+        new (&self->data[i]) UnkRecord60_7100e5493c(other.data[i]);
+    __builtin_memcpy(self->field_0x8, other.field_0x8, (u64)other.count * sizeof(void*));
+    self->count = other.count;
 }
 
 // Appends a copy to a plain array of the records with an out-of-line Reserve (fn_7100e52b58),
@@ -110,37 +106,20 @@ void fn_7100e54000(UnkRecord60Pair<u64>* self, const UnkRecord60Pair<u64>* other
     new (self) UnkRecord60Pair<u64>(*other);
 }
 
-// An iterator over keyed records re-pointing its current value at its key and record, or
-// resetting it when there is none (base::refl_IterSync with the value's reset inlined).
-template <class Key>
-static inline void Sync(base::UnkCollectionIter<UnkRecord60_7100e5493c, Key>* it) {
-    using Pair = typename base::UnkIterValue<UnkRecord60_7100e5493c, Key>::Value;
-    base::UnkIterValue<UnkRecord60_7100e5493c, Key>& cur = it->current;
-    if (UnkRecord60_7100e5493c* element = it->element) {
-        if (cur.state == 2) {
-            cur.state = 0;
-        } else if (cur.state == 1) {
-            cur.value.~Pair();
-            cur.state = 0;
-        }
-        cur.state = 2;
-        cur.ref.index = &it->index;
-        cur.ref.element = element;
-    } else {
-        if (cur.state == 2) {
-            cur.state = 0;
-        } else if (cur.state == 1) {
-            cur.value.~Pair();
-            cur.state = 0;
-        }
-    }
+// Iterators over keyed records re-pointing their current value at their key and record, or resetting it when
+// there is none (as base::refl_IterSync).
+void fn_7100e46b58(base::UnkCollectionIter<UnkRecord60_7100e5493c, u32>* it) {
+    if (it->element)
+        it->current.SetRef(&it->index, it->element);
+    else
+        it->current.Reset();
 }
-
-// NON_MATCHING(minor): the state load is hoisted above the element test (the original loads it
-// in each branch).
-void fn_7100e46b58(base::UnkCollectionIter<UnkRecord60_7100e5493c, u32>* it) { Sync(it); }
-// NON_MATCHING(minor): as fn_7100e46b58.
-void fn_7100e46f70(base::UnkCollectionIter<UnkRecord60_7100e5493c, u32>* it) { Sync(it); }
+void fn_7100e46f70(base::UnkCollectionIter<UnkRecord60_7100e5493c, u32>* it) {
+    if (it->element)
+        it->current.SetRef(&it->index, it->element);
+    else
+        it->current.Reset();
+}
 
 // Lookups that insert a default record when the key is missing (through fn_7100e550dc and
 // fn_7100e56ed4, which take the record by reference).

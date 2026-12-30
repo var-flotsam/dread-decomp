@@ -5,6 +5,8 @@
 // vtable (slot 1), so the array's element moves call it virtually.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
+#include <new>
+
 #include "base/global/CRntVector.h"
 #include "types.h"
 
@@ -36,6 +38,14 @@ struct UnkItem {
     u64_a4 field_0x3c;
     u64_a4 field_0x44;
 
+    UnkItem() {
+        vtable = g_unk_7101cac938 + 2;
+        new (&field_0x8) base::global::CRntVector<void*>(0xf);
+        field_0x30 = 1;
+        field_0x34 = 0;
+        field_0x3c = 0;
+        field_0x44 = 0;
+    }
     UnkItem(const UnkItem& other) {
         vtable = g_unk_7101cac938 + 2;
         fn_71003c00b0(&field_0x8, &other.field_0x8);

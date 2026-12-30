@@ -46,15 +46,10 @@ struct UnkMagnetSurface_le51258 {
     u32 field_0x70;
     UnkArrayPairRecord_le53cac field_0x78;
     UnkArrayPairRecord_le53cac field_0xd8;
-
 };
 static_assert(sizeof(UnkMagnetSurface_le51258) == 0x138, "UnkMagnetSurface_le51258 layout");
 
-// The record's move assignment: the id is released and the other's taken, the arrays taken over.
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-UnkMagnetSurface_le51258* fn_7100e51258(void* dst, const void* src) {
-    auto* self = static_cast<UnkMagnetSurface_le51258*>(dst);
-    auto* other = static_cast<UnkMagnetSurface_le51258*>(const_cast<void*>(src));
+UnkMagnetSurface_le51258* fn_7100e51258(UnkMagnetSurface_le51258* self, UnkMagnetSurface_le51258* other) {
     self->sMoveEntityID.ReleaseAndTake(other->sMoveEntityID);
     self->iEntityType = other->iEntityType;
     self->oPathLine = static_cast<UnkPathLine_le51258&&>(other->oPathLine);
