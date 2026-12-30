@@ -74,12 +74,22 @@ struct UnkSkeleton_l06838c {
     bool field_0x1c09;
 };
 
+struct UnkTarget_l06838c {
+    u8 pad_0x0[0x1f0];
+    UnkStruct_710024fa0c* component_a;
+    u8 pad_0x1f8[0x218 - 0x1f8];
+    UnkSkeleton_l06838c* field_0x218;
+    u8 pad_0x220[0x240 - 0x220];
+    UnkStruct_710024fa0c* component_b;
+};
+static_assert(__builtin_offsetof(UnkTarget_l06838c, component_b) == 0x240, "layout");
+
 struct UnkActorSlot_l06838c {
     u8 pad_0x0[8];
     bool field_0x8;
     u8 pad_0x9[0x18 - 0x9];
     UnkActor* actor;
-    UnkActor* target;
+    UnkTarget_l06838c* target;
     bool disabled_b;
     bool disabled_a;
 
@@ -97,15 +107,15 @@ struct UnkActorSlot_l06838c {
         if (!target)
             return;
         if (disabled_b) {
-            if (target->field_0x240)
-                fn_710024fa0c(static_cast<UnkStruct_710024fa0c*>(target->field_0x240), true);
+            if (target->component_b)
+                fn_710024fa0c(target->component_b, true);
             disabled_b = false;
         }
         if (disabled_a) {
             if (target->field_0x218)
-                static_cast<UnkSkeleton_l06838c*>(target->field_0x218)->field_0x1c09 = false;
-            if (target->field_0x1f0)
-                fn_710024fa0c(static_cast<UnkStruct_710024fa0c*>(target->field_0x1f0), true);
+                target->field_0x218->field_0x1c09 = false;
+            if (target->component_a)
+                fn_710024fa0c(target->component_a, true);
             disabled_a = false;
         }
     }
