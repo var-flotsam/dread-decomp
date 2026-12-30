@@ -5,6 +5,7 @@
 #include "game/UnkTU182.h"
 #include "game/UnkTU223.h"
 #include "game/UnkTU287.h"
+#include "game/UnkZeroVec_b0012.h"
 #include "types.h"
 #include "base/UnkPairArrays.h"
 #include "base/UnkStrPair.h"
@@ -123,13 +124,6 @@ struct UnkCd80Player_b0246 {
     base::UnkPairArrays widgets;  // 0x40
 };
 
-struct UnkCd80Zero_b0246 {
-    u64 a;
-    u32 b;
-
-    UnkCd80Zero_b0246() : a(0), b(0) {}
-};
-
 
 static inline UnkCd80Widget_b0246* CreateWidget_b0246(UnkRenderManager* manager) {
     UnkWidget* created = nullptr;
@@ -147,7 +141,7 @@ static inline void SetScale_b0246(void* node, f32 y) {
 }
 
 static inline void SetOrigin_b0246(void* node) {
-    UnkCd80Zero_b0246 zero;
+    UnkZeroVec_b0012 zero;
     fn_710020a4c4(node, *reinterpret_cast<const UnkMinimapVec3*>(&zero));
 }
 

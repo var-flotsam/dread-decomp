@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "../../../game_aca57c/UnkBufferString.h"
 #include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdPathPair.h"
@@ -247,16 +248,6 @@ using base::reflection::UnkReflValue;
 struct UnkEnumType;
 UnkEnumType* fn_710009ffd4();  // base::global::TRntString256's type
 
-// A string with 0x100 bytes of inline storage (the string part is 0x30 bytes, followed by its
-// inline allocator).
-struct UnkInlineString256_ovb56 {
-    u8 str[0x30];
-    void** vtable;
-    u8 buffer[0x100];
-    u64 field_0x138;
-    u32 field_0x140;
-};
-
 // The string data's use count.
 struct UnkStringUse_ovb56 {
     u8 unk_0x0[0x44];
@@ -289,12 +280,8 @@ struct UnkSelectorHolder_ovb56 {
 // TRntString256 value.
 UnkReflValue fn_7100fcbb3c(UnkSelectorHolder_ovb56* self) {
     UnkSelectorEvents_ovb56* selector = self->selector;
-    UnkInlineString256_ovb56 s;
-    CRntString* str = reinterpret_cast<CRntString*>(s.str);
-    CRntString_InitWithAllocator(str, reinterpret_cast<base::IAllocator*>(&s.vtable));
-    s.vtable = g_inline_string_256_allocator_vtable + 2;
-    s.field_0x138 = 0;
-    s.field_0x140 = 0;
+    UnkBufferString<0x100, g_inline_string_256_allocator_vtable> s;
+    CRntString* str = s.Str();
     if (u32 count = selector->count) {
         UnkSelectorEvent_ovb56* event = selector->events;
         if (event->kind == 0)
@@ -313,7 +300,5 @@ UnkReflValue fn_7100fcbb3c(UnkSelectorHolder_ovb56* self) {
     r.data = nullptr;
     r.type = nullptr;
     fn_71000a18d4(&r, type, str, false);
-    CRntString_Clear(str);
-    CRntString_Destroy(str);
     return r;
 }

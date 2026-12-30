@@ -122,18 +122,10 @@ struct UnkEmmyAI_l54a798;
 bool fn_710054a798(UnkEmmyAI_l54a798* self, f32 radius);
 void fn_7100552d78(UnkEmmyAI_l515904* ai, const UnkEmmyGoal_l515904* goal);
 
-struct UnkOptionVec_l515904 {
-    f32 x;
-    f32 y;
-    f32 z;
-
-    UnkOptionVec_l515904() : x(0.0f), y(0.0f), z(0.0f) {}
-};
-
 // What every kind of block has.
 struct UnkParamsBase_l515904 {
     void** vtable;
-    UnkParamsOption_71006f4b0c<UnkOptionVec_l515904> direction;  // 0x8
+    UnkParamsOption_71006f4b0c<UnkParamsVector3_71006f4b0c> direction;  // 0x8
     UnkParamsOption_71006f4b0c<f32> field_0x18;
     UnkParamsFunction_71006f4b0c on_end;  // 0x20
     bool has_on_end;                   // 0x30

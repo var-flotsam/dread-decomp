@@ -7,6 +7,7 @@
 
 #include "base/UnkDefaultAllocator.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkMutexLock.h"
 #include "game/media/CMovieAudioStreamNx.h"
 #include "game/media/MovieBuffer.h"
 #include "types.h"
@@ -46,16 +47,9 @@ struct UnkAudioStream_l221698 {
 static_assert(__builtin_offsetof(UnkAudioStream_l221698, mutex) == 0xcd8, "UnkAudioStream_l221698 layout");
 static_assert(__builtin_offsetof(UnkAudioStream_l221698, silence_size) == 0xd20, "UnkAudioStream_l221698 layout");
 
-// Holds the mutex for its scope.
-struct UnkMutexLock_l221698 {
-    nn::os::MutexType* mutex;
-    explicit UnkMutexLock_l221698(nn::os::MutexType* m) : mutex(m) { fn_710006691c(mutex); }
-    ~UnkMutexLock_l221698() { fn_7100066920(mutex); }
-};
-
 static inline s32 Open(UnkAudioStream_l221698* self, s32 format, s32 channels, bool flag) {
     nn::os::MutexType* mutex = &self->mutex;
-    UnkMutexLock_l221698 lock(mutex);
+    UnkMutexLock lock(mutex);
     self->format = format;
     self->channels = channels;
     self->out_channels = channels;

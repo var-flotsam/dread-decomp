@@ -9,17 +9,6 @@
 #include "game/UnkTU308.h"
 #include "types.h"
 
-// A sphere's quantised bounds as the plane test reads them (UnkSphere's layout).
-struct UnkCullBounds_l20e960 {
-    u8 pad_0x0[0x38];
-    s64 limit;           // 0x38
-    s32 x;               // 0x40
-    s32 y;               // 0x44
-    s32 z;               // 0x48
-    bool always_inside;  // 0x4c
-    u8 plane;            // 0x4d: the plane to test first
-};
-
 struct UnkPlaneSet_l20e960 {
     u8 pad_0x0[0x1d8];
     UnkPlane_71001ba188 planes[6];  // 0x1d8
@@ -56,7 +45,7 @@ struct UnkCullNode_l20e960 {
     virtual void* GetValue();  // 0x88
 
     u8 pad_0x8[0x78];
-    UnkCullBounds_l20e960 bounds;  // 0x80
+    UnkSphere bounds;  // 0x80
     u8 pad_0xd0[0x24];
     bool hidden;     // 0xf4
     bool collect;    // 0xf5
@@ -107,17 +96,18 @@ void fn_710020e960(UnkCuller_l20e960* self, UnkCullSource_l20e960* source, base:
         for (u32 left = count; left != 0; --left, ++nodes) {
             UnkCullNode_l20e960* node = *nodes;
             if (node->cullable) {
-                if (node->bounds.always_inside) {
+                if (node->bounds.field_0x4c) {
                     Show(node, true, out);
                 } else {
                     // Visible when the bounds lie inside all six planes, starting from the one that rejected
                     // them last. The point and the limit are read once; the plane index is stored back as it
                     // advances.
-                    const s32 x = node->bounds.x;
-                    const s32 y = node->bounds.y;
-                    const s32 z = node->bounds.z;
-                    const s64 limit = node->bounds.limit;
-                    u8 plane = node->bounds.plane;
+                    const s32 x = node->bounds.cell[0];
+                    const s32 y = node->bounds.cell[1];
+                    const s32 z = node->bounds.cell[2];
+                    const s64 limit = node->bounds.radius_fixed;
+                    u8& first = reinterpret_cast<u8&>(node->bounds.field_0x4d);  // the plane to test first
+                    u8 plane = first;
                     bool visible = true;
                     for (u32 i = 0; i < 6; ++i) {
                         const UnkPlane_71001ba188& p = set->planes[plane];
@@ -130,7 +120,7 @@ void fn_710020e960(UnkCuller_l20e960* self, UnkCullSource_l20e960* source, base:
                         if (next == 6)
                             next = 0;
                         plane = next;
-                        node->bounds.plane = plane;
+                        first = plane;
                     }
                     Show(node, visible, out);
                 }
