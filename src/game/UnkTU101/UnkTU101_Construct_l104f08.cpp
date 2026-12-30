@@ -1,6 +1,5 @@
 // Unit 101: default construction of a sound voice's state: unit volumes and pitches, empty ids, zero
 // vectors, unset handles.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
 #include "base/global/CFilePathStrId.h"
@@ -86,19 +85,18 @@ struct UnkVoice_l104f08 {
     f32 field_0x10c = -1.0f;
     UnkState_l104f08 state;  // 0x110
     u32 field_0x120 = 0;
-    bool field_0x124 = true;
+    bool field_0x124;
 
     UnkVoice_l104f08()
         : name(g_empty_str_id), path(g_empty_file_path_id), position(g_unk_710164779c),
           field_0xa4(g_unk_710164779c) {
-        field_0x14.Set(1.0f);
+        state = UnkState_l104f08();
+        field_0x124 = true;
         field_0xf0 = 1.0f;
+        field_0x14.Set(1.0f);
         volume.Set(1.0f);
         field_0x3c.Set(1.0f);
-        field_0x64.current = 16000;
-        field_0x64.from = 16000;
-        field_0x64.to = 16000;
-        state = UnkState_l104f08();
+        field_0x64.Set(16000);
     }
 };
 
@@ -112,3 +110,4 @@ static_assert(__builtin_offsetof(UnkVoice_l104f08, field_0x124) == 0x124, "layou
 void fn_7100104f08(void* voice) {
     new (voice) UnkVoice_l104f08();
 }
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

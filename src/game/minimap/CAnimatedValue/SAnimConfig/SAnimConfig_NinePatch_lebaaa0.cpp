@@ -1,6 +1,8 @@
 // Unit 2567 (the minimap's items): appends an icon cut in nine to the minimap's draw lists. Its corners keep
 // their size while its edges and its middle stretch to the box.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include <new>
+
 #include "base/global/CRntVector.h"
 #include "game/UnkDashMesh.h"
 #include "game/UnkMinimapDraw.h"
@@ -44,8 +46,23 @@ inline UnkMeshVertex Offset(const UnkMinimapVec3& v, f32 x, f32 y) {
 
 }  // namespace
 
-// NON_MATCHING(minor): the same instructions, but in an index push of the second loop the grown capacity and the
-// pushed value have other registers; proved equivalent by tools/equiv_test.py.
+// CRntVector's PushBackCopy, with the endless loop for a list that can't grow as the other branch of the room test.
+template <class T>
+inline void PushCopy_lebaaa0(base::global::CRntVector<T>* list, const typename base::global::CRntVector<T>::value_type& value) {
+    const u32 n = list->count;
+    u32 new_capacity = list->capacity;
+    if (new_capacity <= n && list->step != 0)
+        new_capacity = list->GrownCapacity(n);
+    if ((s32)n < (s32)new_capacity) {
+        list->Reserve(new_capacity);
+    } else {
+        for (;;) {
+        }
+    }
+    new (&list->data[list->count]) T(value);
+    ++list->count;
+}
+
 void fn_7100ebaaa0(UnkMinimapDrawList* lists0, UnkMinimapDrawList* lists3, UnkMinimapDrawList* lists1,
                    UnkMinimapDrawList* lists2, const UnkMinimapIconDef* icon, UnkMinimapVec3 pos,
                    UnkMinimapVec2 half_size, f32 size, UnkMinimapColor color) {
@@ -82,56 +99,56 @@ void fn_7100ebaaa0(UnkMinimapDrawList* lists0, UnkMinimapDrawList* lists3, UnkMi
     PushVertex(vertices, Offset(pos, -inner_x, top));
     PushVertex(vertices, Offset(pos, -inner_x, inner_y));
     PushVertex(vertices, Offset(pos, -left, inner_y));
-    uvs->PushBackCopy(UnkMinimapVec2(u_left, v_top));
-    uvs->PushBackCopy(UnkMinimapVec2(u_inner_left, v_top));
-    uvs->PushBackCopy(UnkMinimapVec2(u_inner_left, v_inner_top));
-    uvs->PushBackCopy(UnkMinimapVec2(u_left, v_inner_top));
+    PushCopy_lebaaa0(uvs, UnkMinimapVec2(u_left, v_top));
+    PushCopy_lebaaa0(uvs, UnkMinimapVec2(u_inner_left, v_top));
+    PushCopy_lebaaa0(uvs, UnkMinimapVec2(u_inner_left, v_inner_top));
+    PushCopy_lebaaa0(uvs, UnkMinimapVec2(u_left, v_inner_top));
 
     PushVertex(vertices, Offset(pos, inner_x, top));
     PushVertex(vertices, Offset(pos, right, top));
     PushVertex(vertices, Offset(pos, right, inner_y));
     PushVertex(vertices, Offset(pos, inner_x, inner_y));
-    uvs->PushBackCopy(UnkMinimapVec2(u_inner_right, v_top));
-    uvs->PushBackCopy(UnkMinimapVec2(u_right, v_top));
-    uvs->PushBackCopy(UnkMinimapVec2(u_right, v_inner_top));
-    uvs->PushBackCopy(UnkMinimapVec2(u_inner_right, v_inner_top));
+    PushCopy_lebaaa0(uvs, UnkMinimapVec2(u_inner_right, v_top));
+    PushCopy_lebaaa0(uvs, UnkMinimapVec2(u_right, v_top));
+    PushCopy_lebaaa0(uvs, UnkMinimapVec2(u_right, v_inner_top));
+    PushCopy_lebaaa0(uvs, UnkMinimapVec2(u_inner_right, v_inner_top));
 
     PushVertex(vertices, Offset(pos, inner_x, -inner_y));
     PushVertex(vertices, Offset(pos, right, -inner_y));
     PushVertex(vertices, Offset(pos, right, -bottom));
     PushVertex(vertices, Offset(pos, inner_x, -bottom));
-    uvs->PushBackCopy(UnkMinimapVec2(u_inner_right, v_inner_bottom));
-    uvs->PushBackCopy(UnkMinimapVec2(u_right, v_inner_bottom));
-    uvs->PushBackCopy(UnkMinimapVec2(u_right, v_bottom));
-    uvs->PushBackCopy(UnkMinimapVec2(u_inner_right, v_bottom));
+    PushCopy_lebaaa0(uvs, UnkMinimapVec2(u_inner_right, v_inner_bottom));
+    PushCopy_lebaaa0(uvs, UnkMinimapVec2(u_right, v_inner_bottom));
+    PushCopy_lebaaa0(uvs, UnkMinimapVec2(u_right, v_bottom));
+    PushCopy_lebaaa0(uvs, UnkMinimapVec2(u_inner_right, v_bottom));
 
     PushVertex(vertices, Offset(pos, -left, -inner_y));
     PushVertex(vertices, Offset(pos, -inner_x, -inner_y));
     PushVertex(vertices, Offset(pos, -inner_x, -bottom));
     PushVertex(vertices, Offset(pos, -left, -bottom));
-    uvs->PushBackCopy(UnkMinimapVec2(u_left, v_inner_bottom));
-    uvs->PushBackCopy(UnkMinimapVec2(u_inner_left, v_inner_bottom));
-    uvs->PushBackCopy(UnkMinimapVec2(u_inner_left, v_bottom));
-    uvs->PushBackCopy(UnkMinimapVec2(u_left, v_bottom));
+    PushCopy_lebaaa0(uvs, UnkMinimapVec2(u_left, v_inner_bottom));
+    PushCopy_lebaaa0(uvs, UnkMinimapVec2(u_inner_left, v_inner_bottom));
+    PushCopy_lebaaa0(uvs, UnkMinimapVec2(u_inner_left, v_bottom));
+    PushCopy_lebaaa0(uvs, UnkMinimapVec2(u_left, v_bottom));
 
     for (u32 i = 0; i < 4; ++i) {
         u32 corner = first + i * 4;
-        indices->PushBackCopy(corner);
-        indices->PushBackCopy(corner + 3);
-        indices->PushBackCopy(corner + 1);
-        indices->PushBackCopy(corner + 1);
-        indices->PushBackCopy(corner + 3);
-        indices->PushBackCopy(corner + 2);
+        PushCopy_lebaaa0(indices, corner);
+        PushCopy_lebaaa0(indices, corner + 3);
+        PushCopy_lebaaa0(indices, corner + 1);
+        PushCopy_lebaaa0(indices, corner + 1);
+        PushCopy_lebaaa0(indices, corner + 3);
+        PushCopy_lebaaa0(indices, corner + 2);
     }
     for (u64 i = 0; i < 5; ++i) {
         const u16* joint = g_unk_710164be68[i];
-        indices->PushBackCopy(joint[0] + first);
-        indices->PushBackCopy(joint[3] + first);
-        indices->PushBackCopy(joint[1] + first);
-        indices->PushBackCopy(joint[1] + first);
-        indices->PushBackCopy(joint[3] + first);
-        indices->PushBackCopy(joint[2] + first);
+        PushCopy_lebaaa0(indices, joint[0] + first);
+        PushCopy_lebaaa0(indices, joint[3] + first);
+        PushCopy_lebaaa0(indices, joint[1] + first);
+        PushCopy_lebaaa0(indices, joint[1] + first);
+        PushCopy_lebaaa0(indices, joint[3] + first);
+        PushCopy_lebaaa0(indices, joint[2] + first);
     }
     for (u32 i = 0; i < 16; ++i)
-        colors->PushBackCopy(color);
+        PushCopy_lebaaa0(colors, color);
 }

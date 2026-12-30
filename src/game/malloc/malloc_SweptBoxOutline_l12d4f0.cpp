@@ -1,6 +1,5 @@
 // Unit 110 (2D geometry): the outline of a box of the given size moved from one point to another:
 // four corners when the move is along an axis, else six.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "types.h"
 
@@ -37,7 +36,7 @@ struct UnkBounds2D {
     }
 };
 
-static inline bool IsNearZero(f32 v) {
+static inline bool IsNearZero(const f32& v) {
     return v - kAxisEpsilon <= 0.0f && v + kAxisEpsilon >= 0.0f;
 }
 
@@ -48,7 +47,8 @@ void fn_710012d4f0(const CVector2D* size, const CVector2D* a, const CVector2D* b
     bounds.Extend(*a);
     bounds.Extend(*b);
 
-    if (IsNearZero(b->x - a->x) || IsNearZero(b->y - a->y)) {
+    const CVector2D step{b->x - a->x, b->y - a->y};
+    if (IsNearZero(step.x) || IsNearZero(step.y)) {
         f32 left = bounds.lo.x - hx;
         f32 bottom = bounds.lo.y - hy;
         f32 right = hx + bounds.hi.x;
@@ -80,3 +80,4 @@ void fn_710012d4f0(const CVector2D* size, const CVector2D* a, const CVector2D* b
         }
     }
 }
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

@@ -16,9 +16,11 @@
 #include "game/CBlackboard.h"
 #include "game/CDoorEmmyFXComponent.h"
 #include "game/CForcedMovementAreaComponent.h"
+#include "game/UnkElement_7100e4a1d0.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkMinimapManagerView.h"
 #include "game/UnkMinimapRect.h"
 #include "game/UnkMinimapVec3.h"
 #include "game/UnkRoomNames.h"
@@ -59,22 +61,18 @@ struct UnkMmOwner_le9dfcc;
 struct UnkMmView_le9dfcc;
 void* fn_7100e944bc(UnkKeyOwner_b0200* self, const CStrId* key, void* arg);
 bool fn_7100e79c64(UnkMinimapView_le98768* self, const UnkArea_le98768* area, void* arg, f32 scale);
-void fn_7100e964fc(UnkMinimapOwner* self, const UnkMinimapItem* item, f32 depth);
 void fn_7100e9dfcc(UnkMmOwner_le9dfcc* self, UnkMmView_le9dfcc* out, const UnkMmView_le9dfcc* a,
                    const UnkMmView_le9dfcc* b, bool other);
 void fn_7100eb8654(UnkMinimapItem_eb8654* item);
 bool fn_71007b5da8(UnkDoorEmmyFX* self);
-bool fn_71008d5e48(UnkDoorLock* lock);
+bool fn_71008d5e48(char* door);
 
-struct UnkMinimapManager_lea1d78;
-struct UnkDoorItem_lea1d78;
+struct UnkMinimapOwner_le9dc0c;
+struct UnkIconDraw_le9dc0c;
+struct UnkIcon_le9dc0c;
 // Makes the outline of an item, in the colour of an open door or a closed one.
-void fn_7100e9dc0c(UnkMinimapManager_lea1d78* self, UnkDoorItem_lea1d78* outline, const UnkDoorItem_lea1d78* item,
+void fn_7100e9dc0c(UnkMinimapOwner_le9dc0c* self, UnkIconDraw_le9dc0c* outline, UnkIcon_le9dc0c* item,
                    bool open);
-// Shows or hides an item, at once or over time.
-void fn_7100eb7700(UnkDoorItem_lea1d78* item, bool shown, bool instant, bool field_0x3);
-// Starts an animation of an item.
-void fn_7100eb7ff0(UnkDoorItem_lea1d78* item, u32 animation, bool field_0x2, bool field_0x3);
 
 // A point, copied word by word.
 struct UnkMapPoint_lea1d78 {
@@ -185,16 +183,15 @@ struct UnkMapDoor_lea1d78 {
     u32 room_count;            // 0x40
     u8 pad_0x44[0x1c];
 
-    ~UnkMapDoor_lea1d78() asm("fn_7100e4a1d0");
 };
 static_assert(sizeof(UnkMapDoor_lea1d78) == 0x60, "UnkMapDoor_lea1d78 layout");
 
 struct UnkMapDoors_lea1d78 {
-    UnkMapDoor_lea1d78* values;
+    UnkElement_7100e4a1d0* values;
     CStrId* keys;
     u32 count;
 };
-using UnkMapDoorIter_lea1d78 = base::UnkIterValue<UnkMapDoor_lea1d78, CStrId>;
+using UnkMapDoorIter_lea1d78 = base::UnkIterValue<UnkElement_7100e4a1d0, CStrId>;
 
 struct UnkMapData_lea1d78 {
     u8 pad_0x0[0x6140];
@@ -359,12 +356,13 @@ void fn_7100ea1d78(UnkMinimapManager_lea1d78* self) {
     UnkMapDoors_lea1d78& doors = self->map->doors;
     UnkMapDoorIter_lea1d78 it;
     it.SetRef(doors.keys, doors.values);
+    bool seen;
     for (; it.ref.index != doors.keys + doors.count; ++it.ref.index, ++it.ref.element) {
-        UnkMapDoor_lea1d78& door = it.Element();
+        UnkMapDoor_lea1d78& door = reinterpret_cast<UnkMapDoor_lea1d78&>(it.Element());
         if (!Overlaps_lea1d78(door.left_box, self->view) && !Overlaps_lea1d78(door.right_box, self->view))
             continue;
 
-        bool seen = false;
+        seen = false;
         if (section) {
             UnkSubId_7100fc4b34 key = SubId(g_unk_71727c9968, it.Index());
             fn_710006d11c(section, &key.id, &seen);
@@ -437,7 +435,7 @@ void fn_7100ea1d78(UnkMinimapManager_lea1d78* self) {
         if (is_current) {
             if (UnkWeakTarget* actor = static_cast<UnkWeakTarget*>(FindActor_lea1d78(g_unk_7101d47310, it.Index()))) {
                 if (UnkDoorLock* lock = fn_71002af860(actor)) {
-                    locked |= fn_71008d5e48(lock) ||
+                    locked |= fn_71008d5e48(reinterpret_cast<char*>(lock)) ||
                               (fn_71008d5e28(lock) && reinterpret_cast<UnkDoorLockView_lea1d78*>(lock)->field_0x41c == 0);
                 } else if (auto* fx = reinterpret_cast<UnkDoorEmmyFX*>(fn_71007ea250(actor))) {
                     locked |= fn_71007b5da8(fx);
@@ -494,8 +492,10 @@ void fn_7100ea1d78(UnkMinimapManager_lea1d78* self) {
         bool joined = false;
         if (right_outlined && left_outlined) {
             if (left_item.icon->id == g_unk_71727c8198) {
-                fn_7100e9dc0c(self, &left_outline, &left_item, left_open);
-                fn_7100e9dc0c(self, &right_outline, &right_item, right_open);
+                fn_7100e9dc0c(reinterpret_cast<UnkMinimapOwner_le9dc0c*>(self), reinterpret_cast<UnkIconDraw_le9dc0c*>(&left_outline),
+                              reinterpret_cast<UnkIcon_le9dc0c*>(&left_item), left_open);
+                fn_7100e9dc0c(reinterpret_cast<UnkMinimapOwner_le9dc0c*>(self), reinterpret_cast<UnkIconDraw_le9dc0c*>(&right_outline),
+                              reinterpret_cast<UnkIcon_le9dc0c*>(&right_item), right_open);
             } else {
                 fn_7100e9dfcc(reinterpret_cast<UnkMmOwner_le9dfcc*>(self),
                               reinterpret_cast<UnkMmView_le9dfcc*>(&left_outline),
@@ -504,17 +504,19 @@ void fn_7100ea1d78(UnkMinimapManager_lea1d78* self) {
                 joined = true;
             }
         } else if (right_outlined) {
-            fn_7100e9dc0c(self, &right_outline, &right_item, right_open);
+            fn_7100e9dc0c(reinterpret_cast<UnkMinimapOwner_le9dc0c*>(self), reinterpret_cast<UnkIconDraw_le9dc0c*>(&right_outline),
+                          reinterpret_cast<UnkIcon_le9dc0c*>(&right_item), right_open);
         } else if (left_outlined) {
-            fn_7100e9dc0c(self, &left_outline, &left_item, left_open);
+            fn_7100e9dc0c(reinterpret_cast<UnkMinimapOwner_le9dc0c*>(self), reinterpret_cast<UnkIconDraw_le9dc0c*>(&left_outline),
+                          reinterpret_cast<UnkIcon_le9dc0c*>(&left_item), left_open);
         }
 
         const bool left_instant = instant || time - left_time > 1.0f;
         const bool right_instant = instant || time - right_time > 1.0f;
-        fn_7100eb7700(&left_item, left_shown, left_instant, false);
-        fn_7100eb7700(&right_item, right_shown, right_instant, false);
-        fn_7100eb7700(&left_outline, left_outlined, left_instant, false);
-        fn_7100eb7700(&right_outline, right_outlined, right_instant, false);
+        fn_7100eb7700(&left_item, left_shown, left_instant, 0);
+        fn_7100eb7700(&right_item, right_shown, right_instant, 0);
+        fn_7100eb7700(&left_outline, left_outlined, left_instant, 0);
+        fn_7100eb7700(&right_outline, right_outlined, right_instant, 0);
         if (door.left == g_unk_71727c8108)
             fn_7100eb7ff0(&left_item, 8, true, false);
         else if (left_open && left_shown)

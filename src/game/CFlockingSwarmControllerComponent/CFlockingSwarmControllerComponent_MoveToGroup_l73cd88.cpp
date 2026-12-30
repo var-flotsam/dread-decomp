@@ -297,19 +297,7 @@ void fn_710073cd88(UnkFlockingSwarm_l73cd88* self) {
         } else {
             self->leavers.PushBack(member);
             f32 distance;
-            if (member->NextNode() == self->ExitNode()) {
-                UnkSwarmNodeKey_l73cd88 next = {static_cast<s32>(self->groups->Count()), 0};
-                member->next_node = next;
-                member->changing_group = next.group != member->node.group;
-                UnkSwarmNodeKey_l73cd88 node = leader->node;
-                CVector3D start = *self->Node(&node)->Pos();
-                CVector3D way = Between(*self->Node(&next)->Pos(), start);
-                f32 inv = 1.0f / (Length(way) + 0.0001f);
-                way.x *= inv;
-                way.y *= inv;
-                way.z *= inv;
-                distance = FaceAlong(member, way);
-            } else {
+            if (!(member->NextNode() == self->ExitNode())) {
                 f32 onward = self->WayLength(member->NextNode(), member->distance, self->ExitNode(), leader_distance);
                 f32 back = self->WayLength(self->ExitNode(), leader_distance, member->NextNode(), member->distance);
                 if (!(back < onward))
@@ -334,6 +322,18 @@ void fn_710073cd88(UnkFlockingSwarm_l73cd88* self) {
                 f32 dy = end->y - start->y;
                 f32 dz = end->z - start->z;
                 distance = sqrtf(dx * dx + dy * dy + dz * dz) - member->distance;
+            } else {
+                UnkSwarmNodeKey_l73cd88 next = {static_cast<s32>(self->groups->Count()), 0};
+                member->next_node = next;
+                member->changing_group = next.group != member->node.group;
+                UnkSwarmNodeKey_l73cd88 node = leader->node;
+                CVector3D start = *self->Node(&node)->Pos();
+                CVector3D way = Between(*self->Node(&next)->Pos(), start);
+                f32 inv = 1.0f / (Length(way) + 0.0001f);
+                way.x *= inv;
+                way.y *= inv;
+                way.z *= inv;
+                distance = FaceAlong(member, way);
             }
             member->distance = distance;
         }

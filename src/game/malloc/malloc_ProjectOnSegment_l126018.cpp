@@ -29,11 +29,16 @@ bool fn_7100126018(const UnkSegment2D* seg, const CVector2D* point, CVector2D* o
         }
         return true;
     }
-    if (IsNear(seg->end.x, p.x) && IsNear(seg->end.y, p.y) && out) {
+    if (!IsNear(seg->end.x, p.x))
+        return false;
+    bool near_end = seg->end.y - 0.001f <= p.y;
+    if (!(seg->end.y + 0.001f >= p.y))
+        near_end = false;
+    if (out && seg->end.y - 0.001f <= p.y && seg->end.y + 0.001f >= p.y) {
         out->x = seg->end.x;
         out->y = seg->end.y;
         return true;
     }
-    return IsNear(seg->end.x, p.x) && IsNear(seg->end.y, p.y);
+    return near_end;
 }
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

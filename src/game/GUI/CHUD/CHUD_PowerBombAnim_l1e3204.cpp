@@ -75,8 +75,8 @@ struct UnkPowerBombAnim_3204 : UnkHudAnim_3204 {
         : UnkHudAnim_3204(hud_, duration_), current(current_), max(max_) {
         vtable = g_unk_7101cb62e8 + 0x10;
         field_0x2c = 0.0f;
-        speed = 1.0f;
         shown = current_;
+        speed = 1.0f;
     }
 };
 static_assert(sizeof(UnkPowerBombAnim_3204) == 0x30, "UnkPowerBombAnim_3204 layout");

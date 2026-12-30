@@ -23,6 +23,7 @@
 #include "game/CLogicShapeComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMinimapDraw.h"
 #include "game/UnkMinimapStatics.h"
 #include "game/UnkMinimapVec3.h"
 #include "game/UnkRoomNames.h"
@@ -43,35 +44,6 @@ using base::reflection::CType;
 
 extern UnkPropertyEx<> g_unk_71727461c8;  // "HEAT_ROOMS"
 extern UnkPropertyEx<> g_unk_7172745bc0;  // "FREEZE_ROOMS"
-
-// The colour is a vector (its assignment is the vector's, fn_710007b518).
-struct UnkMinimapColor : base::math::CVector4D {
-    UnkMinimapColor() {
-        x = 0.0f;
-        y = 0.0f;
-        z = 0.0f;
-        w = 0.0f;
-    }
-    UnkMinimapColor(const UnkMinimapVec3& rgb, f32 a_) {
-        x = rgb.x;
-        y = rgb.y;
-        z = rgb.z;
-        w = a_;
-    }
-    UnkMinimapColor(const UnkMinimapColor& o) {
-        ((a_u32*)this)[0] = ((const a_u32*)&o)[0];
-        ((a_u32*)this)[1] = ((const a_u32*)&o)[1];
-        ((a_u32*)this)[2] = ((const a_u32*)&o)[2];
-        ((a_u32*)this)[3] = ((const a_u32*)&o)[3];
-    }
-};
-
-void fn_7100eb8cf0(UnkMinimapDrawList* lists0, UnkMinimapDrawList* lists3, UnkMinimapDrawList* lists1,
-                   const void* shape, UnkMinimapColor color, bool flag, f32 size);
-
-struct UnkMinimapSpan : UnkSceneSpan {
-    UnkMinimapSpan(const UnkMinimapDrawList& list) : UnkSceneSpan{list.data, list.count} {}
-};
 
 // A shape of the map (0x60 bytes): a triangle list and its box.
 struct UnkMapGeo_le91f18 {
@@ -379,8 +351,8 @@ void fn_7100e91f18(UnkMinimapManager_le91f18* self) {
         }
     }
 
-    fn_7100148148(self->pass.object, self->pass.layer, UnkMinimapSpan(lists[0]), UnkMinimapSpan(lists[1]));
-    fn_7100148178(self->pass.object, self->pass.layer, UnkMinimapSpan(lists[3]), true);
+    fn_7100148148(self->pass.object, self->pass.layer, UnkMinimapListSpan(lists[0]), UnkMinimapListSpan(lists[1]));
+    fn_7100148178(self->pass.object, self->pass.layer, UnkMinimapListSpan(lists[3]), true);
     fn_71001be430(self->pass.object->field_0x130, self->pass.layer, true);
     fn_7100149490(self->pass.object, true);
 }

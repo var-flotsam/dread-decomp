@@ -238,28 +238,25 @@ struct CRntVector {
     // in an empty loop, as in the original. Elements are copied bitwise: the original reloads
     // `count` after storing the element, which a typed store wouldn't force.
     void PushBack(const T& value) {
-        u32 n = count;
-        u32 old_capacity = capacity;
-        u32 new_capacity = old_capacity;
-        if (old_capacity <= n && step != 0)
+        const u32 n = count;
+        u32 new_capacity = capacity;
+        if (new_capacity <= n && step != 0)
             new_capacity = (n / step + 1) * step;
-        if ((s32)n >= (s32)new_capacity)
+        if ((s32)n < (s32)new_capacity) {
+            if (capacity < new_capacity) {
+                T* p = static_cast<T*>(allocator->Allocate((u64)new_capacity * sizeof(T), 8, flags));
+                if (data) {
+                    __builtin_memcpy(p, data, (u64)count * sizeof(T));
+                    allocator->Free(data);
+                }
+                data = p;
+                capacity = new_capacity;
+            }
+        } else {
             for (;;) {
             }
-        T* p;
-        if (old_capacity < new_capacity) {
-            p = static_cast<T*>(allocator->Allocate((u64)new_capacity * sizeof(T), 8, flags));
-            if (data) {
-                __builtin_memcpy(p, data, (u64)count * sizeof(T));
-                allocator->Free(data);
-            }
-            n = count;
-            data = p;
-            capacity = new_capacity;
-        } else {
-            p = data;
         }
-        __builtin_memcpy(&p[n], &value, sizeof(T));
+        __builtin_memcpy(&data[count], &value, sizeof(T));
         ++count;
     }
 

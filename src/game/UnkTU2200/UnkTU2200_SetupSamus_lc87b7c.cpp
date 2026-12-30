@@ -32,11 +32,12 @@ struct UnkCutSceneDef {
 };
 static_assert(__builtin_offsetof(UnkCutSceneDef, frame_step) == 0x108, "frame_step");
 
-void fn_7100c87958(UnkCutSceneDef* def);
+struct UnkCutSceneOwner_lc87958;
+void fn_7100c87958(UnkCutSceneOwner_lc87958* self);
 
 void fn_7100c87b7c(UnkCutSceneDef* def) {
     def->frame_step = 1.0f / (f32)def->frame_rate;
-    fn_7100c87958(def);
+    fn_7100c87958(reinterpret_cast<UnkCutSceneOwner_lc87958*>(def));
     UnkCutSceneActor* end = def->actors + def->actor_count;
     for (UnkCutSceneActor* a = def->actors; a != end; ++a) {
         if (a->id.data != &g_string_pool->empty)

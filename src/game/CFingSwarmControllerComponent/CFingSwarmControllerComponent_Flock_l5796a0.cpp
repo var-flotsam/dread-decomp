@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CFingSwarmControllerComponent's unit (tools/tu_map.py unit 821): one group's flocking step. Each live
 // member is steered back towards the centre or away from its close neighbours, its speed is capped and it
 // moves; the group then gets its centre, its radius and its shape's radius.
@@ -124,6 +125,14 @@ inline bool IsNear_71005796a0(const CVector3D& a, const CVector3D& b) {
            IsNearRef_71005796a0(a.z, b.z, 0.001f);
 }
 
+static inline CVector3D Scaled(const CVector3D& v, f32 scale) {
+    CVector3D out;
+    out.x = v.x * scale;
+    out.y = v.y * scale;
+    out.z = v.z * scale;
+    return out;
+}
+
 static inline f32 Sign(f32 value) {
     return (f32)((value > 0.0f) - (value < 0.0f));
 }
@@ -180,7 +189,7 @@ void fn_71005796a0(UnkFingSwarm* self, s32 index, f32 dt) {
             }
 
             const CVector3D oldVelocity = member->velocity;
-            CVector3D velocity = push * dt + oldVelocity;
+            CVector3D velocity = Scaled(push, dt) + oldVelocity;
             if (LengthSq(velocity) > 62500.0f)
                 velocity = Normalized(velocity) * 250.0f;
 

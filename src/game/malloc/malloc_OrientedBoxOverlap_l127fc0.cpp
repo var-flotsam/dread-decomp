@@ -78,7 +78,12 @@ struct UnkContactList_l127fc0 {
 
     // Counts a first point, zeroed.
     void AddFirst() {
-        __builtin_memset(storage, 0, sizeof(UnkContactPoint_l127fc0));
+        UnkContactPoint_l127fc0* first = Begin();
+        first->point = {};
+        first->normal_a = {};
+        first->normal_b = {};
+        first->param = 0.0f;
+        first->flags = 0;
         count = 1;
     }
 };
@@ -144,13 +149,10 @@ bool fn_7100127fc0(const UnkPlacement2D* a, const void* b, UnkContactBuffer<8>* 
             if (contacts->count == 0)
                 contacts->AddFirst();
             contacts->Begin()->SetPoint(oriented->center.x, oriented->center.y);
-        } else {
-            CVector2D corner = {box->x0, box->y0};
-            if (fn_7100110794(oriented, corner)) {
-                if (contacts->count == 0)
-                    contacts->AddFirst();
-                contacts->Begin()->SetPoint((box->x0 + box->x1) * 0.5f, (box->y0 + box->y1) * 0.5f);
-            }
+        } else if (fn_7100110794(oriented, CVector2D{box->x0, box->y0})) {
+            if (contacts->count == 0)
+                contacts->AddFirst();
+            contacts->Begin()->SetPoint((box->x0 + box->x1) * 0.5f, (box->y0 + box->y1) * 0.5f);
         }
         hit = contacts->count != 0;
     }

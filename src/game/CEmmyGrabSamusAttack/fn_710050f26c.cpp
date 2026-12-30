@@ -25,8 +25,8 @@ struct UnkColor_710050f26c {
 };
 
 // The effects are scene objects (game/UnkSceneObject.h).
-void fn_7100148600(UnkSceneObject* effect, u32 mode, u32 flags, UnkColor_710050f26c from, UnkColor_710050f26c to,
-                   f32 delay, f32 time);
+bool fn_7100148600(UnkSceneObject* self, u32 kind, f32 first_radius, f32 second_radius, u16 segments,
+                   UnkColor_710050f26c first_color, UnkColor_710050f26c second_color);
 
 struct UnkAIState_710050f26c {
     u8 unk_0x0[0x18c];
@@ -86,7 +86,7 @@ void fn_710050a1b0(UnkStruct_710050f26c* self);
 
 // NON_MATCHING(minor): the two stores copying the colour's rgb into the first call's argument are
 // swapped.
-void fn_710050f26c(UnkStruct_710050f26c* self, f32 time, const UnkColorIn_710050f26c* color, f32 time2,
+void fn_710050f26c(UnkStruct_710050f26c* self, f32 time, const UnkColorIn_710050f26c* color, f32 second_radius,
                    const UnkColor_710050f26c* color2, f32 offset) {
     fn_71001be430(self->field_0x6f8->field_0x130, 0, false);
     fn_71001be430(self->field_0x6f8->field_0x130, 1, false);
@@ -114,9 +114,9 @@ void fn_710050f26c(UnkStruct_710050f26c* self, f32 time, const UnkColorIn_710050
     }
     if (UnkSceneObject* effect = self->field_0x6f0) {
         u32 mode = self->field_0x7b4 == 0;
-        f32 delay = time2 - offset < 0.0f ? 0.0f : time2 - offset;
+        f32 first_radius = second_radius - offset < 0.0f ? 0.0f : second_radius - offset;
         self->field_0x7b4 = mode;
-        fn_7100148600(effect, mode, 0x28, *color2, *color2, delay, time2);
+        fn_7100148600(effect, mode, first_radius, second_radius, 0x28, *color2, *color2);
         fn_71001be430(self->field_0x6f0->field_0x130, self->field_0x7b4, true);
         fn_7100149490(self->field_0x6f0, true);
     }

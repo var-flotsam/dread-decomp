@@ -2,6 +2,8 @@
 // colour) for every segment and two triangles between neighbouring pairs, and hands it to the object's
 // renderer.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include <new>
+
 #include <math.h>
 
 #include "base/global/CRntVector.h"
@@ -47,6 +49,23 @@ struct UnkLocalVector_l148600 : base::global::CRntVector<T> {
     ~UnkLocalVector_l148600() { this->Free(); }
 };
 
+// CRntVector's PushBackCopy, with the endless loop for a list that can't grow as the other branch of the room test.
+template <class T>
+inline void PushCopy_l148600(base::global::CRntVector<T>* list, const typename base::global::CRntVector<T>::value_type& value) {
+    const u32 n = list->count;
+    u32 new_capacity = list->capacity;
+    if (new_capacity <= n && list->step != 0)
+        new_capacity = list->GrownCapacity(n);
+    if ((s32)n < (s32)new_capacity) {
+        list->Reserve(new_capacity);
+    } else {
+        for (;;) {
+        }
+    }
+    new (&list->data[list->count]) T(value);
+    ++list->count;
+}
+
 bool fn_7100148600(UnkSceneObject* self, u32 kind, f32 first_radius, f32 second_radius, u16 segments,
                    UnkColor_710050f26c first_color, UnkColor_710050f26c second_color) {
     if (first_radius <= 0.0f || second_radius <= 0.0f || segments < 2)
@@ -62,12 +81,12 @@ bool fn_7100148600(UnkSceneObject* self, u32 kind, f32 first_radius, f32 second_
         f32 x = sinf(angle);
         f32 y = cosf(angle);
         Vector3 position(x * first_radius, y * first_radius, 0.0f);
-        vertices.PushBackCopy(position);
-        colors.PushBackCopy(first_color);
+        PushCopy_l148600(&vertices, position);
+        PushCopy_l148600(&colors, first_color);
         position.x = x * second_radius;
         position.y = y * second_radius;
-        vertices.PushBackCopy(position);
-        colors.PushBackCopy(second_color);
+        PushCopy_l148600(&vertices, position);
+        PushCopy_l148600(&colors, second_color);
     }
 
     UnkLocalVector_l148600<u16> indices;

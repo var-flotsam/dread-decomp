@@ -30,7 +30,6 @@ struct UnkPolygonShape {
 void fn_7100131370(const UnkPolygonShape* polygon, CRntVector<Vector3>* vertices, CRntVector<u16>* indices,
                    bool flag);
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100131020(void* shape, UnkBoundsRec_b0223* rec, void* v, bool flag) {
     CRntVector<UnkPolygonShape>* polygons = static_cast<CRntVector<UnkPolygonShape>*>(shape);
     CRntVector<Vector3>* vertices = reinterpret_cast<CRntVector<Vector3>*>(rec);

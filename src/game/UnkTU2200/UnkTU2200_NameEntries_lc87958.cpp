@@ -77,8 +77,8 @@ void fn_7100c87958(UnkCutSceneOwner_lc87958* self) {
         if (strncmp((data ? data : g_empty_text) + slash + 1, "actor", 5) != 0) {
             // The file's name, up to its extension.
             const u32 start = slash + 1;
-            const char* text = data + start;
             const u32 length = name.End(dot) - start;
+            const char* text = data + start;
             UnkInlineString_lc87958 part(text, length);
             CRntString_Assign(name.Str(), part.Str());
         } else {

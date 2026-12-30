@@ -133,7 +133,7 @@ struct UnkDropManagerE_ovb0208 {
 };
 
 struct UnkPlayer;
-void fn_7100e2c5b0(void* self, UnkDropSlot_ovb0208* slot, f32 dt);
+void fn_7100e2c5b0(void* self, f32 dt, UnkDropSlot_ovb0208* slot);
 struct UnkDroppedItemManager_71010247e4;
 void fn_7100e2d39c(UnkDroppedItemManager_71010247e4* self);
 
@@ -211,7 +211,7 @@ void fn_7100e2c4e4(void* self_, f32 dt) {
         dt = dt / *reinterpret_cast<f32*>(reinterpret_cast<u8*>(g_unk_7101d47310) + 0x6a4);
     for (u32 i = 0; i < 128; ++i)
         if (self->elems[i].bytes[0x7d])
-            fn_7100e2c5b0(self, reinterpret_cast<UnkDropSlot_ovb0208*>(&self->elems[i].bytes[8]), dt);
+            fn_7100e2c5b0(self, dt, reinterpret_cast<UnkDropSlot_ovb0208*>(&self->elems[i].bytes[8]));
     fn_7100e2d39c(reinterpret_cast<UnkDroppedItemManager_71010247e4*>(self));
 }
 

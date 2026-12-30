@@ -55,7 +55,6 @@ struct UnkActor_le414a8 {
     f32 z;  // 0x64
 
     CVector3D Position() const { return {x, y, z}; }
-    CVector2D FlatPosition() const { return {x, y}; }
 };
 
 struct UnkComponent_le414a8 : ReflectedObject {
@@ -167,11 +166,12 @@ struct UnkSurface_le414a8 {
 };
 static_assert(sizeof(UnkSurface_le414a8) == 0x138, "UnkSurface_le414a8 layout");
 
-void fn_7100e62e24(CRntVector<CMinimapData::SMovingMagnetSurfaceData>* self, u32 n);  // Resize.
+struct UnkMinimapEntry_0x138;
+void fn_7100e62e24(base::global::CRntVector<UnkMinimapEntry_0x138>* self, u32 n);  // Resize.
 
 struct UnkSurfaces_le414a8 : CRntVector<UnkSurface_le414a8> {
     UnkSurface_le414a8& AddOne() {
-        fn_7100e62e24(reinterpret_cast<CRntVector<CMinimapData::SMovingMagnetSurfaceData>*>(this), count + 1);
+        fn_7100e62e24(reinterpret_cast<CRntVector<UnkMinimapEntry_0x138>*>(this), count + 1);
         u32 n = count;
         UnkSurface_le414a8* end = &data[n];
         return n ? end[-1] : *end;
@@ -241,7 +241,8 @@ struct UnkPathPoint_l4e1d14;
 struct UnkVec3Result;
 struct UnkPathElementArray;
 void fn_7101059a04(UnkPathElementArray* self, void* offset);  // Moves every point.
-void fn_7100ebcd70(void* part, void* outline, f32 a, f32 b);
+struct UnkPolygon2D;
+void fn_7100ebcd70(const UnkPolygon2D* polygon, UnkDashMesh* mesh, f32 width, f32 z);
 ReflectedObject* fn_710081c4a8(void* owner);
 void* fn_7100e45194(void* actor);  // An actor's component of one class, or null.
 
@@ -318,7 +319,8 @@ void fn_7100e414a8(UnkMinimapData_le414a8* self) {
             fn_710007f688(reinterpret_cast<UnkMissionLogName_ovb0079*>(&name), i);
             UnkLayer_le414a8* layer = self->layers.Add(CStrId(*name.Str(), true));
             layer->part = part;
-            fn_7100ebcd70(&layer->part, layer->outline, 50.0f, 500.0f);
+            fn_7100ebcd70(reinterpret_cast<const UnkPolygon2D*>(&layer->part),
+                          reinterpret_cast<UnkDashMesh*>(layer->outline), 50.0f, 500.0f);
         }
     }
 
@@ -360,16 +362,16 @@ void fn_7100e414a8(UnkMinimapData_le414a8* self) {
 
                     UnkShape_le414a8* shape = reinterpret_cast<UnkCollisionPart_le414a8*>(parts[i])->object->shape;
                     UnkRect_le414a8 box(shape->vf_0x28(&shape->field_0x8));
-                    const CVector2D size = box.max - box.min;
                     const CVector2D min = box.min;
                     const CVector2D max = box.max;
+                    const CVector2D size = max - min;
                     if (size.x > size.y) {
-                        surface.start = CVector2D{max.x, min.y} + actor->FlatPosition();
-                        surface.end = CVector2D{min.x, min.y} + actor->FlatPosition();
+                        surface.start = {max.x + actor->x, min.y + actor->y};
+                        surface.end = {min.x + actor->x, min.y + actor->y};
                     } else {
                         f32 x = first.vf_0x18().x > max.x ? max.x : min.x;
-                        surface.start = CVector2D{x, min.y} + actor->FlatPosition();
-                        surface.end = CVector2D{x, max.y} + actor->FlatPosition();
+                        surface.start = {x + actor->x, min.y + actor->y};
+                        surface.end = {x + actor->x, max.y + actor->y};
                     }
 
                     if (kind == 2) {

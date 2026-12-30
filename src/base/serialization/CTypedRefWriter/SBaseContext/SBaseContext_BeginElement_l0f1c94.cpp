@@ -2,7 +2,6 @@
 // opens a context for the element's value and points it at the element under the key, at the arguments of the
 // function that creates elements, or at a new value. Answers 1 to read the element and 2, with the context closed
 // again, to skip it.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkNoArg.h"
 #include "base/reflection.h"
@@ -50,7 +49,8 @@ struct UnkTextWriter_l0f1c94 {
     UnkTextWriter_l0f1c94() {
         kind = 0;
         vtable = g_unk_7101a1b958 + 2;
-        __builtin_memset(text, 0, sizeof(text));
+        for (char& c : text)
+            c = 0;
     }
 };
 
@@ -204,10 +204,11 @@ s32 fn_71000f1c94(UnkReadTarget* target, UnkReadFrame_0108f0* frame, const Typed
             SetReference(&child->object, object.type, ValueAddress(object));
             UnkReflSelf* const element_type = context->element_type;
             UnkReflSelf* const dynamic_type = context->dynamic_type;
+            UnkReflSelf* const argument_type = dynamic_type ? dynamic_type : element_type;
             using BindFn = u64 (*)(void*, const CType*, UnkNoArg, void*, const UnkReflValue*, UnkReflSelf*);
             child->bound_arguments = reinterpret_cast<BindFn>(&fn_71000f01d0)(
                 child->arguments, context->type, UnkNoArg(), context->create_element, &context->key,
-                dynamic_type ? dynamic_type : element_type);
+                argument_type);
         } else {
             fn_71000a2014(&child->value, collection_type->m_element);
         }
@@ -216,9 +217,10 @@ s32 fn_71000f1c94(UnkReadTarget* target, UnkReadFrame_0108f0* frame, const Typed
         is_skipped = !fn_710009d50c(reinterpret_cast<const CType*>(dynamic.type), type);
     }
 
-    if (is_skipped || (!context->create_element && !child->value.type)) {
+    if (is_skipped || ((context->create_element == nullptr) & (child->value.type == nullptr))) {
         SetCount(self, self->count - 1);
         return 2;
     }
     return 1;
 }
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

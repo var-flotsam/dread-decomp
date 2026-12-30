@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 1449: the point at the owner's reach towards a target: half the collider's width plus 50 (or 100
 // without one, 0 when fn_710097e23c finds something) along the direction from the actor to the target.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -137,8 +138,8 @@ base::math::Vector3 fn_710097c53c(UnkFollower_b0197* self, const UnkFollowTarget
     f32 ty = target->y_0x54;
     f32 tz = target->z_0x64;
     base::math::Vector3 dir = Normalized(base::math::Vector3(tx, ty, tz) - actor->vf_0x188());
-    f32 offset_y = reach * dir.y;
     f32 offset_x = reach * dir.x;
+    f32 offset_y = reach * dir.y;
     f32 offset_z = reach * dir.z;
     base::math::Vector3 from = actor->vf_0x188();
     return base::math::Vector3(offset_x + from.x, offset_y + from.y, offset_z + from.z);

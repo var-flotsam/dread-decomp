@@ -1,6 +1,5 @@
 // CPolygonCollection2D: whether a point lies in the collection's closed polygons. A ray from the point towards (1, 1)
 // is cut with every edge; which way the edge of the nearest crossing faces decides. A point on a corner is inside.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
 #include "base/math/CVector.h"
@@ -104,6 +103,14 @@ inline bool FacesAwayAfter_l1247c8(bool away, bool facing, bool settled, const U
     return result;
 }
 
+// Makes a crossing the nearest one.
+inline void Keep_l1247c8(UnkSegmentPoints_l1247c8& best, UnkPoint2_l1247c8& last, f32& best_distance,
+                         const UnkSegment2D& segment, const UnkPoint2_l1247c8& hit, f32 distance) {
+    fn_7100125b44(best.Segment(), &segment);
+    last.Set(hit.x, hit.y);
+    best_distance = distance;
+}
+
 bool fn_71001247c8(const UnkPolygonList_d52fcc* list_, const UnkPoint2D_d52bd0* point_) {
     auto* list = reinterpret_cast<const UnkPolygonList_l1247c8*>(list_);
     auto* point = reinterpret_cast<const UnkPoint2_l1247c8*>(point_);
@@ -169,24 +176,17 @@ bool fn_71001247c8(const UnkPolygonList_d52fcc* list_, const UnkPoint2D_d52bd0* 
                 }
                 const f32 along = AlongRay_l1247c8(UnkVec2Result(ax, ay));
                 const f32 best_along = AlongRay_l1247c8(UnkVec2Result(bx, by));
-                if (along < best_along)
-                    facing = FacesAwayAfter_l1247c8(away, facing, facing, hit, last);
-                else if (along == best_along && AlongRay_l1247c8(fn_7100125e78(best.Segment())) >= 0.0f)
-                    facing = FacesAwayAfter_l1247c8(away, facing, facing, hit, last);
-                else
-                    continue;
-            } else {
-                if (!(distance < best_distance))
-                    continue;
-                if (away)
-                    facing = true;
-                else if (!(DistanceSq_l1247c8(hit, last) > 0.1f))
-                    facing = false;
+                if (along < best_along) {
+                    away = FacesAwayAfter_l1247c8(away, facing, facing, hit, last);
+                    Keep_l1247c8(best, last, best_distance, segment, hit, distance);
+                } else if (along == best_along && AlongRay_l1247c8(fn_7100125e78(best.Segment())) >= 0.0f) {
+                    away = FacesAwayAfter_l1247c8(away, facing, facing, hit, last);
+                    Keep_l1247c8(best, last, best_distance, segment, hit, distance);
+                }
+            } else if (distance < best_distance) {
+                away = FacesAwayAfter_l1247c8(away, facing, false, hit, last);
+                Keep_l1247c8(best, last, best_distance, segment, hit, distance);
             }
-            fn_7100125b44(best.Segment(), &segment);
-            last.Set(hit.x, hit.y);
-            best_distance = distance;
-            away = facing;
         }
         if (!away) {
             fn_7100125b44(best.Segment(), saved.Segment());
@@ -197,3 +197,4 @@ bool fn_71001247c8(const UnkPolygonList_d52fcc* list_, const UnkPoint2D_d52bd0* 
         return false;
     return true;
 }
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

@@ -155,7 +155,9 @@ void fn_71000fec3c(UnkSoundSystemVoices* self, bool on) {
             bool stopping = voice->field_0x11a;
             if (Contains(self->faded, voice))
                 continue;
-            if (stopped || stopping || !requested)
+            if (stopped)
+                continue;
+            if (stopping || !requested)
                 continue;
             fn_7100105bac(reinterpret_cast<UnkPlayingSound_ovb0074*>(voice), 0.0f);
             self->faded.PushBack(voice);

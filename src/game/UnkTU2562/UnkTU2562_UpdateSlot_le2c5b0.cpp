@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 2562 (CLogicDroppedItemManager): one frame of a dropped item: runs its time out, flies it off where it
 // spawned, pulls it to the player (by itself or while the gun charges), with a sound that follows the pull, and hands
 // it over once it is there.
@@ -142,7 +143,7 @@ char* fn_7100f0623c(char* p0, f32 f0);
 char* fn_7100f05f5c(char* p0, u32 p1);
 void fn_7100f061a8(UnkPickableParts* self, f32 alpha);
 void fn_7100f06274(UnkDropSlot_ovb0208* slot);
-Vector3 fn_7100f062e8(UnkPickable_lf062e8* self);
+base::math::Vector3 fn_7100f062e8(UnkPickable_lf062e8* self);
 bool fn_7100f060f0(UnkDropSlot_ovb0208* slot, Vector3* out);
 bool fn_7100f0614c(UnkDropSlot_ovb0208* slot, Vector3* out);
 void fn_7100f06128(UnkDropSlot_ovb0208* slot, const Vector3* pos);
@@ -193,6 +194,12 @@ static inline void MovePulled(UnkDropSlot_le2c5b0* slot, const Vector3& from, co
         slot->field_0x74 = !slot->field_0x74;
 }
 
+// `from` moved by `distance` along `way`.
+static inline Vector3 Moved_le2c5b0(const Vector3& from, const Vector3& way, f32 distance) {
+    const Vector3 step = way * distance;
+    return from + step;
+}
+
 // Applies the slot's position to the item registered for its handle.
 static inline void ApplySlot(UnkDropManager_le2c5b0* self, UnkDropSlot_le2c5b0* slot) {
     u64 handle = slot->field_0xe8;
@@ -202,14 +209,14 @@ static inline void ApplySlot(UnkDropManager_le2c5b0* self, UnkDropSlot_le2c5b0* 
     if (item == self->items.End())
         return;
     f32 sx = slot->pos.x, sy = slot->pos.y, sz = slot->pos.z;
-    if (--item->count == 0) {
+    if (--item->count != 0) {
+        item->x -= sx;
+        item->y -= sy;
+        item->z -= sz;
+    } else {
         item->x = g_unk_710164779c.x;
         item->y = g_unk_710164779c.y;
         item->z = g_unk_710164779c.z;
-    } else {
-        item->y = item->y - sy;
-        item->x = item->x - sx;
-        item->z = item->z - sz;
     }
     item->flag = 1;
 }
@@ -266,7 +273,7 @@ static inline bool IsPulledByGun(const UnkActor_le2c5b0* player, const CGunCompo
     return !spawning;
 }
 
-void fn_7100e2c5b0(void* self_, UnkDropSlot_ovb0208* slot_, f32 dt) {
+void fn_7100e2c5b0(void* self_, f32 dt, UnkDropSlot_ovb0208* slot_) {
     UnkDropManager_le2c5b0* self = static_cast<UnkDropManager_le2c5b0*>(self_);
     UnkDropSlot_le2c5b0* slot = reinterpret_cast<UnkDropSlot_le2c5b0*>(slot_);
     UnkActor_le2c5b0* player = Player();
@@ -414,11 +421,12 @@ void fn_7100e2c5b0(void* self_, UnkDropSlot_ovb0208* slot_, f32 dt) {
                                   (16001000.0f - clamped) / 16000000.0f * 1700.0f);
         } else {
             const f32 range = gun->charge_max_time - gun->charge_min_time;
-            if (range == 0.0f)
+            if (range == 0.0f) {
                 speed = 0.0f;
-            else
-                speed = (16001000.0f - clamped) / 16000000.0f * 1700.0f *
-                        Clamp_le2c5b0((gun->charge_time - gun->charge_min_time) / range, 0.0f, 1.0f);
+            } else {
+                const f32 most_speed = (16001000.0f - clamped) / 16000000.0f * 1700.0f;
+                speed = most_speed * Clamp_le2c5b0((gun->charge_time - gun->charge_min_time) / range, 0.0f, 1.0f);
+            }
         }
         const Vector3 pos = direction * speed * dt + start;
         MovePulled(slot, from, pos);
@@ -437,9 +445,8 @@ void fn_7100e2c5b0(void* self_, UnkDropSlot_ovb0208* slot_, f32 dt) {
     if (slot->field_0x34) {
         const f32 speed =
             Clamp_le2c5b0(slot->field_0x44 * tunable.fSpawnSpeedFactor, 0.0f, tunable.fMaxSpawnVelocity) * dt;
-        const Vector3 next = slot->pos + slot->field_0x38 * speed;
         slot->field_0x44 -= speed;
-        MoveTo(slot, Vector3(next));
+        MoveTo(slot, Moved_le2c5b0(slot->pos, slot->field_0x38, speed));
         if (slot->field_0x44 < 10.0f)
             slot->field_0x34 = false;
         return;

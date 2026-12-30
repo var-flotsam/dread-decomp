@@ -1,7 +1,6 @@
 // Unit 110 (2D geometry): contact points between two axis-aligned boxes. Each corner of their overlap that lies
 // on an edge of both boxes becomes a contact with the two outward normals there; with none and `inside`, the
 // centre of the contained box is the only contact.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "game/UnkBox2D.h"
 #include "game/UnkContact2D.h"
@@ -31,7 +30,7 @@ struct UnkContactList_l12b330 {
     // The first point, counted and zeroed when there is none.
     UnkContact2D& First() {
         if (count == 0) {
-            __builtin_memset(storage, 0, sizeof(UnkContact2D));
+            *Begin() = {};
             count = 1;
         }
         return Begin()[0];
@@ -71,10 +70,6 @@ inline bool IsOnBorder_710012b330(const UnkBox2D* box, CVector2D p) {
 
 inline bool HoldsCentre_710012b330(const UnkBox2D* box, CVector2D p) {
     return p.x >= box->x0 && ((p.x <= box->x1) & (p.y >= box->y0) & (p.y <= box->y1));
-}
-
-inline bool HoldsCorner_710012b330(const UnkBox2D* box, CVector2D p) {
-    return p.x >= box->x0 && p.x <= box->x1 && ((p.y >= box->y0) & (p.y <= box->y1));
 }
 
 static inline CVector2D Centre_710012b330(const UnkBox2D* box) {
@@ -122,7 +117,7 @@ bool fn_710012b330(const UnkBox2D* a, const void* other, UnkContactBuffer<4>* ou
                 UnkContact2D& first = contacts->First();
                 const CVector2D centre = Centre_710012b330(b);
                 first.SetPoint(centre.x, centre.y);
-            } else if (HoldsCorner_710012b330(b, CVector2D{a->x0, a->y0})) {
+            } else if (a->x0 >= b->x0 && a->x0 <= b->x1 && a->y0 >= b->y0 && a->y0 <= b->y1) {
                 UnkContact2D& first = contacts->First();
                 const CVector2D centre = Centre_710012b330(a);
                 first.SetPoint(centre.x, centre.y);
@@ -131,3 +126,4 @@ bool fn_710012b330(const UnkBox2D* a, const void* other, UnkContactBuffer<4>* ou
     }
     return contacts->count != 0;
 }
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

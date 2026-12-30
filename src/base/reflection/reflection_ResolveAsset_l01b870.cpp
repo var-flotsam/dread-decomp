@@ -24,6 +24,7 @@ struct UnkFoundAsset_l01b870 {
 };
 
 struct UnkPathTable_l0173e0;
+struct UnkResKey;
 AssetID fn_710001af30(AssetPathTable* table, const AssetID* key);
 AssetID fn_710001b12c(AssetPathTable* table, const AssetID* key, const CFilePathStrId* base_path);
 
@@ -50,9 +51,10 @@ inline StringPoolEntry* Take_l01b870(StringPoolEntry*& to, StringPoolEntry* cons
     return from = &pool->empty;
 }
 
-AssetID fn_710001b870(UnkPathTable_l0173e0* paths, const AssetID* key, const CFilePathStrId* base_path) {
+AssetID fn_710001b870(UnkPathTable_l0173e0* paths, const UnkResKey* key, const CFilePathStrId* base_path) {
+    const AssetID* asset = reinterpret_cast<const AssetID*>(key);
     AssetPathTable* table = reinterpret_cast<AssetPathTable*>(paths);
-    AssetID result = fn_710001af30(table, key);
+    AssetID result = fn_710001af30(table, asset);
     StringPoolEntry* id = result.id.data;
     if (id != &g_string_pool->empty)
         return result;
@@ -61,7 +63,7 @@ AssetID fn_710001b870(UnkPathTable_l0173e0* paths, const AssetID* key, const CFi
         return result;
 
     UnkFoundAsset_l01b870 found;
-    new (&found) AssetID(fn_710001b12c(table, key, base_path));
+    new (&found) AssetID(fn_710001b12c(table, asset, base_path));
     StringPoolEntry* no_id = Take_l01b870(result.id.data, id, found.id, g_string_pool);
     StringPoolEntry* no_path = Take_l01b870(result.path.data, path, found.path, g_file_path_pool);
     Release_l01b870(found.path, no_path, g_file_path_pool);

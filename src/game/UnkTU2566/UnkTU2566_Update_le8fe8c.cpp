@@ -42,7 +42,8 @@ void fn_7100e9128c(UnkMinimapTunable_b0200* self);
 struct UnkMinimapOwner_le91414;  // the manager, as UnkTU2566_LoadTiles_le91414.cpp spells it
 void fn_7100e91414(UnkMinimapOwner_le91414* self);
 void fn_7100e91d68(UnkMinimapOwner* self);
-void fn_7100e91f18(UnkMinimapManager_e9336c* self);
+struct UnkMinimapManager_le91f18;
+void fn_7100e91f18(UnkMinimapManager_le91f18* self);
 void fn_7100e931b0(UnkMinimapOwner_u* self);
 void fn_7100e9336c(UnkMinimapManager_e9336c* self);
 void fn_7100e93848(UnkMinimapManager_le93848* self);
@@ -122,7 +123,7 @@ void fn_7100e8fe8c(UnkMinimapManager_e9336c* self, f32 dt) {
     if (redraw) {
         fn_7100e91a28(reinterpret_cast<UnkMinimapTunable_le91a28*>(self), inside);
         fn_7100e91d68(reinterpret_cast<UnkMinimapOwner*>(self));
-        fn_7100e91f18(self);
+        fn_7100e91f18(reinterpret_cast<UnkMinimapManager_le91f18*>(self));
         fn_7100e931b0(reinterpret_cast<UnkMinimapOwner_u*>(self));
         fn_7100e9336c(self);
         fn_7100e93848(reinterpret_cast<UnkMinimapManager_le93848*>(self));

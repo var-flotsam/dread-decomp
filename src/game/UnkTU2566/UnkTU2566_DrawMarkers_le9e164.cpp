@@ -27,6 +27,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkMinimapManagerView.h"
 #include "game/UnkMinimapRect.h"
 #include "game/UnkMinimapVec3.h"
 #include "game/UnkSubId_7100fc4b34.h"
@@ -44,6 +45,7 @@
 
 using base::global::CRntVector;
 using base::global::CStrId;
+using base::global::StrIdBase;
 using base::math::CVector2D;
 
 extern UnkProperty g_unk_717272e168;  // "Pos"
@@ -53,7 +55,7 @@ extern CStrId g_unk_71727c8070;
 extern CStrId g_unk_71727c8388;
 extern CStrId g_unk_71727c83b8;
 extern CStrId g_unk_71727c83d0;
-extern base::global::StrIdBase g_unk_71727c4660;  // "SG_Scorpius"
+extern StrIdBase g_unk_71727c4660;  // "SG_Scorpius"
 extern CStrId g_unk_71729cdae0 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71729cdae8 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71729cdaf0 __attribute__((visibility("hidden")));
@@ -65,20 +67,16 @@ struct UnkMinimapView_le98768;
 struct UnkArea_le98768;
 struct UnkIdOwner_e94724;
 bool fn_7100e79c64(UnkMinimapView_le98768* self, const UnkArea_le98768* area, void* arg, f32 scale);
-void fn_7100e964fc(UnkMinimapOwner* self, const UnkMinimapItem* item, f32 depth);
 void fn_7100eb8654(UnkMinimapItem_eb8654* item);
 void* fn_7100e94724(UnkIdOwner_e94724* self, const CStrId* key, s32 mode);
 bool fn_71008ac458(char* self, const base::UnkStrIdMember* key, void* out);
 
-struct UnkMinimapManager_le9e164;
-struct UnkMapItem_le9e164;
+struct UnkMinimapOwner_le9dc0c;
+struct UnkIconDraw_le9dc0c;
+struct UnkIcon_le9dc0c;
 // Makes the outline of an item, in the colour of an open one or a closed one.
-void fn_7100e9dc0c(UnkMinimapManager_le9e164* self, UnkMapItem_le9e164* outline, const UnkMapItem_le9e164* item,
+void fn_7100e9dc0c(UnkMinimapOwner_le9dc0c* self, UnkIconDraw_le9dc0c* outline, UnkIcon_le9dc0c* item,
                    bool open);
-// Shows or hides an item, at once or over time.
-void fn_7100eb7700(UnkMapItem_le9e164* item, bool shown, bool instant, bool field_0x3);
-// Starts an animation of an item.
-void fn_7100eb7ff0(UnkMapItem_le9e164* item, u32 animation, bool field_0x2, bool field_0x3);
 
 // A point, copied word by word.
 struct UnkMapPoint_le9e164 {
@@ -456,7 +454,7 @@ void fn_7100e9e164(UnkMinimapManager_le9e164* self, void* layer_, u32 layer_kind
         }
         if (!icon->field_0xb2 && (!visible || !Overlaps_le9e164(area, self->view))) {
             if (drawn_before)
-                fn_7100eb7700(old_item, false, true, false);
+                fn_7100eb7700(old_item, false, true, 0);
             continue;
         }
 
@@ -493,21 +491,6 @@ void fn_7100e9e164(UnkMinimapManager_le9e164* self, void* layer_, u32 layer_kind
             visible = gone ? in_area : visible;
             item.color = gone ? zero : one;
             record->state_id = StateId_le9e164(gone, g_unk_71729cdae0);
-            break;
-        }
-        case 3: {
-            bool enabled = true;
-            if (section)
-                fn_710006d11c(section, UnkMarkerPropertyId_le9e164(g_unk_7172a065e0, it.Index()).Id(), &enabled);
-            active = !enabled;
-            const UnkMinimapVec3 color = enabled ? tunable.boss_color : tunable.boss_color * 0.3f;
-            locked = active;
-            item.color = color;
-            bool discovered = false;
-            visible = section &&
-                      ReadsTrue_le9e164(section,
-                                        SubId(reinterpret_cast<UnkSetFlagDef_b0200&>(g_unk_7172759848), it.Index()).id,
-                                        &discovered);
             break;
         }
         case 5:
@@ -643,6 +626,21 @@ void fn_7100e9e164(UnkMinimapManager_le9e164* self, void* layer_, u32 layer_kind
                 }
             }
             break;
+        case 3: {
+            bool enabled = true;
+            if (section)
+                fn_710006d11c(section, UnkMarkerPropertyId_le9e164(g_unk_7172a065e0, it.Index()).Id(), &enabled);
+            active = !enabled;
+            const UnkMinimapVec3 color = enabled ? tunable.boss_color : tunable.boss_color * 0.3f;
+            locked = active;
+            item.color = color;
+            bool discovered = false;
+            visible = section &&
+                      ReadsTrue_le9e164(section,
+                                        SubId(reinterpret_cast<UnkSetFlagDef_b0200&>(g_unk_7172759848), it.Index()).id,
+                                        &discovered);
+            break;
+        }
         }
 
         item.icon = icon;
@@ -652,7 +650,8 @@ void fn_7100e9e164(UnkMinimapManager_le9e164* self, void* layer_, u32 layer_kind
         }
         bool outlined = false;
         if (icon && Contains_le9e164(self->outlined_kinds, icon->id)) {
-            fn_7100e9dc0c(self, &outline, &item, active);
+            fn_7100e9dc0c(reinterpret_cast<UnkMinimapOwner_le9dc0c*>(self), reinterpret_cast<UnkIconDraw_le9dc0c*>(&outline),
+                          reinterpret_cast<UnkIcon_le9dc0c*>(&item), active);
             outlined = true;
         }
         if (ringed) {
@@ -664,11 +663,11 @@ void fn_7100e9e164(UnkMinimapManager_le9e164* self, void* layer_, u32 layer_kind
         }
 
         const bool shown = visible & ~static_cast<u32>(hidden);
-        fn_7100eb7700(&item, shown, at_once, false);
+        fn_7100eb7700(&item, shown, at_once, 0);
         if (ring.icon)
-            fn_7100eb7700(&ring, shown, at_once, false);
+            fn_7100eb7700(&ring, shown, at_once, 0);
         if (outline.icon)
-            fn_7100eb7700(&outline, shown, at_once, false);
+            fn_7100eb7700(&outline, shown, at_once, 0);
         if (active && shown)
             fn_7100eb7ff0(&item, 7, true, false);
         else if (!ringed)
