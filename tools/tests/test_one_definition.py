@@ -13,11 +13,13 @@ import struct
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
 
 from tools.tests import _path  # noqa: F401
+import check
 import one_definition as od
 import port_sweep
 
@@ -592,6 +594,88 @@ def linux_cxx():
 
 
 CXX = linux_cxx()
+
+
+@unittest.skipUnless(CXX, "no clang++ that targets x86_64-linux-gnu")
+class Reuse(unittest.TestCase):
+    """--reuse: what od.compile_one takes again and what it compiles, on a source two headers deep."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name).resolve()
+        for sub in ("first", "second", "objs"):
+            (self.dir / sub).mkdir()
+        self.src = self.dir / "a.cpp"
+        self.write("a.cpp", '#include "outer.h"\nint g_x = f();\n')
+        self.write("second/outer.h", "#include <inner.h>\n")
+        self.write("second/inner.h", "inline int f() { return 1; }\n")
+        self.flags = ["--target=x86_64-linux-gnu", "-std=c++1z", "-O0", "-fPIC", "-w", "-S", "-emit-llvm",
+                      "-I", str(self.dir / "first"), "-I", str(self.dir / "second")]
+        self.obj = self.dir / "objs" / "a.o"
+        patch = mock.patch.object(port_sweep, "obj_path", return_value=self.obj)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def write(self, name: str, text: str) -> None:
+        (self.dir / name).write_text(text, encoding="utf-8")
+
+    def reused(self, tools: str | None = "t", flags=(), start_ns: int | None = None) -> bool:
+        """One run on the source: whether it took the earlier run's IR and object."""
+        check.new_run()
+        start = time.time_ns() + 2 * 10**9 if start_ns is None else start_ns   # (the inputs count as older)
+        _, code, err = od.compile_one(CXX, [*self.flags, *flags], self.src, self.dir / "objs", None, tools, start)
+        self.assertEqual(code, 0, err)
+        return err is od.REUSED
+
+    def body(self) -> dict[str, str]:
+        return od.read_unit("src/a.cpp", self.obj).weak
+
+    def test_an_unchanged_source_is_reused(self):
+        self.assertFalse(self.reused())
+        before = self.body()
+        self.assertTrue(self.reused())
+        self.assertEqual(self.body(), before)
+
+    def test_a_nested_header(self):
+        self.reused()
+        before = self.body()
+        self.write("second/inner.h", "inline int f() { return 2; }\n")
+        self.assertFalse(self.reused())
+        self.assertNotEqual(self.body(), before)
+
+    def test_a_header_added_earlier_in_the_search_order(self):
+        self.reused()
+        self.write("first/inner.h", "inline int f() { return 2; }\n")
+        self.assertFalse(self.reused())
+
+    def test_the_compiler_or_the_flags(self):
+        self.reused()
+        self.assertFalse(self.reused(tools="another"))
+        self.assertTrue(self.reused(tools="another"))
+        self.assertFalse(self.reused(tools="another", flags=["-DX"]))
+
+    def test_an_object_or_an_ir_changed_since(self):
+        for path in (self.obj, od.ir_path(self.obj)):
+            self.reused()
+            path.write_bytes(path.read_bytes() + b"\n")
+            self.assertFalse(self.reused())
+
+    def test_an_input_changed_during_the_run_is_not_recorded(self):
+        self.assertFalse(self.reused(start_ns=0))
+        self.assertFalse(self.reused())
+
+    def test_a_cold_run_reuses_and_leaves_nothing(self):
+        self.reused()
+        self.assertFalse(self.reused(tools=None))
+        self.assertFalse(self.reused())
+
+    def test_the_toolchain_is_identified(self):
+        key = od.toolchain(CXX, self.flags)
+        self.assertIsNotNone(key)
+        self.assertEqual(od.toolchain(CXX, self.flags), key)
+        self.assertNotEqual(od.toolchain(CXX, [*self.flags, "-DX"]), key)
+        self.assertIsNone(od.toolchain(str(self.dir / "clang++"), self.flags))
 
 
 @unittest.skipUnless(CXX, "no clang++ that targets x86_64-linux-gnu")
