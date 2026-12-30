@@ -6,6 +6,7 @@
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CBlackboard.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBlock_7100546a30.h"
 #include "game/UnkTU55.h"
@@ -83,14 +84,9 @@ struct UnkTrackSlot_l546a30 {
 
 struct UnkActorTarget;
 
-struct UnkEmmyRelaxOwner_b59 {
-    u8 pad_0x0[0x220];
-    UnkActorTarget* field_0x220;
-};
-
 struct UnkEmmyRelaxAI_b59 {
     u8 pad_0x0[0x30];
-    UnkEmmyRelaxOwner_b59* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x1260 - 0x38];
     CBlackboard blackboard;
     u8 pad_after[0x14b40 - 0x1260 - sizeof(CBlackboard)];
@@ -125,7 +121,7 @@ void fn_7100546a30(UnkEmmyRelaxAI_b59* self, u32 state, UnkActor* other, void* a
     fn_7100546d18(reinterpret_cast<UnkEmmyAI_l546d18*>(self), reinterpret_cast<UnkTrackInfo_l546d18*>(&record), state,
                   other, static_cast<const UnkVec3*>(arg));
     bool searching =
-        fn_710117b348(reinterpret_cast<UnkAnimationComponent*>(self->owner->field_0x220), fn_7100c18138());
+        fn_710117b348(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), fn_7100c18138());
     if (record.stamp.id == 2 || !searching || !IsNear_l546a30(slot.lastPosition, record.pos)) {
         if (static_cast<void*>(&slot.current) != &record)
             CopyWeakRef(&slot.current.handle, record.handle);

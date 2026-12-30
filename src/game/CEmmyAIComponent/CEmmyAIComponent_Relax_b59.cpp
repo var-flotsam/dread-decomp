@@ -30,14 +30,9 @@ struct UnkEmmyActor_b55;
 struct UnkActorTarget;
 extern u32 g_unk_7101649db8;
 
-struct UnkEmmyRelaxOwner_b59 {
-    u8 pad_0x0[0x220];
-    UnkActorTarget* field_0x220;
-};
-
 struct UnkEmmyRelaxAI_b59 {
     u8 pad_0x0[0x30];
-    UnkEmmyRelaxOwner_b59* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x1260 - 0x38];
     CBlackboard blackboard;
     u8 pad_after[0x14b40 - 0x1260 - sizeof(CBlackboard)];
@@ -63,15 +58,15 @@ void fn_710055b1e8(UnkEmmyRelaxAI_b59* self) {
     fn_7100544a34(reinterpret_cast<UnkEmmyActor_b55*>(self), g_unk_71726debd0, false);
     SetSectionId(&self->blackboard, g_unk_71726b7cb8, &g_unk_71726debd8, &base::global::CStrId::Empty(), v);
     if (self->owner->field_0x220) {
-        fn_710117662c(self->owner->field_0x220, 8, g_unk_7101649db8, false, false, -1.0f);
-        UnkActorTarget* target = self->owner->field_0x220;
+        fn_710117662c(static_cast<UnkActorTarget*>(self->owner->field_0x220), 8, g_unk_7101649db8, false, false, -1.0f);
+        UnkActorTarget* target = static_cast<UnkActorTarget*>(self->owner->field_0x220);
         u64 hash = StringCrc64("relax", 5);
         mode.id = 2;
         mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_zero, &g_anim_time_ref_start, &mask);
-        fn_7101176a88(self->owner->field_0x220, 1);
+        fn_7101176a88(static_cast<UnkActorTarget*>(self->owner->field_0x220), 1);
     }
-    if (UnkActor* other = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner))) {
+    if (UnkActor* other = fn_7100d7c990(self->owner)) {
         if (!fn_710054782c(self)) {
             UnkBlock_7100546a30* r = &self->field_0x14b40;
             fn_7100546a30(self, 2, other, nullptr);
