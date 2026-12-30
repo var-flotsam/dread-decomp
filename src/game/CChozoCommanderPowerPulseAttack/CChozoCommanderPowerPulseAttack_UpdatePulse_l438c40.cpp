@@ -391,11 +391,11 @@ void fn_7100438c40(UnkPulse_l438c40* self, f32 dt) {
     UnkVec2Result direction = RotateVec2ByAngle(g_unk_7101649530, self->angle);
 
     // The opening: the two beams' ends, raised at the back, and the point they leave from.
-    UnkVec2Result mirrored(-direction.x, direction.y);
-    Vector3 apex = origin;
-    UnkVec2Result left_top =
-        Sum_l438c40(Sum_l438c40(Scaled_l438c40(mirrored, kReach), start), UnkVec2Result(0.0f, kHeight));
     UnkVec2Result right = Sum_l438c40(Scaled_l438c40(direction, kReach), start);
+    UnkVec2Result mirrored(-direction.x, direction.y);
+    UnkVec2Result left = Sum_l438c40(Scaled_l438c40(mirrored, kReach), start);
+    UnkVec2Result left_top = Sum_l438c40(left, UnkVec2Result(0.0f, kHeight));
+    Vector3 apex(origin.x, origin.y, origin.z);
     Vector3 near_right(right.x, right.y, apex.z);
     Vector3 far_right(right.x, left_top.y, apex.z);
     Vector3 far_left(left_top.x, left_top.y, apex.z);

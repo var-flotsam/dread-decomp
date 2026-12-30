@@ -69,6 +69,7 @@ inline Vector3 Blend_lab7774(const Vector3& from, const Vector3& to, f32 fractio
     return from * (1.0f - fraction) + to * fraction;
 }
 
+// NON_MATCHING(minor): order of the first loads, two spill slots exchanged, a few registers
 void fn_7100ab7774(UnkLockOnMissileMover* self, Vector3* pos, Vector3* vel, u32* index, f32* phase,
                    f32 dt) {
     if (*index >= self->points.count) {
@@ -77,17 +78,19 @@ void fn_7100ab7774(UnkLockOnMissileMover* self, Vector3* pos, Vector3* vel, u32*
         return;
     }
 
-    Vector3 next = *vel * dt + *pos;
     const auto& tunable = reinterpret_cast<const CLockOnMissileMovement::CTunableLockOnMissileMovement&>(
         g_tunable_lock_on_missile_movement);
     f32 steeringSpeed = tunable.fSteeringSpeed;
     f32 stabalizingSpeed = tunable.fStabalizingSpeed;
     f32 maxDistance = tunable.fFromEdgeMaxDistance;
-    f32 noiseAmplitude = tunable.fNoiseAmplitude;
     f32 noiseFrequency = tunable.fNoiseFrequency;
-
-    Vector3 last = PathPoint_lab7774(self, self->points.count - 1);
-    Vector3 target = self->field_0x644;
+    f32 noiseAmplitude = tunable.fNoiseAmplitude;
+    const f32 moveZ = vel->z * dt;
+    Vector3 move(vel->x * dt, vel->y * dt, moveZ);
+    Vector3 next = move + *pos;
+    const Vector3& end_point = PathPoint_lab7774(self, self->points.count - 1);
+    const Vector3 toTarget = end_point - self->field_0x644;
+    Vector3 last = end_point;
     Vector3 velDir = Normalized(*vel);
     f32 speed = Length(*vel);
 
@@ -98,13 +101,13 @@ void fn_7100ab7774(UnkLockOnMissileMover* self, Vector3* pos, Vector3* vel, u32*
         return;
     }
 
-    Vector3 flat(next.x, next.y, 0.0f);
-    f32 ratio = DistanceSq(last, flat) / DistanceSq(last, target);
+    f32 frequency = AtLeast_lab7774(noiseFrequency, 0.0f) * 0.01f;
     f32 gain = AtLeast_lab7774(steeringSpeed, 1.0f) * 0.01f;
     f32 turn = AtLeast_lab7774(stabalizingSpeed, 1.0f) * 0.01f;
     f32 amplitude = AtLeast_lab7774(noiseAmplitude, 1.0f) * 0.01f;
-    f32 frequency = AtLeast_lab7774(noiseFrequency, 0.0f) * 0.01f;
-    Vector3 seg = to - from;
+    const Vector3 seg = to - from;
+    Vector3 flat(next.x, next.y, 0.0f);
+    f32 ratio = DistanceSq(last, flat) / LengthSq(toTarget);
     Vector3 segDir = Normalized(seg);
     f32 t = Dot(seg, flat - from) / LengthSq(seg);
     if (t >= 1.0f)
@@ -118,17 +121,21 @@ void fn_7100ab7774(UnkLockOnMissileMover* self, Vector3* pos, Vector3* vel, u32*
     } else {
         Vector3 off = (from + seg * t) - flat;
         Vector3 offDir = Normalized(off);
+        f32 edge = AtLeast_lab7774(maxDistance, 1.0f);
         f32 dist = Length(off);
-        f32 reach = dist / AtLeast_lab7774(maxDistance, 1.0f);
+        f32 reach = dist / edge;
         const bool field_0x608 = self->field_0x608;
-        speed = field_0x608 ? speed * 0.5f : speed;
-
+        if (field_0x608)
+            speed *= 0.5f;
         Vector3 step;
         if (field_0x608)
             step = off * gain * dt;
         else
             step = offDir * dt * reach * gain;
-        next = step + next;
+        const f32 z = step.z + next.z;
+        const f32 y = step.y + next.y;
+        const f32 x = step.x + next.x;
+        next = Vector3(x, y, z);
 
         Vector3 delta = next - *pos;
         if (!field_0x608 && IsNear_lab7774(LengthSq(delta), 0.0f)) {
@@ -137,13 +144,12 @@ void fn_7100ab7774(UnkLockOnMissileMover* self, Vector3* pos, Vector3* vel, u32*
         }
 
         Vector3 deltaDir = Normalized(delta);
-        Vector3 up(0.0f, 0.0f, 1.0f);
-        Vector3 side = Cross(up, deltaDir);
+        Vector3 side = Cross(Vector3(0.0f, 0.0f, 1.0f), deltaDir);
         Vector3 weave = segDir + side * sinf(*phase) * amplitude * ratio;
         Vector3 turned = Blend_lab7774(deltaDir, weave, turn * dt);
         end = next;
 
-        const Vector3& point = PathPoint_lab7774(self, *index);
+        Vector3 point = PathPoint_lab7774(self, *index);
         Vector3 toPoint(point.x - next.x, point.y - next.y, 0.0f);
         dir = Blend_lab7774(turned, Normalized(toPoint), gain * dt);
     }

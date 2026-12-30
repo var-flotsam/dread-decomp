@@ -119,7 +119,7 @@ struct UnkEdgeSelf_l96db24 {
 static_assert(__builtin_offsetof(UnkEdgeSelf_l96db24, segment) == 0xb8, "layout");
 static_assert(__builtin_offsetof(UnkEdgeSelf_l96db24, end_value) == 0x12c, "layout");
 
-void fn_710096dfb8(char* self, u32 flag);
+void fn_710096dfb8(char* self, bool keep_place);
 void fn_710096e480(UnkEdgeSelf_l96db24* self, f32 angle);
 
 inline Vector3 Opposite_l96db24(const Vector3& v) {
@@ -155,7 +155,7 @@ void fn_710096db24(UnkEdgeSelf_l96db24* self) {
         owner->xform.SetAngle(angles);
         owner->turned = true;
         self->turns = false;
-        fn_710096dfb8(reinterpret_cast<char*>(self), 1);
+        fn_710096dfb8(reinterpret_cast<char*>(self), true);
         return;
     }
 
@@ -166,7 +166,7 @@ void fn_710096db24(UnkEdgeSelf_l96db24* self) {
             const u8 backwards = self->reversed;
             self->StepEdge(path, backwards);
             self->TakeValues(path, backwards);
-            fn_710096dfb8(reinterpret_cast<char*>(self), 1);
+            fn_710096dfb8(reinterpret_cast<char*>(self), true);
             break;
         }
         case 1:

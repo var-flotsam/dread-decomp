@@ -70,8 +70,7 @@ void* fn_7100e91018(UnkRecordTable_le91018* self, UnkKeyHolder_le91018** keyRef,
 void fn_7100b43414(UnkMapMenu_lb3d508* self, const UnkMapPoint_lb3d508* point, CStrId* id, u32* mode, f32 scale);
 struct UnkEnumType;
 extern UnkEnumType g_unk_71729f0220;
-// Whether the pull's sound has been played.
-static bool g_unk_7172763d58;
+extern u8 g_unk_7172763d58 __attribute__((visibility("hidden")));  // bit 0: no sound for the next change
 
 inline f32 Clamp_lb444ec(f32 v, f32 low, f32 high) {
     return v <= low ? low : v >= high ? high : v;
@@ -100,7 +99,12 @@ inline f32 EaseInOut_lb444ec(f32 t) {
     return t < 0.5f ? t * (t + t) : t * 4.0f + t * (t * -2.0f) + -1.0f;
 }
 
-void fn_7100b444ec(UnkMapMenuController_ovb0203* controller, f32* stick_x, f32* stick_y) {
+static inline CVector2D Divided_lb444ec(const CVector2D& v, f32 s) {
+    return CVector2D{v.x / s, v.y / s};
+}
+
+void fn_7100b444ec(UnkMapMenuController_ovb0203* controller, f32* __attribute__((noescape)) stick_x,
+                   f32* __attribute__((noescape)) stick_y) {
     UnkMapMenuMagnet_lb444ec* self = reinterpret_cast<UnkMapMenuMagnet_lb444ec*>(controller);
     if (!(fabsf(*stick_x) < 0.2f) || !(fabsf(*stick_y) < 0.2f))
         return;
@@ -139,28 +143,33 @@ void fn_7100b444ec(UnkMapMenuController_ovb0203* controller, f32* stick_x, f32* 
             min = record->min;
         }
         const CVector2D center = (min + max) * 0.5f;
-        const CVector2D offset = center - view.Center();
+        const CVector2D at = view.Center();
+        CVector2D offset;
+        offset.y = center.y - at.y;
+        offset.x = center.x - at.x;
         f32 distance;
         if (!IsApart_lb444ec(Length(offset) / range, &distance)) {
             self->target = found;
             self->target_position.x = center.x;
             self->target_position.y = center.y;
             fn_7100e910fc(reinterpret_cast<UnkMapData*>(world), &self->target_position);
-            g_unk_7172763d58 = false;
+            g_unk_7172763d58 = 0;
         } else {
             const f32 pull = reinterpret_cast<const UnkMapTunable_lb444ec&>(g_tunable_minimap_manager).pull;
             const f32 ease = EaseInOut_lb444ec(1.0f - distance * 0.5f);
             const CVector2D nudge{Sign_lb444ec(offset.x) * 0.1f, Sign_lb444ec(offset.y) * 0.1f};
-            const CVector2D share{offset.x / range + nudge.x, offset.y / range + nudge.y};
-            *stick_x = pull * ease * (1.0f - fabsf(*stick_x)) * Clamp_lb444ec(share.x, -1.0f, 1.0f);
-            *stick_y = pull * ease * (1.0f - fabsf(*stick_y)) * Clamp_lb444ec(share.y, -1.0f, 1.0f);
-            if (!g_unk_7172763d58 && self->id.data == &g_string_pool->empty) {
+            const f32 strength = ease * pull;
+            const CVector2D part = Divided_lb444ec(offset, range);
+            const CVector2D share = part + nudge;
+            *stick_x = (1.0f - fabsf(*stick_x)) * strength * Clamp_lb444ec(share.x, -1.0f, 1.0f);
+            *stick_y = (1.0f - fabsf(*stick_y)) * strength * Clamp_lb444ec(share.y, -1.0f, 1.0f);
+            if (!(g_unk_7172763d58 & 1) && self->id.data == &g_string_pool->empty) {
                 fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f0220), self);
-                g_unk_7172763d58 = true;
+                g_unk_7172763d58 = 1;
             }
         }
     } else {
         self->target.Reset();
-        g_unk_7172763d58 = false;
+        g_unk_7172763d58 = 0;
     }
 }
