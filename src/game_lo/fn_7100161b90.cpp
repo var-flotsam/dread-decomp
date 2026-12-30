@@ -2,19 +2,14 @@
 // up to 16 child objects (each back to their own pool), then swap-removes it from the pool's
 // list of live objects. Null, an empty pool or an object not in the pool do nothing.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkStaticZero_ovb0224.h"
 #include "game/UnkTU170.h"
 #include "game/UnkTU182.h"
 #include "types.h"
 
-struct UnkFlags_7100161b90 {
-    u32 bits;
-    UnkFlags_7100161b90() : bits(0) {}
-    UnkFlags_7100161b90(const UnkFlags_7100161b90& o) : bits(o.bits) {}
-};
-
-inline const UnkFlags_7100161b90& UnkFlagsNone_7100161b90() {
-    static UnkFlags_7100161b90 s_none;
-    return s_none;
+inline const UnkStaticZero_ovb0224& SecondZero_ovb0224() {
+    static UnkStaticZero_ovb0224 s_value asm("g_unk_716e34ae40");
+    return s_value;
 }
 
 struct UnkChild_7100161b90 {
@@ -36,7 +31,7 @@ struct UnkObj_7100161b90 {
     u8 pad_0x1c[4];
     u32 index;
     u32 flags;
-    UnkFlags_7100161b90 field_0x28;
+    u32 field_0x28;
     u32 field_0x2c;
     u32 field_0x30;
     bool field_0x34;
@@ -58,8 +53,6 @@ extern void (*unk_716e29b078)(void* block);        // resets the block at +0x178
 
 struct UnkHeap_71001541a0;
 
-// NON_MATCHING(minor): the child loop's offset counter is compared in 64 bits (32 in the
-// original); otherwise identical.
 void fn_7100161b90(UnkObj_7100161b90* obj) {
     if (!obj)
         return;
@@ -78,7 +71,7 @@ void fn_7100161b90(UnkObj_7100161b90* obj) {
     fn_7100153a88(reinterpret_cast<UnkHeap_71001541a0*>(!(obj->flags & 1) ? unk_716e34ae28 : unk_716e34ae20),
                   obj->buffer);
     obj->buffer = nullptr;
-    for (s32 i = 0; i < 16; ++i) {
+    for (s32 i = 0, remaining = 16; remaining; ++i, --remaining) {
         UnkChild_7100161b90* c = obj->children[i];
         if (!c)
             continue;
@@ -98,7 +91,7 @@ void fn_7100161b90(UnkObj_7100161b90* obj) {
     for (s32 i = 0; i < 16; ++i)
         obj->children[i] = nullptr;
     obj->field_0x18 = 0;
-    obj->field_0x28 = UnkFlagsNone_7100161b90();
+    obj->field_0x28 = SecondZero_ovb0224().value;
     obj->field_0x2c = 0;
     obj->field_0x30 = 0;
     u32 last = --unk_716e2cadf8;
