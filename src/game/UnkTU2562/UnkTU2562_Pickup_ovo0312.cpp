@@ -10,6 +10,7 @@
 #include "base/global/CStrId.h"
 #include "game/CDizzeanSwarmControllerComponent.h"
 #include "game/CLifeComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1102.h"
@@ -121,10 +122,6 @@ struct UnkDropPlayerSub_o0312 {
     u8 pad_0x7f0[0x2d08 - 0x7f0];
     u64 field_0x2d08;
 };
-struct UnkDropPlayer_o0312 {
-    u8 pad_0x0[0x208];
-    UnkDropPlayerSub_o0312* sub;  // 0x208
-};
 struct UnkDropActorSub_o0312 {
     u8 pad_0x0[0x70];
     s32 state;  // 0x70
@@ -146,10 +143,10 @@ struct UnkDropTarget;
 void* fn_71006eb2cc(void* h);
 
 // The object the player's smart object holds, or null.
-static inline void* Holder(UnkDropPlayer_o0312* player) {
+static inline void* Holder(UnkActor* player) {
     if (!player)
         return nullptr;
-    UnkDropPlayerSub_o0312* sub = player->sub;
+    UnkDropPlayerSub_o0312* sub = static_cast<UnkDropPlayerSub_o0312*>(player->field_0x208);
     if (!sub)
         return nullptr;
     UnkDropInfo_o0312* info = sub->info;
@@ -169,7 +166,7 @@ void fn_7100e2e8a4(UnkDroppedItemManager* self_, UnkDroppedItem_e2f9a4* item_, v
     auto* self = reinterpret_cast<UnkDropManager_o0312*>(self_);
     auto* item = reinterpret_cast<UnkDropPickup_o0312*>(item_);
     auto* arg = static_cast<UnkDropActor_o0312*>(arg_);
-    void* holder = Holder(reinterpret_cast<UnkDropPlayer_o0312*>(fn_7100dec788(g_unk_7101d47310)));
+    void* holder = Holder(reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310)));
     if (holder) {
         if (fn_71006eb2cc(holder))
             return;

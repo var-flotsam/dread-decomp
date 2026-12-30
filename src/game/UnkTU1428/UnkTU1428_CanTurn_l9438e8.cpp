@@ -7,6 +7,7 @@
 
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CMovementComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -15,11 +16,6 @@
 struct UnkGroundPlayer_b52;
 struct UnkPlayer;
 
-struct UnkMorphBallOwner_38e8 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
-
 struct UnkMorphBallTarget_38e8 {
     u8 pad_0x0[0x10];
     void* field_0x10;
@@ -27,7 +23,7 @@ struct UnkMorphBallTarget_38e8 {
 
 struct UnkMorphBall_38e8 {
     u8 pad_0x0[0x30];
-    UnkMorphBallOwner_38e8* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x128 - 0x38];
     UnkMorphBallTarget_38e8* field_0x128;
     u8 pad_0x130[0x154 - 0x130];

@@ -21,6 +21,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CBlackboard.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerDef.h"
@@ -111,11 +112,6 @@ struct UnkPlayerSub_b0200 {
     UnkPlayerMode_b0200* mode;  // 0x50
 };
 
-struct UnkPlayerView_b0200 {
-    u8 pad_0x0[0x2b0];
-    UnkPlayerSub_b0200* sub;  // 0x2b0
-};
-
 struct __attribute__((packed)) UnkInputQueue_b0200 {
     u32 count;                // 0x0
     UnkInputEvent_b0200* events;  // 0x4
@@ -148,8 +144,8 @@ void fn_7100e94254(UnkMinimapInput_b0200* self) {
                 held = e.value == 1;
                 break;
             case 0x40:
-                if (UnkPlayerView_b0200* player = reinterpret_cast<UnkPlayerView_b0200*>(fn_7100dec788(g_unk_7101d47310))) {
-                    if (UnkPlayerSub_b0200* sub = player->sub)
+                if (UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))) {
+                    if (UnkPlayerSub_b0200* sub = static_cast<UnkPlayerSub_b0200*>(player->field_0x2b0))
                         held = sub->mode && sub->mode->mode == 2;
                 }
                 break;

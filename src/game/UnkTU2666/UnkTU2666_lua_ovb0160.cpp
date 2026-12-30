@@ -26,6 +26,7 @@
 #include "game/CLandmarkComponent.h"
 #include "game/CLifeComponent.h"
 #include "game/GUI/CAmiiboComposition.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -511,15 +512,10 @@ s32 ResetToDefaultSetup(lua_State* L) {
 }
 }  // namespace lua_bind
 
-struct UnkLuaOwner_b0160 {
-    u8 pad_0x0[0x1b8];
-    UnkLifeValues_b49* field_0x1b8;  // the life component
-};
-
-static inline UnkLuaOwner_b0160* FindById(UnkGameManager* manager, const CStrId& id, u32 flags_value) {
+static inline UnkActor* FindById(UnkGameManager* manager, const CStrId& id, u32 flags_value) {
     u64 key = id.data->Key();
     alignas(8) u32 flags = flags_value;
-    return reinterpret_cast<UnkLuaOwner_b0160*>(fn_7100debbc8(manager, &key, &flags));
+    return reinterpret_cast<UnkActor*>(fn_7100debbc8(manager, &key, &flags));
 }
 
 namespace lua_bind {
@@ -528,13 +524,13 @@ s32 AddLifePctToEntity(lua_State* L) {
     f32 value;
     if (fn_71010c0270(L, "sf", &name, &value)) {
         UnkGameManager* manager = g_unk_7101d47310;
-        UnkLuaOwner_b0160* owner;
+        UnkActor* owner;
         {
             CStrId id(name, true);
             owner = FindById(manager, id, g_unk_71727bebb8);
         }
         if (owner && owner->field_0x1b8)
-            fn_71011603a4(owner->field_0x1b8, value);
+            fn_71011603a4(static_cast<UnkLifeValues_b49*>(owner->field_0x1b8), value);
     }
     return 0;
 }
@@ -544,13 +540,13 @@ s32 RemoveLifePctToEntity(lua_State* L) {
     f32 value;
     if (fn_71010c0270(L, "sf", &name, &value)) {
         UnkGameManager* manager = g_unk_7101d47310;
-        UnkLuaOwner_b0160* owner;
+        UnkActor* owner;
         {
             CStrId id(name, true);
             owner = FindById(manager, id, g_unk_71727bebb8);
         }
         if (owner && owner->field_0x1b8)
-            CLifeComponent_RemoveLifePct(owner->field_0x1b8, value);
+            CLifeComponent_RemoveLifePct(static_cast<UnkLifeValues_b49*>(owner->field_0x1b8), value);
     }
     return 0;
 }
@@ -559,7 +555,7 @@ s32 AddEntityToUpdateInCutscene(lua_State* L) {
     const char* name;
     if (fn_71010c0270(L, "s", &name)) {
         UnkGameManager* manager = g_unk_7101d47310;
-        UnkLuaOwner_b0160* owner;
+        UnkActor* owner;
         {
             CStrId id(name, true);
             owner = FindById(manager, id, g_unk_71727bebb8);
@@ -574,7 +570,7 @@ s32 RemoveEntityToUpdateInCutscene(lua_State* L) {
     const char* name;
     if (fn_71010c0270(L, "s", &name)) {
         UnkGameManager* manager = g_unk_7101d47310;
-        UnkLuaOwner_b0160* owner;
+        UnkActor* owner;
         {
             CStrId id(name, true);
             owner = FindById(manager, id, g_unk_71727bebb8);
@@ -643,11 +639,6 @@ s32 ShowVirtualKeyboard(lua_State* L) {
 struct UnkInventory;
 struct UnkPlayer;
 
-struct UnkLuaPlayer_b0160 {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;  // 0x270
-};
-
 static inline const CGameBBPropID& GetQualifiedId_b0160(UnkPropertyEx<>& item) {
     CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
@@ -657,9 +648,9 @@ static inline const CGameBBPropID& GetQualifiedId_b0160(UnkPropertyEx<>& item) {
 
 namespace lua_bind {
 s32 SwitchSpaceJump(lua_State*) {
-    auto* player = reinterpret_cast<UnkLuaPlayer_b0160*>(fn_7100dec788(g_unk_7101d47310));
-    if (player && player->inventory) {
-        UnkInventory* inventory = player->inventory;
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (player && player->field_0x270) {
+        UnkInventory* inventory = player->field_0x270;
         bool has = fn_71011428bc(inventory, GetQualifiedId_b0160(g_unk_717275a958));
         fn_7101142a28(inventory, GetQualifiedId_b0160(g_unk_717275a958), has ? 0.0f : 1.0f, true, true, true, 0.0f);
     }

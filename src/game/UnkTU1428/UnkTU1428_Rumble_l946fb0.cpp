@@ -5,6 +5,7 @@
 #include <math.h>
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -26,13 +27,6 @@ struct UnkBallState_l946fb0 {
     s32 mode;  // +0x70
 };
 
-struct UnkBallActor_l946fb0 {
-    u8 pad_0x0[0x1b8];
-    UnkBallState_l946fb0* state;  // +0x1b8
-    u8 pad_0x1c0[0x220 - 0x1c0];
-    UnkAnimationComponent* char_class;  // +0x220
-};
-
 struct UnkBallFlags_l946fb0 {
     bool blocked;  // +0x0
     bool field_0x1;
@@ -44,7 +38,7 @@ struct UnkBallFlags_l946fb0 {
 
 struct UnkBallMovement_l946fb0 {
     u8 pad_0x0[0x30];
-    UnkBallActor_l946fb0* actor;  // +0x30
+    UnkActor* actor;  // +0x30
     u8 pad_0x38[0x6e8 - 0x38];
     f32 speed_x;  // +0x6e8
     f32 speed_y;  // +0x6ec
@@ -55,7 +49,7 @@ struct UnkBallMovement_l946fb0 {
 };
 
 void fn_7100946fb0(UnkBallMovement_l946fb0* self) {
-    UnkBallState_l946fb0* state = self->actor->state;
+    UnkBallState_l946fb0* state = static_cast<UnkBallState_l946fb0*>(self->actor->field_0x1b8);
     if (!state || state->mode == 2)
         return;
 
@@ -69,7 +63,7 @@ void fn_7100946fb0(UnkBallMovement_l946fb0* self) {
     }
 
     if (self->kind != 0) {
-        UnkAnimationComponent* char_class = self->actor->char_class;
+        UnkAnimationComponent* char_class = static_cast<UnkAnimationComponent*>(self->actor->field_0x220);
         if (self->timer > 0.0f || (char_class && fn_710117b348(char_class, fn_7100c2a89c())))
             self->kind = 0;
     }

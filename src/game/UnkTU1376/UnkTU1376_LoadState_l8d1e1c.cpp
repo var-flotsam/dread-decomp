@@ -21,6 +21,7 @@
 #include "game/UnkUsableValue_b48.h"
 #include "types.h"
 #include "game/CAbilityShinespark.h"
+#include "game/UnkActor.h"
 
 using base::global::CStrId;
 
@@ -41,11 +42,6 @@ struct base::reflection::UnkFieldTraits<UnkStateTag_l8d1e1c> {
     }
 };
 
-struct UnkDoorAnimOwner_l8d1e1c {
-    u8 pad_0x0[0x220];
-    void* animation;  // 0x220
-};
-
 struct UnkDoorDef_l8d1e1c {
     u8 pad_0x0[0x128];
     bool field_0x128;
@@ -57,7 +53,7 @@ struct UnkDoorDef_l8d1e1c {
 
 struct UnkDoorLife_l8d1e1c {
     u8 pad_0x0[0x30];
-    UnkDoorAnimOwner_l8d1e1c* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x408 - 0x38];
     bool field_0x408;
     u8 pad_0x409[3];
@@ -174,7 +170,7 @@ void fn_71008d1e1c(UnkDoorLife_l8d1e1c* self, CBlackboard* blackboard) {
                 self->flags_b = saved;
             }
             if (self->field_0x418) {
-                if (void* animation = self->owner->animation) {
+                if (void* animation = self->owner->field_0x220) {
                     u64 track = reinterpret_cast<const CStrId*>(GameManagerIdTable().pad_0x1b20)[3].data->Key();
                     UnkSendAction(animation, track, 0xf4061ff25a2163d6, 0, base::global::timeline::AllLayers().bits);
                 }

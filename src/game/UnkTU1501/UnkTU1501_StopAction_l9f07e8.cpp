@@ -4,6 +4,7 @@
 #include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkParams_710032d684.h"
 #include "game/UnkSplitInsertRequest.h"
@@ -17,11 +18,6 @@ static inline UnkParams_710032d684 ParamsFor(const UnkSplitInsertRequest& reques
     params.request = request;
     return params;
 }
-
-struct UnkMoveOwner_l9f07e8 {
-    u8 pad_0x0[0x220];
-    UnkStruct_7101176ea8* animation;  // 0x220
-};
 
 struct UnkMoveState_l9f07e8 {
     u8 pad_0x0[0x10];
@@ -40,7 +36,7 @@ struct UnkMoveMachine_l9f07e8 {
 
 struct UnkSamusMovement_l9f07e8 {
     u8 pad_0x0[0x30];
-    UnkMoveOwner_l9f07e8* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x2cf8 - 0x38];
     UnkMoveMachine_l9f07e8 machine;  // 0x2cf8
 };
@@ -53,8 +49,9 @@ void fn_71009f07e8(UnkSamusMovement_l9f07e8* self) {
     request.insertFlags.bits |= 2;
     UnkMoveState_l9f07e8* state = self->machine.current;
     if (state && state->id == 2) {
-        CAnimationComponent_SendActionRequestRecordToTrack(
-            self->owner->animation, reinterpret_cast<const UnkRequest_7101176ea8*>(&request), 0xf4061ff25a2163d6);
+        CAnimationComponent_SendActionRequestRecordToTrack(static_cast<UnkStruct_7101176ea8*>(self->owner->field_0x220),
+                                                           reinterpret_cast<const UnkRequest_7101176ea8*>(&request),
+                                                           0xf4061ff25a2163d6);
     } else {
         self->machine.Request(ParamsFor(request));
     }

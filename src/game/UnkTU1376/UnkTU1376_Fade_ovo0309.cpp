@@ -12,6 +12,7 @@
 #include "types.h"
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 
 using base::color::CColor4F;
@@ -22,12 +23,6 @@ struct UnkDoorLifeA5_b61;
 struct UnkGameManagerIdKey_b0251 {
     u8 pad_0x0[0x30];
     u64 id;
-};
-
-struct UnkDoorOwner3_b0251 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;
-    UnkDoorHolder_b0251* holder;
 };
 
 struct UnkDoorState_b0251_UnkTU1376_Fade_ovo0309 {
@@ -43,7 +38,7 @@ struct UnkDoorMachine_b0251_UnkTU1376_Fade_ovo0309 {
 
 struct UnkDoor_b0251 {
     u8 pad_0x0[0x30];
-    UnkDoorOwner3_b0251* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x41c - 0x38];
     u8 field_0x41c;
     u8 pad_0x41d[3];
@@ -68,7 +63,7 @@ void fn_71008d387c(UnkDoor_b0251* self, f32 dt) {
     self->field_0x63c = t;
     if (!(t < 0.0f))
         return;
-    UnkDoorGfx_b0251* gfx = self->owner->holder->gfx;
+    UnkDoorGfx_b0251* gfx = static_cast<UnkDoorHolder_b0251*>(self->owner->field_0x228)->gfx;
     CColor4F colour(1.0f, 1.0f, 1.0f, 1.0f);
     f32 level;
     if (self->field_0xa10 != 0xffffffff) {
@@ -82,7 +77,8 @@ void fn_71008d387c(UnkDoor_b0251* self, f32 dt) {
         goto reset;
     if (!(d + -0.001f <= 0.0f))
         goto reset;
-    if (!fn_710117ae38(self->owner->animation, reinterpret_cast<UnkGameManagerIdKey_b0251*>(GameManagerIdTable().field_0xb10.data)->id, false))
+    if (!fn_710117ae38(static_cast<UnkAnimationComponent*>(self->owner->field_0x220),
+                       reinterpret_cast<UnkGameManagerIdKey_b0251*>(GameManagerIdTable().field_0xb10.data)->id, false))
         goto reset;
     {
         const u32 mask = 0x08000400;
