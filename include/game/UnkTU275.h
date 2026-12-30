@@ -120,5 +120,5 @@ struct UnkSceneObjectSub;
 struct UnkSceneSpan;
 // Fills buffer `index` of the model with the vertices, their colours and texture
 // coordinates, and the indices (none for a strip). Not defined by hand.
-void fn_71001bf158(UnkSceneObjectSub* model, u32 index, u32 primitive, const UnkSceneSpan& vertices,
+bool fn_71001bf158(UnkSceneObjectSub* model, u32 index, u32 primitive, const UnkSceneSpan& vertices,
                    const UnkSceneSpan& colors, const UnkSceneSpan& texcoords, const UnkSceneSpan& indices);

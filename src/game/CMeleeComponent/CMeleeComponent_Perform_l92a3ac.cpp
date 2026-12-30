@@ -34,6 +34,12 @@ UnkGrabRequest_ovb0057* CGrabComponent_FindRequestAcceptingActor(UnkGrabComponen
                                                                  UnkGrabActor_ovb0057* other);
 void CGrabComponent_SetTarget(UnkGrabComponent_ovb0057* self, UnkWeakTarget* target);
 char* fn_7100861048(char* p0);
+// CAnimationComponent_SendActionToTrack with the types its arguments have (UnkReflStatics.h declares it with untyped
+// pointers): the flags and the layers travel by value, through memory.
+bool SendActionToTrack_l92a3ac(
+    UnkAnimationComponent* self, u64 action, u64 track, UnkFlags_7101176ea8 flags, const ActionBlendTime& blend,
+    const AnimTimeRef& start,
+    UnkFlags_7101176ea8 layers) asm("_Z37CAnimationComponent_SendActionToTrackPvmmPN4base10reflection16UnkReflTypeIdArgEPKvS5_S3_");
 
 struct UnkBossAI_l92a3ac : base::reflection::ReflectedObject {
     u8 pad_0x8[0x19b - 0x8];
@@ -107,8 +113,16 @@ struct UnkLife_l92a3ac {
 // The hash of the main track's name.
 static const u64 kMainTrack_l92a3ac = 0xf4061ff25a2163d6;
 
+static inline const CCharClassMeleeSuccessBigAIActionTrack* BigTrack(const UnkTrackQuery& query) {
+    return static_cast<const CCharClassMeleeSuccessBigAIActionTrack*>(query.result);
+}
+
 static inline const CCharClassMeleeSuccessActionTrack* MeleeTrack(const UnkTrackQuery& query) {
     return static_cast<const CCharClassMeleeSuccessActionTrack*>(query.result);
+}
+
+static inline bool HasTrack(const UnkTrackQuery& query) {
+    return query.result != nullptr;
 }
 
 bool fn_710092a3ac(UnkMelee_l92a3ac* self, UnkActor* actor) {
@@ -142,30 +156,26 @@ bool fn_710092a3ac(UnkMelee_l92a3ac* self, UnkActor* actor) {
     if (animation) {
         fn_710117b08c(animation, &meleeQuery);
         fn_710117b08c(animation, &bigQuery);
-        const CCharClassMeleeSuccessBigAIActionTrack* big =
-            static_cast<const CCharClassMeleeSuccessBigAIActionTrack*>(bigQuery.result);
-        bool maintain = MeleeTrack(meleeQuery) && MeleeTrack(meleeQuery)->bMaintainFrame;
-        if (flag && big)
-            maintain = big->bMaintainFrame;
-        AnimTimeRef start = g_anim_time_ref_start;
-        if (maintain)
-            start = g_anim_time_ref_from_playing_frames;
-        if (big && flag) {
-            const u64 action = big->sAction.data->Key();
-            UnkSendAction(animation, action, kMainTrack_l92a3ac, 1, g_action_blend_time_default, start, AllLayers().bits);
-        } else if (MeleeTrack(meleeQuery)) {
-            const u64 action = MeleeTrack(meleeQuery)->sAction.data->Key();
-            UnkSendAction(animation, action, kMainTrack_l92a3ac, 1, g_action_blend_time_default, start, AllLayers().bits);
+        bool maintain = false;
+        if (flag && HasTrack(bigQuery))
+            maintain = BigTrack(bigQuery)->bMaintainFrame;
+        else if (HasTrack(meleeQuery))
+            maintain = MeleeTrack(meleeQuery)->bMaintainFrame;
+        const AnimTimeRef start = maintain ? g_anim_time_ref_from_playing_frames : g_anim_time_ref_start;
+        if (flag && HasTrack(bigQuery)) {
+            SendActionToTrack_l92a3ac(animation, BigTrack(bigQuery)->sAction.data->Key(), kMainTrack_l92a3ac, 1,
+                                      g_action_blend_time_default, start, AllLayers().bits);
+        } else if (HasTrack(meleeQuery)) {
+            SendActionToTrack_l92a3ac(animation, MeleeTrack(meleeQuery)->sAction.data->Key(), kMainTrack_l92a3ac, 1,
+                                      g_action_blend_time_default, start, AllLayers().bits);
         } else {
             UnkOwnerPart_l92a3ac* shield = static_cast<UnkOwnerPart_l92a3ac*>(self->owner->field_0x208);
             if (shield && fn_71009e12d0(shield)) {
-                const u64 action = TableIds().field_0x968.data->Key();
-                UnkSendAction(animation, action, kMainTrack_l92a3ac, 1, g_action_blend_time_default, start,
-                              AllLayers().bits);
+                SendActionToTrack_l92a3ac(animation, TableIds().field_0x968.data->Key(), kMainTrack_l92a3ac, 1,
+                                          g_action_blend_time_default, start, AllLayers().bits);
             } else if (!shield->field_0xf9) {
-                const u64 action = TableIds().field_0x948.data->Key();
-                UnkSendAction(animation, action, kMainTrack_l92a3ac, 1, g_action_blend_time_default, start,
-                              AllLayers().bits);
+                SendActionToTrack_l92a3ac(animation, TableIds().field_0x948.data->Key(), kMainTrack_l92a3ac, 1,
+                                          g_action_blend_time_default, start, AllLayers().bits);
             }
         }
     }

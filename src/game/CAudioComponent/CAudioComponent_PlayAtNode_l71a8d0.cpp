@@ -37,7 +37,8 @@ UnkHandle fn_7100d7c68c(UnkEntityWithSound* self, void* a, void* b, bool c, bool
 void fn_710010602c(UnkSound* sound, u32 value);
 bool fn_7101053a74(void* effects);
 s32 fn_71011735b8(void* model);                              // the model's default node, or -1
-const CStrId& fn_7101173584(void* model, s32 node);  // a node's name
+struct UnkFlagTarget;
+const CStrId* fn_7101173584(UnkFlagTarget* target, u32 index);  // a node's name
 
 // The sub-area manager: its state, and the counts of its request arrays.
 struct UnkSubAreaManager_l71a8d0 {
@@ -64,22 +65,12 @@ struct UnkSubAreaManager_l71a8d0 {
 static_assert(__builtin_offsetof(UnkSubAreaManager_l71a8d0, count_0x228) == 0x228, "layout");
 
 static inline UnkSubAreaManager_l71a8d0* SubAreaManager_l71a8d0() {
-    void* manager = g_unk_7101d47360;
-    if (!manager) {
-        manager = AllocateObject(0xae8, 0x3f);
-        fn_7100ee1f34(manager);
-        g_unk_7101d47360 = static_cast<UnkManager*>(manager);
-    }
-    return static_cast<UnkSubAreaManager_l71a8d0*>(manager);
-}
-
-// Whether the sub-area manager is in its second state with requests left.
-static inline bool IsLoadingSubAreas() {
-    if (SubAreaManager_l71a8d0()->state == 1)
-        return false;
-    if (SubAreaManager_l71a8d0()->state != 2)
-        return false;
-    return SubAreaManager_l71a8d0()->HasRequests();
+    if (g_unk_7101d47360)
+        return reinterpret_cast<UnkSubAreaManager_l71a8d0*>(g_unk_7101d47360);
+    void* manager = AllocateObject(0xae8, 0x3f);
+    fn_7100ee1f34(manager);
+    g_unk_7101d47360 = static_cast<UnkManager*>(manager);
+    return reinterpret_cast<UnkSubAreaManager_l71a8d0*>(g_unk_7101d47360);
 }
 
 // The id table's entry at +0x2128.
@@ -142,7 +133,6 @@ struct UnkAudio_l71a8d0 {
 static_assert(__builtin_offsetof(UnkAudio_l71a8d0, listener) == 0xc4, "layout");
 static_assert(__builtin_offsetof(UnkAudio_l71a8d0, levels) == 0x118, "layout");
 
-
 base::snd::SoundHandle fn_710071a8d0(UnkEntitySoundComponent* component, void* params, void* node_name, bool a, bool b,
                                      bool c) {
     UnkAudio_l71a8d0* self = reinterpret_cast<UnkAudio_l71a8d0*>(component);
@@ -164,7 +154,9 @@ base::snd::SoundHandle fn_710071a8d0(UnkEntitySoundComponent* component, void* p
     bool is_player = self->owner == reinterpret_cast<UnkSoundOwner_l71a8d0*>(player);
     bool is_second = self->owner == second;
     const bool is_local = is_player || is_second;
-    if (fn_7101053a0c(effects) && !fn_7101053a74(effects) && IsLoadingSubAreas() && !door && !request->keep_slot)
+    // Not while the sub-area manager is in its second state with requests left.
+    if (fn_7101053a0c(effects) && !fn_7101053a74(effects) && SubAreaManager_l71a8d0()->state != 1 &&
+        SubAreaManager_l71a8d0()->state == 2 && SubAreaManager_l71a8d0()->HasRequests() && !door && !request->keep_slot)
         return g_unk_7108b6c460;
     if (!is_local && fn_7100df5c94(g_unk_7101d47310) && self->owner != second)
         return g_unk_7108b6c460;
@@ -201,7 +193,7 @@ base::snd::SoundHandle fn_710071a8d0(UnkEntitySoundComponent* component, void* p
             if (model) {
                 s32 index = fn_71011735b8(model);
                 if (index != -1) {
-                    node = fn_7101173584(model, index);
+                    node = *fn_7101173584(static_cast<UnkFlagTarget*>(model), index);
                     u64 key = node.data->Key();
                     fn_710117364c(model, &key, reinterpret_cast<UnkGrappleAnswer_b50*>(&pos));
                 }
@@ -257,4 +249,5 @@ base::snd::SoundHandle fn_710071a8d0(UnkEntitySoundComponent* component, void* p
     entry->volume = volume;
     return handle;
 }
+
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
