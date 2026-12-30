@@ -82,28 +82,18 @@ struct UnkTileColors_lea10f0 {
     UnkMinimapVec3 highlight_broken;  // 0x9c
 };
 
-// The icon of a kind of tile, by what breaks it.
+// The icons of the kinds of tile that have one, from kind 1 on, by what breaks them.
+static const CStrId* const s_kind_icons_lea10f0[9] asm("g_unk_7101ca9f28") = {
+    &g_unk_71727c80b0, &g_unk_71727c80b8, &g_unk_71727c80c0, &g_unk_71727c80c8, &g_unk_71727c80d0,
+    &g_unk_71727c80d8, &g_unk_71727c80e0, &g_empty_str_id,   &g_unk_71727c80e8,
+};
+
+// The icon of a kind of tile: the empty id for a kind that has none.
 static inline const CStrId& TileIconKind(u32 kind) {
-    switch (kind) {
-    case 1:
-        return g_unk_71727c80b0;
-    case 2:
-        return g_unk_71727c80b8;
-    case 3:
-        return g_unk_71727c80c0;
-    case 4:
-        return g_unk_71727c80c8;
-    case 5:
-        return g_unk_71727c80d0;
-    case 6:
-        return g_unk_71727c80d8;
-    case 7:
-        return g_unk_71727c80e0;
-    case 9:
-        return g_unk_71727c80e8;
-    default:
-        return g_empty_str_id;
-    }
+    const s32 index = kind - 1;
+    if (static_cast<u32>(index) <= 8)
+        return *s_kind_icons_lea10f0[index];
+    return g_empty_str_id;
 }
 
 inline bool Overlaps(const UnkMinimapRect& view, const UnkMinimapRect& box) {

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7101087650,700,drafts/game/UnkTU2666/UnkTU2666_SendBag_l087650.cpp,match,100.0,0,anyu1220,matches byte-identical only through a local wrapper marked EXPERIMENT; kept as a draft; CCameraComponent.h untouched

@@ -5425,7 +5425,7 @@ address,size,name,name_source,subsystem,status
 0x71004e06a8,112,fn_71004e06a8,unknown,game/components?,O
 0x71004e0718,260,fn_71004e0718,unknown,game/components?,O
 0x71004e081c,272,CDaivoSwarmControllerComponent_StartGroupColorFadesOverTimeAlive,inferred,game/components?,O
-0x71004e092c,1968,fn_71004e092c,unknown,game/components?,U
+0x71004e092c,1968,fn_71004e092c,unknown,game/components?,O
 0x71004e10dc,204,fn_71004e10dc,unknown,game/components?,O
 0x71004e11a8,24,fn_71004e11a8,unknown,game/components?,O
 0x71004e11c0,2748,fn_71004e11c0,unknown,game/components?,m

@@ -23,4 +23,3 @@ bool fn_71011e3b24(UnkHud_2950* hud, UnkLifeChange_l1e3b24 change);
 void fn_71011e7700(base::global::CRntVector<UnkHudOwnedPtr>* self, UnkHudOwnedPtr* value);
 extern void* g_unk_7101cb6040[];
 UnkAeionIdList_ovb0017& fn_71011df1b0();
-extern __attribute__((visibility("hidden"))) UnkAeionIdList_ovb0017 g_unk_7172a10040;
