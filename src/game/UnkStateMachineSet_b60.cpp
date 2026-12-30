@@ -16,6 +16,7 @@
 #include "game/CComponent.h"
 #include "game/CGunComponent.h"
 #include "game/CHydrogigaPolypsAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkSmMachine_b60.h"
 #include "game/UnkSmOther_b60.h"
 #include "game/UnkSmOwner_b60.h"
@@ -150,14 +151,9 @@ void fn_71007f97ec(UnkFrozenSm_b60* self) {
     RequestState_b60<4, 5>(&self->machine, 1);
 }
 
-struct UnkLauncherOwner_b60 {
-    u8 pad_0x0[0x2a0];
-    void* field_0x2a0;
-};
-
 struct UnkLauncherSm_b60 {
     u8 pad_0x0[0x30];
-    UnkLauncherOwner_b60* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x40 - 0x38];
     u8 field_0x40[0x10];
     u8 pad_0x50[0x208 - 0x50];

@@ -197,11 +197,6 @@ static inline bool HasKey_l7dacbc(char* key) {
     return fn_7100e039e4(reinterpret_cast<UnkMapOwner*>(g_unk_7101d47310), reinterpret_cast<UnkKeyObject* const*>(key));
 }
 
-struct UnkPlayerInput_ovb0259 {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* field_0x1d8;
-};
-
 struct UnkShake_ovb0259 {
     u8 pad_0x0[0x60];
     f32 field_0x60;
@@ -235,8 +230,8 @@ void UpdateCountdownCameraShake(UnkCountDown_ovb0259* self) {
     f32 v = fn_7100076020(clamped, t->curve_0x48.Text());
     f32 value = LerpClamped(t->field_0x3c, t->field_0x40, v);
     if (self->elapsed > t->total) {
-        UnkPlayerInput_ovb0259* player = reinterpret_cast<UnkPlayerInput_ovb0259*>(fn_7100dec788(g_unk_7101d47310));
-        if (player && player->field_0x1d8 && fn_710087238c(player->field_0x1d8))
+        UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+        if (player && player->field_0x1d8 && fn_710087238c(static_cast<UnkInputComponent*>(player->field_0x1d8)))
             goto done;
         if (fn_7100eef674(Manager()))
             goto done;

@@ -14,6 +14,7 @@
 #include "game/GUI/CPopUpComposition.h"
 #include "game/GUI/UnkAeionIdList_ovb0017.h"
 #include "game/GUI/UnkHudOwnedPtr.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -78,13 +79,9 @@ struct UnkPlayerComponents_ovb0017 {
     u8 unk_0x0[0xe8];
     UnkSpecialEnergyHolder_ovb0017* special_energy;
 };
-struct UnkPlayerView_ovb0017 {
-    u8 unk_0x0[0x2e0];
-    UnkPlayerComponents_ovb0017* components;
-};
-
 static inline UnkPlayerComponents_ovb0017* PlayerComponents() {
-    return reinterpret_cast<UnkPlayerView_ovb0017*>(fn_7100dec788(g_unk_7101d47310))->components;
+    return static_cast<UnkPlayerComponents_ovb0017*>(
+        reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))->field_0x2e0);
 }
 
 static inline UnkSpecialEnergy_ovb0017* PlayerSpecialEnergy() {

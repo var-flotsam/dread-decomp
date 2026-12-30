@@ -8,6 +8,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/CFrozenComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkGameManager.h"
 #include "game_s2/WeakHandle.h"
@@ -76,14 +77,6 @@ struct UnkVulkranMovement_l6dbd50 {
     u8 inverted;  // 0xa0c
 };
 
-struct UnkVulkranOwner_l6dbd50 {
-    u8 pad_0x0[0x218];
-    UnkVulkranMovement_l6dbd50* movement;  // 0x218
-    UnkTakumakuComponent* animation;       // 0x220
-    u8 pad_0x228[0x2c8 - 0x228];
-    void* frozen;  // 0x2c8
-};
-
 struct UnkVulkranTuning_l6dbd50 {
     u8 pad_0x0[0x50c];
     f32 min_time;  // 0x50c
@@ -96,7 +89,7 @@ struct UnkVulkranStep_l6dbd50 {
 
 struct UnkVulkranAI_l6dbd50 {
     u8 pad_0x0[0x30];
-    UnkVulkranOwner_l6dbd50* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x121e - 0x38];
     bool field_0x121e;
     u8 pad_0x121f[0x14699 - 0x121f];
@@ -120,7 +113,9 @@ struct UnkVulkranAI_l6dbd50 {
     UnkVulkranRefList_l6dbd50 first;   // 0x14738
     UnkVulkranRefList_l6dbd50 second;  // 0x14760
 
-    u32 IsInState0xb() const { return owner->animation ? fn_7101178e6c(owner->animation, 0xb) : 0; }
+    u32 IsInState0xb() const {
+        return owner->field_0x220 ? fn_7101178e6c(static_cast<UnkTakumakuComponent*>(owner->field_0x220), 0xb) : 0;
+    }
 };
 static_assert(__builtin_offsetof(UnkVulkranAI_l6dbd50, tuning) == 0x146c8, "layout");
 static_assert(__builtin_offsetof(UnkVulkranAI_l6dbd50, steps) == 0x146e8, "layout");
@@ -148,7 +143,8 @@ void fn_71006dbd50(UnkVulkranAI_l6dbd50* self, f32 dt) {
     if (was_active != self->IsInState0xb()) {
         f32 min = -1.0f;
         f32 max = -1.0f;
-        if (self->owner->animation && self->use_steps && fn_7101178e6c(self->owner->animation, 0xb)) {
+        if (self->owner->field_0x220 && self->use_steps &&
+            fn_7101178e6c(static_cast<UnkTakumakuComponent*>(self->owner->field_0x220), 0xb)) {
             min = self->random_min;
             max = self->random_max;
             u32 last = self->step_count - 1;
@@ -162,7 +158,7 @@ void fn_71006dbd50(UnkVulkranAI_l6dbd50* self, f32 dt) {
         self->random_value = Lerp(min, max, Random01());
     }
 
-    if (UnkVulkranMovement_l6dbd50* movement = self->owner->movement) {
+    if (UnkVulkranMovement_l6dbd50* movement = static_cast<UnkVulkranMovement_l6dbd50*>(self->owner->field_0x218)) {
         if (fn_71010cc3a4(movement) == 1)
             self->turned = (movement->inverted != 0) ^ (movement->turned != 0);
         else
@@ -171,8 +167,8 @@ void fn_71006dbd50(UnkVulkranAI_l6dbd50* self, f32 dt) {
 
     fn_71006dc258(reinterpret_cast<UnkVulkranAI_l6dc258*>(self), dt);
 
-    void* frozen = self->owner->frozen;
-    UnkVulkranMovement_l6dbd50* movement = self->owner->movement;
+    void* frozen = self->owner->field_0x2c8;
+    UnkVulkranMovement_l6dbd50* movement = static_cast<UnkVulkranMovement_l6dbd50*>(self->owner->field_0x218);
     if (self->field_0x121e && !self->field_0x14699) {
         self->timer = std::fmax(self->tuning->min_time, self->timer);
     } else {

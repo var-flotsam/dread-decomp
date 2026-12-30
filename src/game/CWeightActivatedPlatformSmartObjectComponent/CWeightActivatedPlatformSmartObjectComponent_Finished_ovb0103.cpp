@@ -11,6 +11,7 @@
 #include "game/CElectricReactionComponent.h"
 #include "game/CScenario.h"
 #include "game/CWeightActivatedPlatformSmartObjectComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSlots.h"
 #include "game/UnkSmMachine_b61.h"
@@ -106,14 +107,9 @@ struct UnkPlatformSlotsComp_ovb0103 {
     u8 pad_0x0[0x50];
     UnkPlatformSlotsOwner_ovb0103* owner;
 };
-struct UnkPlatformEntity_ovb0103 {
-    u8 pad_0x0[0x228];
-    UnkPlatformSlotsComp_ovb0103* slots;
-};
-
 struct UnkPlatform_ovb0103 {
     u8 pad_0x0[0x30];
-    UnkPlatformEntity_ovb0103* entity;
+    UnkActor* entity;
     u8 pad_0x38[0x68 - 0x38];
     CStrId field_0x68;
     u8 pad_0x70[0xb0 - 0x70];

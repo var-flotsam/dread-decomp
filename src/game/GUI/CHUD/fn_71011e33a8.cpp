@@ -5,6 +5,7 @@
 
 #include "base/global/CRntVector.h"
 #include "game/GUI/CHUD.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
@@ -44,11 +45,6 @@ struct UnkCounts_33a8 {
     f32 field_0x54;
 };
 
-struct UnkPlayerView_33a8 {
-    u8 pad_0x0[0x1c0];
-    UnkCounts_33a8* counts;  // 0x1c0
-};
-
 struct UnkHud_33a8 {
     u8 pad_0x0[0x340];
     base::global::CRntVector<UnkHudOwnedPtr> animations;  // 0x340
@@ -86,8 +82,8 @@ struct UnkHudCountAnim_33a8 : UnkHudAnim_33a8 {
 };
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_71011e33a8(UnkHud_33a8* self, f32 time) {
-    UnkPlayerView_33a8* player = reinterpret_cast<UnkPlayerView_33a8*>(fn_7100dec788(g_unk_7101d47310));
-    UnkCounts_33a8* counts = player->counts;
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    UnkCounts_33a8* counts = reinterpret_cast<UnkCounts_33a8*>(player->field_0x1c0);
     if (!counts)
         return;
     s32 from = (s32)roundf(counts->field_0x54);

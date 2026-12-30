@@ -4,18 +4,14 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkYamplotXBiteOwner_b57a4 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
-
 struct UnkYamplotXBite_b57a4 {
     u8 pad_0x0[0x8];
-    UnkYamplotXBiteOwner_b57a4* owner;
+    UnkActor* owner;
 };
 
 CStrId CYamplotXBiteAttack_GetDistanceSuffixedName(UnkYamplotXBite_b57a4* self);

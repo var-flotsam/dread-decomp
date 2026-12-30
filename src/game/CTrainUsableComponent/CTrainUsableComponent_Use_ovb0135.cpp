@@ -7,6 +7,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CBossAIComponent.h"
 #include "game/CInputComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -41,19 +42,9 @@ struct UnkTrainIds_ovb0135 {
 extern __attribute__((visibility("hidden"))) UnkTrainIds_ovb0135* g_unk_7172752d38;
 extern __attribute__((visibility("hidden"))) char g_unk_7172752d30[];
 
-struct UnkTrainOwner_ovb0135 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct UnkTrainUsable_ovb0135 {
     u8 pad_0x0[0x30];
-    UnkTrainOwner_ovb0135* owner;  // 0x30
-};
-
-struct UnkTrainPlayer_ovb0135 {
-    u8 pad_0x0[0x1d8];
-    struct UnkInputComponent* input;  // 0x1d8
+    UnkActor* owner;  // 0x30
 };
 
 struct UnkPlayer;
@@ -62,13 +53,13 @@ void fn_7100e015b8(UnkGameManager* manager);
 
 void fn_7100a99ba4(UnkTrainUsable_ovb0135* self) {
     fn_7100aa23d4(reinterpret_cast<UnkUsableComponent2_A6_b62*>(self));
-    UnkAnimationComponent* animation = self->owner->animation;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (animation && fn_710117ae38(animation, g_unk_7172752d38->animation, false)) {
         fn_7100fd7b44(static_cast<UnkMusicMgr_b0019*>(MusicManager()), UnkMask(0xc),
                       Flipped(UnkMaskOf<UnkMusicMaskTag>::All(), 0x100), 1.5f);
         fn_7100e015b8(g_unk_7101d47310);
     }
-    UnkTrainPlayer_ovb0135* player = reinterpret_cast<UnkTrainPlayer_ovb0135*>(fn_7100dec788(g_unk_7101d47310));
-    if (player && player->input)
-        fn_7100872460(player->input, true, false, g_unk_7172752d30);
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (player && static_cast<struct UnkInputComponent*>(player->field_0x1d8))
+        fn_7100872460(static_cast<struct UnkInputComponent*>(player->field_0x1d8), true, false, g_unk_7172752d30);
 }

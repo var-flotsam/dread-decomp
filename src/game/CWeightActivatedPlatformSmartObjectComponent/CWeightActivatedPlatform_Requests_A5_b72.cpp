@@ -7,6 +7,7 @@
 #include "game/CElectricReactionComponent.h"
 #include "game/CSmartObjectComponent.h"
 #include "game/CWeightActivatedPlatformSmartObjectComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSmMachine_b61.h"
 #include "game/UnkTU2553.h"
@@ -151,10 +152,6 @@ struct UnkPlatformAbility_A5_b72 {
     u8 pad_0x28[0xb4 - 0x28];
     s32 state;
 };
-struct UnkPlatformPlayer_A5_b72 {
-    u8 pad_0x0[0x2e0];
-    UnkAbilitySet* abilities;
-};
 struct UnkPlatformTimed_A5_b72 {
     u8 pad_0x0[0x148];
     f32 limit;
@@ -164,11 +161,11 @@ struct UnkPlatformTimed_A5_b72 {
 };
 
 static inline bool PlayerHolds_A5_b72() {
-    auto* player = reinterpret_cast<UnkPlatformPlayer_A5_b72*>(fn_7100dec788(g_unk_7101d47310));
-    if (!player || !player->abilities)
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (!player || !player->field_0x2e0)
         return false;
-    auto* ability =
-        reinterpret_cast<UnkPlatformAbility_A5_b72*>(fn_71003013ec(player->abilities, fn_7100327d14()));
+    auto* ability = reinterpret_cast<UnkPlatformAbility_A5_b72*>(
+        fn_71003013ec(static_cast<UnkAbilitySet*>(player->field_0x2e0), fn_7100327d14()));
     if (!ability)
         return false;
     s32 state = ability->state;

@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU395.h"
 #include "reflected/CCharClassIgnoreAttackTrack.h"
@@ -26,11 +27,6 @@ struct UnkPattern_l6dc528 {
 };
 static_assert(sizeof(UnkPattern_l6dc528) == 0x48, "layout");
 
-struct UnkOwner_l6dc528 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 // The aim and spit state (the object fn_71006dd8a4 reads its aim table from).
 struct UnkSpit_l6dc528 {
     u8 pad_0x0[0x14];
@@ -45,7 +41,7 @@ static_assert(__builtin_offsetof(UnkSpit_l6dc528, pattern) == 0x20, "layout");
 
 struct UnkVulkranAI_l6dc528 {
     u8 pad_0x0[0x30];
-    UnkOwner_l6dc528* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x146c8 - 0x38];
     UnkSpit_l6dc528 spit;  // 0x146c8
 };
@@ -67,7 +63,7 @@ bool fn_71006ddafc(UnkVulkranAI_l6ddafc* self, f32 speed, f32 angle, f32 field_0
 static inline void Fire(UnkVulkranAI_l6dc528* self, UnkSpit_l6dc528& spit, f32 delta_time) {
     if (!spit.enabled)
         return;
-    UnkAnimationComponent* animation = self->owner->animation;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!animation || !spit.spitting || fn_710117b348(animation, CCharClassIgnoreAttackTrack::refl_GetClass()))
         return;
     if (!(spit.timer > -0.001f))
@@ -94,7 +90,7 @@ static inline void Fire(UnkVulkranAI_l6dc528* self, UnkSpit_l6dc528& spit, f32 d
         if (fn_71006ddafc(reinterpret_cast<UnkVulkranAI_l6ddafc*>(self), value, angle, scale, &ball)) {
             f32 min = -1.0f;
             f32 max = -1.0f;
-            UnkAnimationComponent* current = self->owner->animation;
+            UnkAnimationComponent* current = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
             if (current && spit.spitting && fn_7101178e6c(reinterpret_cast<UnkTakumakuComponent*>(current), 0xb)) {
                 u32 last = spit.pattern.entries.list.count - 1;
                 u32 i = spit.index < last ? spit.index : last;

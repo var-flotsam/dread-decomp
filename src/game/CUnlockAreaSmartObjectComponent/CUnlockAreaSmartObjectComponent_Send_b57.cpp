@@ -12,6 +12,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CInputComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
@@ -30,26 +31,14 @@ extern __attribute__((visibility("hidden"))) char g_unk_71727430f0[];
 struct UnkUnlockAreaComp_b57;
 void fn_710093fa80(UnkUnlockAreaComp_b57* self, s32 mode, bool a, bool b);
 
-struct UnkUnlockAreaPlayer_b57 {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* input;
-    u8 pad_0x1e0[0x10];
-    base::reflection::ReflectedObject* field_0x1f0;
-};
-
 struct UnkUnlockAreaId_b57 {
     u8 pad_0x0[0x30];
     u64 hash;
 };
 
-struct UnkUnlockAreaOwner_b57 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
-
 struct UnkUnlockAreaSmartObject_b57 {
     u8 pad_0x0[0x30];
-    UnkUnlockAreaOwner_b57* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x38];
     UnkUnlockAreaId_b57* field_0x70;
     u8 pad_0x78[0x148 - 0x78];
@@ -58,7 +47,7 @@ struct UnkUnlockAreaSmartObject_b57 {
 };
 
 void fn_7100a0782c(UnkUnlockAreaSmartObject_b57* self) {
-    auto* player = reinterpret_cast<UnkUnlockAreaPlayer_b57*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (player) {
         if (void* target = self->owner->field_0x220) {
             u64 hash = self->field_0x70->hash;
@@ -69,12 +58,13 @@ void fn_7100a0782c(UnkUnlockAreaSmartObject_b57* self) {
             CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                           &g_anim_time_ref_start, &mask);
         }
-        if (player->input) {
+        if (player->field_0x1d8) {
             f32 time = reinterpret_cast<UnkUnlockAreaTunable_b57*>(&g_tunable_unlock_area_smart_object_component)->field_0x24;
-            fn_71008724b4(time, player->input, g_unk_71727430f0, false);
+            fn_71008724b4(time, static_cast<UnkInputComponent*>(player->field_0x1d8), g_unk_71727430f0, false);
             self->field_0x150 = false;
         }
-        if (base::reflection::ReflectedObject* comp = player->field_0x1f0) {
+        if (base::reflection::ReflectedObject* comp =
+                static_cast<base::reflection::ReflectedObject*>(player->field_0x1f0)) {
             if (fn_710009d50c(comp->refl_GetDynamicClass(), fn_710093b204()))
                 fn_710093fa80(reinterpret_cast<UnkUnlockAreaComp_b57*>(comp), 1, true, true);
         }

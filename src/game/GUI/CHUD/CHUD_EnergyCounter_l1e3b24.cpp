@@ -11,6 +11,7 @@
 #include "game/GUI/CHUD.h"
 #include "game/GUI/CLabel.h"
 #include "game/GUI/UnkListLink_l200790.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2553.h"
@@ -77,11 +78,6 @@ struct UnkPlayerLife_l1e3b24 {
 };
 static_assert(__builtin_offsetof(UnkPlayerLife_l1e3b24, tank_size) == 0x30c, "UnkPlayerLife_l1e3b24 layout");
 
-struct UnkPlayer_l1e3b24 {
-    u8 pad_0x0[0x1c0];
-    UnkPlayerLife_l1e3b24* life;  // 0x1c0
-};
-
 template <class T>
 static inline T* Target(UnkHudRef_l1e3b24<T>* ref) {
     return ref ? ref->target : nullptr;
@@ -125,7 +121,8 @@ bool fn_71011e3b24(UnkHud_2950* hud, UnkLifeChange_l1e3b24 change) {
             return false;
     }
 
-    UnkPlayerLife_l1e3b24* life = reinterpret_cast<UnkPlayer_l1e3b24*>(fn_7100dec788(g_unk_7101d47310))->life;
+    UnkPlayerLife_l1e3b24* life = reinterpret_cast<UnkPlayerLife_l1e3b24*>(
+        reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))->field_0x1c0);
     if (!life)
         return false;
 

@@ -7,6 +7,7 @@
 #include "game/CInventoryComponent.h"
 #include "game/GUI/CHUD.h"
 #include "game/GUI/UnkAeionIdList_ovb0017.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2553.h"
@@ -47,13 +48,6 @@ struct UnkHudItemHolder_l1e2cac {
     UnkHudItemOwner_l1e2cac* owner;  // 0xe8
 };
 
-struct UnkHudPlayer_l1e2cac {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;  // 0x270
-    u8 pad_0x278[0x68];
-    UnkHudItemHolder_l1e2cac* holder;  // 0x2e0
-};
-
 struct UnkHudGauge_l1e2cac {
     u8 pad_0x0[0x10];
     UnkGuiDisplayObject* target;  // 0x10
@@ -83,19 +77,19 @@ static_assert(__builtin_offsetof(UnkHud_l1e2cac, listener) == 0x380, "layout");
 void fn_71011e2de0(UnkHud_l1e2cac* self, u64 item, bool show);
 
 void fn_71011e2cac(UnkHud_l1e2cac* self) {
-    auto* player = reinterpret_cast<UnkHudPlayer_l1e2cac*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return;
     fn_71011df1b0();
     bool found = false;
     UnkAeionIdEntry_ovb0017* end = g_unk_7172a10040.data + g_unk_7172a10040.count;
     for (UnkAeionIdEntry_ovb0017* e = g_unk_7172a10040.data; e != end; ++e)
-        found |= fn_71011428bc(player->inventory, *reinterpret_cast<const CGameBBPropID*>(e));
+        found |= fn_71011428bc(player->field_0x270, *reinterpret_cast<const CGameBBPropID*>(e));
     if (self->aeion && self->aeion->target)
         fn_71011cdce8(self->aeion->target, found);
-    if (!player->holder || !player->holder->owner)
+    if (!player->field_0x2e0 || !static_cast<UnkHudItemHolder_l1e2cac*>(player->field_0x2e0)->owner)
         return;
-    UnkHudItemSet_l1e2cac* items = player->holder->owner->items;
+    UnkHudItemSet_l1e2cac* items = static_cast<UnkHudItemHolder_l1e2cac*>(player->field_0x2e0)->owner->items;
     if (!items)
         return;
     UnkHudListener_l1e2cac& listener = self->listener;
