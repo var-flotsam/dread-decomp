@@ -130,12 +130,17 @@ struct UnkMagnetState_l9aaa98 {
 };
 static_assert(__builtin_offsetof(UnkMagnetState_l9aaa98, link_b) == 0x1f0, "layout");
 
+inline Vector3 Scaled_l9aaa98(const Vector3& v, const f32& s) {
+    return Vector3(v.x * s, v.y * s, v.z * s);
+}
+
 static inline void Add(Vector3& to, const Vector3& v) {
     to.x += v.x;
     to.y += v.y;
     to.z += v.z;
 }
 
+// NON_MATCHING(minor): the order of the two products of the blend (offset * weight, origin * rest); proved equivalent by tools/equiv_test.py.
 void fn_71009aaa98(UnkMagnetState_l9aaa98* self, UnkMagnetUpdate_l9aaa98* update) {
     fn_71009b0d24(self, update);
     UnkMagnetBody_l9aaa98* body_b;
@@ -165,8 +170,9 @@ void fn_71009aaa98(UnkMagnetState_l9aaa98* self, UnkMagnetUpdate_l9aaa98* update
             Add(offset, body->transform.Translation() - config->anchor);
         const Vector3 origin = update->transform.Translation();
         const f32 weight = time / -0.1f + 1.0f;
+        const f32 rest = 1.0f - weight;
         if (!(weight >= 1.0f))
-            offset = origin * (1.0f - weight) + offset * weight;
+            offset = Scaled_l9aaa98(offset, weight) + Scaled_l9aaa98(origin, rest);
         const Vector3 delta = offset - origin;
         Add(update->bounds_min, delta);
         Add(update->bounds_max, delta);

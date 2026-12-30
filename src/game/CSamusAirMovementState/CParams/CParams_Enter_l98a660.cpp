@@ -10,6 +10,7 @@
 #include "game/AnimTime.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CMovementComponent.h"
+#include "game/CSamusAirMovementState/CParams.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkVec3fOps.h"
@@ -133,7 +134,7 @@ static inline void SetIdentity_l98a660(base::math::Matrix44& matrix) {
 
 // The pose: two transforms with the values between them.
 struct UnkEnterPose_l98a660 {
-    u32 field_0x0;
+    f32 dt;
     Transform xform_a;  // 0x4
     base::math::Vector3 field_0x60;
     base::math::Vector3 field_0x6c;
@@ -150,11 +151,11 @@ static inline base::math::Vector3 EnterPosition(UnkEnterMovement_l98a660* moveme
         if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44())) {
             UnkEnterCollider_l98a660* collider = static_cast<UnkEnterCollision_l98a660*>(component)->collider;
             if (collider && collider->shape) {
-                const base::math::Vector3& offset = collider->shape->offset;
+                const base::math::Vector3 offset = collider->shape->offset;
                 base::math::Vector3 shifted;
                 shifted.x = position.x + offset.x;
-                shifted.y = offset.y + position.y;
-                shifted.z = offset.z + position.z;
+                shifted.y = position.y + offset.y;
+                shifted.z = position.z + offset.z;
                 return shifted;
             }
         }
@@ -162,7 +163,10 @@ static inline base::math::Vector3 EnterPosition(UnkEnterMovement_l98a660* moveme
     return position;
 }
 
-bool fn_710098a660(UnkEnterState_l98a660* self, UnkEnterPose_l98a660* pose) {
+bool fn_710098a660(UnkAirState_l989278* state, const f32* dt) {
+    UnkEnterState_l98a660* self = reinterpret_cast<UnkEnterState_l98a660*>(state);
+    // The update context, whose first word is the frame's time.
+    UnkEnterPose_l98a660* pose = reinterpret_cast<UnkEnterPose_l98a660*>(const_cast<f32*>(dt));
     if (!self->movement->can_enter)
         return false;
     if (!fn_71009e69c4(reinterpret_cast<UnkMove_b152*>(self->movement)))

@@ -121,11 +121,9 @@ static inline f32 AngleTo(const UnkHitVec_ld5b268& v, const base::math::CVector3
 // The tile of a breakable group that was hit; the side it was hit from counts when the hit has it.
 static inline UnkQueryObj* HitTile(ReflectedObject* group, const UnkHit_ld5b268& hit) {
     Vector3 side;
-    if (hit.flags & 0x20) {
-        side = reinterpret_cast<const Vector3&>(hit.field_0x20);
-        side.y = 0.0f;
-        return reinterpret_cast<UnkQueryObj*>(fn_7100ca1ecc(group, &hit.point, &side, true));
-    }
+    if (hit.flags & 0x20)
+        return reinterpret_cast<UnkQueryObj*>(
+            fn_7100ca1ecc(group, &hit.point, &(side = Vector3(hit.field_0x20.x, 0.0f, hit.field_0x20.z)), true));
     side = Vector3(0.0f, 1.0f, 0.0f);
     return reinterpret_cast<UnkQueryObj*>(fn_7100ca1ecc(group, &hit.point, nullptr, true));
 }
@@ -146,12 +144,13 @@ static inline UnkSegment2D HitSegment(UnkWallShape_l98afb0* polygons, const UnkH
 
 // Whether there is no floor within 250 units below `top`, or only a slope of 45 degrees more than 200 below.
 static inline bool IsClearBelow(const Vector3& top, const UnkHit_ld5b268& floor, bool found) {
-    if (!found)
-        return true;
-    f32 angle = AngleTo(floor.normal, base::math::CVector3D{0.0f, 1.0f, 0.0f});
-    if (angle - 0.001f <= kQuarterTurn && angle + 0.001f >= kQuarterTurn)
-        return top.y - floor.point.y > 200.0f;
-    return false;
+    if (found) {
+        f32 angle = AngleTo(floor.normal, base::math::CVector3D{0.0f, 1.0f, 0.0f});
+        const f32 depth = top.y - floor.point.y;
+        if (!(angle - 0.001f <= kQuarterTurn && angle + 0.001f >= kQuarterTurn && depth > 200.0f))
+            return false;
+    }
+    return true;
 }
 
 bool fn_710098afb0(UnkAirState_l98aa68* state, void* from, f32* speed, void* result) {
@@ -182,13 +181,13 @@ bool fn_710098afb0(UnkAirState_l98aa68* state, void* from, f32* speed, void* res
         }
 
         if (fn_7100f0e214(reinterpret_cast<char*>(g_unk_7101d47310->field_0x38))) {
-            bool placed = false;
+            UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
             {
-                UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
                 UnkHit_ld5b268 floor;
                 bool found = fn_7100d5b268(
                     tree, self->movement->mask, reinterpret_cast<const base::math::CVector3D*>(&top),
-                    reinterpret_cast<const base::math::CVector3D*>(&static_cast<const Vector3&>(Vector3(top.x, top.y - 250.0f, top.z))),
+                    reinterpret_cast<const base::math::CVector3D*>(
+                        &static_cast<const Vector3&>(Vector3(top.x, top.y - 250.0f, top.z))),
                     &floor, false, true);
                 if (IsClearBelow(top, floor, found)) {
                     UnkHangPlace_l98afb0* place = static_cast<UnkHangPlace_l98afb0*>(result);
@@ -200,11 +199,9 @@ bool fn_710098afb0(UnkAirState_l98aa68* state, void* from, f32* speed, void* res
                     place->field_0x78 = out_b;
                     UnkSegment2D edge = HitSegment(polygons, hit);
                     fn_7100125b44(&place->edge, &edge);
-                    placed = true;
+                    return true;
                 }
             }
-            if (placed)
-                return true;
         }
     }
     return false;

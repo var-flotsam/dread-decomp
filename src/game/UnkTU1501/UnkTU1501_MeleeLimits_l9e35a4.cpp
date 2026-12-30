@@ -335,7 +335,25 @@ static inline UnkWalkEnd_l9e35a4 Walk(UnkNavMesh* mesh, const UnkNavMeshHit& fro
     }
 }
 
+// ---- An actor's parts ----
+static inline const base::math::Matrix44& MatrixOf(const UnkActor* actor) {
+    return *reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38);
+}
+static inline UnkAnimationComponent* AnimationOf(const UnkActor* actor) {
+    return static_cast<UnkAnimationComponent*>(actor->field_0x220);
+}
+static inline UnkCollisionContainer* CollisionOf(const UnkActor* actor) {
+    return actor->field_0x2a0;
+}
+static inline UnkMelee_l9e35a4* MeleeOf(const UnkActor* actor) {
+    return static_cast<UnkMelee_l9e35a4*>(actor->field_0x2f8);
+}
+
 // ---- The enemies ----
+static inline bool HasTargets(const UnkMelee_l9e35a4* melee) {
+    return melee && melee->targets.count != 0;
+}
+
 static inline s32 Sign(f32 v) {
     return (v > 0.0f) - (v < 0.0f);
 }
@@ -351,6 +369,13 @@ static inline UnkAIDefinition_l9e35a4* DefinitionOf(UnkAIHolder_l9e35a4* ai) {
     return fn_710009d50c(definition->refl_GetDynamicClass(), CCharClassAIComponent::refl_GetClass()) ? definition
                                                                                                      : nullptr;
 }
+
+// The actor for a second read of its collision component, under another type: the order of the four null tests needs the
+// tested value to be read after the movement.
+struct UnkActorParts_l9e35a4 {
+    u8 pad_0x0[0x2a0];
+    void* collision;  // 0x2a0
+};
 
 // What the limits look at in an enemy.
 struct UnkEnemyParts_l9e35a4 {
@@ -374,21 +399,20 @@ static inline base::math::Vector3 MovementOf(const Transform& motion, UnkActor* 
 void fn_71009e35a4(UnkMovement_l9e35a4* self, UnkStep_l9e35a4* step) {
     self->speed = Scale(1.0f / step->dt, step->velocity);
     self->applied_speed = Scale(1.0f / step->dt, step->applied);
-    if (!fn_710117b348(static_cast<UnkAnimationComponent*>(self->owner->field_0x220),
-                       CCharClassApplyMeleeLimitsTrack::refl_GetClass()))
+    if (!fn_710117b348(AnimationOf(self->owner), CCharClassApplyMeleeLimitsTrack::refl_GetClass()))
         return;
-    UnkMelee_l9e35a4* melee = static_cast<UnkMelee_l9e35a4*>(self->owner->field_0x2f8);
-    if (!melee || melee->targets.count == 0)
+    UnkMelee_l9e35a4* melee = MeleeOf(self->owner);
+    if (!HasTargets(melee))
         return;
     s32 applied_sign = Sign(self->applied_speed.x);
     s32 speed_sign = Sign(self->speed.x);
     const base::global::CStrId* name = fn_710092dfd4(fn_710092b6f8(melee));
-    UnkCollisionObject* collider = fn_71008640a4(self->owner->field_0x2a0, name);
+    UnkCollisionObject* collider = fn_71008640a4(CollisionOf(self->owner), name);
     UnkNavMesh* mesh = NavMeshManager()->navmesh;
     if (!mesh)
         return;
 
-    f32 facing = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38)).m[2];
+    f32 facing = fn_710002614c(&MatrixOf(self->owner)).m[2];
     f32 steepest = self->vtable->vf_0x290(self);
     UnkMeshPath_l9e35a4 path(mesh);
     UnkNavMeshHit from = self->vtable->vf_0x2d8(self);
@@ -413,13 +437,16 @@ void fn_71009e35a4(UnkMovement_l9e35a4* self, UnkStep_l9e35a4* step) {
             UnkEnemyParts_l9e35a4 parts;
             parts.definition = ai ? DefinitionOf(ai) : nullptr;
             parts.life = static_cast<UnkLife_l9e35a4*>(enemy->field_0x1b8);
+            parts.collision = CollisionOf(enemy);
             parts.movement = static_cast<UnkEnemyMovement_l9e35a4*>(enemy->field_0x218);
-            parts.animation = static_cast<UnkAnimationComponent*>(enemy->field_0x220);
-            parts.collision = enemy->field_0x2a0;
+            parts.animation = AnimationOf(enemy);
+            void* collision = reinterpret_cast<const UnkActorParts_l9e35a4*>(enemy)->collision;
             if (parts.movement)
                 parts.movement->melee_limits = false;
             // Only an enemy that is alive and has all that a limit needs.
-            if (!parts.definition || !parts.life || !parts.movement || !parts.collision || parts.life->state == 2)
+            if (!parts.definition || !parts.life || !parts.movement)
+                continue;
+            if (!collision || parts.life->state == 2)
                 continue;
             UnkAIDefinition_l9e35a4* definition = parts.definition;
 
@@ -454,14 +481,12 @@ void fn_71009e35a4(UnkMovement_l9e35a4* self, UnkStep_l9e35a4* step) {
                 // The first one is left alone when it has a reaction for big enemies, or is outside its limits.
                 UnkActor* first = melee->targets.items()[0];
                 UnkRobotSoldierAI_A2_b69* state = reinterpret_cast<UnkRobotSoldierAI_A2_b69*>(ai);
-                const bool limited = fn_71011057fc(state) || fn_710110583c(state) ||
+const bool limited = fn_71011057fc(state) || fn_710110583c(state) ||
                                      fn_710117b348(parts.animation, CCharClassAllowMeleeLimitsTrack::refl_GetClass());
-                const bool left_alone = definition->Settings()->bMeleeBigAIReaction | !limited;
-                if (first == enemy && left_alone)
-                    continue;
-            }
+if (first == enemy) { const bool big = definition->Settings()->bMeleeBigAIReaction; if (big || !limited) continue; }
+}
 
-            if (UnkAnimationComponent* moving = static_cast<UnkAnimationComponent*>(enemy->field_0x220)) {
+            if (UnkAnimationComponent* moving = AnimationOf(enemy)) {
                 // An enemy that moves away from where the player looks is no obstacle.
                 UnkStruct_71007142e8 motion;
                 fn_71007142e8(&motion);

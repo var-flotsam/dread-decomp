@@ -88,10 +88,16 @@ void fn_71009e4f1c(UnkMovement_l9e4f1c* self, const UnkContactList_l9e4f1c* cont
     bool above = false;
     bool below = false;
     for (const UnkContact_l9e4f1c& contact : *contacts) {
-        if (!above && contact.pos.y > self->actor->Y())
+        if (!above && contact.pos.y > self->actor->Y()) {
             above = true;
-        else if (!below && contact.pos.y < self->actor->Y())
-            below = true;
+        } else {
+            bool any_below = false;
+            if (below)
+                any_below = true;
+            else if (contact.pos.y < self->actor->Y())
+                any_below = true;
+            below = any_below;
+        }
     }
     if (!(above && below))
         return;

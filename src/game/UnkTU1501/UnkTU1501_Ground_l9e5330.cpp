@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // UnkTU1501 (CSamusMovement's unit): after a step of the body, finds the floor it stands on (or the magnet contact it
 // keeps), swaps the crouched body for the standing one where there is room, and lands or leaves the ground.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -44,13 +45,16 @@ struct UnkBreakableTile;
 struct UnkCharacterMovementHit_ovb0021;
 struct UnkCharacterMovement_ovb0021;
 struct UnkContact_l9e6684;
+struct UnkContactSet_l9e6454;
 struct UnkContact_ovb0048;
 struct UnkHolderArg_l0d9774;
 struct UnkMoveContactState_ovb0021;
 struct UnkMoveHitList_ovb0021;
+struct UnkMovement_l9e6454;
 struct UnkMovement_l9e6b00;
 struct UnkRefHolder_l0d9774;
 struct UnkSamusMovement_l9e6684;
+struct UnkShape_l9e6454;
 struct UnkStep_l9e6b00;
 struct UnkWeakTarget;
 
@@ -328,6 +332,10 @@ struct UnkMovement_l9e5330 {
             vf_0x2b8();
         }
     }
+    void Set0x2330(f32 a, f32 b) {
+        field_0x2330 = a;
+        field_0x2334 = b;
+    }
     bool InState(s32 kind) const { return state && state->kind == kind; }
 };
 static_assert(__builtin_offsetof(UnkMovement_l9e5330, contact) == 0x178, "layout");
@@ -367,7 +375,8 @@ void fn_7100979144(UnkCharacterMovement_ovb0021* self, UnkWeakTarget* target, f3
 bool fn_71009794ac(char* p0, char* p1);
 bool fn_710097e3f4(char* p0);
 u32 fn_710099cbe8(char* p0);
-bool fn_71009e6454(UnkMovement_l9e5330* self, UnkStart_l9e5330* start, UnkStep_l9e5330* step, bool on_floor, f32* slope);
+bool fn_71009e6454(UnkMovement_l9e6454* self, const UnkShape_l9e6454* shape, UnkContactSet_l9e6454* set, bool flag,
+                   f32* side);
 bool fn_71009e6684(UnkSamusMovement_l9e6684* self, UnkQueryTag_b50 unused, const UnkContact_l9e6684* contact);
 bool fn_71009e69c4(UnkMove_b152* self);
 bool fn_71009e6b00(UnkMovement_l9e6b00* self, UnkStep_l9e6b00* step);
@@ -525,15 +534,15 @@ void fn_71009e5330(UnkMovement_l9e5330* self, UnkHitList_l9e5330* hits, UnkConte
         slope = 0.0f;
     } else {
         slope = 0.0f;
-        if ((next >= count || step->time_left <= 0.0f) && fn_71009e6454(self, start, step, on_floor, &slope)) {
+        if ((next >= count || step->time_left <= 0.0f) && fn_71009e6454(reinterpret_cast<UnkMovement_l9e6454*>(self), reinterpret_cast<const UnkShape_l9e6454*>(start),
+                          reinterpret_cast<UnkContactSet_l9e6454*>(step), on_floor, &slope)) {
             f32 speed;
             if (slope == Sign(step->velocity.x))
                 speed = Larger(fabsf(step->velocity.x), fabsf(slope * Settings().slope_speed));
             else
                 speed = Settings().slope_speed;
             step->velocity.x = slope * speed;
-            self->field_0x2330 = -slope * speed;
-            self->field_0x2334 = 0.1f;
+            self->Set0x2330(-slope * speed, 0.1f);
         }
         Vector3 normal;
         bool slides = false;
@@ -558,8 +567,7 @@ void fn_71009e5330(UnkMovement_l9e5330* self, UnkHitList_l9e5330* hits, UnkConte
         if (slides) {
             step->velocity.x = Settings().ledge_speed * normal.x;
             step->velocity.y = Smaller(step->velocity.y, -Settings().ledge_speed);
-            self->field_0x2330 = -normal.x;
-            self->field_0x2334 = 0.1f;
+            self->Set0x2330(-normal.x, 0.1f);
         } else if (on_floor) {
             try_contact = false;
             if (self->grounded || IsAuraActive(self) || Dot(hit.normal, motion->direction) >= 0.0f) {

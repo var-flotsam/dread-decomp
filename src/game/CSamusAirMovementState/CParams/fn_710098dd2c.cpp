@@ -15,16 +15,6 @@ struct UnkFixedList_l98dd2c {
     u8 storage[N * sizeof(T)];
 
     T* begin() { return reinterpret_cast<T*>(storage); }
-
-    // Adds a copy of the value: 1 added, 2 full, 3 added and now full.
-    UnkVisitResult_b0040 Add(const T& value) {
-        s32 free = N - count;
-        if (free < 1)
-            return 2;
-        new (&begin()[count]) T(value);
-        ++count;
-        return free == 1 ? 3 : 1;
-    }
 };
 
 struct UnkTargetPair_l98dd2c {
@@ -32,7 +22,15 @@ struct UnkTargetPair_l98dd2c {
     UnkFixedList_l98dd2c<UnkAimTarget, 2> targets;  // 0x8
 };
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 UnkVisitResult_b0040 fn_710098dd2c(UnkTargetPair_l98dd2c* self, const UnkAimTarget& target) {
-    return self->targets.Add(target);
+    s32 free = 2 - self->targets.count;
+    if (free > 0) {
+        new (&self->targets.begin()[self->targets.count]) UnkAimTarget(target);
+        ++self->targets.count;
+        UnkVisitResult_b0040 result(1);
+        if (free == 1)
+            result.value |= 2;
+        return result;
+    }
+    return 2;
 }

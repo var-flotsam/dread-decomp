@@ -47,13 +47,14 @@ using base::global::CStrId;
 using base::math::CVector3D;
 using base::math::Vector3;
 using base::math::operator-;
+using base::math::Dot;
 
 struct CSamusMovementState2;
 void fn_71009b0c74(CSamusMovementState2* self);
 char* fn_7100309690(char* ability);
 char* fn_7100924674(char* self, char* owner);
 char* fn_7100925674(char* self, char* owner);
-void fn_7100d6c334(void* shape, const Vector3* offset);
+void fn_7100d6c334(void* shape, const base::math::Vector3* offset);
 
 // The unit's constants: the zero vector and the forward one, and the name of the angle a grapple starts with.
 __attribute__((visibility("hidden"))) extern const Vector3 g_unk_710164b3a4;
@@ -145,8 +146,6 @@ struct UnkMagnetMovement_l9a9cdc {
     bool field_0x2324;
     bool field_0x2325;
 
-    CVector3D Facing() const { return field_0x40; }
-    CVector3D Direction() const { return field_0x58; }
     void SetFacing(const Vector3& direction) { vtable->vf_0x208(this, direction); }
 };
 static_assert(__builtin_offsetof(UnkMagnetMovement_l9a9cdc, field_0x2e0) == 0x2e0, "layout");
@@ -275,12 +274,6 @@ inline Vector3 DirectionAngles_l9a9cdc(const Vector3& direction) {
 
 inline f32 Along_l9a9cdc(const CVector3D& a, const Vector3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 
-// The same product with its three terms worked out first.
-inline f32 Across_l9a9cdc(const CVector3D& a, const CVector3D& b) {
-    const CVector3D terms = {a.x * b.x, a.y * b.y, a.z * b.z};
-    return terms.x + terms.y + terms.z;
-}
-
 // The forward direction turned by the angles.
 inline Vector3 Forward_l9a9cdc(const Vector3& angles) {
     return fn_710007a450(const_cast<Vector3*>(&g_unk_710164b3d0), &angles);
@@ -396,10 +389,11 @@ void fn_71009a9cdc(UnkMagnetState_l9a9cdc* self, s32 how) {
             request.insertFlags.bits |= 8;
         } else {
             UnkMagnetMovement_l9a9cdc* mover = self->movement;
-            const CVector3D facing = mover->Facing();
-            const CVector3D direction = mover->Direction();
-            const f32 onward = aiming ? Along_l9a9cdc(direction, mover->field_0x10c)
-                                      : Across_l9a9cdc(facing, direction);
+            const CVector3D& facing = mover->field_0x40;
+            const CVector3D& direction = mover->field_0x58;
+            f32 onward = Dot(facing, direction);
+            if (aiming)
+                onward = Along_l9a9cdc(direction, mover->field_0x10c);
             const f32 distance = fabsf(self->params->point.x - self->owner->xform.m[0][3]);
             UnkShape* body = fn_7100976588(reinterpret_cast<UnkFlagged*>(mover));
             if (body->field_0x60)

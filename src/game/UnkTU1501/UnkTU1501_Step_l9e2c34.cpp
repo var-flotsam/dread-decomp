@@ -172,7 +172,9 @@ static_assert(__builtin_offsetof(UnkSamusMovement_l9e2c34, reaction) == 0x2d08, 
 static_assert(__builtin_offsetof(UnkSamusMovement_l9e2c34, displacement) == 0x5390, "layout");
 static_assert(__builtin_offsetof(UnkSamusMovement_l9e2c34, tunables) == 0x5458, "layout");
 
-void fn_71009e35a4(UnkSamusMovement_l9e2c34* self, UnkBody_l9e2c34* body);
+struct UnkMovement_l9e35a4;
+struct UnkStep_l9e35a4;
+void fn_71009e35a4(UnkMovement_l9e35a4* self, UnkStep_l9e35a4* step);
 
 // The owner's character class component (null when the component at +0x28 is of another class).
 static inline UnkCharClass_l9e2c34* CharClass(UnkOwner_l9e2c34* owner) {
@@ -240,7 +242,7 @@ void fn_71009e2c34(UnkSamusMovement_l9e2c34* self, f32 dt) {
     f32 fall = velocity.y;
     velocity.y = fall <= min_speed ? min_speed : (fall >= max_speed ? max_speed : fall);
 
-    fn_71009e35a4(self, &self->body);
+    fn_71009e35a4(reinterpret_cast<UnkMovement_l9e35a4*>(self), reinterpret_cast<UnkStep_l9e35a4*>(&self->body));
     fn_71010db084(self, &self->body);
     fn_71010db138(movement, step, dt);
     fn_7100978c24(reinterpret_cast<UnkMoveBody_l9698f8*>(&self->body), &velocity, self->field_0x208,

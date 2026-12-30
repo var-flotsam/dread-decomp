@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CSamusMagnetGloveMovementState::CParams' unit (tools/tu_map.py unit 1466): one step of Samus on a magnet surface.
 // They let go when a moving surface pushes them into something, move along the edge as the stick says, go on to the
 // next edge at a corner, and get the animation for it.
@@ -63,8 +64,9 @@ base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7
 
 bool fn_710091ae74(UnkMagnetPlatform_l91ae74* self);
 void fn_71009a9434(UnkMagnetFallState_ovb0082* self);
-struct UnkMagnetTurn_l9ab50c;
-void fn_71009ad610(UnkMagnetGloveState_l9ab3e8* self, UnkMagnetTurn_l9ab50c* turn);
+struct UnkMagnetState_l9ad610;
+struct UnkMagnetHold_l9ad610;
+void fn_71009ad610(UnkMagnetState_l9ad610* self, UnkMagnetHold_l9ad610* hold);
 UnkSegment2D fn_71009a755c(UnkNoArg, const UnkSegment2D* seg, UnkMagnetPolygons_l9a755c* polygons, const u32* handle,
                            const s32* surface);
 UnkVec2Result fn_71009a768c(UnkMagnetState_l9a64cc* self, const CVector2D* point, const UnkSegment2D* edge,
@@ -189,8 +191,6 @@ struct UnkMagnetEdge_l9ab50c {
     CVector2D start;
     CVector2D end;  // 0x8
     f32 length;     // 0x10
-
-    CVector2D Middle() const { return CVector2D{(start.x + end.x) * 0.5f, (start.y + end.y) * 0.5f}; }
 
     UnkMagnetEdge_l9ab50c& operator=(const UnkMagnetEdge_l9ab50c& other) {
         fn_7100125b44(reinterpret_cast<UnkSegment2D*>(this), reinterpret_cast<const UnkSegment2D*>(&other));
@@ -432,6 +432,13 @@ static inline void SetDefaultAction(UnkMagnetState_l9ab50c* self, bool moved_on,
     }
 }
 
+static inline CVector2D Scaled_l9ab50c(const CVector2D& v, f32 s) {
+    CVector2D result;
+    result.x = v.x * s;
+    result.y = v.y * s;
+    return result;
+}
+
 // The direction, turned round when it leads away from `to`.
 static inline CVector2D Along(const CVector2D& direction, const CVector2D& from, const CVector2D& to) {
     if (direction.x * (to.x - from.x) + direction.y * (to.y - from.y) >= 0.0f)
@@ -465,8 +472,9 @@ static inline void TurnToNext(UnkMagnetState_l9ab50c* self) {
     f32 length = Length(along);
     if (length != 0.0f)
         along = along * (1.0f / length);
-    const CVector2D to = (edge.start + edge.end) * 0.5f;
-    self->climb = Along(along, self->surface.edge.Middle(), to);
+    // The middles of the two edges.
+    const CVector2D to = Scaled_l9ab50c(edge.start + edge.end, 0.5f);
+    self->climb = Along(along, Scaled_l9ab50c(self->surface.edge.start + self->surface.edge.end, 0.5f), to);
 }
 
 void fn_71009ab50c(UnkMagnetGloveState_l9ab3e8* state, void* arg) {
@@ -478,7 +486,7 @@ void fn_71009ab50c(UnkMagnetGloveState_l9ab3e8* state, void* arg) {
         return;
     }
 
-    fn_71009ad610(state, &self->turn);
+    fn_71009ad610(reinterpret_cast<UnkMagnetState_l9ad610*>(self), reinterpret_cast<UnkMagnetHold_l9ad610*>(&self->turn));
     if (HasTrack(self, CCharClassIgnoreMagnetGloveMovementTrack::refl_GetClass))
         return;
     if (self->owner->state->IsBusy())

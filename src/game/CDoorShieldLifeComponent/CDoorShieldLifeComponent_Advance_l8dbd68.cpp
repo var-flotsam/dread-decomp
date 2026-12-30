@@ -19,16 +19,9 @@ struct UnkSlotResult_l8dbd68 {
 
 struct UnkSlotList_l8dbd68 {
     u32 count;
-    UnkSlot_l8dbd68 slots[1];
+    u8 storage[1 * sizeof(UnkSlot_l8dbd68)];
 
-    UnkSlotResult_l8dbd68 Add(const UnkSlot_l8dbd68& slot) {
-        s32 room = 1 - count;
-        if (room < 1)
-            return UnkSlotResult_l8dbd68(2);
-        new (&slots[count]) UnkSlot_l8dbd68(slot);
-        ++count;
-        return UnkSlotResult_l8dbd68(room == 1 ? 3 : 1);
-    }
+    UnkSlot_l8dbd68* begin() { return reinterpret_cast<UnkSlot_l8dbd68*>(storage); }
 };
 
 struct UnkSlotArray_l8dbd68 {
@@ -36,7 +29,15 @@ struct UnkSlotArray_l8dbd68 {
     UnkSlotList_l8dbd68 list;
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 UnkSlotResult_l8dbd68 fn_71008dbd68(UnkSlotArray_l8dbd68* self, const UnkSlot_l8dbd68& slot) {
-    return self->list.Add(slot);
+    s32 room = 1 - self->list.count;
+    if (room > 0) {
+        new (&self->list.begin()[self->list.count]) UnkSlot_l8dbd68(slot);
+        ++self->list.count;
+        UnkSlotResult_l8dbd68 result(1);
+        if (room == 1)
+            result.status |= 2;
+        return result;
+    }
+    return UnkSlotResult_l8dbd68(2);
 }

@@ -1,6 +1,8 @@
 // CFXComponent's unit (tools/tu_map.py): stops the overlay effects and models, then re-applies the switch
 // state of every named effect that has one and drops (fn_7101153c6c) every one that has none.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include <type_traits>
+
 #include "base/global/CRntVector.h"
 #include "game/CFXComponent.h"
 #include "game/UnkGameManager.h"
@@ -120,14 +122,32 @@ static inline void StopOverlays(UnkRefreshComponent_l15649c* self) {
         fn_710115351c(reinterpret_cast<UnkFXComponent_b0052*>(component));
 }
 
-void fn_710115649c(UnkFXComponent_ovb51* component) {
-    UnkRefreshComponent_l15649c* self = reinterpret_cast<UnkRefreshComponent_l15649c*>(component);
+// A CRntVector with its elements kept as bytes: only the accessors know their type. (The original keeps one copy of the
+// old array through a growth; with an array of typed pointers the compiler makes two.)
+template <class T>
+struct UnkRawVector_l15649c : base::global::CRntVector<std::aligned_storage_t<sizeof(T), alignof(T)>> {
+    using Slot = std::aligned_storage_t<sizeof(T), alignof(T)>;
+    using base::global::CRntVector<Slot>::CRntVector;
+
+    T* begin() { return reinterpret_cast<T*>(this->data); }
+    T* end() { return begin() + this->count; }
+    void Add(const T& value) { this->PushBackCopy(reinterpret_cast<const Slot&>(value)); }
+    void Free() {
+        if (T* items = begin()) {
+            this->Clear();
+            this->allocator->Free(items);
+        }
+    }
+};
+
+void fn_710115649c(void* p) {
+    UnkRefreshComponent_l15649c* self = static_cast<UnkRefreshComponent_l15649c*>(p);
     StopOverlays(self);
 
-    base::global::CRntVector<UnkRefreshEffect_l15649c*> dropped(0x1a);
+    UnkRawVector_l15649c<UnkRefreshEffect_l15649c*> dropped(0x1a);
     for (UnkRefreshEntry_l15649c* e = self->values; e != self->End(); ++e) {
         if (!e->switch_state) {
-            dropped.PushBackCopy(e->effect);
+            dropped.Add(e->effect);
             continue;
         }
         UnkRefreshEffect_l15649c* effect = e->effect;

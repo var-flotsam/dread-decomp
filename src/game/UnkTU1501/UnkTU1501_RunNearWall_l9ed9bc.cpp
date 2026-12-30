@@ -316,7 +316,11 @@ ActionInsertRequest fn_71009ed9bc(UnkMovement_l9b3df0* movement, bool flag) {
                 wall = high.hit;
             }
         } else if (low_hit) {
-            PlayAt(request, middle_hit ? Track(found)->sLowAction : Track(found)->sNoHandAction, wall, low);
+            const CCharClassToRunNearWallTrack* track = Track(found);
+            PlayAt(request,
+                   track->*(middle_hit ? &CCharClassToRunNearWallTrack::sLowAction
+                                       : &CCharClassToRunNearWallTrack::sNoHandAction),
+                   wall, low);
         } else if (high_hit) {
             PlayAt(request, Track(found)->sHighAction, wall, high);
         } else if (middle_hit) {

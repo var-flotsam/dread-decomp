@@ -5,25 +5,17 @@
 #include "base/math/CVector.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkStaticZero_71726b5354.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
+#include "game/logic/collision/UnkBvhTreeSweep.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-struct UnkTree;
-struct UnkShape;
-struct UnkMtx44;
-struct Vec2;
-struct UnkMatrix44_7100078c9c {
-    f32 m[16];
-};
-
-bool SweepShapeAgainstCollisionTree(UnkTree* self, u32 mask, UnkShape* shape, const UnkMtx44* xf, const Vec2* delta,
-                                    void* arg, bool flag);
 
 struct UnkWallOwner_l9ed53c {
     u8 pad_0x0[0x20];
@@ -123,15 +115,6 @@ struct UnkWallQuery_l9ed53c {
     ~UnkWallQuery_l9ed53c() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
-struct UnkStaticZero_l9ed53c {
-    u32 value;
-    UnkStaticZero_l9ed53c() : value(0) {}
-};
-inline const UnkStaticZero_l9ed53c& StaticZero_l9ed53c() {
-    static UnkStaticZero_l9ed53c s_value asm("g_unk_71726b5354");
-    return s_value;
-}
-
 struct UnkSamusMovement_l9ed53c {
     u8 pad_0x0[0x3cc];
     u32 mask;
@@ -139,7 +122,7 @@ struct UnkSamusMovement_l9ed53c {
     UnkWallHit_l9ed53c wall;
 };
 
-inline f32 Dot(const CVector3D& a, const UnkWallVec_l9ed53c& b) {
+inline f32 Dot(const base::math::Vector3& a, const UnkWallVec_l9ed53c& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
@@ -147,11 +130,29 @@ static inline bool Near(f32 a, f32 b, f32 eps) {
     return a - eps <= b && a + eps >= b;
 }
 
-bool fn_71009ed53c(UnkSamusMovement_l9ed53c* self, const CVector3D* pos, const CVector3D* dir, UnkShape* shape,
-                   UnkWallHit_l9ed53c* out, f32 distance) {
+// Whether a sweep's hit is the wall: by its normals against the direction.
+static inline bool IsWallAlong_l9ed53c(const base::math::Vector3& dir, const UnkWallHit_l9ed53c& hit) {
+    if (!(hit.flags & 0x200) || hit.field_0x38 == 0.0f) {
+        const f32 facing = Dot(dir, hit.field_0x20);
+        if (facing < 0.0f)
+            return false;
+        if (hit.field_0x20.y < 0.0f && facing < 0.7f)
+            return false;
+    } else {
+        const f32 facing = Dot(dir, hit.normal);
+        if (facing >= 0.0f)
+            return false;
+        if (hit.normal.y >= -0.001f && facing > -0.7f)
+            return false;
+    }
+    return true;
+}
+
+bool fn_71009ed53c(UnkSamusMovement_l9ed53c* self, const base::math::Vector3* pos, const base::math::Vector3* dir,
+                   UnkShape* shape, UnkWallHit_l9ed53c* out, f32 distance) {
     DropRef_l9ed53c(&out->object.ptr);
     DropRef_l9ed53c(&out->field_0x8.ptr);
-    out->flags = StaticZero_l9ed53c().value;
+    out->flags = UnkGetStaticZero_71726b5354().value;
     if (Near(dir->x, 0.0f, 0.1f))
         return false;
     UnkGameManagerSub_0x608* world = g_unk_7101d47310->field_0x608;
@@ -168,30 +169,18 @@ bool fn_71009ed53c(UnkSamusMovement_l9ed53c* self, const CVector3D* pos, const C
         }
     }
 
-    UnkWallQuery_l9ed53c query(*pos);
+    UnkWallQuery_l9ed53c query(*reinterpret_cast<const CVector3D*>(pos));
     u32 mask = self->mask;
-    UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(*reinterpret_cast<const base::math::Vector3*>(pos));
+    UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(*pos);
     CVector2D delta;
-    const base::math::Vector3 sweep = *reinterpret_cast<const base::math::Vector3*>(dir) * distance;
+    const base::math::Vector3 sweep = *dir * distance;
     fn_710007b430(&delta, reinterpret_cast<const CVector3D*>(&sweep));
     if (!SweepShapeAgainstCollisionTree(tree, mask, shape, reinterpret_cast<const UnkMtx44*>(&xf),
                                         reinterpret_cast<const Vec2*>(&delta), &query, true))
         return false;
 
-    const UnkWallHit_l9ed53c& hit = query.hit;
-    if (!(hit.flags & 0x200) || hit.field_0x38 == 0.0f) {
-        f32 facing = Dot(*dir, hit.field_0x20);
-        if (facing < 0.0f)
-            return false;
-        if (facing < 0.7f && hit.field_0x20.y < 0.0f)
-            return false;
-    } else {
-        f32 facing = Dot(*dir, hit.normal);
-        if (facing >= 0.0f)
-            return false;
-        if (facing > -0.7f && hit.normal.y >= -0.001f)
-            return false;
-    }
+    if (!IsWallAlong_l9ed53c(*dir, query.hit))
+        return false;
     *out = query.hit;
     return true;
 }
