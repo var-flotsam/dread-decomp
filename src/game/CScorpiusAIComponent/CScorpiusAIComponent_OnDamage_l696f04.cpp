@@ -1,5 +1,5 @@
 // CScorpiusAIComponent unit: the damage handler. A hit on the mask (the collider named by a fixed hash) is
-// counted and may start the mask attack before the base handler answers; any other hit costs health, then
+// counted and may turn the camouflage on before the base handler answers; any other hit costs health, then
 // the owner's timeline plays the ids for the part hit.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
@@ -31,7 +31,7 @@ void CScorpiusAIComponent_SetPartColorFromCubedAmount(UnkScorpiusAI_l692a98* sel
 struct UnkScorpiusAI_b59a4;
 void fn_7100696b48(UnkScorpiusAI_b59a4* self);
 
-extern CStrId g_unk_71727041f0 __attribute__((visibility("hidden")));  // the body's collider name
+extern CStrId g_unk_71727041f0 __attribute__((visibility("hidden")));  // "weakpoint"
 extern const u64 g_unk_710164a570;  // reached through the GOT
 extern const u64 g_unk_710164a578;  // reached through the GOT
 extern const u64 g_unk_710164a580;  // reached through the GOT

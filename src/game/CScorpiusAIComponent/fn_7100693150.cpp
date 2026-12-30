@@ -1,7 +1,7 @@
 // CScorpiusAIComponent unit: handles an event after the base handler (fn_71003ad45c). On the STAGE_2 or
 // STAGE_3 id it registers with the lazily created AI manager and hands it the stage's linked target;
-// when the manager does not take it, it unregisters, plays the stage's cutscene message and enters the
-// stage (fn_71006935a4 or fn_7100692c8c).
+// when the manager does not take it, it unregisters, plays the stage's cutscene message and turns
+// the camouflage on (STAGE_2, fn_71006935a4) or off (STAGE_3, fn_7100692c8c).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
 #include "base/CountedRef.h"

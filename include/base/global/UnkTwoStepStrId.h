@@ -39,6 +39,13 @@ using UnkPathIdTwoStep = UnkTwoStepStrId<&g_file_path_pool>;
 struct UnkMovedStrId {
     base::global::StringPoolEntry* data;
 
+    // Built empty: the pool's empty string.
+    UnkMovedStrId() {
+        data = nullptr;
+        if (!g_string_pool)
+            base::global::EnsureStringPool();
+        data = &g_string_pool->empty;
+    }
     __attribute__((always_inline)) UnkMovedStrId(UnkMovedStrId&& other) : data(other.data) {
         other.data = &g_string_pool->empty;
     }
