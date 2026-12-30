@@ -17,6 +17,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkFlaggedMovement.h"
+#include "game/UnkOptional.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -31,22 +32,11 @@ struct UnkOptF32_l6cd5c8 {
     bool set;
 };
 
-// A direction that may be unset: three floats and a flag.
-struct UnkOptDir_l6cd5c8 {
-    base::math::CVector3D value;
-    bool set;
-
-    void Clear() {
-        value = {};
-        set = false;
-    }
-};
-
 // The kind-5 block (game_s2/UnkParams.h) with its direction and scale written out.
 struct UnkDirParams_l6cd5c8 {
     void** vtable;
-    UnkOptDir_l6cd5c8 dir;    // 0x8
-    UnkOptF32_l6cd5c8 scale;  // 0x18
+    UnkOptional<base::math::CVector3D> dir;  // 0x8
+    UnkOptF32_l6cd5c8 scale;                 // 0x18
     void* field_0x20;
     void* field_0x28;
     u8 field_0x30;
@@ -68,8 +58,8 @@ struct UnkMoveParams_l6cd5c8 {
     u8 field_0x10[4];
     u8 field_0x14;
     u8 pad_0x15[3];
-    UnkOptDir_l6cd5c8 field_0x18;
-    UnkOptDir_l6cd5c8 dir;  // 0x28
+    UnkOptional<base::math::CVector3D> field_0x18;
+    UnkOptional<base::math::CVector3D> dir;  // 0x28
     u32 kind;  // 0x38
     u8 field_0x3c;
     u8 field_0x3d;
@@ -121,7 +111,8 @@ void fn_71006cd5c8(UnkSwifterAI_l6cd5c8* self) {
     }
     UnkDirParams_l6cd5c8 params;
     params.scale.set = false;
-    params.dir.Clear();
+    params.dir.value = {};
+    params.dir.has_value = false;
     params.field_0x20 = nullptr;
     params.field_0x28 = nullptr;
     params.field_0x30 = 0;
@@ -132,14 +123,16 @@ void fn_71006cd5c8(UnkSwifterAI_l6cd5c8* self) {
     params.field_0x3d = 0;
     const base::math::Matrix44& m = Matrix(self->owner);
     params.dir.value = {m.m[2], m.m[6], m.m[10]};
-    params.dir.set = true;
+    params.dir.has_value = true;
     params.scale.value = 1.0f;
     params.scale.set = true;
     fn_71006f4b0c(self->owner->field_0x298, &params, 1);
     UnkMoveParams_l6cd5c8 move;
     move.field_0x14 = 0;
-    move.field_0x18.Clear();
-    move.dir.Clear();
+    move.field_0x18.value = {};
+    move.field_0x18.has_value = false;
+    move.dir.value = {};
+    move.dir.has_value = false;
     move.vtable = g_unk_7101a2e208 + 2;
     move.kind = 3;
     move.field_0x3c = 0;
@@ -148,7 +141,7 @@ void fn_71006cd5c8(UnkSwifterAI_l6cd5c8* self) {
     move.scale.set = true;
     const base::math::Matrix44& n = Matrix(self->owner);
     move.dir.value = {n.m[2], n.m[6], n.m[10]};
-    move.dir.set = true;
+    move.dir.has_value = true;
     auto* movement = static_cast<UnkFlaggedMovement*>(self->owner->field_0x218);
     fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(movement), &move, 1);
     if (movement->field_0xf9 != true) {

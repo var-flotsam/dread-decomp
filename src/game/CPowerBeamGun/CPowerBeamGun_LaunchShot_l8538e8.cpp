@@ -15,6 +15,7 @@
 #include "game/CGrabComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/CShotManager/CTunableShotManager.h"
+#include "game/UnkActor.h"
 #include "game/UnkBeamAnimation_ovb0138.h"
 #include "game/UnkBeamShot_ovb0138.h"
 #include "game/UnkBeamVec_ovb0138.h"
@@ -44,20 +45,6 @@ struct UnkLineCheck_l82fab0;
 struct UnkAreaMgr_b189;
 struct UnkAreaObject_b189;
 
-struct UnkBeamOwner_ovb0138 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-    u8 pad_0x68[0x220 - 0x68];
-    ReflectedObject* animation;  // 0x220
-    void* field_0x228;
-    u8 pad_0x230[0x2b0 - 0x230];
-    void* field_0x2b0;
-};
-
 struct UnkPowerBeamGun_ovb0138 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -71,7 +58,7 @@ struct UnkPowerBeamGun_ovb0138 {
     virtual bool vf_0x48();
 
     u8 pad_0x8[0x10];
-    UnkBeamOwner_ovb0138* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x1874 - 0x20];
     u32 field_0x1874;
     u8 pad_0x1878[0x8];
@@ -241,10 +228,10 @@ bool CPowerBeamGun_FireShot(UnkPowerBeamGun_ovb0138* self, UnkBeamShot_ovb0138* 
     if (!self->owner || !self->vf_0x48())
         return false;
     self->field_0x1880 = false;
-    UnkBeamOwner_ovb0138* owner = self->owner;
-    f32 x = owner->x;
-    f32 y = owner->y;
-    f32 z = owner->z;
+    UnkActor* owner = self->owner;
+    f32 x = owner->field_0x44;
+    f32 y = owner->field_0x54;
+    f32 z = owner->field_0x64;
     UnkBeamVec_ovb0138 pos;
     pos.x = x;
     pos.y = y;
@@ -258,7 +245,7 @@ bool CPowerBeamGun_FireShot(UnkPowerBeamGun_ovb0138* self, UnkBeamShot_ovb0138* 
     dir.y = 0.0f;
     dir.z = 0.0f;
     u32 id = 0;
-    if (ReflectedObject* animation = self->owner->animation) {
+    if (auto* animation = static_cast<ReflectedObject*>(self->owner->field_0x220)) {
         if (fn_710009d50c(animation->refl_GetDynamicClass(), fn_7100713bb0()))
             id = static_cast<UnkBeamAnimation_ovb0138*>(animation)->field_0x530;
         fn_710034f54c(self->owner->field_0x2b0, id, &dir);

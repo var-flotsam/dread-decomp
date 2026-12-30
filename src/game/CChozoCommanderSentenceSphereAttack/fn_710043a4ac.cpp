@@ -8,6 +8,7 @@
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CChozoCommanderSentenceSphereAttack.h"
@@ -32,6 +33,7 @@
 using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
+using base::math::Vector3;
 using base::reflection::ReflectedObject;
 
 // The sphere actor's definition and the name of its collider.
@@ -80,14 +82,6 @@ struct UnkHitSegment_l43a4ac {
     }
 };
 
-struct UnkHitExtra_l43a4ac {
-    u32 field_0x0;
-    u32 field_0x4;
-    u32 field_0x8;
-
-    UnkHitExtra_l43a4ac() : field_0x0(0), field_0x4(0), field_0x8(0) {}
-};
-
 // The sphere's collider.
 struct UnkSphereCollider_l43a4ac {
     void** vtable;
@@ -110,9 +104,9 @@ struct UnkSphereLogic_l43a4ac {
         reinterpret_cast<void (*)(UnkSphereLogic_l43a4ac*, UnkActor*)>(vtable[0x290 / 8])(this, owner);
     }
     void vf_0x2c0() { reinterpret_cast<void (*)(UnkSphereLogic_l43a4ac*)>(vtable[0x2c0 / 8])(this); }
-    void vf_0x328(const UnkHitVec_l43a4ac* point, UnkHitExtra_l43a4ac* extra, UnkCollisionHit_l43a4ac* hit,
+    void vf_0x328(const UnkHitVec_l43a4ac* point, const Vector3* extra, UnkCollisionHit_l43a4ac* hit,
                   UnkSphereCollider_l43a4ac* collider) {
-        reinterpret_cast<void (*)(UnkSphereLogic_l43a4ac*, const UnkHitVec_l43a4ac*, UnkHitExtra_l43a4ac*,
+        reinterpret_cast<void (*)(UnkSphereLogic_l43a4ac*, const UnkHitVec_l43a4ac*, const Vector3*,
                                   UnkCollisionHit_l43a4ac*, UnkSphereCollider_l43a4ac*)>(vtable[0x328 / 8])(
             this, point, extra, hit, collider);
     }
@@ -122,8 +116,8 @@ struct UnkSphereLogic_l43a4ac {
         pos.x = at.x;
         pos.y = at.y;
         pos.z = at.z;
-        UnkHitExtra_l43a4ac extra;
-        reinterpret_cast<void (*)(UnkSphereLogic_l43a4ac*, UnkActor*, const CVector3D*, const UnkHitExtra_l43a4ac*,
+        const Vector3 extra(0.0f, 0.0f, 0.0f);
+        reinterpret_cast<void (*)(UnkSphereLogic_l43a4ac*, UnkActor*, const CVector3D*, const Vector3*,
                                   UnkCollisionHit_l43a4ac*, UnkSphereCollider_l43a4ac*)>(vtable[0x330 / 8])(
             this, target, &pos, &extra, hit, collider);
     }
@@ -245,7 +239,7 @@ void fn_710043a4ac(UnkSentenceSphereAttack_l43a4ac* self) {
             if (p.x - 0.001f > sphere_xy.x || p.x + 0.001f < sphere_xy.x || p.y - 0.001f > sphere_xy.y ||
                 p.y + 0.001f < sphere_xy.y ||
                 p.z - 0.001f > sz || p.z + 0.001f < sz) {
-                UnkHitExtra_l43a4ac extra;
+                const Vector3 extra(0.0f, 0.0f, 0.0f);
                 logic->vf_0x328(&wall.hit.point, &extra, &wall.hit, collider);
             }
         }

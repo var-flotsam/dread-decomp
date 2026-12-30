@@ -4,6 +4,7 @@
 // (its counted reference dropped, its path destroyed), then the component's base destructor
 // (fn_71010c4194).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/ErasedValueVector.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -17,27 +18,9 @@
 
 using base::global::CStrId;
 
-// A type-erased callback: storage and the manager that destroys it.
-struct UnkCallbackManager_l9d81cc {
-    u8 pad_0x0[0x40];
-    void (*destroy)(void* callback);  // 0x40
-};
-
-struct UnkCallback_l9d81cc {
-    u64 storage;
-    UnkCallbackManager_l9d81cc* manager;
-
-    ~UnkCallback_l9d81cc() {
-        if (manager) {
-            manager->destroy(this);
-            manager = nullptr;
-        }
-    }
-};
-
 struct UnkCallbackList_l9d81cc {
     void** vtable;
-    base::global::CRntVector<UnkCallback_l9d81cc> path;  // +0x8
+    base::global::CRntVector<ErasedValue> path;  // +0x8
     u8 pad_0x30[0x8];
     UnkRefObject* ref;  // +0x38
 };

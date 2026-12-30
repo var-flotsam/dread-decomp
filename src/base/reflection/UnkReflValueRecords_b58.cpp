@@ -5,25 +5,13 @@
 // record adds a word and an owned polymorphic object (+0x88), the second two words, an owned object
 // (+0x90), a flag, another value (+0xa0) and two words.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkReflValueElem_7100095acc.h"
 #include "base/global/CRntVector.h"
-#include "base/reflection.h"
-#include "base/reflection/UnkReflCast.h"
-#include "base/reflection/UnkReflValue.h"
 #include "types.h"
-
-using base::reflection::UnkReflValue;
-
-struct UnkReflValueElem_b58 {
-    UnkReflValue value;
-
-    UnkReflValueElem_b58(UnkReflValueElem_b58&& other) { fn_71000a179c(&value, &other.value); }
-    ~UnkReflValueElem_b58() { fn_71000a1c60(&value); }
-};
-static_assert(sizeof(UnkReflValueElem_b58) == 0x18, "UnkReflValueElem_b58 layout");
 
 // The array (base::global::CRntVector's layout), moved by taking the other's (left empty).
 struct UnkReflValueArray_b58 {
-    UnkReflValueElem_b58* data;
+    UnkReflValueElem_7100095acc* data;
     u32 count;
     u32 capacity;
     u32 step;
@@ -43,7 +31,7 @@ struct UnkReflValueArray_b58 {
         other.count = 0;
         other.capacity = 0;
     }
-    ~UnkReflValueArray_b58() { reinterpret_cast<base::global::CRntVector<UnkReflValueElem_b58>*>(this)->Free(); }
+    ~UnkReflValueArray_b58() { reinterpret_cast<base::global::CRntVector<UnkReflValueElem_7100095acc>*>(this)->Free(); }
 };
 
 // An owned polymorphic object, released through its deleting destructor (vtable slot 1).
@@ -69,17 +57,17 @@ struct UnkOwnedPtr_b58 {
 
 struct UnkReflRecord_b58 {
     u64 field_0x0;
-    UnkReflValueElem_b58 field_0x8;
+    UnkReflValueElem_7100095acc field_0x8;
     u64 field_0x20;
-    UnkReflValueElem_b58 field_0x28;
+    UnkReflValueElem_7100095acc field_0x28;
     u64 field_0x40;
     UnkReflValueArray_b58 field_0x48;
     u32 field_0x70;
     u64 field_0x78;
 
     UnkReflRecord_b58(UnkReflRecord_b58&& o)
-        : field_0x0(o.field_0x0), field_0x8(static_cast<UnkReflValueElem_b58&&>(o.field_0x8)),
-          field_0x20(o.field_0x20), field_0x28(static_cast<UnkReflValueElem_b58&&>(o.field_0x28)),
+        : field_0x0(o.field_0x0), field_0x8(static_cast<UnkReflValueElem_7100095acc&&>(o.field_0x8)),
+          field_0x20(o.field_0x20), field_0x28(static_cast<UnkReflValueElem_7100095acc&&>(o.field_0x28)),
           field_0x40(o.field_0x40), field_0x48(static_cast<UnkReflValueArray_b58&&>(o.field_0x48)),
           field_0x70(o.field_0x70), field_0x78(o.field_0x78) {}
 };
@@ -98,7 +86,7 @@ struct UnkReflRecordB_b58 : UnkReflRecord_b58 {
     u64 field_0x88;
     UnkOwnedPtr_b58 field_0x90;
     bool field_0x98;
-    UnkReflValueElem_b58 field_0xa0;
+    UnkReflValueElem_7100095acc field_0xa0;
     u64 field_0xb8;
     u64 field_0xc0;
 

@@ -3,77 +3,27 @@
 // (src/game/CBreakableTileGroupComponent/UnkReflFlatMapMoveSet_A5_b71.cpp) with 8-byte elements in the copied
 // arrays. Keys are 8-byte words, values 0x28-byte growable arrays.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "types.h"
 
-struct UnkTileArray_A4_b72 {
-    void* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool growable;
-    u32 flags;
-    void* allocator;
-
-    void MoveFrom(UnkTileArray_A4_b72* o) {
-        if (this == o)
-            return;
-        count = 0;
-        allocator = o->allocator;
-        flags = o->flags;
-        step = o->step;
-        growable = o->growable;
-        count = o->count;
-        capacity = o->capacity;
-        data = o->data;
-        o->data = nullptr;
-        o->count = 0;
-        o->capacity = 0;
-    }
-};
-static_assert(sizeof(UnkTileArray_A4_b72) == 0x28, "layout");
-
-struct UnkTileFlatMap_A4_b72 {
-    UnkTileArray_A4_b72* values;
-    u64* keys;
-    u32 count;
-
-    UnkTileArray_A4_b72* End() { return &values[count]; }
-    UnkTileArray_A4_b72* Find(const u64* key) {
-        for (u64 i = 0; i < count; ++i)
-            if (keys[i] == *key)
-                return values + i;
-        return values + count;
-    }
-};
-
-void fn_71009c3c94(UnkTileFlatMap_A4_b72* self, const u64* key, UnkTileArray_A4_b72* value) {
-    UnkTileArray_A4_b72* dst = self->Find(key);
-    if (dst != self->End())
-        dst->MoveFrom(value);
-}
-
-// The copy slot (+0x140) of the same map, over the engine array of 8-byte elements: the entry's elements are
-// dropped, its array grown to the given array's capacity when smaller, and the elements copied in.
 struct UnkTileElem_A4_b72 {
     u64 a;
 };
 using UnkTileVector_A4_b72 = base::global::CRntVector<UnkTileElem_A4_b72>;
 
-struct UnkTileVecFlatMap_A4_b72 {
-    UnkTileVector_A4_b72* values;
-    u64* keys;
-    u32 count;
+struct UnkTileFlatMap_A4_b72;
+struct UnkTileArray_A4_b72;
+void fn_71009c3c94(UnkTileFlatMap_A4_b72* self, const u64* key, UnkTileArray_A4_b72* value) {
+    auto* map = reinterpret_cast<base::global::CRntSmallDictionary<u64, UnkTileVector_A4_b72>*>(self);
+    UnkTileVector_A4_b72* dst = map->Find(*key);
+    UnkTileVector_A4_b72* from = reinterpret_cast<UnkTileVector_A4_b72*>(value);
+    if (dst != map->End() && dst != from)
+        *dst = static_cast<UnkTileVector_A4_b72&&>(*from);
+}
 
-    UnkTileVector_A4_b72* End() { return &values[count]; }
-    UnkTileVector_A4_b72* Find(const u64* key) {
-        for (u64 i = 0; i < count; ++i)
-            if (keys[i] == *key)
-                return values + i;
-        return values + count;
-    }
-};
-
+// The copy slot (+0x140) of the same map, over the engine array of 8-byte elements: the entry's elements are
+// dropped, its array grown to the given array's capacity when smaller, and the elements copied in.
 static inline void CopyFrom_A4_b72(UnkTileVector_A4_b72* self,
                                    const UnkTileVector_A4_b72* o) {
     if (self == o)
@@ -84,8 +34,10 @@ static inline void CopyFrom_A4_b72(UnkTileVector_A4_b72* self,
     self->count = o->count;
 }
 
+struct UnkTileVecFlatMap_A4_b72;
 void fn_71009c3b78(UnkTileVecFlatMap_A4_b72* self, const u64* key, const UnkTileVector_A4_b72* value) {
-    UnkTileVector_A4_b72* dst = self->Find(key);
-    if (dst != self->End())
+    auto* map = reinterpret_cast<base::global::CRntSmallDictionary<u64, UnkTileVector_A4_b72>*>(self);
+    UnkTileVector_A4_b72* dst = map->Find(*key);
+    if (dst != map->End())
         CopyFrom_A4_b72(dst, value);
 }

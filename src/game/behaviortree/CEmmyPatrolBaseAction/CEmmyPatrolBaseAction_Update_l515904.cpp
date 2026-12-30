@@ -21,6 +21,7 @@
 #include "game/behaviortree/CEmmyPatrolBaseAction.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
 #include "game_s2/UnkParams.h"
+#include "game_s2/UnkParamsBase_71006f4b0c.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -121,19 +122,6 @@ struct UnkEmmyAI_l54a798;
 bool fn_710054a798(UnkEmmyAI_l54a798* self, f32 radius);
 void fn_7100552d78(UnkEmmyAI_l515904* ai, const UnkEmmyGoal_l515904* goal);
 
-// The parameter blocks' options: a value and whether it was given.
-template <class T>
-struct UnkOption_l515904 {
-    T value;
-    bool set;
-
-    UnkOption_l515904() : set(false) {}
-    void Set(T v) {
-        value = v;
-        set = true;
-    }
-};
-
 struct UnkOptionVec_l515904 {
     f32 x;
     f32 y;
@@ -142,19 +130,12 @@ struct UnkOptionVec_l515904 {
     UnkOptionVec_l515904() : x(0.0f), y(0.0f), z(0.0f) {}
 };
 
-struct UnkOptionCallback_l515904 {
-    void* context;
-    void (*fn)();
-
-    UnkOptionCallback_l515904() : context(nullptr), fn(nullptr) {}
-};
-
 // What every kind of block has.
 struct UnkParamsBase_l515904 {
     void** vtable;
-    UnkOption_l515904<UnkOptionVec_l515904> direction;  // 0x8
-    UnkOption_l515904<f32> field_0x18;
-    UnkOptionCallback_l515904 on_end;  // 0x20
+    UnkParamsOption_71006f4b0c<UnkOptionVec_l515904> direction;  // 0x8
+    UnkParamsOption_71006f4b0c<f32> field_0x18;
+    UnkParamsFunction_71006f4b0c on_end;  // 0x20
     bool has_on_end;                   // 0x30
     u32 kind;
 
@@ -163,9 +144,9 @@ struct UnkParamsBase_l515904 {
 
 // The block that stops the navigation.
 struct UnkStopParams_l515904 : UnkParamsBase_l515904 {
-    UnkOption_l515904<bool> field_0x38;
-    UnkOption_l515904<bool> field_0x3a;
-    UnkOption_l515904<bool> field_0x3c;
+    UnkParamsOption_71006f4b0c<bool> field_0x38;
+    UnkParamsOption_71006f4b0c<bool> field_0x3a;
+    UnkParamsOption_71006f4b0c<bool> field_0x3c;
 
     UnkStopParams_l515904() : UnkParamsBase_l515904(g_unk_7101a25b10 + 2) {
         kind = 5;

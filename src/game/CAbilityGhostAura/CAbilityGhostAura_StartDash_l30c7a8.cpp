@@ -3,20 +3,17 @@
 // owner, listens to its animation and asks the movement for the matching state.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
-#include "base/global/timeline/TLayers.h"
-#include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
-#include "game/ActionInsertRequest.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCoreXLink_A2_b73.h"
-#include "game/UnkGroundRequestBase_l99db00.h"
 #include "game/UnkMovementVec_71010d08d4.h"
+#include "game/UnkStateParams.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkXformNode.h"
 #include "game/navmesh/SNavMeshPath.h"
@@ -31,22 +28,6 @@ __attribute__((visibility("hidden"))) extern const UnkMovementVec_71010d08d4 g_u
 struct UnkGhostAura_b0040;
 bool fn_710030b448(UnkGhostAura_b0040* self, s32 state, bool flag);
 void fn_7100316014();
-
-// The parameters of a movement state (the vtable names the state).
-struct UnkRequest_l30c7a8 : UnkGroundRequestBase_l99db00 {
-    ActionInsertRequest params;
-    u32 mode;
-    base::math::CVector2D speed;
-    u32 field_0x44;
-
-    UnkRequest_l30c7a8(const ActionBlendTime& time, const AnimTimeRef& start, void* state_vtable)
-        : params(time, start, base::global::timeline::AllLayers().bits) {
-        mode = 3;
-        speed = base::math::CVector2D();
-        field_0x44 = 0;
-        vtable = state_vtable;
-    }
-};
 
 struct UnkGhostAuraTunables_l30c7a8 {
     u8 pad_0x0[0x3c];
@@ -247,18 +228,15 @@ void fn_710030c7a8(UnkDash_l30c7a8* self) {
     if (movement) {
         if (UnkDashPose_l30c7a8* pose = movement->pose) {
             if (!self->field_0x49d && pose->state == 13) {
-                UnkRequest_l30c7a8 request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                           g_unk_7101a22ce8 + 0x10);
+                UnkStateParams request(g_unk_7101a22ce8 + 0x10);
                 fn_710031433c(reinterpret_cast<UnkAccessTarget_la70e48*>(actor->movement), &request);
             }
             if (pose->state == 5 || pose->state == 3) {
                 if (movement->in_air) {
-                    UnkRequest_l30c7a8 request(ActionInsertRequest::DefaultTime(),
-                                               ActionInsertRequest::DefaultStart(), &g_unk_7101a22d18[2]);
+                    UnkStateParams request(&g_unk_7101a22d18[2]);
                     fn_710031433c(reinterpret_cast<UnkAccessTarget_la70e48*>(actor->movement), &request);
                 } else {
-                    UnkRequest_l30c7a8 request(ActionInsertRequest::DefaultTime(),
-                                               ActionInsertRequest::DefaultStart(), g_unk_7101a22ce8 + 0x10);
+                    UnkStateParams request(g_unk_7101a22ce8 + 0x10);
                     fn_710031433c(reinterpret_cast<UnkAccessTarget_la70e48*>(actor->movement), &request);
                 }
             }

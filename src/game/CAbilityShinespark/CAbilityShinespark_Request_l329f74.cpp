@@ -2,35 +2,17 @@
 // a collider and sends the actor's animation a ground request (flag set), or builds the request for the
 // other case; then sends it to the animation track or hands it to the object.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
-#include "base/math/CVector.h"
-#include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
-#include "game/UnkGroundRequestBase_l99db00.h"
+#include "game/UnkStateParams.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
 
 __attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_71726b09a8;
-
-struct UnkRequest_l329f74 : UnkGroundRequestBase_l99db00 {
-    ActionInsertRequest params;
-    u32 mode;
-    base::math::CVector2D speed;
-    u32 field_0x44;
-
-    UnkRequest_l329f74(const ActionBlendTime& time, const AnimTimeRef& start, void* state_vtable)
-        : params(time, start, base::global::timeline::AllLayers().bits) {
-        mode = 3;
-        speed = base::math::CVector2D();
-        field_0x44 = 0;
-        vtable = state_vtable;
-    }
-};
 
 struct UnkShotObject_l329f74;
 struct UnkShotActor_l329f74;
@@ -127,28 +109,26 @@ void fn_7100329f74(UnkShinesparkShot_l329f74* self) {
             if (vt->vf_0x200(sub, pos, nullptr, key, nullptr, 3))
                 self->link->actor->vtable->vf_0xd0(self->link->actor, pos, true);
         }
-        UnkRequest_l329f74 request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                   g_unk_7101a22ce8 + 0x10);
-        request.params.action = GameManagerIdTable().field_0xfd0.data->Key();
-        request.params.insertFlags.bits |= 1;
+        UnkStateParams request(g_unk_7101a22ce8 + 0x10);
+        request.request.action = GameManagerIdTable().field_0xfd0.data->Key();
+        request.request.insertFlags.bits |= 1;
         wantedKind = 1;
         if (shot->record && shot->record->kind == wantedKind) {
             CAnimationComponent_SendActionRequestRecordToTrack(
-                self->link->actor->animation, reinterpret_cast<const UnkRequest_7101176ea8*>(&request.params),
+                self->link->actor->animation, reinterpret_cast<const UnkRequest_7101176ea8*>(&request.request),
                 0xf4061ff25a2163d6);
             return;
         }
         fn_710031433c(reinterpret_cast<UnkAccessTarget_la70e48*>(shot), &request);
     } else {
-        UnkRequest_l329f74 request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
-                                   reinterpret_cast<char*>(g_unk_7101a22d18) + 0x10);
-        request.params.action =
+        UnkStateParams request(reinterpret_cast<char*>(g_unk_7101a22d18) + 0x10);
+        request.request.action =
             reinterpret_cast<UnkIdTableB_l329f74&>(GameManagerIdTable()).field_0xfe8.data->Key();
-        request.params.insertFlags.bits |= 1;
+        request.request.insertFlags.bits |= 1;
         wantedKind = 2;
         if (shot->record && shot->record->kind == wantedKind) {
             CAnimationComponent_SendActionRequestRecordToTrack(
-                self->link->actor->animation, reinterpret_cast<const UnkRequest_7101176ea8*>(&request.params),
+                self->link->actor->animation, reinterpret_cast<const UnkRequest_7101176ea8*>(&request.request),
                 0xf4061ff25a2163d6);
             return;
         }

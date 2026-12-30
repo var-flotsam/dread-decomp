@@ -11,7 +11,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkNavMeshCell.h"
-#include "game/UnkTU362.h"
+#include "game/UnkNavMeshHit.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -47,14 +47,6 @@ struct UnkAutclastMoveParams_l3b5fb0 {
     u32 field_0xf8;
 };
 
-// Where the movement stands on the nav mesh: a cell and a side.
-struct UnkNavPlace_l3b5fb0 {
-    u16 cell;
-    u8 side;
-    u8 pad_0x3[0x9];
-    ~UnkNavPlace_l3b5fb0() { fn_710028760c(reinterpret_cast<UnkElem_7100286624*>(this)); }
-};
-
 struct UnkAutclastMovement_l3b5fb0 {
     void** vtable;
     u8 pad_0x8[0x8e0];
@@ -62,8 +54,9 @@ struct UnkAutclastMovement_l3b5fb0 {
 
     UnkAutclastMoveParams_l3b5fb0* Params() { return fn_71010cc3a4(this) == 1 ? &params : nullptr; }
     const u16* Cell() { return reinterpret_cast<const u16* (*)(UnkAutclastMovement_l3b5fb0*)>(vtable[0x2d0 / 8])(this); }
-    UnkNavPlace_l3b5fb0 Place() {
-        return reinterpret_cast<UnkNavPlace_l3b5fb0 (*)(UnkAutclastMovement_l3b5fb0*)>(vtable[0x2d8 / 8])(this);
+    // Where the movement stands on the nav mesh: a cell and a side.
+    UnkNavMeshHit Place() {
+        return reinterpret_cast<UnkNavMeshHit (*)(UnkAutclastMovement_l3b5fb0*)>(vtable[0x2d8 / 8])(this);
     }
     void Turn() { reinterpret_cast<void (*)(UnkAutclastMovement_l3b5fb0*)>(vtable[0x348 / 8])(this); }
     base::math::Vector3 Facing() {

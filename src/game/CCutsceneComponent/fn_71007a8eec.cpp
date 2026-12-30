@@ -2,37 +2,18 @@
 // destroys and frees its array of 16-byte type-erased values, releases the string id and
 // frees the byte buffer.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/ErasedValueVector.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/CCutsceneComponent.h"
 #include "types.h"
-
-struct UnkValue_71007a8eec;
-
-// Function table of a type-erased value; only the destroy slot is named.
-struct UnkValueOps_71007a8eec {
-    void* field_0x0[8];
-    void (*destroy)(UnkValue_71007a8eec* self);
-};
-
-struct UnkValue_71007a8eec {
-    void* storage;
-    UnkValueOps_71007a8eec* ops;
-
-    ~UnkValue_71007a8eec() {
-        if (ops) {
-            ops->destroy(this);
-            ops = nullptr;
-        }
-    }
-};
 
 class UnkSubBase_71007a8eec {
 public:
     virtual void vf_0x0();
     ~UnkSubBase_71007a8eec() { values.Free(); }
 
-    base::global::CRntVector<UnkValue_71007a8eec> values;
+    base::global::CRntVector<ErasedValue> values;
     u32 field_0x68;
 };
 

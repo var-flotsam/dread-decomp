@@ -11,8 +11,6 @@
 #include "base/file/CThreadSafeDevice.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
-#include "base/global/CStrId.h"
-#include "game/UnkFileInfo_l01a39c.h"
 #include "game/UnkQueryZero_l01a39c.h"
 #include "game/UnkTU112.h"
 #include "game/UnkTU25.h"
@@ -22,10 +20,9 @@
 #include "game/UnkPair_l01a39c.h"
 #include "types.h"
 
+using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::FilePathStrIdBase;
-using base::global::StringPool;
-using base::global::StringPoolEntry;
 
 // What ".bctex" is replaced with.
 extern const char* g_unk_7101a1e578;
@@ -41,31 +38,6 @@ inline const CRntString& IdString(const Id& id) {
 struct UnkKey_l01a39c {
     base::UnkPooledString id;
     FilePathStrIdBase path;  // 0x8
-};
-
-// A file-path id built from a string (fn_710001a270).
-struct UnkBuiltPath_l01a39c : FilePathStrIdBase {
-    explicit UnkBuiltPath_l01a39c(const CRntString& str) { fn_710001a270(this, str, true); }
-    ~UnkBuiltPath_l01a39c() {
-        if (StringPool* pool = g_file_path_pool) {
-            StringPoolEntry* d = data;
-            if (d && d != &pool->empty) {
-                if (--d->ref_count == 0) {
-                    StringPool_Release(pool, d);
-                    pool = g_file_path_pool;
-                }
-            }
-            data = &pool->empty;
-        }
-    }
-};
-
-struct UnkFileQuery_l01a39c {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(const UnkPair_l01a39c* pair, UnkFileInfo_l01a39c* info, const u32* mask);
 };
 
 // What the file registry reports about a texture's path, as this unit lays it out.
@@ -98,7 +70,7 @@ inline u32 UnkQueryDefaultMask() {
 UnkPair_l01a39c fn_71001b1b90(const UnkKey_l01a39c* key) {
     UnkPair_l01a39c resolved = fn_710001a39c(key);
     UnkTunableLine text = ReplaceAllSubstrings(&IdString(resolved.path), ".bctex", g_unk_7101a1e578);
-    UnkPair_l01a39c replaced(g_unk_716e554388, UnkBuiltPath_l01a39c(*text.Str()));
+    UnkPair_l01a39c replaced(g_unk_716e554388, CFilePathStrId(*text.Str(), true));
 
     UnkTextureInfo_l1b1b90 info;
     UnkRegistry_0x70* reg = g_unk_7101d4b5a0;
