@@ -521,7 +521,6 @@ CharacterSweep,0x8,0x8,game/CharacterSweep.h,The sweep that moves a character's 
 SweepCallback,0x10,0x8,game/CharacterSweep.h,A callback a sweep makes into the movement it runs for (CCharacterMovement's `on_sweep_contact` and `on_sweep_done`).
 base::global::CRntVector<IgnoredObject>,0x28,0x8,game/CharacterSweep.h,The objects a character passes through for a time (CCharacterMovement's `ignored_objects`).
 base::NamedValues,0xb0,0x8,base/NamedValues.h,"A number set by named askers, the newest of which applies (CCharacterMovement's distances to a border)."
-AnalogInput,0xc,0x4,game/ActionInput.h,"How a stick is pushed (CInputComponent's `move`, `last_move` and `look`)."
 NamedQueue<ActionEvent>,0x48,0x8,game/ActionInput.h,The actions of one update (CInputComponent's `events`).
 NamedQueue<EInputAction>,0x48,0x8,game/ActionInput.h,The actions one button is bound to (CInputComponent's `button_actions`).
 base::LinkedList<ActionListener*>,0x30,0x8,game/ActionInput.h,Who hears of the player's actions (CInputComponent's `action_listeners`).

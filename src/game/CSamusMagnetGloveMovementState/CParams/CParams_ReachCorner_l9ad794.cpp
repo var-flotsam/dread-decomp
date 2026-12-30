@@ -181,7 +181,7 @@ bool fn_71009ad794(UnkMagnetState_l9ad794* self, bool down, bool up, const UnkSe
         *turned = leaves && NextSegment(self, request);
         if (!*turned) {
             const CInputComponent* stick = self->owner->stick;
-            if (atan2f(stick->move.direction.y, fabsf(stick->move.direction.x)) <
+            if (atan2f(stick->move.y, fabsf(stick->move.x)) <
                 reinterpret_cast<const UnkMagnetAimTunable_l9ad794&>(g_tunable_aim).min_angle) {
                 fn_71009a9434(reinterpret_cast<UnkMagnetFallState_ovb0082*>(self));
                 return false;

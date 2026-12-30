@@ -140,8 +140,8 @@ void fn_71009a0104(UnkSamusHangState3_ovb0041* self) {
         f32 y = 0.0f;
         f32 x = 0.0f;
         if (CInputComponent* input = owner->input) {
-            x = input->move.direction.x;
-            y = input->move.direction.y;
+            x = input->move.x;
+            y = input->move.y;
         }
         u8 grabbing = grab->grabbing;
         if ((grabbing == 0) & (self->was_grabbing != 0)) {

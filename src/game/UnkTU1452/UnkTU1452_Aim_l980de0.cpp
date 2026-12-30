@@ -104,8 +104,8 @@ void fn_7100980de0(UnkUnit1452_b56* self) {
 
     f32 dx, dy;
     if (CInputComponent* direction = owner->direction) {
-        dx = direction->move.direction.x;
-        dy = direction->move.direction.y;
+        dx = direction->move.x;
+        dy = direction->move.y;
     } else {
         dx = dy = 0.0f;
     }

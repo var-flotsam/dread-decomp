@@ -272,7 +272,7 @@ void fn_71009a8ba4(UnkMagnetState_l9a8ba4* self) {
             static_cast<CCharClassTweakMagnetJumpSurfaceTypeTrack*>(query.result)->eSurfaceType);
     if (surface == 0) {
         const CInputComponent* stick = self->owner->stick;
-        f32 angle = atan2f(stick->move.direction.y, fabsf(stick->move.direction.x));
+        f32 angle = atan2f(stick->move.y, fabsf(stick->move.x));
         if (angle <= reinterpret_cast<const UnkMagnetAimTunable_l9a8ba4&>(g_tunable_aim).min_angle) {
             fn_71009a9434(reinterpret_cast<UnkMagnetFallState_ovb0082*>(self));
             return;

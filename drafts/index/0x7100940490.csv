@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100940490,8384,drafts/game/UnkTU1428/UnkTU1428_Input_l940490.cpp,registers or order,99.8,4,rewrites-1,all opcodes in order; 4 instructions differ: one fabs (0x71009414dc) comes before three stores in the original; the scheduler before allocation decides it; the prover stops at an orn it does not model; two barriers keep the last test from being jump-threaded (22 edits without); ruled out: the debug build; 6 statement forms; 1000 dummy uses
