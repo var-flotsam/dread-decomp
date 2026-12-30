@@ -14,6 +14,7 @@
 #include "game/CCharClassLavaPoolComponent.h"
 #include "game/CCharClassLiquidPoolComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkPropertyValue.h"
 #include "game/UnkTimelineComponent.h"
@@ -39,14 +40,9 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
     }
 }
 
-struct UnkLavaPoolOwner_b48 {
-    u8 pad_0x0[0x2e8];
-    UnkTimelineComponent* timeline;
-};
-
 struct UnkLavaPool_b48 {
     u8 pad_0x0[0x30];
-    UnkLavaPoolOwner_b48* owner;
+    UnkActor* owner;
     u8 pad_0x38[0xc50 - 0x38];
     f32 height_0xc50;
     f32 height_0xc54;
@@ -94,8 +90,8 @@ void CLavaPoolComponent_LoadFromBlackboard(UnkLavaPool_b48* self, CBlackboard* b
 }
 
 void CLavaPoolComponent_SetUsed(UnkLavaPool_b48* self) {
-    if (UnkLavaPoolOwner_b48* owner = self->owner) {
-        if (UnkTimelineComponent* timeline = owner->timeline) {
+    if (UnkActor* owner = self->owner) {
+        if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(owner->field_0x2e8)) {
             fn_7100a2b7b8(timeline, &g_unk_710164b1d8);
             fn_7100a2b7b8(timeline, &g_unk_710164b1e0);
         }

@@ -9,6 +9,7 @@
 #include "game/CCharClassMushroomPlatformComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/CLifeComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationListenerView.h"
 #include "game/UnkCollider.h"
 #include "game/UnkCollisionRecord.h"
@@ -39,11 +40,6 @@ struct UnkActorTarget;
 
 extern base::global::CStrId g_unk_717272c198 __attribute__((visibility("hidden")));
 
-struct UnkMushroomPlayer_ov110 {
-    u8 pad_0x0[0x200];
-    UnkFlagged* movement;  // 0x200
-};
-
 struct UnkMushroomOwner_ov110 {
     u8 pad_0x0[0x2a0];
     UnkCollisionContainer* collision;  // 0x2a0
@@ -53,11 +49,6 @@ struct UnkMushroomAnimation_ov110 {
     void** vtable;
     void SetSpeed(f32 v) { reinterpret_cast<void (*)(UnkMushroomAnimation_ov110*, f32)>(vtable[0x98 / 8])(this, v); }
     void SetBlend(f32 v) { reinterpret_cast<void (*)(UnkMushroomAnimation_ov110*, f32)>(vtable[0xa8 / 8])(this, v); }
-};
-
-struct UnkAnimationOwner_ov110 {
-    u8 pad_0x0[0x220];
-    UnkMushroomAnimation_ov110* animation;  // 0x220
 };
 
 struct UnkMushroomPlatform_ov110 {
@@ -73,10 +64,11 @@ struct UnkTimerSm_b60;  // src/game/UnkStateMachineSet_b60.cpp
 
 bool fn_710088b7dc(UnkTimerSm_b60* platform) {
     UnkMushroomPlatform_ov110* self = reinterpret_cast<UnkMushroomPlatform_ov110*>(platform);
-    UnkMushroomPlayer_ov110* player = reinterpret_cast<UnkMushroomPlayer_ov110*>(fn_7100dec788(g_unk_7101d47310));
-    if (!player || !player->movement)
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (!player || !player->field_0x200)
         return false;
-    UnkCollider* shape = reinterpret_cast<UnkCollider*>(fn_7100976588(player->movement));
+    UnkCollider* shape =
+        reinterpret_cast<UnkCollider*>(fn_7100976588(reinterpret_cast<UnkFlagged*>(player->field_0x200)));
     if (!shape)
         return false;
     UnkContactBuffer<4> contacts;
@@ -106,7 +98,7 @@ void fn_710088af9c(UnkSmMachine_ov110* self, f32 dt);
 
 struct UnkMushroomTimer_ov110 {
     u8 pad_0x0[0x30];
-    UnkAnimationOwner_ov110* anim_owner;
+    UnkActor* anim_owner;
     u8 pad_0x38[0x228];
     UnkSmMachine_ov110 machine;  // 0x260
     u8 pad_0x310[0xe0];
@@ -144,8 +136,8 @@ void fn_710088c47c(UnkMushroomTimer_ov110* self) {
         now = 0;
     }
     self->last_time = now;
-    if (UnkAnimationOwner_ov110* owner = self->anim_owner) {
-        if (UnkMushroomAnimation_ov110* animation = owner->animation) {
+    if (UnkActor* owner = self->anim_owner) {
+        if (UnkMushroomAnimation_ov110* animation = static_cast<UnkMushroomAnimation_ov110*>(owner->field_0x220)) {
             fn_7101176a88(reinterpret_cast<UnkActorTarget*>(animation), 1);
             animation->SetSpeed(2.0f);
             animation->SetBlend(2.0f);

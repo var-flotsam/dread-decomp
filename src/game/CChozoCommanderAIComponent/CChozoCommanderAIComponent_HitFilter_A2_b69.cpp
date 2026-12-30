@@ -4,6 +4,7 @@
 // at +0x260 is missing or fn_710113d83c refuses it; everything else defers to fn_71011061ac.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CGrabComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
@@ -12,14 +13,9 @@ struct UnkGoliathAI_b55;
 struct UnkGoliathHitInfo_b55;
 struct UnkGoliathHitTarget_b55;
 
-struct UnkChozoCommanderOwner_A2_b69 {
-    u8 pad_0x0[0x260];
-    void* field_0x260;
-};
-
 struct UnkChozoCommanderHitAI_A2_b69 {
     u8 pad_0x0[0x30];
-    UnkChozoCommanderOwner_A2_b69* owner;  // +0x30
+    UnkActor* owner;  // +0x30
     u8 pad_0x38[0x1140 - 0x38];
     u32 field_0x1140;
 };

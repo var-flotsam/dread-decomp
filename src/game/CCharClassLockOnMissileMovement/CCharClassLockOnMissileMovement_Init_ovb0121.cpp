@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CCharClassLockOnMissileMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSceneObject.h"
@@ -21,11 +22,6 @@ using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
 struct UnkPlayer;
-
-struct UnkLockOnPlayer_ovb0121 {
-    u8 pad_0x0[0x2e0];
-    void* abilities;  // 0x2e0
-};
 
 struct UnkLockOnMovement_ovb0121 {
     u8 pad_0x0[0x858];
@@ -40,10 +36,10 @@ void CAbilityMultiLockon_AddFadingObject(ReflectedObject* ability, void* lock);
 void fn_7100ab6bb8(UnkLockOnMovement_ovb0121* self) {
     if (!self->lock)
         return;
-    auto* player = reinterpret_cast<UnkLockOnPlayer_ovb0121*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return;
-    void* abilities = player->abilities;
+    void* abilities = player->field_0x2e0;
     if (!abilities)
         return;
     static CStrId s_name("MultiLockon", true);

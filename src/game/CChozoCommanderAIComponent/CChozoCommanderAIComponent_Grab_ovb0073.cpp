@@ -130,16 +130,9 @@ public:
     void Fire(bool on) { reinterpret_cast<void (***)(UnkCommanderTimer_ovb0073*, bool)>(this)[0][0x168 / 8](this, on); }
 };
 
-struct UnkCommanderActor_ovb0073 {
-    u8 pad_0x0[0x1b8];
-    UnkCommanderTimer_ovb0073* timer;  // 0x1b8
-    u8 pad_0x1c0[0xb8];
-    UnkCommanderAttacks_ovb0073* attacks;  // 0x278
-};
-
 struct UnkCommanderAI_ovb0073 {
     u8 pad_0x0[0x30];
-    UnkCommanderActor_ovb0073* actor;  // 0x30
+    UnkActor* actor;  // 0x30
     u8 pad_0x38[0x1140 - 0x38];
     s32 field_0x1140;
     u8 pad_0x1144[0x15d71 - 0x1144];
@@ -158,7 +151,8 @@ static inline bool IsA_ovb0073(UnkCommanderAttack_ovb0073* obj) {
 // player stopped, and unless +0x1140 is set the actor's timer fires once it has run out.
 void fn_7100454fc8(UnkCommanderAI_ovb0073* self) {
     Zero_ovb0073(&self->field_0x15ebc);
-    if (UnkCommanderAttacks_ovb0073* attacks = self->actor->attacks) {
+    if (UnkCommanderAttacks_ovb0073* attacks =
+            reinterpret_cast<UnkCommanderAttacks_ovb0073*>(self->actor->field_0x278)) {
         UnkCommanderAttack_ovb0073* attack = attacks->current;
         if (attack && IsA_ovb0073<fn_710043d5e8>(attack)) {
             fn_7100440f5c(reinterpret_cast<UnkSmGrab_A1_b64<0x88>*>(attack));
@@ -170,7 +164,7 @@ void fn_7100454fc8(UnkCommanderAI_ovb0073* self) {
     }
     fn_7100ed78c0(g_unk_71726af0b0);
     if (self->field_0x1140 == 0 && self->actor) {
-        if (UnkCommanderTimer_ovb0073* timer = self->actor->timer) {
+        if (UnkCommanderTimer_ovb0073* timer = static_cast<UnkCommanderTimer_ovb0073*>(self->actor->field_0x1b8)) {
             f32 delay = g_tunable_char_class_life_component.field_0x94;
             if (timer->time - delay >= timer->limit)
                 timer->Fire(true);

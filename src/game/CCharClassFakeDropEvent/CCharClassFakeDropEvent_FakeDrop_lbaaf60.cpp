@@ -8,6 +8,7 @@
 #include "game/CLogicDroppedItemManager/CTunableDroppableBillboard.h"
 #include "game/CMissileBaseGun.h"
 #include "game/CPlayerLifeComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkDroppableTunable.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -23,15 +24,6 @@ struct UnkFakeDrop_lbaaf60 {
     s32 missiles;  // 0x10
 };
 
-struct UnkFakeDropPlayer_lbaaf60 {
-    u8 pad_0x0[0x1b8];
-    void* life;  // 0x1b8
-    u8 pad_0x1c0[0xb0];
-    UnkInventory* inventory;  // 0x270
-    u8 pad_0x278[0x30];
-    void* guns_owner;  // 0x2a8
-};
-
 static inline const CGameBBPropID& ItemId_lbaaf60(UnkPropertyEx<>& item) {
     CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
@@ -40,9 +32,9 @@ static inline const CGameBBPropID& ItemId_lbaaf60(UnkPropertyEx<>& item) {
 }
 
 void fn_7100baaf60(UnkFakeDrop_lbaaf60* self) {
-    UnkFakeDropPlayer_lbaaf60* player = reinterpret_cast<UnkFakeDropPlayer_lbaaf60*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if ((player != nullptr) & (self->missiles >= 1)) {
-        if (UnkInventory* inventory = player->inventory) {
+        if (UnkInventory* inventory = player->field_0x270) {
             f32 amount = g_tunable_droppable_billboard.fMissileAmount;
             amount = fn_7100dffc58(g_unk_7101d47310) == 3 ? amount * g_tunable_player_life_component.fEasyModeDropAmountFactor_Missile : amount;
             f32 current = fn_7101142928(inventory, ItemId_lbaaf60(g_unk_717275a1d8));
@@ -55,13 +47,13 @@ void fn_7100baaf60(UnkFakeDrop_lbaaf60* self) {
             if (!(total <= 0.0f))
                 value = clamped;
             fn_7101142a28(inventory, ItemId_lbaaf60(g_unk_717275a1d8), value, true, true, true, 0.0f);
-            void* gun = fn_7100bab1e8(player->guns_owner, &GameManagerIdTable().field_0x4c0);
+            void* gun = fn_7100bab1e8(player->field_0x2a8, &GameManagerIdTable().field_0x4c0);
             if (gun)
                 fn_710084f8c4(gun);
         }
     }
     if ((player != nullptr) & (self->life >= 1)) {
-        if (void* life = player->life) {
+        if (void* life = player->field_0x1b8) {
             f32 amount = g_tunable_droppable_billboard.fLifeAmount;
             amount = fn_7100dffc58(g_unk_7101d47310) == 3 ? amount * g_tunable_player_life_component.fEasyModeDropAmountFactor_Life : amount;
             f32 scaled = amount * (f32)self->life;

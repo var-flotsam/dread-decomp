@@ -35,11 +35,6 @@ struct UnkPlayTimelineBySuitTarget_b60 {
     UnkTrack* track;
 };
 
-struct UnkSuitPlayer_b60 {
-    u8 unk_0x0[0x270];
-    UnkInventory* inventory;
-};
-
 struct UnkTrackActionValue_b60d {
     u8 unk_0x0[0x70];
     u32 value;
@@ -66,10 +61,10 @@ void CCharClassPlayTimelineEventByPlayerSuit_PlayTimelineOfBestOwnedSuit(UnkPlay
     if (!fn_7100bc9f90(reinterpret_cast<const UnkModeCondition<0x30>*>(self),
                        reinterpret_cast<UnkModeActor*>(actor)))
         return;
-    auto* player = reinterpret_cast<UnkSuitPlayer_b60*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     u64 key = static_cast<u64>(-1);
     if (player) {
-        if (UnkInventory* inventory = player->inventory) {
+        if (UnkInventory* inventory = player->field_0x270) {
             f32 varia = fn_7101142928(inventory, ItemId_b60(g_unk_717275a498));
             f32 gravity = fn_7101142928(inventory, ItemId_b60(g_unk_717275a458));
             f32 hyper = fn_7101142928(inventory, ItemId_b60(g_unk_717275a418));

@@ -88,14 +88,6 @@ struct UnkAuraRender_l451000 {
     UnkAuraModel_l451000* model;  // 0x50
 };
 
-struct UnkAuraOwner_l451000 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    UnkAuraRender_l451000* render;     // 0x228
-    u8 pad_0x230[0x50];
-    UnkWorld* world;  // 0x280
-};
-
 struct UnkGrabSlot_l451000 {
     u8 pad_0x0[0x10];
     void* field_0x10;
@@ -133,7 +125,7 @@ struct UnkAuraColors_l451000 {
 
 struct UnkCommanderAura_l451000 {
     u8 pad_0x0[0x30];
-    UnkAuraOwner_l451000* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x149a0 - 0x38];
     UnkAuraTimer_l451000 timer;  // 0x149a0
     u8 pad_0x15d08[0x15ee8 - 0x15d08];
@@ -193,11 +185,11 @@ inline void SetSlotColor_l451000(UnkAuraModel_l451000* model, u64 key, const CCo
 
 void fn_7100451000(UnkCommanderAura_l451000* self, f32 dt) {
     UnkAuraState_l451000& state = self->timer.state;
-    UnkAnimationComponent* animation = self->owner->animation;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!fn_710117b348(animation, fn_7100c108b8())) {
         fn_7100454a0c(reinterpret_cast<UnkAI_7100454a0c*>(self), true);
     } else {
-        UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
+        UnkActor* target = fn_7100d7c990(self->owner);
         UnkGrabState_l451000* grab;
         if (target && (grab = static_cast<UnkGrabState_l451000*>(target->field_0x2b0)) && grab->field_0x680 &&
             grab->field_0x680->field_0x10)
@@ -211,8 +203,8 @@ void fn_7100451000(UnkCommanderAura_l451000* self, f32 dt) {
 
     UnkAuraColors_l451000& colors = self->colors;
     f32 t = 1.0f;
-    UnkAuraModel_l451000* model = self->owner->render->model;
-    UnkWorld* world = self->owner->world;
+    UnkAuraModel_l451000* model = static_cast<UnkAuraRender_l451000*>(self->owner->field_0x228)->model;
+    UnkWorld* world = static_cast<UnkWorld*>(self->owner->field_0x280);
     if (!state.alerted) {
         const UnkAuraTimer_l451000& timer = self->timer;
         t = timer.time / timer.timing->duration;
@@ -250,9 +242,12 @@ void fn_7100451000(UnkCommanderAura_l451000* self, f32 dt) {
     SetPartColor_l451000(world, 0x9b19cd47873a1041, colors.color);
     SetPartColor_l451000(world, 0x19dc0caa1a75110a, colors.color);
 
-    SetSlotColor_l451000(self->owner->render->model, 0x25195ad8ed59d312, NonNegative_l451000(colors.color));
-    SetSlotColor_l451000(self->owner->render->model, 0x3270e2846c74c5ce, NonNegative_l451000(colors.color));
-    SetSlotColor_l451000(self->owner->render->model, 0xe3ee289516c72315, NonNegative_l451000(colors.color));
+    SetSlotColor_l451000(static_cast<UnkAuraRender_l451000*>(self->owner->field_0x228)->model, 0x25195ad8ed59d312,
+                         NonNegative_l451000(colors.color));
+    SetSlotColor_l451000(static_cast<UnkAuraRender_l451000*>(self->owner->field_0x228)->model, 0x3270e2846c74c5ce,
+                         NonNegative_l451000(colors.color));
+    SetSlotColor_l451000(static_cast<UnkAuraRender_l451000*>(self->owner->field_0x228)->model, 0xe3ee289516c72315,
+                         NonNegative_l451000(colors.color));
 
     u32 id = 0xffffffff;
     if (fn_7100199d88(model->slots->list, &g_unk_7101649710, &id)) {

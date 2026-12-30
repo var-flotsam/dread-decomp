@@ -5,6 +5,7 @@
 #include "base/math/Matrix44.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkScenarioBox_l7e3db8.h"
 #include "game/UnkScenarioContact_l7e3db8.h"
@@ -15,11 +16,6 @@
 #include "game/logic/collision/CCollider.h"
 #include "game/logic/collision/UnkColliderResult.h"
 #include "types.h"
-
-struct UnkScenarioPlayer_l7e3db8 {
-    u8 pad_0x0[0x200];
-    UnkFlagged* body;  // 0x200
-};
 
 struct UnkScenarioComponent_l7e3db8 {
     u8 pad_0x0[0xf8];
@@ -58,13 +54,12 @@ bool fn_71007e3db8(UnkScenarioComponent_l7e3db8* self) {
         return false;
     if (self->check_blocked && fn_7100df5740(g_unk_7101d47310))
         return false;
-    UnkScenarioPlayer_l7e3db8* player =
-        reinterpret_cast<UnkScenarioPlayer_l7e3db8*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return false;
     if (self->shape) {
-        UnkScenarioShape_l7e3db8* other =
-            reinterpret_cast<UnkScenarioShape_l7e3db8*>(fn_7100976588(player->body));
+        UnkScenarioShape_l7e3db8* other = reinterpret_cast<UnkScenarioShape_l7e3db8*>(
+            fn_7100976588(reinterpret_cast<UnkFlagged*>(player->field_0x200)));
         if (other) {
             UnkScenarioBox_l7e3db8 a = self->shape->Bounds();
             const UnkScenarioBox_l7e3db8& b = other->Bounds();

@@ -5,6 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game_s2/WeakHandle.h"
@@ -40,16 +41,9 @@ struct UnkMovementCollision_l976468 {
     }
 };
 
-struct UnkMovementOwner_l976468 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x2a0 - 0x228];
-    UnkMovementCollision_l976468* collision;  // 0x2a0
-};
-
 struct UnkCharacterMovement_l976468 {
     u8 pad_0x0[0x30];
-    UnkMovementOwner_l976468* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x3b8 - 0x38];
     UnkMovementCollider_l976468* collider;  // 0x3b8
     UnkMovementCollider_l976468* changedCollider;  // 0x3c0
@@ -62,16 +56,18 @@ void fn_7100976468(UnkCharacterMovement_l976468* self, f32 dt) {
     fn_71010d18e4(reinterpret_cast<UnkMovement_l0d18e4*>(self), dt);
     self->changedCollider = nullptr;
     UnkTrackQuery query = {CCharClassChangeCharacterColliderTrack::refl_GetClass(), nullptr, -1.0f};
-    UnkAnimationComponent* animation = self->owner->animation;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (animation) {
         fn_710117b08c(animation, &query);
         if (query.result) {
             UnkMovementCollider_l976468* current = self->changedCollider ? self->changedCollider : self->collider;
-            if (UnkMovementCollision_l976468* collision = self->owner->collision)
+            if (UnkMovementCollision_l976468* collision =
+                    reinterpret_cast<UnkMovementCollision_l976468*>(self->owner->field_0x2a0))
                 collision->vf_0x178(self->collider, false);
             if (!(current->name == static_cast<CCharClassChangeCharacterColliderTrack*>(query.result)->sCollider))
-                self->changedCollider = reinterpret_cast<UnkMovementCollider_l976468*>(fn_71008640a4(
-                    reinterpret_cast<UnkCollisionContainer*>(self->owner->collision), &static_cast<CCharClassChangeCharacterColliderTrack*>(query.result)->sCollider));
+                self->changedCollider = reinterpret_cast<UnkMovementCollider_l976468*>(
+                    fn_71008640a4(self->owner->field_0x2a0,
+                                  &static_cast<CCharClassChangeCharacterColliderTrack*>(query.result)->sCollider));
         }
     }
 
