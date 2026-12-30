@@ -7,6 +7,7 @@
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/UnkBossCameraCtrl.h"
 #include "game/UnkBox3.h"
 #include "game/UnkCameraCtrl.h"
@@ -18,16 +19,9 @@ using base::reflection::CClass;
 
 static_assert(sizeof(UnkCameraCtrl) == 0x28, "UnkCameraCtrl placeholder layout");
 
-struct UnkOwner_430830 {
-    u8 pad_0x0[0x38];
-    u8 field_0x38[1];
-    u8 pad_0x39[0x207];
-    UnkCommanderAI_l42c1f0* field_0x240;
-};
-
 struct UnkSelf_7100430830 {
     u8 pad_0x0[8];
-    UnkOwner_430830* field_0x8;
+    UnkActor* field_0x8;
 };
 
 struct UnkBox_430830;
@@ -44,7 +38,7 @@ void fn_7100430830(UnkSelf_7100430830* self, UnkBox_430830* box_) {
         return;
     if (!fn_710009d50c(camera->vf_0x0(), fn_710074eca8()))
         return;
-    UnkCommanderAI_l42c1f0* component = self->field_0x8->field_0x240;
+    UnkCommanderAI_l42c1f0* component = static_cast<UnkCommanderAI_l42c1f0*>(self->field_0x8->field_0x240);
     if (!component)
         return;
     if (!fn_710009d50c(component->vf_0x0(), fn_710044e708()))

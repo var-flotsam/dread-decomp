@@ -22,14 +22,9 @@ using base::global::CRntFile;
 using base::global::CRntString;
 using base::global::CStrId;
 
-struct UnkAIAttackOwner2_ovb0050 {
-    u8 pad_0x0[0x218];
-    void* field_0x218;
-};
-
 struct UnkAIAttackComponent2_ovb0050 {
     u8 pad_0x0[0x30];
-    UnkAIAttackOwner2_ovb0050* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x2d0];
     u8 link[0x18];          // 0x308
     WeakHandle* handle;  // 0x320

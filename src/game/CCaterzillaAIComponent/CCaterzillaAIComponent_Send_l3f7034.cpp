@@ -2,20 +2,16 @@
 // (as src/game_s2/UnkSpitSend.h) under one of four ids, picked by the two flags.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/UnkActor.h"
 #include "types.h"
-
-struct UnkCaterzillaOwner_l3f7034 {
-    u8 pad_0x0[0x220];
-    void* animation;  // 0x220
-};
 
 struct UnkCaterzillaAI_l3f7034 {
     u8 pad_0x0[0x30];
-    UnkCaterzillaOwner_l3f7034* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 void fn_71003f7034(UnkCaterzillaAI_l3f7034* self, bool first, bool second) {
-    void* animation = self->owner->animation;
+    void* animation = self->owner->field_0x220;
     if (!animation)
         return;
     if (first) {

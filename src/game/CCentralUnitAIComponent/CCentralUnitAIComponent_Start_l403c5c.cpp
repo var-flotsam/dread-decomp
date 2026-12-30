@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/CBossAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -32,32 +33,28 @@ static inline void* MusicManager() {
     return manager;
 }
 
-struct UnkOwner_l403c5c {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct UnkSelf_l403c5c {
     u8 pad_0x0[0x30];
-    UnkOwner_l403c5c* owner;
+    UnkActor* owner;
 };
 
 void fn_7100403c5c(UnkSelf_l403c5c* self) {
     fn_71003696d4(self);
-    if (self->owner->animation) {
+    if (self->owner->field_0x220) {
         base::reflection::UnkReflTypeIdArg first_mode;
         base::reflection::UnkReflTypeIdArg first_mask;
         base::reflection::UnkReflTypeIdArg second_mode;
         base::reflection::UnkReflTypeIdArg second_mask;
-        if (!fn_710117ae38(self->owner->animation, GameManagerIdTable().field_0x1d78.data->Key(), false)) {
-            UnkAnimationComponent* animation = self->owner->animation;
+        if (!fn_710117ae38(static_cast<UnkAnimationComponent*>(self->owner->field_0x220),
+                           GameManagerIdTable().field_0x1d78.data->Key(), false)) {
+            UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
             u64 hash = GameManagerIdTable().field_0x1d78.data->Key();
             first_mode.id = 2;
             first_mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &first_mode,
                                                   &g_action_blend_time_default, &g_anim_time_ref_start, &first_mask);
         }
-        UnkAnimationComponent* animation = self->owner->animation;
+        UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
         second_mode.id = 0;
         second_mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0xf3925904d50f96b3, 0xcf7107181622cb23, &second_mode,

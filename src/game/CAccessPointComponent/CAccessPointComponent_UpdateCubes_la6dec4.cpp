@@ -4,6 +4,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "game/CFXComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 using base::math::CVector4D;
@@ -43,14 +44,9 @@ struct UnkFxPart_la6dec4 {
     UnkMaterialSet_la6dec4* materials;  // 0x160
 };
 
-struct UnkOwner_la6dec4 {
-    u8 pad_0x0[0x280];
-    UnkObject* fx;  // 0x280
-};
-
 struct UnkAccessPoint_la6dec4 {
     u8 pad_0x0[0x30];
-    UnkOwner_la6dec4* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0xf8 - 0x38];
     u8 active;  // 0xf8
     u8 pad_0xf9[0x960 - 0xf9];
@@ -87,7 +83,7 @@ void fn_7100a6dec4(UnkAccessPoint_la6dec4* self) {
 
     f32 trailStrength = self->trail * 7.0f;
     CVector4D color = {self->glow, 0.0f, 0.0f, trailStrength};
-    UnkObject* fx = self->owner->fx;
+    UnkObject* fx = static_cast<UnkObject*>(self->owner->field_0x280);
     UnkFxPart_la6dec4* part =
         reinterpret_cast<UnkFxPart_la6dec4*>(fn_7101152b90(reinterpret_cast<UnkWorld*>(fx), StringCrc64("accesspointcubes", 16)));
     if (part && fn_710114e680(fx, part->index)) {

@@ -3,17 +3,13 @@
 // as UnkSpitSend), then clears +0x38, counts the shot at +0x40 and sets the flag pair at +0x5d.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
-struct UnkCannonShotSendOwner_ovb0111 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* field_0x220;
-};
-
 struct UnkCannonShotSend_ovb0111 {
     u8 pad_0x0[0x8];
-    UnkCannonShotSendOwner_ovb0111* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x28];
     u32 field_0x38;
     u8 pad_0x3c[0x4];
@@ -24,8 +20,9 @@ struct UnkCannonShotSend_ovb0111 {
 };
 
 void fn_7100466a1c(UnkCannonShotSend_ovb0111* self) {
-    u32 m = fn_710117ae38(self->owner->field_0x220, 0xc0f66394be5c6740, false) ? 2 : 0;
-    UnkAnimationComponent* target = self->owner->field_0x220;
+    u32 m =
+        fn_710117ae38(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), 0xc0f66394be5c6740, false) ? 2 : 0;
+    UnkAnimationComponent* target = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = m;
     base::reflection::UnkReflTypeIdArg mask;

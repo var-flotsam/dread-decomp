@@ -8,6 +8,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CComponent.h"
 #include "game/CNavMeshItemComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkComponent.h"
 #include "game_s2/UnkOwnedList.h"
@@ -119,21 +120,16 @@ void fn_71009b8014(UnkNavMeshItemDtor_ov110* self) {
 // the owner's animation component plays the item's animation (fn_71009b7c9c), refreshes the navigation-mesh
 // item (fn_71009bffdc) whenever the animation's state flips, keeping that state at +0x1c8. Names and
 // layouts are placeholders.
-struct UnkAnimationNavMeshOwner_l9b7ba8 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct UnkAnimationNavMeshItem_l9b7ba8 {
     u8 pad_0x0[0x30];
-    UnkAnimationNavMeshOwner_l9b7ba8* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x1c8 - 0x38];
     bool done;  // 0x1c8: whether the animation had reached the state that refreshed the item last
 };
 
 void fn_71009b7ba8(UnkAnimationNavMeshItem_l9b7ba8* self) {
     fn_71010c424c(reinterpret_cast<UnkParent*>(self));
-    UnkAnimationComponent* animation = self->owner->animation;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!animation)
         return;
     bool playing;

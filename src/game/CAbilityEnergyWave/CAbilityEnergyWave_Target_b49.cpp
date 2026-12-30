@@ -13,6 +13,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/CAbilityLayout.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 struct UnkWorld;
@@ -40,11 +41,6 @@ struct UnkEnergyWaveArg_b49 {
 };
 
 struct UnkEnergyWaveOwner2_b49 {
-    u8 pad_0x0[0x280];
-    UnkWorld* world;
-};
-
-struct UnkEnergyWavePlayer_b49 {
     u8 pad_0x0[0x280];
     UnkWorld* world;
 };
@@ -80,7 +76,8 @@ void fn_71002fe24c(CAbilityComponent* self, void* arg) {
     fn_71002fe318(self);
     for (CAbility **it = self->begin(), **end = self->end(); it != end; ++it)
         (*it)->Virtual(0x70, arg);
-    if (UnkWorld* world = reinterpret_cast<UnkEnergyWavePlayer_b49*>(fn_7100dec788(g_unk_7101d47310))->world)
+    if (UnkWorld* world =
+            static_cast<UnkWorld*>(reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))->field_0x280))
         fn_710115372c(world);
     if (UnkEnergyWaveFxComp_b49* comp = reinterpret_cast<UnkEnergyWaveFxHolder_b49*>(fn_7100defcd4(g_unk_7101d47310))->comp)
         fn_71011738f8(comp, g_unk_7101648d28, 0);

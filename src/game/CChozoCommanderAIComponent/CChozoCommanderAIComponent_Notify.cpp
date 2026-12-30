@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CCharClassChozoCommanderAIComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 struct UnkPart665;
@@ -14,11 +15,6 @@ struct UnkLink665 {
     UnkPart665* part;  // 0x1a0
 };
 
-struct UnkOwner665 {
-    u8 pad_0x0[0x278];
-    UnkLink665* link;  // 0x278
-};
-
 struct UnkTunableFlags665 {
     u8 pad_0x0[0x2a];
     bool field_0x2a;
@@ -26,7 +22,7 @@ struct UnkTunableFlags665 {
 
 struct UnkComponent665 {
     u8 pad_0x0[0x30];
-    UnkOwner665* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14bf0 - 0x38];
     u8 field_0x14bf0[1];  // the part fn_710042eb58 is handed
 };
@@ -36,7 +32,7 @@ void CChozoCommanderAIComponent_ForwardToActiveKiCounterAttack(UnkComponent665* 
     if (!reinterpret_cast<const UnkTunableFlags665*>(&g_tunable_char_class_chozo_commander_ai_component)->field_0x2a) {
         return;
     }
-    UnkLink665* link = self->owner->link;
+    UnkLink665* link = reinterpret_cast<UnkLink665*>(self->owner->field_0x278);
     if (link == nullptr) {
         return;
     }

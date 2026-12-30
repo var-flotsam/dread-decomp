@@ -6,6 +6,7 @@
 // latching a flag per axis once the input leaves its start value.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkSList.h"
+#include "game/UnkActor.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CInputComponent.h"
 #include "types.h"
@@ -96,18 +97,9 @@ struct UnkHangGrabState_ovb0041 {
     u8 grabbing;  // 0x360
 };
 
-struct UnkHangOwner_ovb0041 {
-    u8 pad_0x0[0x1d8];
-    CInputComponent* input;  // 0x1d8
-    u8 pad_0x1e0[0x40];
-    void* anim;  // 0x220
-    u8 pad_0x228[0x88];
-    UnkHangGrabState_ovb0041* grab;  // 0x2b0
-};
-
 struct UnkSamusHangState3_ovb0041 {
     u8 pad_0x0[0x30];
-    UnkHangOwner_ovb0041* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x190];
     f32 start_x;  // 0x1c8
     f32 start_y;  // 0x1cc
@@ -133,13 +125,13 @@ static inline bool Changed(f32 start, f32 now) {
 }
 
 void fn_71009a0104(UnkSamusHangState3_ovb0041* self) {
-    UnkHangOwner_ovb0041* owner = self->owner;
-    UnkHangGrabState_ovb0041* grab = owner->grab;
-    void* anim = owner->anim;
+    UnkActor* owner = self->owner;
+    UnkHangGrabState_ovb0041* grab = static_cast<UnkHangGrabState_ovb0041*>(owner->field_0x2b0);
+    void* anim = owner->field_0x220;
     if (grab && anim) {
         f32 y = 0.0f;
         f32 x = 0.0f;
-        if (CInputComponent* input = owner->input) {
+        if (CInputComponent* input = static_cast<CInputComponent*>(owner->field_0x1d8)) {
             x = input->move.x;
             y = input->move.y;
         }

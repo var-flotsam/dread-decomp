@@ -6,6 +6,7 @@
 // to 2.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CFrozenComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU1370.h"
 #include "types.h"
 
@@ -177,23 +178,16 @@ struct UnkFrostbiteAI {
     virtual bool vf_0x4c0();
 };
 
-struct UnkFrostbiteActor {
-    u8 pad_0x0[0x1b8];
-    UnkFrostbiteLife* life;  // 0x1b8
-    u8 pad_0x1c0[0x80];
-    UnkFrostbiteAI* ai;  // 0x240
-};
-
 struct UnkFrostbiteComponent {
     u8 pad_0x0[0x30];
-    UnkFrostbiteActor* actor;  // 0x30
+    UnkActor* actor;  // 0x30
     u8 pad_0x38[0x3f4 - 0x38];
     bool field_0x3f4;
 };
 
 bool fn_71007ff914(UnkFrostbiteComponent* self, UnkFrostbiteRequest* request) {
-    UnkFrostbiteLife* life = self->actor->life;
-    UnkFrostbiteAI* ai = self->actor->ai;
+    UnkFrostbiteLife* life = static_cast<UnkFrostbiteLife*>(self->actor->field_0x1b8);
+    UnkFrostbiteAI* ai = static_cast<UnkFrostbiteAI*>(self->actor->field_0x240);
     if (!fn_71007fb280(self, request))
         return false;
     if (fn_71007f9f20(self) && !fn_71007f9fd0(self)) {

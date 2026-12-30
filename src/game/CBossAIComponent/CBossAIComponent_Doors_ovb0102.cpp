@@ -12,6 +12,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBossAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkElement_71003ad278.h"
@@ -142,11 +143,6 @@ struct UnkBossLinkSub_ovb0102 {
     UnkBossSlotTarget_ovb0102* target;  // +0x50
 };
 
-struct UnkBossLink_ovb0102 {
-    u8 pad_0x0[0x228];
-    UnkBossLinkSub_ovb0102* field_0x228;
-};
-
 struct UnkBossFlags_ovb0102 {
     u8 pad_0x0[0x50c];
     bool field_0x50c;
@@ -157,7 +153,7 @@ struct UnkBossFlags_ovb0102 {
 struct UnkBossAI_ovb0102 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkBossLink_ovb0102* link;  // +0x30
+    UnkActor* link;  // +0x30
     u8 pad_0x38[0x147dc];
     u32 entry_count;                   // +0x14814
     UnkElement_71003ad278 entries[8];  // +0x14818
@@ -183,7 +179,7 @@ bool CBossAIComponent_StartDamageFX(UnkBossAI_ovb0102* self, f32 value) {
         return false;
     if (self->field_0x148e4 == 0.0f) {
         self->field_0x148e8 = 0;
-        if (UnkBossLinkSub_ovb0102* sub = self->link->field_0x228) {
+        if (UnkBossLinkSub_ovb0102* sub = static_cast<UnkBossLinkSub_ovb0102*>(self->link->field_0x228)) {
             if (UnkBossSlotTarget_ovb0102* target = sub->target) {
                 for (u32 i = 0; i < self->entry_count;) {
                     UnkElement_71003ad278* e = &self->entries[i++];
@@ -324,17 +320,10 @@ struct UnkBossBlinkLifeSlot_ovb0102 {
     UnkBossBlinkLife_ovb0102* life;  // +0x10
 };
 
-struct UnkBossBlinkLink_ovb0102 {
-    u8 pad_0x0[0x1d0];
-    UnkBossBlinkLifeSlot_ovb0102* field_0x1d0;
-    u8 pad_0x1d8[0x50];
-    UnkBossBlinkLinkSub_ovb0102* field_0x228;
-};
-
 struct UnkBossBlinkAI_ovb0102 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkBossBlinkLink_ovb0102* link;  // +0x30
+    UnkActor* link;  // +0x30
     u8 pad_0x38[0x147dc];
     u32 entry_count;                   // +0x14814
     UnkElement_71003ad278 entries[8];  // +0x14818
@@ -369,14 +358,14 @@ void CBossAIComponent_UpdateDamageFX(UnkBossBlinkAI_ovb0102* self, f32 dt) {
     if (!(self->timer > 0.0f))
         return;
     self->elapsed += dt;
-    if (UnkBossBlinkLifeSlot_ovb0102* slot = self->link->field_0x1d0) {
+    if (UnkBossBlinkLifeSlot_ovb0102* slot = static_cast<UnkBossBlinkLifeSlot_ovb0102*>(self->link->field_0x1d0)) {
         UnkBossBlinkLife_ovb0102* life = slot->life;
         UnkBossBlinkLife_ovb0102* enemy = fn_710009d50c(life->vf_0x0(), fn_71008b3b04()) ? life : nullptr;
         s32 phase = (s32)(self->elapsed / enemy->blink_period);
         if (phase & 1)
-            ApplyAll(self, self->link->field_0x228, &g_unk_71016491b0);
+            ApplyAll(self, static_cast<UnkBossBlinkLinkSub_ovb0102*>(self->link->field_0x228), &g_unk_71016491b0);
         else
-            ApplyAll(self, self->link->field_0x228, &g_unk_71016491c0);
+            ApplyAll(self, static_cast<UnkBossBlinkLinkSub_ovb0102*>(self->link->field_0x228), &g_unk_71016491c0);
     }
     f32 t = self->timer - dt;
     self->timer = t;
@@ -384,7 +373,7 @@ void CBossAIComponent_UpdateDamageFX(UnkBossBlinkAI_ovb0102* self, f32 dt) {
         return;
     self->timer = 0.0f;
     self->elapsed = 0.0f;
-    ApplyAll(self, self->link->field_0x228, &g_unk_71016491b0);
+    ApplyAll(self, static_cast<UnkBossBlinkLinkSub_ovb0102*>(self->link->field_0x228), &g_unk_71016491b0);
 }
 
 static inline const CRntString& IdText(const CStrId& id) {

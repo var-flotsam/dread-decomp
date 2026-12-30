@@ -20,16 +20,9 @@ struct UnkListener_ain;
 void fn_7101137c7c(void* target, void* link);
 void fn_71006f5630(void* source, WeakHandle** slot);
 
-struct UnkNavOwner_b0129 {
-    u8 pad_0x0[0x1f0];
-    ReflectedObject* movement;  // 0x1f0
-    u8 pad_0x1f8[0x60];
-    void* field_0x258;
-};
-
 struct UnkNavLinks_b0129 {
     u8 pad_0x0[0x30];
-    UnkNavOwner_b0129* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x30];
     u8 link0[0x18];          // 0x68
     WeakHandle* handle0;  // 0x80
@@ -45,7 +38,7 @@ static inline WeakHandle** Slot(UnkNavLinks_b0129* self, u32 offset) {
 // its object at +0x258 now point at.
 bool CAINavigationComponent_RelinkOwnerListeners(UnkNavLinks_b0129* self) {
     void* link0 = self->link0;
-    ReflectedObject* movement = self->owner->movement;
+    ReflectedObject* movement = static_cast<ReflectedObject*>(self->owner->field_0x1f0);
     if (movement)
         movement = fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()) ? movement : nullptr;
     if (WeakHandle* handle = self->handle0) {
@@ -61,7 +54,7 @@ fetch0:
         fn_71006f552c(movement, Slot(self, 0x80));
         fn_71010cb2f4(self->handle0 ? self->handle0->target : nullptr, link0);
     }
-    UnkNavOwner_b0129* owner = self->owner;
+    UnkActor* owner = self->owner;
     void* link1 = self->link1;
     WeakHandle* handle = self->handle1;
     void* source = owner->field_0x258;

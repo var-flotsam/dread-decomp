@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CPullableGrapplePointComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "types.h"
 
@@ -18,15 +19,10 @@ struct UnkPullIdRef_b0266 {
     UnkPullIdHolder_b0266* holder;  // 0x98
 };
 
-struct UnkPullOwner_b0266 {
-    u8 pad_0x0[0x220];
-    void* animation;  // 0x220
-};
-
 struct UnkPull_b0266 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkPullOwner_b0266* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x58];
     UnkPullIdRef_b0266* field_0x90;
         bool done;  // 0x98
@@ -43,7 +39,7 @@ struct UnkPullableGrapplePoint_b54;
 
 void CActionSwitcherOnPullGrapplePointComponent_PlayPullOrDetachAction(UnkPull_b0266* self, void* arg, bool pulled) {
     fn_710082ccec(reinterpret_cast<UnkDoorGrapplePoint_A5_b66*>(self), arg, pulled);
-    void* animation = self->owner->animation;
+    void* animation = self->owner->field_0x220;
     switch (static_cast<int>(pulled)) {
     default:
         base::reflection::UnkReflTypeIdArg mode_b;

@@ -3,23 +3,19 @@
 // (fn_710117b348).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
-struct UnkAttackOwner_b66a2 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* character_class;
-};
-
 struct UnkAttack_b66a2 {
     u8 pad_0x0[0x8];
-    UnkAttackOwner_b66a2* owner;
+    UnkActor* owner;
     u8 pad_0x10[4];
     u8 flag;
 };
 
 bool fn_7100362498(UnkAttack_b66a2* self) {
-    UnkAnimationComponent* character_class = self->owner->character_class;
+    UnkAnimationComponent* character_class = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     u8 flag = self->flag;
     bool result = false;
     if ((character_class != nullptr) & (flag == 0)) {

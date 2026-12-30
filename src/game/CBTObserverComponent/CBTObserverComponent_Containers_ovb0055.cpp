@@ -26,6 +26,7 @@
 #include "game/CBreakableTileGroup.h"
 #include "game/CBreakableTileManager/CTunableBreakableTileManager.h"
 #include "game/CSpittailMagmaBallMovementComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkIdVecVariant_7100ca9dc8.h"
 #include "game/UnkModel.h"
@@ -504,17 +505,13 @@ struct UnkObserverPlayerState_ovb0055 {
     s32 state;  // 0x70
 };
 
-struct UnkObserverPlayer_ovb0055 {
-    u8 unk_0x0[0x1b8];
-    UnkObserverPlayerState_ovb0055* state;  // 0x1b8
-};
-
 struct UnkPlayer;
 
 // While the player is in a state other than 2, updates the enabled observers and resets the others.
 void fn_7100ca6e64(UnkObserverById_ovb0055* self, f32 dt) {
-    auto* player = reinterpret_cast<UnkObserverPlayer_ovb0055*>(fn_7100dec788(g_unk_7101d47310));
-    if (!player || !player->state || player->state->state == 2)
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (!player || !player->field_0x1b8 ||
+        static_cast<UnkObserverPlayerState_ovb0055*>(player->field_0x1b8)->state == 2)
         return;
     for (UnkBTObserver_ovb0055** it = self->values, **end = self->values + self->count; it != end; ++it) {
         if ((*it)->enabled)

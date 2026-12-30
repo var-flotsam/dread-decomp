@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "game/CFXComponent.h"
 #include "game/CUsableComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2523.h"
 #include "game/sound/UnkSoundDesc.h"
 #include "base/snd/SoundHandle.h"
@@ -19,14 +20,9 @@ struct UnkAmmoRechargeEffect_la77790 {
     u64 hash;
 };
 
-struct UnkAmmoRechargeOwner_la77790 {
-    u8 pad_0x0[0x280];
-    UnkWorld* world;
-};
-
 struct UnkAmmoRecharge_la77790 {
     u8 pad_0x0[0x30];
-    UnkAmmoRechargeOwner_la77790* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x540 - 0x38];
     UnkAmmoRechargeEffect_la77790* effect_0x540;
     UnkAmmoRechargeEffect_la77790* effect_0x548;
@@ -35,7 +31,7 @@ struct UnkAmmoRecharge_la77790 {
 
 void CAmmoRechargeComponent_PlayRechargeEffectsAndSound(UnkAmmoRecharge_la77790* self) {
     fn_7100aa2850(self);
-    UnkWorld* world = self->owner->world;
+    UnkWorld* world = static_cast<UnkWorld*>(self->owner->field_0x280);
     fn_710114fe8c(world, self->effect_0x548->hash, 1, 1);
     fn_710114fe8c(world, self->effect_0x540->hash, 1, 1);
     fn_710114fe8c(world, self->effect_0x550->hash, 1, 1);

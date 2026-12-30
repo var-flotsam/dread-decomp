@@ -5,15 +5,11 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 struct UnkGrappleSwitch_b56;
 void fn_710082cdb0(UnkGrappleSwitch_b56* self, void* arg, s32 state);
-
-struct UnkGrappleOwner_b56 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
 
 struct UnkGrappleIdHolder_b56 {
     u8 pad_0x0[0x88];
@@ -23,7 +19,7 @@ struct UnkGrappleIdHolder_b56 {
 
 struct UnkGrappleSwitch_b56 {
     u8 pad_0x0[0x30];
-    UnkGrappleOwner_b56* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x58];
     UnkGrappleIdHolder_b56* field_0x90;
 };

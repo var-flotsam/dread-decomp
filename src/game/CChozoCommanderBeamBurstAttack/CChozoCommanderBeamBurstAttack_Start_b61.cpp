@@ -19,16 +19,9 @@ struct UnkObject;
 // As src/game/CChozoWarriorXAIComponent/fn_710048ecbc.cpp declares them.
 struct UnkPart;
 
-struct UnkBeamBurstOwner_b61a2 {
-    u8 pad_0x0[0x280];
-    UnkObject* field_0x280;
-    u8 pad_0x288[0x60];
-    void* field_0x2e8;
-};
-
 struct UnkBeamBurstAttack_b61a2 {
     u8 pad_0x0[0x8];
-    UnkBeamBurstOwner_b61a2* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x50];
     UnkComponent_b61* field_0x60;
 };
@@ -59,7 +52,7 @@ void CChozoCommanderBeamBurstAttack_SignalBeamBurstStart(UnkBeamBurstAttack_b61a
         mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &id.hash, &mask.id, false, -1.0f);
     }
-    UnkObject* object = self->owner->field_0x280;
+    UnkObject* object = static_cast<UnkObject*>(self->owner->field_0x280);
     UnkComponent_b61* component = Find_b61a2(self, object);
     if (component)
         SwitchOn_b61a2(object, reinterpret_cast<UnkSwitchObject*>(component));

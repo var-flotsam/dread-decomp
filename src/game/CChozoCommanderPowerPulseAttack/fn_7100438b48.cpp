@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/CChozoCommanderGroundAttack.h"
+#include "game/UnkActor.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
 #include "game_s2/UnkParams.h"
@@ -40,16 +41,9 @@ struct UnkTarget_438b48 {
     void* field_0x298;
 };
 
-struct UnkOwner_438b48 {
-    u8 pad_0x0[0x38];
-    u8 field_0x38[1];
-    u8 pad_0x39[0x25f];
-    void* field_0x298;
-};
-
 struct UnkSelf_7100438b48 {
     u8 pad_0x0[8];
-    UnkOwner_438b48* field_0x8;
+    UnkActor* field_0x8;
     u8 pad_0x10[0x48];
     u8 field_0x58;
     u8 pad_0x59[3];
@@ -68,7 +62,7 @@ static inline u32 AsU32(f32 value) {
 // out, so the stack setup is two stores shorter
 void fn_7100438b48(UnkSelf_7100438b48* self) {
     fn_710042bb3c(self);
-    UnkOwner_438b48* owner = self->field_0x8;
+    UnkActor* owner = self->field_0x8;
     self->field_0x58 = 0;
     __builtin_memset(self->field_0x5c, 0, 13);
     __builtin_memset(self->field_0x5c + 0x10, 0, 10);

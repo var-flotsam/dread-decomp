@@ -8,15 +8,9 @@
 #include "base/reflection/UnkReflCast.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CChozoRobotSoldierAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
-
-struct UnkCrsUpOwner_b58 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* field_0x220;
-    u8 pad_0x228[0x18];
-    base::reflection::ReflectedObject* field_0x240;
-};
 
 struct UnkCrsUpHashed_b58 {
     u8 pad_0x0[0x30];
@@ -27,12 +21,12 @@ struct UnkCrsUpProvider_b58 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual UnkCrsUpHashed_b58** vf_0x18(UnkCrsUpOwner_b58* owner);
+    virtual UnkCrsUpHashed_b58** vf_0x18(UnkActor* owner);
 };
 
 struct UnkCrsUp_b58 {
     u8 pad_0x0[0x8];
-    UnkCrsUpOwner_b58* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x18];
     UnkCrsUpProvider_b58* field_0x28;
     u8 pad_0x30[0x10];
@@ -40,18 +34,20 @@ struct UnkCrsUp_b58 {
 };
 
 void fn_710046ab68(UnkCrsUp_b58* self, void* arg) {
-    base::reflection::ReflectedObject* component = self->owner->field_0x240;
+    base::reflection::ReflectedObject* component =
+        static_cast<base::reflection::ReflectedObject*>(self->owner->field_0x240);
     if (!component || !fn_710009d50c(component->refl_GetDynamicClass(), fn_710046ea2c()) || !fn_71004745a8(component, arg))
         return;
     if (self->field_0x40)
         return;
-    UnkCrsUpOwner_b58* owner = self->owner;
-    UnkAnimationComponent* target = owner->field_0x220;
+    UnkActor* owner = self->owner;
+    UnkAnimationComponent* target = static_cast<UnkAnimationComponent*>(owner->field_0x220);
     if (!target)
         return;
     if (fn_710117ae38(target, (*self->field_0x28->vf_0x18(owner))->hash, false))
         return;
-    base::reflection::refl_SendActionToTrack(self->owner->field_0x220, 0xde6f5a5d963ca497, 0xf4061ff25a2163d6, 0,
-                                   &g_action_blend_time_default, &g_anim_time_ref_start);
+    base::reflection::refl_SendActionToTrack(static_cast<UnkAnimationComponent*>(self->owner->field_0x220),
+                                             0xde6f5a5d963ca497, 0xf4061ff25a2163d6, 0, &g_action_blend_time_default,
+                                             &g_anim_time_ref_start);
     self->field_0x40 = true;
 }

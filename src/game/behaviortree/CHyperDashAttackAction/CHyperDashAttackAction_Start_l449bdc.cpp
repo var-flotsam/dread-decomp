@@ -59,7 +59,7 @@ static inline UnkCommanderAI_l449bdc* GetCommanderAI(UnkActor* actor) {
 
 bool fn_7100449bdc(UnkHyperDashAttackAction_l4496a8* self, void* target, bool flag) {
     UnkCommanderAI_l449bdc* ai = self->actor ? GetCommanderAI(self->actor) : nullptr;
-    void* player = self->actor ? fn_71003729a8(reinterpret_cast<UnkAttackActor_ovb0128*>(self->actor)) : nullptr;
+    void* player = self->actor ? fn_71003729a8(self->actor) : nullptr;
     bool started = false;
     UnkActor* other = self->actor ? fn_7100d7c990(self->actor) : nullptr;
     if (!(ai && player && target && other))

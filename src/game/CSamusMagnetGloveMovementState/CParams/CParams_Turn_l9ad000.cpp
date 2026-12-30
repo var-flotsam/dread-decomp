@@ -9,6 +9,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/ActionInsertRequest.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMatrix44_7100078c9c.h"
@@ -27,11 +28,6 @@ void fn_71009a9434(UnkMagnetFallState_ovb0082* self);
 bool CCharacterMovement_BuildRequestParamsFromRecordOfClass(UnkTrackMovement_ovb0021* self, const base::reflection::CClass* cls, ActionInsertRequest* params,
                    bool forced);
 
-struct UnkMagnetOwner_l9ad000 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct UnkMagnetMovement_l9ad000 {
     u8 pad_0x0[0x3cc];
     u32 collision_mask;  // 0x3cc
@@ -39,7 +35,7 @@ struct UnkMagnetMovement_l9ad000 {
 
 struct UnkMagnetState_l9ad000 {
     u8 pad_0x0[0x30];
-    UnkMagnetOwner_l9ad000* owner;        // 0x30
+    UnkActor* owner;        // 0x30
     UnkMagnetMovement_l9ad000* movement;  // 0x38
     u8 pad_0x40[0x250 - 0x40];
     u8 field_0x250[4];
@@ -64,7 +60,7 @@ bool fn_71009ae460(UnkMagnetState_l9ae460* self, const CVector2D* dir, ActionIns
 static inline void FillRequest(UnkMagnetState_l9ad000* self, const base::reflection::CClass* (*getter)(),
                                ActionInsertRequest* request, s64 fallback) {
     UnkMagnetMovement_l9ad000* movement = self->movement;
-    UnkAnimationComponent* animation = self->owner->animation;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     UnkTrackQuery query = {fn_7100cfabc8(), nullptr, -1.0f};
     fn_710117b08c(animation, &query);
     if (query.result) {

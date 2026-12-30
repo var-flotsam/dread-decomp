@@ -7,17 +7,13 @@
 #include <math.h>
 
 #include "game/CProjectileMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
-struct UnkLockOnOwner_lab7234 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct UnkLockOnMissileMovement_lab7234 {
     u8 pad_0x0[0x30];
-    UnkLockOnOwner_lab7234* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x4b8 - 0x38];
     f32 velocity_x;  // 0x4b8
     f32 velocity_y;
@@ -39,7 +35,7 @@ struct UnkLockOnMissileMovement_lab7234 {
 void fn_7100ab7234(UnkLockOnMissileMovement_lab7234* self, f32 dt) {
     f32 step = !(dt <= 0.0f) ? (!(dt >= 0.016f) ? dt : 0.016f) : 0.0f;
     if (self->held) {
-        if (UnkAnimationComponent* animation = self->owner->animation)
+        if (UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220))
             if (fn_710117ae38(animation, 0xcc49865919da8c93, false))
                 return;
     } else {

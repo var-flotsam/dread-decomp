@@ -7,6 +7,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CCollisionComponent.h"
 #include "game/CProjectileMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
@@ -25,15 +26,6 @@ struct UnkSentenceSphereMark_b61a2 {
     u8 field_0x64;
 };
 
-struct UnkSentenceSphereOwner_b61a2 {
-    u8 pad_0x0[0x1b8];
-    UnkSentenceSphereMark_b61a2* field_0x1b8;
-    u8 pad_0x1c0[0xe0];
-    UnkStruct_71008618cc* field_0x2a0;
-    u8 pad_0x2a8[0x40];
-    void* field_0x2e8;
-};
-
 struct UnkSentenceSphereDef_b61a2 {
     u8 pad_0x0[0x13c];
     u32 field_0x13c;
@@ -41,7 +33,7 @@ struct UnkSentenceSphereDef_b61a2 {
 
 struct UnkSentenceSphere_b61a2 {
     u8 pad_0x0[0x30];
-    UnkSentenceSphereOwner_b61a2* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x598];
     UnkSentenceSphereDef_b61a2* field_0x5d0;
     u32 field_0x5d8;
@@ -54,9 +46,9 @@ struct UnkSentenceSphere_b61a2 {
 void fn_710045b780(UnkSentenceSphere_b61a2* self) {
     fn_7100ac3880(reinterpret_cast<UnkSelf*>(self));
     self->field_0x5d8 = 0;
-    if (UnkSentenceSphereMark_b61a2* mark = self->owner->field_0x1b8)
+    if (UnkSentenceSphereMark_b61a2* mark = static_cast<UnkSentenceSphereMark_b61a2*>(self->owner->field_0x1b8))
         mark->field_0x64 = 1;
-    if (UnkStruct_71008618cc* collision = self->owner->field_0x2a0)
+    if (UnkStruct_71008618cc* collision = reinterpret_cast<UnkStruct_71008618cc*>(self->owner->field_0x2a0))
         fn_71008618cc(collision);
     self->field_0x5dc = self->field_0x5d0->field_0x13c;
     CChozoCommanderSentenceSphereMovementComponent_ApplyRadius(self);

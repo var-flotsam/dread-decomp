@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CActorComponent.h"
 #include "game/CCameraComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
@@ -17,23 +18,13 @@ struct UnkPlayer;
 struct UnkStruct_710024fa0c;
 bool fn_71008598c0(ReflectedObject* gun);
 
-struct UnkPlayer_ac {
-    u8 pad_0x0[0x2a8];
-    ReflectedObject* gun;
-};
-
-struct UnkOwner_ac {
-    u8 pad_0x0[0x228];
-    UnkStruct_710024fa0c* field_0x228;
-};
-
 struct UnkAimCameraVisible_ac {
     u8 pad_0x0[0x30];
-    UnkOwner_ac* owner;
+    UnkActor* owner;
 };
 
 void fn_71007d68ac(UnkAimCameraVisible_ac* self) {
-    UnkPlayer_ac* player = reinterpret_cast<UnkPlayer_ac*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return;
     ReflectedObject* ctrl = nullptr;
@@ -41,10 +32,10 @@ void fn_71007d68ac(UnkAimCameraVisible_ac* self) {
         if (ReflectedObject* c = fn_71010e37f4(camera))
             ctrl = fn_710009d50c(c->refl_GetDynamicClass(), fn_71010e7f90()) ? c : nullptr;
     }
-    ReflectedObject* gun = player->gun;
+    ReflectedObject* gun = static_cast<ReflectedObject*>(player->field_0x2a8);
     if (!gun || !fn_710009d50c(gun->refl_GetDynamicClass(), fn_7100857564()))
         return;
-    if (UnkStruct_710024fa0c* target = self->owner->field_0x228) {
+    if (UnkStruct_710024fa0c* target = static_cast<UnkStruct_710024fa0c*>(self->owner->field_0x228)) {
         bool shown = fn_71008598c0(gun);
         fn_710024fa0c(target, (ctrl != nullptr) | shown);
     }

@@ -11,6 +11,7 @@
 #include "game/CCharClassBaseDamageTriggerComponent.h"
 #include "game/CCharClassSteamJetComponent.h"
 #include "game/CInventoryComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkChannelMask_ovb0008.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -136,11 +137,6 @@ void fn_710089dfe4(UnkSteamJet_ovb0008* self) {
     self->field_0xae9 = true;
 }
 
-struct UnkSuitPlayer_ovb0008 {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;  // 0x270
-};
-
 // An item's qualified id, built on first use.
 static inline const CGameBBPropID& ItemId(UnkPropertyEx<>& item) {
     CGameBBPropID& qid = ItemQualifiedId(item);
@@ -153,9 +149,9 @@ bool CCharClassSteamJetComponent_IsActiveUnlessPlayerHasVariaOrGravitySuit(UnkSt
     u8 active = self->active;
     bool result = active;
     if (self->desc && self->desc->hurts) {
-        auto* player = reinterpret_cast<UnkSuitPlayer_ovb0008*>(fn_7100dec788(g_unk_7101d47310));
-        if (player && player->inventory) {
-            UnkInventory* inventory = player->inventory;
+        auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+        if (player && player->field_0x270) {
+            UnkInventory* inventory = player->field_0x270;
             bool suited = fn_71011428bc(inventory, ItemId(g_unk_717275a498)) ||  // ITEM_VARIA_SUIT
                           fn_71011428bc(inventory, ItemId(g_unk_717275a458));    // ITEM_GRAVITY_SUIT
             result = (!suited & active) != 0;

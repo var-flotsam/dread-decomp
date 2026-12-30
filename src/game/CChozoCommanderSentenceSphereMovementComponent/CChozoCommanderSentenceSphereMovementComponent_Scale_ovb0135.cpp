@@ -34,25 +34,6 @@ struct UnkSphereCollider_ovb0135 {
     void vf_0x48() { reinterpret_cast<void (*)(UnkSphereCollider_ovb0135*)>(vtable[0x48 / 8])(this); }
 };
 
-struct UnkSphereOwner_ovb0135 {
-    void** vtable;
-    u8 pad_0x8[0x3c];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-    u8 pad_0x68[0x218];
-    UnkObject* model;  // 0x280
-    u8 pad_0x288[0x18];
-    UnkCollisionContainer* collision;  // 0x2a0
-
-    void vf_0xd0(const base::math::Vector3* pos, bool flag) {
-        reinterpret_cast<void (*)(UnkSphereOwner_ovb0135*, const base::math::Vector3*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
-    }
-};
-static_assert(__builtin_offsetof(UnkSphereOwner_ovb0135, collision) == 0x2a0, "layout");
-
 struct UnkSphereTargetActor_ovb0135 {
     u8 pad_0x0[0x1f8];
     UnkNavMovementView* movement;            // 0x1f8
@@ -64,7 +45,7 @@ struct UnkSphereTarget_ovb0135 {
 
 struct UnkSentenceSphereMovement_ovb0135 {
     u8 pad_0x0[0x30];
-    UnkSphereOwner_ovb0135* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x1f8];
     UnkSphereTarget_ovb0135* target;  // 0x230
     u8 pad_0x238[0x3a4];
@@ -74,7 +55,7 @@ struct UnkSentenceSphereMovement_ovb0135 {
 static_assert(__builtin_offsetof(UnkSentenceSphereMovement_ovb0135, base_radius) == 0x5e0, "layout");
 
 void CChozoCommanderSentenceSphereMovementComponent_ApplyRadius(UnkSentenceSphereMovement_ovb0135* self) {
-    if (UnkObject* model = self->owner->model) {
+    if (UnkObject* model = static_cast<UnkObject*>(self->owner->field_0x280)) {
         f32 radius = self->radius;
         f32 base_radius = self->base_radius;
         if (auto* part = reinterpret_cast<UnkFxObject_ovb0041*>(fn_7101152b90(
@@ -84,7 +65,7 @@ void CChozoCommanderSentenceSphereMovementComponent_ApplyRadius(UnkSentenceSpher
             part->vtable->set_scale(part, &scale);
         }
     }
-    if (UnkCollisionContainer* collision = self->owner->collision) {
+    if (UnkCollisionContainer* collision = self->owner->field_0x2a0) {
         auto* collider = reinterpret_cast<UnkSphereCollider_ovb0135*>(fn_71008640a4(collision, &g_unk_71726ca0e0));
         if (collider) {
             UnkSphereShape_ovb0135* shape = collider->shape;
@@ -100,8 +81,8 @@ void CChozoCommanderSentenceSphereMovementComponent_ApplyRadius(UnkSentenceSpher
         return;
     UnkNavMeshHit hit = target->actor->movement->vf_0x2d8();
     if (hit.IsValid()) {
-        UnkSphereOwner_ovb0135* owner = self->owner;
-        base::math::Vector3 at(owner->x, owner->y, owner->z);
+        UnkActor* owner = self->owner;
+        base::math::Vector3 at(owner->field_0x44, owner->field_0x54, owner->field_0x64);
         base::math::Vector3 pos = at;
         f32 bottom = pos.y - self->radius + -25.0f;
         f32 ground = hit.point.y;

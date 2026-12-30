@@ -4,6 +4,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAutsniperAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimTreeNodeMap.h"
 #include "game/animtree/CLayerNode.h"
 #include "types.h"
@@ -17,18 +18,13 @@ struct UnkTreeB55 {
     UnkAnimTreeNodeMap* map;  // 0x40
 };
 
-struct UnkOwnerB55 {
-    u8 pad_0x0[0x220];
-    UnkTreeB55* tree;  // 0x220
-};
-
 struct UnkSelfB55 {
     u8 pad_0x0[0x30];
-    UnkOwnerB55* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 static inline void ForwardToLayer(UnkSelfB55* self, f32 value) {
-    UnkTreeB55* tree = self->owner->tree;
+    UnkTreeB55* tree = static_cast<UnkTreeB55*>(self->owner->field_0x220);
     if (tree == nullptr) {
         return;
     }

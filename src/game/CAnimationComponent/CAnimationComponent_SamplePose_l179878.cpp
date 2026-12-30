@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "game/UnkActionPlayback.h"
+#include "game/UnkActor.h"
 #include "game/UnkMtx44_b46a2.h"
 #include "types.h"
 
@@ -76,14 +77,9 @@ struct UnkModelHolder_l179878 {
     UnkModel_l179878* model;
 };
 
-struct UnkActor_l179878 {
-    u8 pad_0x0[0x228];
-    UnkModelHolder_l179878* model_holder;
-};
-
 struct UnkAnimOwner_l179878 {
     u8 pad_0x0[0x30];
-    UnkActor_l179878* actor;
+    UnkActor* actor;
 };
 
 struct UnkActionClip_l179878 {
@@ -109,7 +105,7 @@ bool fn_7101179878(UnkAnimActionSetsOwner* anim, void* entry, u32 a, u64 key, f3
     if (!entry)
         return false;
     UnkAnimOwner_l179878* owner = reinterpret_cast<UnkAnimOwner_l179878*>(anim);
-    UnkModel_l179878* model = owner->actor->model_holder->model;
+    UnkModel_l179878* model = static_cast<UnkModelHolder_l179878*>(owner->actor->field_0x228)->model;
     UnkActionEntry_l179878* action = static_cast<UnkActionEntry_l179878*>(entry);
     UnkPlaybackSegment* segment = fn_7100c959bc(reinterpret_cast<UnkPlaybackSegmentList*>(&action->clips[a]), frame);
 

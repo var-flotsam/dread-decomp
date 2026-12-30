@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CComponent.h"
 #include "game/CFrozenComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkCharClassAttack_7101134008.h"
 #include "types.h"
 
@@ -20,21 +21,16 @@ struct UnkAttackObject_l134084 {
     UnkCharClassAttack_7101134008* inner;
 };
 
-struct UnkOwner_l134084 {
-    u8 pad_0x0[0x2c8];
-    void* frostbite;
-};
-
 struct UnkAttackAI_l134084 {
     u8 pad_0x0[0x30];
-    UnkOwner_l134084* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x168];
     UnkAttackObject_l134084* attack;
 };
 
-static inline bool IsActiveAndFrozen(UnkAttackObject_l134084* attack, UnkOwner_l134084* owner) {
+static inline bool IsActiveAndFrozen(UnkAttackObject_l134084* attack, UnkActor* owner) {
     UnkCharClassAttack_7101134008* inner = attack->inner;
-    void* frostbite = owner->frostbite;
+    void* frostbite = owner->field_0x2c8;
     bool active = inner->vf_0x48();
     return frostbite && active && fn_71007f9f20(frostbite);
 }

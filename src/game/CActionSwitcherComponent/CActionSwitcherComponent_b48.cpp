@@ -16,6 +16,7 @@
 #include "game/CCharClassActivatableComponent.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU372.h"
@@ -42,11 +43,6 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
 
 struct UnkActionSwitcherAnimation_b48;
 
-struct UnkActionSwitcherOwner_b48 {
-    u8 pad_0x0[0x220];
-    UnkActionSwitcherAnimation_b48* animation;
-};
-
 struct UnkActionSwitcherDef_b48 {
     u8 pad_0x0[0x68];
     bool animate;
@@ -55,7 +51,7 @@ struct UnkActionSwitcherDef_b48 {
 
 struct UnkActionSwitcher_b48 {
     u8 pad_0x0[0x30];
-    UnkActionSwitcherOwner_b48* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x18];
     CGameBBPropID* values;
     u64* keys;
@@ -116,7 +112,7 @@ void CActionSwitcherComponent_RestoreStateFromBlackboard(UnkActionSwitcher_b48* 
 
 void CActionSwitcherComponent_SwitchOnWhenProgressReachesOne(UnkActionSwitcher_b48* self, f32 progress) {
     if (self->def->animate)
-        fn_710117ad18(self->owner->animation, false, progress);
+        fn_710117ad18(static_cast<UnkActionSwitcherAnimation_b48*>(self->owner->field_0x220), false, progress);
     if (!self->on && progress == 1.0f) {
         fn_7100875ed0(self, true, false);
         bool value;
@@ -126,7 +122,7 @@ void CActionSwitcherComponent_SwitchOnWhenProgressReachesOne(UnkActionSwitcher_b
 
 void CActionSwitcherComponent_ApplyProgressAndSwitchOffBelowOne(UnkActionSwitcher_b48* self, f32 progress) {
     if (self->def->animate)
-        fn_710117ad18(self->owner->animation, false, progress);
+        fn_710117ad18(static_cast<UnkActionSwitcherAnimation_b48*>(self->owner->field_0x220), false, progress);
     if (self->on && progress < 1.0f) {
         fn_7100875ed0(self, false, false);
         bool value;
