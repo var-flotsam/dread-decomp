@@ -4,18 +4,12 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game_s2/UnkParams.h"
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/UnkActor.h"
 #include "types.h"
-
-struct UnkCaterzillaOwner_l3f7488 {
-    u8 pad_0x0[0x220];
-    void* animation;  // 0x220
-    u8 pad_0x228[0x298 - 0x228];
-    void* field_0x298;  // 0x298
-};
 
 struct UnkCaterzillaAI_l3f7488 {
     u8 pad_0x0[0x30];
-    UnkCaterzillaOwner_l3f7488* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x14720 - 0x38];
     f32 duration;  // 0x14720
     bool speed_set;  // 0x14724
@@ -45,7 +39,7 @@ void fn_71003f7488(UnkCaterzillaAI_l3f7488* self, bool flag, f32 time) {
     params.field_0x1c = 1;
     fn_71006f4b0c(self->owner->field_0x298, &params, 1);
 
-    if (void* animation = self->owner->animation) {
+    if (void* animation = self->owner->field_0x220) {
         switch (static_cast<int>(flag)) {
         case 1:
             base::reflection::UnkReflTypeIdArg mode_a;

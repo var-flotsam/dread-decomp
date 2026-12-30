@@ -27,13 +27,6 @@ struct UnkTakumakuComponent;
 struct UnkSetup;
 struct UnkRequester;
 
-struct UnkChargeActor_ovb0113 {
-    u8 pad_0x0[0x220];
-    UnkTakumakuComponent* field_0x220;
-    u8 pad_0x228[0x240 - 0x228];
-    ReflectedObject* ai;  // 0x240
-};
-
 struct UnkChargeTarget_ovb0113 {
     u8 pad_0x0[0x44];
     f32 x;  // 0x44
@@ -44,24 +37,24 @@ struct UnkChargeTarget_ovb0113 {
 
 struct UnkChargeAttack_ovb0113 {
     u8 pad_0x0[8];
-    UnkChargeActor_ovb0113* actor;
+    UnkActor* actor;
 };
 
 bool CChozoCommanderAirChargeAttack_CanStart(UnkChargeAttack_ovb0113* self, void* request, u32 flag) {
     if (!fn_7100424b50(reinterpret_cast<UnkRequester*>(self), request, flag))
         return false;
     auto* target = reinterpret_cast<UnkChargeTarget_ovb0113*>(
-        fn_7100d7c990(reinterpret_cast<UnkActor*>(self->actor)));
+        fn_7100d7c990(self->actor));
     if (!target)
         return true;
     if (target->field_0x210)
         return false;
     if (!target->field_0x208 || !fn_71009e84e4(target->field_0x208))
         return true;
-    ReflectedObject* o = self->actor->ai;
+    ReflectedObject* o = static_cast<ReflectedObject*>(self->actor->field_0x240);
     auto* ai = reinterpret_cast<UnkCommanderAI_l42c1f0*>(
         o && fn_710009d50c(o->refl_GetDynamicClass(), fn_710044e708()) ? o : nullptr);
-    f32 x = fn_7101178e6c(self->actor->field_0x220, 4) ? ai->area[0] : ai->area[2];
+    f32 x = fn_7101178e6c(static_cast<UnkTakumakuComponent*>(self->actor->field_0x220), 4) ? ai->area[0] : ai->area[2];
     return __builtin_fabsf(target->x - x) >= 160.0f;
 }
 

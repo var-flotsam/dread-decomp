@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
 #include "game/CAttackComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkVec3fOps.h"
 #include "reflected/CCharClassOverrideSpeedHyperDashTrack.h"
@@ -22,13 +23,6 @@ struct UnkSpeedTrack_l4563f8 {
     f32 speed;  // 0x18
 };
 
-struct UnkCommanderOwner_l4563f8 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x30];
-    void* attack;  // 0x258
-};
-
 struct UnkCommanderAttack_l4563f8 {
     void** vtable;
 
@@ -40,7 +34,7 @@ struct UnkCommanderAttack_l4563f8 {
 
 struct UnkCommanderAI_l4563f8 {
     u8 pad_0x0[0x30];
-    UnkCommanderOwner_l4563f8* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x1110];
     ReflectedObject* attack;  // 0x1148
     u8 pad_0x1150[0x14d84];
@@ -64,8 +58,8 @@ static inline Vector3 operator*(f32 s, const Vector3& v) {
 }
 
 void fn_71004563f8(UnkCommanderAI_l4563f8* self, UnkMoveStep_l4563f8* step) {
-    UnkAnimationComponent* animation = self->owner->animation;
-    void* attack_component = self->owner->attack;
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
+    void* attack_component = self->owner->field_0x258;
     if (!animation || !attack_component)
         return;
 
@@ -88,7 +82,7 @@ void fn_71004563f8(UnkCommanderAI_l4563f8* self, UnkMoveStep_l4563f8* step) {
         }
         step->result = step->velocity;
     } else {
-        UnkAnimationComponent* current = self->owner->animation;
+        UnkAnimationComponent* current = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
         if (current && CAnimationComponent_IsPlayingActionNameContaining(
                            reinterpret_cast<UnkStruct_710117af10*>(current),
                            reinterpret_cast<UnkCls_710117af10**>(&g_unk_71726c9508), false))

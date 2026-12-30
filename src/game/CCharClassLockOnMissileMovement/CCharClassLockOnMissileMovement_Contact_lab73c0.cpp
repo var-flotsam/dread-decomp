@@ -3,20 +3,16 @@
 // "explosion" collider; when neither takes it the flag at +0x868 is cleared.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
+#include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkLockOnOwner_lab73c0 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
-
 struct UnkLockOnMissileMovement_lab73c0 {
     u8 pad_0x0[0x30];
-    UnkLockOnOwner_lab73c0* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x525 - 0x38];
     bool exploded;  // 0x525
     u8 pad_0x526[0x868 - 0x526];
@@ -46,7 +42,7 @@ bool fn_7100abb448(UnkLockOnMissileMovement_lab73c0* self, void* other, void* co
 
 // The owner's collider with this name, or null.
 static inline UnkWeakTarget* FindCollider(UnkLockOnMissileMovement_lab73c0* self, const char* name) {
-    UnkCollisionContainer* collision = self->owner->collision;
+    UnkCollisionContainer* collision = self->owner->field_0x2a0;
     CStrId id(name, true);
     return reinterpret_cast<UnkWeakTarget*>(fn_71008640a4(collision, &id));
 }

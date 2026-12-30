@@ -10,6 +10,7 @@
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 template <int N>
@@ -25,14 +26,9 @@ struct UnkTrapGrabVec_l82bfd0 {
     f32 x, y, z;
 };
 
-struct UnkTrapGrabOwner_l82bfd0 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct UnkTrapGrab_l82bfd0 {
     u8 pad_0x0[0x30];
-    UnkTrapGrabOwner_l82bfd0* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 void fn_710082bfd0(UnkTrapGrab_l82bfd0* self, void* arg, bool grabbed) {
@@ -49,7 +45,7 @@ void fn_710082bfd0(UnkTrapGrab_l82bfd0* self, void* arg, bool grabbed) {
             fn_7100e038b0(manager, &g_unk_7172724cb0, reinterpret_cast<UnkVec*>(&v), 0);
         }
     } else {
-        UnkAnimationComponent* animation = self->owner->animation;
+        UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
         const u64 id = 0x6909d27d2c787fba;
         if (fn_710117ae38(animation, 0x4e11536af9ada8fc, false)) {
             ActionInsertRequest request(id, g_action_blend_time_default, g_anim_time_ref_to_end_fraction,

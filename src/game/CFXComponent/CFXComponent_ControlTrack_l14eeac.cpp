@@ -5,6 +5,7 @@
 #include "base/UnkCloneRecords.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkFXIdNode.h"
 #include "game/UnkSwitchObject.h"
@@ -122,12 +123,6 @@ struct UnkFXSceneHolder_l14eeac {
     void* scene;  // 0x50
 };
 
-struct UnkFXActor_l14eeac {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;        // 0x220
-    UnkFXSceneHolder_l14eeac* scene_holder;  // 0x228
-};
-
 // The record the FX control track resolves to: the ids of two sets of effects.
 struct UnkFXControlRecord_l14eeac {
     u8 pad_0x0[0x20];
@@ -139,7 +134,7 @@ static_assert(__builtin_offsetof(UnkFXControlRecord_l14eeac, effects) == 0x50, "
 
 struct UnkFXComponent_l14eeac {
     u8 pad_0x0[0x30];
-    UnkFXActor_l14eeac* actor;  // 0x30
+    UnkActor* actor;  // 0x30
     u8 pad_0x38[0x18];
     UnkFXEffects_l14eeac effects;  // 0x50
     u8 pad_0x68[0xd0];
@@ -151,10 +146,10 @@ struct UnkFXComponent_b0052;
 
 void CFXComponent_SwitchEffectsOnRecordChange(UnkFXComponent_b0052* self_) {
     UnkFXComponent_l14eeac* self = reinterpret_cast<UnkFXComponent_l14eeac*>(self_);
-    if (!self->actor->animation)
+    if (!self->actor->field_0x220)
         return;
     UnkTrackQuery query = {fn_7100cfbd38(), nullptr, -1.0f};
-    if (UnkAnimationComponent* animation = self->actor->animation)
+    if (UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->actor->field_0x220))
         fn_710117b08c(animation, &query);
     // The resolved record, seen as an FX control record (the query's own type is the generic one).
     UnkFXControlRecord_l14eeac* const& resolved = reinterpret_cast<UnkFXControlRecord_l14eeac* const&>(query.result);
@@ -197,7 +192,7 @@ void CFXComponent_SwitchEffectsOnRecordChange(UnkFXComponent_b0052* self_) {
         if (UnkFXEntry_l14eeac* entry = self->effects.Get(node->id.data->Key())) {
             UnkFXEffect_l14eeac* effect = entry->effect;
             if (effect->Kind() == 4 && effect && effect->attached) {
-                if (void* scene = self->actor->scene_holder->scene)
+                if (void* scene = static_cast<UnkFXSceneHolder_l14eeac*>(self->actor->field_0x228)->scene)
                     fn_710014580c(effect, scene);
             }
             effect->SetEnabled(false);
@@ -207,7 +202,7 @@ void CFXComponent_SwitchEffectsOnRecordChange(UnkFXComponent_b0052* self_) {
         if (UnkFXEntry_l14eeac* entry = self->effects.Get(node->id.data->Key())) {
             UnkFXEffect_l14eeac* effect = entry->effect;
             if (effect->Kind() == 4 && effect && !effect->attached) {
-                if (void* scene = self->actor->scene_holder->scene)
+                if (void* scene = static_cast<UnkFXSceneHolder_l14eeac*>(self->actor->field_0x228)->scene)
                     fn_71001457fc(effect, scene, 1);
             }
             effect->SetEnabled(true);

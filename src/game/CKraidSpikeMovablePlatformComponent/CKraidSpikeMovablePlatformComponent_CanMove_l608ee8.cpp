@@ -3,16 +3,12 @@
 // no to that component. The answer is a whole word (0 or 1).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CLifeComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
 
 struct UnkKraidSpikePlatform_l608ee8;
-
-struct UnkKraidSpikePlayer_l608ee8 {
-    u8 pad_0x0[0x1b8];
-    void* life;  // 0x1b8
-};
 
 bool fn_710095268c(UnkKraidSpikePlatform_l608ee8* self);
 
@@ -25,9 +21,9 @@ static inline u32 MayMove_l608ee8(void* life) {
 u32 fn_7100608ee8(UnkKraidSpikePlatform_l608ee8* self) {
     bool allowed = fn_710095268c(self);
     if (allowed) {
-        auto* player = reinterpret_cast<UnkKraidSpikePlayer_l608ee8*>(fn_7100dec788(g_unk_7101d47310));
-        if (player && player->life)
-            return MayMove_l608ee8(player->life);
+        auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+        if (player && player->field_0x1b8)
+            return MayMove_l608ee8(player->field_0x1b8);
     }
     return allowed;
 }

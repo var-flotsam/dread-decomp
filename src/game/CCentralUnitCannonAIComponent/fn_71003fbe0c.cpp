@@ -4,15 +4,11 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 u32 fn_71003fe80c(char* p0, char* p1);
-
-struct UnkCannonOwner_l3fbe0c {
-    u8 pad_0x0[0x220];
-    UnkWeakTarget* track;
-};
 
 struct UnkCannonCallback_l3fbe0c {
     void* context;
@@ -39,7 +35,7 @@ struct UnkCannonTrackLink_l3fbe0c {
 
 struct UnkCannonAI_l3fbe0c {
     u8 pad_0x0[0x30];
-    UnkCannonOwner_l3fbe0c* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x149f0];
     UnkCannonTrackLink_l3fbe0c link;  // 0x14a28
 };
@@ -52,7 +48,7 @@ void fn_71010f97ec(UnkAIComponent_l0f97ec* self);
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71003fbe0c(UnkCannonAI_l3fbe0c* self) {
     fn_71010f97ec(reinterpret_cast<UnkAIComponent_l0f97ec*>(self));
-    UnkWeakTarget* track = self->owner->track;
+    UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     if (!track)
         return;
     self->link.Attach(self, fn_71003fe80c, track);

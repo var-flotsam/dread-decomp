@@ -5,18 +5,14 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
 
-struct UnkAcidBallsOwner_b46a2 {
-    u8 pad_0x0[0x240];
-    ReflectedObject* ai;
-};
-
 struct UnkAcidBallsAttack_b46a2 {
     u8 pad_0x0[0x8];
-    UnkAcidBallsOwner_b46a2* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x40];
     u32 state;
     u8 pad_0x54[0x14];
@@ -35,7 +31,7 @@ void fn_7100624fe0(UnkAcidBallsAttack_b46a2* self, u32 state) {
     if (self->state == state)
         return;
     self->state = state;
-    ReflectedObject* ai = self->owner->ai;
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (ai)
         ai = fn_710009d50c(ai->refl_GetDynamicClass(), fn_710061f464()) ? ai : nullptr;
     switch (self->state) {

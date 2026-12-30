@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/CSpawnPointComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2704.h"
 #include "types.h"
 
@@ -17,14 +18,9 @@ using base::reflection::ReflectedObject;
 
 struct UnkFlagTarget;
 
-struct UnkAutsharpOwner_ovb0023 {
-    u8 pad_0x0[0x228];
-    UnkFlagTarget* field_0x228;
-};
-
 struct UnkAutsharpSpawnPoint_ovb0023 {
     u8 pad_0x0[0x30];
-    UnkAutsharpOwner_ovb0023* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x3b8 - 0x38];
     s32 eSpawnDir;
     u8 pad_0x3bc[0x400 - 0x3bc];
@@ -37,7 +33,7 @@ extern char g_unk_710164b500[];
 void fn_7100a14190(UnkAutsharpSpawnPoint_ovb0023* self) {
     // The spawn point component is this component's base (this unit's view has no base yet).
     fn_710112b7c4(reinterpret_cast<CSpawnPointComponent*>(self));
-    UnkFlagTarget* target = self->owner->field_0x228;
+    UnkFlagTarget* target = static_cast<UnkFlagTarget*>(self->owner->field_0x228);
     if (target) {
         if (self->eSpawnDir == 0)
             fn_7101172764(target, g_unk_710164b4f8);

@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAttackComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
@@ -15,13 +16,6 @@ struct UnkGooplotEvent_l59bce8 {
     f32 damage;  // 0xf8
 };
 
-struct UnkGooplotOwner_l59bce8 {
-    u8 pad_0x0[0x218];
-    void* movement;  // 0x218
-    u8 pad_0x220[0x58];
-    void* attack;  // 0x278
-};
-
 struct UnkGooplotState_l59bce8 {
     u8 pad_0x0[0x6f0];
     u32 mode;  // 0x6f0
@@ -29,7 +23,7 @@ struct UnkGooplotState_l59bce8 {
 
 struct UnkGooplotAI_l59bce8 {
     u8 pad_0x0[0x30];
-    UnkGooplotOwner_l59bce8* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x146d9 - 0x38];
     bool field_0x146d9;
     u8 pad_0x146da[0x1];
@@ -44,7 +38,7 @@ u32 fn_710059bce8(UnkGooplotAI_l59bce8* self, UnkGooplotEvent_l59bce8* event) {
     u32 result = fn_7101105e44(reinterpret_cast<UnkSluggerAI*>(self), reinterpret_cast<UnkSluggerEvent*>(event));
     switch (self->state->mode) {
     case 1: {
-        void* movement = self->owner ? self->owner->movement : nullptr;
+        void* movement = self->owner ? self->owner->field_0x218 : nullptr;
         if (self->field_0x146db) {
             if (!(event->flags & 0x2018260))
                 return 2;
@@ -54,11 +48,11 @@ u32 fn_710059bce8(UnkGooplotAI_l59bce8* self, UnkGooplotEvent_l59bce8* event) {
         break;
     }
     case 0: {
-        UnkGooplotOwner_l59bce8* owner = self->owner;
-        if (!owner || !owner->attack)
+        UnkActor* owner = self->owner;
+        if (!owner || !owner->field_0x278)
             break;
-        void* movement = owner->movement;
-        bool attacking = fn_7101136308(owner->attack);
+        void* movement = owner->field_0x218;
+        bool attacking = fn_7101136308(owner->field_0x278);
         if (movement && attacking && fn_71010cc3a4(movement) == 3 && (event->flags & 0x20e))
             fn_71008c1538(reinterpret_cast<UnkRequest*>(event), event->damage * 10.0f);
         break;

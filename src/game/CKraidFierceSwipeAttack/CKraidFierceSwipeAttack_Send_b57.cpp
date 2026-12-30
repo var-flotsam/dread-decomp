@@ -14,14 +14,9 @@
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
-struct UnkKraidSwipeOwner_b57a4 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* field_0x220;
-};
-
 struct UnkKraidSwipe_b57a4 {
     u8 pad_0x0[0x8];
-    UnkKraidSwipeOwner_b57a4* owner;
+    UnkActor* owner;
 };
 
 struct UnkKraidSwipeState_b57a4 {
@@ -41,7 +36,7 @@ struct UnkKraidSwipeTarget_b57a4 {
 void fn_71005f42c8(UnkKraidSwipe_b57a4* self, f32 dt) {
     fn_71005f201c(reinterpret_cast<UnkKraidAttack*>(self), dt);
     UnkKraidSwipeTarget_b57a4* actor =
-        reinterpret_cast<UnkKraidSwipeTarget_b57a4*>(fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner)));
+        reinterpret_cast<UnkKraidSwipeTarget_b57a4*>(fn_7100d7c990(self->owner));
     if (!self->owner->field_0x220)
         return;
     bool blocked = fn_71005f20e4(reinterpret_cast<UnkSelf_kt41*>(self));
@@ -50,9 +45,9 @@ void fn_71005f42c8(UnkKraidSwipe_b57a4* self, f32 dt) {
     UnkKraidSwipeState_b57a4* state = actor->field_0x200;
     if (!state || !state->field_0x3a8)
         return;
-    if (!fn_710117b348(self->owner->field_0x220, fn_7100c39158()))
+    if (!fn_710117b348(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), fn_7100c39158()))
         return;
-    void* target = self->owner->field_0x220;
+    void* target = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 2;
     ActionBlendTime arg = UnkBlendSeconds(0.3f);

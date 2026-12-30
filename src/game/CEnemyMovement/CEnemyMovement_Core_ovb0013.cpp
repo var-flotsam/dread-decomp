@@ -14,6 +14,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkEnemyMovement_9a50.h"
 #include "game/UnkParams_7101a24b80.h"
@@ -640,11 +641,6 @@ struct UnkAI_p {
     void vf_0x2b0(UnkContact_p* c) { reinterpret_cast<void (*)(UnkAI_p*, UnkContact_p*)>(vtable[0x2b0 / 8])(this, c); }
 };
 
-struct UnkActor_p {
-    u8 pad_0x0[0x240];
-    UnkAI_p* ai;  // 0x240
-};
-
 struct UnkEnemyOwner_p {
     u8 pad_0x0[0x68];
     bool field_0x68;
@@ -654,7 +650,7 @@ struct UnkEnemyOwner_p {
 
 struct UnkEnemyMovement_p {
     u8 pad_0x0[0x30];
-    UnkActor_p* actor;  // 0x30
+    UnkActor* actor;  // 0x30
     u8 pad_0x38[0xf9 - 0x38];
     bool flying;  // 0xf9
     u8 pad_0xfa[0x6f8 - 0xfa];
@@ -681,13 +677,13 @@ u32 fn_71010cb304(UnkEnemyMovement_p* self, UnkContact_p* contact, void* a, void
     if (!IgnoresContact(contact)) {
         result = fn_71009778e8(self, contact, a, b, c, d, e);
         if (result) {
-            if (UnkAI_p* ai = self->actor->ai) {
+            if (UnkAI_p* ai = static_cast<UnkAI_p*>(self->actor->field_0x240)) {
                 f32 amount = __builtin_fabsf(contact->field_0x30);
                 if (self->flying || amount < 0.4f)
                     ai->vf_0x2b0(contact);
                 if (amount < 0.4f) {
                     bool blocked = self->owner->field_0x1b0;
-                    if (UnkAI_p* other = self->actor->ai)
+                    if (UnkAI_p* other = static_cast<UnkAI_p*>(self->actor->field_0x240))
                         other->vf_0x1a0(&blocked);
                     if (!blocked) {
                         UnkEnemyOwner_p* owner = self->owner;
@@ -715,15 +711,10 @@ struct UnkActionSet_j {
     }
 };
 
-struct UnkActor_j {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
-
 struct UnkEnemyMovement_j {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkActor_j* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x6f8 - 0x38];
     s32 mode;  // 0x6f8
     u8 pad_0x6fc[0x710 - 0x6fc];

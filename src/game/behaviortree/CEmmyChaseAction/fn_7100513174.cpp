@@ -3,6 +3,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CGrabComponent.h"
+#include "game/UnkActor.h"
 #include "reflected/CCharClassEmmyAIComponent.h"
 #include "base/reflection/CClass.h"
 
@@ -22,16 +23,9 @@ struct UnkEmmyAI_7100513174 {
     UnkCharClass_7100513174* field_0x10;  // 0x10
 };
 
-struct UnkOwner_7100513174 {
-    u8 pad_0x0[0x240];
-    UnkEmmyAI_7100513174* field_0x240;  // 0x240
-    u8 pad_0x248[0x18];
-    void* field_0x260;  // 0x260
-};
-
 struct UnkEmmyChaseAction_7100513174 {
     u8 pad_0x0[0x18];
-    UnkOwner_7100513174* field_0x18;  // 0x18
+    UnkActor* field_0x18;  // 0x18
     u8 pad_0x20[0xc];
     float field_0x2c;  // 0x2c
     u8 pad_0x30[0x2c];
@@ -40,7 +34,7 @@ struct UnkEmmyChaseAction_7100513174 {
 
 bool fn_7100513174(UnkEmmyChaseAction_7100513174* self) {
     bool result = true;
-    UnkEmmyAI_7100513174* ai = self->field_0x18->field_0x240;
+    UnkEmmyAI_7100513174* ai = static_cast<UnkEmmyAI_7100513174*>(self->field_0x18->field_0x240);
     if (ai && !fn_710009d50c(ai->vf_0x0(), fn_710053b934()))
         ai = nullptr;
     if (ai) {

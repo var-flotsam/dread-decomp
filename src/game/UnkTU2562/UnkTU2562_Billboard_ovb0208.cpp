@@ -18,6 +18,7 @@
 #include "game/CInventoryComponent.h"
 #include "game/CMissileBaseGun.h"
 #include "game/CPickable.h"
+#include "game/UnkActor.h"
 #include "game/UnkDroppableTunable.h"
 #include "game/UnkFxObjectVtable_ovb0041.h"
 #include "game/UnkGameManager.h"
@@ -285,11 +286,6 @@ static inline void* Holder(UnkDropPlayer_ovb0208* player) {
 
 struct UnkInventory;
 
-struct UnkDropPlayerInv_ovb0208 {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;  // 0x270
-};
-
 static inline const CGameBBPropID& GetQualifiedId(UnkPropertyEx<>& item) {
     CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
@@ -310,8 +306,8 @@ void fn_7100e2ebf4(void* self_, void* item_, void* arg_, u32 flags) {
         return;
     const CGameBBPropID& current_id = GetQualifiedId(g_unk_717275a258);
     const CGameBBPropID& max_id = GetQualifiedId(g_unk_717275a298);
-    if (UnkDropPlayerInv_ovb0208* player = reinterpret_cast<UnkDropPlayerInv_ovb0208*>(fn_7100dec788(g_unk_7101d47310))) {
-        if (UnkInventory* inventory = player->inventory) {
+    if (UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))) {
+        if (UnkInventory* inventory = player->field_0x270) {
             f32 total = fn_7101142928(inventory, current_id) + item->amount;
             f32 max = fn_7101142928(inventory, max_id);
             f32 clamped = total >= max ? max : total;
@@ -327,10 +323,6 @@ void fn_7100e2ebf4(void* self_, void* item_, void* arg_, u32 flags) {
     }
 }
 
-struct UnkDropPlayerSub2_ovb0208 {
-    u8 pad_0x0[0x2a8];
-    void* field_0x2a8;
-};
 void* fn_71006eb3a8(void* h);
 
 struct UnkDropManager4_ovb0208 {
@@ -350,8 +342,8 @@ void fn_7100e2e9b0(void* self_, void* item_, void* arg_, u32 flags) {
     }
     const CGameBBPropID& current_id = GetQualifiedId(g_unk_717275a1d8);
     const CGameBBPropID& max_id = GetQualifiedId(g_unk_717275a218);
-    if (UnkDropPlayerInv_ovb0208* player = reinterpret_cast<UnkDropPlayerInv_ovb0208*>(fn_7100dec788(g_unk_7101d47310))) {
-        if (UnkInventory* inventory = player->inventory) {
+    if (UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))) {
+        if (UnkInventory* inventory = player->field_0x270) {
             f32 total = fn_7101142928(inventory, current_id) + item->amount;
             f32 max = fn_7101142928(inventory, max_id);
             f32 clamped = total >= max ? max : total;
@@ -365,7 +357,7 @@ void fn_7100e2e9b0(void* self_, void* item_, void* arg_, u32 flags) {
         if (UnkDropPlayer_ovb0208* player = reinterpret_cast<UnkDropPlayer_ovb0208*>(fn_7100dec788(g_unk_7101d47310)))
             fn_7101023f04(g_unk_7101d47318, self->entry, player, nullptr, 0);
     }
-    UnkDropPlayerSub2_ovb0208* player = reinterpret_cast<UnkDropPlayerSub2_ovb0208*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     void* r = fn_7100bab1e8(player->field_0x2a8, &GameManagerIdTable().field_0x4c0);
     if (r)
         fn_710084f8c4(r);

@@ -4,6 +4,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkBvhBox.h"
 #include "game/UnkCollider.h"
 #include "game/UnkColliderBounds.h"
@@ -30,13 +31,6 @@ static inline bool Overlaps(const UnkBvhBox& a, const UnkCollider& b) {
 static inline bool IsHit(const UnkColliderResult& result) {
     return reinterpret_cast<const UnkShapeTestResult&>(result).hit;
 }
-
-struct UnkTriggerPlayer_la48994 {
-    u8 pad_0x0[0x200];
-    UnkFlagged* body;  // 0x200
-    u8 pad_0x208[0x98];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
 
 struct UnkBaseTrigger_la48994 {
     u8 pad_0x0[0x88];
@@ -66,15 +60,14 @@ static inline UnkColliderResult TestShapes(UnkShapeTester_A5_b68* tester, void* 
 }
 
 bool fn_7100a48994(UnkBaseTrigger_la48994* self, const base::global::CStrId* name, f32* point) {
-    UnkTriggerPlayer_la48994* player =
-        reinterpret_cast<UnkTriggerPlayer_la48994*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return false;
     UnkCollider* other;
     if (!(*name == g_empty_str_id))
-        other = reinterpret_cast<UnkCollider*>(fn_71008640a4(player->collision, name));
+        other = reinterpret_cast<UnkCollider*>(fn_71008640a4(player->field_0x2a0, name));
     else
-        other = reinterpret_cast<UnkCollider*>(fn_7100976588(player->body));
+        other = reinterpret_cast<UnkCollider*>(fn_7100976588(reinterpret_cast<UnkFlagged*>(player->field_0x200)));
     if (other) {
         const UnkCollider& own = UnkColliderWithBounds(self->shape);
         UnkBvhBox a = {own.minX, own.minY, own.maxX, own.maxY};

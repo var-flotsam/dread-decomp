@@ -4,6 +4,7 @@
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2553.h"
@@ -63,11 +64,6 @@ struct UnkSpawnCollider_11ad64 {
 };
 static_assert(__builtin_offsetof(UnkSpawnCollider_11ad64, owner) == 0x158, "UnkSpawnCollider_11ad64 layout");
 
-struct UnkSpawnPlayer_11ad64 {
-    u8 pad_0x0[0x200];
-    UnkFlagged* movement;  // 0x200
-};
-
 struct UnkSpawnGroup_11ad64 {
     u8 pad_0x0[0x1a8];
     UnkSpawnCollider_11ad64* collider;  // 0x1a8
@@ -96,11 +92,11 @@ struct UnkSpawnGroupUpdate_ovb0065;
 
 bool fn_710111ad64(UnkSpawnGroupUpdate_ovb0065* group) {
     UnkSpawnGroup_11ad64* self = reinterpret_cast<UnkSpawnGroup_11ad64*>(group);
-    UnkSpawnPlayer_11ad64* player = reinterpret_cast<UnkSpawnPlayer_11ad64*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (player) {
         if (self->collider) {
-            UnkSpawnCollider_11ad64* other =
-                reinterpret_cast<UnkSpawnCollider_11ad64*>(fn_7100976588(player->movement));
+            UnkSpawnCollider_11ad64* other = reinterpret_cast<UnkSpawnCollider_11ad64*>(
+                fn_7100976588(reinterpret_cast<UnkFlagged*>(player->field_0x200)));
             if (other) {
                 UnkSpawnBounds_11ad64 a = self->collider->GetBounds();
                 const UnkSpawnBounds_11ad64& b = other->GetBounds();

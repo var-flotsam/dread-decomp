@@ -3,6 +3,7 @@
 // fn_7100df55e4) holds a positive amount of it; false without an inventory.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CInventoryComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -10,14 +11,9 @@
 
 struct UnkInventory;
 
-struct UnkGunOwner_b45a2 {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;
-};
-
 struct UnkGun_b45a2 {
     u8 pad_0x0[0x18];
-    UnkGunOwner_b45a2* owner;
+    UnkActor* owner;
     u8 pad_0x20[8];
     CGameBBPropID ammo;  // 0x28
 };
@@ -25,7 +21,7 @@ struct UnkGun_b45a2 {
 bool fn_7100835974(UnkGun_b45a2* self) {
     if (self->ammo.id.data == &g_string_pool->empty)
         return true;
-    UnkInventory* inventory = self->owner->inventory;
+    UnkInventory* inventory = self->owner->field_0x270;
     if (!inventory) {
         inventory = static_cast<UnkInventory*>(fn_7100df55e4(g_unk_7101d47310));
         if (!inventory)

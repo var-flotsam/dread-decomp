@@ -8,6 +8,7 @@
 #include "base/math/CVector.h"
 #include "game/CEmmyGrabSamusAttack.h"
 #include "game/CEmmyGrabSamusAttackStatics.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
@@ -18,11 +19,6 @@ using base::global::CStrId;
 struct UnkGrabTarget_l5096b4 {
     u8 pad_0x0[0x180];
     base::math::CVector3D field_0x180;
-};
-
-struct UnkGrabPlayer_l5096b4 {
-    u8 pad_0x0[0x260];
-    UnkGrabTarget_l5096b4* field_0x260;
 };
 
 struct UnkGrabAttack_l5096b4 {
@@ -59,8 +55,8 @@ void fn_71005096b4(UnkStruct_71005077f8* self_, u32 kind) {
     }
     samus_distance = Min_l5096b4(Min_l5096b4(samus_distance, g.bands[3]), g.bands[0] - step);
     f32 scale = samus_distance;
-    auto* player = reinterpret_cast<UnkGrabPlayer_l5096b4*>(fn_7100dec788(g_unk_7101d47310));
-    if (UnkGrabTarget_l5096b4* target = player->field_0x260) {
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (UnkGrabTarget_l5096b4* target = static_cast<UnkGrabTarget_l5096b4*>(player->field_0x260)) {
         const base::math::CVector3D& v = self->field_0x758;
         base::math::CVector3D scaled = {scale * v.x, scale * v.y, scale * v.z};
         target->field_0x180 = scaled;

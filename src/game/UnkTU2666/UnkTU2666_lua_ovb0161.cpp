@@ -589,14 +589,6 @@ struct UnkSlotObject_b0161 {
         reinterpret_cast<void (*)(UnkSlotObject_b0161*, bool, s32)>(vtable[0x180 / 8])(this, a, b);
     }
 };
-struct UnkListedEntity_b0161 {
-    u8 pad_0x0[0x1b8];
-    UnkSlotObject_b0161* field_0x1b8;
-    u8 pad_0x1c0[0x80];
-    base::reflection::ReflectedObject* field_0x240;
-    u8 pad_0x248[0x20];
-    void* field_0x268;
-};
 
 namespace lua_bind {
 s32 KillAllEnemies(lua_State*) {
@@ -608,14 +600,14 @@ s32 KillAllEnemies(lua_State*) {
             continue;
         if (!fn_710009d50c(object->refl_GetDynamicClass(), fn_7100d70c20()))
             continue;
-        UnkListedEntity_b0161* entity = reinterpret_cast<UnkListedEntity_b0161*>(object);
+        UnkActor* entity = reinterpret_cast<UnkActor*>(object);
         void* kind_source = entity->field_0x268;
         if (!kind_source)
             continue;
         if (fn_710113912c(kind_source) != 4 && fn_710113912c(kind_source) != 2)
             continue;
-        UnkSlotObject_b0161* slot = entity->field_0x1b8;
-        base::reflection::ReflectedObject* component = entity->field_0x240;
+        UnkSlotObject_b0161* slot = static_cast<UnkSlotObject_b0161*>(entity->field_0x1b8);
+        auto* component = static_cast<base::reflection::ReflectedObject*>(entity->field_0x240);
         base::reflection::ReflectedObject* emmy = nullptr;
         if (component)
             emmy = fn_710009d50c(component->refl_GetDynamicClass(), fn_710053b934()) ? component : nullptr;

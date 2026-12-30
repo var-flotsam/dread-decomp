@@ -10,6 +10,7 @@
 #include "game/CDoorCentralUnitLifeComponent.h"
 #include "game/CDroppableLifeComponent.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkActor.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCentralUnitList.h"
 #include "game/UnkCollisionRecord.h"
@@ -40,13 +41,6 @@ bool fn_7100ddb8cc(UnkUnit2547* self);
 
 extern const u64 g_unk_710164b080 __attribute__((visibility("hidden")));
 extern const u64 g_unk_710164b088 __attribute__((visibility("hidden")));
-
-struct UnkDoorOwner_l8c9b8c {
-    u8 pad_0x0[0x220];
-    void* animation;  // 0x220
-    u8 pad_0x228[0x2a0 - 0x228];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
 
 struct UnkDoorIdHolder_l8c9b8c {
     u8 pad_0x0[0x30];
@@ -82,7 +76,7 @@ struct UnkUnitObject_l8c9b8c {
 
 struct UnkDoorLife_l8c9b8c {
     u8 pad_0x0[0x30];
-    UnkDoorOwner_l8c9b8c* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x420 - 0x38];
     UnkDoorStateMachine_l8d0250 machine;  // 0x420
     u8 pad_0x4d0[0xc08 - 0x4d0];
@@ -153,11 +147,11 @@ void fn_71008c9b8c(UnkDoorLife_l8c9b8c* self) {
 
     if (fn_7100dae840(reinterpret_cast<UnkAIManagerList_A5_b69*>(g_unk_71726af0a8))) {
         if (fn_7100ddb8cc(Registry())) {
-            if (void* animation = self->owner->animation)
+            if (void* animation = self->owner->field_0x220)
                 UnkSendAction(animation, reinterpret_cast<UnkDoorIdHolder_l8c9b8c*>(GameManagerIdTable().field_0xb10.data)->hash,
                               0xf4061ff25a2163d6, 0, base::global::timeline::AllLayers().bits);
             RequestState(&self->machine, 2);
-            if (UnkCollisionContainer* collision = self->owner->collision) {
+            if (UnkCollisionContainer* collision = self->owner->field_0x2a0) {
                 if (auto* entry = fn_71008640a4(collision, reinterpret_cast<const CStrId*>(&g_unk_7172730f68)))
                     fn_7100d35a98(reinterpret_cast<UnkEntry*>(entry), false);
             }
@@ -175,9 +169,9 @@ void fn_71008c9b8c(UnkDoorLife_l8c9b8c* self) {
                 if (UnkEntity_b0165* entity = target->entity) {
                     if (UnkUnitObject_l8c9b8c* object = static_cast<UnkUnitObject_l8c9b8c*>(fn_71007bb940(entity))) {
                         if (object->mode == 2)
-                            fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_710164b080, false);
+                            fn_7100d7c828(self->owner, &g_unk_710164b080, false);
                         else
-                            fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_710164b088, false);
+                            fn_7100d7c828(self->owner, &g_unk_710164b088, false);
                     }
                 }
             }
@@ -185,5 +179,5 @@ void fn_71008c9b8c(UnkDoorLife_l8c9b8c* self) {
     }
 
     if (self->field_0xc08 == 1)
-        fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_710164b080, false);
+        fn_7100d7c828(self->owner, &g_unk_710164b080, false);
 }

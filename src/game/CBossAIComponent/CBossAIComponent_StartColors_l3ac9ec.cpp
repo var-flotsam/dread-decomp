@@ -7,6 +7,7 @@
 #include "base/FixedVector.h"
 #include "base/math/CVector4D.h"
 #include "game/CBossAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkSlots.h"
 #include "game/UnkTU218.h"
 #include "game/UnkTU253.h"
@@ -29,13 +30,6 @@ struct UnkBossColorModel_l3ac9ec {
 struct UnkBossColorLinkSub_l3ac9ec {
     u8 pad_0x0[0x50];
     UnkBossColorModel_l3ac9ec* model;  // 0x50
-};
-
-struct UnkBossColorLink_l3ac9ec {
-    u8 pad_0x0[0x1b8];
-    void* field_0x1b8;
-    u8 pad_0x1c0[0x68];
-    UnkBossColorLinkSub_l3ac9ec* field_0x228;
 };
 
 struct UnkBossColorFlags_l3ac9ec {
@@ -63,7 +57,7 @@ static inline void Append(UnkBossColorEntries_l3ac9ec& entries, const UnkBossCol
 struct UnkBossColorAI_l3ac9ec {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkBossColorLink_l3ac9ec* link;  // 0x30
+    UnkActor* link;  // 0x30
     u8 pad_0x38[0x147d4];
     f32 fade_value;                             // 0x1480c
     f32 fade_timer;                             // 0x14810
@@ -74,7 +68,7 @@ struct UnkBossColorAI_l3ac9ec {
 static_assert(__builtin_offsetof(UnkBossColorAI_l3ac9ec, fade_value) == 0x1480c, "layout");
 static_assert(__builtin_offsetof(UnkBossColorAI_l3ac9ec, flags) == 0x14908, "layout");
 
-static inline bool IsReady(const UnkBossColorLink_l3ac9ec& link, const UnkBossColorModel_l3ac9ec* model) {
+static inline bool IsReady(const UnkActor& link, const UnkBossColorModel_l3ac9ec* model) {
     return (model != nullptr) & (link.field_0x1b8 != nullptr);
 }
 
@@ -82,10 +76,10 @@ void fn_71003ac9ec(UnkBossColorAI_l3ac9ec* self) {
     fn_7100369508(reinterpret_cast<UnkMatOwner_b0193*>(self));
     if (self->flags->field_0x50c || !self->flags->field_0x510)
         return;
-    UnkBossColorLink_l3ac9ec* link = self->link;
+    UnkActor* link = self->link;
     if (!link->field_0x228)
         return;
-    UnkBossColorModel_l3ac9ec* model = link->field_0x228->model;
+    UnkBossColorModel_l3ac9ec* model = static_cast<UnkBossColorLinkSub_l3ac9ec*>(link->field_0x228)->model;
     if (!IsReady(*link, model))
         return;
     self->fade_value = -1.0f;

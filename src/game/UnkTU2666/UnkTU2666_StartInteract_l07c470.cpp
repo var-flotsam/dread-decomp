@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkInteractRequest.h"
 #include "game/UnkStateMachine_710091ec2c.h"
@@ -18,11 +19,6 @@ struct UnkMovement_l07c470 {
     UnkStateMachine_710091ec2c machine;  // 0x2cf8
 };
 
-struct UnkPlayer_l07c470 {
-    u8 pad_0x0[0x208];
-    UnkAccessTarget_la70e48* movement;
-};
-
 // Hands the interact state (id 12) its params and requests it, if the interact params are movement params.
 static inline void RequestInteract(UnkMovement_l07c470* movement, UnkInteractParams* params) {
     if (!fn_710009d50c(CSamusInteractMovementState::CParams::refl_GetClass(), fn_71009b0304()))
@@ -33,8 +29,8 @@ static inline void RequestInteract(UnkMovement_l07c470* movement, UnkInteractPar
 }
 
 s32 fn_710107c470(lua_State* L) {
-    auto* player = reinterpret_cast<UnkPlayer_l07c470*>(fn_7100dec788(g_unk_7101d47310));
-    if (UnkAccessTarget_la70e48* movement = player->movement) {
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (UnkAccessTarget_la70e48* movement = static_cast<UnkAccessTarget_la70e48*>(player->field_0x208)) {
         // CSamusMovementState::CParams (vtable g_unk_7101a22cb8) with the interact state's vtable
         // (g_unk_7101a874c0).
         UnkInteractParams params;

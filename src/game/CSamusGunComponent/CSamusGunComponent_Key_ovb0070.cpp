@@ -5,6 +5,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCameraComponent.h"
 #include "game/CInventoryComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -23,14 +24,9 @@ static inline const CGameBBPropID& GetQualifiedId_ovb0070(UnkPropertyEx<>& item)
     return qid;
 }
 
-struct UnkEnergyOwner_ovb0070 {
-    u8 unk_0x0[0x270];
-    UnkInventory* inventory;
-};
-
 struct UnkEnergyGun_ovb0070 {
     u8 unk_0x0[0x30];
-    UnkEnergyOwner_ovb0070* owner;
+    UnkActor* owner;
     u8 unk_0x38[0xf0];
     bool field_0x128;
 };
@@ -39,7 +35,7 @@ struct UnkEnergyGun_ovb0070 {
 // the flag at +0x128, the second only while ITEM_CENTRAL_UNIT_DECAYED_ENERGY is missing.
 u64 CSamusGunComponent_GetPrimaryWeaponKey(UnkEnergyGun_ovb0070* self) {
     u64 key = 0xa218d351a57ec697ull;
-    UnkInventory* inventory = self->owner->inventory;
+    UnkInventory* inventory = self->owner->field_0x270;
     if (!inventory)
         return key;
     if (fn_71011428bc(inventory, GetQualifiedId_ovb0070(g_unk_717275ac18))) {
@@ -49,7 +45,7 @@ u64 CSamusGunComponent_GetPrimaryWeaponKey(UnkEnergyGun_ovb0070* self) {
             if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100720464()) &&
                 !reinterpret_cast<const CAutofocusAimCameraCtrl*>(object)->field_0x240) {
                 if (self->field_0x128) {
-                    UnkInventory* inv = self->owner->inventory;
+                    UnkInventory* inv = self->owner->field_0x270;
                     if (!inv || !fn_71011428bc(inv, GetQualifiedId_ovb0070(g_unk_717275ac58)))
                         key = 0x94a143a64e136055ull;
                 } else {

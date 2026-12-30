@@ -9,6 +9,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkAIComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 extern "C" int rand();
@@ -18,14 +19,9 @@ extern "C" int rand();
 
 using base::reflection::ReflectedObject;
 
-struct UnkRinkaOwner_ovb0267 {
-    u8 pad_0x0[0x240];
-    ReflectedObject* field_0x240;
-};
-
 struct UnkRinkaShoot_ovb0267 {
     u8 pad_0x0[0x18];
-    UnkRinkaOwner_ovb0267* field_0x18;
+    UnkActor* field_0x18;
     u8 pad_0x20[0xc];
     s32 iSpawnPointIndex;
     f32 fRinkaTypeAProbability;
@@ -55,7 +51,7 @@ u32 CRinkaRandomShootAction_PickRandomRinkaTypeForSpawnPoint(UnkRinkaShoot_ovb02
                 return 5;
         }
     }
-    ReflectedObject* comp = self->field_0x18->field_0x240;
+    ReflectedObject* comp = static_cast<ReflectedObject*>(self->field_0x18->field_0x240);
     if (comp && fn_710009d50c(comp->refl_GetDynamicClass(), fn_71004030f4()))
         fn_7100405d58(reinterpret_cast<UnkAIComponent*>(comp), self->iSpawnPointIndex, pick);
     return 5;

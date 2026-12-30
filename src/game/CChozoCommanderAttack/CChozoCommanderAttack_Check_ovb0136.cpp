@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAttack.h"
 #include "game/CGunComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGunView.h"
@@ -38,14 +39,9 @@ struct UnkCommanderAI_ovb0136 : base::reflection::ReflectedObject {
     f32 field_0x15d10;
 };
 
-struct UnkCommanderOwner_ovb0136 {
-    u8 pad_0x0[0x240];
-    UnkCommanderAI_ovb0136* ai;
-};
-
 struct UnkCommanderAttack_ovb0136 {
     u8 pad_0x0[0x8];
-    UnkCommanderOwner_ovb0136* owner;
+    UnkActor* owner;
 };
 
 static inline const u64* PowerBombId() {
@@ -65,7 +61,8 @@ static inline bool PowerBombAllows() {
 bool fn_710042679c(CAttack* attack, void* arg, u32 mode) {
     if (!fn_7100360b84(attack, arg, mode))
         return false;
-    UnkCommanderAI_ovb0136* ai = reinterpret_cast<UnkCommanderAttack_ovb0136*>(attack)->owner->ai;
+    UnkCommanderAI_ovb0136* ai =
+        static_cast<UnkCommanderAI_ovb0136*>(reinterpret_cast<UnkCommanderAttack_ovb0136*>(attack)->owner->field_0x240);
     if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710044e708())) {
         UnkCommanderCharClass_ovb0136* charClass = ai->charClass;
         if (charClass && fn_710009d50c(charClass->refl_GetDynamicClass(), fn_710044d0c0()) &&

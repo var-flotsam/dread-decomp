@@ -9,6 +9,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CChozoWarriorAIComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkChozoWarriorTuning.h"
 #include "game/UnkCollisionRecord.h"
@@ -30,14 +31,6 @@ void fn_710049d620();
 
 extern char g_unk_71016499e0[];
 
-struct UnkChozoWarriorOwner_l498b30 {
-    u8 pad_0x0[0x220];
-    UnkWeakTarget* track;               // 0x220
-    UnkFlagTarget* model_updater;       // 0x228
-    u8 pad_0x230[0x70];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
-
 struct UnkChozoWarriorDef_l498b30 {
     u8 pad_0x0[0x7f8];
     u8 field_0x7f8;
@@ -57,7 +50,7 @@ struct UnkChozoWarriorTrack_l498b30 {
 
 struct UnkChozoWarriorAI_l498b30 {
     u8 pad_0x0[0x30];
-    UnkChozoWarriorOwner_l498b30* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x14961];
     u8 field_0x14999;
     u8 field_0x1499a;
@@ -119,11 +112,11 @@ void fn_7100498b30(UnkChozoWarriorAI_l498b30* self) {
     self->field_0x149a8 = 0;
     self->field_0x149b0 = 0;
 
-    if (UnkFlagTarget* model_updater = self->owner->model_updater) {
+    if (UnkFlagTarget* model_updater = static_cast<UnkFlagTarget*>(self->owner->field_0x228)) {
         fn_7101172780(model_updater, g_unk_71016499d8);
         fn_7101172780(model_updater, g_unk_71016499e0);
     }
-    if (UnkCollisionContainer* collision = self->owner->collision) {
+    if (UnkCollisionContainer* collision = self->owner->field_0x2a0) {
         UnkCollisionObject* object =
             fn_71008640a4(collision, reinterpret_cast<const CStrId*>(&g_unk_71726d1260));
         if (object)
@@ -142,7 +135,7 @@ void fn_7100498b30(UnkChozoWarriorAI_l498b30* self) {
     UnkCoreXLink_A2_b73* link = &self->link;
     link->context = self;
     link->callback = fn_710049d620;
-    UnkWeakTarget* track = self->owner->track;
+    UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     if (WeakHandle* handle = self->handle) {
         if (UnkWeakTarget* target = handle->target)
             fn_710117b3f0(target, link);

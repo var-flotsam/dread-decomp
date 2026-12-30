@@ -99,11 +99,6 @@ struct UnkGrabPart_b61 {
     u8 pad_0x0[0x5c];
     bool field_0x5c;
 };
-struct UnkGrabPlayer_b61 {
-    u8 pad_0x0[0x1c0];
-    UnkGrabPart_b61* field_0x1c0;
-};
-
 struct UnkGrabSm_b61 {
     u8 pad_0x0[0x8];
     UnkActor* owner;
@@ -130,8 +125,8 @@ void fn_710050d67c(UnkGrabSm_b61* self, f32 dt) {
 
 // State 13 or 12 by the player's part flag.
 void fn_710050add4(UnkGrabSm_b61* self) {
-    auto* player = reinterpret_cast<UnkGrabPlayer_b61*>(fn_7100dec788(g_unk_7101d47310));
-    if (player->field_0x1c0->field_0x5c)
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (reinterpret_cast<UnkGrabPart_b61*>(player->field_0x1c0)->field_0x5c)
         RequestState_b61<13, 14>(&self->machine, 13);
     else
         RequestState_b61<13, 14>(&self->machine, 12);
@@ -519,8 +514,8 @@ void fn_710050e9e4(UnkGrabFx4_b61* self, f32 dt) {
     bool busy = self->field_0x790;
     self->field_0x6bc = left;
     if (self->field_0x6bc <= 0.0f && !busy) {
-        auto* player = reinterpret_cast<UnkGrabPlayer_b61*>(fn_7100dec788(g_unk_7101d47310));
-        if (player->field_0x1c0->field_0x5c)
+        auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+        if (reinterpret_cast<UnkGrabPart_b61*>(player->field_0x1c0)->field_0x5c)
             RequestState_b61<13, 14>(&self->machine, 13);
         else
             RequestState_b61<13, 14>(&self->machine, 12);

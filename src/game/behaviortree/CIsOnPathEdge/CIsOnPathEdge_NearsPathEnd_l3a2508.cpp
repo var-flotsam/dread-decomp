@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/spatial/UnkPolygon2D.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkPolygonEdges.h"
 #include "types.h"
 
@@ -36,16 +37,9 @@ struct UnkEdgeMovement_l3a2508 : ReflectedObject {
 static_assert(__builtin_offsetof(UnkEdgeMovement_l3a2508, position) == 0x974, "layout");
 static_assert(__builtin_offsetof(UnkEdgeMovement_l3a2508, edge_end) == 0x9a8, "layout");
 
-struct UnkEdgeOwner_l3a2508 {
-    u8 pad_0x0[0x1f0];
-    ReflectedObject* movement;  // 0x1f0
-    u8 pad_0x1f8[0x48];
-    UnkEdgePath_l3a2508* path;  // 0x240
-};
-
 struct UnkIsOnPathEdge_l3a2508 {
     u8 pad_0x0[0x18];
-    UnkEdgeOwner_l3a2508* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x18];
     u8 forward;    // 0x38
     f32 distance;  // 0x3c
@@ -64,13 +58,13 @@ static inline UnkSegment2D EdgeFrom(const UnkPolygon2D& polygon, u32 i) {
 }
 
 bool fn_71003a2508(UnkIsOnPathEdge_l3a2508* self) {
-    UnkEdgeMovement_l3a2508* movement = static_cast<UnkEdgeMovement_l3a2508*>(self->owner->movement);
+    UnkEdgeMovement_l3a2508* movement = static_cast<UnkEdgeMovement_l3a2508*>(self->owner->field_0x1f0);
     if (movement && !fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()))
         movement = nullptr;
     if (fn_71010cc3a4(movement) != 1 || movement->field_0xf9 || movement->field_0xfa)
         return false;
 
-    const UnkPolygon2D& polygon = self->owner->path->polygon;
+    const UnkPolygon2D& polygon = static_cast<UnkEdgePath_l3a2508*>(self->owner->field_0x240)->polygon;
     u32 edges = polygon_edges::EdgeCount(&polygon);
     if (edges == 0)
         return true;

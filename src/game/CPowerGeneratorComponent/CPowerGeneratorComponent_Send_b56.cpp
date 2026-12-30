@@ -4,12 +4,8 @@
 // +0x7c, calls virtual slot 17 unless the flag at +0x78 is set, then sends mode 0.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/UnkActor.h"
 #include "types.h"
-
-struct UnkPowerGeneratorOwner_b56 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
 
 struct UnkPowerGenerator_b56 {
     virtual void vf_0();
@@ -31,7 +27,7 @@ struct UnkPowerGenerator_b56 {
     virtual void vf_16();
     virtual void vf_17();
     u8 pad_0x8[0x28];
-    UnkPowerGeneratorOwner_b56* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x40];
     bool field_0x78;
     f32 field_0x7c;

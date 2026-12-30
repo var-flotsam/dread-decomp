@@ -7,6 +7,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAnimationComponent.h"
 #include "game/CBehaviorTreeAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTimelineCalls.h"
 #include "types.h"
 
@@ -18,13 +19,6 @@ struct UnkTakumakuComponent;
 struct UnkBigkranXKey_b61a2;
 extern UnkBigkranXKey_b61a2 g_unk_7101649398;  // reached through the GOT
 extern UnkBigkranXKey_b61a2 g_unk_71016493a0;  // reached through the GOT
-
-struct UnkBigkranXOwner_b61a2 {
-    u8 pad_0x0[0x220];
-    UnkTakumakuComponent* field_0x220;
-    u8 pad_0x228[0x2e8 - 0x228];
-    void* field_0x2e8;
-};
 
 struct UnkBigkranXMessage_b61a2 {
     u8 pad_0x0[0x8];
@@ -40,7 +34,7 @@ struct UnkBigkranXSub_b61a2 {
 
 struct UnkBigkranXAI_b61a2 {
     u8 pad_0x0[0x30];
-    UnkBigkranXOwner_b61a2* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x14b4c - 0x38];
     UnkBigkranXSub_b61a2 field_0x14b4c;
 };
@@ -60,8 +54,8 @@ u32 fn_71003f4d28(UnkBigkranXAI_b61a2* self, UnkBigkranXMessage_b61a2* msg) {
             sub->field_0x0 = 0;
         sub->field_0x55 = true;
     }
-    UnkBigkranXOwner_b61a2* owner = self->owner;
-    UnkTakumakuComponent* object = owner->field_0x220;
+    UnkActor* owner = self->owner;
+    UnkTakumakuComponent* object = static_cast<UnkTakumakuComponent*>(owner->field_0x220);
     if (!object)
         return result;
     auto* timeline = static_cast<UnkTimelineComponent*>(owner->field_0x2e8);

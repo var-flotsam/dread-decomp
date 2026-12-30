@@ -13,6 +13,7 @@
 #include "game/CPowerBombBlockLifeComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/CTimelineComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU253.h"
@@ -121,15 +122,10 @@ void CPowerBombBlockLifeComponent_SwitchModelToBreakParts(UnkPowerBombBlockLifeP
     }
 }
 
-struct UnkPowerBombOwner_ovb0127 {
-    u8 pad_0x0[0x2a0];
-    UnkPowerBombColliders_ovb0127* colliders;  // 0x2a0
-};
-
 struct UnkPowerBombBlockLifeBreak_ovb0127 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkPowerBombOwner_ovb0127* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     void vf_0x140(CBlackboard* blackboard) {
         reinterpret_cast<void (*)(UnkPowerBombBlockLifeBreak_ovb0127*, CBlackboard*)>(vtable[0x140 / 8])(this, blackboard);
     }
@@ -149,7 +145,8 @@ void CPowerBombBlockLifeComponent_HideBreakPartsAndColliders(UnkPowerBombBlockLi
             }
         }
     }
-    if (UnkPowerBombColliders_ovb0127* colliders = self->owner->colliders) {
+    if (UnkPowerBombColliders_ovb0127* colliders =
+            reinterpret_cast<UnkPowerBombColliders_ovb0127*>(self->owner->field_0x2a0)) {
         for (u32 i = 0; i < colliders->count; ++i) {
             UnkPowerBombCollider_ovb0127* collider = fn_710086420c(colliders, i);
             UnkStringEntry* const& name = collider->name;

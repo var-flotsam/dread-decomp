@@ -10,6 +10,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CInfesterAIComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
@@ -19,12 +20,6 @@ struct UnkQuetzoaAIComponent;
 struct UnkActorTarget;
 struct UnkFlagTarget;
 
-struct UnkInfesterOwner_b57a3 {
-    u8 pad_0x0[0x220];
-    UnkActorTarget* field_0x220;
-    UnkFlagTarget* field_0x228;
-};
-
 struct UnkInfesterData_b57a3 {
     u8 pad_0x0[0x510];
     CStrId field_0x510;
@@ -32,7 +27,7 @@ struct UnkInfesterData_b57a3 {
 
 struct UnkInfesterAI_b57a3 {
     u8 pad_0x0[0x30];
-    UnkInfesterOwner_b57a3* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x146c8 - 0x38];
     UnkInfesterData_b57a3* field_0x146c8;
     u8 pad_0x146d0[8];
@@ -44,7 +39,7 @@ struct UnkInfesterAI_b57a3 {
 
 void fn_71005cb424(UnkInfesterAI_b57a3* self, void* arg) {
     fn_7101108124(reinterpret_cast<UnkQuetzoaAIComponent*>(self), arg);
-    UnkActorTarget* anim = self->owner->field_0x220;
+    UnkActorTarget* anim = static_cast<UnkActorTarget*>(self->owner->field_0x220);
     if (self->field_0x146de) {
         u64 hash;
         base::reflection::UnkReflTypeIdArg mode;
@@ -59,7 +54,7 @@ void fn_71005cb424(UnkInfesterAI_b57a3* self, void* arg) {
                           &mask);
         }
         self->field_0x146de = false;
-        if (UnkFlagTarget* target = self->owner->field_0x228) {
+        if (UnkFlagTarget* target = static_cast<UnkFlagTarget*>(self->owner->field_0x228)) {
             base::global::StringPoolEntry* d = self->field_0x146c8->field_0x510.data;
             if (&g_string_pool->empty != d)
                 ++d->ref_count;

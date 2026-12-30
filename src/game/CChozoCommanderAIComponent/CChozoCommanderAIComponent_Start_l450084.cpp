@@ -10,6 +10,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CCharClassChozoCommanderAIComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkCoreXQuery.h"
 #include "game/UnkTU2702.h"
 #include "game_s2/WeakHandle.h"
@@ -40,14 +41,6 @@ struct UnkArenaSource_l450084 {
 struct UnkChozoTunable_l450084 {
     u8 pad_0x0[0x2c];
     s32 field_0x2c;  // the mode to start in (1 or 2; anything else starts in none)
-};
-
-struct UnkChozoOwner_l450084 {
-    u8 pad_0x0[0x220];
-    UnkWeakTarget* field_0x220;  // animation
-    UnkFlagTarget* field_0x228;  // model updater
-    u8 pad_0x230[0x10];
-    UnkCoreXAI_A2_b73* field_0x240;
 };
 
 struct UnkChozoCallback_l450084 {
@@ -90,7 +83,7 @@ struct UnkChozoState_l450084 {
 struct UnkChozoCommanderAI_l450084 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkChozoOwner_l450084* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x15ce4];
     UnkChozoState_l450084 state;  // 0x15d1c
     u8 pad_0x15ed0[0x38];
@@ -107,15 +100,15 @@ static_assert(__builtin_offsetof(UnkChozoCommanderAI_l450084, link) == 0x15f08, 
 void fn_7100450084(UnkChozoCommanderAI_l450084* self) {
     UnkChozoState_l450084* state = &self->state;
     fn_71003acb5c(reinterpret_cast<UnkCoreXAI_A2_b73*>(self));
-    if (UnkFlagTarget* model = self->owner->field_0x228) {
+    if (UnkFlagTarget* model = static_cast<UnkFlagTarget*>(self->owner->field_0x228)) {
         fn_7101172764(model, g_unk_71016496c0);
-        fn_7101172780(self->owner->field_0x228, g_unk_71016496c8);
-        fn_7101172764(self->owner->field_0x228, g_unk_71016496d0);
-        fn_7101172780(self->owner->field_0x228, g_unk_71016496d8);
-        fn_7101172780(self->owner->field_0x228, g_unk_71016496e0);
-        fn_7101172780(self->owner->field_0x228, g_unk_71016496e8);
+        fn_7101172780(static_cast<UnkFlagTarget*>(self->owner->field_0x228), g_unk_71016496c8);
+        fn_7101172764(static_cast<UnkFlagTarget*>(self->owner->field_0x228), g_unk_71016496d0);
+        fn_7101172780(static_cast<UnkFlagTarget*>(self->owner->field_0x228), g_unk_71016496d8);
+        fn_7101172780(static_cast<UnkFlagTarget*>(self->owner->field_0x228), g_unk_71016496e0);
+        fn_7101172780(static_cast<UnkFlagTarget*>(self->owner->field_0x228), g_unk_71016496e8);
     }
-    if (UnkCoreXQuery_A2_b73* query = fn_710110c438(self->owner->field_0x240)) {
+    if (UnkCoreXQuery_A2_b73* query = fn_710110c438(static_cast<UnkCoreXAI_A2_b73*>(self->owner->field_0x240))) {
         if (query->field_0x10 == 1) {
             if (WeakHandle* handle = *query->field_0x8) {
                 if (auto* source = reinterpret_cast<UnkArenaSource_l450084*>(handle->target)) {
@@ -139,7 +132,7 @@ void fn_7100450084(UnkChozoCommanderAI_l450084* self) {
         self->vf_0x208(2, true);
         break;
     }
-    if (UnkWeakTarget* animation = self->owner->field_0x220) {
+    if (UnkWeakTarget* animation = static_cast<UnkWeakTarget*>(self->owner->field_0x220)) {
         self->link.SetCallback(self, fn_710045696c);
         self->link.Disconnect();
         self->link.Connect(animation);

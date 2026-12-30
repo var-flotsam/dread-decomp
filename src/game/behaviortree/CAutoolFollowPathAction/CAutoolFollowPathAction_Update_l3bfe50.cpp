@@ -8,6 +8,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/UnkFollowPathRequest.h"
 #include "game/behaviortree/CFlyingFollowPathAction.h"
 #include "game/behaviortree/UnkOpt_l5a5b98.h"
@@ -151,25 +152,18 @@ struct UnkMovement_l3bfe50 {
     UnkPathTarget_l3bfe50* target;  // 0xb0
 };
 
-struct UnkAutoolOwner_l3bfe50 {
-    u8 pad_0x0[0x240];
-    ReflectedObject* ai;  // 0x240
-    u8 pad_0x248[0x50];
-    UnkMovement_l3bfe50* movement;  // 0x298
-};
-
 struct UnkAutoolFollowPath_l3bfe50 {
     u8 pad_0x0[0x18];
-    UnkAutoolOwner_l3bfe50* owner;  // 0x18
+    UnkActor* owner;  // 0x18
 };
 
 s32 fn_71003bfe50(UnkAutoolFollowPath_l3bfe50* self) {
-    auto* component = static_cast<UnkAutoolAI_l3bfe50*>(self->owner->ai);
+    auto* component = static_cast<UnkAutoolAI_l3bfe50*>(self->owner->field_0x240);
     if (!component)
         return 6;
     bool is_autool = fn_710009d50c(component->refl_GetDynamicClass(), fn_71003c2a94());
     UnkAutoolAI_l3bfe50* ai = is_autool ? component : nullptr;
-    UnkMovement_l3bfe50* movement = self->owner->movement;
+    UnkMovement_l3bfe50* movement = static_cast<UnkMovement_l3bfe50*>(self->owner->field_0x298);
     if (!is_autool || !movement)
         return 6;
     // The character class is checked but not used.

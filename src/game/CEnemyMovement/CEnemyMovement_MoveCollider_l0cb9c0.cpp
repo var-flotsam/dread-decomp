@@ -9,6 +9,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/CLifeComponent.h"
 #include "game/CharacterSweep.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
@@ -182,11 +183,6 @@ struct UnkSweepOwner_l0cb9c0 {
     UnkCollisionContainer* collision;  // 0x2a0
 };
 
-struct UnkSweepPlayer_l0cb9c0 {
-    u8 pad_0x0[0x1b8];
-    void* life;  // 0x1b8
-};
-
 struct UnkEnemyMovement_l0cb9c0;
 struct UnkEnemyMovementVtbl_l0cb9c0 {
     void* slots_0x0[0x1a8 / 8];
@@ -264,8 +260,8 @@ void fn_71010cb9c0(UnkEnemyMovement_l0cb9c0* self, UnkSweepTransforms_l0cb9c0* x
     result.velocity = Scaled(1.0f / dt, xf->velocity);
     base::math::Vector3 down = self->vtable->vf_0x1a8(self);
 
-    UnkSweepPlayer_l0cb9c0* player = reinterpret_cast<UnkSweepPlayer_l0cb9c0*>(fn_7100dec788(g_unk_7101d47310));
-    if (player && player->life && !fn_7101161088(player->life)) {
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (player && player->field_0x1b8 && !fn_7101161088(player->field_0x1b8)) {
         UnkAnimationComponent* animation = self->owner->animation;
         if (!animation || !fn_710117b348(animation, CCharClassIgnoreCharacterPlayerCollisionTrack::refl_GetClass())) {
             UnkSweepQuery_l0cb9c0 query;

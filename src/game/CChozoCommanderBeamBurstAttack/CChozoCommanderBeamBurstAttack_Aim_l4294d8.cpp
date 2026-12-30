@@ -8,6 +8,7 @@
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkHitRefReset.h"
@@ -101,14 +102,9 @@ struct UnkBeamFx_l4294d8 {
     bool active;  // 0x121
 };
 
-struct UnkBeamOwner_l4294d8 {
-    u8 pad_0x0[0x228];
-    UnkEntity* entity;  // 0x228
-};
-
 struct UnkBeamAim_l4294d8 {
     u8 pad_0x0[0x8];
-    UnkBeamOwner_l4294d8* owner;  // 0x8
+    UnkActor* owner;  // 0x8
     u8 pad_0x10[0x50];
     UnkBeamFx_l4294d8* fx;  // 0x60
 };
@@ -116,7 +112,7 @@ struct UnkBeamAim_l4294d8 {
 void fn_71004294d8(UnkBeamAim_l4294d8* self, UnkHit_l4294d8* hit) {
     if (!self->fx || !self->fx->active)
         return;
-    UnkEntity* entity = self->owner->entity;
+    UnkEntity* entity = static_cast<UnkEntity*>(self->owner->field_0x228);
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
 
     base::math::Matrix44 m = {};

@@ -16,16 +16,9 @@ struct UnkGlaiveLife_A2_b70 {
     f32 life;
 };
 
-struct UnkGlaiveOwner_A2_b70 {
-    u8 pad_0x0[0x1d0];
-    UnkGlaiveLife_A2_b70* life;  // 0x1d0
-    u8 pad_0x1d8[0x68];
-    UnkGlaiveAI_A2_b70* ai;  // 0x240
-};
-
 struct UnkGlaiveSpinAttack_A2_b70 {
     u8 pad_0x0[0x8];
-    UnkGlaiveOwner_A2_b70* owner;
+    UnkActor* owner;
 };
 
 struct UnkGlaiveSpinAttack;  // the same attack, as the base check's file lays it out
@@ -35,10 +28,10 @@ u32 fn_7100494c9c(UnkGlaiveSpinAttack* self, void* arg, u32 mode);  // 0 or 1; t
 bool CChozoWarriorXGlaiveSpinAttack_CheckBaseOwnerAliveAndHeightLimit(UnkGlaiveSpinAttack_A2_b70* self, void* arg, u32 mode) {
     if (!(fn_7100494c9c(reinterpret_cast<UnkGlaiveSpinAttack*>(self), arg, mode) & 1))
         return false;
-    UnkGlaiveOwner_A2_b70* owner = self->owner;
-    if (owner->life && !(owner->life->life > 0.0f))
+    UnkActor* owner = self->owner;
+    if (owner->field_0x1d0 && !(static_cast<UnkGlaiveLife_A2_b70*>(owner->field_0x1d0)->life > 0.0f))
         return false;
-    UnkGlaiveAI_A2_b70* ai = owner->ai;
+    UnkGlaiveAI_A2_b70* ai = static_cast<UnkGlaiveAI_A2_b70*>(owner->field_0x240);
     if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710048db44()))
         return true;
     return !(ai->actor->field_0x54 > ai->height + 50.0f);

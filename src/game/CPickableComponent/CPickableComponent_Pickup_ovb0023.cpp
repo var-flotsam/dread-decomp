@@ -10,6 +10,7 @@
 #include "game/CActorComponent.h"
 #include "game/CComponent.h"
 #include "game/CInputComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkSlots.h"
@@ -39,18 +40,13 @@ struct UnkPickableRender_ovb0023 {
     UnkPickableModel_ovb0023* model;
 };
 
-struct UnkPickableOwner_ovb0023 {
-    u8 pad_0x0[0x228];
-    UnkPickableRender_ovb0023* render;
-};
-
 struct UnkPickableComponent_ovb0023 {
     u8 pad_0x0[0x30];
-    UnkPickableOwner_ovb0023* owner;
+    UnkActor* owner;
 };
 
 void fn_71009cd46c(UnkPickableComponent_ovb0023* self, f32 alpha) {
-    UnkPickableRender_ovb0023* render = self->owner->render;
+    UnkPickableRender_ovb0023* render = static_cast<UnkPickableRender_ovb0023*>(self->owner->field_0x228);
     if (!render)
         return;
     UnkPickableModel_ovb0023* model = render->model;
@@ -99,11 +95,6 @@ struct UnkParent;
 struct UnkInputComponent;
 struct UnkInterp_7100105d34;
 
-struct UnkPickablePlayer_ovb0023 {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* input;  // 0x1d8
-};
-
 struct UnkPickableLink_ovb0023 {
     UnkInterp_7100105d34* object;
     u64 id;
@@ -128,18 +119,17 @@ struct UnkPickableComponent2_ovb0023 {
 
 struct UnkPickableComponent2V_ovb0023 {
     u8 pad_0x0[0x180];
-    void (*vf_0x180)(UnkPickableComponent2_ovb0023* self, UnkPickablePlayer_ovb0023* player);
+    void (*vf_0x180)(UnkPickableComponent2_ovb0023* self, UnkActor* player);
 };
 
-bool fn_71009cd9e0(UnkPickableComponent2_ovb0023* self, UnkPickablePlayer_ovb0023* player);
+bool fn_71009cd9e0(UnkPickableComponent2_ovb0023* self, UnkActor* player);
 
 void fn_71009cd8e0(UnkPickableComponent2_ovb0023* self, f32 dt) {
     fn_71010c424c(reinterpret_cast<UnkParent*>(self));
-    UnkPickablePlayer_ovb0023* player =
-        reinterpret_cast<UnkPickablePlayer_ovb0023*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return;
-    if (player->input && fn_710087238c(player->input))
+    if (player->field_0x1d8 && fn_710087238c(static_cast<UnkInputComponent*>(player->field_0x1d8)))
         return;
     if (fn_71009cd9e0(self, player)) {
         (*reinterpret_cast<UnkPickableComponent2V_ovb0023**>(self))->vf_0x180(self, player);

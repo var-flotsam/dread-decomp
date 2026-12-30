@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
@@ -23,11 +24,6 @@ struct UnkTakumakuTunable_b56a3 {
     f32 field_0x62c;
 };
 
-struct UnkTakumakuOwner_b56a3 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* field_0x220;
-};
-
 // The tunable and the timer triple after it.
 struct UnkTakumakuTimer_b56a3 {
     UnkTakumakuTunable_b56a3* tunable;
@@ -39,7 +35,7 @@ struct UnkTakumakuTimer_b56a3 {
 
 struct UnkTakumakuAI_b56a3 {
     u8 pad_0x0[0x30];
-    UnkTakumakuOwner_b56a3* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x146c8 - 0x38];
     UnkTakumakuTimer_b56a3 timer;  // 0x146c8
 };
@@ -57,7 +53,7 @@ static inline bool Send_b56a3(UnkAnimationComponent* target, u64 hash) {
 void fn_71006d5bf8(UnkTakumakuAI_b56a3* self) {
     if (!self->owner)
         return;
-    UnkAnimationComponent* target = self->owner->field_0x220;
+    UnkAnimationComponent* target = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!target)
         return;
     UnkTakumakuTimer_b56a3* tp = &self->timer;
@@ -78,7 +74,8 @@ void fn_71006d5bf8(UnkTakumakuAI_b56a3* self) {
 // scale 0.75.
 void fn_71006d5e54(UnkTakumakuAI_b56a3* self) {
     UnkTakumakuTimer_b56a3* tp = &self->timer;
-    UnkAnimationComponent* target = self->owner ? self->owner->field_0x220 : nullptr;
+    UnkAnimationComponent* target =
+        self->owner ? static_cast<UnkAnimationComponent*>(self->owner->field_0x220) : nullptr;
     UnkTakumakuTunable_b56a3* tunable = tp->tunable;
     if (!tunable)
         return;

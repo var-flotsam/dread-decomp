@@ -9,6 +9,7 @@
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
@@ -45,20 +46,13 @@ struct UnkLogicPath_l0fc864 {
     UnkPathNode_l0fc864 nodes;  // 0x30
 };
 
-struct UnkOwner_l0fc864 {
-    u8 pad_0x0[0x64];
-    f32 z;  // 0x64
-    u8 pad_0x68[0x230];
-    UnkNavComponent_b66a4* navigation;  // 0x298
-};
-
 struct UnkKind_l0fc864 {
     u32 value;
 };
 
 struct UnkSelf_l0fc864 {
     u8 pad_0x0[0x30];
-    UnkOwner_l0fc864* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x30];
     CVector3D* points;  // 0x68
     u32 count;          // 0x70
@@ -91,7 +85,7 @@ struct UnkSelf_l0fc864 {
             return base::math::Vector3(0.0f, 0.0f, 0.0f);
         UnkSegment2D seg(*reinterpret_cast<const CVector2D*>(points),
                          *reinterpret_cast<const CVector2D*>(count == 1 ? points : points + 1));
-        f32 z = owner->z;
+        f32 z = owner->field_0x64;
         return base::math::Vector3(seg.start.x, seg.start.y, z);
     }
 
@@ -104,7 +98,7 @@ struct UnkSelf_l0fc864 {
         const CVector3D* path = points;
         UnkSegment2D seg(*reinterpret_cast<const CVector2D*>(&path[last]),
                          *reinterpret_cast<const CVector2D*>(Open() ? &path[n] : &path[0]));
-        f32 z = owner->z;
+        f32 z = owner->field_0x64;
         return base::math::Vector3(seg.end.x, seg.end.y, z);
     }
 };
@@ -151,7 +145,7 @@ bool fn_71010fc864(UnkBigFistAI3_ovb0050* ai, UnkBigFistKind_ovb0050* kind_arg, 
     u32 n = self->count - self->Open();
     if (n == 0) {
         UnkPathNode_l0fc864* nodes = nullptr;
-        if (UnkNavComponent_b66a4* navigation = self->owner->navigation)
+        if (UnkNavComponent_b66a4* navigation = static_cast<UnkNavComponent_b66a4*>(self->owner->field_0x298))
             nodes = reinterpret_cast<UnkPathNode_l0fc864*>(fn_71006f4e78(navigation));
         if (!nodes) {
             if (self->logic_path_state == 1) {

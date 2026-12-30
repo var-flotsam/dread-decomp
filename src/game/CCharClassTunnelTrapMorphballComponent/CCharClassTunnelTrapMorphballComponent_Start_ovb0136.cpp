@@ -57,17 +57,10 @@ struct UnkTunnelTrapDef_ovb0136 {
 
 struct UnkTunnelTrapMorphball;
 
-struct UnkTunnelTrapOwner_ovb0136 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-    u8 pad_0x228[0x78];
-    void* field_0x2a0;
-};
-
 struct UnkTunnelTrapComponent_ovb0136 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkTunnelTrapOwner_ovb0136* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x18];
     UnkCoreXLink_A2_b73 link;  // 0x50
     WeakHandle* handle;           // 0x68
@@ -109,7 +102,7 @@ void CTunnelTrapMorphballComponent_ActivateTrap(UnkTunnelTrapMorphball* trap) {
                           false);
         }
     }
-    fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_710164b520, false);
+    fn_7100d7c828(self->owner, &g_unk_710164b520, false);
     self->vf_0x180(&g_unk_7101d47310->field_0x968, true);
 }
 

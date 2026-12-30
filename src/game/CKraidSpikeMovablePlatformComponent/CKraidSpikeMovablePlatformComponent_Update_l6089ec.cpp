@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CLifeComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkXformNode.h"
@@ -22,13 +23,6 @@ extern const UnkVec3fCopy_ovb0032 g_unk_710164a2b0 __attribute__((visibility("hi
 
 struct UnkSpikePlatformStart_b59a4;
 void CKraidSpikeMovablePlatformComponent_StickToWall(UnkSpikePlatformStart_b59a4* self);
-
-struct UnkKraidSpikeOwner_l6089ec {
-    u8 pad_0x0[0x44];
-    f32 field_0x44;  // the transform's x translation
-    u8 pad_0x48[0x228 - 0x48];
-    UnkWobbleOwner_ovb0032* wobble;  // 0x228
-};
 
 struct UnkKraidSpikeConfig_l6089ec {
     u8 pad_0x0[0x7c];
@@ -58,11 +52,6 @@ struct UnkKraidSpikeCollider_l6089ec {
     bool dirty;  // 0x60
 };
 
-struct UnkKraidSpikePlayer_l6089ec {
-    u8 pad_0x0[0x1b8];
-    void* life;  // 0x1b8
-};
-
 // The platform's state and the time spent in it.
 struct UnkKraidSpikeState_l6089ec {
     f32 time;
@@ -71,7 +60,7 @@ struct UnkKraidSpikeState_l6089ec {
 
 struct UnkKraidSpikePlatform_l6089ec {
     u8 pad_0x0[0x30];
-    UnkKraidSpikeOwner_l6089ec* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x250 - 0x38];
     UnkKraidSpikeConfig_l6089ec* config;  // 0x250
     u32 field_0x258;
@@ -98,7 +87,7 @@ void fn_71006089ec(UnkKraidSpikePlatform_l6089ec* self, base::math::Vector3* del
             delta->x += gap;
             self->field_0x258 = 0;
             self->state = UnkKraidSpikeState_l6089ec{0.0f, 1};
-            if (UnkWobbleOwner_ovb0032* wobble = self->owner->wobble) {
+            if (UnkWobbleOwner_ovb0032* wobble = static_cast<UnkWobbleOwner_ovb0032*>(self->owner->field_0x228)) {
                 const UnkKraidSpikeConfig_l6089ec* c = self->config;
                 fn_7101172cec(wobble, c->wobble_speed, c->wobble_base_x, c->wobble_spread_x, c->wobble_base_y,
                               c->wobble_spread_y, 0.0f, 0.0f, g_empty_str_id,
@@ -128,10 +117,10 @@ void fn_71006089ec(UnkKraidSpikePlatform_l6089ec* self, base::math::Vector3* del
         break;
     }
     }
-    auto* player = reinterpret_cast<UnkKraidSpikePlayer_l6089ec*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (UnkKraidSpikeCollider_l6089ec* collider = fn_7100951f20(self)) {
         u32 flags = collider->vtable->GetFlags(collider);
-        if (player && player->life && fn_7101161088(player->life))
+        if (player && player->field_0x1b8 && fn_7101161088(player->field_0x1b8))
             flags &= ~8u;
         else
             flags |= 8;

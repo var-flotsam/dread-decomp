@@ -19,6 +19,7 @@
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkActor.h"
 #include "game/UnkUsableValue_b48.h"
 #include "types.h"
 
@@ -26,16 +27,9 @@ using base::global::CStrId;
 
 struct UnkWeakTarget;
 
-struct UnkTunnelTrapCloseOwner_la44074 {
-    u8 pad_0x0[0x220];
-    void* animation;  // 0x220
-    u8 pad_0x228[0x2a0 - 0x228];
-    UnkCollisionContainer* collisions;  // 0x2a0
-};
-
 struct UnkTunnelTrapClose_la44074 {
     u8 pad_0x0[0x30];
-    UnkTunnelTrapCloseOwner_la44074* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x8];
     u8 field_0x40[0x40];
     UnkUsableValue_b48* values;  // 0x80
@@ -75,16 +69,16 @@ static inline void SetSectionBool(CBlackboard* blackboard, CBlackboard::CSection
 
 void fn_7100a44074(UnkTunnelTrapMorphball* trap) {
     UnkTunnelTrapClose_la44074* self = reinterpret_cast<UnkTunnelTrapClose_la44074*>(trap);
-    void* animation = self->owner->animation;
+    void* animation = self->owner->field_0x220;
     void* target = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner));
     if (!animation || !target)
         return;
 
-    if (UnkCollisionContainer* collisions = self->owner->collisions) {
+    if (UnkCollisionContainer* collisions = self->owner->field_0x2a0) {
         fn_71008659c4(collisions, 0x10000, 0x10, self->field_0x40);
         SetCollider(collisions, &g_unk_717274a6e0[1], true);
         SetCollider(collisions, &g_unk_717274a6e0[0], false);
-        if (UnkCollisionContainer* collisions = self->owner->collisions) {
+        if (UnkCollisionContainer* collisions = self->owner->field_0x2a0) {
             // The unit's three collider names in a row: the single one, then the pair.
             const CStrId* names = reinterpret_cast<const CStrId*>(&g_unk_717274a6d8);
             SetCollider(collisions, &names[2], false);

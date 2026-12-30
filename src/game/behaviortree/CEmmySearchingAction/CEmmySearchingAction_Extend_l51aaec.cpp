@@ -7,6 +7,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
 #include "types.h"
@@ -14,14 +15,6 @@
 struct UnkRecord_b257g;
 struct UnkChild_b257g;
 void CollectRecordChildrenAcceptedByFilter(void* self, bool a, u32 b, base::global::CRntVector<void*>* out);
-
-struct UnkEmmyActor_l51aaec {
-    u8 pad_0x0[0x38];
-    f32 transform[3][4];  // 0x38
-    u8 pad_0x68[0x1d8];
-    base::reflection::ReflectedObject* ai;  // 0x240
-};
-static_assert(__builtin_offsetof(UnkEmmyActor_l51aaec, ai) == 0x240, "layout");
 
 // A step of the path: the record it stands on (which starts with its position) and the step before.
 struct UnkPathStep_l51aaec {
@@ -72,7 +65,7 @@ struct UnkPath_l51aaec {
 
 struct UnkEmmySearch_l51aaec {
     u8 pad_0x0[0x18];
-    UnkEmmyActor_l51aaec* actor;  // 0x18
+    UnkActor* actor;  // 0x18
     u8 pad_0x20[0x12af0 - 0x20];
     bool field_0x12af0;
     u8 pad_0x12af1[0xf];
@@ -86,7 +79,7 @@ static inline const base::math::CVector2D* Position(const void* record) {
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710051aaec(UnkEmmySearch_l51aaec* self) {
-    base::reflection::ReflectedObject* ai = self->actor->ai;
+    base::reflection::ReflectedObject* ai = static_cast<base::reflection::ReflectedObject*>(self->actor->field_0x240);
     if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()))
         return;
     if (self->path.list.count == 0)
@@ -107,7 +100,7 @@ void fn_710051aaec(UnkEmmySearch_l51aaec* self) {
         from.x = Position(previous)->x;
         from.y = Position(previous)->y;
     } else {
-        f32(*m)[4] = self->actor->transform;
+        auto* m = reinterpret_cast<f32(*)[4]>(self->actor->field_0x38);
         f32 x = m[0][3];
         f32 y = m[1][3];
         f32 z = m[2][3];

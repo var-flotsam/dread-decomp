@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 #include "game/UnkBossAIComponent.h"
@@ -32,30 +33,23 @@ struct UnkBigFistLifeSlot_b59 {
     UnkBigFistLife_b59* field_0x10;
 };
 
-struct UnkBigFistOwner_b59 {
-    u8 pad_0x0[0x1b8];
-    UnkBigFistLifeSlot_b59* field_0x1b8;
-    u8 pad_0x1c0[0x60];
-    UnkAnimationComponent* field_0x220;
-};
-
 struct UnkBigFistAI_b59 {
     u8 pad_0x0[0x30];
-    UnkBigFistOwner_b59* owner;
+    UnkActor* owner;
 };
 
 void fn_71003e5ef8(UnkBigFistAI_b59* self, void* arg) {
-    UnkBigFistOwner_b59* owner = self->owner;
-    if (UnkBigFistLifeSlot_b59* slot = owner->field_0x1b8) {
+    UnkActor* owner = self->owner;
+    if (UnkBigFistLifeSlot_b59* slot = static_cast<UnkBigFistLifeSlot_b59*>(owner->field_0x1b8)) {
         if (UnkBigFistLife_b59* life = slot->field_0x10) {
-            UnkAnimationComponent* anim = owner->field_0x220;
+            UnkAnimationComponent* anim = static_cast<UnkAnimationComponent*>(owner->field_0x220);
             bool isa = fn_710009d50c(life->refl_GetDynamicClass(), fn_71008bbf8c());
             UnkBigFistLife_b59* cast = isa ? life : nullptr;
             if (anim && isa) {
                 if (!fn_710117b348(anim, fn_7100c1181c()))
                     fn_7101178e08(reinterpret_cast<UnkActorTarget*>(anim), 0xb, 0, 0, -1.0f);
-                UnkBigFistOwner_b59* o = self->owner;
-                UnkAnimationComponent* target = o->field_0x220;
+                UnkActor* o = self->owner;
+                UnkAnimationComponent* target = static_cast<UnkAnimationComponent*>(o->field_0x220);
                 UnkSpitSend(target, (*cast->vf_0x40(o))->hash, 0xf4061ff25a2163d6);
             }
         }

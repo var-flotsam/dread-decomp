@@ -24,6 +24,7 @@
 #include "game/CInputComponent.h"
 #include "game/CSmartObjectComponent.h"
 #include "game/CWeightActivatedPlatformSmartObjectComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -62,16 +63,6 @@ struct UnkPlatformTilt_A5_b76 {
     u8 pad_0x0[0x10c];
     f32 value;
 };
-struct UnkPlatformPlayer_A5_b76 {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* input;
-    u8 pad_0x1e0[0x208 - 0x1e0];
-    UnkPlatformTilt_A5_b76* tilt;
-    void* field_0x210;
-    u8 pad_0x218[0x2e0 - 0x218];
-    UnkAbilitySet* abilities;
-};
-
 struct UnkPlatformSlotsOwner_A5_b76 {
     u8 pad_0x0[0x138];
     UnkSlots* slots;
@@ -103,11 +94,11 @@ struct UnkPlatformUpdate_A5_b76 {
 static_assert(__builtin_offsetof(UnkPlatformUpdate_A5_b76, track) == 0x5a0, "layout");
 
 static inline bool PlayerHolds_A5_b76() {
-    auto* player = reinterpret_cast<UnkPlatformPlayer_A5_b76*>(fn_7100dec788(g_unk_7101d47310));
-    if (!player || !player->abilities)
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (!player || !player->field_0x2e0)
         return false;
-    auto* ability =
-        reinterpret_cast<UnkPlatformAbility_A5_b76*>(fn_71003013ec(player->abilities, fn_7100327d14()));
+    auto* ability = reinterpret_cast<UnkPlatformAbility_A5_b76*>(
+        fn_71003013ec(static_cast<UnkAbilitySet*>(player->field_0x2e0), fn_7100327d14()));
     if (!ability)
         return false;
     s32 state = ability->state;
@@ -147,14 +138,14 @@ void fn_7100a0bee0(UnkPlatformUpdate_A5_b76* self, f32 dt) {
 }
 
 void fn_7100a0b480(UnkPlatformUpdate_A5_b76* self) {
-    auto* player = reinterpret_cast<UnkPlatformPlayer_A5_b76*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!fn_7100a04768(reinterpret_cast<UnkPlatformSm_A5_b72*>(self)) || PlayerHolds_A5_b76()) {
         RequestState_A5_b73<7, 6>(&self->machine, 4);
     } else {
         UnkAnimationComponent* animation = self->entity->animation;
         if (fn_710117ae38(animation, GameManagerIdTable().field_0x1c80.data->Key(), false)) {
-            if (player && player->tilt) {
-                f32 tilt = player->tilt->value;
+            if (player && player->field_0x208) {
+                f32 tilt = static_cast<UnkPlatformTilt_A5_b76*>(player->field_0x208)->value;
                 if (!(tilt + 0.001f >= 0.0f) || !(tilt - 0.001f <= 0.0f))
                     goto done;
             }
@@ -175,7 +166,7 @@ done:
     if (UnkAnimationComponent* animation = self->entity->animation) {
         bool reached = fn_710117b348(animation, fn_7100d0d6d8());
         if (player && reached) {
-            fn_7100872460(player->input, true, false, &g_unk_7172743570);
+            fn_7100872460(static_cast<UnkInputComponent*>(player->field_0x1d8), true, false, &g_unk_7172743570);
             if (player->field_0x210)
                 fn_710094b508(player->field_0x210);
         }
@@ -211,15 +202,6 @@ struct UnkPlatformTrackKey_A5_b76 {
     u64 hash;
 };
 
-struct UnkPlatformSelfEntity_A5_b76 {
-    u8 pad_0x0[0x228];
-    UnkPlatformSlotsComp_A5_b76* slots;
-    u8 pad_0x230[0x280 - 0x230];
-    UnkRinkaControl_ruc* control;
-    u8 pad_0x288[0x2a0 - 0x288];
-    void* part;
-};
-
 struct UnkPlatformSelf_A5_b76 {
     virtual void vf_0x0();
     void vf_0x140(void* arg) {
@@ -227,7 +209,7 @@ struct UnkPlatformSelf_A5_b76 {
                                                                                                                    arg);
     }
     u8 pad_0x8[0x30 - 0x8];
-    UnkPlatformSelfEntity_A5_b76* entity;
+    UnkActor* entity;
     u8 pad_0x38[0xb0 - 0x38];
     UnkPlatformSmartLink_A5_b76* link;
     u8 pad_0xb8[0x174 - 0xb8];
@@ -249,7 +231,7 @@ static inline UnkSmartObjectActor* LinkedObject_A5_b76(UnkPlatformSmartLink_A5_b
 void fn_7100a09948(UnkPlatformSelf_A5_b76* self) {
     self->vf_0x140(&g_unk_7101d47310->field_0x968);
     if (!self->on) {
-        fn_7100d7c828(reinterpret_cast<UnkActor*>(self->entity), &g_unk_710164b4c0, false);
+        fn_7100d7c828(self->entity, &g_unk_710164b4c0, false);
         self->on = true;
     }
     UnkSmState_A5_b73* current = self->machine.current;
@@ -261,7 +243,8 @@ void fn_7100a09948(UnkPlatformSelf_A5_b76* self) {
             if (!user->busy) {
                 if (UnkSmartObjectActor* o = LinkedObject_A5_b76(self->link)) {
                     fn_71007cfd8c(o);
-                    UnkPlatformSlotsOwner_A5_b76* owner = self->entity->slots->owner;
+                    UnkPlatformSlotsOwner_A5_b76* owner =
+                        static_cast<UnkPlatformSlotsComp_A5_b76*>(self->entity->field_0x228)->owner;
                     CVector4D color;
                     color.x = 1.0f;
                     color.y = 1.0f;
@@ -274,18 +257,19 @@ void fn_7100a09948(UnkPlatformSelf_A5_b76* self) {
                 }
                 if (UnkSmartObjectActor* o = LinkedObject_A5_b76(self->link)) {
                     fn_71007cfd8c(o);
-                    fn_710114ffb8(self->entity->control, self->track->hash, false, false);
+                    fn_710114ffb8(static_cast<UnkRinkaControl_ruc*>(self->entity->field_0x280), self->track->hash,
+                                  false, false);
                 }
             }
         }
         current = self->machine.current;
         if (!current || current->id == 6) {
-            fn_7100d7c828(reinterpret_cast<UnkActor*>(self->entity), &g_unk_710164b4c8, false);
+            fn_7100d7c828(self->entity, &g_unk_710164b4c8, false);
             self->on = false;
             CWeightActivatedPlatformSmartObjectComponent_RequestState5AndClearFinished(reinterpret_cast<UnkWeightPlatform_b49a4*>(self));
         }
     }
-    if (void* part = self->entity->part)
+    if (void* part = self->entity->field_0x2a0)
         fn_7100861fc8(part, false);
     base::DeferredSet<void>** slot = &self->watch;
     UnkGameManager* manager = g_unk_7101d47310;

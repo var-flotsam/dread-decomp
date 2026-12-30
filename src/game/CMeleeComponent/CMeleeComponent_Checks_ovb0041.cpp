@@ -23,6 +23,7 @@
 #include "game/CAutclastChargeAttack.h"
 #include "game/CMeleeComponent.h"
 #include "game/CMovementComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkFxObjectVtable_ovb0041.h"
 #include "game/UnkFxObject_ovb0041.h"
@@ -42,18 +43,13 @@ using base::reflection::UnkReflTypeIdArg;
 
 extern const u64 g_unk_710164b270 __attribute__((visibility("hidden")));
 
-struct UnkMeleeOwner_ovb0041 {
-    u8 pad_0x0[0x2e8];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
 struct UnkMelee_ovb0041 {
     u8 pad_0x0[0x30];
-    UnkMeleeOwner_ovb0041* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 void fn_71009298c4(UnkMelee_ovb0041* self) {
-    if (UnkTimelineComponent* timeline = self->owner->timeline) {
+    if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
         UnkReflTypeIdArg arg;
         arg.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, &g_unk_710164b270, &arg.id, false, -1.0f);

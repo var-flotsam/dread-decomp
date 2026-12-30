@@ -88,11 +88,6 @@ struct UnkCapsuleDef_la782e8 {
     CStrId anim_b;  // 0x1e8
 };
 
-struct UnkCapsulePlayer_la782e8 {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* input;  // 0x1d8
-};
-
 struct UnkCapsuleUsableComponent_la782e8 {
     u8 pad_0x0[0xe8];
     WeakHandle* user;  // 0xe8
@@ -146,9 +141,9 @@ bool fn_7100a782e8(UnkCapsuleUsableComponent_la782e8* self, UnkWeakTarget* user,
                       reinterpret_cast<UnkUser_laa1b08*>(self->user ? self->user->target : nullptr),
                       reinterpret_cast<const char* const*>(&self->name));
     }
-    UnkCapsulePlayer_la782e8* player = reinterpret_cast<UnkCapsulePlayer_la782e8*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (player) {
-        if (UnkInputComponent* input = player->input)
+        if (UnkInputComponent* input = static_cast<UnkInputComponent*>(player->field_0x1d8))
             fn_7100872460(input, true, false, g_unk_717274fc28);
     }
     return true;

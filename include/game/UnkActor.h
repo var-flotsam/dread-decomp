@@ -51,7 +51,7 @@ struct UnkActor {
     u8 pad_0x248[0x10];
     void* field_0x258;   // the CAttackComponent
     void* field_0x260;
-    u8 pad_0x268[0x8];
+    void* field_0x268;
     UnkInventory* field_0x270;
     UnkAttackComponent* field_0x278;  // the CAIAttackComponent (game/UnkAttackComponent.h)
     void* field_0x280;   // the CFXComponent (fn_7101152988, fn_7101152b90 take it)
@@ -74,6 +74,9 @@ struct UnkActor {
     // vtable slot 0xd0: places the actor at `pos` (the callers pass true).
     void vf_0xd0(const base::math::Vector3* pos, bool flag) {
         reinterpret_cast<void (*)(UnkActor*, const base::math::Vector3*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
+    }
+    void vf_0xd8(const base::math::Vector3* a, bool flag) {
+        reinterpret_cast<void (*)(UnkActor*, const base::math::Vector3*, bool)>(vtable[0xd8 / 8])(this, a, flag);
     }
 };
 static_assert(sizeof(UnkActor) == 0x380, "UnkActor placeholder layout");

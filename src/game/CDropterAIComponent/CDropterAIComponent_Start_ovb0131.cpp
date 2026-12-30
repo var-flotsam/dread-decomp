@@ -16,6 +16,7 @@
 #include "game/CBlackboard.h"
 #include "game/CDropterAIComponent.h"
 #include "game/CFXComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTimelineCalls.h"
@@ -33,13 +34,6 @@ struct UnkWorld;
 struct UnkDropterKey_ovb0131;
 extern UnkDropterKey_ovb0131 g_unk_7101649cd8;  // reached through the GOT
 
-struct UnkDropterOwner_ovb0131 {
-    u8 pad_0x0[0x280];
-    UnkWorld* effects;  // 0x280
-    u8 pad_0x288[0x60];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
 struct UnkDropterTarget_ovb0131 {
     u8 pad_0x0[0x50c];
     u8 flag;  // 0x50c
@@ -56,7 +50,7 @@ struct UnkDropterBlock_ovb0131 {
 
 struct UnkDropterAI_ovb0131 {
     u8 pad_0x0[0x30];
-    UnkDropterOwner_ovb0131* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14738 - 0x38];
     UnkDropterBlock_ovb0131 block;  // 0x14738
 };
@@ -65,8 +59,8 @@ void fn_71004ee434(UnkDropterAI_ovb0131* self, void* arg) {
     UnkDropterBlock_ovb0131* block = &self->block;
     fn_7100369d80(reinterpret_cast<UnkWarriorSend_b58*>(self), arg);
     if ((block->target->flag != 0) & (block->started == 0)) {
-        fn_710114fe8c(self->owner->effects, 0xb1fd954dc1d337abull, 0, 0);
-        UnkTimelineComponent* timeline = self->owner->timeline;
+        fn_710114fe8c(static_cast<UnkWorld*>(self->owner->field_0x280), 0xb1fd954dc1d337abull, 0, 0);
+        UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = base::global::timeline::AllLayers().bits;
         fn_7100a2cb7c(timeline, reinterpret_cast<const u64*>(&g_unk_7101649cd8), &mask.id, false, -1.0f);

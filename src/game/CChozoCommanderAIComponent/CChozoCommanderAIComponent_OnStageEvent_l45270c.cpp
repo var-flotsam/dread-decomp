@@ -14,6 +14,7 @@
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/CCutsceneComponent.h"
 #include "game/GUI/CPopUpComposition.h"
+#include "game/UnkActor.h"
 #include "game/UnkAmiiboCallback_laf0d38.h"
 #include "game/UnkCallback_kr.h"
 #include "game/UnkGameManager.h"
@@ -92,13 +93,6 @@ struct UnkChozoLink_l45270c {
     }
 };
 
-struct UnkChozoOwner_l45270c {
-    u8 pad_0x0[0x220];
-    UnkActorTarget* animation;  // 0x220
-    u8 pad_0x228[0xc0];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
 struct UnkChozoGuiRef_l45270c {
     u8 pad_0x0[0x10];
     UnkAmiiboMessages_laf0d38* messages;  // 0x10
@@ -143,7 +137,7 @@ struct UnkChozoEvent_l45270c {
 
 struct UnkChozoCommanderAI_l45270c {
     u8 pad_0x0[0x30];
-    UnkChozoOwner_l45270c* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x15cdc];
     u32 field_0x15d14;
     u8 pad_0x15d18[0xa0];
@@ -188,11 +182,11 @@ static inline UnkAmiiboMessages_laf0d38* Messages_l45270c() {
 void fn_710045270c(UnkChozoCommanderAI_l45270c* self, const UnkChozoEvent_l45270c* event) {
     fn_71003ad45c(reinterpret_cast<UnkSelf_71003ad45c*>(self), event);
     self->field_0x15d14 = 0;
-    if (UnkTimelineComponent* timeline = self->owner->timeline)
+    if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8))
         fn_7100a2b7b8(timeline, &g_unk_71016496f0);
     if (event->id.data == g_unk_71726c9228.data) {
         fn_7100452268(reinterpret_cast<UnkChozoCommander_l452268*>(self));
-        if (UnkActorTarget* animation = self->owner->animation) {
+        if (UnkActorTarget* animation = static_cast<UnkActorTarget*>(self->owner->field_0x220)) {
             fn_7101178e08(animation, 5, false, false, -1.0f);
             fn_710117662c(animation, 4, 1, false, false, -1.0f);
         }

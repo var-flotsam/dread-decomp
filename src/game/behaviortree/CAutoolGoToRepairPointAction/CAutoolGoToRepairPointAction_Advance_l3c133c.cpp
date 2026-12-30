@@ -3,12 +3,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkUpdatedStateMachine.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkActor.h"
 #include "types.h"
-
-struct UnkAutoolOwner_l3c133c {
-    u8 pad_0x0[0x220];
-    void* animation;
-};
 
 // States 0 to 6, none 7.
 struct UnkRepairMachine_l3c133c : base::UnkUpdatedStateMachine<base::UnkUpdatedState, 6, 7> {
@@ -36,7 +32,7 @@ struct UnkRepairMachine_l3c133c : base::UnkUpdatedStateMachine<base::UnkUpdatedS
 
 struct UnkAutoolGoToRepairPoint_l3c133c {
     u8 pad_0x0[0x18];
-    UnkAutoolOwner_l3c133c* owner;
+    UnkActor* owner;
     u8 pad_0x20[0x2d0 - 0x20];
     UnkRepairMachine_l3c133c machine;  // 0x2d0
     u8 pad_0x380[0x3a0 - 0x380];
@@ -49,7 +45,7 @@ void fn_71003c133c(UnkAutoolGoToRepairPoint_l3c133c* self) {
         return;
     switch (self->machine.current->id) {
     case 1: {
-        void* animation = self->owner->animation;
+        void* animation = self->owner->field_0x220;
         const u64 action_hash = self->action_hash;
         if (action_hash != static_cast<u64>(-1))
             UnkSendAction(animation, action_hash, 0xf4061ff25a2163d6, 0,

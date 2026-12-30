@@ -7,6 +7,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CGobblerAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2702.h"
@@ -37,19 +38,12 @@ struct UnkGobblerLife_b49 {
     f32 factor;
 };
 
-struct UnkGobblerOwner_b49 {
-    u8 pad_0x0[0x1b8];
-    UnkGobblerLife_b49* life;
-    u8 pad_0x1c0[0x60];
-    UnkAnimationComponent* animation;
-};
-
 struct UnkGobblerAI_b49 {
     u8 pad_0x0[0x30];
-    UnkGobblerOwner_b49* owner;
+    UnkActor* owner;
 
     bool InState() {
-        UnkAnimationComponent* animation = owner->animation;
+        UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(owner->field_0x220);
         return animation && fn_710117b348(animation, fn_7100c20848());
     }
 };
@@ -62,6 +56,7 @@ u32 fn_71005823a4(UnkGobblerAI_b49* self, UnkGobblerHit_b49* hit) {
             return 2;
     }
     if ((hit->flags & 0x40) && hit->FromGobbler() && self->InState())
-        fn_71008c1538(reinterpret_cast<UnkRequest*>(hit), self->owner->life->factor);
+        fn_71008c1538(reinterpret_cast<UnkRequest*>(hit),
+                      static_cast<UnkGobblerLife_b49*>(self->owner->field_0x1b8)->factor);
     return 0;
 }

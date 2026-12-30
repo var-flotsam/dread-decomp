@@ -7,6 +7,7 @@
 #include "game/CGun.h"
 #include "game/CInventoryComponent.h"
 #include "game/CPrimaryGun.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -35,14 +36,9 @@ struct UnkPrimaryGunAbility_A4_b76 {
     u32 state_id;  // 0xb4
 };
 
-struct UnkPrimaryGunOwner_A4_b76 {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;  // 0x270
-};
-
 struct UnkPrimaryGun_A4_b76 {
     u8 pad_0x0[0x18];
-    UnkPrimaryGunOwner_A4_b76* owner;  // 0x18
+    UnkActor* owner;  // 0x18
 };
 
 // As src/flag_id/fn_7100843474.cpp declares it.
@@ -57,7 +53,7 @@ bool fn_7100857344(void* object) {
             id = ability->state->id;
         }
         if (id == 6) {
-            if (UnkInventory* inventory = self->owner->inventory) {
+            if (UnkInventory* inventory = self->owner->field_0x270) {
                 if (fn_71011428bc(inventory, GetQualifiedId_A4_b76(g_unk_717275ac58)))
                     return false;
             }

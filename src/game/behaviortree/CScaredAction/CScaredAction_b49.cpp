@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkCoreXLink_A2_b73.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/WeakHandle.h"
@@ -16,14 +17,9 @@ struct UnkHandler_390860;
 struct UnkMessage;
 u32 CScaredAction_SetStateFromMessageId(UnkHandler_390860* self, UnkMessage* message);  // fn_7100390860.cpp
 
-struct UnkScaredOwner_b49 {
-    u8 pad_0x0[0x220];
-    UnkWeakTarget* animation;
-};
-
 struct UnkScaredAction_b49 {
     u8 pad_0x0[0x18];
-    UnkScaredOwner_b49* owner;
+    UnkActor* owner;
     u8 pad_0x20[0xc];
     u32 field_0x2c;
     u32 state;
@@ -35,13 +31,13 @@ struct UnkScaredAction_b49 {
 void CScaredAction_StartAndSubscribeMessageHandler(UnkScaredAction_b49* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
     self->state = 1;
-    UnkScaredOwner_b49* owner = self->owner;
-    if (owner && owner->animation) {
+    UnkActor* owner = self->owner;
+    if (owner && owner->field_0x220) {
         UnkCoreXLink_A2_b73* link = &self->link;
         link->context = self;
         link->callback = reinterpret_cast<void (*)()>(CScaredAction_SetStateFromMessageId);
         // Read again after the link's stores: the original reloads it.
-        UnkWeakTarget* animation = owner->animation;
+        UnkWeakTarget* animation = static_cast<UnkWeakTarget*>(owner->field_0x220);
         if (WeakHandle* handle = self->handle) {
             if (handle->target) {
                 fn_710117b3f0(handle->target, link);

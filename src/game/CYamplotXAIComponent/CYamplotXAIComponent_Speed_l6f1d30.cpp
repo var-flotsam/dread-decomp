@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2702.h"
@@ -35,14 +36,9 @@ struct UnkYamplotOut_l6f1d30 {
     f32 b[3];
 };
 
-struct UnkYamplotOwner_l6f1d30 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* field_0x220;
-};
-
 struct UnkYamplot_l6f1d30 {
     u8 pad_0x0[0x30];
-    UnkYamplotOwner_l6f1d30* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x14758 - 0x38];
     u8 field_0x14758;
     u8 pad_0x14759[3];
@@ -55,7 +51,7 @@ struct UnkYamplot_l6f1d30 {
 
 void fn_71006f1d30(UnkYamplot_l6f1d30* self, UnkYamplotOut_l6f1d30* out) {
     fn_7101111c24(reinterpret_cast<UnkCaterzillaAIScale_b49*>(self), reinterpret_cast<UnkCaterzillaOut_b49*>(out));
-    UnkAnimationComponent* anim = self->owner->field_0x220;
+    UnkAnimationComponent* anim = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if ((anim != nullptr) & (self->field_0x14762 != 0)) {
         UnkYamplotId_l6f1ed8 id(*reinterpret_cast<const UnkYamplotId_l6f1ed8*>(fn_7101177ae8(anim, 0xf4061ff25a2163d6)));
         if (reinterpret_cast<const UnkStringEntry_l6f1d30*>(id.data)->hash == 0x56b5846baf59688c) {

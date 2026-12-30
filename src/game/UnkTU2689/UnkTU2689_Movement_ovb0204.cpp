@@ -263,16 +263,9 @@ bool fn_71010dc968(UnkPlayerMovementD_b0204* self, UnkRequest_b0204* req) {
 
 extern u64 g_unk_710164cf08;
 
-struct UnkMoveOwner_b0204 {
-    u8 pad_0x0[0x260];
-    void* field_0x260;
-    u8 pad_0x268[0x80];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
 struct UnkMoveHold_b0204 {
     u8 pad_0x0[0x30];
-    UnkMoveOwner_b0204* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x370];
     u8 field_0x3a8;
     u8 pad_0x3a9[0x14fb];
@@ -290,7 +283,7 @@ void fn_71010da7e8(UnkMoveHold_b0204* self, f32 dt) {
     if (self->field_0x18a4) {
         if (self->field_0x3a8) {
             if (self->field_0x18a8 == 0.0f) {
-                if (UnkTimelineComponent* timeline = self->owner->timeline) {
+                if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
                     alignas(8) u32 value = base::global::timeline::AllLayers().bits;
                     fn_7100a2cb7c(timeline, &g_unk_710164cf08, &value, false, -1.0f);
                 }

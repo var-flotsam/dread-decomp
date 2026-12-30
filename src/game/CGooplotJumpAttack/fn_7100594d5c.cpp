@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/CGooplotJumpAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU852.h"
 #include "types.h"
@@ -43,16 +44,9 @@ struct UnkJumpAI_l594d5c {
     bool missed;  // 0x14872
 };
 
-struct UnkJumpOwner_l594d5c {
-    u8 pad_0x0[0x220];
-    void* animation;  // 0x220
-    u8 pad_0x228[0x240 - 0x228];
-    UnkJumpAI_l594d5c* ai;  // 0x240
-};
-
 struct UnkJumpAttack_l594d5c {
     virtual void vf_0x0();
-    UnkJumpOwner_l594d5c* owner;  // 0x8
+    UnkActor* owner;  // 0x8
     u8 pad_0x10[0x20];
     u32 state;  // 0x30
     u8 pad_0x34[0x24];
@@ -113,7 +107,7 @@ void fn_7100594d5c(UnkGooplotJump_ovb0123* attack, u32 state) {
     auto* self = reinterpret_cast<UnkJumpAttack_l594d5c*>(attack);
     self->state = state;
     self->field_0x58 = 0;
-    void* animation = self->owner->animation;
+    void* animation = self->owner->field_0x220;
     switch (state) {
         // Declared before the first case label: no lifetime markers, so each keeps a slot of its own.
         base::reflection::UnkReflTypeIdArg mode_a, mask_a;
@@ -135,7 +129,7 @@ void fn_7100594d5c(UnkGooplotJump_ovb0123* attack, u32 state) {
         break;
     case 2: {
         self->vf_0xe8();
-        UnkJumpAI_l594d5c* ai = self->owner->ai;
+        UnkJumpAI_l594d5c* ai = static_cast<UnkJumpAI_l594d5c*>(self->owner->field_0x240);
         UnkJumpHit_l594d5c hit;
         base::reflection::UnkReflTypeIdArg mode_c, mask_c;
         if (fn_710059562c(self, &hit)) {

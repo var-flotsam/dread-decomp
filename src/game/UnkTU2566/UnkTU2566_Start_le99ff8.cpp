@@ -21,6 +21,7 @@
 #include "game/CMultiLockOnBlockComponent.h"
 #include "game/CPickableItemComponent.h"
 #include "game/CUsableComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -169,11 +170,6 @@ struct UnkInputOwner_le99ff8 {
 static inline UnkEnergyWaveTargetComp_b49* InputOf(UnkBaseComponent* component) {
     return static_cast<UnkInputOwner_le99ff8*>(component->field_0x30)->input;
 }
-
-struct UnkPlayerInput_le99ff8 {
-    u8 pad_0x0[0x1d8];
-    UnkBaseComponent* input;  // 0x1d8
-};
 
 // The input listener's position in the owner, and the component it listens to.
 struct UnkMinimapInput_le99ff8 {
@@ -402,5 +398,6 @@ void fn_7100e99ff8(UnkMinimapManager_le99ff8* self) {
     self->callbacks[18].Register<UnkGunSet_le99ff8>(
         reinterpret_cast<UnkGameManagerSets_le99ff8*>(g_unk_7101d47310), &UnkGameManagerSets_le99ff8::guns);
 
-    self->input.SetTarget(reinterpret_cast<UnkPlayerInput_le99ff8*>(fn_7100dec788(g_unk_7101d47310))->input);
+    self->input.SetTarget(
+        static_cast<UnkBaseComponent*>(reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))->field_0x1d8));
 }

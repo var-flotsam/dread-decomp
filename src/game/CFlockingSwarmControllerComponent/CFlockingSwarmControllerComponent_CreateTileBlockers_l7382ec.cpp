@@ -5,6 +5,7 @@
 #include <cstdio>
 #include "game/UnkGameManagerIdTable.h"
 #include "base/global/CStrId.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -78,11 +79,6 @@ struct UnkTileBlockerSource_l7382ec {
                                              bool arg14, bool arg15);
 };
 
-struct UnkSwarmOwner_l7382ec {
-    u8 pad_0x0[0x2a0];
-    UnkTileBlockerSource_l7382ec* field_0x2a0;
-};
-
 // The blockers found: a fixed-capacity list whose elements live in raw storage after the count.
 struct UnkTileBlockers_l7382ec {
     u32 count;
@@ -97,7 +93,7 @@ struct UnkTileBlockers_l7382ec {
 
 struct UnkFlockingSwarm_l7382ec {
     u8 pad_0x0[0x30];
-    UnkSwarmOwner_l7382ec* field_0x30;
+    UnkActor* field_0x30;
     u8 pad_0x38[0x3e0 - 0x38];
     UnkTileBlockers_l7382ec blockers;
 };
@@ -110,9 +106,10 @@ void CFlockingSwarmControllerComponent_CollectInternalTileBlockers(UnkFlockingSw
         char text[0x40];
         snprintf(text, sizeof(text), "internal_tileblocker_%u", i);
         CStrId name(text, true);
-        UnkTileBlocker_l7382ec* blocker = self->field_0x30->field_0x2a0->vf_0x168(
-            name, name, base::global::CStrId::Empty(), GameManagerIdTable().field_0x1e70, false, false, true, nullptr, -1,
-            nullptr, -1, nullptr, -1, false, false, true);
+        UnkTileBlocker_l7382ec* blocker =
+            reinterpret_cast<UnkTileBlockerSource_l7382ec*>(self->field_0x30->field_0x2a0)
+                ->vf_0x168(name, name, base::global::CStrId::Empty(), GameManagerIdTable().field_0x1e70, false, false,
+                           true, nullptr, -1, nullptr, -1, nullptr, -1, false, false, true);
         if (blocker) {
             blocker->vf_0x60(false);
             self->blockers.Add(blocker);

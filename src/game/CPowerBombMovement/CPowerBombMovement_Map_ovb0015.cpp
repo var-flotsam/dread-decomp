@@ -13,6 +13,7 @@
 #include "game/CComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/CTimelineComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
@@ -117,14 +118,9 @@ extern base::global::CStrId g_unk_7172753e30 __attribute__((visibility("hidden")
 struct UnkPbMovementBase3_ovb0015;
 void fn_7100aaa0c4(UnkPbMovementBase3_ovb0015* self);  // the base reset
 
-struct UnkPbOwner_ovb0015 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* field_0x2a0;
-};
-
 struct UnkPbMovement3_ovb0015 {
     u8 pad_0x0[0x30];
-    UnkPbOwner_ovb0015* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x4b8];
     u16 field_0x4f0;
 };

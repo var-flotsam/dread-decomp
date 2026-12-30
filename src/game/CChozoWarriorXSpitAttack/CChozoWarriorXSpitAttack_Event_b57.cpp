@@ -4,6 +4,7 @@
 // (refl_SendActionToTrack, base/reflection/UnkReflStatics.h).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 struct UnkCwxHashed_b57 {
@@ -26,23 +27,17 @@ struct UnkCwxEvent_b57 {
     UnkCwxSource_b57* source;  // 0x8
 };
 
-struct UnkCwxOwner_b57;
 
 struct UnkCwxProvider_b57 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual UnkCwxHashed_b57** vf_0x18(UnkCwxOwner_b57* owner);
-};
-
-struct UnkCwxOwner_b57 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
+    virtual UnkCwxHashed_b57** vf_0x18(UnkActor* owner);
 };
 
 struct UnkCwxAttack_b57 {
     u8 pad_0x0[0x8];
-    UnkCwxOwner_b57* owner;  // 0x8
+    UnkActor* owner;  // 0x8
     u8 pad_0x10[0x30];
     UnkCwxProvider_b57* field_0x40;
     bool field_0x48;
@@ -60,7 +55,7 @@ bool fn_71004850c8(UnkCwxAttack_b57* self, const UnkCwxEvent_b57* event) {
         self->field_0x48 = true;
         self->field_0x4c = 0;
         if (self->field_0x54 >= 1) {
-            UnkCwxOwner_b57* owner = self->owner;
+            UnkActor* owner = self->owner;
             void* target = owner->field_0x220;
             if (target) {
                 base::reflection::refl_SendActionToTrack(target, (*self->field_0x40->vf_0x18(owner))->hash, 0xf4061ff25a2163d6, 2,

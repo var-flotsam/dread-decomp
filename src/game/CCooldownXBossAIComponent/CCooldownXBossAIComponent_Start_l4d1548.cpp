@@ -11,6 +11,7 @@
 #include "game/CGameLink.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkActor.h"
 #include "game/UnkChozoXAbility_l48e3e4.h"
 #include "game/UnkCooldownXTunable.h"
 #include "game/UnkCoreXQuery.h"
@@ -114,18 +115,10 @@ struct UnkCooldownXListen_l4d1548 {
     }
 };
 
-struct UnkCooldownXOwner_l4d1548 {
-    u8 pad_0x0[0x220];
-    UnkWeakTarget* animation;  // 0x220
-    UnkFlagTarget* model;      // 0x228
-    u8 pad_0x230[0xb8];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
 struct UnkCooldownXStartAI_l4d1548 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkCooldownXOwner_l4d1548* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14968];
     UnkCooldownXData_l4d1548* data;  // 0x149a0
     u8 pad_0x149a8[0xc98];
@@ -164,10 +157,10 @@ static inline void PlayTimeline(UnkTimelineComponent* timeline, const u64* id) {
     fn_7100a2cb7c(timeline, id, &mask.id, false, -1.0f);
 }
 
-static inline UnkCooldownXOwner_l4d1548* FindEntity(UnkGameManager* manager, const CStrId& id, u32 value) {
+static inline UnkActor* FindEntity(UnkGameManager* manager, const CStrId& id, u32 value) {
     u64 key = id.data->Key();
     alignas(8) u32 flags = value;
-    return reinterpret_cast<UnkCooldownXOwner_l4d1548*>(fn_7100debbc8(manager, &key, &flags));
+    return reinterpret_cast<UnkActor*>(fn_7100debbc8(manager, &key, &flags));
 }
 
 void fn_71004d1548(UnkCooldownXStartAI_l4d1548* self) {
@@ -199,14 +192,14 @@ void fn_71004d1548(UnkCooldownXStartAI_l4d1548* self) {
                           reinterpret_cast<UnkTentacleOwner_ovb0132*>(self->owner), &collider->group, 0x180);
     }
     UnkCooldownXListen_l4d1548& listen = self->listen;
-    if (self->owner->model)
-        fn_7101172780(self->owner->model, g_unk_7101649b58);
-    if (self->owner->animation) {
-        fn_710117662c(reinterpret_cast<UnkActorTarget*>(self->owner->animation), 4, 1, false, false, -1.0f);
+    if (self->owner->field_0x228)
+        fn_7101172780(static_cast<UnkFlagTarget*>(self->owner->field_0x228), g_unk_7101649b58);
+    if (self->owner->field_0x220) {
+        fn_710117662c(static_cast<UnkActorTarget*>(self->owner->field_0x220), 4, 1, false, false, -1.0f);
         void* link = self->link;
         listen.context = self;
         listen.callback = fn_71004d57d0;
-        listen.Attach(link, self->owner->animation);
+        listen.Attach(link, static_cast<UnkWeakTarget*>(self->owner->field_0x220));
     }
     fn_71004d1b38(reinterpret_cast<UnkCooldownXMsgAI_ovb0088*>(self), false);
     self->timer = Lerp_l4d1548(self->data->timer_min, self->data->timer_max, Random01_l4d1548());
@@ -215,15 +208,15 @@ void fn_71004d1548(UnkCooldownXStartAI_l4d1548* self) {
     auto* tunable = reinterpret_cast<UnkCooldownXStartTunable_l4d1548*>(&g_tunable_char_class_cooldown_x_boss_ai_component);
     if (tunable->start_state)
         self->SetState(tunable->start_state, true);
-    UnkCooldownXOwner_l4d1548* camera = FindEntity(g_unk_7101d47310, g_unk_71726d8748, g_unk_71727bebb8);
-    if (camera && camera->animation) {
-        UnkSendAction(camera->animation, 0x3d73722bcf353a54ull, 0xf4061ff25a2163d6ull, 0,
+    UnkActor* camera = FindEntity(g_unk_7101d47310, g_unk_71726d8748, g_unk_71727bebb8);
+    if (camera && camera->field_0x220) {
+        UnkSendAction(static_cast<UnkWeakTarget*>(camera->field_0x220), 0x3d73722bcf353a54ull, 0xf4061ff25a2163d6ull, 0,
                       base::global::timeline::AllLayers().bits);
     }
     // The camera's timeline is read even when there is no camera, as in the original.
-    if (UnkTimelineComponent* timeline = camera->timeline)
+    if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(camera->field_0x2e8))
         PlayTimeline(timeline, &g_unk_7101649b60);
     listen.step = 0;
-    if (UnkTimelineComponent* timeline = self->owner->timeline)
+    if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8))
         PlayTimeline(timeline, &g_unk_7101649b68);
 }

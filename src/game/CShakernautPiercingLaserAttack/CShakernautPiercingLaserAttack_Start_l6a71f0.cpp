@@ -26,16 +26,6 @@ u32 fn_71006a9a5c();
 extern const u64 g_unk_710164a660;
 extern CStrId g_unk_7172705cf0 __attribute__((visibility("hidden")));
 
-struct UnkShakernautOwner_l6a71f0 {
-    u8 pad_0x0[0x220];
-    UnkWeakTarget* anim;         // 0x220
-    void* model_updater;         // 0x228
-    u8 pad_0x230[0x10];
-    ReflectedObject* ai;         // 0x240
-    u8 pad_0x248[0x58];
-    ReflectedObject* collision;  // 0x2a0
-};
-
 struct UnkShakernautLaserLink_l6a71f0 {
     u8 pad_0x0[0x8];
     void* context;
@@ -44,7 +34,7 @@ struct UnkShakernautLaserLink_l6a71f0 {
 
 struct UnkShakernautLaserAttack_l6a71f0 {
     u8 pad_0x0[0x8];
-    UnkShakernautOwner_l6a71f0* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x20];
     u32 step;  // 0x30
     u8 pad_0x34[0x4];
@@ -78,20 +68,20 @@ static inline void UnhookLaserLink_l6a71f0(UnkShakernautLaserAttack_l6a71f0* sel
 void fn_71006a71f0(UnkShakernautLaserAttack_l6a71f0* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     self->step = 0;
-    ReflectedObject* ai = self->owner->ai;
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     UnkShakernautAI_l6a6eac* shakernaut =
         fn_710009d50c(ai->refl_GetDynamicClass(), fn_71006ad0a4()) ? static_cast<UnkShakernautAI_l6a6eac*>(ai)
                                                                    : nullptr;
     const base::math::CVector2D* facing = &shakernaut->facing;
     self->side = facing->x + facing->y * 0.0f > 0.0f ? 2 : 1;
-    fn_710117364c(self->owner->model_updater, &g_unk_710164a660,
+    fn_710117364c(self->owner->field_0x228, &g_unk_710164a660,
                   reinterpret_cast<UnkGrappleAnswer_b50*>(self->grapple_answer));
     f32 facing_x = facing->x;
     f32 facing_y = facing->y;
     self->facing.x = facing_x;
     self->facing.y = facing_y;
     self->facing.z = 0.0f;
-    self->anim = self->owner->anim;
+    self->anim = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
     CStrId id(*fn_7101177ae8(reinterpret_cast<UnkAnimationComponent*>(self->anim), 0xf4061ff25a2163d6));
     const CStrId* ids = g_unk_7172705c70;
     bool known = (id.data == ids[0].data) | (id.data == ids[1].data);
@@ -99,14 +89,14 @@ void fn_71006a71f0(UnkShakernautLaserAttack_l6a71f0* self) {
     self->field_0xa8 = 0;
     self->step = known ? 2 : 1;
     self->field_0x68 = 0;
-    UnkActor* actor = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
+    UnkActor* actor = fn_7100d7c990(self->owner);
     f32 origin_x = actor->field_0x44;
     f32 origin_y = actor->field_0x54;
     f32 origin_z = actor->field_0x64;
     self->origin.x = origin_x;
     self->origin.y = origin_y;
     self->origin.z = origin_z;
-    ReflectedObject* collision = self->owner->collision;
+    ReflectedObject* collision = reinterpret_cast<ReflectedObject*>(self->owner->field_0x2a0);
     if (collision && !fn_710009d50c(collision->refl_GetDynamicClass(), fn_710085fc44()))
         collision = nullptr;
     self->collider = fn_71008640a4(reinterpret_cast<UnkCollisionContainer*>(collision), &g_unk_7172705cf0);

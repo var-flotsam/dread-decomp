@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
 #include "game/CMovementComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkContactShape_ovb0048.h"
 #include "game/UnkContact_ovb0048.h"
@@ -83,11 +84,6 @@ Vector3 fn_71010d23c4(UnkMoveComp_l0d23c4* self, const Vector3* floor, const Vec
     return result;
 }
 
-struct UnkRootMotionOwner_l0d2118 {
-    u8 pad_0x0[0x220];
-    void* animation;  // 0x220
-};
-
 static inline const f32& Min_l0d2118(const f32& a, const f32& b) {
     return a > b ? b : a;
 }
@@ -104,7 +100,7 @@ struct UnkPush_l0d2118 {
 
 struct UnkRootMotion_l0d2118 {
     u8 pad_0x0[0x30];
-    UnkRootMotionOwner_l0d2118* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x8];
     Vector3 direction;  // 0x40
     u8 pad_0x4c[0x7c - 0x4c];
@@ -161,7 +157,7 @@ void fn_71010d2118(UnkRootMotion_l0d2118* self, const UnkRootMotionXform_l0d2118
     const base::math::Matrix44* motion = nullptr;
     if (root->flags & 2)
         motion = &fn_710002614c(&root->matrix);
-    if (!self->owner->animation)
+    if (!self->owner->field_0x220)
         return;
 
     Vector3 moved(0.0f, 0.0f, 0.0f);

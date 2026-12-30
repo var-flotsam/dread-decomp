@@ -9,6 +9,7 @@
 #include "game/CCollisionComponent.h"
 #include "game/CDropterAIComponent.h"
 #include "game/CFXComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkRenderManager.h"
@@ -94,23 +95,6 @@ struct UnkDropterTunables_l4ecb8c {
     f32 fade_out_time;  // 0x520
 };
 
-struct UnkDropterOwner_l4ecb8c {
-    u8 pad_0x0[0x1b8];
-    void* field_0x1b8;
-    u8 pad_0x1c0[0x60];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x18];
-    void* field_0x240;
-    u8 pad_0x248[0x38];
-    UnkWorld* effects;  // 0x280
-    u8 pad_0x288[0x10];
-    void* field_0x298;
-    void* collision;  // 0x2a0
-    u8 pad_0x2a8[0x40];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-static_assert(__builtin_offsetof(UnkDropterOwner_l4ecb8c, collision) == 0x2a0, "layout");
-
 struct UnkDropterBlock_l4ecb8c {
     UnkDropterTunables_l4ecb8c* tunables;
     u8 pad_0x8[0x124];
@@ -128,7 +112,7 @@ static_assert(__builtin_offsetof(UnkDropterBlock_l4ecb8c, count) == 0x148, "layo
 
 struct UnkDropterAI_l4ecb8c {
     u8 pad_0x0[0x30];
-    UnkDropterOwner_l4ecb8c* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14738 - 0x38];
     UnkDropterBlock_l4ecb8c block;  // 0x14738
 };
@@ -183,7 +167,7 @@ void fn_71004ecb8c(UnkDropterAI_l4ecb8c* self, f32 dt) {
     fn_7100369c44(reinterpret_cast<UnkSelf_7100369c44*>(self), dt);
     if (block->dying) {
         block->dying = false;
-        fn_71008618cc(self->owner->collision);
+        fn_71008618cc(self->owner->field_0x2a0);
     }
     switch (block->state) {
     case 0:
@@ -191,7 +175,7 @@ void fn_71004ecb8c(UnkDropterAI_l4ecb8c* self, f32 dt) {
         base::reflection::UnkReflTypeIdArg hit_mode;
         base::reflection::UnkReflTypeIdArg hit_mask;
         {
-        UnkAnimationComponent* animation = self->owner->animation;
+        UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
         if (block->dying_hit) {
             UnkTrackQuery query;
             if (StillPushed(self, animation, query))
@@ -202,11 +186,11 @@ void fn_71004ecb8c(UnkDropterAI_l4ecb8c* self, f32 dt) {
             hit_mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, 0xedd258757f06a48dull, 0xf4061ff25a2163d6ull, &hit_mode, &g_action_blend_time_default,
                           &g_anim_time_ref_start, &hit_mask);
-            UnkTimelineComponent* timeline = self->owner->timeline;
+            UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
             base::reflection::UnkReflTypeIdArg value;
             value.id = base::global::timeline::AllLayers().bits;
             fn_7100a2cb7c(timeline, &g_unk_7101649cc8, &value.id, false, -1.0f);
-            fn_710114fe8c(self->owner->effects, kDropEffect, 1, 0);
+            fn_710114fe8c(static_cast<UnkWorld*>(self->owner->field_0x280), kDropEffect, 1, 0);
             return;
         }
         Count(self, block);
@@ -229,7 +213,8 @@ void fn_71004ecb8c(UnkDropterAI_l4ecb8c* self, f32 dt) {
         f32 timer = block->timer - dt;
         block->timer = timer;
         f32 total = block->tunables->wait_time;
-        if (auto* part = reinterpret_cast<UnkDropterPart_l4ecb8c*>(fn_7101152b90(self->owner->effects, kDropEffect))) {
+        if (auto* part = reinterpret_cast<UnkDropterPart_l4ecb8c*>(
+                fn_7101152b90(static_cast<UnkWorld*>(self->owner->field_0x280), kDropEffect))) {
             f32 scale = (total - timer) * 0.9f / total + 0.1f;
             UnkDropterPartLayer_l4ecb8c* layer = part->Layer(0);
             SetColor(layer, CVector4D{scale, 0.0f, 0.0f, 0.0f});
@@ -271,7 +256,7 @@ void fn_71004ecb8c(UnkDropterAI_l4ecb8c* self, f32 dt) {
         UnkDropterEffectInstance* instance = Instance(block->effect_a);
         SetColor(instance, CVector4D{1.0f - t, t, 0.0f, t});
         if (block->timer < 0.0f) {
-            UnkAnimationComponent* animation = self->owner->animation;
+            UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
             end_mode.id = 2;
             end_mask.id = base::global::timeline::AllLayers().bits;
             CAnimationComponent_SendActionToTrack(animation, 0x9333bd6838920193ull, 0xf4061ff25a2163d6ull, &end_mode, &g_action_blend_time_default,
@@ -279,7 +264,7 @@ void fn_71004ecb8c(UnkDropterAI_l4ecb8c* self, f32 dt) {
             Release(block->effect_a);
             block->state = 3;
             block->timer = 0.0f;
-            fn_710114fe8c(self->owner->effects, kDropEffect, 0, 0);
+            fn_710114fe8c(static_cast<UnkWorld*>(self->owner->field_0x280), kDropEffect, 0, 0);
             fn_7101160768(self->owner->field_0x1b8);
         }
         break;

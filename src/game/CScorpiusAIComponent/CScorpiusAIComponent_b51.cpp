@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CCollisionComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "types.h"
 
@@ -10,14 +11,9 @@ using base::global::CStrId;
 
 extern CStrId g_unk_7172704230 __attribute__((visibility("hidden")));
 
-struct UnkScorpiusOwner_b51 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* field_0x2a0;
-};
-
 struct UnkScorpiusAI_b51 {
     u8 pad_0x0[0x30];
-    UnkScorpiusOwner_b51* owner;
+    UnkActor* owner;
 };
 
 struct UnkMatrix34_b51 {

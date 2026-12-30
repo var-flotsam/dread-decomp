@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkAllSet.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
@@ -15,22 +16,6 @@
 #include "game/logic/collision/CCapsuleShape2D.h"
 #include "game/logic/collision/CShape.h"
 #include "types.h"
-
-// The player as this function reads it.
-struct UnkGhostAuraPlayer_l30c340 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-    u8 pad_0x68[0x1f8 - 0x68];
-    UnkFlagged* movement;  // 0x1f8
-    void* field_0x200;
-    void* field_0x208;
-    u8 pad_0x210[0x2a0 - 0x210];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
 
 // A 2D collision shape; kind 8 is a capsule.
 struct UnkGhostAuraShape_l30c340 {
@@ -96,17 +81,17 @@ static void Append(UnkGhostAuraPoints_l308a90* trail, const UnkGhostAuraPoint_l3
 
 void fn_710030c340(UnkSelf_710030c0c0* self, u32 a1, void* a2, f32 f, void* a3, UnkGhostAuraPoints_l308a90* trail) {
     trail->count = 0;
-    auto* player = reinterpret_cast<UnkGhostAuraPlayer_l30c340*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (player == nullptr)
         return;
-    if (!AllSet(player->field_0x200, player->field_0x208, player->movement))
+    if (!AllSet(player->field_0x200, player->field_0x208, static_cast<UnkFlagged*>(player->field_0x1f8)))
         return;
-    base::math::Vector3 pos(player->x, player->y, player->z);
-    UnkShape* shape = fn_7100976588(player->movement);
+    base::math::Vector3 pos(player->field_0x44, player->field_0x54, player->field_0x64);
+    UnkShape* shape = fn_7100976588(static_cast<UnkFlagged*>(player->field_0x1f8));
     if (shape == nullptr)
         return;
-    if (fn_710030dda8(self, &pos) && player->collision != nullptr) {
-        if (UnkCollisionObject* other = fn_71008640a4(player->collision, &g_unk_71726af4b0))
+    if (fn_710030dda8(self, &pos) && player->field_0x2a0 != nullptr) {
+        if (UnkCollisionObject* other = fn_71008640a4(player->field_0x2a0, &g_unk_71726af4b0))
             shape = reinterpret_cast<UnkShape*>(other);
     }
     auto* source = reinterpret_cast<UnkGhostAuraShape_l30c340*>(shape->field_0x158);

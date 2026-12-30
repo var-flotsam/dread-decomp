@@ -7,6 +7,7 @@
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/CCharClassAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkNavMeshCallback.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshHits16.h"
@@ -57,14 +58,9 @@ static inline bool FindSides(UnkNavMesh* mesh, const UnkVec2Result& at, UnkFacin
                          reinterpret_cast<UnkDirectionFilter*>(&facing), &sides.hits, filter, verdict);
 }
 
-struct UnkYamplotOwner_l6f19fc {
-    u8 pad_0x0[0x218];
-    UnkEnemyMovement_A5* movement;  // 0x218
-};
-
 struct UnkYamplotXAI_l6f19fc {
     u8 pad_0x0[0x30];
-    UnkYamplotOwner_l6f19fc* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14728 - 0x38];
     UnkSource_7100286798* source;  // 0x14728
 };
@@ -88,7 +84,7 @@ static inline f32 Dot(UnkVec2Result a, const UnkVec2f_A5& b) { return a.x * b.x 
 
 bool fn_71006f19fc(UnkYamplotXAI_l6f19fc* self, u32 direction, UnkVec2Result place, f32* distance) {
     UnkNavMeshManager* manager = NavMeshManager();
-    UnkEnemyMovement_A5* movement = self->owner->movement;
+    UnkEnemyMovement_A5* movement = static_cast<UnkEnemyMovement_A5*>(self->owner->field_0x218);
     UnkVec2Result start(place.x, place.y);
     UnkVec2f_A5 up = fn_71010c9a1c(movement);
     UnkNavMesh* mesh = NavMeshManager()->navmesh;

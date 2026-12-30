@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityGhostAura.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkAllSet.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkScenarioLinks_l1a3a5c.h"
@@ -54,13 +55,6 @@ struct UnkAuraCollision_l3096fc {
     UnkAuraCapsule_l3096fc* body;
 };
 
-struct UnkAuraPlayer_l3096fc {
-    u8 pad_0x0[0x1f8];
-    UnkFlagged* movement;  // 0x1f8
-    void* field_0x200;
-    void* field_0x208;
-};
-
 struct UnkAuraSelf_l3096fc {
     u8 pad_0x0[0x3c8];
     u8 field_0x3c8[0x40];
@@ -87,9 +81,10 @@ static inline UnkManager* Manager() {
 
 void fn_71003096fc(UnkGhostAura_b0040* aura, f32 time) {
     auto* self = reinterpret_cast<UnkAuraSelf_l3096fc*>(aura);
-    auto* player = reinterpret_cast<UnkAuraPlayer_l3096fc*>(fn_7100dec788(g_unk_7101d47310));
-    if (player && AllSet(player->field_0x200, player->field_0x208, player->movement)) {
-        auto* collision = reinterpret_cast<UnkAuraCollision_l3096fc*>(fn_7100976588(player->movement));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (player && AllSet(player->field_0x200, player->field_0x208, static_cast<UnkFlagged*>(player->field_0x1f8))) {
+        auto* collision =
+            reinterpret_cast<UnkAuraCollision_l3096fc*>(fn_7100976588(static_cast<UnkFlagged*>(player->field_0x1f8)));
         if (collision) {
             UnkAuraCapsule_l3096fc* body = collision->body;
             if (body && body->GetKind() == 8) {

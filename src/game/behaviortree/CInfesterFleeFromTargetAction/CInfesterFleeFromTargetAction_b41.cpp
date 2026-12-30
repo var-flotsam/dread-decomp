@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CInfesterFleeFromTargetAction.h"
 #include "types.h"
@@ -15,16 +16,9 @@ using base::reflection::ReflectedObject;
 
 struct UnkStruct_0x68;
 
-struct UnkOwner_if41 {
-    u8 pad_0x0[0x1f0];
-    ReflectedObject* movement;  // 0x1f0
-    u8 pad_0x1f8[0x48];
-    ReflectedObject* ai;  // 0x240
-};
-
 struct UnkSelf_if41 {
     u8 pad_0x0[0x18];
-    UnkOwner_if41* owner;
+    UnkActor* owner;
     u8 pad_0x20[0x10];
     ReflectedObject* ai;          // 0x30
     UnkNavigation* navigation;  // 0x38
@@ -42,7 +36,7 @@ struct UnkSelf_if41 {
 
 void fn_71005c804c(UnkSelf_if41* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
-    ReflectedObject* ai = self->owner->ai;
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005ca678())) {
         self->ai = nullptr;
         return;
@@ -58,7 +52,7 @@ void fn_71005c804c(UnkSelf_if41* self) {
     self->field_0x5a = 0;
     self->done = 0;
     self->field_0x68 = 0;
-    ReflectedObject* movement = self->owner->movement;
+    ReflectedObject* movement = static_cast<ReflectedObject*>(self->owner->field_0x1f0);
     if (movement && !fn_710009d50c(movement->refl_GetDynamicClass(), fn_71010c74e0()))
         movement = nullptr;
     if (fn_71010cc3a4(movement) == 4) {

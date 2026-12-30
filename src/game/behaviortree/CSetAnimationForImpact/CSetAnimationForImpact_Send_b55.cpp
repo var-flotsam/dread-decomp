@@ -7,6 +7,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
+#include "game/UnkActor.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
 
@@ -32,18 +33,9 @@ struct UnkImpactDir_b55 {
     UnkVec3_b55 vf_0x210() { return reinterpret_cast<UnkVec3_b55 (*)(UnkImpactDir_b55*)>((*reinterpret_cast<void***>(this))[0x210 / 8])(this); }
 };
 
-struct UnkImpactOwner_b55 {
-    u8 pad_0x0[0x1d0];
-    UnkImpactSource_b55* field_0x1d0;
-    u8 pad_0x1d8[0x18];
-    UnkImpactDir_b55* field_0x1f0;
-    u8 pad_0x1f8[0x28];
-    void* field_0x220;
-};
-
 struct UnkSetAnimationForImpact_b55 {
     u8 pad_0x0[0x18];
-    UnkImpactOwner_b55* owner;
+    UnkActor* owner;
     u8 pad_0x20[0x10];
     CStrId sFrontImpact;
     CStrId sBackImpact;
@@ -55,10 +47,10 @@ struct UnkSetAnimationForImpact_b55 {
 void CSetAnimationForImpact_SelectFrontOrBackImpactAndSend(UnkSetAnimationForImpact_b55* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
     self->field_0x4a = false;
-    UnkImpactSource_b55* source = self->owner->field_0x1d0;
+    UnkImpactSource_b55* source = static_cast<UnkImpactSource_b55*>(self->owner->field_0x1d0);
     if (!source)
         return;
-    UnkImpactDir_b55* dir = self->owner->field_0x1f0;
+    UnkImpactDir_b55* dir = static_cast<UnkImpactDir_b55*>(self->owner->field_0x1f0);
     if (!dir)
         return;
     f32 z = source->z, y = source->y, x = source->x;
@@ -67,7 +59,7 @@ void CSetAnimationForImpact_SelectFrontOrBackImpactAndSend(UnkSetAnimationForImp
         self->field_0x40 = self->sFrontImpact;
     else
         self->field_0x40 = self->sBackImpact;
-    UnkImpactOwner_b55* owner = self->owner;
+    UnkActor* owner = self->owner;
     void* target = owner ? owner->field_0x220 : nullptr;
     u64 hash = self->field_0x40.data->Key();
     base::reflection::UnkReflTypeIdArg mode;

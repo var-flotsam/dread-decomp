@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/global/timeline/TLayers.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU57.h"
 #include "game/UnkTimelineCalls.h"
@@ -18,16 +19,9 @@ using base::global::CStrId;
 
 extern "C" int rand();
 
-struct UnkSetAnimOwner_l36cf68 {
-    u8 pad_0x0[0x220];
-    void* animation;  // 0x220
-    u8 pad_0x228[0x2e8 - 0x228];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
 struct UnkSetAnimAction_l36cf68 {
     u8 pad_0x0[0x18];
-    UnkSetAnimOwner_l36cf68* owner;  // 0x18
+    UnkActor* owner;  // 0x18
     u8 pad_0x20[0x30 - 0x20];
     CStrId sAnim;           // 0x30
     CStrId sAnimProp;  // 0x38
@@ -79,7 +73,7 @@ void fn_710036cf68(UnkSetAnimAction_l36cf68* self) {
     base::reflection::UnkReflTypeIdArg mode, mask;
     u64 key;
     if (name.Str()->data && name.Str()->data[0] && self->owner) {
-        if (void* animation = self->owner->animation) {
+        if (void* animation = self->owner->field_0x220) {
             if (self->iMinRandSuffix >= 0 && self->iMaxRandSuffix >= 0) {
                 self->anim_suffix = RollBetween(self->iMinRandSuffix, self->iMaxRandSuffix);
                 fn_710007f634(name.Str(), self->anim_suffix);
@@ -96,7 +90,8 @@ void fn_710036cf68(UnkSetAnimAction_l36cf68* self) {
         }
     }
 
-    UnkTimelineComponent* timeline = self->owner ? self->owner->timeline : nullptr;
+    UnkTimelineComponent* timeline =
+        self->owner ? static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8) : nullptr;
     if (CanSend(timeline != nullptr, self->sTimelineStart.data != &g_string_pool->empty)) {
         key = self->sTimelineStart.data->Key();
         SetValue(timeline, &key, base::global::timeline::AllLayers().bits);

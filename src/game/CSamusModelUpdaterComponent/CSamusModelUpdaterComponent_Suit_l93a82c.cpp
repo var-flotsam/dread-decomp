@@ -7,6 +7,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/CMultiModelUpdaterComponent.h"
 #include "game/CSamusModelUpdaterComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -23,14 +24,9 @@ struct UnkInventory;
 extern char g_unk_710164b2a0[];
 extern char g_unk_710164b2a8[];
 
-struct UnkSamusOwner_l93a82c {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;
-};
-
 struct UnkSamusModelUpdater_l93a82c {
     u8 pad_0x0[0x30];
-    UnkSamusOwner_l93a82c* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x219 - 0x38];
     bool suit_pending;  // 0x219
 };
@@ -82,13 +78,13 @@ static inline UnkModelName_l93a82c SuitModel_l93a82c(UnkInventory* inventory) {
 
 void CSamusModelUpdaterComponent_SelectSuitModelFromInventory(UnkSamusModelUpdater_l93a82c* self) {
     if (self->suit_pending) {
-        UnkInventory* inventory = self->owner->inventory;
+        UnkInventory* inventory = self->owner->field_0x270;
         if (!inventory)
             inventory = static_cast<UnkInventory*>(fn_7100df55e4(g_unk_7101d47310));
         UnkModelName_l93a82c model = SuitModel_l93a82c(inventory);
         CMultiModelUpdaterComponent_SelectModelByName(self, reinterpret_cast<const u64*>(&model));
     }
-    if (UnkInventory* inventory = self->owner->inventory) {
+    if (UnkInventory* inventory = self->owner->field_0x270) {
         bool has_energy = HasItem_l93a82c(inventory, g_unk_717275ac18);
         UnkEnergyWaveFxComp_b49* comp = reinterpret_cast<UnkEnergyWaveFxComp_b49*>(self);
         fn_71011738f8(comp, g_unk_710164b2a0, !has_energy);

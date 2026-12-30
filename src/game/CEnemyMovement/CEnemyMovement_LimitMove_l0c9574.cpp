@@ -11,6 +11,7 @@
 #include "game/CLifeComponent.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSegmentHit_ld5b268.h"
@@ -51,25 +52,11 @@ struct UnkPath_l0c9574 {
     }
 };
 
-struct UnkEnemyOwner_l0c9574 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x18];
-    UnkPath_l0c9574* path;  // 0x240
-};
-
 struct UnkEnemyMovement_l0c9574 {
     u8 pad_0x0[0x30];
-    UnkEnemyOwner_l0c9574* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x6fc - 0x38];
     bool limited;  // 0x6fc
-};
-
-struct UnkPlayer_l0c9574 {
-    u8 pad_0x0[0x1b8];
-    void* life;  // 0x1b8
-    u8 pad_0x1c0[0x40];
-    UnkPlayerMovementCache* movement;  // 0x200
 };
 
 struct UnkMoveRule_l0c9574 {
@@ -129,8 +116,8 @@ static inline void Assign(CVector3D& to, const CVector3D& from) {
     to.z = from.z;
 }
 
-static inline bool IgnoresCantFallTrack(UnkEnemyOwner_l0c9574* owner) {
-    UnkAnimationComponent* animation = owner->animation;
+static inline bool IgnoresCantFallTrack(UnkActor* owner) {
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(owner->field_0x220);
     return animation && fn_710117b348(animation, CCharClassIgnoreCantFallTrack::refl_GetClass());
 }
 
@@ -142,11 +129,11 @@ static inline bool StopAtPathEnd(UnkEnemyMovement_l0c9574* self, const CVector3D
                                  CVector3D& target) {
     if (IgnoresCantFallTrack(self->owner))
         return false;
-    UnkPath_l0c9574* path = self->owner->path;
+    UnkPath_l0c9574* path = static_cast<UnkPath_l0c9574*>(self->owner->field_0x240);
     if (!path || !path->settings || path->settings->open_ends ||
         fn_71010d0e38(reinterpret_cast<UnkMovement_71010d0e38*>(self)) || !path->HasSegment())
         return false;
-    UnkPath_l0c9574* current = self->owner->path;
+    UnkPath_l0c9574* current = static_cast<UnkPath_l0c9574*>(self->owner->field_0x240);
     f32 margin = 0.0f;
     if (current && current->settings)
         margin = current->settings->margin;
@@ -183,9 +170,9 @@ bool fn_71010c9574(UnkEnemyMovement_l0c9574* self, const CVector3D* from, const 
 
     bool unchanged = false;
     if (!StopAtPathEnd(self, from, to, target)) {
-        UnkPlayer_l0c9574* player = reinterpret_cast<UnkPlayer_l0c9574*>(fn_7100dec788(g_unk_7101d47310));
-        if (player && player->life && !fn_7101161088(player->life) && player->movement) {
-            if (void* body = fn_71010d7a6c(player->movement)) {
+        UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+        if (player && player->field_0x1b8 && !fn_7101161088(player->field_0x1b8) && player->field_0x200) {
+            if (void* body = fn_71010d7a6c(player->field_0x200)) {
                 CVector2D wanted = {target.x, target.y};
                 CVector2D start;
                 fn_710007b430(&start, from);
@@ -204,7 +191,7 @@ bool fn_71010c9574(UnkEnemyMovement_l0c9574* self, const CVector3D* from, const 
             }
         }
         unchanged = true;
-        if (UnkPath_l0c9574* path = self->owner->path) {
+        if (UnkPath_l0c9574* path = static_cast<UnkPath_l0c9574*>(self->owner->field_0x240)) {
             if (UnkNavigation* navigation = fn_71010fccf8(reinterpret_cast<UnkAIComponent*>(path))) {
                 UnkMoveRuleSlot_l0c9574* slot = *static_cast<UnkMoveRuleSlot_l0c9574**>(navigation->field_0xb0);
                 if (slot && slot->rule)

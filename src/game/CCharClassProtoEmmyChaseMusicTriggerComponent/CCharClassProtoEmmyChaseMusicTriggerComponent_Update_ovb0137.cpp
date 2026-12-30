@@ -8,6 +8,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/CCharClassBaseTriggerComponent.h"
 #include "game/CInventoryComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -48,11 +49,6 @@ struct UnkChaseEmmy_ovb0137 {
     UnkChaseEmmyEntity_ovb0137* entity;  // 0x10
 };
 
-struct UnkChasePlayer_ovb0137 {
-    u8 pad_0x0[0x270];
-    UnkInventory* inventory;  // 0x270
-};
-
 struct UnkChaseMusicTrigger_ovb0137 {
     u8 pad_0x0[0x9b8];
     s32 field_0x9b8;
@@ -65,10 +61,10 @@ void fn_7100717108(UnkChaseMusicTrigger_ovb0137* self, f32 dt) {
     fn_7100a474f8(reinterpret_cast<UnkFan_A4_b74*>(self), dt);
     if (self->field_0x9b8 < 1)
         return;
-    UnkChasePlayer_ovb0137* player = reinterpret_cast<UnkChasePlayer_ovb0137*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return;
-    UnkInventory* inventory = player->inventory;
+    UnkInventory* inventory = player->field_0x270;
     if (!inventory)
         return;
     CGameBBPropID& qid = ItemQualifiedId(g_unk_717275ac18);

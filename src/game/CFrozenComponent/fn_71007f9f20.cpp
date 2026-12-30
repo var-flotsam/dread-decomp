@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CFrozenComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 
 struct UnkFrozenState {
@@ -12,14 +13,9 @@ struct UnkFrozenState {
     u32 state;
 };
 
-struct UnkFrozenOwner {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;
-};
-
 struct UnkFrozenComponent_7f9f20 {
     u8 pad_0x0[0x30];
-    UnkFrozenOwner* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x200];
     UnkFrozenState* field_0x238;
 };
@@ -30,14 +26,14 @@ struct UnkFrozenComponent_7f9f20 {
 bool fn_71007f9f20(void* component) {
     UnkFrozenComponent_7f9f20* self = static_cast<UnkFrozenComponent_7f9f20*>(component);
     u32 state = self->field_0x238 ? self->field_0x238->state : 5;
-    UnkFrozenOwner* owner = self->owner;
+    UnkActor* owner = self->owner;
     bool frozen;
     if (!owner) {
         frozen = state == 4;
     } else {
         frozen = state == 4;
         if (frozen) {
-            if (UnkAnimationComponent* animation = owner->animation) {
+            if (UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(owner->field_0x220)) {
                 if (fn_710117b348(animation, fn_7100c33128()))
                     return false;
                 frozen = true;

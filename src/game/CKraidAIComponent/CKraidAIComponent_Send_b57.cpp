@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CGrabComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimState_l1757f4.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU2553.h"
@@ -51,11 +52,6 @@ struct UnkKraidGrab_b57a4 {
     u8 pad_0x28[0x8];
     u32 field_0x30;
 };
-struct UnkKraidGrabber_b57a4 {
-    u8 pad_0x0[0x260];
-    void* field_0x260;
-};
-
 struct UnkKraidGrabHolder_b57a4 : base::reflection::ReflectedObject {
     u8 pad_0x8[0x68];
     UnkKraidGrab_b57a4* field_0x70;
@@ -82,7 +78,7 @@ void fn_71005fcc40(UnkKraidAI2_b57a4* self) {
     if (grab) {
         grab->field_0x30 = 1;
         grab->field_0x24 = 0;
-        UnkKraidGrabber_b57a4* player = reinterpret_cast<UnkKraidGrabber_b57a4*>(fn_7100dec788(g_unk_7101d47310));
+        UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
         if (player->field_0x260) {
             fn_710113d940(player->field_0x260, grab, self->owner);
             Send_b57a4(self->owner->field_0x220, 0xdec1d0efc9e2415f, 0x9317bfcf28edee2b, 2);

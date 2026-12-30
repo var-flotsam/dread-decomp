@@ -11,6 +11,7 @@
 #include "game/CBehaviorTreeAIComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/CFXComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 struct UnkGooplotKind3Params_l59b8d4 {
@@ -41,17 +42,9 @@ struct UnkGooplotAnim_l59b8d4 {
     UnkGooplotTrackHash_l59b8d4* field_0x2b8;
 };
 
-struct UnkGooplotOwner_l59b8d4 {
-    u8 pad_0x0[0x218];
-    UnkEffectSink* sink;            // 0x218
-    UnkGooplotAnim_l59b8d4* anim;   // 0x220
-    u8 pad_0x228[0x280 - 0x228];
-    UnkWorld* world;  // 0x280
-};
-
 struct UnkGooplotAI_l59b8d4 {
     u8 pad_0x0[0x30];
-    UnkGooplotOwner_l59b8d4* owner;
+    UnkActor* owner;
 };
 
 struct UnkGooplotMessage_l59b8d4 {
@@ -64,8 +57,8 @@ struct UnkGooplotMessage_l59b8d4 {
 u32 fn_710059b8d4(void* ai, void* message) {
     UnkGooplotAI_l59b8d4* self = static_cast<UnkGooplotAI_l59b8d4*>(ai);
     UnkGooplotMessage_l59b8d4* msg = static_cast<UnkGooplotMessage_l59b8d4*>(message);
-    UnkEffectSink* sink = self->owner->sink;
-    UnkGooplotAnim_l59b8d4* anim = self->owner->anim;
+    UnkEffectSink* sink = static_cast<UnkEffectSink*>(self->owner->field_0x218);
+    UnkGooplotAnim_l59b8d4* anim = static_cast<UnkGooplotAnim_l59b8d4*>(self->owner->field_0x220);
     u32 result = fn_710036974c(reinterpret_cast<UnkSclawkAI_b44a2*>(self),
                                reinterpret_cast<UnkSclawkMessage_b44a2*>(msg));
     switch (static_cast<int>(msg->field_0x8)) {
@@ -86,7 +79,7 @@ u32 fn_710059b8d4(void* ai, void* message) {
             params.field_0xc = 1;
             fn_71010c7e6c(sink, &params, 1);
         }
-        if (UnkWorld* world = self->owner->world)
+        if (UnkWorld* world = static_cast<UnkWorld*>(self->owner->field_0x280))
             fn_710114fe8c(world, StringCrc64("gooplottail", 11), 0, 0);
         break;
     default: {

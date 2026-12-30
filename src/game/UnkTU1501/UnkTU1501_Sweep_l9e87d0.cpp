@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharacterMovement.h"
 #include "game/CharacterSweep.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionHit48.h"
 #include "game/UnkGameManager.h"
@@ -34,14 +35,9 @@ Vector3 fn_71010d23c4(UnkMoveComp_l0d23c4* self, const Vector3* floor, const Vec
 bool fn_71010d32b8(UnkMorphBallMovement_9db0* self);
 void fn_7100979514(UnkMorphBallMovement_9db0* self, UnkMorphBallHitList_9db0* hits);
 
-struct UnkSweepOwner_l9e87d0 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct UnkSweepMovement_l9e87d0 {
     u8 pad_0x0[0x30];
-    UnkSweepOwner_l9e87d0* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0xf9 - 0x38];
     bool on_ground;  // 0xf9
     u8 pad_0xfa[0x128 - 0xfa];
@@ -198,7 +194,8 @@ void fn_71009e87d0(UnkSweepMovement_l9e87d0* self, UnkSweepStep_l9e87d0* step, f
 
     s32 parts = 1;
     f32 scale = 1.0f;
-    if (self->field_0x3a8 && self->owner->animation && fn_710117b348(self->owner->animation, fn_7100d24d58())) {
+    if (self->field_0x3a8 && self->owner->field_0x220 &&
+        fn_710117b348(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), fn_7100d24d58())) {
         f32 longest = fn_7100df5874(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310)) ? 10.0f : 35.0f;
         f32 length = Length(step->move);
         if (length > longest) {
@@ -224,7 +221,7 @@ void fn_71009e87d0(UnkSweepMovement_l9e87d0* self, UnkSweepStep_l9e87d0* step, f
     query.filter = self->filter;
 
     UnkTrackQuery found = {fn_7100d3370c(), nullptr, -1.0f};
-    fn_710117b08c(self->owner->animation, &found);
+    fn_710117b08c(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), &found);
     UnkSweepTweakTrack_l9e87d0::Mode mode = UnkSweepTweakTrack_l9e87d0::kWhole;
     if (found.result) {
         mode = reinterpret_cast<const UnkSweepTweakTrack_l9e87d0*>(found.result)->mode;

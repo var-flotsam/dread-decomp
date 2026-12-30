@@ -4,6 +4,7 @@
 // records the side (+0xc: 1 past +0.001, 0 below it, 2 otherwise).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 #include "game/UnkShakernautId.h"
 
@@ -17,14 +18,9 @@ struct UnkShakernautSideState_A3_b75 {
     f32 dir_x;  // 0x18
 };
 
-struct UnkShakernautActor_A3_b75 {
-    u8 unk_0x0[0x220];
-    UnkShakernautCtrl_b53* ctrl;
-};
-
 struct UnkShakernautAIComponent_A3_b75 {
     u8 unk_0x0[0x30];
-    UnkShakernautActor_A3_b75* actor;
+    UnkActor* actor;
     u8 unk_0x38[0x147f8 - 0x38];
     UnkShakernautSideState_A3_b75 state;
 };
@@ -38,7 +34,7 @@ void fn_71006ad858(UnkShakernautAIComponent_A3_b75* self) {
     UnkShakernautId_b53 a3;
     UnkShakernautId_b53 b3;
 start:
-    UnkShakernautCtrl_b53* ctrl = self->actor->ctrl;
+    UnkShakernautCtrl_b53* ctrl = static_cast<UnkShakernautCtrl_b53*>(self->actor->field_0x220);
     if (!ctrl)
         return;
     UnkShakernautSideState_A3_b75* state = &self->state;

@@ -2,6 +2,7 @@
 // effect of kind 4 is attached to or detached from the owner's scene according to vf_0x58, and entries with
 // the flag at +0xa get vf_0x40(false). Then the two scene nodes (+0xe0, +0xe8) go to layer +0x40.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkActor.h"
 #include "game/UnkFXKindEffect.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU132.h"
@@ -30,11 +31,6 @@ struct UnkFXSceneHolder_l14fa60 {
     void* scene;  // 0x50
 };
 
-struct UnkFXOwner_l14fa60 {
-    u8 pad_0x0[0x228];
-    UnkFXSceneHolder_l14fa60* holder;  // 0x228
-};
-
 struct UnkFXNodeObject_l14fa60 {
     u8 pad_0x0[8];
     UnkSceneNode node;  // 0x8
@@ -42,7 +38,7 @@ struct UnkFXNodeObject_l14fa60 {
 
 struct UnkFXComponent_l14fa60 {
     u8 pad_0x0[0x30];
-    UnkFXOwner_l14fa60* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[8];
     u32 layer;  // 0x40
     u8 pad_0x44[0xc];
@@ -60,7 +56,7 @@ void fn_710114fa60(UnkFXComponent_l14fa60* self) {
         VCall_l14fa60<0x160>(it->effect);
         UnkFXKindEffect* effect = it->effect;
         if (IsKind4(*effect, effect)) {
-            void* scene = self->owner->holder->scene;
+            void* scene = static_cast<UnkFXSceneHolder_l14fa60*>(self->owner->field_0x228)->scene;
             bool on = VCall_l14fa60<0x58, bool>(effect);
             if (scene && on)
                 fn_71001457fc(effect, scene, 1);

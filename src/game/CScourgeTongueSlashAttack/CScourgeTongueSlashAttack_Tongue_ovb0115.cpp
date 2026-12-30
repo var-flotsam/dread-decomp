@@ -206,19 +206,14 @@ using UnkCreateCollider_ovb0115 = UnkScourgeCollider_ovb0115* (*)(UnkCollisionCo
                                                                   u32, u32, void*, s32, void*, s32, void*, s32,
                                                                   bool, bool, bool);
 
-struct UnkScourgeOwner_ovb0115 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* collision;  // 0x2a0
-};
-
 struct UnkScourgeSlashShape_ovb0115 {
     void** vtable;
-    UnkScourgeOwner_ovb0115* owner;
+    UnkActor* owner;
 };
 
 // Gives the tongue's collider (created on first use as a 2D polygon collection) the outline.
 void CScourgeTongueSlashAttack_SetTongueBreakableTileBlockerOutline(UnkScourgeSlashShape_ovb0115* self, UnkTileOutline* outline) {
-    UnkCollisionContainer* collision = self->owner->collision;
+    UnkCollisionContainer* collision = self->owner->field_0x2a0;
     if (!collision)
         return;
     UnkScourgeCollider_ovb0115* collider =

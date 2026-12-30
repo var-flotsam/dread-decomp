@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassGroundShockerAttack.h"
 #include "game/CGroundShockerAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimKey_l38ce9c.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU2702.h"
@@ -41,14 +42,9 @@ struct UnkGroundShockerTunable_l5a0c78 {
     f32 field_0x34;
 };
 
-struct UnkGroundShockerOwner_l5a0c78 {
-    u8 pad_0x0[0x240];
-    ReflectedObject* ai;  // 0x240
-};
-
 struct UnkGroundShockerUpdate_l5a0c78 {
     u8 pad_0x0[0x8];
-    UnkGroundShockerOwner_l5a0c78* owner;  // 0x8
+    UnkActor* owner;  // 0x8
     u8 pad_0x10[0x20];
     s32 phase;       // 0x30
     s32 next_phase;  // 0x34
@@ -67,7 +63,7 @@ static inline void SendShock(ReflectedObject* ai, const CStrId& anim, const UnkA
 
 void fn_71005a0c78(UnkGroundShockerUpdate_l5a0c78* self, f32 dt) {
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);
-    ReflectedObject* ai = self->owner->ai;
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (!ai || !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005a4004())) {
         fn_71005a0f00(reinterpret_cast<UnkGroundShockerAttack_l5a0f00*>(self), false);
         return;

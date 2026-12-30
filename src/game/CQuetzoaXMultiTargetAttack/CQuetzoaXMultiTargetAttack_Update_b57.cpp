@@ -5,14 +5,10 @@
 // mode 1 (descriptors as UnkSpitSend, src/game_s2/UnkSpitSend.h).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/UnkActor.h"
 #include "game_s2/UnkSpitAttack.h"
 #include "types.h"
 
-
-struct UnkQuetzoaXMultiOwner_b57a4 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
 
 struct UnkQuetzoaXMultiData_b57a4 {
     u8 pad_0x0[0xf0];
@@ -21,7 +17,7 @@ struct UnkQuetzoaXMultiData_b57a4 {
 
 struct UnkQuetzoaXMultiAttack_b57a4 {
     u8 pad_0x0[0x8];
-    UnkQuetzoaXMultiOwner_b57a4* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x18];
     UnkQuetzoaXMultiData_b57a4* field_0x28;
     bool field_0x30;

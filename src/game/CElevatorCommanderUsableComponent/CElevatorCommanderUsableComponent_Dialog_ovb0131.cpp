@@ -20,6 +20,7 @@
 #include "game/CUsableComponent.h"
 #include "game/CWeightActivatedPlatformSmartObjectComponent.h"
 #include "game/GUI/CPopUpComposition.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
@@ -87,13 +88,6 @@ struct UnkElevatorTarget_ovb0131 {
     }
 };
 
-struct UnkElevatorPlayer_ovb0131 {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* input;  // 0x1d8
-    u8 pad_0x1e0[0x10];
-    UnkElevatorTarget_ovb0131* target;  // 0x1f0
-};
-
 struct UnkElevatorOwner_ovb0131 {
     u8 pad_0x0[0x220];
     UnkAnimationComponent* animation;  // 0x220
@@ -126,8 +120,8 @@ struct UnkElevatorUsable_ovb0131 {
 };
 
 void fn_7100a80ad8(UnkElevatorUsable_ovb0131* self, bool show) {
-    auto* player = reinterpret_cast<UnkElevatorPlayer_ovb0131*>(fn_7100dec788(g_unk_7101d47310));
-    UnkInputComponent* input = player ? player->input : nullptr;
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    UnkInputComponent* input = player ? static_cast<UnkInputComponent*>(player->field_0x1d8) : nullptr;
     UnkAnimationComponent* animation = self->owner->animation;
     if (fn_710117ae38(animation, (*self->vf_0x208())->id, false)) {
         void* manager = g_unk_7101d47368;
@@ -147,7 +141,7 @@ void fn_7100a80ad8(UnkElevatorUsable_ovb0131* self, bool show) {
         fn_7100a0a08c(smart);
     if (UnkStruct_7100861148* object = self->owner->field_0x2a0)
         fn_7100861148(object);
-    UnkElevatorTarget_ovb0131* target = player->target;
+    UnkElevatorTarget_ovb0131* target = static_cast<UnkElevatorTarget_ovb0131*>(player->field_0x1f0);
     UnkElevatorPosition_ovb0131 position(1300.0f, 2026.6f, 0.0f);
     target->vf_0x1b0(&position);
     fn_710024fa0c(self->owner->field_0x228, false);

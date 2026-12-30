@@ -28,15 +28,6 @@ struct UnkCooldownXHeightSlot_l4d4a98 {
     f32 height;  // 0x54
 };
 
-struct UnkCooldownXOwner_l4d4a98 {
-    u8 pad_0x0[0x1b8];
-    UnkCooldownXHeightSlot_l4d4a98* field_0x1b8;
-    u8 pad_0x1c0[0x60];
-    UnkAnimationComponent* field_0x220;
-    u8 pad_0x228[0x50];
-    UnkCommanderPlayer_b67a2* player;  // 0x278
-};
-
 struct UnkCooldownXTuning_l4d4a98 {
     u8 pad_0x0[0xc68];
     f32 wait_min;  // 0xc68
@@ -45,7 +36,7 @@ struct UnkCooldownXTuning_l4d4a98 {
 
 struct UnkCooldownXAI_l4d4a98 {
     u8 pad_0x0[0x30];
-    UnkCooldownXOwner_l4d4a98* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x1140 - 0x38];
     s32 phase;  // 0x1140
     u8 pad_0x1144[0x149a0 - 0x1144];
@@ -77,10 +68,10 @@ void fn_71004d4a98(UnkCooldownXAI_l4d4a98* self, void* entry) {
     fn_71004d28cc(self);
     if (entry != self->entry_0x15510 || self->phase != 2)
         return;
-    if (fn_710117b348(self->owner->field_0x220, fn_7100ceda9c())) {
-        UnkActorTarget* mine = reinterpret_cast<UnkActorTarget*>(self->owner->field_0x220);
+    if (fn_710117b348(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), fn_7100ceda9c())) {
+        UnkActorTarget* mine = static_cast<UnkActorTarget*>(self->owner->field_0x220);
         UnkActorTarget* theirs =
-            reinterpret_cast<UnkActorTarget*>(fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner))->field_0x220);
+            reinterpret_cast<UnkActorTarget*>(fn_7100d7c990(self->owner)->field_0x220);
         if (mine) {
             fn_710117662c(mine, 5, 1, false, false, -1.0f);
             fn_7101178e08(mine, 4, false, false, -1.0f);
@@ -89,16 +80,18 @@ void fn_71004d4a98(UnkCooldownXAI_l4d4a98* self, void* entry) {
             fn_7101178e08(theirs, 4, false, false, -1.0f);
             fn_710117662c(theirs, 5, 1, false, false, -1.0f);
         }
-        fn_7101134420(self->owner->player, self->entry_0x15480, true, 0, &g_unk_71726d8740, -1.0f);
+        fn_7101134420(reinterpret_cast<UnkCommanderPlayer_b67a2*>(self->owner->field_0x278), self->entry_0x15480, true,
+                      0, &g_unk_71726d8740, -1.0f);
         return;
     }
-    if (!(self->owner->field_0x1b8->height > 2500.0f) || self->wait != 0.0f)
+    if (!(static_cast<UnkCooldownXHeightSlot_l4d4a98*>(self->owner->field_0x1b8)->height > 2500.0f) ||
+        self->wait != 0.0f)
         return;
     f32 lo = self->tuning->wait_min;
     f32 hi = self->tuning->wait_max;
     f32 t = RandUnit();
     self->wait = lo + (hi - lo) * t;
-    UnkAnimationComponent* cls = self->owner->field_0x220;
+    UnkAnimationComponent* cls = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (fn_710117b348(cls, fn_7100c0d1d8()))
         return;
     if (self->last == self->choice && self->choice == 0) {

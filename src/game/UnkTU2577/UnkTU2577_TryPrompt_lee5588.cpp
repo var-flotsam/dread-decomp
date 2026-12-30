@@ -18,6 +18,7 @@
 #include "game/CGrabComponent.h"
 #include "game/CInputComponent.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -144,22 +145,6 @@ struct UnkShape_lee5588 {
     void vf_0x98() { reinterpret_cast<void (*)(UnkShape_lee5588*)>(vtable[0x98 / 8])(this); }
 };
 
-struct UnkPlayer_lee5588 {
-    u8 pad_0x0[0x1c0];
-    CLifeComponent* field_0x1c0;
-    u8 pad_0x1c8[0x10];
-    UnkInputComponent* input;  // 0x1d8
-    u8 pad_0x1e0[0x20];
-    UnkMovement_lee5588* movement;  // 0x200
-    u8 pad_0x208[0x18];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x38];
-    void* grab;  // 0x260
-    u8 pad_0x268[0x40];
-    UnkAuraGunOwner* guns;  // 0x2a8
-};
-static_assert(__builtin_offsetof(UnkPlayer_lee5588, guns) == 0x2a8, "layout");
-
 // An entity standing on a tile.
 struct UnkTileEntity_lee5588 {
     u8 pad_0x0[0x1b2];
@@ -252,23 +237,23 @@ void fn_7100ee5588(CSubAreaManager* manager) {
         return;
     if (fn_7101196fd8(g_unk_7101d47330))
         return;
-    UnkPlayer_lee5588* player = reinterpret_cast<UnkPlayer_lee5588*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return;
-    if (player->input && fn_710087238c(player->input))
+    if (player->field_0x1d8 && fn_710087238c(static_cast<UnkInputComponent*>(player->field_0x1d8)))
         return;
-    if (player->grab && fn_710113d83c(player->grab))
+    if (player->field_0x260 && fn_710113d83c(player->field_0x260))
         return;
 
     u16 cell = 0xffff;
-    if (UnkMovement_lee5588* movement = player->movement) {
+    if (UnkMovement_lee5588* movement = reinterpret_cast<UnkMovement_lee5588*>(player->field_0x200)) {
         UnkShape_lee5588* shape =
             reinterpret_cast<UnkShape_lee5588*>(fn_7100976588(reinterpret_cast<UnkFlagged*>(movement)));
         if (shape) {
             if (IsA<fn_71009dda1c>(movement)) {
                 if (movement->vf_0x178())
                     return;
-                if (UnkAuraGunOwner* guns = player->guns) {
+                if (UnkAuraGunOwner* guns = static_cast<UnkAuraGunOwner*>(player->field_0x2a8)) {
                     UnkGrappleGun_lee5588* gun = reinterpret_cast<UnkGrappleGun_lee5588*>(
                         fn_710030c5fc(guns, GameManagerIdTable().field_0x1240));
                     UnkGrapple_lee5588* grapple = gun ? gun->field_0x1888.Get() : nullptr;
@@ -280,7 +265,7 @@ void fn_7100ee5588(CSubAreaManager* manager) {
                 if (glove && movement->mode == glove && fn_71009ae954(reinterpret_cast<UnkMagnetGloveState3*>(glove)))
                     return;
             } else if (IsA<fn_710093b204>(movement)) {
-                UnkAnimationComponent* animation = player->animation;
+                UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(player->field_0x220);
                 if (animation && fn_710117b348(animation, fn_7100c4041c()))
                     return;
             }

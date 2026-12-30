@@ -10,6 +10,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CFXComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "base/snd/SoundHandle.h"
 #include "game/UnkTU2523.h"
@@ -23,13 +24,6 @@ using base::global::CStrId;
 struct UnkWorld;
 struct UnkEntityWithSound;
 
-struct UnkAIOwner_l100544 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;  // 0x220
-    u8 pad_0x228[0x58];
-    UnkWorld* fx;  // 0x280
-};
-
 struct UnkAITunables_l100544 {
     u8 pad_0x0[0x438];
     f32 warning_volume;  // 0x438
@@ -37,7 +31,7 @@ struct UnkAITunables_l100544 {
 
 struct UnkAI_l100544 {
     u8 pad_0x0[0x30];
-    UnkAIOwner_l100544* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x1610 - 0x38];
     UnkAITunables_l100544* tunables;  // 0x1610
     u8 pad_0x1618[0x1451c - 0x1618];
@@ -133,9 +127,9 @@ using Play = base::snd::SoundHandle (*)(UnkEntityWithSound*, void*, void*, bool)
 
 // CLEANUP(steering): padding: the unit's other statics around the volume, the guards and the preset
 void fn_7101100544(UnkAI_l100544* self) {
-    UnkAIOwner_l100544* owner = self->owner;
-    UnkWorld* fx = owner->fx;
-    UnkAnimationComponent* animation = owner->animation;
+    UnkActor* owner = self->owner;
+    UnkWorld* fx = static_cast<UnkWorld*>(owner->field_0x280);
+    UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(owner->field_0x220);
     if (fx && animation) {
         UnkTrackQuery query = {CCharClassTryToLaunchBlockableAttackWarningTrack::refl_GetClass(), nullptr, -1.0f};
         fn_710117b08c(animation, &query);

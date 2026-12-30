@@ -213,15 +213,9 @@ struct UnkBurstBeamFx_ovb0135 {
     bool active;  // 0x121
 };
 
-struct UnkBurstAimOwner_ovb0135 {
-    u8 pad_0x0[0x228];
-    UnkEntity* entity;  // 0x228
-    u8 pad_0x230[0x50];
-    UnkObject* model;  // 0x280
-};
 struct UnkBurstAim_ovb0135 {
     u8 pad_0x0[0x8];
-    UnkBurstAimOwner_ovb0135* owner;  // 0x8
+    UnkActor* owner;  // 0x8
 };
 struct UnkBurstAimPoint_ovb0135 {
     u8 pad_0x0[0x14];
@@ -232,8 +226,8 @@ struct UnkBurstAimPoint_ovb0135 {
 // depth, turned a quarter turn past the node's x axis (its transform from fn_71011735e8 with the id
 // table's id at +0xd58).
 void fn_710042995c(UnkBurstAim_ovb0135* self, const UnkBurstAimPoint_ovb0135* point) {
-    UnkObject* model = self->owner->model;
-    UnkEntity* entity = self->owner->entity;
+    UnkObject* model = static_cast<UnkObject*>(self->owner->field_0x280);
+    UnkEntity* entity = static_cast<UnkEntity*>(self->owner->field_0x228);
     if (!model || !entity)
         return;
     base::math::Matrix44 m = {};

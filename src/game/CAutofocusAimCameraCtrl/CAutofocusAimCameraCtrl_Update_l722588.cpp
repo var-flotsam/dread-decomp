@@ -19,6 +19,7 @@
 #include "types.h"
 #include "game/CAutofocusAimCameraCtrlTunable.h"
 #include "game/CCameraComponent.h"
+#include "game/UnkActor.h"
 #include "reflected/CCameraComponent.h"
 
 using base::math::CVector2D;
@@ -92,24 +93,11 @@ struct UnkAimCamera_l722588 {
 static_assert(__builtin_offsetof(UnkAimCamera_l722588, metroid) == 0x228, "layout");
 static_assert(__builtin_offsetof(UnkAimCamera_l722588, last_distance) == 0x238, "layout");
 
-struct UnkAimPlayer_l722588 {
-    u8 pad_0x0[0x38];
-    u8 transform[0xc];  // 0x38
-    f32 x;  // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-    u8 pad_0x68[0x248];
-    void* animation;  // 0x2b0
-};
-static_assert(__builtin_offsetof(UnkAimPlayer_l722588, animation) == 0x2b0, "layout");
-
-static inline CVector3D Position(UnkAimPlayer_l722588* player) {
+static inline CVector3D Position(UnkActor* player) {
     CVector3D v;
-    v.x = player->x;
-    v.y = player->y;
-    v.z = player->z;
+    v.x = player->field_0x44;
+    v.y = player->field_0x54;
+    v.z = player->field_0x64;
     return v;
 }
 
@@ -132,8 +120,8 @@ inline f32 Blend(f32 from, f32 to, f32 t) {
 
 static inline f32 ToRadians(f32 degrees) { return (f32)(degrees * 3.141592653589793 / 180.0); }
 
-static inline CVector3D Facing(UnkAimPlayer_l722588* player) {
-    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(player->transform));
+static inline CVector3D Facing(UnkActor* player) {
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(player->field_0x38));
     CVector3D v;
     v.x = m.m[2];
     v.y = m.m[6];
@@ -145,7 +133,7 @@ void fn_7100722588(UnkAimCamera_l722588* self, bool flag, f32 dt) {
     if (!self->holder || !self->holder->view)
         return;
     fn_71010edff0(self, flag);
-    auto* player = reinterpret_cast<UnkAimPlayer_l722588*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player || !self->metroid)
         return;
     UnkMetroidCamera_l722588* camera = self->metroid->camera;
@@ -158,17 +146,17 @@ void fn_7100722588(UnkAimCamera_l722588* self, bool flag, f32 dt) {
     camera->vf_0x48(true, 0.0f);
 
     const auto* tunable = reinterpret_cast<const UnkAutofocusTunable_l722588*>(&g_tunable_autofocus_aim_camera_ctrl);
-    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(player->transform));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(player->field_0x38));
     f32 facing = m.m[2];
     CVector3D column = Facing(player);
-    if (player->animation)
-        fn_710034f54c(player->animation, 0x7fffffff, reinterpret_cast<UnkBeamVec_ovb0138*>(&column));
+    if (player->field_0x2b0)
+        fn_710034f54c(player->field_0x2b0, 0x7fffffff, reinterpret_cast<UnkBeamVec_ovb0138*>(&column));
 
     CVector2D target;
     Project(&target, Position(player));
-    if (player->animation) {
+    if (player->field_0x2b0) {
         if (self->field_0x1d8 < 0.6f)
-            self->lead = fn_7100345464(static_cast<UnkAimCtrl_l3525a4*>(player->animation), false);
+            self->lead = fn_7100345464(static_cast<UnkAimCtrl_l3525a4*>(player->field_0x2b0), false);
         CVector2D lead;
         Project(&lead, Facing(player));
         target = lead * self->lead + target;

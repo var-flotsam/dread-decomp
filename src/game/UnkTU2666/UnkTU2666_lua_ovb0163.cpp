@@ -431,18 +431,12 @@ struct UnkGunState_b0163 {
     u8 pad_0x0[0x134];
     s32 field_0x134;
 };
-struct UnkPlayerView_b0163 {
-    u8 pad_0x0[0x2a8];
-    UnkGunState_b0163* field_0x2a8;
-    void* field_0x2b0;
-};
-
 namespace lua_bind {
 s32 OnMeleeTutorial(lua_State* L) {
     const char* name;
     if (!fn_71010c0270(L, "s", &name))
         return 0;
-    UnkPlayerView_b0163* player = reinterpret_cast<UnkPlayerView_b0163*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (player) {
         void* body = player->field_0x2b0;
         if (body) {
@@ -453,7 +447,7 @@ s32 OnMeleeTutorial(lua_State* L) {
             }
             if (holder && holder->field_0x40 && holder->field_0x40->field_0x10)
                 fn_7100352b14(body, holder->field_0x40->field_0x10, 0);
-            if (UnkGunState_b0163* gun = player->field_0x2a8) {
+            if (UnkGunState_b0163* gun = static_cast<UnkGunState_b0163*>(player->field_0x2a8)) {
                 if (gun->field_0x134 != 2)
                     fn_710083e250(reinterpret_cast<UnkGun_ovb0091*>(gun), 0.8f, false);
             }

@@ -23,6 +23,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkTypedValue.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -31,19 +32,10 @@ struct UnkWeakTarget;
 
 __attribute__((visibility("hidden"))) extern const u64 g_unk_710164b1a0;
 
-struct UnkPowerBombDieOwner_l8e3a28 {
-    u8 pad_0x0[0x220];
-    void* animation;  // 0x220
-    u8 pad_0x228[0x2a0 - 0x228];
-    UnkPowerBombColliders_ovb0127* colliders;  // 0x2a0
-    u8 pad_0x2a8[0x2e8 - 0x2a8];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
 struct UnkPowerBombBlockLifeDie_l8e3a28 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkPowerBombDieOwner_l8e3a28* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x250 - 0x38];
     UnkStrIdTable properties;  // 0x250
 };
@@ -65,7 +57,8 @@ void fn_71008e3a28(UnkPowerBombBlockLifeDie_l8e3a28* self, u32 kind, UnkHitInfo_
     if (void* target = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner)))
         fn_71009c0f1c(target, g_unk_7172732638.data->Key());
 
-    if (UnkPowerBombColliders_ovb0127* colliders = self->owner->colliders) {
+    if (UnkPowerBombColliders_ovb0127* colliders =
+            reinterpret_cast<UnkPowerBombColliders_ovb0127*>(self->owner->field_0x2a0)) {
         for (u32 i = 0; i < colliders->count; ++i) {
             UnkPowerBombCollider_ovb0127* collider = fn_710086420c(colliders, i);
             UnkPowerBombNameEntry_ovb0127* const& name = collider->name;
@@ -100,8 +93,8 @@ void fn_71008e3a28(UnkPowerBombBlockLifeDie_l8e3a28* self, u32 kind, UnkHitInfo_
     }
 
     // Play the break on the owner's timeline and animation; break the model's parts when neither plays it.
-    UnkTimelineComponent* timeline = self->owner->timeline;
-    void* animation = self->owner->animation;
+    UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8);
+    void* animation = self->owner->field_0x220;
     bool played = false;
     if (timeline || animation) {
         if (timeline) {

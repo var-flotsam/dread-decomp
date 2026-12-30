@@ -7,6 +7,7 @@
 #include "base/math/Vector3.h"
 #include "game/CAbilitySpeedBooster.h"
 #include "game/CFXComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkSlomoFlags.h"
 #include "game/UnkTU134.h"
@@ -34,11 +35,6 @@ struct UnkFxName_l946d58 {
     u64 hash;  // 0x30
 };
 
-struct UnkFxOwner_l946d58 {
-    u8 pad_0x0[0x280];
-    UnkRinkaControl_ruc* effects;  // 0x280
-};
-
 struct UnkBody_l946d58 {
     u8 pad_0x0[0x10];
     void* field_0x10;
@@ -46,7 +42,7 @@ struct UnkBody_l946d58 {
 
 struct UnkBoostBall_l946d58 {
     u8 pad_0x0[0x30];
-    UnkFxOwner_l946d58* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0xf9 - 0x38];
     bool field_0xf9;
     u8 pad_0xfa[0x128 - 0xfa];
@@ -147,7 +143,8 @@ static inline bool ShowBoostFx(UnkBoostBall_l946d58* self) {
 static inline void HideBoostFx(UnkBoostBall_l946d58* self) {
     if (self->showing) {
         if (self->fx)
-            fn_710114ffb8(self->owner->effects, self->fx_name->hash, false, false);
+            fn_710114ffb8(static_cast<UnkRinkaControl_ruc*>(self->owner->field_0x280), self->fx_name->hash, false,
+                          false);
         self->showing = false;
     }
 }

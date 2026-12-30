@@ -42,14 +42,9 @@ extern CFilePathStrId g_unk_71726e2088 __attribute__((visibility("hidden")));
 
 // The component as src/game/CEmmyAIComponent/CEmmyAIComponent_Relax_b59.cpp has it.
 struct UnkActorTarget;
-struct UnkEmmyRelaxOwner_b59 {
-    u8 pad_0x0[0x220];
-    UnkActorTarget* field_0x220;
-};
-
 struct UnkEmmyRelaxAI_b59 {
     u8 pad_0x0[0x30];
-    UnkEmmyRelaxOwner_b59* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x1260 - 0x38];
     CBlackboard blackboard;
     u8 pad_after[0x14b40 - 0x1260 - sizeof(CBlackboard)];
@@ -173,7 +168,7 @@ static inline void Remember(UnkEmmyRelaxAI_b59* self, UnkNotice_l552324& notice)
 
 void fn_7100552324(UnkEmmyRelaxAI_b59* self) {
     UnkNotice_l552324& notice = reinterpret_cast<UnkNotice_l552324&>(self->field_0x14b40);
-    fn_710114fe8c(static_cast<UnkWorld*>(reinterpret_cast<UnkActor*>(self->owner)->field_0x280), 0xb0e46785072be2e2ULL,
+    fn_710114fe8c(static_cast<UnkWorld*>(self->owner->field_0x280), 0xb0e46785072be2e2ULL,
                   0, 0);
 
     if ((fn_710054ad2c(reinterpret_cast<UnkEmmyAIView*>(self)) ||

@@ -7,20 +7,16 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBigkranXAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::reflection::CClass;
 
-struct UnkMagmaRainActor_b49 {
-    u8 pad_0x0[0x240];
-    base::reflection::ReflectedObject* ai;
-};
-
 struct UnkMagmaRainAttack_b49 {
     void** vtable;
-    UnkMagmaRainActor_b49* actor;
+    UnkActor* actor;
     u8 pad_0x10[0x20];
     void* target;
     u8 link[0x18];
@@ -40,7 +36,8 @@ void CBigkranXMagmaRainAttack_Reset(UnkMagmaRainAttack_b49* self) {
     }
 done:
     if (self->actor) {
-        if (base::reflection::ReflectedObject* ai = self->actor->ai) {
+        if (base::reflection::ReflectedObject* ai =
+                static_cast<base::reflection::ReflectedObject*>(self->actor->field_0x240)) {
             if (fn_710009d50c(ai->refl_GetDynamicClass(), fn_71003f4454()))
                 fn_71003f4f0c(reinterpret_cast<UnkMagmaRainAI_b49*>(ai), 0);
         }

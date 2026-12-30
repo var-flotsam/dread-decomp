@@ -9,6 +9,7 @@
 #include "game/CCharClassEventScenarioComponent.h"
 #include "game/CInputComponent.h"
 #include "game/CTeleporterUsableComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU2553.h"
@@ -17,11 +18,6 @@
 
 struct UnkPlayer;
 struct UnkInputComponent;
-
-struct UnkTeleporterPlayer_b57 {
-    u8 pad_0x0[0x1d8];
-    UnkInputComponent* input;
-};
 
 struct UnkTeleporterUsable_b57 {
     u8 pad_0x0[0x30];
@@ -39,9 +35,9 @@ void fn_7100a8f594(UnkTeleporterUsable_b57* self) {
         if (UnkWeakTarget* target = fn_71007e4924(self->actor))
             UnkSpitSend(target, GameManagerIdTable().field_0xb10.data->Key(), 0xf4061ff25a2163d6);
     }
-    UnkTeleporterPlayer_b57* player = reinterpret_cast<UnkTeleporterPlayer_b57*>(fn_7100dec788(g_unk_7101d47310));
-    if (player && player->input)
-        fn_7100872460(player->input, false, false, g_unk_71727519c0);
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (player && player->field_0x1d8)
+        fn_7100872460(static_cast<UnkInputComponent*>(player->field_0x1d8), false, false, g_unk_71727519c0);
 }
 
 bool fn_7100a8eff8(UnkTeleporterUsable_b57* self, const s32* event) {

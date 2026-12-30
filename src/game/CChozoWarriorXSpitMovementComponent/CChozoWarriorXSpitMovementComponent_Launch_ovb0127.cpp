@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CProjectileMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkBox3.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkColorArg_710050f26c.h"
@@ -34,14 +35,9 @@ struct UnkSpitCollider_ovb0127 {
     UnkSpitShape_ovb0127* shape;  // 0x158
 };
 
-struct UnkSpitOwner_ovb0127 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* colliders;  // 0x2a0
-};
-
 struct UnkChozoWarriorXSpitMovement_ovb0127 {
     u8 pad_0x0[0x30];
-    UnkSpitOwner_ovb0127* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x5a0];
     UnkSceneObject* effect;  // 0x5d8
 };
@@ -50,7 +46,7 @@ void fn_710049069c(UnkChozoWarriorXSpitMovement_ovb0127* self) {
     fn_7100ac3880(reinterpret_cast<UnkSelf*>(self));
     if (self->effect)
         return;
-    UnkCollisionContainer* colliders = self->owner->colliders;
+    UnkCollisionContainer* colliders = self->owner->field_0x2a0;
     if (!colliders)
         return;
     auto* collider = reinterpret_cast<UnkSpitCollider_ovb0127*>(fn_71008640a4(colliders, &g_unk_71726cfd30));

@@ -50,16 +50,9 @@ struct UnkSteamJetLink_l89a7c0 {
     }
 };
 
-struct UnkSteamJetOwner_l89a7c0 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* collision;  // 0x2a0
-    u8 pad_0x2a8[0x40];
-    UnkTimelineComponent* timeline;  // 0x2e8
-};
-
 struct UnkSteamJetComponent_l89a7c0 {
     u8 pad_0x0[0x30];
-    UnkSteamJetOwner_l89a7c0* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0xbc];
     bool field_0xf4;
     u8 pad_0xf5[0xa3];
@@ -71,12 +64,12 @@ bool fn_710089a7c0(UnkSteamJetComponent_l89a7c0* self, UnkActor* unused, UnkStea
     u32 flags = message->flags;
     if (!(flags & 0x80) || !(flags & 0xe) || self->field_0xf4)
         return false;
-    fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_710164af20, false);
-    if (UnkTimelineComponent* timeline = self->owner->timeline)
+    fn_7100d7c828(self->owner, &g_unk_710164af20, false);
+    if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8))
         self->link.Attach(timeline);
     if (auto* node = static_cast<UnkSteamJetNode_l89a7c0*>(fn_710035379c(self->owner)))
         node->field_0x3d = 0;
-    if (UnkCollisionContainer* collision = self->owner->collision) {
+    if (UnkCollisionContainer* collision = self->owner->field_0x2a0) {
         UnkCollisionNode_ovb0107* object;
         {
             CStrId name("collision", true);

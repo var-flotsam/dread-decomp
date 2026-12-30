@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
 #include "game/CBossAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkStruct_71007142e8.h"
 #include "game/UnkTU1141.h"
@@ -15,11 +16,6 @@ struct UnkStruct_7101176ea8;
 // The motion fn_71007142e8 initialises: the time it ends on at +0x2c.
 struct UnkMotionTracks;
 
-struct UnkQuetzoaOwner_l64a058 {
-    u8 pad_0x0[0x220];
-    UnkStruct_7101176ea8* actions;  // 0x220
-};
-
 // The ends of the two timelines' motions.
 struct UnkQuetzoaMotionEnds_l64a058 {
     f32 first;
@@ -28,7 +24,7 @@ struct UnkQuetzoaMotionEnds_l64a058 {
 
 struct UnkQuetzoaAI_l64a058 {
     u8 pad_0x0[0x30];
-    UnkQuetzoaOwner_l64a058* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14aec - 0x38];
     UnkQuetzoaMotionEnds_l64a058 ends;  // 0x14aec
 };
@@ -49,9 +45,9 @@ static inline bool MotionEnd(UnkStruct_7101176ea8* actions, u64 key, f32* out) {
 
 void fn_710064a058(UnkQuetzoaAI_l64a058* self) {
     fn_71003ac9ec(reinterpret_cast<UnkBossColorAI_l3ac9ec*>(self));
-    if (!self->owner->actions)
+    if (!self->owner->field_0x220)
         return;
     UnkQuetzoaMotionEnds_l64a058& ends = self->ends;
-    MotionEnd(self->owner->actions, 0x809cf8f8ffb0ef84ull, &ends.first);
-    MotionEnd(self->owner->actions, 0xa8e3580f3384f703ull, &ends.second);
+    MotionEnd(static_cast<UnkStruct_7101176ea8*>(self->owner->field_0x220), 0x809cf8f8ffb0ef84ull, &ends.first);
+    MotionEnd(static_cast<UnkStruct_7101176ea8*>(self->owner->field_0x220), 0xa8e3580f3384f703ull, &ends.second);
 }

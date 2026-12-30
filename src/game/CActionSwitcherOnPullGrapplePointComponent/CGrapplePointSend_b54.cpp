@@ -12,6 +12,7 @@
 #include "../UnkNamedSend_b54.h"
 #include "base/global/CStrId.h"
 #include "game/CPullableGrapplePointComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
@@ -21,11 +22,6 @@ void fn_710082cacc(UnkPullableGrapplePoint_b54* self, s32 state);
 
 extern const u64 g_unk_710164ac20 __attribute__((visibility("hidden")));
 
-struct UnkGrappleOwner_b54 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
-
 struct UnkGrappleIdHolder_b54 {
     u8 pad_0x0[0x80];
     base::global::StringPoolEntry* id;  // CStrId
@@ -33,7 +29,7 @@ struct UnkGrappleIdHolder_b54 {
 
 struct UnkGrapplePoint_b54 {
     u8 pad_0x0[0x30];
-    UnkGrappleOwner_b54* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x58];
     UnkGrappleIdHolder_b54* field_0x90;
     bool field_0x98;
@@ -65,7 +61,7 @@ void CActionSwitcherOnPullGrapplePointComponent_SendActionOnPullOnState1(UnkGrap
     if (void* target = self->owner->field_0x220) {
         UnkSpitSend_974c(target, StrIdHash_b54(self->field_0xa0), 0xf4061ff25a2163d6);
         fn_710082cee4(base, false);
-        fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_710164ac20, false);
+        fn_7100d7c828(self->owner, &g_unk_710164ac20, false);
     }
     fn_710082cf08(base, true);
 }

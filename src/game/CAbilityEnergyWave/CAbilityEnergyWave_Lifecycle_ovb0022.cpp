@@ -19,6 +19,7 @@
 #include "game/CInputComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkAbilityOwner_ovb22.h"
+#include "game/UnkActor.h"
 #include "game/UnkComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -51,11 +52,6 @@ struct UnkEnergyWaveFxComp_b49;
 
 bool fn_71002fdbc0(CAbilityComponent* self, bool);
 
-struct UnkEnergyWavePlayerWorld_ovb22 {
-    u8 pad_0x0[0x280];
-    UnkWorld* world;
-};
-
 struct UnkEnergyWaveFxHolder_ovb22 {
     u8 pad_0x0[0x228];
     UnkEnergyWaveFxComp_b49* comp;
@@ -82,7 +78,8 @@ void fn_71002fd944(CAbilityComponent* self) {
         fn_710094f8f0(self->Owner<UnkAbilityOwner_ovb22>()->field_0x210,
                       reinterpret_cast<UnkEnergyWaveObject_b49*>(self->current));
     fn_71002fdbc0(self, false);
-    if (UnkWorld* world = reinterpret_cast<UnkEnergyWavePlayerWorld_ovb22*>(fn_7100dec788(g_unk_7101d47310))->world)
+    if (UnkWorld* world =
+            static_cast<UnkWorld*>(reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))->field_0x280))
         fn_710115372c(world);
     if (UnkEnergyWaveFxComp_b49* comp =
             reinterpret_cast<UnkEnergyWaveFxHolder_ovb22*>(fn_7100defcd4(g_unk_7101d47310))->comp)

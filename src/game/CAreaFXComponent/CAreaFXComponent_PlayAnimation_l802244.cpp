@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkTU376.h"
 #include "types.h"
@@ -14,11 +15,6 @@ using base::global::CStrId;
 struct UnkSelf_af41;
 struct UnkStruct_7101176ea8;
 struct UnkRequest_7101176ea8;
-
-struct UnkAreaFXOwner_l802244 {
-    u8 pad_0x0[0x220];
-    UnkStruct_7101176ea8* animation;  // 0x220
-};
 
 struct UnkAreaFXClass_l802244 {
     u8 pad_0x0[0x90];
@@ -35,7 +31,7 @@ struct UnkPayload_l802244 {
 
 struct UnkAreaFX_l802244 {
     u8 pad_0x0[0x30];
-    UnkAreaFXOwner_l802244* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x3f8 - 0x38];
     UnkAreaFXClass_l802244* char_class;  // 0x3f8
     bool enabled;                        // 0x400
@@ -55,7 +51,8 @@ static inline bool CanPlay(const UnkStruct_7101176ea8* animation, bool named, co
 
 void fn_7100802244(UnkSelf_af41* component) {
     UnkAreaFX_l802244* self = reinterpret_cast<UnkAreaFX_l802244*>(component);
-    UnkStruct_7101176ea8* animation = self->owner ? self->owner->animation : nullptr;
+    UnkStruct_7101176ea8* animation =
+        self->owner ? static_cast<UnkStruct_7101176ea8*>(self->owner->field_0x220) : nullptr;
     if (!self->enabled)
         return;
     if (animation && self->char_class &&

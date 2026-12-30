@@ -5,17 +5,13 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CBehaviorTreeAIComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
-
-struct UnkWarriorSendOwner_b58 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
 
 struct UnkWarriorSend_b58 {
     void** vtable;
     u8 pad_0x8[0x28];
-    UnkWarriorSendOwner_b58* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x1499c - 0x38];
     f32 field_0x1499c;
 };

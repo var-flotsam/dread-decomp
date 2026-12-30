@@ -6,6 +6,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CPullableGrapplePointComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "types.h"
 
@@ -47,14 +48,9 @@ struct UnkAIPullDef_b50 {
     CStrId field_0x78;
 };
 
-struct UnkAIPullOwner_b50 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* collision;
-};
-
 struct UnkAIPull_b50 {
     u8 pad_0x0[0x30];
-    UnkAIPullOwner_b50* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x58];
     UnkAIPullDef_b50* def;  // 0x90
 };
@@ -62,7 +58,7 @@ struct UnkAIPull_b50 {
 bool CAIGrapplePointComponent_CheckMessageFromActiveGrappleCollider(UnkAIPull_b50* self, void* arg, UnkAIPullMessage_b50* msg) {
     if (!fn_710082cb24(self, arg, msg))
         return false;
-    UnkCollisionContainer* collision = self->owner->collision;
+    UnkCollisionContainer* collision = self->owner->field_0x2a0;
     if (!collision)
         return false;
     UnkGrappleObject_b50* object =

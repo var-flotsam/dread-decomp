@@ -9,6 +9,7 @@
 #include "game/CCharClassTunnelTrapMorphballComponent.h"
 #include "game/CCollisionComponent.h"
 #include "game/CNavMeshItemComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU1730.h"
@@ -21,16 +22,9 @@ struct UnkWeakTarget;
 
 // The unit's collider names: one id (as CTunnelTrapMorphballComponent_Msg_b49a4.cpp declares it), then a pair.
 
-struct UnkTunnelTrapOwner_la43a34 {
-    u8 pad_0x0[0x220];
-    UnkStruct_7101176ea8* animation;  // 0x220
-    u8 pad_0x228[0x2a0 - 0x228];
-    UnkCollisionContainer* collisions;  // 0x2a0
-};
-
 struct UnkTunnelTrap_la43a34 {
     u8 pad_0x0[0x30];
-    UnkTunnelTrapOwner_la43a34* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x8];
     u8 field_0x40[0x8];
     u8 open;  // 0x48
@@ -60,7 +54,7 @@ void CTunnelTrapMorphballComponent_LoadFromBlackboard(UnkTunnelTrap_la43a34* sel
 start:
     self->open = CTunnelTrapMorphballComponent_GetActivated(reinterpret_cast<UnkTunnelTrap_b48*>(self));
     bool resetting = CTunnelTrapMorphballComponent_GetForcedOpened(reinterpret_cast<UnkTunnelTrap_b48*>(self));
-    UnkStruct_7101176ea8* animation = self->owner->animation;
+    UnkStruct_7101176ea8* animation = static_cast<UnkStruct_7101176ea8*>(self->owner->field_0x220);
     void* target = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner));
     if (!animation || !target)
         return;
@@ -69,9 +63,9 @@ start:
     if (resetting) {
         fn_7100a44074(reinterpret_cast<UnkTunnelTrapMorphball*>(self));
     } else if (self->open) {
-        if (UnkCollisionContainer* collisions = self->owner->collisions) {
+        if (UnkCollisionContainer* collisions = self->owner->field_0x2a0) {
             fn_710024fa0c(reinterpret_cast<UnkStruct_710024fa0c*>(collisions), true);
-            if (UnkCollisionContainer* collisions = self->owner->collisions) {
+            if (UnkCollisionContainer* collisions = self->owner->field_0x2a0) {
                 fn_71008659c4(collisions, 0x10000, 0x10, self->field_0x40);
                 SetCollider(collisions, &g_unk_717274a6e0[1], true);
                 SetCollider(collisions, &g_unk_717274a6e0[0], false);
@@ -95,7 +89,7 @@ start:
         close_mask.id = base::global::timeline::AllLayers().bits;
         CAnimationComponent_SendActionToTrack(animation, 0x6909d27d2c787fba, kind, &close_mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                       &close_mask);
-        if (UnkCollisionContainer* collisions = self->owner->collisions) {
+        if (UnkCollisionContainer* collisions = self->owner->field_0x2a0) {
             fn_71008656d8(collisions, 0x10000, 0x10, self->field_0x40);
             SetCollider(collisions, &g_unk_717274a6e0[1], false);
             SetCollider(collisions, &g_unk_717274a6e0[0], true);
@@ -105,7 +99,7 @@ start:
     }
 
     if (self->field_0xd8) {
-        if (UnkCollisionContainer* collisions = self->owner->collisions)
+        if (UnkCollisionContainer* collisions = self->owner->field_0x2a0)
             SetCollider(collisions, reinterpret_cast<const CStrId*>(&g_unk_717274a6d8), false);
     }
 }

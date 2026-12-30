@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
 #include "game/CBehaviorTreeAIComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
 
@@ -16,11 +17,6 @@ struct UnkSclawkMessage_b44a2;
 
 extern char g_unk_7172709c30[] __attribute__((visibility("hidden")));
 
-struct UnkTakumakuOwner_b50 {
-    u8 pad_0x0[0x220];
-    UnkAnimationComponent* animation;
-};
-
 struct UnkTakumakuMessage_b50 {
     u8 pad_0x0[0x8];
     bool field_0x8;
@@ -28,7 +24,7 @@ struct UnkTakumakuMessage_b50 {
 
 struct UnkTakumakuAI_b50 {
     u8 pad_0x0[0x30];
-    UnkTakumakuOwner_b50* owner;
+    UnkActor* owner;
     u8 pad_0x38[0x14750 - 0x38];
     u32 field_0x14750;
 };
@@ -36,7 +32,8 @@ struct UnkTakumakuAI_b50 {
 u32 fn_71006d4940(UnkTakumakuAI_b50* self, UnkTakumakuMessage_b50* msg) {
     u32 result = fn_710036974c(reinterpret_cast<UnkSclawkAI_b44a2*>(self),
                                reinterpret_cast<UnkSclawkMessage_b44a2*>(msg));
-    UnkAnimationComponent* animation = self->owner ? self->owner->animation : nullptr;
+    UnkAnimationComponent* animation =
+        self->owner ? static_cast<UnkAnimationComponent*>(self->owner->field_0x220) : nullptr;
     if (msg->field_0x8) {
         if (animation)
             fn_710117abfc(animation, 1, g_unk_7172709c30, 0xbb2ee0d16add63b8ull);

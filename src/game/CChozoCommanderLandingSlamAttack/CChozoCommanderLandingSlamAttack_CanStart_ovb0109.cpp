@@ -19,13 +19,6 @@ using base::reflection::ReflectedObject;
 struct UnkTakumakuComponent;
 struct UnkRequester;
 
-struct UnkSlamActor_ovb0109 {
-    u8 pad_0x0[0x220];
-    UnkTakumakuComponent* field_0x220;
-    u8 pad_0x228[0x240 - 0x228];
-    ReflectedObject* ai;  // 0x240
-};
-
 struct UnkSlamTargetState_ovb0109 {
     u8 pad_0x0[0x3a8];
     bool field_0x3a8;
@@ -40,21 +33,21 @@ struct UnkSlamTarget_ovb0109 {
 
 struct UnkSlamAttack_ovb0109 {
     u8 pad_0x0[8];
-    UnkSlamActor_ovb0109* actor;
+    UnkActor* actor;
 };
 
 bool CChozoCommanderLandingSlamAttack_CanStart(UnkSlamAttack_ovb0109* self, void* request, u32 flag) {
     bool ok = fn_7100424b50(reinterpret_cast<UnkRequester*>(self), request, flag);
     auto* target = reinterpret_cast<UnkSlamTarget_ovb0109*>(
-        fn_7100d7c990(reinterpret_cast<UnkActor*>(self->actor)));
+        fn_7100d7c990(self->actor));
     bool result = ok & !target;
     if (!target || !ok)
         return result;
     if (target->field_0x1f8 && !target->field_0x1f8->field_0x3a8)
         return false;
-    ReflectedObject* o = self->actor->ai;
+    ReflectedObject* o = static_cast<ReflectedObject*>(self->actor->field_0x240);
     auto* ai = reinterpret_cast<UnkCommanderAI_l42c1f0*>(
         o && fn_710009d50c(o->refl_GetDynamicClass(), fn_710044e708()) ? o : nullptr);
-    f32 x = fn_7101178e6c(self->actor->field_0x220, 4) ? ai->area[0] : ai->area[2];
+    f32 x = fn_7101178e6c(static_cast<UnkTakumakuComponent*>(self->actor->field_0x220), 4) ? ai->area[0] : ai->area[2];
     return __builtin_fabsf(target->x - x) >= 150.0f;
 }

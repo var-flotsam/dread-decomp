@@ -8,6 +8,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGameManager.h"
 #include "base/UnkCountedArray.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU2553.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -87,11 +88,6 @@ struct UnkPistonMachine_l919254 {
 };
 static_assert(sizeof(UnkPistonMachine_l919254) == 0xb0, "layout");
 
-struct UnkKraidEntity_l919254 {
-    u8 pad_0x0[0x240];
-    base::reflection::ReflectedObject* component;  // 0x240
-};
-
 struct UnkPistonMessage_l919254 {
     u32 kind;
 };
@@ -117,10 +113,9 @@ bool fn_7100919254(UnkPistonPlatform_l919254* self, const UnkPistonMessage_l9192
         u32 flags_value = g_unk_71727bebb8;
         key = g_unk_7172736a18.data->Key();
         flags = flags_value;
-        UnkKraidEntity_l919254* kraid =
-            reinterpret_cast<UnkKraidEntity_l919254*>(fn_7100debbc8(manager, &key, &flags));
+        UnkActor* kraid = reinterpret_cast<UnkActor*>(fn_7100debbc8(manager, &key, &flags));
         if (kraid) {
-            base::reflection::ReflectedObject* ai = kraid->component;
+            base::reflection::ReflectedObject* ai = static_cast<base::reflection::ReflectedObject*>(kraid->field_0x240);
             if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005fac74()))
                 fn_71005fe634(reinterpret_cast<UnkKraidAI_b57a4*>(ai));
         }

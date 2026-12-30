@@ -12,6 +12,7 @@
 #include "game/CCharClassAIComponent.h"
 #include "game/CCharClassAutclastAIComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkVec2f_A5.h"
@@ -71,16 +72,9 @@ struct UnkAutclastAISlot_l3b5a14 {
     ReflectedObject* component;  // 0x10
 };
 
-struct UnkAutclastOwner_l3b5a14 {
-    u8 pad_0x0[0x218];
-    UnkAutclastMovement_l3b5a14* movement;  // 0x218
-    u8 pad_0x220[0x20];
-    UnkAutclastAISlot_l3b5a14* ai;  // 0x240
-};
-
 struct UnkAutclastChargeAttack_l3b5a14 {
     u8 pad_0x0[0x8];
-    UnkAutclastOwner_l3b5a14* owner;  // 0x8
+    UnkActor* owner;  // 0x8
     u8 pad_0x10[0x48];
     UnkNavMesh* navmesh;  // 0x58
 };
@@ -103,7 +97,7 @@ static inline bool NextSide(UnkNavMesh* mesh, u16 cell, u8 side, bool forward, u
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_71003b5a14(CAttack* attack, s32 direction) {
     auto* self = reinterpret_cast<UnkAutclastChargeAttack_l3b5a14*>(attack);
-    UnkAutclastMovement_l3b5a14* movement = self->owner->movement;
+    UnkAutclastMovement_l3b5a14* movement = static_cast<UnkAutclastMovement_l3b5a14*>(self->owner->field_0x218);
     UnkPoint_l3b5a14 point(movement->Params()->point);
     UnkVec2f_A5 up = fn_71010c9a1c(reinterpret_cast<UnkEnemyMovement_A5*>(movement));
     u16 cell = *movement->Cell();
@@ -123,7 +117,8 @@ bool fn_71003b5a14(CAttack* attack, s32 direction) {
         {
             // The sides past the corner, while they face another way than the autclast.
             f32 turned = tunable.turned_length;
-            ReflectedObject* ai = CastTo(self->owner->ai->component, fn_7100408b2c);
+            ReflectedObject* ai =
+                CastTo(static_cast<UnkAutclastAISlot_l3b5a14*>(self->owner->field_0x240)->component, fn_7100408b2c);
             u32 flags = fn_7100413fd0(reinterpret_cast<UnkSource_7100286798*>(ai));
             u8 next_side;
             u16 next_cell;

@@ -10,6 +10,7 @@
 #include "game/CBlackboard.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActionSend.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTUProperty.h"
@@ -24,15 +25,9 @@ struct UnkInFuryOwner_l389ccc {
     CBlackboard blackboard;  // 0x1260
 };
 
-struct UnkInFuryActor_l389ccc {
-    u8 pad_0x0[0x218];
-    void* movement;                    // 0x218
-    UnkAnimationComponent* animation;  // 0x220
-};
-
 struct UnkInFuryPatrol_l389ccc {
     u8 pad_0x0[0x18];
-    UnkInFuryActor_l389ccc* actor;  // 0x18
+    UnkActor* actor;  // 0x18
     u8 pad_0x20[0x10];
     UnkInFuryOwner_l389ccc* owner;  // 0x30
     u8 pad_0x38[0x90 - 0x38];
@@ -70,9 +65,9 @@ static inline bool Both(bool a, bool b) {
 }
 
 u32 fn_7100389ccc(UnkInFuryPatrol_l389ccc* self) {
-    UnkInFuryActor_l389ccc* actor = self->actor;
-    UnkAnimationComponent* animation = actor ? actor->animation : nullptr;
-    void* movement = actor->movement;
+    UnkActor* actor = self->actor;
+    UnkAnimationComponent* animation = actor ? static_cast<UnkAnimationComponent*>(actor->field_0x220) : nullptr;
+    void* movement = actor->field_0x218;
     if ((movement && fn_71010cc3a4(movement) == 4) ||
         (animation && fn_710117b348(animation, fn_7100d2b3a8()))) {
         self->plays_anim_on_abort = false;

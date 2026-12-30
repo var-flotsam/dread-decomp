@@ -3,6 +3,7 @@
 #include "game/UnkModelData.h"
 #include "types.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU218.h"
 #include "game/UnkTimelineComponent.h"
 
@@ -15,16 +16,9 @@ struct UnkComp_7100454a0c {
     UnkModel* field_0x50;  // 0x50
 };
 
-struct UnkOwner_7100454a0c {
-    u8 pad_0x0[0x228];
-    UnkComp_7100454a0c* field_0x228;  // 0x228
-    u8 pad_0x230[0x2e8 - 0x230];
-    UnkTimelineComponent* field_0x2e8;  // 0x2e8
-};
-
 struct UnkAI_7100454a0c {
     u8 pad_0x0[0x30];
-    UnkOwner_7100454a0c* field_0x30;  // 0x30
+    UnkActor* field_0x30;  // 0x30
     u8 pad_0x38[0x1140 - 0x38];
     u32 field_0x1140;  // 0x1140
     u8 pad_0x1144[0x15cfc - 0x1144];
@@ -49,11 +43,11 @@ void fn_7100454a0c(UnkAI_7100454a0c* self, bool value) {
         return;
     if (!self->field_0x15d04 && !self->field_0x15d05 && value)
         self->field_0x15d04 = true;
-    UnkComp_7100454a0c* comp = self->field_0x30->field_0x228;
+    UnkComp_7100454a0c* comp = static_cast<UnkComp_7100454a0c*>(self->field_0x30->field_0x228);
     if (!comp)
         return;
     UnkModel* node = comp->field_0x50;
-    UnkTimelineComponent* timeline = self->field_0x30->field_0x2e8;
+    UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->field_0x30->field_0x2e8);
     if (!node)
         return;
     if (!timeline)

@@ -8,28 +8,24 @@
 #include "base/global/CStrId.h"
 #include "game/CBouncingCreaturesLaunchPattern.h"
 #include "game/CKraidAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkKraidBouncingList_b57a4.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkKraidBouncingOwner_b57a4 {
-    u8 pad_0x0[0x220];
-    void* field_0x220;
-};
-
 struct UnkKraidBouncingSet_b57a4 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual const CStrId* vf_0x18(UnkKraidBouncingOwner_b57a4* owner);
+    virtual const CStrId* vf_0x18(UnkActor* owner);
     u8 pad_0x8[0xf0];
     UnkKraidBouncingList_b57a4* field_0xf8;
 };
 
 struct UnkKraidBouncingAttack_b57a4 {
     u8 pad_0x0[0x8];
-    UnkKraidBouncingOwner_b57a4* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x20];
     UnkKraidBouncingSet_b57a4* field_0x30;
     u32 field_0x38;

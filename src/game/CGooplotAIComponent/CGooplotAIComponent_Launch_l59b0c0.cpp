@@ -9,6 +9,7 @@
 #include "game/CGooplotAIComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/CMovementComponent.h"
+#include "game/UnkActor.h"
 #include "game/behaviortree/UnkOpt_l5a5b98.h"
 #include "types.h"
 
@@ -36,16 +37,9 @@ struct UnkGooplotMovement_l59b0c0 {
     Vector3 velocity;  // 0x1d8
 };
 
-struct UnkGooplotOwner_l59b0c0 {
-    u8 pad_0x0[0x218];
-    UnkGooplotMovement_l59b0c0* movement;  // 0x218
-    void* animation;                       // 0x220
-    UnkFlagTarget* field_0x228;
-};
-
 struct UnkGooplotAI_l59b0c0 {
     u8 pad_0x0[0x30];
-    UnkGooplotOwner_l59b0c0* owner;  // 0x30
+    UnkActor* owner;  // 0x30
     u8 pad_0x38[0x146cc - 0x38];
     Vector3 velocity;  // 0x146cc
     u8 pad_0x146d8[0x14870 - 0x146d8];
@@ -61,7 +55,7 @@ static inline f32 Sign_l59b0c0(f32 v) {
 }
 
 void fn_710059b0c0(UnkGooplotAI_l59b0c0* self, const CVector3D* dir, bool keepVertical, bool vertical) {
-    UnkGooplotMovement_l59b0c0* movement = self->owner->movement;
+    UnkGooplotMovement_l59b0c0* movement = static_cast<UnkGooplotMovement_l59b0c0*>(self->owner->field_0x218);
     self->velocity = movement->velocity;
     const f32 speed = g_unk_7101a4d0c0;
     self->velocity.x = speed * Sign_l59b0c0(dir->x);
@@ -85,7 +79,7 @@ void fn_710059b0c0(UnkGooplotAI_l59b0c0* self, const CVector3D* dir, bool keepVe
     params.kind = 2;
     fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(movement), &params, 1);
 
-    void* animation = self->owner->animation;
+    void* animation = self->owner->field_0x220;
     const bool raised = self->field_0x14870;
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 2;
@@ -95,7 +89,7 @@ void fn_710059b0c0(UnkGooplotAI_l59b0c0* self, const CVector3D* dir, bool keepVe
     CAnimationComponent_SendActionToTrack(animation, action, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                                           &g_anim_time_ref_start, &mask);
 
-    if (UnkFlagTarget* model = self->owner->field_0x228) {
+    if (UnkFlagTarget* model = static_cast<UnkFlagTarget*>(self->owner->field_0x228)) {
         fn_7101172764(model, g_unk_710164a040);
         fn_7101172780(model, g_unk_710164a048);
     }

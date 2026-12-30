@@ -7,6 +7,7 @@
 #include "types.h"
 
 #include "../../game_s7/UnkIter.h"
+#include "game/UnkActor.h"
 
 struct UnkEntryObject_ldcbf64 {
     virtual void vf_0x0();
@@ -53,11 +54,6 @@ struct UnkPlayerState_ldcbf64 {
     f32 value;  // 0x54
 };
 
-struct UnkPlayerView_ldcbf64 {
-    u8 pad_0x0[0x1b8];
-    UnkPlayerState_ldcbf64* state;  // 0x1b8
-};
-
 struct UnkSurvivalConfiguration_ldcbf64 {
     u8 pad_0x0[0xba];
     bool field_0xba;
@@ -102,9 +98,9 @@ void fn_7100dcbf64(UnkSurvivalConfiguration_ldcbf64* self, u32 stage, f32* damag
     }
     const UnkRamp_ldcbf64& ramp = self->RampBefore(stage);
     f32 current = ramp.start;
-    UnkPlayerView_ldcbf64* player = reinterpret_cast<UnkPlayerView_ldcbf64*>(fn_7100dec788(g_unk_7101d47310));
-    if (player && player->state)
-        current = player->state->value;
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
+    if (player && player->field_0x1b8)
+        current = static_cast<UnkPlayerState_ldcbf64*>(player->field_0x1b8)->value;
     f32 lost = ramp.start - current;
     f32 left = *life - lost;
     *damage = left > 1.0f ? left : 1.0f;

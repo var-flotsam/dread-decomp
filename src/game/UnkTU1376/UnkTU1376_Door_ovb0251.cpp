@@ -29,6 +29,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CScenario.h"
+#include "game/UnkActor.h"
 #include "game/UnkBreakablePart.h"
 #include "game/UnkDoorGfx_b0251.h"
 #include "game/UnkDoorHolder_b0251.h"
@@ -278,17 +279,6 @@ struct UnkDoorShape_b0251 {
     }
 };
 
-struct UnkDoorPlayer_b0251 {
-    u8 pad_0x0[0x44];
-    f32 x;
-    u8 pad_0x48[0xc];
-    f32 y;
-    u8 pad_0x58[0xc];
-    f32 z;
-    u8 pad_0x68[0x200 - 0x68];
-    UnkFlagged* movement;
-};
-
 struct UnkDoorRange_b0251 {
     u8 pad_0x0[0x698];
     base::math::CVector3D field_0x698;
@@ -298,23 +288,24 @@ struct UnkDoorRange_b0251 {
 
 bool IsPlayerOutsideDoorBounds(UnkDoorLife* door) {
     UnkDoorRange_b0251* self = reinterpret_cast<UnkDoorRange_b0251*>(door);
-    UnkDoorPlayer_b0251* player = reinterpret_cast<UnkDoorPlayer_b0251*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return false;
     base::math::CVector2D door_pos;
     fn_710007b430(&door_pos, &self->field_0x698);
     base::math::CVector2D player_pos;
-    f32 px = player->x;
-    f32 py = player->y;
-    f32 pz = player->z;
+    f32 px = player->field_0x44;
+    f32 py = player->field_0x54;
+    f32 pz = player->field_0x64;
     base::math::CVector3D p3 = {px, py, pz};
     fn_710007b430(&player_pos, &p3);
     f32 dy = fabsf(door_pos.y - player_pos.y);
     f32 dx = fabsf(door_pos.x - player_pos.x);
     f32 hx = self->field_0x6a4 * 0.5f;
     f32 hy = self->field_0x6a8 * 0.5f;
-    if (player->movement) {
-        if (UnkDoorShape_b0251* shape = reinterpret_cast<UnkDoorShape_b0251*>(fn_7100976588(player->movement))) {
+    if (player->field_0x200) {
+        if (UnkDoorShape_b0251* shape = reinterpret_cast<UnkDoorShape_b0251*>(
+                fn_7100976588(reinterpret_cast<UnkFlagged*>(player->field_0x200)))) {
             if (shape->dirty)
                 shape->Update();
             hx += (shape->max_x - shape->min_x) * 0.5f + 1.0f;

@@ -9,6 +9,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharClassAttackComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkTU1370.h"
 #include "types.h"
 
@@ -30,14 +31,9 @@ struct UnkPoisonFlyAI_A3_b72 {
     ReflectedObject* char_class;  // 0x1610
 };
 
-struct UnkPoisonFlyOwner_A3_b72 {
-    u8 pad_0x0[0x240];
-    ReflectedObject* ai;  // 0x240
-};
-
 struct UnkPoisonFlyDive_A3_b72 {
     u8 pad_0x0[0x8];
-    UnkPoisonFlyOwner_A3_b72* owner;  // 0x8
+    UnkActor* owner;  // 0x8
 };
 
 struct UnkPoisonFlyRequest_A3_b72 {
@@ -52,7 +48,7 @@ static inline const f32* TunableValue_A3_b72(u32 offset) {
 }
 
 void fn_71006331ec(UnkPoisonFlyDive_A3_b72* self, void* unused, UnkPoisonFlyRequest_A3_b72* request) {
-    ReflectedObject* ai = self->owner->ai;
+    ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     UnkPoisonFlyAI_A3_b72* cast =
         fn_710009d50c(ai->refl_GetDynamicClass(), fn_7100638be0()) ? reinterpret_cast<UnkPoisonFlyAI_A3_b72*>(ai) : nullptr;
     ReflectedObject* klass = cast->char_class;

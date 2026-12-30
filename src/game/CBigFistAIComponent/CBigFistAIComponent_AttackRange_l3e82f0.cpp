@@ -4,6 +4,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAttackComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 struct UnkAttackObj {
@@ -12,12 +13,6 @@ struct UnkAttackObj {
     u8 field_0x58;
 };
 
-struct UnkAttackOwner_l3e82f0 {
-    u8 pad_0x00[0x218];
-    void* pMovement;  // 0x218
-    u8 pad_0x220[0x58];
-    void* pAttackComp;  // 0x278
-};
 struct UnkAttackComp {
     u8 pad_0x00[0x1a0];
     UnkAttackObj* pAttack;  // 0x1a0
@@ -25,23 +20,23 @@ struct UnkAttackComp {
 
 struct UnkBigFist {
     u8 pad_0x00[0x30];
-    UnkAttackOwner_l3e82f0* pOwner;  // 0x30
+    UnkActor* pOwner;  // 0x30
     u8 pad_0x38[0x14a28 - 0x38];
     u8 field_0x14a28;
 };
 
 f32 fn_71003e82f0(UnkBigFist* self) {
-    void* comp = self->pOwner->pAttackComp;
+    void* comp = self->pOwner->field_0x278;
     if (comp && fn_7101136308(comp)) {
-        UnkAttackObj* attack = static_cast<UnkAttackComp*>(self->pOwner->pAttackComp)->pAttack;
+        UnkAttackObj* attack = reinterpret_cast<UnkAttackComp*>(self->pOwner->field_0x278)->pAttack;
         if (attack && fn_710009d50c(attack->vf_0x0(), fn_71003e05e0()) && attack->field_0x58)
             return 1.5f;
         return -1.0f;
     }
     if (!self->field_0x14a28)
         return -1.0f;
-    if (self->pOwner->pMovement) {
-        fn_71010cab0c(self->pOwner->pMovement);
+    if (self->pOwner->field_0x218) {
+        fn_71010cab0c(self->pOwner->field_0x218);
         f32 r = 1.5f;
 #if defined(__aarch64__)
         // keeps the 1.5 constant from being hoisted above the call, as the original does

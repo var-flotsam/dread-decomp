@@ -10,6 +10,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CFrozenComponent.h"
 #include "game/CMovementComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 #include <float.h>
@@ -36,19 +37,9 @@ struct UnkHold_970f2c {
     u32 kind;  // 0x70
 };
 
-struct UnkMoveOwner_970f2c {
-    u8 pad_0x0[0x1b8];
-    UnkHold_970f2c* hold;  // 0x1b8
-    u8 pad_0x1c0[0x60];
-    UnkStruct_7101176ea8* animation;  // 0x220
-    u8 pad_0x228[0xa0];
-    void* frozen;  // 0x2c8
-};
-static_assert(__builtin_offsetof(UnkMoveOwner_970f2c, frozen) == 0x2c8, "UnkMoveOwner_970f2c layout");
-
 struct UnkMover_970f2c {
     u8 pad_0x0[0x30];
-    UnkMoveOwner_970f2c* owner;    // 0x30
+    UnkActor* owner;    // 0x30
     UnkMovement_970f2c* movement;  // 0x38
     u8 pad_0x40[0x60];
     f32 max_speed;     // 0xa0
@@ -88,7 +79,7 @@ inline bool IsNearPoint_970f2c(const A& a, const B& b, f32 tolerance) {
 }
 
 void fn_7100970f2c(UnkMover_970f2c* self, UnkMoveState_970f2c* state, void* out) {
-    if (self->owner->animation) {
+    if (self->owner->field_0x220) {
         ActionInsertRequest request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                     base::global::timeline::AllLayers().bits);
         UnkMovement_970f2c* movement = self->movement;
@@ -110,13 +101,13 @@ void fn_7100970f2c(UnkMover_970f2c* self, UnkMoveState_970f2c* state, void* out)
                 state->velocity = zero;
                 state->motion = zero;
             } else {
-                UnkMoveOwner_970f2c* owner = self->owner;
-                bool held = owner->hold && owner->hold->kind == 2;
-                bool frozen = owner->frozen && fn_71007f9f20(owner->frozen);
+                UnkActor* owner = self->owner;
+                bool held = owner->field_0x1b8 && static_cast<UnkHold_970f2c*>(owner->field_0x1b8)->kind == 2;
+                bool frozen = owner->field_0x2c8 && fn_71007f9f20(owner->field_0x2c8);
                 if (!held && !frozen &&
                     CAnimationComponent_SendActionRequestRecordToTrack(
-                        self->owner->animation, reinterpret_cast<const UnkRequest_7101176ea8*>(&request),
-                        kEmptyKey)) {
+                        static_cast<UnkStruct_7101176ea8*>(self->owner->field_0x220),
+                        reinterpret_cast<const UnkRequest_7101176ea8*>(&request), kEmptyKey)) {
                     state->motion = zero;
                     state->velocity = zero;
                     fn_71010d1e88(reinterpret_cast<UnkMovement3_ovb0048*>(self->movement), state->block_0xb8,

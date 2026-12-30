@@ -33,36 +33,17 @@ struct UnkWallClimbLife_l48cde0 {
     f32 life;  // 0x54
 };
 
-struct UnkWallClimbOwner_l48cde0 {
-    u8 pad_0x0[0x38];
-    u8 transform[0xc];  // 0x38
-    f32 x;              // 0x44
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-    u8 pad_0x68[0x168];
-    UnkWallClimbLife_l48cde0* life;  // 0x1d0
-    u8 pad_0x1d8[0x68];
-    UnkGlaiveAI_A2_b70* ai;  // 0x240
-};
-static_assert(__builtin_offsetof(UnkWallClimbOwner_l48cde0, ai) == 0x240, "layout");
-
 struct UnkWallClimbAttack_l48cde0 {
     u8 pad_0x0[0x8];
-    UnkWallClimbOwner_l48cde0* owner;  // 0x8
+    UnkActor* owner;  // 0x8
 };
 
 static inline CVector3D Pos(const UnkActor* actor) {
     return {actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 
-static inline CVector3D Pos(const UnkWallClimbOwner_l48cde0* owner) {
-    return {owner->x, owner->y, owner->z};
-}
-
-static inline const base::math::Matrix44& Matrix(UnkWallClimbOwner_l48cde0* owner) {
-    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->transform));
+static inline const base::math::Matrix44& Matrix(UnkActor* owner) {
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
 }
 
 // Counts a read of the name and gives its key.
@@ -82,10 +63,10 @@ static inline bool IsNamed(const u64* attack_name, const CRntString& wanted) {
 bool fn_710048cde0(UnkWallClimbAttack_l48cde0* self, void* arg, u32 mode) {
     if (!fn_7100493b00(static_cast<void*>(self), arg, mode))
         return false;
-    UnkWallClimbOwner_l48cde0* owner = self->owner;
-    if (owner->life && !(owner->life->life > 0.0f))
+    UnkActor* owner = self->owner;
+    if (owner->field_0x1d0 && !(static_cast<UnkWallClimbLife_l48cde0*>(owner->field_0x1d0)->life > 0.0f))
         return false;
-    UnkGlaiveAI_A2_b70* ai = owner->ai;
+    UnkGlaiveAI_A2_b70* ai = static_cast<UnkGlaiveAI_A2_b70*>(owner->field_0x240);
     if (!ai || !fn_710009d50c(ai->vf_0x0(), fn_710048db44()))
         return true;
 
@@ -105,7 +86,7 @@ bool fn_710048cde0(UnkWallClimbAttack_l48cde0* self, void* arg, u32 mode) {
         if (in_cutscene)
             return false;
     } else {
-        UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
+        UnkActor* target = fn_7100d7c990(self->owner);
         CVector3D d = Pos(target) - Pos(self->owner);
         f32 length = Length(d);
         if (!target)
