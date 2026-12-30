@@ -1,23 +1,11 @@
 // Assignment operator of a record of two string ids and 16 bytes of other data (after a first word
 // that isn't copied): the first id is copied, the second is moved (the source keeps the empty id).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/global/CStrId.h"
 #include "base/global/UnkTakenStrId.h"
+#include "game/animtree/UnkAnimTreeElementDef_71002e1dc0.h"
 #include "types.h"
 
-using base::global::CStrId;
-
-struct UnkRecordBase_2e1dc0 {
-    u64 field_0x0;
-    CStrId sName;
-
-    UnkRecordBase_2e1dc0& operator=(const UnkRecordBase_2e1dc0& other) {
-        sName = other.sName;
-        return *this;
-    }
-};
-
-struct UnkRecord_2e1dc0 : UnkRecordBase_2e1dc0 {
+struct UnkRecord_2e1dc0 : UnkAnimTreeElementDef_71002e1dc0 {
     UnkTakenStrId sBone;
     s32 eSpace;
     bool bAdditive;

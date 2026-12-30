@@ -1,6 +1,7 @@
 // Unit 260 (render passes): runs a repeated two-pass filter over the targets of one slot pair, shrinking
 // the pass parameters each round.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkBlock_710014d150.h"
 #include "game/UnkTU151.h"
 #include "game/UnkTU179.h"
 #include "game/UnkTU259.h"
@@ -32,20 +33,11 @@ static_assert(__builtin_offsetof(UnkRenderOwner_l1dc3bc, pairs) == 0x3c0, "layou
 static_assert(__builtin_offsetof(UnkRenderOwner_l1dc3bc, sub_0x1cd0) == 0x1cd0, "layout");
 static_assert(__builtin_offsetof(UnkRenderOwner_l1dc3bc, sub_0x7158) == 0x7158, "layout");
 
-struct UnkViewport_l1dc3bc {
-    u64 origin;
-    u32 width;
-    u32 height;
-    f32 min_depth;
-    f32 max_depth;
-    UnkViewport_l1dc3bc() : origin(0), width(0), height(0), min_depth(0.0f), max_depth(1.0f) {}
-};
-
 u64 fn_71001dc3bc(UnkRenderOwner_l1dc3bc* self, u64 id, u32 index) {
     void* source = self->pairs[index].source;
     void* dest = self->pairs[index].dest;
-    UnkViewport_l1dc3bc viewport;
-    fn_710015c420(source, &viewport.width, &viewport.height);
+    UnkBlock_710014d150 viewport;
+    fn_710015c420(source, &viewport.field_0x8, &viewport.field_0xc);
 
     UnkSetupSub_b0237* first = &self->sub_0x10c0;
     fn_710014d150(first, &viewport, 1);
@@ -55,9 +47,9 @@ u64 fn_71001dc3bc(UnkRenderOwner_l1dc3bc* self, u64 id, u32 index) {
     fn_710014c864(second, dest, 0);
 
     UnkSetupArg_b0237 arg;
-    arg.a = viewport.origin;
-    arg.b = viewport.width;
-    arg.c = viewport.height;
+    arg.a = viewport.field_0x0;
+    arg.b = viewport.field_0x8;
+    arg.c = viewport.field_0xc;
     fn_710014d17c(first, &arg);
     UnkSetupSub_b0237* other = &self->sub_0x1cd0;
     fn_710014d17c(other, &arg);
@@ -69,7 +61,7 @@ u64 fn_71001dc3bc(UnkRenderOwner_l1dc3bc* self, u64 id, u32 index) {
 
     f32 scale = fn_71001d0a7c(self->target) * 6.0f;
     f32 depth = fn_71001d0a34(self->target) * 0.8f;
-    f32 params[4] = {half * scale / static_cast<f32>(viewport.width), 0.0f, depth, 0.0f};
+    f32 params[4] = {half * scale / static_cast<f32>(viewport.field_0x8), 0.0f, depth, 0.0f};
     fn_710014cfb4(first, 0, params);
 
     u32 rounds = index != 0 ? 3 : 1;

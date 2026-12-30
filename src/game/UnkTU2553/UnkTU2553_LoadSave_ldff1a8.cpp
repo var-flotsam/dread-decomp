@@ -18,6 +18,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkPtrList.h"
 #include "game/UnkPtrListNode.h"
+#include "game/UnkString_7100fc7c7c.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2571.h"
@@ -102,24 +103,11 @@ struct UnkDirIter_b0235 {
     UnkDirItem_b0235** node;  // 0x10
     u8 pad_0x18[8];
 };
-// A string with inline storage (0x148 bytes), returned by the iterator.
-struct UnkInlineString_b0235 {
-    // A union member: the destructor below clears and destroys it itself.
-    union {
-        CRntString str;
-    };
-    u8 storage[0x118];
-    ~UnkInlineString_b0235() {
-        CRntString_Clear(&str);
-        CRntString_Destroy(&str);
-    }
-};
-static_assert(sizeof(UnkInlineString_b0235) == 0x148, "UnkInlineString_b0235 layout");
 
 UnkDirIter_b0235 fn_7100fc7b3c(UnkSaveCommand_b0235* command);
 bool fn_7100fc7c5c(UnkDirIter_b0235* it);
 bool fn_7100fc7b78(UnkDirIter_b0235* it);
-UnkInlineString_b0235 fn_7100fc7c7c(UnkDirIter_b0235* it);
+UnkString_7100fc7c7c fn_7100fc7c7c(UnkDirIter_b0235* it);
 void fn_7100fc7d88(UnkDirIter_b0235* it, base::global::CRntFile* file);
 
 struct UnkDevicePath_ldff1a8 : UnkStrPair_0x10 {
@@ -152,7 +140,7 @@ static inline const CRntString& IdString(const CStrId& id) {
     return id.data->String();
 }
 
-static inline CRntString Concat(const CRntString& a, const UnkInlineString_b0235& b) {
+static inline CRntString Concat(const CRntString& a, const UnkString_7100fc7c7c& b) {
     return CRntString_Concat(&a, &b.str);
 }
 

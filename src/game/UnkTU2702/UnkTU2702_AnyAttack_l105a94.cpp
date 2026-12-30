@@ -2,27 +2,9 @@
 // AI's attack parameters and reports whether any of them held.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkActor.h"
-#include "game/UnkQueryNodeList.h"
-#include "game/UnkQueryRef_l696088.h"
-#include "game/UnkTU394.h"
+#include "game/UnkObject_71002c6f80.h"
 #include "game_s2/UnkRefObject.h"
 #include "types.h"
-
-// The query an attack check takes: built by fn_71002c6f80 from the actor and the parameters.
-struct UnkAttackQuery_l696088 {
-    UnkQueryRef_l696088 ref;
-    f32 field_0x8;
-    f32 field_0xc;
-    u8 pad_0x10[9];
-    bool field_0x19;
-    u8 pad_0x1a[0xe];
-    UnkQueryNodeList nodes;          // 0x28
-
-    UnkAttackQuery_l696088(UnkActor* actor, void* params) {
-        fn_71002c6f80(reinterpret_cast<UnkAttackQuery_ovb0115*>(this), actor, params);
-    }
-};
-static_assert(__builtin_offsetof(UnkAttackQuery_l696088, nodes) == 0x28, "layout");
 
 struct UnkCheckAttack_l105a94 {
     virtual void vf_0x0();
@@ -36,7 +18,7 @@ struct UnkCheckAttack_l105a94 {
     virtual void vf_0x40();
     virtual void vf_0x48();
     virtual void vf_0x50();
-    virtual bool vf_0x58(UnkAttackQuery_l696088* query, u32 mode);
+    virtual bool vf_0x58(UnkObject_71002c6f80* query, u32 mode);
 };
 
 // The attacks: a count followed directly by the pointers, on a four-byte boundary.
@@ -62,7 +44,8 @@ struct UnkCheckAI_l105a94 {
 static_assert(__builtin_offsetof(UnkCheckAI_l105a94, attacks) == 0x1618, "layout");
 
 bool fn_7101105a94(UnkCheckAI_l105a94* self) {
-    UnkAttackQuery_l696088 query(self->owner, self->params);
+    // The query an attack check takes.
+    UnkObject_71002c6f80 query(self->owner, self->params);
     bool any = false;
     for (UnkCheckAttack_l105a94** it = self->attacks.begin(); it != self->attacks.end(); ++it)
         any |= (*it)->vf_0x58(&query, self->mode);

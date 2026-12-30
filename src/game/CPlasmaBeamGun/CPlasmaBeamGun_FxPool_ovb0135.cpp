@@ -5,13 +5,14 @@
 // switched off; its bit in the in-use mask is cleared.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
+#include "base/global/CFilePathStrId.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
-#include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilitySonar.h"
 #include "game/CFXPool/CDefinition.h"
 #include "game/CPlasmaBeamGun.h"
+#include "game/UnkFxObjectPool_vf_0x10.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkPlasmaBeamGun_ovb0135.h"
 #include "game/UnkRenderManager.h"
@@ -83,11 +84,6 @@ struct UnkFxCache_ovb0135 {
     UnkFxPoolMap_ovb0135 pools;  // 0x38
 };
 
-struct UnkFxPoolVirtual_ovb0135 {
-    void** vtable;
-    void vf_0x10() { reinterpret_cast<void (*)(UnkFxPoolVirtual_ovb0135*)>(vtable[0x10 / 8])(this); }
-};
-
 template <void (*FillPool)(UnkFxObjectPool_ovb0135*, const CFilePathStrId*, u32)>
 static inline void Preload(UnkFxCache* cache, const CFilePathStrId* path, u32 count, bool add) {
     if (!fn_71011aa9d0(cache))
@@ -103,7 +99,7 @@ static inline void Preload(UnkFxCache* cache, const CFilePathStrId* path, u32 co
         fn_710104da24(pool);
         found = false;
     }
-    reinterpret_cast<UnkFxPoolVirtual_ovb0135*>(pool)->vf_0x10();
+    UnkFxObjectPool_vf_0x10(reinterpret_cast<UnkFxObjectPool*>(pool));
     if (add) {
         u32 n = pool->objects.count + count;
         count = n < 0x20 ? n : 0x20;

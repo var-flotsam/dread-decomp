@@ -1,18 +1,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkPlane_71001ba188.h"
 #include "types.h"
-
-struct UnkPlane_b0258g {
-    s32 nx;
-    s32 ny;
-    s32 nz;
-    s32 pad_0xc;
-    s64 d;
-};
-static_assert(sizeof(UnkPlane_b0258g) == 0x18, "layout");
 
 struct UnkPlaneSet_b0258g {
     u8 pad_0x0[0x1d8];
-    UnkPlane_b0258g planes[6];  // 0x1d8
+    UnkPlane_71001ba188 planes[6];  // 0x1d8
 };
 
 struct UnkBounds_b0258g {
@@ -35,7 +27,7 @@ bool fn_71001ba188(UnkPlaneSet_b0258g* self, UnkBounds_b0258g* b) {
     const s64 limit = b->limit;
     u8 plane = b->plane;
     for (u32 i = 0; i < 6; ++i) {
-        const UnkPlane_b0258g& p = self->planes[plane];
+        const UnkPlane_71001ba188& p = self->planes[plane];
         s32 dot = x * p.nx + y * p.ny + z * p.nz;
         if (p.d + dot >= limit)
             return false;

@@ -2,20 +2,12 @@
 // (the given one, else the owner's), starting from the plane that rejected it last time and remembering
 // the next one to test.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkPlane_71001ba188.h"
 #include "types.h"
-
-struct UnkPlane_l20eeb8 {
-    s32 nx;
-    s32 ny;
-    s32 nz;
-    s32 pad_0xc;
-    s64 d;
-};
-static_assert(sizeof(UnkPlane_l20eeb8) == 0x18, "layout");
 
 struct UnkPlaneSet_l20eeb8 {
     u8 pad_0x0[0x1d8];
-    UnkPlane_l20eeb8 planes[6];  // 0x1d8
+    UnkPlane_71001ba188 planes[6];  // 0x1d8
 };
 
 struct UnkPlaneOwner_l20eeb8 {
@@ -48,7 +40,7 @@ bool fn_710020eeb8(UnkPlaneTester_l20eeb8* self, UnkBounds_l20eeb8* b, UnkPlaneS
     const s64 limit = b->limit;
     u8 plane = b->plane;
     for (u32 i = 0; i < 6; ++i) {
-        const UnkPlane_l20eeb8& p = set->planes[plane];
+        const UnkPlane_71001ba188& p = set->planes[plane];
         s32 dot = x * p.nx + y * p.ny + z * p.nz;
         if (p.d + dot > limit)
             return false;

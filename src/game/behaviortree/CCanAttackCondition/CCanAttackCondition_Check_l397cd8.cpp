@@ -6,10 +6,8 @@
 #include "game/CAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/UnkQueryNodeList.h"
-#include "game/UnkQueryRef_l696088.h"
+#include "game/UnkObject_71002c6f80.h"
 #include "game/UnkTU2702.h"
-#include "game/UnkTU394.h"
 #include "types.h"
 
 #include <math.h>
@@ -17,22 +15,6 @@
 struct UnkScorpiusAI_b69a4;
 struct UnkAIAttackComponent4_ovb0050;
 struct UnkGoliathXSlamAttack_b58a3;
-
-// The query an attack check takes: built by fn_71002c6f80 from the actor and the parameters.
-struct UnkAttackQuery_l397cd8 {
-    UnkQueryRef_l696088 ref;
-    f32 field_0x8;  // the distance to the target
-    f32 field_0xc;
-    u8 pad_0x10[0x9];
-    bool field_0x19;
-    u8 pad_0x1a[0xe];
-    UnkQueryNodeList nodes;  // 0x28
-
-    UnkAttackQuery_l397cd8(UnkActor* actor, void* params) {
-        fn_71002c6f80(reinterpret_cast<UnkAttackQuery_ovb0115*>(this), actor, params);
-    }
-};
-static_assert(__builtin_offsetof(UnkAttackQuery_l397cd8, nodes) == 0x28, "layout");
 
 struct UnkAttack_l397cd8 {
     virtual void vf_0x0();
@@ -46,7 +28,7 @@ struct UnkAttack_l397cd8 {
     virtual void vf_0x40();
     virtual void vf_0x48();
     virtual void vf_0x50();
-    virtual bool vf_0x58(UnkAttackQuery_l397cd8* query, u32 mode);
+    virtual bool vf_0x58(UnkObject_71002c6f80* query, u32 mode);
 };
 
 struct UnkAttackState_l397cd8 {
@@ -66,8 +48,8 @@ struct UnkAI_l397cd8 {
     u8 pad_0x1618[0x13081];
     u8 field_0x14699;
 
-    void vf_0x6b8(UnkAttackQuery_l397cd8* query) {
-        reinterpret_cast<void (*)(UnkAI_l397cd8*, UnkAttackQuery_l397cd8*)>(vtable[0x6b8 / 8])(this, query);
+    void vf_0x6b8(UnkObject_71002c6f80* query) {
+        reinterpret_cast<void (*)(UnkAI_l397cd8*, UnkObject_71002c6f80*)>(vtable[0x6b8 / 8])(this, query);
     }
 };
 static_assert(__builtin_offsetof(UnkAI_l397cd8, field_0x1610) == 0x1610, "layout");
@@ -134,7 +116,8 @@ bool fn_7100397cd8(UnkCanAttack_l397cd8* self) {
         return false;
 
     if (attack) {
-        UnkAttackQuery_l397cd8 query(self->actor, ai->params);
+        // The query an attack check takes.
+        UnkObject_71002c6f80 query(self->actor, ai->params);
         query.field_0x19 = self->field_0x68;
         if (!self->field_0x69) {
             f32 distance;
@@ -153,7 +136,7 @@ bool fn_7100397cd8(UnkCanAttack_l397cd8* self) {
                 fn_710007b430(&flat, &diff);
                 distance = __builtin_sqrtf(flat.x * flat.x + flat.y * flat.y);
             }
-            query.field_0x8 = query.field_0xc = distance;
+            query.field_0x8 = query.field_0xc = distance;  // the distance to the target
         }
         if (ai->field_0x14699)
             ai->vf_0x6b8(&query);
@@ -162,7 +145,7 @@ bool fn_7100397cd8(UnkCanAttack_l397cd8* self) {
     } else {
         if (!self->field_0x6a)
             return false;
-        UnkAttackQuery_l397cd8 query(self->actor, ai->params);
+        UnkObject_71002c6f80 query(self->actor, ai->params);
         query.field_0x19 = self->field_0x68;
         if (!self->field_0x69) {
             f32 distance;
@@ -181,7 +164,7 @@ bool fn_7100397cd8(UnkCanAttack_l397cd8* self) {
                 fn_710007b430(&flat, &diff);
                 distance = __builtin_sqrtf(flat.x * flat.x + flat.y * flat.y);
             }
-            query.field_0x8 = query.field_0xc = distance;
+            query.field_0x8 = query.field_0xc = distance;  // the distance to the target
         }
         if (ai->field_0x14699)
             ai->vf_0x6b8(&query);

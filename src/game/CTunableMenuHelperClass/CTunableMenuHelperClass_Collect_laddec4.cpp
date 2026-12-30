@@ -16,6 +16,7 @@
 #include "base/tunable/CTunableManager.h"
 #include "base/tunable/UnkTunableRecords.h"
 #include "game/CTunableMenuHelperClass.h"
+#include "game/UnkIdString_710007eb20.h"
 #include "game/UnkTU57.h"
 #include "game/UnkTunableMenuTable.h"
 #include "game/UnkTunableReflValue.h"
@@ -50,17 +51,6 @@ static inline const CRntString& Read_laddec4(const CStrId& id) {
     ++id.data->reads;
     return id.data->String();
 }
-
-// An id as a string, destroyed as one.
-struct UnkIdText_laddec4 {
-    alignas(8) u8 storage[sizeof(CRntString)];
-
-    CRntString* Str() { return reinterpret_cast<CRntString*>(storage); }
-    explicit UnkIdText_laddec4(const CStrId& id) {
-        CRntString_ConstructFromStrId(Str(), reinterpret_cast<const UnkPooledStrId*>(&id));
-    }
-    ~UnkIdText_laddec4() { CRntString_Destroy(Str()); }
-};
 
 // The registered tunable of that name, or the end of the dictionary.
 static inline base::tunable::CTunable** FindTunable_laddec4(base::tunable::CTunableManager* manager,
@@ -130,7 +120,7 @@ void fn_7100addec4(UnkTunableMenuHelper_b0105* helper, UnkTunableMenuTable* out,
             u32 count = path->count;
             if (count != 0) {
                 const CStrId* names = path->data;
-                UnkIdText_laddec4 text(names[0]);
+                UnkIdString_710007eb20 text(names[0]);
                 // The path's names in brackets: "[a] [b]".
                 CRntString_Assign(text.Str(), Addr(CRntString_ConcatCString(
                                                  Addr(CRntString_ConcatCStringFirst("[", text.Str())), "]")));

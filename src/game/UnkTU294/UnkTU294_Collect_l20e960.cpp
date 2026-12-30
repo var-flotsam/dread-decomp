@@ -4,18 +4,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkPlane_71001ba188.h"
 #include "game/UnkSphere.h"
 #include "game/UnkTU308.h"
 #include "types.h"
-
-struct UnkPlane_l20e960 {
-    s32 nx;
-    s32 ny;
-    s32 nz;
-    s32 pad_0xc;
-    s64 d;
-};
-static_assert(sizeof(UnkPlane_l20e960) == 0x18, "layout");
 
 // A sphere's quantised bounds as the plane test reads them (UnkSphere's layout).
 struct UnkCullBounds_l20e960 {
@@ -30,7 +22,7 @@ struct UnkCullBounds_l20e960 {
 
 struct UnkPlaneSet_l20e960 {
     u8 pad_0x0[0x1d8];
-    UnkPlane_l20e960 planes[6];  // 0x1d8
+    UnkPlane_71001ba188 planes[6];  // 0x1d8
 };
 
 struct UnkPlaneOwner_l20e960 {
@@ -128,7 +120,7 @@ void fn_710020e960(UnkCuller_l20e960* self, UnkCullSource_l20e960* source, base:
                     u8 plane = node->bounds.plane;
                     bool visible = true;
                     for (u32 i = 0; i < 6; ++i) {
-                        const UnkPlane_l20e960& p = set->planes[plane];
+                        const UnkPlane_71001ba188& p = set->planes[plane];
                         s32 dot = x * p.nx + y * p.ny + z * p.nz;
                         if (p.d + dot > limit) {
                             visible = false;
