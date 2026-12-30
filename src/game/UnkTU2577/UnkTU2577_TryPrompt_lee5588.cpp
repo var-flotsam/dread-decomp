@@ -25,6 +25,7 @@
 #include "game/UnkLifeComponentSlot0x180.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2730.h"
@@ -43,13 +44,6 @@ struct UnkMagnetGloveState3;
 bool fn_710081b434(UnkGrappleComponent* self);
 bool fn_71009ae954(UnkMagnetGloveState3* self);
 ReflectedObject* fn_71008a86a8(void* owner);
-
-struct UnkSubAreaMgr_lee5588 {
-    u8 pad_0x0[0xae1];
-    bool field_0xae1;
-    u16 field_0xae2;  // the navigation cell the player stood on
-};
-static_assert(__builtin_offsetof(UnkSubAreaMgr_lee5588, field_0xae2) == 0xae2, "layout");
 
 struct UnkGameManager_lee5588 {
     u8 pad_0x0[0x4a0];
@@ -221,7 +215,7 @@ static inline bool NameContains(const CStrId& id, const char* text) {
 }
 
 void fn_7100ee5588(CSubAreaManager* manager) {
-    UnkSubAreaMgr_lee5588* self = reinterpret_cast<UnkSubAreaMgr_lee5588*>(manager);
+    UnkSubAreaMgr_b190* self = reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
     if (reinterpret_cast<UnkGameManager_lee5588*>(g_unk_7101d47310)->field_0x4a0)
         return;
     if (CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310)) {

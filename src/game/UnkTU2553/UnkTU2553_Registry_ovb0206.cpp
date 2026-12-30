@@ -54,6 +54,7 @@
 #include "game/UnkPtrList.h"
 #include "game/UnkPtrListNode.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkScenario.h"
 #include "game/UnkStepCallback.h"
 #include "game/UnkSubAreaGuiCache.h"
 #include "game/UnkTU0.h"
@@ -252,13 +253,6 @@ using UnkPoolList_deb914 = base::UnkPoolList<UnkPoolListTag_deb914, 0x8, 0x10>;
 struct UnkNameHolder_b0161 {
     CStrId id;
 };
-struct UnkEnvView_deb914 {
-    u8 pad_0x0[0x2a8];
-    u32 field_0x2a8;
-    u8 pad_0x2ac[4];
-    UnkGameManagerListNode* objects;  // 0x2b0
-};
-
 namespace base {
 template <> UnkPoolList<UnkPoolListTag_deb914, 0x8, 0x10>::UnkPoolList(u32 n, u32 unused, u32 flags, IAllocator* a);  // fn_7100de5f98
 }  // namespace base
@@ -269,10 +263,11 @@ struct UnkSecond_deb914 {
 };
 
 void* fn_7100deb914(UnkGameManager* self, const CStrId* id) {
-    UnkEnvView_deb914* env = reinterpret_cast<UnkEnvView_deb914*>(self->field_0x608);
-    UnkPoolList_deb914 list(env->field_0x2a8, 0, 5, nullptr);
-    for (UnkGameManagerListNode* node = reinterpret_cast<UnkEnvView_deb914*>(self->field_0x608)->objects; node;
-         node = node->next) {
+    UnkScenario* env = reinterpret_cast<UnkScenario*>(self->field_0x608);
+    UnkPoolList_deb914 list(*reinterpret_cast<u32*>(&env->field_0x2a0[8]), 0, 5, nullptr);
+    for (UnkGameManagerListNode* node = *reinterpret_cast<UnkGameManagerListNode**>(
+             &reinterpret_cast<UnkScenario*>(self->field_0x608)->field_0x2a0[0x10]);
+         node; node = node->next) {
         void* object = node->object;
         if (fn_7100232fcc(object)->id.data != id->data)
             continue;

@@ -8,22 +8,16 @@
 #include "game/UnkMask.h"
 #include "game/UnkStrIdKeyEqual.h"
 #include "game/UnkSubArea.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkSubAreaMgr_leed4b0 {
-    u8 pad_0x0[0x860];
-    UnkSubArea* areas;  // 0x860
-    u32 count;          // 0x868
-};
-static_assert(__builtin_offsetof(UnkSubAreaMgr_leed4b0, areas) == 0x860, "layout");
-
 void fn_7100eed4b0(void* manager, const CStrId* id, UnkMask mask, bool enable, bool instant) {
-    UnkSubAreaMgr_leed4b0* self = static_cast<UnkSubAreaMgr_leed4b0*>(manager);
-    UnkIter<UnkSubArea> first = {self->areas};
-    UnkIter<UnkSubArea> last = {self->areas + self->count};
+    UnkSubAreaMgr_b190* self = static_cast<UnkSubAreaMgr_b190*>(manager);
+    UnkIter<UnkSubArea> first = {self->field_0x860.data};
+    UnkIter<UnkSubArea> last = {self->field_0x860.data + self->field_0x860.count};
     // The sub-area with the name's key.
     UnkIter<UnkSubArea> found = std::find_if(first, last, UnkStrIdKeyEqual{id});
     if (found != last)

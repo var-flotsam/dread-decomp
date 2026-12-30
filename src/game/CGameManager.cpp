@@ -34,7 +34,7 @@
 #include "game/UnkObject_7101d4b5a0.h"
 #include "game/UnkPtrList.h"
 #include "game/UnkPtrListNode.h"
-#include "game/UnkScenario_l19fe50.h"
+#include "game/UnkScenario.h"
 #include "game/UnkStepCallback.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1645.h"
@@ -221,23 +221,6 @@ struct UnkGameManagerStr {
     const char* c_str() const { return data ? data : ""; }
 };
 
-// The script environment's name: the string id at +0x18 of the object at +0x608, seen through its
-// pooled data (the text as a CRntString at +0x10, a count of reads at +0x44; UnkIdTextData below is
-// the same view). Its text prefixes the functions fn_7100def678 calls.
-struct UnkGameManagerScriptEnv {
-    u8 pad_0x0[0x10];
-    CRntString name;
-    u8 pad_0x40[0x4];
-    // A union member: the original reloads the id's data pointer after the increment.
-    union {
-        s32 field_0x44;
-    };
-};
-struct UnkGameManagerSub_0x608Env {
-    u8 pad_0x0[0x18];
-    UnkGameManagerScriptEnv* env;
-};
-
 // A copy of `s` without its spaces.
 static inline UnkGameManagerStr StripSpaces(const UnkGameManagerStr& s) {
     char buf[0x200];
@@ -268,9 +251,9 @@ void fn_7100def678(UnkGameManager* self, const CRntString& name, const char* fmt
         return;
     UnkGameManagerStr str;
     CRntString_Assign(str.Str(), &name);
-    UnkGameManagerSub_0x608Env* owner = reinterpret_cast<UnkGameManagerSub_0x608Env*>(self->field_0x608);
-    ++owner->env->field_0x44;
-    Assign(str.Str(), Concat(CRntString_ConcatCString(&owner->env->name, "."), *StripSpaces(str).Str()));
+    UnkScenario* owner = reinterpret_cast<UnkScenario*>(self->field_0x608);
+    ++owner->sScenarioID.data->reads;
+    Assign(str.Str(), Concat(CRntString_ConcatCString(&owner->sScenarioID.data->string, "."), *StripSpaces(str).Str()));
     if (fn_71010c0bb0(g_unk_7172a01d18, str.c_str()) != 0) {
         va_list args;
         va_start(args, fmt);
@@ -633,7 +616,7 @@ void fn_7100df19c0(UnkGameManager* self) {
         CBlackboard* blackboard = &self->field_0x968;
         fn_7101048af8(blackboard);
         fn_71010472e0(&g_unk_7101d47310->field_0x968, g_unk_7172a0bc98)->data.field_0x38 = false;
-        const CStrId& env = self->field_0x608 ? reinterpret_cast<UnkScenario_l19fe50*>(self->field_0x608)->sScenarioID
+        const CStrId& env = self->field_0x608 ? reinterpret_cast<UnkScenario*>(self->field_0x608)->sScenarioID
                                                : base::global::CStrId::Empty();
         const CRntString& name = IdText(env);
         CRntString tag("[MANTAIN]");

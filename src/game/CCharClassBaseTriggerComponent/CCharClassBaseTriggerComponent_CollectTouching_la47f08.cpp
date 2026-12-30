@@ -15,6 +15,7 @@
 #include "game/UnkColliderBounds_7100a47f08.h"
 #include "game/UnkCollisionRecordView.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkScenario.h"
 #include "game/UnkScenarioContact_l7e3db8.h"
 #include "game/UnkShapeTestResult.h"
 #include "game/UnkSonarBounds_la0fbd8.h"
@@ -63,11 +64,6 @@ static_assert(__builtin_offsetof(UnkTriggerEntity_la47f08, collision) == 0x2a0, 
 struct UnkTriggerNode_la47f08 {
     UnkTriggerEntity_la47f08* entity;
     UnkTriggerNode_la47f08* next;
-};
-
-struct UnkTriggerScene_la47f08 {
-    u8 pad_0x0[0x2b0];
-    UnkTriggerNode_la47f08* entities;  // 0x2b0
 };
 
 struct UnkTrigger_la47f08 {
@@ -236,9 +232,10 @@ void fn_7100a47f08(UnkTrigger_la47f08* self, UnkTriggerOverlapList_la47f08* list
         return;
     }
 
-    auto* scene = reinterpret_cast<UnkTriggerScene_la47f08*>(g_unk_7101d47310->field_0x608);
+    auto* scene = reinterpret_cast<UnkScenario*>(g_unk_7101d47310->field_0x608);
     auto* player = reinterpret_cast<UnkTriggerEntity_la47f08*>(fn_7100dec788(g_unk_7101d47310));
-    for (UnkTriggerNode_la47f08* node = scene->entities; node; node = node->next) {
+    for (UnkTriggerNode_la47f08* node = *reinterpret_cast<UnkTriggerNode_la47f08**>(&scene->field_0x2a0[0x10]); node;
+         node = node->next) {
         if (!node->entity)
             continue;
         UnkTriggerEntity_la47f08* entity = AsEntity(node->entity);

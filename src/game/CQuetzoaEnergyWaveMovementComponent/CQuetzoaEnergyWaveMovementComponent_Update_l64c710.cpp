@@ -12,6 +12,7 @@
 #include "game/CProjectileMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkEnergyWaveTunable_l6457c4.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2577.h"
@@ -54,11 +55,6 @@ static inline bool IsSameSubArea_l64c710(const UnkEnergyWaveSubArea_l64c710* a, 
     return a->id == b->id;
 }
 
-struct UnkEnergyWaveSubAreaMgr_l64c710 {
-    u8 pad_0x0[0x3f0];
-    UnkEnergyWaveSubArea_l64c710* current;  // 0x3f0
-};
-
 struct UnkEnergyWaveMovement_l64c710 {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
@@ -82,14 +78,14 @@ static inline bool IsLifeState2_l64c710(UnkActor* owner) {
 }
 
 // The sub-area manager, created on first use.
-static inline UnkEnergyWaveSubAreaMgr_l64c710* SubAreaManager_l64c710() {
+static inline UnkSubAreaMgr_b190* SubAreaManager_l64c710() {
     UnkManager* manager = g_unk_7101d47360;
     if (!manager) {
         manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = manager;
     }
-    return reinterpret_cast<UnkEnergyWaveSubAreaMgr_l64c710*>(manager);
+    return reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 struct UnkEnergyWaveVec_l64c710 {
@@ -108,7 +104,7 @@ static inline base::math::CVector3D Position_l64c710(UnkActor* actor) {
     return {actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 
-static inline bool FindSubAreas_l64c710(UnkEnergyWaveSubAreaMgr_l64c710* manager,
+static inline bool FindSubAreas_l64c710(UnkSubAreaMgr_b190* manager,
                                  base::global::CRntVector<UnkEnergyWaveSubArea_l64c710*>* areas,
                                  const base::math::CVector3D& position) {
     base::math::CVector2D point;
@@ -153,11 +149,12 @@ void fn_710064c710(UnkEnergyWaveMovement_l64c710* self, f32 dt) {
         if (charge > tunable->time_before_electrify) {
             // Electrified only over the owner's own sub-area.
             bool found = false;
-            if (!IsLifeState2_l64c710(self->owner) && SubAreaManager_l64c710()->current) {
+            if (!IsLifeState2_l64c710(self->owner) && SubAreaManager_l64c710()->field_0x3f0) {
                 base::global::CRntVector<UnkEnergyWaveSubArea_l64c710*> areas(0xf);
                 if (FindSubAreas_l64c710(SubAreaManager_l64c710(), &areas, Position_l64c710(self->owner))) {
                     for (UnkEnergyWaveSubArea_l64c710* area : areas) {
-                        if (IsSameSubArea_l64c710(area, SubAreaManager_l64c710()->current)) {
+                        if (IsSameSubArea_l64c710(area, reinterpret_cast<UnkEnergyWaveSubArea_l64c710*>(
+                                                            SubAreaManager_l64c710()->field_0x3f0))) {
                             found = true;
                             break;
                         }

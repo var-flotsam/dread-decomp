@@ -4,22 +4,17 @@
 #include "base/global/CStrId.h"
 #include "game/UnkNamedObjectPtr_b190.h"
 #include "game/UnkNamedObject_b190.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-struct UnkSubAreaMgr_b190_eeebb0 {
-    u8 pad_0x0[0x830];
-    base::global::CRntVector<UnkNamedObjectPtr_b190> objects;  // 0x830
-};
-static_assert(__builtin_offsetof(UnkSubAreaMgr_b190_eeebb0, objects) == 0x830, "layout");
-
 void fn_7100fb4b4c(UnkNamedObject_b190* self);
 
-UnkNamedObject_b190* fn_7100eeebb0(UnkSubAreaMgr_b190_eeebb0* self, const CStrId* id) {
-    for (u32 i = 0; i < self->objects.count; ++i) {
-        UnkNamedObject_b190* o = fn_7100eee97c(&self->objects, i)->ptr;
+UnkNamedObject_b190* fn_7100eeebb0(UnkSubAreaMgr_b190* self, const CStrId* id) {
+    for (u32 i = 0; i < self->vSubareaSetups.count; ++i) {
+        UnkNamedObject_b190* o = fn_7100eee97c(&self->vSubareaSetups, i)->ptr;
         if (o->name.data == id->data)
             return o;
     }
@@ -28,6 +23,6 @@ UnkNamedObject_b190* fn_7100eeebb0(UnkSubAreaMgr_b190_eeebb0* self, const CStrId
     if (!o)
         return o;
     o->name = *id;
-    self->objects.EmplaceBack(UnkNamedObjectPtr_b190(o));
+    self->vSubareaSetups.EmplaceBack(UnkNamedObjectPtr_b190(o));
     return o;
 }

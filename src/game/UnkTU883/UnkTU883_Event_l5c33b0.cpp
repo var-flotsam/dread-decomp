@@ -15,6 +15,7 @@
 #include "game/UnkFlags_7101176ea8.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
@@ -97,23 +98,18 @@ struct UnkAiOwner_l5c33b0 {
     UnkEventSource_l5c33b0* source;  // 0x200
 };
 
-struct UnkSubAreaManager_l5c33b0 {
-    u8 pad_0x0[0xae0];
-    bool field_0xae0;
-};
-
 // Declared with these types in src/game/UnkTU883/UnkTU883_Hydrogiga_ovb0166.cpp.
 struct UnkHydrogigaAI_b0166;
 struct UnkActorWith_b0166;
 
-static inline UnkSubAreaManager_l5c33b0* SubAreaManager_l5c33b0() {
+static inline UnkSubAreaMgr_b190* SubAreaManager_l5c33b0() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
         manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
-    return static_cast<UnkSubAreaManager_l5c33b0*>(manager);
+    return static_cast<UnkSubAreaMgr_b190*>(manager);
 }
 
 static inline bool SendAction_l5c33b0(UnkAnimationComponent* animation, u64 id, u64 variant, UnkFlags_7101176ea8 flags,

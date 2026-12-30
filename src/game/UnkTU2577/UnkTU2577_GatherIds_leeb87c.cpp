@@ -11,6 +11,7 @@
 #include "game/CAISmartObjectComponent.h"
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU83.h"
 #include "game_s2/WeakHandle.h"
@@ -49,20 +50,15 @@ struct UnkIdEntry_leeb87c {
     UnkIds_leeb87c ids;  // 0x8
 };
 
-struct UnkSubAreaMgr_leeb87c {
-    u8 pad_0x0[0x888];
-    base::global::CRntVector<UnkIdEntry_leeb87c*> entries;  // 0x888
-
-    // The ids kept under `id`, or null.
-    const UnkIds_leeb87c* Find(StringPoolEntry* id) {
-        for (UnkIdEntry_leeb87c **it = entries.data, **end = entries.data + entries.count; it != end; ++it) {
-            if ((*it)->key == id)
-                return &(*it)->ids;
-        }
-        return nullptr;
+// The ids kept under `id`, or null.
+static inline const UnkIds_leeb87c* Find(UnkSubAreaMgr_b190* self, StringPoolEntry* id) {
+    UnkIdEntry_leeb87c** data = reinterpret_cast<UnkIdEntry_leeb87c**>(self->vCharclassGroups.data);
+    for (UnkIdEntry_leeb87c **it = data, **end = data + self->vCharclassGroups.count; it != end; ++it) {
+        if ((*it)->key == id)
+            return &(*it)->ids;
     }
-};
-static_assert(__builtin_offsetof(UnkSubAreaMgr_leeb87c, entries) == 0x888, "layout");
+    return nullptr;
+}
 
 // The object whose ids are gathered: the header's `key` names its first member.
 struct UnkSceneObject_leeb87c {
@@ -151,7 +147,7 @@ extern UnkEmptyIdStatics_leeb87c g_unk_71729daf20 __attribute__((visibility("hid
 
 void fn_7100eeb87c(CSubAreaManager* manager, const base::global::CStrId* key,
                    base::global::CRntVector<base::global::CStrId>* out) {
-    auto* self = reinterpret_cast<UnkSubAreaMgr_leeb87c*>(manager);
+    auto* self = reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
     auto* object = reinterpret_cast<const UnkSceneObject_leeb87c*>(key);
     auto* ids = reinterpret_cast<UnkIds_leeb87c*>(out);
     ids->Clear();
@@ -159,7 +155,7 @@ void fn_7100eeb87c(CSubAreaManager* manager, const base::global::CStrId* key,
         return;
 
     if (object->id != &g_string_pool->empty) {
-        const UnkIds_leeb87c* kept = self->Find(object->id);
+        const UnkIds_leeb87c* kept = Find(self, object->id);
         if (!kept) {
             UnkEmptyIdStatics_leeb87c& statics = g_unk_71729daf20;
             if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&statics.guard), __ATOMIC_ACQUIRE) & 1), 0)) {

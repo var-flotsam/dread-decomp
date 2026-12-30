@@ -19,6 +19,7 @@
 #include "game/UnkMask.h"
 #include "game/UnkMissionLog.h"
 #include "game/UnkMlogBlock_l4720d8.h"
+#include "game/UnkScenario.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "types.h"
@@ -41,12 +42,6 @@ struct UnkRobotSoldierDefeat_l4720d8 {
     }
 };
 static_assert(__builtin_offsetof(UnkRobotSoldierDefeat_l4720d8, timer) == 0x14b1c, "layout");
-
-// The object behind the game manager's +0x608, as the scenario name is read from it.
-struct UnkScenario_l48e708 {
-    u8 pad_0x0[0x18];
-    CStrId name;  // 0x18
-};
 
 // The manager as seen here: the set of the living soldiers.
 struct UnkRobotSoldierManager_l4720d8 {
@@ -126,11 +121,11 @@ void fn_71004720d8(UnkRobotSoldierDefeat_l4720d8* self, void* arg) {
     else
         self->field_0x147e8 = false;
 
-    if (auto* scenario = reinterpret_cast<UnkScenario_l48e708*>(g_unk_7101d47310->field_0x608)) {
+    if (auto* scenario = reinterpret_cast<UnkScenario*>(g_unk_7101d47310->field_0x608)) {
         UnkMissionLog_b2de48* log =
             CIngameMenu_GetOrCreateMissionMenu(reinterpret_cast<UnkStateOwner*>(fn_7100deac84(g_unk_7101d47310)));
         CStrId text;
-        CStrId name = scenario->name;
+        CStrId name = scenario->sScenarioID;
         if (NameIs(name, CRntString("s070_basesanc"))) {
             text = CStrId("#MLOG_DEFEAT_BOSS_CRS_SANC", true);
             if (log && HasEntry(log, text)) {

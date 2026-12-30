@@ -10,6 +10,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkHashKeyObj.h"
 #include "game/UnkShapeHit_A5_b68.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2611.h"
@@ -128,15 +129,6 @@ struct UnkSubAreaRec_leed068 {
 };
 static_assert(sizeof(UnkSubAreaRec_leed068) == 0x188, "layout");
 
-struct UnkSubAreaMgr_leed068 {
-    u8 pad_0x0[0x860];
-    UnkSubAreaRec_leed068* records;  // 0x860
-    u32 record_count;                // 0x868
-    u8 pad_0x86c[0x7c];
-    UnkTrackedMap_leed068 actors;  // 0x8e8
-};
-static_assert(__builtin_offsetof(UnkSubAreaMgr_leed068, actors) == 0x8e8, "layout");
-
 static inline UnkShapeTester_A5_b68* GetTester_leed068() {
     if (!g_unk_71726a47a0) {
         UnkShapeTester_A5_b68* t = static_cast<UnkShapeTester_A5_b68*>(AllocateObject(8, 0x3f));
@@ -154,12 +146,12 @@ static inline void* FindObject_leed068(UnkGameManager* gm, const char* name, u64
 }
 
 // Whether any tracked actor of the record's keys is inside the zone's shape (the last one that touches decides).
-static inline bool AnyInside_leed068(UnkSubAreaMgr_leed068* self, UnkSubAreaRec_leed068* rec, void* zone_shape) {
+static inline bool AnyInside_leed068(UnkSubAreaMgr_b190* self, UnkSubAreaRec_leed068* rec, void* zone_shape) {
     bool inside = false;
     for (UnkHashKeyObj **it = rec->keys, **end = rec->keys + rec->key_count; it != end; ++it) {
-        if (!self->actors.Contains(*it))
+        if (!reinterpret_cast<UnkTrackedMap_leed068&>(self->field_0x8e8).Contains(*it))
             continue;
-        UnkActorRefPtr_leed068 ref(self->actors.Find(*it)->value);
+        UnkActorRefPtr_leed068 ref(reinterpret_cast<UnkTrackedMap_leed068&>(self->field_0x8e8).Find(*it)->value);
         UnkBoundsOwner_leed068* owner = ref->actor->field_0x158;
         UnkShapeTester_A5_b68* tester = GetTester_leed068();
         alignas(8) UnkColliderResult result =  // in an 8-byte slot, as the kind word above
@@ -175,14 +167,16 @@ static inline bool AnyInside_leed068(UnkSubAreaMgr_leed068* self, UnkSubAreaRec_
 }
 
 void fn_7100eed068(UnkMaskMgr_leece10* mgr) {
-    auto* self = reinterpret_cast<UnkSubAreaMgr_leed068*>(mgr);
+    auto* self = reinterpret_cast<UnkSubAreaMgr_b190*>(mgr);
     void* zone = FindObject_leed068(g_unk_7101d47310, "LS_EmmyZone", 11, g_unk_71727bebb8);
     if (!zone)
         return;
     UnkZoneLogicShape_leed068* logic =
         reinterpret_cast<UnkZoneLogicShape_leed068*>(base::reflection::refl_FindTyped<UnkRefl_fn_7100a48b60>(zone));
     void* zone_shape = logic->field_0x30;
-    for (UnkSubAreaRec_leed068 *rec = self->records, *end = rec + self->record_count; rec != end; ++rec) {
+    for (UnkSubAreaRec_leed068 *rec = reinterpret_cast<UnkSubAreaRec_leed068*>(self->field_0x860.data),
+                               *end = rec + self->field_0x860.count;
+         rec != end; ++rec) {
         bool inside = AnyInside_leed068(self, rec, zone_shape);
         rec->inside_emmy_zone = inside;
         const CStrId* current = fn_7100fac818(reinterpret_cast<UnkSubArea*>(rec), 8);

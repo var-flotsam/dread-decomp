@@ -3,7 +3,6 @@
 // one, restores the faded render items and runs the listeners.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
-#include "base/UnkPtrArrayHead.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -16,6 +15,7 @@
 #include "game/UnkRenderManager.h"
 #include "game/UnkScenario.h"
 #include "game/UnkScenarioSub.h"
+#include "game/UnkSubAreaMgr_b190.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2553.h"
@@ -29,8 +29,6 @@
 
 using base::global::CStrId;
 
-using UnkBoolListeners_lee62bc = base::DeferredSet<base::DeferredCallback<bool>>;
-
 struct UnkSubArea_lee62bc {
     CStrId field_0x0;
     u8 pad_0x8[0x48];
@@ -41,33 +39,6 @@ struct UnkSubArea_lee62bc {
     bool field_0x181;
 };
 static_assert(__builtin_offsetof(UnkSubArea_lee62bc, field_0x181) == 0x181, "layout");
-
-struct UnkSubAreaMgr_lee62bc {
-    u8 pad_0x0[0x8];
-    UnkBoolListeners_lee62bc field_0x8;
-    UnkBoolListeners_lee62bc field_0x88;
-    u32 field_0x108;
-    u32 field_0x10c;
-    u32 field_0x110;
-    u8 pad_0x114[0x2dc];
-    UnkSubArea_lee62bc* field_0x3f0;  // the current sub-area
-    UnkSubArea_lee62bc* field_0x3f8;  // the previous one
-    u8 pad_0x400[0x538];
-    UnkPtrArrayHead field_0x938;  // the render items fading in
-    u8 pad_0x948[0x18];
-    UnkPtrArrayHead field_0x960;  // the render items fading out
-    u8 pad_0x970[0x18];
-    f32 field_0x988;
-    u8 pad_0x98c[0x154];
-    bool field_0xae0;
-
-    bool HasStateListeners() const { return field_0x8.items.count != 0; }
-    bool HasEndListeners() const { return field_0x88.items.count != 0; }
-};
-static_assert(__builtin_offsetof(UnkSubAreaMgr_lee62bc, field_0x3f0) == 0x3f0, "layout");
-static_assert(__builtin_offsetof(UnkSubAreaMgr_lee62bc, field_0x938) == 0x938, "layout");
-static_assert(__builtin_offsetof(UnkSubAreaMgr_lee62bc, field_0x988) == 0x988, "layout");
-static_assert(__builtin_offsetof(UnkSubAreaMgr_lee62bc, field_0xae0) == 0xae0, "layout");
 
 struct UnkPlayerPart_lee62bc {
     u8 pad_0x0[0x70];
@@ -90,8 +61,11 @@ void fn_7100faced0(UnkBitMaskHolder_b47a3* self, u32 bit, bool set);
 void fn_7100219560(UnkRenderManager* self, void* item, f32 value, bool flag);
 void fn_7100eea25c(char* p0);
 
-static inline const CStrId& FirstId(const UnkSubArea_lee62bc* area) { return area ? area->field_0x0 : CStrId::Empty(); }
-static inline const CStrId& SecondId(const UnkSubArea_lee62bc* area) { return area ? area->field_0x50 : CStrId::Empty(); }
+static inline bool HasStateListeners(const UnkSubAreaMgr_b190* self) { return self->field_0x8.items.count != 0; }
+static inline bool HasEndListeners(const UnkSubAreaMgr_b190* self) { return self->field_0x88.items.count != 0; }
+
+static inline const CStrId& FirstId(const UnkSubArea* area) { return area ? area->field_0x0 : CStrId::Empty(); }
+static inline const CStrId& SecondId(const UnkSubArea* area) { return area ? area->field_0x50 : CStrId::Empty(); }
 
 static inline UnkUiManager_lee62bc* Ui() { return static_cast<UnkUiManager_lee62bc*>(g_unk_7101d47330); }
 
@@ -116,12 +90,12 @@ static inline bool IsAnimated(UnkCameraCtrl* camera) {
 }
 
 void fn_7100ee62bc(CSubAreaManager* manager, UnkSubArea* keep) {
-    UnkSubAreaMgr_lee62bc* self = reinterpret_cast<UnkSubAreaMgr_lee62bc*>(manager);
+    UnkSubAreaMgr_b190* self = reinterpret_cast<UnkSubAreaMgr_b190*>(manager);
     if (self->field_0x108 == 3) {
-        fn_7100fac120(reinterpret_cast<UnkSubArea*>(self->field_0x3f0), UnkMaskOf<UnkSubAreaMaskTag>::All(), true, false,
+        fn_7100fac120(self->field_0x3f0, UnkMaskOf<UnkSubAreaMaskTag>::All(), true, false,
                       self->field_0x3f8, false);
         UnkGameManager* gm = g_unk_7101d47310;
-        SubArea_ApplyCameraSettings(UnkSubAreaTag(), reinterpret_cast<UnkSubArea*>(self->field_0x3f0), true);
+        SubArea_ApplyCameraSettings(UnkSubAreaTag(), self->field_0x3f0, true);
         if (CCameraComponent* cameras = fn_7100defcec(g_unk_7101d47310)) {
             if (self->field_0x3f0->field_0x181) {
                 cameras->override_interp = cameras->fDefaultInterp;
@@ -142,7 +116,7 @@ void fn_7100ee62bc(CSubAreaManager* manager, UnkSubArea* keep) {
                 }
             }
         }
-        SubArea_ApplyEnvironmentSettings(UnkSubAreaTag(), reinterpret_cast<UnkSubArea*>(self->field_0x3f0), false, true,
+        SubArea_ApplyEnvironmentSettings(UnkSubAreaTag(), self->field_0x3f0, false, true,
                                          UnkMask(0x1c0));
         fn_7100eeaa48(manager, FirstId(self->field_0x3f8), SecondId(self->field_0x3f8), FirstId(self->field_0x3f0),
                       SecondId(self->field_0x3f0), true);
@@ -161,14 +135,14 @@ void fn_7100ee62bc(CSubAreaManager* manager, UnkSubArea* keep) {
         self->field_0x108 = 1;
         fn_7100eea25c(reinterpret_cast<char*>(manager));
     }
-    if (self->field_0x3f8 && self->field_0x3f8 != reinterpret_cast<UnkSubArea_lee62bc*>(keep)) {
+    if (self->field_0x3f8 && self->field_0x3f8 != keep) {
         if (self->field_0x3f0->field_0x181) {
             for (u32 bit = 0; bit < 9; ++bit) {
-                if (self->field_0x3f8->field_0x178 & (1u << bit))
+                if (reinterpret_cast<UnkSubArea_lee62bc*>(self->field_0x3f8)->field_0x178 & (1u << bit))
                     fn_7100faced0(reinterpret_cast<UnkBitMaskHolder_b47a3*>(self->field_0x3f8), bit, false);
             }
         }
-        fn_7100fac120(reinterpret_cast<UnkSubArea*>(self->field_0x3f8), UnkMaskOf<UnkSubAreaMaskTag>::All(), false, false,
+        fn_7100fac120(self->field_0x3f8, UnkMaskOf<UnkSubAreaMaskTag>::All(), false, false,
                       self->field_0x3f0, false);
     }
     UnkScenarioSub* sub = reinterpret_cast<UnkScenario*>(g_unk_7101d47310->field_0x608)->field_0x820;
@@ -179,11 +153,11 @@ void fn_7100ee62bc(CSubAreaManager* manager, UnkSubArea* keep) {
         fn_7100219560(g_unk_7101d47300, *it, 0.0f, false);
     for (void** it = self->field_0x938.data; it != self->field_0x938.data + self->field_0x938.count; ++it)
         fn_7100219560(g_unk_7101d47300, *it, 1.0f, false);
-    if (self->HasStateListeners()) {
+    if (HasStateListeners(self)) {
         bool value = fn_7100eea7b0(self);
         fn_71000303c0(&self->field_0x8, &value);
     }
-    if (self->HasEndListeners()) {
+    if (HasEndListeners(self)) {
         bool value = true;
         fn_71000303c0(&self->field_0x88, &value);
     }

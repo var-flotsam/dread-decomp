@@ -10,6 +10,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkScenario.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTypedValue.h"
@@ -28,26 +29,16 @@ struct UnkScenarioCollider_l1a2fd0 : UnkWeakTarget {
     CStrId name;     // 0x20
 };
 
-struct UnkScenario_l1a2fd0 {
-    u8 pad_0x0[0x18];
-    CStrId field_0x18;
-    u8 pad_0x20[0x820 - 0x20];
-    void* field_0x820;  // the collision tracker
-    WeakHandle** colliders;  // 0x828
-    u32 collider_count;      // 0x830
-    u8 pad_0x834[0x850 - 0x834];
-    WeakHandle* active;  // 0x850
-
-    // The collider whose key `desc` names, or null.
-    UnkScenarioCollider_l1a2fd0* FindCollider(const CStrId& id) {
-        for (WeakHandle **it = colliders, **end = colliders + collider_count; it != end; ++it) {
-            UnkScenarioCollider_l1a2fd0* c = static_cast<UnkScenarioCollider_l1a2fd0*>((*it)->target);
-            if (id.data->string.key == c->key)
-                return c;
-        }
-        return nullptr;
+// The collider whose key `desc` names, or null.
+static inline UnkScenarioCollider_l1a2fd0* FindCollider(UnkScenario* self, const CStrId& id) {
+    for (WeakHandle **it = self->field_0x828.data, **end = self->field_0x828.data + self->field_0x828.count; it != end;
+         ++it) {
+        UnkScenarioCollider_l1a2fd0* c = static_cast<UnkScenarioCollider_l1a2fd0*>((*it)->target);
+        if (id.data->string.key == c->key)
+            return c;
     }
-};
+    return nullptr;
+}
 
 // Stores the string id at `value` under `name` in the blackboard section `section` names (unless the
 // blackboard is locked).
@@ -64,26 +55,27 @@ static inline void SetSectionStrId(CBlackboard* blackboard, const CStrId& sectio
 }
 
 void fn_71011a2fd0(UnkGameManagerSub_0x608* scenario, const CStrId& id, bool record) {
-    UnkScenario_l1a2fd0* self = reinterpret_cast<UnkScenario_l1a2fd0*>(scenario);
-    UnkScenarioCollider_l1a2fd0* collider = self->FindCollider(id);
+    UnkScenario* self = reinterpret_cast<UnkScenario*>(scenario);
+    UnkScenarioCollider_l1a2fd0* collider = FindCollider(self, id);
     if (!collider)
         return;
 
-    if (WeakHandle* active = self->active) {
+    if (WeakHandle* active = self->field_0x850) {
         UnkWeakTarget* current = active->target;
         if (collider == current)
             return;
         if (current)
             fn_7100d5abfc(self->field_0x820, reinterpret_cast<UnkStruct_7100861148_Collider*>(current));
     }
-    AssignRef(&self->active, GetWeakHandle(collider));
-    fn_7100d59994(static_cast<UnkTracker_71008618cc*>(self->field_0x820), reinterpret_cast<ReflectedObject*>(collider));
+    AssignRef(&self->field_0x850, GetWeakHandle(collider));
+    fn_7100d59994(reinterpret_cast<UnkTracker_71008618cc*>(self->field_0x820),
+                  reinterpret_cast<ReflectedObject*>(collider));
     if (!record)
         return;
 
     UnkGameManager* gm = g_unk_7101d47310;
     CBlackboard* blackboard = &gm->field_0x968;
-    CStrId section = fn_7100dfbda4(gm, self->field_0x18);
+    CStrId section = fn_7100dfbda4(gm, self->sScenarioID);
     CGameBBPropID& qid = ItemQualifiedId(g_unk_7172759808);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(g_unk_7172759808), g_empty_str_id);

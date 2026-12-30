@@ -13,7 +13,7 @@
 #include "base/reflection.h"
 #include "game/CGameObject.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkScenario_l19fe50.h"
+#include "game/UnkScenario.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU63.h"
 #include "types.h"
@@ -121,7 +121,7 @@ static const char* const kFirstNames_l19fe50[] = {"entities", "sounds", "lights"
 using UnkText_l19fe50 = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 void fn_710119fe50(UnkScenarioScript_ovb0032* scenario, const char* level, const char* name) {
-    UnkScenario_l19fe50* self = reinterpret_cast<UnkScenario_l19fe50*>(scenario);
+    UnkScenario* self = reinterpret_cast<UnkScenario*>(scenario);
     fn_7101043904(self);
     self->vtable = reinterpret_cast<void**>(g_unk_7101cb5528 + 0x10);
     new (&self->sLevelID) CStrId(level, true);
@@ -135,10 +135,10 @@ void fn_710119fe50(UnkScenarioScript_ovb0032* scenario, const char* level, const
     fn_7100de5f98(reinterpret_cast<UnkPoolList_deb914*>(self->field_0x310), 0x400, 0, 5, nullptr);
     fn_7100de5f98(reinterpret_cast<UnkPoolList_deb914*>(self->field_0x380), 0x400, 0, 5, nullptr);
     self->field_0x3f0 = false;
-    fn_71002747f8(reinterpret_cast<UnkNavMesh47f8*>(self->navmesh));
-    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self->navmesh));
+    fn_71002747f8(reinterpret_cast<UnkNavMesh47f8*>(self->field_0x3f8));
+    CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(self->field_0x3f8));
     self->field_0x820 = nullptr;
-    new (&self->field_0x828) CRntVector<void*>(5);
+    new (&self->field_0x828) CRntVector<WeakHandle*>(5);
     fn_71007ed25c(reinterpret_cast<UnkSlotArray<UnkTag_71007ed25c>*>(&self->field_0x828), 0x800);
     self->field_0x850 = nullptr;
     fn_7100e147cc(self->field_0x858);
@@ -149,8 +149,8 @@ void fn_710119fe50(UnkScenarioScript_ovb0032* scenario, const char* level, const
     self->field_0x888.allocator = GetDefaultAllocator();
     self->field_0x888.flags = 0x13;
     fn_71011a4eb4(self->field_0x8b8);
-    self->field_0x918 = 0;
-    self->field_0x920 = 0;
+    self->field_0x918 = nullptr;
+    self->field_0x920 = nullptr;
     self->field_0x928 = true;
     fn_7100e14898(self->field_0x858, self);
     fn_71011a1174(self);
