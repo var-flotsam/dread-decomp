@@ -81,15 +81,27 @@ Objects and IR go to build/port/one_definition/<worktree>-<hash of its path>/ (o
 worktrees sharing build/ through a junction never read each other's objects; with --objects, elsewhere), the
 report to stdout and, with --json, to a file. The default folder (about 550 MB) is removed at the end of a
 compiling run unless --keep is given; an --objects folder is never removed. --no-compile checks objects already
-built (by a run with --keep, or into --objects); a source with no object or no IR there is NOT COMPILED. The
+built (by a run with --keep, or into --objects); a source with no object or no IR there is NOT COMPILED.
+
+With --reuse (which keeps the folder), a source's IR and object from an earlier --reuse run are taken again, not
+compiled, when everything that went into them is the same (reusable), in tools/check.py's way: the content of the
+source and of every header it opened, nested and system ones too (clang -MD); where each name they include is found,
+so a header added earlier in the search order counts (check.include_key); the commands of both steps; the compiler's
+bytes, those of the shared libraries it loads, and what its driver makes of the commands (toolchain); this file's own
+bytes; and those of the IR and the object themselves. Anything of that not known or not recorded: the source is
+compiled. Only compiles are skipped: every IR and object is read and every name compared again in each run. Without
+--reuse nothing is reused or recorded: that is the cold run. One --reuse run at a time holds a folder (a lock); let no
+other run compile into it meanwhile, and move or link no folder of headers into place during one (its files keep
+their old times, by which a run knows what changed under it). The
 target is x86_64-linux-gnu whatever the host, so the objects are ELF on every system; standard library only (it
-imports tools/port_sweep.py for the flags).
+imports tools/port_sweep.py for the flags), but for --reuse, which needs what tools/check.py imports.
 
 Usage:
   python tools/one_definition.py                         # compile src/ at -O0 and check
   python tools/one_definition.py --jobs 16 --json build/port/one_definition.json
   python tools/one_definition.py --keep                  # the same, keeping the objects
   python tools/one_definition.py --no-compile            # check the objects a run with --keep left
+  python tools/one_definition.py --reuse                 # compile only the sources whose inputs changed
   python tools/one_definition.py --base origin/main      # the known list against the base's: no row or unit added
 """
 
@@ -107,6 +119,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
@@ -1208,15 +1221,101 @@ CODEGEN_FLAGS = [f"--target={TARGET}", "-O0", "-fPIC", "-ffunction-sections", "-
                  "-Wno-override-module"]
 
 
-def compile_one(cxx: str, fl: list[str], src: Path, obj_dir: Path, time_limit: float | None) -> tuple[Path, int, str]:
-    """A source to IR (port_sweep.compile_one with the IR flags), then the IR to an object."""
+REUSED = "reused"   # compile_one's messages for a source it did not compile
+
+
+def toolchain(cxx: str, fl: list[str]) -> str | None:
+    """--reuse: what goes into every compile besides its inputs, as a digest: both steps' commands as the driver
+    expands them (`-###`: its version, a configuration file's flags, the folders of CPATH and the like); the bytes
+    of the compiler, of the program its driver runs and, where `ldd` lists them (not on Windows, whose LLVM is one
+    file), of the shared libraries that loads; and the bytes of this file and of the two it takes the flags and the
+    records from. None (nothing is reused or recorded) when any of it cannot be read."""
+    import check  # noqa: E402  (its compile cache's key; only --reuse needs it and what it imports)
+    h = hashlib.sha256()
+    files = {__file__, port_sweep.__file__, check.__file__, shutil.which(cxx) or cxx}
+    try:
+        for step in ([*fl, "-x", "c++"], [*CODEGEN_FLAGS, "-x", "ir"]):
+            r = subprocess.run([cxx, *step, "-###", "-o", os.devnull, "-"], capture_output=True, text=True, cwd=ROOT,
+                               stdin=subprocess.DEVNULL)
+            run = re.findall(r'^ "([^"]+)" "-cc1"', r.stderr, re.M)
+            if r.returncode != 0 or len(run) != 1:
+                return None
+            files.add(run[0].replace("\\\\", "\\"))
+            h.update(r.stderr.encode() + b"\0")
+            if sys.platform != "win32":
+                r = subprocess.run(["ldd", run[0]], capture_output=True, text=True)
+                if r.returncode != 0 or "not found" in r.stdout:
+                    return None
+                files.update(re.findall(r"(/\S+) \(0x", r.stdout))
+    except OSError:
+        return None
+    for f in sorted(files):
+        d = check.digest(Path(f))
+        if d is None:
+            return None
+        h.update(f"{f}\n{d}\n".encode())
+    return h.hexdigest()
+
+
+def record_path(obj: Path) -> Path:
+    return obj.with_name(obj.name + ".inputs.json")
+
+
+def reusable(cmd: list[str], tools: str, src: Path, obj: Path) -> bool:
+    """--reuse: whether the IR and the object at `obj` are what compiling `src` now would give (record's file)."""
+    import check  # noqa: E402
+    try:
+        m = json.loads(record_path(obj).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return (m.get("cmd") == cmd and m.get("tools") == tools and check.key_path(str(src)) in m["inputs"]
+            and check.digest(obj) == m["object"] and check.digest(ir_path(obj)) == m["ir"]
+            and all(d is not None and check.input_digest(check.input_file(p)) == d for p, d in m["inputs"].items())
+            and check.include_key(cmd, m["inputs"]) == m["includes"])
+
+
+def record(cmd: list[str], tools: str, obj: Path, dep: Path, start_ns: int) -> None:
+    """--reuse: writes down what went into the IR and the object at `obj`, for reusable. Nothing when an input or a
+    lookup of one cannot be recorded, or when an input or a file such a lookup finds was changed or added after the
+    run's start (`start_ns`, less a second for a file system's coarse clock): the compile may have seen it otherwise
+    than this does."""
+    import check  # noqa: E402
+    try:
+        inputs = {check.key_path(p) for p in check.depfile_inputs(dep.read_text(encoding="utf-8"))}
+        dep.unlink()
+        # Read first, dated after: a change in between has a new time.
+        digests = {p: check.input_digest(check.input_file(p)) for p in inputs}
+        includes = check.include_key(cmd, inputs)
+        if not inputs or includes is None:
+            return
+        found = {f for p in inputs for line in check.found_by(p, check.search_path(cmd))[0].split("\n")
+                 for f in line.split("\t")[1:]}
+        for f in inputs | found:
+            st = os.stat(check.input_file(f))
+            if max(st.st_mtime_ns, st.st_ctime_ns) >= start_ns - 10**9:
+                return
+    except OSError:
+        return
+    m = {"cmd": cmd, "tools": tools, "inputs": digests, "includes": includes, "object": check.digest(obj),
+         "ir": check.digest(ir_path(obj))}
+    if None not in (*digests.values(), m["object"], m["ir"]):
+        check.write_json(record_path(obj), m)
+
+
+def compile_one(cxx: str, fl: list[str], src: Path, obj_dir: Path, time_limit: float | None,
+                tools: str | None = None, start_ns: int = 0) -> tuple[Path, int, str]:
+    """A source to IR (port_sweep.compile_one with the IR flags), then the IR to an object. With `tools` (--reuse:
+    toolchain's digest), neither when what is there is reusable: REUSED for the messages."""
     obj = port_sweep.obj_path(src, obj_dir)
     ll = ir_path(obj)
-    for stale in (obj, ll):
+    if tools and reusable([cxx, *fl], tools, src, obj):
+        return src, 0, REUSED
+    for stale in (record_path(obj), obj, ll):
         if stale.is_file():
             stale.unlink()
     obj.parent.mkdir(parents=True, exist_ok=True)
-    cmd = [cxx, *fl, rel(src), "-o", str(ll)]
+    dep = obj.with_suffix(".d")
+    cmd = [cxx, *fl, rel(src), "-o", str(ll), *(["-MD", "-MF", str(dep)] if tools else [])]
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=ROOT,
                            timeout=time_limit)
@@ -1228,6 +1327,8 @@ def compile_one(cxx: str, fl: list[str], src: Path, obj_dir: Path, time_limit: f
         return src, 1, f"{rel(src)}:1: fatal error: the compiler did not finish in {time_limit:g} s"
     except OSError as e:
         return src, 1, f"{rel(src)}:1: fatal error: cannot run the compiler: {e}"
+    if tools and r.returncode == 0:
+        record([cxx, *fl], tools, obj, dep, start_ns)
     return src, r.returncode, r.stderr
 
 
@@ -1249,6 +1350,9 @@ def main() -> int:
                     help="check the objects already in --objects (or the default folder of a run with --keep)")
     ap.add_argument("--keep", action="store_true",
                     help="keep the default object folder after a compiling run (it is removed otherwise)")
+    ap.add_argument("--reuse", action="store_true",
+                    help="keep the objects and compile only the sources whose inputs changed since an earlier --reuse"
+                         " run (without it, a cold run)")
     ap.add_argument("--only", action="append", default=[],
                     help="regex on the source path (repeatable); the known list's lower counts and stale rows are not"
                          " judged")
@@ -1261,18 +1365,37 @@ def main() -> int:
 
     if args.base:
         return base_check(args.base)
+    if not args.reuse:
+        return run(args)
+    from dread import runlock  # noqa: E402
+    try:
+        with runlock.RunLock(Path(args.objects) if args.objects else default_objects(), "one_definition.py --reuse",
+                             wait=0, worktree=ROOT, name="one_definition.lock", export=False):
+            return run(args)
+    except runlock.Busy as e:
+        print(e, flush=True)
+        return runlock.EXIT_BUSY
 
+
+def run(args: argparse.Namespace) -> int:
     partial = bool(args.only)
     srcs = port_sweep.sources(args.only)
     obj_dir = Path(args.objects) if args.objects else default_objects()
     failed: dict[str, str] = {}
     if not args.no_compile:
+        start_ns = time.time_ns()
         cxx = args.cxx or port_sweep.host_cxx()
+        cxx = shutil.which(cxx) or cxx   # (a full path: check.py's key takes a bare name for a file of the repository)
         fl = flags()
+        tools = toolchain(cxx, fl) if args.reuse else None
         print(f"one definition: {len(srcs)} sources at -O0, target {TARGET}, {port_sweep.compiler_version(cxx)},"
               f" {args.jobs} jobs, objects in {obj_dir}", flush=True)
         with ThreadPoolExecutor(max_workers=max(1, args.jobs)) as pool:
-            results = list(pool.map(lambda s: compile_one(cxx, fl, s, obj_dir, args.time_limit or None), srcs))
+            results = list(pool.map(lambda s: compile_one(cxx, fl, s, obj_dir, args.time_limit or None, tools, start_ns),
+                                    srcs))
+        if args.reuse:
+            print(f"one definition: {sum(1 for _, code, err in results if err is REUSED)} sources reused, the rest"
+                  " compiled" + ("" if tools else " (the compiler could not be identified)"), flush=True)
         failed = {port_sweep.rel(s): first_error(err) for s, code, err in results if code != 0}
     units: list[Unit] = []
     for s in srcs:
@@ -1340,7 +1463,7 @@ def main() -> int:
                                                 for f, v in zip(findings, verdicts)],
                                    "stale_samples": stale, "stale_known": [list(k) for k in gone], "counts": counts},
                                   indent=1) + "\n", encoding="utf-8")
-    if not args.no_compile and not args.keep and not args.objects:
+    if not args.no_compile and not args.keep and not args.reuse and not args.objects:
         # The default folder holds about 550 MB of IR and objects per worktree, under a build/ often shared.
         shutil.rmtree(obj_dir, ignore_errors=True)
         print(f"one definition: removed {obj_dir} (--keep keeps it for --no-compile)")
