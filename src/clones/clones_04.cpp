@@ -1985,12 +1985,6 @@ template <> struct UnkCloneAssignTraits<UnkClone_fn_7100c8e758> {
     static void assign(void* dst, const void* src) { fn_7100c8e034(dst, src); }
 };
 template base::UnkIterValue<UnkCloneAssignElem<UnkClone_fn_7100c8e758, 0xa0>, u32>& base::UnkIterValue<UnkCloneAssignElem<UnkClone_fn_7100c8e758, 0xa0>, u32>::operator=(base::UnkIterValue<UnkCloneAssignElem<UnkClone_fn_7100c8e758, 0xa0>, u32>&&);
-struct UnkClone_fn_7100c8e8e4;
-void fn_7100c8bba4(void*, void*);
-template <> struct UnkCloneMoveTraits<UnkClone_fn_7100c8e8e4> {
-    static void move(void* dst, void* src) { fn_7100c8bba4(dst, src); }
-};
-template void base::refl_IterValueMove<UnkCloneMoveElem<UnkClone_fn_7100c8e8e4, 0xa0>>(void*, const void*);
 struct UnkClone_fn_7100c8ea24;
 void fn_7100c886c0(char*);
 template <> struct UnkCloneDtorTraits<UnkClone_fn_7100c8ea24> {

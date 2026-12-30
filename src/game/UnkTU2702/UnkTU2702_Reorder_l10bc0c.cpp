@@ -204,32 +204,32 @@ static inline s32 Repeats(const UnkAttackHistory_l10bc0c* history, UnkAttack_l10
     return repeats;
 }
 
-static inline f32 RandomRange(f32 min, f32 max) {
-    return (max - min) * (f32)((f64)(rand() & 0x7fff) * (1.0 / 32767.0)) + min;
+static inline f32 ToRange(s32 random, f32 min, f32 max) {
+    return (max - min) * (f32)((f64)(random & 0x7fff) * (1.0 / 32767.0)) + min;
 }
 
 // Drops the attacks with no entry for `id`; returns the others' total weight.
-static inline f32 DropUnavailable(UnkAttackList_l10bc0c& list, u32 id) {
-    UnkAttackNodeList_l10bc0c& attacks = list.attacks;
+static inline f32 DropUnavailable(UnkAttackList_l10bc0c& list, UnkAttackNodeList_l10bc0c& attacks, u32 id) {
     f32 total = 0.0f;
     for (UnkAttackNode_l10bc0c* node = attacks.head; node;) {
         UnkAttackEntry_l10bc0c* entry = node->value ? EntryFor(node->value, id) : nullptr;
-        if (!entry) {
+        if (entry) {
+            f32 weight = entry->Weight(&list);
+            node = node->next;
+            total += weight;
+        } else {
             node = attacks.Erase(node);
-            continue;
         }
-        f32 weight = entry->Weight(&list);
-        node = node->next;
-        total += weight;
     }
     return total;
 }
 
 // Moves the attack the running weight passes `pick` at to the front.
-static inline void PickFirst(UnkAttackList_l10bc0c& list, u32 id, f32 pick) {
-    UnkAttackNodeList_l10bc0c& attacks = list.attacks;
+static inline void PickFirst(UnkAttackList_l10bc0c& list, UnkAttackNodeList_l10bc0c& attacks, u32 id, f32 total, s32 random) {
     f32 sum = 0.0f;
-    for (UnkAttackNode_l10bc0c* node = attacks.head; node;) {
+    UnkAttackNode_l10bc0c* node = attacks.head;
+    f32 pick = ToRange(random, 0.0f, total);
+    while (node) {
         UnkAttack_l10bc0c* attack = node->value;
         UnkAttackEntry_l10bc0c* entry = attack ? EntryFor(attack, id) : nullptr;
         if (!entry) {
@@ -251,22 +251,24 @@ static inline void PickFirst(UnkAttackList_l10bc0c& list, u32 id, f32 pick) {
     }
 }
 
-// Drops the attacks done too many times in a row.
-static inline void DropRepeated(UnkAttackList_l10bc0c& list, u32 kind) {
-    UnkAttackNodeList_l10bc0c& attacks = list.attacks;
+// Whether the attack was just done as many times in a row as it may be.
+inline bool IsRepeated_l10bc0c(const UnkAttackList_l10bc0c& list, UnkAttack_l10bc0c* attack, u32 kind) {
+    s32 limit = attack->def->repeat_limit > 0 ? attack->def->repeat_limit : (s32)kind;
+    return Repeats(list.owner->history, attack, limit) >= limit;
+}
+
+static inline void DropRepeated(UnkAttackList_l10bc0c& list, UnkAttackNodeList_l10bc0c& attacks, u32 kind) {
     for (UnkAttackNode_l10bc0c* node = attacks.head; node;) {
-        UnkAttack_l10bc0c* attack = node->value;
-        s32 limit = attack->def->repeat_limit > 0 ? attack->def->repeat_limit : (s32)kind;
-        if (Repeats(list.owner->history, attack, limit) < limit)
-            node = node->next;
-        else
+        if (IsRepeated_l10bc0c(list, node->value, kind)) {
             node = attacks.Erase(node);
+            continue;
+        }
+        node = node->next;
     }
 }
 
 // Sends the first attack a boss has used too often lately to the back.
-static inline void DemoteOverused(UnkAIComponent_l10bc0c* self, UnkAttackList_l10bc0c& list, u32 id) {
-    UnkAttackNodeList_l10bc0c& attacks = list.attacks;
+static inline void DemoteOverused(UnkAIComponent_l10bc0c* self, UnkAttackList_l10bc0c& list, UnkAttackNodeList_l10bc0c& attacks, u32 id) {
     UnkBossData_l10bc0c* boss = self->boss;
     UnkBossData_l10bc0c* data = fn_710009d50c(boss->GetType(), fn_71004186ec()) ? boss : nullptr;
     if (!data->field_0x50c && attacks.count != 0) {
@@ -295,8 +297,7 @@ static inline void DemoteOverused(UnkAIComponent_l10bc0c* self, UnkAttackList_l1
 }
 
 // Moves the first attack not done for long enough to the front.
-static inline void PromoteForgotten(UnkAttackList_l10bc0c& list, s32 amount) {
-    UnkAttackNodeList_l10bc0c& attacks = list.attacks;
+static inline void PromoteForgotten(UnkAttackList_l10bc0c& list, UnkAttackNodeList_l10bc0c& attacks, s32 amount) {
     for (UnkAttackNode_l10bc0c* node = attacks.head; node; node = node->next) {
         UnkAttack_l10bc0c* attack = node->value;
         if (!attack)
@@ -313,16 +314,18 @@ static inline void PromoteForgotten(UnkAttackList_l10bc0c& list, s32 amount) {
     }
 }
 
+// NON_MATCHING(minor): one branch tests x25 where the original tests x1, which holds the same value.
 void fn_710110bc0c(UnkAIComponent_l10bc0c* self, UnkAttackList_l10bc0c& list, u32 id, u32 kind, s32 amount) {
     if (!list.source || !list.source->field_0x10)
         return;
-    if (list.attacks.count < 2)
+    UnkAttackNodeList_l10bc0c& attacks = list.attacks;
+    if (attacks.count < 2)
         return;
 
-    f32 total = DropUnavailable(list, id);
-    PickFirst(list, id, RandomRange(0.0f, total));
-    DropRepeated(list, kind);
+    f32 total = DropUnavailable(list, attacks, id);
+    PickFirst(list, attacks, id, total, rand());
+    DropRepeated(list, attacks, kind);
     if (self && fn_710009d50c(self->GetType(), fn_71003ab524()))
-        DemoteOverused(self, list, id);
-    PromoteForgotten(list, amount);
+        DemoteOverused(self, list, attacks, id);
+    PromoteForgotten(list, attacks, amount);
 }

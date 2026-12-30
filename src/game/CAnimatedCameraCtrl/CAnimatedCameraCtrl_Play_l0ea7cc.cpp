@@ -1,11 +1,10 @@
-// CAnimatedCameraCtrl's unit (tools/tu_map.py unit 2692): starts the controller from a property bag: reads how the
-// camera blends in and out, takes the shot (or loads the one the path names), picks the animation for the side the
-// source faces and, when the controller is the current one, begins at once.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+// CAnimatedCameraCtrl's unit (tools/tu_map.py unit 2692): starts the controller from a property bag: reads the values
+// the bag holds, takes the shot it is given or loads the one `path` names, picks the shot's animation by name and, when
+// the holder's current controller is this one, begins at once.
 #include <algorithm>
 
-#include "../../../src/game_s7/PropertyBagS7.h"
-#include "../../../src/game_s7/UnkIter.h"
+#include "../../game_s7/PropertyBagS7.h"
+#include "../../game_s7/UnkIter.h"
 #include "base/UnkAtExit.h"
 #include "base/UnkRegistry.h"
 #include "base/UnkStrIdPathPair.h"
@@ -20,6 +19,7 @@
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
 #include "game/CAnimatedCameraCtrl.h"
+#include "game/CameraView.h"
 #include "game/PropertyBag.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
@@ -38,12 +38,12 @@ using base::global::CStrId;
 using base::math::CVector3D;
 using base::math::Vector3;
 
-// The id of the flag that ties the camera to its source, one of the unit's statics.
+// A string id, one of the unit's statics.
 __attribute__((visibility("hidden"))) extern const CStrId g_unk_7172a04760;
 
 struct UnkAnimatedCameraStart_b0101;
 void fn_71010e8998(UnkAnimatedCameraStart_b0101* self);
-s32 fn_71010ec868(const char* name);  // the interpolation kind a name gives
+s32 fn_71010ec868(const char* name);  // the number of the interpolation curve it names
 
 struct UnkNameList_71001b47b4;
 u32 fn_71001b47b4(UnkNameList_71001b47b4* self, const char* name);
@@ -53,7 +53,7 @@ UnkSceneNode* fn_7100b74b9c(UnkRenderPool* pool, void* name, UnkSceneNode** out,
 
 static const f32 kHalfPi_l0ea7cc = 1.5707964f;
 
-// The slots of the game's id table this function reads that the table has no member for.
+// The slots of the game's id table this function reads that the table has no member for, named after their strings.
 static inline const CStrId& EntityId() { return reinterpret_cast<const CStrId&>(GameManagerIdTable().pad_0xf20[0]); }
 static inline const CStrId& ManuallyControlledId() {
     return reinterpret_cast<const CStrId&>(GameManagerIdTable().pad_0x16b0[0x16c0 - 0x16b0]);
@@ -85,22 +85,24 @@ static inline PropertyRecord* FindRecord_l0ea7cc(PropertyBag& bag, const CStrId&
 
 static inline PropertyRecord* End_l0ea7cc(PropertyBag& bag) { return &bag.records.data[bag.records.count]; }
 
+// Reads `size` bytes of the value `it` is the record of into `out`.
+static inline void ReadAt_l0ea7cc(PropertyBag& bag, const PropertyRecord* it, void* out, u64 size) {
+    CRntFile_Seek(&bag.stream, it->position, 0);
+    fn_710007c70c(&bag.stream, out, size);
+}
+
 // Reads the bool named `id` into `out`, when the bag has one.
 static inline void ReadBool_l0ea7cc(PropertyBag& bag, const CStrId& id, bool* out) {
     PropertyRecord* it = FindRecord_l0ea7cc(bag, id);
-    if (it != End_l0ea7cc(bag) && it->kind == 'b') {
-        CRntFile_Seek(&bag.stream, it->position, 0);
-        fn_710007c70c(&bag.stream, out, 1);
-    }
+    if (it != End_l0ea7cc(bag) && it->kind == 'b')
+        ReadAt_l0ea7cc(bag, it, out, 1);
 }
 
 // Reads the integer named `id` into `out`, when the bag has one.
 static inline void ReadInt_l0ea7cc(PropertyBag& bag, const CStrId& id, s32* out) {
     PropertyRecord* it = FindRecord_l0ea7cc(bag, id);
-    if (it != End_l0ea7cc(bag) && it->kind == 'i') {
-        CRntFile_Seek(&bag.stream, it->position, 0);
-        fn_710007c70c(&bag.stream, out, 4);
-    }
+    if (it != End_l0ea7cc(bag) && it->kind == 'i')
+        ReadAt_l0ea7cc(bag, it, out, 4);
 }
 
 // Reads the number named `id`, stored as a float or an int, into `out`; leaves it when there is none.
@@ -109,13 +111,11 @@ static inline void ReadNumber_l0ea7cc(PropertyBag& bag, const CStrId& id, f32& o
     if (it != End_l0ea7cc(bag)) {
         switch (it->kind) {
             case 'f':
-                CRntFile_Seek(&bag.stream, it->position, 0);
-                fn_710007c70c(&bag.stream, &out, 4);
+                ReadAt_l0ea7cc(bag, it, &out, 4);
                 break;
             case 'i': {
                 s32 value;
-                CRntFile_Seek(&bag.stream, it->position, 0);
-                fn_710007c70c(&bag.stream, &value, 4);
+                ReadAt_l0ea7cc(bag, it, &value, 4);
                 out = value;
                 break;
             }
@@ -151,7 +151,7 @@ struct UnkCameraEffects_l0ea7cc {
     UnkAnimEffect* effect;  // 0x50
 };
 
-// What the camera follows (an actor).
+// The object the camera is played for.
 struct UnkCameraSource_l0ea7cc {
     u8 pad_0x0[0x38];
     base::math::Matrix44 xform;  // 0x38
@@ -162,7 +162,7 @@ struct UnkCameraSource_l0ea7cc {
 };
 static_assert(__builtin_offsetof(UnkCameraSource_l0ea7cc, effects) == 0x228, "layout");
 
-// The shot: a scene node with the camera's animations.
+// The shot: a scene node with the camera's animations; its rate turns a frame into a time.
 struct UnkCameraShot_l0ea7cc {
     u8 pad_0x0[0x18];
     u8 animations[0xd8 - 0x18];  // 0x18, a name list
@@ -180,60 +180,49 @@ struct UnkCameraHolderRef_l0ea7cc {
     CCameraComponent* holder;  // 0x10
 };
 
-// Where a camera stands and looks.
-struct UnkCameraPlace_l0ea7cc {
-    Vector3 position;
-    Vector3 direction;
-    Vector3 up;
-    f32 field_0x24;
-    f32 field_0x28;
-    f32 field_0x2c;
-};
-static_assert(sizeof(UnkCameraPlace_l0ea7cc) == 0x30, "layout");
-
 struct UnkAnimatedCamera_l0ea7cc {
     u8 pad_0x0[0x18];
     void* field_0x18;
     u8 pad_0x20[0x18];
-    UnkCameraPlace_l0ea7cc place;  // 0x38
+    CameraView view;  // 0x38
     u8 pad_0x68[0xb0 - 0x68];
     UnkCameraHolderRef_l0ea7cc* holder;  // 0xb0
     u8 pad_0xb8[0x264 - 0xb8];
     bool field_0x264;
     u8 pad_0x265[0x2a0 - 0x265];
-    bool owns_shot;                 // 0x2a0
-    UnkCameraShot_l0ea7cc* shot;    // 0x2a8
-    CFilePathStrId path;            // 0x2b0
+    bool owns_shot;  // 0x2a0
+    UnkCameraShot_l0ea7cc* shot;  // 0x2a8
+    CFilePathStrId path;  // 0x2b0
     CStrId field_0x2b8;
-    bool manually_controlled;       // 0x2c0
-    f32 time;                       // 0x2c4
+    bool manually_controlled;  // 0x2c0
+    f32 field_0x2c4;
     f32 field_0x2c8;
-    f32 exit_time;                  // 0x2cc
-    bool exit_stores_values;        // 0x2d0
-    s32 init_curve;                 // 0x2d4
-    s32 exit_curve;                 // 0x2d8
-    f32 init_time;                  // 0x2dc
-    CRntString start_script;        // 0x2e0
+    f32 exit_interp_time;  // 0x2cc
+    bool exit_interp_storing_values;  // 0x2d0
+    s32 init_interp_curve;  // 0x2d4
+    s32 exit_interp_curve;  // 0x2d8
+    f32 init_interp_time;  // 0x2dc
+    CRntString start_callback;  // 0x2e0
     u8 pad_0x310[0x3a8 - 0x310];
-    UnkCameraCallback on_start;     // 0x3a8
-    CRntString end_script;          // 0x3b8
+    UnkCameraCallback on_start;  // 0x3a8
+    CRntString end_callback;  // 0x3b8
     u8 pad_0x3e8[0x480 - 0x3e8];
-    UnkCameraCallback on_end;       // 0x480
-    bool hides_gui;                 // 0x490
-    s32 animation;                  // 0x494
-    bool blends_in;                 // 0x498
-    f32 init_factor;                // 0x49c
-    f32 duration;                   // 0x4a0
-    bool exit_forces_entities;      // 0x4a4
-    bool resets_on_possess;         // 0x4a5
-    CVector3D offset;               // 0x4a8
-    WeakHandle* source;             // 0x4b8
-    CVector3D angle;                // 0x4c0
+    UnkCameraCallback on_end;  // 0x480
+    bool hide_gui;  // 0x490
+    s32 animation;  // 0x494
+    bool field_0x498;
+    f32 init_interp_factor;  // 0x49c
+    f32 duration;  // 0x4a0
+    bool exit_wants_to_force_entities_in_fov;  // 0x4a4
+    bool reset_interp_on_possess;  // 0x4a5
+    CVector3D anim_pos_offset;  // 0x4a8
+    WeakHandle* source;  // 0x4b8
+    CVector3D angle;  // 0x4c0
     u8 pad_0x4cc[0x4dc - 0x4cc];
-    s32 state;                      // 0x4dc
-    UnkCameraPlace_l0ea7cc from;    // 0x4e0
+    s32 state;  // 0x4dc
+    CameraView start_view;  // 0x4e0
     u8 pad_0x510[0x594 - 0x510];
-    s32 sound_listener;             // 0x594
+    s32 sound_listener;  // 0x594
 
     void DropShot() {
         if (shot) {
@@ -249,11 +238,11 @@ struct UnkAnimatedCamera_l0ea7cc {
         angle.z = 0.0f;
     }
 
-    // Rolls the camera a quarter turn towards `roll` when the source's up axis lies along the depth axis.
+    // Sets the third angle to `roll` or its opposite when the source's matrix has 1 or -1 in its seventh entry.
     void SetRoll(const UnkCameraSource_l0ea7cc* actor, f32 roll, const bool& invert);
 };
 static_assert(__builtin_offsetof(UnkAnimatedCamera_l0ea7cc, shot) == 0x2a8, "layout");
-static_assert(__builtin_offsetof(UnkAnimatedCamera_l0ea7cc, start_script) == 0x2e0, "layout");
+static_assert(__builtin_offsetof(UnkAnimatedCamera_l0ea7cc, start_callback) == 0x2e0, "layout");
 static_assert(__builtin_offsetof(UnkAnimatedCamera_l0ea7cc, on_end) == 0x480, "layout");
 static_assert(__builtin_offsetof(UnkAnimatedCamera_l0ea7cc, source) == 0x4b8, "layout");
 static_assert(__builtin_offsetof(UnkAnimatedCamera_l0ea7cc, sound_listener) == 0x594, "layout");
@@ -270,13 +259,16 @@ inline void UnkAnimatedCamera_l0ea7cc::SetRoll(const UnkCameraSource_l0ea7cc* ac
         angle.z = -angle.z;
 }
 
+// The game copies a view's vectors as Vector3 does, word by word.
+static inline Vector3& AsVector3_l0ea7cc(CVector3D& v) { return reinterpret_cast<Vector3&>(v); }
+
 static inline void SetCallback_l0ea7cc(UnkCameraCallback& slot, UnkCameraCallback callback) {
     slot.function = callback.function;
     slot.object = callback.object;
 }
 
-// Whether the camera shows the source's left side: the side it faces, or the other one when inverted.
-static inline bool ShowsLeft_l0ea7cc(bool faces_left, bool inverted) { return faces_left != inverted; }
+// Which of the two animations to take, "CameraLeft" when true: the other way round when `inverted`.
+static inline bool ShowsLeft_l0ea7cc(bool left, bool inverted) { return left != inverted; }
 
 static inline UnkRegistry_0x70* FileRegistry_l0ea7cc() {
     if (!g_unk_7101d4b5a0) {
@@ -296,9 +288,9 @@ static inline bool FileExists_l0ea7cc(const CFilePathStrId& path) {
     return known;
 }
 
-void fn_71010ea7cc(UnkAnimatedCamera_l0ea7cc* self, PropertyBag* params, void* target, const CFilePathStrId* path,
-                   UnkShot_l06a9cc* shot, UnkCameraCallback on_start, UnkCameraCallback on_end) {
-    auto* source = static_cast<UnkCameraSource_l0ea7cc*>(target);
+void fn_71010ea7cc(UnkAnimatedCamera_l0ea7cc* self, PropertyBag* params, void* source_object,
+                   const CFilePathStrId* path, UnkShot_l06a9cc* shot, UnkCameraCallback on_start, UnkCameraCallback on_end) {
+    auto* source = static_cast<UnkCameraSource_l0ea7cc*>(source_object);
     if (!params) {
         if (!source)
             self->DropShot();
@@ -324,61 +316,61 @@ void fn_71010ea7cc(UnkAnimatedCamera_l0ea7cc* self, PropertyBag* params, void* t
             source = nullptr;
         }
     }
-    bool follows = true;
-    ReadBool_l0ea7cc(bag, g_unk_7172a04760, &follows);
-    self->field_0x264 = follows && source != nullptr;
+    bool flag = true;
+    ReadBool_l0ea7cc(bag, g_unk_7172a04760, &flag);
+    self->field_0x264 = flag && source != nullptr;
     self->manually_controlled = false;
     ReadBool_l0ea7cc(bag, ManuallyControlledId(), &self->manually_controlled);
-    ReadString_l0ea7cc(bag, GameManagerIdTable().field_0x21d0, self->start_script);
+    ReadString_l0ea7cc(bag, GameManagerIdTable().field_0x21d0, self->start_callback);
     SetCallback_l0ea7cc(self->on_start, on_start);
-    ReadString_l0ea7cc(bag, GameManagerIdTable().field_0xf10, self->end_script);
+    ReadString_l0ea7cc(bag, GameManagerIdTable().field_0xf10, self->end_callback);
     SetCallback_l0ea7cc(self->on_end, on_end);
     bool raw_change = false;
     ReadBool_l0ea7cc(bag, GameManagerIdTable().field_0x1d40, &raw_change);
-    self->blends_in = !raw_change;
-    self->hides_gui = true;
-    ReadBool_l0ea7cc(bag, GameManagerIdTable().field_0x1370, &self->hides_gui);
+    self->field_0x498 = !raw_change;
+    self->hide_gui = true;
+    ReadBool_l0ea7cc(bag, GameManagerIdTable().field_0x1370, &self->hide_gui);
 
-    self->exit_time = -1.0f;
-    ReadNumber_l0ea7cc(bag, GameManagerIdTable().field_0xf60, self->exit_time);
+    self->exit_interp_time = -1.0f;
+    ReadNumber_l0ea7cc(bag, GameManagerIdTable().field_0xf60, self->exit_interp_time);
     const char* curve;
-    self->init_curve = 6;
+    self->init_interp_curve = 6;
     if (GetText_l0ea7cc(bag, InitInterpCurveId(), &curve) && curve && *curve)
-        self->init_curve = fn_71010ec868(curve);
-    if (self->init_curve == 6)
-        self->init_curve = 0;
-    self->exit_curve = 6;
+        self->init_interp_curve = fn_71010ec868(curve);
+    if (self->init_interp_curve == 6)
+        self->init_interp_curve = 0;
+    self->exit_interp_curve = 6;
     if (GetText_l0ea7cc(bag, GameManagerIdTable().field_0xf70, &curve) && curve && *curve)
-        self->exit_curve = fn_71010ec868(curve);
-    if (self->exit_curve == 6)
-        self->exit_curve = 0;
-    self->exit_stores_values = false;
-    ReadBool_l0ea7cc(bag, GameManagerIdTable().field_0xf58, &self->exit_stores_values);
+        self->exit_interp_curve = fn_71010ec868(curve);
+    if (self->exit_interp_curve == 6)
+        self->exit_interp_curve = 0;
+    self->exit_interp_storing_values = false;
+    ReadBool_l0ea7cc(bag, GameManagerIdTable().field_0xf58, &self->exit_interp_storing_values);
 
     bool invert_side = false;
     ReadBool_l0ea7cc(bag, GameManagerIdTable().field_0x14f0, &invert_side);
     ReadInt_l0ea7cc(bag, GameManagerIdTable().field_0x1448, &frame);
-    self->init_factor = -1.0f;
-    ReadNumber_l0ea7cc(bag, GameManagerIdTable().field_0x1488, self->init_factor);
-    bool invert_angle = false;
-    ReadBool_l0ea7cc(bag, GameManagerIdTable().field_0x14e8, &invert_angle);
-    self->init_time = self->blends_in ? 0.5f : -1.0f;
-    ReadNumber_l0ea7cc(bag, GameManagerIdTable().field_0x1490, self->init_time);
+    self->init_interp_factor = -1.0f;
+    ReadNumber_l0ea7cc(bag, GameManagerIdTable().field_0x1488, self->init_interp_factor);
+    bool invert_ang = false;
+    ReadBool_l0ea7cc(bag, GameManagerIdTable().field_0x14e8, &invert_ang);
+    self->init_interp_time = self->field_0x498 ? 0.5f : -1.0f;
+    ReadNumber_l0ea7cc(bag, GameManagerIdTable().field_0x1490, self->init_interp_time);
     self->duration = -1.0f;
     ReadNumber_l0ea7cc(bag, GameManagerIdTable().field_0xeb0, self->duration);
-    self->exit_forces_entities = false;
-    ReadBool_l0ea7cc(bag, GameManagerIdTable().field_0xf78, &self->exit_forces_entities);
-    self->resets_on_possess = false;
-    ReadBool_l0ea7cc(bag, GameManagerIdTable().field_0x1de0, &self->resets_on_possess);
-    self->offset.x = 0.0f;
-    self->offset.y = 0.0f;
-    self->offset.z = 0.0f;
-    ReadNumber_l0ea7cc(bag, AnimPosOffsetXId(), self->offset.x);
-    ReadNumber_l0ea7cc(bag, AnimPosOffsetYId(), self->offset.y);
-    ReadNumber_l0ea7cc(bag, AnimPosOffsetZId(), self->offset.z);
-    s32 listener = 1;
-    ReadInt_l0ea7cc(bag, SoundListenerId(), &listener);
-    self->sound_listener = listener;
+    self->exit_wants_to_force_entities_in_fov = false;
+    ReadBool_l0ea7cc(bag, GameManagerIdTable().field_0xf78, &self->exit_wants_to_force_entities_in_fov);
+    self->reset_interp_on_possess = false;
+    ReadBool_l0ea7cc(bag, GameManagerIdTable().field_0x1de0, &self->reset_interp_on_possess);
+    self->anim_pos_offset.x = 0.0f;
+    self->anim_pos_offset.y = 0.0f;
+    self->anim_pos_offset.z = 0.0f;
+    ReadNumber_l0ea7cc(bag, AnimPosOffsetXId(), self->anim_pos_offset.x);
+    ReadNumber_l0ea7cc(bag, AnimPosOffsetYId(), self->anim_pos_offset.y);
+    ReadNumber_l0ea7cc(bag, AnimPosOffsetZId(), self->anim_pos_offset.z);
+    s32 sound_listener = 1;
+    ReadInt_l0ea7cc(bag, SoundListenerId(), &sound_listener);
+    self->sound_listener = sound_listener;
 
     self->field_0x2b8.Reset();
     self->path = *path;
@@ -420,19 +412,19 @@ void fn_71010ea7cc(UnkAnimatedCamera_l0ea7cc* self, PropertyBag* params, void* t
         if (named) {
             self->animation = self->shot->FindAnimation(name);
             if (self->animation >= 0) {
-                if (invert_angle)
+                if (invert_ang)
                     self->SetAngle(-kHalfPi_l0ea7cc);
                 else
                     self->SetAngle(kHalfPi_l0ea7cc);
             } else {
                 self->animation = 0;
-                if (invert_angle)
+                if (invert_ang)
                     self->SetAngle(-kHalfPi_l0ea7cc);
             }
         } else if (left) {
             self->animation = self->shot->FindAnimation("CameraLeft");
             if (self->animation >= 0) {
-                if (invert_angle) {
+                if (invert_ang) {
                     self->SetAngle(kHalfPi_l0ea7cc);
                 } else {
                     self->SetAngle(-kHalfPi_l0ea7cc);
@@ -440,13 +432,13 @@ void fn_71010ea7cc(UnkAnimatedCamera_l0ea7cc* self, PropertyBag* params, void* t
                 }
             } else {
                 self->animation = 0;
-                if (invert_angle)
+                if (invert_ang)
                     self->SetAngle(-kHalfPi_l0ea7cc);
             }
         } else {
             self->animation = self->shot->FindAnimation("CameraRight");
             if (self->animation >= 0) {
-                if (invert_angle) {
+                if (invert_ang) {
                     self->SetAngle(-kHalfPi_l0ea7cc);
                 } else {
                     self->SetAngle(kHalfPi_l0ea7cc);
@@ -454,7 +446,7 @@ void fn_71010ea7cc(UnkAnimatedCamera_l0ea7cc* self, PropertyBag* params, void* t
                 }
             } else {
                 self->animation = 0;
-                if (invert_angle)
+                if (invert_ang)
                     self->SetAngle(-kHalfPi_l0ea7cc);
             }
         }
@@ -464,19 +456,20 @@ void fn_71010ea7cc(UnkAnimatedCamera_l0ea7cc* self, PropertyBag* params, void* t
         self->SetAngle(0.0f);
     }
 
-    self->time = 0.0f;
+    self->field_0x2c4 = 0.0f;
     self->field_0x2c8 = 0.0f;
     if (frame > 0)
-        self->time = self->shot->TimeOf(frame);
+        self->field_0x2c4 = self->shot->TimeOf(frame);
 
     if (self->field_0x18 && fn_71010e2080(self->holder ? self->holder->holder : nullptr) ==
                                  reinterpret_cast<UnkCameraCtrl*>(self)) {
         fn_71010e8998(reinterpret_cast<UnkAnimatedCameraStart_b0101*>(self));
-        self->from.position = self->place.position;
-        self->from.direction = self->place.direction;
-        self->from.up = self->place.up;
-        self->from.field_0x24 = self->place.field_0x24;
-        self->from.field_0x28 = self->place.field_0x28;
-        self->from.field_0x2c = self->place.field_0x2c;
+        AsVector3_l0ea7cc(self->start_view.position) = AsVector3_l0ea7cc(self->view.position);
+        AsVector3_l0ea7cc(self->start_view.direction) = AsVector3_l0ea7cc(self->view.direction);
+        AsVector3_l0ea7cc(self->start_view.up) = AsVector3_l0ea7cc(self->view.up);
+        self->start_view.fov = self->view.fov;
+        self->start_view.roll = self->view.roll;
+        self->start_view.target_distance = self->view.target_distance;
     }
 }
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

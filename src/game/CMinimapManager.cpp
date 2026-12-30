@@ -327,8 +327,8 @@ void fn_7100e964fc(UnkMinimapOwner* self, const UnkMinimapItem* item, f32 depth)
             outline_scale = *self->Scale(outline);
         fn_7100ebaaa0(&g_unk_71729cdaa0.lists[0], &g_unk_71729cdaa0.lists[3], &g_unk_71729cdaa0.lists[1],
                       &g_unk_71729cdaa0.lists[2], icon, pos,
-                      UnkMinimapVec2(outline_scale * ((item->box_max.x - item->box_min.x) * 0.5f),
-                                     outline_scale * ((item->box_max.y - item->box_min.y) * 0.5f)),
+                      UnkMinimapVec2(item->box_max.x - item->box_min.x, item->box_max.y - item->box_min.y) * 0.5f *
+                          outline_scale,
                       scale * item->size_modifiers.Product(item->size), UnkMinimapColor(item->color, alpha));
         return;
     }

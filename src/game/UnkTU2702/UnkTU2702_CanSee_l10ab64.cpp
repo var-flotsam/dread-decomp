@@ -1,5 +1,5 @@
 // Unit 2702 (hint CAIComponent): whether the AI, from a place given beside it, sees its target: its position, the
-// colliders named by the parts mask (chest, body, leg), both sides of the AI's own body, or the way there in steps.
+// colliders `parts` names (chest, body, leg), both sides of the AI's own body, or the way there in steps.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -167,33 +167,20 @@ bool fn_710110ab64(UnkSightSelf_l10ab64* self, u32 mode, const CVector2D& offset
                     break;
                 }
                 case 2: {
-                    UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(leg))) + to);
-                    visible = !IsBlocked(tree, self, line);
-                    if (seen && visible)
-                        *seen = Translation(fn_7100d36a2c(leg));
-                    break;
-                }
-                case 1 | 2: {
-                    UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(chest))) + to);
-                    visible = !IsBlocked(tree, self, line);
-                    if (seen && visible) {
-                        *seen = Translation(fn_7100d36a2c(chest));
-                    } else if (!visible) {
-                        UnkSightLine_l10ab64 second(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(leg))) + to);
-                        visible = !IsBlocked(tree, self, second);
-                        if (seen && visible)
-                            *seen = Translation(fn_7100d36a2c(leg));
-                    }
-                    break;
-                }
-                case 4: {
                     UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(body))) + to);
                     visible = !IsBlocked(tree, self, line);
                     if (seen && visible)
                         *seen = Translation(fn_7100d36a2c(body));
                     break;
                 }
-                case 1 | 4: {
+                case 3: {
+                    UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(leg))) + to);
+                    visible = !IsBlocked(tree, self, line);
+                    if (seen && visible)
+                        *seen = Translation(fn_7100d36a2c(leg));
+                    break;
+                }
+                case 4: {
                     UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(chest))) + to);
                     visible = !IsBlocked(tree, self, line);
                     if (seen && visible) {
@@ -206,7 +193,20 @@ bool fn_710110ab64(UnkSightSelf_l10ab64* self, u32 mode, const CVector2D& offset
                     }
                     break;
                 }
-                case 2 | 4: {
+                case 5: {
+                    UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(chest))) + to);
+                    visible = !IsBlocked(tree, self, line);
+                    if (seen && visible) {
+                        *seen = Translation(fn_7100d36a2c(chest));
+                    } else if (!visible) {
+                        UnkSightLine_l10ab64 second(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(leg))) + to);
+                        visible = !IsBlocked(tree, self, second);
+                        if (seen && visible)
+                            *seen = Translation(fn_7100d36a2c(leg));
+                    }
+                    break;
+                }
+                case 6: {
                     UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(body))) + to);
                     visible = !IsBlocked(tree, self, line);
                     if (seen && visible) {
@@ -219,7 +219,7 @@ bool fn_710110ab64(UnkSightSelf_l10ab64* self, u32 mode, const CVector2D& offset
                     }
                     break;
                 }
-                case 1 | 2 | 4: {
+                case 7: {
                     UnkSightLine_l10ab64 line(from + UnkPlanePoint_l10ab64(position), UnkPlanePoint_l10ab64(Translation(fn_7100d36a2c(chest))) + to);
                     visible = !IsBlocked(tree, self, line);
                     if (seen && visible) {

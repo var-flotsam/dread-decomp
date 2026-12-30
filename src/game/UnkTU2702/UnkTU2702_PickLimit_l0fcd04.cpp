@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 2702 (hint CAIComponent): picks where an AI component heads: one of the two limits of its path (widened by the
 // owner's height and `margin`), by the way `mode` asks for, or an end of the route it is linked to. Returns false
 // when no point fits.

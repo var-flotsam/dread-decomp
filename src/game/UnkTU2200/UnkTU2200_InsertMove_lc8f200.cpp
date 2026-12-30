@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 2200 (CCutSceneDef neighbourhood): fn_7100c8f200 moves a 0xa0-byte entry in at an index of an
 // array of them, moving the later entries up one place; appending grows like PushBack, including its
 // hang.
@@ -34,7 +35,7 @@ struct UnkCutSceneTable_lc8b9c8 {
     }
 };
 
-struct UnkCutSceneEntry_lc8b9c8 {
+struct UnkCutSceneEntry_lc8f200 {
     base::UnkStrIdMember field_0x0;
     UnkPathIdMember_lc8b9c8 field_0x8;
     base::UnkStrIdMember field_0x10;
@@ -49,7 +50,7 @@ struct UnkCutSceneEntry_lc8b9c8 {
     UnkCutSceneTable_lc8b9c8 field_0x70;
     UnkPathIdMember_lc8b9c8 field_0x98;
 
-    UnkCutSceneEntry_lc8b9c8(UnkCutSceneEntry_lc8b9c8&& other)
+    UnkCutSceneEntry_lc8f200(UnkCutSceneEntry_lc8f200&& other)
         : field_0x0(static_cast<base::UnkStrIdMember&&>(other.field_0x0)),
           field_0x8(static_cast<UnkPathIdMember_lc8b9c8&&>(other.field_0x8)),
           field_0x10(static_cast<base::UnkStrIdMember&&>(other.field_0x10)),
@@ -60,11 +61,11 @@ struct UnkCutSceneEntry_lc8b9c8 {
           field_0x70(static_cast<UnkCutSceneTable_lc8b9c8&&>(other.field_0x70)),
           field_0x98(static_cast<UnkPathIdMember_lc8b9c8&&>(other.field_0x98)) {}
 };
-static_assert(__builtin_offsetof(UnkCutSceneEntry_lc8b9c8, field_0x70) == 0x70, "layout");
-static_assert(sizeof(UnkCutSceneEntry_lc8b9c8) == 0xa0, "layout");
+static_assert(__builtin_offsetof(UnkCutSceneEntry_lc8f200, field_0x70) == 0x70, "layout");
+static_assert(sizeof(UnkCutSceneEntry_lc8f200) == 0xa0, "layout");
 
 void fn_7100c8f200(UnkElemA0Array_b42a3* self, UnkElemA0_b42a3* value, u32 index) {
-    using Entry = UnkCutSceneEntry_lc8b9c8;
+    using Entry = UnkCutSceneEntry_lc8f200;
     Entry* entry = reinterpret_cast<Entry*>(value);
     if (index == self->count) {
         u32 n = self->count;

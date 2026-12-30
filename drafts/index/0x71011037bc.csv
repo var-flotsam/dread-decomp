@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71011037bc,648,drafts/game/UnkTU2702/UnkTU2702_Speed_l1037bc.cpp,control flow,21.0,111,lean-n,control flow: original keeps a dead edge=0 branch after the segment-count test and tests the near flag as an i
+0x71011037bc,648,drafts/game/UnkTU2702/UnkTU2702_Speed_l1037bc.cpp,control flow,37.3,100,groups2,8;18;4 edits; the same with -g. Left: near is one bit wide at +0xe0 and +0x124; the original tests it as an integer; and one more copy of the join block. InstCombine decides. About 14000 forms tried. Next: a second use of the end test's bool before it is stored in the flag.

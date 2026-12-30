@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit UnkTU2566 (tunable minimap manager): computes the 2D bounds of the area the camera sees,
 // as {min x, min y, max x, max y}.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -34,7 +35,6 @@ static inline f32 DegToRad(f32 deg) {
     return (f32)((double)(deg * 0.5f) * 3.14159265358979323846 / 180.0);
 }
 
-// NON_MATCHING(minor): the left-edge product is in s3 instead of s0 (register choice only)
 UnkMinimapRect fn_7100e94e10() {
     UnkMinimapRect r;
     r.min_x = 3.4028235e+38f;
