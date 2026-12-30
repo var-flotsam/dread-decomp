@@ -11,11 +11,11 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharacterMovement.h"
+#include "game/UnkBallHitRef_l5cf2e8.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2704.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
-#include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -55,22 +55,10 @@ extern const CVector3D g_unk_710164cf94 __attribute__((visibility("hidden")));
 extern const CVector3D g_unk_710164cfa0 __attribute__((visibility("hidden")));
 extern const CVector3D g_unk_710164cfac __attribute__((visibility("hidden")));
 
-struct UnkProbeRef_l12b0c0 {
-    UnkRefObject* p;
-
-    UnkProbeRef_l12b0c0() : p(nullptr) {}
-    ~UnkProbeRef_l12b0c0() {
-        if (UnkRefObject* object = p) {
-            if (--object->ref_count == 0)
-                object->vf_0x10();
-        }
-    }
-};
-
 // The collision hit fn_7100977e50 fills in (0x48 bytes, UnkCollisionHit_ovb0198u).
 struct UnkProbeHit_l12b0c0 {
-    UnkProbeRef_l12b0c0 object;
-    UnkProbeRef_l12b0c0 field_0x8;
+    UnkBallHitRef_l5cf2e8 object;
+    UnkBallHitRef_l5cf2e8 field_0x8;
     s32 id;
     f32 values[12];  // 0x14: the point first, the normal from the seventh
 

@@ -26,6 +26,7 @@
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkObject_71005452b4.h"
+#include "game/UnkObject_7100977c88.h"
 #include "game/UnkTU1444.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU2553.h"
@@ -80,13 +81,7 @@ struct UnkTrackerView_l557ae4 {
     UnkShape_l557ae4* shape;  // 0x30
 };
 
-struct UnkMovement_l557ae4 {
-    void** vtable;
-
-    char* GetBody() { return reinterpret_cast<char* (*)(UnkMovement_l557ae4*)>(vtable[0x2a8 / 8])(this); }
-};
-
-struct UnkEnemyMovement_l557ae4 : UnkMovement_l557ae4 {
+struct UnkEnemyMovement_l557ae4 : UnkObject_7100977c88 {
     u8 pad_0x8[0x17a0 - 0x8];
     u8 event[0x8];  // 0x17a0
 };
@@ -277,10 +272,10 @@ void fn_7100557ae4(UnkEmmyAI_l557ae4* self) {
         fn_7100974798(reinterpret_cast<UnkUnit1444_Event*>(movement->event), 1);
 
     auto* player = reinterpret_cast<UnkActor*>(fn_7100defcd4(g_unk_7101d47310));
-    auto* player_movement = player ? reinterpret_cast<UnkMovement_l557ae4*>(player->field_0x200) : nullptr;
-    char* body = movement ? movement->GetBody() : nullptr;
+    auto* player_movement = player ? reinterpret_cast<UnkObject_7100977c88*>(player->field_0x200) : nullptr;
+    char* body = movement ? movement->vf_0x2a8() : nullptr;
     if (player_movement && body) {
-        const f32 player_speed = fn_7100977c88(player_movement, player_movement->GetBody());
+        const f32 player_speed = fn_7100977c88(player_movement, player_movement->vf_0x2a8());
         const f32 speed = fn_7100977c88(movement, body);
         UnkGrabSpot spot;
         spot.head.point = Position_l557ae4(self->owner);

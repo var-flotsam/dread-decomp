@@ -1,14 +1,13 @@
 // CBeamGun (unit 1298): checks the line from a point back along a direction by the gun's check distance; when
 // asked, a hit in the collision tree on the plane shortens the line to that hit.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/Vector3.h"
+#include "game/UnkCollisionHit_7101a20ed8.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkPlasmaRef_l6b5c00.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU2510.h"
-#include "game/UnkTU365.h"
 #include "game/UnkVec3fOps.h"
 #include "types.h"
 
@@ -27,45 +26,6 @@ extern UnkGun_b44a2 g_tunable_gun;
 struct UnkBeamGun_l82fab0 {
     u8 pad_0x0[0x18];
     UnkActor* actor;  // 0x18
-};
-
-struct UnkHitObject_l82fab0 : base::RefCounted {};
-
-// A collision hit (0x48 bytes): the object hit, a second reference, an id, the point, two vectors, the
-// fraction of the segment travelled and flags.
-struct UnkHit_l82fab0 {
-    UnkPlasmaRef_l6b5c00<UnkHitObject_l82fab0> object;
-    UnkPlasmaRef_l6b5c00<UnkHitObject_l82fab0> field_0x8;
-    s32 id;
-    Vector3 point;
-    Vector3 field_0x20;
-    Vector3 normal;
-    f32 fraction;
-    u32 flags;
-    u32 field_0x40;
-
-    UnkHit_l82fab0()
-        : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), fraction(0),
-          flags(0), field_0x40(0) {}
-};
-static_assert(sizeof(UnkHit_l82fab0) == 0x48, "UnkHit_l82fab0 layout");
-
-// The segment query's callback object: the closest hit so far and the segment's origin.
-struct UnkSegmentQuery_l82fab0 {
-    void** vtable;
-    UnkHit_l82fab0 hit;
-    bool field_0x50;
-    u32 field_0x54;
-    Vector3 origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentQuery_l82fab0(const Vector3& o) {
-        vtable = g_unk_7101a20fa8 + 2;
-        field_0x50 = false;
-        origin = o;
-        field_0x68 = 0;
-    }
-    ~UnkSegmentQuery_l82fab0() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
 // The segment fn_7100d5c518 tests: its two ends and the vector between them.
@@ -102,7 +62,8 @@ bool fn_710082fab0(UnkBeamGun_l82fab0* self, const Vector3* pos, const Vector3* 
             CVector2D back_2d;
             fn_710007b430(&back_2d, reinterpret_cast<const CVector3D*>(&back));
             UnkSegment_l82fab0 segment(start_2d, back_2d);
-            UnkSegmentQuery_l82fab0 query(Vector3(start_2d.x, start_2d.y, 0.0f));
+            // The segment query's callback object: the closest hit so far and the segment's origin.
+            UnkNearestHitQuery<UnkCollisionHit_7101a20ed8> query(CVector3D{start_2d.x, start_2d.y, 0.0f});
             if (use_tree && fn_7100d5c518(tree, 0x80401, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
                 Vector3 hit = query.hit.point - *dir;
                 if (fn_7100ecd1a4(check, &hit, &start))

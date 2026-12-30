@@ -26,6 +26,7 @@
 #include "engine/UnkGfxCamera.h"
 #include "engine/UnkGfxPairEntry.h"
 #include "engine/UnkGfxResolutionScale.h"
+#include "engine/UnkGfxSettings.h"
 #include "engine/UnkGraphicsSystem.h"
 #include "game/UnkGfxFrameSource.h"
 #include "game/UnkGfxSceneRegistry.h"
@@ -1032,16 +1033,6 @@ static inline void RegisterTexture(UnkGraphicsSystem* self, const char* name, ba
     fn_71001cae0c(reinterpret_cast<UnkAssetOwner_l1cae0c*>(self), &id, AsRenderRes(texture), nullptr);
 }
 
-// The display settings the caller passes (all optional).
-struct UnkGfxSettings {
-    u32 width;
-    u32 height;
-    f32 scale;  // copied to g_unk_7101a1e758
-    bool field_0xc;
-    u8 height_shift;
-    bool field_0xe;
-};
-
 // The device configuration fn_71001587f0 is handed (the definition in
 // src/game_s7/fn_71001587f0.cpp reads none of it).
 struct UnkGfxDeviceConfig {
@@ -1121,7 +1112,7 @@ void fn_71001c9718(UnkGraphicsSystem* self, UnkGfxSettings* settings, void* /*un
         config.height = settings->height;
         config.field_0x18 = settings->field_0xc;
         config.field_0x19 = settings->field_0xe;
-        g_unk_7101a1e758 = settings->scale;
+        g_unk_7101a1e758 = settings->field_0x8;
     }
     bool started = fn_71001587f0();
     if (!started) {
