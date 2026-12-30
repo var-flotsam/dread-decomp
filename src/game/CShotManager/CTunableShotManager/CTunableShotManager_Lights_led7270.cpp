@@ -14,6 +14,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/CShotManager/CTunableShotManager.h"
 #include "game/CShotManager/UnkShotManager.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGrappleAnswer_b50.h"
 #include "game/UnkTU129.h"
@@ -97,13 +98,6 @@ static inline const Vector3& ShotPosition(const UnkShotManager* self, u32 i) {
     return shot ? shot->field_0xd0 : reinterpret_cast<const Vector3&>(g_unk_710164779c);
 }
 
-struct UnkPlayerView_led7270 {
-    u8 pad_0x0[0x228];
-    void* model;  // 0x228
-    u8 pad_0x230[0x78];
-    UnkComponent_710035131c* gun;  // 0x2a8
-};
-
 // The gun's beam: its colour at +0x1854.
 struct UnkGunBeam_led7270 {
     u8 pad_0x0[0x1854];
@@ -163,17 +157,19 @@ void fn_7100ed7270(UnkShotManager* self, f32 dt) {
 
     if (shot_count >= light_count)
         return;
-    UnkPlayerView_led7270* player = reinterpret_cast<UnkPlayerView_led7270*>(fn_7100dec788(g_unk_7101d47310));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (player) {
-        f32 charge = fn_710083ecf8(reinterpret_cast<const UnkStruct_0x180*>(player->gun));
+        f32 charge = fn_710083ecf8(
+            reinterpret_cast<const UnkStruct_0x180*>(static_cast<UnkComponent_710035131c*>(player->field_0x2a8)));
         if (charge > 0.0f) {
             ++self->field_0x1260;
             Vector3 muzzle(0.0f, 0.0f, 0.0f);
             u64 muzzle_id = 0x05f1df839c61dfa9;
-            if (fn_710117364c(player->model, &muzzle_id, reinterpret_cast<UnkGrappleAnswer_b50*>(&muzzle))) {
+            if (fn_710117364c(player->field_0x228, &muzzle_id, reinterpret_cast<UnkGrappleAnswer_b50*>(&muzzle))) {
                 g_unk_71729da44c.glow_time += dt;
                 UnkLight_led7270* light = Light_led7270(lights, shot_count);
-                const UnkGunBeam_led7270* beam = static_cast<const UnkGunBeam_led7270*>(fn_710083cd30(player->gun));
+                const UnkGunBeam_led7270* beam = static_cast<const UnkGunBeam_led7270*>(
+                    fn_710083cd30(static_cast<UnkComponent_710035131c*>(player->field_0x2a8)));
                 f32 b = beam->b;
                 f32 r = beam->r;
                 f32 g = beam->g;

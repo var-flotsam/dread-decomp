@@ -5,22 +5,16 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/CCharClassLifeComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkShelmitObject_b56a3.h"
 #include "types.h"
 
 // Declared with this type in src/game/CCharClassCentralUnitAIComponent/fn_7100408770.cpp.
 struct UnkGroupIds;
 
-struct UnkShelmitOwner_b56a3 {
-    u8 pad_0x0[0x1b8];
-    UnkShelmitObject_b56a3* field_0x1b8;
-    u8 pad_0x1c0[0x60];
-    void* field_0x220;
-};
-
 struct UnkShelmitAI_b56a3 {
     u8 pad_0x0[0x30];
-    UnkShelmitOwner_b56a3* owner;
+    UnkActor* owner;
 };
 
 void fn_71006bc004(UnkShelmitAI_b56a3* self) {
@@ -32,7 +26,7 @@ void fn_71006bc004(UnkShelmitAI_b56a3* self) {
         CAnimationComponent_SendActionToTrack(target, 0x9f65ed8ea84722af, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                       &mask);
     }
-    if (UnkShelmitObject_b56a3* obj = self->owner->field_0x1b8) {
+    if (UnkShelmitObject_b56a3* obj = static_cast<UnkShelmitObject_b56a3*>(self->owner->field_0x1b8)) {
         f32 v = obj->field_0x54;
         f32 cap = g_tunable_char_class_life_component.field_0x1ec;
         obj->vf_0x170(v < cap ? v : cap);

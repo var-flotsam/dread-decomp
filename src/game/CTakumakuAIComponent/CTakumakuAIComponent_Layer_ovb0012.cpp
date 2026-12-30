@@ -36,23 +36,18 @@ struct UnkTakumakuTree_b0012 {
     UnkAnimTreeNodeMap* map;  // 0x40
 };
 
-struct UnkTakumakuOwner_b0012 {
-    u8 pad_0x0[0x220];
-    UnkTakumakuTree_b0012* tree;  // 0x220
-};
-
 struct UnkTakumakuLayer_b0012 {
     u8 pad_0x0[0x30];
-    UnkTakumakuOwner_b0012* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 // Looks up the anim-tree node under the key g_unk_7172709b50 in the owner's tree and, when it is a
 // CLayerNode, forwards the value to it (fn_71002e465c).
 void fn_71006d6038(UnkTakumakuLayer_b0012* self, f32 value) {
-    UnkTakumakuOwner_b0012* owner = self->owner;
+    UnkActor* owner = self->owner;
     if (!owner)
         return;
-    UnkTakumakuTree_b0012* tree = owner->tree;
+    UnkTakumakuTree_b0012* tree = static_cast<UnkTakumakuTree_b0012*>(owner->field_0x220);
     if (!tree)
         return;
     UnkAnimTreeNodeMap* map = tree->map;
@@ -141,14 +136,9 @@ extern __attribute__((visibility("hidden"))) const base::math::Vector3 g_unk_710
 // As src/game/CSamusFloorSlideMovementState/CParams/CParams_Slide_ovb0004.cpp defines them.
 struct UnkMotionTracks;
 
-struct UnkTakumakuOwner4_b0012 {
-    u8 pad_0x0[0x220];
-    UnkStruct_7101176ea8* animation;  // 0x220
-};
-
 struct UnkTakumakuAI4_b0012 {
     u8 pad_0x0[0x30];
-    UnkTakumakuOwner4_b0012* owner;  // 0x30
+    UnkActor* owner;  // 0x30
 };
 
 // The rotation from g_unk_710164a7f0 to straight up.
@@ -165,10 +155,10 @@ static inline void Sample(UnkTimeline* timeline, UnkStruct_71007142e8* motion) {
 }
 
 void fn_71006d4fdc(UnkTakumakuAI4_b0012* self, const u64* key, f32* inout) {
-    UnkTakumakuOwner4_b0012* owner = self->owner;
+    UnkActor* owner = self->owner;
     if (!owner)
         return;
-    UnkStruct_7101176ea8* animation = owner->animation;
+    UnkStruct_7101176ea8* animation = static_cast<UnkStruct_7101176ea8*>(owner->field_0x220);
     if (!animation)
         return;
     UnkMat4f rotation = UpRotation();

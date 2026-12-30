@@ -4,6 +4,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -13,20 +14,15 @@ struct UnkTakumakuComponent;
 
 extern CStrId g_unk_71727071d8 __attribute__((visibility("hidden")));
 
-struct UnkShelmitOwner_b50 {
-    u8 pad_0x0[0x220];
-    UnkTakumakuComponent* field_0x220;
-};
-
 struct UnkShelmitAI_b50 {
     u8 pad_0x0[0x30];
-    UnkShelmitOwner_b50* owner;
+    UnkActor* owner;
 };
 
 void CShelmitAIComponent_GetFlee2PatrolWalkId(UnkShelmitAI_b50* self, void* arg, u32 event, CStrId* out) {
     *out = base::global::CStrId::Empty();
     if (event == 12) {
-        if (UnkTakumakuComponent* component = self->owner->field_0x220) {
+        if (UnkTakumakuComponent* component = static_cast<UnkTakumakuComponent*>(self->owner->field_0x220)) {
             if (fn_7101178e6c(component, 12))
                 *out = g_unk_71727071d8;
         }

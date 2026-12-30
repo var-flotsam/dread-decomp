@@ -5,6 +5,7 @@
 // clears a byte (+0xab).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAnimationComponent.h"
+#include "game/UnkActor.h"
 #include "types.h"
 #include "game/UnkShakernautId.h"
 
@@ -33,14 +34,9 @@ struct UnkShakernautSide_b53 {
     bool field_0xab;
 };
 
-struct UnkShakernautActor_b53 {
-    u8 unk_0x0[0x220];
-    UnkShakernautCtrl_b53* ctrl;
-};
-
 struct UnkShakernautAIComponent_b53 {
     u8 unk_0x0[0x30];
-    UnkShakernautActor_b53* actor;
+    UnkActor* actor;
     u8 unk_0x38[0x147f8 - 0x38];
     UnkShakernautSide_b53 state;
 };
@@ -50,7 +46,7 @@ void CShakernautAIComponent_FlipDirectionAndSide(UnkShakernautAIComponent_b53* s
     fn_710110ca7c(self);
     s->field_0x14 = s->owner->field_0x724;
     s->dir = -s->dir;
-    UnkShakernautCtrl_b53* ctrl = self->actor->ctrl;
+    UnkShakernautCtrl_b53* ctrl = static_cast<UnkShakernautCtrl_b53*>(self->actor->field_0x220);
     if (s->side == 0) {
         s->side = 1;
         UnkShakernautId_b53 a;

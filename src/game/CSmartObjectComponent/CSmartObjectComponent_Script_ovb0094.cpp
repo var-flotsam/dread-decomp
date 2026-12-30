@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "game/CGrabComponent.h"
 #include "game/CSmartObjectComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2668.h"
@@ -66,13 +67,6 @@ struct UnkSmartLink_ovb0094 {
     void* entity;
 };
 
-struct UnkSmartPlayer2_ovb0094 {
-    u8 unk_0x0[0x220];
-    void* field_0x220;
-    u8 unk_0x228[0x38];
-    void* grabber;  // 0x260
-};
-
 // The grab request handed to the player's +0x260 (fn_710113d940).
 struct UnkSmartGrab_ovb0094 {
     u8 unk_0x0[0x10];
@@ -109,7 +103,7 @@ static_assert(__builtin_offsetof(UnkSmartObject2_ovb0094, grab) == 0xc0, "UnkSma
 void fn_7100a042e0(UnkSmartObject2_ovb0094* self, const CStrId& id) {
     if (!reinterpret_cast<UnkSmartIdData_ovb0094*>(id.data)->hash)
         return;
-    auto* player = reinterpret_cast<UnkSmartPlayer2_ovb0094*>(fn_7100dec788(g_unk_7101d47310));
+    auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     if (!player) {
         fn_7100a03118(self);
         return;
@@ -123,11 +117,11 @@ void fn_7100a042e0(UnkSmartObject2_ovb0094* self, const CStrId& id) {
         }
     }
     fn_7100a03118(self);
-    if (player->field_0x220 && self->link && self->link->entity && player->grabber) {
+    if (player->field_0x220 && self->link && self->link->entity && player->field_0x260) {
         self->grab.field_0x24 = self->field_0x40;
         self->grab.name = id;
         self->grab.field_0x2b = false;
-        fn_710113d940(player->grabber, reinterpret_cast<UnkKraidGrab_b57a4*>(&self->grab),
+        fn_710113d940(player->field_0x260, reinterpret_cast<UnkKraidGrab_b57a4*>(&self->grab),
                       self->link ? self->link->entity : nullptr);
     }
 }

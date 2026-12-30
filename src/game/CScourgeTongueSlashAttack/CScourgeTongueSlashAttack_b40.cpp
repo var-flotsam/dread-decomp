@@ -5,6 +5,7 @@
 // timer runs down, and fn_710069b410 runs once it is spent.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CScourgeTongueSlashAttack.h"
+#include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game_s2/UnkSpitAttack.h"
 #include "types.h"
@@ -14,14 +15,9 @@ struct UnkTuning_st {
     f32 time;
 };
 
-struct UnkOwner_st {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* collision;
-};
-
 struct UnkScourgeTongueSlashAttack {
     u8 pad_0x0[0x8];
-    UnkOwner_st* owner;
+    UnkActor* owner;
     u8 pad_0x10[0x18];
     UnkTuning_st* tuning;  // 0x28
     u32 state;  // 0x30
@@ -38,8 +34,8 @@ void CScourgeTongueSlashAttack_UpdateStateMachine(UnkScourgeTongueSlashAttack* s
     u32 state = self->state;
     u32 next = self->next_state;
     if (state != next) {
-        if (state == 5 && self->owner->collision) {
-            fn_7100863a8c(self->owner->collision, &g_unk_7172704968);
+        if (state == 5 && self->owner->field_0x2a0) {
+            fn_7100863a8c(self->owner->field_0x2a0, &g_unk_7172704968);
             next = self->next_state;
         }
         self->state = next;

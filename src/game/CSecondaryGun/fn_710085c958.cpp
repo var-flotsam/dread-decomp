@@ -12,6 +12,7 @@
 #include "game/CGunComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/CTimelineComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
@@ -31,11 +32,6 @@ struct UnkMagmaArea_b50;
 __attribute__((visibility("hidden"))) extern const u64 g_unk_710164adc0;
 __attribute__((visibility("hidden"))) extern const u64 g_unk_7172728450;
 __attribute__((visibility("hidden"))) extern const u64 g_unk_7172728458;
-
-struct UnkSecondaryGunPlayer_l85c958 {
-    u8 pad_0x0[0x228];
-    void* field_0x228;
-};
 
 struct UnkSecondaryGunLavaEntry_l85c958 {
     u8 pad_0x0[0x10];
@@ -108,7 +104,7 @@ void fn_710085c958(UnkSecondaryGun_l85c958* self, const UnkSecondaryGunArg_l85c9
         if (self->field_0x28 == g_unk_7172728450) {
             bool inLava = false;
             {
-                auto* player = reinterpret_cast<UnkSecondaryGunPlayer_l85c958*>(fn_7100dec788(g_unk_7101d47310));
+                auto* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
                 CVector3D pos = g_unk_710164779c;
                 fn_710117364c(player->field_0x228, &g_unk_710164adc0, reinterpret_cast<UnkGrappleAnswer_b50*>(&pos));
                 auto* list = reinterpret_cast<UnkSecondaryGunLavaList_l85c958*>(fn_71008fbdb4());
