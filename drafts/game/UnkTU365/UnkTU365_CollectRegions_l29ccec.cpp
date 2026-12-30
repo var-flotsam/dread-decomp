@@ -48,6 +48,9 @@ struct UnkCellIds_l29ccec : base::FixedVector<u16, 1024> {
     u16* end() { return items() + count; }
 };
 
+inline const CVector2D& XY(const UnkVec2Result& v) { return reinterpret_cast<const CVector2D&>(v); }
+inline CVector2D Add(CVector2D a, CVector2D b) { return CVector2D{a.x + b.x, a.y + b.y}; }
+
 struct UnkNavMeshBox {
     CVector2D min;
     CVector2D max;
@@ -291,8 +294,11 @@ static inline UnkSegment2D EdgeBefore(const UnkPolygon2D* polygon, u32 i) {
     return polygon_edges::EdgeAt(polygon, (i != 0 ? i : EdgeCount(polygon)) - 1);
 }
 
-static inline void AddCorner(UnkTileOutline* outline, f32 x, f32 y) {
-    UnkTilePoint point = {Snap(x), Snap(y), 0.0f};
+inline CVector2D Snap(const CVector2D& p) { return CVector2D{Snap(p.x), Snap(p.y)}; }
+
+static inline void AddCorner(UnkTileOutline* outline, const CVector2D& p) {
+    CVector2D snapped = Snap(p);
+    UnkTilePoint point = {snapped.x, snapped.y, 0.0f};
     fn_7100118b94(outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
 }
 
@@ -312,7 +318,8 @@ void fn_710029ccec(UnkNavGenerator_ovb0229* self, UnkNavMesh* mesh, UnkRegionLis
             UnkEntryInfo* info = fn_7100ca1ea8(group, tile);
             base::FixedVector<UnkTileEdge, 4> edges;
             fn_7100ca2ec4(reinterpret_cast<UnkQueryObj*>(info), reinterpret_cast<UnkTileEdges*>(&edges));
-            UnkNavMeshBox box = {EndOf(edges.At(0)), EndOf(edges.At(0))};
+            const CVector2D& corner = reinterpret_cast<const CVector2D&>(edges.At(0).x1);
+            UnkNavMeshBox box = {corner, corner};
             box.Include(EndOf(edges.At(1)));
             box.Include(EndOf(edges.At(2)));
             box.Include(EndOf(edges.At(3)));
@@ -367,27 +374,25 @@ void fn_710029ccec(UnkNavGenerator_ovb0229* self, UnkNavMesh* mesh, UnkRegionLis
                     const UnkPolygon2D* polygon = shape->polygons;
                     if (fn_71009c5c5c(stage, i)) {
                         for (u32 e = 0; e < EdgeCount(polygon); ++e) {
-                            f32 x = polygon->vertices[e].pos.x + position.x + offset.x;
-                            f32 y = polygon->vertices[e].pos.y + position.y + offset.y;
+                            CVector2D point = Add(Add(polygon->vertices[e].pos, position), XY(offset));
                             if (height != 0.0f) {
                                 UnkSegment2D edge = polygon_edges::EdgeAt(polygon, e);
                                 UnkSegment2D before = EdgeBefore(polygon, e);
                                 if (IsNear(fn_7100125e78(&edge), 0.0f, -1.0f) || IsNear(fn_7100125e78(&before), 0.0f, -1.0f))
-                                    y += height;
+                                    point.y += height;
                             }
-                            AddCorner(&outline, x, y);
+                            AddCorner(&outline, point);
                         }
                     } else {
                         for (u32 e = EdgeCount(polygon) - 1; e < EdgeCount(polygon); --e) {
-                            f32 x = polygon->vertices[e].pos.x + position.x + offset.x;
-                            f32 y = polygon->vertices[e].pos.y + position.y + offset.y;
+                            CVector2D point = Add(Add(polygon->vertices[e].pos, position), XY(offset));
                             if (height != 0.0f) {
                                 UnkSegment2D edge = polygon_edges::EdgeAt(polygon, e);
                                 UnkSegment2D before = EdgeBefore(polygon, e);
                                 if (IsNear(fn_7100125e78(&edge), 0.0f, 1.0f) || IsNear(fn_7100125e78(&before), 0.0f, 1.0f))
-                                    y += height;
+                                    point.y += height;
                             }
-                            AddCorner(&outline, x, y);
+                            AddCorner(&outline, point);
                         }
                     }
                     CRntVector<u16> cells(0xf);
@@ -432,7 +437,7 @@ void fn_710029ccec(UnkNavGenerator_ovb0229* self, UnkNavMesh* mesh, UnkRegionLis
         u16 id = shared.data[i];
         // The cell moves out of the regions that have it; the new one stands for all of them.
         for (UnkRegion_l29ccec& other : *regions) {
-            for (u16* cell = other.cells.begin(); cell != other.cells.end();) {
+            for (u16* cell = other.cells.begin(); other.cells.end() != cell;) {
                 if (*cell != id) {
                     ++cell;
                     continue;
@@ -448,9 +453,9 @@ void fn_710029ccec(UnkNavGenerator_ovb0229* self, UnkNavMesh* mesh, UnkRegionLis
             }
         }
         UnkRegion_l29ccec* other = regions->begin();
-        if (other != regions->end()) {
+        if (regions->end() != other) {
             other = regions->NextAfterCull(other);
-            while (other != regions->end())
+            while (regions->end() != other)
                 other = regions->NextAfterCull(other);
         }
         region.cells.PushBack(id);

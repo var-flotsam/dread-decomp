@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/UnkNoArg.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/logic/collision/UnkPolygonShape_ee29a0.h"
@@ -62,7 +63,7 @@ struct UnkTargetList_lc71894 {
 };
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-bool fn_7100c71894(void* self, const UnkSegment2D* edge, void* unused, u32 start, UnkTargetList_lc71894* list,
+bool fn_7100c71894(UnkNoArg, const UnkSegment2D* edge, UnkNoArg, u32 start, UnkTargetList_lc71894* list,
                    u32* out) {
     u32 count = list->count;
     for (u32 i = start + 1; i < count; ++i) {

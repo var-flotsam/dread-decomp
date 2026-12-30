@@ -324,12 +324,14 @@ static inline bool Overlaps_l295d28(UnkNavPolygonArray_l295d28* outlines, UnkNav
 void fn_7100295d28(UnkNoArg, UnkPart_l291390* part, UnkNavRegions_ovb0229* out) {
     UnkNavPolygonArray_l295d28& outlines = reinterpret_cast<UnkOutlineSet_l295d28*>(part)->polygons;
     auto* regions = reinterpret_cast<UnkRegions_l295d28*>(out);
-    for (UnkNavPolygon_l295d28* outermost = outlines.begin(); outermost != outlines.end();
-         outermost = outlines.begin()) {
-        for (auto* it = static_cast<UnkNavPolygonItem_l295d28*>(outermost) + 1; it != outlines.end(); ++it) {
+    for (UnkNavPolygon_l295d28* outermost = &outlines.data[0]; outermost != outlines.end();
+         outermost = &outlines.data[0]) {
+        UnkNavPolygonItem_l295d28* it = static_cast<UnkNavPolygonItem_l295d28*>(outermost) + 1;
+        while (it != outlines.end()) {
             UnkNavPolygon_l295d28* polygon = it;
             if (Contains_l295d28(*polygon, *outermost))
                 outermost = polygon;
+            ++it;
         }
 
         regions->PushBack(UnkRegion_l295d28());
@@ -337,7 +339,7 @@ void fn_7100295d28(UnkNoArg, UnkPart_l291390* part, UnkNavRegions_ovb0229* out) 
         region.Add(*outermost);
         outlines.Erase(outermost);
         // The outlines inside it that have no edge of it turned round.
-        for (UnkNavPolygonItem_l295d28* it = outlines.begin(); it != outlines.end();) {
+        for (UnkNavPolygonItem_l295d28* it = outlines.begin(); outlines.end() != it;) {
             if (Overlaps_l295d28(&region.polygons, *it)) {
                 bool apart = true;
                 for (u32 i = 0; i < polygon_edges::EdgeCount(it->Polygon()); ++i) {

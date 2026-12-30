@@ -204,6 +204,11 @@ static inline bool Faces_l28ad84(const CVector2D& hit, const UnkVec2Result& dire
     return hit.x * direction.x + hit.y * direction.y < 0.2f;
 }
 
+inline const CVector2D& XY(const UnkVec2Result& v) { return reinterpret_cast<const CVector2D&>(v); }
+inline const CVector2D& XY(const CVector3D& v) { return reinterpret_cast<const CVector2D&>(v); }
+inline CVector2D Add(CVector2D a, CVector2D b) { return CVector2D{a.x + b.x, a.y + b.y}; }
+inline CVector2D Scale(CVector2D a, f32 s) { return CVector2D{a.x * s, a.y * s}; }
+
 struct UnkListA_l28f780;
 
 void fn_710028ad84(UnkNavGenerator_ovb0229* self, UnkCollisionObject* entry, UnkListA_l28f780* list_) {
@@ -233,10 +238,7 @@ void fn_710028ad84(UnkNavGenerator_ovb0229* self, UnkCollisionObject* entry, Unk
                     bool sharp = back.x * normal.x + back.y * normal.y < 0.99f;
                     if (sharp) {
                         UnkSegmentHitQuery_l28ad84 query(start);
-                        UnkHitSegment_l28ad84 segment(
-                            CVector2D{normal.x + start.x, normal.y + start.y},
-                            CVector2D{normal.x * settings->radius * 2.0f + start.x,
-                                      normal.y * settings->radius * 2.0f + start.y});
+                        UnkHitSegment_l28ad84 segment(Add(XY(normal), XY(start)), Add(Scale(Scale(XY(normal), settings->radius), 2.0f), XY(start)));
                         if (fn_7100d5c518(tree, 1, reinterpret_cast<const UnkBox*>(&segment), &query, 2) &&
                             Faces_l28ad84(UnkFlatPoint_l28ad84(query.hit.normal), normal)) {
                             const UnkFlatPoint_l28ad84 point(query.hit.point);
@@ -251,10 +253,7 @@ void fn_710028ad84(UnkNavGenerator_ovb0229* self, UnkCollisionObject* entry, Unk
                     UnkVec2Result prev_normal = fn_7100125e78(&prev);
                     if (sharp) {
                         UnkSegmentHitQuery_l28ad84 query(start);
-                        UnkHitSegment_l28ad84 segment(
-                            CVector2D{prev_normal.x + start.x, prev_normal.y + start.y},
-                            CVector2D{prev_normal.x * settings->radius * 2.0f + start.x,
-                                      prev_normal.y * settings->radius * 2.0f + start.y});
+                        UnkHitSegment_l28ad84 segment(Add(XY(prev_normal), XY(start)), Add(Scale(Scale(XY(prev_normal), settings->radius), 2.0f), XY(start)));
                         if (fn_7100d5c518(tree, 1, reinterpret_cast<const UnkBox*>(&segment), &query, 2) &&
                             Faces_l28ad84(UnkFlatPoint_l28ad84(query.hit.normal), prev_normal)) {
                             const UnkFlatPoint_l28ad84 point(query.hit.point);

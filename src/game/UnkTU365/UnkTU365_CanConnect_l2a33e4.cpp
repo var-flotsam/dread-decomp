@@ -12,6 +12,7 @@
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2517.h"
 #include "game/UnkTU365.h"
+#include "game/UnkTU365_EdgePairs.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "game/logic/collision/UnkColliderResult.h"
 #include "game/malloc.h"
@@ -23,13 +24,11 @@ using base::math::Matrix44;
 
 struct UnkPolygonList_d52fcc;
 struct UnkPoint2D_d52bd0;
-struct UnkNavPortal_l2a554c;
 
 extern char g_unk_7101a20f20[];
 
 // Whether one of the polygons holds the point.
 bool fn_71001247c8(const UnkPolygonList_d52fcc* polygons, const UnkPoint2D_d52bd0* point);
-// Whether the two portals join the same edges.
 
 // An outline: its points, and whether the last one joins the first.
 struct UnkOutline_l2a33e4 {
@@ -44,9 +43,7 @@ struct UnkOutline_l2a33e4 {
     u32 Next(u32 i) const { return EdgeCount() - 1 == i ? 0 : i + 1; }
     u32 Previous(u32 i) const { return (i == 0 ? EdgeCount() : i) - 1; }
     // The edge from point i to the next one (the first after the last).
-    UnkSegment2D Edge(u32 i) const {
-        return UnkSegment2D(Position(i), count - 1 == i ? Position(0) : Position(i + 1));
-    }
+    UnkSegment2D Edge(u32 i) const { return UnkSegment2D(Position(i), count - 1 == i ? Position(0) : Position(i + 1)); }
 };
 
 // A corner of an outline: the end of the edge.
@@ -66,7 +63,11 @@ struct UnkPortal_l2a33e4 {
     CVector2D point_b;
 
     UnkPortal_l2a33e4(UnkOutline_l2a33e4* outline_a, u32 edge_a, UnkOutline_l2a33e4* outline_b, u32 edge_b)
-        : outline_a(outline_a), edge_a(edge_a), outline_b(outline_b), edge_b(edge_b), point_a{0.0f, 0.0f},
+        : outline_a(outline_a),
+          edge_a(edge_a),
+          outline_b(outline_b),
+          edge_b(edge_b),
+          point_a{0.0f, 0.0f},
           point_b{0.0f, 0.0f} {}
 };
 static_assert(sizeof(UnkPortal_l2a33e4) == 0x30, "UnkPortal_l2a33e4 layout");
@@ -86,7 +87,9 @@ struct UnkPortalList_l2a33e4 {
 bool fn_71002a3b0c(UnkNoArg, const CVector2D* point, const CVector2D* other, const CVector2D* previous,
                    const CVector2D* next, f32 along_previous, f32 along_next);
 // Whether the portal crosses one of the list.
-bool fn_71002a3dbc(UnkNoArg, UnkPortal_l2a33e4* portal, UnkPortalList_l2a33e4* portals);
+struct UnkEdgeCursor_b0228;
+struct UnkEdgeList_2a3dbc;
+bool fn_71002a3dbc(UnkNoArg, UnkEdgeCursor_b0228* edge, UnkEdgeList_2a3dbc* list);
 
 // Whether v lies within the tolerance of target.
 inline bool Within_l2a33e4(f32 v, f32 target, f32 tolerance) {
@@ -97,9 +100,7 @@ inline bool Near_l2a33e4(const CVector2D& p, const CVector2D& q) {
     return Within_l2a33e4(p.x, q.x, 1.0f) && Within_l2a33e4(p.y, q.y, 1.0f);
 }
 
-inline const CVector2D& XY_l2a33e4(const UnkVec2Result& v) {
-    return reinterpret_cast<const CVector2D&>(v);
-}
+inline const CVector2D& XY_l2a33e4(const UnkVec2Result& v) { return reinterpret_cast<const CVector2D&>(v); }
 
 // Scales `v` to unit length, leaving a zero vector as it is.
 inline void Normalize_l2a33e4(CVector2D& v) {
@@ -190,8 +191,12 @@ inline UnkColliderResult Test_l2a33e4(UnkShape_l2a33e4* shape, UnkLineShape_l2a3
                          reinterpret_cast<UnkShapeFilter_ovb0107*>(contacts), 0);
 }
 
-bool fn_71002a33e4(void* self, UnkCorner_l2a33e4* a, UnkCorner_l2a33e4* b, UnkShape_l2a33e4* shape, bool inside,
-                   UnkPortalList_l2a33e4* portals) {
+bool fn_71002a33e4(void* self, const UnkCorner_l297468* corner_a, const UnkCorner_l297468* corner_b,
+                   UnkShape_l2a3088* shape_, bool inside, UnkEdgePairs_l2a3088* pairs) {
+    auto* a = reinterpret_cast<const UnkCorner_l2a33e4*>(corner_a);
+    auto* b = reinterpret_cast<const UnkCorner_l2a33e4*>(corner_b);
+    auto* shape = reinterpret_cast<UnkShape_l2a33e4*>(shape_);
+    auto* portals = reinterpret_cast<UnkPortalList_l2a33e4*>(pairs);
     UnkContacts_l2a33e4 contacts;
     if (a->outline == b->outline) {
         if (a->edge == a->outline->Next(b->edge) || a->edge == a->outline->Previous(b->edge))
@@ -214,65 +219,70 @@ bool fn_71002a33e4(void* self, UnkCorner_l2a33e4* a, UnkCorner_l2a33e4* b, UnkSh
     f32 along_previous = Dot(direction, to_previous);
     if (Within_l2a33e4(along_previous, 1.0f, 1e-5f))
         return false;
-    if (!fn_71002a3b0c(UnkNoArg(), &a->pos, &b->pos, &XY_l2a33e4(previous), &XY_l2a33e4(next),
-                        along_previous, along_next))
+    if (!fn_71002a3b0c(UnkNoArg(), &a->pos, &b->pos, &XY_l2a33e4(previous), &XY_l2a33e4(next), along_previous,
+                       along_next))
         return false;
 
-    UnkPortal_l2a33e4 portal(a->outline, a->edge, b->outline, b->edge);
-    for (UnkPortalNode_l2a33e4* node = portals->head; node; node = node->next) {
-        if (fn_71002a554c(reinterpret_cast<const UnkNavPortal_l2a554c*>(&node->portal),
-                          reinterpret_cast<const UnkNavPortal_l2a554c*>(&portal)))
+    {
+        UnkPortal_l2a33e4 portal(a->outline, a->edge, b->outline, b->edge);
+        for (UnkPortalNode_l2a33e4* node = portals->head; node; node = node->next) {
+            if (fn_71002a554c(reinterpret_cast<const UnkNavPortal_l2a554c*>(&node->portal),
+                              reinterpret_cast<const UnkNavPortal_l2a554c*>(&portal)))
+                return false;
+        }
+        if (fn_71002a3dbc(UnkNoArg(), reinterpret_cast<UnkEdgeCursor_b0228*>(&portal),
+                          reinterpret_cast<UnkEdgeList_2a3dbc*>(portals)))
+            return false;
+
+        CVector2D middle = b->pos + (a->pos - b->pos) * 0.5f;
+        bool blocked = false;
+        {
+            UnkLineShape_l2a33e4 line(UnkSegment2D(a->pos, b->pos));
+            contacts.Clear();
+            if (shape) {
+                blocked = !fn_71001247c8(reinterpret_cast<const UnkPolygonList_d52fcc*>(shape->polygons),
+                                         reinterpret_cast<const UnkPoint2D_d52bd0*>(&middle));
+                if (!blocked) {
+                    UnkColliderResult result = Test_l2a33e4(shape, &line, &contacts);
+                    if (result.bits & 1) {
+                        bool hits = contacts.count == 0;
+                        if (!hits) {
+                            for (UnkContact_l2a33e4* contact = contacts.begin(); contact != contacts.end(); ++contact) {
+                                if (!Near_l2a33e4(UnkFlatPoint_l2a33e4(contact->point), a->pos) &&
+                                    !Near_l2a33e4(UnkFlatPoint_l2a33e4(contact->point), b->pos)) {
+                                    hits = true;
+                                    break;
+                                }
+                            }
+                        }
+                        blocked = hits;
+                    }
+                }
+            }
+            if (!blocked && inside) {
+                blocked = !fn_7100116de0(reinterpret_cast<UnkEntry*>(a->outline), &middle, false, true, 1.0f);
+                if (!blocked) {
+                    UnkPolygonShape_l2a33e4 outline;
+                    outline.Add(a->outline);
+                    UnkColliderResult result = Test_l2a33e4(&outline, &line, &contacts);
+                    if (result.bits & 1) {
+                        bool hits = contacts.count == 0;
+                        if (!hits) {
+                            for (UnkContact_l2a33e4* contact = contacts.begin(); contact != contacts.end(); ++contact) {
+                                if (!Near_l2a33e4(UnkFlatPoint_l2a33e4(contact->point), a->pos) &&
+                                    !Near_l2a33e4(UnkFlatPoint_l2a33e4(contact->point), b->pos)) {
+                                    hits = true;
+                                    break;
+                                }
+                            }
+                        }
+                        blocked = hits;
+                    }
+                }
+            }
+        }
+        if (blocked)
             return false;
     }
-    if (fn_71002a3dbc(UnkNoArg(), &portal, portals))
-        return false;
-
-    CVector2D middle = b->pos + (a->pos - b->pos) * 0.5f;
-    bool blocked = false;
-    {
-        UnkLineShape_l2a33e4 line(UnkSegment2D(a->pos, b->pos));
-        contacts.Clear();
-        if (shape) {
-            if (!fn_71001247c8(reinterpret_cast<const UnkPolygonList_d52fcc*>(shape->polygons),
-                               reinterpret_cast<const UnkPoint2D_d52bd0*>(&middle)))
-                return false;
-            UnkColliderResult result = Test_l2a33e4(shape, &line, &contacts);
-            if (result.bits & 1) {
-                if (contacts.count == 0) {
-                    blocked = true;
-                } else {
-                    for (UnkContact_l2a33e4* contact = contacts.begin(); contact != contacts.end(); ++contact) {
-                        if (!Near_l2a33e4(UnkFlatPoint_l2a33e4(contact->point), a->pos) &&
-                            !Near_l2a33e4(UnkFlatPoint_l2a33e4(contact->point), b->pos)) {
-                            blocked = true;
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-        if (!blocked && inside) {
-            if (!fn_7100116de0(reinterpret_cast<UnkEntry*>(a->outline), &middle, false, true, 1.0f))
-                return false;
-            UnkPolygonShape_l2a33e4 outline;
-            outline.Add(a->outline);
-            UnkColliderResult result = Test_l2a33e4(&outline, &line, &contacts);
-            if (result.bits & 1) {
-                if (contacts.count == 0) {
-                    blocked = true;
-                } else {
-                    for (UnkContact_l2a33e4* contact = contacts.begin(); contact != contacts.end(); ++contact) {
-                        if (!Near_l2a33e4(UnkFlatPoint_l2a33e4(contact->point), a->pos) &&
-                            !Near_l2a33e4(UnkFlatPoint_l2a33e4(contact->point), b->pos)) {
-                            blocked = true;
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-    }
-    if (blocked)
-        return false;
     return true;
 }

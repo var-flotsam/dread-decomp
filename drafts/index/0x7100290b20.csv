@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100290b20,2060,drafts/game/UnkTU365/UnkTU365_LinkEdges_l290b20.cpp,calls,3.5,497,lanea5,79.7% of the opcodes line up; the original keeps join.first and its index in registers over the two search loops and stores them after; every form tried stores them in the loops
+0x7100290b20,2060,drafts/game/UnkTU365/UnkTU365_LinkEdges_l290b20.cpp,control flow,4.3,490,groups3,87;227;-3 edits. A callee's body in the same file makes it worse. See decomp-lanes/groups-out.

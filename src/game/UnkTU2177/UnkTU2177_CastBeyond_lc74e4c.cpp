@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 2177: looks for the next place along the ray from the search's origin through a point: first an outline
 // touched just around the point, then the first one a small circle meets when it is swept on to the end of the
 // search's reach. An empty node when there is none.
@@ -9,6 +10,7 @@
 #include "base/math/Matrix44.h"
 #include "game/UnkLavaDropsShape_A2_b71.h"
 #include "game/UnkTU109.h"
+#include "game/UnkTU2177.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/UnkBvhTreeSweep.h"
@@ -18,64 +20,12 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Matrix44;
 
-struct UnkNodePoint_lc75684 : CVector2D {
-    UnkNodePoint_lc75684() : CVector2D{0.0f, 0.0f} {}
-    explicit UnkNodePoint_lc75684(const CVector3D& v) { fn_710007b430(this, &v); }
-    UnkNodePoint_lc75684(const UnkNodePoint_lc75684& o) : CVector2D{o.x, o.y} {}
-    UnkNodePoint_lc75684& operator=(const UnkNodePoint_lc75684& o) {
-        x = o.x;
-        y = o.y;
-        return *this;
-    }
-};
-
-inline bool IsNear_lc75684(f32 center, f32 v, f32 distance) {
-    return center - distance <= v && center + distance >= v;
-}
-
-struct UnkNode_lc75684 {
-    UnkNodePoint_lc75684 pos;  // 0x0
-    u32 field_0x8;
-    f32 layer;  // 0xc
-    void* owner;  // 0x10
-    u32 field_0x18;
-    UnkNodePoint_lc75684 field_0x1c;
-    bool visited;  // 0x24
-    bool field_0x25;
-
-    UnkNode_lc75684()
-        : field_0x8(0), layer(0.0f), owner(nullptr), field_0x18(0), visited(false), field_0x25(false) {}
-
-    // Whether both nodes are at the same place: close by, on one layer and with one owner.
-    bool IsAt(const UnkNode_lc75684& o) const {
-        return IsNear_lc75684(pos.x, o.pos.x, 1.0f) && IsNear_lc75684(pos.y, o.pos.y, 1.0f) && layer == o.layer &&
-               owner == o.owner;
-    }
-};
-static_assert(sizeof(UnkNode_lc75684) == 0x28, "UnkNode_lc75684 layout");
-
-struct UnkNodeSearch_lc75684;
 struct UnkPathCopy_b0255;
 bool fn_7100118ef0(UnkPathCopy_b0255* path, void* target);
-UnkNode_lc75684 fn_7100c74e4c(UnkNodeSearch_lc75684* self, UnkNodePoint_lc75684 pos, void* owner, bool flag,
-                              bool* found);
 
 __attribute__((visibility("hidden"))) extern const u8 g_unk_710164b9b0[];
 // The vtable of a hit query that knows the outline the ray starts from.
 extern void* g_unk_7101aa4fd0[];
-
-struct UnkRay_lc74e4c {
-    u8 pad_0x0[0x150];
-    CVector2D origin;     // 0x150
-    CVector2D direction;  // 0x158
-    u8 pad_0x160[0x8];
-    u32 mask;       // 0x168
-    f32 reach;      // 0x16c
-    UnkTree* tree;  // 0x170
-    u8 pad_0x178[0x5f40 - 0x178];
-    void* target;  // 0x5f40
-};
-static_assert(__builtin_offsetof(UnkRay_lc74e4c, target) == 0x5f40, "UnkRay_lc74e4c layout");
 
 // What a hit lies in; kind 0x10 holds a pool of outlines.
 struct UnkWorld_lc74e4c {
@@ -113,7 +63,6 @@ struct UnkHitRef_lc74e4c {
         }
     }
 };
-
 
 struct UnkHitVec_lc74e4c : CVector3D {
     UnkHitVec_lc74e4c() : CVector3D{0.0f, 0.0f, 0.0f} {}
@@ -222,21 +171,27 @@ struct UnkCast_lc74e4c {
     UnkCast_lc74e4c(const CVector2D& a, const CVector2D& b) : from(a), to(b), delta(Sub(b, a)) {}
 };
 
+// The whole number nearest to x, halves away from zero.
+static inline f32 Round(f32 x) {
+    return x >= 0.0f ? floorf(x + 0.5f) : ceilf(x - 0.5f);
+}
+
 // x * scale rounded to a whole number, times `step`.
 static inline f32 RoundTo(f32 x, f32 scale, f32 step) {
-    f32 scaled = x * scale;
-    return (scaled >= 0.0f ? floorf(scaled + 0.5f) : ceilf(scaled - 0.5f)) * step;
+    return Round(x * scale) * step;
 }
 
 // x rounded to a millionth near +-1, to a thousandth elsewhere.
 static inline f32 Quantize(f32 x) {
     if (x > 0.97f || x < -0.97f)
-        return RoundTo(x, 1000000.0f, 0.000001f);
-    return RoundTo(x, 1000.0f, 0.001f);
+        x = RoundTo(x, 1000000.0f, 0.000001f);
+    else
+        x = RoundTo(x, 1000.0f, 0.001f);
+    return x;
 }
 
 // Places the node at a point of an outline; its layer is the cosine of its angle from the search's direction.
-static inline const UnkNode_lc75684& Place(UnkNode_lc75684& node, const UnkRay_lc74e4c* self, CVector2D pos,
+static inline const UnkNode_lc75684& Place(UnkNode_lc75684& node, const UnkNodeSearch_lc75684* self, CVector2D pos,
                                            void* outline, u32 index) {
     CVector2D d;
     d.x = pos.x - self->origin.x;
@@ -251,9 +206,8 @@ static inline const UnkNode_lc75684& Place(UnkNode_lc75684& node, const UnkRay_l
     return node;
 }
 
-UnkNode_lc75684 fn_7100c74e4c(UnkNodeSearch_lc75684* search, UnkNodePoint_lc75684 pos, void* owner, bool flag,
+UnkNode_lc75684 fn_7100c74e4c(UnkNodeSearch_lc75684* self, UnkNodePoint_lc75684 pos, void* owner, bool flag,
                               bool* found) {
-    const UnkRay_lc74e4c* self = reinterpret_cast<const UnkRay_lc74e4c*>(search);
     const f32 to_x = self->origin.x - pos.x;
     const f32 to_y = self->origin.y - pos.y;
     const f32 distance = sqrtf(to_x * to_x + to_y * to_y);
