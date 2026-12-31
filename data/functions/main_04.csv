@@ -1256,7 +1256,7 @@ address,size,name,name_source,subsystem,status
 0x710043bc90,4,fn_710043bc90,unknown,game/ai?,O
 0x710043bc94,4,fn_710043bc94,unknown,game/ai?,O
 0x710043bc98,316,CChozoCommanderTriComboAttack_FillResultIfTargetOnFacedSideOfCollider,inferred,game/ai?,O
-0x710043bdd4,688,fn_710043bdd4,unknown,game/ai?,U
+0x710043bdd4,688,fn_710043bdd4,unknown,game/ai?,O
 0x710043c084,408,fn_710043c084,unknown,game/ai?,O
 0x710043c21c,940,CChozoCommanderTriComboAttack_Start,inferred,game/ai?,O
 0x710043c5c8,100,CChozoCommanderTriComboAttack_Reset,inferred,game/ai?,O
@@ -1802,7 +1802,7 @@ address,size,name,name_source,subsystem,status
 0x710045bcac,92,fn_710045bcac,unknown,game/components?,O
 0x710045bd08,8,fn_710045bd08,unknown,game/components?,O
 0x710045bd10,300,CChozoCommanderSentenceSphereMovementComponent_GetClampedTargetPosition,inferred,game/components?,O
-0x710045be3c,828,fn_710045be3c,unknown,game/components?,U
+0x710045be3c,828,fn_710045be3c,unknown,game/components?,O
 0x710045c178,4,fn_710045c178,unknown,game/components?,O
 0x710045c17c,1024,fn_710045c17c,unknown,game/components?,O
 0x710045c57c,4,fn_710045c57c,unknown,game/components?,O
@@ -3339,7 +3339,7 @@ address,size,name,name_source,subsystem,status
 0x71004941ec,36,fn_71004941ec,unknown,game/ai?,O
 0x7100494210,412,fn_7100494210,unknown,game/ai?,O
 0x71004943ac,4,fn_71004943ac,unknown,game/ai?,O
-0x71004943b0,448,fn_71004943b0,unknown,game/ai?,U
+0x71004943b0,448,fn_71004943b0,unknown,game/ai?,O
 0x7100494570,4,fn_7100494570,unknown,game/ai?,O
 0x7100494574,4,fn_7100494574,unknown,game/ai?,O
 0x7100494578,332,fn_7100494578,unknown,game/ai?,O
@@ -5639,7 +5639,7 @@ address,size,name,name_source,subsystem,status
 0x71004e81ec,352,CDredhedAttackComponent::refl_InitClass,reflection,game/components,O
 0x71004e834c,4,fn_71004e834c,unknown,game/components?,O
 0x71004e8350,36,fn_71004e8350,unknown,game/components?,O
-0x71004e8374,296,fn_71004e8374,unknown,game/components?,U
+0x71004e8374,296,fn_71004e8374,unknown,game/components?,O
 0x71004e849c,8,fn_71004e849c,unknown,game/components?,O
 0x71004e84a4,28,CDredhedAttackComponent::refl_GetDynamicClass,reflection,game/components,O
 0x71004e84c0,132,fn_71004e84c0,unknown,game/components?,O

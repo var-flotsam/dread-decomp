@@ -4059,7 +4059,7 @@ address,size,name,name_source,subsystem,status
 0x71006a0a20,400,fn_71006a0a20,unknown,game/ai?,O
 0x71006a0bb0,52,fn_71006a0bb0,unknown,game/ai?,O
 0x71006a0be4,36,fn_71006a0be4,unknown,unknown,O
-0x71006a0c08,372,fn_71006a0c08,unknown,unknown,U
+0x71006a0c08,372,fn_71006a0c08,unknown,unknown,O
 0x71006a0d7c,1212,fn_71006a0d7c,unknown,unknown,m
 0x71006a1238,132,fn_71006a1238,unknown,unknown,O
 0x71006a12bc,4,fn_71006a12bc,unknown,unknown,O
@@ -4681,7 +4681,7 @@ address,size,name,name_source,subsystem,status
 0x71006c08cc,100,fn_71006c08cc,unknown,game/ai?,O
 0x71006c0930,284,fn_71006c0930,unknown,game/ai?,O
 0x71006c0a4c,332,CSluggerSpitAttack_SelectAcidballInitAnim,inferred,game/ai?,O
-0x71006c0b98,672,fn_71006c0b98,unknown,game/ai?,U
+0x71006c0b98,672,fn_71006c0b98,unknown,game/ai?,O
 0x71006c0e38,524,fn_71006c0e38,unknown,game/ai?,O
 0x71006c1044,196,CSluggerSpitAttack_CanStart,inferred,game/ai?,O
 0x71006c1108,480,fn_71006c1108,unknown,game/ai?,O
@@ -4781,7 +4781,7 @@ address,size,name,name_source,subsystem,status
 0x71006c6274,932,fn_71006c6274,unknown,game/ai?,O
 0x71006c6618,4,fn_71006c6618,unknown,game/ai?,O
 0x71006c661c,4,fn_71006c661c,unknown,game/ai?,O
-0x71006c6620,128,fn_71006c6620,unknown,game/ai?,U
+0x71006c6620,128,fn_71006c6620,unknown,game/ai?,O
 0x71006c66a0,60,fn_71006c66a0,unknown,game/ai?,O
 0x71006c66dc,8,fn_71006c66dc,unknown,game/ai?,O
 0x71006c66e4,916,fn_71006c66e4,unknown,game/ai?,O

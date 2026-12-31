@@ -2940,7 +2940,7 @@ address,size,name,name_source,subsystem,status
 0x71005a50c8,36,fn_71005a50c8,unknown,game/ai?,O
 0x71005a50ec,36,fn_71005a50ec,unknown,game/ai?,O
 0x71005a5110,60,fn_71005a5110,unknown,game/ai?,O
-0x71005a514c,332,fn_71005a514c,unknown,game/ai?,U
+0x71005a514c,332,fn_71005a514c,unknown,game/ai?,O
 0x71005a5298,4,fn_71005a5298,unknown,game/ai?,O
 0x71005a529c,92,fn_71005a529c,unknown,game/ai?,O
 0x71005a52f8,176,fn_71005a52f8,unknown,game/ai?,O
