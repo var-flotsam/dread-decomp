@@ -1,4 +1,4 @@
-// Unit 2507: the mask of collision shape kinds that a text names, one bit for each name between its "|"
+// Unit 2507: the mask of collider kinds that a text names, one bit for each name between its "|"
 // signs; "ALL" names every kind.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/BlockFreeList.h"
