@@ -123,6 +123,33 @@ turn. The same limits hold for going on when an action ends (`fn_71009aea30`, `A
   `fn_71009ac780`, `SurfaceAngles_l9ac780.cpp`), but `bAnalogAimLimitAngles`, which turns them on, is false by
   default.
 
+### Wall climb in the base action set
+
+In 2.1.0, select the unprefixed action in `samus.bmsas`. Follow its default clip to the skeletal animation
+(`.bcskla`). For the mean vertical motion, subtract the first `DC_RootMotion` position Y key from the last
+and divide by the difference in their frame numbers. This is the animation input to the step above, before
+playback rate and edge correction. It need not be constant within a cycle.
+
+- `magnetwallrunup` averages about +4.085 animation units per clip frame (*observed (data)*).
+- `magnetwallrundown` averages about −10.401 animation units per clip frame (*observed (data)*).
+
+For the same actions read the frame count and nominal duration together in the `.bmsas` action definition
+(+0x24 and +0x28, `fn_7100b89854`, `src/game/CAction/CAction_Read_lb89854.cpp`). The action clock compares
+elapsed seconds with +0x28 (`fn_7100c95f74`, `src/game/CActionInstance/CActionInstance_SetTime_lc95f74.cpp`).
+The Y keys above span the full 32 frames of each climb clip. Durations below are rounded to four decimals.
+
+- *Observed (data)*, `magnetwallrunup` has a nominal duration of 0.6667 seconds.
+- *Observed (data)*, `magnetwallrundown` has a nominal duration of 0.7111 seconds.
+
+On each action, follow `CCharClassTweakPlayRateTrack.sTunableId` into `CTunableCharClassTweakPlayRateTrack`
+in the 2.1.0 `.btunda`. The named float lookup is `fn_7100c61474`
+(`src/game/CCharClassTweakPlayRateTrack/CCharClassTweakPlayRateTrack_Value_ovb0106.cpp`).
+
+- Up selects `fMagnetWallRunUp`, configured to 1.2× (*observed (data)*).
+- Down selects `fMagnetWallRunDown`, configured to 1.5× (*observed (data)*).
+
+The lookup alone does not establish the rate applied in play or the distance covered per second.
+
 ## Turn at a corner
 
 At the end of the part she can hold, the next edge of the same outline is tried; from a 45° ceiling also when
@@ -209,7 +236,12 @@ These are settings. No gameplay timings were measured.
 
 ## Unresolved
 
-- Climbing speed, and how long a turn and each animation take: in the actions' files.
+- Effective climbing speed and elapsed corner time. The wall-to-ceiling completion event is in an
+  untimed list (`fn_7100068f5c`, `src/base/global/UnkTimelineEvents.cpp`). The frame of the edge change
+  remains **unresolved**. Read the same two fields as for the climb in the unprefixed 2.1.0 base actions.
+  Follow each default clip to its `.bcskla` frame count.
+  - *Observed (data)*, `magnetwallrunup2ceilingrun` uses an 18-frame clip. Its nominal action duration is 0.5000 seconds.
+  - *Observed (data)*, `magnetwallrundown2ceilingrun` uses an 18-frame clip. Its nominal action duration is 0.5333 seconds.
 - How near a surface must be (the radius at +0x37c).
 - Which of the remaining tunables the game's file replaces.
 - The names of five actions, known only by hash: 0xac5125a8ec96858b and 0x9e113822e8f190c5 (entering a ceiling),
