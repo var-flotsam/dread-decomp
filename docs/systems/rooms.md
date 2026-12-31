@@ -6,14 +6,9 @@ Lengths are game units, times are seconds. "2577" is `src/game/UnkTU2577/`, with
 names; "Mgr" is `src/game/UnkTU2577/UnkTU2577_SubAreaMgr_ovb0189.cpp`; "CSAM" is `src/game/CSubAreaManager.cpp`; "CBC"
 is `src/game/CCameraBoundaryCtrl/`; "L0ee" and so on are `src/lifted/lifted_0ee.cpp`.
 
-Code this page touches that isn't proved, so what rests on it is marked unresolved:
-
-- **Drafts**, in `drafts/game/`: `fn_7100766a68` (the ordinary walk), `fn_7100eeeda4`, `fn_7100116de0` (a point in one
-  polygon).
-- **In `src/`, not matching yet:** `CSubAreaManager_Reset` (`fn_7100ee34f0`), `CSubAreaManager_ChangeSubAreaResources`
-  (`fn_7100ee6d00`), `CSubAreaManager_LoadColliders` (`fn_7100ee2ebc`), `fn_7100ee8044` (what a setup change loads),
-  `fn_7100fac2d4` (switches one part of a sub-area), `fn_71011a224c` (reads `.bmscd`), `fn_710027563c` (reads
-  `.bmsnav`), `fn_7100d51368` (contact of two shapes), `fn_7100fb1c80` (start-up of the prefixes below).
+Three functions this page needs aren't proved, so what rests on them is marked unresolved: `fn_7100d51368` (contact of
+two shapes) and `fn_710027563c` (reads `.bmsnav`), both in `src/`, and `fn_7100116de0` (a point in one polygon), a
+draft.
 
 ## In short
 
@@ -57,24 +52,30 @@ What a `CSubareaInfo` holds (names **proven** by reflection; the use by the func
 | `bDisableSubArea` | the sub-area isn't found by its collision objects | `fn_7100fad66c`; `fn_7100ee29a0`, 2577 `FindAreaObjectAt_lee29a0.cpp` |
 | `sCharclassGroupId` | names one of `vCharclassGroups`, whose `vsCharClassesIds` are loaded with it | `fn_7100eeb87c`, 2577 `GatherIds_leeb87c.cpp` |
 | `fCameraZDistance`, `bIgnoreMetroidCameraOffsets` | given to the main camera's "METROID" controller | `SubArea_ApplyCameraSettings`, CSAM |
-| `vsCutscenesIds` | merged like the rest; a use wasn't looked for | `fn_7100fa5c40` |
+| `vsCutscenesIds` | cutscenes, by path, loaded and released with the sub-area | `fn_7100fa8658`, `src/lifted/lifted_0fa.cpp`; `fn_7100ee7808`, `src/game/UnkTU2577/fn_7100ee7808.cpp` |
 
 The nine parts (names **proven** by reflection, `ESubAreaItem`). "Empty" is what an empty id becomes in the "Default"
-setup: a prefix with the sub-area's `sId` (**proven**: `fn_7100fab4a0`). The prefixes themselves are **unresolved**:
-they are read from `fn_7100fb1c80`, `src/game_s7/fn_7100fb1c80.cpp`, which doesn't match yet:
+setup: a prefix with the sub-area's `sId` (**proven**: `fn_7100fab4a0`; the prefixes: `fn_7100fb1c80`,
+`src/game_s7/fn_7100fb1c80.cpp`).
 
 | # | Part | Empty | What the id names | Mark |
 |---|---|---|---|---|
 | 0 | `ScenarioCollider` | stays empty | the level collider to use | proven: `fn_71011a2fd0`, `src/game/CScenario/CScenario_SetActiveCollider_l1a2fd0.cpp` |
-| 1 | `LightGroup` | `lg_` | group of the lights layer, and lights of the renderer | proven for the layer: `fn_7100facbe8` |
+| 1 | `LightGroup` | `lg_` | group of the lights layer, and lights of the renderer | proven: `fn_7100facbe8`, `fn_7100fac2d4` |
 | 2 | `SoundGroup` | `ssg_` | group of the sounds layer | proven: `fn_7100facbe8` |
 | 3 | `SceneGroup` | `sg_SubArea_` | group the renderer shows | proven: `fn_7100facbe8` |
 | 4 | `LogicEntityGroup` | `eg_` | group of the entities layer | proven: `fn_7100facbe8` |
 | 5 | `BreakableTileGroupGroup` | `bg_SubArea_` | breakable tiles | proven: `fn_7100facbe8` |
 | 6, 7, 8 | `EnvironmentPreset`, `EnvironmentSoundPreset`, `EnvironmentMusicPreset` | stay empty | presets of `.brev`, `.bres`, `.brem` | proven that the environment gets them: `SubArea_ApplyEnvironmentSettings`, CSAM; which file each is in: unresolved |
 
-`fn_7100facbe8` is the hand-over between two setups. That a sub-area's own parts are switched in the same way is
-**unresolved** (`fn_7100fac2d4`); its caller `fn_7100fac120` asks for each part whose bit is in a mask (**proven**).
+`fn_7100facbe8` is the hand-over between two setups. `fn_7100fac2d4` (both in `src/game/UnkSubareaSetupState.cpp`)
+switches one part of a sub-area on or off, 0 to 5 in the same way; 6 to 8 only go to the environment. All **proven**:
+
+- A part that is already so is left alone, and a **locked** one (its bit at +0x178) changes only by force.
+- **Two rooms that both name a level collider:** switching part 0 *off* also makes its collider the active one. After a
+  change at once the old room's parts go off last, so the old room's collider is active again, and is saved as the
+  active one. After a black screen the old one goes off first, so the new one stays. If the new room names a collider
+  and the old doesn't, it stays either way.
 
 ## Loading a scenario
 
@@ -87,17 +88,17 @@ All **proven** there unless the row says otherwise.
 | 1 | the scenario object is made; the renderer gets level and scenario (`fn_71002198cc`, L021), unless resources are kept from before | the renderer's own | unresolved |
 | 2 | the sub-area manager is reset (`fn_7100eecd08`, Mgr) | none | |
 | 3 | script, then Lua `Scenario.SetCurrentScenario` | `<path>.lua` | neither that call nor step 13 is made |
-| 4 | level collision; only in the modes INGAME, EDITOR, VIEWER, MAINMENU | `<path>.bmscd` | the reader returns no colliders (`fn_7100860830`, `src/game/CCollisionComponent/CCollisionComponent_LoadRecords_l860830.cpp`); the rest: unresolved (`fn_71011a224c`) |
+| 4 | level collision; only in the modes INGAME, EDITOR, VIEWER, MAINMENU | `<path>.bmscd` | the reader returns no colliders (`fn_7100860830`, `src/game/CCollisionComponent/CCollisionComponent_LoadRecords_l860830.cpp`); no level collider is active then (`fn_71011a224c`, `src/game/CScenario.cpp`) |
 | 5 | environment, sound and music presets (`fn_7100d8d154`, `src/base/reflection/reflection_Load_ld8d154.cpp`) | `<path>.brev`, `.bres`, `.brem` | each is skipped unless the path registry knows it (`fn_7100f9bf8c`, `fn_7100f947b0`, `fn_7100f89450`) |
 | 6 | navigation mesh (`fn_71011a21ec`, L11a) | `<path>.bmsnav` | unresolved (`fn_710027563c`) |
 | 7 | the layers and their actors (`fn_71011a2190`, `src/game/CScenario.cpp`) | `<path>.brfld` | nothing is read, and the load goes on (`fn_7101062398`, `src/game/UnkObjectFileRead.cpp`) |
-| 8 | the manager is reset again, then camera collision (`CSubAreaManager_LoadScenarioCollision`, CSAM), then a new empty group | `<path>.bmscc` | the reader returns none, as in 4; the rest: unresolved (`fn_7100ee2ebc`) |
+| 8 | the manager is reset again, then camera collision (`CSubAreaManager_LoadScenarioCollision`, CSAM), then a new empty group | `<path>.bmscc` | there are no collision objects, and the names in the setups find none (`fn_7100ee2ebc`, CSAM) |
 | 9 | setups and character groups, then the entries (`fn_7100ee400c`, 2577 `BuildAreas_lee400c.cpp`) | `<path>.brsa` | skipped unless the path registry knows it; without a "Default" setup no entry is built |
 | 10 | each entry's saved setups are applied, "Default" when none is saved (`fn_7100faba64`, `src/game/UnkSubareaSetupState.cpp`), and its collision objects join the group (`fn_7100ee4400`, L0ee) | the blackboard | a setup the sub-area isn't in is skipped (`fn_7100fabd60`) |
 | 11 | the sub-area with the id "GLOBAL", if there is one, is loaded and switched on (`fn_7100eed904`, L0ee) | its pack | |
 | 12 | the player is put at the start point; the first sub-area is chosen, see below; actors in no sub-area's group are gathered (`fn_7100eebbb0`, L0ee) | none | |
 | 13 | Lua `Scenario.InitScenario`, not in EDITOR or VIEWER | none | |
-| 14 | parts in the manager's mask (+0x9d8) are asked to go on for sub-areas not in use, and flagged (+0x178) for all (what the flag does: unresolved, `fn_7100fac2d4`); sub-areas inside "LS_EmmyZone" are marked, with the zone's music if part 8 is empty (`fn_7100eece10`, 2577 `Refresh_leece10.cpp`; `fn_7100eed068`, 2577 `MarkEmmyZone_leed068.cpp`); then fade, music, sound | none | |
+| 14 | parts in the manager's mask (+0x9d8) are switched on for sub-areas not in use, and locked for all; sub-areas inside "LS_EmmyZone" are marked, with the zone's music if part 8 is empty (`fn_7100eece10`, 2577 `Refresh_leece10.cpp`; `fn_7100eed068`, 2577 `MarkEmmyZone_leed068.cpp`); then fade, music, sound | none | |
 
 - **The first sub-area** (**proven**: `fn_7100df0544`, `fn_7100ee2bd8`) must not be disabled, must hold the player's
   position in one of its `CAMERA_RED` objects *and* have the start point in its `LogicEntityGroup`. The first such one
@@ -142,7 +143,7 @@ how: **+0x108**, the kind (`CSubAreaManager::ETransitionType`: `None` 0, `Camera
 | state 2 when no fade runs and the screen isn't black: given up, state 0, though the new one stays current | proven | `fn_7100ee4d34` |
 | in state 2 and in `FakeFade` the player is kept within 200 of where the change began and isn't let back towards it; not when old and new are the same sub-area (more exceptions, not listed) | proven | `fn_7100ee5bc4`, 2577 `Follow_ovb0190.cpp`; `fn_7100ee6ae4`, `BeginFollow_ovb0190.cpp` |
 | after any completed state 2, and after a `FakeFade`, the kind is `Camera` | proven | `fn_7100ee5dcc`, `fn_7100ee62bc` |
-| what counts as something to load: a list of character classes or of files that differs | unresolved (`fn_7100ee6d00`); its matched steps compare just these | `fn_7100ee7438`, 2577 `CompareNames_lee7438.cpp`; `fn_7100ee7808`, `src/game/UnkTU2577/fn_7100ee7808.cpp` |
+| what counts as something to load or release: any character class, cutscene or file of the pack that only one of the two has. "What is loaded" has the lists | proven | `fn_7100ee6d00`, CSAM; `fn_7100ee7438`, 2577 `CompareNames_lee7438.cpp`; `fn_7100ee7808` |
 
 The kind is set by Lua `SetSubAreasPreferredTransitionType` (`fn_7101083ba0`, L108) and by
 `CSubareaTransitionTypeLogicAction` (`fn_7100a54590`, L0a5) (**proven**).
@@ -151,52 +152,61 @@ The kind is set by Lua `SetSubAreasPreferredTransitionType` (`fn_7101083ba0`, L1
 
 | Way | What it does | Mark | Function, file |
 |---|---|---|---|
-| ordinary walk | the sub-area of the next collision object, without force | proven from `fn_7100eeb11c` on; the choice: unresolved (draft) | `fn_7100eeb11c`, L0ee |
+| ordinary walk | the sub-area of the next collision object, without force | proven | "The ordinary walk"; `fn_7100eeb11c`, L0ee |
 | an id | makes it current. With an id that doesn't exist **no sub-area is current** | proven | `fn_7100eed85c`, `src/game/UnkTU2577/fn_7100eed85c.cpp` |
 | the camera's position | when the current sub-area is switched off: the sub-area, other than the camera's own object, whose object holds the camera controller's point. Needs a boundary controller with a collision object. If no other object holds the point, it reads through a null pointer | proven | `fn_7100eed550`, 2577 `EnterSubArea_leed550.cpp` |
 | Lua `SetSubAreaEnabled` | the current one off: the row above. Else only the parts go on or off | proven | `fn_7101083c30`; `fn_7100eed4b0`, 2577 `SetSubArea_leed4b0.cpp` |
-| Lua `SetCollisionCameraLocked` | the sub-area of that collision object, unless it is current, with force, on the next update in state 0; the walk then keeps to that object (draft) | proven but for the walk | `fn_71010838a0`; `fn_7100ee49f0`, 2577 `Update_lee49f0.cpp` |
+| Lua `SetCollisionCameraLocked` | the sub-area of that collision object, unless it is current, with force, on the next update in state 0; the walk then keeps to that object | proven | `fn_71010838a0`; `fn_7100ee49f0`, 2577 `Update_lee49f0.cpp` |
 | event `CCharClassForceChangeToSubareaEvent` | `sSubareaID` as an id, without force. `bInCutscene` (default true) ends the change at once; `bFade` (default false) allows the black fade. **If the change goes to state 2** (something to load, or kind `Fade`) and the screen isn't black already, either default drops it half done and the files don't come. With `bInCutscene` the old parts go off and the new ones don't come on (with `FakeFade` they do). With both false the state is given up: the old parts stay on, the new ones don't come | proven | `fn_7100bacb60`, L0ba; `fn_7100ee4f84`, `fn_7100ee6884`, `fn_7100ee4d34`, `fn_7100ee62bc` |
 | `CAccessPointCommanderComponent` | an id, with force, ended at once and without the fade; if it goes to state 2 it is dropped half done, as in the row above | proven | `fn_7100a69c70`, `src/game/CAccessPointCommanderComponent/CAccessPointCommanderComponent_Update_la69c70.cpp` |
-| a setup change of all sub-areas: Lua `PushSetup`, `PopSetup`, `ResetToDefaultSetup`, `CChangeSetupLogicAction`, `CCharClassPushSetupEvent`, `CCharClassPopSetupEvent`, `CCharClassSetSubAreaSetupEvent` without a sub-area, a boss's defeat (`fn_71003aea40`) and other game code | waits while a change runs (64 places). If the current one needs files for it: state 2 with the same sub-area | proven; what it needs: unresolved (`fn_7100ee8044`) | `fn_7100eea3fc`, `fn_7100eea334`; `fn_7100bcbb30`, `fn_7100bcb03c`, `src/game/CCharClassPopSetupEvent/CCharClassSetupEvent_Apply_A5_b74.cpp`; `fn_7100ee4550`, Mgr; `fn_7100ee4704`, 2577 `Request_ovb0190.cpp` |
+| a setup change of all sub-areas: Lua `PushSetup`, `PopSetup`, `ResetToDefaultSetup`, `CChangeSetupLogicAction`, `CCharClassPushSetupEvent`, `CCharClassPopSetupEvent`, `CCharClassSetSubAreaSetupEvent` without a sub-area, a boss's defeat (`fn_71003aea40`) and other game code | waits while a change runs (64 places). If the current one has something to load or release for it, by the rule above: state 2 with the same sub-area | proven | `fn_7100ee8044`, CSAM; `fn_7100eea3fc`, `fn_7100eea334`; `fn_7100bcbb30`, `fn_7100bcb03c`, `src/game/CCharClassPopSetupEvent/CCharClassSetupEvent_Apply_A5_b74.cpp`; `fn_7100ee4550`, Mgr; `fn_7100ee4704`, 2577 `Request_ovb0190.cpp` |
 | a setup change of one: `CCharClassSetSubAreaSetupEvent`, Lua `ResetSubareaToDefaultSetup` | applied at once, without loading files. For the current sub-area the parts are handed over. If the setup disables it and the camera has a collision object, the sub-area of that object, else of one at the camera's point, becomes current | proven | `fn_7100eee1f8`, 2577 `SetupSubArea_leee1f8.cpp` |
 | Lua `PushSubareaSetup` and `PopSubareaSetup` | **both take the setup away**: they call the same function | proven | `fn_7101083640`, `fn_7101083770`, `src/game/UnkTU2666/UnkTU2666_lua_ovb0162.cpp`; `fn_7100eee61c`, 2577 `ApplySetup_leee61c.cpp`; `fn_7100fad0bc` |
-| events `CCharClassForceEnableSubareaEvent`, `CCharClassForceDisableSubareaEvent` | switch chosen parts of one sub-area | unresolved (draft) | `fn_7100eeeda4` |
+| events `CCharClassForceEnableSubareaEvent`, `CCharClassForceDisableSubareaEvent` | the chosen parts of one sub-area are unlocked and switched by force, handed over from or to the current one if that is another. Enabling applies its environment presets, those among the chosen parts; disabling applies the current one's three. It doesn't become current | proven | `fn_7100eeeda4`, 2577 `Enable_leeeda4.cpp` |
 
 ## The ordinary walk
 
+On every update the boundary controller calls its virtual at +0x1b0 (`fn_71007643c0`, CBC
+`CCameraBoundaryCtrl_Update_l7643c0.cpp`; `fn_7100764a50`, CBC `CCameraBoundaryCtrl_Confine_l764a50.cpp`), which is
+`fn_7100766a68`, CBC `CCameraBoundaryCtrl_ChangeArea_l766a68.cpp`. A row that names no function rests on that one.
+
 | Step | Mark | Function, file |
 |---|---|---|
-| on every update the boundary controller asks its virtual at +0x1b0 whether the point it follows is outside | proven | `fn_71007643c0`, CBC `CCameraBoundaryCtrl_Update_l7643c0.cpp`; `fn_7100764a50`, CBC `CCameraBoundaryCtrl_Confine_l764a50.cpp` |
-| that virtual looks for the next collision object, by the player's position, not the camera's. It keeps the present one while the player is inside it, while a change runs and while something holds the player | unresolved (draft) | `fn_7100766a68` |
-| the search takes the last object of the group that holds the point, is `CAMERA_RED`, isn't the present one, and belongs to a sub-area that isn't disabled | proven | `fn_7100ee29a0` |
-| the camera remembers the old object as previous and takes the new one | unresolved (draft) | `fn_7100766a68` |
-| the first entry that isn't disabled and lists the object's name becomes current | proven | `fn_7100eeb11c`; `fn_7100ee2d84`, 2577 `FindSubArea_lee2d84.cpp` |
+| the point is the player's position, not the camera's. While an action has `CCharClassMetroidCameraFollowMorphBallDCCamTrack` it can be a point of the model instead | proven | |
+| a present object whose sub-area is gone or disabled doesn't keep her. Without any present object the camera first takes one of the current sub-area's that holds its own point | proven | `fn_7100eeb730`, Mgr |
+| while the present object holds the point: nothing. While a change runs (states 1 and 2) or something else holds the player (her component at +0x260): nothing | proven; the point in one polygon: unresolved (draft `fn_7100116de0`) | `fn_7100eef674` |
+| with a locked object ("Ways a change can start"), that one is next, wherever the player is | proven | `fn_7100eeb244` |
+| otherwise the next is the last object of the group that holds the point, is `CAMERA_RED`, isn't the present one, and belongs to a sub-area that isn't disabled | proven | `fn_7100ee29a0` |
+| the camera remembers the old object as previous and takes the new one; the first entry that isn't disabled and lists its name becomes current | proven | `fn_7100eeb11c`; `fn_7100ee2d84`, 2577 `FindSubArea_lee2d84.cpp` |
 | while there is a previous object, the controller tests the old shape against the new one. No contact: the previous one is forgotten and this way never ends state 1 | proven; what counts as contact: unresolved | `fn_7100763fc0`, CBC `fn_7100763fc0.cpp`; `fn_7100d51368` |
 | contact: when the view, made up to 50 smaller on each side, no longer touches the new shape's outline, the change ends | proven but for "outline" | `fn_7100763fc0`; `fn_7100766934`, CBC `CCameraBoundaryCtrl_b52.cpp` |
 
-No object at the point: the virtual says "outside" (draft). The camera then holds its place for that update, unless a
-fade runs or an easing is already pending. The next update eases, and while the point stays outside the two alternate
-(**proven**: `fn_7100764a50`; for `CRailCameraCtrl`, `fn_71007643c0`).
+- **No object at the point:** the present object, the sub-area and the camera's limits all stay as they are. The only
+  difference is that the point the camera follows is held at or below a height that the controller keeps at +0x274
+  (**proven**: `fn_7100764a50`; what sets that height: **unresolved**).
+- **On the update that starts a change at once** the camera holds its place, unless a fade runs or an easing is
+  pending; from the next one it eases to the new limits (**proven**: `fn_7100764a50`; for `CRailCameraCtrl`,
+  `fn_71007643c0`).
 
 ## What is loaded, and who holds it
 
 | What | When | Mark | Function, file |
 |---|---|---|---|
-| files of the pack | released and loaded by a change. A file both sub-areas have is left alone, but only if both have the same character classes and the new one has files: otherwise all old files go and all new ones are loaded | releasing and loading proven; the lists: unresolved (`fn_7100ee6d00`) | `fn_7100ee9488`, `fn_7100ee98d4`, 2577 `ReleaseFiles_lee9488.cpp`, `LoadPaths_lee98d4.cpp` |
-| order | old classes, then the camera and renderer are cleared, old files, new classes, new files | proven | `fn_7100ee8ea4`, 2577 `Release_lee8ea4.cpp` |
+| character classes | if the two lists differ in any id, all old ones go and all new ones are loaded, the shared ones too, and so it is with cutscenes and files | proven | `fn_7100ee7438`, 2577 `CompareNames_lee7438.cpp` |
+| cutscenes, files of the pack | with the same classes, only what one of the two has is released or loaded. | proven | `fn_7100ee6d00`, CSAM; `fn_7100ee7808`; `fn_7100ee9488`, `fn_7100ee98d4`, 2577 `ReleaseFiles_lee9488.cpp`, `LoadPaths_lee98d4.cpp` |
+| order | cutscenes, old classes, then the camera and renderer are cleared, old files, new classes, new files | proven | `fn_7100ee8ea4`, 2577 `Release_lee8ea4.cpp` |
 | loading waits | the game stays in the loop until the file device and the sound system have taken every file | proven | `fn_7100ee98d4` |
-| who holds them | the manager: +0x338 character classes, +0x388 files, +0x3b8 files asked for early | proven | `fn_7100ee96f0`, 2577 `LoadIds_ovb0190.cpp`; `fn_7100ee98d4`; `fn_7100ee9bfc` |
+| who holds them | the manager: +0x338 character classes, +0x360 cutscenes, +0x388 files, +0x3b8 files asked for early | proven | `fn_7100ee96f0`, 2577 `LoadIds_ovb0190.cpp`; `fn_7100ee98d4`; `fn_7100ee9bfc` |
 | asked for early: Lua `PreloadSubAreaPacks` | the files of one sub-area, not the current one; a second call lets the first one's go | proven | `fn_7100ee9bfc`, 2577 `RequestFiles_lee9bfc.cpp`; `fn_7100ee48ec`, Mgr |
 | kept over a change | the scenario's layers, collision objects, entries and navigation mesh: no step of a change touches them | proven for the steps named here | `fn_7100ee5dcc`, `fn_7100ee62bc` |
-| leaving the scenario | Lua `OnExit`, the layers emptied, the camera reset, the scenario destroyed, which resets the manager | proven; what the reset drops: unresolved (`fn_7100ee34f0`) | `fn_7100def930`, `src/game/UnkTU2553/UnkTU2553_Exit_ldef930.cpp` |
+| leaving the scenario | Lua `OnExit`, the layers emptied, the camera reset, the scenario destroyed, which resets the manager: every part off by force, all it holds released, setups, entries, groups and collision objects dropped, state 0; it leaves the kind as it is | proven | `fn_7100ee34f0`, CSAM; `fn_7100def930`, `src/game/UnkTU2553/UnkTU2553_Exit_ldef930.cpp` |
 
 ## Camera bounds
 
 | What | Mark | Function, file |
 |---|---|---|
 | a record of `.bmscc` has a name, a group, a type, the kinds it collides as, two flags and a shape | proven | `fn_7100d45fd8`, `src/game/logic/collision/CCollisionImporter/CCollisionImporter_ReadCollider_ld45fd8.cpp` |
-| each is kept under its name | unresolved (`fn_7100ee2ebc`); the search by name is proven | `fn_7100ee2928` |
+| each is kept under its name | proven | `fn_7100ee2ebc`, CSAM; `fn_7100ee2928` |
 | it counts as bounds only with the kind `CAMERA_RED` (bit 2, asked for as mask 4) | proven | `fn_7100d4bc00`, `src/game/UnkTU2507/UnkTU2507_ReadShapeKinds_ld4bc00.cpp`; `fn_7100ee29a0`, `fn_7100ee2bd8` |
 | its shape must be `POLYCOLLECTION2D`: every search reads polygons only | proven; with another shape they read through a null pointer | `fn_7100d462b4`, `src/game/logic/collision/UnkShapeFactory.cpp`; `fn_7100ee2bd8`, `fn_7100eeb730`, Mgr |
 | it holds a point when any of its polygons does | proven; the test of one polygon: unresolved (draft) | `fn_7100d65fb0`, `src/game/logic/collision/CPolygonCollectionShape/CPolygonCollectionShape_AnyHit_b46.cpp` |
@@ -222,8 +232,8 @@ row says so.
 | `sPackSetId`, a path the file device knows | `.brsa` | the room's files are listed from it (`fn_7100ee7e74`) | none are loaded for the room |
 | `sCharclassGroupId` and that group, for characters no other room has loaded | `.brsa` | the classes to load come from it (`fn_7100eeb87c`) | none are loaded for the room; an unknown id counts as empty |
 | the start point in the room's `LogicEntityGroup`, and inside its bounds; only if the game can start there | `.brfld`, `.brsa`, `.bmscc` | both are asked at load (`fn_7100df0544`) | the load makes no sub-area current |
-| a level collider with the name in part 0; none is needed to keep the one in use | `.bmscd` | it replaces the scenario's collider (`fn_71011a2fd0`) | an unknown name changes nothing |
-| a collider "collision"; only for a new scenario | `.bmscd` | it is the one used when the save names none (`fn_71011a2500`, `src/game/CScenario.cpp`); that it is called at load: unresolved (`fn_71011a224c`) | no level collider is active |
+| a level collider with the name in part 0; none is needed to keep the one in use | `.bmscd` | it replaces the scenario's collider (`fn_71011a2fd0`) | an unknown name changes nothing. If a neighbour names one too, see "Two rooms that both name a level collider" |
+| a collider "collision"; only for a new scenario | `.bmscd` | it is the one used when the save names none (`fn_71011a2500`, `fn_71011a224c`, `src/game/CScenario.cpp`) | no level collider is active |
 | the navigation mesh under the room | `.bmsnav` | with `bKillPlayerOutsideScenario` (default false) a player in no cell is killed, and one in a cell too unless one of many tests lets them off (`fn_7100ee5588`, 2577 `TryPrompt_lee5588.cpp`; not listed here) | nothing here, while that is off |
 | ids of presets for parts 6, 7, 8 | `.brsa`; `.brev`, `.bres`, `.brem` | given to the environment on entering (`SubArea_ApplyEnvironmentSettings`) | an empty id is given; what the environment does with it: unresolved |
 | `fCameraZDistance` above 0, only for a distance of its own | `.brsa` | only a value above 0 is merged, in "Default" too (`fn_7100fa5c40`) | the camera uses its own distance (`fn_7100935cb8`, `src/game/CMetroidCameraCtrl/CMetroidCameraCtrl_b42.cpp`) |
@@ -231,11 +241,9 @@ row says so.
 
 ## Unresolved
 
-- The walk itself: which point is followed and what blocks it (draft `fn_7100766a68`).
-- Exactly what makes a change load something (`fn_7100ee6d00`, `fn_7100ee8044`), and what a reset drops
-  (`fn_7100ee34f0`).
 - How a point on the edge of a polygon counts (draft `fn_7100116de0`) and whether bounds must overlap or only touch
   (`fn_7100d51368`).
+- What a missing `.bmsnav` does (`fn_710027563c`), and what sets the height at +0x274 of the camera's controller.
 - What switches on the `..._ORPHANS_Default` groups, and which kind of change the game's scripts choose first.
 
 ## Check
