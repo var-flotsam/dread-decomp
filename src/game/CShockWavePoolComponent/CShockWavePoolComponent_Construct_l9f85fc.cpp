@@ -54,7 +54,7 @@ void fn_71009f85fc(void* object) {
     auto* self = static_cast<UnkShockWavePoolComponent_l9f85fc*>(object);
     fn_71010c4148(reinterpret_cast<UnkStateObject*>(self));
     self->vtable = g_unk_7101a8a9b0 + 2;
-    fn_71009f5730(reinterpret_cast<char*>(self->field_0x40));
+    fn_71009f5730(reinterpret_cast<UnkShockWavePool_l9f5730*>(self->field_0x40));
     self->field_0x268 = g_unk_7101a32680 + 2;
     self->field_0x270 = 0;
     self->field_0x278 = nullptr;

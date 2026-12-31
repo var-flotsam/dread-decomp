@@ -100,7 +100,7 @@ void fn_7100b72380(UnkScene3DCtor_lb72380* self) {
     new (&self->fixed_camera) UnkSceneCamera_lb72380(fov);
     fn_7100b724a4(reinterpret_cast<UnkScene3DMaps_ovb0076*>(self->maps));
     self->field_0x468 = 0;
-    fn_71009ca9fc(self->item, "GUIScene3D", 0x330c00);
+    fn_71009ca9fc(reinterpret_cast<base::input::InputListener*>(self->item), "GUIScene3D", 0x330c00);
     self->field_0xe10 = nullptr;
     fn_710007e6c4(self->field_0xe18);
     self->field_0xe48 = 0x3f80000000000000ull;

@@ -59,7 +59,7 @@ struct UnkShockWaveDesc_l4697e8 {
     bool field_0x204;
     f32 field_0x208;
 
-    UnkShockWaveDesc_l4697e8() { fn_71009f35b0(reinterpret_cast<char*>(this)); }
+    UnkShockWaveDesc_l4697e8() { fn_71009f35b0(this); }
     ~UnkShockWaveDesc_l4697e8() { fn_71003cc474(reinterpret_cast<UnkShockWaveMember*>(this)); }
 
     // The string ids live in the description, which its own constructor and destructor manage.

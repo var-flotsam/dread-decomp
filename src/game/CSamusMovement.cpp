@@ -55,25 +55,6 @@ static inline UnkAnimationComponent* Anim(const UnkSamusMovement* self) {
     return static_cast<UnkAnimationComponent*>(self->actor->field_0x220);
 }
 
-static inline void Identity(base::math::Matrix44* m) {
-    m->m[0] = 1.0f;
-    m->m[1] = 0.0f;
-    m->m[2] = 0.0f;
-    m->m[3] = 0.0f;
-    m->m[4] = 0.0f;
-    m->m[5] = 1.0f;
-    m->m[6] = 0.0f;
-    m->m[7] = 0.0f;
-    m->m[8] = 0.0f;
-    m->m[9] = 0.0f;
-    m->m[10] = 1.0f;
-    m->m[11] = 0.0f;
-    m->m[12] = 0.0f;
-    m->m[13] = 0.0f;
-    m->m[14] = 0.0f;
-    m->m[15] = 1.0f;
-}
-
 // The translation column of a matrix.
 static inline base::math::Vector3 Translation(const base::math::Matrix44& m) {
     return base::math::Vector3(m.m[3], m.m[7], m.m[11]);
@@ -86,10 +67,6 @@ static inline base::math::Vector3 Translation(const base::math::Matrix44& m) {
 // positions are reset; when it does (and no deactivating track plays) they follow the two nodes'
 // positions in the shape at the actor's height, with both nodes at full weight after a slope-IK track
 // or when `flag` is set. Then the movement goes on (fn_71009eff9c).
-// NON_MATCHING(minor): frame layout and scheduling: the original's frame is 0x10 bytes larger (the
-// two leg points 16 bytes apart; x28 saved with x25), its identity matrices' constant stores are
-// paired differently, and it keeps the leg points' x and z in registers across fn_7100977bec where
-// ours stores them before the call; the same calls, loads, compares and stored values.
 void fn_71009e0160(UnkSamusMovement* self, bool flag, f32 dt) {
     if (!g_tunable_samus_movement.field_0x78) {
         self->field_0x5324 = 0;
@@ -151,24 +128,28 @@ void fn_71009e0160(UnkSamusMovement* self, bool flag, f32 dt) {
     self->field_0x5328 = 0;
     if (fn_710002fb70(self->timer) && !fn_710117b348(Anim(self), fn_7100c48f18())) {
         UnkEntity* shape = static_cast<UnkEntity*>(self->actor->field_0x228);
-        base::math::Matrix44 a;
-        Identity(&a);
+        base::math::Matrix44 a = {};
+        a.m[15] = 1.0f;
+        a.m[10] = 1.0f;
+        a.m[5] = 1.0f;
+        a.m[0] = 1.0f;
         {
             u64 key = self->legs[0]->field_0x10->key;
             fn_71011735e8(shape, &key, &a, 0);
         }
-        base::math::Matrix44 b;
-        Identity(&b);
-        {
-            u64 key = self->legs[1]->field_0x10->key;
-            fn_71011735e8(shape, &key, &b, 0);
-        }
-        base::math::Vector3 pa = Translation(a);
-        base::math::Vector3 pb = Translation(b);
+        base::math::Matrix44 b = {};
+        b.m[15] = 1.0f;
+        b.m[10] = 1.0f;
+        b.m[5] = 1.0f;
+        b.m[0] = 1.0f;
+        const u64 key = self->legs[1]->field_0x10->key;
+        fn_71011735e8(shape, &key, &b, 0);
+        base::math::Vector3 ta = Translation(a);
+        base::math::Vector3 tb = Translation(b);
         f32 height = fn_7100977bec(static_cast<UnkFlagged*>(self->actor->field_0x208));
         f32 y = self->actor->field_0x54 - height;
-        pa.y = y;
-        pb.y = y;
+        base::math::Vector3 pa(ta.x, y, ta.z);
+        base::math::Vector3 pb(tb.x, y, tb.z);
         fn_71009ef110(self, &pa, &pb);
         if (ignore_slope || flag) {
             fn_71002d60c4(self->legs[1], 1.0f);

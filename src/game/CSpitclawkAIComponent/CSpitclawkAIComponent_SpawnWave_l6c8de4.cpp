@@ -86,7 +86,7 @@ struct UnkPoolDesc_l6c8de4 {
     bool field_0x20c;
     UnkSegment2D edge;  // 0x210
 
-    UnkPoolDesc_l6c8de4() { fn_71009f5730(reinterpret_cast<char*>(this)); }
+    UnkPoolDesc_l6c8de4() { fn_71009f5730(reinterpret_cast<UnkShockWavePool_l9f5730*>(this)); }
     ~UnkPoolDesc_l6c8de4() { fn_71006c9404(reinterpret_cast<UnkShockWavePoolMember*>(this)); }
 
     UnkRequest* Request() { return reinterpret_cast<UnkRequest*>(request); }

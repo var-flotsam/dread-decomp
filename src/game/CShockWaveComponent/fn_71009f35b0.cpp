@@ -15,9 +15,7 @@
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-void fn_71009f35b0(char* raw) {
-    UnkShockWaveDesc_l4697e8* self = reinterpret_cast<UnkShockWaveDesc_l4697e8*>(raw);
+void fn_71009f35b0(UnkShockWaveDesc_l4697e8* self) {
     self->vtable = &g_unk_7101a2e1e8[2];
     fn_71008c0c74(reinterpret_cast<UnkStruct_71008c0c74*>(&self->damage));
     self->field_0x108 = false;
@@ -40,8 +38,7 @@ void fn_71009f35b0(char* raw) {
     CRntString_ConstructFromCString(&self->field_0x158, g_empty_text);
     self->owner = nullptr;
     self->tinted = false;
-    static const base::math::CVector4D kInitial = {1.0f, 0.0f, 0.0f, 1.0f};
-    self->color = kInitial;
+    self->color = {1.0f, 0.0f, 0.0f, 1.0f};
     self->field_0x1a4 = false;
     self->field_0x1a8 = 0.0f;
     new (&self->Name()) CStrId("shockwave", true);

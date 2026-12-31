@@ -16,11 +16,10 @@ using base::global::CStrId;
 // An item's qualified id, built on first use.
 static inline const CGameBBPropID& GetQualifiedId(UnkPropertyEx<>& item) {
     CGameBBPropID& qid = ItemQualifiedId(item);
-    if ((u64)qid.id.data == (u64)&g_string_pool->empty)
+    if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }
-
 
 struct UnkInventory;
 
@@ -38,9 +37,6 @@ struct UnkMelee {
     UnkOwner_92f204* owner;
 };
 
-// NON_MATCHING(minor): the original tests kind 5 before kind 2, keeps a copy of the selection per
-// kind, and moves each item id's first-use build out of line (duplicating the inventory test);
-// the same statics are built and the same one is returned.
 const CFilePathStrId& fn_710092f204(UnkMelee* self, s32 kind) {
     static const CFilePathStrId s_0("system/fx/hits/melee.bcptl", true);
     static const CFilePathStrId s_1("system/fx/hits/meleesuc.bcptl", true);
@@ -60,23 +56,45 @@ const CFilePathStrId& fn_710092f204(UnkMelee* self, s32 kind) {
     bool plain = true;
     if (UnkStateSet* states = self->owner->states)
         plain = !fn_710117b348(states, fn_7100c13dd8());
-    bool a = false, b = false, c = false;
+    bool hyper = false, gravity = false, varia = false;
     if (self->owner->inventory) {
-        a = fn_71011428bc(self->owner->inventory, GetQualifiedId(g_unk_717275a418));
-        b = a || fn_71011428bc(self->owner->inventory, GetQualifiedId(g_unk_717275a458));
-        c = b || fn_71011428bc(self->owner->inventory, GetQualifiedId(g_unk_717275a498));
+        if (fn_71011428bc(self->owner->inventory, GetQualifiedId(g_unk_717275a418)))  // ITEM_HYPER_SUIT
+            hyper = gravity = varia = true;
+        else if (fn_71011428bc(self->owner->inventory, GetQualifiedId(g_unk_717275a458)))  // ITEM_GRAVITY_SUIT
+            gravity = varia = true;
+        else
+            varia = fn_71011428bc(self->owner->inventory, GetQualifiedId(g_unk_717275a498));  // ITEM_VARIA_SUIT
     }
-    if (kind == 5) {
-        if (plain || a)
-            return plain ? s_2 : s_5;
-        return b ? s_8 : c ? s_11 : s_14;
+    switch (kind) {
+    case 2:
+        if (plain)
+            return s_1;
+        if (hyper)
+            return s_4;
+        if (gravity)
+            return s_7;
+        if (varia)
+            return s_10;
+        return s_13;
+    case 5:
+        if (plain)
+            return s_2;
+        if (hyper)
+            return s_5;
+        if (gravity)
+            return s_8;
+        if (varia)
+            return s_11;
+        return s_14;
+    default:
+        if (plain)
+            return s_0;
+        if (hyper)
+            return s_3;
+        if (gravity)
+            return s_6;
+        if (varia)
+            return s_9;
+        return s_12;
     }
-    if (kind == 2) {
-        if (plain || a)
-            return plain ? s_1 : s_4;
-        return b ? s_7 : c ? s_10 : s_13;
-    }
-    if (plain || a)
-        return plain ? s_0 : s_3;
-    return b ? s_6 : c ? s_9 : s_12;
 }
