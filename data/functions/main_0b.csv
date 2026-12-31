@@ -1513,7 +1513,7 @@ address,size,name,name_source,subsystem,status
 0x7100b43414,1820,fn_7100b43414,unknown,engine/reflection?,O
 0x7100b43b30,2068,fn_7100b43b30,unknown,unknown,O
 0x7100b44344,424,UpdateMapMenuTeleportButtonLabels,inferred,gui?,O
-0x7100b444ec,1360,fn_7100b444ec,unknown,audio?,U
+0x7100b444ec,1360,fn_7100b444ec,unknown,audio?,O
 0x7100b44a3c,40,fn_7100b44a3c,unknown,gui?,O
 0x7100b44a64,128,fn_7100b44a64,unknown,gui?,O
 0x7100b44ae4,272,fn_7100b44ae4,unknown,game/core?,O

@@ -30,4 +30,4 @@ static_assert(sizeof(UnkGrabSpot) == 0x90, "UnkGrabSpot layout");
 
 // Looks for a spot for the two bodies, starting at the spot's point.
 void fn_71005084dc(UnkActor* owner, UnkGrabSpot* spot, UnkGrabSide* first, UnkGrabSide* second, f32 first_speed,
-                   f32 second_speed, f32 a, f32 b, f32 c, f32 range, bool flag, const f32* extra);
+                   f32 second_speed, f32 a, f32 b, f32 c, bool flag, f32 range, const f32* extra);

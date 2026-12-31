@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 2508: moves a body through the world for one step: sweeps it along its predicted path, again from
 // each hit until its speed or its time is used up, then moves it over what is left and writes where it ended.
 // A sweep can be resumed from a saved state.
@@ -9,8 +10,10 @@
 
 #include "base/RefCounted.h"
 #include "base/math/Vector3.h"
+#include "game/UnkStaticZero_71726b5354.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU58.h"
+#include "game/UnkUnusedArg_b49.h"
 #include "types.h"
 
 using base::math::Vector3;
@@ -36,7 +39,13 @@ inline Vector3& operator*=(Vector3& v, f32 s) {
     return v;
 }
 
-inline void SetZero(Vector3& v) {
+// A temporary is scaled in place.
+inline Vector3 operator*(Vector3&& v, f32 s) {
+    v *= s;
+    return v;
+}
+
+inline void SetZero_ld4c198(Vector3& v) {
     v.x = 0.0f;
     v.y = 0.0f;
     v.z = 0.0f;
@@ -50,8 +59,20 @@ inline f32 Length(const Vector3& v) {
     return sqrtf(LengthSq(v));
 }
 
-inline bool IsZero(f32 value, f32 tolerance) {
+inline bool IsZero_ld4c198(f32 value, f32 tolerance) {
     return value - tolerance <= 0.0f && value + tolerance >= 0.0f;
+}
+
+inline Vector3& operator+=(Vector3& v, const Vector3& by) {
+    v.x += by.x;
+    v.y += by.y;
+    v.z += by.z;
+    return v;
+}
+
+inline Vector3 Scaled_ld4c198(Vector3 v, f32 s) {
+    v *= s;
+    return v;
 }
 
 // v over the time it took; the second scales its own copy.
@@ -232,7 +253,7 @@ struct UnkSweepPrediction_ld4c198 {
         if (distance > FLT_EPSILON)
             direction = (1.0f / distance) * offset;
         else
-            SetZero(direction);
+            SetZero_ld4c198(direction);
         extension = direction * margin;
         extended = offset + extension;
         extended_distance = distance + margin;
@@ -259,28 +280,39 @@ struct UnkSweepPrediction_ld4c198 {
 };
 static_assert(sizeof(UnkSweepPrediction_ld4c198) == 0x64, "UnkSweepPrediction_ld4c198 layout");
 
-struct UnkSweepTag_ld4c198 {};
+// The types its two callees and its callers name.
+struct UnkMovePrediction_ld4cd3c;
+struct UnkMoveState_ld4cd3c;
+struct UnkMover_ld4d054;
+struct UnkStep_ld4d054;
+struct UnkMove_ld4d054;
+struct UnkResult_ld4d054;
+struct UnkGrabQuery_l13cf3c;
+struct UnkGrabProbe_l13cf3c;
+struct UnkGrabHit_l13cf3c;
 
-void fn_7100d4cd3c(UnkSweepPrediction_ld4c198* out, const UnkSweepQuery_ld4c198* query,
-                   const UnkSweepBody_ld4c198* body);
-void fn_7100d4d054(void* self, UnkSweepQuery_ld4c198* query, UnkSweepBody_ld4c198* body,
-                   UnkSweepPrediction_ld4c198* prediction, UnkSweepTag_ld4c198 tag, UnkSweepState_ld4c198* state);
+void fn_7100d4cd3c(UnkMovePrediction_ld4cd3c* out, const void*, const UnkMoveState_ld4cd3c* state);
+void fn_7100d4d054(void* self, const UnkMover_ld4d054* mover, const UnkStep_ld4d054* step, const UnkMove_ld4d054* move,
+                   UnkUnusedArg_b49, UnkResult_ld4d054* result);
 
-// A zero whose constructor is not constexpr, so the static is guarded.
-struct UnkStaticZero_ld4c198 {
-    u32 value;
-    UnkStaticZero_ld4c198() : value(0) {}
-};
-
-inline const UnkStaticZero_ld4c198& StaticZero_ld4c198() {
-    static UnkStaticZero_ld4c198 s_value asm("g_unk_71726b5354");
-    return s_value;
+// One sweep of the body along its prediction.
+static inline void Sweep_ld4c198(void* self, const UnkSweepQuery_ld4c198& query, const UnkSweepBody_ld4c198& body,
+                                 const UnkSweepPrediction_ld4c198& prediction, UnkSweepState_ld4c198* state) {
+    fn_7100d4d054(self, reinterpret_cast<const UnkMover_ld4d054*>(&query),
+                  reinterpret_cast<const UnkStep_ld4d054*>(&body),
+                  reinterpret_cast<const UnkMove_ld4d054*>(&prediction), UnkUnusedArg_b49(),
+                  reinterpret_cast<UnkResult_ld4d054*>(state));
 }
 
-void fn_7100d4c198(void* self, UnkSweepQuery_ld4c198* query, const UnkSweepBody_ld4c198* body,
-                   UnkSweepResult_ld4c198* result, UnkSweepState_ld4c198* saved) {
+void fn_7100d4c198(void* self, UnkGrabQuery_l13cf3c* query_, const UnkGrabProbe_l13cf3c* body_,
+                   UnkGrabHit_l13cf3c* result_, void* saved_) {
+    UnkSweepQuery_ld4c198* query = reinterpret_cast<UnkSweepQuery_ld4c198*>(query_);
+    const UnkSweepBody_ld4c198* body = reinterpret_cast<const UnkSweepBody_ld4c198*>(body_);
+    UnkSweepResult_ld4c198* result = reinterpret_cast<UnkSweepResult_ld4c198*>(result_);
+    UnkSweepState_ld4c198* saved = static_cast<UnkSweepState_ld4c198*>(saved_);
     UnkSweepPrediction_ld4c198 start;
-    fn_7100d4cd3c(&start, query, body);
+    fn_7100d4cd3c(reinterpret_cast<UnkMovePrediction_ld4cd3c*>(&start), query,
+                  reinterpret_cast<const UnkMoveState_ld4cd3c*>(body));
     UnkSweepState_ld4c198 state;
     bool resumed;
     if (saved && saved->valid) {
@@ -292,7 +324,7 @@ void fn_7100d4c198(void* self, UnkSweepQuery_ld4c198* query, const UnkSweepBody_
         state.time = body->time;
         state.last_hit.object.Reset();
         state.last_hit.field_0x8.Reset();
-        state.last_hit.flags = StaticZero_ld4c198().value;
+        state.last_hit.flags = UnkGetStaticZero_71726b5354().value;
         resumed = true;
     } else {
         state.valid = true;
@@ -310,8 +342,8 @@ void fn_7100d4c198(void* self, UnkSweepQuery_ld4c198* query, const UnkSweepBody_
 
     bool done = false;
     for (state.iteration = 0; !done && state.iteration < query->max_iterations; ++state.iteration) {
-        if (IsZero(state.velocity.x, 0.001f) && IsZero(state.velocity.y, 0.001f) &&
-            IsZero(state.path_velocity.x, 0.001f) && IsZero(state.path_velocity.y, 0.001f) &&
+        if (IsZero_ld4c198(state.velocity.x, 0.001f) && IsZero_ld4c198(state.velocity.y, 0.001f) &&
+            IsZero_ld4c198(state.path_velocity.x, 0.001f) && IsZero_ld4c198(state.path_velocity.y, 0.001f) &&
             state.path_velocity.z - 0.001f <= 0.0f && state.path_velocity.z + 0.001f >= 0.0f) {
             state.velocity = Vector3(0.0f, 0.0f, 0.0f);
             state.path_velocity = Vector3(0.0f, 0.0f, 0.0f);
@@ -327,17 +359,17 @@ void fn_7100d4c198(void* self, UnkSweepQuery_ld4c198* query, const UnkSweepBody_
                 step_body.time = state.time;
                 step_body.position = state.position;
                 step_body.field_0x10 = state.field_0x44;
-                step_body.displacement = state.velocity * state.time;
+                step_body.displacement = Scaled_ld4c198(state.velocity, state.time);
                 step_body.velocity = state.final_velocity;
                 step_body.margin = state.margin;
                 from_state = true;
             }
-            if (from_state) {
-                UnkSweepPrediction_ld4c198 prediction(state);
-                fn_7100d4d054(self, &step_query, &step_body, &prediction, UnkSweepTag_ld4c198(), &state);
-            } else {
+            if (!from_state) {
                 UnkSweepPrediction_ld4c198 prediction(step_body);
-                fn_7100d4d054(self, &step_query, &step_body, &prediction, UnkSweepTag_ld4c198(), &state);
+                Sweep_ld4c198(self, step_query, step_body, prediction, &state);
+            } else {
+                UnkSweepPrediction_ld4c198 prediction(state);
+                Sweep_ld4c198(self, step_query, step_body, prediction, &state);
             }
         } else {
             done = true;
@@ -349,24 +381,22 @@ void fn_7100d4c198(void* self, UnkSweepQuery_ld4c198* query, const UnkSweepBody_
 
     if (state.time >= FLT_EPSILON) {
         Vector3 move = state.velocity + state.path_velocity;
-        if (!(IsZero(move.x, 0.00001f) && IsZero(move.y, 0.00001f) && IsZero(move.z, 0.00001f))) {
+        if (!(IsZero_ld4c198(move.x, 0.00001f) && IsZero_ld4c198(move.y, 0.00001f) &&
+              IsZero_ld4c198(move.z, 0.00001f))) {
             f32 frames = query->max_iterations > 1 ? 1.0f : 1.5f;
             f32 time = std::min(state.time, fn_7100080e30(g_unk_7101d47328) * frames);
             if (query->move_rest) {
                 move = move * time;
-                Vector3 old_position = state.position;
+                const Vector3 old_position = state.position;
                 if (state.hits.count >= 2 && !(state.last_hit.object.ptr && state.last_hit.object.ptr->target) &&
                     !(state.flags & 1)) {
                     f32 length_sq = LengthSq(move);
                     if (length_sq > 25.0f)
-                        move = move * (5.0f / sqrtf(length_sq));
+                        move *= 5.0f / sqrtf(length_sq);
+                    state.position += move;
+                } else {
+                    state.position += move;
                 }
-                f32 z = state.position.z;
-                f32 y = state.position.y;
-                f32 x = state.position.x;
-                state.position.x = x + move.x;
-                state.position.y = y + move.y;
-                state.position.z = z + move.z;
                 if (query->moved.fn)
                     query->moved.fn(query->moved.owner, &old_position, &state);
             }

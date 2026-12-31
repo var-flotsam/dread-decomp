@@ -45,22 +45,22 @@ static inline RecordIter Find(PropertyRecords& records, const CStrId& name) {
 }
 
 template <class T>
-static inline void Read(CRntFile* stream, const PropertyRecord& record, T* value) {
-    CRntFile_Seek(stream, record.position, 0);
-    fn_710007c70c(stream, value, sizeof(T));
+static inline void Read(PropertyBag* params, const PropertyRecord& record, T* value) {
+    CRntFile_Seek(&params->stream, record.position, 0);
+    fn_710007c70c(&params->stream, value, sizeof(T));
 }
 
 // The readers. A value that is missing or of another type is left as it was.
 static inline void Get(PropertyBag* params, const CStrId& name, bool* value) {
     RecordIter record = Find(params->records, name);
     if (record != RecordIter{params->records.end()} && (*record).kind == 'b')
-        Read(&params->stream, *record, value);
+        Read(params, *record, value);
 }
 
 static inline void Get(PropertyBag* params, const CStrId& name, s32* value) {
     RecordIter record = Find(params->records, name);
     if (record != RecordIter{params->records.end()} && (*record).kind == 'i')
-        Read(&params->stream, *record, value);
+        Read(params, *record, value);
 }
 
 // An integer is converted.
@@ -69,11 +69,11 @@ static inline void Get(PropertyBag* params, const CStrId& name, f32* value) {
     if (record != RecordIter{params->records.end()}) {
         switch ((*record).kind) {
         case 'f':
-            Read(&params->stream, *record, value);
+            Read(params, *record, value);
             break;
         case 'i': {
             s32 integer;
-            Read(&params->stream, *record, &integer);
+            Read(params, *record, &integer);
             *value = integer;
             break;
         }

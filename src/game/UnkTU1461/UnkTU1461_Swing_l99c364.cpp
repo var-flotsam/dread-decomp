@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // The CSamusGrappleMovementState unit (tools/tu_map.py unit 1461): one step of the swing on the grapple beam.
 // Pulls the velocity along the beam towards the wanted length, damps it across the beam and, with `turn` set,
 // turns the target's matrix so that its up axis follows the beam.
@@ -60,13 +61,10 @@ struct UnkSwingOwner_l99c364 {
     UnkAnimationComponent* animation;  // 0x220
 };
 
-static inline Vector3 ScaledN_l99c364(const Vector3& v, f32 s) {
-    const Vector3 result(v.x * s, v.y * s, v.z * s);
-    return result;
+inline f32 Clamped_l99c364(const f32& v, const f32& lo, const f32& hi) {
+    return !(v <= lo) ? (v >= hi ? hi : v) : lo;
 }
 
-static inline f32 ClampR_l99c364(const f32& v, const f32& lo, const f32& hi) { return !(v <= lo) ? (v >= hi ? hi : v) : lo; }
-inline f32 ClampI_l99c364(const f32& v, const f32& lo, const f32& hi) { return !(v <= lo) ? (v >= hi ? hi : v) : lo; }
 // The beam's parameters, moved towards the state's each step (fn_710097ba30).
 struct UnkBeam_l99c364 {
     f32 max_acceleration;  // 0x0
@@ -74,8 +72,6 @@ struct UnkBeam_l99c364 {
     f32 length;            // 0x8
     f32 time;              // 0xc
     f32 max_speed;         // 0x10
-
-    // An acceleration that speeds the player up along the beam is limited; one that slows it down is free.
 };
 
 struct UnkSwing_l99c364 {
@@ -123,7 +119,7 @@ static inline void ApplyVelocity(UnkSwing_l99c364* self, UnkSwingMovement_l99c36
         self->impulse = velocity;
     } else {
         if (self->keeps_impulse)
-            velocity = Scaled_l99c364(self->impulse_scale, velocity);
+            velocity = velocity * self->impulse_scale;
         fn_71010d08d4(reinterpret_cast<UnkMovement_71010d08d4*>(movement),
                       reinterpret_cast<const UnkMovementVec_71010d08d4*>(&velocity), true);
     }
@@ -167,25 +163,8 @@ static inline bool IsAboutZero(f32 v) {
     return v - 0.00001f <= 0.0f && v + 0.00001f >= 0.0f;
 }
 
-static inline const UnkGrappleTunable_l99c364& GrappleTunable() {
+static inline const UnkGrappleTunable_l99c364& GrappleTunable_l99c364() {
     return reinterpret_cast<const UnkGrappleTunable_l99c364&>(g_tunable_samus_grapple_movement_state);
-}
-
-inline f32 DotI_l99c364(const Vector3& a, const Vector3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
-static inline void SubFrom_l99c364(Vector3& v, const Vector3& amount) {
-    v.x -= amount.x;
-    v.y -= amount.y;
-    v.z -= amount.z;
-}
-
-inline void SubFromI_l99c364(Vector3& v, const Vector3& amount) {
-    v.x -= amount.x;
-    v.y -= amount.y;
-    v.z -= amount.z;
-}
-
-static inline Vector3 CrossS_l99c364(const Vector3& a, const Vector3& b) {
-    return Vector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
 
 void fn_710099c364(void* object, UnkTurnTarget_l983970* turn_target, const UnkParams_l983e00& params, bool turn) {
@@ -226,23 +205,23 @@ void fn_710099c364(void* object, UnkTurnTarget_l983970* turn_target, const UnkPa
             f32 sign = Sign(left);
             f32 needed = fabsf(left / target->dt);
             f32 max_speed = pull.max_speed < needed ? pull.max_speed : needed;
-            f32 min_speed = Min(GrappleTunable().min_speed, max_speed);
-            f32 wanted = ClampR_l99c364(fabsf(left) / pull.time, min_speed, max_speed) * sign;
+            f32 min_speed = Min(GrappleTunable_l99c364().min_speed, max_speed);
+            f32 wanted = Clamped_l99c364(fabsf(left) / pull.time, min_speed, max_speed) * sign;
+            // An acceleration that speeds the player up along the beam is limited; one that slows it down is free.
             f32 acceleration = (wanted - speed) / target->dt;
             if (acceleration * sign > 0.0f)
-                acceleration = ClampI_l99c364(acceleration, -pull.max_acceleration, pull.max_acceleration);
-            AddTo_l99c364(velocity, Scaled_l99c364(target->dt, ScaledN_l99c364(along, acceleration)));
+                acceleration = Clamped_l99c364(acceleration, -pull.max_acceleration, pull.max_acceleration);
+            AddTo_l99c364(velocity, Scaled_l99c364(target->dt, along * acceleration));
 
             // Across it: all of the speed, or a share of it each second.
-            Vector3 across = CrossS_l99c364(along, Vector3(0.0f, 0.0f, 1.0f));
-            f32 across_speed = DotI_l99c364(across, velocity);
-            if (!(pull.damping >= 0.0f)) {
-                SubFrom_l99c364(velocity, ScaledN_l99c364(across, across_speed));
-                ApplyVelocity(self, movement, velocity, in_track);
+            Vector3 across = Cross(along, Vector3(0.0f, 0.0f, 1.0f));
+            f32 across_speed = Dot(across, velocity);
+            if (pull.damping >= 0.0f) {
+                AddTo_l99c364(velocity, across * -(pull.damping * across_speed) * target->dt);
             } else {
-                SubFromI_l99c364(velocity, Scaled_l99c364(target->dt, ScaledN_l99c364(across, pull.damping * across_speed)));
-                ApplyVelocity(self, movement, velocity, in_track);
+                velocity = velocity - across * across_speed;
             }
+            ApplyVelocity(self, movement, velocity, in_track);
 
             if (turn) {
                 f32 distance_sq = LengthSq(to);
@@ -256,7 +235,8 @@ void fn_710099c364(void* object, UnkTurnTarget_l983970* turn_target, const UnkPa
                         Vector3 axis = Divided_l99c364(normal, sine);
                         base::math::CopyMatrix(
                             &target->matrix,
-                            fn_71000127c8(fn_71000127c8(fn_7100078314(&frame), fn_710007966c(&axis, asinf(sine))), local));
+                            fn_71000127c8(
+                                fn_71000127c8(fn_7100078314(&frame), fn_710007966c(&axis, asinf(sine))), local));
                     }
                 }
             }
@@ -265,6 +245,6 @@ void fn_710099c364(void* object, UnkTurnTarget_l983970* turn_target, const UnkPa
 
     self->keeps_impulse = in_track;
     if (in_track)
-        self->impulse_scale =
-            static_cast<const CCharClassIgnoreGoingToGrapplePointImpulseTrack*>(query.result)->fIgnoredImpulseMultiplier;
+        self->impulse_scale = static_cast<const CCharClassIgnoreGoingToGrapplePointImpulseTrack*>(query.result)
+                                  ->fIgnoredImpulseMultiplier;
 }

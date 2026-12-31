@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100b444ec,1360,drafts/game/UnkTU1689/UnkTU1689_Magnet_lb444ec.cpp,operations,97.6,8,close1,two float registers and the order of two divisions left

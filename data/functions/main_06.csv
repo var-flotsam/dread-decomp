@@ -1368,7 +1368,7 @@ address,size,name,name_source,subsystem,status
 0x71006312bc,492,fn_71006312bc,unknown,game/ai?,O
 0x71006314a8,12,fn_71006314a8,unknown,game/ai?,O
 0x71006314b4,412,fn_71006314b4,unknown,game/ai?,m
-0x7100631650,1600,fn_7100631650,unknown,game/ai?,U
+0x7100631650,1600,fn_7100631650,unknown,game/ai?,m
 0x7100631c90,1020,fn_7100631c90,unknown,game/ai?,m
 0x710063208c,376,CPoisonFlyDiveAttack_InitStateAndXDirectionToTarget,inferred,game/ai?,O
 0x7100632204,688,CPoisonFlyDiveAttack_SetState,inferred,game/ai?,O
@@ -4042,7 +4042,7 @@ address,size,name,name_source,subsystem,status
 0x71006a01f8,444,fn_71006a01f8,unknown,game/ai?,O
 0x71006a03b4,4,fn_71006a03b4,unknown,game/ai?,O
 0x71006a03b8,200,fn_71006a03b8,unknown,game/ai?,O
-0x71006a0480,172,fn_71006a0480,unknown,game/ai?,U
+0x71006a0480,172,fn_71006a0480,unknown,game/ai?,O
 0x71006a052c,236,fn_71006a052c,unknown,game/ai?,O
 0x71006a0618,4,fn_71006a0618,unknown,game/ai?,O
 0x71006a061c,4,fn_71006a061c,unknown,game/ai?,O

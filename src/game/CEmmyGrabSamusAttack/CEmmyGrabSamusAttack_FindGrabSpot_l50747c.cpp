@@ -146,7 +146,7 @@ UnkGrabSpot fn_710050747c(UnkGrabOwner_l50747c* self, f32 a, f32 b, f32 c, bool 
         if (state)
             allow = TakeListedSpot(self, state, spot, allow);
         fn_71005084dc(self->owner, &spot, &spot.head.side_a, &spot.head.side_b, player_speed, speed, a, b, c,
-                      3000.0f, allow, nullptr);
+                      allow, 3000.0f, nullptr);
         if (spot.head.found)
             return spot;
     }
@@ -154,6 +154,6 @@ UnkGrabSpot fn_710050747c(UnkGrabOwner_l50747c* self, f32 a, f32 b, f32 c, bool 
     UnkActor* owner = self->owner;
     spot.head.point = UnkVec3Bits(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     fn_71005084dc(self->owner, &spot, &spot.head.side_b, &spot.head.side_a, speed, player_speed, a + c, b - c, -c,
-                  3000.0f, false, nullptr);
+                  false, 3000.0f, nullptr);
     return spot;
 }

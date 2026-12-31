@@ -118,12 +118,42 @@ static inline Vector3* Find(base::global::CRntVector<Vector3>& corners, const Ve
 }
 
 // The middle of the tile `x` lies on.
-static inline f32 TileMiddle(f32 x) {
+inline f32 TileMiddle(const f32& x) {
     s32 tile = static_cast<s32>(static_cast<s32>(x) * 0.01f);
     s32 left = tile * 100;
-    if (static_cast<f32>(left) != x && tile < 0)
-        left -= 100;
-    return left + 50;
+    return (x != static_cast<f32>(left) && tile < 0 ? left - 100 : left) + 50;
+}
+
+static inline CVector2D Taken(CVector2D a, const CVector2D& b) {
+    for (u32 axis = 0; axis < 2; ++axis)
+        (&a.x)[axis] -= (&b.x)[axis];
+    return a;
+}
+
+static inline CVector2D Scaled(CVector2D v, f32 s) {
+    for (u32 axis = 0; axis < 2; ++axis)
+        (&v.x)[axis] *= s;
+    return v;
+}
+
+static inline CVector2D NormalizedAxes(CVector2D v) {
+    const f32 length = sqrtf(SquaredLength(v));
+    if (length != 0.0f) {
+        for (u32 axis = 0; axis < 2; ++axis)
+            (&v.x)[axis] /= length;
+    }
+    return v;
+}
+
+// The emitter's point at `i`, made with the ones before it when the list is shorter.
+static inline UnkPlanktonPoint_l808234& PointAt(UnkPlanktonEmitter_l808234* emitter, u32 i) {
+    const u32 n = i + 1;
+    if (n > emitter->points.count) {
+        for (u32 j = emitter->points.count; j < n; ++j)
+            new (&emitter->points.items()[j]) UnkPlanktonPoint_l808234();
+        emitter->points.count = n;
+    }
+    return emitter->points.items()[i];
 }
 
 // Gives an emitter its segment and the number of its points.
@@ -186,51 +216,52 @@ void fn_7100808598(UnkPlanktonFX_l808234* self, UnkPlanktonPolygons_l808598* pol
         else if (free != -1)
             emitter = &self->emitters.At(free);
         f32 length = SquaredLength(Sub(seg.end, seg.start));
-        CVector2D step = Normalized(Sub(seg.end, seg.start));
-        step.x *= 100.0f;
-        step.y *= 100.0f;
-        CVector2D half = Normalized(Sub(seg.end, seg.start));
+        CVector2D step = Scaled(Normalized(Taken(seg.end, seg.start)), 100.0f);
+        CVector2D half = Normalized(Taken(seg.end, seg.start));
         half.x *= 50.0f;
         half.y *= 50.0f;
         UnkVec2Result first(reinterpret_cast<const UnkVec2Result&>(seg.start));
         first.x = TileMiddle(first.x);
         CVector2D next = Plus(step, reinterpret_cast<const CVector2D&>(first));
-        if (SquaredLength(Sub(CVector2D{half.x + next.x, half.y + next.y}, seg.start)) > length) {
+        CVector2D ahead = CVector2D{half.x + next.x, half.y + next.y};
+        for (u32 axis = 0; axis < 2; ++axis)
+            (&ahead.x)[axis] -= (&seg.start.x)[axis];
+        if (SquaredLength(ahead) > length) {
             if (emitter) {
                 SetEmitter(emitter, seg, 1);
-                emitter->points.At(0).active = true;
-                Place(emitter->points.At(0)) = first;
+                PointAt(emitter, 0).active = true;
+                Place(PointAt(emitter, 0)) = first;
                 for (u32 i = 1; i < 17; ++i) {
-                    fn_7100219e58(g_unk_7101d47300, emitter->points.At(i).handle, false);
-                    emitter->points.At(i).active = false;
-                    emitter->points.At(i).field_0x8 = 0;
+                    fn_7100219e58(g_unk_7101d47300, PointAt(emitter, i).handle, false);
+                    PointAt(emitter, i).active = false;
+                    PointAt(emitter, i).field_0x8 = 0;
                 }
             }
         } else {
             if (emitter) {
-                Place(emitter->points.At(0)) = first;
-                emitter->points.At(0).active = true;
+                Place(PointAt(emitter, 0)) = first;
+                PointAt(emitter, 0).active = true;
             }
             s32 count = 1;
             while (SquaredLength(Sub(CVector2D{half.x + next.x, half.y + next.y}, seg.start)) < length) {
                 if (emitter) {
-                    Place(emitter->points.At(count)) = UnkVec2Result(next.x, next.y);
-                    emitter->points.At(count).active = true;
+                    Place(PointAt(emitter, count)) = UnkVec2Result(next.x, next.y);
+                    PointAt(emitter, count).active = true;
                 }
                 next.x += step.x;
                 next.y += step.y;
                 ++count;
             }
             if (emitter) {
-                Place(emitter->points.At(count)) = UnkVec2Result(next.x, next.y);
-                emitter->points.At(count).active = true;
+                Place(PointAt(emitter, count)) = UnkVec2Result(next.x, next.y);
+                PointAt(emitter, count).active = true;
                 SetEmitter(emitter, seg, count + 1);
-                emitter->points.At(0).active = true;
-                Place(emitter->points.At(0)) = first;
+                PointAt(emitter, 0).active = true;
+                Place(PointAt(emitter, 0)) = first;
                 for (u32 i = count + 1; i < 17; ++i) {
-                    fn_7100219e58(g_unk_7101d47300, emitter->points.At(i).handle, false);
-                    emitter->points.At(i).active = false;
-                    emitter->points.At(i).field_0x8 = 0;
+                    fn_7100219e58(g_unk_7101d47300, PointAt(emitter, i).handle, false);
+                    PointAt(emitter, i).active = false;
+                    PointAt(emitter, i).field_0x8 = 0;
                 }
             }
         }
