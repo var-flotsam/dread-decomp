@@ -68,18 +68,22 @@ WHOLE = ("call26", "jump26", "adrp+lo12", "got")
 SENTINEL = 0x10
 
 
+ARRAY_DTOR = "__cxx_global_array_dtor"   # one name in every object that has one, always with internal linkage
+
+
 def is_local(symbol: str) -> bool:
-    """A symbol that names something else in every object: a function-local static, its guard, a label."""
-    return symbol.startswith(("_ZZ", "_ZGV", ".L"))
+    """A symbol that names something else in every object: a function-local static, its guard, a label, the function
+    Clang writes to destroy a static array (ARRAY_DTOR)."""
+    return symbol.startswith(("_ZZ", "_ZGV", ".L", ARRAY_DTOR))
 
 
 def file_local(symbol: str) -> bool:
-    """A local symbol that is one object per source: a label, or a static (or its guard) in a function with
-    internal linkage (`static`, mangled `_ZL`, or in an anonymous namespace). A static in an inline function
-    with external linkage is one object in the whole program, so its references are compared across files."""
+    """A local symbol that is one object per source: a label, an array's destructor, or a static (or its guard) in
+    a function with internal linkage (`static`, mangled `_ZL`, or in an anonymous namespace). A static in an inline
+    function with external linkage is one object in the whole program, so its references are compared across files."""
     if not is_local(symbol):
         return False
-    return symbol.startswith((".L", "_ZZL", "_ZGVZL")) or "_GLOBAL__N_" in symbol
+    return symbol.startswith((".L", "_ZZL", "_ZGVZL", ARRAY_DTOR)) or "_GLOBAL__N_" in symbol
 
 
 def through_thunks(address: int, size_of, word_at) -> int:

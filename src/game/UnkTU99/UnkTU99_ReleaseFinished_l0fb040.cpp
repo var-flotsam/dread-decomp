@@ -3,9 +3,9 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
-#include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/snd/UnkSoundSystemATK.h"
+#include "game/UnkKeyUseSystem_l103210.h"
 #include "game/UnkTU98.h"
 #include "types.h"
 
@@ -14,33 +14,14 @@ void fn_71000f38bc(UnkSoundUpdate98* self, f32 dt, bool rising);
 bool fn_71000f3ba8(char* p0);
 char* fn_71000f3eb4(char* p0);
 
-// The sound system's maps of ids to sounds (and of keys to their records).
-template <class K>
-using UnkSndMap_b0185 = base::global::CRntDictionary<K, void*>;
-template <class K>
-using UnkSndNode_b0185 = typename base::global::CRntDictionary<K, void*>::TNode;
-static_assert(sizeof(UnkSndMap_b0185<u32>) == 0x48, "layout");
+struct UnkSndSys_b0185 : UnkKeyUseSystem_l103210 {};
 
-struct UnkSndSys_b0185 {
-    u8 pad_0x0[0x400788];
-    UnkSndMap_b0185<u32> sounds_a;  // 0x400788
-    UnkSndMap_b0185<u32> sounds_b;  // 0x4007d0
-    u8 pad_0x400818[0x400878 - 0x400818];
-    UnkSndMap_b0185<u64>* map_d;  // 0x400878
-};
-static_assert(__builtin_offsetof(UnkSndSys_b0185, sounds_b) == 0x4007d0, "layout");
-static_assert(__builtin_offsetof(UnkSndSys_b0185, map_d) == 0x400878, "layout");
+using UnkKeyUserMap_l0fb040 = base::global::CRntDictionary<u64, UnkKeyUser_l103210*>;
 
 // A sound as the removal reads it: its key at +0x48.
 struct UnkSndSound_b0185 {
     u8 pad_0x0[0x48];
     u64 key;
-};
-
-// The record a key maps to: how many sounds use it, at +0x14.
-struct UnkSndKeyUse_b0185 {
-    u8 pad_0x0[0x14];
-    u32 users;
 };
 
 // A sound as the update reads it: whether it is done, at +0x79.
@@ -54,15 +35,15 @@ static inline bool IsDone(void* sound) {
 }
 
 // The key's node, or null.
-static inline UnkSndNode_b0185<u64>* FindNode_l0fb040(const UnkSndMap_b0185<u64>& map, u64 key) {
-    UnkSndNode_b0185<u64>* const* bucket = nullptr;
+static inline UnkKeyUserMap_l0fb040::TNode* FindNode_l0fb040(const UnkKeyUserMap_l0fb040& map, u64 key) {
+    UnkKeyUserMap_l0fb040::TNode* const* bucket = nullptr;
     if (map.buckets.count) {
         u32 index = static_cast<u32>(key) % map.buckets.capacity;
         bucket = map.buckets.data + index;
     }
     if (!bucket)
         return nullptr;
-    for (UnkSndNode_b0185<u64>* node = *bucket; node; node = node->bucket_next)
+    for (UnkKeyUserMap_l0fb040::TNode* node = *bucket; node; node = node->bucket_next)
         if (node->key == key)
             return node;
     return nullptr;
@@ -85,12 +66,12 @@ static inline void PushUnique(base::global::CRntVector<T>& v, const T& value) {
 // The finished sounds, and their ids: arrays that free their storage at exit.
 struct UnkSoundVector_lfb040 : base::global::CRntVector<void*> {
     explicit UnkSoundVector_lfb040(u32 flags) : base::global::CRntVector<void*>(flags) {}
-    ~UnkSoundVector_lfb040() asm("fn_7100100e38");
+    ~UnkSoundVector_lfb040();  // fn_7100100e38
 };
 
 struct UnkIdVector_lfb040 : base::global::CRntVector<u32> {
     explicit UnkIdVector_lfb040(u32 flags) : base::global::CRntVector<u32>(flags) {}
-    ~UnkIdVector_lfb040() asm("fn_7100100dfc");
+    ~UnkIdVector_lfb040();  // fn_7100100dfc
 };
 
 // Statics of this unit that aren't reconstructed: padding that puts the two arrays at their original offsets
@@ -124,7 +105,7 @@ void fn_71000fb040(UnkSndSys_b0185* self, f32 dt, bool flag) {
     sounds.Clear();
     ids.Clear();
 
-    UnkSndNode_b0185<u32>* node = self->sounds_a.first;
+    base::global::CRntDictionary<u32, void*>::TNode* node = self->field_0x400788.first;
     while (node) {
         u32 id = node->key;
         if (!node->value) {
@@ -136,7 +117,7 @@ void fn_71000fb040(UnkSndSys_b0185* self, f32 dt, bool flag) {
         }
         fn_71000f38bc(static_cast<UnkSoundUpdate98*>(node->value), dt, flag);
         bool finished = IsDone(node->value) || !fn_71000f3ba8(static_cast<char*>(node->value));
-        UnkSndNode_b0185<u32>* next = node->next;
+        base::global::CRntDictionary<u32, void*>::TNode* next = node->next;
         if (finished) {
             fn_71000f3eb4(static_cast<char*>(node->value));
             PushUnique(sounds, node->value);
@@ -150,15 +131,15 @@ void fn_71000fb040(UnkSndSys_b0185* self, f32 dt, bool flag) {
         UnkSndSound_b0185* sound = static_cast<UnkSndSound_b0185*>(value);
         nn::os::GetCurrentThread();
         if (sound) {
-            const UnkSndMap_b0185<u64>& uses = *self->map_d;
+            const UnkKeyUserMap_l0fb040& uses = *self->field_0x400878;
             const u64 sound_key = sound->key;
-            UnkSndKeyUse_b0185* use = nullptr;
+            UnkKeyUser_l103210* use = nullptr;
             if (FindNode_l0fb040(uses, sound_key))
-                use = static_cast<UnkSndKeyUse_b0185*>(FindNode_l0fb040(uses, sound_key)->value);
+                use = FindNode_l0fb040(uses, sound_key)->value;
             fn_71000f3768(sound);
             nn::os::GetCurrentThread();
-            if (use && use->users >= 2)
-                --use->users;
+            if (use && use->uses >= 2)
+                --use->uses;
         }
     }
     for (u32 id : ids) {
