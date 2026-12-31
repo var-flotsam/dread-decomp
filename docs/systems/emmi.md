@@ -8,9 +8,8 @@ times in seconds. "811" is `src/game/UnkTU811/`, with `UnkTU811_` left out of it
 field of `CEmmyConfiguration` and "tunable" one of `CTunableEmmyAIComponent`. Values are **defaults** unless observed.
 Each E.M.M.I. has its own configuration, and the data files may replace all of it.
 
-Code this page touches that isn't proved, so what rests on it is marked unresolved: the drafts `fn_7100513898` (chase),
-`fn_71005554a0` (the patrol's route), `fn_7100543888`, `fn_7100572130` and `fn_7100116de0` (a point in
-one polygon).
+Code this page touches that isn't proved, so what rests on it is marked unresolved: the drafts `fn_71005554a0` (the
+patrol's route), `fn_7100543888`, `fn_7100572130` and `fn_7100116de0` (a point in one polygon).
 
 ## In short
 

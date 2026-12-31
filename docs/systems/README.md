@@ -66,7 +66,7 @@ this.
 | System | Classes | The code can show | Only data can show | Done; still open |
 |---|---|---|---|---|
 | Rooms: scenario and sub-area loading, resource lifetime | `CScenario`, `CSubAreaManager`, `CScenarioLogicImporter` | order of loading, which files a room needs, what changes a sub-area, when resources go | a room's contents | 92%; 7100eeeda4, 7100ee34f0 *m*, 7100ee6d00 *M*, 7100ee8044 *M* |
-| Camera bounds | `CCameraBoundaryCtrl`, `CMetroidCameraCtrl`, `CLogicCamera`, `CRailCameraCtrl` | how bounds limit the view, that walking into the next sub-area goes through them (draft 7100766a68) | the bounds (`.bmscc`) | 87%; 71009d6d2c, 71009d6638, 7100766a68 |
+| Camera bounds | `CCameraBoundaryCtrl`, `CMetroidCameraCtrl`, `CLogicCamera`, `CRailCameraCtrl` | how bounds limit the view, that walking into the next sub-area goes through them | the bounds (`.bmscc`) | 87%; 71009d6d2c, 71009d6638, 7100766a68 |
 | Collider selection, movement surfaces | `CCollisionComponent`, `CCollider`, `CShape` and its kinds, `CCollisionImporter` | shapes, masks and their names, which surfaces count as floor, slope or wall | each material and shape | 99%; 710086697c *M*, 7100d431f0 *M* |
 | Spawning and actor lifecycle | `CSpawnPointComponent`, `CSpawnGroupComponent` | conditions and order of a spawn, what a spawn point must have | which spawn points exist | 98%; 71011258e4 *M*, 710111c0fc *m* |
 | Navigation mesh | `navmesh::CNavMesh`, `CNavMeshGenerator`, `CNavMeshItemComponent`, `CDynamicSmartLinkRule` | what a mesh must hold, how links join it, what the generator builds | a room's mesh | 78%; 710029ccec, 710028b724, 7100293e30 |

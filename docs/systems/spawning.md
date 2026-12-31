@@ -7,10 +7,9 @@ game units, times are seconds. "2704" is `src/game/UnkTU2704/`, with `UnkTU2704_
 `src/game/CSpawnGroupComponent/`, with `CSpawnGroupComponent_` left out; "Holders" is `Holders_ovb0065.cpp` there;
 "L111" and so on are `src/lifted/lifted_111.cpp`. [`rooms.md`](rooms.md) has the layers and groups of a room.
 
-`fn_7100deba8c`, which finds an actor by name, and `fn_7100a166d4`, the Caterzilla's own test, aren't proved. Where a
-row needs an actor found by its name, the finding itself is unresolved. As its source (`src/game/CGameManager.cpp`)
-reads, it looks among the actors registered with the game, then among those about to be, then in the scenario's layers,
-so also in rooms that are off.
+`fn_7100deba8c`, which finds an actor by name, isn't proved. Where a row needs an actor found by its name, the finding
+itself is unresolved. As its source (`src/game/CGameManager.cpp`) reads, it looks among the actors registered with the
+game, then among those about to be, then in the scenario's layers, so also in rooms that are off.
 
 ## In short
 
@@ -249,7 +248,7 @@ marked. "L0a1" is `src/lifted/lifted_0a1.cpp`; the others are in `src/game/<clas
 |---|---|---|---|
 | `CAutsharpSpawnPointComponent` | `eSpawnDir` `Both`, `wpSpawnShape` | after the tests: the player is in `wpSpawnShape` (**without one the game reads a null pointer**), on the side `eSpawnDir` asks for by twice the player's +0x37c and 50, without optic camouflage, `fn_7101053a7c` is false (what it means: unresolved), and the point is **on** screen. So it needs `bAllowSpawnInFrustum`: without it no spawn can pass. On the event `CCharClassActivateAutsharpEvent` an Autsharp reads its point's `eSpawnDir` without a test, so from any other kind of point it reads a null pointer | `fn_7100a141e8`; `fn_71003c930c`, `src/game/CAutsharpAIComponent/` |
 | `CAutsniperSpawnPointComponent` | `eSpawnDir` `Clockwise` | nothing. Reader of the field: unresolved | - |
-| `CCaterzillaSpawnPointComponent` | `eSpawnDir` `Front`, `eSpawnOrder` `InFrustrum`, `NumCaterzillas` 5, `bInOutSpawnPoint` false, `fTimeToGenerateNextWave` 10, `wpSpawnPointLinked`, `fTimeToRespawnAllCaterzillas` 30, `aHomeLandmarks` | waves. Two linked points take turns. A death by an attacker makes both waves one smaller; when none is left, both are full again after `fTimeToRespawnAllCaterzillas`, or as soon as one is taken away. A point without a link keeps its number. Its test, and with it that only one comes at a time: unresolved | `fn_7100a16300`, `fn_7100a16554`, `fn_7100a16abc`; `fn_71003f80f4`, L03f; `fn_71003f8210`, `src/game/CCaterzillaAIComponent/`; `fn_7100a166d4` (a draft) |
+| `CCaterzillaSpawnPointComponent` | `eSpawnDir` `Front`, `eSpawnOrder` `InFrustrum`, `NumCaterzillas` 5, `bInOutSpawnPoint` false, `fTimeToGenerateNextWave` 10, `wpSpawnPointLinked`, `fTimeToRespawnAllCaterzillas` 30, `aHomeLandmarks` | waves. Two linked points take turns. A death by an attacker makes both waves one smaller; when none is left, both are full again after `fTimeToRespawnAllCaterzillas`, or as soon as one is taken away. A point without a link keeps its number. **After the tests, one of its own:** it is this point's turn, and each spawn holds the next back until the one before has died or its AI has called `fn_71003f81e0`, or a new wave begins. Before the first of a wave, with a linked point, one of the two must be on screen; and with `aHomeLandmarks`, this point or one of the landmarks | `fn_7100a16300`, `fn_7100a16554`, `fn_7100a16a3c`, `fn_7100a16abc`; `fn_71003f80f4`, `fn_71003f81e0`, L03f; `fn_71003f8210`, `src/game/CCaterzillaAIComponent/`; `fn_7100a166d4` |
 | `CChozoZombieXSpawnPointComponent` | none | no test. As it starts it makes three models on the ground under it, shown while the point is active, and marks that ground's edges until it ends. **If it finds no ground made of polygons, ending reads a null pointer** | `fn_7100a180e4`, `fn_7100a18e98`; `fn_7100a18d9c`, `fn_7100a18e1c`, L0a1 |
 | `CEmmySpawnPointComponent` | none; the function `AddPatrolShape` | nothing. `AddPatrolShape` adds to a list (+0x3b8); its reader: unresolved | `fn_7100a199a0` |
 | `CGobblerSpawnPointComponent` | `wpDoor`, `wpWeb` | `wpWeb` is hidden and disabled as the point starts, and shown and enabled after the spawn. The Gobbler ties itself to one side of `wpDoor`, by the way it looks, and asks the door to close. When it dies, its point is switched off and the web plays a timeline, or is removed if it has none | `fn_7100a1a4d0`, `fn_7100a1a57c`, L0a1; `fn_7100581de0`, `CGobblerAIComponent_Face_l581de0.cpp`, and `fn_710058252c`, both in `src/game/CGobblerAIComponent/` |
@@ -287,7 +286,7 @@ Every "why" is **proven** by the function named, except where a row says so.
   rooms that are off, and the refusal of a name that exists.
 - When the reader of `.brfld` makes an actor, and whether it writes defaults for fields the file leaves out
   (`bWantsEnabled`, true, would then replace the definition's start value).
-- The Caterzilla's test (`fn_7100a166d4`, a draft), and which classes the game's own scripts register.
+- Which classes the game's own scripts register.
 - Readers of `bStartEnabled`, `sOnEntityDamaged` and `fDropAmmoProb`; the hit's flag at +0x30.
 - How many classes can be registered: `AddSpawneableCharClassInFINAL` adds without a test
   (`src/game/lua_bind/lua_bind_door_ovb0087.cpp`).
