@@ -25,7 +25,7 @@ using base::global::CRntString;
 using base::math::CVector2D;
 
 extern const f32 g_unk_7101648c88;  // the size of a grid cell
-extern char g_unk_7101a21050[];
+extern void* g_unk_7101a21050[];
 
 struct UnkEntry;
 struct UnkVec4fE;
