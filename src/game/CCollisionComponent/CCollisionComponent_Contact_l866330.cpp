@@ -1,4 +1,4 @@
-// CCollisionComponent unit (tools/tu_map.py unit 1319): decides a contact between two colliders: 1 when
+// CCollisionComponent unit (tools/tu_map.py unit 1319): the end of two colliders' touch: 1 (stop here) when
 // the second collider's mask matches the collision-mask track of its own actor or of the first's, else the
 // result of the component's filter lists.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

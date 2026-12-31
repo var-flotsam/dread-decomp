@@ -1,5 +1,5 @@
-// Queries a 2D bounding-volume tree and its sub-trees for objects overlapping a box (given by two
-// corners), filtered by a layer mask; returns whether anything reported a hit.
+// Queries a 2D bounding-volume tree and one of its sub-trees for objects on the segment between two
+// points, filtered by a layer mask; returns whether anything reported a hit.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU2510.h"
 #include "game/logic/collision/UnkBvhTree.h"
