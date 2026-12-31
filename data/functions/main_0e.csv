@@ -363,7 +363,7 @@ address,size,name,name_source,subsystem,status
 0x7100e0f77c,288,fn_7100e0f77c,unknown,engine/reflection?,O
 0x7100e0f89c,232,fn_7100e0f89c,unknown,engine/reflection?,O
 0x7100e0f984,636,fn_7100e0f984,unknown,engine/reflection?,O
-0x7100e0fc00,1272,fn_7100e0fc00,unknown,engine/reflection?,M
+0x7100e0fc00,1272,fn_7100e0fc00,unknown,engine/reflection?,O
 0x7100e100f8,88,fn_7100e100f8,unknown,engine/reflection?,O
 0x7100e10150,2396,fn_7100e10150,unknown,engine/reflection?,O
 0x7100e10aac,716,fn_7100e10aac,unknown,engine/reflection?,m
@@ -387,7 +387,7 @@ address,size,name,name_source,subsystem,status
 0x7100e138fc,4,base::reflection::ValueOps<ELoadingScreen>::Destroy,reflection,engine/reflection,O
 0x7100e13900,20,base::reflection::ValueOps<ELoadingScreen>::CopyAssign,reflection,engine/reflection,O
 0x7100e13914,20,base::reflection::ValueOps<ELoadingScreen>::MoveAssign,reflection,engine/reflection,O
-0x7100e13928,404,fn_7100e13928,unknown,engine/reflection?,M
+0x7100e13928,404,fn_7100e13928,unknown,engine/reflection?,O
 0x7100e13abc,328,fn_7100e13abc,unknown,engine/reflection?,O
 0x7100e13c10,760,fn_7100e13c10,unknown,engine/reflection?,O
 0x7100e13f10,432,fn_7100e13f10,unknown,engine/reflection?,O
@@ -519,7 +519,7 @@ address,size,name,name_source,subsystem,status
 0x7100e20c1c,380,CTunableDroppableBillboard_DescribeSetter_m_fDefaultAttractionDistanceCm,inferred,game?,O
 0x7100e20d98,380,CTunableDroppableBillboard_DescribeSetter_m_fMiniXAttractionDistanceCm,inferred,game?,O
 0x7100e20f14,696,CLogicDroppedItemManager::CTunableDroppableBillboard::refl_RegisterTunable,reflection,game?,O
-0x7100e211cc,1012,fn_7100e211cc,unknown,game?,m
+0x7100e211cc,1012,fn_7100e211cc,unknown,game?,O
 0x7100e215c0,1484,fn_7100e215c0,unknown,game?,O
 0x7100e21b8c,1812,fn_7100e21b8c,unknown,game?,O
 0x7100e222a0,836,fn_7100e222a0,unknown,game?,O
@@ -546,7 +546,7 @@ address,size,name,name_source,subsystem,status
 0x7100e2c3f4,240,fn_7100e2c3f4,unknown,game?,O
 0x7100e2c4e4,204,fn_7100e2c4e4,unknown,game?,O
 0x7100e2c5b0,3564,fn_7100e2c5b0,unknown,game?,O
-0x7100e2d39c,336,fn_7100e2d39c,unknown,game?,M
+0x7100e2d39c,336,fn_7100e2d39c,unknown,game?,O
 0x7100e2d4ec,284,fn_7100e2d4ec,unknown,game?,O
 0x7100e2d608,48,CLogicDroppedItemManager_CountActiveSlots,inferred,game?,O
 0x7100e2d638,68,CLogicDroppedItemManager_FlagActiveSlotsAboveLimit,inferred,game?,O
@@ -3182,7 +3182,7 @@ address,size,name,name_source,subsystem,status
 0x7100eb6b48,388,minimap::CAnimatedValue::SAnimConfig::refl_InitClass,reflection,engine/reflection?,O
 0x7100eb6ccc,1292,fn_7100eb6ccc,unknown,engine/reflection?,O
 0x7100eb71d8,384,base::reflection::refl_InitType<minimap::EIconAnimID>,reflection,engine/reflection,O
-0x7100eb7358,280,fn_7100eb7358,unknown,engine/reflection?,M
+0x7100eb7358,280,fn_7100eb7358,unknown,engine/reflection?,O
 0x7100eb7470,192,fn_7100eb7470,unknown,engine/reflection?,O
 0x7100eb7530,96,fn_7100eb7530,unknown,engine/reflection?,O
 0x7100eb7590,240,fn_7100eb7590,unknown,engine/reflection?,O
@@ -3199,7 +3199,7 @@ address,size,name,name_source,subsystem,status
 0x7100eb8cf0,3732,fn_7100eb8cf0,unknown,engine/reflection?,O
 0x7100eb9b90,3844,fn_7100eb9b90,unknown,engine/reflection?,O
 0x7100ebaaa0,7496,fn_7100ebaaa0,unknown,engine/reflection?,O
-0x7100ebc7f0,1404,fn_7100ebc7f0,unknown,engine/reflection?,m
+0x7100ebc7f0,1404,fn_7100ebc7f0,unknown,engine/reflection?,O
 0x7100ebcd70,3252,fn_7100ebcd70,unknown,engine/reflection?,O
 0x7100ebda30,4796,fn_7100ebda30,unknown,engine/reflection?,m
 0x7100ebecec,12,fn_7100ebecec,unknown,engine/reflection?,O
@@ -3427,7 +3427,7 @@ address,size,name,name_source,subsystem,status
 0x7100ed55d4,892,fn_7100ed55d4,unknown,game/components?,O
 0x7100ed5950,144,fn_7100ed5950,unknown,game?,O
 0x7100ed59e0,36,fn_7100ed59e0,unknown,unknown,O
-0x7100ed5a04,1160,fn_7100ed5a04,unknown,engine/reflection?,M
+0x7100ed5a04,1160,fn_7100ed5a04,unknown,engine/reflection?,O
 0x7100ed5e8c,160,fn_7100ed5e8c,unknown,unknown,O
 0x7100ed5f2c,852,fn_7100ed5f2c,unknown,unknown,O
 0x7100ed6280,456,fn_7100ed6280,unknown,game?,O
@@ -3438,7 +3438,7 @@ address,size,name,name_source,subsystem,status
 0x7100ed6a10,224,fn_7100ed6a10,unknown,game?,O
 0x7100ed6af0,212,fn_7100ed6af0,unknown,game?,O
 0x7100ed6bc4,68,fn_7100ed6bc4,unknown,unknown,m
-0x7100ed6c08,1340,fn_7100ed6c08,unknown,unknown,m
+0x7100ed6c08,1340,fn_7100ed6c08,unknown,unknown,O
 0x7100ed7144,292,CShotManager_StopLiveEffects,inferred,unknown,O
 0x7100ed7268,8,fn_7100ed7268,unknown,game/ai?,O
 0x7100ed7270,964,fn_7100ed7270,unknown,game/components?,O
