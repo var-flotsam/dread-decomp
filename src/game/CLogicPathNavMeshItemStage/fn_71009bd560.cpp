@@ -3,15 +3,16 @@
 // (g_unk_7101647780) without a path or points.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
+#include "base/math/UnkZeroVector3.h"
+#include "base/math/Vector3.h"
 #include "game/UnkObject_71006ff05c.h"
 #include "game/UnkTU55.h"
+#include "game/UnkVec3fOps.h"
 #include "game/behaviortree/CGoToWallFronPathAction.h"
 #include "types.h"
-#include "base/math/UnkZeroVector3.h"
 
 using base::math::CVector2D;
-using base::math::CVector3D;
-
+using base::math::Vector3;
 
 struct UnkNavPathSegment_l9bd560 {
     virtual void vf_0x0();
@@ -61,11 +62,8 @@ struct UnkNavDirection_l9bd560 {
     UnkNavDirection_l9bd560(const UnkNavDirection_l9bd560& other) : x(other.x), y(other.y) {}
 };
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 UnkNavDirection_l9bd560 fn_71009bd560(UnkNavStage_l9bd560* self) {
-    CVector2D dir;
-    dir.x = g_unk_7101647780.x;
-    dir.y = g_unk_7101647780.y;
+    UnkNavDirection_l9bd560 dir = g_unk_7101647780;
     bool found = false;
     if (self->item && self->item->actor) {
         if (auto* path = reinterpret_cast<UnkNavPath_l9bd560*>(fn_7100382150(self->item->actor))) {
@@ -73,20 +71,16 @@ UnkNavDirection_l9bd560 fn_71009bd560(UnkNavStage_l9bd560* self) {
                 u32 last = count - 1;
                 if (u32 points = path->segments.data[last].vf_0x28()) {
                     // The point's position.
-                    const CVector3D* first = path->segments.data[0].vf_0x30(0)->vf_0x18();
-                    f32 x = first->x;
-                    f32 y = first->y;
-                    f32 z = first->z;
-                    const CVector3D* end = path->segments.data[last].vf_0x30(points - 1)->vf_0x18();
-                    CVector3D d;
-                    d.x = end->x - x;
-                    d.y = end->y - y;
-                    d.z = end->z - z;
-                    fn_710007b444(&dir, reinterpret_cast<const UnkVec3*>(&d));
+                    Vector3 first = *reinterpret_cast<const Vector3*>(path->segments.data[0].vf_0x30(0)->vf_0x18());
+                    Vector3 end = *reinterpret_cast<const Vector3*>(path->segments.data[last].vf_0x30(points - 1)->vf_0x18());
+                    Vector3 way = end - first;
+                    fn_710007b444(&dir, reinterpret_cast<const UnkVec3*>(&way));
                     found = true;
                 }
             }
         }
     }
-    return found ? dir : g_unk_7101647780;
+    if (found)
+        return dir;
+    return g_unk_7101647780;
 }

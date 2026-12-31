@@ -32,7 +32,7 @@ void fn_7100007320(UnkBlendSpaceRead13* self, UnkBlendStream13* stream);
 void fn_7100c965a0(UnkActionInstance_lc965a0* self, UnkActionInstance_lc965a0** out);
 void fn_7100c97038(UnkPlaybackInstance* self);
 void fn_7100c9714c(UnkMotionAction* self, void* target, const u32* flags, f32 from_ratio, f32 to_ratio);
-f32 fn_7100b8af0c(f32 frames, const UnkAnimTiming* timing);  // frames to seconds
+f32 fn_7100b8af0c(const UnkAnimTiming* timing, f32 frames);  // frames to seconds
 char* fn_7100c79950(u32 p0, char* p1);
 
 struct UnkRefObj_b257a {
@@ -119,7 +119,7 @@ static inline UnkAction_lc96870* Action_lc96870(UnkPlaybackInstance* self) {
 }
 
 static inline f32 ToSeconds_lc96870(const UnkPlaybackDef* def, f32 frame) {
-    return fn_7100b8af0c(frame, reinterpret_cast<const UnkAnimTiming*>(def));
+    return fn_7100b8af0c(reinterpret_cast<const UnkAnimTiming*>(def), frame);
 }
 
 static inline f32 ToFrames_lc96870(const UnkPlaybackDef* def, f32 seconds) {
@@ -225,13 +225,7 @@ void fn_7100c96870(UnkUnit1134Player_b68a4* player, f32 dt, void* out) {
         bool looped = false;
         UnkPlaybackSegment* next = nullptr;
         if (reached >= end) {
-            if (self->field_0xa8) {
-                reached = ToSeconds_lc96870(self->def, self->segment->start);
-                const s32 left = static_cast<s32>(self->field_0xa8) - 1;
-                if (left >= 0)
-                    self->field_0xa8 = left;
-                repeated = true;
-            } else {
+            if (!self->field_0xa8) {
                 u32 laps = 0;  // how often it went back to the start
                 if (self->segment && Following_lc96870(self->segment)) {
                     reached = end;
@@ -249,6 +243,12 @@ void fn_7100c96870(UnkUnit1134Player_b68a4* player, f32 dt, void* out) {
                 }
                 next = NextSegment_lc96870(self, laps);
                 looped = laps != 0;
+            } else {
+                reached = ToSeconds_lc96870(self->def, self->segment->start);
+                const s32 left = static_cast<s32>(self->field_0xa8) - 1;
+                if (left >= 0)
+                    self->field_0xa8 = left;
+                repeated = true;
             }
         } else {
             end = reached;

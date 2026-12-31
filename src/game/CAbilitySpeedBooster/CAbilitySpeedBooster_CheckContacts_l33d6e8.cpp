@@ -25,7 +25,8 @@ struct UnkLinked_l0dcab0;
 struct UnkMoverGround_l33d6e8;
 struct UnkPlatformSm_b61;
 UnkFrostbiteComponent* fn_710032bc90(UnkLinked_l0dcab0* linked);
-bool fn_71009ecd58(UnkMoverGround_l33d6e8* mover);
+struct UnkJumpMovement_l9b1e14;
+bool fn_71009ecd58(UnkJumpMovement_l9b1e14* movement);
 UnkPlatformSm_b61* fn_710033dc00(void* object);
 extern const UnkMovementVec_71010d08d4 g_unk_7101649038 __attribute__((visibility("hidden")));
 
@@ -171,9 +172,9 @@ static inline const UnkSpeedBoosterTunable_l33d6e8& Tunable() {
 void fn_710033d6e8(UnkSpeedBoosterContacts_l33d6e8* self, UnkContactList_l33d6e8* list) {
     s32 mode = self->boost ? self->boost->mode : 4;
     if (mode == 1) {
-        for (const UnkContact_l33d6e8 *it = list->begin(), *end = list->end(); it != end; ++it) {
-            f32 along = Along(*it);
-            if ((along < -0.9f || along > 0.9f) && IsObstacle(*it))
+        for (const UnkContact_l33d6e8& contact : *list) {
+            f32 along = Along(contact);
+            if ((along < -0.9f || along > 0.9f) && IsObstacle(contact))
                 fn_710033c350(reinterpret_cast<UnkSpeedBoosterAbility_ovb0088*>(self));
         }
         return;
@@ -185,11 +186,11 @@ void fn_710033d6e8(UnkSpeedBoosterContacts_l33d6e8* self, UnkContactList_l33d6e8
         return;
 
     bool ends = false;
-    for (const UnkContact_l33d6e8 *it = list->begin(), *end = list->end(); it != end; ++it) {
-        if (IsPassedThrough(*it))
+    for (const UnkContact_l33d6e8& contact : *list) {
+        if (IsPassedThrough(contact))
             continue;
         if (mode == 2) {
-            f32 along = Along(*it);
+            f32 along = Along(contact);
             if (!((self->facing_back && along < -0.85f) || (!self->facing_back && along > 0.85f))) {
                 if (mover && fn_71010d1598(reinterpret_cast<UnkGroundPlayer_b52*>(mover)) &&
                     IsNearZero(mover->field_0x118)) {
@@ -200,13 +201,13 @@ void fn_710033d6e8(UnkSpeedBoosterContacts_l33d6e8* self, UnkContactList_l33d6e8
                     break;
                 }
             } else {
-                if (IsObstacle(*it))
+                if (IsObstacle(contact))
                     ends = true;
                 break;
             }
         }
         if ((mode == 2 && mover && mover->field_0xf9) || mode == 3) {
-            f32 along = Along(*it);
+            f32 along = Along(contact);
             const bool back = self->facing_back;
             const bool near_zero = IsNearZero(along);
             bool hit = (back && (!near_zero && along < 0.0f)) || (!self->facing_back && (!near_zero && along > 0.0f));
@@ -225,7 +226,7 @@ void fn_710033d6e8(UnkSpeedBoosterContacts_l33d6e8* self, UnkContactList_l33d6e8
     }
     // While nothing holds the owner, the boost lasts until it has dropped further than the tunable allows.
     if ((actor->hold && !actor->hold->field_0xf9) || Tunable().field_0x3c <= 0.0f) {
-        if (mover && fn_71009ecd58(mover))
+        if (mover && fn_71009ecd58(reinterpret_cast<UnkJumpMovement_l9b1e14*>(mover)))
             return;
     } else if (self->tracking) {
         if (!(actor->height < self->start_height && self->start_height - actor->height > Tunable().field_0x3c))

@@ -4418,6 +4418,7 @@ generated:0x71011fd7a0,unresolved,4,
 0x71008c0c74,unresolved,7,
 0x71008c0e30,unresolved,3,
 0x71008c1090,unresolved,7,
+0x71008da6c0,unresolved,5,"classes: inline-static-dtor 5; by: Claude; on: 2026-12-31; why: written functions: byte match whose only unchecked references are the static of Kind_LIFE() and its guard, as in 0x7100e3c6a0"
 0x71008e4b24,unresolved,4,
 0x71008e7708,section,1,
 0x7100911630,unresolved,5,
