@@ -125,9 +125,7 @@ static inline base::math::Vector3 PlayerSize(UnkPlayer** player) {
 
 // A point of the plane z = 0, copied word by word.
 static inline void SetOnPlane(base::math::CVector3D* out, const base::math::CVector2D& point) {
-    reinterpret_cast<a_u32*>(out)[1] = reinterpret_cast<const a_u32*>(&point)[1];
-    reinterpret_cast<a_u32*>(out)[0] = reinterpret_cast<const a_u32*>(&point)[0];
-    out->z = 0.0f;
+    *out = base::math::CVector3D{point.x, point.y, 0.0f};
 }
 
 // The greater of the two distances, and whether it is less than what is needed to fit the box.
@@ -139,6 +137,13 @@ inline bool IsNearer(f32 needed, const f32& target, const f32& distance, f32* zo
 // Whether both hold.
 inline bool Both(bool a, bool b) {
     return a && b;
+}
+
+static inline void ResetSpeed(UnkBossCameraView_l75012c* self) {
+    if (self->target_distance > self->distance)
+        self->distance_speed = 10.0f;
+    else if (self->target_distance < self->distance)
+        self->distance_speed = 5.0f;
 }
 
 void fn_710075012c(UnkBossCameraCtrl_ovb0008* ctrl) {
@@ -174,8 +179,7 @@ void fn_710075012c(UnkBossCameraCtrl_ovb0008* ctrl) {
     UnkBox2_l74f2f0 box(fn_710074fd08(ctrl));
     SetOnPlane(&self->box_max, box.max);
     SetOnPlane(&self->box_min, box.min);
-    self->position = {(self->box_min.x + self->box_max.x) * 0.5f, (self->box_min.y + self->box_max.y) * 0.5f,
-                      player_z};
+    AsVector3(self->position) = base::math::Vector3((self->box_min.x + self->box_max.x) * 0.5f, (self->box_min.y + self->box_max.y) * 0.5f, player_z);
     f32 half_width = (box.max.x - box.min.x) * 0.5f;
     const f32 old_target = self->target_distance;
     base::math::CVector2D margin = g_unk_710164aa70;
@@ -210,9 +214,8 @@ void fn_710075012c(UnkBossCameraCtrl_ovb0008* ctrl) {
             self->position.x = right - self->view_max.x + self->position.x;
         }
 
-        const f32 player_bottom = player_position.y - player_size.y * 0.5f;
         const f32 view_bottom = self->view_min.y;
-        const f32 bottom = player_bottom + -200.0f;
+        const f32 bottom = player_position.y - player_size.y * 0.5f - 200.0f;
         if (bottom < view_bottom) {
             self->position.y -= view_bottom - bottom;
         } else {
@@ -227,17 +230,20 @@ void fn_710075012c(UnkBossCameraCtrl_ovb0008* ctrl) {
 
     AsVector3(self->prev_box_max) = AsVector3(self->box_max);
     AsVector3(self->prev_box_min) = AsVector3(self->box_min);
-
     const bool grows = self->target_distance >= old_target;
-    if (grows && old_target >= self->distance) {
+    if (grows) {
+        if (old_target >= self->distance) {
         const f32 speed = self->distance_speed * (extent / 10000.0f + 1.025f);
         self->distance_speed = !(speed <= 1.0f) ? (!(speed >= 1000.0f) ? speed : 1000.0f) : 1.0f;
-    } else if (self->target_distance <= old_target && old_target < self->distance) {
+            return;
+        }
+    }
+    if (self->target_distance <= old_target) {
+        if (old_target < self->distance) {
         const f32 speed = self->distance_speed * 1.025f;
         self->distance_speed = !(speed <= 1.0f) ? (!(speed >= 1000.0f) ? speed : 1000.0f) : 1.0f;
-    } else if (self->target_distance > self->distance) {
-        self->distance_speed = 10.0f;
-    } else if (self->target_distance < self->distance) {
-        self->distance_speed = 5.0f;
+            return;
+        }
     }
+    ResetSpeed(self);
 }

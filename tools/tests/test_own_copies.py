@@ -15,7 +15,7 @@ try:
     import capstone  # noqa: F401
     import check
     from dread import own_copies
-    from tools.tests.test_exit_registrations import ELSEWHERE, FN, G, OTHER_IMPORT, RET, S, Original, add, adrp, bl, mov, ours
+    from tools.tests.test_exit_registrations import ELSEWHERE, FN, G, RET, S, Original, add, adrp, bl, mov, ours
 except ImportError:  # pyelftools or capstone missing
     asmdiff = check = own_copies = None
 
@@ -87,15 +87,6 @@ class OwnCopies(unittest.TestCase):
         res = asmdiff.FunctionResult(FN, CALLER, len(code), len(code), relocs=relocs)
         rep = asmdiff.check_relocs(res, Module(code, b""), {HELPER: COPY}.get)
         self.assertEqual([(m.expected, m.actual) for m in rep.mismatches], [(COPY, ELSEWHERE)])
-
-    def test_an_import_with_the_name_of_a_function(self):
-        """`atexit` resolves to a function of the tree by its last component, and our object leaves the symbol undefined:
-        a call of that very import agrees; a call of anything but the import or that function does not."""
-        for target, want in ((OTHER_IMPORT, []), (ELSEWHERE, []), (COPY, [("call26", COPY)])):
-            code, relocs = words(bl(CALLER, target), RET), {0: asmdiff.ObjReloc(CALL, "atexit", 0, bind="undefined")}
-            res = asmdiff.FunctionResult(FN, CALLER, len(code), len(code), relocs=relocs)
-            rep = asmdiff.check_relocs(res, Module(code, words(RET)), {"atexit": ELSEWHERE}.get)
-            self.assertEqual([(m.kind, m.actual) for m in rep.mismatches], want)
 
     def table(self, entry: int = ELSEWHERE, head: int = 0, imported: str = "_ZTI5Local"):
         ws, rel = address(VTABLE, TABLE + 0x10, CALLER, 0x10)

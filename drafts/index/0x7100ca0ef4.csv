@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100ca0ef4,652,drafts/game/CBreakableTileGroup/CBreakableTileGroup_Build_lca0ef4.cpp,registers or order,73.6,43,cloud6,Loop and all arithmetic match; the independent stores of origin; cells; box; edges and the four -1 lengths com
+0x7100ca0ef4,652,drafts/game/CBreakableTileGroup/CBreakableTileGroup_Build_lca0ef4.cpp,registers or order,75.5,40,close1,the order of stores and selects

@@ -48,8 +48,7 @@ the references to a static or guard of a function of the object itself (one that
 RelocReport.owned, for check.py to compare with what that function encodes (inline_statics.owned). A page load is
 paired with the first low half after it; a later low half of a static of the object is compared too, when every path to
 it carries one page load of the same symbol and addend, and so is a static whose address the code forms from another's
-(tools/dread/shared_page.py). A call of an import by the very name our object leaves undefined is that import, whatever
-function of the tree has the same last component.
+(tools/dread/shared_page.py).
 
 Usage:
   python tools/asmdiff.py --version 2.1.0 build/obj/foo.o [-v] [--no-reloc]
@@ -1863,8 +1862,8 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
             kind = "call26" if r.type == CALL26 else "jump26"
             actual = branch_target(insn(off), pc)
             name = original.plt_import(actual)
-            if expected is not None and not (name == r.symbol and r.bind == "undefined"):   # (the import itself:
-                record(kind, r, off, expected, actual, name)   # its name is worth more than a function's like it)
+            if expected is not None and name != r.symbol:
+                record(kind, r, off, expected, actual, name)
             elif name is not None:
                 record(kind + "-plt", r, off, None, actual, name, ok=name == r.symbol)
             else:

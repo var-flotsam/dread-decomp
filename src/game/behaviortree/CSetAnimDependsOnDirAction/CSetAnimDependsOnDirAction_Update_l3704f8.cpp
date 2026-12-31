@@ -62,7 +62,8 @@ static_assert(__builtin_offsetof(UnkSetAnimDependsOnDir_l3704f8, turning) == 0x1
 struct UnkStringEqualsCondition_A2_b72;
 struct UnkInlineString_A2_b72;
 
-void fn_710036f938(UnkSetAnimDependsOnDir_l3704f8* self);
+struct UnkSetAnimDependsOnDir_l36f938;
+void fn_710036f938(UnkSetAnimDependsOnDir_l36f938* self);
 
 // Resolves `property` into `name` when it is set, then appends the number when there is one.
 static inline void ResolveName(UnkSetAnimDependsOnDir_l3704f8* self, CStrId* property, UnkAnimName_l3704f8* name) {
@@ -85,7 +86,7 @@ static inline bool IsInSmartLink(UnkSetAnimDependsOnDir_l3704f8* self, void* ene
 
 // Whether the action waits for the owner's animation and that is on a turn track.
 static inline bool IsOnTurnTrack(UnkSetAnimDependsOnDir_l3704f8* self, UnkAnimationComponent* animation) {
-    return animation && self->use_turn_track && fn_710117b348(animation, fn_7100d2b3a8());
+    return self->use_turn_track && animation && fn_710117b348(animation, fn_7100d2b3a8());
 }
 
 u32 fn_71003704f8(UnkSetAnimDependsOnDir_l3704f8* self) {
@@ -119,7 +120,9 @@ u32 fn_71003704f8(UnkSetAnimDependsOnDir_l3704f8* self) {
     UnkDirOwner_l3704f8* owner = self->owner;
     UnkAnimationComponent* animation = owner ? owner->animation : nullptr;
     void* enemy = AsEnemyMovement(owner->movement);
-    if (!IsInSmartLink(self, enemy) && !IsOnTurnTrack(self, animation)) {
+    const bool wait = (self->bCheckInSmartlink && enemy != nullptr && fn_71010cc3a4(enemy) == 4) ||
+                      IsOnTurnTrack(self, animation);
+    if (!wait) {
         self->in_smart_link = false;
         self->turning = false;
     } else if (IsInSmartLink(self, enemy)) {
@@ -128,6 +131,6 @@ u32 fn_71003704f8(UnkSetAnimDependsOnDir_l3704f8* self) {
         self->turning = true;
     }
     if (!self->in_smart_link && !self->turning)
-        fn_710036f938(self);
+        fn_710036f938(reinterpret_cast<UnkSetAnimDependsOnDir_l36f938*>(self));
     return 2;
 }

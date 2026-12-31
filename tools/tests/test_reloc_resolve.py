@@ -37,12 +37,13 @@ def add_lo12(target: int) -> int:
 class FakeOriginal:
     def __init__(self, *words: int):
         self.code = struct.pack(f"<{len(words)}I", *words)
+        self.imports = {}
 
     def function(self, address: int) -> bytes:
         return self.code
 
     def plt_import(self, address: int):
-        return None
+        return self.imports.get(address)
 
 
 @unittest.skipIf(asmdiff is None, "pyelftools not installed")
@@ -106,6 +107,25 @@ class Compared(unittest.TestCase):
         self.assertEqual((dict(ok.checked), ok.mismatches), ({"call26": 1}, []))
         wrong = self.report(sym, [asmdiff.CALL26], FakeOriginal(bl(FN, 0x7100b2d278), RET), name)
         self.assertEqual([m.actual for m in wrong.mismatches], [0x7100b2d278])
+
+    def test_an_import_is_compared_by_its_mangled_name(self):
+        """The nothrow operator new is an import, the plain one a function of the module; both have one bare name."""
+        plain, stub, nothrow = 0x7100083B60, 0x710123A090, "_ZnwmRKSt9nothrow_t"
+
+        def call(symbol: str, target: int):
+            original = FakeOriginal(bl(FN, target), RET)
+            original.imports = {stub: nothrow, stub + 0x10: "_ZnamRKSt9nothrow_t"}
+            res = asmdiff.FunctionResult("fn_7100001000", FN, 8, 8, relocs={0: asmdiff.ObjReloc(asmdiff.CALL26, symbol, 0)})
+            return asmdiff.check_relocs(res, original, lambda sym: plain)
+
+        ok = call(nothrow, stub)
+        self.assertEqual((dict(ok.checked), ok.mismatches), ({"call26-plt": 1}, []))
+        ok = call("_Znwm", plain)
+        self.assertEqual((dict(ok.checked), ok.mismatches), ({"call26": 1}, []))
+        for symbol, target, name in (("_Znwm", stub, nothrow), (nothrow, stub + 0x10, "_ZnamRKSt9nothrow_t")):
+            wrong = call(symbol, target)
+            self.assertEqual((dict(wrong.checked), [(m.expected, m.actual) for m in wrong.mismatches]),
+                             ({}, [(plain, target)]), (symbol, name))
 
 
 if __name__ == "__main__":

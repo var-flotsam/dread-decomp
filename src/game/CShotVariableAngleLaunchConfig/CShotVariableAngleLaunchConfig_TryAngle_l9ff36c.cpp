@@ -12,15 +12,16 @@ struct UnkAngleProblem_l9ff36c;
 
 struct UnkLaunchHit_l9fa164;  // the hit, as a CollisionHit and as the sweep's hit
 // Follows a shot's trajectory to what it hits; whether it gets to the target.
-bool fn_71009fa164(const CShotLaunchConfig* config, const base::math::Vector3* angles, const base::math::Vector3* origin,
-                   const base::math::Vector3* target, bool must_hit_player, bool checks_radius, UnkLaunchHit_l9fa164* hit,
-                   bool a7, f32 angle, f32 speed, f32 gravity, f32 check_radius, f32 max_hit_vertical_speed);
+bool fn_71009fa164(const CShotLaunchConfig* config, const base::math::Vector3* angles, f32 angle, f32 speed,
+                   f32 gravity, const base::math::Vector3* origin, const base::math::Vector3* target,
+                   bool must_hit_player, bool checks_radius, f32 check_radius, f32 max_hit_vertical_speed,
+                   UnkLaunchHit_l9fa164* hit, bool a7);
 
 static inline bool Reaches(const CShotLaunchConfig* config, const UnkAngleBlock_71009fed3c& problem, f32 angle,
                            UnkHit_ld5b268* hit) {
-    return fn_71009fa164(config, &problem.field_0x8, &problem.field_0x28, &problem.field_0x34, problem.field_0x40,
-                         problem.field_0x41, reinterpret_cast<UnkLaunchHit_l9fa164*>(hit), false, angle,
-                         problem.field_0x20, problem.field_0x24, problem.field_0x44, problem.field_0x48);
+    return fn_71009fa164(config, &problem.field_0x8, angle, problem.field_0x20, problem.field_0x24,
+                         &problem.field_0x28, &problem.field_0x34, problem.field_0x40, problem.field_0x41,
+                         problem.field_0x44, problem.field_0x48, reinterpret_cast<UnkLaunchHit_l9fa164*>(hit), false);
 }
 
 inline f32 ClampAngle_l9ff36c(const f32& angle, const f32& lo, const f32& hi) {

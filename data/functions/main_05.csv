@@ -3568,7 +3568,7 @@ address,size,name,name_source,subsystem,status
 0x71005c1008,220,fn_71005c1008,unknown,game/ai?,O
 0x71005c10e4,232,fn_71005c10e4,unknown,game/ai?,O
 0x71005c11cc,48,CHydrogigaAIComponent_FetchAndAdvanceWrappingIndex,inferred,game/ai?,O
-0x71005c11fc,720,fn_71005c11fc,unknown,game/ai?,U
+0x71005c11fc,720,fn_71005c11fc,unknown,game/ai?,O
 0x71005c14cc,1040,fn_71005c14cc,unknown,game/ai?,O
 0x71005c18dc,392,fn_71005c18dc,unknown,game/ai?,O
 0x71005c1a64,1116,fn_71005c1a64,unknown,game/ai?,O

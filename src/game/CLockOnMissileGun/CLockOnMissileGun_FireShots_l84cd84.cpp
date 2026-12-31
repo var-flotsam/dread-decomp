@@ -137,10 +137,11 @@ void CMissileBaseGun_ConsumeOneAmmo(UnkMissileGun_ovb0103* self);
 UnkCinematic_l197290* fn_710084d7f0(void* owner);  // The entity's lock-on missile movement, or null.
 // Gives the missile its target.
 void fn_7100ab804c(UnkLockOnMissileMovement_l84cd84* movement, UnkLockOnTarget_l84cd84* target);
-struct UnkMissileGun_l84ec4c;
-struct CMissileMovement;
-bool fn_710084f30c(UnkMissileGun_l84ec4c* self, const Vector3* position, const Vector3* direction, UnkBombEntity* entity,
-                   CMissileMovement* movement);
+struct UnkMissileGun_l84f30c;
+struct UnkMissileOwner_l84f30c;
+struct UnkCaster_l84f30c;
+bool fn_710084f30c(UnkMissileGun_l84f30c* self, const Vector3* pos, const Vector3* dir,
+                   UnkMissileOwner_l84f30c* owner, UnkCaster_l84f30c* caster);
 
 static inline Vector3 Position(const UnkMissileOwner_l84cd84* owner) {
     return Vector3(owner->x, owner->y, owner->z);
@@ -261,8 +262,9 @@ static inline void LaunchMissile(UnkLockOnGun_l84cd84* self, u32 shot) {
     movement->field_0x40c = self->vf_0x1a8();
     fn_7100ab804c(movement, &TargetAt(self->targets, self->target));
     movement->start_velocity = StartVelocity(self->owner, aim, dir);
-    fn_710084f30c(reinterpret_cast<UnkMissileGun_l84ec4c*>(self), reinterpret_cast<const Vector3*>(&pos),
-                  reinterpret_cast<const Vector3*>(&dir), missile, reinterpret_cast<CMissileMovement*>(movement));
+    fn_710084f30c(reinterpret_cast<UnkMissileGun_l84f30c*>(self), reinterpret_cast<const Vector3*>(&pos),
+                  reinterpret_cast<const Vector3*>(&dir), reinterpret_cast<UnkMissileOwner_l84f30c*>(missile),
+                  reinterpret_cast<UnkCaster_l84f30c*>(movement));
     movement->vf_0x2c0();
 }
 
