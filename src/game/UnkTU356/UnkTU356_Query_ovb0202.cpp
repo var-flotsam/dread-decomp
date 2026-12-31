@@ -78,7 +78,7 @@ static inline UnkNavMeshManager* GetRegistry() {
     return registry;
 }
 
-// Runs the search, calling `callback` with the cell of each node it opens until one answers.
+// Runs the search, calling `callback` after each step with the cell of the first open node until one answers.
 void* fn_7100282b3c(UnkNavQueryState_b0202* self, void* settings, UnkNavCellCallback_b0202* callback) {
     fn_7100281290(self, static_cast<const UnkSettings_l282c4c*>(settings));
     UnkNavQueryPart_b0202* query = &self->query;

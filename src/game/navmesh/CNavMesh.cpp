@@ -46,7 +46,7 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
 
-// The navmesh manager unit's position and query result, as src/game_hi/fn_7100ebfa7c.cpp names
+// The navmesh manager unit's position and query result, as src/game/UnkTU2568/UnkNavMeshManager.cpp names
 // them in its declaration of fn_7100ebfd4c (local types there); this file builds them with the
 // layouts below.
 struct Result;
@@ -466,8 +466,8 @@ struct UnkVec3;       // fn_710007b444's source as src/game/CBatalloonAIComponen
 // A read-only zero 2D vector (the widths fn_710027dab8 walks corners with).
 extern const CVector2D g_unk_7101648c8c __attribute__((visibility("hidden")));
 
-// A hit on a side moves to the given position along the axis the side faces: x for a side whose
-// normal is within about 25 degrees of the x axis, y otherwise.
+// A hit on a side moves to the given position along the axis the side runs along: x for a side whose
+// direction is within about 25 degrees of the x axis, y otherwise.
 static inline void AlignHit(UnkNavMeshHit* hit, const UnkNavMeshEdge* e,
                             const CVector2D* point) {
     f32 d = e->field_0xc * 1.0f + e->field_0x10 * 0.0f;
@@ -578,8 +578,8 @@ bool fn_710027dab8(UnkNavMesh* mesh, const CVector2D* point, u16 cell, u32 flags
 }
 
 // The side nearest to `point` that passes the filters, searched over the cells reachable from the
-// one under the point without leaving the box the four probes (up, down, left and right, each at
-// most its length and the best distance so far) span: the visitor measures every side of each
+// one under the point without leaving the box the four probes (`up` goes along -y, `down` along +y; each
+// at most its length and the best distance so far) span: the visitor measures every side of each
 // cell reached. The hit, if any, is added to `out` (cleared first); returns whether `out` holds one.
 bool fn_710027bbf0(UnkNavMesh* mesh, const CVector2D* point, u32 flags, u64 filter_arg, u32 filter_arg2,
                    u32 filter_arg3, UnkDirectionFilter* direction, UnkNavMeshHits* out, const void* arg_0x28,

@@ -9,8 +9,7 @@ are game units. "CC" is `src/game/CCollisionComponent/`, with `CCollisionCompone
 
 Code this page touches that isn't proved, so what rests on it is marked unresolved: the drafts `fn_7100116de0` (a point
 in one polygon), `fn_7100d4c198` (a character's sweep), `fn_7100d4d924` and `fn_7100d53a50` (its contacts) and
-`fn_710012ce70` (a swept box against an edge); in `src/` but not matching, `fn_710086697c` (a group of an actor's
-file).
+`fn_710012ce70` (a swept box against an edge).
 
 ## In short
 
@@ -49,7 +48,7 @@ file, whose path is in its definition (**proven**: `fn_7100860830`, CC `LoadReco
 |---|---|---|---|
 | start | 8 bytes that are skipped, so nothing checks a version here; the number of layers | proven | `fn_7100860830` |
 | each layer | a name that isn't used, the number of records, the records; if the file goes on, the number of groups | proven | `fn_7100860830` |
-| the groups, only for an actor's file | a name, a number, and that many names of colliders read before. For `.bmscc` and `.bmscd` the number is read but no group: above 0, it misleads the reader when another layer follows | that it is so: proven; the contents: unresolved | `fn_710086697c`, CC |
+| the groups, only for an actor's file | a name, a number, and that many names of colliders read before. For `.bmscc` and `.bmscd` the number is read but no group: above 0, it misleads the reader when another layer follows. A group is made switched on. Of several colliders with one name the first joins; an unknown name is skipped. The group has the kinds of all that join, is "swept" if one of them is, and takes "moves" from the last | proven | `fn_7100860830`; `fn_710086697c`, CC `fn_710086697c.cpp` |
 | a record | name; label; node; kinds, as names with "\|" between them; a byte, **on**; a byte, **swept**; the shape's name; the shape | proven | `fn_7100d45fd8`, LC `CCollisionImporter/CCollisionImporter_ReadCollider_ld45fd8.cpp` |
 
 - **Label:** the tracks under "Selection" find colliders by it, not by the name.
@@ -260,8 +259,6 @@ first, the nearest or all count, and can stop it. Asked about one collider direc
   `fn_7100d4d924`, `fn_710012ce70`).
 - When a point is inside a polygon (draft `fn_7100116de0`), and how a contact with a polygon's edge is filled
   (draft `fn_7100d53a50`).
-- The groups of an actor's file (`fn_710086697c`, not matched). Its code switches a group on, skips an unknown name, and
-  takes "moves" from the last collider that joins.
 - The events `CCharClassEnableCollidersEvent` and `CCharClassDisableCollidersEvent`: no code that uses them was found
   but the reflection.
 - What the 8 bytes at the start are for, and which kinds, labels and tracks the game's files

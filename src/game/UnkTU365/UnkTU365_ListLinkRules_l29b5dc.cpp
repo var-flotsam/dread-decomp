@@ -1,6 +1,6 @@
 // navmesh::CNavMeshGenerator's unit (tools/tu_map.py unit 365): gathers the actor definitions of the
-// breakable actors, then registers, per scenario, the ids of the dynamic smart-link rules their AI
-// components name.
+// spawn points that have a wpNavigableShape, then registers, per name of a spawn point's actor, the id of
+// the first dynamic smart-link rules their AI components name.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
@@ -122,7 +122,7 @@ struct UnkNavIdMap_l29b5dc {
     }
 };
 
-// Per scenario, the ids of the smart-link rules in use.
+// Per name of a spawn point's actor, the ids of the smart-link rules in use.
 using UnkNavRuleIds_l29b5dc = UnkNavIdMap_l29b5dc<base::global::CRntVector<UnkNavLoadSlot360>>;
 using UnkNavScenarioRules_l29b5dc = UnkNavIdMap_l29b5dc<UnkNavRuleIds_l29b5dc>;
 
@@ -181,7 +181,7 @@ static inline UnkNavActorDef_l29b5dc* FindDef_l29b5dc(const UnkNavActorDefList_l
     return nullptr;
 }
 
-// Whether the actor's breakable part has a target with an object.
+// Whether the spawn point's wpNavigableShape (+0x1b8) has an object.
 static inline bool HasBreakableTarget_l29b5dc(UnkActor_71002a0d14* actor) {
     UnkBreakableTarget* target = *fn_71002a76a4(&actor->field_0x1b8);
     return target && target->field_0x10;
@@ -195,8 +195,8 @@ static inline const u64* AIComponentId_l29b5dc() {
 void fn_710029b5dc(UnkNoArg, UnkNavLinkRules_l29b5dc* out) {
     UnkNavActorDefList_l29b5dc defs(0xf);
 
-    // The definitions of the breakable actors, each once.
-    // The game's actors, an array of slots with gaps.
+    // The definitions the spawn points make, each once.
+    // The game's spawn points, an array of slots with gaps.
     for (UnkActorEntry_l28a764* slot : *fn_71011267fc()) {
         auto* actor = reinterpret_cast<UnkActor_71002a0d14*>(slot ? slot->actor : nullptr);
         if (actor && HasBreakableTarget_l29b5dc(actor)) {
@@ -208,7 +208,7 @@ void fn_710029b5dc(UnkNoArg, UnkNavLinkRules_l29b5dc* out) {
 
     fn_71002191a4(g_unk_7101d47300, 1);
 
-    // The rules each breakable actor's AI component links, per scenario.
+    // The first rules each definition's AI component links, per name of the spawn point's actor.
     for (UnkActorEntry_l28a764* slot : *fn_71011267fc()) {
         auto* actor = reinterpret_cast<UnkActor_71002a0d14*>(slot ? slot->actor : nullptr);
         if (!actor || !HasBreakableTarget_l29b5dc(actor))
@@ -228,7 +228,7 @@ void fn_710029b5dc(UnkNoArg, UnkNavLinkRules_l29b5dc* out) {
         for (UnkSmartLinkRulesSet_71002a0d14 link : *links) {
             base::core::CAsset* object = link.object.p;
             base::core::CAsset* rules = object && IsA_l29b5dc<fn_710026cad8>(object) ? object : nullptr;
-            // The scenario the actor is in: its id at +0x30.
+            // The name of the spawn point's actor, at its +0x30.
             CStrId scenario = actor->field_0x30->field_0x30;
             UnkNavScenarioRules_l29b5dc& map = out->rules;
             if (map.Find(scenario) == map.End()) {

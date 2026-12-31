@@ -1,6 +1,6 @@
 // UnkTU372: whether a navigation tile lets a path through under the given flags (its callers ask it of both ends of a
-// link): always while its timer is not done, else as the flags allow for the state of its query object or (flag 0x10)
-// for a locked door among its links.
+// link): always while its list of names at +0x18 is empty, else as the flags allow for the state of its query object
+// or (flag 0x10) for a door among its links that fn_71008d0db4 accepts.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBTObserverComponent.h"
 #include "game/CBreakableTileGroup.h"
@@ -22,7 +22,7 @@ struct UnkLink_l2b361c {
     UnkLinkTarget_l2b361c* link;  // 0x8
     u8 pad_0x10[0x8];
 
-    // Whether the link leads to a door that is locked.
+    // Whether the link leads to a door that fn_71008d0db4 accepts.
     bool IsLocked() const {
         if (!link || !link->target)
             return false;
