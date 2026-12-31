@@ -1293,7 +1293,7 @@ address,size,name,name_source,subsystem,status
 0x710092e83c,1880,fn_710092e83c,unknown,game/components?,O
 0x710092ef94,288,SetWeakRefAt0ToObjectHandle,inferred,game/components?,O
 0x710092f0b4,336,fn_710092f0b4,unknown,game/components?,O
-0x710092f204,2208,fn_710092f204,unknown,game/components?,m
+0x710092f204,2208,fn_710092f204,unknown,game/components?,O
 0x710092faa4,488,fn_710092faa4,unknown,game/components?,O
 0x710092fc8c,872,fn_710092fc8c,unknown,game/components?,O
 0x710092fff4,1220,fn_710092fff4,unknown,game/components?,O
@@ -3571,7 +3571,7 @@ address,size,name,name_source,subsystem,status
 0x71009bf9a8,320,fn_71009bf9a8,unknown,game?,O
 0x71009bfae8,612,fn_71009bfae8,unknown,unknown,O
 0x71009bfd4c,92,fn_71009bfd4c,unknown,game?,O
-0x71009bfda8,556,fn_71009bfda8,unknown,unknown,m
+0x71009bfda8,556,fn_71009bfda8,unknown,unknown,O
 0x71009bffd4,8,fn_71009bffd4,unknown,unknown,O
 0x71009bffdc,2416,fn_71009bffdc,unknown,unknown,O
 0x71009c094c,8,fn_71009c094c,unknown,game/components?,O
@@ -3891,7 +3891,7 @@ address,size,name,name_source,subsystem,status
 0x71009ca7e8,4,CPhotoModeCameraCtrl::refl_AddFields,reflection,game,O
 0x71009ca7ec,352,CPhotoModeCameraCtrl::refl_InitClass,reflection,game,O
 0x71009ca94c,176,CPhotoModeCameraCtrl_Construct,inferred,game?,O
-0x71009ca9fc,1448,fn_71009ca9fc,unknown,game?,M
+0x71009ca9fc,1448,fn_71009ca9fc,unknown,game?,O
 0x71009cafa4,88,fn_71009cafa4,unknown,game?,O
 0x71009caffc,96,fn_71009caffc,unknown,game?,O
 0x71009cb05c,516,fn_71009cb05c,unknown,game?,O
@@ -4236,7 +4236,7 @@ address,size,name,name_source,subsystem,status
 0x71009dff00,36,fn_71009dff00,unknown,game/player?,O
 0x71009dff24,132,fn_71009dff24,unknown,game/player?,O
 0x71009dffa8,440,fn_71009dffa8,unknown,game/player?,O
-0x71009e0160,1220,fn_71009e0160,unknown,game/player?,m
+0x71009e0160,1220,fn_71009e0160,unknown,game/player?,O
 0x71009e0624,4,fn_71009e0624,unknown,game/player?,O
 0x71009e0628,48,fn_71009e0628,unknown,game/player?,O
 0x71009e0658,180,fn_71009e0658,unknown,game/player?,O
@@ -4498,7 +4498,7 @@ address,size,name,name_source,subsystem,status
 0x71009f33d8,208,fn_71009f33d8,unknown,game/components?,O
 0x71009f34a8,100,fn_71009f34a8,unknown,game/components?,O
 0x71009f3510,160,fn_71009f3510,unknown,game/components?,O
-0x71009f35b0,432,fn_71009f35b0,unknown,game/components?,M
+0x71009f35b0,432,fn_71009f35b0,unknown,game/components?,O
 0x71009f3760,4,CShockWaveComponent::refl_AddAttributes,reflection,game/components,O
 0x71009f3764,244,CShockWaveComponent::refl_GetClass,reflection,game/components,O
 0x71009f3858,4,CShockWaveComponent::refl_AddFields,reflection,game/components,O
@@ -4531,7 +4531,7 @@ address,size,name,name_source,subsystem,status
 0x71009f5680,8,CShockWaveComponent::refl_CopyAssign,reflection,game/components,O
 0x71009f5688,8,CShockWaveComponent::refl_MoveAssign,reflection,game/components,O
 0x71009f5690,160,fn_71009f5690,unknown,game/components?,O
-0x71009f5730,456,fn_71009f5730,unknown,game/components?,M
+0x71009f5730,456,fn_71009f5730,unknown,game/components?,O
 0x71009f58f8,4,CShockWavePoolComponent::refl_AddAttributes,reflection,game/components,O
 0x71009f58fc,244,CShockWavePoolComponent::refl_GetClass,reflection,game/components,O
 0x71009f59f0,4,CShockWavePoolComponent::refl_AddFields,reflection,game/components,O

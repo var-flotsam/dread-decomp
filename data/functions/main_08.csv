@@ -510,7 +510,7 @@ address,size,name,name_source,subsystem,status
 0x710081cad8,192,fn_710081cad8,unknown,game/components?,O
 0x710081cb98,192,fn_710081cb98,unknown,game/components?,O
 0x710081cc58,116,fn_710081cc58,unknown,game/components?,O
-0x710081ccd0,6468,fn_710081ccd0,unknown,game/components?,m
+0x710081ccd0,6468,fn_710081ccd0,unknown,game/components?,O
 0x710081e620,3788,fn_710081e620,unknown,game/components?,O
 0x710081f4f0,2508,fn_710081f4f0,unknown,game/components?,O
 0x710081fec0,3316,fn_710081fec0,unknown,game/components?,O
