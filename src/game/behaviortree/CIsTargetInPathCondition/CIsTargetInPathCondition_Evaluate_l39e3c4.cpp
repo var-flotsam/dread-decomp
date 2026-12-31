@@ -99,8 +99,8 @@ struct UnkIsTargetInPath_l39e3c4 {
     u8 pad_0x0[0x18];
     UnkActor* actor;  // 0x18
     u8 pad_0x20[0x18];
-    f32 depth;                             // 0x38
-    f32 radius;                            // 0x3c
+    f32 fMaxHeight;                        // 0x38
+    f32 fHorizontalExtraDistance;          // 0x3c
     bool bWantsFalseIfTargetHangingAbove;  // 0x40
 };
 
@@ -122,7 +122,7 @@ bool fn_710039e3c4(UnkIsTargetInPath_l39e3c4* self) {
         from.y = target->field_0x54;
         from.x = target->field_0x44;
         CVector2D up = {0.0f, 1.0f};
-        UnkSegment_l39e3c4 segment(from, from - up * self->depth);
+        UnkSegment_l39e3c4 segment(from, from - up * self->fMaxHeight);
         const CVector3D origin = {from.x, from.y, target->field_0x64};
         UnkSegmentQuery_l39e3c4 query(origin);
         if (fn_7100d5c518(tree, 0x80401, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
@@ -133,7 +133,7 @@ bool fn_710039e3c4(UnkIsTargetInPath_l39e3c4* self) {
             above.y = point.y + offset.y;
             above.z = point.z + offset.z;
             f32 fallback = ai->GetRadius();
-            f32 radius = self->radius > -0.001f ? self->radius : fallback;
+            f32 radius = self->fHorizontalExtraDistance > -0.001f ? self->fHorizontalExtraDistance : fallback;
             CVector2D at;
             fn_710007b430(&at, &above);
             result = fn_71001176e8(reinterpret_cast<UnkShakernautArea_b65a4*>(ai->area), &at,

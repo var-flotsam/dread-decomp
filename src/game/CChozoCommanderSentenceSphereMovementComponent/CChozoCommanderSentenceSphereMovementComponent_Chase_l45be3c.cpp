@@ -20,12 +20,12 @@ void CChozoCommanderSentenceSphereMovementComponent_ApplyRadius(UnkSentenceSpher
 
 struct UnkSphereDef_l45be3c {
     u8 pad_0x0[0x138];
-    f32 turn_speed;    // 0x138
-    f32 min_radius;    // 0x13c
-    f32 mid_radius;    // 0x140
-    f32 max_radius;    // 0x144
-    f32 grow_time;     // 0x148
-    f32 finish_time;   // 0x14c
+    f32 turn_speed;      // 0x138
+    f32 initial_radius;  // 0x13c
+    f32 min_radius;      // 0x140
+    f32 max_radius;      // 0x144
+    f32 time_to_min;     // 0x148
+    f32 time_to_max;     // 0x14c
 };
 
 struct UnkSpherePosed_l45be3c {
@@ -74,10 +74,10 @@ void fn_710045be3c(UnkSentenceSphere_l45be3c* self, f32 dt) {
     self->time += dt;
     UnkSphereDef_l45be3c* def = self->def;
     if (self->radius < def->max_radius) {
-        if (self->radius < def->mid_radius)
-            self->Grow(def->min_radius, def->mid_radius, def->grow_time, dt);
+        if (self->radius < def->min_radius)
+            self->Grow(def->initial_radius, def->min_radius, def->time_to_min, dt);
         else
-            self->Grow(def->mid_radius, def->max_radius, def->finish_time, dt);
+            self->Grow(def->min_radius, def->max_radius, def->time_to_max, dt);
         CChozoCommanderSentenceSphereMovementComponent_ApplyRadius(reinterpret_cast<UnkSentenceSphere_b61a2*>(self));
     }
 

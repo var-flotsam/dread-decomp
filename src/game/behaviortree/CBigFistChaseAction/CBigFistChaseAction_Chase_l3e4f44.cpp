@@ -52,9 +52,9 @@ struct UnkBigFistChase_l3e4f44 {
     u8 pad_0x0[0x18];
     UnkActor* owner;  // 0x18
     u8 pad_0x20[0xc];
-    f32 field_0x2c;
+    f32 fReachedDistance;  // 0x2c
     u8 pad_0x30[0x4];
-    CVector3D target;  // 0x34
+    CVector3D goal;  // 0x34
 };
 
 // The navigation's point target.
@@ -218,7 +218,7 @@ s32 fn_71003e4f44(UnkBigFistChase_l3e4f44* self) {
     goal.x = target.x - offset_x;
     goal.y = target.y - offset_y;
     goal.z = target.z - offset_z;
-    self->target = goal;
+    self->goal = goal;
 
     UnkGotoParams_l3e4f44 params;
     UnkPointTarget_l3e4f44 point = {g_unk_7101a25b60 + 2, goal};
@@ -228,7 +228,7 @@ s32 fn_71003e4f44(UnkBigFistChase_l3e4f44* self) {
     params.has_field_0x3f = true;
     params.facing.value = delta.x > 0.0f ? g_unk_7101649338 : g_unk_7101649344;
     params.facing.set = true;
-    params.field_0x38 = self->field_0x2c;
+    params.field_0x38 = self->fReachedDistance;
     params.has_field_0x38 = true;
     params.field_0x18.Set(1.0f);
     fn_71006f4b0c(self->owner->field_0x298, &params, 1);

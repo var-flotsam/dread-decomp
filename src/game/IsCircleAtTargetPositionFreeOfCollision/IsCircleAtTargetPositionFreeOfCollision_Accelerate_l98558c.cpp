@@ -23,9 +23,9 @@ struct UnkMovementVec_71010d08d4 {
 // The grapple movement tunable (g_tunable_samus_grapple_movement_state).
 struct UnkGrappleTunable_l98558c {
     u8 pad_0x0[0x54];
-    f32 max_acceleration;  // 0x54
-    f32 max_time;          // 0x58
-    f32 field_0x5c;
+    f32 fSwingProgressiveImpulseAccel;  // 0x54
+    f32 fSwingProgressiveMaxTime;       // 0x58
+    f32 fSwingMaxAngCos;                // 0x5c
 };
 
 static inline const UnkGrappleTunable_l98558c& GrappleTunable() {
@@ -99,7 +99,7 @@ static inline f32 SwingSpeed(UnkGrapple_l98558c* self, const UnkGrappleRope_TU14
     if (fn_710097f1c8(reinterpret_cast<UnkSelf_l9842e4*>(self)) && IsTaut(rope)) {
         UnkGrappleOwner_l98558c* owner = self->Owner();
         UnkMove_b152* movement = owner->movement;
-        f32 reach = owner->length * (1.0f - GrappleTunable().field_0x5c);
+        f32 reach = owner->length * (1.0f - GrappleTunable().fSwingMaxAngCos);
         f32 top = fn_71009e5114(movement) * reach;
         f32 drop = owner->length - rope->field_0x4;
         drop = !(drop < 0.0f) ? drop : 0.0f;
@@ -124,9 +124,9 @@ void fn_710098558c(UnkGrappleSwing_TU1454* swing, const UnkGrappleRope_TU1454* r
         return;
 
     const UnkGrappleTunable_l98558c& tunable = GrappleTunable();
-    f32 t = self->timer / tunable.max_time;
+    f32 t = self->timer / tunable.fSwingProgressiveMaxTime;
     t = !(t >= 1.0f) ? t : 1.0f;
-    f32 limit = *dt * (tunable.max_acceleration * (1.0f - t * t));
+    f32 limit = *dt * (tunable.fSwingProgressiveImpulseAccel * (1.0f - t * t));
     if (self->dir > 0.0f)
         change = Min(change, limit);
     else
