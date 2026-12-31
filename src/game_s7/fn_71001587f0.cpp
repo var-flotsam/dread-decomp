@@ -173,6 +173,8 @@ static inline void SetPresentInterval(s32 interval) {
     g_unk_7101a1d7bc = g_unk_716e29c24c > 0;
 }
 
+// NON_MATCHING(minor): every byte matches; the guard and the static of GetProc() are references the relocation
+// check has no way to compare.
 bool fn_71001587f0() {
     fn_7100153790();
     u32 pool_count = fn_7100153d90();
