@@ -160,7 +160,7 @@ inline R Call(R (*&fn)(A...), B... args) {
     return fn(args...);
 }
 
-static inline GetProcFn GetProc() {
+inline GetProcFn GetProc_l1587f0() {
     static GetProcFn s_get_proc = reinterpret_cast<GetProcFn>(nvnBootstrapLoader("nvnDeviceGetProcAddress"));
     return s_get_proc;
 }
@@ -173,8 +173,9 @@ static inline void SetPresentInterval(s32 interval) {
     g_unk_7101a1d7bc = g_unk_716e29c24c > 0;
 }
 
-// NON_MATCHING(minor): every byte matches; the guard and the static of GetProc() are references the relocation
-// check has no way to compare.
+// NON_MATCHING(minor): the guard of the helper's static is addressed once, where the original forms its address for
+// each of the three uses. (With the helper internal to the file every byte matches, but the relocation check has no way
+// to compare the static and its guard then.)
 bool fn_71001587f0() {
     fn_7100153790();
     u32 pool_count = fn_7100153d90();
@@ -195,8 +196,8 @@ bool fn_71001587f0() {
     nn::vi::CreateLayer(layer, *fn_7100153cb0());
     nn::vi::GetNativeWindow(&g_unk_716e29bcc0, *fn_7100153cc0());
 
-    g_unk_716e29ac58 = reinterpret_cast<void* (*)(void*, void*)>(GetProc()(nullptr, "nvnDeviceInitialize"));
-    g_unk_716e29ac70 = reinterpret_cast<GetProcFn>(GetProc()(nullptr, "nvnDeviceGetProcAddress"));
+    g_unk_716e29ac58 = reinterpret_cast<void* (*)(void*, void*)>(GetProc_l1587f0()(nullptr, "nvnDeviceInitialize"));
+    g_unk_716e29ac70 = reinterpret_cast<GetProcFn>(GetProc_l1587f0()(nullptr, "nvnDeviceGetProcAddress"));
     g_unk_716e29ac40 = reinterpret_cast<void (*)(void*)>(Call(g_unk_716e29ac70, nullptr, "nvnDeviceBuilderSetDefaults"));
     g_unk_716e29ac48 = reinterpret_cast<void (*)(void*, s32)>(Call(g_unk_716e29ac70, nullptr, "nvnDeviceBuilderSetFlags"));
     fn_7100154770(nullptr, g_unk_716e29ac70);

@@ -2365,7 +2365,7 @@ address,size,name,name_source,subsystem,status
 0x7100158110,20,fn_7100158110,unknown,unknown,O
 0x7100158130,1708,fn_7100158130,unknown,unknown,U
 0x71001587e0,4,fn_71001587e0,unknown,unknown,O
-0x71001587f0,3112,fn_71001587f0,unknown,unknown,O
+0x71001587f0,3112,fn_71001587f0,unknown,unknown,m
 0x7100159420,104,fn_7100159420,unknown,unknown,O
 0x7100159490,160,fn_7100159490,unknown,unknown,O
 0x7100159530,160,fn_7100159530,unknown,unknown,O
