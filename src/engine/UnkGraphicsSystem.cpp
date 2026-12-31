@@ -10,6 +10,7 @@
 #include "base/UnkDefaultAllocator.h"
 #include "base/math/Matrix44.h"
 #include "base/UnkParallelFind.h"
+#include "base/global/CRntDictionary.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/color/CColor4F.h"
@@ -871,13 +872,12 @@ struct UnkGfxQ2_b0154;
 void fn_71001c9550(UnkGfxQ2_b0154* self, bool full);
 
 // Registers a texture under a name (a render resource only, else none).
-static inline void RegisterTexture(UnkGraphicsSystem* self, const char* name, base::core::CAsset* texture) {
+static inline void RegisterTexture(UnkGraphicsSystem* self, const char* name, const UnkResRef& texture) {
     base::global::CStrId id(name, true);
-    fn_71001cae0c(reinterpret_cast<UnkAssetOwner_l1cae0c*>(self), &id, AsRenderRes(texture), nullptr);
+    fn_71001cae0c(reinterpret_cast<UnkAssetOwner_l1cae0c*>(self), &id, AsRenderRes(texture.ptr), nullptr);
 }
 
-// The device configuration fn_71001587f0 is handed (the definition in
-// src/game_s7/fn_71001587f0.cpp reads none of it).
+// The device configuration fn_71001587f0 is handed, which it does not read.
 struct UnkGfxDeviceConfig {
     u32 width;
     u32 height;
@@ -889,8 +889,6 @@ struct UnkGfxDeviceConfig {
 
 void* fn_71001cb410(UnkGfxSceneRegistry* manager, base::core::CAsset* model, u32 a);
 
-extern "C" [[noreturn]] void __assert_fail(const char* expr, const char* file, int line, const char* func);
-
 // Singletons the set-up creates on first use (through the GOT): the decal resource manager
 // (src/base/spatial/UnkDecalProjector.cpp; 0x40c8 bytes) and the scene registry (0xb8 bytes).
 struct UnkDecalResourceMgr;
@@ -901,26 +899,64 @@ void fn_710019fe7c(UnkDecalResourceMgr* self);
 void fn_710019c198(void* camera, bool half_pixel);  // src/engine/UnkScreenCorners.cpp
 void fn_710016e75c();
 void fn_710019a16c();
-bool fn_71001587f0();
+bool fn_71001587f0(const UnkGfxDeviceConfig* config);
 void fn_7100132f70(f32 scale, u32 width, u32 height, u32 render_width, u32 render_height);
 void fn_71001c7d80(void* arg);  // the loading screen thread
 
 // The render scale from the settings (g_unk_7101a1e75c is the resolution scale).
 extern __attribute__((visibility("hidden"))) f32 g_unk_7101a1e758;
-// The loading screen thread's state.
-extern __attribute__((visibility("hidden"))) u8 g_unk_716e595ca8[];  // its event
-extern __attribute__((visibility("hidden"))) u8 g_unk_716e595cd8[];  // its thread
+// The loading screen thread's statics, laid out together from g_unk_716e595b68 on.
+struct UnkGfxLoadingState {
+    u8 field_0x0;  // g_unk_716e595b68
+    u8 unk_0x1[0x13f];
+    u8 event[0x10];           // 0x140, g_unk_716e595ca8
+    nn::os::MutexType mutex;  // 0x150, g_unk_716e595cb8
+    u8 thread[0x8];           // 0x170, the start of the thread (its size is not known here)
+};
+static_assert(__builtin_offsetof(UnkGfxLoadingState, thread) == 0x170, "loading state layout");
 
+
+// Sets the display size closest to 16:9, stopping at the first one larger than 1280x720 once one was
+// seen; false when there is none.
+static inline bool ChooseDisplaySize(UnkGfxDeviceConfig* config) {
+    u32 sizes[0x100];
+    u32 n = fn_71001598d0(0x20, sizes);
+    bool found = false;
+    f32 best = 3.4028235e+38f;
+    for (u32 i = 0; i < n; ++i) {
+        u32 width = sizes[i * 2];
+        u32 height = sizes[i * 2 + 1];
+        const bool eligible = !(found && width > 1280) || height <= 720;
+        if (!eligible)
+            break;
+        f32 diff = __builtin_fabsf(1.7777778f - (f32)width / (f32)height);
+        if (diff <= best || !found) {
+            best = diff;
+            found = true;
+            config->width = width;
+            config->height = height;
+        }
+    }
+    return found;
+}
+
+// Sets the display size and the render size: the height the settings give, then the width or the height
+// taken from the other by the render scale.
+static inline void SetRenderSize(const UnkGfxDeviceConfig& config, const UnkGfxSettings* settings) {
+    u32 width = config.width;
+    u32 height = config.height >> settings->height_shift;
+    if ((f32)width * 0.6f > (f32)height)
+        width = (u32)(g_unk_7101a1e758 * (f32)height);
+    else
+        height = (u32)((f32)width / g_unk_7101a1e758);
+    fn_7100132f70(1.0f, config.width, config.height, width, height);
+}
+
+using UnkGfxCameraMap = base::global::CRntDictionary<void*, void*>;
 
 // The set-up after construction (fn_7100150b70): the singletons, the device at the configured or
 // best display size, the engine's default textures, the loading screen thread, the main camera,
 // the overlay mode, the quad index buffer, the light proxy models and the resolution scale.
-// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the same calls with the same arguments in the same order and the same
-// stores; the blocks are laid out differently (the original puts the singletons' creation out of
-// line and shares the destructor tails), the loading-thread statics are addressed one by one
-// rather than off one base, the camera map's remainder is guarded against a zero modulus (where
-// AArch64's udiv gives zero), and the original passes the device configuration to fn_71001587f0,
-// which reads none of it.
 void fn_71001c9718(UnkGraphicsSystem* self, UnkGfxSettings* settings, void* /*unused*/) {
     using base::global::CFilePathStrId;
     using base::global::CStrId;
@@ -957,124 +993,56 @@ void fn_71001c9718(UnkGraphicsSystem* self, UnkGfxSettings* settings, void* /*un
         config.field_0x19 = settings->field_0xe;
         g_unk_7101a1e758 = settings->field_0x8;
     }
-    bool started = fn_71001587f0();
-    if (!started) {
-        // Fall back to the display size closest to 16:9, stopping at the first one larger than
-        // 1280x720 once one was seen.
+    if (fn_71001587f0(&config)) {
+        SetRenderSize(config, settings);
+    } else {
         config.field_0x18 = true;
-        u32 sizes[0x100];
-        u32 n = fn_71001598d0(0x20, sizes);
-        if (n) {
-            bool found = false;
-            f32 best = 3.4028235e+38f;
-            for (u64 i = 0; i != (u64)n * 2; i += 2) {
-                u32 width = sizes[(u32)i];
-                u32 height = sizes[(u32)i + 1];
-                if (height > 720 && found && width > 1280)
-                    break;
-                f32 diff = __builtin_fabsf(1.7777778f - (f32)width / (f32)height);
-                if (diff <= best || !found) {
-                    best = diff;
-                    found = true;
-                    config.width = width;
-                    config.height = height;
-                }
+        if (ChooseDisplaySize(&config)) {
+            if (settings) {
+                settings->field_0xc = config.field_0x18;
+                settings->width = config.width;
+                settings->height = config.height;
             }
-            if (found) {
-                if (settings) {
-                    settings->field_0xc = config.field_0x18;
-                    settings->width = config.width;
-                    settings->height = config.height;
-                }
-                started = fn_71001587f0();
-            }
+            if (fn_71001587f0(&config))
+                SetRenderSize(config, settings);
         }
-    }
-    if (started) {
-        // The original reads the settings here without a null check.
-        u32 width = config.width;
-        u32 height = config.height;
-        f32 scale = g_unk_7101a1e758;
-        u32 shifted = height >> (settings->height_shift & 0x1f);
-        f32 fwidth = (f32)width;
-        f32 fshifted = (f32)shifted;
-        u32 render_width;
-        u32 render_height;
-        if (fwidth * 0.6f <= fshifted) {
-            render_width = width;
-            render_height = (u32)(fwidth / scale);
-        } else {
-            render_width = (u32)(scale * fshifted);
-            render_height = shifted;
-        }
-        fn_7100132f70(1.0f, width, height, render_width, render_height);
     }
     fn_71001cab0c(self);
 
     // The engine's default textures, registered by name.
     UnkResKey debug_key(g_unk_716e4540f8.name, CFilePathStrId("system/engine/textures/debug.bctex", true));
     UnkResRef debug = fn_71000ead80(g_unk_7101d472f8, &debug_key, 8, nullptr);
-    RegisterTexture(self, "ERROR", debug.ptr);
+    RegisterTexture(self, "ERROR", debug);
     UnkResKey noise_key(g_unk_716e4540f8.name, CFilePathStrId("system/engine/textures/noise.bctex", true));
     UnkResRef noise = fn_71000ead80(g_unk_7101d472f8, &noise_key, 8, nullptr);
-    RegisterTexture(self, "NOISE", noise.ptr);
+    RegisterTexture(self, "NOISE", noise);
     UnkResKey gray_key(g_unk_716e4540f8.name, CFilePathStrId("system/engine/textures/gray.bctex", true));
     UnkResRef gray = fn_71000ead80(g_unk_7101d472f8, &gray_key, 8, nullptr);
-    RegisterTexture(self, "GRAY", gray.ptr);
+    RegisterTexture(self, "GRAY", gray);
     UnkResKey dirt_key(g_unk_716e4540f8.name, CFilePathStrId("system/engine/textures/dirt_mask.bctex", true));
     UnkResRef dirt = fn_71000ead80(g_unk_7101d472f8, &dirt_key, 8, nullptr);
-    RegisterTexture(self, "DIRT_MASK", dirt.ptr);
+    RegisterTexture(self, "DIRT_MASK", dirt);
     UnkResKey brdf_key(g_unk_716e4540f8.name, CFilePathStrId("system/engine/textures/brdf_lut.bctex", true));
     UnkResRef brdf = fn_71000ead80(g_unk_7101d472f8, &brdf_key, 8, nullptr);
-    RegisterTexture(self, "BRDF_LUT", brdf.ptr);
+    RegisterTexture(self, "BRDF_LUT", brdf);
 
     fn_7100159490(0, 0, config.width, config.height, 0.0f, 1.0f);
     if (fn_71001598c0()) {
-        g_unk_716e595b68 = 1;
-        fn_7100066674(g_unk_716e595ca8, true);
-        fn_71000668f8(&g_unk_716e595cb8);
-        fn_7100066744(g_unk_716e595cd8, "LoadingScreenThread", fn_71001c7d80, 0, 0, nullptr);
-        fn_7100066828(g_unk_716e595cd8, 0);
+        UnkGfxLoadingState* loading = reinterpret_cast<UnkGfxLoadingState*>(&g_unk_716e595b68);
+        loading->field_0x0 = 1;
+        fn_7100066674(loading->event, true);
+        fn_71000668f8(&loading->mutex);
+        fn_7100066744(loading->thread, "LoadingScreenThread", fn_71001c7d80, 0, 0, nullptr);
+        fn_7100066828(loading->thread, 0);
     }
 
-    // The main camera, added to the camera manager's map.
-    base::input::UnkPooledChainedMap& cameras = static_cast<UnkGfxSceneRegistry*>(g_unk_716e34c2e0)->map;
+    // The main camera, added to the scene registry's map.
+    UnkGfxCameraMap& cameras =
+        reinterpret_cast<UnkGfxCameraMap&>(static_cast<UnkGfxSceneRegistry*>(g_unk_716e34c2e0)->map);
     void* camera = AllocateObject(0x188, 0x37);
     fn_710019bd2c(camera);
-    if (camera) {
-        void** bucket;
-        if (cameras.buckets.count == 0) {
-            bucket = nullptr;
-        } else {
-            // The remainder as AArch64 computes it (a zero modulus leaves the key).
-            u32 key = (u32)(u64)camera;
-            u32 modulus = cameras.buckets.capacity;
-            u32 index = modulus ? key % modulus : key;
-            if (cameras.buckets.count <= index)
-                __assert_fail("i < m_iSize", "..\\Base/global/RntVector.h", 0x15b, "operator[]");
-            bucket = &cameras.buckets.data[index];
-        }
-        auto* head = static_cast<UnkGfxCameraNode*>(*bucket);
-        auto* node = static_cast<UnkGfxCameraNode*>(cameras.alloc->Allocate(sizeof(UnkGfxCameraNode), 8, cameras.flags));
-        if (node) {
-            node->key = camera;
-            node->value = camera;
-            node->chain = nullptr;
-            node->next = nullptr;
-            node->prev = nullptr;
-        }
-        node->chain = head;
-        *bucket = node;
-        auto* last = static_cast<UnkGfxCameraNode*>(cameras.last);
-        if (!cameras.first) {
-            cameras.first = node;
-        } else if (last) {
-            node->prev = last;
-            last->next = node;
-        }
-        cameras.last = node;
-        ++cameras.size;
-    }
+    if (camera)
+        cameras.InsertChecked(camera, camera);
     self->field_0x317aa20 = camera;
     fn_710019c198(camera, false);
     fn_71001c9550(reinterpret_cast<UnkGfxQ2_b0154*>(self), settings ? settings->height_shift != 0 : false);
@@ -1085,17 +1053,15 @@ void fn_71001c9718(UnkGraphicsSystem* self, UnkGfxSettings* settings, void* /*un
     u16* indices = static_cast<u16*>(allocator->Allocate((u64)self->field_0x317af48 * sizeof(u16), 8, 8));
     u32 count = self->field_0x317af48;
     self->field_0x317af50 = indices;
-    if (count >= 6) {
-        for (u64 i = 0; i < count / 6; ++i) {
-            s32 j = (s32)(i * 6);
-            u16 v = (u16)(i << 2);
-            self->field_0x317af50[j] = v;
-            self->field_0x317af50[j + 1] = v | 1;
-            self->field_0x317af50[j + 2] = v | 2;
-            self->field_0x317af50[j + 3] = v;
-            self->field_0x317af50[j + 4] = v | 2;
-            self->field_0x317af50[j + 5] = v | 3;
-        }
+    for (u32 i = 0; i < count / 6; ++i) {
+        s32 n = i * 6;
+        const u32 vertex = i * 4;
+        self->field_0x317af50[n++] = vertex;
+        self->field_0x317af50[n++] = vertex + 1;
+        self->field_0x317af50[n++] = vertex + 2;
+        self->field_0x317af50[n++] = vertex;
+        self->field_0x317af50[n++] = vertex + 2;
+        self->field_0x317af50[n++] = vertex + 3;
     }
     fn_710019fe7c(g_unk_716e352450);
 
