@@ -6,9 +6,11 @@
 #include "base/math/CVector.h"
 #include "game/CMovementComponent.h"
 #include "game/CSamusFloorSlideMovementState/CParams.h"
+#include "game/UnkVec3fOps.h"
+#include "game/UnkXformNode.h"
 #include "types.h"
 
-using base::math::CVector3D;
+using base::math::Vector3;
 
 struct UnkSlideState_ovb0004;
 
@@ -40,14 +42,14 @@ struct UnkSlideOwner_l9931f4 {
     virtual void vf_24();
     virtual void vf_25();
     virtual void vf_26();
-    virtual void SetRotation(const CVector3D* angles, bool apply);  // 0xd8
+    virtual void SetRotation(const Vector3* angles, bool apply);  // 0xd8
     u8 pad_0x8[0x30];
     base::math::Matrix44 xform;  // 0x38
 };
 
 struct UnkSlideMovement_l9931f4 {
     u8 pad_0x0[0x154];
-    CVector3D direction;  // 0x154
+    Vector3 direction;  // 0x154
 };
 
 struct UnkFloorSlide_l9931f4 {
@@ -97,7 +99,7 @@ struct UnkFloorSlide_l9931f4 {
     s32 state;  // 0x198
     u8 pad_0x19c[0x18];
     f32 distance;  // 0x1b4
-    CVector3D last_position;  // 0x1b8
+    Vector3 last_position;  // 0x1b8
     u8 pad_0x1c4[0x2c];
     f32 blend;  // 0x1f0
     u8 pad_0x1f4[0xb4];
@@ -116,26 +118,25 @@ void fn_710099d738(void* object, void* arg);
 
 static inline f32 Sign_l9931f4(f32 v) { return (f32)((v > 0.0f) - (v < 0.0f)); }
 
-// How far the transform's z axis points along `v`.
-inline f32 FacingDot(const base::math::Matrix44& m, const CVector3D& v) {
-    return m.m[2] * v.x + m.m[6] * v.y + m.m[10] * v.z;
+// The transform's z axis.
+static inline Vector3 Forward(const base::math::Matrix44& m) {
+    return Vector3(m.m[2], m.m[6], m.m[10]);
 }
 
 // The owner's position: the translation column of its transform.
-static inline CVector3D Position(const UnkSlideOwner_l9931f4* owner) {
-    return {owner->xform.m[3], owner->xform.m[7], owner->xform.m[11]};
+static inline Vector3 Position(const UnkSlideOwner_l9931f4* owner) {
+    return Vector3(owner->xform.m[3], owner->xform.m[7], owner->xform.m[11]);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_71009931f4(void* object, void* arg) {
     UnkFloorSlide_l9931f4* self = static_cast<UnkFloorSlide_l9931f4*>(object);
     const f32* dt = static_cast<const f32*>(arg);
 
     if (fn_71010d1598(reinterpret_cast<UnkGroundPlayer_b52*>(self->movement))) {
         UnkSlideMovement_l9931f4* movement = self->movement;
-        if (FacingDot(fn_710002614c(&self->owner->xform), movement->direction) < 0.0f) {
+        if (Dot(Forward(fn_710002614c(&self->owner->xform)), movement->direction) < 0.0f) {
             // A quarter turn about y, toward the slide's direction.
-            CVector3D angles = {0.0f, Sign_l9931f4(self->movement->direction.x) * 1.5707964f, 0.0f};
+            Vector3 angles(0.0f, Sign_l9931f4(self->movement->direction.x) * 1.5707964f, 0.0f);
             self->owner->SetRotation(&angles, true);
         }
     }

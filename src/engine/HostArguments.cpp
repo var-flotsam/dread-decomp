@@ -321,6 +321,7 @@ void fn_71002194a4(UnkRenderManager* self);
 void fn_71002194e8(UnkRenderManager* self);
 // Sets the pass parameter the hash names to a colour.
 extern const base::math::CVector4D g_unk_71016477c4;  // (1, 1, 1, 1)
+extern const u64 g_unk_7101646d60 __attribute__((visibility("hidden")));  // the parameter's hash, 0xce8cd9d5c167d2a1
 
 // The game manager's per-frame steps (game/UnkGameManager.h).
 struct UnkPlayer;
@@ -357,19 +358,9 @@ void fn_71000ebad0(UnkResRegistry* self);
 
 // The frame statistics: a counter, the time accumulated over the last second and its frame count,
 // the time to the next periodic step, and whether the player had the morph ball last frame.
-extern u32 g_unk_7101d47390 __attribute__((visibility("hidden")));
-struct UnkFrameRate {
-    f32 time;
-    u32 frames;
-};
-extern UnkFrameRate g_unk_7101d47398 __attribute__((visibility("hidden")));
-extern f32 g_unk_7101d47394 __attribute__((visibility("hidden")));
-extern bool g_unk_7101d47388 __attribute__((visibility("hidden")));
+#include "game/UnkUnit2Statics.h"
 
-// NON_MATCHING(minor): the original returns 1 (`mov w0, #1` before the epilogue; nnMain declares the
-// callback void, and its only caller, fn_71001327c0, ignores the result), and it zeroes the frame
-// rate pair through a fresh adrp instead of the pair's address register (the same 64-bit store).
-void fn_7100000d40() {
+bool fn_7100000d40() {
     fn_7100132c30();
     fn_7100219dcc(g_unk_7101d47300);
     if (!fn_7100deabe4(g_unk_7101d47310))
@@ -383,7 +374,7 @@ void fn_7100000d40() {
     }
     bool paused = fn_710119a320(g_unk_7101d47330);
     if (dt < 0.0001f && paused)
-        return;
+        return true;
     fn_7100083980(dt);
     fn_7100075e64(Singleton<UnkEngineObject_0xf0, 0xf0, fn_7100075db8>(g_unk_7101d47338), dt);
     fn_710006ce38(Singleton<UnkInputHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340), dt);
@@ -396,23 +387,23 @@ void fn_7100000d40() {
     fn_7100dde21c(Singleton<UnkGameObject_0x150, 0x150, fn_7100dde0c8>(g_unk_7101d47370), dt);
     fn_7100dde7a0(Singleton<UnkGameObject_0x60, 0x60, fn_7100dde718>(g_unk_7101d47378), dt);
     if (fn_7100ded930(g_unk_7101d47310))
-        return;
+        return true;
     Singleton<UnkInputHolder, 0x48, fn_710006cd9c>(g_unk_7101d47340);
     fn_7100e134a0(Singleton<UnkLoadingScreen, 0x220, fn_7100e0f89c>(g_unk_7101d47380), dt);
     fn_71011994e0(g_unk_7101d47330, false);
     fn_7100decdfc(g_unk_7101d47310, dt);
     fn_7100001a60(dt);
     fn_7100f00780(VideoManager(), dt);
-    ++g_unk_7101d47390;
+    ++g_unk_7101d47388.field_0x8;
 
     f32 elapsed = fn_7100081020(FrameTimer());
     UnkStatsObject* stats = Singleton<UnkStatsObject, 0x78, fn_7100131f48>(g_unk_7101d47100);
     f32 kib = (f32)GetDefaultAllocator()->GetUsedSize() * (1.0f / 1024.0f);
     fn_7100132248(stats, CStrId("DEVICE_SIZE", true), kib);
-    g_unk_7101d47398.time = elapsed + g_unk_7101d47398.time;
-    ++g_unk_7101d47398.frames;
-    if (g_unk_7101d47398.time > 1.0f)
-        g_unk_7101d47398 = {};
+    g_unk_7101d47388.field_0x10.time = elapsed + g_unk_7101d47388.field_0x10.time;
+    ++g_unk_7101d47388.field_0x10.frames;
+    if (g_unk_7101d47388.field_0x10.time > 1.0f)
+        g_unk_7101d47388.field_0x10 = {};
 
     if (UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310))) {
         UnkFramePosition pos(player->field_0x44, player->field_0x54, player->field_0x64);
@@ -429,10 +420,9 @@ void fn_7100000d40() {
                 fn_7100ae9a10(&qid, ItemSource(g_unk_717275a8d8), base::global::CStrId::Empty());
             morph_ball = fn_71011428bc(inventory, qid);
         }
-        if (morph_ball != g_unk_7101d47388) {
-            g_unk_7101d47388 = morph_ball;
-            static const u64 s_hash = 0xce8cd9d5c167d2a1;
-            fn_710021a0b4(g_unk_7101d47300, &s_hash, morph_ball ? &g_unk_71016477c4 : &g_unk_71016477b4);
+        if (morph_ball != g_unk_7101d47388.field_0x0) {
+            g_unk_7101d47388.field_0x0 = morph_ball;
+            fn_710021a0b4(g_unk_7101d47300, &g_unk_7101646d60, morph_ball ? &g_unk_71016477c4 : &g_unk_71016477b4);
         }
     }
 
@@ -446,12 +436,13 @@ void fn_7100000d40() {
         SampleClockAndUpdateElapsedSeconds();
         fn_71002194e8(g_unk_7101d47300);
     }
-    g_unk_7101d47394 = dt + g_unk_7101d47394;
-    if (g_unk_7101d47394 >= 0.0f) {
-        g_unk_7101d47394 = 0.0f;
+    g_unk_7101d47388.field_0xc = dt + g_unk_7101d47388.field_0xc;
+    if (g_unk_7101d47388.field_0xc >= 0.0f) {
+        g_unk_7101d47388.field_0xc = 0.0f;
         fn_710109d0a0();
     }
     fn_71000ebad0(g_unk_7101d472f8);
+    return true;
 }
 
 #include "base/UnkAtExit.h"

@@ -20,25 +20,12 @@ struct UnkFrozenComponent_7f9f20 {
     UnkFrozenState* field_0x238;
 };
 
-// NON_MATCHING(functional): behaves the same on every input tools/equiv_test.py --any-kind tried, with
-// full coverage (2026-12-04); owes a match. The original loads the owner in each arm of the state test and keeps the two
-// "state 4" results apart; Clang merges them. The behaviour is the same.
 bool fn_71007f9f20(void* component) {
     UnkFrozenComponent_7f9f20* self = static_cast<UnkFrozenComponent_7f9f20*>(component);
     u32 state = self->field_0x238 ? self->field_0x238->state : 5;
     UnkActor* owner = self->owner;
-    bool frozen;
-    if (!owner) {
-        frozen = state == 4;
-    } else {
-        frozen = state == 4;
-        if (frozen) {
-            if (UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(owner->field_0x220)) {
-                if (fn_710117b348(animation, fn_7100c33128()))
-                    return false;
-                frozen = true;
-            }
-        }
-    }
-    return frozen | ((state & ~1u) == 2);
+    UnkAnimationComponent* animation = owner ? static_cast<UnkAnimationComponent*>(owner->field_0x220) : nullptr;
+    if (animation && state == 4 && fn_710117b348(animation, fn_7100c33128()))
+        return false;
+    return state == 4 || (state & ~1u) == 2;
 }

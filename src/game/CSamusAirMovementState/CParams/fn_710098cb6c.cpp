@@ -19,7 +19,14 @@ struct UnkAirParams_l98cb6c {
     UnkEntityWithSound* owner;  // 0x30
 };
 
-// NON_MATCHING(functional): Calls differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// Gives the description one of two paths, picked at random.
+inline void SetRandomPath_l98cb6c(UnkSoundDesc& desc, const CFilePathStrId& first, const CFilePathStrId& second) {
+    if (fn_71012395a0() & 1)
+        desc.path = second;
+    else
+        desc.path = first;
+}
+
 base::snd::SoundHandle fn_710098cb6c(UnkAirParams_l98cb6c* self) {
     static const CFilePathStrId s_oil_out_1("actors/morphball/spiderball_oil_out_01.wav", true);
     static const CFilePathStrId s_oil_out_2("actors/morphball/spiderball_oil_out_02.wav", true);
@@ -31,13 +38,6 @@ base::snd::SoundHandle fn_710098cb6c(UnkAirParams_l98cb6c* self) {
     s_desc.field_0x40 = 50000.0f;
     s_desc.field_0x44 = 1.3f;
     // Both draws pick the first sound in the original.
-    switch (fn_71012395a0() & 1) {
-    case 0:
-        s_desc.path = s_oil_out_1;
-        break;
-    case 1:
-        s_desc.path = s_oil_out_1;
-        break;
-    }
+    SetRandomPath_l98cb6c(s_desc, s_oil_out_1, s_oil_out_1);
     return fn_7100d7c374(self->owner, &s_desc, &g_empty_str_id, false, true, true);
 }

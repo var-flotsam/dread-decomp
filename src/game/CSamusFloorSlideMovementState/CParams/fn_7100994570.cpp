@@ -6,6 +6,7 @@
 #include "game/UnkTU2510.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTU54.h"
+#include "game/UnkVec3Result.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CCapsuleShape2D.h"
 #include "types.h"
@@ -72,13 +73,14 @@ struct UnkRoomState_l994570 {
 };
 
 // Where to test: the given position, or else the owner's.
-static inline base::math::Vector3 QueryPosition(UnkRoomState_l994570* self, const base::math::Vector3* pos) {
+static inline UnkVec3Result QueryPosition(UnkRoomState_l994570* self, const UnkVec3Result* pos) {
     if (pos)
         return *pos;
-    return self->owner->xform.GetTranslation();
+    const Transform& xform = self->owner->xform;
+    return {xform.m[0][3], xform.m[1][3], xform.m[2][3]};
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): the two operands of one `and` are the other way round.
 bool fn_7100994570(UnkRoomState_l994570* self, bool unused, bool skip_second, const base::math::Vector3* pos) {
     UnkRoomCollisionObject_l994570* object = self->movement->GetCollisionObject();
     if (!object)
@@ -93,8 +95,8 @@ bool fn_7100994570(UnkRoomState_l994570* self, bool unused, bool skip_second, co
     if (!tree)
         return false;
 
-    base::math::Vector3 at = QueryPosition(self, pos);
-    UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(at);
+    UnkVec3Result at = QueryPosition(self, reinterpret_cast<const UnkVec3Result*>(pos));
+    UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(reinterpret_cast<const base::math::Vector3&>(at));
     UnkRoomCapsule_l994570 capsule;
     capsule.field_0xa8 = body->field_0xa8;
     capsule.field_0xac = body->field_0xac;
@@ -109,7 +111,7 @@ bool fn_7100994570(UnkRoomState_l994570* self, bool unused, bool skip_second, co
     UnkShape* shape = reinterpret_cast<UnkShape*>(&capsule);
     bool free = !QueryCollisionTreeForTransformedShapeOverlaps(tree, self->movement->collision_mask, shape, mtx, nullptr, 1) &&
                 !fn_710002fb70(self->timer);
-    if (!skip_second)
-        free = free && !QueryCollisionTreeForTransformedShapeOverlaps(tree, 0x100000, shape, mtx, nullptr, 1);
+    if (free && !skip_second)
+        free &= !QueryCollisionTreeForTransformedShapeOverlaps(tree, 0x100000, shape, mtx, nullptr, 1);
     return free;
 }

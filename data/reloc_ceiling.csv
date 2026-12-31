@@ -6019,6 +6019,7 @@ generated:0x71012040c8,unresolved,3,
 0x710095520c,unresolved,7,
 0x7100968a84,unresolved,1,
 0x7100968b6c,unresolved,1,
+0x710098cb6c,unresolved,15,classes: own-static 15; by: Claude; on: 2026-12-31; why: claude/written2-20261230: byte matches whose only unchecked references are inline statics or the function's own statics and their guards
 0x71009a0c80,unresolved,4,
 0x71009a3048,unresolved,1,
 0x71009a3140,unresolved,1,
