@@ -21,7 +21,6 @@ struct UnkDoorKeyOwner_dae8a4;
 extern CStrId g_unk_7172a03e20 __attribute__((visibility("hidden")));
 extern CStrId g_unk_7172a03e38 __attribute__((visibility("hidden")));
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71010da220(UnkPlayerMovementD_b0204* self, f32 a, f32 b, f32 c) {
     if (self->hold.held)
         return;

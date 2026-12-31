@@ -65,12 +65,12 @@ struct UnkHitMovement_lac4ec0 {
 
 // Whether the hit object is one the timeline key is not added for.
 static inline bool IgnoresObject(const UnkHitMovement_lac4ec0* self, const UnkHitObject_lac4ec0* object) {
-    u32 flags = self->flags;
-    bool candidate = ((flags & 0xc) == 0) & (object != nullptr) & ((flags & 2) == 0);
-    return candidate && object->field_0x240 && object->field_0x1b8 && object->field_0x1b8->kind == 2;
+    if (self->flags & 0xc)
+        return false;
+    UnkHitKind_lac4ec0* const& kind = object->field_0x1b8;
+    return object && (self->flags & 2) == 0 && object->field_0x240 && kind && kind->kind == 2;
 }
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_7100ac4ec0(UnkObj* obj, void* a1, void* a2, void* a3, void* a4, void* a5) {
     UnkHitMovement_lac4ec0* self = reinterpret_cast<UnkHitMovement_lac4ec0*>(obj);
     UnkHitObject_lac4ec0* object = static_cast<UnkHitObject_lac4ec0*>(a1);

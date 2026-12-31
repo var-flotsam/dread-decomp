@@ -1048,7 +1048,7 @@ address,size,name,name_source,subsystem,status
 0x7100a2b110,684,fn_7100a2b110,unknown,game/components?,O
 0x7100a2b3bc,424,fn_7100a2b3bc,unknown,game/components?,O
 0x7100a2b564,596,fn_7100a2b564,unknown,game/components?,O
-0x7100a2b7b8,496,fn_7100a2b7b8,unknown,game/components?,m
+0x7100a2b7b8,496,fn_7100a2b7b8,unknown,game/components?,O
 0x7100a2b9a8,276,fn_7100a2b9a8,unknown,game/components?,O
 0x7100a2babc,144,fn_7100a2babc,unknown,game/components?,O
 0x7100a2bb4c,216,fn_7100a2bb4c,unknown,game/components?,O
@@ -1068,7 +1068,7 @@ address,size,name,name_source,subsystem,status
 0x7100a2c798,780,fn_7100a2c798,unknown,game/components?,O
 0x7100a2caa4,8,fn_7100a2caa4,unknown,game/components?,O
 0x7100a2caac,208,fn_7100a2caac,unknown,game/components?,O
-0x7100a2cb7c,608,fn_7100a2cb7c,unknown,game/components?,m
+0x7100a2cb7c,608,fn_7100a2cb7c,unknown,game/components?,O
 0x7100a2cddc,524,fn_7100a2cddc,unknown,game/components?,O
 0x7100a2cfe8,108,fn_7100a2cfe8,unknown,game/components?,O
 0x7100a2d054,476,fn_7100a2d054,unknown,game/components?,m
@@ -3925,7 +3925,7 @@ address,size,name,name_source,subsystem,status
 0x7100a9d8f4,696,CUsableComponent::CTunableUsableComponent::refl_RegisterTunable,reflection,game/components?,O
 0x7100a9dbac,460,fn_7100a9dbac,unknown,game/components?,O
 0x7100a9dd78,1228,fn_7100a9dd78,unknown,game/components?,O
-0x7100a9e244,1144,fn_7100a9e244,unknown,game/components?,m
+0x7100a9e244,1144,fn_7100a9e244,unknown,game/components?,O
 0x7100a9e6bc,716,fn_7100a9e6bc,unknown,game/components?,O
 0x7100a9e988,44,fn_7100a9e988,unknown,game/components?,O
 0x7100a9e9b4,28,fn_7100a9e9b4,unknown,game/components?,O
@@ -3993,7 +3993,7 @@ address,size,name,name_source,subsystem,status
 0x7100aa2570,396,fn_7100aa2570,unknown,game/components?,O
 0x7100aa26fc,340,fn_7100aa26fc,unknown,game/components?,O
 0x7100aa2850,248,fn_7100aa2850,unknown,game/components?,O
-0x7100aa2948,644,fn_7100aa2948,unknown,game/components?,M
+0x7100aa2948,644,fn_7100aa2948,unknown,game/components?,O
 0x7100aa2bcc,4,fn_7100aa2bcc,unknown,game/components?,O
 0x7100aa2bd0,292,fn_7100aa2bd0,unknown,game/components?,O
 0x7100aa2cf4,660,fn_7100aa2cf4,unknown,game/components?,U
@@ -4650,11 +4650,11 @@ address,size,name,name_source,subsystem,status
 0x7100ac43ec,184,fn_7100ac43ec,unknown,game?,O
 0x7100ac44a4,588,CProjectileMovement_SpawnCollisionFXAndCameraFX,inferred,game?,O
 0x7100ac46f0,372,fn_7100ac46f0,unknown,game?,O
-0x7100ac4864,928,fn_7100ac4864,unknown,game?,M
+0x7100ac4864,928,fn_7100ac4864,unknown,game?,O
 0x7100ac4c04,92,fn_7100ac4c04,unknown,game?,O
 0x7100ac4c60,356,fn_7100ac4c60,unknown,game?,m
 0x7100ac4dc4,252,CProjectileMovement_AddTimelineEntriesAndSetHitPos,inferred,game?,O
-0x7100ac4ec0,268,fn_7100ac4ec0,unknown,game?,M
+0x7100ac4ec0,268,fn_7100ac4ec0,unknown,game?,O
 0x7100ac4fcc,3008,fn_7100ac4fcc,unknown,game?,O
 0x7100ac5b8c,1852,fn_7100ac5b8c,unknown,game?,m
 0x7100ac62c8,216,fn_7100ac62c8,unknown,game?,O
@@ -4662,7 +4662,7 @@ address,size,name,name_source,subsystem,status
 0x7100ac63c4,264,fn_7100ac63c4,unknown,game?,O
 0x7100ac64cc,116,fn_7100ac64cc,unknown,game?,O
 0x7100ac6540,452,fn_7100ac6540,unknown,game?,O
-0x7100ac6704,332,fn_7100ac6704,unknown,game?,M
+0x7100ac6704,332,fn_7100ac6704,unknown,game?,O
 0x7100ac6850,240,fn_7100ac6850,unknown,game?,O
 0x7100ac6940,28,CProjectileMovement::refl_GetDynamicClass,reflection,game,O
 0x7100ac695c,132,fn_7100ac695c,unknown,game?,O
@@ -4744,7 +4744,7 @@ address,size,name,name_source,subsystem,status
 0x7100ac98e4,604,fn_7100ac98e4,unknown,game/components?,O
 0x7100ac9b40,512,fn_7100ac9b40,unknown,game/components?,O
 0x7100ac9d40,860,fn_7100ac9d40,unknown,game/components?,O
-0x7100aca09c,732,fn_7100aca09c,unknown,game/components?,M
+0x7100aca09c,732,fn_7100aca09c,unknown,game/components?,O
 0x7100aca378,204,fn_7100aca378,unknown,game/components?,O
 0x7100aca444,32,fn_7100aca444,unknown,game/components?,O
 0x7100aca464,32,fn_7100aca464,unknown,game/components?,O
@@ -4772,7 +4772,7 @@ address,size,name,name_source,subsystem,status
 0x7100acae54,8,CWeightActivablePropComponent::refl_Equals,reflection,game/components,O
 0x7100acae5c,8,CWeightActivablePropComponent::refl_Hash,reflection,game/components,O
 0x7100acae64,28,CWeightActivablePropComponent::refl_TypeOf,reflection,game/components,O
-0x7100acae80,224,CWeightActivablePropComponent::refl_Construct,reflection,game/components,M
+0x7100acae80,224,CWeightActivablePropComponent::refl_Construct,reflection,game/components,O
 0x7100acaf60,4,CWeightActivablePropComponent::refl_CopyConstruct,reflection,game/components,O
 0x7100acaf64,4,CWeightActivablePropComponent::refl_MoveConstruct,reflection,game/components,O
 0x7100acaf68,12,CWeightActivablePropComponent::refl_Destroy,reflection,game/components,O
