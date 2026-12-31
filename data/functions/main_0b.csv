@@ -869,7 +869,7 @@ address,size,name,name_source,subsystem,status
 0x7100b18834,60,fn_7100b18834,unknown,gui?,O
 0x7100b18870,8,fn_7100b18870,unknown,gui?,O
 0x7100b18878,88,fn_7100b18878,unknown,gui?,O
-0x7100b188d0,324,fn_7100b188d0,unknown,gui?,M
+0x7100b188d0,324,fn_7100b188d0,unknown,gui?,O
 0x7100b18a14,488,fn_7100b18a14,unknown,gui?,O
 0x7100b18bfc,460,fn_7100b18bfc,unknown,gui?,O
 0x7100b18dc8,440,fn_7100b18dc8,unknown,gui?,O
@@ -1002,7 +1002,7 @@ address,size,name,name_source,subsystem,status
 0x7100b1b2c8,48,fn_7100b1b2c8,unknown,gui?,O
 0x7100b1b2f8,164,fn_7100b1b2f8,unknown,unknown,O
 0x7100b1b39c,424,fn_7100b1b39c,unknown,gui?,O
-0x7100b1b544,616,fn_7100b1b544,unknown,unknown,m
+0x7100b1b544,616,fn_7100b1b544,unknown,unknown,O
 0x7100b1b7ac,12,fn_7100b1b7ac,unknown,unknown,O
 0x7100b1b7b8,24,fn_7100b1b7b8,unknown,unknown,O
 0x7100b1b7d0,216,fn_7100b1b7d0,unknown,unknown,O
@@ -2834,9 +2834,9 @@ address,size,name,name_source,subsystem,status
 0x7100b8aa94,640,fn_7100b8aa94,unknown,game/ai?,O
 0x7100b8ad14,504,GetTimeKeyAtGrowingWithDefaults,inferred,game/ai?,O
 0x7100b8af0c,228,fn_7100b8af0c,unknown,game/ai?,O
-0x7100b8aff0,236,fn_7100b8aff0,unknown,game/ai?,M
+0x7100b8aff0,236,fn_7100b8aff0,unknown,game/ai?,O
 0x7100b8b0dc,736,fn_7100b8b0dc,unknown,game/ai?,O
-0x7100b8b3bc,1068,fn_7100b8b3bc,unknown,game/ai?,M
+0x7100b8b3bc,1068,fn_7100b8b3bc,unknown,game/ai?,O
 0x7100b8b7e8,340,fn_7100b8b7e8,unknown,game/ai?,O
 0x7100b8b93c,12,CAction::refl_Equals,reflection,game/ai,O
 0x7100b8b948,8,CAction::refl_Hash,reflection,game/ai,O
@@ -2875,8 +2875,8 @@ address,size,name,name_source,subsystem,status
 0x7100b8d5f0,1580,fn_7100b8d5f0,unknown,engine/reflection?,O
 0x7100b8dc1c,384,base::reflection::refl_InitType<EActionInsertFlags>,reflection,engine/reflection,O
 0x7100b8dd9c,336,base::reflection::refl_InitType<TActionInsertFlagset>,reflection,engine/reflection,O
-0x7100b8deec,260,fn_7100b8deec,unknown,engine/reflection?,m
-0x7100b8dff0,236,fn_7100b8dff0,unknown,engine/reflection?,m
+0x7100b8deec,260,fn_7100b8deec,unknown,engine/reflection?,O
+0x7100b8dff0,236,fn_7100b8dff0,unknown,engine/reflection?,O
 0x7100b8e0dc,12,fn_7100b8e0dc,unknown,engine/reflection?,O
 0x7100b8e0e8,12,fn_7100b8e0e8,unknown,engine/reflection?,O
 0x7100b8e0f4,12,fn_7100b8e0f4,unknown,engine/reflection?,O

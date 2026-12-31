@@ -1532,7 +1532,7 @@ address,size,name,name_source,subsystem,status
 0x7100e574ac,12,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TColliderGeoDatasMap>>::refl_TypeOf",reflection,engine/reflection,O
 0x7100e574b8,8,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TColliderGeoDatasMap>>::refl_Construct",reflection,engine/reflection,O
 0x7100e574c0,8,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TColliderGeoDatasMap>>::refl_CopyConstruct",reflection,engine/reflection,O
-0x7100e574c8,224,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TColliderGeoDatasMap>>::refl_MoveConstruct",reflection,engine/reflection,M
+0x7100e574c8,224,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TColliderGeoDatasMap>>::refl_MoveConstruct",reflection,engine/reflection,O
 0x7100e575a8,136,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TColliderGeoDatasMap>>::refl_Destroy",reflection,engine/reflection,O
 0x7100e57630,264,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TColliderGeoDatasMap>>::refl_CopyAssign",reflection,engine/reflection,O
 0x7100e57738,48,"base::reflection::KeyElementValue<base::global::CRntSmallDictionary<base::global::CStrId, CMinimapData::TColliderGeoDatasMap>>::refl_MoveAssign",reflection,engine/reflection,O

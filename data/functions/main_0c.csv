@@ -257,8 +257,8 @@ address,size,name,name_source,subsystem,status
 0x7100c07c58,184,fn_7100c07c58,unknown,game?,O
 0x7100c07d10,416,CFunction_AddParameters_u32_SCameraRailNode,inferred,game?,O
 0x7100c07eb0,168,SCameraSubRail_InvokeInsertElement,inferred,game?,O
-0x7100c07f58,264,fn_7100c07f58,unknown,game?,m
-0x7100c08060,264,fn_7100c08060,unknown,game?,m
+0x7100c07f58,264,fn_7100c07f58,unknown,game?,O
+0x7100c08060,264,fn_7100c08060,unknown,game?,O
 0x7100c08168,12,SCameraRail::refl_Equals,reflection,game,O
 0x7100c08174,8,SCameraRail::refl_Hash,reflection,game,O
 0x7100c0817c,28,SCameraRail::refl_TypeOf,reflection,game,O
@@ -4114,8 +4114,8 @@ address,size,name,name_source,subsystem,status
 0x7100c76750,964,fn_7100c76750,unknown,unknown,O
 0x7100c76b20,744,fn_7100c76b20,unknown,unknown,O
 0x7100c76e10,972,fn_7100c76e10,unknown,unknown,O
-0x7100c771e0,636,fn_7100c771e0,unknown,unknown,m
-0x7100c77460,1032,fn_7100c77460,unknown,unknown,m
+0x7100c771e0,636,fn_7100c771e0,unknown,unknown,O
+0x7100c77460,1032,fn_7100c77460,unknown,unknown,O
 0x7100c77868,144,fn_7100c77868,unknown,unknown,O
 0x7100c778f8,420,fn_7100c778f8,unknown,ai/navmesh?,O
 0x7100c77a9c,304,fn_7100c77a9c,unknown,unknown,O
@@ -4729,7 +4729,7 @@ address,size,name,name_source,subsystem,status
 0x7100c967c8,168,fn_7100c967c8,unknown,game?,O
 0x7100c96870,1992,fn_7100c96870,unknown,game?,U
 0x7100c97038,276,fn_7100c97038,unknown,game?,O
-0x7100c9714c,472,fn_7100c9714c,unknown,game?,m
+0x7100c9714c,472,fn_7100c9714c,unknown,game?,O
 0x7100c97324,960,fn_7100c97324,unknown,game?,O
 0x7100c976e4,388,fn_7100c976e4,unknown,game?,O
 0x7100c97868,116,fn_7100c97868,unknown,game?,O
