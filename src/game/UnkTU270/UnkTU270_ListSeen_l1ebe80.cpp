@@ -116,22 +116,26 @@ void fn_71001ebe80(UnkPool_ovb0254* self, UnkFrustum_ovb0254* view, UnkPoolEntry
     *count2 = 0;
     u32 frame = g_unk_7101d58e48;
 
-    u32 nodeCount = self->tree.count;
+    const u32 nodeCount = self->tree.count;
     u32 seen = 0;
     u32 i = 0;
     while (i < nodeCount) {
         UnkTreeNode_ovb0254* node = &NodeAt(self->tree, i);
-        if (!(node->link < 0 || fn_71001b823c(view, node, nullptr))) {
+        if (node->link < 0 || fn_71001b823c(view, node, nullptr)) {
+            if (node->link >= 0) {
+                ++i;
+                continue;
+            }
+            if (seen + 1 < capacity) {
+                out1[seen++] = self->tableA[node->link & 0x7ffffff];
+                ++i;
+                continue;
+            }
+            ++i;
+        } else {
             // A node not in the view skips its subtree.
             i = node->link >= 0 ? node->link : i + 1;
-            continue;
         }
-        if (node->link < 0 && seen + 1 < capacity) {
-            out1[seen++] = self->tableA[node->link & 0x7ffffff];
-            ++i;
-            continue;
-        }
-        ++i;
     }
     *count1 = seen;
 

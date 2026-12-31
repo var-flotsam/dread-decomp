@@ -56,7 +56,7 @@ struct UnkInfesterShootSearch_l5c6458 {
     UnkInfesterShootSearch_l5c6458() : a{0.0f, 0.0f}, b{0.0f, 0.0f}, distance(-1.0f) {}
 };
 
-struct UnkInfesterShoot_A3_b73 {
+struct UnkInfesterShoot_l5c6458 {
     u8 pad_0x0[0x8];
     UnkInfesterShootOwner_l5c6458* owner;  // 0x8
 };
@@ -93,7 +93,7 @@ inline bool IsNear_l5c6458(const CVector2D& p, const CVector2D& target, f32 tole
     return IsWithin_l5c6458(p.x, target.x, tolerance) && IsWithin_l5c6458(p.y, target.y, tolerance);
 }
 
-bool fn_71005c6458(UnkInfesterShoot_A3_b73* self) {
+bool fn_71005c6458(UnkInfesterShoot_l5c6458* self) {
     if (IsWithin_l5c6458(0.0f, fn_710002614c(&self->owner->transform).m[5], 0.3f)) {
         CVector3D start;
         start.x = 0.0f;
@@ -154,12 +154,12 @@ bool fn_71005c6458(UnkInfesterShoot_A3_b73* self) {
             if (!(forward || reached))
                 return true;
         }
-        return false;
+    } else {
+        const CVector3D facing = UnkAxisZ(fn_710002614c(&self->owner->transform));
+        UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
+        const CVector3D to_target =
+            base::math::Normalized(UnkTranslation(target) - UnkTranslation(reinterpret_cast<UnkActor*>(self->owner)));
+        return base::math::Dot(facing, to_target) > 0.0f;
     }
-
-    const CVector3D facing = UnkAxisZ(fn_710002614c(&self->owner->transform));
-    UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
-    const CVector3D to_target =
-        base::math::Normalized(UnkTranslation(target) - UnkTranslation(reinterpret_cast<UnkActor*>(self->owner)));
-    return base::math::Dot(facing, to_target) > 0.0f;
+    return false;
 }

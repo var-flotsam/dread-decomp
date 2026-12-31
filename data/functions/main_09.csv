@@ -1287,7 +1287,7 @@ address,size,name,name_source,subsystem,status
 0x710092b738,568,fn_710092b738,unknown,game/components?,O
 0x710092b970,9828,fn_710092b970,unknown,game/components?,U
 0x710092dfd4,212,fn_710092dfd4,unknown,game/components?,O
-0x710092e0a8,1088,fn_710092e0a8,unknown,game/components?,U
+0x710092e0a8,1088,fn_710092e0a8,unknown,game/components?,O
 0x710092e4e8,216,fn_710092e4e8,unknown,game/components?,O
 0x710092e5c0,636,fn_710092e5c0,unknown,game/components?,O
 0x710092e83c,1880,fn_710092e83c,unknown,game/components?,O
@@ -3376,7 +3376,7 @@ address,size,name,name_source,subsystem,status
 0x71009b8758,4,CAnimationNavMeshItemStage::refl_AddFields,reflection,game,O
 0x71009b875c,388,CAnimationNavMeshItemStage::refl_InitClass,reflection,game,O
 0x71009b88e0,48,fn_71009b88e0,unknown,game?,O
-0x71009b8910,872,fn_71009b8910,unknown,game?,U
+0x71009b8910,872,fn_71009b8910,unknown,game?,O
 0x71009b8c78,220,fn_71009b8c78,unknown,game?,O
 0x71009b8d54,28,CAnimationNavMeshItemStage::refl_GetDynamicClass,reflection,game,O
 0x71009b8d70,284,fn_71009b8d70,unknown,game?,O

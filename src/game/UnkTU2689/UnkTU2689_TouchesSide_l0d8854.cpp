@@ -93,9 +93,9 @@ static inline bool IsNear(f32 value, f32 to, f32 tolerance) {
     return value - tolerance <= to && value + tolerance >= to;
 }
 
-// Not static, like TouchesSide_l0d8854: the compiler would pass a static one's vectors by value.
-inline bool AreNear_l0d8854(const CVector3D& a, const CVector3D& b) {
-    return IsNear(a.x - b.x, 0.0f, 0.001f) && IsNear(a.y - b.y, 0.0f, 0.001f) && IsNear(a.z - b.z, 0.0f, 0.001f);
+static inline bool AreNear_l0d8854(const CVector3D& a, const CVector3D& b) {
+    const CVector3D d = a - b;
+    return IsNear(d.x, 0.0f, 0.001f) && IsNear(d.y, 0.0f, 0.001f) && IsNear(d.z, 0.0f, 0.001f);
 }
 
 static inline bool IsWithin(f32 value, f32 max) {
@@ -106,7 +106,7 @@ static inline u32 EdgeCount(const UnkPolygon2D* polygon) {
     return polygon->count - (!polygon->closed & (polygon->count != 0));
 }
 
-inline UnkSegment2D EdgeAt(const UnkPolygon2D* polygon, u32 i) {
+inline UnkSegment2D EdgeAt_l0d8854(const UnkPolygon2D* polygon, u32 i) {
     const UnkPolygonVertex* v = polygon->vertices;
     return UnkSegment2D(v[i].pos, (i == polygon->count - 1 ? v[0] : v[i + 1]).pos);
 }
@@ -114,16 +114,16 @@ inline UnkSegment2D EdgeAt(const UnkPolygon2D* polygon, u32 i) {
 // The edge after edge i; for the last edge of an open polygon, a zero-length one at its end.
 static inline UnkSegment2D NextEdge(const UnkPolygon2D* polygon, u32 i) {
     if (polygon->closed || i < EdgeCount(polygon) - 1)
-        return EdgeAt(polygon, i == EdgeCount(polygon) - 1 ? 0 : i + 1);
-    const UnkSegment2D last = EdgeAt(polygon, i);
+        return EdgeAt_l0d8854(polygon, i == EdgeCount(polygon) - 1 ? 0 : i + 1);
+    const UnkSegment2D last = EdgeAt_l0d8854(polygon, i);
     return UnkSegment2D(last.end, last.end);
 }
 
 // The edge before edge i; for the first edge of an open polygon, a zero-length one at its start.
 static inline UnkSegment2D PrevEdge(const UnkPolygon2D* polygon, u32 i) {
     if ((i != 0) | (polygon->closed != 0))
-        return EdgeAt(polygon, (i != 0 ? i : EdgeCount(polygon)) - 1);
-    const UnkSegment2D first = EdgeAt(polygon, 0);
+        return EdgeAt_l0d8854(polygon, (i != 0 ? i : EdgeCount(polygon)) - 1);
+    const UnkSegment2D first = EdgeAt_l0d8854(polygon, 0);
     return UnkSegment2D(first.start, first.start);
 }
 
@@ -194,9 +194,11 @@ static inline UnkPoint_l0d8854 ToWorld(const UnkCollider_l0d8854* collider, UnkC
     return corner;
 }
 
-bool fn_71010d8854(f32 tolerance, f32 max_dot, const CVector2D* center, const CVector2D* half_size,
-                   const CVector2D* move, const UnkContact_l0d8854* contact, const UnkContactSpan_l0d8854* contacts,
-                   CVector2D* out) {
+bool fn_71010d8854(const CVector2D* center, const CVector2D* half_size, const CVector2D* move, const void* hit,
+                   const void* hits, void* out_corner, f32 tolerance, f32 max_dot) {
+    auto* contact = static_cast<const UnkContact_l0d8854*>(hit);
+    auto* contacts = static_cast<const UnkContactSpan_l0d8854*>(hits);
+    auto* out = static_cast<CVector2D*>(out_corner);
     bool touches = false;
     for (const UnkContact_l0d8854* other = contacts->begin(); other != contacts->end(); ++other) {
         if (contact == other)
@@ -223,7 +225,7 @@ bool fn_71010d8854(f32 tolerance, f32 max_dot, const CVector2D* center, const CV
         return false;
 
     const u32 edge_index = static_cast<u16>(contact->polygon);
-    const UnkSegment2D edge = EdgeAt(polygon, edge_index);
+    const UnkSegment2D edge = EdgeAt_l0d8854(polygon, edge_index);
     const CVector2D along = edge.end - edge.start;
     const UnkVec2Result normal = fn_7100125e78(&edge);
 

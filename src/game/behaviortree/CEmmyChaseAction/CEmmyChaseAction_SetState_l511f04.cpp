@@ -122,7 +122,8 @@ static_assert(__builtin_offsetof(UnkDirParams_l511f04, field_0x52) == 0x52, "lay
 struct UnkPathAI_b0193;
 bool fn_71005540d8(UnkPathAI_b0193* self);  // whether the target can be reached
 bool fn_7100551548(UnkEmmyAI_l511f04* ai);
-void fn_7100513898(UnkEmmyChase_l511f04* self, bool forced, f32 time);
+struct UnkEmmyChaseAction_l513898;
+void fn_7100513898(UnkEmmyChaseAction_l513898* self, bool snap, f32 dt);
 
 // Whether the owner's animation plays one of the four actions a switch sends.
 static inline bool IsSwitching_l511f04(UnkEmmyChaseOwner_l511f04* owner) {
@@ -230,6 +231,6 @@ void fn_7100511f04(UnkEmmyChaseAction_l512b94* action, u32 state, bool forced, f
             break;
         }
     }
-    fn_7100513898(self, forced, time);
+    fn_7100513898(reinterpret_cast<UnkEmmyChaseAction_l513898*>(self), forced, time);
 }
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
