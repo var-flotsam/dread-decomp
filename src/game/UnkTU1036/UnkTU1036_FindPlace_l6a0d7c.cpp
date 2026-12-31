@@ -2,6 +2,7 @@
 // own path meets closest to the target; the nearer of the two is taken. Without one the place is the actor's own
 // (or its movement's), and the result is false.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
@@ -127,7 +128,7 @@ static inline UnkPath_b0151* FirstOutline(UnkOutlines_l6a0d7c& outlines) {
 using UnkClosestFn_l6a0d7c = UnkVec2Result (*)(UnkPath_b0151*, UnkPath_b0151*, const CVector2D&, UnkVisitor_l6a0d7c);
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-bool fn_71006a0d7c(void*, UnkActor* actor, Vector3* out) {
+bool fn_71006a0d7c(UnkNoArg, UnkActor* actor, Vector3* out) {
     if (!actor)
         return false;
     ReflectedObject* ai = ScourgeAI(actor);

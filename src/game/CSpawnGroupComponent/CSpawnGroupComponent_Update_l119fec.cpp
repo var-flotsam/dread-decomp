@@ -62,7 +62,10 @@ struct UnkSpawnLink_l119fec : UnkLinkBase_7100a30a9c {
 };
 static_assert(sizeof(UnkSpawnLink_l119fec) == 0x40, "UnkSpawnLink_l119fec layout");
 
-void fn_7101127834(UnkSpawnTarget_l119fec* self, UnkSpawnLink_l119fec link);
+// fn_7101127834 (a spawn point's copy of a link to `link`, src/game/UnkTU2704/UnkTU2704_CopyLink_l127834.cpp) with
+// this file's view of the link, which fn_7100a30a9c constructs in place.
+void CopyLink_l119fec(UnkSpawnTarget_l119fec* self, UnkSpawnLink_l119fec link) asm(
+    "_Z13fn_7101127834P20CSpawnPointComponent9CGameLinkI6CActorE");
 
 // A link already resolved to `target` (fn_7100a30a9c constructs it in place).
 static inline UnkSpawnLink_l119fec LinkTo(UnkWeakTarget* target) {
@@ -144,7 +147,7 @@ void fn_7101119fec(UnkSpawnGroup_l119fec* self) {
         UnkSpawnLink_l119fec& link = self->links[i];
         if (!link.Get())
             continue;
-        fn_7101127834(link.Get(), LinkTo(self->owner_target));
+        CopyLink_l119fec(link.Get(), LinkTo(self->owner_target));
         if (fn_710119447c(link.Get()->id) && !self->registered) {
             fn_7100de9540(g_unk_7101d47310, reinterpret_cast<const base::global::CStrId&>(g_unk_7172a067b8), reinterpret_cast<UnkWeakTarget*>(self));
             self->registered = true;

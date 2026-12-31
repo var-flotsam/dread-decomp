@@ -494,10 +494,8 @@ struct UnkLiquidPoolSet_ovb0075 {
 };
 static_assert(__builtin_offsetof(UnkLiquidPoolSet_ovb0075, size) == 0xc70, "layout");
 
-// fn_7100900928 applies a level; its declaration elsewhere (CCharClassLiquidPoolComponent_Level_b50.cpp)
-// leaves out the level argument it takes.
 static inline void ApplyLevel(UnkLiquidPoolSet_ovb0075* self, f32 level) {
-    reinterpret_cast<void (*)(UnkLiquidPoolSet_ovb0075*, f32)>(fn_7100900928)(self, level);
+    fn_7100900928(reinterpret_cast<UnkLiquidPoolLevel*>(self), level);
 }
 
 static inline bool NearlyEqual(f32 a, f32 b) {

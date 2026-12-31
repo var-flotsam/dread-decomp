@@ -2,20 +2,27 @@
 // from the actor fn_7100defcd4 gives (through the game manager) to this movement's actor, from the
 // centres of their bounds and half their size difference. Holds fn_7100943118.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "game/UnkBox3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkMorphVec3.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkVec3fOps.h"
 #include "types.h"
 
-// The shape whose bounds vf_0x28 gives (from the transform at +8).
-struct UnkMorphShape {
-    void** vtable;
-    u8 transform[1];
+using base::math::Vector3;
 
-    UnkBox3 vf_0x28(const void* t) {
-        return reinterpret_cast<UnkBox3 (*)(UnkMorphShape*, const void*)>(vtable[0x28 / 8])(this, t);
-    }
+struct UnkMorphBounds {
+    Vector3 min;
+    Vector3 max;
+};
+
+struct UnkMorphShape {
+    virtual void vf_0x0();
+    virtual void vf_0x8();
+    virtual void vf_0x10();
+    virtual void vf_0x18();
+    virtual void vf_0x20();
+    virtual UnkMorphBounds GetBounds(const void* transform);  // vf_0x28
+    u8 transform[0x40];  // 0x8
 };
 
 struct UnkMorphCollision {
@@ -25,11 +32,92 @@ struct UnkMorphCollision {
 
 // The actor's component at +0x200; its vf_0x2a8 gives the collision.
 struct UnkMorphComponent {
-    void** vtable;
-
-    UnkMorphCollision* vf_0x2a8() {
-        return reinterpret_cast<UnkMorphCollision* (*)(UnkMorphComponent*)>(vtable[0x2a8 / 8])(this);
-    }
+    virtual void vf_0x0();
+    virtual void vf_0x8();
+    virtual void vf_0x10();
+    virtual void vf_0x18();
+    virtual void vf_0x20();
+    virtual void vf_0x28();
+    virtual void vf_0x30();
+    virtual void vf_0x38();
+    virtual void vf_0x40();
+    virtual void vf_0x48();
+    virtual void vf_0x50();
+    virtual void vf_0x58();
+    virtual void vf_0x60();
+    virtual void vf_0x68();
+    virtual void vf_0x70();
+    virtual void vf_0x78();
+    virtual void vf_0x80();
+    virtual void vf_0x88();
+    virtual void vf_0x90();
+    virtual void vf_0x98();
+    virtual void vf_0xa0();
+    virtual void vf_0xa8();
+    virtual void vf_0xb0();
+    virtual void vf_0xb8();
+    virtual void vf_0xc0();
+    virtual void vf_0xc8();
+    virtual void vf_0xd0();
+    virtual void vf_0xd8();
+    virtual void vf_0xe0();
+    virtual void vf_0xe8();
+    virtual void vf_0xf0();
+    virtual void vf_0xf8();
+    virtual void vf_0x100();
+    virtual void vf_0x108();
+    virtual void vf_0x110();
+    virtual void vf_0x118();
+    virtual void vf_0x120();
+    virtual void vf_0x128();
+    virtual void vf_0x130();
+    virtual void vf_0x138();
+    virtual void vf_0x140();
+    virtual void vf_0x148();
+    virtual void vf_0x150();
+    virtual void vf_0x158();
+    virtual void vf_0x160();
+    virtual void vf_0x168();
+    virtual void vf_0x170();
+    virtual void vf_0x178();
+    virtual void vf_0x180();
+    virtual void vf_0x188();
+    virtual void vf_0x190();
+    virtual void vf_0x198();
+    virtual void vf_0x1a0();
+    virtual void vf_0x1a8();
+    virtual void vf_0x1b0();
+    virtual void vf_0x1b8();
+    virtual void vf_0x1c0();
+    virtual void vf_0x1c8();
+    virtual void vf_0x1d0();
+    virtual void vf_0x1d8();
+    virtual void vf_0x1e0();
+    virtual void vf_0x1e8();
+    virtual void vf_0x1f0();
+    virtual void vf_0x1f8();
+    virtual void vf_0x200();
+    virtual void vf_0x208();
+    virtual void vf_0x210();
+    virtual void vf_0x218();
+    virtual void vf_0x220();
+    virtual void vf_0x228();
+    virtual void vf_0x230();
+    virtual void vf_0x238();
+    virtual void vf_0x240();
+    virtual void vf_0x248();
+    virtual void vf_0x250();
+    virtual void vf_0x258();
+    virtual void vf_0x260();
+    virtual void vf_0x268();
+    virtual void vf_0x270();
+    virtual void vf_0x278();
+    virtual void vf_0x280();
+    virtual void vf_0x288();
+    virtual void vf_0x290();
+    virtual void vf_0x298();
+    virtual void vf_0x2a0();
+    virtual UnkMorphCollision* vf_0x2a8();
 };
 
 struct UnkOwner {
@@ -49,42 +137,48 @@ struct UnkMorphMovement {
     UnkOwner* field_0x30;
 };
 
-static inline UnkBox3 Bounds(UnkMorphComponent* component) {
+static inline UnkMorphShape* Shape(UnkMorphComponent* component) {
     UnkMorphCollision* collision = component->vf_0x2a8();
-    UnkMorphShape* shape = collision ? collision->field_0x158 : nullptr;
-    return shape->vf_0x28(shape->transform);
+    return collision ? collision->field_0x158 : nullptr;
 }
 
-// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the same arithmetic and results, compiled differently: the original keeps
-// the flag's two cases as branches (x - dx or x + dx stored in each, the height difference times
-// -0.5 or 0.5 added at the join) and keeps the first box's values in d8-d14 (a 0xa0 frame); ours
-// selects between both cases with fcsel, stores x and y once more before the final pair, and uses
-// d8-d13 (a 0x90 frame). The stores all go to the returned object, which nothing reads meanwhile.
+static inline Vector3 Center(const UnkMorphBounds& box) {
+    return (box.max + box.min) * 0.5f;
+}
+
+static inline Vector3 Size(const UnkMorphBounds& box) {
+    return box.max - box.min;
+}
+
+// NON_MATCHING(minor): s0 and s1 are swapped for the height difference and the offset's y; proved equivalent by
+// tools/equiv_test.py.
 UnkMorphVec3 fn_7100943118(UnkMorphMovement* self, bool flag) {
     UnkMorphVec3 offset;
     UnkOwner* other = fn_7100defcd4(g_unk_7101d47310);
     UnkOwner* owner = self->field_0x30;
     UnkMorphComponent* component = owner->field_0x200;
     if (other && component && other->field_0x200) {
-        UnkBox3 mine = Bounds(component);
-        f32 mine_w = mine.max.x - mine.min.x;
-        f32 mine_x = (mine.max.x + mine.min.x) * 0.5f;
-        f32 mine_y = (mine.max.y + mine.min.y) * 0.5f;
-        f32 mine_z = (mine.max.z + mine.min.z) * 0.5f;
-        f32 mine_h = mine.max.y - mine.min.y;
-        UnkBox3 theirs = Bounds(other->field_0x200);
-        offset.x = mine_x - (theirs.max.x + theirs.min.x) * 0.5f;
-        offset.y = mine_y - (theirs.max.y + theirs.min.y) * 0.5f;
-        offset.z = mine_z - (theirs.max.z + theirs.min.z) * 0.5f;
-        f32 dx = ((theirs.max.x - theirs.min.x) - mine_w) * 0.5f;
-        f32 theirs_h = theirs.max.y - theirs.min.y;
-        if (flag) {
-            offset.x = offset.x - dx;
-            offset.y = offset.y + (theirs_h - mine_h) * -0.5f;
+        UnkMorphShape* shape = Shape(component);
+        UnkMorphBounds mine = shape->GetBounds(shape->transform);
+        Vector3 mine_size = Size(mine);
+        Vector3 mine_center = Center(mine);
+        UnkMorphShape* other_shape = Shape(other->field_0x200);
+        UnkMorphBounds theirs = other_shape->GetBounds(other_shape->transform);
+        Vector3 theirs_size = Size(theirs);
+        Vector3 between = mine_center - Center(theirs);
+        offset.x = between.x;
+        offset.y = between.y;
+        offset.z = between.z;
+        f32 dx = (theirs_size.x - mine_size.x) * 0.5f;
+        f32 dy;
+        if (!flag) {
+            dy = (theirs_size.y - mine_size.y) * 0.5f;
+            offset.x = between.x + dx;
         } else {
-            offset.x = offset.x + dx;
-            offset.y = offset.y + (theirs_h - mine_h) * 0.5f;
+            offset.x = between.x - dx;
+            dy = (theirs_size.y - mine_size.y) * -0.5f;
         }
+        offset.y = between.y + dy;
     } else if (other) {
         f32 x = other->field_0x37c - owner->field_0x37c;
         f32 y = (owner->field_0x394 - other->field_0x394) + (other->field_0x38c - owner->field_0x38c) * 0.5f;

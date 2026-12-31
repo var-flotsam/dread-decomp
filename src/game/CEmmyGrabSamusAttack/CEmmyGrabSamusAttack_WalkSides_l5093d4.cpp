@@ -99,7 +99,7 @@ void fn_71005093d4(UnkNavPoint_l5093d4* out, UnkNavMesh* mesh, const u16* cell, 
     const CVector2D& next_end = forward ? next_segment.end : next_segment.start;
     u16 next_cell = 0xffff;
     u8 next_side = 0xff;
-    while (fn_710027c460(mesh, at_cell, at_side, forward, widths, 4, &next_cell, &next_side)) {
+    while (fn_710027c460(mesh, at_cell, at_side, forward, widths, 4, next_cell, next_side)) {
         UnkNavMeshCell* next = view->Cell(next_cell);
         UnkNavMeshEdge* next_edge = fn_71002afbe4(next, &next_side);
         if (!fn_71005091d4(query_, next, next_edge))

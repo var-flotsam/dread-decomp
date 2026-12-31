@@ -80,7 +80,7 @@ using UnkNavMeshVisited = UnkNavMeshIdList<32>;
 static_assert(sizeof(UnkNavMeshVisited) == 0x44, "UnkNavMeshVisited layout");
 
 bool fn_710027c8c8(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVector2D* widths, u32 flags,
-                   u16* out_cell, u8* out_side, UnkNavMeshVisited visited);
+                   u16& out_cell, u8& out_side, UnkNavMeshVisited visited);
 
 static inline UnkNavMeshLayout* L(UnkNavMesh* self) { return reinterpret_cast<UnkNavMeshLayout*>(self); }
 // An edge record with the members the header leaves in its padding: the side of the neighbour
@@ -128,12 +128,10 @@ static inline bool Fits(UnkNavMesh* self, u32 index, u16 cell, const u16& key,
 // goes on from the neighbour cell (fn_710027c8c8) unless the neighbour's next side is a wall,
 // where it ends; an opening only wide enough for widths->x ends it with no result. Returns whether
 // it ended on a side (`out_cell`, `out_side`).
-// NON_MATCHING(minor): the original drops the store that empties the temporary list after the call of
-// fn_710027c8c8 and takes the last `and` with its operands in the other order.
 bool fn_710027c460(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVector2D* widths, u32 flags,
-                   u16* out_cell, u8* out_side) {
-    *out_cell = 0xffff;
-    *out_side = 0xff;
+                   u16& out_cell, u8& out_side) {
+    out_cell = 0xffff;
+    out_side = 0xff;
     u16 id = cell;
     u32 index = id;
     if (index != 0xffff && side != 0xff) {
@@ -141,8 +139,8 @@ bool fn_710027c460(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVec
         u8 next = StepSide(self, id, side, forward);
         const Edge* e = fn_71002afc34(c, &next);
         if (!fn_71002afcd8(c, const_cast<Edge*>(e), flags)) {
-            *out_cell = id;
-            *out_side = next;
+            out_cell = id;
+            out_side = next;
         } else if (Fits(self, index, id, cell, next, widths->y * 0.5f, flags)) {
             u16 nb = L(e)->neighbour;
             Cell* n = &L(self)->cells[nb].cell;
@@ -150,31 +148,30 @@ bool fn_710027c460(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVec
             if (fn_71002afcd8(n, const_cast<Edge*>(fn_71002afc34(n, &nb_next)), flags))
                 return fn_710027c8c8(self, L(e)->neighbour, L(e)->field_0x4, forward, widths, flags, out_cell,
                                      out_side, UnkNavMeshVisited());
-            *out_cell = nb;
-            *out_side = nb_next;
+            out_cell = nb;
+            out_side = nb_next;
         } else if (Fits(self, index, id, cell, next, widths->x * 0.5f, flags)) {
-            *out_cell = 0xffff;
-            *out_side = 0xff;
+            out_cell = 0xffff;
+            out_side = 0xff;
         } else {
-            *out_cell = id;
-            *out_side = next;
+            out_cell = id;
+            out_side = next;
         }
     }
-    if (*out_cell != 0xffff && *out_side != 0xff)
+    if (out_cell != 0xffff && out_side != 0xff)
         return true;
     return false;
 }
 
 // The same walk once it has crossed into another cell: fails when it comes back to a cell it has
 // passed through.
-// NON_MATCHING(minor): the last `and` has its operands in the other order; proved equivalent by tools/equiv_test.py.
 bool fn_710027c8c8(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVector2D* widths, u32 flags,
-                   u16* out_cell, u8* out_side, UnkNavMeshVisited visited) {
+                   u16& out_cell, u8& out_side, UnkNavMeshVisited visited) {
     if (visited.Contains(cell))
         return false;
     visited.Push(cell);
-    *out_cell = 0xffff;
-    *out_side = 0xff;
+    out_cell = 0xffff;
+    out_side = 0xff;
     u16 id = cell;
     u32 index = id;
     if (index != 0xffff && side != 0xff) {
@@ -182,8 +179,8 @@ bool fn_710027c8c8(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVec
         u8 next = StepSide(self, id, side, forward);
         const Edge* e = fn_71002afc34(c, &next);
         if (!fn_71002afcd8(c, const_cast<Edge*>(e), flags)) {
-            *out_cell = id;
-            *out_side = next;
+            out_cell = id;
+            out_side = next;
         } else if (Fits(self, index, id, cell, next, widths->y * 0.5f, flags)) {
             u16 nb = L(e)->neighbour;
             Cell* n = &L(self)->cells[nb].cell;
@@ -191,17 +188,17 @@ bool fn_710027c8c8(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVec
             if (fn_71002afcd8(n, const_cast<Edge*>(fn_71002afc34(n, &nb_next)), flags))
                 return fn_710027c8c8(self, L(e)->neighbour, L(e)->field_0x4, forward, widths, flags, out_cell,
                                      out_side, visited);
-            *out_cell = nb;
-            *out_side = nb_next;
+            out_cell = nb;
+            out_side = nb_next;
         } else if (Fits(self, index, id, cell, next, widths->x * 0.5f, flags)) {
-            *out_cell = 0xffff;
-            *out_side = 0xff;
+            out_cell = 0xffff;
+            out_side = 0xff;
         } else {
-            *out_cell = id;
-            *out_side = next;
+            out_cell = id;
+            out_side = next;
         }
     }
-    if (*out_cell != 0xffff && *out_side != 0xff)
+    if (out_cell != 0xffff && out_side != 0xff)
         return true;
     return false;
 }
@@ -534,7 +531,7 @@ bool fn_710027dab8(UnkNavMesh* mesh, const CVector2D* point, u16 cell, u32 flags
             continue;
         u16 corner_cell = 0xffff;
         u8 corner_side = 0xff;
-        if (fn_710027c460(mesh, cell, side, true, &g_unk_7101648c8c, flags, &corner_cell, &corner_side)) {
+        if (fn_710027c460(mesh, cell, side, true, &g_unk_7101648c8c, flags, corner_cell, corner_side)) {
             UnkNavMeshSideSegment seg;
             seg.start = {0, 0};
             seg.end = {0, 0};

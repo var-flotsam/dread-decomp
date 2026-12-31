@@ -10,7 +10,6 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/UnkNavActor.h"
-#include "game/UnkNavCallbackCopy.h"
 #include "game/UnkNavComponent.h"
 #include "game/UnkNavComponentVtbl.h"
 #include "game/UnkNavMeshHit.h"
@@ -43,6 +42,16 @@ struct UnkNavGroupInfo {
     CStrId name;
 };
 
+// A callback as the original passes it: by value, with a copy constructor of its own.
+template <class Callback>
+struct UnkNavCallbackArg_l286c8c : Callback {
+    UnkNavCallbackArg_l286c8c(const Callback& other) : Callback{other.ctx, other.fn} {}
+    UnkNavCallbackArg_l286c8c(const UnkNavCallbackArg_l286c8c& other) : Callback{other.ctx, other.fn} {}
+};
+using UnkNavAnyArg_l286c8c = UnkNavCallbackArg_l286c8c<UnkNavCallback>;
+using UnkNavFilterArg_l286c8c = UnkNavCallbackArg_l286c8c<UnkNavSideFilter>;
+using UnkNavVerdictArg_l286c8c = UnkNavCallbackArg_l286c8c<UnkNavSegmentCallback>;
+
 static inline UnkNavMeshManager* UnkNavManager() {
     if (!g_unk_71726a4510) {
         UnkNavMeshManager* m = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
@@ -52,15 +61,29 @@ static inline UnkNavMeshManager* UnkNavManager() {
     return g_unk_71726a4510;
 }
 
+// fn_710027bbf0 and fn_710027b780 (src/game/navmesh/CNavMesh.cpp) with their callbacks by value.
+static inline bool FloodForSide_l286c8c(UnkNavMesh* mesh, const CVector2D* point, u32 flags, u64 filter_arg,
+                                        u32 filter_arg2, u32 filter_arg3, UnkDirectionFilter* direction,
+                                        UnkNavMeshHits* out, UnkNavAnyArg_l286c8c first,
+                                        UnkNavFilterArg_l286c8c filter, UnkNavVerdictArg_l286c8c verdict, f32 up,
+                                        f32 down, f32 left, f32 right) {
+    return fn_710027bbf0(mesh, point, flags, filter_arg, filter_arg2, filter_arg3, direction, out, &first, &filter,
+                         &verdict, up, down, left, right);
+}
+
+static inline bool SearchForSide_l286c8c(UnkNavMesh* mesh, const CVector2D* point, u32 flags, u64 filter_arg,
+                                         u32 filter_arg2, u32 filter_arg3, UnkDirectionFilter* direction,
+                                         UnkNavMeshHits* out, UnkNavFilterArg_l286c8c filter,
+                                         UnkNavVerdictArg_l286c8c verdict) {
+    return fn_710027b780(mesh, point, flags, filter_arg, filter_arg2, filter_arg3, direction, out, filter, verdict);
+}
+
 // Updates the query on `mesh`: the cells of the start and goal points (when not known yet), the
 // actor's smart-link group (its component's, else "SP_Emmy"), and, when +0x80 is set and there
 // are no sides yet, the goal cell's sides: from the component (vf_0x548), else from the goal cell,
 // else from the side nearest the goal (flooding the cells around it, then through the tree) and
 // the sides of the cells found. The component is told the result (vf_0x550). The actor is read
 // without a check once +0x80 is found set, as in the game.
-// NON_MATCHING(minor): register allocation and stack slots (the original keeps the "SP_Emmy" id
-// and the first callback copy in separate slots and allocates the loop's registers differently);
-// the same calls with the same arguments in the same order.
 void fn_7100286c8c(UnkNavQuery* self, UnkNavMesh* mesh) {
     if (!mesh)
         return;
@@ -84,39 +107,31 @@ void fn_7100286c8c(UnkNavQuery* self, UnkNavMesh* mesh) {
     }
     if (!(self->field_0x158 & 2))
         return;
-    UnkDirectionFilter* direction = reinterpret_cast<UnkDirectionFilter*>(self->direction);
     if (self->hits.count == 0) {
         if (UnkNavComponent* c = actor->component)
-            c->vtable->vf_0x548(c, cell, self, &self->hits);
+            c->vtable->vf_0x548(c, cell, self, self->hits.List());
         if (self->hits.count == 0) {
             fn_710027dab8(UnkNavManager()->navmesh, &self->goal, self->goal_cell, self->flags, self->field_0x190,
-                          self->field_0x6c, self->field_0x68, self->filter, &self->hits);
+                          self->field_0x6c, self->field_0x68, self->filter, self->hits.List());
             if (self->hits.count == 0) {
-                UnkNavMesh* nav = UnkNavManager()->navmesh;
-                UnkNavCallbackCopy a(self->field_0x0);
-                UnkNavCallbackCopy b(self->filter);
-                UnkNavCallbackCopy c(self->field_0x40);
-                fn_710027bbf0(nav, &self->goal, self->flags, self->field_0x190, self->field_0x6c, self->field_0x68,
-                              direction, &self->hits, &a, &b, &c, 1000.0f, 400.0f, 700.0f, 700.0f);
+                FloodForSide_l286c8c(UnkNavManager()->navmesh, &self->goal, self->flags, self->field_0x190,
+                                     self->field_0x6c, self->field_0x68,
+                                     reinterpret_cast<UnkDirectionFilter*>(self->direction), self->hits.List(),
+                                     self->field_0x0, self->filter, self->field_0x40, 1000.0f, 400.0f, 700.0f, 700.0f);
                 if (self->hits.count == 0) {
-                    UnkNavMesh* nav2 = UnkNavManager()->navmesh;
-                    UnkNavCallbackCopy filter(self->filter);
-                    UnkNavCallbackCopy verdict(self->field_0x40);
-                    fn_710027b780(nav2, &self->goal, self->flags, self->field_0x190, self->field_0x6c, self->field_0x68,
-                                  direction, &self->hits, filter.As<UnkNavSideFilter>(),
-                                  verdict.As<UnkNavSegmentCallback>());
-                    if (self->hits.count == 0)
-                        goto done;
+                    SearchForSide_l286c8c(UnkNavManager()->navmesh, &self->goal, self->flags, self->field_0x190,
+                                          self->field_0x6c, self->field_0x68,
+                                          reinterpret_cast<UnkDirectionFilter*>(self->direction), self->hits.List(),
+                                          self->filter, self->field_0x40);
                 }
-                u32 n = self->hits.count;
-                for (u64 i = 0; i < n; ++i)
+                const u32 n = self->hits.count;
+                for (u32 i = 0; i < n; ++i)
                     fn_710027dab8(UnkNavManager()->navmesh, &self->hits.At(i).point, self->hits.At(i).cell,
                                   self->flags, self->field_0x190, self->field_0x6c, self->field_0x68, self->filter,
-                                  &self->hits);
+                                  self->hits.List());
             }
         }
     }
-done:
     if (UnkNavComponent* c = actor->component)
-        c->vtable->vf_0x550(c, self->goal_cell, self, &self->hits);
+        c->vtable->vf_0x550(c, self->goal_cell, self, self->hits.List());
 }

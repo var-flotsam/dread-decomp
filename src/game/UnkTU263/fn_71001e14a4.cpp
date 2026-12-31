@@ -27,7 +27,7 @@ struct UnkTargetSet_l1e14a4 {
     UnkHandle* texture;  // 0x90
 
     // Draws into its own texture with the given depth.
-    void Bind(UnkHandle* depth_target) {
+    void Bind(UnkHandle* const& depth_target) {
         colors[0] = texture;
         count = 1;
         depth = depth_target;
@@ -47,22 +47,14 @@ struct UnkRenderer_l1e14a4 {
 static_assert(__builtin_offsetof(UnkRenderer_l1e14a4, sets) == 0x170, "layout");
 static_assert(sizeof(UnkRenderer_l1e14a4) == 0x3d0, "layout");
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_71001e14a4(UnkRenderer_l1e14a4* self) {
     self->global = g_unk_710b372a98;
-    // Each texture's format, one 8-byte slot each in the original.
-    alignas(8) s32 format_3 = 0x12;
-    fn_710015c1e0(&self->sets[3].texture, 1280, 720, 3, format_3);
-    alignas(8) s32 format_main = 0x12;
-    fn_710015c1e0(&self->main.texture, 1280, 720, 3, format_main);
-    alignas(8) s32 format_1 = 0x12;
-    fn_710015c1e0(&self->sets[1].texture, 1280, 720, 3, format_1);
-    alignas(8) s32 format_2 = 0x12;
-    fn_710015c1e0(&self->sets[2].texture, 1280, 720, 3, format_2);
-    alignas(8) s32 format_depth = 0x12;
-    fn_710015c1e0(&self->depth, 1280, 720, 0xe, format_depth);
-    alignas(8) s32 format_0 = 0x1a;
-    fn_710015c1e0(&self->sets[0].texture, 1024, 512, 3, format_0);
+    fn_710015c1e0(&self->sets[3].texture, 1280, 720, 3, 0x12);
+    fn_710015c1e0(&self->main.texture, 1280, 720, 3, 0x12);
+    fn_710015c1e0(&self->sets[1].texture, 1280, 720, 3, 0x12);
+    fn_710015c1e0(&self->sets[2].texture, 1280, 720, 3, 0x12);
+    fn_710015c1e0(&self->depth, 1280, 720, 0xe, 0x12);
+    fn_710015c1e0(&self->sets[0].texture, 1024, 512, 3, 0x1a);
     self->sets[0].Bind(self->depth);
     self->sets[1].Bind(self->depth);
     self->main.Bind(self->depth);

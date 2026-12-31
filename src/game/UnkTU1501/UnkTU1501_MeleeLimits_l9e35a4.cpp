@@ -318,7 +318,7 @@ static inline UnkWalkEnd_l9e35a4 Walk(UnkNavMesh* mesh, const UnkNavMeshHit& fro
     for (;;) {
         u16 next_cell = 0xffff;
         u8 next_side = 0xff;
-        if (!fn_710027c460(mesh, at_cell, at_side,forward, &widths, flags, &next_cell, &next_side))
+        if (!fn_710027c460(mesh, at_cell, at_side,forward, &widths, flags, next_cell, next_side))
             return end;
         UnkCell_l9e35a4* cell = Cell(mesh, next_cell);
         UnkMeshEdge_l9e35a4* edge = EdgeOf(cell, &next_side);

@@ -1067,7 +1067,7 @@ address,size,name,name_source,subsystem,status
 0x71007382e4,4,fn_71007382e4,unknown,game/components?,O
 0x71007382e8,4,fn_71007382e8,unknown,game/components?,O
 0x71007382ec,480,CFlockingSwarmControllerComponent_CollectInternalTileBlockers,inferred,game/components?,O
-0x71007384cc,152,fn_71007384cc,unknown,game/components?,m
+0x71007384cc,152,fn_71007384cc,unknown,game/components?,O
 0x7100738564,1848,fn_7100738564,unknown,game/components?,U
 0x7100738c9c,576,fn_7100738c9c,unknown,game/components?,O
 0x7100738edc,500,fn_7100738edc,unknown,game/components?,O
@@ -3133,9 +3133,9 @@ address,size,name,name_source,subsystem,status
 0x710079fbd8,16,fn_710079fbd8,unknown,game/components?,O
 0x710079fbe8,60,fn_710079fbe8,unknown,game/components?,O
 0x710079fc24,132,fn_710079fc24,unknown,game/components?,O
-0x710079fca8,680,fn_710079fca8,unknown,game/components?,U
+0x710079fca8,680,fn_710079fca8,unknown,game/components?,O
 0x710079ff50,280,fn_710079ff50,unknown,game/components?,O
-0x71007a0068,680,fn_71007a0068,unknown,game/components?,U
+0x71007a0068,680,fn_71007a0068,unknown,game/components?,O
 0x71007a0310,280,fn_71007a0310,unknown,game/components?,O
 0x71007a0428,604,fn_71007a0428,unknown,game/components?,O
 0x71007a0684,28,CCubeMapComponent::refl_GetDynamicClass,reflection,game/components,O

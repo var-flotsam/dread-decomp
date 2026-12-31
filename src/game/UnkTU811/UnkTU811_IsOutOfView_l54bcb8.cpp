@@ -17,7 +17,7 @@
 #include "types.h"
 
 struct UnkBossOwner_b49;
-struct UnkScaledRecord;
+struct UnkSphere;
 struct UnkFrustumView;
 struct UnkBoundSphere;
 // The original passes a third argument (null) that the definition in base/spatial/UnkFrustumCull.cpp lacks.
@@ -99,7 +99,7 @@ static inline bool IsSeen(UnkEmmyAI_l54bcb8* self, CCameraComponent* camera) {
     UnkSphere_l54bcb8 sphere;
     UnkActor* owner = self->owner;
     UnkVec3Bits center = UnkVec3Bits::CopyBits(owner->field_0x44, owner->field_0x54, owner->field_0x64);
-    fn_710021688c(range, reinterpret_cast<UnkScaledRecord*>(&sphere), reinterpret_cast<const u32*>(&center));
+    fn_710021688c(range, reinterpret_cast<UnkSphere*>(&sphere), reinterpret_cast<const base::math::Vector3*>(&center));
     s32 side = fn_71001bab30(static_cast<UnkCamera_l54bcb8*>(camera->camera)->frustum,
                               reinterpret_cast<UnkBoundSphere*>(&sphere), nullptr);
     fn_7100216934(reinterpret_cast<char*>(&sphere));

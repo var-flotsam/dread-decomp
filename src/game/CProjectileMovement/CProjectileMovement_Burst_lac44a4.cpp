@@ -12,7 +12,7 @@
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkModelManager.h"
-#include "game/UnkScaledRecord.h"
+#include "game/UnkSphere.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU134.h"
 #include "game/UnkTU2553.h"
@@ -25,7 +25,7 @@
 // As src/game/CProjectileMovement/CProjectileMovement_Spawn_ovb0046.cpp declares it.
 struct UnkFxObject_ovb0041;
 
-void fn_7100209394(UnkXformNode* self, const UnkScaledRecord* record);
+void fn_7100209394(UnkXformNode* self, const UnkSphere* record);
 
 struct UnkBurstFx_lac44a4 {
     u8 pad_0x0[0x28];
@@ -95,9 +95,9 @@ void CProjectileMovement_SpawnCollisionFXAndCameraFX(UnkProjectileBurst_lac44a4*
                 base::math::Vector3 fx_scale(scale * fx_scale_mult->x, scale * fx_scale_mult->y, scale * fx_scale_mult->z);
                 fn_7100208fa4(node, &fx_scale);
             }
-            UnkScaledRecord record;
+            UnkSphere record;
             base::math::Vector3 origin(at->x + 0.0f, at->y + 0.0f, at->z + 20.0f);
-            fn_710021688c(200.0f, &record, reinterpret_cast<const u32*>(&origin));
+            fn_710021688c(200.0f, &record, &origin);
             fn_7100209394(node, &record);
             fn_7100216934(reinterpret_cast<char*>(&record));
         }

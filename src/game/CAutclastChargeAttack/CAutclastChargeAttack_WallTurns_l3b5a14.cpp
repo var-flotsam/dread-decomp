@@ -91,7 +91,7 @@ static inline const CVector2D& Vertex(UnkNavMesh* mesh, u16 index) {
 // The side after `side` of `cell`, forward or back, for a body 100 units wide each way; false when there is none.
 static inline bool NextSide(UnkNavMesh* mesh, u16 cell, u8 side, bool forward, u32 flags, u16* next_cell, u8* next_side) {
     CVector2D widths{100.0f, 100.0f};
-    return fn_710027c460(mesh, cell, side, forward, &widths, flags, next_cell, next_side);
+    return fn_710027c460(mesh, cell, side, forward, &widths, flags, *next_cell, *next_side);
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.

@@ -6,15 +6,13 @@
 #include "base/BlockFreeList.h"
 #include "base/UnkChainedMap.h"
 #include "base/global/CRntVector.h"
+#include "base/math/Vector3.h"
 #include "game/UnkSndChannelFade_l0ff4e4.h"
 #include "types.h"
 
 // A sub-object at 0x278 whose constructor (fn_71001045c0) builds the array at its +8.
 struct UnkSoundSub_0x278 {
     u8 pad_0x0[0x30];
-    s32 field_0x30[0x13];
-    s32 field_0x7c[8];
-    s32 field_0x9c[11];
 };
 void fn_71001045c0(UnkSoundSub_0x278* self);
 
@@ -25,6 +23,41 @@ struct UnkSoundSub_0x388 {
     BlockFreeList list;
     base::global::CRntVector<u64> field_0x38;
 };
+
+// A chained map (base/UnkChainedMap.h's layout) started with `n` buckets. Its constructor reads the
+// bucket array's count before it clears the list's ends.
+struct UnkSizedMap_l0f68bc {
+    base::IAllocator* allocator;
+    u32 flags;
+    u32 count;
+    base::global::CRntVector<UnkMapNode*> buckets;
+    UnkMapNode* head;
+    UnkMapNode* tail;
+
+    inline explicit UnkSizedMap_l0f68bc(u32 n)
+        : allocator(GetDefaultAllocator()), flags(0xe), count(0), buckets(0xe) {
+        const u32 old = buckets.count;
+        head = nullptr;
+        tail = nullptr;
+        if (old < n) {
+            if (buckets.capacity < n) {
+                UnkMapNode** p = static_cast<UnkMapNode**>(
+                    buckets.allocator->Allocate((u64)n * sizeof(UnkMapNode*), 8, buckets.flags));
+                if (buckets.data) {
+                    __builtin_memcpy(p, buckets.data, (u64)buckets.count * sizeof(UnkMapNode*));
+                    buckets.allocator->Free(buckets.data);
+                }
+                buckets.data = p;
+                buckets.capacity = n;
+            }
+            __builtin_memset(&buckets.data[buckets.count], 0, (u64)(n - buckets.count) * sizeof(UnkMapNode*));
+            buckets.count = n;
+        } else if (n < old) {
+            buckets.count = n;
+        }
+    }
+};
+static_assert(sizeof(UnkSizedMap_l0f68bc) == sizeof(UnkChainedMap), "UnkSizedMap_l0f68bc layout");
 
 // What the constructor and fn_71000f7800 set (placeholder names; the command queue of
 // base/snd/UnkSoundSystemATK.h lies between 0x500 and 0x400788 and the constructor leaves it alone).
@@ -41,10 +74,10 @@ struct UnkSoundSystemMembers {
     void* field_0x88;
     void* field_0x90;
     void* field_0x98;
-    f32 field_0xa0[3];
-    f32 field_0xac[3];
-    f32 field_0xb8[3];
-    f32 field_0xc4[3];
+    base::math::Vector3 field_0xa0;
+    base::math::Vector3 field_0xac;
+    base::math::Vector3 field_0xb8;
+    base::math::Vector3 field_0xc4;
     bool field_0xd0;
     bool field_0xd1;
     u8 pad_0xd2[2];
@@ -63,6 +96,8 @@ struct UnkSoundSystemMembers {
     f32 field_0x1f4[8];
     u8 pad_0x214[0x64];
     UnkSoundSub_0x278 field_0x278;
+    s32 field_0x2a8[0x13];
+    s32 field_0x2f4[0x13];
     bool field_0x340[7];
     bool field_0x347;
     u32 field_0x348;
@@ -82,7 +117,7 @@ struct UnkSoundSystemMembers {
     base::global::CRntVector<u64> field_0x440;
     base::global::CRntVector<u64> field_0x468;
     base::global::CRntVector<u64> field_0x490;
-    UnkChainedMap field_0x4b8;
+    UnkSizedMap_l0f68bc field_0x4b8;
     s32 field_0x500;
     s32 field_0x504;
     s32 field_0x508;
@@ -98,8 +133,8 @@ struct UnkSoundSystemMembers {
     nn::os::MutexType field_0x400548;
     nn::os::MutexType field_0x400568;
     void* field_0x400588[0x40];
-    UnkChainedMap field_0x400788;
-    UnkChainedMap field_0x4007d0;  // the streams (fn_71000fe1f8 walks it)
+    UnkSizedMap_l0f68bc field_0x400788;
+    UnkSizedMap_l0f68bc field_0x4007d0;  // the streams (fn_71000fe1f8 walks it)
     base::global::CRntVector<u64> field_0x400818;
     base::global::CRntVector<u64> field_0x400840;
     u8 pad_0x400868[8];

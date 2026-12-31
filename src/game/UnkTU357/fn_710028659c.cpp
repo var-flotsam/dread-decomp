@@ -46,20 +46,19 @@ static_assert(__builtin_offsetof(UnkNavQuery_28659c, hit_count) == 0x90, "UnkNav
 static_assert(__builtin_offsetof(UnkNavQuery_28659c, field_0x154) == 0x154, "UnkNavQuery_28659c layout");
 static_assert(__builtin_offsetof(UnkNavQuery_28659c, field_0x1b0) == 0x1b0, "UnkNavQuery_28659c layout");
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710028659c(UnkNavQuery* query) {
     auto* self = reinterpret_cast<UnkNavQuery_28659c*>(query);
-    self->start_cell = 0xffff;
-    self->goal_cell = 0xffff;
+    self->field_0x0 = 0;
+    memset(self->targets, 0, sizeof(self->targets));
     self->field_0x68 = 0;
     self->field_0x70 = 0;
-    self->field_0x0 = 0;
+    self->start_cell = 0xffff;
     self->start_side = 0xff;
     self->field_0x7c = 0;
     self->enabled = false;
     self->goal = CVector2D{0.0f, 0.0f};
+    self->goal_cell = 0xffff;
     self->hit_count = 0;
-    memset(self->targets, 0, sizeof(self->targets));
     self->field_0x154 = 0.0f;
     self->field_0x158 = 0.0f;
     self->field_0x15c = 0.0f;
@@ -68,10 +67,10 @@ void fn_710028659c(UnkNavQuery* query) {
     self->field_0x168 = 0.0f;
     self->range_max = 1.0f;
     self->field_0x170 = 0.0f;
-    self->field_0x1a4 = CVector2D{0.0f, 0.0f};
+    memset(self->field_0x178, 0, sizeof(self->field_0x178));
     self->field_0x198 = 0;
     self->field_0x1a0 = false;
+    self->field_0x1a4 = CVector2D{0.0f, 0.0f};
     self->field_0x1ac = -1.0f;
     self->field_0x1b0 = false;
-    memset(self->field_0x178, 0, sizeof(self->field_0x178));
 }

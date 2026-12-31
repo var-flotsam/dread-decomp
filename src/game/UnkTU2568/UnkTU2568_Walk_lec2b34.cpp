@@ -84,8 +84,13 @@ void fn_7100ec2b34(f32 length, UnkNavMesh* mesh, UnkSideWalker_lec2b34* self, u1
         next.end.x = 0.0f;
         next.end.y = 0.0f;
         next.field_0x10 = -1.0f;
+<<<<<<< HEAD
         if (fn_710027c460(mesh, cell, side, !self->reverse, widths, self->flags, &next_cell, &next_side)) {
             fn_71002afea8(&fn_710027a328(mesh, next_cell), &next_side, reinterpret_cast<UnkNavMeshSideSegment*>(&next));
+=======
+        if (fn_710027c460(mesh, cell, side, !self->reverse, widths, self->flags, next_cell, next_side)) {
+            fn_71002afea8(fn_710027a328(mesh, next_cell), &next_side, reinterpret_cast<UnkNavMeshSideSegment*>(&next));
+>>>>>>> origin/main
             UnkVec2Result a = fn_7100125e78(edge);
             UnkVec2Result b = fn_7100125e78(&next);
             if (a.x * b.x + a.y * b.y < 0.95f) {
@@ -104,7 +109,7 @@ void fn_7100ec2b34(f32 length, UnkNavMesh* mesh, UnkSideWalker_lec2b34* self, u1
         if (remaining > 0.0f) {
             remaining -= length;
             while (remaining > 0.0f) {
-                fn_710027c460(mesh, cell, side, !self->reverse, widths, self->flags, &next_cell, &next_side);
+                fn_710027c460(mesh, cell, side, !self->reverse, widths, self->flags, next_cell, next_side);
                 cell = next_cell;
                 *self->cell = cell;
                 side = next_side;

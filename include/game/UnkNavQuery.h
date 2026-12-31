@@ -1,6 +1,8 @@
 #pragma once
 
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include <new>
+
 #include "base/math/CVector.h"
 #include "game/UnkNavActor.h"
 #include "game/UnkNavCallback.h"
@@ -12,6 +14,27 @@ struct UnkNavMeshSideSegment;  // include/game/UnkNavMeshCell.h
 
 using UnkNavSideFilter = UnkNavMeshCallback<bool, u16, u8, void*, void*, u64, u32, u32>;
 using UnkNavSegmentCallback = UnkNavMeshCallback<s32, UnkNavMeshSideSegment*>;
+
+// The query's hits: a count with the storage of up to 16 behind it.
+struct UnkNavQueryHits {
+    u32 count;
+    u8 storage[16 * sizeof(UnkNavMeshHit)];
+
+    UnkNavMeshHit* items() { return reinterpret_cast<UnkNavMeshHit*>(storage); }
+    // The same, as the functions that take a list of any capacity want it.
+    UnkNavMeshHits* List() { return reinterpret_cast<UnkNavMeshHits*>(this); }
+    // The hit at `i`, constructing the ones up to it first when the list is shorter.
+    UnkNavMeshHit& At(u32 i) {
+        const u32 needed = i + 1;
+        if (needed > count) {
+            for (u32 j = count; j < needed; ++j)
+                new (&items()[j]) UnkNavMeshHit;
+            count = needed;
+        }
+        return items()[i];
+    }
+};
+static_assert(sizeof(UnkNavQueryHits) == 0xc4, "UnkNavQueryHits layout");
 
 // A navigation query of an actor, from a start point to a goal on the navigation mesh.
 struct UnkNavQuery {
@@ -34,8 +57,7 @@ struct UnkNavQuery {
     base::math::CVector2D goal;
     u16 goal_cell;
     u8 pad_0x8e[0x2];
-    UnkNavMeshHits hits;  // up to 16, from +0x94
-    u8 field_0x94[0xc0];
+    UnkNavQueryHits hits;
     u8 pad_0x154[0x4];
     u8 field_0x158;
     u8 pad_0x159[0x7];

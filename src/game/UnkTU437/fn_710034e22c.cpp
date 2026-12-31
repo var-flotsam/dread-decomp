@@ -6,10 +6,11 @@
 
 #include "base/color/CColor4F.h"
 #include "base/global/CRntVector.h"
-#include "base/math/CVector4D.h"
+#include "base/math/CVectorOps.h"
 #include "game/UnkTU251.h"
 #include "game/UnkTU290.h"
 #include "game/UnkTU437.h"
+#include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -19,9 +20,21 @@ struct UnkMatrixNode;
 UnkListedObj* fn_7100e0b9a0(char* self);
 void fn_7100e0bf48(char* self, UnkListedObj* obj);
 
+using base::math::CVector4D;
+using base::math::UnkVector4D;
+using base::math::Vector3;
+
+static inline f32 Positive_l34e22c(f32 v) {
+    return v <= 0.0f ? 0.0f : v;
+}
+
+static inline UnkVector4D Positive_l34e22c(const CVector4D& v) {
+    return UnkVector4D(Positive_l34e22c(v.x), Positive_l34e22c(v.y), Positive_l34e22c(v.z), Positive_l34e22c(v.w));
+}
+
 struct UnkAimLightData_l34e22c {
     u8 pad_0x0[0x30];
-    f32 direction[3];               // 0x30
+    Vector3 direction;               // 0x30
     base::math::CVector4D color;    // 0x3c
     u8 pad_0x4c[0x30];
     u32 field_0x7c;                 // 0x7c
@@ -44,6 +57,26 @@ struct UnkAimLight_l34e22c {
     u8 pad_0x0[0x20];
     u8 node[0x118];                     // 0x20
     UnkAimLightHolder_l34e22c* holder;  // 0x138
+
+    void Show(bool value) { fn_710020c8ac(node, value); }
+    void SetColor(const CVector4D& color) { base::math::Assign(holder->data->color, Positive_l34e22c(color)); }
+    void SetDirection(const Vector3& direction) {
+        UnkAimLightHolder_l34e22c* light_holder = holder;
+        UnkAimLightData_l34e22c* data = light_holder->data;
+        data->direction = direction;
+        data->flags[0] = 1;
+        fn_71001bdc3c(light_holder);
+    }
+    void SetPosition(const Vector3& position) {
+        fn_710020ca64(reinterpret_cast<UnkMatrixNode*>(node), &position);
+    }
+    void SetField94(f32 value) {
+        UnkAimLightHolder_l34e22c* light_holder = holder;
+        light_holder->field_0x94 = value;
+        light_holder->data->field_0xe8 = value;
+    }
+    void SetRadius(f32 value) { fn_710020c9ac(node, value); }
+    void SetField7c(u32 value) { holder->data->field_0x7c = value; }
 };
 
 struct UnkAimLightSelf_l34e22c {
@@ -67,7 +100,6 @@ static inline char* LightManager() {
     return static_cast<char*>(g_unk_71726b1688);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_710034e22c(UnkAimLightSelf_l34e22c* self) {
     bool enabled = self->enabled;
     UnkAimLight_l34e22c* light = self->light;
@@ -78,35 +110,17 @@ void fn_710034e22c(UnkAimLightSelf_l34e22c* self) {
             self->light->holder->data->flags[5] = 0;
             light = self->light;
         }
-        {
-            base::math::UnkVector4D color;
-            base::math::UnkVector4D c = fn_7100030878(&self->color);
-            color = base::math::UnkVector4D(c.x <= 0.0f ? 0.0f : c.x, c.y <= 0.0f ? 0.0f : c.y,
-                                            c.z <= 0.0f ? 0.0f : c.z, c.w <= 0.0f ? 0.0f : c.w);
-            fn_710007b518(&light->holder->data->color, &color);
-        }
-        fn_710020c8ac(self->light->node, true);
-
-        f32 dx = (self->to.x - self->from.x) * 0.5f;
-        f32 dy = (self->to.y - self->from.y) * 0.5f;
-        f32 dz = (self->to.z - self->from.z) * 0.5f;
-        f32 inv = 1.0f / (sqrtf(dx * dx + dy * dy + dz * dz) + 0.0001f);
-        base::math::Vector3 position = self->to;
-        UnkAimLightHolder_l34e22c* holder = self->light->holder;
-        UnkAimLightData_l34e22c* data = holder->data;
-        data->direction[0] = dx * inv * 50.0f;
-        data->direction[1] = dy * inv * 50.0f;
-        data->direction[2] = dz * inv * 50.0f;
-        data->flags[0] = 1;
-        fn_71001bdc3c(holder);
-        fn_710020ca64(reinterpret_cast<UnkMatrixNode*>(self->light->node), &position);
-        holder = self->light->holder;
-        holder->field_0x94 = 10.0f;
-        holder->data->field_0xe8 = 10.0f;
-        fn_710020c9ac(self->light->node, 22.0f);
-        self->light->holder->data->field_0x7c = 0;
+        light->SetColor(fn_7100030878(&self->color));
+        self->light->Show(true);
+        const Vector3 direction = Normalized((self->to - self->from) * 0.5f);
+        Vector3 position = self->to;
+        self->light->SetDirection(direction * 50.0f);
+        self->light->SetPosition(position);
+        self->light->SetField94(10.0f);
+        self->light->SetRadius(22.0f);
+        self->light->SetField7c(0);
     } else if (light) {
-        fn_710020c8ac(light->node, false);
+        light->Show(false);
         fn_7100e0bf48(LightManager(), reinterpret_cast<UnkListedObj*>(self->light));
         self->light = nullptr;
     }

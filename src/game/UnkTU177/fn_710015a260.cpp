@@ -8,7 +8,6 @@
 
 extern bool g_unk_7101a1d7da;
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_710015a260(bool value) {
     bool alpha = value & 1;
     if (g_unk_7101a1d7da == alpha)

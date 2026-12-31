@@ -17,9 +17,9 @@
 
 struct UnkQueryObj;
 
-bool fn_7101137c8c(UnkEmmyAttackComponent_A3_b64* self, UnkTileHit_A3_b64* hit);
+u8 fn_7101137c8c(UnkEmmyAttackComponent_A3_b64* self, UnkTileHit_A3_b64* hit);
 
-bool fn_710056ab74(UnkEmmyAttackComponent_A3_b64* self, UnkTileHit_A3_b64* hit) {
+u8 fn_710056ab74(UnkEmmyAttackComponent_A3_b64* self, UnkTileHit_A3_b64* hit) {
     base::reflection::ReflectedObject* group = hit->link->link->object;
     if (!group || !fn_710009d50c(group->refl_GetDynamicClass(), fn_7100ca0484()))
         return fn_7101137c8c(self, hit);

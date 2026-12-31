@@ -222,7 +222,7 @@ bool fn_71003b514c(UnkAutclastBody_ovb0088* body, const CVector2D* from, const C
                     while (climb_left > 0.0f &&
                            fn_710027c460(mesh, cells[i], sides[i], i == 1,
                                          &static_cast<const CVector2D&>(CVector2D{width, min_height}), flags,
-                                         &next_cell, &next_side)) {
+                                         next_cell, next_side)) {
                         cells[i] = next_cell;
                         sides[i] = next_side;
                         UnkNavMeshSidePair next_ends = fn_71002afe60(fn_710027a33c(mesh, cells[i]), &sides[i]);

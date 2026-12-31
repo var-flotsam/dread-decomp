@@ -5,7 +5,10 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
-struct UnkScaledRecord;
+namespace base::math {
+struct Vector3;
+}
+struct UnkSphere;
 
 void fn_710021685c(void*);  // UnkSphere's constructor.
-void fn_710021688c(f32, UnkScaledRecord*, const u32*);
+void fn_710021688c(f32 radius, UnkSphere* self, const base::math::Vector3* position);  // UnkSphere's constructor from a radius and a position.

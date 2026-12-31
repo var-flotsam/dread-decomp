@@ -47,7 +47,7 @@ struct UnkTU2702NavRequest4 : UnkTU2702NavRequest {  // vtable g_unk_7101a264a8
     u32 field_0x16c;
     bool has_0x170 = false;
 
-    UnkTU2702NavRequest4() {}
+    UnkTU2702NavRequest4() { kind = 4; }
 };
 static_assert(__builtin_offsetof(UnkTU2702NavRequest4, has_0x10c) == 0x10c, "");
 static_assert(__builtin_offsetof(UnkTU2702NavRequest4, has_0x170) == 0x170, "");

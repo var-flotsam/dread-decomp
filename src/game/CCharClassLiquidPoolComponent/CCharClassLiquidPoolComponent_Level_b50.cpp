@@ -33,5 +33,5 @@ void fn_710090087c(UnkLiquidPoolLevel* self, f32 dt) {
     } else {
         self->level = target;
     }
-    fn_7100900928(self);
+    fn_7100900928(self, self->level);
 }

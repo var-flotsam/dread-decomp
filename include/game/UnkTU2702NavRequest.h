@@ -39,7 +39,7 @@ struct UnkTU2702NavRequest : UnkTU2702NavOptions {  // vtable g_unk_7101a264d0
     bool field_0x105;
     bool has_0x106 = false;
 
-    UnkTU2702NavRequest() {}
+    UnkTU2702NavRequest() { kind = 2; }
     ~UnkTU2702NavRequest() { points.Free(); }
 };
 static_assert(__builtin_offsetof(UnkTU2702NavRequest, kind) == 0x34, "");

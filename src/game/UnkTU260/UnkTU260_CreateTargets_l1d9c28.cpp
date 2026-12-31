@@ -48,61 +48,37 @@ static const s32 kColorFormat = 0x12;
 static const s32 kTableFormat = 0x1a;
 
 void fn_71001d9c28(UnkRenderOwner_1d9c28* self, s32 width, s32 height) {
-    // Each target's format, one 8-byte slot each in the original.
-    alignas(8) s32 format_260 = kColorFormat;
-    fn_710015c1e0(&self->slots_0x260[0], width, height, 3, format_260);
-    alignas(8) s32 format_268 = kColorFormat;
-    fn_710015c1e0(&self->slots_0x260[1], width, height, 3, format_268);
-    alignas(8) s32 format_270 = kColorFormat;
-    fn_710015c1e0(&self->slots_0x260[2], width, height, 3, format_270);
-    alignas(8) s32 format_498 = kColorFormat;
-    fn_710015c1e0(&self->slot_0x498, width, height, 5, format_498);
-    alignas(8) s32 format_460 = kColorFormat;
-    fn_710015c1e0(&self->slot_0x460, width, height, 11, format_460);
-    alignas(8) s32 format_470;
+    fn_710015c1e0(&self->slots_0x260[0], width, height, 3, kColorFormat);
+    fn_710015c1e0(&self->slots_0x260[1], width, height, 3, kColorFormat);
+    fn_710015c1e0(&self->slots_0x260[2], width, height, 3, kColorFormat);
+    fn_710015c1e0(&self->slot_0x498, width, height, 5, kColorFormat);
+    fn_710015c1e0(&self->slot_0x460, width, height, 11, kColorFormat);
     for (u32 i = 0; i < 3; i++) {
-        format_470 = kColorFormat;
-        fn_710015c1e0(&self->slots_0x470[i], width, height, 11, format_470);
+        fn_710015c1e0(&self->slots_0x470[i], width, height, 11, kColorFormat);
     }
 
-    alignas(8) s32 format_490 = kColorFormat;
-    fn_710015c1e0(&self->slot_0x490, 960, 540, 11, format_490);
-    alignas(8) s32 format_398 = kColorFormat;
-    fn_710015c1e0(&self->half_0x398[0], 960, 540, 3, format_398);
-    alignas(8) s32 format_3a0 = kColorFormat;
-    fn_710015c1e0(&self->half_0x398[1], 960, 540, 3, format_3a0);
-    alignas(8) s32 format_3a8 = kColorFormat;
-    fn_710015c1e0(&self->half_0x398[2], 960, 540, 11, format_3a8);
-    alignas(8) s32 format_3b0 = kColorFormat;
-    fn_710015c1e0(&self->half_0x398[3], 960, 540, 11, format_3b0);
-    alignas(8) s32 format_440;
+    fn_710015c1e0(&self->slot_0x490, 960, 540, 11, kColorFormat);
+    fn_710015c1e0(&self->half_0x398[0], 960, 540, 3, kColorFormat);
+    fn_710015c1e0(&self->half_0x398[1], 960, 540, 3, kColorFormat);
+    fn_710015c1e0(&self->half_0x398[2], 960, 540, 11, kColorFormat);
+    fn_710015c1e0(&self->half_0x398[3], 960, 540, 11, kColorFormat);
     for (u32 i = 0; i < 4; i++) {
-        format_440 = kColorFormat;
-        fn_710015c1e0(&self->quarter_0x440[i], static_cast<u32>(width) / 2, static_cast<u32>(height) / 2, 9, format_440);
+        fn_710015c1e0(&self->quarter_0x440[i], static_cast<u32>(width) / 2, static_cast<u32>(height) / 2, 9, kColorFormat);
     }
 
     // The chains step down in size.
     static const s32 kChainSizes[3][2] = {{320, 180}, {80, 45}, {10, 6}};
-    alignas(8) s32 format_chain_0;
-    alignas(8) s32 format_chain_1;
-    alignas(8) s32 format_chain_2;
-    alignas(8) s32 format_chain_3;
     for (u32 level = 0; level < 3; level++) {
         UnkHandle** chain = self->chains_0x3b8[level];
         s32 w = kChainSizes[level][0];
         s32 h = kChainSizes[level][1];
-        format_chain_0 = kColorFormat;
-        fn_710015c1e0(&chain[0], w, h, 11, format_chain_0);
-        format_chain_1 = kColorFormat;
-        fn_710015c1e0(&chain[1], w, h, 11, format_chain_1);
-        format_chain_2 = kColorFormat;
-        fn_710015c1e0(&chain[2], w, h, 11, format_chain_2);
-        format_chain_3 = kColorFormat;
-        fn_710015c1e0(&chain[3], w, h, 11, format_chain_3);
+        fn_710015c1e0(&chain[0], w, h, 11, kColorFormat);
+        fn_710015c1e0(&chain[1], w, h, 11, kColorFormat);
+        fn_710015c1e0(&chain[2], w, h, 11, kColorFormat);
+        fn_710015c1e0(&chain[3], w, h, 11, kColorFormat);
     }
 
-    alignas(8) s32 format_418 = kColorFormat;
-    fn_710015c1e0(&self->slot_0x418, width, height, 3, format_418);
+    fn_710015c1e0(&self->slot_0x418, width, height, 3, kColorFormat);
 
     self->list_0x1d0.count = 0;
     self->list_0x278.count = 0;
@@ -121,6 +97,5 @@ void fn_71001d9c28(UnkRenderOwner_1d9c28* self, s32 width, s32 height) {
     self->list_0x308.PushBack(nullptr);
 
     UnkHandle** table = &self->slot_0xae48;
-    alignas(8) s32 format_ae48 = kTableFormat;
-    fn_710015c1e0(table, 0x200, 1, 5, format_ae48);
+    fn_710015c1e0(table, 0x200, 1, 5, kTableFormat);
 }

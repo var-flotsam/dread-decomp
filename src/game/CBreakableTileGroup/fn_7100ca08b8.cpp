@@ -14,10 +14,6 @@
 #include "base/UnkPooledStrId.h"
 #include "game/UnkEntry.h"
 
-struct UnkList_l289ec0;
-struct UnkObj_l289ec0;
-struct UnkNameRef_l289ec0;
-
 // The collider the manager creates for the group.
 struct Unk1_7100ca08b8 {
     virtual void vf_0x0();
@@ -57,7 +53,7 @@ static inline UnkManager_7100863a8c* Manager() {
 }
 
 static inline Unk1_7100ca08b8* CreateCollider(UnkManager_7100863a8c* manager, void* owner, const base::global::CStrId& name) {
-    return reinterpret_cast<Unk1_7100ca08b8*>(fn_7100289ec0(reinterpret_cast<UnkList_l289ec0*>(manager), owner, reinterpret_cast<const UnkNameRef_l289ec0*>(&name)));
+    return reinterpret_cast<Unk1_7100ca08b8*>(fn_7100289ec0(manager, owner, &name));
 }
 
 // The POLYCOLLECTION2D shape (0x120 bytes).

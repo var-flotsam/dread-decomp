@@ -28,12 +28,11 @@ struct UnkLaserAim {
     bool field_0x528;
 };
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710034dc8c(UnkLaserAim* self) {
     UnkActor* owner = self->field_0x30;
     self->field_0x2d8 = 0;
-    UnkSwitchObject* laser = self->field_0x4f0;
     UnkWorld* world = static_cast<UnkWorld*>(owner->field_0x280);
+    UnkSwitchObject* laser = self->field_0x4f0;
     if (world != nullptr && laser == nullptr) {
         UnkPart* part = fn_7101152b90(world, self->field_0x4e0->field_0x30);
         laser = nullptr;
@@ -42,12 +41,15 @@ void fn_710034dc8c(UnkLaserAim* self) {
             laser = reinterpret_cast<UnkSwitchObject*>(part);
         self->field_0x4f0 = laser;
     }
-    if (laser && world && !laser->field_0x121) {
-        fn_7100145e94(laser, true);
-        fn_7100208124(reinterpret_cast<char*>(self->field_0x4f0->field_0x28), false);
-        UnkActor* actor = self->field_0x30;
-        u64 key = StringCrc64("onanalogaiminglasercreated", 0x1a);
-        fn_7100d7c828(actor, &key, false);
+    if (laser) {
+        const bool on = laser->field_0x121;
+        if (world && !on) {
+            fn_7100145e94(laser, true);
+            fn_7100208124(reinterpret_cast<char*>(self->field_0x4f0->field_0x28), false);
+            UnkActor* actor = self->field_0x30;
+            u64 key = StringCrc64("onanalogaiminglasercreated", 0x1a);
+            fn_7100d7c828(actor, &key, false);
+        }
     }
     self->field_0x528 = true;
 }

@@ -24,7 +24,7 @@ struct UnkPropertyArrays;
 struct UnkLavaPool_b48;
 struct UnkLiquidPoolLevel;
 struct UnkLiquidPool_b44a2;
-void fn_7100900928(UnkLiquidPoolLevel* self);
+void fn_7100900928(UnkLiquidPoolLevel* self, f32 fill);
 void fn_7100900cf4(UnkLiquidPool_b44a2* self);
 void fn_7100901260(UnkLavaPool_b48* self);
 f32 fn_7100902abc(void* a);
