@@ -1,5 +1,5 @@
-// CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100eee61c applies a setup to the
-// sub-area a key names and, when it is the current one, refreshes its settings and picks the sub-area the camera
+// CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100eee61c takes a setup away from
+// the sub-area a key names and, when it is the current one, refreshes its settings and picks the sub-area the camera
 // is in.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
@@ -62,7 +62,7 @@ inline Iter FindIf_leee61c(Iter first, Iter last, const Pred& pred) {
     return first;
 }
 
-// The last sub-area object, other than `followed`, that holds the point and whose sub-area is not loaded.
+// The last sub-area object, other than `followed`, that holds the point and whose sub-area is not disabled.
 static inline UnkObjB_7100ee29a0* FindAreaObjectAt(UnkSubAreaMgr_b190* self, const base::math::CVector2D& point,
                                                    const UnkObjB_b189* followed) {
     UnkObjB_7100ee29a0* best = nullptr;
@@ -72,7 +72,7 @@ static inline UnkObjB_7100ee29a0* FindAreaObjectAt(UnkSubAreaMgr_b190* self, con
         u32 flags = object->vf_0x58();
         if (named != followed && (flags & 4) && object->Contains(&point)) {
             auto* area = reinterpret_cast<UnkSubArea_7100eee61c*>(fn_7100ee2aa0(self, &object->field_0x20));
-            if (area && !area->field_0x105)  // not loaded
+            if (area && !area->field_0x105)  // not disabled
                 best = object;
         }
     }
