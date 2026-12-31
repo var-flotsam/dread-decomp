@@ -23,6 +23,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkMatrix44_7100078c9c.h"
+#include "game/UnkSamusSettings.h"
 #include "game/UnkSegmentHit_ld5b268.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2510.h"
@@ -34,7 +35,6 @@
 #include "game/logic/collision/UnkBvhTreeSweep.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CCharClassTweakFloorSlideEndActionTrack.h"
-#include "reflected/CSamusMovement/CTunableSamusMovement.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -362,13 +362,12 @@ s32 fn_7100995c28(UnkFloorSlide_l992c0c* slide, s32) {
 
     if (self->field_0x1c4 && has_morph_ball && self->field_0x1b4 >= 0.0f) {
         f32 facing = self->owner->xform.GetMatrix().m[2];
-        const CSamusMovement::CTunableSamusMovement& tunable =
-            reinterpret_cast<const CSamusMovement::CTunableSamusMovement&>(g_tunable_samus_movement);
+        const UnkSamusSettings& tunable = g_tunable_samus_movement;
         f32 ahead = IsPlayerInOtherState() ? tunable.fFloorSlideSpeedBoosterMinTunnelDistanceToExit
                                            : tunable.fFloorSlideMinTunnelDistanceToExit;
         f32 slid = IsPlayerInOtherState()
-                       ? tunable.fFloorSlideSpeedBoosterDistance - self->field_0x1d0 - self->field_0x1d4
-                       : tunable.fFloorSlideDistance - self->field_0x1c8 - self->field_0x1cc;
+                       ? tunable.field_0x28 - self->field_0x1d0 - self->field_0x1d4
+                       : tunable.field_0x24 - self->field_0x1c8 - self->field_0x1cc;
         if (self->field_0x1b4 >= 0.0f)
             slid -= 50.0f;
         f32 left = self->distance - slid;
