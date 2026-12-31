@@ -337,10 +337,10 @@ bool fn_71010fb43c(UnkPathRequest_l0fab58* request, UnkPathState_l0fab58* path, 
         // All the way round: every side from the one after the start back to it.
         u16 cell = 0xffff;
         u8 side = 0xff;
-        fn_710027c460(mesh, forward_cell, forward_side, true, &widths, request->layer, &cell, &side);
+        fn_710027c460(mesh, forward_cell, forward_side, true, &widths, request->layer, cell, side);
         while (cell != forward_cell || side != forward_side) {
             AppendSide(mesh, path, cell, side);
-            fn_710027c460(mesh, cell, side, true, &widths, request->layer, &cell, &side);
+            fn_710027c460(mesh, cell, side, true, &widths, request->layer, cell, side);
         }
         CloseWithSide(mesh, path, cell, side);
     } else if (*forward_end == kPathNone || *backward_end == kPathNone) {
@@ -361,14 +361,14 @@ bool fn_71010fb43c(UnkPathRequest_l0fab58* request, UnkPathState_l0fab58* path, 
         u16 next_cell = 0xffff;
         u8 next_side = 0xff;
         AppendFrom(mesh, path, cell, side, *backward.point);
-        fn_710027c460(mesh, cell, side, true, &widths, request->layer, &next_cell, &next_side);
+        fn_710027c460(mesh, cell, side, true, &widths, request->layer, next_cell, next_side);
         cell = next_cell;
         side = next_side;
         while (cell != forward_cell || side != forward_side) {
             next_cell = 0xffff;
             next_side = 0xff;
             AppendSide(mesh, path, cell, side);
-            fn_710027c460(mesh, cell, side, true, &widths, request->layer, &next_cell, &next_side);
+            fn_710027c460(mesh, cell, side, true, &widths, request->layer, next_cell, next_side);
             cell = next_cell;
             side = next_side;
         }

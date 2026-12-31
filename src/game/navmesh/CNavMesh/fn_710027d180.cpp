@@ -34,19 +34,11 @@ static inline u8 StepSide(const Cell* c, u8 side, bool forward) {
     return side - 1;
 }
 
-// Crosses into the cell `*cell` at side `*side` and steps round it to the next side: the cell and side on
-// the other side of that edge, and whether it can be crossed with `flags`.
-static inline bool Cross(UnkNavMesh_l27d180* self, u16* cell, u8* side, bool forward, u32 flags) {
-    Cell* c = &self->cells[*cell].cell;
-    u8 step = StepSide(c, *side, forward);
-    Edge* e = fn_71002afbe4(c, &step);
-    bool crossable = fn_71002afcd8(c, e, flags);
-    *cell = L(e)->neighbour;
-    *side = L(e)->field_0x4;
-    return crossable;
+static inline Edge* StepEdge(Cell* c, u8 side, bool forward) {
+    u8 next = StepSide(c, side, forward);
+    return fn_71002afbe4(c, &next);
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_710027d180(UnkNavMesh_l27d180* self, const u16* cell, const u8* side, bool forward, u32 flags) {
     if (*cell >= self->cell_count)
         return true;
@@ -56,8 +48,7 @@ bool fn_710027d180(UnkNavMesh_l27d180* self, const u16* cell, const u8* side, bo
     Edge* start = fn_71002afbe4(c, side);
     if (!fn_71002afcd8(c, start, flags))
         return true;
-    u8 next = StepSide(c, *side, forward);
-    Edge* edge = fn_71002afbe4(c, &next);
+    Edge* edge = StepEdge(c, *side, forward);
     if (!fn_71002afcd8(c, edge, flags))
         return true;
     // Walk round the corner from neighbour to neighbour until back at the start edge's neighbour or at an
@@ -65,10 +56,17 @@ bool fn_710027d180(UnkNavMesh_l27d180* self, const u16* cell, const u8* side, bo
     u16 next_cell = L(edge)->neighbour;
     u8 next_side = L(edge)->field_0x4;
     u16 current;
+    bool crossable;
     do {
         current = next_cell;
         if (start->field_0x2 == current)
             break;
-    } while (Cross(self, &next_cell, &next_side, forward, flags));
+        Cell* next_c = &self->cells[current].cell;
+        u8 step = StepSide(next_c, next_side, forward);
+        Edge* e = fn_71002afbe4(next_c, &step);
+        crossable = fn_71002afcd8(next_c, e, flags);
+        next_cell = L(e)->neighbour;
+        next_side = L(e)->field_0x4;
+    } while (crossable);
     return start->field_0x2 != current;
 }

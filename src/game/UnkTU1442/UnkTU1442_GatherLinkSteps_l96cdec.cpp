@@ -305,7 +305,7 @@ void fn_710096cdec(char* raw, bool backwards) {
             UnkVec2Result widths = fn_71010fb200(reinterpret_cast<UnkComponent_7100286798*>(mover));
             bool stopped = false;
             while (!stopped && fn_710027c460(mesh, cell, side, forward, reinterpret_cast<const CVector2D*>(&widths),
-                                             QueryFlags(ai), &next_cell, &next_side)) {
+                                             QueryFlags(ai), next_cell, next_side)) {
                 UnkNavMeshCell* next = fn_710027a33c(mesh, next_cell);
                 const UnkNavMeshEdge* edge = fn_71002afbe4(next, &next_side);
                 if (IsNear(-edge->field_0x10, normal.x) && IsNear(edge->field_0xc, normal.y) &&

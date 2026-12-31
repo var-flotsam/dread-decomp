@@ -129,7 +129,7 @@ static inline void SkipShortSides_lec0884(UnkWalkState_lec0884* state) {
         f32 min_length = state->walker->min_length;
         while (length < min_length) {
             fn_710027c460(state->mesh, cell, side, !state->walker->reverse, &state->walker->widths,
-                          state->walker->flags, &next_cell, &next_side);
+                          state->walker->flags, next_cell, next_side);
             if ((next_cell == state->walker->start_cell && next_side == state->walker->start_side) || next_cell == 0xffff ||
                 next_side == 0xff)
                 return;

@@ -148,7 +148,7 @@ bool fn_710110a164(UnkLedgeAI_l10a164* self, UnkAIPathCandidates_l10a164* out) {
                                 u16 next_cell = 0xffff;
                                 u8 next_side = 0xff;
                                 fn_710027c460(mesh, key, side, true, reinterpret_cast<const CVector2D*>(&reach),
-                                              fn_7100413fd0(self->source), &next_cell, &next_side);
+                                              fn_7100413fd0(self->source), next_cell, next_side);
                                 if (next_cell == 0xffff || next_side == 0xff)
                                     continue;
                                 const UnkNavMeshEdge* edge = fn_71002afbe4(fn_710027a33c(mesh, next_cell), &next_side);
@@ -161,7 +161,7 @@ bool fn_710110a164(UnkLedgeAI_l10a164* self, UnkAIPathCandidates_l10a164* out) {
                                 u16 next_cell = 0xffff;
                                 u8 next_side = 0xff;
                                 fn_710027c460(mesh, key, side, false, reinterpret_cast<const CVector2D*>(&reach),
-                                              fn_7100413fd0(self->source), &next_cell, &next_side);
+                                              fn_7100413fd0(self->source), next_cell, next_side);
                                 if (next_cell == 0xffff || next_side == 0xff)
                                     continue;
                                 const UnkNavMeshEdge* edge = fn_71002afbe4(fn_710027a33c(mesh, next_cell), &next_side);

@@ -3821,14 +3821,14 @@ address,size,name,name_source,subsystem,status
 0x7100696258,792,CScorpiusAIComponent_MovePoisonousGasAttackToListFront,inferred,game/ai?,O
 0x7100696570,352,fn_7100696570,unknown,game/ai?,O
 0x71006966d0,692,fn_71006966d0,unknown,game/ai?,O
-0x7100696984,452,fn_7100696984,unknown,game/ai?,M
+0x7100696984,452,fn_7100696984,unknown,game/ai?,O
 0x7100696b48,268,fn_7100696b48,unknown,game/ai?,O
 0x7100696c54,276,fn_7100696c54,unknown,game/ai?,O
 0x7100696d68,412,fn_7100696d68,unknown,game/ai?,O
 0x7100696f04,1916,fn_7100696f04,unknown,game/ai?,O
 0x7100697680,312,fn_7100697680,unknown,game/ai?,O
 0x71006977b8,124,fn_71006977b8,unknown,game/ai?,O
-0x7100697834,248,fn_7100697834,unknown,game/ai?,M
+0x7100697834,248,fn_7100697834,unknown,game/ai?,O
 0x710069792c,48,fn_710069792c,unknown,game/ai?,O
 0x710069795c,4,fn_710069795c,unknown,game/ai?,O
 0x7100697960,8,fn_7100697960,unknown,game/ai?,O

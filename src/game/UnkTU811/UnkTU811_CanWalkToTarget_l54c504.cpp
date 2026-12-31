@@ -230,7 +230,7 @@ static inline UnkWalkEnd_l54c504 WalkSides(UnkNavMesh* mesh, const UnkNavMeshHit
         const CVector2D& corner = forward ? next.end : next.start;
         u16 next_cell = 0xffff;
         u8 next_side = 0xff;
-        if (!fn_710027c460(mesh, at_cell, at_side, forward, &widths, flags, &next_cell, &next_side))
+        if (!fn_710027c460(mesh, at_cell, at_side, forward, &widths, flags, next_cell, next_side))
             break;
         cell = UnkNavMeshCellAt(mesh, next_cell);
         edge = cell->Edge(next_side);

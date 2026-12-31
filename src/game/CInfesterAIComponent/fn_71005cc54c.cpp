@@ -126,7 +126,7 @@ bool fn_71005cc54c(UnkInfesterAI_l5c6b28* self, bool forward, UnkShotLimits_l5c6
         u8 next_side;
         u16 next_cell;
         if (fn_710027c460(manager->navmesh, cell, side, forward,
-                          &static_cast<const CVector2D&>(CVector2D{100.0f, 100.0f}), flags, &next_cell, &next_side)) {
+                          &static_cast<const CVector2D&>(CVector2D{100.0f, 100.0f}), flags, next_cell, next_side)) {
             side = next_side;
             cell = next_cell;
             UnkNavMeshSidePair next_ends = fn_71002afe60(fn_710027a33c(manager->navmesh, cell), &side);

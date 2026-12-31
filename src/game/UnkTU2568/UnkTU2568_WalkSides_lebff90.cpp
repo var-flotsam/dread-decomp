@@ -251,8 +251,8 @@ u32 fn_7100ebff90(UnkNavMeshManager* self, const UnkPathSearch_l0fb43c& search) 
                             continue;
                         u16 door_cell = 0xffff;
                         u8 door_side = 0xff;
-                        fn_710027c460(mesh, cell, side, walk->forward, &walk->widths, walk->layer, &door_cell,
-                                      &door_side);
+                        fn_710027c460(mesh, cell, side, walk->forward, &walk->widths, walk->layer, door_cell,
+                                      door_side);
                         if (!is_side(door_cell, door_side) ||
                             fn_71002b106c(self->navmesh, door_cell, door_side, walk->cell_flags,
                                           walk->neighbour_flags, &reason) ||
@@ -289,7 +289,7 @@ u32 fn_7100ebff90(UnkNavMeshManager* self, const UnkPathSearch_l0fb43c& search) 
                 }
             }
 
-            fn_710027c460(mesh, cell, side, walk->forward, &walk->widths, walk->layer, &next_cell, &next_side);
+            fn_710027c460(mesh, cell, side, walk->forward, &walk->widths, walk->layer, next_cell, next_side);
             if (is_side(next_cell, next_side)) {
                 UnkNavMeshCell* next = fn_710027a328(mesh, next_cell);
                 if (walk->vertices && walk->vertices->count != 0) {

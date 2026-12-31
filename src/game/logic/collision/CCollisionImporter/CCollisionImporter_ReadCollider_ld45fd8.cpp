@@ -18,9 +18,6 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-struct UnkList_l289ec0;
-struct UnkObj_l289ec0;
-struct UnkNameRef_l289ec0;
 struct UnkShapeOwner;
 
 void fn_7100d462b4(UnkNoArg, UnkShapeOwner* owner, void* stream);
@@ -78,8 +75,7 @@ UnkBlock_7100d45fd8 fn_7100d45fd8(UnkLoader_ld45fd8* self, base::global::CRntFil
         void* owner = self->owner;
         CStrId* lookup = new (lookup_storage) CStrId(name, true);
         collider = reinterpret_cast<UnkCollider_ld45fd8*>(
-            fn_7100289ec0(reinterpret_cast<UnkList_l289ec0*>(manager), owner,
-                          reinterpret_cast<const UnkNameRef_l289ec0*>(lookup)));
+            fn_7100289ec0(manager, owner, lookup));
         lookup->~CStrId();
     }
     u32 kind = 0;

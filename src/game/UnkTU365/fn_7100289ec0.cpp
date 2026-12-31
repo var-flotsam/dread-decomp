@@ -9,45 +9,21 @@
 
 using base::global::CStrId;
 
-struct UnkObj_l289ec0;
-
-struct UnkNameData_l289ec0 {
-    u8 pad_0x0[0x30];
-    u64 index;  // 0x30
-};
-
-struct UnkNameRef_l289ec0 {
-    CStrId name;
-    UnkNameData_l289ec0* Data() const { return *reinterpret_cast<UnkNameData_l289ec0* const*>(&name); }
-};
-
-struct UnkList_l289ec0;
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
-UnkObj_l289ec0* fn_7100289ec0(UnkList_l289ec0* list, void* owner, const UnkNameRef_l289ec0* ref) {
-    UnkManager_7100863a8c* self = reinterpret_cast<UnkManager_7100863a8c*>(list);
+UnkColliderNode* fn_7100289ec0(UnkManager_7100863a8c* self, void* owner, const CStrId* name) {
     UnkColliderNode* obj = static_cast<UnkColliderNode*>(AllocateObject(0x188, self->group_alloc_flags));
     fn_7100d36624(reinterpret_cast<UnkObj_71007e44b8*>(obj));
     if (obj) {
         obj->vf_0x18();
-        UnkColliderGroupLink* node =
-            static_cast<UnkColliderGroupLink*>(self->groups.allocator->Allocate(sizeof(UnkColliderGroupLink), 8,
-                                                                               self->groups.flags));
-        if (node) {
-            node->group = obj;
-            node->next = nullptr;
-            if (self->groups.count == 0) {
-                self->groups.head = node;
-                self->groups.tail = node;
-            } else {
-                self->groups.tail->next = node;
-                node->next = nullptr;
-                self->groups.tail = node;
-            }
-            ++self->groups.count;
+        void* mem = self->groups.allocator->Allocate(sizeof(UnkColliderGroupLink), 8, self->groups.flags);
+        if (mem) {
+            UnkColliderGroupLink* link = static_cast<UnkColliderGroupLink*>(mem);
+            link->group = obj;
+            link->next = nullptr;
+            self->groups.PushBack(link);
         }
     }
     obj->owner = owner;
-    obj->name = ref->name;
-    obj->name_key = ref->Data()->index;
-    return reinterpret_cast<UnkObj_l289ec0*>(obj);
+    obj->name = *name;
+    obj->name_key = name->data->string.key;
+    return obj;
 }

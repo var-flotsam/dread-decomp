@@ -3421,7 +3421,7 @@ address,size,name,name_source,subsystem,status
 0x710027a314,12,fn_710027a314,unknown,ai/navmesh?,O
 0x710027a320,8,fn_710027a320,unknown,ai/navmesh?,O
 0x710027a328,20,fn_710027a328,unknown,ai/navmesh?,O
-0x710027a33c,204,fn_710027a33c,unknown,ai/navmesh?,m
+0x710027a33c,204,fn_710027a33c,unknown,ai/navmesh?,O
 0x710027a408,8,fn_710027a408,unknown,ai/navmesh?,O
 0x710027a410,12,CNavMesh_GetVertex,inferred,ai/navmesh?,O
 0x710027a41c,468,CNavMesh_FindCellIndexAtPoint,inferred,ai/navmesh?,O
@@ -3436,14 +3436,14 @@ address,size,name,name_source,subsystem,status
 0x710027bbf0,1348,fn_710027bbf0,unknown,ai/navmesh?,O
 0x710027c134,356,fn_710027c134,unknown,ai/navmesh?,m
 0x710027c298,456,fn_710027c298,unknown,ai/navmesh?,O
-0x710027c460,868,fn_710027c460,unknown,ai/navmesh?,m
+0x710027c460,868,fn_710027c460,unknown,ai/navmesh?,O
 0x710027c7c4,260,fn_710027c7c4,unknown,ai/navmesh?,O
-0x710027c8c8,976,fn_710027c8c8,unknown,ai/navmesh?,m
+0x710027c8c8,976,fn_710027c8c8,unknown,ai/navmesh?,O
 0x710027cc98,168,fn_710027cc98,unknown,ai/navmesh?,O
 0x710027cd40,272,fn_710027cd40,unknown,ai/navmesh?,O
 0x710027ce50,688,fn_710027ce50,unknown,ai/navmesh?,m
 0x710027d100,128,fn_710027d100,unknown,ai/navmesh?,O
-0x710027d180,460,fn_710027d180,unknown,ai/navmesh?,M
+0x710027d180,460,fn_710027d180,unknown,ai/navmesh?,O
 0x710027d34c,1148,fn_710027d34c,unknown,ai/navmesh?,O
 0x710027d7c8,652,fn_710027d7c8,unknown,ai/navmesh?,O
 0x710027da54,80,CNavMesh_NotifyCellFlagChanged,inferred,ai/navmesh?,O
@@ -3576,7 +3576,7 @@ address,size,name,name_source,subsystem,status
 0x7100289668,100,fn_7100289668,unknown,ai/navmesh?,O
 0x71002896cc,36,fn_71002896cc,unknown,ai/navmesh?,O
 0x71002896f0,2000,fn_71002896f0,unknown,ai/navmesh?,U
-0x7100289ec0,284,fn_7100289ec0,unknown,ai/navmesh?,m
+0x7100289ec0,284,fn_7100289ec0,unknown,ai/navmesh?,O
 0x7100289fdc,1928,fn_7100289fdc,unknown,ai/navmesh?,O
 0x710028a764,1348,fn_710028a764,unknown,ai/navmesh?,O
 0x710028aca8,220,fn_710028aca8,unknown,ai/navmesh?,O
@@ -3724,8 +3724,8 @@ address,size,name,name_source,subsystem,status
 0x71002ab060,1084,fn_71002ab060,unknown,ai/navmesh?,O
 0x71002ab4a0,844,fn_71002ab4a0,unknown,ai/navmesh?,O
 0x71002ab7f0,1108,fn_71002ab7f0,unknown,ai/navmesh?,O
-0x71002abc50,444,fn_71002abc50,unknown,ai/navmesh?,m
-0x71002abe10,924,fn_71002abe10,unknown,ai/navmesh?,m
+0x71002abc50,444,fn_71002abc50,unknown,ai/navmesh?,O
+0x71002abe10,924,fn_71002abe10,unknown,ai/navmesh?,O
 0x71002ac1b0,324,fn_71002ac1b0,unknown,ai/navmesh?,O
 0x71002ac2f4,20,fn_71002ac2f4,unknown,ai/navmesh?,O
 0x71002ac308,52,fn_71002ac308,unknown,ai/navmesh?,O

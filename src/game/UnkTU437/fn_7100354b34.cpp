@@ -5,6 +5,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAimComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "base/UnkCountedArray.h"
 #include "types.h"
 
 using base::reflection::CClass;
@@ -30,10 +31,10 @@ struct UnkColliderHit {
     UnkColliderRef_l354b34* collider;  // 0x10
 };
 
-struct __attribute__((packed)) UnkClassList {
-    u32 count;
-    const CClass* classes[1];
+struct UnkClassEntry {
+    const CClass* type;
 };
+using UnkClassList = base::UnkCountedArray<UnkClassEntry, 1>;
 
 struct UnkAimFilter {
     u8 pad_0x0[0x10];
@@ -45,7 +46,6 @@ static inline UnkColliderHit* HitOf(const UnkAimTarget* target) {
     return static_cast<UnkColliderHit*>(target->slot.ptr);
 }
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_7100354b34(UnkAimFilter* self, const UnkAimTarget* target) {
     if (!HitOf(target))
         return true;
@@ -60,15 +60,15 @@ bool fn_7100354b34(UnkAimFilter* self, const UnkAimTarget* target) {
     UnkColliderOwner* owner = component->owner;
     if (!owner)
         return true;
-    UnkClassList* list = self->ignored;
     UnkAnimationComponent* animation = owner->animation;
-    u32 count = list->count;
-    const CClass* const* it = list->classes;
-    if (count == 0 || !animation)
+    UnkClassList* list = self->ignored;
+    UnkClassEntry* it = list->begin();
+    UnkClassEntry* end = list->end();
+    if (list->count == 0)
         return true;
-    for (const CClass* const* end = it + count; it != end; ++it) {
-        if (fn_710117b348(animation, *it))
+    do {
+        if (animation && fn_710117b348(animation, it->type))
             return false;
-    }
+    } while (++it != end);
     return true;
 }

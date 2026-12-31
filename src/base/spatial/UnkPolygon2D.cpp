@@ -23,6 +23,34 @@ using base::math::CVector2D;
 
 struct UnkSegment2D_71001262e0;  // a segment's two points (src/game/malloc/fn_71001262e0.cpp)
 
+// A point that is copied word by word.
+struct Point_7100117ba0 {
+    f32 x;
+    f32 y;
+
+    Point_7100117ba0(f32 x, f32 y) : x(x), y(y) {}
+    Point_7100117ba0(const Point_7100117ba0& o) { *this = o; }
+    Point_7100117ba0& operator=(const Point_7100117ba0& o) {
+        reinterpret_cast<u32&>(x) = reinterpret_cast<const u32&>(o.x);
+        reinterpret_cast<u32&>(y) = reinterpret_cast<const u32&>(o.y);
+        return *this;
+    }
+};
+
+// The edge from vertex i to the next one (the first after the last).
+static inline UnkSegment2D EdgeAt(const UnkPolygon2D* polygon, u32 i) {
+    const CVector2D& start = polygon->vertices[i].pos;
+    const CVector2D& end = polygon->count - 1 == i ? polygon->vertices[0].pos : polygon->vertices[i + 1].pos;
+    return UnkSegment2D(start, end);
+}
+
+// Whether edge `i` closes a closed polygon while the first edge is the one kept.
+static inline bool IsClosingEdge(const UnkPolygon2D* polygon, u32 i, const s32* edge) {
+    if (polygon->closed && (i == polygon->count - 1) & (*edge == 0))
+        return true;
+    return false;
+}
+
 static inline u32 EdgeCount(const UnkPolygon2D* p) {
     return p->count - (!p->closed & (p->count != 0));
 }
@@ -32,10 +60,8 @@ static inline u32 EdgeCount(const UnkPolygon2D* p) {
 // out parameter but the index optional). An edge as near as the one kept (within 0.001) replaces it
 // when `flag` differs from whether it is the closing edge of a closed polygon with the first edge
 // kept so far.
-// NON_MATCHING(minor): register allocation and layout: the original also keeps the best point in
-// two integer registers (and spills the t, closest and distance pointers instead), our vertex
-// offset counts the edge's end instead of its start, and the loops' blocks are placed in another
-// order.
+// NON_MATCHING(minor): the edge's index and the next one are in x21 and x20 in the other order; proved equivalent by
+// tools/equiv_test.py.
 void fn_7100117ba0(const UnkPolygon2D* polygon, const CVector2D* point, s32* edge, f32* t, CVector2D* closest,
                    f32* distance, bool flag, UnkPointFilter filter, UnkEdgeVisitor visit) {
     *edge = -1;
@@ -47,10 +73,9 @@ void fn_7100117ba0(const UnkPolygon2D* polygon, const CVector2D* point, s32* edg
     best.end.y = 0.0f;
     best.field_0x10 = -1.0f;
     f32 best_distance = 3.4028235e38f;
-    CVector2D best_point = {0.0f, 0.0f};
-    for (u64 i = 0; i < EdgeCount(polygon); ++i) {
-        const UnkPolygonVertex* v = &polygon->vertices[i];
-        UnkSegment2D seg(v->pos, (i == polygon->count - 1 ? polygon->vertices : v + 1)->pos);
+    Point_7100117ba0 best_point(0.0f, 0.0f);
+    for (u32 i = 0; i < EdgeCount(polygon); ++i) {
+        UnkSegment2D seg = EdgeAt(polygon, i);
         if (visit)
             visit(i, seg);
         CVector2D c = {0.0f, 0.0f};
@@ -58,23 +83,22 @@ void fn_7100117ba0(const UnkPolygon2D* polygon, const CVector2D* point, s32* edg
         if (d <= best_distance && (!filter || filter(c))) {
             if (d < best_distance ||
                 (d + 0.001f >= best_distance && d - 0.001f <= best_distance &&
-                 flag != (polygon->closed && i == polygon->count - 1 && *edge == 0))) {
+                 flag != IsClosingEdge(polygon, i, edge))) {
                 *edge = i;
                 fn_7100125b44(&best, &seg);
-                best_point = c;
+                best_point = reinterpret_cast<const Point_7100117ba0&>(c);
                 best_distance = d;
             }
         }
     }
     if (*edge != -1) {
         if (closest)
-            *closest = best_point;
+            *reinterpret_cast<Point_7100117ba0*>(closest) = best_point;
         f32 length = fn_7100125fbc(&best);
         f32 r;
         if (length > 1.1920929e-07f) {
-            f32 dx = best_point.x - best.start.x;
-            f32 dy = best_point.y - best.start.y;
-            r = sqrtf(dx * dx + dy * dy) / length;
+            const Point_7100117ba0 along(best_point.x - best.start.x, best_point.y - best.start.y);
+            r = sqrtf(along.x * along.x + along.y * along.y) / length;
         } else {
             r = 0.0f;
         }

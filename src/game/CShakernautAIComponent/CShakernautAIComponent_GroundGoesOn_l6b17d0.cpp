@@ -150,7 +150,7 @@ bool fn_71006b17d0(UnkShakernautAI_l6ae480* self, bool forward, const CVector2D*
 
         u32 flags = fn_7100413fd0(reinterpret_cast<UnkSource_7100286798*>(AsAICharClass(self->owner->ai->char_class)));
         if (fn_710027c460(manager->navmesh, cell, side, forward,
-                          &static_cast<const CVector2D&>(CVector2D{100.0f, 100.0f}), flags, &next_cell, &next_side)) {
+                          &static_cast<const CVector2D&>(CVector2D{100.0f, 100.0f}), flags, next_cell, next_side)) {
             side = next_side;
             cell = next_cell;
             UnkNavMeshSidePair next_ends = fn_71002afe60(fn_710027a33c(manager->navmesh, cell), &side);

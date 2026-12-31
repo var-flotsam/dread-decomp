@@ -311,7 +311,7 @@ inline bool FindSide(UnkNavMesh* mesh, u16 cell, const u8& side, f32 fraction, b
             widths = CVector2D{45.0f, 45.0f};
         u16 next_cell = 0xffff;
         u8 next_side = 0xff;
-        if (!fn_710027c460(mesh, cell, current, forward, &widths, flags, &next_cell, &next_side))
+        if (!fn_710027c460(mesh, cell, current, forward, &widths, flags, next_cell, next_side))
             break;
         at = CellAt(mesh, next_cell);
         edge = fn_71002afbe4(at, &next_side);

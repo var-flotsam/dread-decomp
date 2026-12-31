@@ -232,7 +232,7 @@ bool fn_71005cbe00(UnkInfesterAI_ovb0130* component, u32 direction, ReflectedObj
         u8 next_side;
         u16 next_cell;
         if (fn_710027c460(mesh, cell, side, direction == 1, &static_cast<const CVector2D&>(CVector2D{50.0f, 50.0f}), flags,
-                          &next_cell, &next_side)) {
+                          next_cell, next_side)) {
             cell = next_cell;
             side = next_side;
             UnkNavMeshSidePair next_ends = fn_71002afe60(fn_710027a33c(mesh, cell), &side);

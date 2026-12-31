@@ -158,7 +158,7 @@ void fn_71009f6750(UnkShockWavePoolStart_l9f6110* pool, const CVector2D* point, 
         u8 next_side;
         u16 next_cell;
         if (fn_710027c460(mesh, front_cell, front_side, true, &static_cast<const CVector2D&>(CVector2D{100.0f, 100.0f}),
-                          0, &next_cell, &next_side)) {
+                          0, next_cell, next_side)) {
             front_cell = next_cell;
             front_side = next_side;
             UnkNavMeshSidePair next_ends = fn_71002afe60(fn_710027a328(mesh, front_cell), &front_side);
@@ -195,7 +195,7 @@ void fn_71009f6750(UnkShockWavePoolStart_l9f6110* pool, const CVector2D* point, 
         u8 next_side;
         u16 next_cell;
         if (fn_710027c460(mesh, cell, back_side, false, &static_cast<const CVector2D&>(CVector2D{100.0f, 100.0f}),
-                          0, &next_cell, &next_side)) {
+                          0, next_cell, next_side)) {
             cell = next_cell;
             back_side = next_side;
             UnkNavMeshSidePair next_ends = fn_71002afe60(fn_710027a328(mesh, cell), &back_side);

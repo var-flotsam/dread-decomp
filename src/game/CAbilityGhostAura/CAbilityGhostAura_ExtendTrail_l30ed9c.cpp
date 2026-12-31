@@ -473,7 +473,7 @@ static inline UnkGhostAuraWalkEnd_l311210 WalkSides(UnkNavMesh* mesh, const UnkN
         u16 next_cell = 0xffff;
         u8 next_side = 0xff;
         UnkNavMeshSideSegment next;
-        if (!fn_710027c460(mesh, at_cell, at_side, forward, &widths, flags, &next_cell, &next_side))
+        if (!fn_710027c460(mesh, at_cell, at_side, forward, &widths, flags, next_cell, next_side))
             break;
         const CVector2D& corner = forward ? next.end : next.start;
         cell = CellAt(mesh, next_cell);

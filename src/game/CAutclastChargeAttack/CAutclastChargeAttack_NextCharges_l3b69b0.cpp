@@ -147,7 +147,7 @@ static inline void AdvanceSide(UnkChargeAttack_l3b69b0* self, u32 i, f32 distanc
             }
             if (!fn_710027c460(self->mesh, self->cells[i], self->sides[i], i == 1,
                                                    &static_cast<const CVector2D&>(CVector2D{distance, width}), flags,
-                                                   &next_cell, &next_side)) {
+                                                   next_cell, next_side)) {
                 self->active[i] = false;
                 return;
             }

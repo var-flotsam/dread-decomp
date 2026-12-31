@@ -400,7 +400,7 @@ address,size,name,name_source,subsystem,status
 0x7100110c54,84,fn_7100110c54,unknown,engine/base?,O
 0x7100110ca8,44,fn_7100110ca8,unknown,engine/base?,O
 0x7100110cd4,228,fn_7100110cd4,unknown,engine/base?,O
-0x7100110db8,168,fn_7100110db8,unknown,engine/base?,m
+0x7100110db8,168,fn_7100110db8,unknown,engine/base?,O
 0x7100110e60,520,fn_7100110e60,unknown,engine/base?,O
 0x7100111068,388,base::spatial::CEditorSegment::refl_InitClass,reflection,engine/base,O
 0x71001111ec,380,fn_71001111ec,unknown,engine/base?,O
@@ -761,7 +761,7 @@ address,size,name,name_source,subsystem,status
 0x710011e718,200,base::reflection::KeyElementValue<base::global::CRntVector<base::spatial::CPolygon2D>>::refl_CopyAssign,reflection,engine/reflection,O
 0x710011e7e0,48,base::reflection::KeyElementValue<base::global::CRntVector<base::spatial::CPolygon2D>>::refl_MoveAssign,reflection,engine/reflection,O
 0x710011e810,272,fn_710011e810,unknown,engine/reflection?,O
-0x710011e920,248,fn_710011e920,unknown,engine/reflection?,M
+0x710011e920,248,fn_710011e920,unknown,engine/reflection?,O
 0x710011ea18,80,fn_710011ea18,unknown,engine/reflection?,O
 0x710011ea68,56,fn_710011ea68,unknown,engine/reflection?,O
 0x710011eaa0,12,base::reflection::ConstKeyElementValue<base::global::CRntVector<base::spatial::CPolygon2D>>::refl_Equals,reflection,engine/reflection,O

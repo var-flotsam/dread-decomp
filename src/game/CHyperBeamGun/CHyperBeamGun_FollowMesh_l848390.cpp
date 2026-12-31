@@ -187,7 +187,7 @@ static inline UnkBeamMeshCursor_l848390 WalkMesh_l848390(UnkNavMesh* mesh, const
                 u8 next_side = 0xff;
                 UnkNavMeshSideSegment next;
                 if (!fn_710027c460(mesh, current_cell, current_side, direction != kTowardsStart_l848390, &widths,
-                                   flags, &next_cell, &next_side))
+                                   flags, next_cell, next_side))
                     break;
                 const CVector2D& corner = direction ? next.end : next.start;
                 cell = MeshCell_l848390(mesh, next_cell);

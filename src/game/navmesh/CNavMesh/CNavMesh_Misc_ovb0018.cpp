@@ -176,7 +176,7 @@ bool fn_710027cc98(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVec
                    u16* out_cell, u8* out_side) {
     u16 found_cell = 0xffff;
     u8 found_side = 0xff;
-    if (!fn_710027c460(self, cell, side, forward, widths, flags, &found_cell, &found_side))
+    if (!fn_710027c460(self, cell, side, forward, widths, flags, found_cell, found_side))
         return false;
     u16 c = found_cell;
     auto* mesh = reinterpret_cast<UnkNavMeshCellsCc98*>(self);

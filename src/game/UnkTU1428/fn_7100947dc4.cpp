@@ -3,6 +3,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
+#include "base/math/Vector3.h"
 #include "game/CFXComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU101.h"
@@ -18,20 +20,17 @@ struct UnkBallHash_l947dc4 {
     u64 hash;
 };
 
-struct __attribute__((packed)) UnkBallMovement_l947dc4 {
+struct UnkBallMovement_l947dc4 {
     u8 pad_0x0[0x30];
     UnkActor* owner;
     u8 pad_0x38[0x8];
-    u64 field_0x40;
-    u32 field_0x48;
+    base::math::Vector3 field_0x40;
     u8 pad_0x4c[0x30];
     u32 field_0x7c;
     u8 pad_0x80[0x8c];
-    u64 field_0x10c;
-    u32 field_0x114;
+    base::math::Vector3 field_0x10c;
     u8 pad_0x118[0x5d0];
-    u64 field_0x6e8;
-    u32 field_0x6f0;
+    base::math::Vector3 field_0x6e8;
     u8 pad_0x6f4[0x1b94];
     s32 field_0x2288;
     u8 pad_0x228c[0xb4];
@@ -41,7 +40,7 @@ struct __attribute__((packed)) UnkBallMovement_l947dc4 {
     u8 pad_0x23b1[0x7];
     u32 field_0x23b8;
     u8 pad_0x23bc[0x8];
-    u64 field_0x23c4;
+    base::math::CVector2D field_0x23c4;
     u8 pad_0x23cc[0xa];
     u8 field_0x23d6;
     u8 field_0x23d7;
@@ -50,7 +49,7 @@ struct __attribute__((packed)) UnkBallMovement_l947dc4 {
     u8 field_0x2489;
     u8 field_0x248a;
     u8 pad_0x248b[0x11];
-    u64 field_0x249c[2];
+    base::math::CVector2D field_0x249c[2];
     u8 pad_0x24ac[0x8];
     u32 field_0x24b4;
     u8 pad_0x24b8[0x78];
@@ -71,7 +70,6 @@ struct __attribute__((packed)) UnkBallMovement_l947dc4 {
 struct UnkMoveCopy_b0204;
 struct UnkMoveSource_b0204;
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100947dc4(UnkBallMovement_l947dc4* self, void* arg) {
     fn_710114fe8c(static_cast<UnkWorld*>(self->owner->field_0x280), self->field_0x2588->hash, 0, 0);
     fn_7100d7c48c(self->owner, const_cast<char*>(g_unk_7172739498), 0.0f, 0.0f);
@@ -86,21 +84,18 @@ void fn_7100947dc4(UnkBallMovement_l947dc4* self, void* arg) {
     self->field_0x23b8 = 0;
     self->field_0x2658 = 0;
     self->field_0x23d6 = 1;
-    self->field_0x23c4 = 0;
+    self->field_0x23c4 = {0.0f, 0.0f};
     self->field_0x23d7 = 0;
     self->field_0x23d8 = 0;
     if (self->field_0x2288 != 3)
         self->field_0x7c = 0;
     self->field_0x24b4 = 0;
-    self->field_0x6e8 = 0;
-    self->field_0x6f0 = 0;
-    self->field_0x40 = 0;
-    self->field_0x48 = 0;
-    self->field_0x10c = 0;
-    self->field_0x114 = 0;
-    self->field_0x23c4 = 0;
-    self->field_0x249c[0] = 0;
-    self->field_0x249c[1] = 0;
+    self->field_0x6e8 = base::math::Vector3(0.0f, 0.0f, 0.0f);
+    self->field_0x40 = base::math::Vector3(0.0f, 0.0f, 0.0f);
+    self->field_0x249c[0] = {0.0f, 0.0f};
+    self->field_0x249c[1] = {0.0f, 0.0f};
+    self->field_0x10c = base::math::Vector3(0.0f, 0.0f, 0.0f);
+    self->field_0x23c4 = {0.0f, 0.0f};
     self->field_0x23b0 = 1;
     self->field_0x2489 = 1;
     self->field_0x248a = 1;

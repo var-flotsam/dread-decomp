@@ -189,7 +189,7 @@ void fn_7100283970(UnkNavMeshQueryState* self) {
         u16 next_cell = 0xffff;
         u8 next_side = 0xff;
         fn_710027c460(mesh, start.cell, start.side, true, reinterpret_cast<const CVector2D*>(&size), self->cell_flags,
-                      &next_cell, &next_side);
+                      next_cell, next_side);
         if (u32 result = 0; fn_71002847a4(self, next_cell, next_side, node->Node(), nullptr, &result)) {
             UnkNavNode_l283970* next = NewNode_l283970(self);
             next->Init(self->mesh, next_cell, next_side, 2, reinterpret_cast<const UnkNavPathPoint&>(segment.end));
@@ -198,7 +198,7 @@ void fn_7100283970(UnkNavMeshQueryState* self) {
         u16 previous_cell = 0xffff;
         u8 previous_side = 0xff;
         fn_710027c460(mesh, start.cell, start.side, false, reinterpret_cast<const CVector2D*>(&size), self->cell_flags,
-                      &previous_cell, &previous_side);
+                      previous_cell, previous_side);
         if (u32 result = 0; fn_71002847a4(self, previous_cell, previous_side, node->Node(), nullptr, &result)) {
             UnkNavNode_l283970* next = NewNode_l283970(self);
             next->Init(self->mesh, previous_cell, previous_side, 2, reinterpret_cast<const UnkNavPathPoint&>(segment.start));
