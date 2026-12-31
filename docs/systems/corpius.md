@@ -59,7 +59,7 @@ All **proven** by the reflection (`data/reflection_types.csv`). What an attack l
 
 | What | Mark | Function, file |
 |---|---|---|
-| Every update asks for the next stage. It starts if its preset exists and life is at or below the maximum less the preset's value. That value is `fLife`, or the tunable the preset names if `fLife` is negative; at 0 or less it never starts this way. Which value each stage has is data (unresolved) | proven | `fn_7101103aa8`, `src/game/UnkTU2702/UnkTU2702_Update_l103aa8.cpp`; `fn_71010ffa3c`; `fn_7100576a90`, `src/lifted/lifted_057.cpp` |
+| Every update asks for the next stage. It starts if its preset exists and life is at or below the maximum less the preset's value. That value is `fLife`, or the tunable the preset names if `fLife` is negative; at 0 or less it never starts this way. See the preset fields under Values | proven | `fn_7101103aa8`, `src/game/UnkTU2702/UnkTU2702_Update_l103aa8.cpp`; `fn_71010ffa3c`; `fn_7100576a90`, `src/lifted/lifted_057.cpp` |
 | Stage 1 also ends when the weak point's count is used up and the boss isn't in a grab | proven | `fn_7100696f04`, `OnDamage_l696f04.cpp` |
 | The start stage is 0; `iInitialStage` 1 or 2 forces another | unresolved | `fn_71006927ec`, `fn_71006927ec.cpp` |
 | Entering `STAGE_2` or `STAGE_3` hands the stage's cutscene to the game's manager. Only if it isn't taken, the code goes on at once: title, and camouflage on (`STAGE_2`) or off (`STAGE_3`). After a cutscene the camouflage does the same (draft `fn_7100693a3c`: unresolved) | proven | `fn_7100693150`, `fn_7100693150.cpp` |
@@ -127,6 +127,17 @@ charges.
 | The boss lets a grab start only while Samus's melee component has a target | proven | `fn_71003ad418`, `src/lifted/lifted_03a.cpp`; `fn_710113d25c`, `src/game/CGrabComponent/CGrabComponent_Grab_ovb0057.cpp` |
 | When a grab starts, Samus's shots are aimed at the collider `Mask001` and the count of damage in the grab is 0 | proven | `fn_7100696c54`, `Range_ovb0093.cpp`; called by `fn_710113c304`, `src/game/CGrabComponent/CGrabComponent_Start_l13c304.cpp` |
 | When it ends, unless the boss is dead: `relax`, and it keeps facing the same way | proven | `fn_7100696d68`, `Range_ovb0093.cpp`; `fn_710113b8cc`, `CGrabComponent_End_l13b8cc.cpp` beside it |
+
+For tail defence, select the unprefixed `attack_defensivespikeballprick` in the boss's 2.1.0 `scorpius.bmsas`.
+Read `sMeleeAction` on each `CCharClassOverrideSamusMeleeActionTrack`. Multiply both stored bounds by 0.1
+(`fn_710006afd4`, `src/base/global/timeline/CTrack/CTrack_ReadFields_l06afd4.cpp`). The action query uses
+animation frames (`fn_7100c979a8`, `src/lifted/lifted_0c9.cpp`). Neither endpoint is the action's final frame,
+so the end is excluded (`fn_710006bb80`, `src/game/nn/time/time_Timeline_ovb0044.cpp`).
+
+- *Observed (data)*, `meleefloorslideearlyfail` on animation frames [0, 7).
+- *Observed (data)*, `meleefloorslidescorpius` on animation frames [7, 14).
+
+These intervals select Samus's melee action during the attack. The grab input window remains **unresolved**.
 
 **A hit by the boss** is something else: when an attack hits Samus during `CCharClassScorpiusAllowAttackSuccessTrack`,
 it goes on with its success action: `attack_dragspikeball_success` (`fn_7100687e1c`, L68), or for the stab
@@ -213,15 +224,27 @@ The **defaults** come from `src/reflection/`. To check an *observed (data)* valu
 find the tunable class in the first column and read the named field.
 
 The actor's `sLife` names the field that `fn_71008bbc24` looks up in `CCharClassLifeComponent`. This lookup
-applies no difficulty adjustment to `fLifeScorpius`. Whether Corpius selects this field is **unresolved** in code.
+applies no difficulty adjustment to `fLifeScorpius`. In the 2.1.0 boss actor definition
+(`scorpius.bmsad` in the Artaria boss package, excluding the cutscene actor), read LIFE → `sLife`.
+The binding is `fLifeScorpius` (*observed (data)*). The configured initial life is therefore 3800 HP, using the 2.1.0 setting below.
 Damage to the player scales separately (`fn_7101166c6c`, `CPlayerLifeComponent`). Effective HP, weapon damage
 and gameplay timings were not measured.
 
+In the same actor definition, read the AI component's own `tPresets` by `sId`, outside the individual attacks.
+The next-stage test above (`fn_7100576a90`) compares life with maximum life less a positive threshold.
+
+- `STAGE_1` has only its ID (*observed (data)*, 2.1.0). No explicit life threshold was found in that preset.
+- `STAGE_2` has no explicit `fLife`. Its `sLifeTunableVar` names `fLifeScorpiusStage1` (*observed (data)*, 2.1.0).
+  Follow `sLifeTunable` to the life tunables below. The configured amount is a loss from maximum, not remaining HP.
+- `STAGE_3` has only its ID (*observed (data)*, 2.1.0). No explicit life threshold was found there.
+  This leaves the separate weak-point test above.
+
 | From | Field, default and any observation |
 |---|---|
-| `CCharClassLifeComponent::CTunableCharClassLifeComponent` | `fLifeScorpius` defaults to 4000 HP. The configured value *observed (data)* in 2.1.0 is 3800 HP. This alone cannot establish the boss's starting HP. |
+| `CCharClassLifeComponent::CTunableCharClassLifeComponent` | `fLifeScorpius` defaults to 4000 HP. The configured value *observed (data)* in 2.1.0 is 3800 HP. Effective gameplay HP remains unmeasured. |
 | `CTunableCharClassLifeComponent` | `fLifeScorpiusTailPhase3` defaults to 400 damage points. The reset value *observed (data)* in 2.1.0 is 600 damage points. `fn_7100697ce0` resets the weak-point counter when tail defence starts. At startup `fn_71006927ec` reads the separate `fLifeScorpiusTail` field (default 600 damage points). |
-| `CTunableCharClassLifeComponent` | `fLifeScorpiusSpit` 100, `fLifeScorpiusStage1` 1000, `fLifeScorpiusTail` 600 |
+| `CTunableCharClassLifeComponent` | `fLifeScorpiusStage1` defaults to 1000 damage points. The 2.1.0 setting is 1200 damage points (*observed (data)*). |
+| `CTunableCharClassLifeComponent` | `fLifeScorpiusSpit` 100, `fLifeScorpiusTail` 600 |
 | `CCharClassAttackComponent::CTunableCharClassAttackComponent`, `fDamageScorpius...` | `DefensiveSpikeBallPrick`, `DragSpikeBall`, `PoisonousGas`, `PoisonousSpit`, `TailSmash`, `Whiplash` 50, `SpikeBallPrick` 100 |
 | `CTunableCharClassScorpiusAIComponent` | `fStartRegenerationWallDistance` defaults to 850 game units. The threshold *observed (data)* in 2.1.0 is 550 game units. `fn_710068d3b8` checks whether the distance to the end of the path is at or below it before the regeneration turn. |
 | `CTunableCharClassScorpiusAIComponent` | `fDamageToChangeHeadPos` defaults to 200 damage points. The threshold *observed (data)* in 2.1.0 is 75 damage points. Once the weapon check passes, `fn_7100696f04` adds mask damage to the count. The base class can still refuse the hit afterwards. `fn_7100696570` checks the count as one condition for moving the head. |
@@ -236,7 +259,10 @@ and gameplay timings were not measured.
 
 ## Unresolved
 
-- What each stage's preset asks for, which attack is chosen, which item is given, which other tunables are replaced, when a
+- No counter duration in frames could be established from the left and right `grabdossamusscorpius` actions
+  in the 2.1.0 boss and Samus `.bmsas` track lists. Samus's `CCharClassIgnoreMeleeTrack` does not identify
+  the interval in which the grab can start (see the target check in `fn_710113d25c`).
+- Which attack is chosen, which item is given, which other tunables are replaced, when a
   hitbox, counter window or warning starts and how long it lasts: in the data files.
 - `CCharClassScorpiusSpikeBallPrickFailEvent` starts a clock (+0x14cfc, `fn_7100bcf29c`, `src/lifted/lifted_0bc.cpp`),
   and the damage in all grabs is counted at +0x14ccc; nothing that reads either was found.
