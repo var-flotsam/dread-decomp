@@ -23,20 +23,23 @@ void fn_71002121b8(UnkBounds_l2121b8* self, const Vector3* scale) {
     Vector3 center = self->GetCenter();
     Vector3 min = self->GetMin();
     Vector3 max = self->GetMax();
-    f32 center_x = center.x;
-    f32 center_y = center.y;
-    f32 center_z = center.z;
-    // Each corner's offset from the centre, scaled.
-    Vector3 to_min(min.x - center_x, min.y - center_y, min.z - center_z);
-    Vector3 to_max(max.x - center_x, max.y - center_y, max.z - center_z);
-    to_min = Vector3(to_min.x * scale->x, to_min.y * scale->y, to_min.z * scale->z);
-    min.z = center_z + to_min.z;
-    to_max = Vector3(to_max.x * scale->x, to_max.y * scale->y, to_max.z * scale->z);
-    min.x = center_x + to_min.x;
-    min.y = center_y + to_min.y;
-    max.x = center_x + to_max.x;
-    max.y = center_y + to_max.y;
-    max.z = center_z + to_max.z;
+    const f32 center_x = center.x;
+    const f32 to_min_x = min.x - center_x;
+    const f32 to_min_z = min.z - center.z;
+    const f32 max_x = max.x;
+    const f32 to_max_y = max.y - center.y;
+    const f32 to_max_z = max.z - center.z;
+    const f32 scaled_min_y = (min.y - center.y) * scale->y;
+    const f32 scaled_min_z = to_min_z * scale->z;
+    const f32 scaled_max_x = (max_x - center_x) * scale->x;
+    const f32 scaled_max_y = to_max_y * scale->y;
+    const f32 scaled_max_z = to_max_z * scale->z;
+    min.x = center_x + to_min_x * scale->x;
+    min.y = center.y + scaled_min_y;
+    min.z = center.z + scaled_min_z;
+    max.x = center_x + scaled_max_x;
+    max.y = center.y + scaled_max_y;
+    max.z = center.z + scaled_max_z;
     self->SetMax(max);
     self->SetMin(min);
 }

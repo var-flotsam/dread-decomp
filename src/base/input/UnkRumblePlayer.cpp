@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/input/UnkHidVibration.h"
 #include "base/input/UnkRumbleModulations.h"
+#include "base/math/CVector.h"
 #include "types.h"
 
 #ifdef NNSDK
@@ -34,12 +35,14 @@ struct UnkRumblePlayer : nn::hid::VibrationPlayer {
     f32 to;              // 0x168
     f32 duration;        // 0x16c
     f32 elapsed;         // 0x170
-    u8 pad_0x174[0xc];
+    base::math::CVector3D source;  // 0x174, where the rumble comes from
     f32 balance;         // 0x180, the share of the second connection
     f32 gain;            // 0x184
     f32 current;         // 0x188, the strength the modulations were last built from
     f32 frequency;       // 0x18c
-    u8 pad_0x190[0xc];
+    u8 pad_0x190[0x4];
+    f32 inner_radius;    // 0x194, all of the rumble reaches a listener inside it
+    f32 outer_radius;    // 0x198, and none of it one past this one
     s32 position;        // 0x19c
     bool play_pending;   // 0x1a0
     bool stop_on_target; // 0x1a1, finish when the fade reaches its target

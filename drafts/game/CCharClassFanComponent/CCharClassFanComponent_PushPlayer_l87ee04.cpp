@@ -94,16 +94,20 @@ void fn_710087ee04(UnkFanComponent_l87ee04* self) {
 
     const CVector3D position = Position_l87ee04(player);
     const CVector3D centre = Position_l87ee04(self->owner);
-    const f32 max_sq = self->max_distance * self->max_distance;
-    const f32 outer_sq = self->outer_radius * self->outer_radius;
-    const f32 inner_sq = self->inner_radius * self->inner_radius;
+    const f32 outer_radius = self->outer_radius;
+    const f32 outer_sq = outer_radius * outer_radius;
+    const CVector3D& axis = self->axis;
     const CVector3D diff = position - centre;
-    // How far along the axis the player is, squared.
-    const f32 along_sq = LengthSq(Along_l87ee04(diff, self->axis));
-    const f32 near = along_sq / max_sq;
-    const f32 far = (along_sq - inner_sq) / (outer_sq - inner_sq);
-    const f32 near_speed = Ramp_l87ee04(near, 2100.0f, 1400.0f);
-    const f32 far_speed = (player->field_0x210 ? 840.0f : 1400.0f) * Rest_l87ee04(far);
-    const f32 speed = along_sq <= max_sq ? near_speed : far_speed;
+    const CVector3D along = axis * (Dot(diff, axis) / LengthSq(axis));
+    const f32 max_sq = self->max_distance * self->max_distance;
+    const f32 inner_sq = self->inner_radius * self->inner_radius;
+    const f32 beyond = LengthSq(along) - inner_sq;
+    const f32 width = outer_sq - inner_sq;
+    const f32 near_speed = Ramp_l87ee04(LengthSq(along) / max_sq, 2100.0f, 1400.0f);
+    const f32 base = player->field_0x210 ? 840.0f : 1400.0f;
+    const f32 far = beyond / width;
+    const f32 rest = Rest_l87ee04(far);
+    const f32 far_speed = base * rest;
+    const f32 speed = LengthSq(along) <= max_sq ? near_speed : far_speed;
     fn_7100f0e478(g_unk_7101d47310->field_0x38, speed * Sign_l87ee04(self->axis.x));
 }

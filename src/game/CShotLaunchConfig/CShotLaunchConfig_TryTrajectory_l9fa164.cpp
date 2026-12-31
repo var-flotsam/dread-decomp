@@ -113,9 +113,9 @@ inline Vector3 operator-(const Vector3& a, const Vector3& b) {
     return Vector3(a.x - b.x, a.y - b.y, a.z - b.z);
 }
 
-bool fn_71009fa164(const CShotLaunchConfig* self, const Vector3* angles, const Vector3* origin, const Vector3* target,
-                   bool must_hit_player, bool checks_radius, UnkLaunchHit_l9fa164* out_hit, bool,
-                   f32 angle, f32 speed, f32 gravity, f32 radius, f32 max_rise) {
+bool fn_71009fa164(const CShotLaunchConfig* self, const Vector3* angles, f32 angle, f32 speed, f32 gravity,
+                   const Vector3* origin, const Vector3* target, bool must_hit_player, bool checks_radius, f32 radius,
+                   f32 max_rise, UnkLaunchHit_l9fa164* out_hit, bool) {
     CollisionHit* hit = reinterpret_cast<CollisionHit*>(out_hit);
     UnkHit_ld5b268* swept_hit = reinterpret_cast<UnkHit_ld5b268*>(out_hit);
     ResetRef(&hit->object);
