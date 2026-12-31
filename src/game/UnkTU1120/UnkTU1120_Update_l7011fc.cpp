@@ -31,8 +31,8 @@ struct UnkPathQuery_l7011fc {
 };
 static_assert(sizeof(UnkPathQuery_l7011fc) == 0x38040, "layout");
 
-struct UnkGotoPath_l702298;
-void fn_71007077c8(UnkGotoPath_l702298* query, f32 dt, f32 scale, f32 speed, bool flag, bool update);
+struct UnkFollower_l7077c8;
+void fn_71007077c8(UnkFollower_l7077c8* query, f32 dt, f32 scale, f32 speed, bool flag, bool update);
 
 // A position in the plane.
 struct UnkPlanePos_l7011fc {
@@ -194,6 +194,6 @@ void fn_71007011fc(UnkUnit1120Object_l7011fc* self, f32 dt) {
         fn_710070699c(reinterpret_cast<UnkSelf_np41*>(&self->query), &self->target);
         self->query.span.from = self->span.from;
         self->query.span.to = self->span.to;
-        fn_71007077c8(reinterpret_cast<UnkGotoPath_l702298*>(&self->query), dt, scale, speed, flag != 0, true);
+        fn_71007077c8(reinterpret_cast<UnkFollower_l7077c8*>(&self->query), dt, scale, speed, flag != 0, true);
     } while (self->query.arrived && Step_l7011fc(self, points, frames));
 }

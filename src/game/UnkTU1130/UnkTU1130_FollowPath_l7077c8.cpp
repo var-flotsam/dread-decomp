@@ -21,17 +21,17 @@ bool fn_71002adec8(char* path);  // whether the path is usable
 void fn_71002addd4(void* self);
 
 // A path point payload built and destroyed in place.
-struct alignas(8) UnkPathPoint {
+struct alignas(8) UnkPathPoint_l7077c8 {
     u8 pad_0x0[0x4c];
     u8 field_0x4c;
     u8 pad_0x4d[0x100 - 0x4d];
 
-    UnkPathPoint() { fn_71002b57bc(Obj()); }
-    ~UnkPathPoint() { fn_71002b6094(Obj()); }
+    UnkPathPoint_l7077c8() { fn_71002b57bc(Obj()); }
+    ~UnkPathPoint_l7077c8() { fn_71002b6094(Obj()); }
     UnkObject_0x100* Obj() { return reinterpret_cast<UnkObject_0x100*>(this); }
 };
 
-struct UnkFollowEvent {
+struct UnkFollowEvent_l7077c8 {
     u8 pad_0x0[0xd0];
     UnkObject_0x100 target;  // +0xd0
     u8 has_target;           // +0x1d0
@@ -39,46 +39,46 @@ struct UnkFollowEvent {
     u8 field_0x203;
 };
 
-struct UnkFollowMovement {
+struct UnkFollowMovement_l7077c8 {
     u8 pad_0x0[0x17a0];
-    UnkFollowEvent event;  // +0x17a0
+    UnkFollowEvent_l7077c8 event;  // +0x17a0
 
     // The event the actor moves by, when it is in that mode.
-    UnkFollowEvent* Event() { return fn_71010cc3a4(this) == 4 ? &event : nullptr; }
+    UnkFollowEvent_l7077c8* Event() { return fn_71010cc3a4(this) == 4 ? &event : nullptr; }
 };
 
-struct UnkSpeedSource;
-struct UnkFollowOwner;
-struct UnkSpeedSourceVtbl {
+struct UnkSpeedSource_l7077c8;
+struct UnkFollowOwner_l7077c8;
+struct UnkSpeedSourceVtbl_l7077c8 {
     void* slots[0x16];
-    f32 (*GetSpeed)(UnkSpeedSource* self, UnkFollowOwner* owner);  // +0xb0
+    f32 (*GetSpeed)(UnkSpeedSource_l7077c8* self, UnkFollowOwner_l7077c8* owner);  // +0xb0
 };
-struct UnkSpeedSource {
-    const UnkSpeedSourceVtbl* vtable;
+struct UnkSpeedSource_l7077c8 {
+    const UnkSpeedSourceVtbl_l7077c8* vtable;
 };
 
-struct UnkSpeedOwner {
+struct UnkSpeedOwner_l7077c8 {
     u8 pad_0x0[0x1610];
-    UnkSpeedSource* source;  // +0x1610
+    UnkSpeedSource_l7077c8* source;  // +0x1610
 };
 
-struct UnkFollowOwner {
+struct UnkFollowOwner_l7077c8 {
     u8 pad_0x0[0x218];
-    UnkFollowMovement* movement;       // +0x218
+    UnkFollowMovement_l7077c8* movement;       // +0x218
     UnkAnimationComponent* animation;  // +0x220
     u8 pad_0x228[0x18];
-    UnkSpeedOwner* speed;  // +0x240
+    UnkSpeedOwner_l7077c8* speed;  // +0x240
 };
 
 // The nodes sit 4 bytes past an 8-byte boundary, so their table pointer is only 4-aligned.
-struct UnkPathNode;
-struct UnkPathNodeVtbl {
+struct UnkPathNode_l7077c8;
+struct UnkPathNodeVtbl_l7077c8 {
     void* slots[3];
-    const base::math::Vector3* (*GetPos)(UnkPathNode* self);  // +0x18
+    const base::math::Vector3* (*GetPos)(UnkPathNode_l7077c8* self);  // +0x18
 };
-typedef const UnkPathNodeVtbl* __attribute__((aligned(4))) UnkPathNodeVtblPtr;
+typedef const UnkPathNodeVtbl_l7077c8* __attribute__((aligned(4))) UnkPathNodeVtblPtr;
 
-struct UnkPathNode {
+struct UnkPathNode_l7077c8 {
     UnkPathNodeVtblPtr vtable;
     u8 pad_0x8[0x12];
     s16 cell;  // +0x1a
@@ -86,27 +86,27 @@ struct UnkPathNode {
     s16 next_cell;  // +0x36
     u8 pad_0x38[0x120 - 0x38];
 };
-static_assert(sizeof(UnkPathNode) == 0x120, "UnkPathNode layout");
+static_assert(sizeof(UnkPathNode_l7077c8) == 0x120, "UnkPathNode_l7077c8 layout");
 
-struct UnkPathList;
-struct UnkPathListVtbl {
+struct UnkPathList_l7077c8;
+struct UnkPathListVtbl_l7077c8 {
     void* slots[5];
-    u32 (*Count)(UnkPathList* self);  // +0x28
+    u32 (*Count)(UnkPathList_l7077c8* self);  // +0x28
 };
-struct UnkPathList {
-    const UnkPathListVtbl* vtable;
+struct UnkPathList_l7077c8 {
+    const UnkPathListVtbl_l7077c8* vtable;
     u32 count;
-    UnkPathNode nodes[1];  // +0xc
+    UnkPathNode_l7077c8 nodes[1];  // +0xc
 };
 
-struct UnkFollowPath {
+struct UnkFollowPath_l7077c8 {
     u8 pad_0x0[0x8];
     u8 valid;          // +0x8
     u8 pad_0x9[0x7];
-    UnkPathList list;  // +0x10
+    UnkPathList_l7077c8 list;  // +0x10
 };
 
-struct UnkMover {
+struct UnkMover_l7077c8 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual bool Arrived(f32 dt, f32 limit);
@@ -114,27 +114,27 @@ struct UnkMover {
     u8 pad_0x8[0x20];
 };
 
-struct UnkFollowState {
+struct UnkFollowState_l7077c8 {
     s32 index;        // +0x0
     base::math::Vector3 target;  // +0x4
     f32 speed;        // +0x10
     u8 done;          // +0x14
     u8 pad_0x15[0x13];
-    UnkMover* mover;  // +0x28
+    UnkMover_l7077c8* mover;  // +0x28
 };
 
-struct UnkFollower {
+struct UnkFollower_l7077c8 {
     u8 pad_0x0[0x8];
-    UnkFollowOwner* owner;  // +0x8
+    UnkFollowOwner_l7077c8* owner;  // +0x8
     void* field_0x10;
     base::math::Vector3 pos;  // +0x18
     u8 pad_0x24[0x12ab8 - 0x24];
-    UnkFollowPath path;  // +0x12ab8
-    u8 pad_path[0x25540 - 0x12ab8 - sizeof(UnkFollowPath)];
+    UnkFollowPath_l7077c8 path;  // +0x12ab8
+    u8 pad_path[0x25540 - 0x12ab8 - sizeof(UnkFollowPath_l7077c8)];
     u8 saved_path[0x37fc8 - 0x25540];  // +0x25540
-    UnkFollowState state;  // +0x37fc8
-    UnkMover walker;       // +0x37ff8
-    UnkMover runner;       // +0x38020
+    UnkFollowState_l7077c8 state;  // +0x37fc8
+    UnkMover_l7077c8 walker;       // +0x37ff8
+    UnkMover_l7077c8 runner;       // +0x38020
 
     void ResetPath() {
         if (path.valid)
@@ -143,34 +143,36 @@ struct UnkFollower {
         state.index = -1;
     }
 };
-static_assert(__builtin_offsetof(UnkFollower, path) == 0x12ab8, "UnkFollower layout");
-static_assert(__builtin_offsetof(UnkFollower, state) == 0x37fc8, "UnkFollower layout");
-static_assert(__builtin_offsetof(UnkFollower, runner) == 0x38020, "UnkFollower layout");
+static_assert(__builtin_offsetof(UnkFollower_l7077c8, path) == 0x12ab8, "UnkFollower_l7077c8 layout");
+static_assert(__builtin_offsetof(UnkFollower_l7077c8, state) == 0x37fc8, "UnkFollower_l7077c8 layout");
+static_assert(__builtin_offsetof(UnkFollower_l7077c8, runner) == 0x38020, "UnkFollower_l7077c8 layout");
 
-void fn_7100706b10(UnkFollower* self, bool flag);
-bool fn_71007072a4(UnkFollower* self);
+struct UnkPathPlanner;
+struct UnkPathWalker_l7072a4;
+void fn_7100706b10(UnkPathPlanner* self, bool snap);
+bool fn_71007072a4(UnkPathWalker_l7072a4* self);
 
-void fn_71007077c8(UnkFollower* self, f32 scale, f32 speed, f32 dt, bool step_flag, bool follow) {
+void fn_71007077c8(UnkFollower_l7077c8* self, f32 scale, f32 speed, f32 dt, bool step_flag, bool follow) {
     if (!self->owner || !self->field_0x10)
         return;
-    UnkFollowState& state = self->state;
+    UnkFollowState_l7077c8& state = self->state;
     if (state.done)
         return;
-    UnkFollowMovement* movement = self->owner->movement;
+    UnkFollowMovement_l7077c8* movement = self->owner->movement;
     if (!movement)
         return;
 
-    UnkFollowEvent* event = movement->Event();
+    UnkFollowEvent_l7077c8* event = movement->Event();
     UnkAnimationComponent* animation = self->owner->animation;
 
-    if (event && animation && !event->field_0x203) {
+    if (event && !event->field_0x203 && animation) {
         if (!fn_710117b348(animation, fn_7100c0f988()))
             return;
     }
 
-    UnkFollowOwner* owner = self->owner;
+    UnkFollowOwner_l7077c8* owner = self->owner;
     state.speed = speed;
-    UnkSpeedOwner* speed_owner = owner->speed;
+    UnkSpeedOwner_l7077c8* speed_owner = owner->speed;
     if (speed_owner && speed_owner->source) {
         f32 source_speed = speed_owner->source->vtable->GetSpeed(speed_owner->source, self->owner);
         if (source_speed > 0.0f) {
@@ -191,26 +193,29 @@ void fn_71007077c8(UnkFollower* self, f32 scale, f32 speed, f32 dt, bool step_fl
     }
 
     u32 mover_mode = fn_71010cc3a4(self->owner->movement);
-    UnkMover* mover = &self->walker;
+    UnkMover_l7077c8* mover = &self->walker;
     if (mover_mode == 3)
         mover = &self->runner;
     state.mover = mover;
-    UnkFollowPath* path = &self->path;
+    UnkFollowPath_l7077c8* path = &self->path;
     if (follow) {
         if (!fn_71002adec8(reinterpret_cast<char*>(path)))
-            fn_7100706b10(self, true);
+            fn_7100706b10(reinterpret_cast<UnkPathPlanner*>(self), true);
         if (fn_71002adec8(reinterpret_cast<char*>(path)) && state.index == -1) {
             u32 count = path->list.vtable->Count(&path->list);
             for (u32 i = 0; i != count; i++) {
                 state.index = i;
-                UnkPathNode* node = &path->list.nodes[i];
+                UnkPathNode_l7077c8* node = &path->list.nodes[i];
                 state.target = *node->vtable->GetPos(node);
                 if (node->cell != -1 && node->next_cell != -1)
                     break;
             }
         }
     } else {
-        self->ResetPath();
+        if (path->valid)
+            fn_71002ad420(self->saved_path, path);
+        fn_71002adc8c(path);
+        state.index = -1;
         state.target = self->pos;
     }
 
@@ -219,10 +224,10 @@ void fn_71007077c8(UnkFollower* self, f32 scale, f32 speed, f32 dt, bool step_fl
 
     if (event && !event->field_0x203 && path->valid) {
         UnkNavPathEntries_A2_b69* entries = reinterpret_cast<UnkNavPathEntries_A2_b69*>(&path->list);
-        UnkPathPoint current;
+        UnkPathPoint_l7077c8 current;
         if (event->has_target)
             fn_71002b5c90(current.Obj(), &event->target);
-        UnkPathPoint last;
+        UnkPathPoint_l7077c8 last;
         if (!fn_71002acce0(entries, last.Obj()) ||
             !fn_71002a6f34(reinterpret_cast<const UnkLinkRecord_2a6f34*>(&current),
                            reinterpret_cast<const UnkLinkRecord_2a6f34*>(&last))) {
@@ -240,9 +245,9 @@ void fn_71007077c8(UnkFollower* self, f32 scale, f32 speed, f32 dt, bool step_fl
             if (state.index == (s32)(count - 1)) {
                 state.done = true;
             } else {
-                fn_71007072a4(self);
-                UnkFollowEvent* next = movement->Event();
-                UnkPathPoint current;
+                fn_71007072a4(reinterpret_cast<UnkPathWalker_l7072a4*>(self));
+                UnkFollowEvent_l7077c8* next = movement->Event();
+                UnkPathPoint_l7077c8 current;
                 if (next && next->has_target) {
                     fn_71002b5c90(current.Obj(), &next->target);
                     if (next->has_target && current.field_0x4c)

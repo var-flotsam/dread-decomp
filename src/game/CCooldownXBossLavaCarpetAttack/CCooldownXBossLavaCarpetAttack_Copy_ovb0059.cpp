@@ -197,7 +197,10 @@ struct UnkLavaAttackOutlines_ovb0059 {
     u8 outlines[0x120];  // 0xa0
 };
 
-void fn_71004c51e4(UnkLavaAttackOutlines_ovb0059* self, const base::math::CVector3D* from,
+// The attack as src/game/CCooldownXBossLavaCarpetAttack/CCooldownXBossLavaCarpetAttack_Burn_l4c493c.cpp lays it out.
+struct UnkLavaCarpet_l4c493c;
+
+void fn_71004c51e4(UnkLavaCarpet_l4c493c* carpet, const base::math::CVector3D* from,
                    const base::math::CVector3D* to) {
     UnkLavaOutline_ovb0059 outline;
     base::math::CVector2D flat_from;
@@ -208,5 +211,6 @@ void fn_71004c51e4(UnkLavaAttackOutlines_ovb0059* self, const base::math::CVecto
     fn_710007b430(&flat_to, to);
     CVector3D point_to = {flat_to.x, flat_to.y, 0.0f};
     fn_7100118b94(&outline, reinterpret_cast<UnkVec3_71003e6530*>(&point_to));
+    UnkLavaAttackOutlines_ovb0059* self = reinterpret_cast<UnkLavaAttackOutlines_ovb0059*>(carpet);
     fn_7100d62d40(reinterpret_cast<UnkTileOutlines*>(self->outlines), reinterpret_cast<UnkTileOutline*>(&outline));
 }

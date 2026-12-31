@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CDoorLifeComponent's unit (tools/tu_map.py unit 1376): blends the door's slot colour towards the colour at
 // +0x6e8, brightened by the target level, over a time from the level difference and speed (at once when zero).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -68,10 +69,14 @@ inline f32 Brighten_l8d0c24(f32 from, f32 t) {
     return t + (1.0f - t) * from;
 }
 
+// Whether state 3 is current already and a level is asked for at once.
+inline bool Stays_l8d0c24(const UnkDoorLife_l8d0c24* self, f32 target, f32 speed) {
+    return self->current && self->current->id == 3 && target != 0.0f && speed == 0.0f;
+}
+
 void fn_71008d0c24(UnkDoorLifeA5_b61* door, f32 target, f32 speed) {
     UnkDoorLife_l8d0c24* self = reinterpret_cast<UnkDoorLife_l8d0c24*>(door);
-    const bool appears = target != 0.0f && speed == 0.0f;
-    if (self->current && appears && self->current->id == 3)
+    if (Stays_l8d0c24(self, target, speed))
         return;
     UnkDoorModel_l8d0c24* model = self->actor->render->model;
     CColor4F colour(1.0f, 1.0f, 1.0f, 1.0f);
