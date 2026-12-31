@@ -20,8 +20,9 @@
 #include "game/UnkTU58.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
-#include "types.h"
 #include "game/UnkMask.h"
+#include "reflected/GUI/CDisplayObject.h"
+#include "types.h"
 
 // The object behind +0x20 whose node at +0x18 shows the fade.
 struct UnkLoadingFade {
@@ -177,24 +178,24 @@ void fn_710014520c(UnkCreatedSceneObj* self, const CStrId* name);  // the constr
 using UnkSceneObjSet = base::global::CRntDictionary<void*, UnkCreatedSceneObj*>;
 
 // Creates a scene object named `name` showing `model` (when there is one), adds it to `set` and
-// stores it in `*out` (when given). The original also returns the object's key (its +8; null when
-// the allocation failed), which none of its four callers reads.
-// NON_MATCHING(functional): Control flow differ from the original (ours returns nothing, as the only declaration, src/game/CCameraComponent/fn_71010e2278.cpp's, has it, so the object's key is not kept for x0 and the registers around it differ; the original returns the key, which none of its four callers reads; returning the key as a void* makes the function byte-identical); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-void fn_7100e13928(void* set_, void* model_, UnkSceneObj_71010e2278** out, const CStrId* name) {
+// stores it in `*out` (when given). Returns the object's key, null when the allocation failed.
+void* fn_7100e13928(void* set_, void* model_, UnkSceneObj_71010e2278** out, const CStrId* name) {
     auto* set = static_cast<UnkSceneObjSet*>(set_);
     auto* model = static_cast<base::core::CAsset*>(model_);
     auto* obj = static_cast<UnkCreatedSceneObj*>(AllocateObject(0x210, 0x38));
     fn_710014520c(obj, name);
+    void* key = nullptr;
     if (obj) {
         fn_71001b7a60(obj->field_0x128);
         AssignCounted(obj->field_0x10, model);
-        void* key = obj->key;
+        key = obj->key;
         if (model)
             obj->part.SetModel(model);
         set->Insert(key, obj);
     }
     if (out)
         *out = reinterpret_cast<UnkSceneObj_71010e2278*>(obj);
+    return key;
 }
 
 // ---- fn_7100e0fc00: the loading screen's tip labels ----
@@ -206,89 +207,101 @@ void fn_7100e13928(void* set_, void* model_, UnkSceneObj_71010e2278** out, const
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
 
-// A GUI::CLabel's constructor and the setters the headers above leave out (as
-// src/game/CScenario.cpp declares them).
 struct UnkStruct_71011ebdb4;
 
-// The label's members set here.
-struct UnkTipLabelView {
-    u8 pad_0x0[0x130];
-    CStrId name;
-    u32 field_0x138;
-    u32 color;  // 0x13c
-    u8 pad_0x140[0x44];
-    bool field_0x184;
-    u8 pad_0x185;
-    bool field_0x186;
-    bool field_0x187;
-    bool field_0x188;
-};
-static_assert(__builtin_offsetof(UnkTipLabelView, field_0x188) == 0x188, "UnkTipLabelView placeholder layout");
-
-// A label named `name`, handed to the root when it is to be shown.
-__attribute__((always_inline)) static inline UnkGuiDisplayObject* NewLabel(UnkGuiRoot* root, const char* name) {
-    CStrId id(name, true);
-    auto* label = static_cast<UnkGuiDisplayObject*>(AllocateObject(0x340, 0xc));
-    fn_71011ebdb4(reinterpret_cast<UnkStruct_71011ebdb4*>(label));
-    if (label) {
-        label->vf_0x18();
-        auto* v = reinterpret_cast<UnkTipLabelView*>(label);
-        v->name = id;
-        if (!v->field_0x187 &&
-            (v->field_0x188 || v->field_0x184 ||
-             (fn_71011cde14(label)->field_0x3c && (fn_71011ceac0(label) || fn_71011ceb34(label)))))
-            fn_71011b5598(root, label);
-    }
-    return label;
+// Names a newly built label and hands it to the root when it is to be shown.
+static inline void Setup(UnkGuiRoot* root, UnkGuiLabel* label, const CStrId& id) {
+    label->vf_0x18();
+    auto* object = reinterpret_cast<GUI::CDisplayObject*>(label);
+    object->sID = id;
+    if (!object->queued_for_update &&
+        (object->keep_updating || object->dirty ||
+         (fn_71011cde14(label)->field_0x3c && (fn_71011ceac0(label) || fn_71011ceb34(label)))))
+        fn_71011b5598(root, label);
 }
 
-// Sets a tip label up: hidden, in `font`, aligned by `align`, at (0.05, -0.007), white.
-static inline void SetUp(UnkGuiDisplayObject* label, const char* font, u32 align, u32 v_mode) {
-    fn_71011cdce8(label, true);
-    fn_71011cdc30(label, true);
-    fn_71011d0088(label, false);
-    fn_71011eec50(label, 0.9f);
-    {
-        CStrId f(font, true);
-        CLabel_SetFont(static_cast<UnkGuiLabel*>(label), f);
-    }
-    fn_71011ed018(static_cast<UnkGuiLabel*>(label), 0);
-    fn_71011ed084(label, align);
-    fn_71011cde44(label, 3);
-    base::math::CVector2D pos;
-    pos.x = 0.05f;
-    pos.y = -0.007f;
-    fn_71011cde64(label, &pos, 1, v_mode);
-    const f32 white[4] = {1.0f, 1.0f, 1.0f, 1.0f};
-    fn_71011cfc24(label, *reinterpret_cast<const unk_gui::UnkColor*>(white), 1);
-    auto* v = reinterpret_cast<UnkTipLabelView*>(label);
-    v->color = 0xffff3cb1;
-    v->field_0x186 = true;
+static inline void SetFont(UnkGuiLabel* label, const char* name) {
+    CStrId font(name, true);
+    CLabel_SetFont(label, font);
+}
+
+static inline void Place(UnkGuiLabel* label, const base::math::CVector2D& position, u32 v_mode) {
+    fn_71011cde64(label, &position, 1, v_mode);
+}
+
+static inline void SetColor(UnkGuiLabel* label, const UnkFadeColor& color) {
+    fn_71011cfc24(label, reinterpret_cast<const unk_gui::UnkColor&>(color), 1);
+}
+
+static inline void SetSortKey(UnkGuiLabel* label, s32 value) {
+    auto* object = reinterpret_cast<GUI::CDisplayObject*>(label);
+    object->sort_key = value;
+    object->sort_key_changed = true;
 }
 
 // The tips' labels at +0x30 (three words each: the tip and its help, then a word not set here).
 struct UnkLoadingTips {
     u8 pad_0x0[0x30];
     struct {
-        UnkGuiDisplayObject* tip;
-        UnkGuiDisplayObject* help;
+        UnkGuiLabel* tip;
+        UnkGuiLabel* help;
         u64 field_0x10;
     } tips[16];
 };
 
 // Creates the 16 tips' labels ("LoadinScreenTip%d" in digital_medium, and "LoadinScreenTipHelp%d"
 // in digital_small, right-aligned).
-// NON_MATCHING(major): written from the original's behaviour, not compared instruction by instruction.
 void fn_7100e0fc00(UnkLoadingTips* self) {
     char name[64];
     for (u32 i = 0; i < 16; ++i) {
+        base::math::CVector2D position;
         sprintf(name, "LoadinScreenTip%d", i);
-        self->tips[i].tip = NewLabel(g_unk_717271e8f8, name);
-        SetUp(self->tips[i].tip, "digital_medium", 0, 1);
-        fn_71011cdce8(self->tips[i].tip, false);
-        fn_71011cdc30(self->tips[i].tip, false);
+        {
+            UnkGuiRoot* root = g_unk_717271e8f8;
+            CStrId id(name, true);
+            auto* label = static_cast<UnkGuiLabel*>(AllocateObject(sizeof(UnkGuiLabel), 0xc));
+            fn_71011ebdb4(reinterpret_cast<UnkStruct_71011ebdb4*>(label));
+            if (label)
+                Setup(root, label, id);
+            self->tips[i].tip = label;
+        }
+        UnkGuiLabel* tip = self->tips[i].tip;
+        fn_71011cdce8(tip, true);
+        fn_71011cdc30(tip, true);
+        fn_71011d0088(tip, false);
+        fn_71011eec50(tip, 0.9f);
+        SetFont(tip, "digital_medium");
+        fn_71011ed018(tip, 0);
+        fn_71011ed084(tip, 0);
+        fn_71011cde44(tip, 3);
+        position = {0.05f, -0.007f};
+        Place(tip, position, 1);
+        SetColor(tip, UnkFadeColor(1.0f, 1.0f, 1.0f, 1.0f));
+        SetSortKey(tip, -49999);
+        fn_71011cdce8(tip, false);
+        fn_71011cdc30(tip, false);
         sprintf(name, "LoadinScreenTipHelp%d", i);
-        self->tips[i].help = NewLabel(g_unk_717271e8f8, name);
-        SetUp(self->tips[i].help, "digital_small", 2, 3);
+        {
+            UnkGuiRoot* root = g_unk_717271e8f8;
+            CStrId id(name, true);
+            auto* label = static_cast<UnkGuiLabel*>(AllocateObject(sizeof(UnkGuiLabel), 0xc));
+            fn_71011ebdb4(reinterpret_cast<UnkStruct_71011ebdb4*>(label));
+            if (label)
+                Setup(root, label, id);
+            self->tips[i].help = label;
+        }
+        UnkGuiLabel* help = self->tips[i].help;
+        fn_71011cdce8(help, true);
+        fn_71011cdc30(help, true);
+        fn_71011d0088(help, false);
+        fn_71011eec50(help, 0.9f);
+        SetFont(help, "digital_small");
+        fn_71011ed018(help, 0);
+        fn_71011ed084(help, 2);
+        fn_71011cde44(help, 3);
+        position = {0.05f, -0.007f};
+        Place(help, position, 3);
+        SetColor(help, UnkFadeColor(1.0f, 1.0f, 1.0f, 1.0f));
+        SetSortKey(help, -49999);
     }
 }

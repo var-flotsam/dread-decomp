@@ -126,15 +126,17 @@ struct UnkRootTwoEmptyIdsWord : UnkRoot {
 
 template <void** Vtable>
 struct UnkRootThreeIdsWord : UnkRoot {
-    CStrId ids[3];
+    CStrId id_0x18;
+    CStrId id_0x20;
+    CStrId id_0x28;
     u32 field_0x30;
 
     UnkRootThreeIdsWord(const UnkRootThreeIdsWord& other)
-        : UnkRoot(other), ids{(SetVtable(Vtable), other.ids[0]), other.ids[1], other.ids[2]},
+        : UnkRoot(other), id_0x18((SetVtable(Vtable), other.id_0x18)), id_0x20(other.id_0x20), id_0x28(other.id_0x28),
           field_0x30(other.field_0x30) {}
     // Empty ids; the word is left unset.
     explicit UnkRootThreeIdsWord(UnkClass* cls)
-        : UnkRoot(cls), ids{(SetVtable(Vtable), CStrId("", true)), CStrId("", true), CStrId("", true)} {}
+        : UnkRoot(cls), id_0x18((SetVtable(Vtable), CStrId("", true))), id_0x20("", true), id_0x28("", true) {}
 };
 
 template <int N>
@@ -223,6 +225,7 @@ void fn_7100bf1c0c(UnkRootTwoIds<g_unk_7101aa2230>* self) {
 extern UnkClass g_unk_7172777e98 __attribute__((visibility("hidden")));
 extern UnkClass g_unk_7172783918 __attribute__((visibility("hidden")));
 extern UnkClass g_unk_71727a0f98 __attribute__((visibility("hidden")));
+extern UnkClass g_unk_717278a9e8 __attribute__((visibility("hidden")));
 
 void fn_7100bf24fc(UnkRootTwoIds<g_unk_7101aa2258>* self) {
     fn_7100bf1f28();
@@ -236,11 +239,9 @@ void fn_7100ced754(UnkRootWordIds<g_unk_7101aa68c8, 3>* self) {
     fn_7100cecf98();
     new (self) UnkRootWordIds<g_unk_7101aa68c8, 3>(&g_unk_71727a0f98);
 }
-// NON_MATCHING(major): the original addresses the class object directly, its getter being inline there; here it
-// comes from the getter's result. The vtable store also post-increments to the second id instead of the third.
 void fn_7100c45f60(UnkRootThreeIdsWord<g_unk_7101aa41f8>* self) {
-    auto* cls = reinterpret_cast<const UnkClass*>(fn_7100c455b8());
-    new (self) UnkRootThreeIdsWord<g_unk_7101aa41f8>(const_cast<UnkClass*>(cls));
+    fn_7100c455b8();
+    new (self) UnkRootThreeIdsWord<g_unk_7101aa41f8>(&g_unk_717278a9e8);
 }
 
 // Classes on the root with an empty string id and an empty array (flags 0xf), or an empty string
@@ -407,32 +408,42 @@ void fn_7100c1f318(UnkRootTwoDirectEmptyIds<g_unk_7101aa30a8>* self) {
     new (self) UnkRootTwoDirectEmptyIds<g_unk_7101aa30a8>(&g_unk_7172781298);
 }
 
-// A middle class on the root (the base of the class constructed by fn_7100d215a4): six groups of
+// A middle class on the root (the base of the class constructed by fn_7100d215a4): six times
 // a string id, an array of 8-byte values, a second string id and a word.
-template <u32 Flags>
-struct UnkIdArrayIdWordGroup {
-    CStrId id;
-    base::global::CRntVector<u64> values;
-    CStrId id_0x30;
-    u32 field_0x38;
-
-    UnkIdArrayIdWordGroup()
-        : id("", true), values(Flags), id_0x30("", true), field_0x38(0) {}
-};
-
 struct UnkRootSixGroups : UnkRoot {
-    UnkIdArrayIdWordGroup<5> field_0x18;
-    UnkIdArrayIdWordGroup<5> field_0x58;
-    UnkIdArrayIdWordGroup<5> field_0x98;
-    UnkIdArrayIdWordGroup<5> field_0xd8;
-    UnkIdArrayIdWordGroup<0xf> field_0x118;
-    UnkIdArrayIdWordGroup<0xf> field_0x158;
+    CStrId id_0x18;
+    base::global::CRntVector<u64> values_0x20;
+    CStrId id_0x48;
+    u32 field_0x50;
+    CStrId id_0x58;
+    base::global::CRntVector<u64> values_0x60;
+    CStrId id_0x88;
+    u32 field_0x90;
+    CStrId id_0x98;
+    base::global::CRntVector<u64> values_0xa0;
+    CStrId id_0xc8;
+    u32 field_0xd0;
+    CStrId id_0xd8;
+    base::global::CRntVector<u64> values_0xe0;
+    CStrId id_0x108;
+    u32 field_0x110;
+    CStrId id_0x118;
+    base::global::CRntVector<u64> values_0x120;
+    CStrId id_0x148;
+    u32 field_0x150;
+    CStrId id_0x158;
+    base::global::CRntVector<u64> values_0x160;
+    CStrId id_0x188;
+    u32 field_0x190;
 
-    __attribute__((always_inline)) explicit UnkRootSixGroups(UnkClass* cls)
-        : UnkRoot(cls), field_0x18((SetVtable(g_unk_7101aa7cb0), UnkIdArrayIdWordGroup<5>())) {}
+    explicit UnkRootSixGroups(UnkClass* cls) asm("fn_7100d1ee94");
 };
 static_assert(sizeof(UnkRootSixGroups) == 0x198, "UnkRootSixGroups layout");
 
-// NON_MATCHING(minor): the last two groups' arrays address their flag byte from the array's base
-// (an extra add each) in the original, scheduled around the 0xf flags load.
-void fn_7100d1ee94(UnkRootSixGroups* self, UnkClass* cls) { new (self) UnkRootSixGroups(cls); }
+UnkRootSixGroups::UnkRootSixGroups(UnkClass* cls)
+    : UnkRoot(cls), id_0x18((SetVtable(g_unk_7101aa7cb0), CStrId("", true))), values_0x20(5), id_0x48("", true), field_0x50(0),
+      id_0x58("", true), values_0x60(5), id_0x88("", true), field_0x90(0),
+      id_0x98("", true), values_0xa0(5), id_0xc8("", true), field_0xd0(0),
+      id_0xd8("", true), values_0xe0(5), id_0x108("", true), field_0x110(0),
+      id_0x118("", true), values_0x120(0xf), id_0x148("", true), field_0x150(0),
+      id_0x158("", true), values_0x160(0xf), id_0x188("", true), field_0x190(0) {}

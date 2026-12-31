@@ -95,7 +95,7 @@ f32 fn_7100076020(f32 t, const char* modifiers) {
 // Advances the curve's time by `dt`, clamped to 0..duration, and returns its value there.
 // NON_MATCHING(minor): the original shares one copy of the shaping tail between the two clamp
 // branches; ours duplicates it for the branch that starts at 0.
-f32 fn_71000763c0(f32 dt, UnkTimedCurve* curve) {
+f32 fn_71000763c0(UnkTimedCurve* curve, f32 dt) {
     f32 t = curve->time + dt;
     if (t <= 0.0f) {
         t = 0.0f;

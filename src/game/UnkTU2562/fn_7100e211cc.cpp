@@ -63,8 +63,6 @@ inline void InitDrop(CDrop* drop) {
     CBaseObject_ApplyDefaultValues(reinterpret_cast<UnkNode*>(drop));
 }
 
-// NON_MATCHING(minor): registers and order only (equiv_test passes): ours materialises the dictionary's
-// address (+0xa0c8) before the seven records and stores its first word first; the original after them.
 void fn_7100e211cc(void* instance) {
     UnkDroppedItems_e211cc* self = static_cast<UnkDroppedItems_e211cc*>(instance);
     self->field_0x0 = true;
@@ -80,8 +78,9 @@ void fn_7100e211cc(void* instance) {
     InitDrop(&self->drops[7]);
     self->field_0xa010 = 0;
     self->field_0xa018 = 0;
-    for (base::core::CAssetLink& resource : self->resources)
-        new (&resource) base::core::CAssetLink();
+    base::core::CAssetLink* resource = self->resources;
+    for (u32 i = 0; i < 7; ++i)
+        new (resource++) base::core::CAssetLink();
     new (&self->dictionary) CRntSmallDictionary<u64, u64>(14);
     self->field_0xa0f0 = true;
     self->field_0xa0f4 = 0;

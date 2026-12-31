@@ -41,9 +41,9 @@ bool fn_7100eb7470(UnkBouncingCurve* self, f32 dt) {
         default:
             goto step;
         }
-        self->value = fn_71000763c0(-t, &self->curve);
+        self->value = fn_71000763c0(&self->curve, -t);
     }
 step:
-    self->value = fn_71000763c0(self->forward ? dt : -dt, &self->curve);
+    self->value = fn_71000763c0(&self->curve, self->forward ? dt : -dt);
     return self->curve.time >= self->curve.duration;
 }

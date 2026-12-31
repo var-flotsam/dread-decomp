@@ -22,7 +22,6 @@ static_assert(__builtin_offsetof(UnkBouncingCurve_eb7358, curve) == 0x0, "UnkBou
 static_assert(__builtin_offsetof(UnkBouncingCurve_eb7358, on_value) == 0x54, "UnkBouncingCurve_eb7358 layout");
 static_assert(__builtin_offsetof(UnkBouncingCurve_eb7358, on) == 0xd5, "UnkBouncingCurve_eb7358 layout");
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100eb7358(void* object, bool on, bool immediately) {
     UnkBouncingCurve_eb7358* self = static_cast<UnkBouncingCurve_eb7358*>(object);
     f32 UnkBouncingCurve_eb7358::*end = on ? &UnkBouncingCurve_eb7358::on_value : &UnkBouncingCurve_eb7358::off_value;
@@ -38,18 +37,17 @@ void fn_7100eb7358(void* object, bool on, bool immediately) {
         return;
 
     self->on = on;
-    if (!on) {
-        if (self->curve.duration != 0.0f) {
-            self->forward = false;
-            return;
-        }
+    if (on) {
+        const f32 start = self->off_value;
+        const f32 t = self->forward ? 0.0f : self->curve.time;
+        self->forward = true;
+        fn_7100075f78(start, target, self->duration, &self->curve, &self->modifiers);
+        self->value = fn_71000763c0(&self->curve, t);
+    } else if (self->curve.duration != 0.0f) {
+        self->forward = false;
+    } else {
         self->forward = true;
         fn_7100075f78(self->value, target, self->duration, &self->curve, &self->modifiers);
-        self->value = fn_71000763c0(0.0f, &self->curve);
-        return;
+        self->value = fn_71000763c0(&self->curve, 0.0f);
     }
-    f32 t = self->forward ? 0.0f : self->curve.time;
-    self->forward = true;
-    fn_7100075f78(self->off_value, target, self->duration, &self->curve, &self->modifiers);
-    self->value = fn_71000763c0(t, &self->curve);
 }
