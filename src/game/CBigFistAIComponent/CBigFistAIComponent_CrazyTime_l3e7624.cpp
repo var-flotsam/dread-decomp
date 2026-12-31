@@ -14,7 +14,7 @@
 using base::global::CStrId;
 
 struct UnkAnimTiming;
-f32 fn_7100b8af0c(f32 frames, const UnkAnimTiming* timing);  // frames to seconds
+f32 fn_7100b8af0c(const UnkAnimTiming* timing, f32 frames);  // frames to seconds
 
 struct UnkBigFistTimeline_l3e7624 {
     u8 pad_0x0[0x24];
@@ -25,7 +25,7 @@ struct UnkBigFistTimeline_l3e7624 {
     UnkTimelineRun_ovb0044 Tracks(const base::reflection::CClass* cls) {
         return fn_710006b990(reinterpret_cast<UnkTimelineEntries_ovb0044*>(tracks), reinterpret_cast<u64>(cls));
     }
-    f32 Seconds(f32 frames) { return fn_7100b8af0c(frames, reinterpret_cast<const UnkAnimTiming*>(this)); }
+    f32 Seconds(f32 frames) { return fn_7100b8af0c(reinterpret_cast<const UnkAnimTiming*>(this), frames); }
 };
 static_assert(__builtin_offsetof(UnkBigFistTimeline_l3e7624, tracks) == 0x170, "layout");
 

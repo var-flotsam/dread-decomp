@@ -1,56 +1,32 @@
-// libc++ std::sort helpers instantiated for 0x28-byte entries: by the key at +0xc, and on equal
-// keys nearest first by the squared 2D distance from the comparator's point. The comparator type
-// has external linkage, so std::__sort keeps __insertion_sort_3 out of line as the game's copy
-// does.
-//
-// The two insertion sorts are not exact: the original's are a few instructions longer, and they hold the
-// moved entry's fields and the store addresses in other registers. Same behaviour.
+// Unit 2177: libc++ std::sort helpers instantiated for the search's nodes: by the value at 0xc, and on equal
+// values nearest first by the squared 2D distance from the comparator's point. The comparison itself has
+// external linkage; the comparator is local to the file, so the helpers are too.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
+
+#include "base/math/CVector.h"
+#include "game/UnkTU2177.h"
 #include "types.h"
 
-struct UnkSub_7100c75e40 {
-    f32 values[5];
-
-    f32 Key() const { return values[1]; }
-};
-
-struct UnkEntry_7100c75e40 {
-    f32 x;
-    f32 y;
-    UnkSub_7100c75e40 sub;
-    u32 field_0x1c;
-    u32 field_0x20;
-    u16 field_0x24;
-
-    UnkEntry_7100c75e40(const UnkEntry_7100c75e40& o) = default;
-    UnkEntry_7100c75e40& operator=(const UnkEntry_7100c75e40& o) {
-        x = o.x;
-        y = o.y;
-        sub = o.sub;
-        field_0x1c = o.field_0x1c;
-        field_0x20 = o.field_0x20;
-        field_0x24 = o.field_0x24;
-        return *this;
-    }
-};
-
 struct UnkCmp_7100c75e40 {
-    f32 x;
-    f32 y;
+    base::math::CVector2D center;
 
-    f32 DistSq(const UnkEntry_7100c75e40& e) const {
-        return (e.x - x) * (e.x - x) + (e.y - y) * (e.y - y);
+    f32 DistSq(const UnkNode_lc75684& e) const {
+        return (e.pos.x - center.x) * (e.pos.x - center.x) + (e.pos.y - center.y) * (e.pos.y - center.y);
     }
-    bool operator()(const UnkEntry_7100c75e40& a, const UnkEntry_7100c75e40& b) const {
-        if (a.sub.Key() == b.sub.Key())
+    bool operator()(const UnkNode_lc75684& a, const UnkNode_lc75684& b) const {
+        if (a.layer == b.layer)
             return DistSq(a) < DistSq(b);
-        return a.sub.Key() < b.sub.Key();
+        return a.layer < b.layer;
     }
 };
 
-using E = UnkEntry_7100c75e40;
-using C = UnkCmp_7100c75e40;
+namespace {
+struct UnkOrder_7100c75e40 : UnkCmp_7100c75e40 {};
+}  // namespace
+
+using E = UnkNode_lc75684;
+using C = UnkOrder_7100c75e40;
 template void std::__sort<C&, E*>(E*, E*, C&);
 template unsigned std::__sort3<C&, E*>(E*, E*, E*, C&);
 template unsigned std::__sort4<C&, E*>(E*, E*, E*, E*, C&);
@@ -61,17 +37,15 @@ template bool std::__insertion_sort_incomplete<C&, E*>(E*, E*, C&);
 // extern "C", so the names stay plain.
 extern "C" {
 void fn_7100c75e40()
-    __attribute__((alias("_ZNSt3__16__sortIR17UnkCmp_7100c75e40P19UnkEntry_7100c75e40EEvT0_S5_T_")));
+    __attribute__((alias("_ZNSt3__16__sortIRN12_GLOBAL__N_119UnkOrder_7100c75e40EP15UnkNode_lc75684EEvT0_S6_T_")));
 void fn_7100c76750()
-    __attribute__((alias("_ZNSt3__17__sort3IR17UnkCmp_7100c75e40P19UnkEntry_7100c75e40EEjT0_S5_S5_T_")));
+    __attribute__((alias("_ZNSt3__17__sort3IRN12_GLOBAL__N_119UnkOrder_7100c75e40EP15UnkNode_lc75684EEjT0_S6_S6_T_")));
 void fn_7100c76b20()
-    __attribute__((alias("_ZNSt3__17__sort4IR17UnkCmp_7100c75e40P19UnkEntry_7100c75e40EEjT0_S5_S5_S5_T_")));
+    __attribute__((alias("_ZNSt3__17__sort4IRN12_GLOBAL__N_119UnkOrder_7100c75e40EP15UnkNode_lc75684EEjT0_S6_S6_S6_T_")));
 void fn_7100c76e10()
-    __attribute__((alias("_ZNSt3__17__sort5IR17UnkCmp_7100c75e40P19UnkEntry_7100c75e40EEjT0_S5_S5_S5_S5_T_")));
-// NON_MATCHING(minor): registers and store addressing, see the note at the top of the file.
+    __attribute__((alias("_ZNSt3__17__sort5IRN12_GLOBAL__N_119UnkOrder_7100c75e40EP15UnkNode_lc75684EEjT0_S6_S6_S6_S6_T_")));
 void fn_7100c771e0()
-    __attribute__((alias("_ZNSt3__118__insertion_sort_3IR17UnkCmp_7100c75e40P19UnkEntry_7100c75e40EEvT0_S5_T_")));
-// NON_MATCHING(minor): registers and store addressing, see the note at the top of the file.
+    __attribute__((alias("_ZNSt3__118__insertion_sort_3IRN12_GLOBAL__N_119UnkOrder_7100c75e40EP15UnkNode_lc75684EEvT0_S6_T_")));
 void fn_7100c77460()
-    __attribute__((alias("_ZNSt3__127__insertion_sort_incompleteIR17UnkCmp_7100c75e40P19UnkEntry_7100c75e40EEbT0_S5_T_")));
+    __attribute__((alias("_ZNSt3__127__insertion_sort_incompleteIRN12_GLOBAL__N_119UnkOrder_7100c75e40EP15UnkNode_lc75684EEbT0_S6_T_")));
 }
