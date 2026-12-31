@@ -15,7 +15,7 @@ address,size,name,name_source,subsystem,status
 0x71007011ac,80,fn_71007011ac,unknown,unknown,O
 0x71007011fc,868,fn_71007011fc,unknown,game/ai?,m
 0x7100701560,436,fn_7100701560,unknown,unknown,O
-0x7100701714,552,fn_7100701714,unknown,unknown,M
+0x7100701714,552,fn_7100701714,unknown,unknown,O
 0x710070193c,36,fn_710070193c,unknown,game/ai?,O
 0x7100701960,140,fn_7100701960,unknown,unknown,O
 0x71007019ec,4,CAIGotoPointNavigationState::STarget::refl_AddAttributes,reflection,game/ai,O
@@ -154,7 +154,7 @@ address,size,name,name_source,subsystem,status
 0x71007071e0,196,fn_71007071e0,unknown,game/ai?,O
 0x71007072a4,1296,fn_71007072a4,unknown,unknown,O
 0x71007077b4,20,fn_71007077b4,unknown,unknown,O
-0x71007077c8,1208,fn_71007077c8,unknown,unknown,U
+0x71007077c8,1208,fn_71007077c8,unknown,unknown,O
 0x7100707c80,168,fn_7100707c80,unknown,unknown,O
 0x7100707d28,204,fn_7100707d28,unknown,unknown,O
 0x7100707df4,200,fn_7100707df4,unknown,unknown,O
@@ -4379,7 +4379,7 @@ address,size,name,name_source,subsystem,status
 0x71007d1a40,36,fn_71007d1a40,unknown,game/components?,O
 0x71007d1a64,16,fn_71007d1a64,unknown,game/components?,O
 0x71007d1a74,268,fn_71007d1a74,unknown,game/components?,O
-0x71007d1b80,1648,fn_71007d1b80,unknown,game/components?,U
+0x71007d1b80,1648,fn_71007d1b80,unknown,game/components?,O
 0x71007d21f0,172,fn_71007d21f0,unknown,game/components?,O
 0x71007d229c,220,fn_71007d229c,unknown,game/components?,O
 0x71007d2378,340,CElectrifyingAreaComponent_TestPositionAgainstAreaShape,inferred,game/components?,O

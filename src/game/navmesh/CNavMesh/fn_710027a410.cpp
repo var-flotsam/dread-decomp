@@ -1,5 +1,5 @@
 // In navmesh::CNavMesh's unit: the mesh's vertex `index`, from its array of 8-byte points at +0x2b8
-// (its callers, src/game/UnkNavMeshCellLoad.cpp and src/game_hi/fn_7100ebfa7c.cpp, read it as a 2D
+// (its callers, src/game/UnkNavMeshCellLoad.cpp and src/game/UnkTU2568/UnkNavMeshManager.cpp, read it as a 2D
 // point).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkNavMeshManager.h"

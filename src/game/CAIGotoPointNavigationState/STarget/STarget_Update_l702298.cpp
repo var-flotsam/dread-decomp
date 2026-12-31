@@ -51,7 +51,8 @@ struct UnkGotoPath_l702298 {
 };
 static_assert(__builtin_offsetof(UnkGotoPath_l702298, entity_changed) == 0x38040, "layout");
 
-void fn_71007077c8(UnkGotoPath_l702298* self, f32 dt, f32 acceleration, f32 speed, bool keep_facing, bool flag);
+struct UnkFollower_l7077c8;
+void fn_71007077c8(UnkFollower_l7077c8* self, f32 dt, f32 acceleration, f32 speed, bool keep_facing, bool flag);
 
 // The target: its slot 0x18 gives the point to go to.
 struct UnkGotoTarget_l702298 {
@@ -187,7 +188,8 @@ void fn_7100702298(UnkGotoState_l702298* self, f32 dt) {
         self->facing = self->look.value;
     self->path.facing = self->facing;
     self->path.SetCallback(self->callback.context, self->callback.function);
-    fn_71007077c8(&self->path, dt, acceleration, speed, keep_facing != 0, flag != 0);
+    fn_71007077c8(reinterpret_cast<UnkFollower_l7077c8*>(&self->path), dt, acceleration, speed, keep_facing != 0,
+                  flag != 0);
     self->position = self->path.Position();
     self->current_speed = self->path.speed;
     if (self->path.arrived) {

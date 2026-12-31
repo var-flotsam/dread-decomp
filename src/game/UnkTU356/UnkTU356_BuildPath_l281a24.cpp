@@ -221,7 +221,7 @@ bool fn_7100281a24(UnkNavQueryState_b0202* self, UnkNavPathNode* node, UnkNavMes
     fn_71002adfb4(links, self->query.field_0x188);
 
     if (!node) {
-        // Start and goal are in one cell: a straight line.
+        // The goal is reached already, or the start has no cell: a straight line.
         path->AddPoint(self->query.start_cell, self->query.start_side,
                        {self->query.start.x, self->query.start.y, Depth_l281a24(self)},
                        UnkLink_l281a24(), false, false);

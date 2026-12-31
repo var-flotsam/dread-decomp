@@ -1,6 +1,6 @@
 // CSpawnGroupComponent unit (tools/tu_map.py unit 2703): fn_7101119768 restores the spawn group's saved state from
-// the current scenario's section of a blackboard: a flag (property g_unk_7172a065e0) that refills the group's list
-// (fn_710111b230) or resets it, and a count (property g_unk_7172a06608) that caps +0x194.
+// the current scenario's section of a blackboard: a flag (property g_unk_7172a065e0) that switches the group
+// on (fn_710111b230) or, with no points, off, and a count (property g_unk_7172a06608) for +0x194, up to iMaxToGenerate.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

@@ -1,5 +1,5 @@
-// UnkTU367: the crossing test of a navigation cell's edge: whether the cell on the other side stops the
-// crossing for the given flags (its tile's query state, a locked door among the tile's links, its own flag).
+// UnkTU367: the crossing test of a navigation cell's edge: whether the cell on the other side lets the crossing
+// through for the given flags (its tile's query state, a door that fn_71008d0db4 accepts, its own flag).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkNavMeshCell.h"
@@ -29,7 +29,7 @@ struct UnkEdgeView_l2afcd8 {
     u8 field_0x4;   // 0x4
 };
 
-// Whether the link leads to a door that is locked.
+// Whether the link leads to a door that fn_71008d0db4 accepts.
 static inline bool IsLocked_l2afcd8(const UnkNavMeshItemEntry& link) {
     if (!link.handle || !link.handle->target)
         return false;

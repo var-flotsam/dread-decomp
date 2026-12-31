@@ -8,7 +8,7 @@
 
 extern u32 g_unk_7101a21208;  // the flags fn_71002b1270 tests
 
-// The tile a cell lies on: what it blocks.
+// The item a cell belongs to: the kinds of its entries (set by fn_71002b3828) and its tile group.
 struct UnkNavTile_b106c {
     u8 pad_0x0[0x1e8];
     bool field_0x1e8;

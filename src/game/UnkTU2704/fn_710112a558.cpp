@@ -1,7 +1,10 @@
-// UnkTU2704 (CSpawnPointComponent's unit): whether the spawn point may spawn now. A pending request waits
-// out the field_0x60 object's cooldown; otherwise the component and its owner must be enabled. Then the
-// spawn must be allowed, the activation time reached and the generated count under the limit, and, with
-// bCheckCollisions, the character class's collision box must be free at the spawn position.
+// UnkTU2704 (CSpawnPointComponent's unit): whether the spawn point may spawn now. A request (+0x330) refuses
+// until +0x180 seconds after the group's +0x184, or, with +0x331, stands in for the enabled test; one whose time is
+// over or unset is dropped. The component and its owner must be enabled, the class allowed (fn_710112a3bc),
+// fn_7100daa560 true, the activation time reached, in a generator the count under the limit, in another group the wait
+// after a death over, and an actor left in the class's pool; an "autector" also needs its tunable's +0x30. With
+// bCheckCollisions the character class's box must be free at the spawn position, and without bAllowSpawnInFrustum the
+// point must be off screen (fn_7100d7bea0).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -59,14 +62,14 @@ struct UnkBox2D {
         : min_x(min_x_), min_y(min_y_), max_x(max_x_), max_y(max_y_) {}
 };
 
-// What the field_0x60 object gives (fn_71007c04f0): its cooldown and what a spawn resets.
+// What the field_0x60 object gives (fn_71007c04f0): the spawn group.
 struct UnkSpawnTarget_l12a558 {
     u8 pad_0x0[0x13a];
     bool field_0x13a;
     u8 pad_0x13b[0x17c - 0x13b];
     u32 field_0x17c;
-    f32 field_0x180;  // the cooldown
-    f32 field_0x184;  // when it started
+    f32 field_0x180;  // fGenerateEvery
+    f32 field_0x184;  // when the player left (fn_710111a458) or the group was switched off
 };
 
 // The base component's enabled flag (+0x20).
@@ -82,7 +85,7 @@ struct UnkSpawnOwner_l12a558 {
 
 struct UnkCharClassDef_l12a558 {
     u8 pad_0x0[0x148];
-    f32 field_0x148;  // half height
+    f32 field_0x148;  // the height of the box's middle
     f32 field_0x14c;
     f32 field_0x150;
 };

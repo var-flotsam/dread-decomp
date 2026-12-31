@@ -145,7 +145,7 @@ struct UnkSmartLinkKey_l0fab58 {
     void* key;
 };
 
-// The navigation mesh's smart links: values of 0x28 bytes and their keys.
+// The navigation mesh's lists of vertices by shape: values of 0x28 bytes and their keys.
 struct UnkSmartLinkMesh_l0fab58 {
     u8 pad_0x0[0x2e8];
     u8 (*values)[0x28];  // 0x2e8
@@ -307,7 +307,7 @@ static inline void ResetPath(UnkPathAI_l0fab58* self) {
     fn_7100874460(self->list_0x18a8, reinterpret_cast<UnkWeakTarget**>(&self->owner));
 }
 
-// The smart link the AI asks for, or null.
+// The mesh's list of vertices for the name the AI gives, or null.
 static inline void* SmartLink(UnkPathAI_l0fab58* self) {
     if (!self->tunable->use_smart_links)
         return nullptr;

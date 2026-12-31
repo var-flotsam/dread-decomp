@@ -69,7 +69,7 @@ this.
 | Camera bounds | `CCameraBoundaryCtrl`, `CMetroidCameraCtrl`, `CLogicCamera`, `CRailCameraCtrl` | how bounds limit the view, that walking into the next sub-area goes through them (draft 7100766a68) | the bounds (`.bmscc`) | 87%; 71009d6d2c, 71009d6638, 7100766a68 |
 | Collider selection, movement surfaces | `CCollisionComponent`, `CCollider`, `CShape` and its kinds, `CCollisionImporter` | shapes, masks and their names, which surfaces count as floor, slope or wall | each material and shape | 99%; 710086697c *M*, 7100d431f0 *M* |
 | Spawning and actor lifecycle | `CSpawnPointComponent`, `CSpawnGroupComponent` | conditions and order of a spawn, what a spawn point must have | which spawn points exist | 98%; 71011258e4 *M*, 710111c0fc *m* |
-| Navigation mesh | `navmesh::CNavMesh`, `CNavMeshGenerator`, `CNavMeshItemComponent`, `CDynamicSmartLinkRule` | what a mesh must hold, how links join it, what the generator builds | a room's mesh | 78%; 710027563c *M*, 710029ccec, 710028b724 |
+| Navigation mesh | `navmesh::CNavMesh`, `CNavMeshGenerator`, `CNavMeshItemComponent`, `CDynamicSmartLinkRule` | what a mesh must hold, how links join it, what the generator builds | a room's mesh | 78%; 710029ccec, 710028b724, 71002919d4 |
 | Player movement | `CSamusMovement`, `CPlayerMovement`, `CSamusAirMovementState` and the other states | conditions, state changes, defaults (slide distance, wall-kick rules) | jump height and speeds where animation or `.bmsad` sets them | 86%; 710098b7e8, 71009e5330, 71009e35a4 |
 | Doors, elevators, progression, inventory, save | `CDoorLifeComponent`, `CElevatorUsableComponent`, `CInventoryComponent`, `CPickableItemComponent`, `CBlackboard`, `CSaveStationUsableComponent` | what a door or elevator needs, item and flag names in the code, save order | connections between rooms, flags set by scripts | 95% and 98%; 71008d3e44, 71008da6c0 *m*, 71009d16c4 |
 | Map markers | `CMinimapManager`, `CMinimapData`, `CMinimapDef` | what makes a marker visible | marker positions and pictures | 92%; 7100e9e164, 7100ea1d78 |
@@ -84,8 +84,8 @@ is finished first.
 2. Corpius: [`corpius.md`](corpius.md).
 3. Rooms, with the camera bounds: [`rooms.md`](rooms.md).
 4. E.M.M.I. senses and states: [`emmi.md`](emmi.md).
-5. Colliders: [`colliders.md`](colliders.md); movement surfaces: [`surfaces.md`](surfaces.md); then spawning, then the
-   navigation mesh.
+5. Colliders: [`colliders.md`](colliders.md); movement surfaces: [`surfaces.md`](surfaces.md); spawning:
+   [`spawning.md`](spawning.md); navigation mesh: [`navmesh.md`](navmesh.md).
 6. E.M.M.I. grab and counter, Omega Cannon.
 7. Player movement.
 8. Dropter, Kreep and RockDiver.

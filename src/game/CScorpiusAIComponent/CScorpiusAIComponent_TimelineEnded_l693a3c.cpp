@@ -1,6 +1,6 @@
-// CScorpiusAIComponent unit: a cutscene timeline has changed state. When the first linked cutscene ends the stage
-// is entered; when the second does the stage is left, two model parts are swapped, the two husks become breakable
-// and the owner and Samus go to their landmarks.
+// CScorpiusAIComponent unit: a cutscene has changed state. When the first linked cutscene ends the camouflage goes
+// on; when the second does it goes off, two model parts are swapped, the two husks become breakable and the owner
+// and Samus go to their landmarks.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/Matrix44.h"

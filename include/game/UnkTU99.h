@@ -43,7 +43,7 @@ extern u8 g_unk_7108b6b600[] __attribute__((visibility("hidden")));
 // The sub-allocator for the engine's work buffers and the two engine heaps.
 extern base::UnkSubAllocator g_unk_7108b69000;
 // The unit's static data: the sound archive player's block and what follows it.
-extern u8 g_unk_7108b6abc8[] __attribute__((visibility("hidden")));
+extern u8 g_unk_7108b6abc8[0xa68] __attribute__((visibility("hidden")));
 // The sound archive (nn::atk, set up by the unit's static initialiser).
 extern u8 g_unk_7108b6bd10[] __attribute__((visibility("hidden")));
 // The sound archive player's parts.

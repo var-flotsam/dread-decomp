@@ -1,6 +1,6 @@
 // Unit 365 (navmesh::CNavMeshGenerator): for each side of a cell that is not blocked and whose two vertices
 // are allowed, asks every portal source for the portals across it and records each one under the cell it
-// leads to.
+// starts from.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/core/CAsset.h"
 #include "base/global/CRntSmallDictionary.h"
@@ -36,7 +36,7 @@ struct UnkVertexIds_l2a6598 {
     u32 count;
 };
 
-// A portal a source reports: a 0x100-byte record whose word at +2 is the cell it leads to.
+// A portal a source reports: a 0x100-byte record whose word at +2 is the cell it starts from.
 struct UnkPortal_l2a6598 {
     u16 field_0x0;
     u16 cell;

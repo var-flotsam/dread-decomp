@@ -1,13 +1,13 @@
 # Rooms
 
 How a scenario and its sub-areas load, change and unload, how the camera's bounds tie in, and what a new room needs,
-from the code of 2.1.0. The marks (**proven**, **default**, **unresolved**) are defined in [`README.md`](README.md).
+in 2.1.0. The marks (**proven**, **default**, **observed**, **unresolved**) are defined in [`README.md`](README.md).
 Lengths are game units, times are seconds. "2577" is `src/game/UnkTU2577/`, with `UnkTU2577_` left out of its file
 names; "Mgr" is `src/game/UnkTU2577/UnkTU2577_SubAreaMgr_ovb0189.cpp`; "CSAM" is `src/game/CSubAreaManager.cpp`; "CBC"
 is `src/game/CCameraBoundaryCtrl/`; "L0ee" and so on are `src/lifted/lifted_0ee.cpp`.
 
-Two functions this page needs aren't proved, so what rests on them is marked unresolved: `fn_710027563c` (reads
-`.bmsnav`), in `src/`, and `fn_7100116de0` (a point in one polygon), a draft.
+One function this page needs isn't proved, so what rests on it is marked unresolved: `fn_7100116de0` (a point in one
+polygon), a draft.
 
 ## In short
 
@@ -31,7 +31,7 @@ Two functions this page needs aren't proved, so what rests on them is marked unr
 |---|---|---|---|
 | `CScenario` | the scenario (0x930 bytes), held by the game manager at +0x608 | proven | `fn_7100df0544`, `src/game/UnkTU2553/UnkTU2553_LoadScenario_ldf0544.cpp` |
 | its layers, +0x20[3] | `rEntitiesLayer`, `rSoundsLayer`, `rLightsLayer`: each has groups, by id, of actors | names proven; order proven by the parts below | `src/reflection/CScenario.cpp`; `fn_7100facbe8`, `src/game/UnkSubareaSetupState.cpp` |
-| its lists, +0x2a0, +0x310, +0x380 | three lists the scenario clears with its layers; what each holds | unresolved | `fn_71011a19a4`, `src/game/CScenario/CScenario_ClearLayers_l1a19a4.cpp` |
+| its lists, +0x2a0, +0x310, +0x380 | the actors in the scenario; those still to be added; those still to be taken out. The last two fill only while +0x3f0 is set, which was found only while the first is being emptied, and are worked off afterwards. Emptying clears the first two | proven | `fn_71011a2770`, `fn_71011a2a24`, `src/game/CScenario/CScenario_Actors_ovb0032.cpp`; `fn_71011a2dac`, `fn_71011a2e1c`, L11a; `CScenario_ClearActorLists`, `src/game/CScenario/CScenario_Flush_l1a1e34.cpp` |
 | `CSubAreaManager` | one for the game; `vSubareaSetups` and `vCharclassGroups` are its fields in the file | proven | `fn_7100ee021c`, `src/reflection/registration_01.cpp` |
 | a setup, `vSubareaSetups` | an id (`sId`) and its sub-areas (`vSubareaConfigs`) | proven | `fn_7100fb2988`, `src/reflection/registration_02.cpp` |
 | `CSubareaInfo` | one sub-area in one setup, see below | proven | `fn_7100fa1254`, same file |
@@ -89,7 +89,7 @@ All **proven** there unless the row says otherwise.
 | 3 | script, then Lua `Scenario.SetCurrentScenario` | `<path>.lua` | neither that call nor step 13 is made |
 | 4 | level collision; only in the modes INGAME, EDITOR, VIEWER, MAINMENU | `<path>.bmscd` | the reader returns no colliders (`fn_7100860830`, `src/game/CCollisionComponent/CCollisionComponent_LoadRecords_l860830.cpp`); no level collider is active then (`fn_71011a224c`, `src/game/CScenario.cpp`) |
 | 5 | environment, sound and music presets (`fn_7100d8d154`, `src/base/reflection/reflection_Load_ld8d154.cpp`) | `<path>.brev`, `.bres`, `.brem` | each is skipped unless the path registry knows it (`fn_7100f9bf8c`, `fn_7100f947b0`, `fn_7100f89450`) |
-| 6 | navigation mesh (`fn_71011a21ec`, L11a) | `<path>.bmsnav` | unresolved (`fn_710027563c`) |
+| 6 | navigation mesh (`fn_71011a21ec`, L11a) | `<path>.bmsnav`; without it the mesh stays empty, see [`navmesh.md`](navmesh.md) | proven (`fn_710027563c`) |
 | 7 | the layers and their actors (`fn_71011a2190`, `src/game/CScenario.cpp`) | `<path>.brfld` | nothing is read, and the load goes on (`fn_7101062398`, `src/game/UnkObjectFileRead.cpp`) |
 | 8 | the manager is reset again, then camera collision (`CSubAreaManager_LoadScenarioCollision`, CSAM), then a new empty group | `<path>.bmscc` | there are no collision objects, and the names in the setups find none (`fn_7100ee2ebc`, CSAM) |
 | 9 | setups and character groups, then the entries (`fn_7100ee400c`, 2577 `BuildAreas_lee400c.cpp`) | `<path>.brsa` | skipped unless the path registry knows it; without a "Default" setup no entry is built |
@@ -108,6 +108,20 @@ All **proven** there unless the row says otherwise.
   `eg_ORPHANS_Default`, `sg_ORPHANS_Default` and `lg_ORPHANS_Default`. What switches those on wasn't found. The group
   `eg_GLOBAL_` is switched on right after (`fn_7100eecca0`, Mgr; its name: `fn_7100ee1840`,
   2577 `InitGroupNames_lee1840.cpp`).
+
+For Artaria in 2.1.0, open the scenario definition (`s010_cave.brfld`). Under `pScenario`, look up each
+group in its layer's `dctActorGroups` and count the stored actor links before the game gathers orphans.
+
+- `rEntitiesLayer`, `eg_ORPHANS_Default` has 0 links (*observed (data)*).
+- `rSoundsLayer`, `sg_ORPHANS_Default` has 0 links (*observed (data)*).
+- `rLightsLayer`, `lg_ORPHANS_Default` has 0 links (*observed (data)*).
+
+These entries describe membership before `fn_7100eebbd4` runs. Registration is a separate operation
+(`fn_71011a32d8`, `src/game/CScenario/CScenario_Register_l1a32d8.cpp`). A literal search for
+`ORPHANS_Default` in the named members of Artaria's main and global sub-area packages found only those
+dictionary keys. In Artaria's 2.1.0 sub-area definition (`.brsa`), a case-insensitive search of
+`pSubareaManager`, including the `asItemsIds` lists, found no literal `ORPHANS`. Neither search tests
+names built at runtime, indirect references or script execution. What activates the groups remains **unresolved**.
 
 ## Changing the sub-area
 
@@ -241,7 +255,7 @@ row says so.
 ## Unresolved
 
 - How a point on the edge of a polygon counts (draft `fn_7100116de0`).
-- What a missing `.bmsnav` does (`fn_710027563c`), and what sets the height at +0x274 of the camera's controller.
+- What sets the height at +0x274 of the camera's controller.
 - What switches on the `..._ORPHANS_Default` groups, and which kind of change the game's scripts choose first.
 
 ## Check
