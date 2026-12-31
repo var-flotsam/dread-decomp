@@ -113,10 +113,8 @@ turn. The same limits hold for going on when an action ends (`fn_71009aea30`, `A
 - **Speed:** a step starts from the animation's own motion for that frame (`fn_71010d2118`,
   `src/game/CMovementComponent/CMovementComponent_AddMotion_l0d2118.cpp`), adds the movement's speed (`fn_7100978c24`,
   `src/game/CCharacterMovement/CCharacterMovement_Advance_l978c24.cpp`), which entering has zeroed, and is put back on
-  the edge (`fn_71009a768c`). **Proven**. So the climbing speed is in the actions' files.
-  `CCharClassTweakPlayRateTrack` has play rates named for it (`fMagnetWallRunUp`, `fMagnetWallRunDown`,
-  `fMagnetCeilingRun` and a stealth value of each; all 1.0 by default), but the code that would apply them here wasn't
-  found.
+  the edge (`fn_71009a768c`). **Proven**.
+  The climb uses the play rates below. `fMagnetCeilingRun` and the stealth variants also default to 1.0.
 - **On a moving surface** the edge is moved with its entity on every step (**unresolved**: `fn_71009ab3e8` is in
   `src/` but doesn't match yet).
 - **Aiming:** the angles to the two ends of the part she can hold are worked out as limits (**proven**:
@@ -145,10 +143,24 @@ On each action, follow `CCharClassTweakPlayRateTrack.sTunableId` into `CTunableC
 in the 2.1.0 `.btunda`. The named float lookup is `fn_7100c61474`
 (`src/game/CCharClassTweakPlayRateTrack/CCharClassTweakPlayRateTrack_Value_ovb0106.cpp`).
 
-- Up selects `fMagnetWallRunUp`, configured to 1.2× (*observed (data)*).
-- Down selects `fMagnetWallRunDown`, configured to 1.5× (*observed (data)*).
+Read the bounds on the action's own track in tenths of a frame (`fn_710006afd4`,
+`src/base/global/timeline/CTrack/CTrack_ReadFields_l06afd4.cpp`). Both tracks cover frames 0 through 32
+(*observed (data)*, 2.1.0), the whole action in each case. The last frame is included by `fn_710006bb80`
+(`src/game/nn/time/time_Timeline_ovb0044.cpp`).
 
-The lookup alone does not establish the rate applied in play or the distance covered per second.
+- Up selects `fMagnetWallRunUp`, default 1.0×, *observed (data)* 1.2× in 2.1.0.
+- Down selects `fMagnetWallRunDown`, default 1.0×, *observed (data)* 1.5× in 2.1.0.
+
+**Proven:** `fn_710070ddf8` (`src/lifted/lifted_070.cpp`) checks the action's own tracks at the current frame.
+It multiplies the step by the selected rate while the track runs, otherwise by 1. Other factors can change the step:
+`CCharClassTweakAttackPlayRateTrack`, `CCharClassMeleeHitStopTrack`, the playing track's +0x164 (initially 1.0)
+and, for the player in water, `fn_710117a994`. Then `fn_710070d970`
+(`src/game/UnkUnit1134/UnkUnit1134_Update_b68a4.cpp`) passes the step to the action.
+Adding it to action time is **unresolved** (draft `fn_7100c96870`).
+
+For nominal vertical motion, multiply the change in root Y over the full clip by the rate and divide by the
+nominal duration. Using unrounded inputs gives about +235.31 animation units/s up and −702.09 down, before
+other modifiers and edge correction. These are derived means. Gameplay speed remains unmeasured.
 
 ## Turn at a corner
 
@@ -170,6 +182,18 @@ calls `fn_71009a8a34`, `AdvanceSurface_l9a8a34.cpp`). "up" and "down" say whethe
 
 All **proven**; "flat" is within 0.001 here. An action name is proven when its hash is the number in the code (CRC-64,
 `StringCrc64`, `src/base/global/fn_7100001570.cpp`).
+
+For wall to ceiling, check the two unprefixed 2.1.0 base actions as for the climb, including their default
+`.bcskla` clips. In the `.bmsas`, count the four untimed event lists after the timed list (`fn_7100068f5c`,
+`src/base/global/UnkTimelineEvents.cpp`). Both actions put the completion event in list four (+0xa0)
+(*observed (data)*). Check the main and named child track lists in each. Neither action has a
+`CCharClassTweakPlayRateTrack` (*observed (data)*). List four fires on playback completion (**proven**:
+`fn_7100068e08`, `src/base/UnkEventDispatch_Lists_A1_b76.cpp`, called by `fn_7100c965a0`,
+`src/game/CActionInstance/CActionInstance_Start_lc965a0.cpp`). The held edge therefore changes at the end
+of each action. The nominal times below assume uninterrupted playback at rate 1. Elapsed time in play is unmeasured.
+
+- `magnetwallrunup2ceilingrun`, 18-frame clip, *observed (data)* 0.5000 seconds.
+- `magnetwallrundown2ceilingrun`, 18-frame clip, *observed (data)* 0.5333 seconds.
 
 - **The held direction carries over:** after a turn the stick keeps meaning what it meant when the turn began, until
   it moves away from there by more than `fMaxAngleToKeepReferenceInputAfterTransition` or is let go (**proven**:
@@ -236,12 +260,7 @@ These are settings. No gameplay timings were measured.
 
 ## Unresolved
 
-- Effective climbing speed and elapsed corner time. The wall-to-ceiling completion event is in an
-  untimed list (`fn_7100068f5c`, `src/base/global/UnkTimelineEvents.cpp`). The frame of the edge change
-  remains **unresolved**. Read the same two fields as for the climb in the unprefixed 2.1.0 base actions.
-  Follow each default clip to its `.bcskla` frame count.
-  - *Observed (data)*, `magnetwallrunup2ceilingrun` uses an 18-frame clip. Its nominal action duration is 0.5000 seconds.
-  - *Observed (data)*, `magnetwallrundown2ceilingrun` uses an 18-frame clip. Its nominal action duration is 0.5333 seconds.
+- Effective climbing speed and elapsed corner time in play, including how the action clock advances (see Speed).
 - How near a surface must be (the radius at +0x37c).
 - Which of the remaining tunables the game's file replaces.
 - The names of five actions, known only by hash: 0xac5125a8ec96858b and 0x9e113822e8f190c5 (entering a ceiling),
