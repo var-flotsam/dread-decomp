@@ -14,9 +14,10 @@ struct UnkGroundShockerTarget_A3_b65 {
 };
 
 extern base::global::CStrId g_unk_71726e88f8 __attribute__((visibility("hidden")));
-bool fn_71005a514c(UnkGroundShockerAI_A3_b65* self, void* arg);
+struct UnkShockerAI_l5a514c;
+bool fn_71005a514c(UnkShockerAI_l5a514c* self, void* object);
 
 void fn_71005a53fc(UnkGroundShockerAI_A3_b65* self, void* unused, UnkGroundShockerTarget_A3_b65* target) {
-    if (fn_71005a514c(self, target->field_0x98))
+    if (fn_71005a514c(reinterpret_cast<UnkShockerAI_l5a514c*>(self), target->field_0x98))
         target->field_0xb8 = g_unk_71726e88f8;
 }
