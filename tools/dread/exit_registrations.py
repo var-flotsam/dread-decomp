@@ -30,8 +30,8 @@ to the register it follows (capstone's written registers, joined with the first 
 instruction but a compare or a branch, a write-back base, and x0-x7 for svc, hvc and smc), at a direct branch's
 target (another path may arrive
 there with another value), at an unconditional branch or return, and at the start of the function. A function with
-an indirect jump (`br`) is not traced at all, since its targets are not known here. Such a registration is still
-listed, with what could not be found, and its static stays unchecked.
+an indirect jump (`br`) that may land inside it (jumps_inside) is not traced at all, since its targets are not known
+here. Such a registration is still listed, with what could not be found, and its static stays unchecked.
 
 The code read is the original's at the function's address: it equals ours outside relocated fields, since only a
 function whose bytes match is traced, and the relocations are ours. Metadata only (offsets and symbols), never code
@@ -150,6 +150,16 @@ def _branch_targets(insns: list, base: int) -> set[int]:
     return out
 
 
+def jumps_inside(insns: list, relocs: dict) -> bool:
+    """Whether an indirect jump (`br`) of the function may land inside it: the compiler forms such a target from a jump
+    table in read-only data, or with an `adr` of the code (the sources write no computed goto), so in a function with
+    neither, `br` is a call in tail position, which leaves the function as `ret` does."""
+    return any(i is not None and i.mnemonic == "br" for i in insns) and (
+        any(i is None or i.mnemonic == "adr" for i in insns) or any(
+            getattr(r, "section", False) and not r.symbol.startswith((".rodata.str", ".rodata.cst"))
+            for r in relocs.values()))
+
+
 class _Tracer:
     def __init__(self, code: bytes, base: int, relocs: dict):
         self.insns = _decode(code, base)
@@ -224,7 +234,7 @@ def registrations(code: bytes, base: int, relocs: dict) -> list[Registration]:
     if not calls:
         return []
     tracer = _Tracer(code, base, relocs)
-    if any(i is not None and i.mnemonic == "br" for i in tracer.insns):
+    if jumps_inside(tracer.insns, relocs):
         return [Registration(c, None, None, "the function jumps indirectly (br): its targets are not known")
                 for c in calls]
     out = []

@@ -83,7 +83,7 @@ is finished first.
 1. Spider Magnet: [`spider-magnet.md`](spider-magnet.md).
 2. Corpius: [`corpius.md`](corpius.md).
 3. Rooms, with the camera bounds: [`rooms.md`](rooms.md).
-4. E.M.M.I. senses and states.
+4. E.M.M.I. senses and states: [`emmi.md`](emmi.md).
 5. Colliders and movement surfaces, then spawning, then the navigation mesh.
 6. E.M.M.I. grab and counter, Omega Cannon.
 7. Player movement.

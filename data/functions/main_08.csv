@@ -171,7 +171,7 @@ address,size,name,name_source,subsystem,status
 0x7100806f1c,164,CChozombieFXComponent_Destroy,inferred,game/components?,O
 0x7100806fc0,172,CChozombieFXComponent_DestroyAndDelete,inferred,game/components?,O
 0x710080706c,336,CChozombieFXComponent_CreateModel,inferred,game/components?,O
-0x71008071bc,516,fn_71008071bc,unknown,game/components?,M
+0x71008071bc,516,fn_71008071bc,unknown,game/components?,O
 0x71008073c0,368,fn_71008073c0,unknown,game/components?,O
 0x7100807530,1128,fn_7100807530,unknown,game/components?,O
 0x7100807998,812,fn_7100807998,unknown,game/components?,O
@@ -2268,7 +2268,7 @@ address,size,name,name_source,subsystem,status
 0x710086b260,8,fn_710086b260,unknown,game/components?,O
 0x710086b268,84,fn_710086b268,unknown,game/components?,O
 0x710086b2bc,188,fn_710086b2bc,unknown,game/components?,m
-0x710086b378,2516,fn_710086b378,unknown,game/components?,U
+0x710086b378,2516,fn_710086b378,unknown,game/components?,O
 0x710086bd4c,532,fn_710086bd4c,unknown,game/components?,O
 0x710086bf60,696,fn_710086bf60,unknown,game/components?,O
 0x710086c218,1360,fn_710086c218,unknown,game/components?,O
@@ -4373,7 +4373,7 @@ address,size,name,name_source,subsystem,status
 0x71008d387c,524,fn_71008d387c,unknown,game/components?,O
 0x71008d3a88,556,fn_71008d3a88,unknown,game/components?,O
 0x71008d3cb4,400,CDoorLifeComponent_SetFourMasksFromStrings,inferred,game/components?,O
-0x71008d3e44,2888,fn_71008d3e44,unknown,game/components?,U
+0x71008d3e44,2888,fn_71008d3e44,unknown,game/components?,O
 0x71008d498c,1160,fn_71008d498c,unknown,game/components?,O
 0x71008d4e14,976,fn_71008d4e14,unknown,game/components?,O
 0x71008d51e4,28,fn_71008d51e4,unknown,game/components?,O

@@ -1,5 +1,5 @@
-// Unit 811 (CEmmyAIComponent): when the target stands where the EMMI could see it and close enough for
-// its current state, records a sighting of the player against the stored tracking record.
+// Unit 811 (CEmmyAIComponent): when a bomb goes off inside the EMMI's zone and in the circle of its
+// current state, records the bomb's place as an indirect perception.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include "base/math/CVector.h"

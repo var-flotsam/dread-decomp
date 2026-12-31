@@ -1018,6 +1018,15 @@ def prefixes(name: str) -> set[str]:
     return {"::".join(parts[:i]) for i in range(1, len(parts) + 1)}
 
 
+def hand_written_getters() -> frozenset[str]:
+    """The declared classes whose getter a hand-written source defines (DECLARED_FORM), as gen_statics.hand_written():
+    src/reflection/ leaves their description and getters out (tools/gen_reflection.py, without_hand_written)."""
+    import decl_check  # standard library only
+
+    return frozenset(c for f in (ROOT / "src").rglob("*.cpp") if decl_check.hand_written(f.relative_to(ROOT).as_posix())
+                     for c in DECLARED_FORM.findall(f.read_text(encoding="utf-8")))
+
+
 def reflection_blocks() -> tuple[set[str], dict[str, str], dict[str, set[str]], list[Unit]]:
     """(classes src/reflection/ already writes in the declared form, {class: body} of the namespace-form blocks,
     the names src/reflection/ qualifies another type with: {`X`: every `Y`} of each `X::Y` that is not one of X's
@@ -1026,9 +1035,11 @@ def reflection_blocks() -> tuple[set[str], dict[str, str], dict[str, set[str]], 
     blocks: dict[str, str] = {}
     outer: dict[str, set[str]] = {}
     units: list[Unit] = []
+    by_hand = hand_written_getters()
     for f in sorted(REFLECTION.glob("*.cpp")):
         text = f.read_text(encoding="utf-8")
         unit = Unit(f.name, set(DECLARED_FORM.findall(text)), {}, set())
+        unit.done |= {c for c in by_hand if f"\nbool {c}::refl_Equals(" in text}   # (its other functions stay here)
         done |= unit.done
         starts = set()
         for m in CLASS_BLOCK.finditer(text):
@@ -1151,14 +1162,15 @@ def refl_functions() -> dict[str, set[str]]:
                 continue
             for m in QUALIFIED_REFL.finditer(text):
                 out.setdefault(m.group(1), set()).add(m.group(2))
-            if f.parent == REFLECTION:
-                for regex in (CLASS_BLOCK, DECLARED_DESCRIPTION):  # unqualified in a block or a descriptor
+            for regex in (CLASS_BLOCK, DECLARED_DESCRIPTION):  # unqualified in a block or a descriptor
+                if f.parent == REFLECTION or regex is DECLARED_DESCRIPTION:   # (a hand-written getter's is with it)
                     for m in regex.finditer(text):
                         out.setdefault(m.group(1), set()).update(REFL_NAME.findall(m.group(2)))
     return out
 
 
-DECLARED_DESCRIPTION = re.compile(r"^struct ([\w:]+)::refl_Description : ClassDescription \{\n(.*?)^\};$", re.M | re.S)
+DECLARED_DESCRIPTION = re.compile(r"^struct ([\w:]+)::refl_Description : (?:base::reflection::)?ClassDescription "
+                                  r"\{\n(.*?)^\};$", re.M | re.S)
 
 
 def clashes(classes: set[str], types: dict[str, dict], units: list[Unit],

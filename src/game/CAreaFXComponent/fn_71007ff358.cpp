@@ -3,7 +3,6 @@
 // its timeline.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
-#include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkBox2D.h"
@@ -18,11 +17,9 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::math::CVector3D;
+using base::math::Vector3;
 
 extern const u64 g_unk_710164abd8;
-
-// As src/game/GUI/CModel3D/fn_71011f48dc.cpp declares it (base::math::Vector3: game/UnkXformNode.h).
 
 // Counters raised through accesses that may alias anything: the original reloads the pointers it
 // reached them through.
@@ -39,9 +36,7 @@ struct UnkAreaFXRect_l7ff358;  // a UnkBox2D
 // The model's size before scaling.
 struct UnkAreaFXModelSize_l7ff358 {
     u8 pad_0x0[0x388];
-    f32 x;  // 0x388
-    f32 y;  // 0x38c
-    f32 z;  // 0x390
+    Vector3 size;  // 0x388
 };
 
 struct UnkAreaFXModel_l7ff358 {
@@ -51,21 +46,27 @@ struct UnkAreaFXModel_l7ff358 {
     UnkModel* scale_target;  // 0x50
 };
 
-struct UnkAreaFXActor_l7ff358;
+struct alignas(8) UnkAreaFXFlags_l7ff358 {
+    u32 bits;
 
-struct UnkAreaFXActorVt_l7ff358 {
-    void* pad_0x0[35];
-    void (*SetTransform)(UnkAreaFXActor_l7ff358* self, f32 (*transform)[4], const u32* flags);  // 0x118
+    UnkAreaFXFlags_l7ff358() : bits(0) {}
+    void Add(u32 flag) { bits |= flag; }
 };
 
 struct UnkAreaFXActor_l7ff358 {
-    const UnkAreaFXActorVt_l7ff358* vt;
+    void** vtable;
     u8 pad_0x8[0x30];
-    f32 transform[3][4];  // 0x38
-    u8 pad_0x68[0x1c0];
+    Transform xform;  // 0x38
+    u8 pad_0x94[0x228 - 0x94];
     UnkAreaFXModel_l7ff358* model;  // 0x228
     u8 pad_0x230[0x180];
     bool transform_set;  // 0x3b0
+
+    void SendTransform(const UnkAreaFXFlags_l7ff358& flags) {
+        reinterpret_cast<void (*)(UnkAreaFXActor_l7ff358*, Transform*, const UnkAreaFXFlags_l7ff358&)>(
+            vtable[0x118 / 8])(this, &xform, flags);
+        transform_set = true;
+    }
 };
 static_assert(__builtin_offsetof(UnkAreaFXActor_l7ff358, transform_set) == 0x3b0, "UnkAreaFXActor layout");
 
@@ -79,25 +80,16 @@ struct UnkAreaFXDef_l7ff358 {
 struct UnkAreaFXSelf_l7ff358 {
     u8 pad_0x0[0x3b0];
     WeakHandle* effect;  // 0x3b0
-    CVector3D center;       // 0x3b8
+    Vector3 center;      // 0x3b8
     u8 pad_0x3c4[0x34];
     UnkAreaFXDef_l7ff358* def;  // 0x3f8
 };
 static_assert(__builtin_offsetof(UnkAreaFXSelf_l7ff358, def) == 0x3f8, "UnkAreaFXSelf layout");
 
-static inline CVector3D MakeVec_l7ff358(f32 x, f32 y, f32 z) {
-    CVector3D v;
-    v.x = x;
-    v.y = y;
-    v.z = z;
-    return v;
-}
-
 static inline UnkAreaFXActor_l7ff358* ActorOf(WeakHandle* handle) {
     return reinterpret_cast<UnkAreaFXActor_l7ff358*>(handle->target);
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71007ff358(UnkAreaFXSelf_l7ff358* self, const UnkAreaFXRect_l7ff358* area) {
     auto* rect = reinterpret_cast<const UnkBox2D*>(area);
     UnkAreaFXDef_l7ff358* def = self->def;
@@ -117,22 +109,19 @@ void fn_71007ff358(UnkAreaFXSelf_l7ff358* self, const UnkAreaFXRect_l7ff358* are
     if (!handle || !handle->target)
         return;
 
-    {
-        UnkAreaFXModel_l7ff358* model = ActorOf(handle)->model;
-        UnkAreaFXModelSize_l7ff358* size = model->size;
-        CVector3D scale = MakeVec_l7ff358((rect->x1 - rect->x0) / size->x, (rect->y1 - rect->y0) / size->y,
-                                          self->def->depth / size->z);
-        fn_71001435f0(model->scale_target, reinterpret_cast<const base::math::Vector3*>(&scale));
-    }
+    UnkAreaFXFlags_l7ff358 flags;
+    UnkAreaFXModel_l7ff358* model = ActorOf(handle)->model;
+    const Vector3 size = model->size->size;
+    const f32 x1 = rect->x1;
+    const f32 y1 = rect->y1;
+    const Vector3 scale((x1 - rect->x0) / size.x, (y1 - rect->y0) / size.y, self->def->depth / size.z);
+    fn_71001435f0(model->scale_target, &scale);
 
-    self->center = CVector3D{(rect->x0 + rect->x1) * 0.5f, (rect->y0 + rect->y1) * 0.5f, 0.0f};
+    self->center = Vector3((rect->x0 + rect->x1) * 0.5f, (rect->y0 + rect->y1) * 0.5f, 0.0f);
     UnkAreaFXActor_l7ff358* actor = ActorOf(self->effect);
-    actor->transform[0][3] = self->center.x;
-    actor->transform[1][3] = self->center.y;
-    actor->transform[2][3] = 0.0f;
-    u32 flags = 1;
-    actor->vt->SetTransform(actor, actor->transform, &flags);
-    actor->transform_set = true;
+    actor->xform.SetTranslation(self->center);
+    flags.Add(1);
+    actor->SendTransform(flags);
 
     WeakHandle* effect = self->effect;
     fn_7100d7c828(reinterpret_cast<UnkActor*>(effect ? effect->target : nullptr), &g_unk_710164abd8, false);

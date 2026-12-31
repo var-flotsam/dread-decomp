@@ -205,7 +205,9 @@ def verify(uses: list[Use], recorded: dict[str, int], region, named: set[int] | 
 # or named global at the address, at least two functions; not the guard's order); data/inline_statics.csv
 # records none of them, since F's matched code is the record. Not derivable, and left unresolved as before: no
 # function of the object, or more than one, is F; F is not mapped, does not match, or has a wrong relocation; F
-# does not reference the static; F's own references disagree.
+# does not reference the static; F's own references disagree. When no function of the object is F (a file-local helper
+# inlined wherever it is used), the matched functions that name the static stand for it, and all of them must agree.
+LOCAL_HELPER = re.compile(r"_Z(?:GV)?Z(?:L|N(?:K?\d+\w+?)?12_GLOBAL__N_1)")   # (a `static` function's, an unnamed namespace's)
 NO_OWNER, OWNER_UNMATCHED, OWNER_SILENT, OWNER_DISAGREES = ("no owner", "owner not matched",
                                                             "owner does not name it", "owner's references disagree")
 
@@ -241,6 +243,12 @@ def owned(sites: list[Site], functions, matched: set[str]) -> tuple[dict[str, tu
     problems: list[Problem] = []
     for symbol in sorted({s.symbol for s in sites}):
         owner = owner_symbol(symbol, functions)
+        if owner is None and LOCAL_HELPER.match(symbol) and not any(
+                symbol.startswith((f"_ZZ{f[2:]}E", f"_ZGVZ{f[2:]}E")) for f in functions if f.startswith("_Z")):
+            # A file-local helper the compiler inlined everywhere: its static is the functions' that name it.
+            users = {s.function for s in sites if s.symbol == symbol and s.function in matched}
+            if users and len({s.address for s in sites if s.symbol == symbol}) == 1:
+                owner = min(users)
         if owner is None:
             problems.append(Problem(symbol, NO_OWNER, "no one function of the object is the static's function"))
             continue

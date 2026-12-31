@@ -1,8 +1,8 @@
 // build-flags: debug-info
 // UnkTU811 (CEmmyAIComponent's unit): the E.M.M.I.'s movement speed. The action named on its blackboard picks
 // a speed from the tunables (patrol, search, chase; chasing along a path blends between two speeds by the
-// path's length and keeps the result); in the first mode a short wait scales it down; the result is scaled
-// by the speed factor over the time scale.
+// path's length and keeps the result); with the head protector on, a recent hit scales it down; the result is
+// scaled by the tunnel factor over the smart link's ratio.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

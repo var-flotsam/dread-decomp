@@ -113,7 +113,7 @@ class Trymatch(unittest.TestCase):
         """A source of the rest of the tree, on disk, with its rows in the tag index (what tree_verdicts reads, when
         a row leaves it out: a matching function with no references to check)."""
         (self.root / "src" / name).write_text("// made up\n")
-        self.index["rows"] += [[f"src/{name}", *row, *[None, 1, 0, [], [], [], []][len(row) - 4:]] for row in rows]
+        self.index["rows"] += [[f"src/{name}", *row, *[None, 1, 0, [], [], [], [], [], []][len(row) - 4:]] for row in rows]
 
     # --- the static-value comparison (R2-16) ---
 
@@ -331,12 +331,12 @@ class CheckUnchanged(unittest.TestCase):
             self.assertEqual(index.pop("source"), Path(tmp).name)
             self.assertLess(abs(index.pop("written") - time.time()), 60)
             self.assertEqual(index, {"complete": False,
-                                     "rows": [["src/a.cpp", FN, None, "f()", [], None, 0, 0, [], [], [], []]]})
+                                     "rows": [["src/a.cpp", FN, None, "f()", [], None, 0, 0, *[[]] * 6]]})
             # on disk the rows keep the five columns an older trymatch.py unpacks (the build/ folder is shared)
             path = Path(tmp) / "build" / "check" / "9.9.9" / check.TAG_INDEX
             on_disk = json.loads(path.read_text(encoding="utf-8"))
             self.assertEqual(on_disk["rows"], [["src/a.cpp", FN, None, "f()", []]])
-            self.assertEqual(on_disk["checks"], [[None, 0, 0, [], [], [], []]])
+            self.assertEqual(on_disk["checks"], [[None, 0, 0, *[[]] * 6]])
             # an index an older check.py wrote has no `checks`: its rows stay five columns
             del on_disk["checks"]
             path.write_text(json.dumps(on_disk), encoding="utf-8")

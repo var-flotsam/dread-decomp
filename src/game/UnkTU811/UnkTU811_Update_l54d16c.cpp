@@ -106,7 +106,7 @@ void fn_7100566480(base::DeferredSet<base::DeferredCallback<u32>>* s, const u32*
 void fn_710117a110(UnkMovementTarget_c4* target, const base::global::CStrId* id);
 
 extern const CStrId g_unk_71726e2008 __attribute__((visibility("hidden")));     // the look distance's parameter
-extern CStrId g_unk_71726e2090 __attribute__((visibility("hidden")));           // the grab's camera
+extern CStrId g_unk_71726e2090 __attribute__((visibility("hidden")));           // the place it is sent away to
 
 // The object a link leads to: a scene object with the key the navigation mesh files it under.
 struct UnkLinked_l54d16c {
@@ -892,7 +892,7 @@ void fn_710054d16c(UnkEmmyAI_l54d16c* self, f32 dt) {
         self->grab_time = before + dt;
         const f32 start = EmmyTunables().grab_camera_time;
         if (before <= start && self->grab_time > start) {
-            // Look at the grab's camera.
+            // Search at the place it is sent away to.
             if (!fn_7100daaba0(AIManager_l54d16c(), 0, CStrId(g_unk_71726e2090))) {
                 if (FindActor(g_unk_7101d47310, g_unk_71726e2090, g_unk_71727bebb8)) {
                     fn_7100544a34(reinterpret_cast<UnkEmmyActor_b55*>(self), g_unk_71726df1a0, true);

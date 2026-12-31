@@ -24,7 +24,7 @@ address,size,name,name_source,subsystem,status
 0x7100a030a0,56,fn_7100a030a0,unknown,game/components?,O
 0x7100a030d8,60,fn_7100a030d8,unknown,game/components?,O
 0x7100a03114,4,fn_7100a03114,unknown,game/components?,O
-0x7100a03118,1008,fn_7100a03118,unknown,game/components?,U
+0x7100a03118,1008,fn_7100a03118,unknown,game/components?,O
 0x7100a03508,4,fn_7100a03508,unknown,game/components?,O
 0x7100a0350c,644,fn_7100a0350c,unknown,game/components?,O
 0x7100a03790,644,fn_7100a03790,unknown,game/components?,O
@@ -3616,7 +3616,7 @@ address,size,name,name_source,subsystem,status
 0x7100a91d80,384,base::reflection::refl_InitType<CThermalDeviceComponent::EPipeGroup>,reflection,engine/reflection,O
 0x7100a91f00,460,fn_7100a91f00,unknown,game/components?,O
 0x7100a920cc,36,fn_7100a920cc,unknown,unknown,O
-0x7100a920f0,820,fn_7100a920f0,unknown,unknown,U
+0x7100a920f0,820,fn_7100a920f0,unknown,unknown,O
 0x7100a92424,380,fn_7100a92424,unknown,unknown,O
 0x7100a925a0,364,fn_7100a925a0,unknown,unknown,O
 0x7100a9270c,296,fn_7100a9270c,unknown,unknown,O
@@ -4242,7 +4242,7 @@ address,size,name,name_source,subsystem,status
 0x7100aaef20,400,fn_7100aaef20,unknown,game?,m
 0x7100aaf0b0,564,fn_7100aaf0b0,unknown,game?,O
 0x7100aaf2e4,4,fn_7100aaf2e4,unknown,game?,O
-0x7100aaf2e8,1172,fn_7100aaf2e8,unknown,game?,U
+0x7100aaf2e8,1172,fn_7100aaf2e8,unknown,game?,O
 0x7100aaf77c,28,CLineBombMovement::refl_GetDynamicClass,reflection,game,O
 0x7100aaf798,132,fn_7100aaf798,unknown,game?,O
 0x7100aaf81c,28,fn_7100aaf81c,unknown,game?,O
@@ -4411,7 +4411,7 @@ address,size,name,name_source,subsystem,status
 0x7100ab7234,396,fn_7100ab7234,unknown,game?,O
 0x7100ab73c0,884,fn_7100ab73c0,unknown,game?,O
 0x7100ab7734,64,fn_7100ab7734,unknown,game?,O
-0x7100ab7774,2160,fn_7100ab7774,unknown,game?,U
+0x7100ab7774,2160,fn_7100ab7774,unknown,game?,O
 0x7100ab7fe4,20,fn_7100ab7fe4,unknown,game?,O
 0x7100ab7ff8,4,fn_7100ab7ff8,unknown,game?,O
 0x7100ab7ffc,40,fn_7100ab7ffc,unknown,game?,O
@@ -5789,12 +5789,12 @@ address,size,name,name_source,subsystem,status
 0x7100af4448,4,GUI::CBossRushReport::refl_AddFields,reflection,gui,O
 0x7100af444c,352,GUI::CBossRushReport::refl_InitClass,reflection,gui,O
 0x7100af45b0,160,fn_7100af45b0,unknown,gui?,O
-0x7100af4650,748,fn_7100af4650,unknown,gui?,U
+0x7100af4650,748,fn_7100af4650,unknown,gui?,O
 0x7100af4940,932,fn_7100af4940,unknown,gui?,O
 0x7100af4cf0,932,fn_7100af4cf0,unknown,gui?,O
 0x7100af50a0,932,fn_7100af50a0,unknown,gui?,O
 0x7100af5450,188,fn_7100af5450,unknown,gui?,O
-0x7100af550c,372,fn_7100af550c,unknown,gui?,U
+0x7100af550c,372,fn_7100af550c,unknown,gui?,O
 0x7100af5680,504,fn_7100af5680,unknown,gui?,O
 0x7100af5878,4,fn_7100af5878,unknown,gui?,O
 0x7100af587c,236,fn_7100af587c,unknown,gui?,O
