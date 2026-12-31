@@ -351,7 +351,9 @@ struct UnkSideChain_l29e710 : base::UnkLinkedList<UnkSideNode_l29e710> {
 
 struct UnkKeyList_l292e20;
 void fn_7100292e20(UnkNoArg, UnkKeyList_l292e20* out);
-void fn_710029ccec(UnkNoArg, UnkMesh_l29e710* mesh, UnkZones_l29e710* zones, UnkKeys_l29e710* keys);
+struct UnkRegionList_l29ccec;
+struct UnkTileGroupList_l29ccec;
+void fn_710029ccec(UnkNoArg, UnkNavMesh* mesh, UnkRegionList_l29ccec* regions, const UnkTileGroupList_l29ccec* groups);
 bool fn_71002b00b4(UnkNavMeshCell* cell, UnkNavMesh* mesh, u32 flags);
 struct UnkNavArea_l29c4c0;
 struct UnkCellGroup_l29be90;
@@ -556,7 +558,8 @@ void fn_710029e710(UnkNavGenerator_ovb0229* self, UnkNavMesh* nav_mesh) {
     UnkKeys_l29e710 keys;
     fn_7100292e20(UnkNoArg(), reinterpret_cast<UnkKeyList_l292e20*>(&keys));
     UnkZones_l29e710 zones;
-    fn_710029ccec(UnkNoArg(), mesh, &zones, &keys);
+    fn_710029ccec(UnkNoArg(), nav_mesh, reinterpret_cast<UnkRegionList_l29ccec*>(&zones),
+                  reinterpret_cast<const UnkTileGroupList_l29ccec*>(&keys));
 
     for (u32 i = 0; i < mesh->cells.count; ++i)
         mesh->cells.data[i].item = nullptr;
