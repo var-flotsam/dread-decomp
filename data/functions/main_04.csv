@@ -1199,7 +1199,7 @@ address,size,name,name_source,subsystem,status
 0x710043881c,388,CChozoCommanderPowerPulseAttack::refl_InitClass,reflection,game/ai,O
 0x71004389a0,68,fn_71004389a0,unknown,game/ai?,O
 0x71004389e4,96,fn_71004389e4,unknown,game/ai?,O
-0x7100438a44,208,fn_7100438a44,unknown,game/ai?,U
+0x7100438a44,208,fn_7100438a44,unknown,game/ai?,O
 0x7100438b14,52,fn_7100438b14,unknown,game/ai?,O
 0x7100438b48,192,fn_7100438b48,unknown,game/ai?,O
 0x7100438c08,56,fn_7100438c08,unknown,game/ai?,O

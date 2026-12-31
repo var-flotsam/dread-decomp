@@ -2647,11 +2647,11 @@ address,size,name,name_source,subsystem,status
 0x7100d4c17c,20,fn_7100d4c17c,unknown,game/characters?,O
 0x7100d4c190,4,fn_7100d4c190,unknown,game/characters?,O
 0x7100d4c194,4,operator.delete,symbol,unknown,O
-0x7100d4c198,2980,fn_7100d4c198,unknown,unknown,U
+0x7100d4c198,2980,fn_7100d4c198,unknown,unknown,O
 0x7100d4cd3c,456,fn_7100d4cd3c,unknown,unknown,O
 0x7100d4cf04,336,fn_7100d4cf04,unknown,unknown,O
 0x7100d4d054,2256,fn_7100d4d054,unknown,unknown,O
-0x7100d4d924,476,fn_7100d4d924,unknown,game?,U
+0x7100d4d924,476,fn_7100d4d924,unknown,game?,O
 0x7100d4db00,484,fn_7100d4db00,unknown,ai/navmesh?,O
 0x7100d4dce4,204,fn_7100d4dce4,unknown,game/player?,m
 0x7100d4ddb0,76,fn_7100d4ddb0,unknown,game?,m

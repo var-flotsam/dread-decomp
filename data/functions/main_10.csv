@@ -2658,7 +2658,7 @@ address,size,name,name_source,subsystem,status
 0x7101073b80,76,fn_7101073b80,unknown,unknown,O
 0x7101073bcc,84,fn_7101073bcc,unknown,game/ai?,O
 0x7101073c20,16,fn_7101073c20,unknown,unknown,O
-0x7101073c30,1112,fn_7101073c30,unknown,unknown,U
+0x7101073c30,1112,fn_7101073c30,unknown,unknown,O
 0x7101074090,140,fn_7101074090,unknown,unknown,O
 0x7101074120,140,fn_7101074120,unknown,unknown,O
 0x71010741b0,24,fn_71010741b0,unknown,script/bindings?,O
