@@ -1,6 +1,6 @@
 address,size,name,name_source,subsystem,status
 0x7101200094,1048,fn_7101200094,unknown,gui?,O
-0x71012004ac,540,fn_71012004ac,unknown,gui?,m
+0x71012004ac,540,fn_71012004ac,unknown,gui?,O
 0x71012006c8,100,fn_71012006c8,unknown,gui?,O
 0x710120072c,100,fn_710120072c,unknown,gui?,O
 0x7101200790,1056,fn_7101200790,unknown,gui?,O
@@ -53,7 +53,7 @@ address,size,name,name_source,subsystem,status
 0x7101202250,8,GUI::CMenuEntryDataSet::refl_CopyAssign,reflection,gui,O
 0x7101202258,8,GUI::CMenuEntryDataSet::refl_MoveAssign,reflection,gui,O
 0x7101202260,160,fn_7101202260,unknown,gui?,O
-0x7101202300,92,fn_7101202300,unknown,script/bindings?,m
+0x7101202300,92,fn_7101202300,unknown,script/bindings?,O
 0x710120235c,300,fn_710120235c,unknown,gui?,O
 0x7101202488,108,fn_7101202488,unknown,gui?,O
 0x71012024f4,156,fn_71012024f4,unknown,gui?,O
@@ -1248,7 +1248,7 @@ address,size,name,name_source,subsystem,status
 0x710122f334,76,fn_710122f334,unknown,unknown,O
 0x710122f380,112,fn_710122f380,unknown,unknown,O
 0x710122f3f0,156,fn_710122f3f0,unknown,unknown,O
-0x710122f48c,132,fn_710122f48c,unknown,unknown,M
+0x710122f48c,132,fn_710122f48c,unknown,unknown,O
 0x710122f510,60,fn_710122f510,unknown,unknown,O
 0x710122f54c,36,fn_710122f54c,unknown,unknown,O
 0x710122f570,8,fn_710122f570,unknown,unknown,O
@@ -1272,7 +1272,7 @@ address,size,name,name_source,subsystem,status
 0x7101230248,8,fn_7101230248,unknown,unknown,O
 0x7101230250,4,fn_7101230250,unknown,unknown,O
 0x7101230254,16,fn_7101230254,unknown,unknown,O
-0x7101230264,176,fn_7101230264,unknown,unknown,M
+0x7101230264,176,fn_7101230264,unknown,unknown,O
 0x7101230314,64,fn_7101230314,unknown,unknown,O
 0x7101230354,20,fn_7101230354,unknown,unknown,O
 0x7101230368,136,fn_7101230368,unknown,unknown,O

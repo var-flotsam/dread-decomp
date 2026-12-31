@@ -7,6 +7,7 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
+#include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "game/UnkArray_b218.h"
 #include "game/UnkMap_b218.h"
@@ -16,7 +17,6 @@
 #include "game/UnkTU2560.h"
 #include "types.h"
 #include "game/UnkTU83.h"
-#include "game/UnkRecordList_b218.h"
 
 using base::global::CStrId;
 
@@ -52,7 +52,7 @@ struct UnkDropList_b218_le1cbdc {
 
 struct UnkRecordNode_b218_le1cbdc {
     CStrId key;
-    UnkRecordList_b218 list;
+    base::UnkCountedArray<UnkRecord_b218, 16> list;
     UnkRecordNode_b218_le1cbdc* next;   // 0xb10
     UnkRecordNode_b218_le1cbdc* prev;   // 0xb18
     UnkRecordNode_b218_le1cbdc* chain;  // 0xb20
@@ -98,24 +98,15 @@ static inline Node* FindByHash(UnkMap_b218<Node>* map, u64 h) {
 }
 
 // The entry whose id hashes to `inner` in the list stored under the id that hashes to `outer`.
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void* fn_7100e1cbdc(void* self_, u64* outer, void* inner_) {
     UnkBillboardManager_b218_le1cbdc* self = static_cast<UnkBillboardManager_b218_le1cbdc*>(self_);
     UnkRecordNode_b218_le1cbdc* n = FindByHash(&self->records, *outer);
     if (!n)
         return nullptr;
-    u64 size = (u64)n->list.count * sizeof(UnkRecord_b218);
-    asm("" : "+r"(size));  // the original tests the byte size on its own
-    if (!size)
-        return nullptr;
-    u64 bytes = (u64)n->list.count * sizeof(UnkRecord_b218);
-    u8* it = reinterpret_cast<u8*>(n->list.items);
-    u64 want = *static_cast<u64*>(inner_);
-    do {
-        if ((*reinterpret_cast<UnkStrData_b218**>(it))->hash() == want)
+    const u64 want = *static_cast<u64*>(inner_);
+    for (UnkRecord_b218 *it = n->list.begin(), *end = n->list.end(); it != end; ++it) {
+        if (reinterpret_cast<const UnkStrData_b218*>(it->id.data)->hash() == want)
             return it;
-        it += sizeof(UnkRecord_b218);
-        bytes -= sizeof(UnkRecord_b218);
-    } while (bytes);
+    }
     return nullptr;
 }

@@ -381,7 +381,7 @@ struct UnkBeamShape_l84523c {
     bool changed;  // 0x98
     u8 pad_0x99[0x120 - 0x99];
 
-    UnkBeamShape_l84523c() { fn_7100d62b04(this); }
+    UnkBeamShape_l84523c() { fn_7100d62b04(reinterpret_cast<UnkPolygonCollectionShape_b42a3*>(this)); }
     ~UnkBeamShape_l84523c() { fn_7100d62bd8(this); }
 
     void Add(UnkTileOutline* outline) { fn_7100d62d40(reinterpret_cast<UnkTileOutlines*>(this), outline); }

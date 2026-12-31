@@ -110,7 +110,7 @@ bool fn_7100979f18(UnkCharacterMovement_l979f18* self, const CVector3D* pos, boo
     UnkNavMeshHit hit = movement->vf_0x2e0(pos, use_lists);
     if (!hit.IsValid())
         return false;
-    UnkNavMeshEdge* edge = fn_71002afbe4(fn_710027a328(mesh, hit.cell), &hit.side);
+    UnkNavMeshEdge* edge = fn_71002afbe4(&fn_710027a328(mesh, hit.cell), &hit.side);
     if (!(edge->field_0x10 * -0.0f - edge->field_0xc <= -0.5f))
         return false;
 

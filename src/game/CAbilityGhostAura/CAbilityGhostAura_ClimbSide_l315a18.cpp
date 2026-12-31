@@ -101,7 +101,7 @@ static inline void CheckNeighbour(const UnkClimbStep_l315a18* self, const UnkNav
                                   const UnkNavMeshEdge* edge) {
     UnkNavMesh* mesh = reinterpret_cast<UnkNavMesh*>(cell->owner);
     if (mesh != nullptr && edge->field_0x2 != 0xffff)
-        *self->blocked = fn_71002b007c(fn_710027a328(mesh, edge->field_0x2));
+        *self->blocked = fn_71002b007c(&fn_710027a328(mesh, edge->field_0x2));
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.

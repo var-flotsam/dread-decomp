@@ -2,6 +2,9 @@
 // +0x6c, first recomputing it when it is out of date: the previous transform keeps the old one, and the
 // translation becomes the mean of the children's.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkCountedArray.h"
+#include "base/math/Vector3.h"
+#include "game/UnkVec3fOps.h"
 #include "types.h"
 
 // A 3x4 transform (rows, translation in the last column) and four more words, the middle two one 8-byte value.
@@ -46,43 +49,34 @@ struct UnkColliderGroupChild_ld45790 {
 };
 
 #pragma pack(push, 4)
-
 struct UnkColliderGroup_ld45790 {
     u8 pad_0x0[0x68];
     bool previous_stale;                          // 0x68
     UnkColliderGroupTransform_ld45790 current;    // 0x6c
     UnkColliderGroupTransform_ld45790 previous;   // 0xac
     u8 pad_0xec[0x124 - 0xec];
-    u32 child_count;                              // 0x124
-    UnkColliderGroupChild_ld45790* children[64];  // 0x128
+    base::UnkCountedArray<UnkColliderGroupChild_ld45790*, 64> children;  // 0x124
     bool dirty;                                   // 0x328
 };
 #pragma pack(pop)
-static_assert(__builtin_offsetof(UnkColliderGroup_ld45790, children) == 0x128, "layout");
+static_assert(__builtin_offsetof(UnkColliderGroup_ld45790, children) == 0x124, "layout");
 static_assert(__builtin_offsetof(UnkColliderGroup_ld45790, dirty) == 0x328, "layout");
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 UnkColliderGroupTransform_ld45790* fn_7100d45790(UnkColliderGroup_ld45790* self) {
     if (self->dirty) {
-        self->previous = self->current;
         self->dirty = false;
-        f32 x = 0.0f;
-        f32 y = 0.0f;
-        f32 z = 0.0f;
-        // The inline list at +0x124: a u32 count followed directly by the pointers; the count is re-read
-        // after every call.
-        u64 begin = reinterpret_cast<u64>(self->children);
-        for (u64 it = begin; it < begin + (u64)self->child_count * 8; it += 8) {
-            const UnkColliderGroupTransform_ld45790* child =
-                (*reinterpret_cast<UnkColliderGroupChild_ld45790**>(it))->vf_0x70();
-            x += child->m[0][3];
-            y += child->m[1][3];
-            z += child->m[2][3];
+        self->previous = self->current;
+        base::math::Vector3 sum(0.0f, 0.0f, 0.0f);
+        for (auto* it = self->children.begin(); it < self->children.end(); ++it) {
+            const UnkColliderGroupTransform_ld45790* child = (*it)->vf_0x70();
+            base::math::Vector3 t(child->m[0][3], child->m[1][3], child->m[2][3]);
+            sum = sum + t;
         }
-        f32 count = self->child_count;
-        self->current.m[0][3] = x / count;
-        self->current.m[1][3] = y / count;
-        self->current.m[2][3] = z / count;
+        f32 count = self->children.count;
+        base::math::Vector3 mean(sum.x / count, sum.y / count, sum.z / count);
+        self->current.m[0][3] = mean.x;
+        self->current.m[1][3] = mean.y;
+        self->current.m[2][3] = mean.z;
         if (self->previous_stale) {
             self->previous = self->current;
             self->previous_stale = false;

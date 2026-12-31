@@ -24,7 +24,7 @@ template <> UnkReflType base::reflection::TypeObject<ELoadingScreen, UnkReflType
 extern base::reflection::TypeConverter g_unk_71727c0830;
 extern base::reflection::TypeConverter g_unk_71727c0850;
 void fn_7100e0f4d4(UnkReflType* self, const base::global::CStrId& name, void (*init)(), void* extra);
-void fn_7100e13928(void* unk, void* unk2, UnkSceneObj_71010e2278** out, const base::global::CStrId* name);
+void* fn_7100e13928(void* unk, void* unk2, UnkSceneObj_71010e2278** out, const base::global::CStrId* name);
 void fn_7100e10d78(UnkLoadingScreen* self, u32 kind);
 struct UnkRenderPool;
 struct UnkFadeTarget;

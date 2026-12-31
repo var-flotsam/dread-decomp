@@ -15,11 +15,28 @@ struct UnkAtkQueue {
     UnkAtkListNode head;
 };
 
-static inline s32 PriorityOf(UnkAtkListNode* link) {
-    return reinterpret_cast<UnkAtkQueued*>(reinterpret_cast<char*>(link) - __builtin_offsetof(UnkAtkQueued, link))->priority;
+static inline UnkAtkQueued* FromLink(UnkAtkListNode* link) {
+    return reinterpret_cast<UnkAtkQueued*>(reinterpret_cast<char*>(link) - __builtin_offsetof(UnkAtkQueued, link));
 }
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// The node an iterator is at, as the member of its owner.
+static inline UnkAtkListNode* NodeAt(UnkAtkListNode* it) {
+    return &FromLink(it)->link;
+}
+
+// Walks back from the end of the list to the place behind the last owner whose priority is not above the
+// item's; `it` is left there.
+static inline UnkAtkListNode* FindPlace(UnkAtkQueue* queue, UnkAtkQueued* item, UnkAtkListNode*& it) {
+    it = &queue->head;
+    const s32 priority = item->priority;
+    while (NodeAt(it) != queue->head.next) {
+        if (FromLink(it->prev)->priority <= priority)
+            break;
+        it = NodeAt(it)->prev;
+    }
+    return NodeAt(it);
+}
+
 void fn_710122f48c(UnkAtkQueue* queue, UnkAtkQueued* item) {
     UnkAtkListNode* head = &queue->head;
     UnkAtkListNode* node = &item->link;
@@ -31,16 +48,11 @@ void fn_710122f48c(UnkAtkQueue* queue, UnkAtkQueued* item) {
         self->next = node;
         node->prev = self;
     }
-    UnkAtkListNode* pos = head;
-    UnkAtkListNode* front = head->next;
-    if (front != head) {
-        while (pos != front && PriorityOf(pos->prev) > item->priority)
-            pos = pos->prev;
-    }
-    UnkAtkListNode* old = node->prev;
-    UnkAtkListNode* before = pos->prev;
-    node->prev = before;
-    old->next = pos;
-    pos->prev->next = node;
-    pos->prev = old;
+    UnkAtkListNode* it;
+    UnkAtkListNode* place = FindPlace(queue, item, it);
+    UnkAtkListNode* last = node->prev;
+    node->prev = it->prev;
+    last->next = place;
+    place->prev->next = node;
+    place->prev = last;
 }

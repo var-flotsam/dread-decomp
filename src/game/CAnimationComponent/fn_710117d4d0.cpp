@@ -10,24 +10,29 @@
 
 using Ref = UnkAssetRef_117d4d0;
 
-template void libcxx_adapted::__sort<UnkSortCmp, Ref*>(Ref*, Ref*, UnkSortCmp);
-template unsigned std::__sort3<UnkSortCmp, Ref*>(Ref*, Ref*, Ref*, UnkSortCmp);
-template unsigned std::__sort4<UnkSortCmp, Ref*>(Ref*, Ref*, Ref*, Ref*, UnkSortCmp);
-template unsigned std::__sort5<UnkSortCmp, Ref*>(Ref*, Ref*, Ref*, Ref*, Ref*, UnkSortCmp);
-template bool std::__insertion_sort_incomplete<UnkSortCmp, Ref*>(Ref*, Ref*, UnkSortCmp);
+namespace {
+// File-local, so that the helpers are as well.
+struct UnkSortCmp_l17d4d0 : UnkSortCmp {};
+}  // namespace
 
+template void libcxx_adapted::__sort<UnkSortCmp_l17d4d0, Ref*>(Ref*, Ref*, UnkSortCmp_l17d4d0);
+template unsigned std::__sort3<UnkSortCmp_l17d4d0, Ref*>(Ref*, Ref*, Ref*, UnkSortCmp_l17d4d0);
+template unsigned std::__sort4<UnkSortCmp_l17d4d0, Ref*>(Ref*, Ref*, Ref*, Ref*, UnkSortCmp_l17d4d0);
+template unsigned std::__sort5<UnkSortCmp_l17d4d0, Ref*>(Ref*, Ref*, Ref*, Ref*, Ref*, UnkSortCmp_l17d4d0);
+template bool std::__insertion_sort_incomplete<UnkSortCmp_l17d4d0, Ref*>(Ref*, Ref*, UnkSortCmp_l17d4d0);
+
+// extern "C", so the names stay plain.
+extern "C" {
 unsigned fn_710117d4d0(Ref*, Ref*, Ref*, UnkSortCmp)
-    __attribute__((alias("_ZNSt3__17__sort3I10UnkSortCmpP19UnkAssetRef_117d4d0EEjT0_S4_S4_T_")));
+    __attribute__((alias("_ZNSt3__17__sort3IN12_GLOBAL__N_118UnkSortCmp_l17d4d0EP19UnkAssetRef_117d4d0EEjT0_S5_S5_T_")));
 unsigned fn_710117dbf0(Ref*, Ref*, Ref*, Ref*, UnkSortCmp)
-    __attribute__((alias("_ZNSt3__17__sort4I10UnkSortCmpP19UnkAssetRef_117d4d0EEjT0_S4_S4_S4_T_")));
+    __attribute__((alias("_ZNSt3__17__sort4IN12_GLOBAL__N_118UnkSortCmp_l17d4d0EP19UnkAssetRef_117d4d0EEjT0_S5_S5_S5_T_")));
 unsigned fn_710117e030(Ref*, Ref*, Ref*, Ref*, Ref*, UnkSortCmp)
-    __attribute__((alias("_ZNSt3__17__sort5I10UnkSortCmpP19UnkAssetRef_117d4d0EEjT0_S4_S4_S4_S4_T_")));
-// NON_MATCHING(minor): passes the known-null handle in a register (mov x0, x21) where ours folds it
-// to xzr; same behaviour.
+    __attribute__((alias("_ZNSt3__17__sort5IN12_GLOBAL__N_118UnkSortCmp_l17d4d0EP19UnkAssetRef_117d4d0EEjT0_S5_S5_S5_S5_T_")));
 bool fn_710117e5b0(Ref*, Ref*, UnkSortCmp)
-    __attribute__((alias("_ZNSt3__127__insertion_sort_incompleteI10UnkSortCmpP19UnkAssetRef_117d4d0EEbT0_S4_T_")));
+    __attribute__((alias("_ZNSt3__127__insertion_sort_incompleteIN12_GLOBAL__N_118UnkSortCmp_l17d4d0EP19UnkAssetRef_117d4d0EEbT0_S5_T_")));
+}
 // NON_MATCHING(minor): same algorithm and operations, but the original lays the blocks out in
-// another order (partition loops and handle releases) and duplicates a few (17 more instructions);
-// same behaviour.
+// another order (partition loops and handle releases); same behaviour.
 void fn_710117c430(Ref*, Ref*, UnkSortCmp)
-    __attribute__((alias("_ZN14libcxx_adapted6__sortI10UnkSortCmpP19UnkAssetRef_117d4d0EEvT0_S4_T_")));
+    __attribute__((alias("_ZN14libcxx_adapted6__sortIN12_GLOBAL__N_118UnkSortCmp_l17d4d0EP19UnkAssetRef_117d4d0EEvT0_S5_T_")));

@@ -107,7 +107,7 @@ bool fn_71003b5a14(CAttack* attack, s32 direction) {
     s32 cells = tunable.cells + 1;
     f32 remaining = tunable.cell_length * static_cast<f32>(cells);
     while (remaining > 0.0f) {
-        UnkNavMeshSidePair ends = fn_71002afe60(fn_710027a328(self->navmesh, cell), &side);
+        UnkNavMeshSidePair ends = fn_71002afe60(&fn_710027a328(self->navmesh, cell), &side);
         UnkSegment2D edge(Vertex(self->navmesh, ends.a), Vertex(self->navmesh, ends.b));
         const CVector2D& far_end = direction == 0 ? edge.start : edge.end;
         f32 length = base::math::Length(CVector2D{far_end.x - point.x, far_end.y - point.y});
@@ -125,7 +125,7 @@ bool fn_71003b5a14(CAttack* attack, s32 direction) {
             while (NextSide(self->navmesh, cell, side, direction == 1, flags, &next_cell, &next_side)) {
                 side = next_side;
                 cell = next_cell;
-                UnkNavMeshSidePair next_ends = fn_71002afe60(fn_710027a328(self->navmesh, cell), &side);
+                UnkNavMeshSidePair next_ends = fn_71002afe60(&fn_710027a328(self->navmesh, cell), &side);
                 UnkSegment2D next(Vertex(self->navmesh, next_ends.a), Vertex(self->navmesh, next_ends.b));
                 point = direction == 1 ? next.start : next.end;
                 UnkVec2Result normal = fn_7100125e78(&next);

@@ -20,8 +20,8 @@ struct UnkTwoShapeHolder_b42 {
 void fn_71006f3390(char* block) {
     UnkTwoShapeHolder_b42* self = reinterpret_cast<UnkTwoShapeHolder_b42*>(block);
     self->vtable = &g_unk_7101a6b5e0[2];
-    fn_7100d62b04(self->shape_a);
-    fn_7100d62b04(self->shape_b);
+    fn_7100d62b04(reinterpret_cast<UnkPolygonCollectionShape_b42a3*>(self->shape_a));
+    fn_7100d62b04(reinterpret_cast<UnkPolygonCollectionShape_b42a3*>(self->shape_b));
     self->field_0x248 = 0xffffffff;
     self->field_0x250 = 0;
     self->field_0x258 = 1000.0f;

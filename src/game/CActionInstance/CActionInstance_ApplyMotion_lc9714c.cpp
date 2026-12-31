@@ -3,10 +3,10 @@
 // compute-delta events, and the result goes to fn_7100714700.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
-#include "base/math/Vector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkComputeDeltaEvent.h"
 #include "game/UnkDisplacementEvent.h"
+#include "game/UnkFrameSpan.h"
 #include "game/UnkMotionMode.h"
 #include "game/UnkTimeline.h"
 #include "game/UnkTimelineEvent.h"
@@ -23,8 +23,8 @@ inline u32 MotionModeBits(bool first, bool second) {
     return bits;
 }
 
-void fn_7100714700(f32 frames, void* target, const base::math::Matrix44* motion, const UnkMotionMode* mode);
-f32 fn_7100b8af0c(f32 frames, const UnkAnimTiming* timing);
+void fn_7100714700(f32 frames, void* target, const base::math::Matrix44* motion, UnkMotionMode mode);
+f32 fn_7100b8af0c(const UnkAnimTiming* timing, f32 frames);
 
 struct UnkMotionPlayer {
     virtual void vf_0x0();
@@ -50,13 +50,6 @@ inline UnkTimelineEvent* FindEvent(UnkTimeline* timeline, f32 frame, const base:
     return fn_710006bb80(frame, &timeline->events, cls, timeline->frame_count);
 }
 
-struct UnkFrameSpan {
-    f32 start;
-    f32 end;
-
-    f32 At(f32 ratio) const { return start + (end - start) * ratio; }
-};
-
 struct UnkMotionAction {
     u8 pad_0x0[0x10];
     UnkTimeline* timeline;  // 0x10
@@ -75,7 +68,6 @@ inline void SetIdentity(base::math::Matrix44* out) {
     out->m[0] = 1.0f;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100c9714c(UnkMotionAction* self, void* target, const u32* flags, f32 from_ratio, f32 to_ratio) {
     u32 wanted = *flags;
     u32 has = self->timeline->flags;
@@ -96,24 +88,23 @@ void fn_7100c9714c(UnkMotionAction* self, void* target, const u32* flags, f32 fr
             k = d->scale;
             scaled = true;
         }
-        base::math::Vector3 delta(1.0f, 1.0f, 1.0f);
+        f32 z = 1.0f, y = 1.0f, x = 1.0f;
         if (UnkComputeDeltaEvent* c = static_cast<UnkComputeDeltaEvent*>(
                 FindEvent(self->timeline, from, fn_7100d2d958()))) {
-            delta.x = c->x;
-            delta.y = c->y;
-            delta.z = c->z;
+            x = c->x;
+            y = c->y;
+            z = c->z;
             scaled = true;
         }
         if (scaled) {
-            motion.m[3] = k * delta.x * motion.m[3];
-            motion.m[7] = k * delta.y * motion.m[7];
-            motion.m[11] = k * delta.z * motion.m[11];
+            motion.m[3] = k * x * motion.m[3];
+            motion.m[7] = motion.m[7] * (k * y);
+            motion.m[11] = motion.m[11] * (k * z);
         }
     }
     UnkMotionMode mode(MotionModeBits(first & ok, second & ok));
     const UnkAnimTiming* timing = reinterpret_cast<const UnkAnimTiming*>(self->timeline);
-    f32 to_frame = fn_7100b8af0c(to, timing);
-    f32 from_frame = fn_7100b8af0c(from, reinterpret_cast<const UnkAnimTiming*>(self->timeline));
-    UnkMotionMode copy(mode);
-    fn_7100714700(to_frame - from_frame, target, &motion, &copy);
+    f32 to_time = fn_7100b8af0c(timing, to);
+    f32 from_time = fn_7100b8af0c(reinterpret_cast<const UnkAnimTiming*>(self->timeline), from);
+    fn_7100714700(to_time - from_time, target, &motion, mode);
 }

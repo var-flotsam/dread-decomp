@@ -1,13 +1,11 @@
 // Handlers taking reflected values and returning a status record {0, 0, 2, 1}: calls with a
 // value and an optional pointer, a bounds reset over point lists, a string-id array copy and
-// erasing an element of an array of 0x58-byte polymorphic records.
+// erasing a node of an array of camera-rail nodes.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include <new>
-#include <utility>
-
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/SCameraRailNode.h"
+#include "game/UnkCopiedRailNode.h"
 #include "game/UnkCopyEntry.h"
 #include "game/UnkCopyOwner.h"
 #include "game/UnkInsertOwner.h"
@@ -113,46 +111,31 @@ UnkSetStatus fn_7100e51c54(void* self, UnkValueHolder* holder, UnkValueArg* cons
     return Done();
 }
 
-// An array of 0x58-byte records (destroyed through the vtable; moved inline, the member at
-// 0x18 out of line). Erasing at the index given destroys it and moves the rest down.
-struct UnkMovable {
-    u8 unk_0x0[0x40];
-    UnkMovable(UnkMovable&& other);  // fn_71002458a4
-};
-
-struct UnkRecord58 {
-    virtual void vf_0x0();
-    virtual ~UnkRecord58();
-    u64 field_0x8;
-    u32 field_0x10;
-    UnkMovable field_0x18;
-
-    UnkRecord58(UnkRecord58&& other)
-        : field_0x8(other.field_0x8), field_0x10(other.field_0x10), field_0x18(std::move(other.field_0x18)) {}
-};
-
-static inline UnkSetStatus EraseAt(UnkValueHolder* holder, UnkValueArg* const* arg) {
-    UnkRecordArray* a = reinterpret_cast<UnkRecordArray*>(holder->owner);
-    u32 index = (*arg)->Get<u32>();
-    if (a->count > index) {
-        a->data[index].~UnkRecord58();
-        for (u64 i = index; i < a->count - 1; ++i) {
-            new (&a->data[i]) UnkRecord58(std::move(a->data[i + 1]));
-            a->data[i + 1].~UnkRecord58();
-        }
-        --a->count;
+// An owner's array of camera-rail nodes (include/game/UnkCopiedRailNode.h). Erasing at the index given destroys
+// that node and moves each later one down one.
+static inline void EraseAt(UnkRecordArray* nodes, u32 index) {
+    if (index >= nodes->count)
+        return;
+    nodes->data[index].Destroy();
+    for (u64 i = index; i < nodes->count - 1; ++i) {
+        UnkCopiedRailNode* node = &nodes->data[i];
+        UnkCopiedRailNode* next = node + 1;
+        next->MoveTo(node);
+        (&nodes->data[i] + 1)->Destroy();
     }
+    nodes->count = nodes->count - 1;
+}
+
+static inline UnkSetStatus EraseNode(UnkValueHolder* holder, UnkValueArg* const* arg) {
+    EraseAt(reinterpret_cast<UnkRecordArray*>(holder->owner), (*arg)->Get<u32>());
     return Done();
 }
 
-// NON_MATCHING(minor): the original addresses the moved records from the next one (and loads
-// the vtable later); one instruction shorter here.
 UnkSetStatus fn_7100c07f58(void* self, UnkValueHolder* holder, UnkValueArg* const* arg) {
-    return EraseAt(holder, arg);
+    return EraseNode(holder, arg);
 }
-// NON_MATCHING(minor): as fn_7100c07f58.
 UnkSetStatus fn_7100c08060(void* self, UnkValueHolder* holder, UnkValueArg* const* arg) {
-    return EraseAt(holder, arg);
+    return EraseNode(holder, arg);
 }
 
 struct UnkInsertTarget;

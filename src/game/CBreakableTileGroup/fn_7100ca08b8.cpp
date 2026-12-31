@@ -59,7 +59,7 @@ static inline Unk1_7100ca08b8* CreateCollider(UnkManager_7100863a8c* manager, vo
 // The POLYCOLLECTION2D shape (0x120 bytes).
 static inline UnkColliderShape_b46a3* NewPolygonCollectionShape() {
     void* mem = AllocateObject(0x120, 7);
-    fn_7100d62b04(mem);
+    fn_7100d62b04(static_cast<UnkPolygonCollectionShape_b42a3*>(mem));
     return static_cast<UnkColliderShape_b46a3*>(mem);
 }
 

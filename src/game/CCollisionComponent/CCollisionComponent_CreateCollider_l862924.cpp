@@ -246,10 +246,10 @@ UnkNewCollider_l862924* NewCollider(UnkManager_7100863a8c* manager, void* owner,
         fn_71007e44b8(reinterpret_cast<UnkStruct_71007e44b8*>(manager), owner, &name, index));
 }
 
-template <void (*Construct)(void*)>
+template <class T, void (*Construct)(T*)>
 UnkColliderShape_l862924* NewShape(u64 size) {
     void* p = AllocateObject(size, 7);
-    Construct(p);
+    Construct(static_cast<T*>(p));
     return static_cast<UnkColliderShape_l862924*>(p);
 }
 
@@ -270,19 +270,19 @@ void GiveShape(UnkNewCollider_l862924* collider, const CStrId& type, const UnkCo
                const UnkColliderCallback_l862924* third, u32 third_flags) {
     UnkColliderShape_l862924* shape;
     if (type == GameManagerIdTable().field_0x628)
-        shape = NewShape<fn_7100d5e1b4>(0xc0);
+        shape = NewShape<void, fn_7100d5e1b4>(0xc0);
     else if (type == GameManagerIdTable().field_0x1e70)
-        shape = NewShape<fn_7100d6936c>(0xc0);
+        shape = NewShape<void, fn_7100d6936c>(0xc0);
     else if (type == GameManagerIdTable().field_0x9f0)
-        shape = NewShape<fn_7100d61664>(0xb0);
+        shape = NewShape<void, fn_7100d61664>(0xb0);
     else if (type == CapsuleName())
-        shape = NewShape<fn_7100d5ff7c>(0xc0);
+        shape = NewShape<void, fn_7100d5ff7c>(0xc0);
     else if (type == CompoundName())
-        shape = NewShape<fn_7100d61d90>(0xd0);
+        shape = NewShape<void, fn_7100d61d90>(0xd0);
     else if (type == GameManagerIdTable().field_0x19d0)
-        shape = NewShape<fn_7100d682dc>(0xd8);
+        shape = NewShape<void, fn_7100d682dc>(0xd8);
     else if (type == GameManagerIdTable().field_0x1f98)
-        shape = NewShape<fn_7100d62b04>(0x120);
+        shape = NewShape<UnkPolygonCollectionShape_b42a3, fn_7100d62b04>(0x120);
     else
         return;
     CCollider_SetShape(reinterpret_cast<UnkColliderShapeHolder_b46a3*>(collider),

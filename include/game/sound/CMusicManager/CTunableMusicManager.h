@@ -41,7 +41,7 @@ f32 fn_7100fdc468(UnkTuneMgrView_b0019* manager, const u64* path);
 // Applies `kind` under `mask` over `time` to every slot whose music is `name` (its key compared).
 void fn_7100fd82dc(UnkMusicMgr_b0019* self, const base::global::CRntString* name, UnkMask kind, UnkMask mask,
                    f32 time);
-bool fn_7100fd6f74(void* music, const char* name, const u32* mask);
+bool fn_7100fd6f74(void* music, const base::global::CRntString* name, const u32* mask);
 void fn_7100fdbd84(UnkMgr_0xf18* self, u32 flag);
 struct UnkMusicRequest_lfd54c4;
 void fn_7100fd54c4(void* manager, s32 slot, UnkMusicRequest_lfd54c4& request, UnkMusicKind_l08cdc0 kind);

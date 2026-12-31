@@ -24,7 +24,7 @@ struct UnkAutsharpSpawnPointComponent_482c {
 };
 
 void fn_7100a1482c(UnkAutsharpSpawnPointComponent_482c* self) {
-    fn_71011258e4(self);
+    fn_71011258e4(reinterpret_cast<CSpawnPointComponent*>(self));
     self->vtable = g_unk_7101a8c108 + 2;
     self->field_0x3c0 = g_unk_7101a20998 + 2;
     self->field_0x3c8 = 0;

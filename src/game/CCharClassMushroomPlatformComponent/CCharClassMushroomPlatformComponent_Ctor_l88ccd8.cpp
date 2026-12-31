@@ -76,7 +76,7 @@ static inline void InitHolder(UnkCallbackStateFields* holder, u32 id) {
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710088ccd8(UnkMushroomPlatform_l88ccd8* self) {
-    fn_710115f7bc(self);
+    fn_710115f7bc(reinterpret_cast<CLifeComponent*>(self));
     self->vtable = g_unk_7101a7c210 + 2;
 
     self->field_0x240.x = g_unk_7101647778.x;

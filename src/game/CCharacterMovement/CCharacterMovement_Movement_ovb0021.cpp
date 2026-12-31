@@ -200,7 +200,7 @@ UnkNavMeshCell* fn_7100979b30(UnkCharacterMovementCell_ovb0021* self) {
     }
     if (self->cell == 0xffff)
         return nullptr;
-    return fn_710027a328(mesh, self->cell);
+    return &fn_710027a328(mesh, self->cell);
 }
 
 // ----

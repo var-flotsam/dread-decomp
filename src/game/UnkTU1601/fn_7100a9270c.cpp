@@ -17,47 +17,27 @@ struct UnkThermalDevice_la9270c {
     s32 previous;  // 0x540
 };
 
-// Sets one of the eight level floats and passes both vectors to the renderer.
-inline void SetLevel(s32 index, f32 value) {
-    switch (index) {
-    case 0:
-        g_unk_7172751c18.x = value;
-        break;
-    case 1:
-        g_unk_7172751c18.y = value;
-        break;
-    case 2:
-        g_unk_7172751c18.z = value;
-        break;
-    case 3:
-        g_unk_7172751c18.w = value;
-        break;
-    case 4:
-        g_unk_7101a92ec0.x = value;
-        break;
-    case 5:
-        g_unk_7101a92ec0.y = value;
-        break;
-    case 6:
-        g_unk_7101a92ec0.z = value;
-        break;
-    case 7:
-        g_unk_7101a92ec0.w = value;
-        break;
-    default:
-        return;
+// The value of each of the eight heat levels.
+extern f32* const g_unk_7101a93290[8] __attribute__((visibility("hidden")));
+
+// Sets the value of heat level `level` (its number plus one when it is the active one, 0 otherwise) and
+// passes the two render parameters to the renderer (levels 0 to 7 only).
+static inline void SetHeatLevel_la9270c(s32 level, bool active) {
+    if ((u32)level < 8) {
+        f32* value = g_unk_7101a93290[level];
+        *value = active ? level + 1.0f : 0.0f;
+        fn_710021a0b4(g_unk_7101d47300, &g_unk_710164b5f0, &g_unk_7172751c18);
+        fn_710021a0b4(g_unk_7101d47300, &g_unk_710164b5f8, &g_unk_7101a92ec0);
     }
-    fn_710021a0b4(g_unk_7101d47300, &g_unk_710164b5f0, &g_unk_7172751c18);
-    fn_710021a0b4(g_unk_7101d47300, &g_unk_710164b5f8, &g_unk_7101a92ec0);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_7100a9270c(UnkThermalDevice_la9270c* self) {
     fn_71010c4230(reinterpret_cast<UnkHandleOwner_71010c4230*>(self));
-    if (self->level == self->previous) {
-        SetLevel(self->level, 0.0f);
+    s32 level = self->level;
+    if (level == self->previous) {
+        SetHeatLevel_la9270c(level, false);
     } else {
-        SetLevel(self->previous, 0.0f);
-        SetLevel(self->level, self->level + 1.0f);
+        SetHeatLevel_la9270c(self->previous, false);
+        SetHeatLevel_la9270c(self->level, true);
     }
 }

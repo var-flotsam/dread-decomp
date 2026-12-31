@@ -68,7 +68,7 @@ static_assert(__builtin_offsetof(UnkXLifeCtor_A5_b71, list_b_vtable) == 0x2f0, "
 
 void fn_71008bfef8_A5_b71(UnkXLifeCtor_A5_b71* self) asm("_Z13fn_71008bfef8v");
 void fn_71008bfef8_A5_b71(UnkXLifeCtor_A5_b71* self) {
-    fn_710115f7bc(self);
+    fn_710115f7bc(reinterpret_cast<CLifeComponent*>(self));
     self->vtable = &g_unk_7101a7df38[2];
     self->inner_vtable = reinterpret_cast<char*>(g_unk_7101a22d48) + 0x10;
     self->field_0x250 = 0;

@@ -3,6 +3,7 @@
 // animated grab point, or else its node's transform.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
+#include "base/math/Vector3.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -62,7 +63,6 @@ static inline u64 GrabBoneKey() {
 }
 
 // Typed as game/CGrabComponent.h declares it for the teleporters' callers.
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710113cb74(void* component, UnkTeleporterActor_b0233* actor, void* animated, UnkMatrix4_b0233* matrix) {
     UnkGrabComponent_l13cb74* self = static_cast<UnkGrabComponent_l13cb74*>(component);
     UnkGrabActor_l13cb74* target = reinterpret_cast<UnkGrabActor_l13cb74*>(actor);
@@ -73,14 +73,12 @@ void fn_710113cb74(void* component, UnkTeleporterActor_b0233* actor, void* anima
     switch (target->grab->mode) {
     case 2: {
         base::math::CopyMatrix(out, fn_710002614c(&self->owner->transform));
-        UnkGrabActor_l13cb74* owner = self->owner;
-        f32 x = target->transform.m[3];
-        f32 z = target->transform.m[11];
-        UnkGrabNode_l13cb74* node = owner->node;
-        f32 y = node ? target->transform.m[7] + node->height : out->m[7];
-        out->m[3] = x;
-        out->m[7] = y;
-        out->m[11] = z;
+        base::math::Vector3 position(target->transform.m[3], out->m[7], target->transform.m[11]);
+        if (UnkGrabNode_l13cb74* node = self->owner->node)
+            position.y = target->transform.m[7] + node->height;
+        out->m[3] = position.x;
+        out->m[7] = position.y;
+        out->m[11] = position.z;
         break;
     }
     case 1: {

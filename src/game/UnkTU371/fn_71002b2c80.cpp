@@ -33,14 +33,14 @@ void fn_71002b2c80(void* e, u32 a, u8 b, f32* value) {
     UnkNavMesh* mesh = manager->navmesh;
     if (mesh == nullptr)
         return;
-    Unk0_71002b2c80* cell = static_cast<Unk0_71002b2c80*>(fn_710027a328(mesh, a));
+    Unk0_71002b2c80* cell = static_cast<Unk0_71002b2c80*>(&fn_710027a328(mesh, a));
     UnkNavMeshEdge* edge = fn_71002afbe4(cell, &side);
     if (self->field_0x14 && edge->field_0xc + edge->field_0x10 * -0.0f < 0.95f)
         return;
     Unk0_71002b2c80* other = nullptr;
     u16 otherId = edge->field_0x2;
     if (otherId != 0xffff)
-        other = static_cast<Unk0_71002b2c80*>(fn_710027a328(mesh, otherId));
+        other = static_cast<Unk0_71002b2c80*>(&fn_710027a328(mesh, otherId));
     for (const void** it = self->field_0x18, **end = self->field_0x18 + self->field_0x20; it != end; ++it) {
         if (*it == cell->field_0x68 || (other != nullptr && other->field_0x68 == *it)) {
             if (self->field_0xc >= 1.0f)

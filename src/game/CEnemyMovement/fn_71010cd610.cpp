@@ -38,8 +38,7 @@ static inline UnkNavMeshManager* NavManager() {
     return g_unk_71726a4510;
 }
 
-// NON_MATCHING(functional): Calls differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-void fn_71010cd610(UnkEnemyMovement_l0cd610* self) {
+UnkNavMeshCell* fn_71010cd610(UnkEnemyMovement_l0cd610* self) {
     UnkNavMesh* mesh = NavManager()->navmesh;
     UnkActor* owner = self->owner;
     UnkPathFollower_l702ec4* follower = static_cast<UnkPathFollower_l702ec4*>(owner->field_0x240);
@@ -51,11 +50,10 @@ void fn_71010cd610(UnkEnemyMovement_l0cd610* self) {
             if (index < line->SegmentCount()) {
                 u16 cell = *reinterpret_cast<const u16*>(GetPathSegmentEntryOrFallback(line, index));
                 if (cell != 0xffff) {
-                    fn_710027a328(mesh, cell);
-                    return;
+                    return &fn_710027a328(mesh, cell);
                 }
             }
         }
     }
-    fn_7100979b30(reinterpret_cast<UnkCharacterMovementCell_ovb0021*>(self));
+    return fn_7100979b30(reinterpret_cast<UnkCharacterMovementCell_ovb0021*>(self));
 }

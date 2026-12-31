@@ -36,10 +36,10 @@ struct UnkShapeHandle_b0261 {
     UnkShapeHandle_b0261(const UnkShapeHandle_b0261& other) : shape(other.shape) {}
 };
 
-template <u32 Size, void (*Ctor)(void*)>
+template <u32 Size, class T, void (*Ctor)(T*)>
 static inline void Build_b0261(UnkShapeHandle_b0261* out, CRntFile* file) {
     void* memory = AllocateObject(Size, 7);
-    Ctor(memory);
+    Ctor(static_cast<T*>(memory));
     out->shape = static_cast<UnkShape_b0261*>(memory);
     if (out->shape)
         out->shape->vf_0x20(file);
@@ -50,18 +50,18 @@ UnkShapeHandle_b0261 fn_7100d46440(UnkCollisionFileReader* self, CRntFile* file)
     const char* kind;
     CRntFile_ReadCString(file, &kind);
     if (!strcmp(kind, "AABOX2D"))
-        Build_b0261<0xc0, fn_7100d5e1b4>(&result, file);
+        Build_b0261<0xc0, void, fn_7100d5e1b4>(&result, file);
     else if (!strcmp(kind, "SEGMENT2D"))
-        Build_b0261<0xc0, fn_7100d6936c>(&result, file);
+        Build_b0261<0xc0, void, fn_7100d6936c>(&result, file);
     else if (!strcmp(kind, "CIRCLE"))
-        Build_b0261<0xb0, fn_7100d61664>(&result, file);
+        Build_b0261<0xb0, void, fn_7100d61664>(&result, file);
     else if (!strcmp(kind, "CAPSULE2D"))
-        Build_b0261<0xc0, fn_7100d5ff7c>(&result, file);
+        Build_b0261<0xc0, void, fn_7100d5ff7c>(&result, file);
     else if (!strcmp(kind, "COMPOUND2D"))
-        Build_b0261<0xd0, fn_7100d61d90>(&result, file);
+        Build_b0261<0xd0, void, fn_7100d61d90>(&result, file);
     else if (!strcmp(kind, "OBOX2D"))
-        Build_b0261<0xd8, fn_7100d682dc>(&result, file);
+        Build_b0261<0xd8, void, fn_7100d682dc>(&result, file);
     else if (!strcmp(kind, "POLYCOLLECTION2D"))
-        Build_b0261<0x120, fn_7100d62b04>(&result, file);
+        Build_b0261<0x120, UnkPolygonCollectionShape_b42a3, fn_7100d62b04>(&result, file);
     return result;
 }

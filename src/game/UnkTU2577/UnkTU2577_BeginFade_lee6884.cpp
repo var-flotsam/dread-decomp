@@ -77,7 +77,7 @@ void fn_7100ee6884(CSubAreaManager* manager) {
         CRntString_Assign(text.Str(), source);
         UnkMgr_0xf18* music = MusicManager();
         alignas(8) u32 layers = 4;
-        if (!fn_7100fd6f74(music, reinterpret_cast<const char*>(text.Str()), &layers)) {
+        if (!fn_7100fd6f74(music, text.Str(), &layers)) {
             fn_7100fd63b0(reinterpret_cast<UnkMusicManager*>(MusicManager()), 0, true);
             fn_7100fd63b0(reinterpret_cast<UnkMusicManager*>(MusicManager()), 1, true);
         }

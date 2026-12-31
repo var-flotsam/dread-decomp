@@ -25,7 +25,7 @@ struct UnkAIGroup_g;
 UnkAIGroup_g* fn_71011277a4(void* src);
 struct UnkStruct_7172a0768c;
 struct UnkObj_7101129240;
-void fn_71011258e4(void* self);
+void fn_71011258e4(CSpawnPointComponent* self);
 UnkObj_7101129240* fn_7101129b08(UnkObj_7101129240* self, bool flag);
 void fn_7101125c90(char*);
 struct CSpawnPointComponent;

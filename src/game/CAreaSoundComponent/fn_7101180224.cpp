@@ -30,7 +30,9 @@ struct UnkAreaSoundCtor_l180224 {
     void* vtable;
     u8 unk_0x8[0xac8];
     void* listener_vtable;      // 0xad0
-    UnkAreaSoundHandle_l180224 handles[3];  // 0xad8
+    UnkAreaSoundHandle_l180224 handle_0xad8;
+    UnkAreaSoundHandle_l180224 handle_0xae8;
+    UnkAreaSoundHandle_l180224 handle_0xaf8;
     CFilePathStrId paths[3];    // 0xb08
     u8 unk_0xb20[0x14];
     f32 field_0xb34;
@@ -49,13 +51,13 @@ struct UnkAreaSoundCtor_l180224 {
 };
 static_assert(__builtin_offsetof(UnkAreaSoundCtor_l180224, field_0xb64) == 0xb64, "layout");
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7101180224(UnkAreaSoundCtor_l180224* self) {
     fn_7100718184(self);
     self->vtable = g_unk_7101cb48a0 + 0x10;
     self->listener_vtable = g_unk_7101cb48a0 + 0x220;
-    for (int i = 0; i < 3; ++i)
-        new (&self->handles[i]) UnkAreaSoundHandle_l180224();
+    new (&self->handle_0xad8) UnkAreaSoundHandle_l180224();
+    new (&self->handle_0xae8) UnkAreaSoundHandle_l180224();
+    new (&self->handle_0xaf8) UnkAreaSoundHandle_l180224();
     for (int i = 0; i < 3; ++i)
         new (&self->paths[i]) CFilePathStrId();
     self->field_0xb34 = 1.0f;
@@ -71,5 +73,5 @@ void fn_7101180224(UnkAreaSoundCtor_l180224* self) {
     self->field_0xb5c = 1.0f;
     self->field_0xb60 = 0.2f;
     self->field_0xb64 = 0.2f;
-    self->handles[1] = g_unk_7108b6c460;
+    self->handle_0xae8 = g_unk_7108b6c460;
 }

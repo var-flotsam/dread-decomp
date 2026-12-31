@@ -67,40 +67,29 @@ static inline UnkAttackOwner_l137c8c* Owner(UnkEmmyAttackComponent_A3_b64* self)
     return reinterpret_cast<UnkAttackOwner_l137c8c*>(self->owner);
 }
 
-// NON_MATCHING(functional): Conditions differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 u8 fn_7101137c8c(UnkEmmyAttackComponent_A3_b64* self, UnkTileHit_A3_b64* hit) {
     ReflectedObject* component = hit->link->link->object;
     if (!component || !fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44()))
         return false;
     UnkAttackOwner_l137c8c* target = static_cast<UnkAttackCollision_l137c8c*>(component)->owner;
-    if (!target || target == Owner(self))
-        return false;
-    if (Owner(self)->field_0x1b5)
-        return false;
-    UnkAttackGate_l137c8c* gate = Owner(self)->gate;
-    if (gate && gate->state == 2) {
-        if (!target->gate || !target->gate->Allows())
-            return false;
+    if (target && target != Owner(self) && !Owner(self)->field_0x1b5) {
+        UnkAttackGate_l137c8c* gate = Owner(self)->gate;
+        if (!gate || gate->state != 2 || (target->gate && target->gate->Allows())) {
+            // Taken (1) or taken and finished (4).
+            ReflectedObject* movement = Owner(self)->movement;
+            if (movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_7100ac2434())) {
+                const s32 result = fn_7100ac62c8(reinterpret_cast<UnkProjectileMovement8_b46a3*>(movement),
+                                                 reinterpret_cast<UnkActor*>(target),
+                                                 reinterpret_cast<UnkOnHitInfo_b46a3*>(&hit->link));
+                if (result == 1 || result == 4)
+                    return true;
+            } else if (UnkAttackListener_l137c8c* listener = Owner(self)->listener) {
+                UnkAttackSource_l137c8c* source = reinterpret_cast<UnkAttackHit_l137c8c*>(hit)->source;
+                const s32 result = listener->OnHit(target, &hit->link, source ? source->object : nullptr, false);
+                if (result == 1 || result == 4)
+                    return true;
+            }
+        }
     }
-
-    s32 result;
-    ReflectedObject* movement = Owner(self)->movement;
-    if (movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_7100ac2434())) {
-        result = fn_7100ac62c8(reinterpret_cast<UnkProjectileMovement8_b46a3*>(movement),
-                               reinterpret_cast<UnkActor*>(target), reinterpret_cast<UnkOnHitInfo_b46a3*>(&hit->link));
-    } else {
-        UnkAttackListener_l137c8c* listener = Owner(self)->listener;
-        if (!listener)
-            return false;
-        UnkAttackSource_l137c8c* source = reinterpret_cast<UnkAttackHit_l137c8c*>(hit)->source;
-        result = listener->OnHit(target, &hit->link, source ? source->object : nullptr, false);
-    }
-    // Taken (1) or taken and finished (4).
-    switch (result) {
-    case 1:
-    case 4:
-        return true;
-    default:
-        return false;
-    }
+    return false;
 }

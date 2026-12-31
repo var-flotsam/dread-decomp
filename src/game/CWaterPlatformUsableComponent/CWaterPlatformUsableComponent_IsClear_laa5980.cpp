@@ -137,9 +137,9 @@ bool fn_7100aa5980(UnkWaterPlatform_A5_b73* platform) {
             }
         }
         if (side.Valid()) {
-            UnkNavMeshCell* cell = fn_710027a328(mesh, side.cell);
+            UnkNavMeshCell* cell = &fn_710027a328(mesh, side.cell);
             UnkNavMeshEdge* edge = fn_71002afbe4(cell, &side.side);
-            UnkNavMeshCell* other = edge->field_0x2 != 0xffff ? fn_710027a328(mesh, edge->field_0x2) : nullptr;
+            UnkNavMeshCell* other = edge->field_0x2 != 0xffff ? &fn_710027a328(mesh, edge->field_0x2) : nullptr;
             for (void **t = self->blocked, **last = t + self->blocked_count; t != last; ++t) {
                 if (*t == CellTag(cell) || (other && CellTag(other) == *t))
                     return false;

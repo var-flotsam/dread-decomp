@@ -22,7 +22,7 @@ base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7
 struct UnkArcShape_l5aae70 {
     u8 data[0x120];
 
-    UnkArcShape_l5aae70() { fn_7100d62b04(this); }
+    UnkArcShape_l5aae70() { fn_7100d62b04(reinterpret_cast<UnkPolygonCollectionShape_b42a3*>(this)); }
     ~UnkArcShape_l5aae70() { fn_7100d62bd8(this); }
 
     UnkTileOutlines* Outlines() { return reinterpret_cast<UnkTileOutlines*>(this); }

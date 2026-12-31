@@ -153,7 +153,7 @@ bool fn_71002707c0(UnkRule_l26f790* self_, UnkNavMesh* mesh, u32 flags, bool for
         }
 
         forward = next_forward;
-        UnkNavMeshCell* current = fn_710027a328(mesh, *cell);
+        UnkNavMeshCell* current = &fn_710027a328(mesh, *cell);
         UnkNavMeshEdge* edge = fn_71002afbe4(current, side);
         const bool open = rule->cell_kind != 6 && fn_71002afcd8(current, edge, flags);
         u32 reason;
@@ -244,7 +244,7 @@ bool fn_71002707c0(UnkRule_l26f790* self_, UnkNavMesh* mesh, u32 flags, bool for
         if (match_near) {
             const u32 mask = FilterMask_71002707c0(self);
             if (mask != 0) {
-                const u32 word = fn_71002b009c(fn_710027a328(mesh, *cell)) & mask;
+                const u32 word = fn_71002b009c(&fn_710027a328(mesh, *cell)) & mask;
                 if (self->near_word != word)
                     break;
             }

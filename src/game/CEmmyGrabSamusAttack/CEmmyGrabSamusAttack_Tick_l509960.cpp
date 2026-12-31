@@ -28,7 +28,7 @@ using base::math::Matrix44;
 
 struct UnkFactorEntity;
 struct UnkAnimTiming;
-f32 fn_7100b8af0c(f32 frames, const UnkAnimTiming* timing);
+f32 fn_7100b8af0c(const UnkAnimTiming* timing, f32 frames);
 
 extern CStrId g_unk_71726de5b8 __attribute__((visibility("hidden")));
 extern const u64 g_unk_7101649d68;
@@ -154,7 +154,7 @@ static inline void StartInterpolating(UnkGrabAttack_l509960* self) {
     fn_710117b08c(self->owner->field_0x220, &query);
     const UnkAnimTiming* timing =
         static_cast<const UnkAnimTiming*>(fn_7101177d2c(self->owner->field_0x220, 0xf4061ff25a2163d6));
-    f32 duration = fn_7100b8af0c(query.result->end - query.result->start, timing);
+    f32 duration = fn_7100b8af0c(timing, query.result->end - query.result->start);
     f32 inverse = 1.0f / (duration * Rate(self->owner));
     self->remaining = self->target - self->owner->Position();
     self->velocity = self->remaining * inverse;

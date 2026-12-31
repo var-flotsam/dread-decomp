@@ -99,7 +99,7 @@ inline f32 Clamp_l763c0(const f32& value, const f32& low, const f32& high) {
 }
 
 // Advances the curve's time by `dt`, clamped to 0..duration, and returns its value there.
-f32 fn_71000763c0(f32 dt, UnkTimedCurve* curve) {
+f32 fn_71000763c0(UnkTimedCurve* curve, f32 dt) {
     const f32 t = Clamp_l763c0(curve->time + dt, 0.0f, curve->duration);
     curve->time = t;
     if (t < curve->duration) {

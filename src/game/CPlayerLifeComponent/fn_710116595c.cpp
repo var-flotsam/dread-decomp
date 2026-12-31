@@ -13,7 +13,9 @@ using base::global::CStrId;
 
 struct UnkCutscene_l16595c {
     u8 pad_0x0[0x18];
-    base::global::StringPoolEntry* name;  // 0x18
+    CStrId name;  // 0x18
+
+    bool IsNamed(const char* text) const { return name == CStrId(text, true); }
 };
 
 struct UnkCutsceneManager_l16595c {
@@ -35,15 +37,16 @@ static inline UnkCutsceneManager_l16595c* Cutscenes() {
     return static_cast<UnkCutsceneManager_l16595c*>(g_unk_7101d47330);
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// Whether the cutscene playing is the named one.
+inline bool IsPlaying(const char* text) {
+    UnkCutscene_l16595c* current = Cutscenes()->current;
+    return current && current->IsNamed(text);
+}
+
 void fn_710116595c(UnkPlayerLife_l16595c* self) {
     UnkGameManager* manager = g_unk_7101d47310;
-    if (UnkCutscene_l16595c* current = Cutscenes()->current) {
-        CStrId name("0003firstcomunicationfakeadam", true);
-        if (current->name == name.data)
-            return;
-    }
-    if (Cutscenes()->field_0xb14)
+    const bool playing = IsPlaying("0003firstcomunicationfakeadam");
+    if (Cutscenes()->field_0xb14 || playing)
         return;
     if (fn_7101053a0c(manager->field_0x1040))
         self->field_0x518 = true;

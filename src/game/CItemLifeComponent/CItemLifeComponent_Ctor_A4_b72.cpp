@@ -68,7 +68,7 @@ static_assert(__builtin_offsetof(UnkItemLifeCtor_A4_b72, field_0x380) == 0x380, 
 
 void fn_71008e28c0_A4_b72(UnkItemLifeCtor_A4_b72* self) asm("_Z13fn_71008e28c0v");
 void fn_71008e28c0_A4_b72(UnkItemLifeCtor_A4_b72* self) {
-    fn_710115f7bc(self);
+    fn_710115f7bc(reinterpret_cast<CLifeComponent*>(self));
     self->vtable = &g_unk_7101a7f028[2];
     self->field_0x240 = 0;
     self->field_0x248 = 0;

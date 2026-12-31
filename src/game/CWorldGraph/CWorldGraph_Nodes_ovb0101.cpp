@@ -102,7 +102,7 @@ void* CWorldGraph_InsertNodeAt(UnkWorldGraph_b0101* self, u32 index, const base:
     fn_710007b430(&point, pos);
     UnkNavMesh* mesh = NavManager()->navmesh;
     u16 cell_index = CNavMesh_FindCellIndexAtPoint(mesh, &point, 1);
-    UnkNavMeshCell* cell = cell_index != 0xffff ? fn_710027a328(mesh, cell_index) : nullptr;
+    UnkNavMeshCell* cell = cell_index != 0xffff ? &fn_710027a328(mesh, cell_index) : nullptr;
     alignas(8) u8 node[0x80];
     base::global::CRntVector<UnkWorldGraphNode_b0101>* nodes = &self->nodes;
     fn_7100acf8d4(node, &point, arg, cell, self);
@@ -127,7 +127,7 @@ __attribute__((disable_tail_calls)) void* CWorldGraph_FindOrAddNodeById(UnkWorld
     u16 cell_index = CNavMesh_FindCellIndexAtPoint(mesh, point, 1);
     if (cell_index == 0xffff)
         return nullptr;
-    UnkNavMeshCell* cell = fn_710027a328(mesh, cell_index);
+    UnkNavMeshCell* cell = &fn_710027a328(mesh, cell_index);
     alignas(8) u8 node[0x80];
     fn_7100acf8d4(node, point, key, cell, self);
     nodes->EmplaceBack(static_cast<UnkWorldGraphNode_b0101&&>(*reinterpret_cast<UnkWorldGraphNode_b0101*>(node)));

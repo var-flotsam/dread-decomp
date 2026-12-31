@@ -26,12 +26,13 @@ struct UnkSoundIdList : base::UnkLinkedList<UnkSoundIdListNode> {
     }
     // Unlinks and frees `node`; returns the node that followed it (null when it isn't listed).
     UnkSoundIdListNode* Erase(UnkSoundIdListNode* node) {
-        UnkSoundIdListNode* cur = nullptr;
-        for (UnkSoundIdListNode* it = head; it;) {
-            UnkSoundIdListNode* prev = cur;
-            cur = it;
+        UnkSoundIdListNode* last = nullptr;
+        UnkSoundIdListNode* it = head;
+        while (it) {
+            UnkSoundIdListNode* prev = last;
+            last = it;
             it = it->next;
-            if (cur == node) {
+            if (last == node) {
                 if (prev) {
                     prev->next = it;
                     if (tail == node)
@@ -45,10 +46,10 @@ struct UnkSoundIdList : base::UnkLinkedList<UnkSoundIdListNode> {
                 }
                 node->~UnkSoundIdListNode();
                 allocator->Free(node);
-                return it;
+                break;
             }
         }
-        return nullptr;
+        return it;
     }
 };
 
@@ -102,19 +103,20 @@ struct UnkSoundIdRegistry {
     f32 brightness;  // 0x11c
 
     UnkSoundIdEntry* Get(u32 key) {
-        UnkSoundIdEntry* n = buckets.data[key % buckets.capacity];
+        u32 index = key % buckets.capacity;
+        UnkSoundIdEntry* n = buckets.data[index];
         while (n->key != key)
             n = n->next;
         return n;
     }
     // Whether the instance playing under `id` (the one listed at +0x80) is still running.
     bool IsPlaying(u32 id) {
-        UnkSoundIdListNode* n = field_0x80.Find(id);
-        if (!n)
-            return false;
-        UnkSoundIdRef ref = n->ref;
-        u32 state = ref.ptr->state;
-        return state != 0xc && state != 0xa;
+        if (UnkSoundIdListNode* n = field_0x80.Find(id)) {
+            UnkSoundIdRef ref = n->ref;
+            u32 state = ref.ptr->state;
+            return state != 0xa && state != 0xc;
+        }
+        return false;
     }
 };
 
@@ -135,19 +137,15 @@ void fn_7100f004dc(UnkSoundIdRegistry* self) {
     }
 }
 
-// NON_MATCHING(minor): block layout and register allocation. The original keeps the destroying call
-// of a released instance in IsPlaying out of line (the finished-state test duplicated after it) and,
-// in Erase's walk, carries the previous node in x9 and the current one in x23 (ours: x10 and x9, the
-// moves after the compare); the same loads, stores and calls in the same order.
 // Drops the finished instances from the playing list and sets both items' colour (black and
 // opaque when nothing is playing), then clears the flag at +0x1b of every id listed at +0x50.
 void fn_7100f00780(UnkSoundIdRegistry* self, f32) {
     if (self->field_0x80.count != 0) {
         for (UnkSoundIdListNode* n = self->field_0x80.head; n;) {
-            if (self->IsPlaying(n->key))
-                n = n->next;
-            else
+            if (!self->IsPlaying(n->key))
                 n = self->field_0x80.Erase(n);
+            else
+                n = n->next;
         }
         SetColor(self->field_0x108, self->brightness, self->alpha);
         SetColor(self->field_0x110, self->brightness, self->alpha);

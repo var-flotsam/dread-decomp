@@ -18,9 +18,10 @@ static inline void Reserve(UnkRefPtrArray* self, u32 capacity) {
     UnkRefPtr* data = (UnkRefPtr*)self->allocator->Allocate((u64)capacity * sizeof(UnkRefPtr),
                                                           alignof(UnkRefPtr), self->flags);
     if (UnkRefPtr* old = self->data) {
-        for (u64 i = 0; (u32)i < self->count; ++i) {
-            new (&data[i]) UnkRefPtr(old[i]);
-            old[i].~UnkRefPtr();
+        u64 j = 0;
+        for (u32 i = 0; i < self->count; ++i, ++j) {
+            new (&data[j]) UnkRefPtr(old[j]);
+            old[j].~UnkRefPtr();
         }
         self->allocator->Free(self->data);
     }
@@ -28,8 +29,6 @@ static inline void Reserve(UnkRefPtrArray* self, u32 capacity) {
     self->capacity = capacity;
 }
 
-// NON_MATCHING(minor): the original gives the null-pointer and release paths their own copies of
-// the loop latch; ours shares one latch.
 void fn_7100da2900(UnkRefPtrArray* self, u32 capacity) { Reserve(self, capacity); }
 
 // Destructor: releases each pointer and frees the storage. Four identical copies.

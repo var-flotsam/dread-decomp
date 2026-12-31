@@ -132,7 +132,7 @@ void fn_710055aaa0(UnkEmmyAI_l55aaa0* self, bool skip_first, u32* out_grade) {
     UnkNavMesh* mesh = manager->navmesh;
     const UnkNavGoalSide* start =
         reinterpret_cast<const UnkNavGoalSide*>(GetPathSegmentEntryOrFallback(&self->path, walk->segment));
-    const UnkNavMeshEdge* edge = fn_71002afbe4(fn_710027a328(mesh, start->cell), &start->side);
+    const UnkNavMeshEdge* edge = fn_71002afbe4(&fn_710027a328(mesh, start->cell), &start->side);
     const f32 along = walk->direction.x * edge->field_0xc + walk->direction.y * edge->field_0x10;
 
     f32 length = 0.0f;
@@ -187,7 +187,7 @@ void fn_710055aaa0(UnkEmmyAI_l55aaa0* self, bool skip_first, u32* out_grade) {
         return;
     }
 
-    const UnkNavMeshCell* end = fn_710027a328(mesh, end_cell);
+    const UnkNavMeshCell* end = &fn_710027a328(mesh, end_cell);
     UnkNavMeshSideSegment segment;
     segment.start = {0.0f, 0.0f};
     segment.end = {0.0f, 0.0f};

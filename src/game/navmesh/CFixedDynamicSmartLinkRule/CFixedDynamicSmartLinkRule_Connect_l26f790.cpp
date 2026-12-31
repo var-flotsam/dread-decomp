@@ -211,7 +211,7 @@ void fn_710026f790(UnkRule_l26f790* self, UnkTimeline* timeline, UnkNavMesh* mes
     u32 reason;
     if (!fn_71002b106c(mesh, cell_id, side, cell_flags, neighbour_flags, &reason))
         return;
-    UnkNavMeshCell* cell = fn_710027a328(mesh, cell_id);
+    UnkNavMeshCell* cell = &fn_710027a328(mesh, cell_id);
     if (!cell->flag)
         return;
 
@@ -270,7 +270,7 @@ void fn_710026f790(UnkRule_l26f790* self, UnkTimeline* timeline, UnkNavMesh* mes
     from_segment.end.y = 0.0f;
     from_segment.field_0x10 = -1.0f;
     fn_71002afea8(cell, &side, &from_segment);
-    UnkNavMeshCell* to = fn_710027a328(mesh, to_cell);
+    UnkNavMeshCell* to = &fn_710027a328(mesh, to_cell);
     UnkNavMeshSideSegment to_segment;
     to_segment.start.x = 0.0f;
     to_segment.start.y = 0.0f;

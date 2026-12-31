@@ -63,7 +63,7 @@ void fn_7100a876fc(UnkMapAcquisition_la876fc* self, f32 dt) {
     UnkMapAcquisitionClass_la876fc* char_class = self->char_class;
     void* music = MusicManager();
     ++char_class->music->reads;
-    const char* name = reinterpret_cast<const char*>(&char_class->music->string);
+    const auto* name = reinterpret_cast<const base::global::CRntString*>(&char_class->music->string);
     alignas(8) u32 mask = AllMusicLayers_la876fc();
     if (fn_7100fd6f74(music, name, &mask)) {
         f32 wait = g_tunable_usable_component.music_wait;

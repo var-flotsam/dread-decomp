@@ -370,8 +370,8 @@ bool fn_7100749ebc(UnkSwarmController_l74e028* controller, UnkSwarmSlot_l74e028*
     u16 to_cell = CNavMesh_FindCellIndexAtPoint(mesh, &to, 0);
     if (from_cell == 0xffff || to_cell == 0xffff)
         return false;
-    UnkNavMeshCell* first = fn_710027a328(mesh, from_cell);
-    UnkNavMeshCell* second = fn_710027a328(mesh, to_cell);
+    UnkNavMeshCell* first = &fn_710027a328(mesh, from_cell);
+    UnkNavMeshCell* second = &fn_710027a328(mesh, to_cell);
     return !IsHeld(first) && !IsHeld(second);
 }
 

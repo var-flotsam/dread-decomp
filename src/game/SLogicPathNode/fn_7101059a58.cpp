@@ -5,8 +5,7 @@
 #include "game/UnkPathPointVec.h"
 #include "types.h"
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-void fn_7101059a58(UnkPathPointVec* self, u32 index) {
+static inline void EraseAt_l059a58(UnkPathPointVec* self, u32 index) {
     if (index >= self->count)
         return;
     self->data[index].Destroy();
@@ -21,4 +20,8 @@ void fn_7101059a58(UnkPathPointVec* self, u32 index) {
         (&self->data[i] + 1)->Destroy();
     }
     self->count = self->count - 1;
+}
+
+void fn_7101059a58(UnkPathPointVec* self, u32 index) {
+    EraseAt_l059a58(self, index);
 }

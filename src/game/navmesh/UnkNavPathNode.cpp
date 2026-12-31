@@ -36,5 +36,5 @@ void fn_7100287298(UnkNavPathNode* self, UnkNavMesh* mesh, u16 cell, u8 side, u3
     self->pos.x = pos->x;
     self->pos.y = pos->y;
     if (mesh && cell != 0xffff)
-        self->field_0x108 = fn_71002b009c(fn_710027a328(mesh, cell));
+        self->field_0x108 = fn_71002b009c(&fn_710027a328(mesh, cell));
 }

@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
+class CLifeComponent;
 struct UnkDamageInfo_ovb0000;
 struct UnkLifeDamaged_ovb0000;
 struct UnkDamageRequest_l7ffa70;
@@ -14,7 +15,7 @@ struct UnkLifeChange_ovb0000;
 struct UnkCharacterLife_b0050;
 struct UnkCommanderLife_A5_b63;
 struct UnkLifeHolder;
-void fn_710115f7bc(void* self);
+void fn_710115f7bc(CLifeComponent* self);
 void fn_710115fc5c(char*);
 // The object the holder's cached weak handle (game/UnkLifeHolder.h) refers to, looked up through the owner's spawn
 // id the first time.

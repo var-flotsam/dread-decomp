@@ -34,7 +34,7 @@ bool fn_71003cc96c(UnkAutsharpAI_A2_b71* self, u16 cell) {
             fn_7100ebf278(manager);
             g_unk_71726a4510 = manager;
         }
-        if (manager->navmesh && fn_71002afbe4(fn_710027a328(manager->navmesh, hit_cell), &side)->field_0x2 == cell) {
+        if (manager->navmesh && fn_71002afbe4(&fn_710027a328(manager->navmesh, hit_cell), &side)->field_0x2 == cell) {
             result = false;
             goto done;
         }

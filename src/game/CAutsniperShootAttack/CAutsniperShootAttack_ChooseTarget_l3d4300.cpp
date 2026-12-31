@@ -36,7 +36,7 @@ struct UnkOutlines_l3d4300 {
     u32 count;         // 0xb0
     u8 pad_0xb4[0x6c];
 
-    UnkOutlines_l3d4300() { fn_7100d62b04(this); }
+    UnkOutlines_l3d4300() { fn_7100d62b04(reinterpret_cast<UnkPolygonCollectionShape_b42a3*>(this)); }
     ~UnkOutlines_l3d4300() { fn_7100d62bd8(this); }
 
     UnkTileOutlines* Get() { return reinterpret_cast<UnkTileOutlines*>(this); }

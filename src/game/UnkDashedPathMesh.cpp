@@ -143,27 +143,36 @@ void fn_7100ebda30(void* path_, void* mesh_, u32 flags, f32 width, f32 dash, f32
 
 // ---- fn_7100ebc7f0: a segment as a quad ----
 
-
-#include "base/math/UnkSegment2D.h"
+// The segment's direction at unit length; a zero one stays as it is.
+static inline UnkVec2Result Direction(const UnkSegment2D& s) {
+    UnkVec2Result v(s.end.x - s.start.x, s.end.y - s.start.y);
+    f32 length = sqrtf(v.x * v.x + v.y * v.y);
+    if (length != 0.0f) {
+        f32 inverse = 1.0f / length;
+        v.x *= inverse;
+        v.y *= inverse;
+    }
+    return v;
+}
 
 // Adds the segment as a quad `width` wide across it, at depth `z`: four vertices (the start and
-// end, each moved half the width either way along the normal) and two triangles.
-// NON_MATCHING(minor): calls differ from the original (written from the original's behaviour, not
-// compared instruction by instruction).
+// end, each moved half the width either way along the normal) and two triangles. The segment's
+// direction is worked out too, and dropped.
 void fn_7100ebc7f0(const UnkSegment2D* seg, void* mesh_, f32 width, f32 z) {
     auto* mesh = static_cast<UnkDashMesh*>(mesh_);
     UnkVec2Result n = fn_7100125e78(seg);
-    f32 dx = seg->end.x - seg->start.x;
-    f32 dy = seg->end.y - seg->start.y;
-    (void)sqrtf(dx * dx + dy * dy);  // the length, unused
+    (void)Direction(*seg);
     f32 ox = width * 0.5f * n.x;
     f32 oy = width * 0.5f * n.y;
     Push(mesh, UnkMeshVertex(ox + seg->start.x, oy + seg->start.y, z));
     Push(mesh, UnkMeshVertex(seg->start.x - ox, seg->start.y - oy, z));
     Push(mesh, UnkMeshVertex(ox + seg->end.x, oy + seg->end.y, z));
     Push(mesh, UnkMeshVertex(seg->end.x - ox, seg->end.y - oy, z));
-    static const u16 kQuad[6] = {0, 1, 3, 0, 3, 2};
-    for (u16 i : kQuad)
-        mesh->indices.PushBack(i);
+    mesh->indices.PushBack(0);
+    mesh->indices.PushBack(1);
+    mesh->indices.PushBack(3);
+    mesh->indices.PushBack(0);
+    mesh->indices.PushBack(3);
+    mesh->indices.PushBack(2);
     fn_7100e3e1c0(mesh);
 }

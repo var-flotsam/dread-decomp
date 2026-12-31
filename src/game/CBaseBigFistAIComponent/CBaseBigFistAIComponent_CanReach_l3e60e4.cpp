@@ -72,7 +72,7 @@ struct UnkOutlineShape_l3e60e4 {
     bool field_0x98;  // set once the outlines changed
     u8 pad_0x99[0x87];
 
-    UnkOutlineShape_l3e60e4() { fn_7100d62b04(this); }
+    UnkOutlineShape_l3e60e4() { fn_7100d62b04(reinterpret_cast<UnkPolygonCollectionShape_b42a3*>(this)); }
     ~UnkOutlineShape_l3e60e4() { fn_7100d62bd8(this); }
 
     void Add(UnkTileOutline* outline) {

@@ -4,9 +4,9 @@ address,size,name,name_source,subsystem,status
 0x7100f00600,276,fn_7100f00600,unknown,unknown,O
 0x7100f00714,100,fn_7100f00714,unknown,engine/reflection?,O
 0x7100f00778,8,fn_7100f00778,unknown,unknown,O
-0x7100f00780,676,fn_7100f00780,unknown,unknown,m
+0x7100f00780,676,fn_7100f00780,unknown,unknown,O
 0x7100f00a24,208,fn_7100f00a24,unknown,unknown,O
-0x7100f00af4,1068,fn_7100f00af4,unknown,unknown,m
+0x7100f00af4,1068,fn_7100f00af4,unknown,unknown,O
 0x7100f00f20,44,fn_7100f00f20,unknown,script/bindings?,O
 0x7100f00f4c,632,fn_7100f00f4c,unknown,unknown,O
 0x7100f011c4,804,fn_7100f011c4,unknown,unknown,O
@@ -19,7 +19,7 @@ address,size,name,name_source,subsystem,status
 0x7100f02528,152,fn_7100f02528,unknown,unknown,O
 0x7100f025c0,152,fn_7100f025c0,unknown,unknown,O
 0x7100f02660,224,fn_7100f02660,unknown,unknown,O
-0x7100f02740,1348,fn_7100f02740,unknown,game?,m
+0x7100f02740,1348,fn_7100f02740,unknown,game?,O
 0x7100f02c84,340,fn_7100f02c84,unknown,unknown,O
 0x7100f02dd8,120,fn_7100f02dd8,unknown,unknown,O
 0x7100f02e50,488,fn_7100f02e50,unknown,unknown,O
@@ -117,7 +117,7 @@ address,size,name,name_source,subsystem,status
 0x7100f05610,244,CPickable::refl_GetClass,reflection,game,O
 0x7100f05704,4,CPickable::refl_AddFields,reflection,game,O
 0x7100f05708,388,CPickable::refl_InitClass,reflection,game,O
-0x7100f0588c,216,fn_7100f0588c,unknown,game?,m
+0x7100f0588c,216,fn_7100f0588c,unknown,game?,O
 0x7100f05964,212,fn_7100f05964,unknown,game?,O
 0x7100f05a38,36,fn_7100f05a38,unknown,game?,O
 0x7100f05a5c,444,fn_7100f05a5c,unknown,game?,O
@@ -141,7 +141,7 @@ address,size,name,name_source,subsystem,status
 0x7100f06420,8,CPickable::refl_Equals,reflection,game,O
 0x7100f06428,8,CPickable::refl_Hash,reflection,game,O
 0x7100f06430,28,CPickable::refl_TypeOf,reflection,game,O
-0x7100f0644c,228,CPickable::refl_Construct,reflection,game,m
+0x7100f0644c,228,CPickable::refl_Construct,reflection,game,O
 0x7100f06530,4,CPickable::refl_CopyConstruct,reflection,game,O
 0x7100f06534,4,CPickable::refl_MoveConstruct,reflection,game,O
 0x7100f06538,12,CPickable::refl_Destroy,reflection,game,O
@@ -4514,7 +4514,7 @@ address,size,name,name_source,subsystem,status
 0x7100faba64,764,fn_7100faba64,unknown,unknown,O
 0x7100fabd60,960,fn_7100fabd60,unknown,engine/reflection?,O
 0x7100fac120,436,fn_7100fac120,unknown,unknown,O
-0x7100fac2d4,1348,fn_7100fac2d4,unknown,game/world?,m
+0x7100fac2d4,1348,fn_7100fac2d4,unknown,game/world?,O
 0x7100fac818,12,fn_7100fac818,unknown,game/components?,O
 0x7100fac824,476,fn_7100fac824,unknown,unknown,O
 0x7100faca00,132,fn_7100faca00,unknown,unknown,O
@@ -4684,7 +4684,7 @@ address,size,name,name_source,subsystem,status
 0x7100fb1ae4,12,fn_7100fb1ae4,unknown,engine/reflection?,O
 0x7100fb1af0,204,fn_7100fb1af0,unknown,engine/reflection?,O
 0x7100fb1bbc,184,fn_7100fb1bbc,unknown,engine/reflection?,O
-0x7100fb1c80,3336,fn_7100fb1c80,unknown,engine/reflection?,m
+0x7100fb1c80,3336,fn_7100fb1c80,unknown,engine/reflection?,O
 0x7100fb2988,2284,fn_7100fb2988,unknown,engine/reflection?,O
 0x7100fb3274,372,CSubareaSetup::refl_InitClass,reflection,game,O
 0x7100fb33e8,380,fn_7100fb33e8,unknown,engine/reflection?,O
@@ -5087,7 +5087,7 @@ address,size,name,name_source,subsystem,status
 0x7100fc9e58,664,fn_7100fc9e58,unknown,audio?,O
 0x7100fca0f0,848,fn_7100fca0f0,unknown,audio?,O
 0x7100fca440,60,fn_7100fca440,unknown,audio?,O
-0x7100fca47c,212,fn_7100fca47c,unknown,audio?,M
+0x7100fca47c,212,fn_7100fca47c,unknown,audio?,O
 0x7100fca550,892,fn_7100fca550,unknown,audio?,O
 0x7100fca8cc,784,fn_7100fca8cc,unknown,audio?,O
 0x7100fcabdc,252,fn_7100fcabdc,unknown,audio?,O
@@ -5251,7 +5251,7 @@ address,size,name,name_source,subsystem,status
 0x7100fd33a8,388,sound::CMusicManager::CTunableMusicManager::refl_InitClass,reflection,audio,O
 0x7100fd352c,696,sound::CMusicManager::CTunableMusicManager::refl_RegisterTunable,reflection,audio?,O
 0x7100fd37f0,20,fn_7100fd37f0,unknown,audio?,O
-0x7100fd3804,1900,fn_7100fd3804,unknown,audio?,m
+0x7100fd3804,1900,fn_7100fd3804,unknown,audio?,O
 0x7100fd3f70,700,fn_7100fd3f70,unknown,audio?,O
 0x7100fd422c,240,fn_7100fd422c,unknown,audio?,O
 0x7100fd431c,240,fn_7100fd431c,unknown,audio?,O
@@ -5271,7 +5271,7 @@ address,size,name,name_source,subsystem,status
 0x7100fd63b0,136,fn_7100fd63b0,unknown,audio?,O
 0x7100fd6438,2856,fn_7100fd6438,unknown,audio?,O
 0x7100fd6f60,20,fn_7100fd6f60,unknown,audio?,O
-0x7100fd6f74,1072,fn_7100fd6f74,unknown,audio?,M
+0x7100fd6f74,1072,fn_7100fd6f74,unknown,audio?,O
 0x7100fd73a4,816,fn_7100fd73a4,unknown,audio?,O
 0x7100fd76d4,1060,fn_7100fd76d4,unknown,audio?,O
 0x7100fd7af8,68,fn_7100fd7af8,unknown,audio?,O
@@ -6454,7 +6454,7 @@ address,size,name,name_source,subsystem,status
 0x7100ffafc4,128,base::reflection::KeyElementValue<base::global::CRntVector<sound::TMusicFile>>::refl_Destroy,reflection,engine/reflection,O
 0x7100ffb044,304,base::reflection::KeyElementValue<base::global::CRntVector<sound::TMusicFile>>::refl_CopyAssign,reflection,engine/reflection,O
 0x7100ffb174,48,base::reflection::KeyElementValue<base::global::CRntVector<sound::TMusicFile>>::refl_MoveAssign,reflection,engine/reflection,O
-0x7100ffb1a4,404,fn_7100ffb1a4,unknown,engine/reflection?,M
+0x7100ffb1a4,404,fn_7100ffb1a4,unknown,engine/reflection?,O
 0x7100ffb338,80,fn_7100ffb338,unknown,engine/reflection?,O
 0x7100ffb388,56,fn_7100ffb388,unknown,engine/reflection?,O
 0x7100ffb3c0,12,base::reflection::ConstKeyElementValue<base::global::CRntVector<sound::TMusicFile>>::refl_Equals,reflection,engine/reflection,O

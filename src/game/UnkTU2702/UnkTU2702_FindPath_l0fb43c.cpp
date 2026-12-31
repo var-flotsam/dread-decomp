@@ -178,7 +178,7 @@ static inline void Copy(CVector2D& to, const CVector2D& from) {
 
 static inline void AppendSide(UnkNavMesh* mesh, UnkPathState_l0fab58* path, u16 cell, u8 side) {
     UnkPathSegment_l0fb43c segment;
-    if (fn_71002afea8(fn_710027a328(mesh, cell), &side, &segment)) {
+    if (fn_71002afea8(&fn_710027a328(mesh, cell), &side, &segment)) {
         UnkIdKindKey key(cell, side);
         fn_710035ded8(reinterpret_cast<UnkPath_b0151*>(path), reinterpret_cast<UnkSegment2D*>(&segment),
                       reinterpret_cast<UnkElem*>(&key));
@@ -188,7 +188,7 @@ static inline void AppendSide(UnkNavMesh* mesh, UnkPathState_l0fab58* path, u16 
 // The last side of a path that closes.
 static inline void CloseWithSide(UnkNavMesh* mesh, UnkPathState_l0fab58* path, u16 cell, u8 side) {
     UnkPathSegment_l0fb43c segment;
-    if (fn_71002afea8(fn_710027a328(mesh, cell), &side, &segment)) {
+    if (fn_71002afea8(&fn_710027a328(mesh, cell), &side, &segment)) {
         UnkIdKindKey key(cell, side);
         fn_710035e2c0(reinterpret_cast<UnkPath_b0151*>(path), reinterpret_cast<UnkSegment2D*>(&segment),
                       reinterpret_cast<UnkElem*>(&key));
@@ -198,7 +198,7 @@ static inline void CloseWithSide(UnkNavMesh* mesh, UnkPathState_l0fab58* path, u
 // The first side of a path, from `point` on.
 static inline void AppendFrom(UnkNavMesh* mesh, UnkPathState_l0fab58* path, u16 cell, u8 side, const CVector2D& point) {
     UnkPathSegment_l0fb43c segment;
-    if (fn_71002afea8(fn_710027a328(mesh, cell), &side, &segment)) {
+    if (fn_71002afea8(&fn_710027a328(mesh, cell), &side, &segment)) {
         Copy(segment.start, point);
         segment.field_0x10 = -1.0f;
         if (!segment.IsPoint()) {
@@ -212,7 +212,7 @@ static inline void AppendFrom(UnkNavMesh* mesh, UnkPathState_l0fab58* path, u16 
 // The last side of a path, up to `point`.
 static inline void AppendTo(UnkNavMesh* mesh, UnkPathState_l0fab58* path, u16 cell, u8 side, const CVector2D& point) {
     UnkPathSegment_l0fb43c segment;
-    if (fn_71002afea8(fn_710027a328(mesh, cell), &side, &segment)) {
+    if (fn_71002afea8(&fn_710027a328(mesh, cell), &side, &segment)) {
         Copy(segment.end, point);
         segment.field_0x10 = -1.0f;
         if (!segment.IsPoint() || path->HasNoEdge()) {
@@ -271,7 +271,7 @@ bool fn_71010fb43c(UnkPathRequest_l0fab58* request, UnkPathState_l0fab58* path, 
             return false;
     }
 
-    u32 mask = fn_71002b009c(fn_710027a328(mesh, result.cell)) & request->sides;
+    u32 mask = fn_71002b009c(&fn_710027a328(mesh, result.cell)) & request->sides;
     CVector2D forward_point;
     Copy(forward_point, pos);
     CVector2D backward_point;

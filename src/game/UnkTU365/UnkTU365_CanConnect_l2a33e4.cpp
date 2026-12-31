@@ -156,7 +156,7 @@ struct UnkShape_l2a33e4 {
 static_assert(sizeof(UnkShape_l2a33e4) == 0x120, "UnkShape_l2a33e4 layout");
 
 struct UnkPolygonShape_l2a33e4 : UnkShape_l2a33e4 {
-    UnkPolygonShape_l2a33e4() { fn_7100d62b04(this); }
+    UnkPolygonShape_l2a33e4() { fn_7100d62b04(reinterpret_cast<UnkPolygonCollectionShape_b42a3*>(this)); }
     ~UnkPolygonShape_l2a33e4() { fn_7100d62bd8(this); }
     void Add(UnkOutline_l2a33e4* outline) {
         fn_7100d62d40(reinterpret_cast<UnkTileOutlines*>(this), reinterpret_cast<UnkTileOutline*>(outline));

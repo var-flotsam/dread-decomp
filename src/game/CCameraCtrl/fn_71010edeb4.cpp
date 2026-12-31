@@ -20,7 +20,7 @@ struct UnkCameraCtrl_l0edeb4 {
     virtual void vf_0x30();
     virtual void vf_0x38();
     virtual void vf_0x40();
-    virtual void vf_0x48(f32 dt, bool flag);
+    virtual void vf_0x48(bool flag, f32 dt);
     virtual void vf_0x50();
     virtual void vf_0x58();
     virtual void vf_0x60();
@@ -51,7 +51,6 @@ struct UnkCameraCtrl_l0edeb4 {
 };
 static_assert(__builtin_offsetof(UnkCameraCtrl_l0edeb4, follow) == 0xb0, "layout");
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_71010edeb4(UnkCameraCtrl_l0edeb4* self, f32 dt) {
     self->clock += dt;
     bool update = true;
@@ -71,7 +70,7 @@ void fn_71010edeb4(UnkCameraCtrl_l0edeb4* self, f32 dt) {
             self->follow->followed->ctrl_update_timer = 0.0f;
     }
     if (update)
-        self->vf_0x48(dt, false);
+        self->vf_0x48(false, dt);
 
     self->weight = self->follow->followed->fCurrentInterp * dt;
     if (self->mode == 0) {

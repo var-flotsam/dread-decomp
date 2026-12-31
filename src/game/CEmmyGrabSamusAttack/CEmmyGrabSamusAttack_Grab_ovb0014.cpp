@@ -575,6 +575,6 @@ bool fn_71005091d4(UnkNavQuery_ovb0014* query, UnkNavMeshCell* cell, const UnkNa
     u16 next = side->field_0x2;
     if (next == 0xffff || !(Upness(side) > 0.98f))
         return true;
-    UnkNavMeshCell* other = fn_710027a328(query->mesh, next);
+    UnkNavMeshCell* other = &fn_710027a328(query->mesh, next);
     return !fn_71002b007c(other) || IsClimbableTile(other);
 }

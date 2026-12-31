@@ -257,8 +257,8 @@ address,size,name,name_source,subsystem,status
 0x7100c07c58,184,fn_7100c07c58,unknown,game?,O
 0x7100c07d10,416,CFunction_AddParameters_u32_SCameraRailNode,inferred,game?,O
 0x7100c07eb0,168,SCameraSubRail_InvokeInsertElement,inferred,game?,O
-0x7100c07f58,264,fn_7100c07f58,unknown,game?,m
-0x7100c08060,264,fn_7100c08060,unknown,game?,m
+0x7100c07f58,264,fn_7100c07f58,unknown,game?,O
+0x7100c08060,264,fn_7100c08060,unknown,game?,O
 0x7100c08168,12,SCameraRail::refl_Equals,reflection,game,O
 0x7100c08174,8,SCameraRail::refl_Hash,reflection,game,O
 0x7100c0817c,28,SCameraRail::refl_TypeOf,reflection,game,O
@@ -4114,8 +4114,8 @@ address,size,name,name_source,subsystem,status
 0x7100c76750,964,fn_7100c76750,unknown,unknown,O
 0x7100c76b20,744,fn_7100c76b20,unknown,unknown,O
 0x7100c76e10,972,fn_7100c76e10,unknown,unknown,O
-0x7100c771e0,636,fn_7100c771e0,unknown,unknown,m
-0x7100c77460,1032,fn_7100c77460,unknown,unknown,m
+0x7100c771e0,636,fn_7100c771e0,unknown,unknown,O
+0x7100c77460,1032,fn_7100c77460,unknown,unknown,O
 0x7100c77868,144,fn_7100c77868,unknown,unknown,O
 0x7100c778f8,420,fn_7100c778f8,unknown,ai/navmesh?,O
 0x7100c77a9c,304,fn_7100c77a9c,unknown,unknown,O
@@ -4601,7 +4601,7 @@ address,size,name,name_source,subsystem,status
 0x7100c9185c,12,base::reflection::KeyElementValue<base::global::CRntVector<CCutSceneDef::CTakeDef>>::refl_TypeOf,reflection,engine/reflection,O
 0x7100c91868,8,base::reflection::KeyElementValue<base::global::CRntVector<CCutSceneDef::CTakeDef>>::refl_Construct,reflection,engine/reflection,O
 0x7100c91870,8,base::reflection::KeyElementValue<base::global::CRntVector<CCutSceneDef::CTakeDef>>::refl_CopyConstruct,reflection,engine/reflection,O
-0x7100c91878,304,base::reflection::KeyElementValue<base::global::CRntVector<CCutSceneDef::CTakeDef>>::refl_MoveConstruct,reflection,engine/reflection,M
+0x7100c91878,304,base::reflection::KeyElementValue<base::global::CRntVector<CCutSceneDef::CTakeDef>>::refl_MoveConstruct,reflection,engine/reflection,O
 0x7100c919a8,60,base::reflection::KeyElementValue<base::global::CRntVector<CCutSceneDef::CTakeDef>>::refl_Destroy,reflection,engine/reflection,O
 0x7100c919e4,152,base::reflection::KeyElementValue<base::global::CRntVector<CCutSceneDef::CTakeDef>>::refl_CopyAssign,reflection,engine/reflection,O
 0x7100c91a7c,180,base::reflection::KeyElementValue<base::global::CRntVector<CCutSceneDef::CTakeDef>>::refl_MoveAssign,reflection,engine/reflection,O
@@ -4729,7 +4729,7 @@ address,size,name,name_source,subsystem,status
 0x7100c967c8,168,fn_7100c967c8,unknown,game?,O
 0x7100c96870,1992,fn_7100c96870,unknown,game?,U
 0x7100c97038,276,fn_7100c97038,unknown,game?,O
-0x7100c9714c,472,fn_7100c9714c,unknown,game?,m
+0x7100c9714c,472,fn_7100c9714c,unknown,game?,O
 0x7100c97324,960,fn_7100c97324,unknown,game?,O
 0x7100c976e4,388,fn_7100c976e4,unknown,game?,O
 0x7100c97868,116,fn_7100c97868,unknown,game?,O
@@ -4832,7 +4832,7 @@ address,size,name,name_source,subsystem,status
 0x7100c9c850,248,fn_7100c9c850,unknown,engine/reflection?,O
 0x7100c9c950,248,fn_7100c9c950,unknown,engine/reflection?,O
 0x7100c9ca50,248,fn_7100c9ca50,unknown,engine/reflection?,O
-0x7100c9cb50,524,fn_7100c9cb50,unknown,engine/reflection?,m
+0x7100c9cb50,524,fn_7100c9cb50,unknown,engine/reflection?,O
 0x7100c9cd5c,4,fn_7100c9cd5c,unknown,linker,L
 0x7100c9cd60,780,fn_7100c9cd60,unknown,engine/reflection?,O
 0x7100c9d06c,4,fn_7100c9d06c,unknown,linker,L
@@ -4843,7 +4843,7 @@ address,size,name,name_source,subsystem,status
 0x7100c9dd20,692,fn_7100c9dd20,unknown,game?,O
 0x7100c9dfd4,700,fn_7100c9dfd4,unknown,game?,O
 0x7100c9e290,24,fn_7100c9e290,unknown,unknown,O
-0x7100c9e2a8,1028,fn_7100c9e2a8,unknown,unknown,m
+0x7100c9e2a8,1028,fn_7100c9e2a8,unknown,unknown,O
 0x7100c9e6ac,692,fn_7100c9e6ac,unknown,unknown,O
 0x7100c9e960,8,fn_7100c9e960,unknown,unknown,O
 0x7100c9e968,160,fn_7100c9e968,unknown,game?,O

@@ -26,4 +26,4 @@ struct UnkTimedCurve {
 void fn_7100075f78(f32 start, f32 target, f32 duration, UnkTimedCurve* curve,
                    const base::global::CRntString* modifiers);
 // Advances the curve's time by `dt` and returns its value there (fn_71000763c0).
-f32 fn_71000763c0(f32 dt, UnkTimedCurve* curve);
+f32 fn_71000763c0(UnkTimedCurve* curve, f32 dt);
