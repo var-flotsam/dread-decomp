@@ -87,7 +87,7 @@ bool fn_7100ebfa7c(UnkNavMeshManager* self, const UnkSweep2D* sweep, Result* out
     if (cellId != 0xffff) {
         ret = fn_7100ebfd4c(self, sweep, cellId, out, flags, a, b);
         Mesh* mesh = self->navmesh;
-        Cell* cell = fn_710027a328(mesh, cellId);
+        Cell* cell = &fn_710027a328(mesh, cellId);
         UnkVec2Result dir = fn_7100125a64(sweep);
         for (u8 i = 0; i < cell->field_0x10; ++i) {
             Edge* edge = fn_71002afbe4(cell, &i);
@@ -183,7 +183,7 @@ bool fn_7100ebfd4c(UnkNavMeshManager* self, const UnkSweep2D* sweep, u16 cell_id
         return false;
     u32 found = 0;
     if (cell_id != 0xffff) {
-        Cell* cell = fn_710027a328(mesh, cell_id);
+        Cell* cell = &fn_710027a328(mesh, cell_id);
         u8 side = 0;
         while (side < cell->field_0x10) {
             UnkNavMeshSidePair ids = fn_71002afe60(cell, &side);
@@ -198,8 +198,8 @@ bool fn_7100ebfd4c(UnkNavMeshManager* self, const UnkSweep2D* sweep, u16 cell_id
                     fn_71002af6fc(reinterpret_cast<UnkRegion_710027a41c*>(cell), flags)) {
                     f32 limit = a;
                     if (b >= 0.0f) {
-                        if (fn_71002b005c(cell) || fn_71002b005c(fn_710027a328(mesh, edge->field_0x2)) ||
-                            fn_71002b007c(cell) || fn_71002b007c(fn_710027a328(mesh, edge->field_0x2)))
+                        if (fn_71002b005c(cell) || fn_71002b005c(&fn_710027a328(mesh, edge->field_0x2)) ||
+                            fn_71002b007c(cell) || fn_71002b007c(&fn_710027a328(mesh, edge->field_0x2)))
                             limit = b;
                     }
                     if (fn_710027c7c4(self->navmesh, &cell_slot, &side, flags, limit)) {

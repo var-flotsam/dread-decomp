@@ -38,7 +38,7 @@ struct UnkGobblerSpawnPoint {
 
 void fn_7100a1a8cc(void* object) {
     UnkGobblerSpawnPoint* self = static_cast<UnkGobblerSpawnPoint*>(object);
-    fn_71011258e4(self);
+    fn_71011258e4(reinterpret_cast<CSpawnPointComponent*>(self));
     self->vtable = g_unk_7101a8c8d8 + 0x10;
     self->field_0x3b8 = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10;
     self->field_0x3c0 = 0;

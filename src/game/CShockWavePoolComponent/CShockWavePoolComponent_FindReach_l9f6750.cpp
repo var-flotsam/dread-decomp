@@ -129,7 +129,7 @@ void fn_71009f6750(UnkShockWavePoolStart_l9f6110* pool, const CVector2D* point, 
     u8 back_side = side;
     f32 reach = self->reach;
     CVector2D from = *start;
-    UnkNavMeshCell* floor = fn_710027a328(mesh, cell);
+    UnkNavMeshCell* floor = &fn_710027a328(mesh, cell);
     UnkNavMeshSideSegment edge = {};
     edge.field_0x10 = -1.0f;
     fn_71002afea8(floor, &side, &edge);
@@ -147,7 +147,7 @@ void fn_71009f6750(UnkShockWavePoolStart_l9f6110* pool, const CVector2D* point, 
     CVector2D front_from = from;
     u16 front_cell = cell;
     while (front_left > 0.0f) {
-        UnkNavMeshSidePair ends = fn_71002afe60(fn_710027a328(mesh, front_cell), &front_side);
+        UnkNavMeshSidePair ends = fn_71002afe60(&fn_710027a328(mesh, front_cell), &front_side);
         UnkSegment2D edge(*reinterpret_cast<CVector2D*>(CNavMesh_GetVertex(mesh, ends.a)),
                           *reinterpret_cast<CVector2D*>(CNavMesh_GetVertex(mesh, ends.b)));
         f32 length = Distance_71009f6750(edge.end, front_from);
@@ -161,7 +161,7 @@ void fn_71009f6750(UnkShockWavePoolStart_l9f6110* pool, const CVector2D* point, 
                           0, &next_cell, &next_side)) {
             front_cell = next_cell;
             front_side = next_side;
-            UnkNavMeshSidePair next_ends = fn_71002afe60(fn_710027a328(mesh, front_cell), &front_side);
+            UnkNavMeshSidePair next_ends = fn_71002afe60(&fn_710027a328(mesh, front_cell), &front_side);
             UnkSegment2D next(*reinterpret_cast<CVector2D*>(CNavMesh_GetVertex(mesh, next_ends.a)),
                               *reinterpret_cast<CVector2D*>(CNavMesh_GetVertex(mesh, next_ends.b)));
             front_from = next.start;
@@ -184,7 +184,7 @@ void fn_71009f6750(UnkShockWavePoolStart_l9f6110* pool, const CVector2D* point, 
             break;
     }
     while (half > 0.0f) {
-        UnkNavMeshSidePair ends = fn_71002afe60(fn_710027a328(mesh, cell), &back_side);
+        UnkNavMeshSidePair ends = fn_71002afe60(&fn_710027a328(mesh, cell), &back_side);
         UnkSegment2D edge(*reinterpret_cast<CVector2D*>(CNavMesh_GetVertex(mesh, ends.a)),
                           *reinterpret_cast<CVector2D*>(CNavMesh_GetVertex(mesh, ends.b)));
         f32 length = Distance_71009f6750(edge.start, from);
@@ -198,7 +198,7 @@ void fn_71009f6750(UnkShockWavePoolStart_l9f6110* pool, const CVector2D* point, 
                           0, &next_cell, &next_side)) {
             cell = next_cell;
             back_side = next_side;
-            UnkNavMeshSidePair next_ends = fn_71002afe60(fn_710027a328(mesh, cell), &back_side);
+            UnkNavMeshSidePair next_ends = fn_71002afe60(&fn_710027a328(mesh, cell), &back_side);
             UnkSegment2D next(*reinterpret_cast<CVector2D*>(CNavMesh_GetVertex(mesh, next_ends.a)),
                               *reinterpret_cast<CVector2D*>(CNavMesh_GetVertex(mesh, next_ends.b)));
             from = next.end;

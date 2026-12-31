@@ -32,7 +32,10 @@ struct UnkCallbackSetBase_l1258e4 {
 struct UnkCallbackSet_l1258e4 : UnkCallbackSetBase_l1258e4 {
     void* field_0x38;
 
-    UnkCallbackSet_l1258e4() : field_0x38(nullptr) { vtable = g_unk_7101a20950 + 2; }
+    UnkCallbackSet_l1258e4() {
+        vtable = g_unk_7101a20950 + 2;
+        field_0x38 = nullptr;
+    }
 };
 static_assert(sizeof(UnkCallbackSet_l1258e4) == 0x40, "UnkCallbackSet_l1258e4 layout");
 
@@ -59,7 +62,9 @@ struct UnkSpawnPointComponent_l1258e4 {
     u64 field_0x168;
     UnkCallbackSet_l1258e4 field_0x170;
     u64 field_0x1b0;
-    UnkCallbackSet_l1258e4 field_0x1b8[3];
+    UnkCallbackSet_l1258e4 field_0x1b8;
+    UnkCallbackSet_l1258e4 field_0x1f8;
+    UnkCallbackSet_l1258e4 field_0x238;
     u32 field_0x278;
     bool field_0x27c;
     u8 pad_0x27d[3];
@@ -97,10 +102,9 @@ static inline void MakeEmpty(StringPoolEntry** id) {
     *id = &g_string_pool->empty;
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-void fn_71011258e4(void* p) {
-    UnkSpawnPointComponent_l1258e4* self = static_cast<UnkSpawnPointComponent_l1258e4*>(p);
-    fn_71010c4148(static_cast<UnkStateObject*>(p));
+void fn_71011258e4(CSpawnPointComponent* component) {
+    auto* self = reinterpret_cast<UnkSpawnPointComponent_l1258e4*>(component);
+    fn_71010c4148(reinterpret_cast<UnkStateObject*>(self));
     self->vtable = g_unk_7101cb28c8 + 2;
     self->field_0x40 = 0;
     new (&self->field_0x48) CStrId(g_empty_str_id);
@@ -122,8 +126,9 @@ void fn_71011258e4(void* p) {
     self->field_0x168 = 0;
     new (&self->field_0x170) UnkCallbackSet_l1258e4();
     self->field_0x1b0 = 0;
-    for (UnkCallbackSet_l1258e4& set : self->field_0x1b8)
-        new (&set) UnkCallbackSet_l1258e4();
+    new (&self->field_0x1b8) UnkCallbackSet_l1258e4();
+    new (&self->field_0x1f8) UnkCallbackSet_l1258e4();
+    new (&self->field_0x238) UnkCallbackSet_l1258e4();
     self->field_0x27c = false;
     fn_710112ef98(self->field_0x280);
     self->field_0x2b8 = false;

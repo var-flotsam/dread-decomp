@@ -14,12 +14,10 @@ static inline void* Find(UnkLinkSets_l25bda0* groups, const u64* key) {
     return nullptr;
 }
 
-// NON_MATCHING(functional): Control flow differ from the original (an empty third array returns through its own copy of the epilogue, where the original shares one); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void* fn_71011a3d74(UnkGameManagerSub_0x608* points, const u64* key) {
     auto* self = reinterpret_cast<UnkScenario*>(points);
-    if (void* found = Find(&self->field_0x20[0], key))
-        return found;
-    if (void* found = Find(&self->field_0x20[1], key))
-        return found;
-    return Find(&self->field_0x20[2], key);
+    for (u32 i = 0; i < 3; ++i)
+        if (void* found = Find(&self->field_0x20[i], key))
+            return found;
+    return nullptr;
 }

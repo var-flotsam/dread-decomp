@@ -336,11 +336,11 @@ bool fn_71005576e4(UnkCellAI_b0194* self, UnkNavCandidate_b0194* candidate, u16 
             for (; it != end; ++it) {
                 if (*it == 0xffff)
                     continue;
-                UnkNavCellLink_b0194* link = reinterpret_cast<UnkNavCellLink_b0194*>(fn_710027a328(mesh, *it));
+                UnkNavCellLink_b0194* link = reinterpret_cast<UnkNavCellLink_b0194*>(&fn_710027a328(mesh, *it));
                 void* object = link->field_0x68;
                 if (!object)
                     continue;
-                if (!fn_71002b005c(fn_710027a328(mesh, cell)) && fn_71002b3c98(object))
+                if (!fn_71002b005c(&fn_710027a328(mesh, cell)) && fn_71002b3c98(object))
                     return false;
             }
         } else {
@@ -354,7 +354,7 @@ bool fn_71005576e4(UnkCellAI_b0194* self, UnkNavCandidate_b0194* candidate, u16 
     if (candidate->field_0x4d && self->field_0x2a6f1 && fn_7100d7c990(self->owner)) {
         if (u16(~cell) == 0)
             return false;
-        if (mesh && !fn_71002b005c(fn_710027a328(mesh, cell)))
+        if (mesh && !fn_71002b005c(&fn_710027a328(mesh, cell)))
             return false;
     }
     return fn_710110fbb4(self, candidate, cell);

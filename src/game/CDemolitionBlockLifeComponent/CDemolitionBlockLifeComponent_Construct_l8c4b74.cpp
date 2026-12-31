@@ -66,7 +66,7 @@ static_assert(__builtin_offsetof(UnkDemolitionBlockLifeComponent_l8c4b74, lists)
 static_assert(__builtin_offsetof(UnkDemolitionBlockLifeComponent_l8c4b74, field_0x460) == 0x460, "layout");
 
 void fn_71008c4b74(UnkDemolitionBlockLifeComponent_l8c4b74* self) {
-    fn_710115f7bc(self);
+    fn_710115f7bc(reinterpret_cast<CLifeComponent*>(self));
     self->vtable = g_unk_7101a7e3c8 + 2;
     self->field_0x240 = 0;
     self->field_0x248 = 0;

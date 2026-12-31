@@ -28,7 +28,7 @@ struct UnkPowerBombBlockLifeComponent {
 };
 
 void fn_71008e43a8(UnkPowerBombBlockLifeComponent* self) {
-    fn_710115f7bc(self);
+    fn_710115f7bc(reinterpret_cast<CLifeComponent*>(self));
     self->vtable = g_unk_7101a7f280 + 2;
     fn_71008e4154(reinterpret_cast<char*>(self->field_0x240));
     self->field_0x278.vtable = g_unk_7101a77000 + 2;

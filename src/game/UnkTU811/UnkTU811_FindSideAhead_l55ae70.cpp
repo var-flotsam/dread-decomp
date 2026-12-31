@@ -58,7 +58,7 @@ void fn_710055ae70(UnkEmmyAI_l55ae70* self, u16 cell, u8 side, bool forward, f32
     *out_cell = cell;
     *out_side = side;
 
-    const UnkNavMeshCell* start = fn_710027a328(mesh, cell);
+    const UnkNavMeshCell* start = &fn_710027a328(mesh, cell);
     UnkNavMeshSideSegment segment;
     segment.start = {0.0f, 0.0f};
     segment.end = {0.0f, 0.0f};

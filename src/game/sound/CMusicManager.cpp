@@ -20,11 +20,34 @@ void fn_7100fcee0c(UnkMusicTrack_0x38* p, u32 kind);
 void fn_7101007bbc(UnkMusicTrack_0x38* p, u32 kind);
 void fn_7101007cbc(UnkMusicTrack_0x32* p, u32 kind);
 
-// NON_MATCHING(minor): same behaviour; in the slot loop the original keeps the slot array's address
-// in a register and hoists the data function's address out of the loop, where this spills the former
-// and reloads the latter (the code up to the loop matches).
-void fn_7100fd3804(void* block) {
-    UnkMusicManager* self = static_cast<UnkMusicManager*>(block);
+// The slot at `index`; when growing is allowed, an index past the end grows the array to the step's next multiple
+// and then to index + 1 slots, building the new ones.
+static inline UnkMusicSlot_0x38& SlotAt(base::global::CRntVector<UnkMusicSlot_0x38>* self, u32 index) {
+    if (self->grow_on_access && self->count <= index) {
+        u32 cap = self->capacity;
+        if (cap <= index && self->step != 0)
+            cap = self->GrownCapacity(index);
+        fn_7100fde040(self, cap);
+        u32 n = index + 1;
+        fn_7100fde040(self, n);
+        for (u32 k = self->count; k < n; ++k)
+            new (&self->data[k]) UnkMusicSlot_0x38();
+        self->count = n;
+    }
+    return self->data[index];
+}
+
+static inline UnkMusicSlotData_0x10* NewSlotData() {
+    UnkMusicSlotData_0x10* data = static_cast<UnkMusicSlotData_0x10*>(AllocateObject(0x10, 0xb));
+    data->vtable = g_unk_7101cac2d0 + 0x10;
+    data->field_0x8 = fn_7100fd37f0;
+    return data;
+}
+
+// fn_7100fd3804 (its callers pass the raw block) on the manager's own type.
+void fn_7100fd3804_typed(UnkMusicManager* self) asm("_Z13fn_7100fd3804Pv");
+
+void fn_7100fd3804_typed(UnkMusicManager* self) {
     self->field_0x20 = 0;
     self->field_0x10 = 0;
     self->field_0x18 = 0;
@@ -59,57 +82,10 @@ void fn_7100fd3804(void* block) {
     fn_7101007cbc(&self->track_7, 7);
     self->field_0xf0a = 0;
     self->field_0xf10 = 0;
-    for (u64 i = 0; i < self->slot_count; ++i) {
-        UnkMusicSlot_0x38* slot;
-        if (self->slots.grow_on_access && self->slots.count <= i) {
-            u64 cap = self->slots.capacity;
-            if (cap <= i && self->slots.step != 0)
-                cap = ((u32)i / self->slots.step + 1) * self->slots.step;
-            fn_7100fde040(&self->slots, (u32)cap);
-            u64 end = i + 1;
-            fn_7100fde040(&self->slots, (u32)end);
-            u64 k = self->slots.count;
-            if (k <= i) {
-                UnkMusicSlot_0x38* e = &self->slots.data[k];
-                do {
-                    ++k;
-                    new (e++) UnkMusicSlot_0x38();
-                } while (end != (k & 0xffffffff));
-            }
-            self->slots.count = (u32)end;
-        }
-        slot = &self->slots.data[i];
-        UnkMusicSlotData_0x10* d = static_cast<UnkMusicSlotData_0x10*>(AllocateObject(0x10, 0xb));
-        d->vtable = g_unk_7101cac2d0 + 0x10;
-        d->field_0x8 = fn_7100fd37f0;
-        slot->field_0x30 = d;
-        base::global::CRntVector<u8>& active = self->slot_active;
-        if (active.grow_on_access && active.count <= i) {
-            u64 cap = active.capacity;
-            if (cap <= i && active.step != 0) {
-                u32 grown = ((u32)i / active.step + 1) * active.step;
-                if (active.capacity < grown) {
-                    cap = grown;
-                    active.Reserve(grown);
-                }
-            }
-            u32 end = (u32)(i + 1);
-            u8* p;
-            if (i < cap) {
-                p = active.data;
-            } else {
-                p = static_cast<u8*>(active.allocator->Allocate(i + 1, 8, active.flags));
-                if (active.data) {
-                    __builtin_memcpy(p, active.data, active.count);
-                    active.allocator->Free(active.data);
-                }
-                active.data = p;
-                active.capacity = end;
-            }
-            __builtin_memset(p + active.count, 0, end - active.count);
-            active.count = end;
-        }
-        active.data[i] = 0;
+    for (u32 i = 0; i < self->slot_count; ++i) {
+        UnkMusicSlot_0x38& slot = SlotAt(&self->slots, i);
+        slot.field_0x30 = NewSlotData();
+        self->slot_active.GrowAt(i) = 0;
     }
 }
 

@@ -15,13 +15,13 @@ struct UnkNavMeshEdgeWeight_b0252 {
 f32 fn_7100287748(UnkNavMeshPoint_b0252* self, UnkNavMesh* mesh) {
     if (self->cell == 0xffff || self->side == 0xff)
         return -1.0f;
-    UnkNavMeshEdge* edge = fn_71002afbe4(fn_710027a328(mesh, self->cell), &self->side);
+    UnkNavMeshEdge* edge = fn_71002afbe4(&fn_710027a328(mesh, self->cell), &self->side);
     f32 weight = reinterpret_cast<UnkNavMeshEdgeWeight_b0252*>(edge)->weight;
     if (weight + 0.001f >= 0.0f && weight - 0.001f <= 0.0f)
         return 0.0f;
     UnkNavMeshSideSegment seg = {};
     seg.field_0x10 = -1.0f;
-    fn_71002afea8(fn_710027a328(mesh, self->cell), &self->side, &seg);
+    fn_71002afea8(&fn_710027a328(mesh, self->cell), &self->side, &seg);
     f32 dx = seg.start.x - self->x;
     f32 dy = seg.start.y - self->y;
     f32 dist = sqrtf(dx * dx + dy * dy);

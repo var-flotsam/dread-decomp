@@ -85,7 +85,7 @@ void fn_7100ec2b34(f32 length, UnkNavMesh* mesh, UnkSideWalker_lec2b34* self, u1
         next.end.y = 0.0f;
         next.field_0x10 = -1.0f;
         if (fn_710027c460(mesh, cell, side, !self->reverse, widths, self->flags, &next_cell, &next_side)) {
-            fn_71002afea8(fn_710027a328(mesh, next_cell), &next_side, reinterpret_cast<UnkNavMeshSideSegment*>(&next));
+            fn_71002afea8(&fn_710027a328(mesh, next_cell), &next_side, reinterpret_cast<UnkNavMeshSideSegment*>(&next));
             UnkVec2Result a = fn_7100125e78(edge);
             UnkVec2Result b = fn_7100125e78(&next);
             if (a.x * b.x + a.y * b.y < 0.95f) {
@@ -109,7 +109,7 @@ void fn_7100ec2b34(f32 length, UnkNavMesh* mesh, UnkSideWalker_lec2b34* self, u1
                 *self->cell = cell;
                 side = next_side;
                 *self->side = side;
-                fn_71002afea8(fn_710027a328(mesh, next_cell), &next_side, reinterpret_cast<UnkNavMeshSideSegment*>(edge));
+                fn_71002afea8(&fn_710027a328(mesh, next_cell), &next_side, reinterpret_cast<UnkNavMeshSideSegment*>(edge));
                 length = fn_7100125fbc(edge);
                 Vec2_lec2b34 next_along = Diff_lec2b34(edge->end, edge->start);
                 Normalize_lec2b34(next_along);

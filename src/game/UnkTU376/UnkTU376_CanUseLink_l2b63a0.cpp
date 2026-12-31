@@ -60,7 +60,7 @@ static inline bool Contains_l2b63a0(const UnkVertexList_2b63a0& list, const u16&
 }
 
 static inline bool IsCellOpen_l2b63a0(UnkNavMesh* mesh, u16 cell, u32 flags) {
-    return fn_71002af6fc(reinterpret_cast<UnkRegion_710027a41c*>(fn_710027a328(mesh, cell)), flags);
+    return fn_71002af6fc(reinterpret_cast<UnkRegion_710027a41c*>(&fn_710027a328(mesh, cell)), flags);
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
@@ -108,12 +108,12 @@ bool fn_71002b63a0(UnkNavLink* link, UnkNavMeshLinks* links, const UnkSize2f& si
 
     if (allowed && ok) {
         for (UnkSideRef_2b63a0& ref : self->first) {
-            UnkNavMeshSidePair ids = fn_71002afe60(fn_710027a328(mesh, ref.cell), &ref.side);
+            UnkNavMeshSidePair ids = fn_71002afe60(&fn_710027a328(mesh, ref.cell), &ref.side);
             if (!Contains_l2b63a0(*allowed, ids.a) || !Contains_l2b63a0(*allowed, ids.b))
                 return false;
         }
         for (UnkSideRef_2b63a0& ref : self->second) {
-            UnkNavMeshSidePair ids = fn_71002afe60(fn_710027a328(mesh, ref.cell), &ref.side);
+            UnkNavMeshSidePair ids = fn_71002afe60(&fn_710027a328(mesh, ref.cell), &ref.side);
             if (!Contains_l2b63a0(*allowed, ids.a) || !Contains_l2b63a0(*allowed, ids.b))
                 return false;
         }

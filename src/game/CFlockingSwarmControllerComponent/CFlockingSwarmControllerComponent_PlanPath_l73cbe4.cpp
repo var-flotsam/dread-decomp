@@ -76,11 +76,11 @@ bool fn_710073cbe4(UnkRedenkiSwarm_ovb0084* swarm, CVector2D* from, CVector2D* t
     bool result = false;
     bool plan = true;
     if (!any_side) {
-        const u32 from_flags = fn_71002b009c(fn_710027a328(mesh, from_cell));
+        const u32 from_flags = fn_71002b009c(&fn_710027a328(mesh, from_cell));
         u32 same_side = 0;
         u32 starts_wrong = 0;  // nonzero: the route starts on the side the swarm doesn't want
         if ((self->params->field_0x58 != 0) != ((from_flags & UnkSwarmCell_Side) != 0)) {
-            const u32 to_flags = fn_71002b009c(fn_710027a328(mesh, to_cell));
+            const u32 to_flags = fn_71002b009c(&fn_710027a328(mesh, to_cell));
             const u32 crossing = (from_flags ^ to_flags) & UnkSwarmCell_Side;
             same_side = crossing == 0;
             starts_wrong = same_side | crossing;

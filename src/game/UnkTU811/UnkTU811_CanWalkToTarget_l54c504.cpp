@@ -329,7 +329,7 @@ static inline bool CanWalkToTarget(UnkEmmyAI_l54c504* self, bool any_link) {
     const bool to_right = target.x > self->owner->x;
     UnkNavMeshHit hit(reinterpret_cast<const u32*>(&at), &point);
     UnkNavMesh* mesh = NavMeshManager()->navmesh;
-    UnkNavMeshCell_0x70* cell = reinterpret_cast<UnkNavMeshCell_0x70*>(fn_710027a328(mesh, at.cell));
+    UnkNavMeshCell_0x70* cell = reinterpret_cast<UnkNavMeshCell_0x70*>(&fn_710027a328(mesh, at.cell));
     UnkNavMeshSideSegment side;
     side = {{0.0f, 0.0f}, {0.0f, 0.0f}, -1.0f};
     fn_71002afea8(cell->Get(), &hit.side, &side);

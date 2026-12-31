@@ -27,7 +27,7 @@ void fn_710028720c(UnkNavPathNode* self, UnkNavMesh* mesh, u16 cell, u8 side, u3
     self->pos.x = pos->x;
     self->pos.y = pos->y;
     if (mesh && cell != 0xffff) {
-        UnkNavMeshCell* c = fn_710027a328(mesh, cell);
+        UnkNavMeshCell* c = &fn_710027a328(mesh, cell);
         u32 w = fn_71002b009c(c);
         asm("" : "+r"(self));
         self->field_0x108 = w;

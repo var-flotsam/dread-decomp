@@ -21,7 +21,7 @@ struct UnkRockDiverSpawnPoint {
 };
 
 void fn_7100a1b6b4(UnkRockDiverSpawnPoint* self) {
-    fn_71011258e4(self);
+    fn_71011258e4(reinterpret_cast<CSpawnPointComponent*>(self));
     self->field_0x3b8 = false;
     self->vtable = g_unk_7101a8ca70 + 2;
     self->field_0x3bc = 0;

@@ -121,7 +121,7 @@ static inline void AdvanceSide(UnkChargeAttack_l3b69b0* self, u32 i, f32 distanc
     UnkVec2f_A5 facing = fn_71010c9a1c(static_cast<UnkEnemyMovement_A5*>(self->owner->field_0x218));
     f32 remaining = distance;
     while (remaining > 0.0f) {
-        UnkNavMeshSidePair ends = fn_71002afe60(fn_710027a328(self->mesh, self->cells[i]), &self->sides[i]);
+        UnkNavMeshSidePair ends = fn_71002afe60(&fn_710027a328(self->mesh, self->cells[i]), &self->sides[i]);
         UnkSegment2D wall(self->Vertex(ends.a), self->Vertex(ends.b));
         const CVector2D& corner = i == 0 ? wall.start : wall.end;
         f32 dx = corner.x - self->points[i].x;
@@ -153,7 +153,7 @@ static inline void AdvanceSide(UnkChargeAttack_l3b69b0* self, u32 i, f32 distanc
             }
             self->sides[i] = next_side;
             self->cells[i] = next_cell;
-            UnkNavMeshSidePair next_ends = fn_71002afe60(fn_710027a328(self->mesh, self->cells[i]), &self->sides[i]);
+            UnkNavMeshSidePair next_ends = fn_71002afe60(&fn_710027a328(self->mesh, self->cells[i]), &self->sides[i]);
             UnkSegment2D next_wall(self->Vertex(next_ends.a), self->Vertex(next_ends.b));
             self->points[i] = i == 1 ? next_wall.start : next_wall.end;
             if (Dot(fn_7100125e78(&next_wall), facing) > 0.01f)

@@ -193,7 +193,7 @@ void fn_710059a45c(UnkGooplotAI_l59a45c* self, UnkJumpHit_l594d5c* jump_hit) {
     if (fn_7100ebfa7c(manager, reinterpret_cast<const UnkSweep2D*>(&probe), reinterpret_cast<Result*>(&result), width,
                       fn_7100413fd0(self->state.nav_source), -1.0f)) {
         UnkNavMesh* mesh = manager->navmesh;
-        UnkNavMeshSidePair ends = SideEnds(fn_710027a328(mesh, result.cell), result.side);
+        UnkNavMeshSidePair ends = SideEnds(&fn_710027a328(mesh, result.cell), result.side);
         const CVector2D& a = Vertex(mesh, ends.a);
         const CVector2D& b = Vertex(mesh, ends.b);
         UnkSegment2D side(a, b);

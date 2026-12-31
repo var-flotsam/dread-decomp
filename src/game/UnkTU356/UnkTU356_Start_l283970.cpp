@@ -148,7 +148,7 @@ void fn_7100283970(UnkNavMeshQueryState* self) {
         }
         Closed_l283970(self).PushBack(node);
 
-        UnkNavMeshCell* cell = fn_710027a328(mesh, start.cell);
+        UnkNavMeshCell* cell = &fn_710027a328(mesh, start.cell);
         for (u8 side = 0; side < cell->field_0x10; ++side) {
             UnkNavMeshEdge* edge = fn_71002afbe4(cell, &side);
             if (!fn_71002afcd8(cell, edge, self->cell_flags))
@@ -178,7 +178,7 @@ void fn_7100283970(UnkNavMeshQueryState* self) {
         Closed_l283970(self).PushBack(node);
 
         UnkSize2f size = fn_7100286a0c(sizer, node->field_0x108);
-        UnkNavMeshCell* cell = fn_710027a328(mesh, start.cell);
+        UnkNavMeshCell* cell = &fn_710027a328(mesh, start.cell);
         UnkNavMeshSideSegment segment = NoSide_l283970();
         {
             u8 side = start.side;

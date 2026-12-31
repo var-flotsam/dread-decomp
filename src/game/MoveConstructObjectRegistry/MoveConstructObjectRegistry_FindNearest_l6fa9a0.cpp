@@ -119,7 +119,7 @@ UnkRegistered_l6fa9a0* fn_71006fa9a0(UnkRegistry_l6fa9a0* self, const base::math
     u16 cell = CNavMesh_FindCellIndexAtPoint(mesh, point, 1);
     if (cell == 0xffff)
         return nullptr;
-    UnkModel* from = reinterpret_cast<UnkCellModel_l6fa9a0*>(fn_710027a328(mesh, cell))->model;
+    UnkModel* from = reinterpret_cast<UnkCellModel_l6fa9a0*>(&fn_710027a328(mesh, cell))->model;
     if (!from)
         return nullptr;
 

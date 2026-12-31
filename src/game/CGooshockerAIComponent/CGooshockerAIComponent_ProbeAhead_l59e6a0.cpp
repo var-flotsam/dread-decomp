@@ -55,7 +55,7 @@ bool fn_710059e6a0(UnkGooshockerAI_l59e6a0* self, u16 cell) {
                 g_unk_71726a4510 = manager;
             }
             if (manager->navmesh &&
-                fn_71002afbe4(fn_710027a328(manager->navmesh, hit_cell), &side)->field_0x2 != cell) {
+                fn_71002afbe4(&fn_710027a328(manager->navmesh, hit_cell), &side)->field_0x2 != cell) {
                 // A segment ahead of the owner: twice its radius against its matrix's second column.
                 const CVector2D start = {self->owner->field_0x44, self->owner->field_0x54};
                 const base::math::Matrix44& xf =

@@ -271,7 +271,7 @@ void fn_7100ee5588(CSubAreaManager* manager) {
                 if (cell != 0xffff) {
                     if (IsA<fn_71010d68bc>(movement) && movement->field_0x7b9)
                         return;
-                    UnkNavMeshCell* nav_cell = fn_710027a328(mesh, cell);
+                    UnkNavMeshCell* nav_cell = &fn_710027a328(mesh, cell);
                     if (fn_71002af6fc(reinterpret_cast<UnkRegion_710027a41c*>(nav_cell), 0x10))
                         return;
                     if (UnkTile_lee5588* tile = reinterpret_cast<UnkCell_lee5588*>(nav_cell)->tile) {

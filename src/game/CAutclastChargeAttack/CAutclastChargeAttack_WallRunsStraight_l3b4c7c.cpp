@@ -119,7 +119,7 @@ bool fn_71003b4c7c(CAttack* self_) {
     for (f32 remaining = Reach(); remaining > 0.0f;) {
         bool straight = false;
         {
-            UnkNavMeshSidePair ends = fn_71002afe60(fn_710027a328(self->mesh, cell), &side);
+            UnkNavMeshSidePair ends = fn_71002afe60(&fn_710027a328(self->mesh, cell), &side);
             UnkSegment2D wall(self->Vertex(ends.a), self->Vertex(ends.b));
             f32 to_corner = Distance(wall.start, position);
             if (to_corner >= remaining)
@@ -135,7 +135,7 @@ bool fn_71003b4c7c(CAttack* self_) {
                     side = next_side;
                     cell = next_cell;
                     {
-                        UnkNavMeshSidePair next_ends = fn_71002afe60(fn_710027a328(self->mesh, cell), &side);
+                        UnkNavMeshSidePair next_ends = fn_71002afe60(&fn_710027a328(self->mesh, cell), &side);
                         UnkSegment2D next(self->Vertex(next_ends.a), self->Vertex(next_ends.b));
                         position = next.end;
                         along = Dot(fn_7100125e78(&next), facing);
@@ -158,7 +158,7 @@ bool fn_71003b4c7c(CAttack* self_) {
     for (f32 remaining = Reach(); remaining > 0.0f;) {
         bool straight = false;
         {
-            UnkNavMeshSidePair ends = fn_71002afe60(fn_710027a328(self->mesh, cell), &side);
+            UnkNavMeshSidePair ends = fn_71002afe60(&fn_710027a328(self->mesh, cell), &side);
             UnkSegment2D wall(self->Vertex(ends.a), self->Vertex(ends.b));
             f32 to_corner = Distance(wall.end, position);
             if (to_corner >= remaining)
@@ -174,7 +174,7 @@ bool fn_71003b4c7c(CAttack* self_) {
                     side = next_side;
                     cell = next_cell;
                     {
-                        UnkNavMeshSidePair next_ends = fn_71002afe60(fn_710027a328(self->mesh, cell), &side);
+                        UnkNavMeshSidePair next_ends = fn_71002afe60(&fn_710027a328(self->mesh, cell), &side);
                         UnkSegment2D next(self->Vertex(next_ends.a), self->Vertex(next_ends.b));
                         position = next.start;
                         along = Dot(fn_7100125e78(&next), facing);
