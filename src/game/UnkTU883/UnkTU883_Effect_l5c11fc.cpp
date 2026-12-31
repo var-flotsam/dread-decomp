@@ -98,7 +98,12 @@ static inline void SetAll(UnkTimelineComponent* timeline, const u64* id) {
     fn_7100a2cb7c(timeline, id, &all.id, false, -1.0f);
 }
 
-void fn_71005c11fc(UnkComponent_l5c11fc* self, UnkRequest_l5c11fc* request, bool pass_position) {
+struct UnkHydrogigaAIReset_b63a3;
+struct UnkHydrogigaEntry_b63a3;
+
+void fn_71005c11fc(UnkHydrogigaAIReset_b63a3* component, UnkHydrogigaEntry_b63a3* entry, bool pass_position) {
+    UnkComponent_l5c11fc* self = reinterpret_cast<UnkComponent_l5c11fc*>(component);
+    UnkRequest_l5c11fc* request = reinterpret_cast<UnkRequest_l5c11fc*>(entry);
     UnkActor* owner = self->owner;
     UnkCollisionContainer* collision = owner->field_0x2a0;
     auto* model = static_cast<UnkFlagTarget*>(owner->field_0x228);
@@ -115,7 +120,7 @@ void fn_71005c11fc(UnkComponent_l5c11fc* self, UnkRequest_l5c11fc* request, bool
     fn_7100d35a98(reinterpret_cast<UnkEntry*>(collider), false);
 
     UnkModelManager* manager = ModelManager();
-    const u64* path = request->side < 0.0f ? &g_unk_71726eb468[1] : &g_unk_71726eb468[0];
+    const void* path = request->side < 0.0f ? &g_unk_71726eb468[1] : &g_unk_71726eb468[0];
     base::math::Vector3 position = translation;
     base::math::CVector3D rotation = g_unk_710164779c;
     base::math::Vector3 scale(1.0f, 1.0f, 1.0f);

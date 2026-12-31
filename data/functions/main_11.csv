@@ -1058,7 +1058,7 @@ address,size,name,name_source,subsystem,status
 0x710113db74,64,fn_710113db74,unknown,game/components?,O
 0x710113dbb4,836,CGrabComponent_AdvanceGrabAnimations,inferred,game/components?,O
 0x710113def8,392,fn_710113def8,unknown,game/components?,O
-0x710113e080,668,fn_710113e080,unknown,game/components?,U
+0x710113e080,668,fn_710113e080,unknown,game/components?,O
 0x710113e31c,1296,fn_710113e31c,unknown,game/components?,O
 0x710113e82c,816,fn_710113e82c,unknown,game/components?,O
 0x710113eb5c,700,CGrabComponent_GetGrabbedCharClassNameProp,inferred,game/components?,O

@@ -22,8 +22,7 @@ extern void* g_unk_7101a25b60[];  // CAIGotoPointNavigationState::SPointTarget's
 
 struct UnkPatrolAI_l388fac;
 struct UnkPatrolAction_ovb0124;
-// Bit 0 of the result says whether a point was found.
-u32 fn_71010fcd04(UnkPatrolAI_l388fac* ai, s32* state, const u32* flags, Vector3* point, f32 radius);
+bool fn_71010fcd04(UnkPatrolAI_l388fac* ai, s32* state, const u32* flags, Vector3* point, f32 radius);
 
 // The navigation's point target (CAIGotoPointNavigationState::SPointTarget's layout).
 struct UnkPointTarget_l3893dc {
@@ -203,6 +202,11 @@ struct UnkPatrolAction_l3893dc {
 };
 static_assert(__builtin_offsetof(UnkPatrolAction_l3893dc, height) == 0xa4, "layout");
 
+template <class A>
+inline bool IsNull_l3893dc(const A* a) {
+    return a == nullptr;
+}
+
 static inline UnkPatrolAIDef_l3893dc* DefinitionOf_l3893dc(const UnkPatrolAI_l3893dc* ai) {
     ReflectedObject* object = ai ? ai->definition : nullptr;
     if (object && !fn_710009d50c(object->refl_GetDynamicClass(), fn_7100408b2c()))
@@ -210,8 +214,8 @@ static inline UnkPatrolAIDef_l3893dc* DefinitionOf_l3893dc(const UnkPatrolAI_l38
     return reinterpret_cast<UnkPatrolAIDef_l3893dc*>(object);
 }
 
-// Picks the next patrol point for `state` into `point`; bit 0 of the result says whether there is one.
-inline u32 PickPoint_l3893dc(UnkPatrolAI_l3893dc* ai, const s32& state, const u32& flags, Vector3& point, f32 height) {
+// Picks the next patrol point for `state` into `point`; false when there is none.
+inline bool PickPoint_l3893dc(UnkPatrolAI_l3893dc* ai, const s32& state, const u32& flags, Vector3& point, f32 height) {
     return fn_71010fcd04(reinterpret_cast<UnkPatrolAI_l388fac*>(ai), const_cast<s32*>(&state), &flags, &point, height);
 }
 
@@ -230,7 +234,7 @@ bool fn_71003893dc(UnkPatrolAction_ovb0124* action, s32* state) {
     UnkPatrolAIDef_l3893dc* definition = DefinitionOf_l3893dc(self->ai);
     u32 flags = 1;
     if (path) {
-        if (!self->ai || !definition || !self->navigation)
+        if (IsNull_l3893dc(self->ai) || IsNull_l3893dc(definition) || IsNull_l3893dc(self->navigation))
             return false;
         bool at_end = fn_710035e53c(self->ai->follower);
         if (definition->end_mode == 2 && at_end) {
@@ -245,11 +249,11 @@ bool fn_71003893dc(UnkPatrolAction_ovb0124* action, s32* state) {
         } else {
             if (self->ai->mode == self->ai->SettledMode())
                 return false;
-            u32 found = PickPoint_l3893dc(self->ai, *state, flags, self->point, self->height);
-            if (!(found & 1) && *state != 1) {
+            bool found = PickPoint_l3893dc(self->ai, *state, flags, self->point, self->height);
+            const s32 current = *state;
+            if (current != 1 && !found)
                 found = PickPoint_l3893dc(self->ai, 1, flags, self->point, self->height);
-            }
-            if (!(found & 1))
+            if (!found)
                 return false;
             UnkGotoParams_l3893dc params;
             params.SetOnEnd(self->on_end);
@@ -269,11 +273,11 @@ bool fn_71003893dc(UnkPatrolAction_ovb0124* action, s32* state) {
             self->ai->field_0x13d2 = flags == 1;
         }
     } else {
-        u32 found = PickPoint_l3893dc(self->ai, *state, flags, self->point, 0.0f);
-        if (!(found & 1) && *state != 1) {
+        bool found = PickPoint_l3893dc(self->ai, *state, flags, self->point, 0.0f);
+        const s32 current = *state;
+        if (current != 1 && !found)
             found = PickPoint_l3893dc(self->ai, 1, flags, self->point, 0.0f);
-        }
-        if (!(found & 1))
+        if (!found)
             return false;
         Vector3 first(0.0f, 0.0f, 0.0f);
         Vector3 second(0.0f, 0.0f, 0.0f);

@@ -21,6 +21,20 @@ struct UnkHandleNode_l6de9f8 {
     }
 };
 
+static inline bool SameObject(const void* a, const void* b) { return a == b; }
+// Points `slot` at `p`, counting both.
+static inline void Assign_l6de9f8(WeakHandle*& slot, WeakHandle* p) {
+    if (!SameObject(slot, p)) {
+        if (p)
+            ++p->ref_count;
+        if (WeakHandle* old = slot) {
+            if (--old->ref_count == 0)
+                old->vf_0x10();
+        }
+        slot = p;
+    }
+}
+
 // A counted reference held while it is in use.
 struct UnkHandleRef_l6de9f8 {
     WeakHandle* p;
@@ -46,16 +60,21 @@ struct UnkHandleList_l6de9f8 {
     void* vtable;
     base::UnkLinkedList<UnkHandleNode_l6de9f8> list;  // 0x8
 
-    s32 IndexOf(const UnkHandleRef_l6de9f8& handle) const {
-        s32 found = -1;
+    s32 IndexOf(UnkHandleRef_l6de9f8 handle) const {
         s32 index = 0;
-        for (UnkHandleNode_l6de9f8* node = list.head; node; node = node->next, ++index) {
-            if (TargetOf(node->handle) == TargetOf(handle.p)) {
-                found = index;
-                break;
-            }
+        UnkHandleNode_l6de9f8* node = list.head;
+        while (node && TargetOf(node->handle) != TargetOf(handle.p)) {
+            node = node->next;
+            ++index;
         }
-        return found;
+        return node ? index : -1;
+    }
+
+    bool Contains(const UnkHandleRef_l6de9f8& handle) const { return IndexOf(handle) >= 0; }
+
+    void AddOnce(UnkActor* attacker) {
+        if (IndexOf(UnkHandleRef_l6de9f8(fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(attacker)))) < 0)
+            PushBack(UnkHandleRef_l6de9f8(fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(attacker))));
     }
 
     void PushBack(const UnkHandleRef_l6de9f8& handle) {
@@ -72,6 +91,7 @@ struct UnkVulkranAttackers_l6de9f8 {
     f32 cooldown;                     // 0x10
     u8 pad_0x14[4];
     UnkHandleList_l6de9f8 attackers;  // 0x18
+    void SetCurrent(UnkActor* actor) { Assign_l6de9f8(current, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(actor))); }
 };
 
 inline UnkWeakTarget* AsTarget(UnkActor* actor) {
@@ -82,16 +102,21 @@ inline base::math::CVector3D Position(const UnkActor* actor) {
     return base::math::CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 
+inline f32 LengthTo(const UnkActor* a, const base::math::CVector3D& goal) {
+    const base::math::CVector3D d = Position(a) - goal;
+    return d.x * d.x + d.y * d.y + d.z * d.z;
+}
+
 // Whether no other listed attacker is nearer to `victim` than `attacker` is.
 inline bool IsNearest(const UnkHandleList_l6de9f8& attackers, UnkActor* attacker, const UnkActor* victim) {
+    const base::math::CVector3D goal = Position(victim);
+    const base::math::CVector3D away = Position(attacker) - goal;
+    const f32 own = away.x * away.x + away.y * away.y + away.z * away.z;
     for (UnkHandleNode_l6de9f8* node = attackers.list.head; node; node = node->next) {
-        if (!node->handle)
-            continue;
-        UnkActor* other = reinterpret_cast<UnkActor*>(node->handle->target);
+        UnkActor* other = reinterpret_cast<UnkActor*>(TargetOf(node->handle));
         if (!other || other == attacker)
             continue;
-        if (base::math::DistanceSq(Position(other), Position(victim)) <
-            base::math::DistanceSq(Position(attacker), Position(victim)))
+        if (LengthTo(other, goal) < own)
             return false;
     }
     return true;
@@ -101,17 +126,19 @@ bool fn_71006de9f8(UnkVulkranAttackers_l6de9f8* self, UnkActor* attacker) {
     if (!attacker)
         return false;
 
-    if (self->attackers.IndexOf(UnkHandleRef_l6de9f8(fn_7100d78378(AsTarget(attacker)))) < 0)
+    const s32 index = self->attackers.IndexOf(UnkHandleRef_l6de9f8(fn_7100d78378(AsTarget(attacker))));
+    if (index < 0)
         self->attackers.PushBack(UnkHandleRef_l6de9f8(fn_7100d78378(AsTarget(attacker))));
 
     if (!TargetOf(self->current) && self->cooldown <= 0.001f && fn_7100d7c990(attacker)) {
         if (IsNearest(self->attackers, attacker, fn_7100d7c990(attacker)))
-            AssignRef(&self->current, fn_7100d78378(AsTarget(attacker)));
+            Assign_l6de9f8(self->current, fn_7100d78378(AsTarget(attacker)));
     }
 
     WeakHandle* current = self->current;
     if (!current)
         return false;
-    UnkWeakTarget* target = current->target;
-    return (target != nullptr) & (target == AsTarget(attacker));
+    const bool set = current->target != nullptr;
+    const bool same = current->target == AsTarget(attacker);
+    return same & set;
 }

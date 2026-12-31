@@ -87,8 +87,8 @@ static_assert(__builtin_offsetof(UnkAbilitySonar_l336128, sound_b) == 0x7a0, "la
 
 void fn_7100336128(UnkAbilitySonar_l336128* self, UnkSonarTargetSet_l336128* tracked,
                    UnkSonarTargetSet_l336128* found) {
+    const u32 tracked_before = tracked->count;
     bool still_found[64] = {};
-    u32 tracked_before = tracked->count;
 
     // Targets no longer found are told so.
     for (u32 i = 0; i < tracked->count; ++i) {
@@ -107,7 +107,7 @@ void fn_7100336128(UnkAbilitySonar_l336128* self, UnkSonarTargetSet_l336128* tra
     // Keep up to 32 of the found ones; new ones are told so.
     tracked->count = 0;
     bool reacting = false;
-    for (u32 j = 0; j < found->count && tracked->count < 32; ++j) {
+    for (u64 j = 0; j < found->count && tracked->count < 32; ++j) {
         UnkSonarTarget_l336128* target = found->items()[j];
         if (!still_found[j])
             target->vf_0x18();
@@ -124,16 +124,18 @@ void fn_7100336128(UnkAbilitySonar_l336128* self, UnkSonarTargetSet_l336128* tra
             fn_7100105c9c(s, fade);
         if (UnkPlayingSound_ovb0074* s = self->sound_b.Get())
             fn_7100105c9c(s, fade);
-    } else if (!reacting & (self->reacting | (tracked_before == 0))) {
+    } else if ((!self->reacting && tracked_before != 0) || reacting) {
+        if (reacting && !self->reacting) {
+            if (UnkPlayingSound_ovb0074* s = self->sound_a.Get())
+                fn_7100105cf0(s, fade);
+            if (UnkPlayingSound_ovb0074* s = self->sound_b.Get())
+                fn_7100105c9c(s, fade);
+        }
+    } else {
         if (UnkPlayingSound_ovb0074* s = self->sound_a.Get())
             fn_7100105c9c(s, fade);
         if (UnkPlayingSound_ovb0074* s = self->sound_b.Get())
             fn_7100105cf0(s, fade);
-    } else if (reacting & !self->reacting) {
-        if (UnkPlayingSound_ovb0074* s = self->sound_a.Get())
-            fn_7100105cf0(s, fade);
-        if (UnkPlayingSound_ovb0074* s = self->sound_b.Get())
-            fn_7100105c9c(s, fade);
     }
     self->reacting = reacting;
 }

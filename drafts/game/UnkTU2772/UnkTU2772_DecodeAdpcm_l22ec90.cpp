@@ -24,12 +24,13 @@ void fn_710122ec90(s64 position, UnkAtkAdpcmContext_l22ec90* context, const s16*
             coef_index = context->header >> 4;
             scale = context->header & 0xf;
         }
-        s32 byte = frame[index_in_frame / 2 + 1];
-        s32 nibble = index_in_frame % 2 == 0 ? byte >> 4 : byte;
-        s32 residual = static_cast<s16>(nibble << 12) >> 1;
-        const s16& coef2 = coefs[coef_index * 2 + 1];
-        const s16& coef1 = coefs[coef_index * 2];
-        s32 sum = coef1 * context->history1 + coef2 * context->history2 + static_cast<s16>(1 << scale) * residual;
+        const s32 nibble = (index_in_frame & 1) != 0 ? frame[index_in_frame / 2 + 1] : frame[index_in_frame / 2 + 1] >> 4;
+        const s16 coef2 = coefs[coef_index * 2 + 1];
+        const s16 history1 = context->history1;
+        const s16 coef1 = coefs[coef_index * 2];
+        const s32 residual = static_cast<s16>(nibble << 12) / 2;
+        const s32 first = history1 * coef1;
+        const s32 sum = context->history2 * coef2 + first + static_cast<s16>(1 << scale) * residual;
         s32 sample = ((sum >> 10) + 1) >> 1;
         if (sample > 0x7fff)
             sample = 0x7fff;

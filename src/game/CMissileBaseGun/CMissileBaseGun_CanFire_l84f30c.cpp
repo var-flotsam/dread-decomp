@@ -104,7 +104,6 @@ inline Vector3& operator+=(Vector3& a, const Vector3& b) {
     return a;
 }
 
-
 struct UnkTree;
 struct UnkBox;
 
@@ -184,28 +183,31 @@ bool fn_710084f30c(UnkMissileGun_l84f30c* self, const Vector3* pos, const Vector
     bool clear;
     if (found) {
         UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
-        if (tree == nullptr || caster->field_0x4a8 == nullptr || owner->field_0x2a0 == nullptr ||
-            caster->field_0x4a8->shape == nullptr)
-            return false;
-
-        UnkPoint_l84f30c a(from);
-        UnkPoint_l84f30c b(to);
-        UnkSegment_l84f30c segment(a, b);
-        UnkSegmentQuery_l8199a0 query(Vector3(a.x, a.y, 0.0f));
-        if (!fn_7100d5c518(tree, 0x80401, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
-            clear = caster->Cast(&to, &from, true, false, UnkHitRef_l8199a0());
-        } else {
-            Vector3 start = query.hit.point - *dir;
-            if (caster->field_0x4a8) {
-                UnkCastShape_l84f30c* shape = caster->field_0x4a8->shape;
-                if (shape && owner->field_0x2a0) {
-                    if (shape->field_0x60)
-                        shape->vf_0x98();
-                    f32 half = (shape->field_0x48 - shape->field_0x40) * 0.5f;
-                    start += *dir * half;
+        clear = false;
+        if (tree) {
+            const UnkCastShapeHolder_l84f30c* holder = caster->field_0x4a8;
+            const void* attached = owner->field_0x2a0;
+            if (holder && attached && holder->shape) {
+                UnkPoint_l84f30c a(from);
+                UnkPoint_l84f30c b(to);
+                UnkSegment_l84f30c segment(a, b);
+                UnkSegmentQuery_l8199a0 query(Vector3(a.x, a.y, 0.0f));
+                if (!fn_7100d5c518(tree, 0x80401, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
+                    clear = caster->Cast(&to, &from, true, false, UnkHitRef_l8199a0());
+                } else {
+                    Vector3 start = query.hit.point - *dir;
+                    if (caster->field_0x4a8) {
+                        UnkCastShape_l84f30c* shape = caster->field_0x4a8->shape;
+                        if (shape && owner->field_0x2a0) {
+                            if (shape->field_0x60)
+                                shape->vf_0x98();
+                            f32 half = (shape->field_0x48 - shape->field_0x40) * 0.5f;
+                            start += *dir * half;
+                        }
+                    }
+                    clear = caster->Cast(&start, &from, true, false, UnkHitRef_l8199a0());
                 }
             }
-            clear = caster->Cast(&start, &from, true, false, UnkHitRef_l8199a0());
         }
     } else {
         clear = caster->Cast(&to, &from, false, false, UnkHitRef_l8199a0());
