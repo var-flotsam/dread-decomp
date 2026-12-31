@@ -2,8 +2,8 @@
 
 // The navigation-mesh manager singleton (reached through the GOT): a 0x62ec8-byte object the AI
 // sources create on first use with fn_71000839a0(0x62ec8, 0x3f) and its constructor fn_7100ebf278
-// (game_hi/fn_7100ebfa7c.cpp, its unit). It holds the current navigation mesh at +0x0 (the object
-// the functions of the navmesh::CNavMesh unit take: cells and vertices for game_hi/fn_7100ebfa7c,
+// (game/UnkTU2568/UnkNavMeshManager.cpp, its unit). It holds the current navigation mesh at +0x0 (the object
+// the functions of the navmesh::CNavMesh unit take: cells and vertices for fn_7100ebfa7c,
 // the per-entity 0x70-byte entries fn_710027a33c grows at its +0x290 for game_s2/fn_7100569f34,
 // and the key/value table at its +0x338 that game_lo/fn_7100286798 reads), a 0x5ddf0-byte query
 // state (fn_71002810b0 constructs it), a 0x5038-byte reachability tester (fn_71002b4934 constructs
@@ -75,8 +75,8 @@ struct UnkNavMeshManager {
 };
 static_assert(__builtin_offsetof(UnkNavMeshManager, reach) == 0x5ddf8, "UnkNavMeshManager placeholder layout");
 
-// The two pointers of the smart-link group registered under `name` (the first, and the group
-// itself), or null (src/game_hi/fn_7100ebfa7c.cpp).
+// The two pointers registered under `name` (the first: a count per cell side, fn_7100288634; the second: links by
+// cell), or null (src/game/UnkTU2568/UnkNavMeshManager.cpp).
 void* fn_7100ec1344(UnkNavMeshManager* self, const base::global::CStrId* name);
 void* fn_7100ec13cc(UnkNavMeshManager* self, const base::global::CStrId* name);
 static_assert(__builtin_offsetof(UnkNavMeshManager, field_0x62e30) == 0x62e30, "UnkNavMeshManager placeholder layout");
@@ -84,7 +84,7 @@ static_assert(__builtin_offsetof(UnkNavMeshManager, pool) == 0x62e58, "UnkNavMes
 static_assert(sizeof(UnkNavMeshManager) == 0x62ec8, "UnkNavMeshManager placeholder layout");
 
 extern UnkNavMeshManager* g_unk_71726a4510;  // the instance; null until first use
-void fn_7100ebf278(UnkNavMeshManager* self);  // constructor (game_hi/fn_7100ebfa7c.cpp)
+void fn_7100ebf278(UnkNavMeshManager* self);  // constructor (game/UnkTU2568/UnkNavMeshManager.cpp)
 
 // The index of the mesh's cell (0x70-byte entry at +0x290) that contains `point`, found through the
 // bounding-box tree at +0x400 when there is one, if the cell accepts `flags`; 0xffff otherwise.

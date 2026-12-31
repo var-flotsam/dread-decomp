@@ -7,7 +7,7 @@
 #include "game/UnkNavMeshManager.h"
 #include "types.h"
 
-// As src/game_hi/fn_7100ebfa7c.cpp defines it (its point and result types are local there).
+// As src/game/UnkTU2568/UnkNavMeshManager.cpp defines it (its point and result types are local there).
 struct Result;
 
 struct UnkNavPoint_l652df0 {

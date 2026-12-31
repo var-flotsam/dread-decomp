@@ -1,5 +1,5 @@
-// UnkTU367: whether a navigation region counts as blocked for the given flags: by its own flag, by the
-// state of its tile's query object, or (flag bit 4) by a locked door among the tile's links.
+// UnkTU367: whether a navigation cell can be used under the given flags: by its own flag (nonzero: open), by the
+// state of its tile's query object, or (flag bit 4) by a door among the tile's links that fn_71008d0db4 accepts.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkTU1376.h"
@@ -25,7 +25,7 @@ struct UnkRegionView_l2af6fc {
     }
 };
 
-// Whether the link leads to a door that is locked.
+// Whether the link leads to a door that fn_71008d0db4 accepts.
 static inline bool IsLocked_l2af6fc(const UnkNavMeshItemEntry& link) {
     if (!link.handle || !link.handle->target)
         return false;

@@ -1,5 +1,5 @@
-// navmesh::CNavMeshGenerator's unit (tools/tu_map.py unit 365): for every breakable actor, makes the per-cell
-// link lists of each smart-link rule its AI component names (one list a mesh cell, per scenario and rule),
+// navmesh::CNavMeshGenerator's unit (tools/tu_map.py unit 365): for every spawn point with a wpNavigableShape, makes
+// the per-cell link lists of the smart-link rules its class names (one list a mesh cell, per spawn point's name),
 // then runs the link builder over the given cells, or over every cell when none is given.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
@@ -127,7 +127,7 @@ using UnkNavCellLinks_l2a0d14 = base::global::CRntVector<UnkNavCellLink_l2a0d14*
 // The link list of each mesh cell.
 using UnkNavLinkTable_l2a0d14 = base::global::CRntVector<UnkNavCellLinks_l2a0d14*>;
 
-// The link tables by rule, and those by scenario.
+// The link tables by rule, and those by the name of the spawn point's actor.
 using UnkNavRuleTables_l2a0d14 = UnkNavIdMap_l2a0d14<UnkNavLinkTable_l2a0d14>;
 using UnkNavScenarioRules_l2a0d14 = UnkNavIdMap_l2a0d14<UnkNavRuleTables_l2a0d14>;
 
@@ -138,7 +138,7 @@ static inline void Reserve_l2a0d14(UnkNavScenarioRules_l2a0d14* map, u32 capacit
     fn_710027f348(reinterpret_cast<UnkNavLoadMap<UnkNavLoadCellRecordMap>*>(map), capacity);
 }
 
-// The object an actor's breakable part belongs to: its id at +0x30.
+// The actor of a spawn point's wpNavigableShape: its id at +0x30.
 struct UnkNavTargetObject_l2a0d14 {
     u8 pad_0x0[0x30];
     CStrId id;  // 0x30
@@ -212,7 +212,7 @@ static inline UnkNavActorDef_l2a0d14* FindDef_l2a0d14(const UnkNavActorDefList_l
     return nullptr;
 }
 
-// The object of the target of the actor's breakable part, or null.
+// The actor of the spawn point's wpNavigableShape, or null.
 static inline UnkNavTargetObject_l2a0d14* TargetObject_l2a0d14(UnkActor_71002a0d14* actor) {
     UnkBreakableTarget* target = *fn_71002a76a4(&actor->field_0x1b8);
     return target ? static_cast<UnkNavTargetObject_l2a0d14*>(target->field_0x10) : nullptr;
@@ -230,7 +230,7 @@ void fn_71002a0d14(UnkRecordBuilder_l29a3c0* builder, UnkCellTables_l29a3c0* out
     auto* self = reinterpret_cast<UnkNavGenerator_l2a0d14*>(builder);
     auto* tables = reinterpret_cast<UnkNavScenarioRules_l2a0d14*>(out);
     auto* cells = reinterpret_cast<const UnkNavCellSet_l2a0d14*>(only);
-    // The game's actors, an array of slots with gaps.
+    // The game's spawn points, an array of slots with gaps.
     for (UnkActorEntry_l28a764* slot : *fn_71011267fc()) {
         auto* actor = reinterpret_cast<UnkActor_71002a0d14*>(slot ? slot->actor : nullptr);
         if (actor && TargetObject_l2a0d14(actor)) {
@@ -251,7 +251,7 @@ void fn_71002a0d14(UnkRecordBuilder_l29a3c0* builder, UnkCellTables_l29a3c0* out
                         base::core::CAsset* asset = link.object.p;
                         base::core::CAsset* rules =
                             asset && IsA_l2a0d14<fn_710026cad8>(asset) ? asset : nullptr;
-                        // The scenario the actor is in: its id at +0x30.
+                        // The name of the spawn point's actor, at its +0x30.
                         CStrId scenario = actor->field_0x30->field_0x30;
                         if (tables->Find(scenario) != tables->End())
                             continue;

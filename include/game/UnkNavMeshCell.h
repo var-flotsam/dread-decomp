@@ -92,5 +92,5 @@ struct UnkNavMeshSideSegment {
 
 // Fills `out` with side `*side` of the cell (from its vertex and the next one, wrapping round) and
 // returns true; false for no side (0xff), a side past the cell's count, or a cell without a mesh
-// (src/game/UnkNavMeshCell.cpp).
+// (src/game/UnkTU367/UnkTU367_SideSegment_l2afea8.cpp).
 bool fn_71002afea8(const UnkNavMeshCell* cell, const u8* side, UnkNavMeshSideSegment* out);

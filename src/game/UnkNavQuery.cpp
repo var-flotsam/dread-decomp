@@ -36,7 +36,7 @@ bool fn_710027bbf0(UnkNavMesh* mesh, const CVector2D* point, u32 flags, u64 filt
 // result handed back (vf_0x550).
 struct UnkNavComponent;
 
-// What fn_710110c3d8 returns for the component: its smart-link group name at +0x30.
+// What fn_710110c3d8 returns for the component: the name its links are kept under, at +0x30.
 struct UnkNavGroupInfo {
     u8 pad_0x0[0x30];
     CStrId name;
@@ -79,7 +79,7 @@ static inline bool SearchForSide_l286c8c(UnkNavMesh* mesh, const CVector2D* poin
 }
 
 // Updates the query on `mesh`: the cells of the start and goal points (when not known yet), the
-// actor's smart-link group (its component's, else "SP_Emmy"), and, when +0x80 is set and there
+// actor's kept links (by the name its component gives, else "SP_Emmy"), and, when +0x80 is set and there
 // are no sides yet, the goal cell's sides: from the component (vf_0x548), else from the goal cell,
 // else from the side nearest the goal (flooding the cells around it, then through the tree) and
 // the sides of the cells found. The component is told the result (vf_0x550). The actor is read

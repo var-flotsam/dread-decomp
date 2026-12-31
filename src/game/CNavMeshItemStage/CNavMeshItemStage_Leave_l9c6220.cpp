@@ -1,6 +1,6 @@
-// CNavMeshItemStage's unit: a stage stops being the current one. Turns its owner's name on in the stage's items,
-// then has the manager's groups untrack the stage's path records and release the edges of the items' cells (undoes
-// fn_71009c5d6c).
+// CNavMeshItemStage's unit: a stage goes off. Takes its owner's name from the stage's items, which opens their cells
+// when no other name is left, then has the manager's groups untrack the stage's path records and count down the edges
+// that lead into those cells (undoes fn_71009c5d6c).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

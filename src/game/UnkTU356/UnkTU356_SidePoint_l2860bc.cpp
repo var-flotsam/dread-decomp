@@ -76,7 +76,7 @@ UnkPoint_l284cac fn_71002860bc(UnkNavMeshQueryState* state, u16 cell_id, u8 side
             f32 half_width = query.length * 0.5f;
             f32 half_length = edge->length * 0.5f;
             UnkSize2f size = fn_7100286a0c(sizer, fn_71002b009c(cell));
-            // Half of the agent's size along the side: its height at a wall, its width at a floor or a ceiling.
+            // Half of the agent's size: its width at a side steeper than 45 degrees, its height at a flatter one.
             f32 margin = -size.y * 0.5f;
             if (edge->normal.y < -kDiagonal || edge->normal.y > kDiagonal)
                 margin = -size.x * 0.5f;

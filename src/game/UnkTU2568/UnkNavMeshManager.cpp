@@ -1,7 +1,7 @@
 // The navmesh manager's unit (game/UnkNavMeshManager.h): fn_7100ebfd4c finds the side of a cell a
-// position touches and records it in the result; fn_7100ebfa7c finds the nearest navigation
-// point for a position on its current mesh (queries the start cell, then probes the cell's crossable
-// edges that the position lies on and keeps the closer of the two results); fn_7100ebf278 is the
+// position touches and records it in the result; fn_7100ebfa7c follows a sweep from its start over the
+// current mesh to the first side that stops it (from the start's cell, and from the cells across the
+// crossable edges it runs along, keeping the closer of the results); fn_7100ebf278 is the
 // manager's constructor.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkParallelFind.h"
