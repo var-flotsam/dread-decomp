@@ -4253,7 +4253,7 @@ address,size,name,name_source,subsystem,status
 0x71009e136c,36,fn_71009e136c,unknown,game/player?,O
 0x71009e1390,36,fn_71009e1390,unknown,game/player?,O
 0x71009e13b4,864,fn_71009e13b4,unknown,game/player?,O
-0x71009e1714,2240,fn_71009e1714,unknown,game/player?,U
+0x71009e1714,2240,fn_71009e1714,unknown,game/player?,O
 0x71009e1fd4,1144,fn_71009e1fd4,unknown,game/player?,O
 0x71009e244c,812,fn_71009e244c,unknown,game/player?,O
 0x71009e2778,628,fn_71009e2778,unknown,game/player?,O

@@ -468,7 +468,6 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x7100e51c54,a3:a59db7e6f4ff7962d9465f10539cc916,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100e6e850,a3:77ca21920e6eefcf2e17cea707b90fec,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x7100e71858,a3:50d00d81f69e544d8cf471c1f596930f,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
-0x7100e791dc,a3:625fab96d79d72f2326efca0a3d9681e,proved,14,symbolic: cross-check not completed (time limit; 300 s); every effect in an equivalent order and every value t,symbolic,not completed (time limit; 300 s)
 0x7100e79c64,a3:53ba73541cd887eab06fd7d90ebcaaa2,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100e79e1c,a3:a1507df0e9b79db5535fcbe1f1f238e4,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100e79fa4,a3:44b5890f22b513b2cfbf2c3f3dfca549,proved,14,symbolic: cross-check not completed (time limit; 300 s); every effect in an equivalent order and every value t,symbolic,not completed (time limit; 300 s)
