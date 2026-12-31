@@ -729,7 +729,7 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x710112fb38,a3:06b38ed0fac6f767a44598f11b31e2cd,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x710113156c,a3:bf2f9ab53c047565cfd877ad92cbe5f0,behaves,13,8 of 8 mutants rejected; similarity 14.3%; operations; mutants 29 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
 0x7101137bf8,a3:23d6e9d95a03e5a1733295e316f05069,tested,13,tested (symbolic proof refused: call: the block at +0x28; call or barrier 1: argument register x0 does not hol,,
-0x7101137c8c,a3:d6526cdef64d3f677131600628a5b824,behaves,13,8 of 8 mutants rejected; similarity 95.5%; conditions; mutants 45 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
+0x7101137c8c,a3:d6526cdef64d3f677131600628a5b824,behaves,14,8 of 8 mutants rejected; similarity 95.5%; conditions; mutants 45 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
 0x710113cb74,a3:64d2fb0608b8d7d0cb19560edb2b8be0,behaves,13,8 of 8 mutants rejected; similarity 24.3%; control; mutants 64 made; 8 tried; 8 rejected; 0 unjudged; 0 same c,,
 0x710114bfac,a3:8ddfd98d356decbadb164de823a201d7,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x710114ccd0,a3:11fb011260863b9ed8c7e4815c0c9099,proved,14,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc,walk,inconclusive
