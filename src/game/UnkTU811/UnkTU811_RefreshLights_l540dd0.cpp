@@ -1,5 +1,5 @@
-// UnkTU811 (CEmmyAIComponent's unit): sets up the E.M.M.I.'s four lamps and its cone of light from the tunables,
-// for the state it is in, and shows or hides each.
+// UnkTU811 (CEmmyAIComponent's unit): sets the radii of the E.M.M.I.'s four perception circles (one per
+// state; called lamps here) and its vision cone from the configuration, and shows or hides each.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector4D.h"
 #include "game/UnkTU39.h"
@@ -157,7 +157,7 @@ struct UnkEmmyAI_l540dd0 {
         return field_0x27720 && field_0x29f04 <= g_unk_7101a482c0 + g_unk_7101a482c4;
     }
     bool AreLightsShown(bool active) { return active && lights_shown; }
-    // The three lamps it sees with.
+    // The circles of patrol, patrol search and search.
     void SetSightRanges(f32 range) {
         lamps[0].SetRange(range);
         lamps[1].SetRange(range);

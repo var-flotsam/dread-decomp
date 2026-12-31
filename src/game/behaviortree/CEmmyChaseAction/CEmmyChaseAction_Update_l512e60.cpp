@@ -49,7 +49,7 @@ struct UnkEmmyAI_l512e60 : UnkAI_l512e60 {
     u8 pad_0x1350[0x146c8 - 0x1350];
     UnkChaseState_l512e60 chase;  // 0x146c8
 
-    // vtable slot 0x808: how long the chase may run.
+    // vtable slot 0x808: how long the E.M.M.I. may be off camera before the chase ends.
     f32 vf_0x808() {
         return reinterpret_cast<f32 (*)(UnkEmmyAI_l512e60*)>((*reinterpret_cast<void***>(this))[0x808 / 8])(this);
     }

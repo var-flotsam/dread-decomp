@@ -210,7 +210,7 @@ struct UnkVec4_b152 {
 // The capsule shape built from four floats.
 struct UnkCapsule_b152 {
     u8 storage[0xc0];
-    UnkCapsule_b152(const UnkVec4_b152* v) asm("fn_7100d5ffb4");
+    UnkCapsule_b152(const UnkVec4_b152* v) { fn_7100d5ffb4(this, v); }
     ~UnkCapsule_b152() { fn_7100d6006c(this); }
 };
 

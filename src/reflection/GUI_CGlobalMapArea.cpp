@@ -17,7 +17,7 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
-// GUI::CGlobalMapArea
+// GUI::CGlobalMapArea: its description and getters are in its unit's hand-written source
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void GUI::CGlobalMapArea::refl_AddAttributes(CClass*) {}
@@ -32,25 +32,5 @@ bool GUI::CGlobalMapArea::refl_Equals(const void*, const void*) { return false; 
 s32 GUI::CGlobalMapArea::refl_Hash() { return -1; }
 const base::reflection::CType& GUI::CGlobalMapArea::refl_TypeOf(const void* obj) { return *static_cast<const CGlobalMapArea*>(obj)->refl_GetDynamicClass(); }
 void GUI::CGlobalMapArea::refl_Destroy(void* obj) { static_cast<CGlobalMapArea*>(obj)->~CGlobalMapArea(); }
-struct GUI::CGlobalMapArea::refl_Description : ClassDescription {
-    static constexpr u64 size = sizeof(CGlobalMapArea);
-    static constexpr auto equals = &refl_Equals;
-    static constexpr auto hash = &refl_Hash;
-    static constexpr auto type_of = &refl_TypeOf;
-    static constexpr auto construct = &refl_Construct;
-    static constexpr auto destroy = &refl_Destroy;
-};
-DREAD_REFLECTED_DECLARED_CLASS(GUI::CGlobalMapArea, GUI::CDisplayObjectContainer);
-const base::reflection::CClass* GUI::CGlobalMapArea::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
-// Statics of this TU that aren't reconstructed: padding that puts the descriptors at
-// their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).
-namespace {
-alignas(8) char unk_statics_0[0x20];
-char unk_statics_anchor;
-}  // namespace
-void refl_UnkStaticsUse_7100b21170(void** out) {
-    out[0] = unk_statics_0;
-    out[1] = &unk_statics_anchor;
-}

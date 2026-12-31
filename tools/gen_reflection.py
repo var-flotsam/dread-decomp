@@ -37,6 +37,10 @@ a pointer type whose name parses is keyed by the type itself, PointerType<T>::Ge
 value operations from ValueOps<T> (local_pointers_by_type), when that form compiles to the
 same bytes.
 
+A class whose getter a hand-written source defines (its unit's own functions use the getter's result, which the
+compiler folds to the class object) keeps its other functions here; its description and getters are left to that
+source (without_hand_written).
+
 Usage: python tools/gen_reflection.py --version 2.1.0
 Generated files are outputs: regenerate, don't edit.
 """
@@ -485,6 +489,10 @@ def padding_lines(block: list[Getter], gap: int) -> list[str]:
                f"void refl_UnkStaticsUse_{tag}(void** out) {{"]
             + [f"    out[{i}] = {nm};" for i, nm in enumerate(names)]
             + [f"    out[{k}] = &unk_statics_anchor;", "}", ""])
+
+
+# What padding_lines writes.
+PADDING_RE = re.compile(r"^// Statics of this TU that aren't reconstructed: .*\n(?:.*\n)*?\}\n", re.M)
 
 
 def registration_functions(orig: asmdiff.Original) -> list[int]:
@@ -1447,6 +1455,24 @@ def with_declared_classes(text: str, includes: dict[str, str], sizes: dict[str, 
 DECLARED_GETTER_RE = re.compile(r"^DREAD_REFLECTED_DECLARED_(?:ROOT_)?CLASS\(([\w:]+)[,)].*$", re.M)
 
 
+def without_hand_written(text: str, by_hand: set[str] | frozenset) -> str:
+    """`text` without the description, getter and dynamic getter of each declared class in `by_hand` (the classes
+    whose getter a hand-written source defines, gen_classes.hand_written_getters), and without the padding of
+    padding_lines once no getter is left for it to place."""
+    for name in by_hand:
+        c = re.escape(name)
+        text, n = re.subn(rf"^struct {c}::refl_Description : ClassDescription \{{\n(?:    .*\n)*\}};\n"
+                          rf"DREAD_REFLECTED_DECLARED_(?:ROOT_)?CLASS\({c}[,)].*\n"
+                          rf"(?:const base::reflection::CClass\* {c}::refl_GetDynamicClass\(\) const .*\n)?", "", text,
+                          flags=re.M)
+        if n:
+            text = re.sub(rf"^// {c}$", r"\g<0>: its description and getters are in its unit's hand-written source",
+                          text, flags=re.M)
+            if not DECLARED_USE_RE.search(text) and not NAMESPACE_USE_RE.search(text):
+                text = PADDING_RE.sub("", text)
+    return text
+
+
 def with_dynamic_class_overrides(text: str, dynamic: set[str] | frozenset) -> str:
     """`text` with the refl_GetDynamicClass of each declared class whose getter it defines and that has one
     (`dynamic`: the classes data/functions/ names T::refl_GetDynamicClass for, dynamic_class_names), defined after
@@ -1962,6 +1988,8 @@ def baseline_compiles(sample: int = BASELINE_SAMPLE) -> None:
 
 
 def main() -> int:
+    import gen_classes
+
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", required=True)
     args = ap.parse_args()
@@ -2574,7 +2602,14 @@ def main() -> int:
             f.write_text(new, encoding="utf-8", newline=chr(10))
     with ThreadPoolExecutor() as pool:
         list(pool.map(by_name, sorted(OUT.glob("*.cpp"))))
-    missed = unconverted_classes([f.read_text(encoding="utf-8") for f in OUT.glob("*.cpp")], declared[0])
+    by_hand = gen_classes.hand_written_getters()
+    for f in sorted(OUT.glob("*.cpp")):
+        old = f.read_text(encoding="utf-8")
+        new = without_hand_written(old, by_hand)
+        if new != old:
+            f.write_text(new, encoding="utf-8", newline=chr(10))
+    missed = [c for c in unconverted_classes([f.read_text(encoding="utf-8") for f in OUT.glob("*.cpp")], declared[0])
+              if c not in by_hand]
     if missed:
         print(f"error: {len(missed)} classes tools/gen_classes.py declares kept the namespace form in "
               f"src/reflection/ (a line the pass has no member form for, a destructor-first table, or an offset "

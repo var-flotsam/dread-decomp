@@ -5212,7 +5212,7 @@ address,size,name,name_source,subsystem,status
 0x7100fd01d0,148,fn_7100fd01d0,unknown,unknown,O
 0x7100fd0264,152,fn_7100fd0264,unknown,unknown,O
 0x7100fd02fc,156,fn_7100fd02fc,unknown,unknown,O
-0x7100fd0398,924,fn_7100fd0398,unknown,unknown,U
+0x7100fd0398,924,fn_7100fd0398,unknown,unknown,O
 0x7100fd0734,556,fn_7100fd0734,unknown,unknown,O
 0x7100fd0960,8,fn_7100fd0960,unknown,unknown,O
 0x7100fd0968,24,fn_7100fd0968,unknown,unknown,O

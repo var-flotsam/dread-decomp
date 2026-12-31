@@ -532,6 +532,19 @@ class OwnedStatics(unittest.TestCase):
         derived, problems = inline_statics.owned(sites, {GET}, {GET})
         self.assertEqual((derived, [p.reason for p in problems]), ({}, [inline_statics.OWNER_DISAGREES]))
 
+    def test_the_static_of_a_file_local_helper_inlined_everywhere(self):
+        """No function of the object is the helper: the matched functions that name its static agree on its address, or
+        nothing says where it is. A helper other units see (`Get`) never counts as inlined away."""
+        for static in ("_ZZL6helpervE1s", "_ZGVZN12_GLOBAL__N_16helperEvE1s"):
+            def owned(*sites, static=static, matched=(DYNAMIC, OTHER_FN)):
+                uses = [inline_statics.Site(f, 0, static, "address", at) for f, at in sites]
+                return inline_statics.owned(uses, {DYNAMIC, OTHER_FN}, set(matched))[0]
+            owner = min(DYNAMIC, OTHER_FN)
+            self.assertEqual(owned((DYNAMIC, BSS), (OTHER_FN, BSS)), {static: (owner, BSS)})
+            self.assertEqual(owned((DYNAMIC, BSS), (OTHER_FN, BSS + 8)), {})
+            self.assertEqual(owned((DYNAMIC, BSS), matched=()), {})
+        self.assertEqual(owned((DYNAMIC, BSS), (OTHER_FN, BSS), static=OWNED_VAR), {})
+
     def test_an_owner_naming_its_static_at_two_addresses_is_a_mismatch(self):
         # Review of 2026-12-08, R2-15: one static in the source where the original has two objects.
         diffs, reports = self.functions([

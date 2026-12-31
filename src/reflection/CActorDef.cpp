@@ -17,7 +17,7 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
-// CActorDef
+// CActorDef: its description and getters are in its unit's hand-written source
 void CActorDef::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<u32>(base::reflection::attr::Version(), 0xf0200u);
 }
@@ -26,13 +26,3 @@ bool CActorDef::refl_Equals(const void*, const void*) { return false; }
 s32 CActorDef::refl_Hash() { return -1; }
 const base::reflection::CType& CActorDef::refl_TypeOf(const void* obj) { return *static_cast<const CActorDef*>(obj)->refl_GetDynamicClass(); }
 void CActorDef::refl_Destroy(void* obj) { static_cast<CActorDef*>(obj)->~CActorDef(); }
-struct CActorDef::refl_Description : ClassDescription {
-    static constexpr u64 size = sizeof(CActorDef);
-    static constexpr auto equals = &refl_Equals;
-    static constexpr auto hash = &refl_Hash;
-    static constexpr auto type_of = &refl_TypeOf;
-    static constexpr auto construct = &refl_Construct;
-    static constexpr auto destroy = &refl_Destroy;
-};
-DREAD_REFLECTED_DECLARED_CLASS(CActorDef, base::core::CDefinition);
-const base::reflection::CClass* CActorDef::refl_GetDynamicClass() const { return refl_GetClass(); }

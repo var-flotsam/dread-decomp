@@ -5587,7 +5587,7 @@ address,size,name,name_source,subsystem,status
 0x71000ed0e4,20,base::reflection::ValueOps<base::serialization::EPersistence>::MoveAssign,reflection,engine/reflection,O
 0x71000ed100,292,RegisterEPersistenceEnumType,inferred,engine/reflection?,O
 0x71000ed224,148,InitRntFileWriterAndWriteHeader,inferred,unknown,O
-0x71000ed2b8,456,fn_71000ed2b8,unknown,engine/reflection?,U
+0x71000ed2b8,456,fn_71000ed2b8,unknown,engine/reflection?,O
 0x71000ed480,392,fn_71000ed480,unknown,engine/reflection?,O
 0x71000ed608,120,fn_71000ed608,unknown,unknown,O
 0x71000ed680,160,fn_71000ed680,unknown,engine/reflection?,O
@@ -5778,7 +5778,7 @@ address,size,name,name_source,subsystem,status
 0x71000fa70c,952,fn_71000fa70c,unknown,unknown,O
 0x71000faac4,296,fn_71000faac4,unknown,unknown,O
 0x71000fabec,1108,fn_71000fabec,unknown,unknown,O
-0x71000fb040,1344,fn_71000fb040,unknown,unknown,U
+0x71000fb040,1344,fn_71000fb040,unknown,unknown,O
 0x71000fb580,1140,fn_71000fb580,unknown,unknown,O
 0x71000fb9f4,260,fn_71000fb9f4,unknown,unknown,O
 0x71000fbaf8,232,CSoundSystemATK_PushCommandToSecondQueue,inferred,unknown,O

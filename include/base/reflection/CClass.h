@@ -160,7 +160,7 @@ public:
     template <class T>
     CClass(const base::global::CStrId& name, const CClass* parent, ClassSetupFn add_attributes,
            ClassSetupFn add_fields, T* extra);
-    ~CClass() override;
+    ~CClass() override;  // fn_7100096604
 
     ClassSetupFn m_addFields;  // 0xe0: registers the class's member fields and functions
     base::global::CRntSmallDictionary<u64, CVariable> m_fields;                  // 0xe8: under the name's hash
