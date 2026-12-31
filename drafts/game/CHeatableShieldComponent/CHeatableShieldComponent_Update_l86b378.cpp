@@ -51,15 +51,13 @@ void fn_710086bd4c(CHeatableShieldComponent* self, HeatableShield* shield);
 namespace {
 alignas(8) char unk_statics_0[0x8];
 alignas(8) char unk_statics_1[0x8];
-alignas(8) char unk_statics_2[0x8];
 char unk_statics_anchor;
 }  // namespace
 // CLEANUP(steering): padding: the unit's other 8-byte statics
 void refl_UnkStaticsUse_710086b378(void** out) {
     out[0] = unk_statics_0;
     out[1] = unk_statics_1;
-    out[2] = unk_statics_2;
-    out[3] = &unk_statics_anchor;
+    out[2] = &unk_statics_anchor;
 }
 
 struct UnkShieldMaterials_l86b378 {
@@ -169,7 +167,8 @@ f32 Lerp(f32 from, f32 to, f32 t) {
     return to * t + from * rest;
 }
 
-bool IsNone(const CStrId& id) { return &g_string_pool->empty == id.data; }
+bool IsSame_l86b378(const void* a, const void* b) { return a == b; }
+bool IsNone(const CStrId& id) { return IsSame_l86b378(id.data, &g_string_pool->empty); }
 
 // How strongly the shield shows its heat (the tunable's function of it).
 f32 HeatShown(const HeatableShield& shield) {
@@ -234,73 +233,81 @@ void UpdateShield(CHeatableShieldComponent* self, HeatableShield& shield, f32 dt
     ShowHeat(self, shield,
              PositiveColor(g_tunable_heatable_shield.fMaxRGBColor, Lerp(1.0f, 0.2f, shown), 0.0f, shield.heat));
 
-    if (!shield.broken && shield.heat > 0.0f) {
-        shield.time_since_heated += dt;
-        if (shield.field_0x5c == 1.0f)
-            fn_710086bd4c(self, &shield);
-        if (shield.heat < 1.0f) {
-            f32 wait = g_tunable_heatable_shield.fTimeToStartHeatRecover;
-            ReadTunable(shield, shield.time_to_start_recover_tunable, &wait);
-            if (shield.time_since_heated >= wait) {
-                f32 speed = ShieldTunable(shield, shield.recover_speed_tunable, g_tunable_heatable_shield.fHeatRecoveredPerSecond);
-                shield.heat -= speed * dt;
+    f32 heat = shield.heat;
+    if (!shield.broken) {
+        base::DeferredSet<HeatableShieldCallback>& listeners = self->field_0xe8;
+        if (heat > 0.0f) {
+            shield.time_since_heated += dt;
+            if (shield.field_0x5c == 1.0f) {
+                fn_710086bd4c(self, &shield);
+                heat = shield.heat;
             }
-            if (shield.heat != 0.0f)
-                Tell(self->field_0x168, &shield);
-            if (shield.heat < 0.0f || shield.field_0x5c < 1.0f) {
-                shield.heat = Clamp(shield.heat, 0.0f, shield.field_0x5c);
-                StopHeatSound(self, shield);
-            } else if (shield.heat_sound.Get()) {
-                f32 loudness = HeatShown(shield);
-                f32 range = 0.6f;
-                f32 least = 0.0f;
-                if (shield.field_0xa0) {
-                    least = 0.4f;
-                    range = 1.4f;
+            if (heat < 1.0f) {
+                f32 wait = g_tunable_heatable_shield.fTimeToStartHeatRecover;
+                ReadTunable(shield, shield.time_to_start_recover_tunable, &wait);
+                if (shield.time_since_heated >= wait) {
+                    f32 speed = ShieldTunable(shield, shield.recover_speed_tunable,
+                                              g_tunable_heatable_shield.fHeatRecoveredPerSecond);
+                    shield.heat -= speed * dt;
                 }
-                f32 volume = least + loudness * range;
-                fn_7100105d34(reinterpret_cast<UnkInterp_7100105d34*>(shield.heat_sound.Get()), volume, false,
-                              0.2f);
-            }
-            bool rising = shield.heat > shield.field_0x58;
-            shield.field_0xa0 = rising;
-            if (shield.field_0xa3) {
-                if (!rising && shield.heat <= g_tunable_heatable_shield.fStopEmmitingParticlesOnCooldown)
+                if (shield.heat != 0.0f)
+                    Tell(self->field_0x168, &shield);
+                if (shield.heat < 0.0f || shield.field_0x5c < 1.0f) {
+                    shield.heat = Clamp(shield.heat, 0.0f, shield.field_0x5c);
+                    StopHeatSound(self, shield);
+                } else if (shield.heat_sound.Get()) {
+                    f32 loudness = HeatShown(shield);
+                    f32 range = 0.6f;
+                    f32 least = 0.0f;
+                    if (shield.field_0xa0) {
+                        least = 0.4f;
+                        range = 1.4f;
+                    }
+                    f32 volume = least + loudness * range;
+                    fn_7100105d34(reinterpret_cast<UnkInterp_7100105d34*>(shield.heat_sound.Get()), volume, false,
+                                  0.2f);
+                }
+                bool rising = shield.heat > shield.field_0x58;
+                shield.field_0xa0 = rising;
+                if (shield.field_0xa3) {
+                    if (!rising && shield.heat <= g_tunable_heatable_shield.fStopEmmitingParticlesOnCooldown)
+                        StopParticles(self, shield);
+                } else if (shield.heat >= g_tunable_heatable_shield.fStartEmmitingParticlesOnHeat && rising) {
+                    fn_7100d7c828(reinterpret_cast<UnkActor*>(self->entity), &g_unk_710164ade8, false);
+                    shield.field_0xa3 = true;
+                }
+            } else {
+                if (auto* target = static_cast<UnkShieldTarget_l86b378*>(fn_710035379c(self->entity)))
+                    target->vf_0x170();
+                if (shield.field_0xa3)
                     StopParticles(self, shield);
-            } else if (shield.heat >= g_tunable_heatable_shield.fStartEmmitingParticlesOnHeat && rising) {
-                fn_7100d7c828(reinterpret_cast<UnkActor*>(self->entity), &g_unk_710164ade8, false);
-                shield.field_0xa3 = true;
-            }
-        } else {
-            if (auto* target = static_cast<UnkShieldTarget_l86b378*>(fn_710035379c(self->entity)))
-                target->vf_0x170();
-            if (shield.field_0xa3)
-                StopParticles(self, shield);
-            Tell(self->field_0xe8, &shield);
-            u32 action = self->field_0x268.fn ? self->field_0x268.fn(self->field_0x268.context, &shield) : 1;
-            switch (action) {
-            case 1:
-                if (!shield.broken && !shield.break_sound.Get()) {
-                    static UnkSoundDesc s_desc;
-                    s_desc.kind.field_0x0 = 0;
-                    s_desc.path = g_unk_7172729390;
-                    s_desc.field_0x6d = true;
-                    s_desc.field_0x38 = 3.0f;
-                    s_desc.field_0x3c = 500.0f;
-                    s_desc.field_0x40 = 3000.0f;
-                    s_desc.field_0x44 = 1.0f;
-                    shield.break_sound = fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(self->entity),
-                                                       &s_desc, &CStrId::Empty(), false, true, true);
+                Tell(listeners, &shield);
+                u32 action = self->field_0x268.fn ? self->field_0x268.fn(self->field_0x268.context, &shield) : 1;
+                switch (action) {
+                case 1:
+                    if (!shield.broken && !shield.break_sound.Get()) {
+                        static UnkSoundDesc s_desc;
+                        s_desc.kind.field_0x0 = 0;
+                        s_desc.path = g_unk_7172729390;
+                        s_desc.field_0x6d = true;
+                        s_desc.field_0x38 = 3.0f;
+                        s_desc.field_0x3c = 500.0f;
+                        s_desc.field_0x40 = 3000.0f;
+                        s_desc.field_0x44 = 1.0f;
+                        shield.break_sound = fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(self->entity),
+                                                           &s_desc, &CStrId::Empty(), false, true, true);
+                    }
+                    shield.broken = true;
+                    StopHeatSound(self, shield);
+                    Tell(self->field_0x68, &shield);
+                    break;
+                case 2: {
+                    f32 speed = ShieldTunable(shield, shield.recover_speed_tunable,
+                                              g_tunable_heatable_shield.fHeatRecoveredPerSecond);
+                    shield.heat -= speed * dt;
+                    break;
                 }
-                shield.broken = true;
-                StopHeatSound(self, shield);
-                Tell(self->field_0x68, &shield);
-                break;
-            case 2: {
-                f32 speed = ShieldTunable(shield, shield.recover_speed_tunable, g_tunable_heatable_shield.fHeatRecoveredPerSecond);
-                shield.heat -= speed * dt;
-                break;
-            }
+                }
             }
         }
     }
@@ -326,4 +333,41 @@ void fn_710086b378(CHeatableShieldComponent* self, f32 dt) {
         if (it->enabled && IsEnabled(*it))
             UpdateShield(self, *it, dt);
     }
+}
+
+static inline bool Playing_l86bd4c(const base::snd::SoundHandle& handle) {
+    const base::snd::SoundSlot* ref = handle.ref;
+    return ref && ref->serial == handle.serial && handle.serial != -1 && ref->object;
+}
+
+struct UnkHeatableShield_l86bd4c {
+    u8 pad_0x0[0x30];
+    UnkEntityWithSound* owner;  // 0x30
+};
+
+struct UnkHeatableShieldEntry_l86bd4c {
+    u8 pad_0x0[0xb8];
+    base::snd::SoundHandle sound;  // 0xb8
+};
+
+// Unless the entry's sound still plays, plays the heat sound and keeps the handle.
+static inline void PlayHeatSound_l86bd4c(UnkHeatableShield_l86bd4c* self, UnkHeatableShieldEntry_l86bd4c* entry) {
+    if (Playing_l86bd4c(entry->sound))
+        return;
+    static UnkSoundDesc s_desc;
+    s_desc.kind.field_0x0 = 0;
+    s_desc.path = g_unk_7172729398;
+    s_desc.field_0x38 = 1.0f;
+    s_desc.field_0x3c = 500.0f;
+    s_desc.field_0x40 = 1500.0f;
+    s_desc.field_0x44 = 1.4f;
+    s_desc.field_0x6c = false;
+    s_desc.field_0x6d = true;
+    entry->sound = fn_7100d7c374(self->owner, &s_desc, &base::global::CStrId::Empty(), false, true, true);
+}
+
+// CLEANUP(steering): padding: the unit's other 8-byte statics
+void fn_710086bd4c(CHeatableShieldComponent* self, HeatableShield* shield) {
+    PlayHeatSound_l86bd4c(reinterpret_cast<UnkHeatableShield_l86bd4c*>(self),
+                          reinterpret_cast<UnkHeatableShieldEntry_l86bd4c*>(shield));
 }

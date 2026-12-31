@@ -198,7 +198,9 @@ struct UnkMovablePull_l82a87c {
 };
 static_assert(__builtin_offsetof(UnkMovablePull_l82a87c, field_0x9c) == 0x9c, "layout");
 
-bool fn_710082ac54(UnkMovablePull_l82a87c* self, UnkPuller_l82a87c* puller);
+struct UnkActor;
+struct UnkMovableGrapplePoint_l82ac54;
+bool fn_710082ac54(UnkMovableGrapplePoint_l82ac54* self, UnkActor* other);
 
 static inline Vector3 Add_l82a87c(const Vector3& a, Vector3 b) {
     return Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
@@ -251,7 +253,8 @@ static inline UnkFxObject_ovb0041* MakeEffect(UnkModelManager* manager, const u8
 
 void fn_710082a87c(UnkMovablePull_l82a87c* self, UnkPuller_l82a87c* puller, bool pulled) {
     fn_710082ccec(reinterpret_cast<UnkDoorGrapplePoint_A5_b66*>(self), puller, pulled);
-    if (!pulled || !fn_710082ac54(self, puller))
+    if (!pulled || !fn_710082ac54(reinterpret_cast<UnkMovableGrapplePoint_l82ac54*>(self),
+                                  reinterpret_cast<UnkActor*>(puller)))
         return;
     Vector3 position = self->owner->xform.GetTranslation();
     f32 d = puller->x - position.x;

@@ -141,7 +141,7 @@ struct UnkFootingMovement_l0d9058 {
         u64 tile = 0;
         if (FindHold(&tile))
             return true;
-        return hold.object && hold.object->field_0x10 &&!(hold_time > 0.1f) && !field_0x3a8;
+        return hold.object && hold.object->field_0x10 && !(hold_time > 0.1f) && !field_0x3a8;
     }
     void SetHanging(bool value) {
         if (hanging != value) {
@@ -199,17 +199,18 @@ bool fn_71010d9058(UnkMovement_l0d8fcc* movement) {
 
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
     UnkTree* tree = sub ? static_cast<UnkTree*>(sub->field_0x820) : nullptr;
+    bool found = false;
     {
         UnkSweepHits_l0d9058 hits;
         if (SweepShapeAgainstCollisionTree(tree, self->collision_mask, reinterpret_cast<UnkShape*>(body->shape),
                                            AsMtx(BuildTranslationMatrixFromVec3(start)),
                                            reinterpret_cast<const Vec2*>(&step), &hits, false)) {
-            for (UnkSweepHit_l0d9058* hit =hits.begin(); hit != hits.end(); ++hit) {
+            for (UnkSweepHit_l0d9058* hit = hits.begin(); hit != hits.end(); ++hit) {
                 if (!(hit->normal_y > -FLT_EPSILON))
                     continue;
                 f32 side = dir_x < 0.0f ? 1.0f : -1.0f;
                 u64 tile;
-                if (!self->hanging && self->FindHold(&tile) &&self->hold.normal_y <= FLT_EPSILON &&
+                if (!self->hanging && self->FindHold(&tile) && self->hold.normal_y <= FLT_EPSILON &&
                     !self->vf_0x3b8()) {
                     self->StartHold(tile);
                     return true;
@@ -220,11 +221,15 @@ bool fn_71010d9058(UnkMovement_l0d8fcc* movement) {
                     stand.x += side * (body->shape->HalfWidth() + 5.0f);
                     if (!QueryCollisionTreeForTransformedShapeOverlaps(
                             tree, self->collision_mask, reinterpret_cast<UnkShape*>(body->shape),
-                            AsMtx(BuildTranslationMatrixFromVec3(stand)), nullptr, 0))
-                        return true;
+                            AsMtx(BuildTranslationMatrixFromVec3(stand)), nullptr, 0)) {
+                        found = true;
+                        break;
+                    }
                 }
             }
         }
+        if (found)
+            return true;
     }
     return false;
 }

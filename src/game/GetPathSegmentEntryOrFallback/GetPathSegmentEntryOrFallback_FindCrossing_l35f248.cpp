@@ -3,26 +3,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkPoint2D_l35f248.h"
 #include "game/UnkTU1122.h"
 #include "game/malloc.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-// A 2D point returned in memory: its copy constructor is user-written.
-struct UnkPoint2D_l35f248 : CVector2D {
-    UnkPoint2D_l35f248() {}
-    explicit UnkPoint2D_l35f248(const CVector3D* v) { fn_710007b430(this, v); }
-    UnkPoint2D_l35f248(const UnkPoint2D_l35f248& o) {
-        x = o.x;
-        y = o.y;
-    }
-    void Set(const CVector2D& o) {
-        x = o.x;
-        y = o.y;
-    }
-};
 
 struct UnkPath_l35f248 {
     UnkPathPoint_l702ec4* points;

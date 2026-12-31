@@ -901,7 +901,7 @@ address,size,name,name_source,subsystem,status
 0x710082a674,200,fn_710082a674,unknown,game/components?,O
 0x710082a73c,320,fn_710082a73c,unknown,game/components?,O
 0x710082a87c,984,fn_710082a87c,unknown,game/components?,O
-0x710082ac54,1112,fn_710082ac54,unknown,game/components?,U
+0x710082ac54,1112,fn_710082ac54,unknown,game/components?,O
 0x710082b0ac,28,CMovableGrapplePointComponent::refl_GetDynamicClass,reflection,game/components,O
 0x710082b0c8,132,fn_710082b0c8,unknown,game/components?,O
 0x710082b14c,8,CMovableGrapplePointComponent::refl_Equals,reflection,game/components,O
@@ -1615,7 +1615,7 @@ address,size,name,name_source,subsystem,status
 0x710084cc98,16,fn_710084cc98,unknown,game?,O
 0x710084cca8,40,fn_710084cca8,unknown,game?,O
 0x710084ccd0,180,fn_710084ccd0,unknown,game?,O
-0x710084cd84,1660,fn_710084cd84,unknown,game?,U
+0x710084cd84,1660,fn_710084cd84,unknown,game?,O
 0x710084d400,104,fn_710084d400,unknown,game?,O
 0x710084d468,116,fn_710084d468,unknown,game?,O
 0x710084d4dc,4,fn_710084d4dc,unknown,game?,O
@@ -2853,7 +2853,7 @@ address,size,name,name_source,subsystem,status
 0x7100882970,456,fn_7100882970,unknown,game/components?,O
 0x7100882b38,116,fn_7100882b38,unknown,game/components?,O
 0x7100882bac,304,fn_7100882bac,unknown,game/components?,O
-0x7100882cdc,1096,fn_7100882cdc,unknown,game/components?,U
+0x7100882cdc,1096,fn_7100882cdc,unknown,game/components?,O
 0x7100883124,176,fn_7100883124,unknown,game/components?,O
 0x71008831d4,4,fn_71008831d4,unknown,game/components?,O
 0x71008831d8,580,fn_71008831d8,unknown,game/components?,O

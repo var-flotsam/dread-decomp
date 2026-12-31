@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71000239a8,856,drafts/base/core/CBaseObject/CBaseObject_CopyField_l0239a8.cpp,registers or order,97.2,6,lanec3,6 instructions: in the 'w' and 'y' cases the store of the second argument and the two address adds before SetR

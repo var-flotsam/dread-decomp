@@ -4284,7 +4284,7 @@ address,size,name,name_source,subsystem,status
 0x7100ab0944,236,fn_7100ab0944,unknown,game?,O
 0x7100ab0a30,128,fn_7100ab0a30,unknown,game?,O
 0x7100ab0ab0,1324,fn_7100ab0ab0,unknown,game?,m
-0x7100ab0fdc,1004,fn_7100ab0fdc,unknown,game?,U
+0x7100ab0fdc,1004,fn_7100ab0fdc,unknown,game?,O
 0x7100ab13c8,624,fn_7100ab13c8,unknown,game?,O
 0x7100ab1638,468,fn_7100ab1638,unknown,game?,O
 0x7100ab180c,196,fn_7100ab180c,unknown,game?,O
@@ -4520,7 +4520,7 @@ address,size,name,name_source,subsystem,status
 0x7100abb000,656,fn_7100abb000,unknown,game?,O
 0x7100abb290,88,fn_7100abb290,unknown,game?,O
 0x7100abb2e8,352,fn_7100abb2e8,unknown,game?,O
-0x7100abb448,1680,fn_7100abb448,unknown,game?,U
+0x7100abb448,1680,fn_7100abb448,unknown,game?,O
 0x7100abbad8,164,fn_7100abbad8,unknown,game?,O
 0x7100abbb7c,28,CMissileMovement::refl_GetDynamicClass,reflection,game,O
 0x7100abbb98,132,fn_7100abbb98,unknown,game?,O

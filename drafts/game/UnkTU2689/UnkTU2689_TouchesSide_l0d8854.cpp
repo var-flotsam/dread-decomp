@@ -106,7 +106,7 @@ static inline u32 EdgeCount(const UnkPolygon2D* polygon) {
     return polygon->count - (!polygon->closed & (polygon->count != 0));
 }
 
-static inline UnkSegment2D EdgeAt(const UnkPolygon2D* polygon, u32 i) {
+inline UnkSegment2D EdgeAt(const UnkPolygon2D* polygon, u32 i) {
     const UnkPolygonVertex* v = polygon->vertices;
     return UnkSegment2D(v[i].pos, (i == polygon->count - 1 ? v[0] : v[i + 1]).pos);
 }
@@ -201,7 +201,7 @@ bool fn_71010d8854(f32 tolerance, f32 max_dot, const CVector2D* center, const CV
     for (const UnkContact_l0d8854* other = contacts->begin(); other != contacts->end(); ++other) {
         if (contact == other)
             continue;
-        if (AreNear_l0d8854(other->normal,contact->normal) && !AreNear_l0d8854(other->point, contact->point))
+        if (AreNear_l0d8854(other->normal, contact->normal) && !AreNear_l0d8854(other->point, contact->point))
             return false;
         touches = IsOnSide(contact, other, *center, *half_size, tolerance, max_dot);
         if (out && touches) {
