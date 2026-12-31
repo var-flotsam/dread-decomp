@@ -6,10 +6,39 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAssignedSlot.h"
 #include "game_s2/WeakHandle.h"
+#include "base/reflection/ReflectedClass.h"
+#include "reflected/CCharacterMovement.h"
+#include "reflected/base/tunable/CTunable.h"
+#include "reflected/CCharacterMovement/CTunableCharacterMovement.h"
 #include "types.h"
 
 // CCharacterMovement's class (what fn_7100975b3c returns).
-__attribute__((visibility("hidden"))) extern base::reflection::CClass g_unk_717273a930;
+// The class's description, getter and dynamic getter, as tools/gen_reflection.py writes them; the unit's functions
+// below use the getter's result, which the compiler folds to the class object.
+struct CCharacterMovement::CTunableCharacterMovement::refl_Description : base::reflection::ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharacterMovement);
+    static constexpr auto equals = &refl_Equals;
+    static constexpr auto hash = &refl_Hash;
+    static constexpr auto type_of = &refl_TypeOf;
+    static constexpr auto construct = &refl_Construct;
+    static constexpr auto copy_construct = &refl_CopyConstruct;
+    static constexpr auto move_construct = &refl_MoveConstruct;
+    static constexpr auto destroy = &refl_Destroy;
+    static constexpr auto copy_assign = &refl_CopyAssign;
+    static constexpr auto move_assign = &refl_MoveAssign;
+};
+DREAD_REFLECTED_DECLARED_CLASS(CCharacterMovement::CTunableCharacterMovement, base::tunable::CTunable);
+const base::reflection::CClass* CCharacterMovement::CTunableCharacterMovement::refl_GetDynamicClass() const { return refl_GetClass(); }
+struct CCharacterMovement::refl_Description : base::reflection::ClassDescription {
+    static constexpr u64 size = sizeof(CCharacterMovement);
+    static constexpr bool abstract = true;
+    static constexpr auto equals = &refl_Equals;
+    static constexpr auto hash = &refl_Hash;
+    static constexpr auto type_of = &refl_TypeOf;
+    static constexpr auto destroy = &refl_Destroy;
+};
+DREAD_REFLECTED_DECLARED_CLASS(CCharacterMovement, CMovementComponent);
+const base::reflection::CClass* CCharacterMovement::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 struct UnkMovementSettings_l976140 {
     UnkAssignedSlot slot_a;  // 0x0
@@ -65,8 +94,7 @@ void fn_7100976140(UnkMoveCopyFrom_l0d9a1c* to, UnkSamusMovementOwner_e9390* fro
     if (!movement)
         return;
     const base::reflection::CClass* type = movement->vf_0x0();
-    fn_7100975b3c();
-    if (!fn_710009d50c(type, &g_unk_717273a930))
+    if (!fn_710009d50c(type, CCharacterMovement::refl_GetClass()))
         return;
     const auto* other = static_cast<const UnkCharacterMovement_l976140*>(movement);
     self->settings = other->settings;
