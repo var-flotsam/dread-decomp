@@ -730,7 +730,7 @@ inline CFilePathStrId* Find(const UnkResPathVec& v, const CFilePathStrId& id) {
     return &v.data[v.count];
 }
 
-inline void Release(UnkResPathVec* v) {
+inline void Release_lee6d00(UnkResPathVec* v) {
     if (v->data) {
         for (u64 i = 0; i < v->count; ++i)
             v->data[i].~CFilePathStrId();
@@ -774,8 +774,8 @@ void CSubAreaManager_ChangeSubAreaResources(CSubAreaManager* self, UnkSubArea* p
                 Append(AsPaths(&set->field_0xc8), *it);
         }
     }
-    Release(&prev_files);
-    Release(&cur_files);
+    Release_lee6d00(&prev_files);
+    Release_lee6d00(&cur_files);
 }
 
 // The same for two other file lists (`prev` and `cur` are the lists' owners themselves).
@@ -801,6 +801,6 @@ void fn_7100ee8044(CSubAreaManager* self, void* prev, void* cur, UnkIdSet* set) 
                 Append(AsPaths(&set->field_0xc8), *it);
         }
     }
-    Release(&prev_files);
-    Release(&cur_files);
+    Release_lee6d00(&prev_files);
+    Release_lee6d00(&cur_files);
 }
