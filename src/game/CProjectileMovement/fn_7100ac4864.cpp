@@ -24,8 +24,6 @@ struct UnkHitActor_lac4864 {
     UnkHitState_lac4864* state;  // 0x1b8
     u8 pad_0x1c0[0x80];
     void* field_0x240;
-
-    bool IsHeld() const { return field_0x240 && state && state->kind == 2; }
 };
 
 struct UnkHitOwner_lac4864 {
@@ -103,9 +101,10 @@ struct UnkProjectileHit_lac4864 {
         if (!def->sync_owner)
             return;
         UnkHitOwner_lac4864* o = owner;
-        o->transform[0][3] = position.x;
-        o->transform[1][3] = position.y;
-        o->transform[2][3] = position.z;
+        const base::math::Vector3 p = position;
+        o->transform[0][3] = p.x;
+        o->transform[1][3] = p.y;
+        o->transform[2][3] = p.z;
         o->moved = true;
     }
 
@@ -154,34 +153,32 @@ struct UnkProjectileHit_lac4864 {
 };
 static_assert(__builtin_offsetof(UnkProjectileHit_lac4864, def) == 0x5c8, "layout");
 
-// NON_MATCHING(functional): Calls differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// Whether the hit actor is one the movement does not answer.
+static inline bool IgnoresActor(const UnkProjectileHit_lac4864* self, const UnkHitActor_lac4864* actor) {
+    if (self->flags & 0xc)
+        return false;
+    UnkHitState_lac4864* const& state = actor->state;
+    return actor && (self->flags & 2) == 0 && actor->field_0x240 && state && state->kind == 2;
+}
+
 s32 fn_7100ac4864(UnkProjectileHit_lac4864* self, UnkHitActor_lac4864* other) {
     s32 result = fn_7100ac82c0(reinterpret_cast<UnkSplash_b59a4*>(self), other);
-    u32 flags = self->flags;
-    bool held = (flags & 0xc) == 0 && other != nullptr && (flags & 2) == 0 && other->IsHeld();
-    if (!held) {
+    if (!IgnoresActor(self, other)) {
         UnkHitOwner_lac4864* owner = self->owner;
         void* hit_timeline = owner->timeline;
-        switch (result) {
-        case 0:
-            if (owner->field_0x240) {
-                self->React(result, hit_timeline);
-                break;
-            }
-            // A hit without a result takes effect when the owner has no component at +0x240.
-            [[fallthrough]];
-        case 1:
-        case 7:
+        void* component = owner->field_0x240;
+        if (result == 1 || result == 7) {
             self->TakeEffect(hit_timeline);
             self->NotifyTookEffect(other);
-            break;
-        case 2:
+        } else if (result == 2) {
             self->Block(hit_timeline);
             self->NotifyBlocked(other);
-            break;
-        default:
+        } else if (result == 0 && !component) {
+            // A hit without a result takes effect when the owner has no component at +0x240.
+            self->TakeEffect(hit_timeline);
+            self->NotifyTookEffect(other);
+        } else {
             self->React(result, hit_timeline);
-            break;
         }
     }
     if (UnkScriptCaller* script = self->owner->script)

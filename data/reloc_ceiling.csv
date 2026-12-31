@@ -6088,6 +6088,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100a9948c,unresolved,13,
 0x7100a99ba4,unresolved,10,
 0x7100a9d3a8,unresolved,19,
+0x7100a9e244,unresolved,13,"classes: inline-static-dtor 13; by: Claude; on: 2026-12-31; why: every instruction matches; the guards of the string pool helper's and the static zero's inline statics, as in 0x7100a028c4"
 0x7100aa55a4,unresolved,4,
 0x7100aa7ef8,unresolved,7,
 0x7100aba0c0,unresolved,10,

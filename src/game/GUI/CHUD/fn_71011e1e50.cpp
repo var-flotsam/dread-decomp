@@ -15,7 +15,6 @@ struct UnkColor_1e50 {
     UnkColor_1e50(f32 r, f32 g, f32 b, f32 a) : r(r), g(g), b(b), a(a) {}
 };
 
-
 // A display object as far as its name id (+0x130).
 struct UnkNamedObject_1e50 {
     u8 pad_0x0[0x130];
@@ -34,22 +33,28 @@ static inline u64 NameHash(UnkGuiDisplayObject* object) {
     return reinterpret_cast<UnkNamedObject_1e50*>(object)->name->Key();
 }
 
-// Best graded form (16.4%): the original unswitches the loop on `shown` and tests `keep` and
-// `highlight` inside; this one unswitches on `keep`.
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+static inline const unk_gui::UnkColor* AsColor(const UnkColor_1e50& color) {
+    return reinterpret_cast<const unk_gui::UnkColor*>(&color);
+}
+
+static inline void SetTint(UnkListLink_l200790* link, f32 level) {
+    fn_71011ce488(link->item, AsColor(UnkColor_1e50(level, level, level, level)));
+    fn_71011ce208(link->item, 0.25f);
+}
+
+static inline void Tint(UnkListLink_l200790* link, bool lit) {
+    if (lit)
+        SetTint(link, 1.0f);
+    else
+        SetTint(link, 0.0f);
+}
+
 void fn_71011e1e50(UnkHud_1e50* self, bool shown, bool keep, bool highlight) {
     for (UnkListLink_l200790* link = self->children; link; link = link->next) {
-        bool lit;
-        if (NameHash(link->item) != 0x6b2c8fa02cae947e) {
-            lit = shown;
-        } else {
-            if (keep)
-                continue;
-            lit = highlight;
-        }
-        UnkColor_1e50 color = lit ? UnkColor_1e50(1.0f, 1.0f, 1.0f, 1.0f) : UnkColor_1e50(0.0f, 0.0f, 0.0f, 0.0f);
-        fn_71011ce488(link->item, reinterpret_cast<const unk_gui::UnkColor*>(&color));
-        fn_71011ce208(link->item, 0.25f);
+        if (NameHash(link->item) != 0x6b2c8fa02cae947e)
+            Tint(link, shown);
+        else if (!keep)
+            Tint(link, highlight);
     }
     self->shown = shown;
 }

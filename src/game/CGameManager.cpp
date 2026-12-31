@@ -1179,16 +1179,19 @@ static inline CStrId ScenarioSection(UnkGameManager* self) {
     return self->field_0x608 ? fn_71011a2fbc(self->field_0x608) : base::global::CStrId::Empty();
 }
 
+// Whether the two names are `first` and `second`.
+static inline bool AreBoth(const CRntString* name, const CRntString* start, const char* first, const char* second) {
+    return CRntString_EqualsCString(name, first) && CRntString_EqualsCString(start, second);
+}
+static inline bool AreNotBoth(const CRntString* name, const CRntString* start, const char* first, const char* second) {
+    return !AreBoth(name, start, first, second);
+}
+
 // Writes values to `blackboard` (callers pass "profilesave" or the scenario's name as `name` and
 // "[MANTAIN]" as `start`): the build number; `name` unless it is "[MANTAIN]" (only when it differs
 // from the stored one); `start`, or without one the start point of the current checkpoint, unless
 // it is "[MANTAIN]"; three floats when they moved by 1 or more (the first not for the CooldownX and
 // Commander boss start points); an int and a string; then lets the object at +0x1af8 add its own.
-// NON_MATCHING(minor): the boss-checkpoint test. The original keeps "not the Commander checkpoint"
-// as a value in a block of its own (tail-duplicated into both arms of the first name test) and
-// branches on it and on "not the CooldownX checkpoint" one after the other; Clang 9 here ORs the
-// second Commander test with the CooldownX result into one branch (7 instructions; the same calls
-// and the same outcome).
 void fn_7100dfc638(UnkGameManager* self, CBlackboard* blackboard, const CRntString* name, const CRntString* start) {
     if (!blackboard)
         return;
@@ -1218,11 +1221,11 @@ void fn_7100dfc638(UnkGameManager* self, CBlackboard* blackboard, const CRntStri
     }
     if (StringBuffer_Differs(reinterpret_cast<char*>(start_name.Str()), "[MANTAIN]"))
         SetValue(blackboard, section, DefId(g_unk_7172759a50), TRntString128Type, start_name);
-    bool cooldown = CRntString_EqualsCString(name, "SP_CooldownX_cooldownxboss_startcombat") &&
-                    CRntString_EqualsCString(start, "SP_Checkpoint_CooldownX");
-    bool commander = CRntString_EqualsCString(name, "SP_ChozoCommander_chozocommander_startcombat") &&
-                     CRntString_EqualsCString(start, "SP_Checkpoint_Commander");
-    if (!commander && !cooldown) {
+    const bool cooldown =
+        AreBoth(name, start, "SP_CooldownX_cooldownxboss_startcombat", "SP_Checkpoint_CooldownX");
+    const bool not_commander =
+        AreNotBoth(name, start, "SP_ChozoCommander_chozocommander_startcombat", "SP_Checkpoint_Commander");
+    if (not_commander & !cooldown) {
         f32 stored = 0.0f;
         GetFloat(blackboard, TableId(0x1148), DefId(g_unk_7172758cf0), &stored);
         if (__builtin_fabsf(values->field_0x730 - stored) >= 1.0f)

@@ -4,6 +4,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/UnkCallbackStateFields.h"
+#include "base/UnkStateMachineFields.h"
 #include "base/global/CStrId.h"
 #include "game/CComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
@@ -19,21 +21,9 @@ struct UnkStaticZero_7172716dcc {
 };
 
 inline const UnkStaticZero_7172716dcc& UnkGetStaticZero_7172716dcc() {
-    static UnkStaticZero_7172716dcc s_value;
+    static UnkStaticZero_7172716dcc s_value asm("g_unk_7172716dcc");
     return s_value;
 }
-
-struct UnkState_a9e244 {
-    void** vtable;
-    void* machine;
-    u32 id;
-    u64 field_0x18;
-    u64 field_0x20;
-    u32 field_0x28;
-    u32 field_0x2c;
-    u64 delegates[8];
-};
-static_assert(sizeof(UnkState_a9e244) == 0x70, "UnkState_a9e244 layout");
 
 struct UnkStateObject {
     void** vtable;
@@ -56,16 +46,16 @@ struct UnkStateObject {
     f32 field_0x7c;
     f32 field_0x80;
     f32 field_0x84;
-    f32 field_0x88;
+    u32 field_0x88;  // FLT_MAX's bits
     u8 unk_0x8c[0x8];
     u32 field_0x94;
     u32 field_0x98;
     f32 field_0x9c;
     f32 field_0xa0;
     f32 field_0xa4;
-    f32 field_0xa8;
-    f32 field_0xac;
-    f32 field_0xb0;
+    u32 field_0xa8;  // FLT_MAX's bits
+    u32 field_0xac;  // FLT_MAX's bits
+    u32 field_0xb0;  // FLT_MAX's bits
     u8 unk_0xb4[0x8];
     u32 field_0xbc;
     u32 field_0xc0;
@@ -81,15 +71,8 @@ struct UnkStateObject {
     bool field_0xfa;
     bool field_0xfb;
     u16 field_0xfc;
-    void** machine_vtable;  // the state machine at +0x100
-    u64 field_0x108;
-    u64 field_0x110;
-    u64 field_0x118;
-    u32 field_0x120;
-    u8 unk_0x124[0x80];
-    u32 field_0x1a4;
-    u16 field_0x1a8;
-    UnkState_a9e244 states[7];
+    UnkStateMachineFields machine;     // 0x100
+    UnkCallbackStateFields states[7];  // 0x1b0
     u8 field_0x4c0[0x38];
     bool field_0x4f8;
     u8 unk_0x4f9[0xf];
@@ -101,7 +84,7 @@ struct UnkStateObject {
     u64 field_0x530;
     bool field_0x538;
 };
-static_assert(__builtin_offsetof(UnkStateObject, machine_vtable) == 0x100, "layout");
+static_assert(__builtin_offsetof(UnkStateObject, machine) == 0x100, "layout");
 static_assert(__builtin_offsetof(UnkStateObject, states) == 0x1b0, "layout");
 static_assert(__builtin_offsetof(UnkStateObject, field_0x4f8) == 0x4f8, "layout");
 static_assert(__builtin_offsetof(UnkStateObject, listener_vtable) == 0x518, "layout");
@@ -109,26 +92,28 @@ static_assert(__builtin_offsetof(UnkStateObject, listener_vtable) == 0x518, "lay
 extern void* g_unk_7101a94668[];
 void fn_7100aa3ad0(void* self);
 
-static inline void InitState(UnkState_a9e244* s, u32 id) {
-    s->machine = nullptr;
-    s->id = id;
-    s->field_0x18 = 0;
-    s->field_0x20 = 0;
-    s->field_0x28 = 2;
-    s->field_0x2c = 1;
-    s->vtable = &g_unk_7101a94668[2];
-    for (u64& d : s->delegates)
-        d = 0;
+static inline void InitState(UnkCallbackStateFields* state, u32 id) {
+    state->owner = nullptr;
+    state->id = id;
+    state->field_0x18 = 0;
+    state->field_0x20 = 0;
+    state->field_0x28 = 2;
+    state->field_0x2c = 1;
+    state->vtable = g_unk_7101a94668 + 2;
+    state->field_0x30 = {nullptr, nullptr};
+    state->field_0x40 = {nullptr, nullptr};
+    state->field_0x50 = {nullptr, nullptr};
+    state->field_0x60 = 0;
+    state->field_0x68 = 0;
 }
 
 static constexpr f32 kMax = 3.40282347e+38f;
+// FLT_MAX's bits: some fields are written as words.
+static constexpr u32 kMaxBits = 0x7f7fffff;
 
-// NON_MATCHING(minor): same stores, scheduled differently: the original merges fewer of the
-// +-FLT_MAX stores at +0x9c..+0xb0, addresses +0x1a4 from the state machine base and orders
-// some of the states' zero stores and the +0xd4..+0xfc stores differently.
 void fn_7100a9e244(UnkStateObject* self) {
     fn_71010c4148(self);
-    self->vtable = &g_unk_7101a94220[2];
+    self->vtable = g_unk_7101a94220 + 2;
     self->field_0x40 = 1;
     new (&self->field_0x48) CStrId("", true);
     new (&self->field_0x50) CStrId("", true);
@@ -149,34 +134,36 @@ void fn_7100a9e244(UnkStateObject* self) {
     self->field_0x7c = -kMax;
     self->field_0x80 = kMax;
     self->field_0x84 = kMax;
-    self->field_0x88 = kMax;
+    self->field_0x88 = kMaxBits;
     self->field_0x94 = UnkGetStaticZero_7172716dcc().value;
     self->field_0x98 = UnkGetStaticZero_7172716dcc().value;
     self->field_0x9c = -kMax;
     self->field_0xa0 = -kMax;
     self->field_0xa4 = -kMax;
-    self->field_0xa8 = kMax;
-    self->field_0xac = kMax;
-    self->field_0xb0 = kMax;
+    self->field_0xa8 = kMaxBits;
+    self->field_0xac = kMaxBits;
+    self->field_0xb0 = kMaxBits;
     self->field_0xbc = UnkGetStaticZero_7172716dcc().value;
     self->field_0xc0 = UnkGetStaticZero_7172716dcc().value;
     self->field_0xc8 = false;
     self->field_0xcc = 1.0f;
+    self->field_0xf4 = 0;
     for (u32& v : self->field_0xd4)
         v = 0;
-    self->field_0xf4 = 0;
     self->field_0xf8 = true;
     self->field_0xf9 = false;
     self->field_0xfa = true;
     self->field_0xfb = true;
     self->field_0xfc = 0;
-    self->machine_vtable = &g_unk_7101a94718[2];
-    self->field_0x108 = 0;
-    self->field_0x110 = 0;
-    self->field_0x118 = 0;
-    self->field_0x120 = 0;
-    self->field_0x1a4 = 8;
-    self->field_0x1a8 = 0;
+    UnkStateMachineFields& machine = self->machine;
+    machine.vtable = g_unk_7101a94718 + 2;
+    machine.field_0x8 = nullptr;
+    machine.field_0x10 = nullptr;
+    machine.field_0x18 = nullptr;
+    machine.field_0x20 = 0;
+    machine.field_0xa4 = 8;
+    machine.field_0xa8 = false;
+    machine.field_0xa9 = false;
     InitState(&self->states[0], 2);
     InitState(&self->states[1], 1);
     InitState(&self->states[2], 3);
@@ -188,7 +175,7 @@ void fn_7100a9e244(UnkStateObject* self) {
     self->field_0x4f8 = true;
     self->field_0x508 = false;
     self->field_0x510 = 0;
-    self->listener_vtable = &g_unk_7101a77000[2];
+    self->listener_vtable = g_unk_7101a77000 + 2;
     self->field_0x520 = 0;
     self->field_0x528 = 0;
     self->field_0x530 = 0;

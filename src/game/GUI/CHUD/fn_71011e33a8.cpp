@@ -76,11 +76,11 @@ struct UnkHudCountAnim_33a8 : UnkHudAnim_33a8 {
     UnkHudCountAnim_33a8(UnkHud_33a8* hud, f32 time, s32 start, s32 end)
         : UnkHudAnim_33a8(hud, time), done(false), from(start), to(end), field_0x2c(0.0f) {
         vtable = &g_unk_7101cb6318[2];
-        speed = 1.0f;
         value = start;
+        speed = 1.0f;
     }
 };
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
+
 void fn_71011e33a8(UnkHud_33a8* self, f32 time) {
     UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     UnkCounts_33a8* counts = reinterpret_cast<UnkCounts_33a8*>(player->field_0x1c0);

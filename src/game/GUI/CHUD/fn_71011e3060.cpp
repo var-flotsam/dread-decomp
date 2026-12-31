@@ -79,8 +79,8 @@ struct UnkMissileAnim_3060 : UnkHudAnim_3060 {
         : UnkHudAnim_3060(hud_, duration), current(current_), max(max_) {
         vtable = g_unk_7101cb62b8 + 0x10;
         field_0x2c = 0.0f;
-        speed = 1.0f;
         shown = current_;
+        speed = 1.0f;
     }
 };
 static_assert(sizeof(UnkMissileAnim_3060) == 0x30, "UnkMissileAnim_3060 layout");
@@ -92,7 +92,6 @@ static inline CGameBBPropID& Qid_3060(UnkPropertyEx<>& item) {
     return qid;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_71011e3060(UnkHud_3060* self, f32 duration) {
     UnkInventory* inventory = static_cast<UnkInventory*>(fn_7100df55e4(g_unk_7101d47310));
     if (!inventory)

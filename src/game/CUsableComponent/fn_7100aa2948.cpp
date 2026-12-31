@@ -56,9 +56,6 @@ struct UnkUsableAnims_laa2948 {
         const CStrId* anim = &g_empty_str_id;
         if (use) {
             switch (use->kind) {
-            case 1:
-                anim = &Anim(0x1b8);
-                break;
             case 4:
                 anim = &Anim(0x198);
                 break;
@@ -71,6 +68,9 @@ struct UnkUsableAnims_laa2948 {
             case 7:
                 anim = &Anim(0x1b0);
                 break;
+            case 1:
+                anim = &Anim(0x1b8);
+                break;
             }
         }
         return *anim;
@@ -81,9 +81,6 @@ struct UnkUsableAnims_laa2948 {
         const CStrId* anim = &g_empty_str_id;
         if (use) {
             switch (use->kind) {
-            case 1:
-                anim = &Anim(0x218);
-                break;
             case 3:
                 anim = &Anim(0x1f0);
                 break;
@@ -99,6 +96,9 @@ struct UnkUsableAnims_laa2948 {
             case 7:
                 anim = &Anim(0x210);
                 break;
+            case 1:
+                anim = &Anim(0x218);
+                break;
             }
         }
         return *anim;
@@ -106,12 +106,11 @@ struct UnkUsableAnims_laa2948 {
 };
 static_assert(__builtin_offsetof(UnkUsableAnims_laa2948, use) == 0x110, "UnkUsableAnims_laa2948 layout");
 
-// Whether `animation` is done with `anim`: not while the user is busy, nor while it still plays it.
-static inline bool AnimDone(bool busy, UnkAnimationComponent* animation, const CStrId& anim) {
-    return !busy && !(animation && anim.data->Key() != (u64)-1 && fn_710117ae38(animation, anim.data->Key(), true));
+// Whether `animation` still plays the one with the id (-1 = none).
+static inline bool IsPlaying(UnkAnimationComponent* animation, u64 id) {
+    return animation && id != (u64)-1 && fn_710117ae38(animation, id, true);
 }
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_7100aa2948(UnkUsableComponent_A6_b62* component) {
     auto* self = reinterpret_cast<UnkUsableAnims_laa2948*>(component);
     if (!self->user)
@@ -121,7 +120,16 @@ bool fn_7100aa2948(UnkUsableComponent_A6_b62* component) {
         return false;
     UnkUsableBusy_laa2948* b = actor->busy;
     bool busy = b && b->state == 1 && b->target && b->target->field_0x10;
-    bool user_done = AnimDone(busy, actor->animation, self->UserAnim());
-    bool own_done = AnimDone(busy, self->owner->animation, self->OwnAnim());
+    UnkAnimationComponent* user_animation = actor->animation;
+    const CStrId& user_anim = self->UserAnim();
+    bool user_done = !busy && !IsPlaying(user_animation, user_anim.data->Key());
+    UnkAnimationComponent* own_animation = self->owner->animation;
+    const CStrId& own_anim = self->OwnAnim();
+    bool own_done = false;
+    if (!busy) {
+        const u64 id = own_anim.data->Key();
+        if (!(own_animation && id != (u64)-1 && fn_710117ae38(own_animation, id, true)))
+            own_done = true;
+    }
     return user_done && own_done;
 }

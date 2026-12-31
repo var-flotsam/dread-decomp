@@ -32,7 +32,7 @@ struct UnkRobotBeam_b62a2 {
     f32 field_0x7c;
     u8 pad_0x80[0x5d0 - 0x80];
     UnkRobotBeamDef_b62a2* field_0x5d0;
-    u8 charged;
+    bool charged;
 };
 
 __attribute__((always_inline)) static inline void Set_b62a2(UnkTimelineComponent* timeline, const char* name) {

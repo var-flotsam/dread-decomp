@@ -49,7 +49,6 @@ struct UnkTU2689Speed {
 };
 static_assert(__builtin_offsetof(UnkTU2689Speed, speed_x_0x7cc) == 0x7cc, "speed");
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 base::math::Vector3 fn_71010d8590(UnkTU2689Speed* self, const UnkTU2689SpeedFacing* facing,
                        const UnkTU2689SpeedInput* input) {
     f32 x = self->speed_x_0x7cc;
@@ -79,16 +78,26 @@ base::math::Vector3 fn_71010d8590(UnkTU2689Speed* self, const UnkTU2689SpeedFaci
 
     base::math::Vector3 result(0.0f, 0.0f, 0.0f);
     if (input->has_dir_0x49) {
-        result.x = !(input->dir_x_0x4c >= 0.0f) ? -x : x;
+        if (input->dir_x_0x4c >= 0.0f)
+            result.x = x;
+        else
+            result.x = -x;
     } else if (input->owner_0x8 != nullptr && input->owner_0x8->field_0x10 != nullptr) {
-        result.x = facing->y > 0.0f ? -x : x;
+        if (facing->y > 0.0f)
+            result.x = -x;
+        else
+            result.x = x;
     } else {
         result.x = self->node_0x30->xform.GetAngle().y > 0.0f ? -x : x;
     }
 
-    result.y = self->alt_0xf9 == 0 ? y : z;
-    if (input->has_dir_0x49 && !(input->dir_y_0x50 >= 0.0f)) {
-        result.y = -result.y;
+    if (input->has_dir_0x49) {
+        if (input->dir_y_0x50 >= 0.0f)
+            result.y = self->alt_0xf9 == 0 ? y : z;
+        else
+            result.y = -(self->alt_0xf9 == 0 ? y : z);
+    } else {
+        result.y = self->alt_0xf9 == 0 ? y : z;
     }
 
     result.x *= input->scale_x_0x54;
