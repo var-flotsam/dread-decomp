@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // From unit 244 of tools/tu_map.py (0x71001b76ec-0x71001bb60c, no reflected class): a view
 // frustum's six planes (at +0x178 of the view object) tested against a bounding sphere. The sphere
 // remembers the plane that last rejected it and the test starts there, walking the planes in the
@@ -65,8 +66,8 @@ s32 fn_71001bab30(const UnkFrustumView* self, UnkBoundSphere* sphere, void*) {
 
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
-#include "base/math/CVectorOps.h"
 #include "game/UnkSphere.h"
+#include "game/UnkVec3fOps.h"
 
 // The registry every view's cull object is entered in: a chained hash set of pointers at +8 (the
 // layout of base/UnkHashMap.h: buckets indexed by the key's low 32 bits modulo the capacity, and a
@@ -107,6 +108,13 @@ struct UnkQuantPlane {
 };
 static_assert(sizeof(UnkQuantPlane) == 0x18, "UnkQuantPlane placeholder layout");
 
+// A plane of the view: its normal and its distance term.
+struct UnkViewPlane {
+    base::math::Vector3 normal;
+    f32 d;
+};
+static_assert(sizeof(UnkViewPlane) == 0x10, "UnkViewPlane layout");
+
 // The view object (UnkFrustumView above: the frustum planes at +0x178). The defaults suggest a
 // camera: a 45-degree field of view at +0x80, near/far-like distances (100, 100000, 1000) and a
 // 1280x720 viewport at +0xa0.
@@ -133,10 +141,10 @@ struct UnkCullView {
     f32 field_0x9c;
     u32 width;   // 0xa0
     u32 height;  // 0xa4
-    base::math::CVector3D field_0xa8;
-    base::math::CVector3D field_0xb4;
-    base::math::CVector3D field_0xc0;
-    base::math::CVector3D field_0xcc;
+    base::math::Vector3 field_0xa8;
+    base::math::Vector3 field_0xb4;
+    base::math::Vector3 field_0xc0;
+    base::math::Vector3 field_0xcc;
     f32 field_0xd8;
     f32 field_0xdc;
     f32 field_0xe0;
@@ -152,7 +160,7 @@ struct UnkCullView {
     f32 field_0x168;
     u8 pad_0x16c[4];
     UnkObject196_b68a1* cull;  // 0x170, entered in g_unk_716e34c2e0
-    UnkPlane planes[6];   // 0x178
+    UnkViewPlane planes[6];  // 0x178
     UnkQuantPlane field_0x1d8[6];
     f32 sinHalfFov;     // 0x268
     f32 cosHalfFov;     // 0x26c
@@ -161,8 +169,8 @@ struct UnkCullView {
     f32 tanHalfFov;     // 0x278
     u16 field_0x27c;
     u8 field_0x27e;
-    base::math::CVector3D field_0x280[4];
-    base::math::CVector3D field_0x2b0[4];
+    base::math::Vector3 field_0x280[4];
+    base::math::Vector3 field_0x2b0[4];
     bool field_0x2e0;
     UnkViewBox boxes[9];  // 0x2e8
 };
@@ -218,10 +226,10 @@ void fn_71001b76ec(UnkCullView* self) {
     fn_71001695ec(self->field_0x14c);
     fn_710016947c(&self->field_0x15c);
     self->cull = nullptr;
-    for (UnkPlane& p : self->planes) {
-        p.x = 0.0f;
-        p.y = 0.0f;
-        p.z = 0.0f;
+    for (UnkViewPlane& p : self->planes) {
+        p.normal.x = 0.0f;
+        p.normal.y = 0.0f;
+        p.normal.z = 0.0f;
     }
     self->field_0x27c = 0;
     self->field_0x27e = 0;
@@ -229,12 +237,12 @@ void fn_71001b76ec(UnkCullView* self) {
     self->cosHalfFov = 0.0f;
     self->invCosHalfFov = 0.0f;
     self->cosHalfFovSq = 0.0f;
-    for (base::math::CVector3D& corner : self->field_0x280) {
+    for (base::math::Vector3& corner : self->field_0x280) {
         corner.x = 0.0f;
         corner.y = 0.0f;
         corner.z = 0.0f;
     }
-    for (base::math::CVector3D& corner : self->field_0x2b0) {
+    for (base::math::Vector3& corner : self->field_0x2b0) {
         corner.x = 0.0f;
         corner.y = 0.0f;
         corner.z = 0.0f;
@@ -319,130 +327,154 @@ void fn_71001ba864(UnkXformTarget* target, const base::math::Vector3* pos) {
 }
 
 // ---- The frustum's update (fn_71001b83f8) ----
-// The view's fields this update reads and writes: the eye at +0xa8, its forward, right and up axes after
-// it, the corners of the two cross-sections at +0x280 (the one at +0x8c's distance) and +0x2b0 (+0x88's),
-// and the orthographic size at +0x15c.
+// The view's fields this update reads and writes: the eye at +0xa8, its forward axis and the two axes across
+// it after that, the corners of the two cross-sections at +0x280 (the one at +0x8c's distance) and +0x2b0
+// (+0x88's), and the orthographic size at +0x15c.
 
-namespace {
-
-using base::math::CVector3D;
+using base::math::Vector3;
 
 // Rounded toward zero by floor or ceiling, as the original does.
-inline s32 Quantise(f32 v, f32 scale) {
+inline s32 Quantise_l1b83f8(f32 v, f32 scale) {
     f32 x = v * scale;
     return (s32)(x > 0.0f ? floorf(x) : ceilf(x));
 }
 
-// A cross-section's four corners at the given distance along the view's forward axis, from the
-// right and up axes scaled to the half sizes (r, u): (+r, -u), (+r, +u), (-r, -u), (-r, +u).
-inline void Corners(UnkCullView* self, CVector3D* out, f32 distance, CVector3D r, CVector3D u) {
-    CVector3D eye = self->field_0xa8;
-    CVector3D forward = self->field_0xb4;
-    CVector3D c = {eye.x + forward.x * distance, eye.y + forward.y * distance, eye.z + forward.z * distance};
-    CVector3D cr = c + r;
-    CVector3D cl = c - r;
-    out[0] = cr - u;
-    out[1] = u + cr;
-    out[2] = cl - u;
-    out[3] = u + cl;
-}
-
 // The plane through p0, a and b (its normal cross(a - p0, b - p0), normalised).
-inline void PlaneFrom(UnkPlane* plane, const CVector3D& p0, const CVector3D& a, const CVector3D& b) {
-    CVector3D v1 = a - p0;
-    CVector3D v2 = b - p0;
-    f32 nx = v1.y * v2.z - v1.z * v2.y;
-    f32 ny = v1.z * v2.x - v1.x * v2.z;
-    f32 nz = v1.x * v2.y - v1.y * v2.x;
-    plane->x = nx;
-    plane->y = ny;
-    plane->z = nz;
-    f32 inv = 1.0f / (sqrtf(nx * nx + ny * ny + nz * nz) + 0.0001f);
-    plane->x = plane->x * inv;
-    plane->y = plane->y * inv;
-    plane->z = plane->z * inv;
-    plane->d = -(plane->x * p0.x + plane->y * p0.y + plane->z * p0.z);
+inline void PlaneFrom_l1b83f8(UnkViewPlane* plane, const Vector3& p0, const Vector3& a, const Vector3& b) {
+    plane->normal = Cross(a - p0, b - p0);
+    plane->normal = Normalized(plane->normal);
+    plane->d = -Dot(plane->normal, p0);
 }
 
-}  // namespace
+// Empties `box`: its minimum above every point, its maximum below.
+inline void ResetBox_l1b83f8(UnkPoolBox* box) {
+    Vector3 lo(__FLT_MAX__, __FLT_MAX__, __FLT_MAX__);
+    Vector3 hi(-__FLT_MAX__, -__FLT_MAX__, -__FLT_MAX__);
+    box->SetMin(&lo);
+    box->SetMax(&hi);
+}
 
-// The corners, planes and boxes from the two cross-sections' distances and half sizes (inlined
-// into both of the update's branches).
-__attribute__((always_inline)) static inline void Rebuild(UnkCullView* self, CVector3D* near, CVector3D* far, f32 near_d,
-                                                          f32 far_d, CVector3D near_r, CVector3D near_u, CVector3D far_r, CVector3D far_u) {
-    Corners(self, near, near_d, near_r, near_u);
-    Corners(self, far, far_d, far_r, far_u);
-
-    PlaneFrom(&self->planes[0], far[0], near[1], near[0]);
-    PlaneFrom(&self->planes[1], far[2], near[2], near[3]);
-    PlaneFrom(&self->planes[2], far[2], near[0], near[2]);
-    PlaneFrom(&self->planes[3], far[1], near[3], near[1]);
-    PlaneFrom(&self->planes[4], near[0], near[1], near[3]);
-    PlaneFrom(&self->planes[5], far[1], far[0], far[2]);
-    auto* quant = self->field_0x1d8;
-    for (u32 i = 0; i < 6; ++i) {
-        quant[i].x = Quantise(self->planes[i].x, 1000.0f);
-        quant[i].y = Quantise(self->planes[i].y, 1000.0f);
-        quant[i].z = Quantise(self->planes[i].z, 1000.0f);
-        quant[i].d = Quantise(self->planes[i].d, 10000.0f);
+// Extends `box` to hold `p`. The box's value wins a comparison with a NaN.
+static inline void Extend(UnkPoolBox* box, const Vector3& p) {
+    {
+        Vector3 m;
+        Vector3 cur = box->GetMin();
+        m.x = cur.x < p.x ? cur.x : p.x;
+        m.y = cur.y < p.y ? cur.y : p.y;
+        m.z = cur.z < p.z ? cur.z : p.z;
+        box->SetMin(&m);
     }
-
-    // The frustum's four edges, from the far corners to the near ones, cut into nine slabs.
-    CVector3D step[4];
-    for (u32 k = 0; k < 4; ++k)
-        step[k] = (near[k] - far[k]) * 0.11111111f;
-    for (u32 i = 0; i < 9; ++i) {
-        CVector3D points[8];
-        for (u32 k = 0; k < 4; ++k) {
-            points[k] = step[k] * (f32)i + far[k];
-            points[4 + k] = step[k] * (f32)(i + 1) + far[k];
-        }
-        UnkPoolBox* box = &self->boxes[i].box;
-        {
-            base::math::Vector3 lo(__FLT_MAX__, __FLT_MAX__, __FLT_MAX__);
-            base::math::Vector3 hi(-__FLT_MAX__, -__FLT_MAX__, -__FLT_MAX__);
-            box->SetMin(&lo);
-            box->SetMax(&hi);
-        }
-        // The box's value wins a comparison with a NaN.
-        for (u64 k = 0; k < 8; ++k) {
-            const CVector3D& p = points[k];
-            {
-                base::math::Vector3 m = box->GetMin();
-                base::math::Vector3 grown(m.x < p.x ? m.x : p.x, m.y < p.y ? m.y : p.y, m.z < p.z ? m.z : p.z);
-                box->SetMin(&grown);
-            }
-            {
-                base::math::Vector3 m = box->GetMax();
-                base::math::Vector3 grown(m.x > p.x ? m.x : p.x, m.y > p.y ? m.y : p.y, m.z > p.z ? m.z : p.z);
-                box->SetMax(&grown);
-            }
-        }
+    {
+        Vector3 m;
+        Vector3 cur = box->GetMax();
+        m.x = cur.x > p.x ? cur.x : p.x;
+        m.y = cur.y > p.y ? cur.y : p.y;
+        m.z = cur.z > p.z ? cur.z : p.z;
+        box->SetMax(&m);
     }
 }
 
 // Rebuilds the frustum from the view: the two cross-sections' corners (perspective, from the
 // distances at +0x88 and +0x8c and the half-size factors at +0x78/+0x7c; orthographic when the cull
 // object's flag at +0xb0 is set, from the size at +0x15c), the six planes and their quantised copies,
-// then the nine boxes, each bounding a ninth of the frustum along its depth.
-// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the same blocks, calls, arithmetic, compares, constants and stores (compared
-// block by block), 6980 bytes against 7024: the original reloads more of the stored corners and
-// plane terms instead of keeping them in registers (and multiplies one reloaded plane distance by
-// 10000 where we fold its negation into -10000), so the scheduling and registers differ.
+// then the nine boxes, each bounding a ninth of the frustum along its depth. Both branches hold the whole
+// of it, as the original's do.
 void fn_71001b83f8(UnkCullView* self) {
-    CVector3D* far = self->field_0x280;
-    CVector3D* near = self->field_0x2b0;
+    Vector3* far = self->field_0x280;
+    Vector3* near = self->field_0x2b0;
+    f32 near_d = self->field_0x88;
     if (self->cull->field_0xb0) {
-        f32 near_d = self->field_0x88;
-        // The size times the axis, halved.
-        CVector3D r = self->field_0xc0 * self->field_0x160 * 0.5f;
-        CVector3D u = self->field_0xcc * self->field_0x15c * 0.5f;
-        Rebuild(self, near, far, near_d, self->field_0x8c, r, u, r, u);
-    } else {
-        f32 near_d = self->field_0x88;
+        Vector3 center = self->field_0xa8 + self->field_0xb4 * near_d;
+        Vector3 right = self->field_0xcc * self->field_0x15c * 0.5f;
+        Vector3 up = self->field_0xc0 * self->field_0x160 * 0.5f;
+        near[0] = center + up - right;
+        near[1] = center + up + right;
+        near[2] = center - up - right;
+        near[3] = center - up + right;
         f32 far_d = self->field_0x8c;
-        Rebuild(self, near, far, near_d, far_d, self->field_0xc0 * (near_d * self->field_0x78),
-                self->field_0xcc * (near_d * self->field_0x7c), self->field_0xc0 * (self->field_0x78 * far_d),
-                self->field_0xcc * (self->field_0x7c * far_d));
+        Vector3 far_center = self->field_0xa8 + self->field_0xb4 * far_d;
+        far[0] = far_center + up - right;
+        far[1] = far_center + up + right;
+        far[2] = far_center - up - right;
+        far[3] = far_center - up + right;
+
+        PlaneFrom_l1b83f8(&self->planes[0], far[0], near[1], near[0]);
+        PlaneFrom_l1b83f8(&self->planes[1], far[2], near[2], near[3]);
+        PlaneFrom_l1b83f8(&self->planes[2], far[2], near[0], near[2]);
+        PlaneFrom_l1b83f8(&self->planes[3], far[1], near[3], near[1]);
+        PlaneFrom_l1b83f8(&self->planes[4], near[0], near[1], near[3]);
+        PlaneFrom_l1b83f8(&self->planes[5], far[1], far[0], far[2]);
+        for (u32 i = 0; i < 6; ++i) {
+            self->field_0x1d8[i].x = Quantise_l1b83f8(self->planes[i].normal.x, 1000.0f);
+            self->field_0x1d8[i].y = Quantise_l1b83f8(self->planes[i].normal.y, 1000.0f);
+            self->field_0x1d8[i].z = Quantise_l1b83f8(self->planes[i].normal.z, 1000.0f);
+            self->field_0x1d8[i].d = Quantise_l1b83f8(self->planes[i].d, 10000.0f);
+        }
+
+        // The frustum's four edges, from the far corners to the near ones, cut into nine slabs.
+        Vector3 step0 = (near[0] - far[0]) * 0.11111111f;
+        Vector3 step1 = (near[1] - far[1]) * 0.11111111f;
+        Vector3 step2 = (near[2] - far[2]) * 0.11111111f;
+        Vector3 step3 = (near[3] - far[3]) * 0.11111111f;
+        for (u32 i = 0; i < 9; ++i) {
+            UnkPoolBox* box = &self->boxes[i].box;
+            Vector3 points[8] = {
+                far[0] + step0 * (f32)i,       far[2] + step2 * (f32)i,       far[1] + step1 * (f32)i,
+                far[3] + step3 * (f32)i,       far[0] + step0 * (f32)(i + 1), far[2] + step2 * (f32)(i + 1),
+                far[1] + step1 * (f32)(i + 1), far[3] + step3 * (f32)(i + 1),
+            };
+            ResetBox_l1b83f8(box);
+            for (u32 k = 0; k < 8; ++k)
+                Extend(box, points[k]);
+        }
+    } else {
+        f32 near_w = near_d * self->field_0x7c;
+        f32 near_h = near_d * self->field_0x78;
+        Vector3 center = self->field_0xa8 + self->field_0xb4 * near_d;
+        Vector3 right = self->field_0xcc * near_w;
+        Vector3 up = self->field_0xc0 * near_h;
+        near[0] = center + up - right;
+        near[1] = center + up + right;
+        near[2] = center - up - right;
+        near[3] = center - up + right;
+        f32 far_d = self->field_0x8c;
+        f32 far_w = far_d * self->field_0x7c;
+        f32 far_h = far_d * self->field_0x78;
+        Vector3 far_center = self->field_0xa8 + self->field_0xb4 * far_d;
+        Vector3 far_right = self->field_0xcc * far_w;
+        Vector3 far_up = self->field_0xc0 * far_h;
+        far[0] = far_center + far_up - far_right;
+        far[1] = far_center + far_up + far_right;
+        far[2] = far_center - far_up - far_right;
+        far[3] = far_center - far_up + far_right;
+
+        PlaneFrom_l1b83f8(&self->planes[0], far[0], near[1], near[0]);
+        PlaneFrom_l1b83f8(&self->planes[1], far[2], near[2], near[3]);
+        PlaneFrom_l1b83f8(&self->planes[2], far[2], near[0], near[2]);
+        PlaneFrom_l1b83f8(&self->planes[3], far[1], near[3], near[1]);
+        PlaneFrom_l1b83f8(&self->planes[4], near[0], near[1], near[3]);
+        PlaneFrom_l1b83f8(&self->planes[5], far[1], far[0], far[2]);
+        for (u32 i = 0; i < 6; ++i) {
+            self->field_0x1d8[i].x = Quantise_l1b83f8(self->planes[i].normal.x, 1000.0f);
+            self->field_0x1d8[i].y = Quantise_l1b83f8(self->planes[i].normal.y, 1000.0f);
+            self->field_0x1d8[i].z = Quantise_l1b83f8(self->planes[i].normal.z, 1000.0f);
+            self->field_0x1d8[i].d = Quantise_l1b83f8(self->planes[i].d, 10000.0f);
+        }
+
+        Vector3 step0 = (near[0] - far[0]) * 0.11111111f;
+        Vector3 step1 = (near[1] - far[1]) * 0.11111111f;
+        Vector3 step2 = (near[2] - far[2]) * 0.11111111f;
+        Vector3 step3 = (near[3] - far[3]) * 0.11111111f;
+        for (u32 i = 0; i < 9; ++i) {
+            UnkPoolBox* box = &self->boxes[i].box;
+            Vector3 points[8] = {
+                far[0] + step0 * (f32)i,       far[2] + step2 * (f32)i,       far[1] + step1 * (f32)i,
+                far[3] + step3 * (f32)i,       far[0] + step0 * (f32)(i + 1), far[2] + step2 * (f32)(i + 1),
+                far[1] + step1 * (f32)(i + 1), far[3] + step3 * (f32)(i + 1),
+            };
+            ResetBox_l1b83f8(box);
+            for (u32 k = 0; k < 8; ++k)
+                Extend(box, points[k]);
+        }
     }
 }
