@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71001e2acc,856,drafts/game/UnkTU263/UnkTU263_SetParam_l1e2acc.cpp,conditions,93.5,14,lanec2,856 B; same size: the pending flag tested with cbz where the original has tbz #0; and the order of the screen
+0x71001e2acc,856,drafts/game/UnkTU263/UnkTU263_SetParam_l1e2acc.cpp,match,100.0,0,close1,every byte matches; held: defines g_unk_716e596638 as a static of its own; which the unit's header declares as one object

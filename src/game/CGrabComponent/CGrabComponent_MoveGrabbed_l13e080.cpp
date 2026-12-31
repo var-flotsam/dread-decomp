@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CGrabComponent (unit 2709): moves the grabbed actor for a frame while its grabber holds it. Its own movement gives
 // the step; the grab's push and the root motion of a CCharClassGrabAddRootMotionTrack are added, and the place is
 // probed.
@@ -29,8 +30,8 @@ struct UnkGrabActor_l13dbb4;
 struct UnkGrabComponent_l13def8;
 
 void CGrabComponent_ProbeTargetColliderPosition(CGrabComponent* self, Transform* out, UnkGrabTarget_l13cf3c* target,
-                                                const Transform* from, const Vector3* a, const Vector3* b, f32 radius);
-extern const f32 g_unk_7101647568;  // the units a track's distance is in
+                                                const Transform* from, const base::math::Vector3* a, const base::math::Vector3* b, f32 radius);
+extern f32 g_unk_7101647568;  // the units a track's distance is in
 extern const CVector3D g_unk_710164cfe8 __attribute__((visibility("hidden")));  // the zero vector
 
 struct UnkGrabAI_l13e080;
@@ -54,9 +55,10 @@ struct UnkGrabPush_l13e080 {
     f32 time;         // 0x18
 
     // The motion `v` with this push's share of the frame.
-    Vector3 Apply(const Vector3& v, f32 dt) const {
-        return Vector3(velocity.x * dt + v.x * damping.x, velocity.y * dt + v.y * damping.y,
-                       velocity.z * dt + v.z * damping.z);
+    Vector3 Apply(const Vector3& v, const f32& dt) const {
+        const Vector3 added(velocity.x * dt, velocity.y * dt, velocity.z * dt);
+        const Vector3 kept(v.x * damping.x, v.y * damping.y, v.z * damping.z);
+        return Vector3(added.x + kept.x, added.y + kept.y, added.z + kept.z);
     }
 };
 
@@ -71,8 +73,12 @@ static inline void AdjustRootMotion_l13e080(UnkGrabAI_l13e080* ai, CVector3D* mo
     (*reinterpret_cast<Fn**>(ai))[0x600 / 8](ai, motion);
 }
 
-static inline CVector3D Scaled_l13e080(f32 s, const CVector3D& v) {
-    return CVector3D{s * v.x, s * v.y, s * v.z};
+static inline CVector3D Scaled_l13e080(f32 s, CVector3D v) {
+    CVector3D r = v;
+    r.x *= s;
+    r.y *= s;
+    r.z *= s;
+    return r;
 }
 
 // The motion a CCharClassGrabAddRootMotionTrack adds over its length.
@@ -120,9 +126,13 @@ void fn_710113e080(UnkGrabComponent_l13def8* component, UnkGrabActor_l13dbb4* ta
         const f32 facing = Sign_l13e080(actor->xform.GetMatrix().m[2]);
         const f32 rate = 1.0f / (query.result->end - query.result->start);
         CVector3D moved = Scaled_l13e080(rate, Scaled_l13e080(g_unk_7101647568, motion)) * dt;
-        moved.x = moved.x * facing;
-        step.full_displacement = moved + step.full_displacement;
-        step.displacement = moved + step.displacement;
+        moved.x *= facing;
+        step.full_displacement.x += moved.x;
+        step.full_displacement.y += moved.y;
+        step.full_displacement.z += moved.z;
+        step.displacement.x += moved.x;
+        step.displacement.y += moved.y;
+        step.displacement.z += moved.z;
     }
 
     fn_7100978c24(reinterpret_cast<UnkMoveBody_l9698f8*>(&step), const_cast<CVector3D*>(&g_unk_710164cfe8),

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x710067ca84,2068,drafts/game/CSclawkAIComponent/CSclawkAIComponent_CheckCorner_l67ca84.cpp,registers or order,92.8,37,laneb5,Draft is attempt 6. Three spots left: load order of corner minus owner position (owner's +0x44/+0x54/+0x64 loa
+0x710067ca84,2068,drafts/game/CSclawkAIComponent/CSclawkAIComponent_CheckCorner_l67ca84.cpp,registers or order,96.9,16,close1,the order of some loads

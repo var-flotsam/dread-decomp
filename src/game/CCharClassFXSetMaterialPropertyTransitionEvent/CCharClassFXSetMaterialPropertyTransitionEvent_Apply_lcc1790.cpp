@@ -13,16 +13,10 @@ using base::color::CColor4F;
 using base::global::CStrId;
 using base::math::CVector4D;
 
-struct UnkKey {
-    u64 field_0x0;
-    CStrId field_0x8;
-    u32 field_0x10;
-    u32 field_0x14;
-};
-
 struct UnkFXComponent_lcc1790;
-struct UnkEvent_lcc1790;
-void fn_7101156238(UnkFXComponent_lcc1790* self, UnkEvent_lcc1790* event);
+struct UnkFXComponent_ovb51;
+struct UnkFXMessage_ovb51;
+void fn_7101156238(UnkFXComponent_ovb51* self, UnkFXMessage_ovb51* msg);
 
 // A material slot's two colour sets.
 struct UnkMaterialSlots_lcc1790 {
@@ -122,52 +116,56 @@ static inline void ReadColour(const UnkMaterialSlots_lcc1790* slots, const UnkEv
     }
 }
 
+// A slot's key in the material table.
+struct UnkMaterialKey_lcc1790 {
+    u64 field_0x0;
+    CStrId part;  // 0x8
+    u32 index;    // 0x10
+    u32 field_0x14;
+
+    UnkMaterialKey_lcc1790(CStrId name, u32 i) : field_0x0(0), part(name), index(i), field_0x14(0) {}
+
+    operator const UnkKey&() const { return reinterpret_cast<const UnkKey&>(*this); }
+};
+
 void fn_7100cc1790(UnkEvent_lcc1790* self, UnkActorRef_lcc1790* ref) {
     UnkActor_lcc1790* actor = ref->actor;
     if (!actor)
         return;
     UnkTable_926874* table = actor->field_0x288;
     UnkFXComponent_lcc1790* fx = actor->field_0x280;
-    if (!table || !fx) {
-        if (fx)
-            fn_7101156238(fx, self);
-        return;
-    }
-    UnkMaterialPart_lcc1790* part = reinterpret_cast<UnkMaterialPart_lcc1790*>(
-        fn_7101152b90(reinterpret_cast<UnkWorld*>(fx), self->part.data->Key()));
-    if (!part)
-        return;
-
-    CColor4F target = NonNegative(CColor4F(self->colour.r * self->intensity, self->colour.g * self->intensity,
-                                           self->colour.b * self->intensity, self->colour.a));
-
-    if (self->slot.data->string.length) {
-        u32 index = -1;
-        if (!part->FindSlot(self->slot.data->Key(), &index))
+    if (fx && table) {
+        UnkMaterialPart_lcc1790* part = reinterpret_cast<UnkMaterialPart_lcc1790*>(
+            fn_7101152b90(reinterpret_cast<UnkWorld*>(fx), self->part.data->Key()));
+        if (!part)
             return;
-        UnkMaterialSlots_lcc1790* slots = part->Slot(index);
-        CColor4F current(0.0f, 0.0f, 0.0f, 1.0f);
-        ReadColour(slots, self, &current);
-        CStrId name = self->part;
-        UnkKey key = {0, name, index, 0};
-        u32 id = self->field_0x20;
-        base::math::UnkVector4D from = fn_7100030878(&current);
-        base::math::UnkVector4D to = fn_7100030878(&target);
-        fn_7100926874(table, key, id, from, to, self->field_0x24, 0, self->fTime);
+
+        CColor4F target = NonNegative(CColor4F(self->colour.r * self->intensity, self->colour.g * self->intensity,
+                                               self->colour.b * self->intensity, self->colour.a));
+
+        if (self->slot.data->string.length) {
+            u32 index = -1;
+            if (!part->FindSlot(self->slot.data->Key(), &index))
+                return;
+            UnkMaterialSlots_lcc1790* slots = part->Slot(index);
+            CColor4F current(0.0f, 0.0f, 0.0f, 1.0f);
+            ReadColour(slots, self, &current);
+            fn_7100926874(table, UnkMaterialKey_lcc1790(self->part, index), self->field_0x20,
+                          fn_7100030878(&current), fn_7100030878(&target), self->field_0x24, self->fTime, 0);
+            return;
+        }
+
+        for (u32 i = 0; i < part->SlotCount(); ++i) {
+            UnkMaterialSlots_lcc1790* slots = part->Slot(i);
+            if (!slots)
+                continue;
+            CColor4F current(0.0f, 0.0f, 0.0f, 1.0f);
+            ReadColour(slots, self, &current);
+            fn_7100926874(table, UnkMaterialKey_lcc1790(self->part, i), self->field_0x20,
+                          fn_7100030878(&current), fn_7100030878(&target), self->field_0x24, self->fTime, 0);
+        }
         return;
     }
-
-    for (u32 i = 0; i < part->SlotCount(); ++i) {
-        UnkMaterialSlots_lcc1790* slots = part->Slot(i);
-        if (!slots)
-            continue;
-        CColor4F current(0.0f, 0.0f, 0.0f, 1.0f);
-        ReadColour(slots, self, &current);
-        CStrId name = self->part;
-        UnkKey key = {0, name, i, 0};
-        u32 id = self->field_0x20;
-        base::math::UnkVector4D from = fn_7100030878(&current);
-        base::math::UnkVector4D to = fn_7100030878(&target);
-        fn_7100926874(table, key, id, from, to, self->field_0x24, 0, self->fTime);
-    }
+    if (fx)
+        fn_7101156238(reinterpret_cast<UnkFXComponent_ovb51*>(fx), reinterpret_cast<UnkFXMessage_ovb51*>(self));
 }

@@ -237,10 +237,10 @@ void fn_71009d6638(UnkRailCameraCtrl_l9d6638* self, f32 dt, bool reset) {
                 if (!same_camera && same_controller)
                     controller_a->vf_0x100(camera_a);
 
-                if (IsMetroid(camera_a))
-                    Step(static_cast<UnkMetroidCam_l9d6638*>(controller_a), dt, reset);
-                else
+                if (!IsMetroid(camera_a))
                     Place(controller_a, camera_a);
+                else
+                    Step(static_cast<UnkMetroidCam_l9d6638*>(controller_a), dt, reset);
                 self->from = controller_a->view;
                 if (same_camera || self->fraction <= 0.0f) {
                     self->dest_view = self->from;
@@ -251,10 +251,10 @@ void fn_71009d6638(UnkRailCameraCtrl_l9d6638* self, f32 dt, bool reset) {
                 }
                 if (same_controller)
                     controller_a->vf_0x100(camera_b);
-                if (IsMetroid(camera_b))
-                    Step(static_cast<UnkMetroidCam_l9d6638*>(controller_b), dt, reset);
-                else
+                if (!IsMetroid(camera_b))
                     Place(controller_b, camera_b);
+                else
+                    Step(static_cast<UnkMetroidCam_l9d6638*>(controller_b), dt, reset);
                 self->to = controller_b->view;
                 if (self->fraction >= 1.0f) {
                     self->dest_view = self->to;

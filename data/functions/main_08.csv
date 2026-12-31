@@ -1662,7 +1662,7 @@ address,size,name,name_source,subsystem,status
 0x710084eb44,264,CMissileBaseGun_CanFire,inferred,game?,O
 0x710084ec4c,1504,fn_710084ec4c,unknown,game?,O
 0x710084f22c,224,CMissileBaseGun_ConsumeOneAmmo,inferred,game?,O
-0x710084f30c,1004,fn_710084f30c,unknown,game?,U
+0x710084f30c,1004,fn_710084f30c,unknown,game?,O
 0x710084f6f8,100,fn_710084f6f8,unknown,game?,O
 0x710084f75c,12,fn_710084f75c,unknown,game?,O
 0x710084f768,96,fn_710084f768,unknown,game?,O
@@ -3394,7 +3394,7 @@ address,size,name,name_source,subsystem,status
 0x7100899c54,100,fn_7100899c54,unknown,game?,O
 0x7100899cb8,1272,fn_7100899cb8,unknown,game?,O
 0x710089a1b0,220,fn_710089a1b0,unknown,game?,O
-0x710089a28c,884,fn_710089a28c,unknown,game?,U
+0x710089a28c,884,fn_710089a28c,unknown,game?,O
 0x710089a600,448,fn_710089a600,unknown,game?,O
 0x710089a7c0,384,fn_710089a7c0,unknown,game?,O
 0x710089a940,332,fn_710089a940,unknown,game?,O

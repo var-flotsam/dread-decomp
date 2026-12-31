@@ -32,26 +32,29 @@ static inline void Sample(UnkLightCurve1* curve, f32 time) {
     }
 
     // The keys on both sides of `time`.
-    const UnkLightKey* previous = keys;
     u32 begin = 0;
     u32 end = last;
     const UnkLightKey* next = &keys[last];
-    while (begin != end) {
-        u32 middle = (end + begin) / 2;
-        const UnkLightKey* key = &keys[middle];
-        if (key->time > time) {
-            next = key;
-            end = middle;
-        } else {
-            previous = key;
-            begin = middle + 1;
-        }
+    const UnkLightKey* previous = keys;
+    if (begin != end) {
+        do {
+            u32 middle = (begin + end) / 2;
+            const UnkLightKey* key = &keys[middle];
+            if (key->time > time) {
+                next = key;
+                end = middle;
+            } else {
+                previous = key;
+                begin = middle + 1;
+            }
+        } while (begin != end);
     }
 
-    const f32 elapsed = time - previous->time;
-    const f32 t = elapsed / (next->time - previous->time);
-    curve->value =
-        UnkHermite(previous->value, next->value, previous->out_tangent, next->in_tangent, elapsed, t);
+    const UnkLightKey from = *previous;
+    const UnkLightKey to = *next;
+    const f32 elapsed = time - from.time;
+    const f32 t = elapsed / (to.time - from.time);
+    curve->value = UnkHermite(from.value, to.value, from.out_tangent, to.in_tangent, elapsed, t);
 }
 
 void fn_710019f4c4(UnkAnimatedLight* self, f32 time) {
