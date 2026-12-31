@@ -5,12 +5,6 @@ How Corpius fights in 2.1.0. The code calls it **Scorpius**. The marks (**proven
 folder are in `src/game/CScorpiusAIComponent/`, and `CScorpiusAIComponent_` is left out of their names. An attack's
 files are in `src/game/<its class>/`; "L68", "L69" and so on are `src/lifted/lifted_068.cpp`, `lifted_069.cpp`.
 
-The original review left six functions unresolved. The three drafts in `drafts/game/` were
-`fn_7100693a3c` (a stage's cutscene has ended), `fn_7100688810` (update of the moving gas), `fn_710068af10` (the spit's
-launch). The three unmatched functions in `src/` were `fn_71006927ec` (start of the component), `fn_7100696984` (which head
-movement is playing) and `fn_7100697834` (where the reach of an attack is measured from). The start function now
-matches. Its initial weak-point count is checked below.
-
 An action, collider or landmark named here is a string of the code (its static initialisers, L68 and L69) or hashes to
 the number there (CRC-64, `StringCrc64`, `src/base/global/fn_7100001570.cpp`).
 
@@ -62,8 +56,9 @@ All **proven** by the reflection (`data/reflection_types.csv`). What an attack l
 | Each update checks the next preset, if present (see Values) | proven | `fn_7101103aa8`, `fn_71010ffa3c` |
 | A positive threshold starts the stage at or below maximum HP minus that amount | proven | `fn_7100576a90` |
 | Stage 1 also ends when the weak point's count is used up and the boss isn't in a grab | proven | `fn_7100696f04`, `OnDamage_l696f04.cpp` |
-| The start stage is 0; `iInitialStage` 1 or 2 forces another | unresolved | `fn_71006927ec`, `fn_71006927ec.cpp` |
-| Entering `STAGE_2` or `STAGE_3` hands the stage's cutscene to the game's manager. Only if it isn't taken, the code goes on at once: title, and camouflage on (`STAGE_2`) or off (`STAGE_3`). After a cutscene the camouflage does the same (draft `fn_7100693a3c`: unresolved) | proven | `fn_7100693150`, `fn_7100693150.cpp` |
+| The start stage is 0. `iInitialStage` 1 or 2 then enters that stage at once, whatever its condition, if the boss's data has a preset for it | proven | `fn_71010f813c`, `fn_71010fe740`; `fn_71006927ec`, `fn_71006927ec.cpp`; `fn_71010ffb30`, `src/game/UnkTU2702/UnkTU2702_AI_ovb0144.cpp` |
+| Entering `STAGE_2` or `STAGE_3` hands the stage's cutscene to the game's manager. Only if it isn't taken, the code goes on at once: title, and camouflage on (`STAGE_2`) or off (`STAGE_3`) | proven | `fn_7100693150`, `fn_7100693150.cpp` |
+| When `STAGE_2`'s cutscene is over, the camouflage goes on. When `STAGE_3`'s is over, it goes off, and what the row below has for stage 2 follows here too: both to the second pair of landmarks, `maskregen-tail`, the two surfaces breakable. Neither moves anyone to `LM_ScorpiusAfterCutscene` | proven | `fn_7100693a3c`, `TimelineEnded_l693a3c.cpp`; it acts on state 2, which the cutscene manager sends as it drops the cutscene: `fn_7101197ae0`, `src/game/UnkTU2730/UnkTU2730_Lists_ovb0188.cpp` |
 | After the title both are moved to `LM_ScorpiusAfterCutscene` and `...Samus`; in stage 2 then to `LM_ScorpiusAfterDeactivateOCCutscene` and `...Samus`, with `maskregen-tail`, and `LE_ScorpiusMagnetLeft` and `Right` become breakable | proven | `fn_71006943c0`, `Cutscene_l6943c0.cpp` |
 
 ## Attacks
@@ -72,21 +67,24 @@ Which attack is asked for, and in what order, is the behavior tree's (`.bmtre`):
 `CAttack`'s own check, a long list set by data (cooldown, target in reach and seen, distances, time since a counter and
 more): **proven**, `fn_7100360b84`, `src/game/CAttack/CAttack_CanStartBase_l360b84.cpp`. "Reach" is `fn_7100686860`,
 `CScorpiusAttack_IsTargetInReach_l686860.cpp`: the boss hasn't passed the front limit of its walk, the way it faces, and
-the target is no farther beyond that limit than the attack's largest distance. The front and back limits come from the
-path's ends, `fFrontMaxDistance` and `fBackMaxDistance` (**unresolved**, not matched: `fn_7100697834`). "On the magnet"
-is Samus in movement state 13, the Spider Magnet's (`fn_71009e6434`, `src/lifted/lifted_09e.cpp`). "Caught" (+0x14cf9)
-is set when she is on the magnet at any update after a gas's charge, near or far, until the component's reset; "smash"
-is the flag +0x14cfa, which only the draft of the moving gas sets, so its meaning is **unresolved**.
+the target is no farther beyond that limit than the attack's largest distance. The front limit is `fFrontMaxDistance`
+short of the end of the path that the boss faces, the back limit `fBackMaxDistance` short of the other end, along x.
+They are worked out anew each time they are asked for (**proven**: `fn_7100697834`, `fn_7100697834.cpp`). "On the
+magnet" is Samus in movement state 13, the Spider Magnet's (`fn_71009e6434`, `src/lifted/lifted_09e.cpp`). "Caught"
+(+0x14cf9) is set when she is on the magnet at any update after a gas's charge, near or far, until the component's
+reset; "smash" is the flag +0x14cfa: the moving gas has got as far as its wall smash (**proven**: `fn_7100688810`, the
+only place found that sets it). Nothing was found that clears it again: the component's reset (`fn_7100691f88`) clears
+"caught" and leaves it.
 
 | Attack | Also needs | What it does, how it ends | Mark | Function, file |
 |---|---|---|---|---|
 | Whiplash | reach; Samus not on the magnet, who isn't hit there either | the action only | proven | `fn_710068c8b0`, `fn_710068c900`, L68 |
 | SpikeBallPrick | reach; on the magnet the action is `sMagnetAttackAnim`, and the distance to chase to is 750, not `fChaseCenterDistance` | the animation value "distance" follows Samus until the action's notification event. Then the first of the action's check events picks a count: with Samus farther than the last distance followed, 1, or in stage 2 0 or 1; else 1 or 2. Each later one takes 1 off, and the one after 0 sends the action to frame `fFrameToReleaseTail`, blend 0.06 | proven | `fn_710068b888`, `fn_710068b8c0`, `fn_710068bacc`, `fn_710068bc08`, `fn_710068bc58`, L68; `fn_710068bad4`, `CScorpiusSpikeBallPrickAttack_Update_ovb0125.cpp`; `fn_7100364734`, `src/lifted/lifted_036.cpp` |
-| PoisonousSpit | Samus in front of the back limit by more than the least distance (less when the boss is near that limit) and half the larger side of her collision box | the tail goes high (3) at once and stays, the head only if it is due to move. One projectile, thrown 45° up to land on her, at a speed of 100 to 7500 (draft) | proven; the throw unresolved (draft) | `fn_710068ae0c`, `CScorpiusPoisonousSpitAttack_Reach_ovb0114.cpp`; `fn_710067e048`, `src/game/CCharClassScorpiusAttack/CCharClassScorpiusAttack_Distance_ovb0125.cpp`; `fn_7100697680`, L69; `fn_710068af10` |
+| PoisonousSpit | Samus in front of the back limit by more than the least distance (less when the boss is near that limit) and half the larger side of her collision box | the tail goes high (3) at once and stays, the head only if it is due to move. One projectile, from the model's spit node, else from the boss's position, 45° up the way the boss faces ("The spit's throw") | proven | `fn_710068ae0c`, `CScorpiusPoisonousSpitAttack_Reach_ovb0114.cpp`; `fn_710067e048`, `src/game/CCharClassScorpiusAttack/CCharClassScorpiusAttack_Distance_ovb0125.cpp`; `fn_7100697680`, L69; `fn_710068af10`, `CScorpiusPoisonousSpitAttack_Spit_l68af10.cpp` |
 | DefensiveSpikeBallPrick | `CCharClassScorpiusAllowDefensiveAttacksTrack`; Samus in a floor slide (movement state 3) in a `FLOOR_SLIDE_TUNNEL` or `FLOOR_SLIDE_TUNNEL_ALT` collider | repairs the weak point ("Damage") and offers a counter ("Counters") | proven | `fn_7100686f64`, L68; `fn_71010dbc18`, `src/lifted/lifted_10d.cpp` |
 | TailSmash | the same track; Samus not straight ahead (cosine under 0.8); `CAttack`'s own check; and all three for longer than `fTimeRegenTailSlowMovement` + `fTimeRegenTailFastMovement` in all, while the weak point is broken and `CCharClassScorpiusRegeneratingMaskTrack` runs | the action; with Samus behind, that time starts again, as it does when the weak point breaks, after a stage's title and at the regeneration's end | proven | `fn_7100696088`, `Defend_l696088.cpp`; `fn_710069554c`; `fn_710068c284`, `CScorpiusTailSmashAttack_b38.cpp`; `fn_7100697ce0` |
 | PoisonousGas | not camouflaged, unless a gas has finished its charge before; Samus not caught, unless camouflaged and no smash; not twice in a row | At `fShockWaveLength` or nearer to the end of its path, the boss doesn't charge. Else it charges until it is, for at least `fMinChargingTime`, then `sAfterChargeAttackAnim`. From the event that lets the gas out ("Telegraphs") the picture grows by `fShockWaveLength` in each `fShockWaveTimeGrowing`, up to its fifty effects, 100 apart, though the hit stops growing. `fAttackTime` after the event, `attack_poisonousgas-end`, but not for the moving gas | proven | `fn_7100689b28`, `fn_7100689d84`, L68; `fn_7100689f80`, `CScorpiusPoisonousGasAttack_Update_l689f80.cpp`; `fn_710080f3c4`, `src/game/CScorpiusFXComponent/CScorpiusFXComponent_PlaceLine_l80f3c4.cpp` |
-| MovingPoisonousGas | Samus caught; not camouflaged, or smash; neither gas attack was the last one | Waits to be in range, waits `fTimeToMove`, moves until `fDistanceToStopMoving` from its end, waits `fTimeToSmash`, then smashes (draft). A hit in its last step, during `CCharClassScorpiusAllowAttackSuccessTrack`, leads to `attack_spikeballprickwallsuccess` | proven; the steps unresolved (draft) | `fn_7100688420`, `CScorpiusMovingPoisonousGasAttack_Check_b69a4.cpp`; `fn_7100688810`; `fn_7100688504`, `CScorpiusMovingPoisonousGasAttack_b38.cpp` |
+| MovingPoisonousGas | Samus caught; not camouflaged, or smash; neither gas attack was the last one | 0: until the end of the path it faces is `fShockWaveLength` (the plain gas's) or nearer; then the attack's own action. 1: until its clock is at `fTimeToMove`; then `attack_movingpoisonousgas-init`. 2: the gas is moved along on each update, until that end is `fDistanceToStopMoving` or nearer; then `attack_poisonousgas-loop`, and the clock is 0. 3: for `fTimeToSmash`; then `attack_spikeballprickwall`. 4: "smash" is set. The clock starts with the attack, and again when the plain gas's charge is over. A hit in the last step, during `CCharClassScorpiusAllowAttackSuccessTrack`, leads to `attack_spikeballprickwallsuccess` | proven | `fn_7100688420`, `CScorpiusMovingPoisonousGasAttack_Check_b69a4.cpp`; `fn_7100688810`, `fn_7100688810.cpp`; `fn_7100688c18`, `CScorpiusMovingPoisonousGasAttack_PathEndDistanceSq_l688c18.cpp`; `fn_7100688504`, `CScorpiusMovingPoisonousGasAttack_b38.cpp` |
 | DraggedBallPrick | reach; Samus not on the magnet | the action only | proven | `fn_7100687dc0`, L68 |
 
 **Order in stage 2** (**proven**: `fn_7100696258`, `Prioritize_l696258.cpp`): the base's order, but if the base lists
@@ -94,6 +92,25 @@ it, gas goes first once one attack has started. After a gas has finished its cha
 three have started, gas included, with Samus not caught; with her caught, the moving gas goes first from three on, while
 not camouflaged and before a smash. Neither directly after the plain gas, nor the moving gas after itself. The two
 defences aren't counted (`fn_7100697ce0`), and the count goes back to 0 at `STAGE_3`'s cutscene (`fn_7100698608`, L69).
+
+### The spit's throw
+
+The throw doesn't choose a speed: it chooses the **gravity** (**proven**: `fn_710068af10`). The spit leaves at
+`fSpeed` of its own movement data, 45° up, and gets the gravity that bends this path through the aim:
+
+```
+gravity = fSpeed² × (|dx| − dy) / dx²,   but at least 100 and at most 7500
+```
+
+- **dx, dy** go from where it starts to the aim: Samus's position, or, off the magnet, a point lower by the value at
+  +0x60 of her component at +0x228 (`fn_7100d7b7a8`, `src/lifted/lifted_0d7.cpp`).
+- **At the two limits** the path no longer goes through the aim. An aim at 45° or more above the start always gives
+  100.
+- **That it is gravity:** +0x108 is what `fn_7100ac4184` (`src/lifted/lifted_0ac.cpp`) gives as gravity, with
+  `fGravity` only when it is negative, and `fn_7100ac41e0` (`src/game/CProjectileMovement/fn_7100ac41e0.cpp`) takes it
+  from the upward velocity. The speed in `fn_7100ac64cc` (`CProjectileMovement_Velocity.cpp` beside it) is `fSpeed`
+  (`fn_7100ac3970`) times +0x7c, which starts at 1 (`fn_7100ac3184`). All **proven**.
+- `fSpeed` is 0 by **default**; the spit's own is in the data (**unresolved**).
 
 ### Height of head and tail
 
@@ -178,9 +195,9 @@ type is `EForceOpticCamouflageMode`: every frame, `fn_710069554c` calls the firs
 
 | The camouflage | When | Mark | Function, file |
 |---|---|---|---|
-| on | entering `STAGE_2`, with no cutscene | proven | `fn_7100693150` |
+| on | entering `STAGE_2`: at once with no cutscene, else when it is over | proven | `fn_7100693150`; `fn_7100693a3c` |
 | on again | in stage 2, when an attack other than the two defences starts, or the mask is hit outside a grab, if the limit below is met. For a hit also: it doesn't come with the flag +0x28, any Corpius attack running has `CCharClassAttackCanBeAbortedTrack` (the moving gas must also be farther than `fDistanceToStopMoving` + 400 from its end), and the moving gas isn't running, or smash | proven | `fn_7100697ce0`; `fn_7100696f04`; `fn_71006869e8`, `src/clones/clones_02.cpp`; `fn_7100688d1c`, L68 |
-| off | at the start (unresolved, `fn_71006927ec`); entering `STAGE_3`, with no cutscene; when `maskbreak_turn` ends on the track `Tail` during `CCharClassScorpiusRegeneratingMaskTrack`, but only if `maskregen-tail_taillayer` could then be started on that track | proven | `fn_7100693150`; `fn_710068d050`, `CScorpiusRegereratingMaskAction_Event_l68d050.cpp` |
+| off | at the start; entering `STAGE_3`, at once with no cutscene, else when it is over; when `maskbreak_turn` ends on the track `Tail` during `CCharClassScorpiusRegeneratingMaskTrack`, but only if `maskregen-tail_taillayer` could then be started on that track | proven | `fn_71006927ec`; `fn_7100693150`; `fn_7100693a3c`; `fn_710068d050`, `CScorpiusRegereratingMaskAction_Event_l68d050.cpp` |
 
 **The limit** is on the boss's life left (`fCurrentLife`), by how often the tail defence has started (**proven**, in
 both functions). After 1: 1900 or less, or 750 or less if the last grab did more than 250 damage. After 2: only with 400
