@@ -1,6 +1,6 @@
 // From unit 2567 of tools/tu_map.py (0x7100eb695c-0x7100ebf278, no reflected class): the mesh of a
 // dashed line along a path (the minimap's marker paths, src/game/CMinimapData.cpp, draw with it).
-// Each dash is a quad across the path's direction, or with `flags` bit 0 an arrow (a quad and a
+// Each dash is a quad across the path's direction, or with `arrows` an arrow (a quad and a
 // tip), its vertices at the given depth; the mesh keeps the path's bounds grown by half the width.
 // Holds fn_7100ebda30 and fn_7100ebc7f0 (a segment as a quad).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -43,27 +43,36 @@ static inline void Assign(CVector2D* out, const UnkMinimapPathPoint& point) {
 }
 
 // Appends a vertex (the vertex array's out-of-line PushBack).
-
 static inline void Push(UnkDashMesh* mesh, const UnkMeshVertex& v) {
     fn_7100149810(&mesh->vertices, &v);
+}
+
+// The point `h` against `n` from `p`, at depth `z`.
+static inline UnkMeshVertex Below(const UnkVec2Result& n, f32 h, const CVector2D& p, f32 z) {
+    f32 ox = h * n.x;
+    f32 oy = h * n.y;
+    return UnkMeshVertex(p.x - ox, p.y - oy, z);
+}
+
+// The point `h` along `n` from `p`, at depth `z`.
+static inline UnkMeshVertex Above(const UnkVec2Result& n, f32 h, const CVector2D& p, f32 z) {
+    f32 ox = h * n.x;
+    f32 oy = h * n.y;
+    return UnkMeshVertex(ox + p.x, oy + p.y, z);
 }
 
 // Fills `mesh` with the dashes of `path`: `dash` long with `gap` between them, `width` wide, at
 // depth `z`. A dash shorter than 0.3 of `dash` (where a segment ends) is skipped; an arrow's tip
 // adds a third of the width to the distance covered.
-// NON_MATCHING(minor): block placement and register allocation only. The original falls through
-// into the arrow branch and the quad one is placed after it (a bool third parameter gives that
-// order; the callers declare it u32 and only bit 0 is tested either way), so the inlined index
-// pushes are laid out differently; gap is kept in s9/s13 and 0.5 is materialized before the
-// reserves.
-void fn_7100ebda30(void* path_, void* mesh_, u32 flags, f32 width, f32 dash, f32 gap, f32 z) {
+// NON_MATCHING(minor): registers only: x20 and x21 (the path and the capacities) are swapped.
+void fn_7100ebda30(void* path_, void* mesh_, f32 width, bool arrows, f32 dash, f32 gap, f32 z) {
     UnkDashPath* path = static_cast<UnkDashPath*>(path_);
     UnkDashMesh* mesh = static_cast<UnkDashMesh*>(mesh_);
     f32 total = fn_7101059514(path);
     s32 n = (s32)(total / (dash + gap));
     mesh->vertices.Reserve(n * 4);
-    mesh->indices.Reserve(n * 6);
     f32 half = width * 0.5f;
+    mesh->indices.Reserve(n * 6);
     f32 shortest = dash * 0.3f;
     f32 tip = width * 0.33333334f;
     f32 t = 0.0f;
@@ -94,15 +103,15 @@ void fn_7100ebda30(void* path_, void* mesh_, u32 flags, f32 width, f32 dash, f32
             }
             UnkVec2Result normal = fn_7100125e78(&seg);
             u16 base = (u16)mesh->vertices.count;
-            if (flags & 1) {
+            if (arrows) {
                 f32 ax = tip * dx;
                 f32 ay = tip * dy;
-                Push(mesh, UnkMeshVertex(seg.start.x - half * normal.x, seg.start.y - half * normal.y, z));
-                Push(mesh, UnkMeshVertex(seg.end.x - half * normal.x, seg.end.y - half * normal.y, z));
+                Push(mesh, Below(normal, half, seg.start, z));
+                Push(mesh, Below(normal, half, seg.end, z));
                 Push(mesh, UnkMeshVertex(ax + seg.start.x, ay + seg.start.y, z));
                 Push(mesh, UnkMeshVertex(ax + seg.end.x, ay + seg.end.y, z));
-                Push(mesh, UnkMeshVertex(half * normal.x + seg.start.x, half * normal.y + seg.start.y, z));
-                Push(mesh, UnkMeshVertex(half * normal.x + seg.end.x, half * normal.y + seg.end.y, z));
+                Push(mesh, Above(normal, half, seg.start, z));
+                Push(mesh, Above(normal, half, seg.end, z));
                 mesh->indices.PushBack(base);
                 mesh->indices.PushBack(base + 1);
                 mesh->indices.PushBack(base + 3);
@@ -117,10 +126,10 @@ void fn_7100ebda30(void* path_, void* mesh_, u32 flags, f32 width, f32 dash, f32
                 len = tip + len;
                 mesh->indices.PushBack(base + 4);
             } else {
-                Push(mesh, UnkMeshVertex(seg.start.x - half * normal.x, seg.start.y - half * normal.y, z));
-                Push(mesh, UnkMeshVertex(half * normal.x + seg.start.x, half * normal.y + seg.start.y, z));
-                Push(mesh, UnkMeshVertex(seg.end.x - half * normal.x, seg.end.y - half * normal.y, z));
-                Push(mesh, UnkMeshVertex(half * normal.x + seg.end.x, half * normal.y + seg.end.y, z));
+                Push(mesh, Below(normal, half, seg.start, z));
+                Push(mesh, Above(normal, half, seg.start, z));
+                Push(mesh, Below(normal, half, seg.end, z));
+                Push(mesh, Above(normal, half, seg.end, z));
                 mesh->indices.PushBack(base);
                 mesh->indices.PushBack(base + 3);
                 mesh->indices.PushBack(base + 1);
@@ -135,10 +144,14 @@ void fn_7100ebda30(void* path_, void* mesh_, u32 flags, f32 width, f32 dash, f32
     CVector2D box[2];
     fn_710007b430(&box[0], &bounds[0]);
     fn_710007b430(&box[1], &bounds[1]);
-    mesh->min_x = box[0].x - half;
-    mesh->min_y = box[0].y - half;
-    mesh->max_x = half + box[1].x;
-    mesh->max_y = half + box[1].y;
+    f32 min_x = box[0].x - half;
+    f32 min_y = box[0].y - half;
+    f32 max_x = box[1].x + half;
+    f32 max_y = box[1].y + half;
+    mesh->min_x = min_x;
+    mesh->min_y = min_y;
+    mesh->max_x = max_x;
+    mesh->max_y = max_y;
 }
 
 // ---- fn_7100ebc7f0: a segment as a quad ----
