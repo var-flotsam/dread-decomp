@@ -1,11 +1,11 @@
 # E.M.M.I.: senses and states
 
-How an E.M.M.I. notices the player, what it does then and how it gives up, from the code of 2.1.0. The marks
-(**proven**, **default**, **unresolved**) are defined in [`README.md`](README.md). Lengths are game units, times are
+How an E.M.M.I. notices the player, what it does then and how it gives up, in 2.1.0. The marks
+(**proven**, **default**, **observed**, **unresolved**) are defined in [`README.md`](README.md). Lengths are game units, times are
 seconds. "811" is `src/game/UnkTU811/`, with `UnkTU811_` left out of its file names; "818" the same for
 `src/game/UnkTU818/`; "Emmy" is `src/game/CEmmyAIComponent/`; "bt" is `src/game/behaviortree/`; "L054" and so on are
 `src/lifted/lifted_054.cpp`. An offset such as +0x27720 is in the AI component unless a row says otherwise, "cfg" is a
-field of `CEmmyConfiguration` and "tunable" one of `CTunableEmmyAIComponent`. Every number given for a field is its
+field of `CEmmyConfiguration` and "tunable" one of `CTunableEmmyAIComponent`. Unless marked observed, each field value is its
 **default**; each E.M.M.I. has its own configuration, and the data files may replace all of it.
 
 Code this page touches that isn't proved, so what rests on it is marked unresolved: the drafts `fn_7100513898` (chase),
@@ -75,6 +75,12 @@ which state is in the data (**unresolved**).
 Each update turns the text into a number (+0x29efc: 0 empty, 1 `PATROL`, 2 `SEARCHING`, 3 `CHASE`, 4
 `PATROL_SEARCHING`) after the tree has run (**proven**: `fn_710054b5f4`, 811 `SyncState_l54b5f4.cpp`).
 
+The Proto AI's `sBehaviorTreePath` in its actor definition (`.bmsad`) selects `emmy.bmtre` (**observed, data**, 2.1.0).
+In that tree, find the parallel node with `CEmmyPatrolSearchingAction`. Its sibling `CStringEqualsCondition`
+compares blackboard `sState` with raw text `PATROL_SEARCHING` (**observed, data**, 2.1.0). The check reads the
+state (`CStringEqualsCondition_CheckBlackboardValueEqualsRawValue`, bt `CStringEqualsCondition/CStringEqualsCondition_Check_A2_b72.cpp`).
+The tree's only occurrence of that text is this comparison. No initiating write was found there.
+
 ## Sight
 
 | What | Mark | Function, file |
@@ -110,12 +116,48 @@ touches a circle around the E.M.M.I. Walls don't matter. Only patrol and search 
 | the first three for Sanc; for Forest | 15000 with tunable `bWaveInfiniteDetectionRadius` (true); with `bIceInfiniteDetectionRadius` (false) | proven | `fn_7100540dd0`; `fn_71005001f4`, L050; `fn_71004f2f34`, L04f |
 | all four in phase 2 | 15000 | proven | `fn_7100540dd0` |
 
+Here the first Artaria E.M.M.I. means the damaged 01P (Proto). The intact 02SM (Cave) has a separate
+configuration. For Proto, check the 2.1.0 tunables (`.btunda`) under `hashTunables`, `Emmy|CTunableEmmyProtoAIComponent`,
+then `rConfig`. The following Proto settings match their defaults.
+`fn_7100540dd0` (811 `RefreshLights_l540dd0.cpp`) selects the ranges. These are settings in game units,
+not measured detection distances. Proto starts or resets in `CHASE` (`fn_71004faea8`). The chase circle
+retains a target. It does not test hearing. The first-chase override for Cave below is separate.
+Which of these hearing settings is ever effective for Proto in play remains **unresolved**.
+
+- **Observed (data)**, central vision cone radius (`fPhase1PerceptionCentralVisionConeRadius`) 800 game units.
+- **Observed (data)**, patrol hearing radius (`fPhase1PerceptionPatrolRangeRadius`) 900 game units.
+- **Observed (data)**, patrol search hearing radius (`fPhase1PerceptionPatrolSearchRangeRadius`) 1000 game units.
+- **Observed (data)**, search hearing radius (`fPhase1PerceptionSearchRangeRadius`) 2000 game units.
+- **Observed (data)**, chase retention radius (`fPhase1PerceptionChaseRangeRadius`) 3000 game units.
+- **Observed (data)**, `bPerceptionPhase1Search2InfiniteRadius` true.
+
+For Cave, repeat the same 2.1.0 lookup under `Emmy|CTunableEmmyCaveAIComponent` → `rConfig`.
+These three settings differ from Proto. The state and override tests in `fn_7100540dd0` still apply.
+
+- **Observed (data)**, patrol search hearing radius (`fPhase1PerceptionPatrolSearchRangeRadius`) 900 game units.
+- **Observed (data)**, chase retention radius (`fPhase1PerceptionChaseRangeRadius`) 2000 game units.
+- **Observed (data)**, `bPerceptionPhase1Search2InfiniteRadius` false.
+
 | What counts as noise | Cloaked too | Mark | Function, file |
 |---|---|---|---|
 | speed above 0.1 as Samus, above 50 as the Morph Ball, in any direction. Jumping, landing and sliding have no test of their own | no | proven; that the second actor is the ball rests on `fn_7100df3984` | `fn_710054a798` |
 | a `CCharClassMakingNoiseTrack` on the player's animation; which have one: data | no | proven | `fn_710054a798` |
 | a `CCharClassMeleeTrack`; a shot in this update, as Samus | yes | proven | `fn_710092b604`; `fn_710054aae8`, both called by it |
 | charging the beam; a power bomb, for tunable `fPowerBombMinTimeToStartCharge` 0.1; the multi lock-on, for `fMinChargeTime` 0.5 | yes | proven | `fn_710083eb28`, `fn_7100300cf4`, called by it |
+
+Follow the external action-set references in the 2.1.0 player actor definition (`samus.bmsad`).
+For these observations use only the base set (`samus.bmsas`), the empty prefix and the exact action name.
+Check both the main track list and every named child's track list for type `CCharClassMakingNoiseTrack` (`fn_7100b89854`,
+`src/game/CAction/CAction_Read_lb89854.cpp`; hearing test `fn_710054a798`). A missing track leaves the speed
+and shot tests above intact. Both positive results below are on the main list.
+No named child had this track in the six actions checked. Which variant plays for a given input is **unresolved**.
+
+- Running (`run`), **observed (data)** no.
+- Landing (`fallend`), **observed (data)** no.
+- Sliding (`floorslide`), **observed (data)** no.
+- Shooting (`relaxshotfire`), **observed (data)** no.
+- The transition `run2mb`, **observed (data)** yes.
+- The turn `relaxshotturn`, **observed (data)** yes.
 
 - **In the circle but silent: nothing is recorded.** Entering and leaving the circle only sends an event to the game
   manager (**proven**: `fn_710054a798`, `fn_710054d16c`).
@@ -245,7 +287,7 @@ Only in code; each also has its own configuration. All **proven**; slots from th
 ## Unresolved
 
 - What starts `PATROL_SEARCHING`; the patrol's route (draft `fn_71005554a0`).
-- Which animations carry the noise, stop-and-search, ignore and cone tracks, and the values each E.M.M.I. ships with.
+- Which other animations carry the noise, stop-and-search, ignore and cone tracks, and the values each E.M.M.I. ships with.
 - What sets +0x14be0, a time during which a player in a tunnel is forgotten: no code that raises it was found.
 
 ## Check
