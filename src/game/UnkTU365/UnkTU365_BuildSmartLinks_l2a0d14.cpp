@@ -1,5 +1,5 @@
 // navmesh::CNavMeshGenerator's unit (tools/tu_map.py unit 365): for every spawn point with a wpNavigableShape, makes
-// the per-cell link lists of the smart-link rules its class names (one list a mesh cell, per spawn point's name),
+// the per-cell link lists of the first smart-link rules its class names (one list a mesh cell, per spawn point's name),
 // then runs the link builder over the given cells, or over every cell when none is given.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>

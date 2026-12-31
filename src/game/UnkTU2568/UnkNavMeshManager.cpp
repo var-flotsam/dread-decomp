@@ -1,7 +1,7 @@
 // The navmesh manager's unit (game/UnkNavMeshManager.h): fn_7100ebfd4c finds the side of a cell a
 // position touches and records it in the result; fn_7100ebfa7c follows a sweep from its start over the
-// current mesh to the first side that stops it (from the start's cell, and from the cells across the
-// crossable edges it runs along, keeping the closer of the results); fn_7100ebf278 is the
+// current mesh to the first side that stops it (from the start's cell, and from the cell across the
+// first crossable edge it runs along, if any, keeping the closer of the two results); fn_7100ebf278 is the
 // manager's constructor.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkParallelFind.h"
@@ -163,7 +163,7 @@ void* fn_7100ec13cc(UnkNavMeshManager* self, const base::global::CStrId* name) {
     return slot != &r->values[r->count] ? slot->second : nullptr;
 }
 
-// The result record as this function fills it (the placeholder Result of fn_7100ebfa7c.cpp).
+// The result record as this function fills it (the placeholder Result of this file).
 struct UnkNavHit_bfd4c {
     u16 cell;
     u8 side;

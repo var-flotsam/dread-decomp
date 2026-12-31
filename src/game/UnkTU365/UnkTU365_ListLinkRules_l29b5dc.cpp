@@ -1,6 +1,6 @@
 // navmesh::CNavMeshGenerator's unit (tools/tu_map.py unit 365): gathers the actor definitions of the
-// spawn points that have a wpNavigableShape, then registers, per name of a spawn point's actor, the ids of
-// the dynamic smart-link rules their AI components name.
+// spawn points that have a wpNavigableShape, then registers, per name of a spawn point's actor, the id of
+// the first dynamic smart-link rules their AI components name.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
@@ -208,7 +208,7 @@ void fn_710029b5dc(UnkNoArg, UnkNavLinkRules_l29b5dc* out) {
 
     fn_71002191a4(g_unk_7101d47300, 1);
 
-    // The rules each definition's AI component links, per name of the spawn point's actor.
+    // The first rules each definition's AI component links, per name of the spawn point's actor.
     for (UnkActorEntry_l28a764* slot : *fn_71011267fc()) {
         auto* actor = reinterpret_cast<UnkActor_71002a0d14*>(slot ? slot->actor : nullptr);
         if (!actor || !HasBreakableTarget_l29b5dc(actor))

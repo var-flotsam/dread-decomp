@@ -6,8 +6,8 @@ Lengths are game units, times are seconds. "2577" is `src/game/UnkTU2577/`, with
 names; "Mgr" is `src/game/UnkTU2577/UnkTU2577_SubAreaMgr_ovb0189.cpp`; "CSAM" is `src/game/CSubAreaManager.cpp`; "CBC"
 is `src/game/CCameraBoundaryCtrl/`; "L0ee" and so on are `src/lifted/lifted_0ee.cpp`.
 
-Two functions this page needs aren't proved, so what rests on them is marked unresolved: `fn_710027563c` (reads
-`.bmsnav`), in `src/`, and `fn_7100116de0` (a point in one polygon), a draft.
+One function this page needs isn't proved, so what rests on it is marked unresolved: `fn_7100116de0` (a point in one
+polygon), a draft.
 
 ## In short
 
@@ -89,7 +89,7 @@ All **proven** there unless the row says otherwise.
 | 3 | script, then Lua `Scenario.SetCurrentScenario` | `<path>.lua` | neither that call nor step 13 is made |
 | 4 | level collision; only in the modes INGAME, EDITOR, VIEWER, MAINMENU | `<path>.bmscd` | the reader returns no colliders (`fn_7100860830`, `src/game/CCollisionComponent/CCollisionComponent_LoadRecords_l860830.cpp`); no level collider is active then (`fn_71011a224c`, `src/game/CScenario.cpp`) |
 | 5 | environment, sound and music presets (`fn_7100d8d154`, `src/base/reflection/reflection_Load_ld8d154.cpp`) | `<path>.brev`, `.bres`, `.brem` | each is skipped unless the path registry knows it (`fn_7100f9bf8c`, `fn_7100f947b0`, `fn_7100f89450`) |
-| 6 | navigation mesh (`fn_71011a21ec`, L11a) | `<path>.bmsnav` | unresolved (`fn_710027563c`) |
+| 6 | navigation mesh (`fn_71011a21ec`, L11a) | `<path>.bmsnav`; without it the mesh stays empty, see [`navmesh.md`](navmesh.md) | proven (`fn_710027563c`) |
 | 7 | the layers and their actors (`fn_71011a2190`, `src/game/CScenario.cpp`) | `<path>.brfld` | nothing is read, and the load goes on (`fn_7101062398`, `src/game/UnkObjectFileRead.cpp`) |
 | 8 | the manager is reset again, then camera collision (`CSubAreaManager_LoadScenarioCollision`, CSAM), then a new empty group | `<path>.bmscc` | there are no collision objects, and the names in the setups find none (`fn_7100ee2ebc`, CSAM) |
 | 9 | setups and character groups, then the entries (`fn_7100ee400c`, 2577 `BuildAreas_lee400c.cpp`) | `<path>.brsa` | skipped unless the path registry knows it; without a "Default" setup no entry is built |
@@ -255,7 +255,7 @@ row says so.
 ## Unresolved
 
 - How a point on the edge of a polygon counts (draft `fn_7100116de0`).
-- What a missing `.bmsnav` does (`fn_710027563c`), and what sets the height at +0x274 of the camera's controller.
+- What sets the height at +0x274 of the camera's controller.
 - What switches on the `..._ORPHANS_Default` groups, and which kind of change the game's scripts choose first.
 
 ## Check

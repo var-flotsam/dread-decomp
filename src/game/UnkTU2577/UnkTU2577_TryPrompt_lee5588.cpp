@@ -1,6 +1,6 @@
 // CSubAreaManager's unit (tools/tu_map.py unit 2577): with bKillPlayerOutsideScenario, calls slot 0x180 of the
 // player's life component. The game must be in its INGAME mode with no animated or free camera, and the player free;
-// a player in a cell of the navigation mesh is let off by several tests, one in no cell isn't. The cell is kept.
+// a player in a cell of the navigation mesh is also let off by tests on that cell, which is kept with the call.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"

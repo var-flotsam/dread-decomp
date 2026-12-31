@@ -1,6 +1,6 @@
 // CNavMeshItemStage's unit: a stage goes on. Adds its owner's name to the stage's items, which closes their cells,
-// then has the manager's groups track the stage's path records and count up the edges that lead into those cells
-// (undone by fn_71009c6220).
+// then has the manager's groups track the stage's path records and, but for stage 0, count up the edges that lead into
+// those cells (undone by fn_71009c6220).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
