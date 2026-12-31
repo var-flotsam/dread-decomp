@@ -56,12 +56,13 @@ static inline bool SweepSegment(const UnkSweep2D* sweep, const UnkSegment2D* seg
     const CVector2D delta = sweep->delta;
     const CVector2D edge = seg->start - seg->end;
     CVector2D normal{edge.y, -edge.x};
-    f32 denom = -Dot(delta, normal);
-    if (!(denom > kSlop))
-        return false;
-
+    f32 dot = Dot(delta, normal);
     const CVector2D start = sweep->start;
     const CVector2D toStart = start - seg->end;
+    if (!(dot < -kSlop))
+        return false;
+    f32 denom = -dot;
+
     f32 distance = Dot(toStart, normal);
     if (!(distance >= 0.0f))
         return false;
@@ -103,12 +104,12 @@ inline void UnkCopyContact_710012ce70(UnkContact2D* to, const UnkContact2D& from
 }
 
 // The moving point against each edge of a closed outline: the earliest crossing within the step.
-static inline bool SweepOutline(const UnkSweep2D* sweep, const CVector2D* corners, s32 count, UnkContact2D* out) {
+static inline bool SweepOutline(const UnkSweep2D* sweep, const CVector2D* corners, u64 count, UnkContact2D* out) {
     UnkContact2D best = {};
     best.SetParam(FLT_MAX);
-    for (s32 i = 0; i < count; i++) {
-        const s32 next = i + 1;
-        const UnkSegment2D edge(corners[i], corners[next == count ? 0 : next]);
+    const CVector2D* corner = corners;
+    for (u64 i = 0; i < count; ++i, ++corner) {
+        const UnkSegment2D edge(*corner, corners[i + 1 == count ? 0 : static_cast<u32>(i + 1)]);
         UnkContact2D hit = {};
         if (SweepSegment(sweep, &edge, &hit) && hit.param < best.param)
             UnkCopyContact_710012ce70(&best, hit);
@@ -141,7 +142,7 @@ bool fn_710012ce70(const UnkBox2D* box, const UnkVec2Result& step, const UnkSegm
         return false;
     {
         CVector2D facing;
-        if (!SweepOutline(&sweep, corners, count, &hit))
+        if (!SweepOutline(&sweep, corners, static_cast<u32>(count), &hit))
             return false;
         // Only the segment's front stops the box.
         const UnkVec2Result normal = fn_7100125e78(seg);
@@ -188,11 +189,13 @@ bool fn_710012ce70(const UnkBox2D* box, const UnkVec2Result& step, const UnkSegm
             const CVector2D& corner = Above(start.y, end.y) ? seg->end : seg->start;
             out->SetPoint(ClampTo(corner.x, moved_box.x0, moved_box.x1), corner.y);
         } else {
-            f32 half_height = height * 0.5f;
-            f32 half_width = width * 0.5f;
-            f32 dx = hit.normal_b.x > 0.0f ? -half_width : half_width;
-            f32 dy = hit.normal_b.y > 0.0f ? -half_height : half_height;
-            out->SetPoint(dx + hit.point.x, dy + hit.point.y);
+            const f32 half_height = height * 0.5f;
+            const f32 half_width = width * 0.5f;
+            const f32 neg_half_width = -half_width;
+            const f32 neg_half_height = -half_height;
+            const CVector2D point{hit.point.x, hit.point.y};
+            out->SetPoint((hit.normal_b.x > 0.0f ? neg_half_width : half_width) + point.x,
+                          (hit.normal_b.y > 0.0f ? neg_half_height : half_height) + point.y);
         }
     }
     out->SetParam(hit.param);

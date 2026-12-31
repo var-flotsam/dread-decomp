@@ -5,6 +5,7 @@
 #include <nn/os.h>
 #include <nn/os/os_Event.h>
 #include <nn/os/os_TickTypes.h>
+#include <stdint.h>
 
 #include "types.h"
 
@@ -17,7 +18,7 @@ public:
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual s32 vf_0x18(u32 id, UnkJob_0x40* job);
+    virtual s64 vf_0x18(u32 id, UnkJob_0x40* job);
 
     bool running;
     u8 field_0x9;
@@ -33,6 +34,7 @@ public:
     u8 pad_0x468[0x628 - 0x468];
     nn::os::EventType startEvent;
 };
+static_assert(__builtin_offsetof(UnkJobWorker, jobIds) == 0x10, "");
 static_assert(__builtin_offsetof(UnkJobWorker, jobsDone) == 0x450, "");
 static_assert(__builtin_offsetof(UnkJobWorker, startEvent) == 0x628, "");
 
@@ -52,21 +54,22 @@ static inline s64 DivideByMillion(s64 x) {
     return (h >> 18) + static_cast<s64>(static_cast<u64>(x) >> 63);
 }
 
+// CLEANUP(steering): integer address for jobIds: the original keeps the array's address in a register of its own
 void fn_710002d0d8(UnkJobWorker* self) {
     nn::os::WaitEvent(&self->startEvent);
     while (self->running) {
         nn::os::Tick start = nn::os::GetSystemTick();
 
+        u32 id = 0;
         s32 i = 0;
         s32 result = 0;
-        u32 id = 0;
-        UnkJob_0x40* job = self->jobs;
-        for (; i < self->jobCount; i++, job++) {
+        const u32* ids = reinterpret_cast<const u32*>(reinterpret_cast<uintptr_t>(self) + 0x10);
+        for (; i < self->jobCount; i++) {
             if (result != 0 || g_unk_7101d55004) {
                 break;
             }
-            id = self->jobIds[i];
-            result = self->vf_0x18(id, job);
+            id = ids[i];
+            result = static_cast<s32>(self->vf_0x18(id, &self->jobs[i]));
         }
         self->lastResult = result;
         self->lastJobId = id;

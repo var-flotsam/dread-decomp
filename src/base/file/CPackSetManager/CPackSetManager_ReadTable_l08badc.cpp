@@ -6,6 +6,7 @@
 
 #include "base/UnkResPathVec.h"
 #include "base/global/CFilePathStrId.h"
+#include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU67.h"
@@ -50,18 +51,6 @@ bool fn_71000812ac(UnkTableReader* reader, char* out, s64 size);
 // Sets up the map's storage: `buckets` buckets and a pool of `nodes` nodes.
 void fn_710008c020(char* map, u32 buckets, u32 nodes);
 
-// A pack set: its name and the indices of its paths.
-struct UnkPathSetNode {
-    CFilePathStrId key;
-    CRntVector<u32> indices;  // 0x8
-    UnkPathSetNode* next;     // 0x30
-    UnkPathSetNode* prev;     // 0x38
-    UnkPathSetNode* chain;    // 0x40
-
-    explicit UnkPathSetNode(const CFilePathStrId& name) : key(name), indices(3), next(nullptr), prev(nullptr), chain(nullptr) {}
-};
-static_assert(sizeof(UnkPathSetNode) == 0x48, "UnkPathSetNode layout");
-
 // The path array: PushBack with its growth out of line (fn_7100018450).
 struct UnkPathList_l08badc : UnkResPathVec {
     void Append(const CFilePathStrId& path) {
@@ -78,40 +67,32 @@ struct UnkPathList_l08badc : UnkResPathVec {
     }
 };
 
-struct UnkPathSetTable {
-    base::IAllocator* allocator;  // 0x0
-    u32 flags;                      // 0x8
-    u32 count;                      // 0xc
-    UnkPathSetNode** buckets;       // 0x10
-    u32 bucket_count;               // 0x18
-    u32 bucket_capacity;            // 0x1c
-    u8 pad_0x20[0x18];
-    UnkPathSetNode* tail;  // 0x38
-    UnkPathSetNode* head;  // 0x40
+using UnkPathSets = base::global::CRntDictionary<CFilePathStrId, CRntVector<u32>>;
+
+struct UnkPathSetTable : UnkPathSets {
     u8 pad_0x48[0x40];
     UnkPathList_l08badc paths;  // 0x88
 
-    // Adds a node for `name` at the front of its bucket and the end of the node list.
-    UnkPathSetNode* Insert(const CFilePathStrId& name) {
-        UnkPathSetNode** bucket = nullptr;
-        if (bucket_count) {
-            u32 index = name.Hash() % bucket_capacity;
-            bucket = &buckets[index];
+    // Adds an empty list under `key`.
+    TNode* Add(const CFilePathStrId& key) {
+        TNode** bucket = nullptr;
+        if (buckets.count != 0) {
+            u32 index = key.Hash() % buckets.capacity;
+            bucket = buckets.data + index;
         }
-        UnkPathSetNode* chain = *bucket;
-        void* memory = allocator->Allocate(sizeof(UnkPathSetNode), 8, flags);
-        if (memory)
-            new (memory) UnkPathSetNode(name);
-        UnkPathSetNode* node = static_cast<UnkPathSetNode*>(memory);
-        node->chain = chain;
+        TNode* old = *bucket;
+        auto* node = static_cast<TNode*>(allocator->Allocate(sizeof(TNode), 8, flags));
+        if (node)
+            new (node) TNode{key, CRntVector<u32>(3), nullptr, nullptr, nullptr};
+        node->bucket_next = old;
         *bucket = node;
-        if (!head) {
-            head = node;
-        } else if (tail) {
-            node->prev = tail;
-            tail->next = node;
+        if (!first)
+            first = node;
+        else if (last) {
+            node->Prev() = last;
+            last->Next() = node;
         }
-        tail = node;
+        last = node;
         ++count;
         return node;
     }
@@ -137,8 +118,7 @@ struct UnkPathSetTable {
     }
 };
 
-bool fn_710008badc(void* base_object, UnkOpenedFile* opened) {
-    UnkPathSetTable* self = static_cast<UnkPathSetTable*>(base_object);
+bool fn_710008badc(UnkPathSetTable* self, UnkOpenedFile* opened) {
     UnkPackSetTableFile* file = reinterpret_cast<UnkPackSetTableFile*>(opened);
     UnkTableReader reader;
     reader.file = file;
@@ -156,13 +136,13 @@ bool fn_710008badc(void* base_object, UnkOpenedFile* opened) {
         CFilePathStrId set_name(name, true);
         s32 path_count;
         reader.ReadS32(path_count);
-        UnkPathSetNode* node = self->Insert(set_name);
-        node->indices.Reserve(path_count);
+        UnkPathSets::TNode* node = self->Add(set_name);
+        node->value.Reserve(path_count);
         for (s32 j = 0; ok && j < path_count; ++j) {
             ok = reader.ReadS32(length) && fn_71000812ac(&reader, name, length);
             name[length] = '\0';
             CFilePathStrId path(name, true);
-            node->indices.PushBack(self->FindOrAddPath(path));
+            node->value.PushBack(self->FindOrAddPath(path));
         }
     }
     return ok;

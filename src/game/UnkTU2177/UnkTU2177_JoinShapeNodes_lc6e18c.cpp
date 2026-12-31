@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/UnkNoArg.h"
 #include "base/math/CVector.h"
 #include "base/math/Matrix44.h"
 #include "game/UnkPool_0x48.h"
@@ -115,7 +116,7 @@ static inline bool JoinFrom(UnkNodeList_lc6e18c* nodes, u32 start, u32 first, u3
     return false;
 }
 
-bool fn_7100c6e18c(void* self, UnkStruct_0x48* slot, u32 start, UnkNodeList_lc6e18c* nodes) {
+bool fn_7100c6e18c(UnkNoArg, UnkStruct_0x48* slot, u32 start, UnkNodeList_lc6e18c* nodes) {
     u32 count = nodes->count;
     CVector2D point;
     fn_710007b430(&point, &nodes->At(start).place.pos);

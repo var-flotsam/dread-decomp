@@ -194,8 +194,8 @@ static inline bool CanHit_l628c0c(UnkObsydomithonAttack_l628c0c* self, UnkObsydo
         return true;
     if (IsNear_l628c0c(self, target))
         return false;
-    if (ai && !(GetAngle_l628c0c(ai, &angle) && fn_7100629600(reinterpret_cast<UnkObsydomithonAttack_l629600*>(self), angle)))
-        return false;
+    if (ai)
+        return GetAngle_l628c0c(ai, &angle) && fn_7100629600(reinterpret_cast<UnkObsydomithonAttack_l629600*>(self), angle);
     return true;
 }
 
@@ -232,6 +232,7 @@ inline UnkRotatedShapeDesc_a48fe0 BoxAround_l628c0c(const CVector3D& center, con
     return desc;
 }
 
+// CLEANUP(steering): double negation, else arm: `valid` keeps the second test of `target` that the original has
 bool fn_7100628c0c(UnkObsydomithonAttack_l628c0c* self, void* arg, u32 mode) {
     bool ok = fn_7100360b84(reinterpret_cast<CAttack*>(self), arg, mode);
     UnkObsydomithonAI_l628c0c* ai = AsObsydomithonAI_l628c0c(self->owner->field_0x240);
@@ -244,11 +245,9 @@ bool fn_7100628c0c(UnkObsydomithonAttack_l628c0c* self, void* arg, u32 mode) {
     UnkGameManagerSub_0x608* world = g_unk_7101d47310->field_0x608;
     if (!world)
         return ok;
-    const bool ready = ai && ok;
-    if (!target || !ready)
-        return ok;
     UnkTree* tree = static_cast<UnkTree*>(world->field_0x820);
-    if (!tree)
+    const bool ready = target && ok && ai;
+    if (!ready || !tree)
         return ok;
     UnkSweepBox_l628c0c& sweep = ai->sweep;
     UnkOffsetList_l628c0c offsets = sweep.offsets;
@@ -262,32 +261,34 @@ bool fn_7100628c0c(UnkObsydomithonAttack_l628c0c* self, void* arg, u32 mode) {
         const CVector3D position = Position_l628c0c(target);
         fn_710007b430(&to, &position);
     }
+    bool found = false;
     for (UnkOffset_l628c0c* it = offsets.begin(); it != offsets.end(); ++it) {
         UnkOffset_l628c0c offset = *it;
         f32 angle = -1.0f;
-        if (!CObsydomithonAIComponent_GetAngleToTargetWithOffset(reinterpret_cast<UnkObsydomithonAI_b69a4*>(ai),
-                                                                reinterpret_cast<const UnkVec2_b69a4*>(&offset), &angle))
-            continue;
-
-        const u32 index = static_cast<s32>(__builtin_roundf(angle));
-        Matrix44 pose;
-        base::math::CopyMatrix(&pose, g_unk_7101a1a680);
-        auto* animation = static_cast<UnkAnimFlagsHolder_b47a3*>(self->owner->field_0x220);
-        GetPose_l628c0c(self, animation, index, pose);
-        CVector3D center;
-        // The box lies half its width past the reach, along the pose's x axis.
-        center.x = 0.0f;
-        center.y = 0.0f;
-        center.z = 0.0f;
-        const f32 reach = sweep.width * 0.5f + fn_710062c8c8(ai);
-        center = CVector3D{pose.m[0], pose.m[4], pose.m[8]} * reach + center;
-        UnkRotatedShapeDesc_a48fe0 desc = BoxAround_l628c0c(center, sweep);
-        UnkHitBox_l628c0c box(&pose, &desc);
-        if (QueryCollisionTreeForTransformedShapeOverlaps(tree, 0x20, reinterpret_cast<UnkShape*>(&box),
-                                                          reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680), nullptr, 0)) {
-            sweep.offset = offset;
-            return true;
+        if (CObsydomithonAIComponent_GetAngleToTargetWithOffset(reinterpret_cast<UnkObsydomithonAI_b69a4*>(ai),
+                                                                reinterpret_cast<const UnkVec2_b69a4*>(&offset), &angle)) {
+            const u32 index = static_cast<s32>(__builtin_roundf(angle));
+            Matrix44 pose;
+            base::math::CopyMatrix(&pose, g_unk_7101a1a680);
+            auto* animation = static_cast<UnkAnimFlagsHolder_b47a3*>(self->owner->field_0x220);
+            GetPose_l628c0c(self, animation, index, pose);
+            CVector3D center;
+            // The box lies half its width past the reach, along the pose's x axis.
+            center.x = 0.0f;
+            center.y = 0.0f;
+            center.z = 0.0f;
+            const f32 reach = sweep.width * 0.5f + fn_710062c8c8(ai);
+            center = CVector3D{pose.m[0], pose.m[4], pose.m[8]} * reach + center;
+            UnkRotatedShapeDesc_a48fe0 desc = BoxAround_l628c0c(center, sweep);
+            UnkHitBox_l628c0c box(&pose, &desc);
+            if (QueryCollisionTreeForTransformedShapeOverlaps(tree, 0x20, reinterpret_cast<UnkShape*>(&box),
+                                                              reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680), nullptr, 0)) {
+                sweep.offset = offset;
+                found = true;
+            }
         }
+        if (found)
+            break;
     }
-    return false;
+    return found;
 }

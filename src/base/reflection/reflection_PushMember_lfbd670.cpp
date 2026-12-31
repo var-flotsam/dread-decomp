@@ -268,8 +268,10 @@ int fn_7100fbd670(lua_State* L, UnkTypedPair_ovb0016* value, CStrId* name) {
             if (index_end == name->Text() + name->data->String().length) {
                 UnkOwnedValue_lfbd670 position = {
                     Convert(fn_7100010e58(), UnkTypedRef{fn_7100010e58(), &index}, collection->m_key)};
-                element = position.value.type ? FindElement_lfbd670(actual, obj, UnkValueRef_lfbd670(position.value))
-                                        : ElementAt_lfbd670(actual, obj, index);
+                if (position.value.type)
+                    element = FindElement_lfbd670(actual, obj, UnkValueRef_lfbd670(position.value));
+                else
+                    element = ElementAt_lfbd670(actual, obj, index);
             }
         }
         if (element.type && element.ptr) {

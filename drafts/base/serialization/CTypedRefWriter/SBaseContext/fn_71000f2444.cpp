@@ -121,9 +121,18 @@ typedef UnkPointerRef_l0f2444 (*UnkMakeObject_l0f2444)(const CType* type, u32 fl
 
 // Where a reflected value's data is, with its type: inline when it fits in 8 bytes, else through `data`.
 static inline UnkPointerRef_l0f2444 RefTo(UnkReflValue& value) {
+    if (!value.type)
+        return {static_cast<const CType*>(nullptr), nullptr};
     if (value.by_reference == 1 || value.type->m_size > 8)
         return {value.type, value.data};
     return {value.type, &value};
+}
+
+// `type` as a pointer type, or null when it is none.
+static inline const CPointerType* AsPointerType(const CType* type) {
+    if (!base::reflection::IsPointerType(type))
+        return nullptr;
+    return static_cast<const CPointerType*>(type);
 }
 
 // The object that the pointer `ref` names points to; empty when `ref` is not of the type `pointer`.
@@ -175,9 +184,8 @@ s32 fn_71000f2444(UnkReadTarget* target, const CType* pointer_type, const CType*
         UnkPointerRef_l0f2444 value = RefTo(context->value);
         UnkPointerRef_l0f2444 object = value;
         const CType* current = value.Type();
-        bool is_pointer = base::reflection::IsPointerType(current);
-        while (type != current && is_pointer && current) {
-            auto* pointer = static_cast<const CPointerType*>(current);
+        const CPointerType* pointer = AsPointerType(current);
+        while (type != current && pointer) {
             UnkPointerRef_l0f2444 pointee = PointeeOf(pointer, object.Dynamic());
             if (create && !(pointee.Type() == type && pointee.IsValid())) {
                 if (type->m_flags & 1) {
@@ -190,17 +198,20 @@ s32 fn_71000f2444(UnkReadTarget* target, const CType* pointer_type, const CType*
                     pointee = PointeeOf(pointer, value);
                 }
             }
-            if (!pointee.IsValid())
+            const UnkPointerRef_l0f2444 next = pointee;
+            if (!next.IsValid())
                 break;
-            object = pointee;
+            object = next;
             current = pointer->m_pointee;
-            is_pointer = base::reflection::IsPointerType(current);
+            pointer = AsPointerType(current);
         }
-        if (object.type && object.ptr) {
+        if (object.type) {
             UnkReflValue* child_value = &child->value;
-            fn_71000a1c60(child_value);
-            fn_71000a18d4(child_value, object.Type(), object.ptr, true);
-            return 1;
+            if (object.ptr) {
+                fn_71000a1c60(child_value);
+                fn_71000a18d4(child_value, object.Type(), object.ptr, true);
+                return 1;
+            }
         }
     }
     SetCount(self, self->count - 1);

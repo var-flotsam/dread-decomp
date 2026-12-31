@@ -10,23 +10,6 @@
 
 using base::math::Vector3;
 
-// Turns a negated axis (4 to 6) into its positive one; true when it was negated.
-static inline bool UnsignAxis_l077ce8(s32& axis) {
-    switch (axis) {
-    case 5:
-        axis = 2;
-        return true;
-    case 6:
-        axis = 3;
-        return true;
-    case 4:
-        axis = 1;
-        return true;
-    default:
-        return false;
-    }
-}
-
 static inline void SetIdentity(base::math::Matrix44& mat) {
     f32* m = mat.m;
     for (int i = 0; i < 16; i++) m[i] = 0.0f;
@@ -34,6 +17,12 @@ static inline void SetIdentity(base::math::Matrix44& mat) {
     m[10] = 1.0f;
     m[5] = 1.0f;
     m[0] = 1.0f;
+}
+
+static inline void SetNegated_l077ce8(Vector3& out, const Vector3& v) {
+    out.x = -v.x;
+    out.y = -v.y;
+    out.z = -v.z;
 }
 
 void fn_7100077ce8(base::math::Matrix44* out, const Vector3* from, const Vector3* to, s32 aimAxis, s32 upAxis) {
@@ -44,9 +33,44 @@ void fn_7100077ce8(base::math::Matrix44* out, const Vector3* from, const Vector3
         SetIdentity(*out);
         return;
     }
-    bool aimNegated = UnsignAxis_l077ce8(aimAxis);
+    // Each negated axis (4 to 6) becomes its positive one.
+    bool aimNegated;
+    switch (aimAxis) {
+    case 4:
+        aimAxis = 1;
+        aimNegated = true;
+        break;
+    case 5:
+        aimAxis = 2;
+        aimNegated = true;
+        break;
+    case 6:
+        aimAxis = 3;
+        aimNegated = true;
+        break;
+    default:
+        aimNegated = false;
+        break;
+    }
     dir = Vector3(dir.x / length, dir.y / length, dir.z / length);
-    bool upNegated = UnsignAxis_l077ce8(upAxis);
+    bool upNegated;
+    switch (upAxis) {
+    case 4:
+        upAxis = 1;
+        upNegated = true;
+        break;
+    case 5:
+        upAxis = 2;
+        upNegated = true;
+        break;
+    case 6:
+        upAxis = 3;
+        upNegated = true;
+        break;
+    default:
+        upNegated = false;
+        break;
+    }
 
     Vector3 side = Cross(dir, Vector3(0.0f, 1.0f, 0.0f));
     Vector3 up = Cross(dir, side);
@@ -71,10 +95,10 @@ void fn_7100077ce8(base::math::Matrix44* out, const Vector3* from, const Vector3
         } else if (upAxis == 2) {
             axisX = dir;
             axisZ = up;
-            axisY = -side;
+            SetNegated_l077ce8(axisY, side);
         } else {
             axisX = dir;
-            axisY = -side;
+            SetNegated_l077ce8(axisY, side);
             axisZ = up;
         }
         break;
@@ -82,7 +106,7 @@ void fn_7100077ce8(base::math::Matrix44* out, const Vector3* from, const Vector3
         axisZ = dir;
         if (upAxis == 3) {
             axisY = up;
-            axisX = -side;
+            SetNegated_l077ce8(axisX, side);
         } else {
             axisX = up;
             axisY = side;
@@ -92,29 +116,28 @@ void fn_7100077ce8(base::math::Matrix44* out, const Vector3* from, const Vector3
         axisY = dir;
         if (upAxis == 1) {
             axisX = up;
-            axisZ = -side;
+            SetNegated_l077ce8(axisZ, side);
         } else {
             axisZ = up;
             axisX = side;
         }
         break;
     default:
-        axisX = Vector3(0.0f, 0.0f, 0.0f);
-        axisY = Vector3(0.0f, 0.0f, 0.0f);
-        axisZ = Vector3(0.0f, 0.0f, 0.0f);
+        axisX = axisY = axisZ = Vector3(0.0f, 0.0f, 0.0f);
         break;
     }
 
     Vector3 x = Normalized(axisX);
     Vector3 z = Normalized(axisZ);
     Vector3 y = Normalized(axisY);
+    Vector3 negZ = -z;
     out->m[0] = x.x;
-    out->m[1] = y.x;
-    out->m[2] = -z.x;
     out->m[4] = x.y;
-    out->m[5] = y.y;
-    out->m[6] = -z.y;
     out->m[8] = x.z;
+    out->m[1] = y.x;
+    out->m[5] = y.y;
     out->m[9] = y.z;
-    out->m[10] = -z.z;
+    out->m[2] = negZ.x;
+    out->m[6] = negZ.y;
+    out->m[10] = negZ.z;
 }

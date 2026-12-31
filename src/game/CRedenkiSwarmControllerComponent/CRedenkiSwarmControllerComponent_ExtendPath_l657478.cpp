@@ -19,6 +19,7 @@ struct UnkPathPoint_l4e1d14;
 struct UnkRedenkiPath_ovb0084;
 struct UnkRedenkiSwarm;
 struct UnkRedenkiSwarm_ovb0084;
+struct UnkTunedSwarm_l657a04;
 
 extern s32 g_unk_7101a5aeec;
 extern f32 g_unk_7101a5aef4;
@@ -87,8 +88,8 @@ struct UnkPathSwarm_l657478 {
 };
 
 // Leads the path to the target without a sharp turn.
-bool fn_7100657a04(UnkPathSwarm_l657478* self, UnkPath_l657478* path, const CVector3D* target, f32 radius, f32 limit,
-                   bool* blocked, bool flag);
+bool fn_7100657a04(UnkTunedSwarm_l657a04* self, UnkRedenkiPath_ovb0084* path, const CVector3D* target, f32 radius,
+                   f32 limit, bool* blocked, bool flag);
 
 inline f32 StepDistance_l657478(const UnkVec3Result& a, const CVector3D& b) {
     return fabsf(a.x - b.x) + fabsf(a.y - b.y) + fabsf(a.z - b.z);
@@ -152,7 +153,8 @@ bool fn_7100657478(UnkRedenkiSwarm* swarm, void* a, void* b, u32 mode, void* d, 
             return false;
         break;
     case 1:
-        if (!fn_7100657a04(self, path, target, radius, limit, blocked, flag))
+        if (!fn_7100657a04(reinterpret_cast<UnkTunedSwarm_l657a04*>(self),
+                           reinterpret_cast<UnkRedenkiPath_ovb0084*>(path), target, radius, limit, blocked, flag))
             return false;
         break;
     case 2: {

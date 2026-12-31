@@ -81,12 +81,10 @@ static inline f32 RandomRange(f32 lo, f32 hi) {
     return (f32)((rand() & 0x7fff) * (1.0 / 32767.0)) * (hi - lo) + lo;
 }
 
-// Whether `d` lies inside the window; a bound that is not positive is not checked.
-static inline bool InsideWindow(f32 d, f32 max, f32 min) {
-    bool check_min = min > 0;
-    bool check_max = max > 0;
-    bool below_max = !(check_max && d >= max);
-    bool above_min = !(check_min && d <= min);
+// Whether `d` lies inside the window; a bound whose check is off is not checked.
+static inline bool InsideWindow(f32 d, f32 min, f32 max, bool check_min, bool check_max) {
+    bool below_max = !check_max || !(d >= max);
+    bool above_min = !check_min || !(d <= min);
     return below_max && above_min;
 }
 
@@ -123,52 +121,65 @@ bool fn_7101105304(UnkEventSelf_b0143* event_self, CStrId* id, f32 chance, bool 
                    bool require_dead, f32 max_dx, f32 min_dx, f32 max_dy, f32 min_dy, f32 max_path_dx,
                    f32 min_path_dx, u32 min_counter, u32 max_counter, bool check_boss) {
     UnkSelf_l105304* self = reinterpret_cast<UnkSelf_l105304*>(event_self);
-    if (!(chance > 0) || id->data == &g_string_pool->empty)
+    if (id->data == &g_string_pool->empty || !(chance > 0))
         return false;
     s32 lo = min_counter;
     s32 hi = max_counter;
-    if ((lo >= 0 && self->counter < lo) || (hi >= 0 && self->counter > hi))
-        return false;
-
-    bool ok = RandomRange(0.0f, 1.0f) < chance;
-    if (ok) {
-        UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
-        if (target) {
-            UnkOwner_l105304* other = reinterpret_cast<UnkOwner_l105304*>(target);
-            if (check_side)
-                ok = FacesTarget_l105304(self->owner, other);
-            if (ok && require_alive) {
-                void* life = target->field_0x1b8;
-                if (life && fn_7101161088(life))
-                    ok = false;
-            }
-            if (ok && require_dead) {
-                void* life = target->field_0x1b8;
-                if (life && !fn_7101161088(life))
-                    ok = false;
-            }
-            // A bound that is not positive is not checked.
-            if (ok && (max_dx > 0 || min_dx > 0)) {
-                f32 d = __builtin_fabsf(other->X() - self->owner->X());
-                if (!InsideWindow(d, max_dx, min_dx))
-                    ok = false;
-            }
-            if (ok && (max_dy > 0 || min_dy > 0)) {
-                f32 d = other->Y() - self->owner->Y();
-                if (!InsideWindow(d, max_dy, min_dy))
-                    ok = false;
-            }
-            if (ok && check_boss) {
-                base::reflection::ReflectedObject* obj = reinterpret_cast<base::reflection::ReflectedObject*>(self);
-                if (fn_710009d50c(obj->refl_GetDynamicClass(), fn_71003ab524()) && !self->boss_ready)
-                    ok = false;
-            }
-            if (ok && (max_path_dx > 0 || min_path_dx > 0)) {
-                f32 x;
-                if (FacedPathX_l105304(self, &x)) {
-                    f32 d = __builtin_fabsf(x - self->owner->X());
-                    if (!InsideWindow(d, max_path_dx, min_path_dx))
+    bool ok = false;
+    if ((lo < 0 || self->counter >= lo) && (hi < 0 || self->counter <= hi)) {
+        f32 roll = RandomRange(0.0f, 1.0f);
+        ok = roll < chance;
+        if (ok) {
+            UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
+            if (target) {
+                UnkOwner_l105304* other = reinterpret_cast<UnkOwner_l105304*>(target);
+                if (check_side)
+                    ok = FacesTarget_l105304(self->owner, other);
+                if (ok && require_alive) {
+                    void* life = target->field_0x1b8;
+                    if (life && fn_7101161088(life))
                         ok = false;
+                }
+                if (ok && require_dead) {
+                    void* life = target->field_0x1b8;
+                    if (life && !fn_7101161088(life))
+                        ok = false;
+                }
+                // A bound that is not positive is not checked.
+                if (ok) {
+                    bool check_max = max_dx > 0;
+                    bool check_min = min_dx > 0;
+                    if (check_max || check_min) {
+                        f32 d = __builtin_fabsf(other->X() - self->owner->X());
+                        if (!InsideWindow(d, min_dx, max_dx, check_min, check_max))
+                            ok = false;
+                    }
+                }
+                if (ok) {
+                    bool check_min = min_dy > 0;
+                    bool check_max = max_dy > 0;
+                    if (check_max || check_min) {
+                        f32 d = other->Y() - self->owner->Y();
+                        if (!InsideWindow(d, min_dy, max_dy, check_min, check_max))
+                            ok = false;
+                    }
+                }
+                if (ok && check_boss) {
+                    base::reflection::ReflectedObject* obj = reinterpret_cast<base::reflection::ReflectedObject*>(self);
+                    if (fn_710009d50c(obj->refl_GetDynamicClass(), fn_71003ab524()) && !self->boss_ready)
+                        ok = false;
+                }
+                if (ok) {
+                    bool check_max = max_path_dx > 0;
+                    bool check_min = min_path_dx > 0;
+                    if (check_max || check_min) {
+                        f32 x;
+                        if (FacedPathX_l105304(self, &x)) {
+                            f32 d = __builtin_fabsf(x - self->owner->X());
+                            if (!InsideWindow(d, min_path_dx, max_path_dx, check_min, check_max))
+                                ok = false;
+                        }
+                    }
                 }
             }
         }

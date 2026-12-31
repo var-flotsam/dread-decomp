@@ -48,8 +48,8 @@ struct UnkGunComponent_l83a608 {
 };
 static_assert(__builtin_offsetof(UnkGunComponent_l83a608, alt) == 0x118, "layout");
 
-struct UnkGun_ovb0091;
-void fn_710083a034(UnkGun_ovb0091* self, bool flag, bool now);
+struct UnkGun_l83a034;
+void fn_710083a034(UnkGun_l83a034* self, bool on, bool flag);
 
 // The front slot of the first of some weapon groups, made first when that group grows on access and is empty.
 // The groups are seen here as vectors of plain pointers, whatever they point to.
@@ -74,7 +74,7 @@ void fn_710083a608(UnkGunComponent_l83a608* self) {
     bool was_current = false;
     if (best && front != *best) {
         if (self->alt && !self->alt->field_0x1871)
-            fn_710083a034(reinterpret_cast<UnkGun_ovb0091*>(self), false, false);
+            fn_710083a034(reinterpret_cast<UnkGun_l83a034*>(self), false, false);
         was_current = front == self->alt;
         if (was_current)
             self->ReleaseCurrent(self->alt, false);

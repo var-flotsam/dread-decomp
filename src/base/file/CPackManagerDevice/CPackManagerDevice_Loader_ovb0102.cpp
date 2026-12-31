@@ -53,7 +53,8 @@ struct UnkPackSetManager {
 };
 
 // Reads the pack set table from an opened file (the base object's).
-bool fn_710008badc(void* base_object, UnkOpenedFile* file);
+struct UnkPathSetTable;
+bool fn_710008badc(UnkPathSetTable* self, UnkOpenedFile* opened);
 
 // Opens the pack set table at `path` through the pack manager's device and reads it; a failed open
 // other than status 1 is reported to the registry.
@@ -64,7 +65,7 @@ bool fn_7100089c1c(UnkFileDevice* self, const CFilePathStrId& path) {
     bool ok = false;
     if (status != 1) {
         if (status == 0) {
-            ok = fn_710008badc(self->base_0x8, file);
+            ok = fn_710008badc(static_cast<UnkPathSetTable*>(static_cast<void*>(self->base_0x8)), file);
         } else {
             UnkRegistry_0x70* reg = g_unk_7101d4b5a0;
             if (!reg) {

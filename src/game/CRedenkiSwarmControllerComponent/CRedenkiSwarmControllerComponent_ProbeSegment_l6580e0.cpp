@@ -4,6 +4,9 @@
 // fn_7100656f3c, here because the compiler needs fn_71006580e0's body to see that it only reads the two points,
 // extends the swarm's path from its last point along a direction: it sweeps a sphere (fn_71006580e0) and slides along
 // what it hits, until the distance is used up, the path is full, the sweep is stuck or the hit faces back.
+// fn_7100657a04, here for the same reason, leads a path on to a target without a sharp turn: it takes the route's
+// points while each turns no more than the tuned angle, else adds a point turned by that angle and looks for a
+// route from there, until the distance is used up.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
@@ -11,14 +14,17 @@
 #include "base/math/CVector.h"
 #include "base/math/Vector3.h"
 #include "game/CAbilityMultiLockon.h"
+#include "game/CFlockingSwarmControllerComponent.h"
 #include "game/SLogicPathNode.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkOffsetScratch_b65a4.h"
 #include "game/UnkRedenkiPath_ovb0084.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU365.h"
 #include "game/UnkVec3Result.h"
 #include "game/logic/collision/UnkBvhTree.h"
 #include "game/logic/collision/UnkShapeQuery_d56604.h"
+#include "reflected/CCharClassRedenkiSwarmControllerComponent.h"
 #include "types.h"
 
 static inline UnkShapeTester_A5_b68* Tester_l6580e0() {
@@ -147,6 +153,7 @@ bool fn_71006580e0(UnkRedenkiSwarm_l6580e0* self, const Vec2* from, const Vec2* 
     return true;
 }
 
+using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
 
@@ -259,4 +266,122 @@ void fn_7100656f3c(UnkDaivoSwarm_b0012* self, UnkSwarmPath_b0012* swarm_path, co
         if (path->Count() >= 51)
             return;
     }
+}
+
+// The swarm's tuning, as fn_7100657a04 reads it.
+struct UnkTunedSwarm_l657a04 {
+    u8 pad_0x0[0x560];
+    const CCharClassRedenkiSwarmControllerComponent* tuning;  // 0x560
+};
+
+Vector3 RotateVec3AboutZ(const Vector3& v, f32 angle);
+
+inline f32 Length_l657a04(const Vector3& v) {
+    return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
+}
+inline f32 Distance_l657a04(const Vector3& a, const Vector3& b) {
+    return Length_l657a04(a - b);
+}
+inline Vector3 Normalized_l657a04(const Vector3& v) {
+    return v * (1.0f / (Length_l657a04(v) + 0.0001f));
+}
+
+// The angle between two directions.
+inline f32 Angle_l657a04(const Vector3& a, const Vector3& b) {
+    f32 cosine = Dot_l656f3c(a, b) / (Length_l657a04(a) * Length_l657a04(b));
+    if (cosine >= 1.0f)
+        return 0.0f;
+    if (cosine <= -1.0f)
+        return 3.1415927f;
+    return acosf(cosine);
+}
+
+static inline f32 Sign_l657a04(f32 v) { return (v > 0.0f) - (v < 0.0f); }
+
+static inline const CVector3D* AsVector_l657a04(const Vector3& v) { return reinterpret_cast<const CVector3D*>(&v); }
+
+static inline void AddPoint_l657a04(UnkRedenkiPath_ovb0084* path, const Vector3& point) {
+    fn_71010592b0(reinterpret_cast<UnkMinimapPath_CMinimapData*>(path), AsVector_l657a04(point));
+}
+
+static inline bool FindRoute_l657a04(UnkTunedSwarm_l657a04* self, CVector2D* from, CVector2D* to,
+                                     UnkOffsetScratch_b65a4* scratch, bool flag) {
+    return fn_710073cbe4(reinterpret_cast<UnkRedenkiSwarm_ovb0084*>(self), from, to,
+                         reinterpret_cast<UnkRedenkiScratch_ovb0084*>(scratch), flag);
+}
+
+bool fn_7100657a04(UnkTunedSwarm_l657a04* self, UnkRedenkiPath_ovb0084* path, const CVector3D* target, f32 radius,
+                   f32 limit, bool* blocked, bool flag) {
+    const u32 count = path->Count();
+    if (count < 2)
+        return false;
+    Vector3 last = *path->Point(count - 1)->Position();
+    Vector3 way = last - *path->Point(count - 2)->Position();
+
+    bool again = true;
+    UnkOffsetScratch_b65a4 scratch;
+    bool found;
+    {
+        CVector2D from;
+        fn_710007b430(&from, AsVector_l657a04(last));
+        CVector2D to;
+        fn_710007b430(&to, target);
+        found = FindRoute_l657a04(self, &from, &to, &scratch, flag);
+    }
+    if (!found)
+        return false;
+
+    // The route as the search fills it.
+    UnkRedenkiPath_ovb0084* route = reinterpret_cast<UnkRedenkiPath_ovb0084*>(scratch.data + 0x10);
+    f32 distance = self->tuning->fDistToEndRecovery;
+    for (u32 i = 1; i < route->Count(); ++i) {
+        const Vector3 to = *route->Point(i)->Position();
+        const Vector3 from = *route->Point(i - 1)->Position();
+        distance += Distance_l657a04(to, from);
+    }
+
+    while (again) {
+        again = false;
+        for (u32 i = 1; i < route->Count(); ++i) {
+            Vector3 point = *route->Point(i)->Position();
+            const Vector3 start = *route->Point(i - 1)->Position();
+            const Vector3 step = point - start;
+            if (Angle_l657a04(step, way) > self->tuning->field_0x4bc) {
+                // Too sharp: turn only as far as allowed, and go on from there.
+                Vector3 turned;
+                turned = RotateVec3AboutZ(way, self->tuning->field_0x4bc * Sign_l657a04(step.y * way.x - step.x * way.y));
+                turned = Normalized_l657a04(turned);
+                f32 length = self->tuning->fMinDistForAngleLimit;
+                point = start + turned * length;
+                const Vector3 reach = turned * radius;
+                UnkSweepHit_l656f3c hit;
+                if (Sweep_l656f3c(reinterpret_cast<UnkDaivoSwarm_b0012*>(self), start, point + reach, radius, limit,
+                                  &hit)) {
+                    if (length * hit.field_0x24 < radius) {
+                        *blocked = true;
+                        return true;
+                    }
+                    point = hit.position - reach;
+                    length = Distance_l657a04(point, start);
+                }
+                AddPoint_l657a04(path, point);
+                last = point;
+                distance -= length;
+                way = turned;
+                CVector2D from;
+                fn_710007b430(&from, AsVector_l657a04(last));
+                CVector2D to;
+                fn_710007b430(&to, target);
+                again = FindRoute_l657a04(self, &from, &to, &scratch, false);
+                if (!again)
+                    return false;
+                again &= distance > 0.0f;
+                break;
+            }
+            AddPoint_l657a04(path, point);
+            distance -= Length_l657a04(step);
+            way = step;
+        }
+    }
+    return true;
 }

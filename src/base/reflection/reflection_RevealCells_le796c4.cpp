@@ -3,15 +3,11 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
+#include "game/UnkGfxFrameSource.h"
 #include "game/UnkMinimapRect.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2565.h"
 #include "types.h"
-
-struct UnkGfxFrameSource {
-    u8 unk_0x0[0x2c];
-    f32 field_0x2c;
-};
 
 struct UnkMapShapeBox {
     f32 min_x, min_y, min_z;
@@ -46,24 +42,24 @@ struct UnkMapNearBox {
     UnkMapVec2 reach;
 
     explicit UnkMapNearBox(const UnkMinimapRect& box) {
-        const UnkMapVec2 min = {box.min_x, box.min_y};
-        const UnkMapVec2 max = {box.max_x, box.max_y};
-        hasWidth = !(max.x <= min.x);
-        hasHeight = !(max.y <= min.y);
-        center.x = (min.x + max.x) * 0.5f;
-        center.y = (min.y + max.y) * 0.5f;
-        reach.x = (max.x - min.x) * 0.5f + 50.0f;
-        reach.y = (max.y - min.y) * 0.5f + 50.0f;
+        const f32 left = box.min_x;
+        const f32 right = box.max_x;
+        hasWidth = !(right <= left);
+        center.x = (left + right) * 0.5f;
+        reach.x = (right - left) * 0.5f + 50.0f;
+        const f32 bottom = box.min_y;
+        const f32 top = box.max_y;
+        hasHeight = !(top <= bottom);
+        center.y = (bottom + top) * 0.5f;
+        reach.y = (top - bottom) * 0.5f + 50.0f;
     }
     // Never for an empty box.
     bool Contains(const UnkMapVec2& point) const {
-        const bool hasSize = hasWidth && hasHeight;
-        const bool inColumn = hasSize & (fabsf(center.x - point.x) < reach.x);
-        return inColumn && fabsf(center.y - point.y) < reach.y;
+        return hasWidth & hasHeight & (fabsf(center.x - point.x) < reach.x) & (fabsf(center.y - point.y) < reach.y);
     }
 };
 
-struct UnkMapShapeList : base::UnkCountedArray<UnkMapShape*, 11> {
+struct UnkMapShapeList : base::UnkCountedArray<UnkMapShape*, 10> {
     UnkMapShapeList() { count = 0; }
     void Add(UnkMapShape* shape) {
         const u32 last = count;
@@ -79,6 +75,7 @@ struct UnkMapShapeList : base::UnkCountedArray<UnkMapShape*, 11> {
     }
 };
 
+// CLEANUP(steering): empty loop: the one over the rows at the end keeps their count in memory in the loops before it
 void fn_7100e796c4(void* target, const UnkBox_e9bf60* box, const UnkBox_e9bf60* bounds) {
     UnkMapGrid* grid = static_cast<UnkMapGrid*>(target);
     const UnkMinimapRect& view = *reinterpret_cast<const UnkMinimapRect*>(bounds);
@@ -127,4 +124,6 @@ void fn_7100e796c4(void* target, const UnkBox_e9bf60* box, const UnkBox_e9bf60* 
             rows.Add(row);
     }
     StoreRowTexts(grid, rows);
+    for (const u32* row = rows.begin(); row != rows.end(); ++row) {
+    }
 }

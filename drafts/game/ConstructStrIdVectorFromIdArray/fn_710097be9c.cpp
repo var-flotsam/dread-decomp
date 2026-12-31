@@ -127,7 +127,7 @@ static inline UnkNavMeshManager* NavManager() {
 
 static inline bool IsWalkable(UnkNavMesh* mesh, const CVector2D& p) {
     u16 cell = CNavMesh_FindCellIndexAtPoint(mesh, &p, 0);
-    return cell != 0xffff && fn_71002b005c(fn_710027a328(mesh, cell));
+    return cell != 0xffff && fn_71002b005c(&fn_710027a328(mesh, cell));
 }
 
 // Whether the navigation mesh has a walkable cell behind the surface's point, or above or below that.

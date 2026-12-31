@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 2573 (no reliable name): sweeps an attack from one point to another, collects what it touches (or the
 // player's shield when one is up), nearest first, and hands each hit to the attack's hit handlers until one stops
 // it.
@@ -57,7 +58,9 @@ s32 fn_7100ecee50(UnkHitAttack_ecee50* self, UnkHitActor_ecee50* actor, __attrib
 bool fn_7100ecebf4(UnkTileAttack_ecebf4* self, UnkTileGroupRef_ecebf4* group,
                    __attribute__((noescape)) const void* pos, __attribute__((noescape)) const void* dir,
                    UnkTileHitInfo_ecebf4* info, const void*, bool* found);
-void fn_7100ece7fc(UnkAttack_lecd1a4* self, UnkHit_lecd1a4* hit, u32 strength);
+struct UnkImpactShot_lece7fc;
+struct UnkImpactHit_lece7fc;
+void fn_7100ece7fc(UnkImpactShot_lece7fc* self, const UnkImpactHit_lece7fc* hit, u32 arg);
 
 // A kept point, copied as a pair and one.
 struct __attribute__((packed, aligned(4))) UnkKeptPoint_lecd1a4 {
@@ -258,6 +261,10 @@ struct UnkSortedHits_lecd1a4 : UnkHitList_lecd1a4 {
         fn_7100abbd40(reinterpret_cast<UnkEntry_7100abbd40*>(first), reinterpret_cast<UnkEntry_7100abbd40*>(last),
                       reinterpret_cast<UnkCmp_7100abbd40&>(order));
     }
+    void AddSorted(const UnkRefPtr& object, const Vector3& point, const Vector3& direction) {
+        Add(object, point, -direction, 0x18u);
+        Sort();
+    }
     void Sort() {
         UnkHitOrder_lecd1a4 order = origin;
         SortBy(begin(), end(), order);
@@ -305,9 +312,28 @@ static inline bool IsKind(const ReflectedObject* object) {
     return fn_710009d50c(object->refl_GetDynamicClass(), GetClass());
 }
 
+static inline void StepBack_lecd1a4(Vector3& point, const Vector3& centre, const Vector3& from, f32 radius) {
+    const Vector3 away = Normalized(centre - from);
+    const f32 distance = radius + 25.0f;
+    const f32 x = away.x * distance;
+    const f32 y = away.y * distance;
+    const f32 z = away.z * distance;
+    point = centre - Vector3(x, y, z);
+}
+
+static inline void Halfway_lecd1a4(Vector3& point, const Vector3& from, const Vector3& delta) {
+    point = delta * 0.5f + from;
+}
+
+static inline bool IsBehind_lecd1a4(const Vector3& centre, const Vector3& to, const Vector3& direction) {
+    return Dot(centre - to, direction) < 0.0f;
+}
+
 // CLEANUP(steering): __builtin_unreachable: in Add, keeps the block of a full list between the room test and the add
 // CLEANUP(steering): noescape on the vectors given to fn_7100ecee50 and fn_7100ecebf4: keeps `from` and `delta` in
 // registers across the calls (goes once those two are in this file, which shows the compiler the same)
+// NON_MATCHING(minor): the matrix before the circle shape is filled in another order (its zero fill, two of the
+// subtractions and the ones)
 bool fn_7100ecd1a4(UnkAttack_lecd1a4* self, const Vector3* start, const Vector3* end) {
     Vector3 from = *start;
     Vector3 to = *end;
@@ -360,19 +386,17 @@ bool fn_7100ecd1a4(UnkAttack_lecd1a4* self, const Vector3* start, const Vector3*
         Vector3 point = from;
         any = true;
         if (explodes) {
-            point = centre - Normalized(centre - from) * (radius + 25.0f);
+            StepBack_lecd1a4(point, centre, from, radius);
         } else if (!(DistanceSq(from, centre) <= limit)) {
             if (DistanceSq(to, centre) <= limit)
                 point = to;
-            else if (Dot(centre - to, direction) < 0.0f)
-                point = delta * 0.5f + from;
+            else if (IsBehind_lecd1a4(centre, to, direction))
+                Halfway_lecd1a4(point, from, delta);
             else
                 any = false;
         }
-        if (any) {
-            hits.Add(object, point, -direction, 0x18u);
-            hits.Sort();
-        }
+        if (any)
+            hits.AddSorted(object, point, direction);
     }
     bool stop = false;
     if (any) {
@@ -411,7 +435,8 @@ bool fn_7100ecd1a4(UnkAttack_lecd1a4* self, const Vector3* start, const Vector3*
                                              reinterpret_cast<UnkTileGroupRef_ecebf4*>(object), &from, &delta,
                                              reinterpret_cast<UnkTileHitInfo_ecebf4*>(&hit), nullptr, &found);
                         if (!found)
-                            fn_7100ece7fc(self, &hit, 1);
+                            fn_7100ece7fc(reinterpret_cast<UnkImpactShot_lece7fc*>(self),
+                                          reinterpret_cast<const UnkImpactHit_lece7fc*>(&hit), 1);
                     } else {
                         bool trigger = IsKind<CBaseTriggerComponent::refl_GetClass>(object);
                         bool scenario = IsKind<fn_710119ea84>(object);
@@ -419,7 +444,8 @@ bool fn_7100ecd1a4(UnkAttack_lecd1a4* self, const Vector3* start, const Vector3*
                             UnkAttackOwner_lecd1a4* owner = self->Owner();
                             if (!(owner && owner->movement && Dot(dir, hit.normal) > 0.9f)) {
                                 stop = self->StopsByDefault();
-                                fn_7100ece7fc(self, &hit, hit.Strength());
+                                fn_7100ece7fc(reinterpret_cast<UnkImpactShot_lece7fc*>(self),
+                                              reinterpret_cast<const UnkImpactHit_lece7fc*>(&hit), hit.Strength());
                             }
                         }
                     }

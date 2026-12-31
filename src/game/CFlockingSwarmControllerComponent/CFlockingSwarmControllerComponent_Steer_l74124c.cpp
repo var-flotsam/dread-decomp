@@ -156,17 +156,15 @@ void fn_710074124c(UnkFlockingSwarmController* controller, base::global::CRntVec
         if (self->Has(kCruise))
             AddTo(steer, heading * self->CruiseSpeed());
 
-        bool separate = self->Has(kSeparate);
-        bool gather = self->Has(kGather);
-        if (close != 0 && separate) {
+        if (self->Has(kSeparate) && close != 0) {
             f32 n = close;
             Vector3 away = -Normalized(Vector3(offset.x / n, offset.y / n, 0.0f));
             if (Dot(heading, away) > 0.0f)
                 AddTo(steer, away * self->SeparateWeight());
-        } else if (mates != 0 && gather) {
+        } else if (self->Has(kGather) && mates != 0) {
             f32 n = mates;
-            f32 center_y = sum.y / n;
             f32 center_x = sum.x / n;
+            f32 center_y = sum.y / n;
             Vector3 inward = Normalized(Vector3(center_x - pos.x, center_y - pos.y, 0.0f));
             f32 extent = radius * n;
             f32 spread = extent * 0.5f;

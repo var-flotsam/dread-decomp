@@ -1,6 +1,7 @@
 // Unit 2545: builds the boss rush result screen's display objects once: the labels under their names, the five
 // time rows' two labels each, and the two quads behind them.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/color/CColor4F.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -13,9 +14,11 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiLabel.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkLanguageText.h"
 #include "game/UnkMinimapVec3.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU223.h"
+#include "game/UnkTU2553.h"
 #include "game/UnkTU254.h"
 #include "game/UnkTU2744.h"
 #include "game/UnkTU2747.h"
@@ -29,6 +32,7 @@ struct UnkColor;
 void fn_71011cfc24(UnkGuiObj* object, const UnkColor& color, u32 value);
 }  // namespace unk_gui
 
+using base::color::CColor4F;
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
@@ -45,12 +49,6 @@ extern const char32_t* g_unk_7101aa96c0;
 extern const char32_t* g_unk_7101aa96c8;
 extern const char32_t* g_unk_7101aa96d0;
 extern const char32_t* g_unk_7101aa9710;
-
-struct UnkColor_ldd3624 {
-    f32 r, g, b, a;
-
-    UnkColor_ldd3624(f32 red, f32 green, f32 blue, f32 alpha) : r(red), g(green), b(blue), a(alpha) {}
-};
 
 // The view a quad shows its texture through.
 struct UnkView_ldd3624 {
@@ -146,13 +144,6 @@ struct UnkLabelState_ldd3624 {
 };
 static_assert(__builtin_offsetof(UnkLabelState_ldd3624, field_0x188) == 0x188, "UnkLabelState_ldd3624 layout");
 
-struct UnkText_ldd3624 {
-    UnkGuiText text;
-
-    explicit UnkText_ldd3624(const char32_t* chars) { fn_7100066a50(this, chars); }
-    ~UnkText_ldd3624() { fn_7100066e44(this); }
-};
-
 static inline UnkGuiLabel* NewLabel() {
     UnkGuiLabel* label = static_cast<UnkGuiLabel*>(AllocateObject(sizeof(UnkGuiLabel), 0xc));
     fn_71011ebdb4(reinterpret_cast<UnkStruct_71011ebdb4*>(label));
@@ -179,8 +170,12 @@ static inline void SetFont(UnkGuiLabel* label, const char* name) {
     CLabel_SetFont(label, font);
 }
 
-static inline void Show(UnkGuiLabel* const& label, bool value) {
+static inline void Enable(UnkGuiLabel* label, bool value) {
     fn_71011cdce8(label, value);
+}
+
+static inline void Show(UnkGuiLabel* const& label, bool value) {
+    Enable(label, value);
     fn_71011cdc30(label, value);
 }
 
@@ -210,13 +205,17 @@ static inline void Finish(UnkGuiLabel* const& label, u32 border) {
     label->field_0x2f8 = border;
 }
 
-static inline void SetColor(UnkGuiLabel* const& label, const UnkColor_ldd3624& color) {
+static inline void SetColor(UnkGuiLabel* const& label, const CColor4F& color) {
     unk_gui::fn_71011cfc24(reinterpret_cast<unk_gui::UnkGuiObj*>(label),
                            reinterpret_cast<const unk_gui::UnkColor&>(color), 1);
 }
 
+static inline const UnkGuiText& AsGuiText(const UnkLanguageText& text) {
+    return reinterpret_cast<const UnkGuiText&>(text);
+}
+
 static inline void SetText(UnkGuiLabel* label, const char32_t* text) {
-    fn_71011ec468(label, UnkText_ldd3624(text).text, false);
+    fn_71011ec468(label, AsGuiText(UnkLanguageText(text)), false);
 }
 
 // A quad for the texture at `path`, added on layer 2.
@@ -242,7 +241,7 @@ void fn_7100dd3624(UnkFlow_ldd8540* flow) {
         Align(label, 0, 1);
         AddToRoot(label);
         Finish(label, 3);
-        SetColor(label, UnkColor_ldd3624{0.44787085f, 0.8433697f, 0.9075472f, 0.0f});
+        SetColor(label, CColor4F{0.44787085f, 0.8433697f, 0.9075472f, 0.0f});
     }
     {
         self->field_0x128 =
@@ -254,7 +253,7 @@ void fn_7100dd3624(UnkFlow_ldd8540* flow) {
         Align(label, 2, 1);
         AddToRoot(label);
         Finish(label, 3);
-        UnkColor_ldd3624 color = {1.0f, 1.0f, 1.0f, 0.0f};
+        CColor4F color = {1.0f, 1.0f, 1.0f, 0.0f};
         SetColor(label, color);
         Show(label, false);
         SetText(label, g_unk_7101aa96b8);
@@ -270,7 +269,7 @@ void fn_7100dd3624(UnkFlow_ldd8540* flow) {
         Align(label, 2, 0);
         AddToRoot(label);
         Finish(label, 3);
-        SetColor(label, UnkColor_ldd3624{0.44787085f, 0.8433697f, 0.9075472f, 0.0f});
+        SetColor(label, CColor4F{0.44787085f, 0.8433697f, 0.9075472f, 0.0f});
     }
     {
         self->field_0x138 =
@@ -282,7 +281,7 @@ void fn_7100dd3624(UnkFlow_ldd8540* flow) {
         Align(label, 0, 1);
         AddToRoot(label);
         Finish(label, 3);
-        UnkColor_ldd3624 color = {1.0f, 1.0f, 1.0f, 0.0f};
+        CColor4F color = {1.0f, 1.0f, 1.0f, 0.0f};
         SetColor(label, color);
         Show(label, false);
         SetText(label, g_unk_7101aa96c0);
@@ -297,7 +296,7 @@ void fn_7100dd3624(UnkFlow_ldd8540* flow) {
     Align(self->field_0x148, 0, 1);
     AddToRoot(self->field_0x148);
     Finish(self->field_0x148, 3);
-    SetColor(self->field_0x148, UnkColor_ldd3624{0.44787085f, 0.8433697f, 0.9075472f, 0.0f});
+    SetColor(self->field_0x148, CColor4F{0.44787085f, 0.8433697f, 0.9075472f, 0.0f});
 
     {
         self->field_0x150 =
@@ -309,7 +308,7 @@ void fn_7100dd3624(UnkFlow_ldd8540* flow) {
         Align(label, 0, 1);
         AddToRoot(label);
         Finish(label, 3);
-        UnkColor_ldd3624 color = {1.0f, 1.0f, 1.0f, 0.0f};
+        CColor4F color = {1.0f, 1.0f, 1.0f, 0.0f};
         SetColor(label, color);
         Show(label, false);
         SetText(label, self->field_0xe0 ? g_unk_7101aa96d0 : g_unk_7101aa96c8);
@@ -325,7 +324,7 @@ void fn_7100dd3624(UnkFlow_ldd8540* flow) {
         Align(caption, 0, 1);
         AddToRoot(caption);
         Finish(caption, 3);
-        SetColor(caption, UnkColor_ldd3624{1.0f, 1.0f, 1.0f, 0.0f});
+        SetColor(caption, CColor4F{1.0f, 1.0f, 1.0f, 0.0f});
 
         UnkGuiLabel* label = Register(g_unk_717271e8f8, self->rows[i].label_name, NewLabel());
         self->rows[i].label = label;
@@ -335,7 +334,7 @@ void fn_7100dd3624(UnkFlow_ldd8540* flow) {
         Align(label, 0, 1);
         AddToRoot(label);
         Finish(label, 3);
-        SetColor(label, UnkColor_ldd3624{1.0f, 0.0f, 0.0f, 0.0f});
+        SetColor(label, CColor4F{1.0f, 0.0f, 0.0f, 0.0f});
     }
 
     self->field_0x178 =
@@ -347,7 +346,7 @@ void fn_7100dd3624(UnkFlow_ldd8540* flow) {
     AddToRoot(self->field_0x178);
     CallVf78(self->field_0x178, -501, 0);
     Finish(self->field_0x178, 0);
-    SetColor(self->field_0x178, UnkColor_ldd3624{0.44787085f, 0.8433697f, 0.9075472f, 0.0f});
+    SetColor(self->field_0x178, CColor4F{0.44787085f, 0.8433697f, 0.9075472f, 0.0f});
     fn_71011cdc30(self->field_0x178, false);
 
     {
@@ -361,7 +360,7 @@ void fn_7100dd3624(UnkFlow_ldd8540* flow) {
         AddToRoot(label);
         CallVf78(label, -501, 0);
         Finish(label, 0);
-        SetColor(label, UnkColor_ldd3624{0.44787085f, 0.8433697f, 0.9075472f, 0.0f});
+        SetColor(label, CColor4F{0.44787085f, 0.8433697f, 0.9075472f, 0.0f});
         fn_71011cdc30(label, false);
     }
     {
@@ -371,11 +370,11 @@ void fn_7100dd3624(UnkFlow_ldd8540* flow) {
         Show(label, true);
         Prepare(label, "digital_occhefty");
         Align(label, 0, 1);
-        SetText(label, U"");
+        SetText(label, reinterpret_cast<const char32_t*>(g_unk_7101648434));
         AddToRoot(label);
         CallVf78(label, -501, 0);
         Finish(label, 3);
-        SetColor(label, UnkColor_ldd3624{1.0f, 1.0f, 1.0f, 0.0f});
+        SetColor(label, CColor4F{1.0f, 1.0f, 1.0f, 0.0f});
         fn_71011cdc30(label, false);
     }
     {
@@ -385,11 +384,11 @@ void fn_7100dd3624(UnkFlow_ldd8540* flow) {
         Show(label, true);
         Prepare(label, "digital_medium");
         Align(label, 0, 1);
-        SetText(label, U"");
+        SetText(label, reinterpret_cast<const char32_t*>(g_unk_7101648434));
         AddToRoot(label);
         CallVf78(label, -501, 0);
         Finish(label, 3);
-        SetColor(label, UnkColor_ldd3624{1.0f, 1.0f, 1.0f, 0.0f});
+        SetColor(label, CColor4F{1.0f, 1.0f, 1.0f, 0.0f});
         fn_71011cdc30(label, false);
     }
 
@@ -430,7 +429,7 @@ void fn_7100dd3624(UnkFlow_ldd8540* flow) {
         AddToRoot(self->field_0x160);
         CallVf78(self->field_0x160, -501, 0);
         Finish(self->field_0x160, 0);
-        SetColor(self->field_0x160, UnkColor_ldd3624{1.0f, 1.0f, 1.0f, 0.0f});
+        SetColor(self->field_0x160, CColor4F{1.0f, 1.0f, 1.0f, 0.0f});
         fn_71011cdc30(self->field_0x160, true);
     }
     if (!self->field_0x168) {
@@ -444,7 +443,7 @@ void fn_7100dd3624(UnkFlow_ldd8540* flow) {
         AddToRoot(self->field_0x168);
         CallVf78(self->field_0x168, -501, 0);
         Finish(self->field_0x168, 0);
-        SetColor(self->field_0x168, UnkColor_ldd3624{1.0f, 1.0f, 1.0f, 0.0f});
+        SetColor(self->field_0x168, CColor4F{1.0f, 1.0f, 1.0f, 0.0f});
         fn_71011cdc30(self->field_0x168, true);
     }
     if (!self->field_0x170) {
@@ -458,7 +457,7 @@ void fn_7100dd3624(UnkFlow_ldd8540* flow) {
         AddToRoot(self->field_0x170);
         CallVf78(self->field_0x170, -501, 0);
         Finish(self->field_0x170, 0);
-        SetColor(self->field_0x170, UnkColor_ldd3624{1.0f, 1.0f, 1.0f, 0.0f});
+        SetColor(self->field_0x170, CColor4F{1.0f, 1.0f, 1.0f, 0.0f});
         fn_71011cdc30(self->field_0x170, true);
     }
     self->field_0x268 = true;

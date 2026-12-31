@@ -294,6 +294,10 @@ static inline void StartJump(UnkMovement_l9e1714* self) {
         self->state->Jump();
 }
 
+// CLEANUP(steering): __builtin_expect: +0x3a8 in the buffered jump's test: the reload of the input state's address
+// and the second copy of the block that clears `hold`
+// CLEANUP(steering): __builtin_expect: `longest > hold`: the direction of the branch to the air jump's test
+// CLEANUP(steering): __builtin_expect: the first test of `air_jump`: with the first one, the same reload
 void fn_71009e1714(UnkMovement_l9e1714* self, f32 dt) {
     UnkInputState_l9e1714& input = self->input;
 
@@ -375,7 +379,7 @@ void fn_71009e1714(UnkMovement_l9e1714* self, f32 dt) {
         hold += dt;
     else
         hold = 0.0f;
-    if (input.buffered_jump > 0.0f && self->field_0x3a8 && !input.buffer_jump &&
+    if (input.buffered_jump > 0.0f && __builtin_expect(self->field_0x3a8, 0) && !input.buffer_jump &&
         (!self->owner->input || !fn_71008723fc(self->owner->input, UnkButtonEvent_l9e1714::kJump))) {
         jump = true;
         input.buffered_jump = 0.0f;
@@ -432,8 +436,8 @@ void fn_71009e1714(UnkMovement_l9e1714* self, f32 dt) {
     if (hold > 0.0f && hold <= MoveTunable().longest_hold && self->AirState() && self->air_limit > hold) {
         if (!(self->HasTrack(fn_7100d272e8) && self->AirState() && self->AirState()->field_0x19c > 0)) {
             f32 longest = self->AirState() ? self->AirState()->field_0x194 : 0.0f;
-            if (longest > hold) {
-                if (!self->air_jump)
+            if (__builtin_expect(longest > hold, 1)) {
+                if (!__builtin_expect(self->air_jump, 1))
                     fn_7100989ef0(reinterpret_cast<UnkAirState_l989278*>(self->air_state), false);
                 if (self->air_jump)
                     jump = true;
