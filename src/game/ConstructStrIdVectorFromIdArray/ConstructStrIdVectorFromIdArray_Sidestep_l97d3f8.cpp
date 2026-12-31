@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 1449: moves the body sideways around what is at the aim's position: queries the collision tree with
 // the body's shape there, averages up to two hits, and steps to the side of the line to the target that the
 // hits are not on.
@@ -162,6 +163,11 @@ static inline bool Query(UnkTree* tree, u32 mask, UnkShape* shape, const UnkMatr
                                                          hits, 1);
 }
 
+static inline CVector3D Scaled_l97d3f8(CVector3D v, f32 s) {
+    CVector3D r = {v.x * s, v.y * s, v.z * s};
+    return r;
+}
+
 static inline void MoveTo(UnkBody_l97d3f8* body, const CVector3D& pos) {
     fn_71010d08d4(reinterpret_cast<UnkMovement_71010d08d4*>(body),
                   reinterpret_cast<const UnkMovementVec_71010d08d4*>(&pos), true);
@@ -199,8 +205,8 @@ void fn_710097d3f8(UnkSelf_l97d3f8* self, const UnkAim_l97d3f8* aim) {
             }
             CVector3D side =
                 Normalized(Cross(UnkVector2_l97d3f8(to_target).To3D(), CVector3D{0.0f, 0.0f, 1.0f} * turn));
-            CVector3D velocity = GrappleTunable().field_0x48 * side;
-            CVector3D step = aim->scale * velocity;
+            CVector3D velocity = Scaled_l97d3f8(side, GrappleTunable().field_0x48);
+            CVector3D step = Scaled_l97d3f8(velocity, aim->scale);
             MoveTo(body, body->pos + step);
         }
     }

@@ -1406,7 +1406,7 @@ address,size,name,name_source,subsystem,status
 0x7100633f58,44,fn_7100633f58,unknown,ai/behaviortree?,O
 0x7100633f84,120,fn_7100633f84,unknown,ai/behaviortree?,O
 0x7100633ffc,376,CPoisonFlyChasePlayerAction_SendChase,inferred,ai/behaviortree?,O
-0x7100634174,2068,fn_7100634174,unknown,ai/behaviortree?,U
+0x7100634174,2068,fn_7100634174,unknown,ai/behaviortree?,O
 0x7100634988,8,fn_7100634988,unknown,ai/behaviortree?,O
 0x7100634990,28,behaviortree::CPoisonFlyChasePlayerAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x71006349ac,52,fn_71006349ac,unknown,ai/behaviortree?,O

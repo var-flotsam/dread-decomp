@@ -53,7 +53,8 @@ struct UnkGameMode_ldca508 {
     virtual void SetUp();    // 0x70
 };
 
-void fn_7100dca630(UnkRush_b0195* self, bool from_start);
+struct UnkRush_ldca630;
+void fn_7100dca630(UnkRush_ldca630* self, bool starting);
 void fn_7100dd3520(UnkFlow_ldd8540* self);
 
 static inline UnkGameMode_ldca508* GameMode() {
@@ -90,6 +91,6 @@ void fn_7100dca508(UnkRush_b0195* rush) {
     }
     if (!GameMode()->IsSetUp())
         GameMode()->SetUp();
-    fn_7100dca630(rush, IsZero(static_cast<f32>(self->time)));
+    fn_7100dca630(reinterpret_cast<UnkRush_ldca630*>(rush), IsZero(static_cast<f32>(self->time)));
     fn_7100dd3520(reinterpret_cast<UnkFlow_ldd8540*>(self->flow));
 }

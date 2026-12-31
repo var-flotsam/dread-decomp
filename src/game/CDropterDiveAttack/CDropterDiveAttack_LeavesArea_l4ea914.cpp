@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CDropterDiveAttack's unit (tools/tu_map.py unit 778): whether the point beside the owner, 120 past the movement's
 // reach along the world's x axis on the side it faces, is outside the current sub-area (also true when there is no
 // current one).
@@ -38,6 +39,11 @@ struct UnkFoundAreas_l4ea914 : base::global::CRntVector<UnkSubAreaRecord_l4ea914
     ~UnkFoundAreas_l4ea914() { Free(); }
 };
 
+// What the walk over the found sub-areas says.
+struct UnkAreaSearch_l4ea914 {
+    bool outside : 1;
+};
+
 static inline UnkSubAreaManager_l4ea914* SubAreaManager() {
     if (!g_unk_7101d47360) {
         UnkManager* manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
@@ -63,32 +69,30 @@ bool fn_71004ea914(UnkDropterDive_ovb0132* self) {
     CVector3D position = Position(self->owner);
     reach += 120.0f;
     CVector3D side = facing > 0.0f ? right : -right;
-    target.x = position.x + reach * side.x;
-    target.y = position.y + reach * side.y;
-    target.z = position.z + reach * side.z;
+    const CVector3D step = {reach * side.x, reach * side.y, reach * side.z};
+    target.x = position.x + step.x;
+    target.y = position.y + step.y;
+    target.z = position.z + step.z;
 
     if (!SubAreaManager()->current)
         return true;
-
-    bool result;
     {
         UnkFoundAreas_l4ea914 areas;
         UnkSubAreaManager_l4ea914* manager = SubAreaManager();
         CVector2D point;
         fn_710007b430(&point, &target);
-        bool outside = true;
-        if (fn_7100ee2bd8(reinterpret_cast<UnkObjMgrB_b189*>(manager),
-                          reinterpret_cast<base::global::CRntVector<UnkRecB_b189*>*>(&areas), &point, 4, nullptr)) {
-            for (UnkSubAreaRecord_l4ea914* area : areas) {
-                if (*area == *SubAreaManager()->current) {
-                    outside = false;
-                    break;
-                }
+        if (!fn_7100ee2bd8(reinterpret_cast<UnkObjMgrB_b189*>(manager),
+                           reinterpret_cast<base::global::CRntVector<UnkRecB_b189*>*>(&areas), &point, 4, nullptr))
+            return true;
+        UnkAreaSearch_l4ea914 search = {true};
+        for (UnkSubAreaRecord_l4ea914* area : areas) {
+            if (*area == *SubAreaManager()->current) {
+                search.outside = false;
+                break;
             }
         }
-        result = outside;
+        if (search.outside)
+            return true;
     }
-    if (result)
-        return true;
     return false;
 }

@@ -2356,10 +2356,10 @@ address,size,name,name_source,subsystem,status
 0x710097cd18,600,fn_710097cd18,unknown,unknown,O
 0x710097cf70,504,fn_710097cf70,unknown,unknown,O
 0x710097d168,656,fn_710097d168,unknown,unknown,O
-0x710097d3f8,804,fn_710097d3f8,unknown,unknown,U
+0x710097d3f8,804,fn_710097d3f8,unknown,unknown,O
 0x710097d71c,256,fn_710097d71c,unknown,unknown,O
 0x710097d81c,800,fn_710097d81c,unknown,unknown,O
-0x710097db3c,1356,fn_710097db3c,unknown,unknown,U
+0x710097db3c,1356,fn_710097db3c,unknown,unknown,O
 0x710097e088,436,fn_710097e088,unknown,unknown,O
 0x710097e23c,220,fn_710097e23c,unknown,unknown,O
 0x710097e318,220,fn_710097e318,unknown,unknown,O
@@ -4558,7 +4558,7 @@ address,size,name,name_source,subsystem,status
 0x71009f85d0,8,CShockWavePoolComponent::refl_Equals,reflection,game/components,O
 0x71009f85d8,8,CShockWavePoolComponent::refl_Hash,reflection,game/components,O
 0x71009f85e0,28,CShockWavePoolComponent::refl_TypeOf,reflection,game/components,O
-0x71009f85fc,232,CShockWavePoolComponent::refl_Construct,reflection,game/components,U
+0x71009f85fc,232,CShockWavePoolComponent::refl_Construct,reflection,game/components,O
 0x71009f86e4,4,CShockWavePoolComponent::refl_CopyConstruct,reflection,game/components,O
 0x71009f86e8,4,CShockWavePoolComponent::refl_MoveConstruct,reflection,game/components,O
 0x71009f86ec,12,CShockWavePoolComponent::refl_Destroy,reflection,game/components,O

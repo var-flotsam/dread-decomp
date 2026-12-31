@@ -50,24 +50,20 @@ struct UnkPbHitRecord_lab0fdc {
     u8 pad_0x10[0x38];
 };
 
-// The hits of one query (vtable g_unk_7101a23c80): the records and the collision components among them.
+// The hits of one query (vtable g_unk_7101a23c80).
 struct UnkPbHitList_lab0fdc {
     void** vtable;
     u32 count;
     u8 storage[128 * sizeof(UnkPbHitRecord_lab0fdc)];  // 0xc
     u32 pad_0x240c;
-    u32 componentCount;  // 0x2410
-    u8 componentStorage[128 * sizeof(void*)];
 
     UnkPbHitRecord_lab0fdc* items() { return reinterpret_cast<UnkPbHitRecord_lab0fdc*>(storage); }
 
     UnkPbHitList_lab0fdc() {
         vtable = g_unk_7101a23c80 + 2;
         count = 0;
-        componentCount = 0;
     }
     ~UnkPbHitList_lab0fdc() {
-        componentCount = 0;
         vtable = g_unk_7101a23c80 + 2;
         for (u64 i = 0; i < count; i++) {
             ReleaseRef_lab0fdc(items()[i].second);
@@ -76,14 +72,21 @@ struct UnkPbHitList_lab0fdc {
         count = 0;
     }
 };
+
+// The query's visitor (vtable g_unk_7101a95690): the hits and the collision components among them.
+struct UnkPbHitVisitor_lab0fdc : UnkPbHitList_lab0fdc {
+    u32 componentCount;  // 0x2410
+    u8 componentStorage[128 * sizeof(void*)];
+
+    UnkPbHitVisitor_lab0fdc() {
+        vtable = g_unk_7101a95690 + 2;
+        componentCount = 0;
+    }
+    ~UnkPbHitVisitor_lab0fdc() { componentCount = 0; }
+};
 #pragma pack(pop)
 static_assert(sizeof(UnkPbHitRecord_lab0fdc) == 0x48, "record");
-static_assert(__builtin_offsetof(UnkPbHitList_lab0fdc, componentCount) == 0x2410, "list");
-
-// The query's visitor (vtable g_unk_7101a95690).
-struct UnkPbHitVisitor_lab0fdc : UnkPbHitList_lab0fdc {
-    UnkPbHitVisitor_lab0fdc() { vtable = g_unk_7101a95690 + 2; }
-};
+static_assert(__builtin_offsetof(UnkPbHitVisitor_lab0fdc, componentCount) == 0x2410, "list");
 
 // A counted reference to a weak handle; a copy is an assignment into an empty reference.
 struct UnkPbTileRef_lab0fdc {

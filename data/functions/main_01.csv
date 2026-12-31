@@ -3082,7 +3082,7 @@ address,size,name,name_source,subsystem,status
 0x7100190054,60,fn_7100190054,unknown,unknown,O
 0x7100190090,196,fn_7100190090,unknown,unknown,O
 0x7100190154,36,fn_7100190154,unknown,unknown,O
-0x7100190178,2112,fn_7100190178,unknown,unknown,U
+0x7100190178,2112,fn_7100190178,unknown,unknown,O
 0x71001909b8,212,fn_71001909b8,unknown,unknown,O
 0x7100190a8c,292,fn_7100190a8c,unknown,unknown,O
 0x7100190bb0,3420,fn_7100190bb0,unknown,unknown,O

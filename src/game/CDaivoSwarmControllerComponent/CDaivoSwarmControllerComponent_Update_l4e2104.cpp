@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CDaivoSwarmControllerComponent's unit (tools/tu_map.py unit 768): the swarm's per-frame update. Hands
 // over (fn_710073f7bc) when the target is reachable, re-plans (vf_0x2c0) on a timer, and attacks
 // (vf_0x2e8 with 2) when the target closes in on the swarm.
@@ -21,8 +22,10 @@ struct UnkVec3Result {
     UnkVec3Result(const UnkVec3Result& o) : x(o.x), y(o.y), z(o.z) {}
 };
 
-bool fn_71006502f4(UnkDaivoSwarm_b0012* self, const UnkVec3Result* pos);
-bool fn_710065244c(UnkDaivoSwarm_b0012* self);
+struct UnkDaivoSwarm_l4e11c0;
+struct UnkRedenkiSwarmController;
+bool fn_71006502f4(UnkDaivoSwarm_l4e11c0* self, const UnkVec3Result* pos);
+bool fn_710065244c(UnkRedenkiSwarmController* self);
 
 #define UNK_VF8(n) virtual void vf_##n##_0(); virtual void vf_##n##_1(); virtual void vf_##n##_2(); \
     virtual void vf_##n##_3(); virtual void vf_##n##_4(); virtual void vf_##n##_5(); \
@@ -85,7 +88,7 @@ static inline UnkDaivoSwarm_b0012* AsSwarm(UnkDaivoSwarm_l4e2104* self) {
 
 // Whether the swarm can get to a point.
 static inline bool CanReachPoint_l4e2104(UnkDaivoSwarm_l4e2104* self, UnkVec3Result point) {
-    return fn_71006502f4(AsSwarm(self), &point);
+    return fn_71006502f4(reinterpret_cast<UnkDaivoSwarm_l4e11c0*>(self), &point);
 }
 
 // Whether the swarm can get to the object it follows.
@@ -98,7 +101,8 @@ static inline f32 LengthSq_l4e2104(const UnkVec3Result& v) {
 }
 
 static inline f32 Square_l4e2104(f32 v) {
-    return v * v;
+    f32 square = v * v;
+    return square;
 }
 
 void fn_71004e2104(UnkDaivoSwarm_l4e2104* self, f32 dt) {
@@ -114,7 +118,7 @@ void fn_71004e2104(UnkDaivoSwarm_l4e2104* self, f32 dt) {
     if (self->replanTimer < 0.0f) {
         self->replanTimer = self->tuning->replanTime;
         if (self->vf_0x300()) {
-            bool flag = fn_710065244c(AsSwarm(self));
+            bool flag = fn_710065244c(reinterpret_cast<UnkRedenkiSwarmController*>(self));
             self->vf_0x2c0(&pos, &self->path, flag);
         }
     }
