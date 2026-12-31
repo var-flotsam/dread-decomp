@@ -3,7 +3,6 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 
 #include <nn/os.h>
-#include <nn/os/os_Event.h>
 #include <nn/os/os_TickTypes.h>
 #include <stdint.h>
 
