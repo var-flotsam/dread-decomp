@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 #include <new>
+#include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
@@ -151,7 +152,7 @@ static inline void Normalize(f32& x, f32& y) {
     }
 }
 
-void fn_710028ce1c(void* self, const UnkEdge_l28ce1c* edge, UnkEdgeList_l28ce1c* list) {
+void fn_710028ce1c(UnkNoArg, const UnkEdge_l28ce1c* edge, UnkEdgeList_l28ce1c* list) {
     UnkSegment2D seg(edge->start.pos, edge->end.pos);
     f32 dir_x = seg.end.x - seg.start.x;
     f32 dir_y = seg.end.y - seg.start.y;
