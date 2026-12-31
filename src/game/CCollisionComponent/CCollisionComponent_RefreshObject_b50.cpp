@@ -1,4 +1,4 @@
-// CCollisionComponent unit (game/UnkCollisionRecord.h): when forced or the container is active
+// CCollisionComponent unit (game/UnkCollisionRecord.h): when forced or the container is registered
 // (+0xc8), refreshes the record whose object is `object` through the container's vf_0x170.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkCollisionRecord.h"

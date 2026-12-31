@@ -1,5 +1,5 @@
 // game::logic::collision::CCollider (unit 2503 of tools/tu_map.py, the name from reflection):
-// refreshes the collider (virtual slots 0x38, then 0x40 with true) and then each of its shapes
+// refreshes the collider (virtual slots 0x38, then 0x40 with true) and then each of its groups
 // (the pointer array at +0x168, count at +0x164; virtual slot 0x90).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"

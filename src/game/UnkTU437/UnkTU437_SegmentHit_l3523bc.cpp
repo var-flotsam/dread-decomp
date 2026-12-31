@@ -1,6 +1,6 @@
-// Unit 437: whether the segment between two points (projected onto the plane) hits the collision
-// of the object the filter at **self names: false when nothing is hit or the game manager has no
-// tracker, true when the first hit is not on a CCollisionComponent whose +0x30 is that object.
+// Unit 437: whether the segment between two points (projected onto the plane) reaches the object at
+// **self: true when nothing is hit, or when the first hit is on a CCollisionComponent whose +0x30 is
+// that object and its flags lack 0x1000; false for any other hit, or when there is no tracker.
 // Built from the segment query of src/game/CCharacterMovement.cpp.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"

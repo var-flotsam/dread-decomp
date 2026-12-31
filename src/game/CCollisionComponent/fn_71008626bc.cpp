@@ -47,8 +47,8 @@ struct UnkColliderContainer {
     }
 };
 
-// Reads a collider's five strings (its name, its group, a type name, its shape kind's name and one
-// more), creates it, reads its shape and, when the file has more, its flag. Always true.
+// Reads a collider's five strings (its name, its group, its node, the names of its kinds and its
+// shape's name), creates it, reads its shape and, when the file has more, its flag. Always true.
 bool fn_71008626bc(UnkColliderContainer* self, base::global::CRntFile* stream) {
     const char* name;
     const char* group;

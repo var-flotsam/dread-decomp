@@ -6,9 +6,8 @@ Lengths are game units, times are seconds. "2577" is `src/game/UnkTU2577/`, with
 names; "Mgr" is `src/game/UnkTU2577/UnkTU2577_SubAreaMgr_ovb0189.cpp`; "CSAM" is `src/game/CSubAreaManager.cpp`; "CBC"
 is `src/game/CCameraBoundaryCtrl/`; "L0ee" and so on are `src/lifted/lifted_0ee.cpp`.
 
-Three functions this page needs aren't proved, so what rests on them is marked unresolved: `fn_7100d51368` (contact of
-two shapes) and `fn_710027563c` (reads `.bmsnav`), both in `src/`, and `fn_7100116de0` (a point in one polygon), a
-draft.
+Two functions this page needs aren't proved, so what rests on them is marked unresolved: `fn_710027563c` (reads
+`.bmsnav`), in `src/`, and `fn_7100116de0` (a point in one polygon), a draft.
 
 ## In short
 
@@ -178,8 +177,8 @@ On every update the boundary controller calls its virtual at +0x1b0 (`fn_7100764
 | with a locked object ("Ways a change can start"), that one is next, wherever the player is | proven | `fn_7100eeb244` |
 | otherwise the next is the last object of the group that holds the point, is `CAMERA_RED`, isn't the present one, and belongs to a sub-area that isn't disabled | proven | `fn_7100ee29a0` |
 | the camera remembers the old object as previous and takes the new one; the first entry that isn't disabled and lists its name becomes current | proven | `fn_7100eeb11c`; `fn_7100ee2d84`, 2577 `FindSubArea_lee2d84.cpp` |
-| while there is a previous object, the controller tests the old shape against the new one. No contact: the previous one is forgotten and this way never ends state 1 | proven; what counts as contact: unresolved | `fn_7100763fc0`, CBC `fn_7100763fc0.cpp`; `fn_7100d51368` |
-| contact: when the view, made up to 50 smaller on each side, no longer touches the new shape's outline, the change ends | proven but for "outline" | `fn_7100763fc0`; `fn_7100766934`, CBC `CCameraBoundaryCtrl_b52.cpp` |
+| while there is a previous object, the controller tests the old shape against the new one. No contact: the previous one is forgotten and this way never ends state 1. Contact is outlines that cross or just touch; a shape wholly inside the other has none, see [`colliders.md`](colliders.md), "Who meets whom" | proven | `fn_7100763fc0`, CBC `fn_7100763fc0.cpp`; `fn_7100d51368` |
+| contact: when the view, made up to 50 smaller on each side, no longer touches the new shape's outline, the change ends | proven | `fn_7100763fc0`; `fn_7100766934`, CBC `CCameraBoundaryCtrl_b52.cpp` |
 
 - **No object at the point:** the present object, the sub-area and the camera's limits all stay as they are. The only
   difference is that the point the camera follows is held at or below a height that the controller keeps at +0x274
@@ -227,7 +226,7 @@ row says so.
 | an `sId` no other sub-area has | `.brsa` | every search by id takes the first (`fn_7100eed85c`) | the second is never reached by id |
 | a collision object: `CAMERA_RED`, `POLYCOLLECTION2D` | `.bmscc` | it is where the room is, and the camera's limit (`fn_7100ee29a0`, `fn_7100764a50`) | walking in doesn't change the sub-area; without the kind it is passed over, and **with the kind but another shape the search reads through a null pointer** |
 | its name in `vsCameraCollisionsIds`, in one sub-area only | `.brsa` | only named objects join the group (`fn_7100ee2864`), and the first entry with the name wins (`fn_7100ee2d84`) | an unnamed object is never tried; a name with no object is ignored |
-| bounds that touch the neighbour's | `.bmscc` | an at-once change of kind `Camera` ends only after contact of the two shapes (`fn_7100763fc0`); what contact is: unresolved | the old room's parts stay on and state 1 stays, so setup changes of all sub-areas and the camera lock wait. A black-screen change or a `FakeFade` doesn't test this |
+| bounds that touch the neighbour's | `.bmscc` | an at-once change of kind `Camera` ends only after contact of the two shapes: outlines that cross or just touch (`fn_7100763fc0`) | the old room's parts stay on and state 1 stays, so setup changes of all sub-areas and the camera lock wait. A black-screen change or a `FakeFade` doesn't test this |
 | groups for its actors, sounds and lights, named by `asItemsIds` or by the prefix and `sId` | `.brfld` | the room's parts are looked up by that id (`fn_7100fab4a0`, `fn_71011a32d8`, `src/game/CScenario/CScenario_Register_l1a32d8.cpp`) | a missing group is skipped silently on a change, but at load the `LogicEntityGroup` of a room at the player's position is read without a test for null (`fn_7100df0544`); actors in no group land in `..._ORPHANS_Default` |
 | `sPackSetId`, a path the file device knows | `.brsa` | the room's files are listed from it (`fn_7100ee7e74`) | none are loaded for the room |
 | `sCharclassGroupId` and that group, for characters no other room has loaded | `.brsa` | the classes to load come from it (`fn_7100eeb87c`) | none are loaded for the room; an unknown id counts as empty |
@@ -241,8 +240,7 @@ row says so.
 
 ## Unresolved
 
-- How a point on the edge of a polygon counts (draft `fn_7100116de0`) and whether bounds must overlap or only touch
-  (`fn_7100d51368`).
+- How a point on the edge of a polygon counts (draft `fn_7100116de0`).
 - What a missing `.bmsnav` does (`fn_710027563c`), and what sets the height at +0x274 of the camera's controller.
 - What switches on the `..._ORPHANS_Default` groups, and which kind of change the game's scripts choose first.
 
