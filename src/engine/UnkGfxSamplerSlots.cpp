@@ -97,12 +97,14 @@ static inline void ResetSlot(UnkGfxSamplerSlot& s) {
     s.nvn_wrap[0] = 1;
     s.nvn_wrap[1] = 1;
     s.nvn_wrap[2] = 1;
+    f32& low = s.field_0x3c;
+    f32& high = s.field_0x40;
     s.field_0x54 = 0;
     s.field_0x58 = 0;
     s.field_0x5c = 0;
     s.field_0x60 = 0;
-    s.field_0x3c = -16.0f;
-    s.field_0x40 = 16.0f;
+    low = -16.0f;
+    high = 16.0f;
     s.field_0x44 = 15.0f;
     s.field_0x64 = 0;
     s.field_0x68 = 0;
@@ -127,8 +129,6 @@ static inline void ResetGroup(u32 group) {
 // Creates the texture records, the free descriptor ids and the texture and sampler pools (as many
 // descriptors as the device allows, up to 2048 textures and 8192 samplers past the reserved ones),
 // then resets the sampler slots. The free size is read before and after the records (unused).
-// NON_MATCHING(minor): in the second and third slot loops two address computations (+0x3c and
-// +0x54 of the slot) are scheduled and allocated the other way round; the stores are the same.
 void fn_710015f100() {
     GetDefaultAllocator()->GetFreeSize();
     for (u32 i = 0; i < 0x800; ++i)
@@ -172,8 +172,6 @@ void fn_710015f100() {
         ResetSlot(Slot(2, i));
 }
 
-// NON_MATCHING(minor): in the second and third group loops two address computations (+0x3c and
-// +0x54 of the slot) are scheduled and allocated the other way round; the stores are the same.
 void fn_710015f500() {
     ResetGroup(0);
     ResetGroup(1);
@@ -366,15 +364,23 @@ struct UnkGfxObject {
 
 // A child record as created: unused, with the kind 0x16 that fn_7100161b90 also resets it to.
 struct UnkGfxChild {
-    s32 field_0x0 = -1;
+    s32 field_0x0;
     u32 field_0x4;
-    u64 field_0x8 = 0;
-    u64 field_0x10 = 0;
-    u32 field_0x18 = 0;
-    u32 field_0x1c = 0x16;
-    u64 field_0x20 = 0;
+    u64 field_0x8;
+    u64 field_0x10;
+    u32 field_0x18;
+    u32 field_0x1c;
+    u64 field_0x20;
     u32 field_0x28;
-    s32 index = -1;  // in unk_716e2cae08
+    s32 index;  // in unk_716e2cae08
+
+    UnkGfxChild() : field_0x0(-1), index(-1) {
+        field_0x8 = 0;
+        field_0x10 = 0;
+        field_0x18 = 0;
+        field_0x1c = 0x16;
+        field_0x20 = 0;
+    }
 };
 static_assert(sizeof(UnkGfxChild) == 0x30, "UnkGfxChild layout");
 
@@ -385,8 +391,6 @@ void fn_7100161654(UnkGfxObject* obj);  // constructs an object
 
 // Creates both pools, every table entry pointing at its record and none live. The free size is read
 // before, between and after (the results are unused).
-// NON_MATCHING(minor): the two constants of the child records' loop (-1 and 0x1600000000) are
-// materialised into each other's registers; the stores are the same.
 void fn_7100161520() {
     GetDefaultAllocator()->GetFreeSize();
     auto* objects = static_cast<UnkGfxObject*>(AllocateArray(0x4000 * sizeof(UnkGfxObject), 0x44));

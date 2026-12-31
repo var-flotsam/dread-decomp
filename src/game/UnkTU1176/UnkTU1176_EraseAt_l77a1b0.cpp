@@ -5,6 +5,7 @@
 
 #include "base/global/CRntVector.h"
 #include "game/UnkEntry_cu.h"
+#include "game/UnkArray_untyped.h"
 #include "types.h"
 
 static inline void EraseAt_l77a1b0(base::global::CRntVector<UnkEntry_cu>* self, u32 index) {
@@ -19,10 +20,9 @@ static inline void EraseAt_l77a1b0(base::global::CRntVector<UnkEntry_cu>* self, 
     self->count = self->count - 1;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+// The index is taken again from the element's address and the array's, held without a type.
 void fn_710077a1b0(base::global::CRntVector<UnkEntry_cu>* self, const u32* it) {
-    UnkEntry_cu* base = reinterpret_cast<UnkEntry_cu*>(self);
-    u64 offset = (u64)*it * sizeof(UnkEntry_cu);
-    UnkEntry_cu* p = reinterpret_cast<UnkEntry_cu*>(reinterpret_cast<char*>(base) + offset);
-    EraseAt_l77a1b0(self, (u32)(p - base));
+    const u8* begin = static_cast<const u8*>(reinterpret_cast<const UnkArray*>(self)->data);
+    const UnkEntry_cu* element = reinterpret_cast<const UnkEntry_cu*>(begin) + *it;
+    EraseAt_l77a1b0(self, static_cast<u32>((reinterpret_cast<const u8*>(element) - begin) / sizeof(UnkEntry_cu)));
 }

@@ -31,9 +31,7 @@ struct UnkRecord_0xb8_ovb0224 {
     u32 field_0x30;
     u8 field_0x34;
     u8 pad_0x35[3];
-    u64 field_0x38;
-    u64 field_0x40;
-    u64 field_0x48[14];
+    void* children[16];  // 0x38
 };
 static_assert(sizeof(UnkRecord_0xb8_ovb0224) == 0xb8, "record size");
 
@@ -42,22 +40,18 @@ struct UnkGfxObject;
 
 void fn_7100161654(UnkGfxObject* obj) {
     UnkRecord_0xb8_ovb0224* self = reinterpret_cast<UnkRecord_0xb8_ovb0224*>(obj);
+    self->field_0x0 = 0;
+    self->field_0x8 = 0;
     self->field_0x10 = 0;
     self->field_0x18 = 0;
     self->field_0x1c = 0;
     self->field_0x20 = -1;
-    self->field_0x0 = 0;
-    self->field_0x8 = 0;
     self->field_0x24 = FirstZero_ovb0224().value;
-    u32 second = SecondZero_ovb0224().value;
+    self->field_0x28 = SecondZero_ovb0224().value;
     self->field_0x34 = 0;
-    self->field_0x28 = second;
-    self->field_0x38 = 0;
-    self->field_0x40 = 0;
-    // The original keeps this word store after the pair above (a volatile store holds its place).
-    *reinterpret_cast<volatile u32*>(&self->field_0x18) = 0;
-    for (u64& word : self->field_0x48)
-        word = 0;
+    for (u32 i = 0; i < 16; ++i)
+        self->children[i] = nullptr;
+    self->field_0x18 = 0;
     self->field_0x28 = SecondZero_ovb0224().value;
     self->field_0x2c = 0;
     self->field_0x30 = 0;
@@ -119,7 +113,6 @@ inline UnkSlotBound_ovb0224& Slot_l1606f0(u32 group, u32 index) {
     return reinterpret_cast<UnkSlotBound_ovb0224*>(g_unk_716e2a9730[group])[index];
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_71001606f0(u32 index, bool enable, u32 group) {
     if (index > 15)
         return;
@@ -129,8 +122,9 @@ void fn_71001606f0(u32 index, bool enable, u32 group) {
         return;
     Slot_l1606f0(group, index).field_0x71 = enable;
     UnkSlotBound_ovb0224& slot = Slot_l1606f0(group, index);
+    UnkSamplerDesc* desc = reinterpret_cast<UnkSamplerDesc*>(&slot.state);
     slot.dirty = true;
-    slot.field_0x8 = fn_710015e9fc(reinterpret_cast<UnkSamplerDesc*>(&slot.state));
+    slot.field_0x8 = fn_710015e9fc(desc);
     UnkBoundObject_ovb0224* object = static_cast<UnkBoundObject_ovb0224*>(slot.ptr);
     if (object && enable) {
         void* device = fn_7100153cd0();

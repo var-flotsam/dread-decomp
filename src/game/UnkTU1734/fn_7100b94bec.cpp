@@ -17,8 +17,6 @@
 
 using base::global::CRntString;
 
-using unk_static_init::UnkEnumType;
-
 struct UnkTextStyle_lb94bec {
     UnkTextParams_lb94bec params;
     u8 pad_0xc[0x4];
@@ -70,8 +68,10 @@ static inline void BringIn(UnkGuiDisplayObject*& object) {
     fn_71011ce208(object, 0.2f);
 }
 
-static inline void PlaySound(UnkReveal_lb94bec* self, UnkEnumType* event) {
-    fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(event), self->owner);
+// Plays the step's sound and moves on to the next one.
+static inline void FinishStep(UnkReveal_lb94bec* self) {
+    fn_7100fc9d78(g_unk_717275c380, reinterpret_cast<UnkStateKey*>(&g_unk_71729f0228), self->owner);
+    self->step++;
 }
 
 // Steps 0 to 3: once the delay has passed, the step's object comes in.
@@ -80,12 +80,10 @@ static inline void RevealItem(UnkReveal_lb94bec* self, u32 index, f32 delay, f32
     if (self->timer > delay) {
         self->timer = 0.0f;
         BringIn(self->items[index]);
-        PlaySound(self, &g_unk_71729f0228);
-        self->step++;
+        FinishStep(self);
     }
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_7100b94bec(UnkReveal_lb94bec* self, f32 dt) {
     switch (self->step) {
     case 0:
@@ -111,7 +109,10 @@ void fn_7100b94bec(UnkReveal_lb94bec* self, f32 dt) {
                 unk_gui::fn_7100eb7358(&self->text, 0, 1);
             unk_gui::fn_7100eb7358(&self->text, 1, 0);
             fn_71011cfba8(self->label, self->text.value);
-            PlaySound(self, !self->alternate ? &g_unk_71729f0228 : &g_unk_71729f0278);
+            const bool alternate = self->alternate;
+            fn_7100fc9d78(g_unk_717275c380,
+                          reinterpret_cast<UnkStateKey*>(alternate ? &g_unk_71729f0278 : &g_unk_71729f0228),
+                          self->owner);
             self->step = -1;
         }
         break;

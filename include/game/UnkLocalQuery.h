@@ -8,8 +8,8 @@
 struct UnkPolygonHit;
 
 // The query a polygon collection shape (type 0x10) runs for a shape placed in its frame: the
-// translation to report the points at, the collection's data and the sink (vtable at 0x7101aa8870).
-struct UnkLocalQuery {
+// translation to report the points at, the collection's data and the sink.
+struct UnkLocalQuery {  // vtable g_unk_7101aa8870
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual UnkColliderResult vf_0x10(const UnkPolygonHit& hit);

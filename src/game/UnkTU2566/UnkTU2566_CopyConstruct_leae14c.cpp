@@ -4,74 +4,14 @@
 #include <new>
 #include <string.h>
 
-#include "../../game_aca57c/UnkBufferString.h"
-#include "base/global/CRntString.h"
-#include "base/global/CStrId.h"
-#include "game/UnkBufferStringPool.h"
+#include "game/UnkRecord118_leae14c.h"
 #include "game/UnkTU2566.h"
-#include "game/UnkVec2.h"
 #include "types.h"
-
-using base::global::CRntString;
-using base::global::CStrId;
 
 // As src/game/CMinimapManager/CTunableMinimapManager_Reserve118_b49.cpp defines it.
 struct UnkKeyed118Array_b49;
 
 namespace {
-
-struct UnkBounds_leae14c {
-    UnkVec2 min;
-    UnkVec2 max;
-};
-
-// The values a curve runs between and how long it takes.
-struct UnkCurveRange_leae14c {
-    f32 off_value;
-    f32 on_value;
-    f32 duration;
-};
-
-// A curve's settings: its range and how it is shaped.
-struct UnkCurveSettings_leae14c {
-    UnkCurveRange_leae14c range;
-    UnkBufferString<0x20, g_unk_7101a1b5a0> modifiers;  // 0x10
-    u32 mode;                                           // 0x78
-};
-
-// UnkTimedCurve's layout, with its string whole.
-struct UnkCurve_leae14c {
-    f32 start;
-    f32 field_0x4;
-    f32 duration;
-    f32 delta;
-    f32 time;
-    alignas(8) CRntString modifiers;  // 0x18
-    f32 end;                          // 0x48
-};
-
-// A curve that runs between an off and an on value (as fn_7100eb7358 drives it).
-struct UnkModifier_leae14c {
-    UnkCurve_leae14c curve;
-    UnkCurveSettings_leae14c settings;  // 0x50
-    f32 value;                          // 0xd0
-    bool forward;                       // 0xd4
-    bool on;                            // 0xd5
-};
-static_assert(sizeof(UnkModifier_leae14c) == 0xd8, "UnkModifier_leae14c layout");
-
-struct UnkRecord118_leae14c {
-    u32 field_0x0;
-    s32 field_0x4;
-    CStrId field_0x8;
-    CStrId field_0x10;
-    CStrId field_0x18;
-    u32 field_0x20;
-    UnkVec2 field_0x24;
-    UnkBounds_leae14c bounds;   // 0x2c
-    UnkModifier_leae14c field_0x40;
-};
-static_assert(sizeof(UnkRecord118_leae14c) == 0x118, "UnkRecord118_leae14c layout");
 
 struct UnkRecordArray_leae14c {
     UnkRecord118_leae14c* values;

@@ -47,15 +47,18 @@ static_assert(__builtin_offsetof(UnkDisplayObject_l1d93e4, field_0x184) == 0x184
 static_assert(__builtin_offsetof(UnkDisplayObject_l1d93e4, children) == 0x1c0, "layout");
 
 static inline UnkDisplayObject_l1d93e4* FindChild(UnkDisplayObject_l1d93e4* self, const CStrId& name) {
-    for (UnkChildList_l1d93e4::Node* n = self->children.head; n; n = n->next) {
+    UnkDisplayObject_l1d93e4* found = nullptr;
+    UnkChildList_l1d93e4::Node* n = self->children.head;
+    while (n) {
+        if (found)
+            break;
         UnkDisplayObject_l1d93e4* child = reinterpret_cast<UnkDisplayObject_l1d93e4*>(n->value);
-        if (child->name == name)
-            return child;
+        found = child->name == name ? child : nullptr;
+        n = n->next;
     }
-    return nullptr;
+    return found;
 }
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_71011d93e4(UnkDisplayObject_l1d93e4* self, UnkDisplayObject_l1d93e4* child) {
     if (FindChild(self, child->name))
         return false;
