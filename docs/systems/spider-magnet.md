@@ -1,7 +1,7 @@
 # Spider Magnet
 
-How Samus holds, moves along and leaves a magnetic wall or ceiling, from the code of 2.1.0. The marks (**proven**,
-**default**, **unresolved**) are defined in [`README.md`](README.md). Lengths are game units, y points up, angles are
+How Samus holds, moves along and leaves a magnetic wall or ceiling, in 2.1.0. The marks (**proven**,
+**default**, **observed**, **unresolved**) are defined in [`README.md`](README.md). Lengths are game units, y points up, angles are
 in degrees. Files without a folder are in `src/game/CSamusMagnetGloveMovementState/CParams/`, and `CParams_` is left
 out of their names.
 
@@ -185,20 +185,22 @@ All **proven**; "flat" is within 0.001 here. An action name is proven when its h
 
 ## Values
 
-Every one is a **default**, set in `src/reflection/CSamusMagnetGloveMovementState_CParams.cpp`; the aim angles are
-`CAimComponent::CTunableAim`'s. What the game ships in `tunables.btunda` is **unresolved** here.
+The **defaults** come from `src/reflection/CSamusMagnetGloveMovementState_CParams.cpp`. The aim angles are
+`CAimComponent::CTunableAim`'s. To check an *observed (data)* value, open the tunables file (`.btunda`) from your own
+copy of 2.1.0, find the `MagnetGlove` entry for `CTunableSamusMagnetGloveMovementState` and read the named field.
+These are settings. No gameplay timings were measured.
 
-| Tunable | Default |
+| Tunable | Default and any observation |
 |---|---|
 | `fSurfaceHangMinInputMagnitude` | 0.2; compared with 0 or 1 only |
-| `fMinInputTowardsSurfaceNormalToHang` | 0.76604444 (the cosine of 40°) |
+| `fMinInputTowardsSurfaceNormalToHang` | 0.76604444 (the cosine of 40°) by default. 0.392699 (dimensionless) *observed (data)* in 2.1.0. `fn_71009a6310` in `Check_ovb0082.cpp` compares the input dot product directly with this threshold. |
 | `fMinInputTowardsSurfaceNormalToHangLastSurface` | 0.8660254 (the cosine of 30°) |
-| `fTimeToRequireStrictInputToHangLastSurface` | 0.5 |
+| `fTimeToRequireStrictInputToHangLastSurface` | 0.5 s by default. 0.45 s *observed (data)* in 2.1.0. `fn_71009ab200` in `Enter_ovb0082.cpp` stores the interval for the stricter input check on the same edge in `fn_71009a6310` (`Check_ovb0082.cpp`). |
 | `fTimeToIgnoreHangToMagnetAfterExit` | 0 |
 | `fMaxAngleToKeepReferenceInputAfterTransition` | 0.70710677; compared with an angle in radians (40.5°) while following the stick, and with a cosine (45°) when an action ends, `fn_71009aea30`, `AnimEvent_l9aea30.cpp` |
 | `fMinInputToMove` | 0; the stick counts when pushed more than this |
 | `fTimeToEnableSpiderPose`, `bSpiderPoseRequiresRetap` | 0.5, false |
-| `fMagnetWallJumpIgnoreMovementTime`, `fOpticalCamouflageMagnetWallJumpIgnoreMovementTime` | 0.2, 0.4 |
+| `fMagnetWallJumpIgnoreMovementTime`, `fOpticalCamouflageMagnetWallJumpIgnoreMovementTime` | Defaults are 0.2 s without Phantom Cloak and 0.4 s with it. 0.2 s *observed (data)* in 2.1.0 for `fMagnetWallJumpIgnoreMovementTime` alone. `fn_71009a8ba4` in `JumpOff_l9a8ba4.cpp` uses it to ignore input towards the wall after jumping away without Phantom Cloak. |
 | `bAnalogAimLimitAngles` | false |
 | `bAnalogAimSnapToAxisHorizontal`, `fAnalogAimSnapToAxisHorizontalAngleToleranceDegrees` | true, 5 |
 | `bAnalogAimSnapToAxisVertical`, `fAnalogAimSnapToAxisVerticalAngleToleranceDegrees` | true, 3 |
@@ -209,7 +211,7 @@ Every one is a **default**, set in `src/reflection/CSamusMagnetGloveMovementStat
 
 - Climbing speed, and how long a turn and each animation take: in the actions' files.
 - How near a surface must be (the radius at +0x37c).
-- Which tunables the game's file replaces.
+- Which of the remaining tunables the game's file replaces.
 - The names of five actions, known only by hash: 0xac5125a8ec96858b and 0x9e113822e8f190c5 (entering a ceiling),
   0x1de0218d852e1765 and 0xc524ab14f1f4c0e0 (a ceiling from the Grapple Beam, by its angle), and 0xffdf32709742b79c (a
   ledge hang, `fn_71009a9784`).
