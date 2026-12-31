@@ -79,7 +79,7 @@ void fn_7100270448(UnkFixedRule_l270448* self, UnkFixedRuleActor_l270448* actor,
 
     const u32 mask = self->filter ? self->filter->mask : 0;
     if (mask != 0) {
-        const u32 kind = fn_71002b009c(fn_710027a328(mesh, cell)) & mask;
+        const u32 kind = fn_71002b009c(&fn_710027a328(mesh, cell)) & mask;
         if (self->value != kind)
             return;
     }
