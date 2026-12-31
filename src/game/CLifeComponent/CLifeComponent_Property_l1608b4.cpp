@@ -42,10 +42,10 @@ u32 CLifeComponent_ReadWriteProperty(UnkObj_7101165a40* component, UnkProp* p) {
                                    self->fMaxLife > 1.1920929e-07f ? (f64)(self->fCurrentLife / self->fMaxLife)
                                                                   : 0.0) != 0;
     if (p->set && Is(p, GameManagerIdTable().field_0x1fb8))
-        return CRntFile_ReadFormat(p->stream, "fff", &self->field_0xe4, &self->field_0xe8, &self->field_0xec) != 0;
+        return CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "fff", &self->field_0xe4, &self->field_0xe8, &self->field_0xec) != 0;
     if (Is(p, GameManagerIdTable().field_0x1fc0)) {
         char buf[0x80];
-        CRntFile_ReadFormat(p->stream, "s", buf);
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "s", buf);
         CRntString_AssignCString(&self->name, buf);
         return 1;
     }

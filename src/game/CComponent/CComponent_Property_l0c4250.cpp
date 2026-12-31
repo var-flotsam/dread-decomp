@@ -43,7 +43,7 @@ u32 fn_71010c4250(UnkBaseComponent* self, UnkComponentProp* prop) {
     if (!p->set && Is(p, GameManagerIdTable().field_0xe88))
         return CRntFile_WriteFormat(p->stream, "b", self->unk_0x38[4]) != 0;
     if (p->set && Is(p, GameManagerIdTable().field_0xe88))
-        return CRntFile_ReadFormat(p->stream, "b", &self->unk_0x38[4]) != 0;
+        return CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "b", &self->unk_0x38[4]) != 0;
     if (Is(p, GameManagerIdTable().field_0xaa8) && !p->set) {
         char buf[0x80];
         if (self->field_0x30 && Owner(self)->object && IsCharClass(Owner(self)->object)) {

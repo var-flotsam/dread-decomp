@@ -29,53 +29,55 @@ struct UnkReflSelf {
     virtual const base::reflection::CType* vf_0x0();
 };
 
-static inline void Bind(void* call, const base::reflection::CType* type, const void* value, u32 kind) {
-    UnkReflValue v;
-    v.data = nullptr;
-    v.type = nullptr;
-    v.alloc_flags = kind;
-    fn_71000a18d4(&v, type, value, 1);
-    fn_71000f3030(call, &v);
-    fn_71000a1c60(&v);
-}
+// A value that refers to its data.
+struct UnkValueRef_l0f01d0 : UnkReflValue {
+    UnkValueRef_l0f01d0(const base::reflection::CType* value_type, const void* value, u32 flags) {
+        data = nullptr;
+        type = nullptr;
+        alloc_flags = flags;
+        fn_71000a18d4(this, value_type, value, true);
+    }
+    explicit UnkValueRef_l0f01d0(const UnkReflValue& other) {
+        data = nullptr;
+        type = nullptr;
+        alloc_flags = other.alloc_flags;
+        const void* value = nullptr;
+        if (other.type)
+            value = other.by_reference == 1 || other.type->m_size > 8 ? other.data : &other;
+        fn_71000a18d4(this, other.type, value, true);
+    }
+    ~UnkValueRef_l0f01d0() { fn_71000a1c60(this); }
+};
 
 // Binds the leading parameters of `callee` the call can fill: the index or key from `key` (when the
 // first parameter has that name and type) and then the object `self` (when the next is "oType" of
 // type CType). Returns how many were bound.
-// NON_MATCHING(major): written from the original's behaviour, not compared instruction by instruction.
-u64 fn_71000f01d0(void* call, UnkReflCallOwner* owner, void*, const UnkEnumType* callee, const UnkReflValue* key,
+u32 fn_71000f01d0(void* call, UnkReflCallOwner* owner, void*, const UnkEnumType* callee, const UnkReflValue* key,
                   UnkReflSelf* self) {
     static CStrId s_index("uIdx", true);
     static CStrId s_key("sKey", true);
     static CStrId s_type("oType", true);
     UnkEnumNames params = fn_710009b050(callee);
-    u64 bound = 0;
+    u32 bound = 0;
     if (params.count != 0) {
+        const UnkReflParam& param = params.data[0];
         const CStrId& first = owner->mode == 1 ? s_index : s_key;
-        const base::reflection::CType* type = params.data[0].type;
-        if (params.data[0].name.data == first.data && type == key->type) {
-            const void* value = nullptr;
-            if (type)
-                value = (key->by_reference == 1 || type->m_size > 8)
-                            ? key->data
-                            : static_cast<const void*>(key);
+        if (param.name.data == first.data && param.type == key->type) {
+            {
+                UnkValueRef_l0f01d0 value(*key);
+                fn_71000f3030(call, &value);
+            }
             bound = 1;
-            Bind(call, type, value, key->alloc_flags);
-            if (params.count < 2)
-                goto done;
         }
-        if (params.data[bound].name.data == s_type.data &&
+        if (params.count > bound && params.data[bound].name.data == s_type.data &&
             params.data[bound].type == reinterpret_cast<const base::reflection::CType*>(fn_710009c7b8())) {
-            Bind(call, self->vf_0x0(), self, 2);
+            {
+                UnkValueRef_l0f01d0 value(self->vf_0x0(), self, 2);
+                fn_71000f3030(call, &value);
+            }
             ++bound;
         }
     }
-done:
-    if (params.data) {
-        for (u64 i = 0; i < params.count; ++i)
-            params.data[i].name.Reset();
-        params.count = 0;
-        params.allocator->Free(params.data);
-    }
+    params.Free();
     return bound;
 }

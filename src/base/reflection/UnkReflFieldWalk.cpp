@@ -5,8 +5,6 @@
 // +0xda8 is handed to fn_71000e7a80 with that attribute's value; a field of a class type is
 // entered and its own fields walked with the field's object. Holds fn_71000e7b5c.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include <new>
-
 #include "base/reflection.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -24,16 +22,19 @@ using base::reflection::CType;
 using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 
-// What the accessor's read takes besides the object (cleared by the walk).
+// What the accessor's read takes besides the object (both null here).
 struct UnkReflReadArgs {
-    void* field_0x0;
-    void* field_0x8;
+    void* field_0x0 = nullptr;
+    void* field_0x8 = nullptr;
+
+    UnkReflReadArgs() {}
+    UnkReflReadArgs(const UnkReflReadArgs& other) : field_0x0(other.field_0x0), field_0x8(other.field_0x8) {}
 };
 
 struct UnkReflAccessor {
     virtual void vf_0x0();
     virtual void vf_0x8();
-    virtual UnkReflValue Read(const UnkReflFieldObject* obj, const UnkReflReadArgs& args,
+    virtual UnkReflValue Read(const UnkReflFieldObject* obj, UnkReflReadArgs args,
                               bool flag);
     virtual void vf_0x18();
     virtual void vf_0x20();
@@ -86,12 +87,34 @@ static inline void* UnkReflValueData(UnkReflValue* v) {
     return v;
 }
 
-// The accessor's value is declared for the whole walk: once destroyed, its storage still holds the
-// value an inline field points into, and the field's own fields are walked over it, as in the
-// original (whose slot for it is apart from the walk object's).
-// NON_MATCHING(minor): stack slots and block order: the attribute value and the handler's argument
-// trade slots, the accessor's argument pair shares the walk object's slot (the frame is 0x10
-// smaller), and the default value's block comes after the attribute copy's.
+inline UnkReflValue CopyValue_l0e7b5c(UnkReflValue* from) {
+    UnkReflValue r;
+    r.data = nullptr;
+    r.type = nullptr;
+    r.alloc_flags = from->alloc_flags;
+    fn_71000a18d4(&r, from->type, UnkReflValueData(from), false);
+    return r;
+}
+
+// The object a field holds, with its type: at its offset in the object, or the value its accessor gives.
+// An inline value is read through `ptr` after it is destroyed, as in the original.
+static inline UnkReflFieldObject FieldObject_l0e7b5c(UnkReflField* self, const UnkReflFieldObject* obj) {
+    char* type;
+    void* ptr;
+    if (self->offset != 0xFFFFFFFF) {
+        type = reinterpret_cast<char*>(self->type);
+        ptr = static_cast<char*>(obj->ptr) + self->offset;
+        if (ptr)
+            type = fn_710009dcd8(type, ptr);
+    } else {
+        UnkReflValue v = self->accessor->Read(obj, UnkReflReadArgs(), false);
+        type = const_cast<char*>(reinterpret_cast<const char*>(v.type));
+        ptr = UnkReflValueData(&v);
+        fn_71000a1c60(&v);
+    }
+    return {fn_710009dcd8(type, ptr), ptr};
+}
+
 bool fn_71000e7b5c(UnkReflField* self, const UnkReflFieldObject* obj) {
     if (!self->field_0x28 && self->offset == 0xFFFFFFFF &&
         !(self->accessor && self->accessor->HasValue()))
@@ -99,18 +122,7 @@ bool fn_71000e7b5c(UnkReflField* self, const UnkReflFieldObject* obj) {
     // The attribute keys are string ids' entries, compared as words.
     const u64& key = reinterpret_cast<const u64&>(GameManagerIdTable().field_0xda8);
     UnkReflValue* it = self->FindAttr(key);
-    UnkReflValue attr;
-    if (it == self->AttrEnd()) {
-        attr.data = nullptr;
-        attr.type = nullptr;
-        attr.alloc_flags = 2;
-        attr.by_reference = 1;
-    } else {
-        attr.data = nullptr;
-        attr.type = nullptr;
-        attr.alloc_flags = it->alloc_flags;
-        fn_71000a18d4(&attr, it->type, UnkReflValueData(it), 0);
-    }
+    UnkReflValue attr = it != self->AttrEnd() ? CopyValue_l0e7b5c(it) : base::reflection::refl_EmptyValue();
     if (attr.type) {
         UnkReflValueArg arg;
         fn_71000a1710(&arg, &attr);
@@ -121,22 +133,7 @@ bool fn_71000e7b5c(UnkReflField* self, const UnkReflFieldObject* obj) {
     UnkReflFieldClass* cls = self->type;
     if (cls && fn_710009d50c(cls->refl_GetDynamicClass(), fn_7100096100())) {
         if (self->offset != 0xFFFFFFFF || (self->accessor && self->accessor->HasValue())) {
-            char* type;
-            void* ptr;
-            UnkReflValue v;
-            if (self->offset != 0xFFFFFFFF) {
-                ptr = static_cast<char*>(obj->ptr) + self->offset;
-                type = reinterpret_cast<char*>(self->type);
-                if (ptr)
-                    type = fn_710009dcd8(type, ptr);
-            } else {
-                UnkReflReadArgs args = {nullptr, nullptr};
-                new (&v) UnkReflValue(self->accessor->Read(obj, args, false));
-                type = const_cast<char*>(reinterpret_cast<const char*>(v.type));
-                ptr = UnkReflValueData(&v);
-                fn_71000a1c60(&v);
-            }
-            UnkReflFieldObject inner = {fn_710009dcd8(type, ptr), ptr};
+            UnkReflFieldObject inner = FieldObject_l0e7b5c(self, obj);
             for (UnkReflField *f = cls->fields, *end = f + cls->field_count; f != end; ++f)
                 fn_71000e7b5c(f, &inner);
         }

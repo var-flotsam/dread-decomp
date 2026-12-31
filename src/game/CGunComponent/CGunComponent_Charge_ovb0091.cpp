@@ -599,7 +599,7 @@ bool fn_710084017c(char* object, const void* stream) {
     UnkGun_ovb0091* self = AsGun(object);
     char name[0x80];
     bool flag = true;
-    CRntFile_ReadFormat(const_cast<void*>(stream), "sb", name, &flag);
+    CRntFile_ReadFormat(static_cast<base::global::CRntFile*>(const_cast<void*>(stream)), "sb", name, &flag);
     CancelCharge(self);
     CStrId id(name, true);
     fn_710083f32c(reinterpret_cast<UnkSamusGunComponent_b50*>(self), &id, flag, false, false);

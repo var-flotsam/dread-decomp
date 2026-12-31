@@ -26,14 +26,39 @@ struct VibrationFileInfo {
 #include <nn/hid.h>
 #endif
 
+// Whether two strengths are within 1e-5 of each other.
+static inline bool Near_l070a28(f32 a, f32 b) {
+    const bool not_above = a - 1e-5f <= b;
+    const bool not_below = a + 1e-5f >= b;
+    return not_above && not_below;
+}
+
+// A value that runs from `from` to `to` over `duration`.
+struct UnkFader_l070a28 {
+    f32 current;
+    f32 from;
+    f32 to;
+    f32 duration;
+    f32 elapsed;
+
+    bool Reached() const { return Near_l070a28(current, to); }
+
+    void Update(f32 dt) {
+        elapsed += dt;
+        if (elapsed < duration) {
+            f32 t = elapsed / duration;
+            t = !(t >= 1.0f) ? t : 1.0f;
+            current = from + t * (to - from);
+        } else {
+            current = to;
+        }
+    }
+};
+
 struct UnkRumblePlayer : nn::hid::VibrationPlayer {
     nn::hid::VibrationNodeConnection connection_0xf0;
     nn::hid::VibrationNodeConnection connection_0x128;
-    f32 strength;        // 0x160, fades from `from` to `to` over `duration`
-    f32 from;            // 0x164
-    f32 to;              // 0x168
-    f32 duration;        // 0x16c
-    f32 elapsed;         // 0x170
+    UnkFader_l070a28 strength;  // 0x160
     u8 pad_0x174[0xc];
     f32 balance;         // 0x180, the share of the second connection
     f32 gain;            // 0x184
@@ -61,9 +86,6 @@ static inline UnkRumbleModulation* Modulations(UnkRumblePlayer* self) {
 // The sampling step before the modulations are handed on (its second argument passed through).
 void fn_7100070c40(UnkRumblePlayer* self, void* arg, f32 scale);
 
-// Whether two strengths are within 1e-5 of each other.
-static inline bool Near(f32 a, f32 b) { return a + 1e-5f >= b && a - 1e-5f <= b; }
-
 static inline const nn::hid::VibrationModulation& AsModulation(const UnkRumbleModulation& m) {
     return reinterpret_cast<const nn::hid::VibrationModulation&>(m);
 }
@@ -71,71 +93,57 @@ static inline const nn::hid::VibrationModulation& AsModulation(const UnkRumbleMo
 // Advances the fade by `dt`, rebuilds the modulations (scaled by `scale`) when the strength
 // changed, and marks the player finished once it stops playing (a loop never does; a one-shot
 // stops at its last sample or when it is back at the start).
-// NON_MATCHING(minor): the same blocks laid out more compactly (the original keeps a separate exit
-// for each early return and computes the end-of-file test without branches); registers differ.
-void fn_7100070a28(UnkRumblePlayer* self, void* arg, f32 dt, f32 scale) {
+void fn_7100070a28(UnkRumblePlayer* self, f32 dt, f32 scale, void* arg) {
     if (self->finished)
         return;
-    f32 to = self->to;
-    if (!Near(self->strength, to)) {
-        f32 t = self->elapsed + dt;
-        self->elapsed = t;
-        f32 s;
-        if (t < self->duration) {
-            f32 k = t / self->duration;
-            k = !(k >= 1.0f) ? k : 1.0f;
-            s = self->from + k * (to - self->from);
-            self->strength = s;
-        } else {
-            s = to;
-            self->strength = to;
-        }
+    if (!self->strength.Reached()) {
+        self->strength.Update(dt);
         self->dirty = true;
-        self->current = s;
-        if (Near(s, to)) {
+        self->current = self->strength.current;
+        if (self->strength.Reached()) {
             if (self->stopped)
                 self->Stop();
-            if (self->stop_on_target)
-                goto finish;
+            if (self->stop_on_target) {
+                self->finished = true;
+                return;
+            }
         }
     }
-    {
-        if (self->dirty) {
-            UnkRumbleModulation* m = Modulations(self);
-            f32 g = self->gain * scale * self->current;
-            f32 f = self->frequency;
-            m[0].frequency_high = f;
-            m[0].frequency_low = f;
-            m[1].frequency_high = f;
-            m[1].frequency_low = f;
-            f32 balance = self->balance;
-            f32 a = g * (1.0f - balance);
-            f32 b = g * balance;
-            self->dirty = false;
-            m[0].amplitude_high = a;
-            m[0].amplitude_low = a;
-            m[1].amplitude_high = b;
-            m[1].amplitude_low = b;
-            if (self->field_0x1a8)
-                self->field_0x1a4 = true;
-        }
-        fn_7100070c40(self, arg, scale);
-        self->connection_0xf0.SetModulation(AsModulation(Modulations(self)[0]));
-        self->connection_0x128.SetModulation(AsModulation(Modulations(self)[1]));
-        if (self->play_pending) {
-            self->Play();
-            self->play_pending = false;
-            return;
-        }
-        self->position = self->GetCurrentPosition();
-        bool loop = self->IsLoop();
-        bool playing = self->IsPlaying();
-        nn::hid::VibrationFileInfo info = self->GetFileInfo();
-        if (self->stopped)
-            return;
-        if (playing && (loop || (self->position != info.sample_length && self->position != 0)))
+    if (self->dirty) {
+        self->dirty = false;
+        UnkRumbleModulation* m = Modulations(self);
+        f32 g = self->gain * scale * self->current;
+        m[0].amplitude_low = m[0].amplitude_high = g * (1.0f - self->balance);
+        m[1].amplitude_low = m[1].amplitude_high = g * self->balance;
+        f32 f = self->frequency;
+        m[0].frequency_high = f;
+        m[0].frequency_low = f;
+        m[1].frequency_high = f;
+        m[1].frequency_low = f;
+        if (self->field_0x1a8)
+            self->field_0x1a4 = true;
+    }
+    fn_7100070c40(self, arg, scale);
+    self->connection_0xf0.SetModulation(AsModulation(Modulations(self)[0]));
+    self->connection_0x128.SetModulation(AsModulation(Modulations(self)[1]));
+    if (self->play_pending) {
+        self->Play();
+        self->play_pending = false;
+        return;
+    }
+    self->position = self->GetCurrentPosition();
+    bool loop = self->IsLoop();
+    bool playing = self->IsPlaying();
+    nn::hid::VibrationFileInfo info = self->GetFileInfo();
+    if (self->stopped)
+        return;
+    if (playing) {
+        const s32 length = info.sample_length;
+        const bool at_start = self->position == 0;
+        const bool at_end = self->position == length;
+        const bool ended = at_start || at_end;
+        if (!ended || loop)
             return;
     }
-finish:
     self->finished = true;
 }

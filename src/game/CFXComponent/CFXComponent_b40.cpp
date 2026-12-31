@@ -29,7 +29,7 @@ UnkReflValue fn_710115790c(void*, char* obj, UnkReflValue* const* args) {
         char name[0x80];
         bool a;
         bool b = false;
-        CRntFile_ReadFormat(stream, "sbb", name, &a, &b);
+        CRntFile_ReadFormat(static_cast<base::global::CRntFile*>(stream), "sbb", name, &a, &b);
         u64 hash;
         fn_710006663c(&hash, name);
         u32 fa = a;

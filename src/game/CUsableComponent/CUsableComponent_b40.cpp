@@ -25,7 +25,7 @@ UnkReflValue fn_7100aa41d0(void*, char* obj, UnkReflValue* const* args) {
     else
         stream = arg;
     bool value = true;
-    CRntFile_ReadFormat(stream, "b", &value);
+    CRntFile_ReadFormat(static_cast<base::global::CRntFile*>(stream), "b", &value);
     bool v = value;
     bool* flag = &reinterpret_cast<CUsableComponent*>(target)->activated;
     if (*flag != v) {

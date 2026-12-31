@@ -36,7 +36,7 @@ UnkReflValue fn_71009395b8(void*, char* obj, UnkReflValue* const* args) {
     void* stream = ArgPtr_A5_b67(args[0]);
     u8 value = 0;
     s32 one;
-    CRntFile_ReadFormat(stream, "b", &value);
+    CRntFile_ReadFormat(static_cast<base::global::CRntFile*>(stream), "b", &value);
     u8 flag = value;
     if (reinterpret_cast<u8&>(self->flag) != flag) {
         bool on = flag != 0;
