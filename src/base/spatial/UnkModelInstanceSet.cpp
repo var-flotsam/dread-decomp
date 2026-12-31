@@ -122,17 +122,20 @@ struct UnkMediaRef {
     UnkMediaRef(const UnkMediaRef& other) : ptr(nullptr) { *this = other; }
     UnkMediaRef& operator=(const UnkMediaRef& other) {
         UnkMediaInstance* p = other.ptr;
-        if (p)
-            __atomic_fetch_add(&p->ref_count, 1, __ATOMIC_SEQ_CST);
-        if (UnkMediaInstance* old = ptr)
-            Release(old);
-        ptr = p;
+        if (ptr != p) {
+            if (p)
+                __atomic_fetch_add(&p->ref_count, 1, __ATOMIC_SEQ_CST);
+            if (UnkMediaInstance* old = ptr)
+                Release(old);
+            ptr = p;
+        }
         return *this;
     }
     ~UnkMediaRef() {
         if (UnkMediaInstance* p = ptr)
             Release(p);
     }
+    bool operator==(const UnkMediaRef& other) const { return ptr == other.ptr; }
     static void Release(UnkMediaInstance* p) {
         __atomic_fetch_sub(&p->ref_count, 1, __ATOMIC_SEQ_CST);
         if (__atomic_load_n(&p->ref_count, __ATOMIC_SEQ_CST) == 0)
@@ -143,24 +146,43 @@ struct UnkMediaRef {
 // Erases the pair at `key` (the key's id released); returns the position that follows it.
 u64* fn_710021d6ec(base::UnkPairArrays* pairs, u64* key);
 
-// The owner of the instances: the playing ones (a CRntVector at +0x18) and the objects bound to an
-// instance's id (keys: the objects, values: the ids).
+// The objects bound to an instance's id (keys: the objects, values: the ids).
+struct UnkBoundObjects : base::UnkPairArrays {
+    // The key bound to `id`, or the end of the keys; `size` gets the number of keys.
+    u64* Find(const u64& id, u64& size) {
+        for (u64 i = 0; i < count; ++i) {
+            if (values[i] == id) {
+                size = count;
+                return &keys[i];
+            }
+        }
+        size = count;
+        return &keys[count];
+    }
+    bool Has(const u64& id) {
+        u64 size;
+        u64* key = Find(id, size);
+        return key != &keys[size];
+    }
+    u64 Get(const u64& id) {
+        u64 size;
+        return *Find(id, size);
+    }
+    void Unbind(const u64& id) {
+        u64 size;
+        u64* key = Find(id, size);
+        if (key != &keys[size])
+            fn_710021d6ec(this, key);
+    }
+};
+
+// The owner of the instances: the playing ones (a CRntVector at +0x18) and the objects bound to their ids.
 struct UnkMediaSet {
     u8 pad_0x0[0x18];
     UnkMediaRef* items;  // 0x18
     u32 count;           // 0x20
     u8 pad_0x24[0x1c];
-    base::UnkPairArrays bound;  // 0x40
-
-    // The key bound to `id`, or the end of the keys.
-    u64* FindBound(const u64& id) {
-        u32 i = 0;
-        for (; i < bound.count; ++i)
-            if (bound.values[i] == id)
-                break;
-        return &bound.keys[i];
-    }
-    u64* EndBound() { return &bound.keys[bound.count]; }
+    UnkBoundObjects bound;  // 0x40
 
     void RemoveAt(u32 i) {
         items[i].~UnkMediaRef();
@@ -171,13 +193,18 @@ struct UnkMediaSet {
         }
         count = count - 1;
     }
+    void Remove(const UnkMediaRef& ref) {
+        for (u64 i = 0; i < count; ++i) {
+            if (items[i] == ref) {
+                RemoveAt(i);
+                return;
+            }
+        }
+    }
 };
 
 // Drops the instances in state 1, last first: the object bound to one's id goes back to the render
 // manager's pool and is unbound, then the instance leaves the list.
-// NON_MATCHING(minor): the three searches of the bound ids are laid out differently (the original
-// keeps an unfolded end comparison on the not-found paths and walks byte offsets) and the shifting
-// loop keeps another base register; the same loads, calls, atomics and stores in the same order.
 void fn_710021cf18(UnkMediaSet* self) {
     if (!self->count)
         return;
@@ -187,17 +214,10 @@ void fn_710021cf18(UnkMediaSet* self) {
         --it;
         if (!fn_710021eec0(it->ptr, 1))
             continue;
-        if (self->FindBound(it->ptr->id) != self->EndBound()) {
-            fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(*self->FindBound(it->ptr->id)), 2);
-            u64* key = self->FindBound(it->ptr->id);
-            if (key != self->EndBound())
-                fn_710021d6ec(&self->bound, key);
+        if (self->bound.Has(it->ptr->id)) {
+            fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(self->bound.Get(it->ptr->id)), 2);
+            self->bound.Unbind(it->ptr->id);
         }
-        for (u32 i = 0; i < self->count; ++i) {
-            if (self->items[i].ptr == it->ptr) {
-                self->RemoveAt(i);
-                break;
-            }
-        }
+        self->Remove(*it);
     } while (it != begin);
 }

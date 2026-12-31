@@ -7,17 +7,17 @@
 
 static inline f32 Midpoint(const UnkRange& r) { return (r.min + r.max) * 0.5f; }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
+static inline void ScaleValid(UnkRange& r, f32 scale, f32 centre) {
+    if (r.min <= r.max) {
+        const f32 newMax = centre + scale * (r.max - centre);
+        const f32 newMin = centre + scale * (r.min - centre);
+        r.max = newMax;
+        r.min = newMin;
+    }
+}
+
 void fn_7100216698(UnkRanges* self, const f32* scale) {
     for (int i = 0; i < 3; ++i) {
-        UnkRange& r = self->ranges[i];
-        if (r.min <= r.max) {
-            f32 mid = Midpoint(r);
-            f32 s = scale[i];
-            f32 newMax = mid + s * (r.max - mid);
-            f32 newMin = mid + s * (r.min - mid);
-            r.max = newMax;
-            r.min = newMin;
-        }
+        ScaleValid(self->ranges[i], scale[i], Midpoint(self->ranges[i]));
     }
 }

@@ -11,19 +11,14 @@
 #include "game/UnkTU83.h"
 #include "types.h"
 
-using base::global::StringPoolEntry;
-using base::global::StringPool;
+using base::global::CStrId;
+using base::reflection::CType;
 
 extern char g_unk_717269fef8[] __attribute__((visibility("hidden")));
 
-struct UnkNameData {
-    u8 pad_0x0[0x30];
-    u64 hash;
-};
-
 struct UnkNamed_l24f71c {
     u8 pad_0x0[0x10];
-    UnkNameData* name;
+    CStrId name;  // 0x10
 };
 
 struct UnkNamedOwner {
@@ -45,35 +40,37 @@ struct UnkNewComponent {
 struct UnkEntry_7100232160;
 struct UnkEntryComponent_7100232160;
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// Looks up the class with this name; null when there is no such type or it is not a class.
+inline const CType* FindClass_l24f71c(const CStrId& name) {
+    UnkVersionRegistry* registry = g_unk_7101d4c8d0;
+    u64 id = name.data->Key();
+    const CType* type = reinterpret_cast<const CType*>(fn_71000a5118(registry, &id));
+    if (type &&
+        fn_710009d50c(reinterpret_cast<const base::reflection::ReflectedObject*>(type)->refl_GetDynamicClass(),
+                      fn_7100096100()))
+        return type;
+    return nullptr;
+}
+
+// Creates and starts a component of `type`; null when it is not a component class that can be built.
+static inline UnkNewComponent* Create(const CType* type, UnkNamedOwner* owner) {
+    fn_710024e3c8();
+    if (!fn_710009d50c(type, reinterpret_cast<const CType*>(g_unk_717269fef8)) || !type->m_construct)
+        return nullptr;
+    void* p = GetDefaultAllocator()->Allocate(type->m_size, 8, 5);
+    auto* component = static_cast<UnkNewComponent*>(p);
+    if (p) {
+        reinterpret_cast<void (*)(void*)>(type->m_construct)(p);
+        component->vf_0x38(owner);
+    }
+    return component;
+}
+
 UnkEntryComponent_7100232160* fn_710024f71c(UnkEntry_7100232160** entry_owner) {
     UnkNamedOwner* self = reinterpret_cast<UnkNamedOwner*>(entry_owner);
-    StringPoolEntry* name = reinterpret_cast<StringPoolEntry*>(self->named->name);
-    if (name != &g_string_pool->empty)
-        ++name->ref_count;
-    UnkNewComponent* result = nullptr;
-    UnkVersionRegistry* registry = g_unk_7101d4c8d0;
-    u64 id = reinterpret_cast<UnkNameData*>(name)->hash;
-    auto* entry = reinterpret_cast<base::reflection::ReflectedObject*>(fn_71000a5118(registry, &id));
-    if (entry && fn_710009d50c(entry->refl_GetDynamicClass(), fn_7100096100())) {
-        auto* type = reinterpret_cast<const base::reflection::CType*>(entry);
-        fn_710024e3c8();
-        if (fn_710009d50c(type, reinterpret_cast<const base::reflection::CType*>(g_unk_717269fef8)) &&
-            type->m_construct) {
-            void* p = GetDefaultAllocator()->Allocate(type->m_size, 8, 5);
-            if (p) {
-                reinterpret_cast<void (*)(void*)>(type->m_construct)(p);
-                result = static_cast<UnkNewComponent*>(p);
-                result->vf_0x38(self);
-            }
-        }
-    }
-    StringPool* pool = g_string_pool;
-    if (pool) {
-        if (name != &pool->empty) {
-            if (--name->ref_count == 0)
-                StringPool_Release(pool, name);
-        }
-    }
-    return reinterpret_cast<UnkEntryComponent_7100232160*>(result);
+    CStrId name(self->named->name);
+    const CType* type = FindClass_l24f71c(name);
+    if (!type)
+        return nullptr;
+    return reinterpret_cast<UnkEntryComponent_7100232160*>(Create(type, self));
 }

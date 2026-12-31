@@ -47,37 +47,6 @@ struct UnkRenderLists {
 };
 static_assert(__builtin_offsetof(UnkRenderLists, field_0xa8) == 0xa8, "");
 
-
-// CRntVector::PushBack, with growth expected to be rare.
-template <class T>
-inline void Push(CRntVector<T>& v, T value) {
-    u32 n = v.count;
-    u32 old_capacity = v.capacity;
-    u32 new_capacity = old_capacity;
-    if (__builtin_expect(old_capacity <= n, 0) && v.step != 0)
-        new_capacity = v.GrownCapacity(n);
-    if ((s32)n >= (s32)new_capacity)
-        for (;;) {
-        }
-    T* p;
-    if (old_capacity < new_capacity) {
-        p = static_cast<T*>(v.allocator->Allocate((u64)new_capacity * sizeof(T), 8, v.flags));
-        if (v.data) {
-            __builtin_memcpy(p, v.data, (u64)v.count * sizeof(T));
-            v.allocator->Free(v.data);
-        }
-        n = v.count;
-        v.data = p;
-        v.capacity = new_capacity;
-    } else {
-        p = v.data;
-    }
-    p[n] = value;
-    ++v.count;
-}
-
-// NON_MATCHING(minor): same code; the blocks that compute a grown capacity are laid out after all
-// the others instead of between them (the original's branch weights are unknown).
 void fn_71001def5c(UnkRenderLists* self, UnkRenderEntry** entries, u32 count) {
     self->field_0x8.Clear();
     self->field_0x30.Clear();
@@ -92,47 +61,47 @@ void fn_71001def5c(UnkRenderLists* self, UnkRenderEntry** entries, u32 count) {
         case 0x10: {
             UnkRenderObject* object = entry->field_0x10;
             if (object->field_0x78->field_0xec > 0.0001f)
-                Push(self->field_0x8, object);
+                self->field_0x8.PushBack(object);
             break;
         }
         case 0x4000:
-            Push(self->field_0x30, entry);
-            Push(self->field_0x58, entry);
-            Push(self->field_0x80, entry);
+            self->field_0x30.PushBack(entry);
+            self->field_0x58.PushBack(entry);
+            self->field_0x80.PushBack(entry);
             break;
         case 0x800:
-            Push(self->field_0x30, entry);
-            Push(self->field_0x58, entry);
+            self->field_0x30.PushBack(entry);
+            self->field_0x58.PushBack(entry);
             break;
         case 0x10000:
-            Push(self->field_0x30, entry);
-            Push(self->field_0x80, entry);
+            self->field_0x30.PushBack(entry);
+            self->field_0x80.PushBack(entry);
             break;
         case 0x2: {
             UnkRenderObject* object = entry->field_0x10;
-            if (!object->field_0x361 && object->field_0x35b)
-                Push(self->field_0x80, entry);
+            if (object->field_0x361 || !object->field_0x35b)
+                self->field_0x58.PushBack(entry);
             else
-                Push(self->field_0x58, entry);
-            Push(self->field_0x30, entry);
+                self->field_0x80.PushBack(entry);
+            self->field_0x30.PushBack(entry);
             break;
         }
         case 0x2000:
-            Push(self->field_0x30, entry);
-            Push(self->field_0x80, entry);
+            self->field_0x30.PushBack(entry);
+            self->field_0x80.PushBack(entry);
             break;
         case 0x20:
             if (entry->field_0x4 == 0x4000 && entry->field_0x10 && entry->field_0x10->field_0x88->field_0xa9 &&
                 entry->field_0x10->field_0x88->field_0xb0) {
-                Push(self->field_0xa8, entry);
+                self->field_0xa8.PushBack(entry);
             } else {
-                Push(self->field_0x30, entry);
-                Push(self->field_0x80, entry);
+                self->field_0x30.PushBack(entry);
+                self->field_0x80.PushBack(entry);
             }
             break;
         case 0x8000:
-            Push(self->field_0x30, entry);
-            Push(self->field_0x80, entry);
+            self->field_0x30.PushBack(entry);
+            self->field_0x80.PushBack(entry);
             break;
         }
     }
