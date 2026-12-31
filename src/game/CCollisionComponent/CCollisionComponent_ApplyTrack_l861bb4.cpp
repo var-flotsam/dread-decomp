@@ -1,5 +1,5 @@
 // CCollisionComponent's unit: applies a collider-state track to every record of the container: a record
-// gains or loses the masks of the id lists that name it, and changed objects get the flags cleared and set.
+// gains or loses the masks of the lists that hold its second id, and changed objects get the flags cleared and set.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -9,7 +9,7 @@
 
 using base::global::CStrId;
 
-// A list of record ids and the flags it applies to them.
+// A list of the records' second ids and the flags it applies to them.
 struct UnkCollisionIdMask_l861bb4 {
     base::global::CRntVector<base::UnkStrIdMember> ids;
     u8 pad_0x28[8];

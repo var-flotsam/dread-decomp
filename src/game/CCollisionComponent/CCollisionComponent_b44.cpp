@@ -1,4 +1,4 @@
-// CCollisionComponent (tools/tu_map.py; the name from reflection): the first collider whose shape
+// CCollisionComponent (tools/tu_map.py; the name from reflection): the first collider that
 // is enabled (+0x6a) and whose layer mask (vf_0x58) meets `mask`; an entry flagged at +0x18 is
 // handed to vf_0x170 first. Null when none.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

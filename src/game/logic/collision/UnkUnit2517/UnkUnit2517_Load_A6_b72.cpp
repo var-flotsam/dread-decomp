@@ -1,4 +1,4 @@
-// Unit 2517 of tools/tu_map.py (a box shape, see fn_7100d69570.cpp): loads its two corners from a file, each read
+// Unit 2517 of tools/tu_map.py (the segment shape, SEGMENT2D): loads its two ends from a file, each read
 // as one 8-byte element unless the file is at its end (then both stay zero), and stores the segment built from
 // them at +0xa8.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
