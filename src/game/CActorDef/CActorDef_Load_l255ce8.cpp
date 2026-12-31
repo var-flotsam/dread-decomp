@@ -18,11 +18,13 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
+#include "base/reflection/ReflectedClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU2527.h"
 #include "game/UnkTU56.h"
 #include "game/UnkTU83.h"
+#include "reflected/CActorDef.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -34,8 +36,18 @@ using base::reflection::CType;
 struct UnkFileReader;
 
 extern char g_unk_7101a20c58[];
-// CActorDef's class descriptor (the object CActorDef::refl_GetClass returns).
-extern char g_unk_71726a0268[] __attribute__((visibility("hidden")));
+// The class's description, getter and dynamic getter, as tools/gen_reflection.py writes them; the unit's functions
+// below use the getter's result, which the compiler folds to the class object.
+struct CActorDef::refl_Description : base::reflection::ClassDescription {
+    static constexpr u64 size = sizeof(CActorDef);
+    static constexpr auto equals = &refl_Equals;
+    static constexpr auto hash = &refl_Hash;
+    static constexpr auto type_of = &refl_TypeOf;
+    static constexpr auto construct = &refl_Construct;
+    static constexpr auto destroy = &refl_Destroy;
+};
+DREAD_REFLECTED_DECLARED_CLASS(CActorDef, base::core::CDefinition);
+const base::reflection::CClass* CActorDef::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // The object an actor definition is loaded into.
 struct UnkActorDefObject_l255ce8 {
@@ -85,8 +97,7 @@ struct UnkActorDefLoadRequest_l255ce8 : UnkNamedRequestHead_l255ce8 {
 
 // A new object of the class `cls`, or null when it is not a CActorDef or cannot be made.
 static inline UnkActorDefObject_l255ce8* CreateObject_l255ce8(UnkActorDefClass_l255ce8* cls) {
-    fn_7100254b14();
-    if (!fn_710009d50c(reinterpret_cast<const CType*>(cls), reinterpret_cast<const CType*>(g_unk_71726a0268)) ||
+    if (!fn_710009d50c(reinterpret_cast<const CType*>(cls), CActorDef::refl_GetClass()) ||
         !cls->construct)
         return nullptr;
     void* object = GetDefaultAllocator()->Allocate(cls->size, 8, 5);
@@ -107,7 +118,7 @@ static inline UnkActorDefClass_l255ce8* FindClass_l255ce8(UnkVersionRegistry* re
     return cls;
 }
 
-UnkCounted_71011934b0* fn_7100255ce8(const CStrId& name, UnkKey_71011934b0* const* key,
+UnkCounted_71011934b0* fn_7100255ce8(const base::global::CStrId& name, UnkKey_71011934b0* const* key,
                                      UnkActorDefObject_l255ce8* object) {
     const CFilePathStrId* path = reinterpret_cast<const CFilePathStrId*>(key);
     UnkActorDefFileId_l255ce8 fileId(reinterpret_cast<const CStrId&>(g_unk_71727b9530), *path);

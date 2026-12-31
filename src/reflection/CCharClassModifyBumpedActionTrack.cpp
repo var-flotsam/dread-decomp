@@ -17,7 +17,7 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
-// CCharClassModifyBumpedActionTrack
+// CCharClassModifyBumpedActionTrack: its description and getters are in its unit's hand-written source
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CCharClassModifyBumpedActionTrack::refl_AddAttributes(CClass* cls) {
@@ -34,16 +34,4 @@ bool CCharClassModifyBumpedActionTrack::refl_Equals(const void* a, const void* b
 s32 CCharClassModifyBumpedActionTrack::refl_Hash() { return -1; }
 const base::reflection::CType& CCharClassModifyBumpedActionTrack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassModifyBumpedActionTrack*>(obj)->refl_GetDynamicClass(); }
 void CCharClassModifyBumpedActionTrack::refl_Destroy(void* obj) { static_cast<CCharClassModifyBumpedActionTrack*>(obj)->~CCharClassModifyBumpedActionTrack(); }
-struct CCharClassModifyBumpedActionTrack::refl_Description : ClassDescription {
-    static constexpr u64 size = sizeof(CCharClassModifyBumpedActionTrack);
-    static constexpr auto equals = &refl_Equals;
-    static constexpr auto hash = &refl_Hash;
-    static constexpr auto type_of = &refl_TypeOf;
-    static constexpr auto construct = &refl_Construct;
-    static constexpr auto copy_construct = &refl_CopyConstruct;
-    static constexpr auto move_construct = &refl_MoveConstruct;
-    static constexpr auto destroy = &refl_Destroy;
-};
-DREAD_REFLECTED_DECLARED_CLASS(CCharClassModifyBumpedActionTrack, base::global::timeline::CTrack);
-const base::reflection::CClass* CCharClassModifyBumpedActionTrack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

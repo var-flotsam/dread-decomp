@@ -46,8 +46,9 @@ mismatch; the references to guard variables and inline functions' statics among 
 are listed in RelocReport.statics, for check.py to verify across functions (tools/dread/inline_statics.py), and
 the references to a static or guard of a function of the object itself (one that is not inline) in
 RelocReport.owned, for check.py to compare with what that function encodes (inline_statics.owned). A page load is
-paired with the first low half after it; a later low half of a function's own static registered at exit is compared
-too, when every path back from it ends at one page load of the same symbol and addend (tools/dread/shared_page.py).
+paired with the first low half after it; a later low half of a static of the object is compared too, when every path to
+it carries one page load of the same symbol and addend, and so is a static whose address the code forms from another's
+(tools/dread/shared_page.py).
 
 Usage:
   python tools/asmdiff.py --version 2.1.0 build/obj/foo.o [-v] [--no-reloc]
@@ -319,6 +320,16 @@ class ObjFunction:
     # takes their initial bytes in (format "a3", review of 2026-12-08, R2-16), so a changed initial value makes a
     # verdict stale.
     statics: tuple = ()
+    layout: ObjLayout | None = None   # its object's, shared by every function of the object (read_object)
+
+
+@dataclass
+class ObjLayout:
+    """Where our object keeps its data, for the references no relocation shows whole (tools/dread/shared_page.py and
+    tools/dread/own_copies.py): `places`, each named object of its writable sections -> (section, offset, size);
+    `tables`, each virtual table, construction table and VTT it defines (`_ZTV`, `_ZTC`, `_ZTT`), as ObjStatic."""
+    places: dict[str, tuple[int, int, int]] = field(default_factory=dict)
+    tables: dict[str, ObjStatic] = field(default_factory=dict)
 
 
 @dataclass
@@ -331,6 +342,7 @@ class FunctionResult:
     relocs: dict[int, ObjReloc] = field(default_factory=dict)
     rodata: tuple[ObjData, ...] = ()  # ObjFunction.rodata: what check_relocs reads a jump table from
     section: str = ""                 # ObjFunction.section: which read-only section is the function's own
+    layout: ObjLayout | None = None   # ObjFunction.layout
     # Relocations naming a target other than the original's; filled by diff_functions(strict=True)
     # on functions whose bytes match (check_relocs), empty otherwise.
     reloc_mismatches: list[RelocMismatch] = field(default_factory=list)
@@ -378,7 +390,9 @@ class RelocReport:
     # (offset, symbol, use, original address) of each unresolved reference to a function-local static or guard
     # that belongs to our object alone (local_static): still counted as unresolved here; check.py compares it with
     # the address the static's own function encodes, when that function matches (tools/dread/inline_statics.py).
-    # A page load's later low halves are among them only by tools/dread/shared_page.py's rule
+    # A page load's later low halves are among them only by tools/dread/shared_page.py's rule, and so is a static no
+    # relocation of the function names though one names its guard: use `formed`, the offset an instruction that forms
+    # the static's address from another's, never counted as unresolved
     owned: list[tuple[int, str, str, int]] = field(default_factory=list)
     # (slot, what the original's cell holds: an address or an import's name) of each GOT reference read through a
     # cell inside the GOT, for tools/name_check.py --strict (one target, one slot)
@@ -394,6 +408,9 @@ class RelocReport:
     pairs: dict[int, int] = field(default_factory=dict)
     checked_at: set[int] = field(default_factory=set)
     unresolved_at: set[int] = field(default_factory=set)
+    # (offset, symbol, addend, use, the original's address) of each reference counted as unresolved whose address the
+    # original encodes, for tools/dread/own_copies.py
+    open: list[tuple[int, str, int, str, int]] = field(default_factory=list)
     # (page offset, why) of each section reference left unchecked that check_relocs tried as a switch's value lookup
     # table and could not verify (value_table_why, compare_value_table): `asmdiff.py -v` and check.py's UNCHECKED
     # line print them, addresses and words only
@@ -726,14 +743,18 @@ def read_object(path: Path, statics: dict[str, "ObjStatic"] | None = None, data:
             return tuple(found)
 
         own: dict[str, ObjStatic] = {}
+        layout = ObjLayout()
         for sym in syms:
             shndx = sym["st_shndx"]
-            if (sym["st_info"]["type"] != "STT_OBJECT" or not isinstance(shndx, int)
-                    or not sym.name.startswith(("_ZZ", "_ZGV"))):
+            if sym["st_info"]["type"] != "STT_OBJECT" or not isinstance(shndx, int):
                 continue
             sec = elf.get_section(shndx)
             start, size = sym["st_value"], sym["st_size"]
             kind = section_kind(sec)
+            if kind in ("data", "bss"):
+                layout.places[sym.name] = (shndx, start, size)
+            if not sym.name.startswith(("_ZZ", "_ZGV", *TABLES)):
+                continue
             if sec["sh_type"] == "SHT_NOBITS":
                 data = bytes(size)
             else:
@@ -741,7 +762,7 @@ def read_object(path: Path, statics: dict[str, "ObjStatic"] | None = None, data:
                     blobs[shndx] = sec.data()
                 data = blobs[shndx][start:start + size]
             rel = {o - start: r for o, r in relocs_by_section.get(shndx, {}).items() if start <= o < start + size}
-            own[sym.name] = ObjStatic(kind, data, rel)
+            (layout.tables if sym.name.startswith(TABLES) else own)[sym.name] = ObjStatic(kind, data, rel)
         if statics is not None:
             statics.update(own)
         for sym in syms:
@@ -754,7 +775,7 @@ def read_object(path: Path, statics: dict[str, "ObjStatic"] | None = None, data:
                    if start <= o < start + size}
             named = dict.fromkeys(r.symbol for _, r in sorted(rel.items()) if not r.section and r.symbol in own)
             out.append(ObjFunction(sym.name, code, rel, rodata_of(sym["st_shndx"], start, size), sec.name,
-                                   tuple((s, own[s]) for s in named)))
+                                   tuple((s, own[s]) for s in named), layout))
     return out
 
 
@@ -766,6 +787,9 @@ class ObjStatic:
     kind: str
     data: bytes
     relocs: dict[int, ObjReloc]
+
+
+TABLES = ("_ZTV", "_ZTC", "_ZTT")   # ObjLayout.tables
 
 
 def section_kind(sec) -> str:
@@ -958,7 +982,7 @@ def diff_functions(functions: list[ObjFunction], original: Original, resolve=Non
             raise SystemExit(f"{fn.symbol}: {addr:#x} is not a known function start")
         orig = original.function(addr)
         res = FunctionResult(fn.symbol, addr, len(orig), len(fn.code), relocs=fn.relocs, rodata=fn.rodata,
-                             section=fn.section)
+                             section=fn.section, layout=fn.layout)
         for i in range(min(len(orig), len(fn.code)) // 4):
             a, = struct.unpack_from("<I", orig, 4 * i)
             b, = struct.unpack_from("<I", fn.code, 4 * i)
@@ -1700,9 +1724,11 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
     relocated offset is the same kind on both sides once the bytes match, so the original's
     fields can be decoded by our relocation's type.
     """
+    from dread import inline_statics, shared_page   # (here: tools/abi_facts.py loads this file and compares nothing)
     rep = RelocReport()
     orig = original.function(res.address)
     items = sorted(res.relocs.items())
+    known = None   # shared_page.at(), once something needs it
 
     def insn(off: int) -> int:
         return struct.unpack_from("<I", orig, off)[0]
@@ -1751,6 +1777,13 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
         if part in REGIONS.get(r.home, ()):
             return None
         return f"{r.symbol}: ours is in {r.home}, the original's in {part or 'no one part of the module'}"
+
+    def unresolved(off: int, r: ObjReloc, use: str, actual: int | None) -> None:
+        rep.unchecked["unresolved"] += 1
+        rep.unresolved.append((r.symbol, use))
+        rep.unresolved_at.add(off)
+        if actual is not None:
+            rep.open.append((off, r.symbol, r.addend, use, actual))
 
     def address_of(off: int) -> int:
         """The absolute address the original's ADRP at `off` and its lo12 partner encode."""
@@ -1834,9 +1867,7 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
             elif name is not None:
                 record(kind + "-plt", r, off, None, actual, name, ok=name == r.symbol)
             else:
-                rep.unchecked["unresolved"] += 1
-                rep.unresolved.append((r.symbol, "call" if r.type == CALL26 else "jump"))
-                rep.unresolved_at.add(off)
+                unresolved(off, r, "call" if r.type == CALL26 else "jump", actual)
         elif r.type == GOT_PAGE:
             if off not in partner:
                 rep.unchecked["got-unpaired"] += 1
@@ -1857,9 +1888,7 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
             elif name is not None:
                 record("got-import", r, off, None, actual, name, ok=name == r.symbol)
             elif actual is not None:
-                rep.unchecked["unresolved"] += 1
-                rep.unresolved.append((r.symbol, "got"))
-                rep.unresolved_at.add(off)
+                unresolved(off, r, "got", actual)
                 if inline_static(r) and not r.addend:
                     rep.statics.append((r.symbol, "got", actual))
                 elif local_static(r) and not r.addend:
@@ -1869,22 +1898,16 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
         elif r.type == GOT_LO12:
             rep.unchecked["got-unpaired"] += 1
         elif expected is None:
-            rep.unchecked["unresolved"] += 1
-            rep.unresolved.append((r.symbol, "address"))
-            rep.unresolved_at.add(off)
-            if (inline_static(r) or local_static(r)) and r.type in ADRP_TYPES and off in partner:
-                where = adrp_target(insn(off), pc) + lo12_field(insn(partner[off]), res.relocs[partner[off]].type)
-                if inline_static(r):
-                    rep.statics.append((r.symbol, "address", where - r.addend))
-                else:
-                    rep.owned.append((off, r.symbol, "address", where - r.addend))
-            elif local_static(r) and r.type in LO12_SCALE:
-                # a later low half on the page load of the function's own static registered at exit
-                from dread import shared_page   # (here: tools/abi_facts.py loads this file and compares nothing)
-                page_off = shared_page.page_load(res.symbol, orig, res.address, res.relocs, off)
-                if page_off is not None:
-                    where = adrp_target(insn(page_off), res.address + page_off) + lo12_field(insn(off), r.type)
-                    rep.owned.append((off, r.symbol, "address", where - r.addend))
+            where = address_of(off) if r.type in ADRP_TYPES and off in partner else None
+            if local_static(r) and r.type in LO12_SCALE:   # a later low half on the page load of a static
+                known = known or shared_page.at(orig, res.address, res.relocs)
+                page = shared_page.page_load(known, orig, res.relocs, off)
+                where = None if page is None else page + lo12_field(insn(off), r.type)
+            unresolved(off, r, "address", where)
+            if where is not None and inline_static(r) and off in partner:
+                rep.statics.append((r.symbol, "address", where - r.addend))
+            elif where is not None and local_static(r):
+                rep.owned.append((off, r.symbol, "address", where - r.addend))
         elif (r.type in ADRP_TYPES or r.type in LO12_SCALE) and in_got is not None and in_got(expected):
             # a plain reference, paired or not, to an address of ours inside the original's GOT (the mirror above,
             # when only a page or only the low bits are encoded here)
@@ -1904,6 +1927,19 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
                 record("adrp", r, off, expected & ~0xFFF, page)
         else:  # an lo12 without its page load (the page was hoisted for another addend)
             record("lo12", r, off, expected & 0xFFF, lo12_field(insn(off), r.type))
+    # The statics no relocation names though one names their guards: where the code forms their addresses from another's.
+    places = res.layout.places if res.layout is not None else {}
+    named = {r.symbol for _off, r in items}
+    bare = {inline_statics.guarded(sym): places.get(inline_statics.guarded(sym)) for _off, sym, *_ in rep.owned
+            if inline_statics.is_guard(sym)}
+    bare = {sym: at for sym, at in bare.items() if at is not None and sym not in named}
+    if bare:
+        known = known or shared_page.at(orig, res.address, res.relocs)
+        for off, sym, addend, where in shared_page.formed(known, res.relocs):
+            section, start, _size = places.get(sym, (None, 0, 0))
+            for static, (section2, start2, size2) in bare.items():
+                if section == section2 and 0 <= start + addend - start2 < size2:
+                    rep.owned.append((off, static, "formed", where - (start + addend - start2)))
     return rep
 
 

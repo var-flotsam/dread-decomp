@@ -20,7 +20,7 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
-// CCharacterMovement::CTunableCharacterMovement
+// CCharacterMovement::CTunableCharacterMovement: its description and getters are in its unit's hand-written source
 extern CCharacterMovement::CTunableCharacterMovement g_tunable_character_movement;
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
@@ -42,36 +42,12 @@ void CCharacterMovement::CTunableCharacterMovement::refl_MoveConstruct(void*, co
 void CCharacterMovement::CTunableCharacterMovement::refl_Destroy(void* obj) { static_cast<CTunableCharacterMovement*>(obj)->~CTunableCharacterMovement(); }
 void* CCharacterMovement::CTunableCharacterMovement::refl_CopyAssign(void*, const void*) { return nullptr; }
 void* CCharacterMovement::CTunableCharacterMovement::refl_MoveAssign(void*, const void*) { return nullptr; }
-struct CCharacterMovement::CTunableCharacterMovement::refl_Description : ClassDescription {
-    static constexpr u64 size = sizeof(CTunableCharacterMovement);
-    static constexpr auto equals = &refl_Equals;
-    static constexpr auto hash = &refl_Hash;
-    static constexpr auto type_of = &refl_TypeOf;
-    static constexpr auto construct = &refl_Construct;
-    static constexpr auto copy_construct = &refl_CopyConstruct;
-    static constexpr auto move_construct = &refl_MoveConstruct;
-    static constexpr auto destroy = &refl_Destroy;
-    static constexpr auto copy_assign = &refl_CopyAssign;
-    static constexpr auto move_assign = &refl_MoveAssign;
-};
-DREAD_REFLECTED_DECLARED_CLASS(CCharacterMovement::CTunableCharacterMovement, base::tunable::CTunable);
-const base::reflection::CClass* CCharacterMovement::CTunableCharacterMovement::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
-// CCharacterMovement
+// CCharacterMovement: its description and getters are in its unit's hand-written source
 void CCharacterMovement::refl_AddAttributes(CClass*) {}
 void CCharacterMovement::refl_AddFields(CClass*) {}
 bool CCharacterMovement::refl_Equals(const void*, const void*) { return false; }
 s32 CCharacterMovement::refl_Hash() { return -1; }
 const base::reflection::CType& CCharacterMovement::refl_TypeOf(const void* obj) { return *static_cast<const CCharacterMovement*>(obj)->refl_GetDynamicClass(); }
 void CCharacterMovement::refl_Destroy(void* obj) { static_cast<CCharacterMovement*>(obj)->~CCharacterMovement(); }
-struct CCharacterMovement::refl_Description : ClassDescription {
-    static constexpr u64 size = sizeof(CCharacterMovement);
-    static constexpr bool abstract = true;
-    static constexpr auto equals = &refl_Equals;
-    static constexpr auto hash = &refl_Hash;
-    static constexpr auto type_of = &refl_TypeOf;
-    static constexpr auto destroy = &refl_Destroy;
-};
-DREAD_REFLECTED_DECLARED_CLASS(CCharacterMovement, CMovementComponent);
-const base::reflection::CClass* CCharacterMovement::refl_GetDynamicClass() const { return refl_GetClass(); }

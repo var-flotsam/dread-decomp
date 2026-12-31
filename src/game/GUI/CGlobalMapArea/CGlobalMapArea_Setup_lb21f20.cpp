@@ -17,13 +17,26 @@
 #include "game/UnkTU2566.h"
 #include "game/UnkTUProperty.h"
 #include "game/behaviortree/CBehavior.h"
+#include "base/reflection/ReflectedClass.h"
+#include "reflected/GUI/CGlobalMapArea.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::CType;
 
-extern CType g_unk_71727629e0 __attribute__((visibility("hidden")));  // GUI::CGlobalMapArea's class
+// The class's description, getter and dynamic getter, as tools/gen_reflection.py writes them; the unit's functions
+// below use the getter's result, which the compiler folds to the class object.
+struct GUI::CGlobalMapArea::refl_Description : base::reflection::ClassDescription {
+    static constexpr u64 size = sizeof(CGlobalMapArea);
+    static constexpr auto equals = &refl_Equals;
+    static constexpr auto hash = &refl_Hash;
+    static constexpr auto type_of = &refl_TypeOf;
+    static constexpr auto construct = &refl_Construct;
+    static constexpr auto destroy = &refl_Destroy;
+};
+DREAD_REFLECTED_DECLARED_CLASS(GUI::CGlobalMapArea, GUI::CDisplayObjectContainer);
+const base::reflection::CClass* GUI::CGlobalMapArea::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 struct UnkContainer_71011da0c0;
 void fn_71011da0c0(UnkContainer_71011da0c0* self, bool flag);
@@ -78,19 +91,13 @@ static inline bool ReadValue(CBlackboard* blackboard, const CStrId& section, con
     return false;
 }
 
-// GUI::CGlobalMapArea's class, its getter run first.
-static inline const CType* MapAreaClass() {
-    fn_7100b21170();
-    return &g_unk_71727629e0;
-}
-
 // The child of that name when it is a map area.
 static inline UnkGuiDisplayObject* FindArea(UnkGuiDisplayObject* container, const CStrId& name) {
     UnkGuiDisplayObject* child = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(container), name);
     if (!child)
         return nullptr;
     const CType* type = child->GetClass();
-    return fn_710009d50c(type, MapAreaClass()) ? child : nullptr;
+    return fn_710009d50c(type, GUI::CGlobalMapArea::refl_GetClass()) ? child : nullptr;
 }
 
 // The child of that name when it is a sprite.

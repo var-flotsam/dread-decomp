@@ -918,6 +918,33 @@ def dynamic_class(pc: int, getter: int, descriptor: int) -> bytes:
                  add(0, 0, descriptor & 0xFFF), LDP_FRAME, RET)
 
 
+class HandWrittenGetter(unittest.TestCase):
+    def block(self, name, dynamic=True):
+        return (f"// {name}\nvoid {name}::refl_AddFields(CClass*) {{}}\n"
+                f"bool {name}::refl_Equals(const void*, const void*) {{ return false; }}\n"
+                f"struct {name}::refl_Description : ClassDescription {{\n    static constexpr u64 size = 8;\n}};\n"
+                f"DREAD_REFLECTED_DECLARED_CLASS({name}, CBase);\n"
+                + (f"const base::reflection::CClass* {name}::refl_GetDynamicClass() const {{ return refl_GetClass(); }}\n"
+                   if dynamic else ""))
+
+    PADDING = ("// Statics of this TU that aren't reconstructed: padding.\nnamespace {\nalignas(8) char unk_statics_0[0x20];\n"
+               "}  // namespace\nvoid refl_UnkStaticsUse(void** out) {\n    out[0] = unk_statics_0;\n}\n")
+
+    def test_only_its_description_and_getters_go(self):
+        text = self.PADDING + self.block("CA") + self.block("ns::CB", False)
+        out = gr.without_hand_written(text, {"CA"})
+        self.assertEqual(out, self.PADDING + "// CA: its description and getters are in its unit's hand-written source\n"
+                         "void CA::refl_AddFields(CClass*) {}\n"
+                         "bool CA::refl_Equals(const void*, const void*) { return false; }\n" + self.block("ns::CB", False))
+        self.assertEqual(gr.without_hand_written(text, {"B", "ns::C", "CBase"}), text)
+
+    def test_the_padding_goes_with_the_last_getter(self):
+        out = gr.without_hand_written(self.PADDING + self.block("CA") + self.block("ns::CB", False), {"CA", "ns::CB"})
+        self.assertNotIn("unk_statics", out)
+        self.assertNotIn("DREAD_REFLECTED_DECLARED_CLASS", out)
+        self.assertEqual(out.count("refl_Equals("), 2)
+
+
 class DynamicClass(unittest.TestCase):
     GETTER, OTHER_GETTER = 0x7100000100, 0x7100000200
     DESC, OTHER_DESC = 0x7101000138, 0x7101000270
