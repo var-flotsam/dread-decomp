@@ -2213,7 +2213,7 @@ address,size,name,name_source,subsystem,status
 0x71009760a0,112,fn_71009760a0,unknown,game/characters?,O
 0x7100976110,44,fn_7100976110,unknown,game/characters?,O
 0x710097613c,4,fn_710097613c,unknown,game/characters?,O
-0x7100976140,516,fn_7100976140,unknown,game/characters?,U
+0x7100976140,516,fn_7100976140,unknown,game/characters?,O
 0x7100976344,196,fn_7100976344,unknown,game/characters?,O
 0x7100976408,96,fn_7100976408,unknown,game/characters?,O
 0x7100976468,288,fn_7100976468,unknown,game/characters?,O
