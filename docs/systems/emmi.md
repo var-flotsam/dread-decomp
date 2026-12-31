@@ -1,12 +1,12 @@
 # E.M.M.I.: senses and states
 
 How an E.M.M.I. notices the player, what it does then and how it gives up, in 2.1.0. The marks
-(**proven**, **default**, **observed**, **unresolved**) are defined in [`README.md`](README.md). Lengths are game units, times are
-seconds. "811" is `src/game/UnkTU811/`, with `UnkTU811_` left out of its file names; "818" the same for
+(**proven**, **default**, **observed**, **unresolved**) are defined in [`README.md`](README.md). Lengths in game units,
+times in seconds. "811" is `src/game/UnkTU811/`, with `UnkTU811_` left out of its file names; "818" the same for
 `src/game/UnkTU818/`; "Emmy" is `src/game/CEmmyAIComponent/`; "bt" is `src/game/behaviortree/`; "L054" and so on are
 `src/lifted/lifted_054.cpp`. An offset such as +0x27720 is in the AI component unless a row says otherwise, "cfg" is a
-field of `CEmmyConfiguration` and "tunable" one of `CTunableEmmyAIComponent`. Unless marked observed, each field value is its
-**default**; each E.M.M.I. has its own configuration, and the data files may replace all of it.
+field of `CEmmyConfiguration` and "tunable" one of `CTunableEmmyAIComponent`. Values are **defaults** unless observed.
+Each E.M.M.I. has its own configuration, and the data files may replace all of it.
 
 Code this page touches that isn't proved, so what rests on it is marked unresolved: the drafts `fn_7100513898` (chase),
 `fn_71005554a0` (the patrol's route), `fn_7100549bcc`, `fn_7100543888`, `fn_7100572130` and `fn_7100116de0` (a point in
@@ -78,16 +78,23 @@ Each update turns the text into a number (+0x29efc: 0 empty, 1 `PATROL`, 2 `SEAR
 The Proto AI's `sBehaviorTreePath` in its actor definition (`.bmsad`) selects `emmy.bmtre` (**observed, data**, 2.1.0).
 In that tree, find the parallel node with `CEmmyPatrolSearchingAction`. Its sibling `CStringEqualsCondition`
 compares blackboard `sState` with raw text `PATROL_SEARCHING` (**observed, data**, 2.1.0). The check reads the
-state (`CStringEqualsCondition_CheckBlackboardValueEqualsRawValue`, bt `CStringEqualsCondition/CStringEqualsCondition_Check_A2_b72.cpp`).
+state (`CStringEqualsCondition_CheckBlackboardValueEqualsRawValue`, bt
+`CStringEqualsCondition/CStringEqualsCondition_Check_A2_b72.cpp`).
 The tree's only occurrence of that text is this comparison. No initiating write was found there.
 
 ## Sight
+
+In both radius tables, Proto and Cave entries are **observed (data)** settings in 2.1.0, in game units for distances.
+"The same" means the default. The proven marks refer to the code. In the tunables (`.btunda`), look up each cfg field
+in `rConfig` under `hashTunables` → `Emmy|CTunableEmmyProtoAIComponent` or `Emmy|CTunableEmmyCaveAIComponent`.
 
 | What | Mark | Function, file |
 |---|---|---|
 | **Phase 2: always seen**, with no test of any kind | proven | `fn_710054b120`, `src/game_s2/fn_710054b2b0.cpp` |
 | centre and direction: position and X axis of the joint `C01_Head_SKN` | proven | `fn_71005735b8`, 818 `PathLoad_ovb0258.cpp` |
-| radius cfg `fPhase1PerceptionCentralVisionConeRadius` 800, full aperture cfg `fPhase1PerceptionCentralVisionConeAperture` 45 degrees, in every state. In phase 2 1500 and 45, fixed | proven | `fn_7100540dd0` |
+| all states, cfg `fPhase1PerceptionCentralVisionConeRadius` 800 (Proto: the same) | proven | `fn_7100540dd0` |
+| full aperture cfg `fPhase1PerceptionCentralVisionConeAperture` 45 degrees in all states | proven | `fn_7100540dd0` |
+| phase 2, fixed radius 1500 and full aperture 45 degrees | proven | `fn_7100540dd0` |
 | 41 rays from edge to edge of the aperture. **One is enough** that meets a player's collider first | proven | `fn_7100573a60`, 818 `SeesTarget_l573a60.cpp` |
 | the rays stop at colliders of kind `GENERIC`, `AI` and `HITTABLE_PLAYER`; with cfg `bVisionConeThroughScenario` (false) at the last only, so walls don't block | proven | `fn_7100573a60`; `fn_7100d4bc00`, `src/game/UnkTU2507/UnkTU2507_ReadShapeKinds_ld4bc00.cpp` |
 | the player must be seen for cfg `fPerceptionCentralVisionConeMinTimeToTrigger` 1/6 in all. Out of sight the time runs back, it isn't reset. During a `CCharClassEmmyStopAndSearchTrack` 0.06 is enough; 0 if the player's action has "spider" in its name | proven | `fn_7100573d54`, `fn_71005735b8`, 818 `PathLoad_ovb0258.cpp` |
@@ -109,34 +116,25 @@ touches a circle around the E.M.M.I. Walls don't matter. Only patrol and search 
 
 | State | Radius, phase 1 | Mark | Function, file |
 |---|---|---|---|
-| `PATROL`; `PATROL_SEARCHING` | cfg `fPhase1PerceptionPatrolRangeRadius` 900; `fPhase1PerceptionPatrolSearchRangeRadius` 1000 | proven | `fn_7100540dd0`; `fn_71005144fc`, `fn_7100516854`, L051 |
-| `SEARCHING` | cfg `fPhase1PerceptionSearchRangeRadius` 2000 | proven | `fn_7100540dd0`; `fn_710054bc28`, Emmy `CEmmyAIComponent_Query_A3_b62.cpp` |
-| `CHASE` | cfg `fPhase1PerceptionChaseRangeRadius` 3000, or 15000 with +0x29f24: used to keep the chase, not to hear | proven | `fn_7100540dd0`; `fn_710054b390`, L054 |
-| the first three in "search 2" (see "Speeds") | 15000 with cfg `bPerceptionPhase1Search2InfiniteRadius` (true) or +0x29f24. Else only the search's changes, to `fPhase1PerceptionSearch2RangeRadius` 2000 | proven | `fn_7100540dd0` |
+| `PATROL` | cfg `fPhase1PerceptionPatrolRangeRadius` 900 (Proto: the same) | proven | `fn_7100540dd0` |
+| `PATROL_SEARCHING` | cfg `fPhase1PerceptionPatrolSearchRangeRadius` 1000 (Proto: the same, Cave: 900) | proven | [1] |
+| `SEARCHING` | cfg `fPhase1PerceptionSearchRangeRadius` 2000 (Proto: the same) | proven | `fn_7100540dd0` |
+| `CHASE` | cfg `fPhase1PerceptionChaseRangeRadius` 3000 (Proto: the same, Cave: 2000) | proven | `fn_7100540dd0` |
+| `CHASE` with +0x29f24 | 15000 | proven | `fn_7100540dd0` |
+| "search 2" | cfg `bPerceptionPhase1Search2InfiniteRadius` true (Proto: the same, Cave: false) | proven | [1] |
+| if true or +0x29f24 | 15000 for the first three states in "search 2" | proven | `fn_7100540dd0` |
+| otherwise in "search 2" | only `SEARCHING` changes, cfg `fPhase1PerceptionSearch2RangeRadius` 2000 | proven | [1] |
 | the first three for Sanc; for Forest | 15000 with tunable `bWaveInfiniteDetectionRadius` (true); with `bIceInfiniteDetectionRadius` (false) | proven | `fn_7100540dd0`; `fn_71005001f4`, L050; `fn_71004f2f34`, L04f |
 | all four in phase 2 | 15000 | proven | `fn_7100540dd0` |
 
-Here the first Artaria E.M.M.I. means the damaged 01P (Proto). The intact 02SM (Cave) has a separate
-configuration. For Proto, check the 2.1.0 tunables (`.btunda`) under `hashTunables`, `Emmy|CTunableEmmyProtoAIComponent`,
-then `rConfig`. The following Proto settings match their defaults.
-`fn_7100540dd0` (811 `RefreshLights_l540dd0.cpp`) selects the ranges. These are settings in game units,
-not measured detection distances. Proto starts or resets in `CHASE` (`fn_71004faea8`). The chase circle
-retains a target. It does not test hearing. The first-chase override for Cave below is separate.
-Which of these hearing settings is ever effective for Proto in play remains **unresolved**.
+[1] `fn_7100540dd0` (811 `RefreshLights_l540dd0.cpp`) sets the radii. See also `fn_71005144fc` and
+`fn_7100516854` (L051) for patrol, `fn_710054bc28` (Emmy `CEmmyAIComponent_Query_A3_b62.cpp`) for search and
+`fn_710054b390` (L054) for chase. The chase circle retains a target. It does not test hearing.
 
-- **Observed (data)**, central vision cone radius (`fPhase1PerceptionCentralVisionConeRadius`) 800 game units.
-- **Observed (data)**, patrol hearing radius (`fPhase1PerceptionPatrolRangeRadius`) 900 game units.
-- **Observed (data)**, patrol search hearing radius (`fPhase1PerceptionPatrolSearchRangeRadius`) 1000 game units.
-- **Observed (data)**, search hearing radius (`fPhase1PerceptionSearchRangeRadius`) 2000 game units.
-- **Observed (data)**, chase retention radius (`fPhase1PerceptionChaseRangeRadius`) 3000 game units.
-- **Observed (data)**, `bPerceptionPhase1Search2InfiniteRadius` true.
-
-For Cave, repeat the same 2.1.0 lookup under `Emmy|CTunableEmmyCaveAIComponent` → `rConfig`.
-These three settings differ from Proto. The state and override tests in `fn_7100540dd0` still apply.
-
-- **Observed (data)**, patrol search hearing radius (`fPhase1PerceptionPatrolSearchRangeRadius`) 900 game units.
-- **Observed (data)**, chase retention radius (`fPhase1PerceptionChaseRangeRadius`) 2000 game units.
-- **Observed (data)**, `bPerceptionPhase1Search2InfiniteRadius` false.
+Proto starts and resets in `CHASE` (`fn_71004faea8`). A chase switches on "search 2" at its start (`fn_710054b44c`).
+With Proto's setting true, the phase 1 circle is then 15000 in `PATROL`, `PATROL_SEARCHING` and `SEARCHING`.
+Their radii of 900, 1000 and 2000 apply only once "search 2" turns off, for example when the player leaves the
+zone in phase 1 (see "Speeds"). How often play reaches those conditions is **unresolved**.
 
 | What counts as noise | Cloaked too | Mark | Function, file |
 |---|---|---|---|
@@ -147,9 +145,9 @@ These three settings differ from Proto. The state and override tests in `fn_7100
 
 Follow the external action-set references in the 2.1.0 player actor definition (`samus.bmsad`).
 For these observations use only the base set (`samus.bmsas`), the empty prefix and the exact action name.
-Check both the main track list and every named child's track list for type `CCharClassMakingNoiseTrack` (`fn_7100b89854`,
-`src/game/CAction/CAction_Read_lb89854.cpp`; hearing test `fn_710054a798`). A missing track leaves the speed
-and shot tests above intact. Both positive results below are on the main list.
+Check both the main track list and every named child's track list for type `CCharClassMakingNoiseTrack`
+(`fn_7100b89854`, `src/game/CAction/CAction_Read_lb89854.cpp`; hearing test `fn_710054a798`). A missing track leaves
+the speed and shot tests intact. Both positive results below are on the main list.
 No named child had this track in the six actions checked. Which variant plays for a given input is **unresolved**.
 
 - Running (`run`), **observed (data)** no.
@@ -287,7 +285,7 @@ Only in code; each also has its own configuration. All **proven**; slots from th
 ## Unresolved
 
 - What starts `PATROL_SEARCHING`; the patrol's route (draft `fn_71005554a0`).
-- Which other animations carry the noise, stop-and-search, ignore and cone tracks, and the values each E.M.M.I. ships with.
+- Which other animations carry the noise, stop-and-search, ignore and cone tracks. Other configuration values.
 - What sets +0x14be0, a time during which a player in a tunnel is forgotten: no code that raises it was found.
 
 ## Check
