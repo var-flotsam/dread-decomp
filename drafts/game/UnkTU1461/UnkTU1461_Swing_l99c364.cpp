@@ -60,6 +60,13 @@ struct UnkSwingOwner_l99c364 {
     UnkAnimationComponent* animation;  // 0x220
 };
 
+static inline Vector3 ScaledN_l99c364(const Vector3& v, f32 s) {
+    const Vector3 result(v.x * s, v.y * s, v.z * s);
+    return result;
+}
+
+static inline f32 ClampR_l99c364(const f32& v, const f32& lo, const f32& hi) { return !(v <= lo) ? (v >= hi ? hi : v) : lo; }
+inline f32 ClampI_l99c364(const f32& v, const f32& lo, const f32& hi) { return !(v <= lo) ? (v >= hi ? hi : v) : lo; }
 // The beam's parameters, moved towards the state's each step (fn_710097ba30).
 struct UnkBeam_l99c364 {
     f32 max_acceleration;  // 0x0
@@ -69,14 +76,6 @@ struct UnkBeam_l99c364 {
     f32 max_speed;         // 0x10
 
     // An acceleration that speeds the player up along the beam is limited; one that slows it down is free.
-    f32 Limited(f32 acceleration, f32 sign) const {
-        if (acceleration * sign > 0.0f) {
-            if (acceleration <= -max_acceleration)
-                return -max_acceleration;
-            return acceleration >= max_acceleration ? max_acceleration : acceleration;
-        }
-        return acceleration;
-    }
 };
 
 struct UnkSwing_l99c364 {
@@ -142,10 +141,6 @@ static inline f32 Min(f32 a, f32 b) {
     return a < b ? a : b;
 }
 
-static inline f32 Clamp(f32 v, f32 lo, f32 hi) {
-    return !(v <= lo) ? (v >= hi ? hi : v) : lo;
-}
-
 // The matrix with its translation column cleared.
 static inline Matrix44 WithoutTranslation(const Matrix44& world) {
     Matrix44 rotation;
@@ -174,6 +169,23 @@ static inline bool IsAboutZero(f32 v) {
 
 static inline const UnkGrappleTunable_l99c364& GrappleTunable() {
     return reinterpret_cast<const UnkGrappleTunable_l99c364&>(g_tunable_samus_grapple_movement_state);
+}
+
+inline f32 DotI_l99c364(const Vector3& a, const Vector3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+static inline void SubFrom_l99c364(Vector3& v, const Vector3& amount) {
+    v.x -= amount.x;
+    v.y -= amount.y;
+    v.z -= amount.z;
+}
+
+inline void SubFromI_l99c364(Vector3& v, const Vector3& amount) {
+    v.x -= amount.x;
+    v.y -= amount.y;
+    v.z -= amount.z;
+}
+
+static inline Vector3 CrossS_l99c364(const Vector3& a, const Vector3& b) {
+    return Vector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
 
 void fn_710099c364(void* object, UnkTurnTarget_l983970* turn_target, const UnkParams_l983e00& params, bool turn) {
@@ -213,21 +225,22 @@ void fn_710099c364(void* object, UnkTurnTarget_l983970* turn_target, const UnkPa
             f32 left = length - pull.length;
             f32 sign = Sign(left);
             f32 needed = fabsf(left / target->dt);
-            f32 max_speed = needed > pull.max_speed ? pull.max_speed : needed;
+            f32 max_speed = pull.max_speed < needed ? pull.max_speed : needed;
             f32 min_speed = Min(GrappleTunable().min_speed, max_speed);
-            f32 wanted = Clamp(fabsf(left) / pull.time, min_speed, max_speed) * sign;
+            f32 wanted = ClampR_l99c364(fabsf(left) / pull.time, min_speed, max_speed) * sign;
             f32 acceleration = (wanted - speed) / target->dt;
-            acceleration = pull.Limited(acceleration, sign);
-            AddTo_l99c364(velocity, Scaled_l99c364(target->dt, along * acceleration));
+            if (acceleration * sign > 0.0f)
+                acceleration = ClampI_l99c364(acceleration, -pull.max_acceleration, pull.max_acceleration);
+            AddTo_l99c364(velocity, Scaled_l99c364(target->dt, ScaledN_l99c364(along, acceleration)));
 
             // Across it: all of the speed, or a share of it each second.
-            Vector3 across = Cross(along, Vector3(0.0f, 0.0f, 1.0f));
-            f32 across_speed = Dot(across, velocity);
+            Vector3 across = CrossS_l99c364(along, Vector3(0.0f, 0.0f, 1.0f));
+            f32 across_speed = DotI_l99c364(across, velocity);
             if (!(pull.damping >= 0.0f)) {
-                velocity = velocity - across * across_speed;
+                SubFrom_l99c364(velocity, ScaledN_l99c364(across, across_speed));
                 ApplyVelocity(self, movement, velocity, in_track);
             } else {
-                velocity = velocity - Scaled_l99c364(target->dt, across * (pull.damping * across_speed));
+                SubFromI_l99c364(velocity, Scaled_l99c364(target->dt, ScaledN_l99c364(across, pull.damping * across_speed)));
                 ApplyVelocity(self, movement, velocity, in_track);
             }
 

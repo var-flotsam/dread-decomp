@@ -162,14 +162,21 @@ static inline const base::global::CStrId& UnkDcRoot() {
     return GameManagerIdTable().field_0xd40;  // "DC_Root"
 }
 
+// One past the last child of the copy, stepped to by the copied bytes.
+static inline UnkNamedNode** ChildrenEnd(UnkNodeArrayCopy& children) {
+    u8* bytes = reinterpret_cast<u8*>(children.data);
+    return reinterpret_cast<UnkNamedNode**>(bytes + children.count * sizeof(UnkNamedNode*));
+}
+
+static inline u32 ChildCount(const UnkNamedNode* node) {
+    return node->children.count;
+}
+
 // The name of a node under `a`'s "DC_Root" that `b`'s tree also has: among the root's children
 // (a sorted copy), the first with children and a payload, else the first payload node under each
 // child. Failing that, the root's first child if `b` has it, or `b`'s own "DC_Root" when the root
 // has no children (the root is read even when `a` has none, as in the game). The empty id without
 // both trees.
-// NON_MATCHING(minor): register allocation and block order: the original keeps the address of the
-// root's child count in a register across the copy (0x78 on the no-root path) and spills the
-// copy's allocator; the instructions are otherwise the same.
 base::global::CStrId fn_7101065450(UnkNamedTreeOwner* a, UnkNamedTreeOwner* b) {
     UnkNamedTreeOwner1* owner_a = a->field_0x50;
     UnkNamedTreeOwner1* owner_b = b->field_0x50;
@@ -187,18 +194,15 @@ base::global::CStrId fn_7101065450(UnkNamedTreeOwner* a, UnkNamedTreeOwner* b) {
                         UnkNamedNode* child = *p;
                         if (child->children.count && child->payload && nodes_b->Get(child->name))
                             return child->name;
-                    } while (++p != children.end());
+                    } while (++p != ChildrenEnd(children));
                 }
-                if (children.count) {
-                    UnkNamedNode** p = children.begin();
-                    do {
-                        UnkNamedNode* leaf = FindFirstDescendantWithPayload(*p);
-                        if (leaf && nodes_b->Get(leaf->name))
-                            return leaf->name;
-                    } while (++p != children.end());
+                for (UnkNamedNode** p = children.begin(); p != ChildrenEnd(children); ++p) {
+                    UnkNamedNode* leaf = FindFirstDescendantWithPayload(*p);
+                    if (leaf && nodes_b->Get(leaf->name))
+                        return leaf->name;
                 }
             }
-            if (root->children.count == 0)
+            if (ChildCount(root) == 0)
                 return nodes_b->Get(UnkDcRoot())->name;
             if (nodes_b->Get(fn_7100195304(root, 0)->name))
                 return fn_7100195304(root, 0)->name;

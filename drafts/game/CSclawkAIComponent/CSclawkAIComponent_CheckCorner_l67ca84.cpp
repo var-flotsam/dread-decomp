@@ -52,7 +52,7 @@ static inline bool IsNear(f32 a, f32 b, f32 eps) {
     return a - eps <= b && a + eps >= b;
 }
 
-static inline f32 Distance(const CVector2D& a, const CVector2D& b) {
+inline f32 Distance_l67ca84(const CVector2D& a, const CVector2D& b) {
     f32 dx = a.x - b.x;
     f32 dy = a.y - b.y;
     return sqrtf(dx * dx + dy * dy);
@@ -62,13 +62,9 @@ static inline base::math::Vector3 PositionOf(const UnkActor* actor) {
     return base::math::Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
-// The end of edge `i`: the next vertex, or the first one after the last.
-static inline const CVector2D& EdgeEnd(const UnkPolygon2D* path, u32 i) {
-    return path->count - 1 == i ? path->vertices[0].pos : path->vertices[i + 1].pos;
-}
-
-static inline UnkSegment2D EdgeAt(const UnkPolygon2D* path, u32 i) {
-    return UnkSegment2D(path->vertices[i].pos, EdgeEnd(path, i));
+inline UnkSegment2D EdgeAt(const UnkPolygon2D* path, u32 i) {
+    const UnkPolygonVertex* vertices = path->vertices;
+    return UnkSegment2D(vertices[i].pos, path->count - 1 == i ? vertices[0].pos : vertices[i + 1].pos);
 }
 
 u32 fn_710067ca84(UnkSclawkAIComponent* self) {
@@ -101,10 +97,11 @@ u32 fn_710067ca84(UnkSclawkAIComponent* self) {
         // At a right angle that turns against the way the enemy faces, close to the corner.
         if (IsNear(bend, 0.0f, 0.001f) && facing.x * nextNormal.x + facing.y * nextNormal.y < 0.0f) {
             bool reversed = movement->IsReversed();
-            f32 dx = (reversed ? ahead.end.x : ahead.start.x) - PositionOf(self->owner).x;
-            f32 dy = (reversed ? ahead.end.y : ahead.start.y) - PositionOf(self->owner).y;
-            f32 dz = 0.0f - PositionOf(self->owner).z;
-            if (dx * dx + dy * dy + dz * dz < 10000.0f)
+            const f32 x = reversed ? ahead.end.x : ahead.start.x;
+            const f32 y = reversed ? ahead.end.y : ahead.start.y;
+            const UnkActor* owner = self->owner;
+            const base::math::Vector3 position = PositionOf(owner);
+            if ((x - position.x) * (x - position.x) + (y - position.y) * (y - position.y) + (0.0f - position.z) * (0.0f - position.z) < 10000.0f)
                 return 1;
         }
     }
@@ -121,7 +118,7 @@ u32 fn_710067ca84(UnkSclawkAIComponent* self) {
         s32 step = forward ? 1 : -1;
         do {
             UnkSegment2D seg = EdgeAt(path, edge);
-            if (Distance(way == 0 ? seg.start : seg.end, pos) >= reach)
+            if (Distance_l67ca84(way == 0 ? seg.start : seg.end, pos) >= reach)
                 break;
             edge += step;
             if (fn_710035e53c(reinterpret_cast<char*>(path))) {
@@ -132,7 +129,7 @@ u32 fn_710067ca84(UnkSclawkAIComponent* self) {
                 return 3;
             UnkSegment2D next = EdgeAt(path, edge);
             CVector2D corner = way == 0 ? next.start : next.end;
-            f32 moved = Distance(corner, pos);
+            f32 moved = Distance_l67ca84(corner, pos);
             pos = corner;
             f32 dx = next.end.x - next.start.x;
             f32 dy = next.end.y - next.start.y;

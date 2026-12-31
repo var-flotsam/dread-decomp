@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100070c40,404,drafts/game/UnkTU48/UnkTU48_Attenuate_l070c40.cpp,registers or order,62.4,38,lanec2,same instructions; order and registers after 0x7100070d04: original computes height (dy*inv*0.5+frequency*0.5)

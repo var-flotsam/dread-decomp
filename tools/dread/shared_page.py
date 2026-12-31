@@ -1,29 +1,34 @@
-"""The page load a later low half uses, for a function's own static registered at exit.
+"""The addresses a function's registers hold: how check.py compares a reference no relocation shows whole.
 
-Clang may load the page of a function-local static once, into a register it keeps, and use it for several low halves:
-an assignment to a counted member reads the old value through it, releases that value, and stores the new one
-through it. asmdiff.check_relocs pairs a page load with the first low half after it; a later one named no address, so
-nothing compared it. page_load() finds the page load such a low half uses, so that check_relocs can form the address
-the original encodes for it and hand it to check.owned_statics, which compares it with every other reference to the
-static in the function (a difference is a mismatch of kind `static`).
+Clang names a function-local static in ways a page relocation paired with the next low half does not show:
 
-It answers for one case only: the static is the function's own (`_ZZ<function>E...`, not its guard and not another
-function's), and the function calls __cxa_atexit. The rule is all paths: walking back from the low half through every
-predecessor (fall-through and direct branches), every path must end at one page load, the same for all of them, of the
-same symbol and addend, into the low half's base register, with that register not written in between. It answers None,
-and the reference stays unchecked, when any path meets another write of the register, a call when the register is not
-callee-saved, an ARMv8.1 atomic (ATOMICS), a second page load, the function's start or an instruction nothing known
-leads to; and for any function
-with an indirect jump, an instruction capstone does not decode, or a reference to the C++ unwinder (its landing pads
-are entered from calls; the project compiles without exceptions).
+  - it loads the static's page once, into a register it keeps or copies with a plain `mov`, and uses it for several low
+    halves (page_load);
+  - it merges a unit's internal statics into one block and forms one static's address by adding to another's, most often
+    the guard's, in an `add` or in the offset of a load or a store, so that no relocation names the static at all
+    (formed);
+  - the address it passes to __cxa_atexit is such a sum, or was copied on another path (at, for x1).
 
-The code read is the original's, which equals ours outside relocated fields; the relocations are ours.
+at() follows the original's code forward, every path at once: a register's value is known at an instruction only when
+every path to it (fall-through and direct branches) gives the same one, from the same page load. A value is the address
+the original encodes with what our relocations name there: `symbol` + `addend`. It starts at an ADRP with our
+relocation, becomes whole at the low half of the same symbol and addend, and is carried by a plain 64-bit `mov`, by an
+`add` of an immediate and by the base a load or store of `[xN, #imm]!` writes back. Anything else that may write the
+register ends it (registrations._writes), a call when the register is not callee-saved, and an ARMv8.1 atomic (ATOMICS)
+ends them all. Nothing is known at the function's start or where nothing known leads, nor anywhere in a function with an
+indirect jump that may stay inside it (registrations.jumps_inside), an instruction capstone does not decode, or a
+reference to the C++ unwinder (its landing pads are entered from calls; the project compiles without exceptions).
+
+The code read is the original's, which equals ours outside relocated fields; the relocations are ours. What a value
+gives is an address to compare, never a verdict: check.owned_statics compares a static's references with one another,
+and inline_statics.verify_owned holds the address to the per-site checks.
 """
 
 from __future__ import annotations
 
+from typing import NamedTuple
+
 from dread import exit_registrations as registrations
-from dread import inline_statics
 
 UNWINDER = ("_Unwind_", "__cxa_begin_catch", "__cxa_end_cleanup", "__cxa_rethrow", "__clang_call_terminate",
             "__gxx_personality")
@@ -33,58 +38,108 @@ UNWINDER = ("_Unwind_", "__cxa_begin_catch", "__cxa_end_cleanup", "__cxa_rethrow
 ATOMICS = ((0x3B200C00, 0x38200000), (0x3FA07C00, 0x08A07C00), (0xBFA07C00, 0x08207C00))
 
 
-def applies(function: str, r, relocs: dict) -> bool:
-    """Whether `r`, a relocation of `function` (its mangled symbol), names a static of that very function, and the
-    function calls __cxa_atexit."""
-    if r.section or not r.symbol.startswith("_ZZ") or inline_statics.owner_symbol(r.symbol, {function}) != function:
-        return False
-    return any(q.type == registrations.CALL26 and not q.section and q.symbol == registrations.REGISTER
-               for q in relocs.values())
+class Value(NamedTuple):
+    """What a register holds: `address` in the original, our `symbol` + `addend`, the page load at offset `page`, and
+    whether the low half is in it (`whole`; else `address` is the page's)."""
+    address: int
+    symbol: str
+    addend: int
+    page: int
+    whole: bool
 
 
-def page_load(function: str, code: bytes, base: int, relocs: dict, low: int) -> int | None:
-    """The offset of the one page load that sets the base register of the low half at offset `low` on every path to
-    it, or None (see above). `code` is the original's function at `base`, `relocs` ours."""
-    r = relocs[low]
-    if not applies(function, r, relocs) or any(q.symbol.startswith(UNWINDER) for q in relocs.values()):
-        return None
+def _after(insn, off: int, word: int, base: int, held: dict[int, Value], r) -> dict[int, Value]:
+    """The values held after the instruction at `off`, given those before it and our relocation there (or None)."""
+    from capstone import arm64
+    if any(word & mask == value for mask, value in ATOMICS):
+        return {}
+    if insn.mnemonic.startswith("bl"):   # bl, blr and its authenticated forms
+        return {reg: v for reg, v in held.items() if reg in registrations.CALLEE_SAVED}
+    ops, new = insn.operands, None
+    named = r is not None and not r.section
+    if insn.mnemonic == "adrp" and named and r.type in registrations.PAGES:
+        new = Value(ops[1].imm, r.symbol, r.addend, off, False)
+    elif insn.mnemonic in ("add", "mov") and len(ops) > 1 and ops[1].type == arm64.ARM64_OP_REG \
+            and insn.reg_name(ops[0].reg).startswith("x"):
+        v = held.get(registrations._number(insn.reg_name(ops[1].reg))) if insn.reg_name(ops[1].reg)[0] == "x" else None
+        if v is None:
+            pass
+        elif insn.mnemonic == "mov":
+            new = v if len(ops) == 2 and r is None else None
+        elif ops[2].type == arm64.ARM64_OP_IMM:
+            imm = ops[2].imm << ops[2].shift.value
+            if r is None and v.whole:
+                new = v._replace(address=v.address + imm, addend=v.addend + imm)
+            elif named and r.type == registrations.ADD_ABS_LO12_NC and not v.whole \
+                    and (r.symbol, r.addend) == (v.symbol, v.addend):
+                new = v._replace(address=v.address + imm, whole=True)
+    out = {reg: v for reg, v in held.items() if not registrations._writes(insn, reg)}
+    if new is not None:
+        out[registrations._number(insn.reg_name(ops[0].reg))] = new
+    elif insn.writeback and r is None and ops[-1].type == arm64.ARM64_OP_MEM and not ops[-1].mem.index:
+        base_reg, imm = registrations._number(insn.reg_name(ops[-1].mem.base)), ops[-1].mem.disp   # `[xN, #imm]!`
+        v = held.get(base_reg)
+        if v is not None and v.whole:
+            out[base_reg] = v._replace(address=v.address + imm, addend=v.addend + imm)
+    return out
+
+
+def at(code: bytes, base: int, relocs: dict) -> tuple[list, list[dict[int, Value]]]:
+    """(the function's instructions, for each the general registers whose value is known just before it). `code` is the
+    original's function at `base`, `relocs` ours."""
     insns = registrations._decode(code, base)
-    if any(i is None or i.mnemonic.startswith("br") and i.mnemonic != "brk" for i in insns):   # br, braa, ...
-        return None
-    reg = int.from_bytes(code[low:low + 4], "little") >> 5 & 31        # the base of an add, a load or a store
-    if reg == 31:
-        return None
-    before: dict[int, list[int]] = {4 * k: [] for k in range(len(insns))}
-    for k, insn in enumerate(insns):
-        if not registrations._ends_flow(insn) and 4 * k + 4 in before:
-            before[4 * k + 4].append(4 * k)
-        for target in registrations._branch_targets([insn], base):
-            if target in before:
-                before[target].append(4 * k)
-    pages: set[int] = set()
-    seen: set[int] = set()
-    todo = [low]
+    n = len(insns)
+    if any(q.symbol.startswith(UNWINDER) for q in relocs.values()) or any(
+            i is None or i.mnemonic.startswith("bra") for i in insns) or registrations.jumps_inside(insns, relocs):
+        return insns, [{}] * n
+    after = [[t // 4 for t in registrations._branch_targets([i], base) if 0 <= t < 4 * n] for i in insns]
+    for k, insn in enumerate(insns[:-1]):
+        if not registrations._ends_flow(insn):
+            after[k].append(k + 1)
+    reached = {t for ts in after for t in ts}
+    held: list[dict | None] = [{} if k == 0 or k not in reached else None for k in range(n)]
+    todo = [k for k in range(n) if held[k] is not None]
     while todo:
-        at = todo.pop()
-        if at == 0 or not before[at]:   # the function's start, or code nothing known leads to
-            return None
-        for off in before[at]:
-            if off in seen:
+        while todo:
+            k = todo.pop()
+            out = _after(insns[k], 4 * k, int.from_bytes(code[4 * k:4 * k + 4], "little"), base, held[k],
+                         relocs.get(4 * k))
+            for t in after[k]:
+                new = out if held[t] is None else {reg: v for reg, v in held[t].items() if out.get(reg) == v}
+                if new != held[t]:
+                    held[t] = new
+                    todo.append(t)
+        todo = [k for k in range(n) if held[k] is None][:1]   # a loop nothing known leads to
+        for k in todo:
+            held[k] = {}
+    return insns, held
+
+
+def page_load(known: tuple, code: bytes, relocs: dict, low: int) -> int | None:
+    """The page address in the base register of the low half at offset `low` (known: at()), when it is the page of the
+    same symbol and addend; None otherwise, and the reference stays unchecked."""
+    r = relocs[low]
+    v = known[1][low // 4].get(int.from_bytes(code[low:low + 4], "little") >> 5 & 31)   # the base of the access
+    return v.address if v is not None and not v.whole and (v.symbol, v.addend) == (r.symbol, r.addend) else None
+
+
+def formed(known: tuple, relocs: dict) -> list[tuple[int, str, int, int]]:
+    """(offset, symbol, addend, the original's address) of each address an instruction with no relocation forms from a
+    register whose value is known: an `add` of an immediate, or a load's or store's base and offset."""
+    from capstone import arm64
+    out = []
+    for k, (insn, held) in enumerate(zip(*known)):
+        if not held or 4 * k in relocs:
+            continue
+        for j, op in enumerate(insn.operands):
+            if op.type == arm64.ARM64_OP_MEM and not op.mem.index:
+                reg, amount = op.mem.base, op.mem.disp
+            elif insn.mnemonic == "add" and j == 1 and len(insn.operands) == 3 and op.type == arm64.ARM64_OP_REG \
+                    and insn.reg_name(op.reg).startswith("x") and insn.operands[2].type == arm64.ARM64_OP_IMM:
+                reg, amount = op.reg, insn.operands[2].imm << insn.operands[2].shift.value
+            else:
                 continue
-            seen.add(off)
-            insn = insns[off // 4]
-            word = int.from_bytes(code[off:off + 4], "little")
-            if any(word & mask == value for mask, value in ATOMICS):
-                return None
-            if insn.mnemonic.startswith("bl"):   # bl, blr and its authenticated forms
-                if reg not in registrations.CALLEE_SAVED:
-                    return None
-            elif registrations._writes(insn, reg):
-                q = relocs.get(off)
-                if q is None or q.section or insn.mnemonic != "adrp" or q.type not in registrations.PAGES \
-                        or (q.symbol, q.addend) != (r.symbol, r.addend):
-                    return None
-                pages.add(off)
-                continue
-            todo.append(off)
-    return pages.pop() if len(pages) == 1 else None
+            v = held.get(registrations._number(insn.reg_name(reg)))
+            if v is not None and v.whole:
+                out.append((4 * k, v.symbol, v.addend + amount, v.address + amount))
+    return out

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71006ca5d4,1316,drafts/game/CSpittailMagmaBallMovementComponent/CSpittailMagmaBallMovementComponent_Shockwave_l6ca5d4.cpp,registers or order,91.8,27,cloud4,two spots only: where the 2.0f store (+0x12c) and the request pointer are scheduled around the position copy;

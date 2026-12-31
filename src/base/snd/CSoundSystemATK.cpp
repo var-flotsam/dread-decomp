@@ -1343,7 +1343,11 @@ void fn_71000f88b8(UnkSoundSystemATK* object) {
 // The engine's start (the archive player, the handle, the sound id, and the start info) and the
 // handle's sound's setters (nn::atk, stubbed on the port).
 struct UnkAtkHandle;
-s32 fn_710120a274(u8* player, UnkAtkHandle* handle, u32 sound, void* x3, const u8* info);
+// nn::atk's result of a start: 0 when it succeeded.
+struct UnkAtkStartResult {
+    s32 code;
+};
+UnkAtkStartResult fn_710120a274(u8* player, UnkAtkHandle* handle, u32 sound, void* x3, const u8* info);
 f32 fn_710120e5c8(void* sound);
 void fn_710120e648(void* sound, u32 value);
 void fn_710120e650(void* sound, f32 value);
@@ -1586,7 +1590,7 @@ bool fn_71000f4ebc(UnkSoundStart* self, u32 id, u32 c, f32 a, f32 b) {
     info.field_0x110 = (u32)((f32)entry.field_0x14 * 0.5f);
     info.flags |= 0x20800;
     info.loop.SetLooped(looped);
-    bool ok = fn_710120a274(self->player, self->handle, entry.id, nullptr, reinterpret_cast<const u8*>(&info)) == 0;
+    bool ok = fn_710120a274(self->player, self->handle, entry.id, nullptr, reinterpret_cast<const u8*>(&info)).code == 0;
     void* sound = self->handle->sound;
     if (!sound)
         return false;

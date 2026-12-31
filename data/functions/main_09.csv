@@ -3999,7 +3999,7 @@ address,size,name,name_source,subsystem,status
 0x71009d0e28,1724,fn_71009d0e28,unknown,game/components?,O
 0x71009d14e4,428,fn_71009d14e4,unknown,game/components?,O
 0x71009d1690,52,fn_71009d1690,unknown,game/components?,O
-0x71009d16c4,1220,fn_71009d16c4,unknown,game/components?,U
+0x71009d16c4,1220,fn_71009d16c4,unknown,game/components?,O
 0x71009d1b88,4,fn_71009d1b88,unknown,game/components?,O
 0x71009d1b8c,2508,fn_71009d1b8c,unknown,game/components?,O
 0x71009d2558,1672,fn_71009d2558,unknown,game/components?,O
@@ -4103,7 +4103,7 @@ address,size,name,name_source,subsystem,status
 0x71009d64e0,220,fn_71009d64e0,unknown,game?,O
 0x71009d65bc,4,fn_71009d65bc,unknown,game?,O
 0x71009d65c0,120,fn_71009d65c0,unknown,game?,O
-0x71009d6638,1780,fn_71009d6638,unknown,game?,U
+0x71009d6638,1780,fn_71009d6638,unknown,game?,O
 0x71009d6d2c,2720,fn_71009d6d2c,unknown,game?,U
 0x71009d77cc,388,fn_71009d77cc,unknown,game?,m
 0x71009d7950,4,fn_71009d7950,unknown,game?,O
@@ -4802,7 +4802,7 @@ address,size,name,name_source,subsystem,status
 0x71009ffae4,388,CShotVariableSpeedLaunchConfig::refl_InitClass,reflection,game,O
 0x71009ffc68,4,fn_71009ffc68,unknown,game?,O
 0x71009ffc6c,36,fn_71009ffc6c,unknown,game?,O
-0x71009ffc90,428,fn_71009ffc90,unknown,game?,U
+0x71009ffc90,428,fn_71009ffc90,unknown,game?,O
 0x71009ffe3c,28,CShotVariableSpeedLaunchConfig::refl_GetDynamicClass,reflection,game,O
 0x71009ffe58,12,CShotVariableSpeedLaunchConfig::refl_Equals,reflection,game,O
 0x71009ffe64,8,CShotVariableSpeedLaunchConfig::refl_Hash,reflection,game,O
