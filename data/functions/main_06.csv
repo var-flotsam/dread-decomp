@@ -1193,7 +1193,7 @@ address,size,name,name_source,subsystem,status
 0x7100629368,664,fn_7100629368,unknown,game/ai?,O
 0x7100629600,724,fn_7100629600,unknown,game/ai?,O
 0x71006298d4,272,fn_71006298d4,unknown,game/ai?,O
-0x71006299e4,304,fn_71006299e4,unknown,game/ai?,M
+0x71006299e4,304,fn_71006299e4,unknown,game/ai?,O
 0x7100629b14,308,fn_7100629b14,unknown,game/ai?,O
 0x7100629c48,1152,fn_7100629c48,unknown,game/ai?,O
 0x710062a0c8,88,fn_710062a0c8,unknown,game/ai?,O
@@ -1226,7 +1226,7 @@ address,size,name,name_source,subsystem,status
 0x710062ade4,20,base::reflection::ValueOps<CObsydomithonAttack::EState>::CopyAssign,reflection,engine/reflection,O
 0x710062adf8,20,base::reflection::ValueOps<CObsydomithonAttack::EState>::MoveAssign,reflection,engine/reflection,O
 0x710062ae0c,24,fn_710062ae0c,unknown,game/ai?,O
-0x710062ae30,980,fn_710062ae30,unknown,engine/reflection?,M
+0x710062ae30,980,fn_710062ae30,unknown,engine/reflection?,O
 0x710062b204,4,behaviortree::CObsydomithonActivationAction::refl_AddAttributes,reflection,ai/behaviortree,O
 0x710062b208,244,behaviortree::CObsydomithonActivationAction::refl_GetClass,reflection,ai/behaviortree,O
 0x710062b2fc,4,behaviortree::CObsydomithonActivationAction::refl_AddFields,reflection,ai/behaviortree,O
@@ -6045,7 +6045,7 @@ address,size,name,name_source,subsystem,status
 0x71006fc464,4,fn_71006fc464,unknown,unknown,O
 0x71006fc468,4,fn_71006fc468,unknown,unknown,O
 0x71006fc470,140,fn_71006fc470,unknown,unknown,O
-0x71006fc4fc,320,fn_71006fc4fc,unknown,unknown,m
+0x71006fc4fc,320,fn_71006fc4fc,unknown,unknown,O
 0x71006fc63c,104,fn_71006fc63c,unknown,unknown,O
 0x71006fc6a4,112,fn_71006fc6a4,unknown,unknown,O
 0x71006fc714,176,fn_71006fc714,unknown,game/components?,O
@@ -6062,7 +6062,7 @@ address,size,name,name_source,subsystem,status
 0x71006fe35c,212,SetPoint2DFromSourceAndOffsetToOwner,inferred,unknown,O
 0x71006fe430,1124,fn_71006fe430,unknown,unknown,O
 0x71006fe894,320,fn_71006fe894,unknown,unknown,O
-0x71006fe9d4,684,fn_71006fe9d4,unknown,unknown,m
+0x71006fe9d4,684,fn_71006fe9d4,unknown,unknown,O
 0x71006fec80,988,fn_71006fec80,unknown,engine/reflection?,O
 0x71006ff05c,724,fn_71006ff05c,unknown,engine/reflection?,O
 0x71006ff330,780,fn_71006ff330,unknown,unknown,O

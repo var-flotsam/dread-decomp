@@ -2677,10 +2677,10 @@ address,size,name,name_source,subsystem,status
 0x710059b0c0,612,fn_710059b0c0,unknown,game/ai?,O
 0x710059b324,1224,fn_710059b324,unknown,game/ai?,O
 0x710059b7ec,232,fn_710059b7ec,unknown,game/ai?,O
-0x710059b8d4,580,fn_710059b8d4,unknown,game/ai?,M
+0x710059b8d4,580,fn_710059b8d4,unknown,game/ai?,O
 0x710059bb18,448,fn_710059bb18,unknown,game/ai?,O
 0x710059bcd8,16,fn_710059bcd8,unknown,game/ai?,O
-0x710059bce8,260,fn_710059bce8,unknown,game/ai?,M
+0x710059bce8,260,fn_710059bce8,unknown,game/ai?,O
 0x710059bdec,184,fn_710059bdec,unknown,game/ai?,O
 0x710059bea4,424,fn_710059bea4,unknown,game/ai?,m
 0x710059c04c,376,fn_710059c04c,unknown,game/ai?,O
@@ -3549,7 +3549,7 @@ address,size,name,name_source,subsystem,status
 0x71005bf3cc,912,fn_71005bf3cc,unknown,game/ai?,O
 0x71005bf75c,1068,fn_71005bf75c,unknown,game/ai?,O
 0x71005bfb88,732,fn_71005bfb88,unknown,game/ai?,O
-0x71005bfe64,664,fn_71005bfe64,unknown,game/ai?,M
+0x71005bfe64,664,fn_71005bfe64,unknown,game/ai?,O
 0x71005c00fc,144,CHydrogigaAIComponent_ExtendBoundsToPointAboveOwner,inferred,game/ai?,O
 0x71005c018c,32,fn_71005c018c,unknown,game/ai?,O
 0x71005c01ac,144,fn_71005c01ac,unknown,game/ai?,O
@@ -3633,7 +3633,7 @@ address,size,name,name_source,subsystem,status
 0x71005c4488,4,fn_71005c4488,unknown,game/ai?,O
 0x71005c448c,4,fn_71005c448c,unknown,game/ai?,O
 0x71005c4490,4,fn_71005c4490,unknown,game/ai?,O
-0x71005c4494,412,fn_71005c4494,unknown,game/ai?,m
+0x71005c4494,412,fn_71005c4494,unknown,game/ai?,O
 0x71005c4630,500,fn_71005c4630,unknown,game/ai?,O
 0x71005c4824,4,fn_71005c4824,unknown,game/ai?,O
 0x71005c4828,400,fn_71005c4828,unknown,game/ai?,O

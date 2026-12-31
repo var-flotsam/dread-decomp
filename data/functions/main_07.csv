@@ -1067,7 +1067,7 @@ address,size,name,name_source,subsystem,status
 0x71007382e4,4,fn_71007382e4,unknown,game/components?,O
 0x71007382e8,4,fn_71007382e8,unknown,game/components?,O
 0x71007382ec,480,CFlockingSwarmControllerComponent_CollectInternalTileBlockers,inferred,game/components?,O
-0x71007384cc,152,fn_71007384cc,unknown,game/components?,m
+0x71007384cc,152,fn_71007384cc,unknown,game/components?,O
 0x7100738564,1848,fn_7100738564,unknown,game/components?,U
 0x7100738c9c,576,fn_7100738c9c,unknown,game/components?,O
 0x7100738edc,500,fn_7100738edc,unknown,game/components?,O

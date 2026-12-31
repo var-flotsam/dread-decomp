@@ -395,7 +395,7 @@ address,size,name,name_source,subsystem,status
 0x7100323610,48,fn_7100323610,unknown,game?,O
 0x7100323640,44,fn_7100323640,unknown,game?,O
 0x710032366c,884,fn_710032366c,unknown,game?,O
-0x71003239e0,228,fn_71003239e0,unknown,game?,M
+0x71003239e0,228,fn_71003239e0,unknown,game?,O
 0x7100323ac4,156,fn_7100323ac4,unknown,game?,O
 0x7100323b60,564,fn_7100323b60,unknown,game?,O
 0x7100323d94,8,fn_7100323d94,unknown,game?,O
@@ -404,7 +404,7 @@ address,size,name,name_source,subsystem,status
 0x7100323e04,4,fn_7100323e04,unknown,game?,O
 0x7100323e08,4,fn_7100323e08,unknown,game?,O
 0x7100323e0c,4,fn_7100323e0c,unknown,game?,O
-0x7100323e10,256,fn_7100323e10,unknown,game?,M
+0x7100323e10,256,fn_7100323e10,unknown,game?,O
 0x7100323f10,336,CAbilityOpticCamouflage_ConsumeEnergyAndDamageLife,inferred,game?,O
 0x7100324060,288,CAbilityOpticCamouflage_PulseModelColor,inferred,game?,O
 0x7100324180,248,fn_7100324180,unknown,game?,O
@@ -5252,8 +5252,8 @@ address,size,name,name_source,subsystem,status
 0x71003f24f4,408,CBigkranXSpitAttack_SetState,inferred,game/ai?,O
 0x71003f268c,132,fn_71003f268c,unknown,game/ai?,O
 0x71003f2710,440,fn_71003f2710,unknown,game/ai?,m
-0x71003f28c8,452,fn_71003f28c8,unknown,game/ai?,m
-0x71003f2a8c,2308,fn_71003f2a8c,unknown,game/ai?,m
+0x71003f28c8,452,fn_71003f28c8,unknown,game/ai?,O
+0x71003f2a8c,2308,fn_71003f2a8c,unknown,game/ai?,O
 0x71003f3390,896,fn_71003f3390,unknown,game/ai?,O
 0x71003f3710,104,fn_71003f3710,unknown,game/ai?,O
 0x71003f3778,384,fn_71003f3778,unknown,game/ai?,O
