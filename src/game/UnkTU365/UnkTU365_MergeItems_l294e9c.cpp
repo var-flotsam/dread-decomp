@@ -36,7 +36,7 @@ UnkPolygon_l295550* fn_7100295550(UnkPolygonArray_l295550* self, u32 index);
 extern char g_unk_7101a210b8[];
 
 // The segments of the region's items.
-void fn_71002919d4(UnkNavGenerator_ovb0229* self, u8* region, UnkPolygonSet_l294e9c* items);
+s32 fn_71002919d4(UnkNavGenerator_ovb0229* self, const UnkPolygonArray_710028f12c* polygons, UnkPart_l291390* out);
 void fn_7100293148(UnkNavGenerator_ovb0229*, const UnkPolygonCollection2D* outlines,
                    const UnkPolygonCollection2D* polygons,
                    UnkSegList_l293148* out);
@@ -162,7 +162,8 @@ bool fn_7100294e9c(UnkNavGenerator_ovb0229* self, UnkPart_l291390* part, UnkPart
         return true;
 
     UnkPolygonSet_l294e9c items;
-    fn_71002919d4(self, region, &items);
+    fn_71002919d4(self, reinterpret_cast<const UnkPolygonArray_710028f12c*>(region),
+                  reinterpret_cast<UnkPart_l291390*>(&items));
     UnkSegments_l294e9c segments;
     fn_7100293148(self, reinterpret_cast<const UnkPolygonCollection2D*>(region),
                   reinterpret_cast<const UnkPolygonCollection2D*>(&items),

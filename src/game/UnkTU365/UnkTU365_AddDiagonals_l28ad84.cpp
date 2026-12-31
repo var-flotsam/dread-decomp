@@ -204,10 +204,17 @@ static inline bool Faces_l28ad84(const CVector2D& hit, const UnkVec2Result& dire
     return hit.x * direction.x + hit.y * direction.y < 0.2f;
 }
 
-inline const CVector2D& XY(const UnkVec2Result& v) { return reinterpret_cast<const CVector2D&>(v); }
-inline const CVector2D& XY(const CVector3D& v) { return reinterpret_cast<const CVector2D&>(v); }
-inline CVector2D Add(CVector2D a, CVector2D b) { return CVector2D{a.x + b.x, a.y + b.y}; }
-inline CVector2D Scale(CVector2D a, f32 s) { return CVector2D{a.x * s, a.y * s}; }
+// The segment's direction from its end back to its start, or zero for an empty segment.
+static inline CVector2D Back_l28ad84(UnkSegment2D segment) {
+    CVector2D back = segment.start - segment.end;
+    f32 length = Length(back);
+    if (length != 0.0f)
+        back = back * (1.0f / length);
+    return back;
+}
+
+inline const CVector2D& XY_l28ad84(const UnkVec2Result& v) { return reinterpret_cast<const CVector2D&>(v); }
+inline const CVector2D& XY_l28ad84(const CVector3D& v) { return reinterpret_cast<const CVector2D&>(v); }
 
 struct UnkListA_l28f780;
 
@@ -231,38 +238,42 @@ void fn_710028ad84(UnkNavGenerator_ovb0229* self, UnkCollisionObject* entry, Unk
                     UnkRaisedPoint_l28ad84 start(edge.start);
                     list->End();
                     UnkVec2Result normal = fn_7100125e78(&edge);
-                    CVector2D back = prev.start - prev.end;
-                    f32 length = Length(back);
-                    if (length != 0.0f)
-                        back = back * (1.0f / length);
-                    bool sharp = back.x * normal.x + back.y * normal.y < 0.99f;
+                    CVector2D back = Back_l28ad84(prev);
+                    bool sharp = Dot(back, XY_l28ad84(normal)) < 0.99f;
                     if (sharp) {
                         UnkSegmentHitQuery_l28ad84 query(start);
-                        UnkHitSegment_l28ad84 segment(Add(XY(normal), XY(start)), Add(Scale(Scale(XY(normal), settings->radius), 2.0f), XY(start)));
-                        if (fn_7100d5c518(tree, 1, reinterpret_cast<const UnkBox*>(&segment), &query, 2) &&
-                            Faces_l28ad84(UnkFlatPoint_l28ad84(query.hit.normal), normal)) {
-                            const UnkFlatPoint_l28ad84 point(query.hit.point);
-                            const void* to_outline =
-                                ResolveHandleToPoolSlot(reinterpret_cast<UnkPool_0x48*>(&outlines), query.hit.id);
-                            const u32 to_edge = query.hit.Edge();
-                            UnkDiagonal_l28ad84 diagonal = {{&outline, i, edge.start}, {to_outline, to_edge, point}};
-                            if (IndexOf_l28ad84(list, diagonal) < 0)
-                                list->Add(diagonal);
+                        UnkHitSegment_l28ad84 segment(XY_l28ad84(start) + XY_l28ad84(normal),
+                                                      XY_l28ad84(normal) * settings->radius * 2.0f + XY_l28ad84(start));
+                        if (fn_7100d5c518(tree, 1, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
+                            if (Faces_l28ad84(UnkFlatPoint_l28ad84(query.hit.normal), normal)) {
+                                const UnkFlatPoint_l28ad84 point(query.hit.point);
+                                const void* to_outline =
+                                    ResolveHandleToPoolSlot(reinterpret_cast<UnkPool_0x48*>(&outlines), query.hit.id);
+                                const u32 to_edge = query.hit.Edge();
+                                UnkDiagonal_l28ad84 diagonal = {{&outline, i, edge.start},
+                                                                {to_outline, to_edge, point}};
+                                if (IndexOf_l28ad84(list, diagonal) < 0)
+                                    list->Add(diagonal);
+                            }
                         }
                     }
                     UnkVec2Result prev_normal = fn_7100125e78(&prev);
                     if (sharp) {
                         UnkSegmentHitQuery_l28ad84 query(start);
-                        UnkHitSegment_l28ad84 segment(Add(XY(prev_normal), XY(start)), Add(Scale(Scale(XY(prev_normal), settings->radius), 2.0f), XY(start)));
-                        if (fn_7100d5c518(tree, 1, reinterpret_cast<const UnkBox*>(&segment), &query, 2) &&
-                            Faces_l28ad84(UnkFlatPoint_l28ad84(query.hit.normal), prev_normal)) {
-                            const UnkFlatPoint_l28ad84 point(query.hit.point);
-                            const void* to_outline =
-                                ResolveHandleToPoolSlot(reinterpret_cast<UnkPool_0x48*>(&outlines), query.hit.id);
-                            const u32 to_edge = query.hit.Edge();
-                            UnkDiagonal_l28ad84 diagonal = {{&outline, i, edge.start}, {to_outline, to_edge, point}};
-                            if (IndexOf_l28ad84(list, diagonal) < 0)
-                                list->Add(diagonal);
+                        UnkHitSegment_l28ad84 segment(
+                            XY_l28ad84(start) + XY_l28ad84(prev_normal),
+                            XY_l28ad84(prev_normal) * settings->radius * 2.0f + XY_l28ad84(start));
+                        if (fn_7100d5c518(tree, 1, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
+                            if (Faces_l28ad84(UnkFlatPoint_l28ad84(query.hit.normal), prev_normal)) {
+                                const UnkFlatPoint_l28ad84 point(query.hit.point);
+                                const void* to_outline =
+                                    ResolveHandleToPoolSlot(reinterpret_cast<UnkPool_0x48*>(&outlines), query.hit.id);
+                                const u32 to_edge = query.hit.Edge();
+                                UnkDiagonal_l28ad84 diagonal = {{&outline, i, edge.start},
+                                                                {to_outline, to_edge, point}};
+                                if (IndexOf_l28ad84(list, diagonal) < 0)
+                                    list->Add(diagonal);
+                            }
                         }
                     }
                 }
