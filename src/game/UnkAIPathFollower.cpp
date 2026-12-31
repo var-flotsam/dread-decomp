@@ -25,7 +25,7 @@ struct UnkAIPathVertex {
     f32 field_0x8;
 };
 
-inline u32 UnkAIPath::EdgeCount() const { return count - (!closed & (count != 0)); }
+inline u32 UnkAIPath::EdgeCount() const { return count - (!closed && count != 0); }
 inline u32 UnkAIPath::NextEdge(u32 i) const { return i == EdgeCount() - 1 ? 0 : i + 1; }
 inline u32 UnkAIPath::PrevEdge(u32 i) const { return (i == 0 ? EdgeCount() : i) - 1; }
 inline f32 UnkAIPath::EdgeLength(u32 i) const { return i < EdgeCount() ? lengths[i] : -1.0f; }
@@ -37,11 +37,35 @@ static inline bool IsNear(f32 a, f32 b) {
     return a - 0.001f <= b && a + 0.001f >= b;
 }
 
-static inline f32 Distance(f32 ax, f32 ay, f32 bx, f32 by) {
-    f32 dx = ax - bx;
-    f32 dy = ay - by;
+// The point as the callees take it, copied word by word.
+struct UnkPathPoint_l35e8d8 : CVector2D {
+    UnkPathPoint_l35e8d8(const CVector2D& p) : CVector2D{p.x, p.y} {}
+    UnkPathPoint_l35e8d8(const UnkPathPoint_l35e8d8& p) : CVector2D{p.x, p.y} {}
+    void CopyTo(CVector2D* out) const {
+        out->x = x;
+        out->y = y;
+    }
+};
+
+// The distance between two points.
+inline f32 Distance_710035e8d8(const CVector2D& a, const CVector2D& b) {
+    const f32 dx = a.x - b.x;
+    const f32 dy = a.y - b.y;
     return sqrtf(dx * dx + dy * dy);
 }
+// The same, with the points the other way round.
+static inline f32 DistanceTo(CVector2D from, CVector2D to) {
+    return Distance_710035e8d8(to, from);
+}
+
+// Whether going `forward` along the segment goes against `dir`.
+static inline bool RunsAgainst(bool forward, f32 dot) {
+    return (forward && dot < 0.0f) || (dot > 0.0f && !forward);
+}
+inline f32 Along_710035e8d8(const UnkSegment2D& seg, const CVector2D& dir) {
+    return (seg.end.x - seg.start.x) * dir.x + (seg.end.y - seg.start.y) * dir.y;
+}
+static inline bool IsZero(const UnkPathPoint_l35e8d8& v) { return IsNear(v.x, 0.0f) && IsNear(v.y, 0.0f); }
 
 // The types src/game/CAIComponent.cpp declares this function with (its parameters are used as
 // UnkAIPath, bool*, u32*, u32*, f32*, UnkSegment2D* and a std::function<bool(const CVector2D&)>).
@@ -54,10 +78,6 @@ struct UnkAIPathSearchOut;
 // closed one it is the shorter way round, the way against `flag` costing `limit` more. `out_0x7` gets
 // whether the way is forward and `blocked` whether `dir_a` points against it; `point` gets the point
 // nearest to `to` and `out` the edge of `from`.
-// NON_MATCHING(minor): register allocation (the path in x23 instead of x24, the flag in w22, the
-// direction in x21) and a frame 0x10 bytes smaller, so the locals and spills sit at other offsets;
-// on the open path the tolerance test on t is an fccmp and csel instead of branches and the
-// direction test is branch-free; `closest_to` is copied as one doubleword instead of two words.
 bool fn_710035e8d8(UnkAIPathFollower* self, const CVector2D* from, const CVector2D* to, const CVector2D* dir_a,
                    const CVector2D* dir_b, bool flag, CVector2D* point, u32* out_0x7, f32 limit, bool* blocked,
                    f32* out_a, f32* out_b, u32* out_c, UnkAIPathSearchOut* out, std::function<void()> filter) {
@@ -70,7 +90,7 @@ bool fn_710035e8d8(UnkAIPathFollower* self, const CVector2D* from, const CVector
     *forward = true;
     s32 edge_to = -1;
     f32 t_to = -1.0f;
-    CVector2D closest_to = *to;
+    UnkPathPoint_l35e8d8 closest_to(*to);
     fn_7100117f98(polygon, to, &edge_to, &t_to, &closest_to, nullptr, false,
                   reinterpret_cast<const UnkPointFilter&>(filter), UnkEdgeVisitor());
     if (edge_to < 0 && filter)
@@ -78,7 +98,7 @@ bool fn_710035e8d8(UnkAIPathFollower* self, const CVector2D* from, const CVector
     *reinterpret_cast<s32*>(out_b) = edge_to;
     s32 edge_from = -1;
     f32 t_from = -1.0f;
-    CVector2D closest_from = *from;
+    UnkPathPoint_l35e8d8 closest_from(*from);
     fn_7100117f98(polygon, from, &edge_from, &t_from, &closest_from, nullptr, false, UnkPointFilter(),
                   UnkEdgeVisitor());
     if (edge_from < 0) {
@@ -87,15 +107,19 @@ bool fn_710035e8d8(UnkAIPathFollower* self, const CVector2D* from, const CVector
     }
     *reinterpret_cast<s32*>(out_a) = edge_from;
     f32* distance = reinterpret_cast<f32*>(out_c);
-    UnkSegment2D seg;
     if (!path->closed) {
+        UnkSegment2D seg;
         path->Edge(&seg, edge_from);
         f32 d;
         if (edge_to == edge_from) {
+            const UnkPathPoint_l35e8d8 start(closest_from);
             f32 len = fn_7100125fbc(&seg);
-            f32 r = len > FLT_EPSILON ? Distance(closest_from.x, closest_from.y, seg.start.x, seg.start.y) / len : 0.0f;
-            if (!IsNear(t_to, r))
-                flag = !(t_to < r);
+            f32 r = len > FLT_EPSILON ? Distance_710035e8d8(start, seg.start) / len : 0.0f;
+            if (!IsNear(t_to, r)) {
+                flag = true;
+                if (t_to < r)
+                    flag = false;
+            }
             d = len * (t_to - t_from);
         } else {
             flag = edge_to > edge_from;
@@ -103,67 +127,72 @@ bool fn_710035e8d8(UnkAIPathFollower* self, const CVector2D* from, const CVector
         }
         *distance = fabsf(d);
         *blocked = false;
-        if (!IsNear(dir_a->x, 0.0f) || !IsNear(dir_a->y, 0.0f)) {
-            f32 dot = (seg.end.x - seg.start.x) * dir_a->x + (seg.end.y - seg.start.y) * dir_a->y;
-            if ((flag && dot < 0.0f) || (dot > 0.0f && !flag))
-                *blocked = true;
-        }
-        *point = closest_to;
-    } else {
-        // The distances forward and back: on one edge the direct one (if not zero), the other way round
-        // otherwise.
-        f32 fwd = 0.0f;
-        f32 back = 0.0f;
-        if (edge_from == edge_to) {
-            path->Edge(&seg, edge_from);
-            f32 len = path->EdgeLength(edge_from);
-            f32 r = len > FLT_EPSILON ? Distance(closest_from.x, closest_from.y, seg.start.x, seg.start.y) / len : 0.0f;
-            if (t_to > r) {
-                fwd = len * (t_to - r);
-                back = FLT_MAX;
-            } else {
-                back = len * (r - t_to);
-                fwd = FLT_MAX;
-            }
-        }
-        if (fwd == 0.0f) {
-            // From the end of the edge of `from` to the start of the edge of `to`.
-            u32 i = path->NextEdge(edge_from);
-            path->Edge(&seg, i);
-            fwd = fwd + Distance(seg.start.x, seg.start.y, closest_from.x, closest_from.y);
-            while (i != (u32)edge_to) {
-                fwd = fwd + path->EdgeLength(i);
-                i = path->NextEdge(i);
-            }
-            path->Edge(&seg, edge_to);
-            fwd = fwd + Distance(closest_to.x, closest_to.y, seg.start.x, seg.start.y);
-            fwd = flag ? fwd : fwd + limit;
-        }
-        if (back == 0.0f) {
-            // From the start of the edge of `from` back to the end of the edge of `to`.
-            u32 i = path->PrevEdge(edge_from);
-            path->Edge(&seg, i);
-            back = back + Distance(seg.end.x, seg.end.y, closest_from.x, closest_from.y);
-            while (i != (u32)edge_to) {
-                back = back + path->EdgeLength(i);
-                i = path->PrevEdge(i);
-            }
-            path->Edge(&seg, edge_to);
-            back = back + Distance(closest_to.x, closest_to.y, seg.end.x, seg.end.y);
-            back = flag ? back + limit : back;
-        }
-        // The shorter way; ties go back.
-        *distance = back <= fwd ? back : fwd;
-        path->Edge(&seg, edge_from);
-        if (!IsNear(dir_a->x, 0.0f) || !IsNear(dir_a->y, 0.0f)) {
-            f32 dot = (seg.end.x - seg.start.x) * dir_a->x + (seg.end.y - seg.start.y) * dir_a->y;
-            if ((!(back <= fwd) && dot < 0.0f) || (dot > 0.0f && back <= fwd))
-                *blocked = true;
-        }
-        *point = closest_to;
-        flag = !(back <= fwd);
+        if (!IsZero(*dir_a) && RunsAgainst(flag, Along_710035e8d8(seg, *dir_a)))
+            *blocked = true;
+        closest_to.CopyTo(point);
+        *forward = flag;
+        fn_7100125b44(reinterpret_cast<UnkSegment2D*>(out), &seg);
+        return true;
     }
-    *forward = flag;
+
+    UnkSegment2D seg;
+    // The distances forward and back: on one edge the direct one (if not zero), the other way round
+    // otherwise.
+    const s32 first = edge_from;
+    f32 back = 0.0f;
+    f32 fwd = 0.0f;
+    const UnkPathPoint_l35e8d8 start(closest_from);
+    if (first == edge_to) {
+        path->Edge(&seg, first);
+        f32 len = path->EdgeLength(first);
+        f32 r = len > FLT_EPSILON ? Distance_710035e8d8(start, seg.start) / len : 0.0f;
+        if (t_to > r) {
+            fwd = len * (t_to - r);
+            back = FLT_MAX;
+        } else {
+            back = len * (r - t_to);
+            fwd = FLT_MAX;
+        }
+    }
+    if (fwd == 0.0f) {
+        // From the end of the edge of `from` to the start of the edge of `to`.
+        u32 i = path->NextEdge(first);
+        path->Edge(&seg, i);
+        fwd += Distance_710035e8d8(seg.start, start);
+        while (i != (u32)edge_to) {
+            fwd += path->EdgeLength(i);
+            i = path->NextEdge(i);
+        }
+        path->Edge(&seg, edge_to);
+        fwd += DistanceTo(seg.start, closest_to);
+        if (!flag)
+            fwd += limit;
+    }
+    if (back == 0.0f) {
+        // From the start of the edge of `from` back to the end of the edge of `to`.
+        u32 i = path->PrevEdge(first);
+        path->Edge(&seg, i);
+        back += Distance_710035e8d8(seg.end, start);
+        while (i != (u32)edge_to) {
+            back += path->EdgeLength(i);
+            i = path->PrevEdge(i);
+        }
+        path->Edge(&seg, edge_to);
+        back += DistanceTo(seg.end, closest_to);
+        if (flag)
+            back += limit;
+    }
+    // The shorter way; ties go back.
+    const bool shorter = !(back <= fwd);
+    *distance = shorter ? fwd : back;
+    path->Edge(&seg, edge_from);
+    if (!IsZero(*dir_a) && RunsAgainst(shorter, Along_710035e8d8(seg, *dir_a)))
+        *blocked = true;
+    closest_to.CopyTo(point);
+    if (shorter)
+        *forward = true;
+    else
+        *forward = false;
     fn_7100125b44(reinterpret_cast<UnkSegment2D*>(out), &seg);
     return true;
 }

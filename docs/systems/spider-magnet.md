@@ -1,20 +1,14 @@
 # Spider Magnet
 
-How Samus holds, moves along and leaves a magnetic wall or ceiling, from the code of 2.1.0. The marks (**proven**,
-**default**, **unresolved**) are defined in [`README.md`](README.md). Lengths are game units, y points up, angles are
+How Samus holds, moves along and leaves a magnetic wall or ceiling, in 2.1.0. The marks (**proven**,
+**default**, **observed**, **unresolved**) are defined in [`README.md`](README.md). Lengths are game units, y points up, angles are
 in degrees. Files without a folder are in `src/game/CSamusMagnetGloveMovementState/CParams/`, and `CParams_` is left
 out of their names.
 
-Three functions of the state were only drafts when the rows below were read. What rests on them is still marked
-unresolved, with "draft" and what the draft said, until those rows are read again. Their code is in `src/` now:
-
-- `fn_71009a9cdc`, entering the state (`Enter_l9a9cdc.cpp`): matches
-- `fn_71009aaa98`, the update of every frame (`Update_l9aaa98.cpp`): proved the same
-- `fn_71009ab50c`, the movement step (`StepOnSurface_l9ab50c.cpp`), which reads the stick and calls the functions of
-  "Move": matches
-
-A row is marked by the functions it names. One helper under them isn't proved yet: `fn_710098ae04` (the change of
-state), whose registers or order differ.
+Three functions hold most of the state: `fn_71009a9cdc` enters it (`Enter_l9a9cdc.cpp`), `fn_71009aaa98` updates it
+(`Update_l9aaa98.cpp`), and `fn_71009ab50c` is the movement step, which reads the stick and calls the functions of
+"Move" (`StepOnSurface_l9ab50c.cpp`). A row is marked by the functions it names. One function that a row needs isn't
+proved: `fn_71009ab3e8`, which moves the edge with its entity.
 
 ## In short
 
@@ -30,7 +24,7 @@ state), whose registers or order differ.
 
 - She holds an **edge** of a collider marked as a magnet surface, never a floor and never a slope that faces up.
 - She turns wall to ceiling, ceiling to wall, and either to or from a sloped ceiling. Never wall to wall.
-- **No climbing speed was found in the code**: the step seems to be the animation's (draft). The length of a turn is.
+- **There is no climbing speed in the code**: a step is the animation's own motion, and so is the length of a turn.
 
 ## Types
 
@@ -78,7 +72,8 @@ From the air, all of these must hold (**proven**, but for the values marked defa
   skips the Flash Shift's (`fn_710097e088`, `src/game/UnkTU1449/UnkTU1449_MagnetGrab_l97e088.cpp`). The end of a Flash
   Shift skips that one and "nothing holds back hanging"
   (`src/game/CAbilityGhostAura/CAbilityGhostAura_PlanDash_l30a8fc.cpp`).
-- **Entering: unresolved** (draft): speed is zeroed and she eases to the hang point over 0.1 s.
+- **Entering** (**proven**: `fn_71009a9cdc`, `fn_71009aaa98`): her speed is zeroed, and she is moved to the hang point
+  within 0.1 s, or to where the entity has carried it since. The stick does nothing in that time (`fn_71009ab50c`).
 
 ## Reach along an edge
 
@@ -92,27 +87,33 @@ distances' code):
 | 45° ceiling | 100 straight below | 42, measured level | `fn_71009a8378`, `FitCeiling_l9a8378.cpp` |
 
 The hang point is `fn_71009a768c`, `SnapToEnd_l9a768c.cpp`. So a 100-unit ceiling tile with only ceiling beside it
-holds her at one point, and so does a wall of 100 with no ceiling at its top (**proven**). That she can't move there
-is **unresolved** (draft `fn_71009ab50c`).
+holds her at one point, and so does a wall of 100 with no ceiling at its top. There she can't move or go on to the
+next edge; on a ceiling the stick still turns her round or starts the spider pose (**proven**: `fn_71009ab50c`).
 
 ## Move
 
-Which angle of the stick starts each row is **unresolved**, because only the draft of `fn_71009ab50c` calls these
-functions. The draft's limits are in the second column. The same limits are proven for going on when an action ends
-(`fn_71009aea30`, `AnimEvent_l9aea30.cpp`), and 45° is a default.
+The step (`fn_71009ab50c`) picks the row by the surface and the angle of the stick, or of the direction held after a
+turn. The same limits hold for going on when an action ends (`fn_71009aea30`, `AnimEvent_l9aea30.cpp`). All **proven**;
+45° is a **default** (`fFrontUp`, `fFrontDown`).
 
-| Surface | Stick (draft) | What the function does (proven) | Function, file |
+| Surface | Stick | What happens | Function, file |
 |---|---|---|---|
 | wall | 45° or more up or down | climbs, `magnetwallrunupinit` or `magnetwallrundowninit`, unless at that end or blocked within 1 unit | `fn_71009ad794`, `ReachCorner_l9ad794.cpp` |
 | ceiling | less than 45° up or down | moves the way she faces, `magnetceilingruninit`, unless at that end or blocked; else turns round first, `magnetceilingturn` | `fn_71009acd24`, `MoveOnWall_l9acd24.cpp` |
 | 45° ceiling | any | pushed within 22.5° of straight into it: stays. Else moves along it, `magnetceiling45upruninit` or `magnetceiling45downruninit`, or turns round first, `magnetceiling45turnup` or `magnetceiling45turndown` | `fn_71009ad000`, `Turn_l9ad000.cpp` |
 
-- **Spider pose: unresolved** (draft): on a flat ceiling with the stick 45° or more up, `magnetceilingspiderinit`, 0.5
-  s (default) after attaching. **Proven**: the wait ends at once when the stick drops below 45° (`fn_71009ad610`,
-  `FollowInput_l9ad610.cpp`).
-- **No movement: unresolved** (draft): while an action forbids it (`CCharClassIgnoreMagnetGloveMovementTrack`), while
-  the same flag of her aim that stops a jump is set, during the landing, and for two more flags without a name.
-- **Speed: unresolved.** In the draft the step comes from the animation (`fn_7100978c24`).
+- **Spider pose:** on a flat ceiling with the stick 45° (default) or more up, `magnetceilingspiderinit`, then
+  `magnetceilingspiderloop` while it stays there, and `magnetceilingspiderend` when it drops below. It waits 0.5 s
+  (default) after attaching, less when the stick drops below 45°, which ends the wait at once; with
+  `bSpiderPoseRequiresRetap` only that ends it. No pose while a direction from a turn is held. **Proven**:
+  `fn_71009ab50c`; `fn_71009aaa98`; `fn_71009ad610`, `FollowInput_l9ad610.cpp`.
+- **No movement** (**proven**: `fn_71009ab50c`): while an action forbids it
+  (`CCharClassIgnoreMagnetGloveMovementTrack`), while the flag of her aim that stops a jump is set (+0x360), during the
+  0.1 s of entering, and in two more cases that have no name in the code.
+- **Speed:** a step starts from the animation's own motion for that frame (`fn_71010d2118`,
+  `src/game/CMovementComponent/CMovementComponent_AddMotion_l0d2118.cpp`), adds the movement's speed (`fn_7100978c24`,
+  `src/game/CCharacterMovement/CCharacterMovement_Advance_l978c24.cpp`), which entering has zeroed, and is put back on
+  the edge (`fn_71009a768c`). **Proven**. So the climbing speed is in the actions' files.
   `CCharClassTweakPlayRateTrack` has play rates named for it (`fMagnetWallRunUp`, `fMagnetWallRunDown`,
   `fMagnetCeilingRun` and a stealth value of each; all 1.0 by default), but the code that would apply them here wasn't
   found.
@@ -155,17 +156,17 @@ All **proven**; "flat" is within 0.001 here. An action name is proven when its h
 
 | Cause | From | Next | Mark | Function, file |
 |---|---|---|---|---|
-| stick 45° (default) or more down, while no direction from a turn is held | ceiling | falls | unresolved (draft) | `fn_71009ab50c` |
-| stick more than 67.5° (default) down on a part of no length; no other row about the stick applies there | any | falls | unresolved (draft) | `fn_71009ab50c` |
+| stick 45° (default) or more down, while no direction from a turn is held | ceiling | falls | proven | `fn_71009ab50c` |
+| stick more than 67.5° (default) down on a part of no length; no other row about the stick applies there | any | falls | proven | `fn_71009ab50c` |
 | stick between -112° and -22° (0° is right, -90° down) for a surface that faces down and right, -157.5° and -67.5° for down and left; while no direction from a turn is held | 45° ceiling | falls | proven | `fn_71009ad000` |
 | stick more than 67.5° (default) down, at the bottom end with no next edge or blocked below | wall | falls | proven | `fn_71009ad794` |
 | jump, stick 45° (default) or more down | wall | falls | proven | `fn_71009a8ba4`, `JumpOff_l9a8ba4.cpp` |
 | jump, pushing into the wall, with a ledge there, the wall not moving and nothing holding back hanging | wall | the ledge hang; or `hanginitspinjumpinit` where the action (`CCharClassAllowEarlyJumpOverHangTrack`), `fn_71009e9fe0` and the game's mode allow it | proven | `fn_71009a8ba4` |
 | jump otherwise | wall | jumps away, `walljump`; the stick towards the wall is ignored for 0.2 s, or 0.4 s in Phantom Cloak (defaults) | proven | `fn_71009a8ba4` |
 | jump | either ceiling | `spinjumpinit`, from rest | proven | `fn_71009a8ba4` |
-| the surface's entity or collider is gone or off | any | falls | unresolved (draft) | `fn_71009aaa98` |
-| a moving surface would push her into something, or she no longer fits | any | falls | unresolved (draft) | `fn_71009ab50c` |
-| the movement's virtual at +0x3b8 is true and `fn_71009e12d0` isn't | any | stands (`CSamusStandMovementState`) | unresolved (draft) | `fn_71009aaa98` |
+| the surface's entity or collider is gone or off | any | falls | proven | `fn_71009aaa98` |
+| she overlaps something while the surface moves, or her place is no longer beside the part she can hold | any | falls | proven | `fn_71009ab50c` |
+| the movement's virtual at +0x3b8 is true and `fn_71009e12d0` isn't | any | stands (`CSamusStandMovementState`) | proven | `fn_71009aaa98` |
 
 - **Falling** is `hang2fall` from a wall and `magnetceiling2fall` from either ceiling, unless the action replaces it
   (`CCharClassTweakFallActionTrack`). **Proven**: `fn_71009a9434`, `Fall_ovb0082.cpp`.
@@ -173,8 +174,8 @@ All **proven**; "flat" is within 0.001 here. An action name is proven when its h
   can make it count as one from another kind of surface (`CCharClassTweakMagnetJumpSurfaceTypeTrack`). **Proven**:
   `fn_71009a8ba4`.
 - **With the flag at +0x7e4 of the movement**, a jump from a wall is `jumpinit` (`fn_71009a9628`, `Dir_ovb0082.cpp`)
-  and one from a ceiling `magnetceiling2fall` (**proven**: `fn_71009a8ba4`). The function that sets it, of
-  `CAbilityOpticCamouflage` (Phantom Cloak), isn't proved yet: `fn_7100323e10`.
+  and one from a ceiling `magnetceiling2fall` (**proven**: `fn_71009a8ba4`). `CAbilityOpticCamouflage` (Phantom Cloak)
+  sets it (**proven**: `fn_7100323e10`, `src/game/CAbilityOpticCamouflage/fn_7100323e10.cpp`).
 - **Leaving** starts the 0.5 s in which the same edge needs the stricter push (**proven**: `fn_71009ab200`,
   `Enter_ovb0082.cpp`). A jump clears it, but not one that falls or goes to the ledge hang (**proven**:
   `fn_71009a8ba4`).
@@ -184,20 +185,22 @@ All **proven**; "flat" is within 0.001 here. An action name is proven when its h
 
 ## Values
 
-Every one is a **default**, set in `src/reflection/CSamusMagnetGloveMovementState_CParams.cpp`; the aim angles are
-`CAimComponent::CTunableAim`'s. What the game ships in `tunables.btunda` is **unresolved** here.
+The **defaults** come from `src/reflection/CSamusMagnetGloveMovementState_CParams.cpp`. The aim angles are
+`CAimComponent::CTunableAim`'s. To check an *observed (data)* value, open the tunables file (`.btunda`) from your own
+copy of 2.1.0, find the `MagnetGlove` entry for `CTunableSamusMagnetGloveMovementState` and read the named field.
+These are settings. No gameplay timings were measured.
 
-| Tunable | Default |
+| Tunable | Default and any observation |
 |---|---|
 | `fSurfaceHangMinInputMagnitude` | 0.2; compared with 0 or 1 only |
-| `fMinInputTowardsSurfaceNormalToHang` | 0.76604444 (the cosine of 40°) |
+| `fMinInputTowardsSurfaceNormalToHang` | 0.76604444 (the cosine of 40°) by default. 0.392699 (dimensionless) *observed (data)* in 2.1.0. `fn_71009a6310` in `Check_ovb0082.cpp` compares the input dot product directly with this threshold. |
 | `fMinInputTowardsSurfaceNormalToHangLastSurface` | 0.8660254 (the cosine of 30°) |
-| `fTimeToRequireStrictInputToHangLastSurface` | 0.5 |
+| `fTimeToRequireStrictInputToHangLastSurface` | 0.5 s by default. 0.45 s *observed (data)* in 2.1.0. `fn_71009ab200` in `Enter_ovb0082.cpp` stores the interval for the stricter input check on the same edge in `fn_71009a6310` (`Check_ovb0082.cpp`). |
 | `fTimeToIgnoreHangToMagnetAfterExit` | 0 |
 | `fMaxAngleToKeepReferenceInputAfterTransition` | 0.70710677; compared with an angle in radians (40.5°) while following the stick, and with a cosine (45°) when an action ends, `fn_71009aea30`, `AnimEvent_l9aea30.cpp` |
-| `fMinInputToMove` | 0 |
+| `fMinInputToMove` | 0; the stick counts when pushed more than this |
 | `fTimeToEnableSpiderPose`, `bSpiderPoseRequiresRetap` | 0.5, false |
-| `fMagnetWallJumpIgnoreMovementTime`, `fOpticalCamouflageMagnetWallJumpIgnoreMovementTime` | 0.2, 0.4 |
+| `fMagnetWallJumpIgnoreMovementTime`, `fOpticalCamouflageMagnetWallJumpIgnoreMovementTime` | Defaults are 0.2 s without Phantom Cloak and 0.4 s with it. 0.2 s *observed (data)* in 2.1.0 for `fMagnetWallJumpIgnoreMovementTime` alone. `fn_71009a8ba4` in `JumpOff_l9a8ba4.cpp` uses it to ignore input towards the wall after jumping away without Phantom Cloak. |
 | `bAnalogAimLimitAngles` | false |
 | `bAnalogAimSnapToAxisHorizontal`, `fAnalogAimSnapToAxisHorizontalAngleToleranceDegrees` | true, 5 |
 | `bAnalogAimSnapToAxisVertical`, `fAnalogAimSnapToAxisVerticalAngleToleranceDegrees` | true, 3 |
@@ -206,10 +209,9 @@ Every one is a **default**, set in `src/reflection/CSamusMagnetGloveMovementStat
 
 ## Unresolved
 
-- Climbing speed, and how long a turn, a landing and each animation take: in the actions' files.
+- Climbing speed, and how long a turn and each animation take: in the actions' files.
 - How near a surface must be (the radius at +0x37c).
-- Which tunables the game's file replaces.
-- When she turns, drops or poses by the angle of the stick: in the draft of `fn_71009ab50c`.
+- Which of the remaining tunables the game's file replaces.
 - The names of five actions, known only by hash: 0xac5125a8ec96858b and 0x9e113822e8f190c5 (entering a ceiling),
   0x1de0218d852e1765 and 0xc524ab14f1f4c0e0 (a ceiling from the Grapple Beam, by its angle), and 0xffdf32709742b79c (a
   ledge hang, `fn_71009a9784`).

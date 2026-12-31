@@ -124,10 +124,8 @@ static inline base::math::Vector3 Translation(const base::math::Matrix44& m) {
     return base::math::Vector3(m.m[3], m.m[7], m.m[11]);
 }
 
-// Whether the second factor table applies; switches to it for good on the matching entry.
-static inline bool UsesSecondFactors(UnkCommanderAI_l4519b8* self) {
-    if (self->switched)
-        return true;
+// Whether the second factor table applies from now on: switches to it for good on the matching entry.
+static inline bool SwitchesFactors(UnkCommanderAI_l4519b8* self) {
     if (fn_7101105970(reinterpret_cast<UnkScorpiusAI_b69a4*>(self)) == self->entry_0x157f0 && self->may_switch) {
         self->switched = true;
         return true;
@@ -139,6 +137,7 @@ static inline base::math::Vector3 TransformPoint(const base::math::Matrix44& m, 
     return TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&m), &point);
 }
 
+// CLEANUP(steering): barrier: keeps a load of the damage in each arm of the factor table's choice
 u32 fn_71004519b8(UnkCommanderAI_l4519b8* self, UnkCommanderHit_l4519b8* hit) {
     if (self->bUltimateGrabTestMode) {
         UnkCommanderPlayer_l4519b8* player = self->owner->player;
@@ -165,15 +164,23 @@ u32 fn_71004519b8(UnkCommanderAI_l4519b8* self, UnkCommanderHit_l4519b8* hit) {
             if (!self->shielded) {
                 f32 max_life = life->fMaxLife;
                 f32 current_life = life->fCurrentLife;
-                const UnkStageLimits_l4519b8* limits = reinterpret_cast<const UnkStageLimits_l4519b8*>(&g_tunable_char_class_life_component);
+                const UnkStageLimits_l4519b8* limits =
+                    reinterpret_cast<const UnkStageLimits_l4519b8*>(&g_tunable_char_class_life_component);
                 f32 low = limits->field_0x94;
                 f32 high = limits->field_0x98;
-                bool alt = UsesSecondFactors(self);
-                f32 factor_damage =
-                    hit->damage * CDamageSourceFactor_GetFactorForDamageFlags(
-                                      reinterpret_cast<UnkRobotSoldierTable_A2_b69*>(
-                                          alt ? self->char_class->factors_alt : self->char_class->factors),
-                                      hit->flags);
+                f32 damage;
+                u8* factors;
+                if (self->switched || SwitchesFactors(self)) {
+                    damage = hit->damage;
+                    // An empty barrier: the damage is loaded in each arm, as in the original, not once below them.
+                    asm volatile("" ::: "memory");
+                    factors = self->char_class->factors_alt;
+                } else {
+                    damage = hit->damage;
+                    factors = self->char_class->factors;
+                }
+                f32 factor_damage = damage * CDamageSourceFactor_GetFactorForDamageFlags(
+                                                 reinterpret_cast<UnkRobotSoldierTable_A2_b69*>(factors), hit->flags);
                 fn_71008c1538(reinterpret_cast<UnkRequest*>(hit), factor_damage);
                 f32 limit = current_life - (max_life + (low + high) * -0.5f);
                 fn_71008c1538(reinterpret_cast<UnkRequest*>(hit), limit < hit->damage ? limit : hit->damage);
@@ -184,7 +191,8 @@ u32 fn_71004519b8(UnkCommanderAI_l4519b8* self, UnkCommanderHit_l4519b8* hit) {
                     current_life - hit->damage < max_life - low) {
                     u64 request = fn_710117ae38(animation, 0x46b21f327512700cull, false) ? 0x344e6b8e8781639bull
                                                                                          : 0xb1908e0ac25fa340ull;
-                    UnkSendAction(animation, request, 0xf4061ff25a2163d6ull, 0, base::global::timeline::AllLayers().bits);
+                    UnkSendAction(animation, request, 0xf4061ff25a2163d6ull, 0,
+                                  base::global::timeline::AllLayers().bits);
                     if (fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner)) &&
                         fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner))->field_0x220) {
                         UnkSendAction(fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner))->field_0x220, request,

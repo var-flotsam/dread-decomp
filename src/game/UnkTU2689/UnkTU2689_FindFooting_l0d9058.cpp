@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CPlayerMovement's unit (tools/tu_map.py unit 2689): sweeps the player's shape a quarter step ahead of its
 // movement and walks the contacts. A floor-like one either starts a hold on the tile fn_71010d9638 finds, or,
 // when it lies beside the player's foot, is checked for room to stand on. Returns whether either worked.
@@ -187,8 +188,12 @@ bool fn_71010d9058(UnkMovement_l0d8fcc* movement) {
     if (!(length_sq > FLT_EPSILON))
         return false;
     f32 inv = 1.0f / sqrtf(length_sq);
-    f32 dir_x = inv * dx;
-    f32 dir_y = inv * dy;
+    const f32 move[2] = {dx, dy};
+    f32 dir[2];
+    for (u32 axis = 0; axis < 2; ++axis)
+        dir[axis] = inv * move[axis];
+    f32 dir_x = dir[0];
+    f32 dir_y = dir[1];
     f32 back_x = dir_x * 15.0f;
     f32 back_y = dir_y * 15.0f;
     Vector3 start = self->owner->xform.GetTranslation();

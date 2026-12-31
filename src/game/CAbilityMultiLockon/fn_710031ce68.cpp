@@ -3,6 +3,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CScenario.h"
 #include "game/CTimelineComponent.h"
+#include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
@@ -35,10 +36,10 @@ struct UnkSlotRef_l31ce68 {
             p->vf_0x10();
     }
     UnkLockonTarget_l31ce68* operator->() const { return reinterpret_cast<UnkLockonTarget_l31ce68*>(p->target); }
+    UnkActor* Actor() const { return reinterpret_cast<UnkActor*>(p->target); }
     UnkLockonTarget_l31ce68* Get() const { return reinterpret_cast<UnkLockonTarget_l31ce68*>(p->target); }
 };
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 UnkLockonTarget_l31ce68* fn_710031ce68(UnkMultiLockon_l31ce68* self) {
     for (u32 i = 0; i < 5; ++i) {
         UnkSlotRef_l31ce68 ref(self->slots[i]);
@@ -48,7 +49,7 @@ UnkLockonTarget_l31ce68* fn_710031ce68(UnkMultiLockon_l31ce68* self) {
                     fn_71011a2770(points, ref.Get());
             }
             if (ref->field_0x2e8)
-                fn_7100a2bc3c(ref->field_0x2e8);
+                fn_7100a2bc3c(ref.Actor()->field_0x2e8);
             fn_7100233910(reinterpret_cast<UnkActor_7100233910*>(ref.Get()), true);
             fn_71002334fc(reinterpret_cast<UnkStruct_71002334fc*>(ref.Get()), true);
             return ref.Get();

@@ -82,7 +82,7 @@ is finished first.
 
 1. Spider Magnet: [`spider-magnet.md`](spider-magnet.md).
 2. Corpius: [`corpius.md`](corpius.md).
-3. Rooms, then camera bounds (continues the views of `CSubAreaManager` and `CScenario`).
+3. Rooms, with the camera bounds: [`rooms.md`](rooms.md).
 4. E.M.M.I. senses and states.
 5. Colliders and movement surfaces, then spawning, then the navigation mesh.
 6. E.M.M.I. grab and counter, Omega Cannon.

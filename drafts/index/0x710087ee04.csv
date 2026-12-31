@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710087ee04,440,drafts/game/CCharClassFanComponent/CCharClassFanComponent_PushPlayer_l87ee04.cpp,registers or order,84.5,17,close1,registers; one order

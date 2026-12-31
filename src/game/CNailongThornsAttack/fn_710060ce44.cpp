@@ -25,6 +25,7 @@
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
 #include "game/UnkTU54.h"
+#include "game/UnkVec3fOps.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -60,7 +61,6 @@ static inline bool Differs(f32 a, f32 b) {
     return a - 0.001f > b || a + 0.001f < b;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at the call to 0x710119438c the two builds may differ in v3, which that callee's bound may read and its estimate does not, so the test is inconclusive.
 void fn_710060ce44(UnkThornsAttack_l60ce44* self_, bool flag) {
     auto* self = reinterpret_cast<UnkNailongThornsAttack_710060c720*>(self_);
     ReflectedObject* ai_object = self->field_0x8->field_0x240;
@@ -68,7 +68,9 @@ void fn_710060ce44(UnkThornsAttack_l60ce44* self_, bool flag) {
                                  ? static_cast<UnkThornAI_l60ce44*>(ai_object)
                                  : nullptr;
     UnkElement_710060b344* end = ai->nodes + ai->node_count;
-    for (UnkElement_710060b344* node = ai->nodes; node != end; ++node) {
+    UnkElement_710060b344* it = ai->nodes;
+    while (it != end) {
+        const UnkElement_710060b344* node = it++;
         base::math::Vector3 dir;
         FlatToVec3(&dir, node->dir);
         f32 inv = 1.0f / (__builtin_sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z) + 0.0001f);
@@ -76,8 +78,8 @@ void fn_710060ce44(UnkThornsAttack_l60ce44* self_, bool flag) {
         dir.y *= inv;
         dir.z *= inv;
         UnkNailongActor_l60c720* owner = self->field_0x8;
-        base::math::Vector3 pos(owner->xform.m[0][3] + node->offset.x, owner->xform.m[1][3] + node->offset.y,
-                     owner->xform.m[2][3] + 0.0f);
+        base::math::Vector3 pos =
+            owner->xform.GetTranslation() + base::math::Vector3(node->offset.x, node->offset.y, 0.0f);
 
         UnkThornDefType_l60ce44 type;
         UnkThorn_l60c720* thorn;

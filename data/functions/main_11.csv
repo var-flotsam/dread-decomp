@@ -2040,7 +2040,7 @@ address,size,name,name_source,subsystem,status
 0x7101188254,324,fn_7101188254,unknown,unknown,O
 0x7101188398,108,fn_7101188398,unknown,gui?,O
 0x7101188404,1540,fn_7101188404,unknown,game?,O
-0x7101188a08,240,fn_7101188a08,unknown,unknown,U
+0x7101188a08,240,fn_7101188a08,unknown,unknown,O
 0x7101188af8,32,fn_7101188af8,unknown,unknown,O
 0x7101188b18,276,fn_7101188b18,unknown,unknown,m
 0x7101188c2c,2796,fn_7101188c2c,unknown,unknown,O

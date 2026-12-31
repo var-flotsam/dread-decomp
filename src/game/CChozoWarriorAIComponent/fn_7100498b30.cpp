@@ -5,7 +5,6 @@
 #include "base/global/CStrId.h"
 
 #include "game/CAbilityGhostAura.h"
-#include "game/CAnimationComponent.h"
 #include "game/CBossAIComponent.h"
 #include "game/CChozoWarriorAIComponent.h"
 #include "game/CModelUpdaterComponent.h"
@@ -13,7 +12,7 @@
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkChozoWarriorTuning.h"
 #include "game/UnkCollisionRecord.h"
-#include "game/UnkCoreXLink_A2_b73.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSceneObject.h"
 #include "game/UnkTrailColor_ovb0137.h"
@@ -34,18 +33,6 @@ extern char g_unk_71016499e0[];
 struct UnkChozoWarriorDef_l498b30 {
     u8 pad_0x0[0x7f8];
     u8 field_0x7f8;
-};
-
-// What the warrior follows: its state and the link hooked up to the object the owner tracks.
-struct UnkChozoWarriorTrack_l498b30 {
-    u64 field_0x0;
-    u32 field_0x8;
-    u8 field_0xc;
-    u8 pad_0xd[0xb];
-    u32 field_0x18;
-    u8 pad_0x1c[4];
-    UnkCoreXLink_A2_b73 link;  // 0x20
-    WeakHandle* handle;                  // 0x38
 };
 
 struct UnkChozoWarriorAI_l498b30 {
@@ -81,8 +68,7 @@ struct UnkChozoWarriorAI_l498b30 {
     u8 pad_0x14b3d[0xb];
     u32 field_0x14b48;
     u8 pad_0x14b4c[4];
-    UnkCoreXLink_A2_b73 link;  // 0x14b50
-    WeakHandle* handle;                  // 0x14b68
+    UnkAnimationLink link;  // 0x14b50
 };
 static_assert(__builtin_offsetof(UnkChozoWarriorAI_l498b30, field_0x14999) == 0x14999, "layout");
 static_assert(__builtin_offsetof(UnkChozoWarriorAI_l498b30, def) == 0x149d0, "layout");
@@ -90,9 +76,7 @@ static_assert(__builtin_offsetof(UnkChozoWarriorAI_l498b30, field_0x14a18) == 0x
 static_assert(__builtin_offsetof(UnkChozoWarriorAI_l498b30, trail) == 0x14a28, "layout");
 static_assert(__builtin_offsetof(UnkChozoWarriorAI_l498b30, field_0x14b30) == 0x14b30, "layout");
 static_assert(__builtin_offsetof(UnkChozoWarriorAI_l498b30, field_0x14b48) == 0x14b48, "layout");
-static_assert(__builtin_offsetof(UnkChozoWarriorAI_l498b30, handle) == 0x14b68, "layout");
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100498b30(UnkChozoWarriorAI_l498b30* self) {
     fn_71003ad278(reinterpret_cast<UnkObject_71003ad278*>(self));
     self->field_0x14999 = self->def->field_0x7f8;
@@ -132,19 +116,9 @@ void fn_7100498b30(UnkChozoWarriorAI_l498b30* self) {
     fn_71001beee4(self->trail->field_0x130, 1);
     fn_7100149490(self->trail, false);
 
-    UnkCoreXLink_A2_b73* link = &self->link;
-    link->context = self;
-    link->callback = fn_710049d620;
-    UnkWeakTarget* track = static_cast<UnkWeakTarget*>(self->owner->field_0x220);
-    if (WeakHandle* handle = self->handle) {
-        if (UnkWeakTarget* target = handle->target)
-            fn_710117b3f0(target, link);
-        ResetRef(&self->handle);
-    }
-    if (track) {
-        fn_7100316018(track, reinterpret_cast<UnkWeakRef*>(&self->handle));
-        fn_710117b3e8(self->handle ? self->handle->target : nullptr, link);
-    }
+    self->link.context = self;
+    self->link.callback = fn_710049d620;
+    self->link.Attach(static_cast<UnkWeakTarget*>(self->owner->field_0x220));
 
     self->field_0x149c8 = 1;
     fn_7100498db8(reinterpret_cast<UnkSelf*>(self));
