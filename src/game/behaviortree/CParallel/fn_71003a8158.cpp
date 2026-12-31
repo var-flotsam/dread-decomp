@@ -54,22 +54,20 @@ struct UnkParallel_l3a8158 {
 };
 static_assert(__builtin_offsetof(UnkParallel_l3a8158, pending) == 0xe0, "UnkParallel_l3a8158 layout");
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 s32 fn_71003a8158(UnkParallel_l3a8158* self) {
     if (self->running_count != 0) {
         if (self->pending != 0) {
             self->state = 3;
             return 4;
         }
-        if (UnkParallelEntry* e = self->head) {
-            do {
-                if (fn_71003aad48(static_cast<UnkStruct_71003aad48*>(self->tree), e->node)) {
-                    e = self->Erase(e);
-                } else {
-                    ++self->pending;
-                    e = e->next;
-                }
-            } while (e);
+        UnkParallelEntry* e = self->head;
+        while (e) {
+            if (fn_71003aad48(static_cast<UnkStruct_71003aad48*>(self->tree), e->node)) {
+                e = self->Erase(e);
+            } else {
+                ++self->pending;
+                e = e->next;
+            }
         }
         if (self->running_count != 0) {
             self->state = 7;

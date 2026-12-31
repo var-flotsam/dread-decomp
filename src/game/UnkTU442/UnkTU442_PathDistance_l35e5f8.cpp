@@ -8,7 +8,7 @@
 
 
 static inline u32 EdgeCount(const UnkAIPath* self) {
-    return self->count - (!self->closed & (self->count != 0));
+    return self->count - (!self->closed && self->count != 0);
 }
 
 // An edge's length (-1 past the last edge).
@@ -16,7 +16,6 @@ static inline f32 EdgeLength(const UnkAIPath* self, u32 i) {
     return i < EdgeCount(self) ? self->lengths[i] : -1.0f;
 }
 
-// NON_MATCHING(minor): the two wrap-around steps add their operands the other way round (same instructions otherwise).
 f32 fn_710035e5f8(const UnkAIPath* self, u32 edge_from, u32 edge_to, f32 t_from, f32 t_to) {
     if (edge_from == edge_to) {
         return (t_to - t_from) * EdgeLength(self, edge_from);
@@ -38,7 +37,7 @@ f32 fn_710035e5f8(const UnkAIPath* self, u32 edge_from, u32 edge_to, f32 t_from,
             // Walk the edges in between, wrapping at the ends.
             const s32 count = self->count;
             const s32 wrap = count + step;
-            for (s32 i = (edge_from + wrap) % count; i != edge_to; i = (wrap + i) % count) {
+            for (s32 i = (edge_from + wrap) % count; i != edge_to; i = (i + step + count) % count) {
                 distance += EdgeLength(self, i);
             }
 
