@@ -38,8 +38,10 @@ struct UnkRobotSoldierAI_l46b37c {
     u8 field_0x14b90[0x8];  // 0x14b90
 };
 
-UnkActor* fn_71004739f8(UnkRobotSoldierAI_l46b37c* self);
-void fn_7100474d30(UnkRobotSoldierAI_l46b37c* self);
+struct UnkPosition_l476618;
+struct UnkSoldierAI_l476618;
+UnkPosition_l476618* fn_71004739f8(UnkSoldierAI_l476618* soldier);
+char* fn_7100474d30(char* p0);
 
 struct UnkNavKind_l46b37c {
     u8 pad_0x0[0x10];
@@ -94,12 +96,12 @@ struct UnkOptionVec_l46b37c {
     f32 z;
 
     UnkOptionVec_l46b37c() : x(0.0f), y(0.0f), z(0.0f) {}
+    UnkOptionVec_l46b37c(const UnkOptionVec_l46b37c& other) : x(other.x), y(other.y), z(other.z) {}
 };
 
 struct UnkOptionCallback_l46b37c {
     void* context;
     void (*fn)();
-
 };
 
 // What every kind of block has.
@@ -125,8 +127,8 @@ struct UnkFaceParams_l46b37c : UnkParamsBase_l46b37c {
     UnkOption_l46b37c<bool> field_0x3c;
 
     UnkFaceParams_l46b37c() {
-        kind = 5;
         vtable = g_unk_7101a25b10 + 2;
+        kind = 5;
     }
 };
 
@@ -179,7 +181,7 @@ struct UnkPointTarget_l46b37c {
     explicit UnkPointTarget_l46b37c(const CVector3D& at) : vtable(g_unk_7101a25b60 + 2), position(at) {}
 };
 
-static inline CVector3D Translation(const UnkActor* actor) {
+static inline CVector3D Translation_l46b37c(const UnkActor* actor) {
     CVector3D v;
     v.x = actor->field_0x44;
     v.y = actor->field_0x54;
@@ -189,20 +191,21 @@ static inline CVector3D Translation(const UnkActor* actor) {
 
 // The object when it is of the class `Class` gives, else null.
 template <const base::reflection::CClass* (*Class)()>
-static inline bool IsKindOf(ReflectedObject* object) {
+static inline bool IsKindOf_l46b37c(ReflectedObject* object) {
     return fn_710009d50c(object->refl_GetDynamicClass(), Class());
 }
 
 // Turns the owner towards the side of it the target is on.
 static inline void FaceTarget(UnkGotoShootingPosition_l46b37c* self, UnkSoldierNav_l46b37c* nav, UnkActor* target) {
-    const UnkOptionVec_l46b37c& direction = self->owner->field_0x44 > target->field_0x44 ? g_unk_71016497b8 : g_unk_71016497c4;
+    const UnkOptionVec_l46b37c direction =
+        self->owner->field_0x44 > target->field_0x44 ? g_unk_71016497b8 : g_unk_71016497c4;
     UnkFaceParams_l46b37c params;
     params.direction.Set(direction);
     fn_71006f4b0c(nav, &params, 1);
 }
 
 // Stores the point in the value: in place when it already holds a compatible type, else rebuilt.
-static inline void SetTarget(UnkReflValue* value, const UnkPointTarget_l46b37c* point) {
+static inline void SetTarget_l46b37c(UnkReflValue* value, const UnkPointTarget_l46b37c* point) {
     const CType* type = CAIGotoPointNavigationState::SPointTarget::refl_GetClass();
     const CType* current = reinterpret_cast<const CType*>(value->type);
     if (current && value->by_reference == 0 &&
@@ -215,13 +218,13 @@ static inline void SetTarget(UnkReflValue* value, const UnkPointTarget_l46b37c* 
 }
 
 // Whether the navigation is not in a kind-5 record with something active.
-static inline bool IsIdle(UnkSoldierNav_l46b37c* nav) {
+static inline bool IsIdle_l46b37c(UnkSoldierNav_l46b37c* nav) {
     UnkNavRecords_l46b37c* records = nav->records;
     return !records->first || !records->first->kind || records->first->kind->kind != 5 || !records->field_0x28;
 }
 
 // Whether `value` is within `reach` of `center`.
-static inline bool IsNear(f32 value, f32 center, f32 reach) {
+static inline bool IsNear_l46b37c(f32 value, f32 center, f32 reach) {
     return center - reach <= value && reach + center >= value;
 }
 
@@ -229,19 +232,19 @@ enum UnkPlacement_l46b37c { kStay, kNear, kMove };
 
 // Whether the soldier's shooting point is within its navigation reach of the soldier's side; if not,
 // whether it still has moves pending.
-static inline UnkPlacement_l46b37c Placement(UnkAIComponent* ai, UnkRobotSoldierAI_l46b37c* soldier, UnkSoldierNav_l46b37c* nav,
-                                             UnkActor* point) {
+static inline UnkPlacement_l46b37c Placement_l46b37c(UnkAIComponent* ai, UnkRobotSoldierAI_l46b37c* soldier,
+                                                     UnkSoldierNav_l46b37c* nav, UnkActor* point) {
     UnkNavMeshHit side;
     fn_7101109e8c(reinterpret_cast<UnkAIComponent_CAIComponent*>(ai), &side);
     f32 reach = 10.0f;
     if (ReflectedObject* object = nav->char_class) {
-        if (IsKindOf<fn_71006f5fbc>(object))
+        if (IsKindOf_l46b37c<fn_71006f5fbc>(object))
             reach = reinterpret_cast<UnkNavClass_l46b37c*>(object)->reach;
     }
     CVector2D at;
-    CVector3D pos = Translation(point);
+    CVector3D pos = Translation_l46b37c(point);
     fn_710007b430(&at, &pos);
-    if (IsNear(at.x, side.point.x, reach) && IsNear(at.y, side.point.y, reach))
+    if (IsNear_l46b37c(at.x, side.point.x, reach) && IsNear_l46b37c(at.y, side.point.y, reach))
         return kNear;
     return soldier->pending ? kMove : kStay;
 }
@@ -254,7 +257,7 @@ u32 fn_710046b37c(UnkGotoShootingPosition_l46b37c* self) {
         ReflectedObject* object = static_cast<ReflectedObject*>(self->owner->field_0x240);
         ai = reinterpret_cast<UnkAIComponent*>(object);
         if (object) {
-            if (IsKindOf<fn_710046ea2c>(object)) {
+            if (IsKindOf_l46b37c<fn_710046ea2c>(object)) {
                 nav = reinterpret_cast<UnkSoldierNav_l46b37c*>(fn_71010fccf8(ai));
                 soldier = reinterpret_cast<UnkRobotSoldierAI_l46b37c*>(object);
             } else {
@@ -266,14 +269,14 @@ u32 fn_710046b37c(UnkGotoShootingPosition_l46b37c* self) {
     if (!nav || !target)
         return 6;
 
-    if (UnkActor* point = fn_71004739f8(soldier)) {
-        switch (Placement(ai, soldier, nav, point)) {
+    if (auto* point = reinterpret_cast<UnkActor*>(fn_71004739f8(reinterpret_cast<UnkSoldierAI_l476618*>(soldier)))) {
+        switch (Placement_l46b37c(ai, soldier, nav, point)) {
         case kNear: {
             // The soldier is reset unless its navigation is in a kind-5 record that has something active.
-            bool reset = IsIdle(nav);
+            bool reset = IsIdle_l46b37c(nav);
             FaceTarget(self, nav, target);
             if (reset)
-                fn_7100474d30(soldier);
+                fn_7100474d30(reinterpret_cast<char*>(soldier));
             return 2;
         }
         case kMove: {
@@ -291,9 +294,9 @@ u32 fn_710046b37c(UnkGotoShootingPosition_l46b37c* self) {
             }
             params.field_0x3d = true;
             params.has_field_0x3d = true;
-            UnkPointTarget_l46b37c goal(Translation(target));
+            UnkPointTarget_l46b37c goal(Translation_l46b37c(target));
             params.has_target = true;
-            SetTarget(&params.target, &goal);
+            SetTarget_l46b37c(&params.target, &goal);
             fn_71006f4b0c(nav, &params, restart);
             return 2;
         }

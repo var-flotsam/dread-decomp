@@ -18,6 +18,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/global/ChainedHashSet.h"
+#include "game/UnkResPathMapView.h"
 #include "game/UnkTU27.h"
 #include "game/UnkTU88.h"
 #include "types.h"
@@ -156,10 +157,99 @@ void fn_71000e9c78(UnkResRegistry* self) {
     fn_71000e9f00(self->field_0x148, 10, 0, 0x13, nullptr);
 }
 
-// ---- fn_71000ead80: the resource a key names ----
+// ---- fn_71000eac38: the resource already loaded under a key ----
 
-// The resource already loaded under `key`, counted (null when there is none).
-UnkResRef fn_71000eac38(UnkResRegistry* self, const UnkResKey* key);
+using base::global::StringPoolEntry;
+
+// A pooled id's data as the maps hash it.
+struct UnkResIdHashView {
+    u8 pad_0x0[0x30];
+    u32 key_lo;
+    u32 key_hi;
+};
+
+static inline u32 IdHash(const StringPoolEntry* data) {
+    const UnkResIdHashView* v = reinterpret_cast<const UnkResIdHashView*>(data);
+    return v->key_lo ^ v->key_hi;
+}
+
+struct UnkResPathNode {
+    StringPoolEntry* path;
+    base::core::CAsset* resource;
+    UnkResPathNode* next;
+};
+
+struct UnkResTypeNode {
+    StringPoolEntry* type;
+    UnkResPathMapView paths;  // +0x8
+    u8 pad_0x18[0x40];
+    UnkResTypeNode* next;  // +0x58
+};
+
+struct UnkResPlainPathNode {
+    StringPoolEntry* path;
+    void* field_0x8;
+    UnkResPlainPathNode* next;
+};
+
+struct UnkResRegistryFindView {
+    u8 pad_0x0[0x10];
+    UnkResPlainPathNode** path_buckets;  // +0x10
+    u32 path_count;                      // +0x18
+    u32 path_modulus;                    // +0x1c
+    u8 pad_0x20[0x40];
+    UnkResTypeNode** type_buckets;  // +0x60
+    u32 type_count;                 // +0x68
+    u32 type_modulus;               // +0x6c
+};
+
+// The resource already loaded under a key, counted, or null. The registry keeps, per type name, a chained map
+// of paths to resources (+0x60); both levels hash an id by the two words of its key (+0x30 and +0x34). When the
+// type is known but the path isn't, the path map at +0x10 is searched too, and its answer isn't used, as in the
+// original.
+UnkResRef fn_71000eac38(UnkResRegistry* registry, const UnkResKey* key) {
+    UnkResRegistryFindView* self = reinterpret_cast<UnkResRegistryFindView*>(registry);
+    if (self->type_count == 0)
+        return UnkResRef();
+    StringPoolEntry* type = key->type.data;
+    u32 bucket = IdHash(type) % self->type_modulus;
+    if (bucket >= self->type_count)
+        return UnkResRef();
+    UnkResTypeNode* node = self->type_buckets[bucket];
+    for (; node; node = node->next)
+        if (node->type == type)
+            break;
+    if (!node)
+        return UnkResRef();
+    if (node->paths.count != 0) {
+        u32 b = IdHash(key->path.data) % node->paths.modulus;
+        if (b < node->paths.count) {
+            for (UnkResPathNode* p = *fn_71000ec350(&node->paths, b); p; p = p->next) {
+                if (p->path == key->path.data) {
+                    if (base::core::CAsset* res = p->resource) {
+                        UnkResRef r;
+                        ++res->ref_count;
+                        r.ptr = res;
+                        return r;
+                    }
+                    break;
+                }
+            }
+        }
+    }
+    if (self->path_count != 0) {
+        StringPoolEntry* path = key->path.data;
+        u32 b = IdHash(path) % self->path_modulus;
+        if (b < self->path_count) {
+            UnkResPlainPathNode* p = self->path_buckets[b];
+            while (p && p->path != path)
+                p = p->next;
+        }
+    }
+    return UnkResRef();
+}
+
+// ---- fn_71000ead80: the resource a key names ----
 
 // The record of `key`'s type, or the slot past the last one: the names and the records walked
 // together.
@@ -183,9 +273,6 @@ static inline u64 FindDescIndex(UnkResRegistry* self, const UnkResKey* key) {
 
 // The resource `key` names: the loaded one, else a newly loaded one, else (when the type's record
 // names another key) that key's resource.
-// NON_MATCHING(minor): same behaviour; when the other key's resource is taken, the original stores
-// the incremented count before storing the result and then the decremented one; ours drops the
-// first store (93%, one store and the register holding the incremented count).
 UnkResRef fn_71000ead80(UnkResRegistry* self, const UnkResKey* key, u32 flag, void* a) {
     UnkResRef result = fn_71000eac38(self, key);
     if (!result.ptr) {
@@ -199,10 +286,7 @@ UnkResRef fn_71000ead80(UnkResRegistry* self, const UnkResKey* key, u32 flag, vo
                 if (desc->name.data != key->type.data || desc->field_0x18.data != key->path.data) {
                     // The other key's resource, copied into the result and released as the temporary.
                     UnkResRef other = fn_71000ead80(self, reinterpret_cast<const UnkResKey*>(&desc->name), flag, a);
-                    if (other.ptr) {
-                        ++other.ptr->ref_count;
-                        result.ptr = other.ptr;
-                    }
+                    result = other;
                 }
             }
         }

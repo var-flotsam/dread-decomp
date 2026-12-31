@@ -10,7 +10,7 @@ using base::global::CStrId;
 
 bool CPowerUpLifeComponent_ReadStrIdFromStream(char* self, void* stream) {
     char text[0x80];
-    CRntFile_ReadFormat(stream, "s", text);
+    CRntFile_ReadFormat(static_cast<base::global::CRntFile*>(stream), "s", text);
     reinterpret_cast<CPowerUpLifeComponent*>(self)->linked_entity_name.ReleaseAndTake(CStrId(text, true));
     return true;
 }

@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71009b4de0,1148,drafts/game/CSamusStandMovementState/CParams/CParams_MorphKind_l9b4de0.cpp,operations,67.2,94,laneb7,Same 287 instructions; frame and calls; the draft is attempt 5. Left: the guard address and the id table addre
+0x71009b4de0,1148,drafts/game/CSamusStandMovementState/CParams/CParams_MorphKind_l9b4de0.cpp,operations,66.6,96,close1,registers; one operand order; one constant

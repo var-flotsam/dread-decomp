@@ -29,7 +29,7 @@ static inline UnkReflValue ReadVector_b40a3(char* obj, UnkReflValue* const* args
         stream = arg;
     {
         f32 x, y, z;
-        CRntFile_ReadFormat(stream, "fff", &x, &y, &z);
+        CRntFile_ReadFormat(static_cast<base::global::CRntFile*>(stream), "fff", &x, &y, &z);
         *reinterpret_cast<CVector3D*>(target + Offset) = CVector3D{x, y, z};
     }
     void** vtable = *reinterpret_cast<void***>(target);
@@ -68,7 +68,7 @@ UnkReflValue fn_71011745dc(void*, char* obj, UnkReflValue* const* args) {
         stream = arg;
     char name[0x80];
     bool flag;
-    CRntFile_ReadFormat(stream, "sb", name, &flag);
+    CRntFile_ReadFormat(static_cast<base::global::CRntFile*>(stream), "sb", name, &flag);
     s32& done = *reinterpret_cast<s32*>(name);
     s32 v = 0;
     if (target->model) {

@@ -5658,6 +5658,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100075240,unresolved,7,
 0x7100076020,section,1,
 0x710007cb4c,section,1,"classes: own-table 1; own-table compared: all 21 bytes of the compressed jump table equal the original's at 0x71016477d4, and the code that adds them to the same block address matches; by: Claude; on: 2026-12-29; why: rewrites 2, round 1: EnsureStringPool's holder and guard in 0x71002fe9c0; the format switch's own table in 0x710007cb4c"
+0x710007cf30,section,1,"classes: own-table 1; own-table compared: all 47 bytes of the compressed jump table equal the original's at 0x71016477e9, counted from the same address; by: Claude; on: 2026-12-31; why: claude/written2-20261230: byte matches whose only unchecked references are inline statics or the function's own statics and their guards"
 0x710007d788,section,1,"classes: own-table 1; own-table compared: all 47 bytes of the compressed jump table equal the original's at 0x7101647818, counted from the same address; by: Claude; on: 2026-12-29; why: rewrites 2, round 1: EnsureStringPool's holder and guard in 0x71002fe9c0; the format switch's own table in 0x710007d788"
 0x710007fdb4,unresolved,3,
 0x71000810cc,unresolved,1,
@@ -5732,6 +5733,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100214a20,unresolved,9,
 0x7100214f40,unresolved,11,
 0x7100215600,unresolved,13,
+0x7100219340,section,1,"classes: own-table 1; own-table compared: 0x7100219340: all 22 bytes of the switch's own jump table equal the original's at 0x7101648c10, counted from the same address; by: Claude; on: 2026-12-31; why: claude/written2-20261230: byte matches whose only unchecked references are inline statics or the function's own statics and their guards"
 0x710021ea60,unresolved,1,
 0x7100222ab4,section,1,
 0x7100224b00,unresolved,1,
@@ -6376,7 +6378,7 @@ generated:0x71012040c8,unresolved,3,
 0x7101104d58,unresolved,20,
 0x7101109858,unresolved,4,classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/lane-a4-20261223: every instruction matches; EnsureStringPool's s_holder and its guard through the shared header
 0x7101120730,unresolved,5,
-0x71011258e4,unresolved,8,"classes: inline-static-dtor 8; by: Claude; on: 2026-12-31; why: every instruction matches; 0x71011258e4: the string pool helper's inline static and its guard; the two getters: their own class static, now also named by its matched constructor 0x7100c45f60, as in generated:0x7100bf1638"
+0x71011258e4,unresolved,8,"classes: inline-static-dtor 8; by: Claude; on: 2026-12-31; why: every instruction matches; the string pool helper's inline static and its guard, as in 0x71011cd5dc"
 0x710112a558,unresolved,5,
 0x7101131b98,unresolved,1,
 0x7101131ea8,unresolved,1,

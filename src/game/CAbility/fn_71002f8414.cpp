@@ -1,5 +1,6 @@
-// CAbility's unit (tools/tu_map.py unit 427): CAbility's constructor: the base fn_7101043904, the member at
-// +0x10, the state and flags, and six value holders numbered 1 to 6.
+// CAbility's unit (tools/tu_map.py unit 427): CAbility's constructor (the base fn_7101043904, the member at
+// +0x10, the state and flags, and six value holders numbered 1 to 6), and the function reflection calls to
+// construct one: the constructor, then virtual slot 3 (0x18).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCallbackStateFields.h"
 #include "game/CAbility.h"
@@ -77,4 +78,10 @@ void fn_71002f8414(UnkGhostAuraBase_b0040* object) {
     InitHolder(&self->holders[4], 5);
     InitHolder(&self->holders[5], 6);
     self->field_0x388 = 0;
+}
+
+void fn_71002fa8b8(void* object) {
+    fn_71002f8414(static_cast<UnkGhostAuraBase_b0040*>(object));
+    UnkAbility_l2f8414* self = static_cast<UnkAbility_l2f8414*>(object);
+    reinterpret_cast<void (*)(UnkAbility_l2f8414*)>(self->vtable[3])(self);
 }

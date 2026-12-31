@@ -82,12 +82,14 @@ static inline bool ReadFlag(UnkUsable_la9eff4* self, CBlackboard* blackboard, co
     return false;
 }
 
-void fn_7100a9eff4(UnkUsable_la9eff4* self, CBlackboard* blackboard) {
+struct UnkMapAcquisition_la8593c;
+void fn_7100a9eff4(UnkMapAcquisition_la8593c* usable, CBlackboard* blackboard) {
+    UnkUsable_la9eff4* self = reinterpret_cast<UnkUsable_la9eff4*>(usable);
     if (self->field_0xf8)
         return;
     bool flag = false;
-    base::reflection::UnkReflTypeIdArg mode;
     base::reflection::UnkReflTypeIdArg mask;
+    base::reflection::UnkReflTypeIdArg mode;
     if (ReadFlag(self, blackboard, self->SectionId(), g_unk_7172753198, &flag)) {
         self->field_0xf8 = flag;
         self->field_0x538 = flag;

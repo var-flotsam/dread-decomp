@@ -44,7 +44,7 @@ inline const CStrId& ItemAmountKey_l142494() {
 struct UnkItemName_l142494 {
     char text[0x80];
 
-    explicit UnkItemName_l142494(UnkProp* p) { CRntFile_ReadFormat(p->stream, "s", text); }
+    explicit UnkItemName_l142494(UnkProp* p) { CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "s", text); }
 };
 
 // Whether the inventory has any of the item the stream names.

@@ -87,14 +87,14 @@ u32 fn_7101171fcc(UnkModelUpdater_ovb0032* self, UnkProp* p) {
     }
     if (Is(p, GameManagerIdTable().field_0x2060)) {
         bool visible;
-        CRntFile_ReadFormat(p->stream, "b", &visible);
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "b", &visible);
         fn_71009f19b0(self, visible);
         return true;
     }
     if (Is(p, GameManagerIdTable().field_0x2030)) {
         bool a;
         bool b;
-        CRntFile_ReadFormat(p->stream, "bb", &a, &b);
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "bb", &a, &b);
         if (!self->model)
             return false;
         self->model->slots->field_0x35c = a;
@@ -104,7 +104,7 @@ u32 fn_7101171fcc(UnkModelUpdater_ovb0032* self, UnkProp* p) {
     if (Is(p, GameManagerIdTable().field_0x1fb0) && p->set) {
         f32 radius = -1.0f;
         base::math::Vector3 center(0.0f, 0.0f, 0.0f);
-        CRntFile_ReadFormat(p->stream, "ffff", &radius, &center.x, &center.y, &center.z);
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "ffff", &radius, &center.x, &center.y, &center.z);
         if (radius >= 0.0f) {
             UnkSphere sphere;
             fn_710021685c(&sphere);
@@ -116,7 +116,7 @@ u32 fn_7101171fcc(UnkModelUpdater_ovb0032* self, UnkProp* p) {
         return true;
     }
     if (Is(p, GameManagerIdTable().field_0x2040) && p->set) {
-        CRntFile_ReadFormat(p->stream, "b", &self->field_0x158);
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "b", &self->field_0x158);
         return true;
     }
     // The base handler takes the component and the property record.

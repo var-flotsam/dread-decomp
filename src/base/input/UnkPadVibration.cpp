@@ -23,7 +23,18 @@ void SetNpadJoyHoldType(NpadJoyHoldType type);
 // The SDK headers give ControllerSupportArg no members: its SetDefault, by its symbol.
 void UnkControllerSupportArgSetDefault(nn::hid::ControllerSupportArg* self)
     asm("_ZN2nn3hid20ControllerSupportArg10SetDefaultEv");
+// They give ShowControllerSupport an s32 result; the game's nn::Result is a class of one word (x0 is kept whole).
+struct UnkResult_l06deac {
+    u32 value;
+};
+UnkResult_l06deac UnkShowControllerSupport_l06deac(nn::hid::ControllerSupportResultInfo* info,
+                                                   const nn::hid::ControllerSupportArg& arg)
+    asm("_ZN2nn3hid21ShowControllerSupportEPNS0_27ControllerSupportResultInfoERKNS0_20ControllerSupportArgE");
 #else
+static inline nn::Result UnkShowControllerSupport_l06deac(nn::hid::ControllerSupportResultInfo* info,
+                                                          const nn::hid::ControllerSupportArg& arg) {
+    return nn::hid::ShowControllerSupport(info, arg);
+}
 static inline void UnkControllerSupportArgSetDefault(nn::hid::ControllerSupportArg* self) { self->SetDefault(); }
 #endif
 
@@ -125,13 +136,6 @@ static inline u32 StyleBits(const nn::hid::NpadStyleSet& s) {
     return v;
 }
 
-template <class R>
-static inline bool IsSuccess(const R& r) {
-    u32 v;
-    __builtin_memcpy(&v, &r, sizeof(v));
-    return v == 0;
-}
-
 // Makes `pad` the active pad and points the rumble at its devices (pads 0 and 1 only).
 static inline void SetActivePad(UnkPadSet* self, s32 pad) {
     if (self->active == pad)
@@ -150,8 +154,8 @@ static inline void SetActivePad(UnkPadSet* self, s32 pad) {
 // A stick: its raw axes (and the previous ones, which a change of sign resets), the deadzoned
 // value (radius 0.3 to 0.97 mapped to 0 to 1) and whether each axis is moved.
 static inline void ReadStick(const s32* raw, s32* prev_x, s32* prev_y, f32* out, bool* moved) {
-    s32 px = raw[0] * *prev_x;
-    s32 py = raw[1] * *prev_y;
+    s32 px = *prev_x * raw[0];
+    s32 py = *prev_y * raw[1];
     *prev_x = px >= 0 ? raw[0] : 0;
     *prev_y = py < 0 ? 0 : raw[1];
     out[0] = 0.0f;
@@ -178,21 +182,18 @@ static inline void ReadStick(const s32* raw, s32* prev_x, s32* prev_y, f32* out,
     moved[1] = out[1] != 0.0f;
 }
 
+// A pad's style bits.
+inline u32 PadStyle_l06deac(const UnkPadSet* self, u32 pad) { return self->styles[pad]; }
+
 // Each frame: picks the active pad (the only connected one, or the one input comes from), reads the
 // pads' states and sticks, and when no pad is active shows the controller applet (with the game,
 // its sound and the videos paused) and takes the pad it chooses. As in the original, a pad with
 // neither style bit has its buttons read through a null pointer (the port's one pad is handheld).
-// NON_MATCHING(minor): the same loads, stores, calls and tests, but the pad loop's induction
-// variables are assigned differently (the original addresses the previous styles from the index
-// and everything else from one running offset), which shifts registers, spills a stick product
-// around the sqrtf calls and adds a few moves; the frame is 0x10 bytes larger.
-static inline void ShowApplet(UnkPadSet* self);
-
 void fn_710006deac(UnkPadSet* self) {
     if (self->active < 0 && self->count != 0) {
         s32 connected = 0;
         s32 first = -1;
-        for (u64 i = 0; i < self->count; ++i) {
+        for (u32 i = 0; i < self->count; ++i) {
             u32 s = StyleBits(nn::hid::GetNpadStyleSet(self->ids[i]));
             self->styles[i] = s;
             if (s) {
@@ -208,79 +209,74 @@ void fn_710006deac(UnkPadSet* self) {
         s32 a = self->active;
         u32 s = StyleBits(nn::hid::GetNpadStyleSet(self->ids[a]));
         self->styles[a] = s;
-        if (!s) {
-            if (self->active != -1)
-                self->active = -1;
-        } else if (self->active >= 0) {
-            for (u64 i = 0; i < self->count; ++i) {
-                self->prev_sticks[i] = self->sticks[i];
-                self->prev_styles[i] = self->styles[i];
-                u32 st = StyleBits(nn::hid::GetNpadStyleSet(self->ids[i]));
-                self->styles[i] = st;
-                if (!st)
-                    continue;
-                if (st & 1) {
-                    self->prev_full[i] = self->full[i];
-                    nn::hid::GetNpadState(reinterpret_cast<nn::hid::NpadFullKeyState*>(&self->full[i]), self->ids[i]);
-                    st = self->styles[i];
-                }
-                if (st & 2) {
-                    self->prev_handheld = self->handheld;
-                    nn::hid::GetNpadState(reinterpret_cast<nn::hid::NpadHandheldState*>(&self->handheld),
-                                          self->ids[i]);
-                    st = self->styles[i];
-                }
-                UnkPadSticks& sticks = self->sticks[i];
-                const s32* stick_l = (st & 1) ? self->full[i].stick_l : (st & 2) ? self->handheld.stick_l : nullptr;
-                if (stick_l) {
-                    ReadStick(stick_l, &self->prev_l[0][i], &self->prev_l[1][i], &sticks.axes[0], &sticks.moved[0]);
-                    st = self->styles[i];
-                }
-                const s32* stick_r = (st & 1) ? self->full[i].stick_r : (st & 2) ? self->handheld.stick_r : nullptr;
-                if (stick_r) {
-                    ReadStick(stick_r, &self->prev_r[0][i], &self->prev_r[1][i], &sticks.axes[2], &sticks.moved[2]);
-                    st = self->styles[i];
-                }
-                const u64* buttons = (st & 1) ? &self->full[i].buttons : (st & 2) ? &self->handheld.buttons : nullptr;
-                if (sticks.moved[0] || sticks.moved[1] || sticks.moved[2] || sticks.moved[3] || *buttons != 0) {
-                    if (i != (u32)self->active && self->active != -1)
-                        self->active = -1;
+        if (!s)
+            SetActivePad(self, -1);
+    }
+    if (self->active >= 0) {
+        for (u32 i = 0; i < self->count; ++i) {
+            self->prev_sticks[i] = self->sticks[i];
+            u32& prev_style = self->prev_styles[i];
+            prev_style = PadStyle_l06deac(self, i);
+            u32 st = StyleBits(nn::hid::GetNpadStyleSet(self->ids[i]));
+            self->styles[i] = st;
+            if (!st)
+                continue;
+            if (st & 1) {
+                self->prev_full[i] = self->full[i];
+                nn::hid::GetNpadState(reinterpret_cast<nn::hid::NpadFullKeyState*>(&self->full[i]), self->ids[i]);
+                st = self->styles[i];
+            }
+            if (st & 2) {
+                self->prev_handheld = self->handheld;
+                nn::hid::GetNpadState(reinterpret_cast<nn::hid::NpadHandheldState*>(&self->handheld),
+                                      self->ids[i]);
+                st = self->styles[i];
+            }
+            UnkPadSticks& sticks = self->sticks[i];
+            const s32* stick_l = (st & 1) ? self->full[i].stick_l : (st & 2) ? self->handheld.stick_l : nullptr;
+            if (stick_l) {
+                ReadStick(stick_l, &self->prev_l[0][i], &self->prev_l[1][i], &sticks.axes[0], &sticks.moved[0]);
+                st = self->styles[i];
+            }
+            const s32* stick_r = (st & 1) ? self->full[i].stick_r : (st & 2) ? self->handheld.stick_r : nullptr;
+            if (stick_r) {
+                ReadStick(stick_r, &self->prev_r[0][i], &self->prev_r[1][i], &sticks.axes[2], &sticks.moved[2]);
+                st = self->styles[i];
+            }
+            const u64* buttons = (st & 1) ? &self->full[i].buttons : (st & 2) ? &self->handheld.buttons : nullptr;
+            if (sticks.moved[0] || sticks.moved[1] || sticks.moved[2] || sticks.moved[3] || *buttons != 0) {
+                if (i != (u32)self->active)
+                    SetActivePad(self, -1);
+            }
+        }
+    }
+    if (self->active < 0) {
+        nn::hid::SetNpadJoyHoldType(static_cast<nn::hid::NpadJoyHoldType>(1));
+        alignas(8) u8 arg[0x430];
+        auto& support = *reinterpret_cast<nn::hid::ControllerSupportArg*>(arg);
+        UnkControllerSupportArgSetDefault(&support);
+        arg[0] = 1;  // the minimum and maximum player counts
+        arg[1] = 1;
+        arg[3] = 0;  // no left justification
+        arg[5] = 1;  // single mode
+        fn_7100132a70(true);
+        fn_7100108b48(g_unk_7101d4d820, true);
+        fn_7100f022c4(VideoManager(), true);
+        alignas(8) u8 result[0x8];
+        auto r = UnkShowControllerSupport_l06deac(reinterpret_cast<nn::hid::ControllerSupportResultInfo*>(result), support);
+        fn_7100132a70(false);
+        fn_7100f022c4(VideoManager(), false);
+        fn_7100108b48(g_unk_7101d4d820, false);
+        if (r.value == 0) {
+            u32 chosen = *reinterpret_cast<const u32*>(result + 4);
+            const nn::hid::NpadIdType* id = self->ids;
+            for (u32 i = 0; i < self->count; ++i, ++id) {
+                if (*id == chosen) {
+                    SetActivePad(self, i);
+                    break;
                 }
             }
         }
     }
-    if (self->active < 0)
-        ShowApplet(self);
     fn_710006d55c(self);
-}
-
-// Shows the controller applet (with the game, its sound and the videos paused) and takes the pad
-// it chooses.
-static inline void ShowApplet(UnkPadSet* self) {
-    nn::hid::SetNpadJoyHoldType(static_cast<nn::hid::NpadJoyHoldType>(1));
-    alignas(8) u8 arg[0x438];
-    auto& support = *reinterpret_cast<nn::hid::ControllerSupportArg*>(arg);
-    UnkControllerSupportArgSetDefault(&support);
-    arg[0] = 1;  // the minimum and maximum player counts
-    arg[1] = 1;
-    arg[3] = 0;  // no left justification
-    arg[5] = 1;  // single mode
-    fn_7100132a70(true);
-    fn_7100108b48(g_unk_7101d4d820, true);
-    fn_7100f022c4(VideoManager(), true);
-    alignas(8) u8 result[0x8];
-    auto r = nn::hid::ShowControllerSupport(reinterpret_cast<nn::hid::ControllerSupportResultInfo*>(result), support);
-    fn_7100132a70(false);
-    fn_7100f022c4(VideoManager(), false);
-    fn_7100108b48(g_unk_7101d4d820, false);
-    if (IsSuccess(r)) {
-        u32 chosen = *reinterpret_cast<const u32*>(result + 4);
-        u64 k = 0;
-        for (u32 i = 0; i < self->count; ++i, ++k) {
-            if (self->ids[k] == chosen) {
-                SetActivePad(self, k);
-                break;
-            }
-        }
-    }
 }

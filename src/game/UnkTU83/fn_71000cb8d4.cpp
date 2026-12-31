@@ -1,38 +1,18 @@
-// Unit 83 (base::reflection): compares two arrays of 3-float vectors for equality within a small tolerance.
+// Unit 83 (base::reflection): equality of two arrays of 3D vectors: the same count, each component within 0.001.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/global/CRntVector.h"
+#include "base/math/CVector.h"
 #include "types.h"
 
-struct UnkVec83 {
-    f32 field_0x0;
-    f32 field_0x4;
-    f32 field_0x8;
-};
-
-struct UnkArray83 {
-    UnkVec83* data;
-    u32 pad_0x8_unused;
-};
-
-struct UnkVecArray83 {
-    UnkVec83* data;
-    u32 count;  // 0x8
-};
-
-static inline bool Near(f32 a, f32 b) {
-    return a - 0.001f <= b && !(a + 0.001f < b);
+namespace base::math {
+static inline bool operator==(const CVector3D& a, const CVector3D& b) {
+    return a.x - 0.001f <= b.x && a.x + 0.001f >= b.x &&
+           a.y - 0.001f <= b.y && a.y + 0.001f >= b.y &&
+           a.z - 0.001f <= b.z && a.z + 0.001f >= b.z;
 }
+}  // namespace base::math
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-bool fn_71000cb8d4(const UnkVecArray83* self, const UnkVecArray83* other) {
-    if (self->count != other->count)
-        return false;
-    for (u32 i = 0; i < self->count; ++i) {
-        if (!Near(other->data[i].field_0x0, self->data[i].field_0x0))
-            return false;
-        if (!Near(other->data[i].field_0x4, self->data[i].field_0x4))
-            return false;
-        if (!Near(other->data[i].field_0x8, self->data[i].field_0x8))
-            return false;
-    }
-    return true;
+bool fn_71000cb8d4(const base::global::CRntVector<base::math::CVector3D>* self,
+                   const base::global::CRntVector<base::math::CVector3D>* other) {
+    return *self == *other;
 }

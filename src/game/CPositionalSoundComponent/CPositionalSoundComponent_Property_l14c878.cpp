@@ -29,16 +29,16 @@ static_assert(__builtin_offsetof(UnkPositionalSound_l14c878, bLoop) == 0xa8, "la
 
 u32 CPositionalSoundComponent_ReadProperty(UnkPositionalSound_l14c878* self, UnkProp* p) {
     if (Is(p, GameManagerIdTable().field_0x1498) && p->set) {
-        CRntFile_ReadFormat(p->stream, "ffff", &self->fVol, &self->fPitch, &self->fMinAtt,
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "ffff", &self->fVol, &self->fPitch, &self->fMinAtt,
                       &self->fMaxAtt);
         return true;
     }
     if (Is(p, GameManagerIdTable().field_0x1ff0) && p->set) {
-        CRntFile_ReadFormat(p->stream, "b", &self->bLoop);
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "b", &self->bLoop);
         return true;
     }
     if (Is(p, GameManagerIdTable().field_0x1fe8) && p->set) {
-        CRntFile_ReadFormat(p->stream, "f", &self->fLaunchEvery);
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "f", &self->fLaunchEvery);
         return true;
     }
     if (Is(p, GameManagerIdTable().field_0x1fa8) && p->set) {

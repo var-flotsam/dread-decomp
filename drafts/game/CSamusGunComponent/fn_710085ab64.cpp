@@ -194,14 +194,6 @@ static inline bool IsCharged(UnkSamusGun_l85b110* self) {
 
 static inline UnkWeakTarget* TargetOf(WeakHandle* handle) { return handle ? handle->target : nullptr; }
 
-// Whether `record` lists a hit on the same actor less than 0.2 seconds ago (or at any time, when not holding).
-static inline bool IsRepeat(UnkSamusGun_l85b110* self, const UnkShotRecord_l85ab64& record, WeakHandle* handle,
-                            f32 now) {
-    UnkWeakTarget* listed = TargetOf(record.handle);
-    return TargetOf(handle) == listed && record.cell_x == UnkShotRecord_l85ab64::kNoCell &&
-           record.cell_y == UnkShotRecord_l85ab64::kNoCell && (!self->holding || now - record.time < 0.2f);
-}
-
 static inline void AddRecord(UnkSamusGun_l85b110* self, WeakHandle* handle, f32 now) {
     base::global::CRntVector<UnkShotRecord_l85ab64>& records = self->records;
     u32 n = records.count;
@@ -223,30 +215,6 @@ static inline s32 PreviewHit(UnkSamusGun_l85b110* self, UnkDamageTarget_l85ab64*
     return target->Preview(self->owner, &request, hit);
 }
 
-// While holding: a hit on another actor's collision is refused (6), and so is one listed less than 0.2 seconds
-// ago; any other hit on an actor without a billboard collision is listed (0).
-static inline s32 FilterHeldHit(UnkSamusGun_l85b110* self, UnkShotActor_l85ab64* actor, UnkCollider_l85ab64* collider,
-                                bool on_collision) {
-    // The cast is read through even when it fails, as in the original.
-    UnkShotActor_l85ab64* hit_actor = on_collision ? AsCollision(collider->component)->owner : nullptr;
-    if (hit_actor != actor)
-        return 6;
-
-    UnkHandleRef_l85ab64 handle;
-    if (actor)
-        handle.Set(fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(actor)));
-    f32 now = g_unk_7101d47310->field_0x2444;
-    if (!actor || !actor->collision ||
-        !fn_710009d50c(actor->collision->refl_GetDynamicClass(), fn_7100723914())) {
-        for (UnkShotRecord_l85ab64& record : self->records) {
-            if (IsRepeat(self, record, handle.handle, now))
-                return 6;
-        }
-        AddRecord(self, handle.handle, now);
-    }
-    return 0;
-}
-
 s32 fn_710085ab64(UnkSamusGun_l85b110* self, UnkActor* reached, void* contact) {
     UnkShotActor_l85ab64* actor = reinterpret_cast<UnkShotActor_l85ab64*>(reached);
     UnkShotHit_l85ab64* hit = static_cast<UnkShotHit_l85ab64*>(contact);
@@ -261,8 +229,33 @@ s32 fn_710085ab64(UnkSamusGun_l85b110* self, UnkActor* reached, void* contact) {
         else
             result = 6;
     }
-    if (result != 6 && self->holding)
-        result = FilterHeldHit(self, actor, collider, on_collision);
+    if (result != 6 && self->holding) {
+        UnkShotActor_l85ab64* hit_actor = on_collision ? AsCollision(collider->component)->owner : nullptr;
+        result = 6;
+        if (hit_actor == actor) {
+            UnkHandleRef_l85ab64 handle;
+            if (actor)
+                handle.Set(fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(actor)));
+            f32 now = g_unk_7101d47310->field_0x2444;
+            result = 0;
+            if (!actor || !actor->collision ||
+                !fn_710009d50c(actor->collision->refl_GetDynamicClass(), fn_7100723914())) {
+                for (const UnkShotRecord_l85ab64& record : self->records) {
+                    const UnkWeakTarget* listed = TargetOf(record.handle);
+                    if (TargetOf(handle.handle) != listed)
+                        continue;
+                    if (record.cell_x != UnkShotRecord_l85ab64::kNoCell || record.cell_y != UnkShotRecord_l85ab64::kNoCell)
+                        continue;
+                    if (!self->holding || now - record.time < 0.2f) {
+                        result = 6;
+                        break;
+                    }
+                }
+                if (result != 6)
+                    AddRecord(self, handle.handle, now);
+            }
+        }
+    }
     if (result == 6)
         return 6;
     if (actor && actor->damage_target && PreviewHit(self, actor->damage_target, hit) == 2)

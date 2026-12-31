@@ -49,14 +49,14 @@ u32 CCameraComponent_HandleProperty(CCameraComponent* self, UnkProp* p) {
         f32 x, y, z;
         UnkArg1_71010e2278* a1;
         UnkArg2_71010e2278* a2;
-        CRntFile_ReadFormat(p->stream, "fffoo", &x, &y, &z, &a1, &a2);
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "fffoo", &x, &y, &z, &a1, &a2);
         CCameraComponent_CreateSceneObjectAndControllers(self, a1, a2, x, y, z);
         return true;
     }
     if (Is(p, GameManagerIdTable().field_0xa80) && p->set) {
         char buf[0x80];
         u8 flag;
-        CRntFile_ReadFormat(p->stream, "sb", buf, &flag);
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "sb", buf, &flag);
         CStrId id(buf, true);
         bool on = flag;
         CCameraCtrl** it = self->ctrls.Find(id);
@@ -71,12 +71,12 @@ u32 CCameraComponent_HandleProperty(CCameraComponent* self, UnkProp* p) {
     if (!p->set && Is(p, GameManagerIdTable().field_0xdc0))
         return CRntFile_WriteFormat(p->stream, "f", (f64)self->depth) != 0;
     if (p->set && Is(p, GameManagerIdTable().field_0xdc0))
-        return CRntFile_ReadFormat(p->stream, "f", &self->depth) != 0;
+        return CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "f", &self->depth) != 0;
     if (!p->set && Is(p, GameManagerIdTable().field_0xda0))
         return CRntFile_WriteFormat(p->stream, "f", (f64)self->fDefaultInterp) != 0;
     if (p->set && Is(p, GameManagerIdTable().field_0xda0))
-        return CRntFile_ReadFormat(p->stream, "f", &self->fDefaultInterp) != 0;
+        return CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "f", &self->fDefaultInterp) != 0;
     if (p->set && Is(p, GameManagerIdTable().field_0x13d0))
-        return CRntFile_ReadFormat(p->stream, "b", &self->bIgnoreSlomo) != 0;
+        return CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "b", &self->bIgnoreSlomo) != 0;
     return fn_71010c4250(reinterpret_cast<UnkBaseComponent*>(self), reinterpret_cast<UnkComponentProp*>(p));
 }

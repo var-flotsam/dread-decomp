@@ -73,7 +73,7 @@ UnkReflValue fn_7100f0edfc(UnkInfoOwner_lf0edfc* obj, UnkReflValue** source) {
     void* stream = PickArg_lf0edfc(*source);
     {
         char text[0x100];
-        CRntFile_ReadFormat(stream, "s", text);
+        CRntFile_ReadFormat(static_cast<base::global::CRntFile*>(stream), "s", text);
         CRntString name(text);
         const s64 key = name.key;
         UnkSlot_lf0edfc* first = &owner->first;

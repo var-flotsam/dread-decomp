@@ -65,7 +65,7 @@ StringPoolStorage::StringPoolStorage(u32 capacity, StringPool** published_in) {
     first = bucket < first ? bucket : first;
     if (first == bucket)
         set.first_node = node;
-    StringPoolNode** head = reinterpret_cast<StringPoolNode**>(fn_7100080824(reinterpret_cast<char*>(&set), bucket));
+    StringPoolNode** head = fn_7100080824(&set.buckets, bucket);
     node->next = *head;
     *head = node;
     ++set.node_count;
@@ -80,8 +80,7 @@ StringPoolStorage::~StringPoolStorage() {
     if (set.node_count) {
         u32 n = set.buckets.count;
         for (u32 i = 0; i != n; ++i) {
-            StringPoolNode* node =
-                reinterpret_cast<StringPoolNode*>(*fn_7100080824(reinterpret_cast<char*>(&set), i));
+            StringPoolNode* node = *fn_7100080824(&set.buckets, i);
             while (node) {
                 StringPoolNode* next = node->next;
                 CRntString_Destroy(&node->entry.string);

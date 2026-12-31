@@ -92,29 +92,23 @@ f32 fn_7100076020(f32 t, const char* modifiers) {
 
 #include "base/UnkTimedCurve.h"
 
+inline f32 Clamp_l763c0(const f32& value, const f32& low, const f32& high) {
+    if (value <= low)
+        return low;
+    return value >= high ? high : value;
+}
+
 // Advances the curve's time by `dt`, clamped to 0..duration, and returns its value there.
-// NON_MATCHING(minor): the original shares one copy of the shaping tail between the two clamp
-// branches; ours duplicates it for the branch that starts at 0.
 f32 fn_71000763c0(UnkTimedCurve* curve, f32 dt) {
-    f32 t = curve->time + dt;
-    if (t <= 0.0f) {
-        t = 0.0f;
-        curve->time = t;
-        if (t < curve->duration)
-            goto shape;
-    } else {
-        f32 duration = curve->duration;
-        t = t >= duration ? duration : t;
-        curve->time = t;
-        if (t < duration)
-            goto shape;
+    const f32 t = Clamp_l763c0(curve->time + dt, 0.0f, curve->duration);
+    curve->time = t;
+    if (t < curve->duration) {
+        f32 u = t / curve->duration;
+        if (curve->modifiers && *curve->modifiers)
+            u = fn_7100076020(u, curve->modifiers);
+        return curve->start + u * curve->delta;
     }
     return curve->end;
-shape:
-    f32 u = t / curve->duration;
-    if (curve->modifiers && *curve->modifiers)
-        u = fn_7100076020(u, curve->modifiers);
-    return curve->start + u * curve->delta;
 }
 
 // ---- fn_7100075f78: setting a timed curve up ----
