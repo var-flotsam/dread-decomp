@@ -4902,7 +4902,7 @@ address,size,name,name_source,subsystem,status
 0x71006ca568,4,fn_71006ca568,unknown,game/components?,O
 0x71006ca56c,28,fn_71006ca56c,unknown,game/components?,O
 0x71006ca588,76,fn_71006ca588,unknown,game/components?,O
-0x71006ca5d4,1316,fn_71006ca5d4,unknown,game/components?,U
+0x71006ca5d4,1316,fn_71006ca5d4,unknown,game/components?,O
 0x71006caaf8,548,fn_71006caaf8,unknown,game/components?,O
 0x71006cad1c,28,CSpittailMagmaBallMovementComponent::refl_GetDynamicClass,reflection,game/components,O
 0x71006cad38,132,fn_71006cad38,unknown,game/components?,O

@@ -2224,7 +2224,7 @@ address,size,name,name_source,subsystem,status
 0x710046b144,388,behaviortree::CChozoRobotSoldierGotoShootingPositionAction::refl_InitClass,reflection,ai/behaviortree,O
 0x710046b2c8,40,fn_710046b2c8,unknown,ai/behaviortree?,O
 0x710046b2f0,140,fn_710046b2f0,unknown,ai/behaviortree?,O
-0x710046b37c,1072,fn_710046b37c,unknown,ai/behaviortree?,U
+0x710046b37c,1072,fn_710046b37c,unknown,ai/behaviortree?,O
 0x710046b7ac,8,fn_710046b7ac,unknown,ai/behaviortree?,O
 0x710046b7b4,28,behaviortree::CChozoRobotSoldierGotoShootingPositionAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x710046b7d0,36,fn_710046b7d0,unknown,ai/behaviortree?,O

@@ -5826,7 +5826,7 @@ address,size,name,name_source,subsystem,status
 0x7100cc1524,388,CCharClassFXSetMaterialPropertyTransitionEvent::refl_InitClass,reflection,game/characters,O
 0x7100cc16a8,196,fn_7100cc16a8,unknown,game/characters?,O
 0x7100cc176c,36,fn_7100cc176c,unknown,game/characters?,O
-0x7100cc1790,1188,fn_7100cc1790,unknown,game/characters?,U
+0x7100cc1790,1188,fn_7100cc1790,unknown,game/characters?,O
 0x7100cc1c34,28,CCharClassFXSetMaterialPropertyTransitionEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100cc1c50,12,CCharClassFXSetMaterialPropertyTransitionEvent::refl_Equals,reflection,game/characters,O
 0x7100cc1c5c,8,CCharClassFXSetMaterialPropertyTransitionEvent::refl_Hash,reflection,game/characters,O

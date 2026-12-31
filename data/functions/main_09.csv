@@ -4103,7 +4103,7 @@ address,size,name,name_source,subsystem,status
 0x71009d64e0,220,fn_71009d64e0,unknown,game?,O
 0x71009d65bc,4,fn_71009d65bc,unknown,game?,O
 0x71009d65c0,120,fn_71009d65c0,unknown,game?,O
-0x71009d6638,1780,fn_71009d6638,unknown,game?,U
+0x71009d6638,1780,fn_71009d6638,unknown,game?,O
 0x71009d6d2c,2720,fn_71009d6d2c,unknown,game?,U
 0x71009d77cc,388,fn_71009d77cc,unknown,game?,m
 0x71009d7950,4,fn_71009d7950,unknown,game?,O
