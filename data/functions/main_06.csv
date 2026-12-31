@@ -5025,7 +5025,7 @@ address,size,name,name_source,subsystem,status
 0x71006ce824,492,fn_71006ce824,unknown,game/ai?,O
 0x71006cea10,648,fn_71006cea10,unknown,game/ai?,O
 0x71006cec98,404,CTakumakuDashAttack_UpdateTargetSideAndState,inferred,game/ai?,O
-0x71006cee2c,492,fn_71006cee2c,unknown,game/ai?,U
+0x71006cee2c,492,fn_71006cee2c,unknown,game/ai?,O
 0x71006cf018,1348,fn_71006cf018,unknown,game/ai?,O
 0x71006cf55c,1364,fn_71006cf55c,unknown,game/ai?,O
 0x71006cfab0,508,fn_71006cfab0,unknown,game/ai?,O

@@ -4217,7 +4217,7 @@ address,size,name,name_source,subsystem,status
 0x71003bf4a4,244,behaviortree::CAutoolFollowPathAction::refl_GetClass,reflection,ai/behaviortree,O
 0x71003bf598,4,behaviortree::CAutoolFollowPathAction::refl_AddFields,reflection,ai/behaviortree,O
 0x71003bf59c,388,behaviortree::CAutoolFollowPathAction::refl_InitClass,reflection,ai/behaviortree,O
-0x71003bf720,1836,fn_71003bf720,unknown,ai/behaviortree?,U
+0x71003bf720,1836,fn_71003bf720,unknown,ai/behaviortree?,O
 0x71003bfe4c,4,fn_71003bfe4c,unknown,ai/behaviortree?,O
 0x71003bfe50,536,fn_71003bfe50,unknown,ai/behaviortree?,O
 0x71003c0068,8,fn_71003c0068,unknown,ai/behaviortree?,O
