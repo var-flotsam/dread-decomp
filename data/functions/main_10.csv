@@ -4142,7 +4142,7 @@ address,size,name,name_source,subsystem,status
 0x71010ca5d8,1164,fn_71010ca5d8,unknown,game?,O
 0x71010caa64,168,fn_71010caa64,unknown,game?,O
 0x71010cab0c,64,fn_71010cab0c,unknown,game?,O
-0x71010cab4c,1436,fn_71010cab4c,unknown,game?,U
+0x71010cab4c,1436,fn_71010cab4c,unknown,game?,O
 0x71010cb0e8,104,fn_71010cb0e8,unknown,game?,O
 0x71010cb150,92,fn_71010cb150,unknown,game?,O
 0x71010cb1ac,24,fn_71010cb1ac,unknown,game?,O

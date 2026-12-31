@@ -5542,7 +5542,7 @@ address,size,name,name_source,subsystem,status
 0x71004e490c,300,fn_71004e490c,unknown,game/ai?,M
 0x71004e4a38,2348,fn_71004e4a38,unknown,game/ai?,O
 0x71004e5364,228,fn_71004e5364,unknown,game/ai?,O
-0x71004e5448,1164,fn_71004e5448,unknown,game/ai?,U
+0x71004e5448,1164,fn_71004e5448,unknown,game/ai?,O
 0x71004e58d4,268,fn_71004e58d4,unknown,game/ai?,O
 0x71004e59e0,640,fn_71004e59e0,unknown,game/ai?,O
 0x71004e5c60,276,fn_71004e5c60,unknown,game/ai?,O
@@ -5946,7 +5946,7 @@ address,size,name,name_source,subsystem,status
 0x71004f703c,36,fn_71004f703c,unknown,game/ai?,O
 0x71004f7060,120,fn_71004f7060,unknown,game/ai?,O
 0x71004f70d8,52,fn_71004f70d8,unknown,game/ai?,O
-0x71004f710c,1124,fn_71004f710c,unknown,game/ai?,U
+0x71004f710c,1124,fn_71004f710c,unknown,game/ai?,O
 0x71004f7570,1212,fn_71004f7570,unknown,game/ai?,O
 0x71004f7a2c,4,fn_71004f7a2c,unknown,game/ai?,O
 0x71004f7a30,472,CEmmyLabAIComponent_SendDefeatedMessageAndCallOnEmmyBaseLabDead,inferred,game/ai?,O

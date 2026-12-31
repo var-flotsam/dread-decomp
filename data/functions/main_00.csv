@@ -921,9 +921,9 @@ address,size,name,name_source,subsystem,status
 0x7100023850,4,operator.delete,symbol,engine/base?,O
 0x7100023854,116,CBaseObject_ApplyDefaultValues,inferred,engine/base?,O
 0x71000238c8,224,fn_71000238c8,unknown,engine/base?,O
-0x71000239a8,856,fn_71000239a8,unknown,engine/base?,U
+0x71000239a8,856,fn_71000239a8,unknown,engine/base?,O
 0x7100023d00,44,fn_7100023d00,unknown,engine/base?,O
-0x7100023d2c,1004,fn_7100023d2c,unknown,engine/base?,U
+0x7100023d2c,1004,fn_7100023d2c,unknown,engine/base?,O
 0x7100024118,28,base::core::CBaseObject::refl_GetDynamicClass,reflection,engine/base,O
 0x7100024140,484,fn_7100024140,unknown,unknown,O
 0x7100024324,480,base::reflection::refl_GetType<long>,reflection,engine/reflection,O
@@ -1598,7 +1598,7 @@ address,size,name,name_source,subsystem,status
 0x710006fa8c,164,fn_710006fa8c,unknown,engine/base?,O
 0x710006fb30,68,fn_710006fb30,unknown,unknown,O
 0x710006fb74,60,fn_710006fb74,unknown,unknown,O
-0x710006fbb0,952,fn_710006fbb0,unknown,unknown,U
+0x710006fbb0,952,fn_710006fbb0,unknown,unknown,O
 0x710006ff68,164,fn_710006ff68,unknown,unknown,O
 0x710007000c,168,fn_710007000c,unknown,unknown,O
 0x71000700b4,168,fn_71000700b4,unknown,unknown,O
