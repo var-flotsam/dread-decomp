@@ -39,7 +39,7 @@ static inline Unk2_7100a48de8* CreateCollider(UnkManager_7100863a8c* manager, vo
 
 static inline UnkTileOutlines* NewPolygonCollectionShape() {
     void* mem = AllocateObject(0x120, 7);
-    fn_7100d62b04(mem);
+    fn_7100d62b04(static_cast<UnkPolygonCollectionShape_b42a3*>(mem));
     return static_cast<UnkTileOutlines*>(mem);
 }
 

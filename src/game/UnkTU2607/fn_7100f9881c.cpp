@@ -24,7 +24,7 @@ static_assert(__builtin_offsetof(UnkFadeLayout_f9881c, progress) == 0x348, "UnkF
 static_assert(__builtin_offsetof(UnkFadeLayout_f9881c, done) == 0x430, "UnkFadeLayout_f9881c placeholder layout");
 }  // namespace
 
-void fn_7100f9881c(f32 time, UnkEnvironmentFade* self, const CVector2D* to) {
+void fn_7100f9881c(UnkEnvironmentFade* self, const CVector2D* to, f32 time) {
     UnkFadeLayout_f9881c* s = reinterpret_cast<UnkFadeLayout_f9881c*>(self);
     s->done[15] = false;
     s->duration[15] = time;

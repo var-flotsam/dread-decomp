@@ -6,8 +6,7 @@
 // each value fades over, and a list of transitions that override those times when the visuals
 // change from the named preset.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include <algorithm>
-
+#include "base/UnkPtrIter.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"
@@ -60,17 +59,21 @@ static_assert(sizeof(UnkTransition2) == 0x18, "UnkTransition2 layout");
 static_assert(sizeof(UnkFogTransition_UnkEnvironmentVisuals) == 0x20, "UnkFogTransition_UnkEnvironmentVisuals layout");
 static_assert(sizeof(UnkVerticalFogTransition) == 0x28, "UnkVerticalFogTransition layout");
 
+template <class T>
+static inline base::UnkPtrIter<const T> FindPreset(base::UnkPtrIter<const T> it, base::UnkPtrIter<const T> end,
+                                                  s64 key) {
+    while (it != end && PresetKey(it->preset) != key)
+        ++it;
+    return it;
+}
+
 // The transition from the preset whose key is `key`, if the list has one.
 template <class T>
 static inline const T* FindTransition(const base::global::CRntVector<T>& transitions, s64 key) {
-    const T* end = transitions.data + transitions.count;
-    const T* it = transitions.data;
-    if (it != end && PresetKey(it->preset) != key) {
-        do
-            ++it;
-        while (it != end && PresetKey(it->preset) != key);
-    }
-    return end == it ? nullptr : it;
+    base::UnkPtrIter<const T> begin{transitions.data};
+    base::UnkPtrIter<const T> end{transitions.data + transitions.count};
+    base::UnkPtrIter<const T> it = FindPreset(begin, end, key);
+    return it != end ? &*it : nullptr;
 }
 
 // A preset (probably CEnvironmentData): each group's fade times (defaults for its transitions'),
@@ -190,10 +193,10 @@ void fn_7100f98d24(f32 time, UnkEnvironmentFade* self, const CVector3D* to);
 void fn_7100f98dc4(f32 time, UnkEnvironmentFade* self, const CVector3D* to);
 void fn_7100f986c8(f32 time, UnkEnvironmentFade* self, const CVector3D* to);
 void fn_7100f987b0(UnkEnvironmentFade* self, bool value);
-void fn_7100f9873c(f32 time, UnkEnvironmentFade* self, const UnkEnvFadeColor* to);
+void fn_7100f9873c(UnkEnvironmentFade* self, const UnkEnvFadeColor* to, f32 time);
 void fn_7100f987c4(f32 to, f32 time, UnkEnvironmentFade* self);
-void fn_7100f9881c(f32 time, UnkEnvironmentFade* self, const CVector2D* to);
-void fn_7100f98884(f32 time, UnkEnvironmentFade* self, const UnkEnvFadeColor* to);
+void fn_7100f9881c(UnkEnvironmentFade* self, const CVector2D* to, f32 time);
+void fn_7100f98884(UnkEnvironmentFade* self, const UnkEnvFadeColor* to, f32 time);
 void fn_7100f988f8(f32 to, f32 time, UnkEnvironmentFade* self);
 void fn_7100f98948(f32 to, f32 time, UnkEnvironmentFade* self);
 void fn_7100f98998(UnkEnvironmentFade* self, bool value);
@@ -207,15 +210,11 @@ void fn_7100f99030(f32 to, f32 time, UnkEnvironmentFade* self);
 void fn_7100f99088(f32 to, f32 time, UnkEnvironmentFade* self);
 void fn_7100f990e0(UnkEnvironmentFade* self, UnkVector4D to, f32 time);
 void fn_7100f9915c(f32 to, f32 time, UnkEnvironmentFade* self);
-void fn_7100f991b4(f32 a, f32 b, f32 c, f32 time, UnkEnvironmentFade* self);
+void fn_7100f991b4(UnkEnvironmentFade* self, f32 a, f32 b, f32 c, f32 time);
 
 // Applies `data`: at once when no preset was applied before or `force` is set, else with the
 // times of each group's transition from the previous preset (the group's own times when it has
 // none). Then remembers the preset and its name.
-// NON_MATCHING(minor): register allocation and scheduling only. The key, the time pointers and
-// the found transition sit in other registers; the original computes the two vertical-fog vector
-// addresses one call early (two more moves); some argument set-up and address computations are
-// ordered differently within their blocks.
 void fn_7100d8e398(UnkEnvironmentVisuals* self, const UnkEnvironmentData* data, bool force) {
     if (!data)
         return;
@@ -235,12 +234,12 @@ void fn_7100d8e398(UnkEnvironmentVisuals* self, const UnkEnvironmentData* data, 
         fn_7100f98dc4(0.0f, fade, &data->field_0x1bc);
         fn_7100f986c8(0.0f, fade, &data->field_0x1f4);
         fn_7100f987b0(fade, data->field_0x228);
-        fn_7100f9873c(0.0f, fade, &data->field_0x22c);
+        fn_7100f9873c(fade, &data->field_0x22c, 0.0f);
         fn_7100f987c4(data->field_0x240, 0.0f, fade);
-        fn_7100f9881c(0.0f, fade, &data->field_0x248);
+        fn_7100f9881c(fade, &data->field_0x248, 0.0f);
         fn_7100f988f8(data->field_0x268, 0.0f, fade);
         fn_7100f98948(data->field_0x270, 0.0f, fade);
-        fn_7100f98884(0.0f, fade, &data->field_0x254);
+        fn_7100f98884(fade, &data->field_0x254, 0.0f);
         fn_7100f98998(fade, data->field_0x2a4);
         fn_7100f989f0(fade, data->field_0x2a8);
         fn_7100f98e64(data->field_0x2dc, 0.0f, fade);
@@ -253,7 +252,7 @@ void fn_7100d8e398(UnkEnvironmentVisuals* self, const UnkEnvironmentData* data, 
         fn_7100f99088(data->field_0x314[4], 0.0f, fade);
         fn_7100f990e0(fade, data->field_0x328, 0.0f);
         fn_7100f9915c(data->field_0x338, 0.0f, fade);
-        fn_7100f991b4(data->field_0x36c[0], data->field_0x36c[1], data->field_0x36c[2], 0.0f, fade);
+        fn_7100f991b4(fade, data->field_0x36c[0], data->field_0x36c[1], data->field_0x36c[2], 0.0f);
     } else {
         s64 key = PresetKey(self->field_0x18.data);
 
@@ -265,35 +264,35 @@ void fn_7100d8e398(UnkEnvironmentVisuals* self, const UnkEnvironmentData* data, 
         fn_7100f98128(fade, data->field_0x28, fog ? fog->time[3] : data->field_0x38);
 
         const UnkTransition1* t68 = FindTransition(data->field_0x80, key);
-        fn_7100f9819c(t68 ? t68->time : data->field_0x68, fade, &data->field_0x6c);
+        fn_7100f9819c(!t68 ? data->field_0x68 : t68->time, fade, &data->field_0x6c);
 
         const UnkTransition1* ta8 = FindTransition(data->field_0xd0, key);
-        fn_7100f98244(data->field_0xac, data->field_0xbc, fade, ta8 ? ta8->time : data->field_0xa8);
+        fn_7100f98244(data->field_0xac, data->field_0xbc, fade, !ta8 ? data->field_0xa8 : ta8->time);
 
         const UnkTransition2* tf8 = FindTransition(data->field_0x118, key);
-        fn_7100f98370(tf8 ? tf8->time0 : data->field_0xf8, fade, &data->field_0xfc);
+        fn_7100f98370(!tf8 ? data->field_0xf8 : tf8->time0, fade, &data->field_0xfc);
         fn_7100f98410(data->field_0x110, tf8 ? tf8->time1 : data->field_0x10c, fade);
 
         const UnkTransition2* t140 = FindTransition(data->field_0x180, key);
         const CVector2D* v178 = &data->field_0x178;
-        fn_7100f984ac(t140 ? t140->time0 : data->field_0x140, fade, &data->field_0x144, &data->field_0x154,
+        fn_7100f984ac(!t140 ? data->field_0x140 : t140->time0, fade, &data->field_0x144, &data->field_0x154,
                       &data->field_0x164);
         fn_7100f985d8(t140 ? t140->time1 : data->field_0x174, fade, v178);
 
         const UnkTransition2* t1a8 = FindTransition(data->field_0x1c8, key);
         const CVector3D* v1bc = &data->field_0x1bc;
-        fn_7100f98d24(t1a8 ? t1a8->time0 : data->field_0x1a8, fade, &data->field_0x1ac);
+        fn_7100f98d24(!t1a8 ? data->field_0x1a8 : t1a8->time0, fade, &data->field_0x1ac);
         fn_7100f98dc4(t1a8 ? t1a8->time1 : data->field_0x1b8, fade, v1bc);
 
         const UnkTransition1* t1f0 = FindTransition(data->field_0x200, key);
-        fn_7100f986c8(t1f0 ? t1f0->time : data->field_0x1f0, fade, &data->field_0x1f4);
+        fn_7100f986c8(!t1f0 ? data->field_0x1f0 : t1f0->time, fade, &data->field_0x1f4);
 
         fn_7100f987b0(fade, data->field_0x228);
         const UnkVerticalFogTransition* vfog = FindTransition(data->field_0x278, key);
-        fn_7100f9873c(vfog ? vfog->time[0] : data->field_0x23c, fade, &data->field_0x22c);
+        fn_7100f9873c(fade, &data->field_0x22c, vfog ? vfog->time[0] : data->field_0x23c);
         fn_7100f987c4(data->field_0x240, vfog ? vfog->time[1] : data->field_0x244, fade);
-        fn_7100f9881c(vfog ? vfog->time[2] : data->field_0x250, fade, &data->field_0x248);
-        fn_7100f98884(vfog ? vfog->time[3] : data->field_0x264, fade, &data->field_0x254);
+        fn_7100f9881c(fade, &data->field_0x248, vfog ? vfog->time[2] : data->field_0x250);
+        fn_7100f98884(fade, &data->field_0x254, vfog ? vfog->time[3] : data->field_0x264);
         fn_7100f988f8(data->field_0x268, vfog ? vfog->time[4] : data->field_0x26c, fade);
         fn_7100f98948(data->field_0x270, vfog ? vfog->time[5] : data->field_0x274, fade);
 
@@ -301,13 +300,13 @@ void fn_7100d8e398(UnkEnvironmentVisuals* self, const UnkEnvironmentData* data, 
         fn_7100f989f0(fade, data->field_0x2a8);
 
         const UnkTransition1* t2d8 = FindTransition(data->field_0x2e8, key);
-        const f32& time_2d8 = t2d8 ? t2d8->time : data->field_0x2d8;
+        const f32& time_2d8 = !t2d8 ? data->field_0x2d8 : t2d8->time;
         fn_7100f98e64(data->field_0x2dc, time_2d8, fade);
         fn_7100f98ebc(data->field_0x2e0, time_2d8, fade);
 
         fn_7100f98f14(fade, data->field_0x33c);
         const UnkTransition1* t310 = FindTransition(data->field_0x340, key);
-        const f32& time_310 = t310 ? t310->time : data->field_0x310;
+        const f32& time_310 = !t310 ? data->field_0x310 : t310->time;
         fn_7100f98f28(data->field_0x314[0], time_310, fade);
         fn_7100f98f80(data->field_0x314[1], time_310, fade);
         fn_7100f98fd8(data->field_0x314[2], time_310, fade);
@@ -317,8 +316,8 @@ void fn_7100d8e398(UnkEnvironmentVisuals* self, const UnkEnvironmentData* data, 
         fn_7100f9915c(data->field_0x338, time_310, fade);
 
         const UnkTransition1* t368 = FindTransition(data->field_0x378, key);
-        fn_7100f991b4(data->field_0x36c[0], data->field_0x36c[1], data->field_0x36c[2],
-                      t368 ? t368->time : data->field_0x368, fade);
+        fn_7100f991b4(fade, data->field_0x36c[0], data->field_0x36c[1], data->field_0x36c[2],
+                      !t368 ? data->field_0x368 : t368->time);
     }
     self->field_0x18 = data->field_0x3a0;
     self->field_0x20 = data;

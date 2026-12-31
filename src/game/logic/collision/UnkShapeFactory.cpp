@@ -28,10 +28,10 @@ struct UnkCollisionShape_d462b4 {
 
 struct UnkShapeOwner;
 
-template <void (*Construct)(void*)>
+template <class T, void (*Construct)(T*)>
 static inline UnkCollisionShape_d462b4* NewShape(u64 size) {
     void* p = AllocateObject(size, 7);
-    Construct(p);
+    Construct(static_cast<T*>(p));
     return static_cast<UnkCollisionShape_d462b4*>(p);
 }
 
@@ -41,19 +41,19 @@ void fn_7100d462b4(UnkNoArg, UnkShapeOwner* owner, void* stream) {
     CRntFile_ReadCString(stream, &type);
     UnkCollisionShape_d462b4* shape;
     if (strcmp(type, "AABOX2D") == 0)
-        shape = NewShape<fn_7100d5e1b4>(0xc0);
+        shape = NewShape<void, fn_7100d5e1b4>(0xc0);
     else if (strcmp(type, "SEGMENT2D") == 0)
-        shape = NewShape<fn_7100d6936c>(0xc0);
+        shape = NewShape<void, fn_7100d6936c>(0xc0);
     else if (strcmp(type, "CIRCLE") == 0)
-        shape = NewShape<fn_7100d61664>(0xb0);
+        shape = NewShape<void, fn_7100d61664>(0xb0);
     else if (strcmp(type, "CAPSULE2D") == 0)
-        shape = NewShape<fn_7100d5ff7c>(0xc0);
+        shape = NewShape<void, fn_7100d5ff7c>(0xc0);
     else if (strcmp(type, "COMPOUND2D") == 0)
-        shape = NewShape<fn_7100d61d90>(0xd0);
+        shape = NewShape<void, fn_7100d61d90>(0xd0);
     else if (strcmp(type, "OBOX2D") == 0)
-        shape = NewShape<fn_7100d682dc>(0xd8);
+        shape = NewShape<void, fn_7100d682dc>(0xd8);
     else if (strcmp(type, "POLYCOLLECTION2D") == 0)
-        shape = NewShape<fn_7100d62b04>(0x120);
+        shape = NewShape<UnkPolygonCollectionShape_b42a3, fn_7100d62b04>(0x120);
     else
         return;
     // The owner gets the shape, and owns it.

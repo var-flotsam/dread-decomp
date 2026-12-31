@@ -3,21 +3,24 @@
 #include "game/UnkTU2510.h"
 #include "game/UnkTrackedEntry.h"
 #include "types.h"
-#include <algorithm>
 
 struct UnkSet {
     void* vt;
     UnkTrackedEntry** slots;
     u32 count;
-    UnkIter<UnkTrackedEntry*> begin() { return UnkIter<UnkTrackedEntry*>{slots}; }
-    UnkIter<UnkTrackedEntry*> end() { return UnkIter<UnkTrackedEntry*>{slots + count}; }
+
+    UnkIter<UnkTrackedEntry*> begin() { return {slots}; }
+    UnkIter<UnkTrackedEntry*> end() { return {slots + count}; }
+    UnkIter<UnkTrackedEntry*> Find(const void* key) {
+        for (UnkIter<UnkTrackedEntry*> it = begin(); it != end(); ++it)
+            if (*it && (*it)->key == key)
+                return it;
+        return end();
+    }
 };
 void fn_7100d5a9e4(UnkSet* self, UnkTrackedEntry** it);
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_7100d5abfc(void* owner, UnkStruct_7100861148_Collider* collider) {
     UnkSet* self = static_cast<UnkSet*>(owner);
-    void* key = collider;
-    auto it = std::find_if(self->begin(), self->end(), [key](UnkTrackedEntry* e) { return e && e->key == key; });
-    fn_7100d5a9e4(self, it.p);
+    fn_7100d5a9e4(self, self->Find(collider).p);
 }

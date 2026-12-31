@@ -1,13 +1,14 @@
 // CAIManager's unit (tools/tu_map.py, unit 2540): the manager's per-frame update. It updates its seven
 // subsystems with the frame time, counts down two timers, stops when an EMMI component is in the state
-// fn_71005436e8 tests (fn_7100da9990), and keeps two lists of screen labels: with the AI debug display
-// on (the tunable g_tunable_ai_manager, +0x30), each AI's label follows it and shows two of its values;
-// and the floating labels rise, fade out over their last half second and are removed when their time
-// is up.
+// fn_71005436e8 tests (fn_7100da9990), and keeps two lists of screen labels: with the AI tunables'
+// bShowEnemyLife on, each AI's label follows it and shows two of its values; and the floating labels
+// rise, fade out over their last half second and are removed when their time is up.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <wchar.h>
 
+#include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"
+#include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -16,11 +17,16 @@
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU257.h"
 #include "game/UnkTU811.h"
-#include "game/UnkTUProperty.h"
-#include "game_s2/WeakHandle.h"
-#include "reflected/CCharClassAIComponent.h"
 #include "game/UnkTextNode257.h"
+#include "game/UnkXformNode.h"
+#include "game_s2/UnkRefPtr.h"
+#include "game_s2/WeakHandle.h"
+#include "reflected/CAIManager/CTunableAIManager.h"
+#include "reflected/CCharClassAIComponent.h"
 #include "types.h"
+
+using base::math::Vector3;
+using base::reflection::ReflectedObject;
 
 struct UnkTimedRef;
 struct UnkEmmyAIComponent_b46a1;
@@ -29,9 +35,8 @@ struct UnkItemBase_71011a91c4;
 // The objects fn_7100552d7c lists (as src/game/CBreakableTileGroup.cpp sees them): a component at +0x10.
 struct UnkListedItem {
     u8 pad_0x0[0x10];
-    base::reflection::ReflectedObject* field_0x10;
+    ReflectedObject* field_0x10;
 };
-
 
 // An AI's state (+0x1b8 of its component): two values the debug label shows, and its mode (2: the
 // label goes away).
@@ -43,91 +48,117 @@ struct UnkAIState_da92b0 {
     s32 mode;
 };
 
-// What a debug label follows: its position (+0x44, +0x54, +0x64), its state, and a handle at +0x240
-// whose object, when it is of the class fn_7100408b2c gets and +0x4dc is set, pins the label in place.
+// What a debug label follows: its transform, its state, and a handle at +0x240 whose object, when it is a
+// CCharClassAIComponent with debug_label_fixed_on_screen set, pins the label in place.
 struct UnkAITarget_da92b0 {
-    u8 pad_0x0[0x44];
-    f32 x;
-    u8 pad_0x48[0xc];
-    f32 y;
-    u8 pad_0x58[0xc];
-    f32 z;
-    u8 pad_0x68[0x150];
-    UnkAIState_da92b0* state;
+    u8 pad_0x0[0x38];
+    Transform transform;  // 0x38
+    u8 pad_0x94[0x1b8 - 0x94];
+    UnkAIState_da92b0* state;  // 0x1b8
     u8 pad_0x1c0[0x80];
     WeakHandle* field_0x240;
 };
-static_assert(__builtin_offsetof(UnkAITarget_da92b0, z) == 0x64, "UnkAITarget_da92b0 placeholder layout");
 static_assert(__builtin_offsetof(UnkAITarget_da92b0, state) == 0x1b8, "UnkAITarget_da92b0 placeholder layout");
 static_assert(__builtin_offsetof(UnkAITarget_da92b0, field_0x240) == 0x240, "UnkAITarget_da92b0 placeholder layout");
 
-// A screen label: its position (+0x20), whether it changed (+0x11b) and its text (+0x130), whose
-// style (+0x78) holds the colour at +0x150.
 struct UnkTextStyle_da92b0 {
     u8 pad_0x0[0x150];
-    f32 r, g, b;
+    f32 r, g, b;  // 0x150
 };
+
+void fn_710020bbe4(void* position, const f32* value);
+
+// A screen label: its position (+0x20), whether it changed (+0x11b) and its text (+0x130).
 struct UnkLabel_da92b0 {
     u8 pad_0x0[0x20];
     u8 position[0xfb];
-    bool changed;
+    bool changed;  // 0x11b
     u8 pad_0x11c[0x14];
-    UnkTextNode257* text;
+    UnkTextNode257* text;  // 0x130
+
+    void SetPosition(const Vector3& value) { fn_710020bbe4(position, &value.x); }
+    void SetText(const wchar_t* string) {
+        fn_71001c4418(text, reinterpret_cast<const s32*>(string));
+        changed = true;
+    }
 };
 static_assert(__builtin_offsetof(UnkLabel_da92b0, changed) == 0x11b, "UnkLabel_da92b0 placeholder layout");
 static_assert(__builtin_offsetof(UnkLabel_da92b0, text) == 0x130, "UnkLabel_da92b0 placeholder layout");
 
-static inline UnkTextStyle_da92b0* Style(UnkLabel_da92b0* label) {
-    return reinterpret_cast<UnkTextStyle_da92b0*>(label->text->layer);
-}
-
-static UnkItemBase_71011a91c4* AsItem(UnkLabel_da92b0* label) {
-    return reinterpret_cast<UnkItemBase_71011a91c4*>(label);
-}
-
 struct UnkDebugLabel_da92b0 {
     UnkLabel_da92b0* label;
-    WeakHandle* target;  // its object is an UnkAITarget_da92b0
+    UnkRefPtr target;  // a weak handle to an UnkAITarget_da92b0
     UnkDebugLabel_da92b0* next;
+
+    ~UnkDebugLabel_da92b0() {
+        if (label) {
+            fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(label), 0);
+            label = nullptr;
+        }
+    }
+    UnkAITarget_da92b0* Target() const {
+        WeakHandle* handle = static_cast<WeakHandle*>(target.ptr);
+        return handle ? reinterpret_cast<UnkAITarget_da92b0*>(handle->target) : nullptr;
+    }
+    UnkAITarget_da92b0* operator->() const {
+        return reinterpret_cast<UnkAITarget_da92b0*>(static_cast<WeakHandle*>(target.ptr)->target);
+    }
 };
 
 struct UnkFloatingLabel_da92b0 {
     UnkLabel_da92b0* label;
     f32 time;
-    f32 position[3];
+    Vector3 position;
     UnkFloatingLabel_da92b0* next;
+
+    ~UnkFloatingLabel_da92b0() {
+        if (label) {
+            fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(label), 0);
+            label = nullptr;
+        }
+    }
 };
 static_assert(__builtin_offsetof(UnkFloatingLabel_da92b0, next) == 0x18, "UnkFloatingLabel_da92b0 placeholder layout");
 
 template <class Node>
-struct UnkNodeList_da92b0 {
-    u32 count;
-    Node* head;
-    Node* tail;
-    base::IAllocator* pool;  // takes the nodes back
+struct UnkNodeList_da92b0 : base::UnkVtableList<Node> {
+    struct Iterator {
+        Node* node;
 
-    // Unlinks `node`; false when it is not in the list (the update then stops walking it).
-    bool Remove(Node* node) {
+        Iterator& operator++() {
+            node = node->next;
+            return *this;
+        }
+    };
+
+    // Unlinks, destroys and frees `node`; returns the place after it, or the end if it is not listed.
+    Iterator Erase(Node* node) {
         Node* prev = nullptr;
-        Node* it = head;
-        for (;; prev = it, it = it->next) {
-            if (!it)
-                return false;
-            if (it == node)
-                break;
+        Node* it = this->head;
+        while (it) {
+            Node* cur = it;
+            Node* next = it->next;
+            it = next;
+            if (cur != node) {
+                prev = cur;
+                continue;
+            }
+            if (prev) {
+                prev->next = next;
+                if (this->tail == node)
+                    this->tail = prev;
+            } else {
+                this->head = next;
+            }
+            if (--this->count == 0) {
+                this->head = nullptr;
+                this->tail = nullptr;
+            }
+            node->~Node();
+            this->allocator->Free(node);
+            return {next};
         }
-        if (prev) {
-            prev->next = node->next;
-            if (tail == node)
-                tail = prev;
-        } else {
-            head = node->next;
-        }
-        if (--count == 0) {
-            head = nullptr;
-            tail = nullptr;
-        }
-        return true;
+        return {nullptr};
     }
 };
 
@@ -135,7 +166,6 @@ struct UnkAIManagerLink_da92b0 {
     UnkAITarget_da92b0* object;
     UnkAIManagerLink_da92b0* next;
 };
-
 
 struct UnkAIManager_da92b0 {
     u8 pad_0x0[0x20];
@@ -160,15 +190,15 @@ struct UnkAIManager_da92b0 {
     bool field_0x241c;  // while set, field_0x2420 counts down to zero
     u8 pad_0x241d[3];
     f32 field_0x2420;
-    u8 pad_0x2424[0x2530 - 0x2424];
-    UnkNodeList_da92b0<UnkDebugLabel_da92b0> debug_labels;  // +0x2530
-    u8 pad_0x2550[0x2598 - 0x2550];
-    bool debug_labels_made;  // +0x2598
-    u8 pad_0x2599[0x25a8 - 0x2599];
-    UnkNodeList_da92b0<UnkFloatingLabel_da92b0> floating_labels;  // +0x25a8
+    u8 pad_0x2424[0x2528 - 0x2424];
+    UnkNodeList_da92b0<UnkDebugLabel_da92b0> debug_labels;  // 0x2528
+    u8 pad_0x2558[0x2598 - 0x2558];
+    bool debug_labels_made;  // 0x2598
+    u8 pad_0x2599[0x25a0 - 0x2599];
+    UnkNodeList_da92b0<UnkFloatingLabel_da92b0> floating_labels;  // 0x25a0
 };
-static_assert(__builtin_offsetof(UnkAIManager_da92b0, debug_labels) == 0x2530, "UnkAIManager placeholder layout");
-static_assert(__builtin_offsetof(UnkAIManager_da92b0, floating_labels) == 0x25a8, "UnkAIManager placeholder layout");
+static_assert(__builtin_offsetof(UnkAIManager_da92b0, debug_labels) == 0x2528, "UnkAIManager placeholder layout");
+static_assert(__builtin_offsetof(UnkAIManager_da92b0, floating_labels) == 0x25a0, "UnkAIManager placeholder layout");
 
 // The subsystems (+0x80, +0x228, +0x330, +0x368, +0x3f0 and +0x470, +0x5e0), each updated with the frame time.
 void fn_710063a7d4(void* subsystem, f32 dt);
@@ -182,40 +212,28 @@ void fn_7100da9990(UnkAIManager_da92b0* self, bool a, bool b, bool c);
 void fn_7100219698(UnkRenderManager* self, const f32* position, s32* a, s32* b, u32 c, u32 d, u32 e);
 u32 fn_7100219780(UnkRenderManager* self);
 u32 fn_7100219744(UnkRenderManager* self);
-void fn_710020bbe4(void* position, const f32* value);
 void SetColorAndCacheRGBA8Bytes(UnkTextStyle_da92b0* style, const f32* colour);
 
-namespace {
+extern const wchar_t g_unk_7101648650[] __attribute__((visibility("hidden")));  // L"%.2f/%.2f"
 
-// A world position as the label's normalised screen position.
-void ToScreen(const f32* position, f32* out) {
-    UnkRenderManager* render = g_unk_7101d47300;
-    s32 a;
-    s32 b = 0;
-    fn_7100219698(render, position, &a, &b, 0, 0, 1);
-    f32 width = static_cast<f32>(fn_7100219780(render));
-    f32 height = static_cast<f32>(fn_7100219744(render));
-    out[0] = static_cast<f32>(a * 2) / height + -1.0f;
-    out[1] = width / height * (static_cast<f32>(b * 2) / width + -1.0f);
-    out[2] = 0.0f;
+// A floating label's opacity: full until its last half second.
+static inline f32 Alpha(f32 time) {
+    f32 alpha = (time > 0.5f ? 0.5f : time) * 2.0f;
+    if (time <= 0.0f)
+        alpha = 0.0f;
+    return alpha;
 }
 
+// Puts a label at a pixel position, normalised by the screen size.
 template <class Node>
-void FreeLabel(Node* node) {
-    if (node->label) {
-        fn_71002199d8(g_unk_7101d47300, AsItem(node->label), 0);
-        node->label = nullptr;
-    }
+static inline void PlaceAt(Node* node, const s32& x, const s32& y) {
+    f32 height = static_cast<f32>(fn_7100219780(g_unk_7101d47300));
+    f32 width = static_cast<f32>(fn_7100219744(g_unk_7101d47300));
+    f32 screen_x = static_cast<f32>(x * 2) / width + -1.0f;
+    f32 screen_y = static_cast<f32>(y * 2) / height + -1.0f;
+    node->label->SetPosition(Vector3(screen_x, height / width * screen_y, 0.0f));
 }
 
-bool DebugLabelsShown() {
-    return reinterpret_cast<const u8*>(&g_tunable_ai_manager)[0x30] != 0;
-}
-
-}  // namespace
-
-// NON_MATCHING(major): written for the port from the original's behaviour (1,760 bytes); not compared
-// instruction by instruction.
 void fn_7100da92b0(UnkAIManager_da92b0* self, f32 dt) {
     fn_710063a7d4(self->field_0x80, dt);
     fn_7100475604(self->field_0x228, dt);
@@ -238,9 +256,13 @@ void fn_7100da92b0(UnkAIManager_da92b0* self, f32 dt) {
 
     if (!fn_7100deabe4(g_unk_7101d47310)) {
         base::global::CRntVector<UnkListedItem*>* items = fn_7100552d7c();
-        for (u32 i = 0; i < items->count; ++i) {
-            UnkListedItem* item = items->data[i];
-            base::reflection::ReflectedObject* component = item ? item->field_0x10 : nullptr;
+        UnkListedItem** it = items->data;
+        UnkListedItem** end = it + items->count;
+        for (; it != end; ++it) {
+            UnkListedItem* item = *it;
+            if (!item)
+                continue;
+            ReflectedObject* component = item->field_0x10;
             if (!component || !fn_710009d50c(component->refl_GetDynamicClass(), fn_710053b934()))
                 continue;
             if (fn_71005436e8(reinterpret_cast<UnkEmmyAIComponent_b46a1*>(component))) {
@@ -250,85 +272,67 @@ void fn_7100da92b0(UnkAIManager_da92b0* self, f32 dt) {
         }
     }
 
-    UnkNodeList_da92b0<UnkDebugLabel_da92b0>& labels = self->debug_labels;
-    if (!DebugLabelsShown()) {
-        for (UnkDebugLabel_da92b0* node = labels.head; node;) {
-            UnkDebugLabel_da92b0* next = node->next;
-            FreeLabel(node);
-            ResetRef(&node->target);
-            labels.pool->Free(node);
-            node = next;
-        }
-        labels.count = 0;
-        labels.head = nullptr;
-        labels.tail = nullptr;
+    if (!reinterpret_cast<const CAIManager::CTunableAIManager&>(g_tunable_ai_manager).bShowEnemyLife) {
+        self->debug_labels.ClearDestroying();
         self->debug_labels_made = false;
     } else {
         if (!self->debug_labels_made) {
             self->debug_labels_made = true;
-            for (UnkAIManagerLink_da92b0* l = self->field_0x20; l; l = l->next) {
-                if (l->object->state)
-                    fn_7100da9bd4(self, l->object);
+            for (UnkAIManagerLink_da92b0* link = self->field_0x20; link; link = link->next) {
+                if (link->object->state)
+                    fn_7100da9bd4(self, link->object);
             }
         }
-        for (UnkDebugLabel_da92b0* node = labels.head; node;) {
-            UnkAITarget_da92b0* target = node->target ? reinterpret_cast<UnkAITarget_da92b0*>(node->target->target) : nullptr;
-            bool gone = !target || !target->state || target->state->mode == 2 || !node->label;
-            if (gone) {
-                UnkDebugLabel_da92b0* next = node->next;
-                if (!labels.Remove(node))
-                    break;
-                FreeLabel(node);
-                ResetRef(&node->target);
-                labels.pool->Free(node);
-                node = next;
-                continue;
-            }
-            f32 position[3];
-            base::reflection::ReflectedObject* pin = target->field_0x240 ? reinterpret_cast<base::reflection::ReflectedObject*>(target->field_0x240->target)
-                                                     : nullptr;
-            if (pin && fn_710009d50c(pin->refl_GetDynamicClass(), fn_7100408b2c()) &&
-                reinterpret_cast<CCharClassAIComponent*>(pin)->debug_label_fixed_on_screen) {
-                position[0] = -0.1f;
-                position[1] = -0.5f;
-                position[2] = 0.0f;
+        UnkNodeList_da92b0<UnkDebugLabel_da92b0>::Iterator it{self->debug_labels.head};
+        while (it.node) {
+            UnkAITarget_da92b0* target = it.node->Target();
+            if (!target) {
+                it = self->debug_labels.Erase(it.node);
+            } else if (!target->state || target->state->mode == 2) {
+                it = self->debug_labels.Erase(it.node);
+            } else if (!it.node->label) {
+                it = self->debug_labels.Erase(it.node);
             } else {
-                const f32 world[3] = {target->x, target->y, target->z};
-                ToScreen(world, position);
+                ReflectedObject* pin =
+                    target->field_0x240 ? reinterpret_cast<ReflectedObject*>(target->field_0x240->target) : nullptr;
+                if (pin && fn_710009d50c(pin->refl_GetDynamicClass(), fn_7100408b2c()) &&
+                    reinterpret_cast<CCharClassAIComponent*>(pin)->debug_label_fixed_on_screen) {
+                    it.node->label->SetPosition(Vector3(-0.1f, -0.5f, 0.0f));
+                } else {
+                    Vector3 world = (*it.node)->transform.GetTranslation();
+                    s32 x;
+                    s32 y = 0;
+                    fn_7100219698(g_unk_7101d47300, &world.x, &x, &y, 0, 0, 1);
+                    PlaceAt(it.node, x, y);
+                }
+                wchar_t text[0x20];
+                UnkAIState_da92b0* state = (*it.node)->state;
+                swprintf(text, 0x20, g_unk_7101648650, static_cast<double>(state->field_0x54),
+                         static_cast<double>(state->field_0x50));
+                it.node->label->SetText(text);
+                ++it;
             }
-            fn_710020bbe4(node->label->position, position);
-            wchar_t text[0x20];
-            UnkAIState_da92b0* state = target->state;
-            swprintf(text, 0x20, L"%.2f/%.2f", static_cast<double>(state->field_0x54),
-                     static_cast<double>(state->field_0x50));
-            UnkLabel_da92b0* label = node->label;
-            fn_71001c4418(label->text, reinterpret_cast<const s32*>(text));
-            label->changed = true;
-            node = node->next;
         }
     }
 
-    UnkNodeList_da92b0<UnkFloatingLabel_da92b0>& floating = self->floating_labels;
-    for (UnkFloatingLabel_da92b0* node = floating.head; node;) {
-        node->time -= dt;
-        bool running = !(node->time <= 0.0f);  // (a NaN time counts as running, as the original's b.ls)
-        if (running && node->label) {
-            node->position[1] += dt * 200.0f;
-            f32 position[3];
-            ToScreen(node->position, position);
-            fn_710020bbe4(node->label->position, position);
-            UnkTextStyle_da92b0* style = Style(node->label);
-            f32 alpha = running ? (node->time < 0.5f ? node->time : 0.5f) * 2.0f : 0.0f;
+    UnkNodeList_da92b0<UnkFloatingLabel_da92b0>::Iterator it{self->floating_labels.head};
+    while (it.node) {
+        it.node->time -= dt;
+        if (it.node->time <= 0.0f) {
+            it = self->floating_labels.Erase(it.node);
+        } else if (!it.node->label) {
+            it = self->floating_labels.Erase(it.node);
+        } else {
+            it.node->position.y += dt * 200.0f;
+            s32 x;
+            s32 y = 0;
+            fn_7100219698(g_unk_7101d47300, &it.node->position.x, &x, &y, 0, 0, 1);
+            PlaceAt(it.node, x, y);
+            const UnkTextStyle_da92b0* style = reinterpret_cast<UnkTextStyle_da92b0*>(it.node->label->text->layer);
+            f32 alpha = Alpha(it.node->time);
             const f32 colour[4] = {style->r, style->g, style->b, alpha};
-            SetColorAndCacheRGBA8Bytes(Style(node->label), colour);
-            node = node->next;
-            continue;
+            SetColorAndCacheRGBA8Bytes(reinterpret_cast<UnkTextStyle_da92b0*>(it.node->label->text->layer), colour);
+            ++it;
         }
-        UnkFloatingLabel_da92b0* next = node->next;
-        if (!floating.Remove(node))
-            break;
-        FreeLabel(node);
-        floating.pool->Free(node);
-        node = next;
     }
 }

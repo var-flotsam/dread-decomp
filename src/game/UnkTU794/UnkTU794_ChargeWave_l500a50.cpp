@@ -169,7 +169,7 @@ struct UnkWaterPool_l500a50 {
 struct UnkPolygonCollection_l500a50 {
     u8 storage[0x120];
 
-    UnkPolygonCollection_l500a50() { fn_7100d62b04(this); }
+    UnkPolygonCollection_l500a50() { fn_7100d62b04(reinterpret_cast<UnkPolygonCollectionShape_b42a3*>(this)); }
     ~UnkPolygonCollection_l500a50() { fn_7100d62bd8(this); }
     void Add(UnkPolygon_l500a50* polygon) {
         fn_7100d62e04(reinterpret_cast<UnkTileOutlines*>(this), reinterpret_cast<UnkTileOutline*>(polygon));

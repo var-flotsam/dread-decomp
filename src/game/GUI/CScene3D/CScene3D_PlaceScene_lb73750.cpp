@@ -31,8 +31,8 @@ bool CModelUpdaterComponent_TryGetEntryTranslationById(char* self, const u64* id
 void fn_7100205f98(void* xform, f32 fov, f32 near, f32 far, const UnkMinimapVec3* eye);
 void fn_7100b72e5c(UnkGuiScreen* self, bool on);  //Starts or stops listening to the input.
 
-extern u32 g_unk_710164d278;  // the camera's near distance
-extern u32 g_unk_710164d274;  // the camera's far distance
+extern const f32 g_unk_710164d278;  // the camera's near distance
+extern const f32 g_unk_710164d274;  // the camera's far distance
 
 // The display state (fn_71011cde14) as the scene reads it.
 struct UnkSceneState_lb73750 {
@@ -370,8 +370,7 @@ void fn_7100b73750(UnkGuiScreen* scene) {
             camera->SetDirection(Vector3(-back.x, -back.y, -back.z));
             camera->SetDistance(self->fixed_camera_distance);
         } else {
-            camera->SetView(self->camera_fov, reinterpret_cast<const f32&>(g_unk_710164d278),
-                            reinterpret_cast<const f32&>(g_unk_710164d274), Vector3(0.0f, 0.0f, 0.0f));
+            camera->SetView(self->camera_fov, g_unk_710164d278, g_unk_710164d274, Vector3(0.0f, 0.0f, 0.0f));
             camera->SetDirection(Turned(Vector3(0.0f, 0.0f, -1.0f), Vector3(self->camera_pitch, 0.0f, 0.0f)));
             camera->SetDistance(self->camera_distance);
         }

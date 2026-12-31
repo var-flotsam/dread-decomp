@@ -1,18 +1,38 @@
 // GUI::CScene3D's unit: the constructor of the 3D model scene. It runs the base constructor, sets the
 // vtable and fills the members with their defaults.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include <new>
+
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/math/CVector.h"
+#include "base/math/Vector3.h"
 #include "game/CPhotoModeCameraCtrl.h"
 #include "game/GUI/CScene3D.h"
-#include "types.h"
 #include "game/UnkTU57.h"
+#include "types.h"
 
-extern u32 g_unk_710164d27c;
-extern u32 g_unk_710164d278;
-extern u32 g_unk_710164d274;
+using base::math::Vector3;
+
+extern const f32 g_unk_710164d27c;
+extern const f32 g_unk_710164d278;
+extern const f32 g_unk_710164d274;
+
+// The scene's fixed camera (its members as CScene3D_PlaceScene_lb73750.cpp has them).
+struct UnkSceneCamera_lb72380 {
+    f32 near;
+    f32 far;
+    f32 fov;
+    Vector3 eye;
+    Vector3 back;
+    f32 distance;
+
+    explicit UnkSceneCamera_lb72380(f32 fov_)
+        : near(g_unk_710164d278), far(g_unk_710164d274), fov(fov_), eye(0.0f, 0.0f, 0.0f), back(0.0f, 0.0f, -1.0f),
+          distance(-500.0f) {}
+};
+static_assert(sizeof(UnkSceneCamera_lb72380) == 0x28, "layout");
 
 struct UnkScene3DCtor_lb72380 {
     void** vtable;
@@ -21,7 +41,7 @@ struct UnkScene3DCtor_lb72380 {
     s32 frame;      // 0x2b8
     u8 pad_0x2bc[0x24];
     u8 field_0x2e0[0x30];
-    u32 field_0x310;
+    f32 field_0x310;
     base::math::CVector3D field_0x314;
     base::math::CVector3D field_0x320;
     u8 pad_0x32c[0xc];
@@ -35,12 +55,7 @@ struct UnkScene3DCtor_lb72380 {
     base::IAllocator* allocator;  // 0x390
     u32 field_0x398;
     u8 pad_0x39c[0x4];
-    u32 field_0x3a0;
-    u32 field_0x3a4;
-    u32 field_0x3a8;
-    base::math::CVector3D field_0x3ac;
-    base::math::CVector3D field_0x3b8;
-    f32 field_0x3c4;
+    UnkSceneCamera_lb72380 fixed_camera;  // 0x3a0
     u8 pad_0x3c8[0x8];
     u8 maps[0x98];  // 0x3d0
     u16 field_0x468;
@@ -61,15 +76,14 @@ struct UnkScene3DMaps_ovb0076;
 void fn_71011f3c4c(UnkGuiModel3D* self);  // the base constructor (src/game/GUI/CModel3D.cpp)
 void fn_7100b724a4(UnkScene3DMaps_ovb0076* maps);  // src/game/GUI/CScene3D/CScene3D_Model_ovb0076.cpp
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100b72380(UnkScene3DCtor_lb72380* self) {
     fn_71011f3c4c(reinterpret_cast<UnkGuiModel3D*>(self));
     self->vtable = &g_unk_7101a9e968[2];
     CRntString_ConstructFromCString(reinterpret_cast<base::UnkNamedEntry*>(self->name), g_empty_text);
     self->frame = 0x7fffffff;
     fn_710007e6c4(self->field_0x2e0);
-    u32 value = g_unk_710164d27c;
-    self->field_0x310 = value;
+    const f32 fov = g_unk_710164d27c;
+    self->field_0x310 = fov;
     self->field_0x314.x = 0.0f;
     self->field_0x314.y = 0.0f;
     self->field_0x314.z = 0.0f;
@@ -82,17 +96,8 @@ void fn_7100b72380(UnkScene3DCtor_lb72380* self) {
     self->list_head = nullptr;
     self->list_tail = nullptr;
     self->allocator = GetDefaultAllocator();
-    self->field_0x3a8 = value;
     self->field_0x398 = 0x13;
-    self->field_0x3a0 = g_unk_710164d278;
-    self->field_0x3a4 = g_unk_710164d274;
-    self->field_0x3ac.x = 0.0f;
-    self->field_0x3ac.y = 0.0f;
-    self->field_0x3ac.z = 0.0f;
-    self->field_0x3b8.x = 0.0f;
-    self->field_0x3b8.y = 0.0f;
-    self->field_0x3b8.z = -1.0f;
-    self->field_0x3c4 = -500.0f;
+    new (&self->fixed_camera) UnkSceneCamera_lb72380(fov);
     fn_7100b724a4(reinterpret_cast<UnkScene3DMaps_ovb0076*>(self->maps));
     self->field_0x468 = 0;
     fn_71009ca9fc(self->item, "GUIScene3D", 0x330c00);

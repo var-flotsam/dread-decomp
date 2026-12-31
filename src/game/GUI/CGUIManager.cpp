@@ -107,11 +107,23 @@ struct UnkGuiObjectList {
     }
 };
 
-static inline u64 IndexOf(base::global::CRntVector<UnkGuiDisplayObject*>* v, UnkGuiDisplayObject* p) {
-    for (u64 i = 0; i < v->count; ++i)
-        if (v->data[i] == p)
-            return i;
-    return v->count;
+using UnkGuiObjects = base::global::CRntVector<UnkGuiDisplayObject*>;
+
+// The slot that holds `object`, or the list's end.
+static inline UnkGuiDisplayObject** Find(UnkGuiObjects& list, UnkGuiDisplayObject* object) {
+    for (u32 i = 0; i < list.count; ++i)
+        if (list.data[i] == object)
+            return &list.data[i];
+    return list.end();
+}
+
+// Takes the slot out of the list, moving the later ones down; the end is left alone.
+static inline void Erase(UnkGuiObjects& list, UnkGuiDisplayObject** slot) {
+    u32 index = slot - list.data;
+    if (index < list.count) {
+        __builtin_memcpy(slot, slot + 1, (list.count - index - 1) * sizeof(*slot));
+        --list.count;
+    }
 }
 
 static inline bool Contains(base::global::CRntVector<UnkGuiDisplayObject*>* v, UnkGuiDisplayObject* p) {
@@ -121,14 +133,19 @@ static inline bool Contains(base::global::CRntVector<UnkGuiDisplayObject*>* v, U
     return false;
 }
 
+// Reports the referenced objects that still exist and drops the references.
+static inline void ReportQueued(UnkGuiRootObjects* self) {
+    for (UnkWeakRef_71011b51c4* it = self->reported.data; it != self->reported.data + self->reported.count; ++it) {
+        if (it->ptr && it->ptr->target)
+            fn_71011b57c4(reinterpret_cast<UnkGuiRoot*>(self), it->ptr->target);
+    }
+    self->reported.Clear();
+}
+
 // The root's per-frame update: takes in the objects added since the last one, sorts the list,
 // updates each object and drops the ones that are done (not +0x188, not +0x184, and not shown or
 // neither fn_71011ceac0 nor fn_71011ceb34 holds), then reports the referenced objects.
-// NON_MATCHING(minor): register allocation (&objects is formed after the sort instead of before it,
-// so the removal loop's registers shift by one), and the two searches of the removal loop end on
-// `<` instead of `!=` with their blocks laid out differently; the same loads, stores and calls.
-void fn_71011b51c4(UnkGuiRoot* root, f32 dt) {
-    UnkGuiRootObjects* self = reinterpret_cast<UnkGuiRootObjects*>(root);
+void fn_71011b51c4(UnkGuiRootObjects* self, f32 dt) {
     self->updating = true;
     UnkGuiObjectList done;
     done.count = 0;
@@ -136,8 +153,6 @@ void fn_71011b51c4(UnkGuiRoot* root, f32 dt) {
         self->objects.PushBack(*it);
     self->added.count = 0;
     fn_71011bc0b0(self->objects.data, self->objects.data + self->objects.count);
-    // No code: keeps the later accesses from sharing one address register with the loop above.
-    asm("" : "+r"(self));
     s32 n = self->objects.count;
     for (s32 i = 0; i < n; ++i) {
         UnkGuiDisplayObject* obj = ObjectAt(&self->objects, i);
@@ -152,22 +167,22 @@ void fn_71011b51c4(UnkGuiRoot* root, f32 dt) {
     self->updating = false;
     for (UnkGuiDisplayObject** it = done.begin(); it != done.end(); ++it) {
         UnkGuiDisplayObject* obj = *it;
-        u32 i = 0;
-        for (; i < self->added.count; ++i)
-            if (self->added.data[i] == obj)
+        UnkGuiObjects& added = self->added;
+        u64 index = added.count;
+        for (u64 i = 0; i < added.count; ++i) {
+            if (added.data[i] == obj) {
+                index = i;
                 break;
-        if (i < self->added.count)
-            self->added.EraseAt(i);
+            }
+        }
+        if (index != added.count)
+            Erase(added, &added.data[index]);
         else
-            self->objects.EraseAt(IndexOf(&self->objects, obj));
+            Erase(self->objects, Find(self->objects, obj));
         reinterpret_cast<GUI::CDisplayObject*>(obj)->queued_for_update = false;
     }
     done.count = 0;
-    for (UnkWeakRef_71011b51c4* it = self->reported.data; it != self->reported.data + self->reported.count; ++it) {
-        if (it->ptr && it->ptr->target)
-            fn_71011b57c4(reinterpret_cast<UnkGuiRoot*>(self), it->ptr->target);
-    }
-    self->reported.Clear();
+    ReportQueued(self);
 }
 
 // The two weak references the root keeps: the focused object (+0x230) and the container the

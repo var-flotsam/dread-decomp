@@ -1,6 +1,8 @@
+// build-flags: debug-info
 // UnkTU2523 (the CEntity unit): whether an entity is in view. Asks the render manager (fn_7100219588)
 // about the entity's position (mode 0) or the points of its box (other modes: how many must pass).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/Vector3.h"
 #include "game/CBillboardComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkCollider.h"
@@ -8,41 +10,32 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2689.h"
 #include "game/UnkTU315.h"
+#include "game/UnkVec2.h"
+#include "game/UnkXformNode.h"
 #include "types.h"
+
+using base::math::Vector3;
 
 struct UnkActor;
 
-struct UnkSize_d7bea0 {
-    f32 width, height;
-};
-
 struct UnkEntity_d7bea0 {
-    u8 unk_0x0[0x44];
-    f32 x;
-    u8 unk_0x48[0xc];
-    f32 y;
-    u8 unk_0x58[0xc];
-    f32 z;
-    u8 unk_0x68[0x1a0];
-    UnkPlayerMovementCache* movement;
-    u8 unk_0x210[0x18];
-    void* model_updater;
-    u8 unk_0x230[0x158];
-    UnkSize_d7bea0 size;
-    u8 unk_0x390[0x4];
-    f32 center_y;  // added to y
+    u8 pad_0x0[0x38];
+    Transform transform;  // 0x38
+    u8 pad_0x94[0x208 - 0x94];
+    UnkPlayerMovementCache* movement;  // 0x208
+    u8 pad_0x210[0x18];
+    void* model_updater;  // 0x228
+    u8 pad_0x230[0x158];
+    UnkVec2 size;  // 0x388
+    f32 field_0x390;
+    f32 center_y;  // 0x394, added to y
 };
 static_assert(__builtin_offsetof(UnkEntity_d7bea0, center_y) == 0x394, "UnkEntity_d7bea0 layout");
 
-struct alignas(16) UnkPoint_d7bea0 {
-    f32 x, y, z;
-};
-
-static inline bool InView(const UnkPoint_d7bea0& p) {
+static inline bool InView(const Vector3& p) {
     return IsPositionOnScreen(g_unk_7101d47300, &p, 0, 0);
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_7100d7bea0(UnkActor* owner, u32 mode) {
     UnkEntity_d7bea0* self = reinterpret_cast<UnkEntity_d7bea0*>(owner);
     if (self->model_updater && fn_7101173964(self->model_updater))
@@ -50,99 +43,62 @@ bool fn_7100d7bea0(UnkActor* owner, u32 mode) {
     if (void* found = fn_7100d7c214(reinterpret_cast<char*>(self)))
         return fn_7100729978(found);
     if (mode == 0) {
-        UnkPoint_d7bea0 pos;
-        pos.x = self->x;
-        pos.y = self->y;
-        pos.z = self->z;
-        return InView(pos);
+        UnkRenderManager* manager = g_unk_7101d47300;
+        Vector3 pos = self->transform.GetTranslation();
+        return IsPositionOnScreen(manager, &pos, 0, 0);
     }
-
-    UnkPoint_d7bea0 center = {self->x, self->y + self->center_y, self->z};
-    UnkSize_d7bea0 size = self->size;
+    Vector3 center = self->transform.GetTranslation();
+    center.y += self->center_y;
+    UnkVec2 size = self->size;
     if (self->movement && fn_71010d7aac(self->movement)) {
         UnkCollider* rect = static_cast<UnkCollider*>(fn_71010d7aac(self->movement));
         if (rect->dirty)
             rect->UpdateBounds();
-        center.y = (rect->minY + rect->maxY) * 0.5f;
-        center.x = (rect->minX + rect->maxX) * 0.5f;
-        size.width = rect->maxX - rect->minX;
-        size.height = rect->maxY - rect->minY;
-        center.z = 0.0f;
+        center = Vector3((rect->minX + rect->maxX) * 0.5f, (rect->minY + rect->maxY) * 0.5f, 0.0f);
+        size = UnkVec2(rect->maxX - rect->minX, rect->maxY - rect->minY);
     }
-
     if (mode == 3) {
         // The middles of the four sides: any three must be in view.
-        f32 half_h = size.height * 0.5f;
-        f32 half_w = size.width * 0.5f;
-        UnkPoint_d7bea0 top = center;
-        top.y += half_h;
-        UnkPoint_d7bea0 bottom = center;
-        bottom.y -= half_h;
-        UnkPoint_d7bea0 left = center;
-        left.x -= half_w;
-        UnkPoint_d7bea0 right = center;
-        right.x += half_w;
+        f32 half_h = size.y * 0.5f;
+        f32 half_w = size.x * 0.5f;
+        Vector3 top(center.x, center.y + half_h, center.z);
+        Vector3 bottom(center.x, center.y - half_h, center.z);
+        Vector3 left(center.x - half_w, center.y, center.z);
+        Vector3 right(center.x + half_w, center.y, center.z);
         bool t = InView(top);
         bool b = InView(bottom);
         bool l = InView(left);
         bool r = InView(right);
         return (t && b && l) || (t && b && r) || (t && l && r) || (b && l && r);
-    }
-
-    // The four corners: 1, any; 2, all; 4, one at the bottom and one at the top; 5, both at the
-    // bottom or both at the top.
-    f32 half_w = size.width * 0.5f;
-    f32 half_h = size.height * 0.5f;
-    UnkPoint_d7bea0 top_right = center;
-    top_right.x += half_w;
-    top_right.y += half_h;
-    UnkPoint_d7bea0 top_left = center;
-    top_left.x -= half_w;
-    top_left.y += half_h;
-    UnkPoint_d7bea0 bottom_right = center;
-    bottom_right.x += half_w;
-    bottom_right.y -= half_h;
-    UnkPoint_d7bea0 bottom_left = center;
-    bottom_left.x -= half_w;
-    bottom_left.y -= half_h;
-    // Mode 1 stops at the first corner in view; an unknown mode is never in view.
-    bool known = true;
-    bool result;  // unset in the original for an unknown mode (not read then)
-    do {
+    } else {
+        // The four corners: 1, any; 2, all; 4, one at the bottom and one at the top; 5, both at the
+        // bottom or both at the top.
+        f32 half_w = size.x * 0.5f;
+        f32 half_h = size.y * 0.5f;
+        Vector3 top_right(center.x + half_w, center.y + half_h, center.z);
+        Vector3 top_left(center.x - half_w, center.y + half_h, center.z);
+        Vector3 bottom_right(center.x + half_w, center.y - half_h, center.z);
+        Vector3 bottom_left(center.x - half_w, center.y - half_h, center.z);
         bool bl = InView(bottom_left);
-        if (mode == 1 && bl) {
-            result = true;
-            break;
-        }
+        if (mode == 1 && bl)
+            return true;
         bool br = InView(bottom_right);
-        if (mode == 1 && br) {
-            result = true;
-            break;
-        }
+        if (mode == 1 && br)
+            return true;
         bool tr = InView(top_right);
-        if (mode == 1 && tr) {
-            result = true;
-            break;
-        }
+        if (mode == 1 && tr)
+            return true;
         bool tl = InView(top_left);
-        if (mode == 1 && tl) {
-            result = true;
-            break;
-        }
+        if (mode == 1 && tl)
+            return true;
         switch (mode) {
         case 4:
-            result = (bl || br) && (tr || tl);
-            break;
+            return (bl || br) && (tr || tl);
         case 2:
-            result = bl && br && tr && tl;
-            break;
+            return bl && br && tr && tl;
         case 5:
-            result = (bl && br) || (tr && tl);
-            break;
-        default:
-            known = false;
-            break;
+            return (bl && br) || (tr && tl);
         }
-    } while (false);
-    return known && result;
+    }
+    return false;
 }

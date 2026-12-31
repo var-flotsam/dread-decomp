@@ -20,8 +20,10 @@ struct UnkStaticIds19And1 {
 ARRAY_DTOR(71007fd8b0, UnkStaticIds19And1, 1, g_unk_7172721508)
 ARRAY_DTOR(7100536450, UnkStaticId, 3, g_unk_71726e2308)
 
-// NON_MATCHING(minor): the two pools' registers differ and the original is 40 bytes longer.
-void fn_7100c9cb50() { base::DestroyArray<UnkStaticIdPath, 3, g_unk_7172795f50>(); }
+void fn_7100c9cb50() {
+    for (int i = 3; i-- > 0;)
+        g_unk_7172795f50[i].~UnkStaticIdPath();
+}
 
 // Two string ids 0x20 apart in a 0x30-byte record.
 struct UnkStaticIdPair30 {

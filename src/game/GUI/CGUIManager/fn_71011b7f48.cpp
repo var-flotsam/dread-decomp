@@ -112,11 +112,11 @@ UnkLabelVec2 fn_71011b800c(UnkGuiRoot* root, s32 frame, const UnkLabelVec2* size
 
 // A point from 0..1 to the frame's -1..1 space (y through the frame's +0x3c and +0x40), moved by half a
 // pixel through +0x24 and +0x28.
-// NON_MATCHING(minor): the original stores the intermediate point before loading
-// the frame's scales; Clang keeps it in registers. The behaviour is the same.
 UnkLabelVec2 fn_71011b7ec0(s32 key, const UnkLabelVec2* v) {
-    UnkGuiFrame* f = FindFrameOrNull(Frames(g_unk_717271e8f8), key);
-    UnkLabelVec2 result(v->x + v->x - 1.0f, f->field_0x40 - 1.0f + f->field_0x3c * v->y);
+    UnkGuiFrame* f = fn_71011b7a4c(g_unk_717271e8f8, key);
+    const f32 offset_y = f->field_0x40;
+    const f32 scale_y = f->field_0x3c;
+    UnkLabelVec2 result(v->x + v->x - 1.0f, offset_y - 1.0f + scale_y * v->y);
     result = UnkLabelVec2(f->field_0x28 * (result.x * f->field_0x24 + 0.5f), f->field_0x28 * (result.y * f->field_0x24 + 0.5f));
     return result;
 }

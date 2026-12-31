@@ -184,16 +184,16 @@ void fn_7100f98128(UnkEnvironmentFade* self, UnkVector4D to, f32 time) {
     UnkFadeLayout* s = L(self);
     FadeColor(s, 3, &s->c3, &to, time);
 }
-void fn_7100f9873c(f32 time, UnkEnvironmentFade* self, const UnkVector4D* to) {
+void fn_7100f9873c(UnkEnvironmentFade* self, const UnkVector4D* to, f32 time) {
     UnkFadeLayout* s = L(self);
     FadeColor(s, 13, &s->c13, to, time);
 }
-void fn_7100f98884(f32 time, UnkEnvironmentFade* self, const UnkVector4D* to) {
+void fn_7100f98884(UnkEnvironmentFade* self, const UnkVector4D* to, f32 time) {
     UnkFadeLayout* s = L(self);
     FadeColor(s, 18, &s->c18, to, time);
 }
 
-void fn_7100f991b4(f32 a, f32 b, f32 c, f32 time, UnkEnvironmentFade* self) {
+void fn_7100f991b4(UnkEnvironmentFade* self, f32 a, f32 b, f32 c, f32 time) {
     UnkFadeLayout* s = L(self);
     s->flag_0x344 = true;
     s->Start(28, time);
