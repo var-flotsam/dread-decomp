@@ -167,7 +167,7 @@ address,size,name,name_source,subsystem,status
 0x710030c154,108,fn_710030c154,unknown,game?,O
 0x710030c1c0,384,fn_710030c1c0,unknown,game?,O
 0x710030c340,700,fn_710030c340,unknown,game?,O
-0x710030c5fc,428,fn_710030c5fc,unknown,game?,m
+0x710030c5fc,428,fn_710030c5fc,unknown,game?,O
 0x710030c7a8,1860,fn_710030c7a8,unknown,game?,O
 0x710030ceec,4,fn_710030ceec,unknown,game?,O
 0x710030cef0,48,fn_710030cef0,unknown,game?,O
@@ -192,7 +192,7 @@ address,size,name,name_source,subsystem,status
 0x7100311fe4,460,fn_7100311fe4,unknown,game?,m
 0x71003121b0,2648,fn_71003121b0,unknown,game?,O
 0x7100312c08,716,fn_7100312c08,unknown,game?,O
-0x7100312ed4,416,fn_7100312ed4,unknown,game?,M
+0x7100312ed4,416,fn_7100312ed4,unknown,game?,O
 0x7100313074,448,fn_7100313074,unknown,game?,m
 0x7100313234,1136,fn_7100313234,unknown,game?,O
 0x71003136a4,796,fn_71003136a4,unknown,game?,O
@@ -242,10 +242,10 @@ address,size,name,name_source,subsystem,status
 0x7100314d94,48,fn_7100314d94,unknown,game?,O
 0x7100314dc4,144,fn_7100314dc4,unknown,game?,O
 0x7100314e54,352,fn_7100314e54,unknown,game?,O
-0x7100314fb4,220,fn_7100314fb4,unknown,game?,m
+0x7100314fb4,220,fn_7100314fb4,unknown,game?,O
 0x7100315090,4,operator.delete,symbol,game?,O
 0x7100315094,252,fn_7100315094,unknown,game?,O
-0x7100315190,220,fn_7100315190,unknown,game?,m
+0x7100315190,220,fn_7100315190,unknown,game?,O
 0x710031526c,1004,fn_710031526c,unknown,game?,O
 0x7100315658,960,fn_7100315658,unknown,game?,O
 0x7100315a18,1532,fn_7100315a18,unknown,game?,m
@@ -739,11 +739,11 @@ address,size,name,name_source,subsystem,status
 0x7100336b44,8,CAbilitySonar::CTunableAbilitySonar::refl_CopyAssign,reflection,game,O
 0x7100336b4c,8,CAbilitySonar::CTunableAbilitySonar::refl_MoveAssign,reflection,game,O
 0x7100336b54,328,fn_7100336b54,unknown,game?,O
-0x7100336ca0,2564,fn_7100336ca0,unknown,game?,m
-0x71003376b0,964,fn_71003376b0,unknown,game?,m
-0x7100337a80,764,fn_7100337a80,unknown,game?,m
-0x7100337d80,996,fn_7100337d80,unknown,game?,m
-0x7100338170,880,fn_7100338170,unknown,game?,m
+0x7100336ca0,2564,fn_7100336ca0,unknown,game?,O
+0x71003376b0,964,fn_71003376b0,unknown,game?,O
+0x7100337a80,764,fn_7100337a80,unknown,game?,O
+0x7100337d80,996,fn_7100337d80,unknown,game?,O
+0x7100338170,880,fn_7100338170,unknown,game?,O
 0x71003384e0,308,fn_71003384e0,unknown,game?,O
 0x7100338620,2224,fn_7100338620,unknown,game?,O
 0x7100338ed0,652,fn_7100338ed0,unknown,game?,O

@@ -4,12 +4,12 @@
 // state 1 (when forced or allowed) or 2, and can write the new state to the blackboard section of
 // the current scenario.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/StateMachine.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/CScenario.h"
+#include "game/UnkDoorStateMachine_l8d0250.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU1376.h"
@@ -21,52 +21,22 @@
 
 using base::global::CStrId;
 
-// The states are only 4-aligned after the count.
-typedef base::State* __attribute__((aligned(4))) UnkStatePtr;
-
-// A state machine whose state change can be held back (field_0xa8).
-struct UnkStateMachine_CDoorLifeComponent {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20(base::State* previous, base::State* next);  // after entering
-    virtual void vf_0x28(base::State* current, base::State* next);   // after leaving
-
-    u64 field_0x8;
-    base::State* current;
-    base::State* previous;
-    u32 count;
-    UnkStatePtr states[16];
-    s32 pending;
-    bool field_0xa8;
-};
-
-static inline base::State* FindState(UnkStateMachine_CDoorLifeComponent* self, s32 id) {
-    for (UnkStatePtr *p = self->states, *e = p + self->count; p != e; ++p) {
-        if ((*p)->id == id)
-            return *p;
-    }
-    return nullptr;
-}
-
-// Asks for the state `id`: unless changes are held back, the state with that id (if any and not the
+// Asks for the state `id`: unless the machine is busy, the state with that id (if any and not the
 // current one) is entered at once and the request cleared.
-static inline void RequestState(UnkStateMachine_CDoorLifeComponent* self, s32 id) {
+static inline void RequestState(UnkDoorStateMachine_l8d0250* self, s32 id) {
     self->pending = id;
-    if (self->field_0xa8)
+    if (self->busy)
         return;
-    base::State* current = self->current;
+    UnkDoorState_l8d0250* current = self->current;
     if (!current || current->id != id) {
-        if (base::State* next = FindState(self, id)) {
+        if (UnkDoorState_l8d0250* next = base::FindState(self->states, id)) {
             if (current) {
-                current->OnLeave(id);
+                current->vf_0x18(id);
                 self->vf_0x28(self->current, next);
             }
-            base::State* prev = self->current;
+            self->previous = self->current;
             self->current = next;
-            self->previous = prev;
-            next->OnEnter(prev ? prev->id : 0x7fffffff);
+            next->vf_0x10(self->previous ? self->previous->id : 0x7fffffff);
             self->vf_0x20(self->previous, next);
         }
     }
@@ -77,7 +47,7 @@ struct UnkDoorLife {
     u8 pad_0x0[0x40c];
     s32 field_0x40c;  // the state written to the blackboard
     u8 pad_0x410[0x10];
-    UnkStateMachine_CDoorLifeComponent field_0x420;
+    UnkDoorStateMachine_l8d0250 machine;  // 0x420
     u8 pad_0x4d0[0x154];
     f32 field_0x624;
     u8 pad_0x628[0x48];
@@ -115,11 +85,11 @@ static inline void SetSectionValue(CBlackboard* blackboard, const CStrId& sectio
     }
 }
 
-// The named value of the component whose name is `key` (one past the last when there is none).
-static inline UnkUsableValue_b48* FindValue(UnkDoorLife* self, base::global::StringPoolEntry* key) {
+// The named value of the component whose name is the property's (one past the last when there is none).
+static inline UnkUsableValue_b48* FindValue(UnkDoorLife* self, const UnkProperty& property) {
     u64 i = 0;
     for (; i < self->count; ++i) {
-        if (self->keys[i] == key)
+        if (self->keys[i] == property.name.data)
             break;
     }
     return &self->values[i];
@@ -129,39 +99,39 @@ static inline UnkUsableValue_b48* FindValue(UnkDoorLife* self, base::global::Str
 // field_0x6ac is set) or 2; in state 3 a running timer (field_0x624) is cancelled and false
 // returned. With `notify`, the state 3 is stored in the blackboard section of the current scenario
 // under "NextState". A non-empty `id` is added to the list at +0xa18 first.
-// NON_MATCHING(minor): block layout and register allocation: the original places the notify part
-// right after the state checks and the two state switches at the end, sharing their entering code;
-// ours keeps two copies, folds the previous state to null when there was no current one, and
-// post-increments the pointer of the state search.
-bool fn_71008d586c(UnkDoorLife* self, bool force, bool notify, const CStrId* id) {
+bool fn_71008d586c(UnkDoorLock* door, bool force, bool notify, CStrId* id) {
+    UnkDoorLife* self = reinterpret_cast<UnkDoorLife*>(door);
     if (id->data != &g_string_pool->empty)
-        fn_710002fd10(&self->field_0xa18, const_cast<CStrId*>(id));
-    if (base::State* current = self->field_0x420.current) {
-        switch (current->id) {
-        case 1:
-            if (force || IsPlayerOutsideDoorBounds(self))
-                RequestState(&self->field_0x420, 3);
-            else
-                self->field_0x6ac = true;
-            break;
-        case 2:
-            RequestState(&self->field_0x420, 3);
-            break;
-        case 3:
-            if (self->field_0x624 > 0.0f) {
-                self->field_0x624 = -1.0f;
-                self->field_0x6ae = false;
+        fn_710002fd10(&self->field_0xa18, id);
+    UnkDoorState_l8d0250* current = self->machine.current;
+    if (!current || current->id != 3) {
+        if (current) {
+            switch (current->id) {
+            case 1:
+                if (force || IsPlayerOutsideDoorBounds(self))
+                    RequestState(&self->machine, 3);
+                else
+                    self->field_0x6ac = true;
+                break;
+            case 2:
+                RequestState(&self->machine, 3);
+                break;
             }
-            return false;
         }
+        if (notify) {
+            UnkGameManager* gm = g_unk_7101d47310;
+            CBlackboard* blackboard = &gm->field_0x968;
+            self->field_0x40c = 3;
+            CStrId section = fn_71011a2fbc(gm->field_0x608);
+            UnkUsableValue_b48* value = FindValue(self, g_unk_7172731160);
+            SetSectionValue(blackboard, section, &value->name,
+                            reinterpret_cast<const base::reflection::CType*>(&base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object), &self->field_0x40c);
+        }
+        return true;
     }
-    if (notify) {
-        UnkGameManager* gm = g_unk_7101d47310;
-        self->field_0x40c = 3;
-        CStrId section = fn_71011a2fbc(gm->field_0x608);
-        UnkUsableValue_b48* value = FindValue(self, g_unk_7172731160.name.data);
-        SetSectionValue(&gm->field_0x968, section, &value->name,
-                        reinterpret_cast<const base::reflection::CType*>(&base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object), &self->field_0x40c);
+    if (self->field_0x624 > 0.0f) {
+        self->field_0x624 = -1.0f;
+        self->field_0x6ae = false;
     }
-    return true;
+    return false;
 }

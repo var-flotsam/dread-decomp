@@ -162,6 +162,7 @@ struct CRntVector {
     explicit CRntVector(u32 flags) : flags(flags) {}
     // With the allocation flags and the growth step.
     CRntVector(u32 flags, u32 step) : step(step), flags(flags) {}
+    CRntVector(u32 flags, u32 step, bool grow_on_access) : step(step), grow_on_access(grow_on_access), flags(flags) {}
     // Empty, with another vector's settings and allocator: how a copy starts before it reserves, where the
     // reserve is out of line (the file-path ids' copies, fn_7100018450; src/base/UnkResRegistry.cpp).
     struct SettingsOf {};

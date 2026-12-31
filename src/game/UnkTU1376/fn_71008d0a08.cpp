@@ -33,36 +33,36 @@ static inline bool NameContains(const CStrId* id, const CStrId* part) {
 }
 
 // The flag calls take the name's key by address.
-static inline void SetFlag(UnkFlagTarget* target, const CStrId* id) {
+inline void SetFlag_l8d0a08(UnkFlagTarget* target, const CStrId* id) {
     const u64 key = id->data->Key();
     fn_7101172764(target, reinterpret_cast<const char*>(&key));
 }
 
-static inline void ClearFlag(UnkFlagTarget* target, const CStrId* id) {
-    u64 key = id->data->Key();
+inline void ClearFlag_l8d0a08(UnkFlagTarget* target, const CStrId* id) {
+    const u64 key = id->data->Key();
     fn_7101172780(target, reinterpret_cast<const char*>(&key));
 }
 
 // Sets or clears every listed flag whose name contains `name`; whether any was set.
 static inline bool SetContaining(UnkFlagTarget* target, const CStrId* name, bool set) {
-    bool any = false;
+    constexpr u8 kAnySet = 1;
+    u8 result = 0;
     for (u32 i = 0; i < fn_71011735a0(target); ++i) {
         const CStrId* id = fn_7101173584(target, i);
         fn_7101173584(target, i);
         if (!NameContains(id, name))
             continue;
         if (set) {
-            SetFlag(target, id);
-            any = true;
+            SetFlag_l8d0a08(target, id);
+            result |= kAnySet;
         } else {
-            ClearFlag(target, id);
+            ClearFlag_l8d0a08(target, id);
         }
     }
-    return any;
+    return result & kAnySet;
 }
 
 // Typed as game/UnkTU1376.h declares it for the door's callers: the name comes as an untyped pointer.
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_71008d0a08(UnkDoorShieldLife6_ovb0001* component, const void* id, bool set, bool exact) {
     UnkFlagComponent_l8d0a08* self = reinterpret_cast<UnkFlagComponent_l8d0a08*>(component);
     const CStrId* name = static_cast<const CStrId*>(id);
@@ -71,9 +71,10 @@ bool fn_71008d0a08(UnkDoorShieldLife6_ovb0001* component, const void* id, bool s
         return false;
     if (!exact)
         return SetContaining(target, name, set);
-    if (set)
-        SetFlag(target, name);
-    else
-        ClearFlag(target, name);
-    return set;
+    if (set) {
+        SetFlag_l8d0a08(target, name);
+        return true;
+    }
+    ClearFlag_l8d0a08(target, name);
+    return false;
 }

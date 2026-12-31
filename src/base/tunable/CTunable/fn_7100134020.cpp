@@ -3,12 +3,6 @@
 // pooled string ids and a string with 0x100 bytes of its own storage; its move assignment
 // (fn_7100133054) and destructor (fn_7100133be4) are out of line. The comparator is internal,
 // so the helpers take no comparator argument.
-//
-// None match yet. The original reuses the second id's pointer, read for the comparison, when a
-// swap moves that entry; ours reads it again. That needs the alias analysis to know the swap's
-// temporary isn't the entry, which it does only for pointer arguments (our iterators arrive as
-// integers), and sorting raw pointers instead pairs stores the original keeps apart. Same
-// behaviour.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 #include <cstring>
@@ -18,25 +12,9 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
-struct UnkStrData_7100134020 {
-    u8 pad_0x0[0x10];
-    const char* str;
-    u8 pad_0x18[0x2c];
-    s32 field_0x44;
-};
-
-// A pooled string id: moving it leaves the pool's empty string behind, and reading it bumps the
-// data's use count.
-struct UnkStr_7100134020 {
-    UnkStrData_7100134020* data;
-
-    UnkStr_7100134020(UnkStr_7100134020&& o) : data(o.data) {
-        o.data = (UnkStrData_7100134020*)&g_string_pool->empty;
-    }
-    const char* CStr() const {
-        ++data->field_0x44;
-        return data->str ? data->str : "";
-    }
+// A pooled string id that is moved by taking its string: the other is left with the pool's empty one.
+struct UnkStr_7100134020 : base::global::StrIdBase {
+    UnkStr_7100134020(UnkStr_7100134020&& o) : StrIdBase(o) { o.data = &g_string_pool->empty; }
 };
 
 using UnkString100_7100134020 = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
@@ -48,15 +26,15 @@ struct UnkEntry_7100134020 {
     UnkString100_7100134020 field_0x18;
 
     UnkEntry_7100134020(UnkEntry_7100134020&&) = default;
-    UnkEntry_7100134020& operator=(UnkEntry_7100134020&& o);  // fn_7100133054
-    ~UnkEntry_7100134020();                                    // fn_7100133be4
+    UnkEntry_7100134020& operator=(UnkEntry_7100134020&& o) asm("fn_7100133054");
+    ~UnkEntry_7100134020();  // fn_7100133be4
 };
 
 namespace {
 
 struct UnkCmp_7100134020 {
     bool operator()(const UnkEntry_7100134020& a, const UnkEntry_7100134020& b) const {
-        return strcmp(a.name.CStr(), b.name.CStr()) < 0;
+        return strcmp(a.name.Text(), b.name.Text()) < 0;
     }
 };
 
@@ -79,24 +57,14 @@ asm(".globl fn_7100134eb0\n.set fn_7100134eb0, _ZNSt3__17__sort4IRN12_GLOBAL__N_
 asm(".globl fn_71001351b0\n.set fn_71001351b0, _ZNSt3__17__sort5IRN12_GLOBAL__N_117UnkCmp_7100134020E7UnkIterI19UnkEntry_7100134020EEEjT0_S7_S7_S7_S7_T_");
 asm(".globl fn_7100135580\n.set fn_7100135580, _ZNSt3__127__insertion_sort_incompleteIRN12_GLOBAL__N_117UnkCmp_7100134020E7UnkIterI19UnkEntry_7100134020EEEbT0_S7_T_");
 extern "C" {
-// NON_MATCHING(minor): a swap reads the compared id's pointer again, see the note at the top
-// of the file. Same behaviour.
 void fn_7100134020()
     ;
-// NON_MATCHING(minor): a swap reads the compared id's pointer again, see the note at the top
-// of the file. Same behaviour.
 void fn_7100134a60()
     ;
-// NON_MATCHING(minor): a swap reads the compared id's pointer again, see the note at the top
-// of the file. Same behaviour.
 void fn_7100134eb0()
     ;
-// NON_MATCHING(minor): a swap reads the compared id's pointer again, see the note at the top
-// of the file. Same behaviour.
 void fn_71001351b0()
     ;
-// NON_MATCHING(minor): a swap reads the compared id's pointer again, see the note at the top
-// of the file. Same behaviour.
 void fn_7100135580()
     ;
 }
