@@ -1,8 +1,8 @@
 // build-flags: debug-info
 // CScorpiusPoisonousSpitAttack's unit (tools/tu_map.py unit 1021): spits a poison projectile. Loads the
 // projectile's actor definition, places it at the owner's spit node (else the owner's position), and gives
-// its movement component a direction 45 degrees up, facing the owner's way, and the launch speed that
-// reaches the target (or the player).
+// its movement component a direction 45 degrees up, facing the owner's way, and the gravity that
+// brings it to the aim at the speed of its data (fSpeed).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
@@ -57,7 +57,7 @@ struct alignas(8) UnkSpitDefType_l68af10 {
 
 struct UnkSpitCharClass_l68af10 : ReflectedObject {
     u8 pad_0x8[0xcc];
-    f32 field_0xd4;
+    f32 speed;  // 0xd4, fSpeed of CCharClassWeaponMovement
 };
 
 struct UnkSpitMovement_l68af10 {
@@ -67,14 +67,14 @@ struct UnkSpitMovement_l68af10 {
     u8 pad_0x18[0x28];
     base::math::Vector3 direction;  // 0x40
     u8 pad_0x4c[0xbc];
-    f32 speed;  // 0x108
+    f32 gravity;  // 0x108, as fn_7100ac4184 reads it
 
     void vf_0x290(UnkActor* owner) {
         reinterpret_cast<void (*)(UnkSpitMovement_l68af10*, UnkActor*)>(vtable[0x290 / 8])(this, owner);
     }
     void vf_0x2c0() { reinterpret_cast<void (*)(UnkSpitMovement_l68af10*)>(vtable[0x2c0 / 8])(this); }
 };
-static_assert(__builtin_offsetof(UnkSpitMovement_l68af10, speed) == 0x108, "layout");
+static_assert(__builtin_offsetof(UnkSpitMovement_l68af10, gravity) == 0x108, "layout");
 
 struct UnkSpitAttack_l68af10 {
     void* vtable;
@@ -131,7 +131,7 @@ void fn_710068af10(UnkSpitAttack_l68af10* self) {
     movement->direction = direction;
     movement->vf_0x290(self->owner);
 
-    // The speed that lands it on the target at 45 degrees.
+    // The gravity that lands it on the target at 45 degrees and this speed.
     UnkActor* target = fn_7100d7c990(self->owner);
     UnkActorPosition aim = fn_7100d7b7a8(target);
     if (target && target->field_0x208 && fn_71009e6434(static_cast<UnkHelper*>(target->field_0x208))) {
@@ -146,8 +146,8 @@ void fn_710068af10(UnkSpitAttack_l68af10* self) {
     f32 dx = aim.x - position.x;
     f32 dy = aim.y - position.y;
     f32 rise = dy - fabsf(dx);
-    f32 gravity = charClass->field_0xd4;
-    f32 speed = rise * (gravity * (gravity * -2.0f) * cos45 * cos45) / Square_l68af10(dx);
-    movement->speed = speed <= 100.0f ? 100.0f : (!(speed >= 7500.0f) ? speed : 7500.0f);
+    f32 speed = charClass->speed;
+    f32 gravity = rise * (speed * (speed * -2.0f) * cos45 * cos45) / Square_l68af10(dx);
+    movement->gravity = gravity <= 100.0f ? 100.0f : (!(gravity >= 7500.0f) ? gravity : 7500.0f);
     movement->vf_0x2c0();
 }

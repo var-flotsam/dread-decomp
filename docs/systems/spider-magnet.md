@@ -7,8 +7,7 @@ out of their names.
 
 Three functions hold most of the state: `fn_71009a9cdc` enters it (`Enter_l9a9cdc.cpp`), `fn_71009aaa98` updates it
 (`Update_l9aaa98.cpp`), and `fn_71009ab50c` is the movement step, which reads the stick and calls the functions of
-"Move" (`StepOnSurface_l9ab50c.cpp`). A row is marked by the functions it names. One function that a row needs isn't
-proved: `fn_71009ab3e8`, which moves the edge with its entity.
+"Move" (`StepOnSurface_l9ab50c.cpp`). A row is marked by the functions it names.
 
 ## In short
 
@@ -115,8 +114,9 @@ turn. The same limits hold for going on when an action ends (`fn_71009aea30`, `A
   `src/game/CCharacterMovement/CCharacterMovement_Advance_l978c24.cpp`), which entering has zeroed, and is put back on
   the edge (`fn_71009a768c`). **Proven**.
   The climb uses the play rates below. `fMagnetCeilingRun` and the stealth variants also default to 1.0.
-- **On a moving surface** the edge is moved with its entity on every step (**unresolved**: `fn_71009ab3e8` is in
-  `src/` but doesn't match yet).
+- **On a moving surface** both ends of the edge are moved, before every step, by as much as the entity's position has
+  changed in x and y since the last one. This follows a shift only: if the entity turns, this code doesn't turn the edge
+  (**proven**: `fn_71009ab3e8`, `fn_71009ab3e8.cpp`).
 - **Aiming:** the angles to the two ends of the part she can hold are worked out as limits (**proven**:
   `fn_71009ac780`, `SurfaceAngles_l9ac780.cpp`), but `bAnalogAimLimitAngles`, which turns them on, is false by
   default.
