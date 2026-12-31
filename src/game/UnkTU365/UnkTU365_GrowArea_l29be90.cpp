@@ -11,10 +11,13 @@ using base::global::CRntVector;
 
 using UnkCellIds_l29be90 = CRntVector<u16>;
 
+struct UnkNavLink_l29c4c0;
+
 struct UnkNavArea_l29c4c0 {
     u32 field_0x0;
-    UnkCellIds_l29be90 cells;  // 0x8
-    u8 pad_0x30[0x30];
+    CRntVector<u16> cells;                 // 0x8
+    CRntVector<UnkNavLink_l29c4c0> links;  // 0x30
+    u8 pad_0x58[0x8];
 };
 static_assert(sizeof(UnkNavArea_l29c4c0) == 0x60, "UnkNavArea_l29c4c0 layout");
 
@@ -36,7 +39,7 @@ UnkElem_l29c39c* fn_710029c39c(CRntVector<UnkElem_l29c39c>* self, u32 index);
 void fn_710029c4c0(UnkNoArg, UnkNavArea_l29c4c0* a, u16 a_cell, u8 a_side, UnkNavArea_l29c4c0* b, u16 b_cell,
                    u8 b_side);
 
-bool fn_71002b00b4(UnkNavMeshCell* cell, UnkNavMesh* mesh, bool flag);
+bool fn_71002b00b4(UnkNavMeshCell* cell, UnkNavMesh* mesh, u32 flags);
 
 // The far side of a cell's edge, as this pass reads it.
 struct UnkEdgeView_l29be90 {
@@ -46,7 +49,7 @@ struct UnkEdgeView_l29be90 {
 };
 
 // The index of `id` among the `count` ids, or `count` when it is not there.
-static inline u64 IndexOf_l29be90(const u16* ids, u32 count, const u16& id) {
+inline u64 IndexOf_l29be90(u32 count, const u16* ids, const u16& id) {
     if (count == 0)
         return 0;
     for (u64 i = 0; i < count; ++i)
@@ -56,7 +59,7 @@ static inline u64 IndexOf_l29be90(const u16* ids, u32 count, const u16& id) {
 }
 
 static inline bool Has_l29be90(const UnkCellIds_l29be90& ids, u16 id) {
-    return ids.count != 0 && IndexOf_l29be90(ids.data, ids.count, id) != ids.count;
+    return ids.count != 0 && IndexOf_l29be90(ids.count, ids.data, id) != ids.count;
 }
 
 // The index of the area that holds `cell`, or -1.
@@ -71,20 +74,36 @@ static inline s32 AreaOf_l29be90(const UnkNavAreas_l29be90& areas, u16 cell) {
     return -1;
 }
 
-static inline void AppendAt_l29be90(UnkCellIds_l29be90& ids, u64 index, const u16& value) {
-    u32 n = ids.count;
+// Puts `id` in at `index`, the end of the list. A list that cannot grow hangs, as in the original.
+static inline void Append_l29be90(UnkCellIds_l29be90& ids, u64 index, const u16& id) {
+    u32 count = ids.count;
     u32 capacity = ids.capacity;
     u32 new_capacity = capacity;
-    if (capacity <= n && ids.step != 0)
-        new_capacity = (n / ids.step + 1) * ids.step;
-    if ((s32)n >= (s32)new_capacity)
+    if (capacity <= count && ids.step != 0)
+        new_capacity = ids.GrownCapacity(count);
+    if ((s32)count >= (s32)new_capacity)
         for (;;) {
         }
     if (capacity < new_capacity) {
-ids.Reserve(new_capacity);
-index = ids.count;
+        ids.Reserve(new_capacity);
+        index = ids.count;
     }
-    ids.data[index] = value;
+    ids.data[index] = id;
+    ++ids.count;
+}
+
+// Puts `id` in at `index`, moving the later ones up.
+inline void Insert_l29be90(UnkCellIds_l29be90& ids, u32 index, const u16& id) {
+    if (ids.count == index) {
+        Append_l29be90(ids, index, id);
+        return;
+    }
+    u32 capacity = ids.capacity;
+    if (capacity <= ids.count && ids.step != 0)
+        capacity = ids.GrownCapacity(ids.count);
+    ids.Reserve(capacity);
+    __builtin_memmove(&ids.data[index + 1], &ids.data[index], (ids.count - index) * sizeof(u16));
+    ids.data[index] = id;
     ++ids.count;
 }
 
@@ -100,10 +119,10 @@ static inline UnkNavArea_l29c4c0* AreaAt_l29be90(UnkNavAreas_l29be90* areas, u32
         fn_710029c39c(reinterpret_cast<CRntVector<UnkElem_l29c39c>*>(areas), index));
 }
 
-void fn_710029be90(UnkNoArg, UnkNavMesh* mesh, u16 start, UnkNavArea_l29c4c0* area, UnkNavAreas_l29be90* areas,
-                   UnkCellGroups_l29be90* groups) {
+void fn_710029be90(void* self, UnkNavMesh* mesh, u16 start, UnkNavArea_l29c4c0* area,
+                   CRntVector<UnkNavArea_l29c4c0>* areas, CRntVector<UnkCellGroup_l29be90>* groups) {
     UnkCellIds_l29be90 open(0xf);
-    open.PushBackCopy(start);
+    Insert_l29be90(open, 0, start);
     u32 i = 0;
     while (i < open.count) {
         u16 id = open[i];
@@ -116,25 +135,24 @@ void fn_710029be90(UnkNoArg, UnkNavMesh* mesh, u16 start, UnkNavArea_l29c4c0* ar
             if (next_id == 0xffff)
                 continue;
             s32 other = AreaOf_l29be90(*areas, next_id);
-            if (other != -1) {
+            if (other == -1) {
+                UnkNavMeshCell* next = fn_710027a33c(mesh, next_id);
+                if (fn_71002b00b4(cell, mesh, 1) != fn_71002b00b4(next, mesh, 1))
+                    continue;
+                if (groups->count != 0 &&
+                    GroupOf_l29be90(*groups, *cell->Id()) != GroupOf_l29be90(*groups, *next->Id()))
+                    continue;
+                u64 index = IndexOf_l29be90(area->cells.count, area->cells.data, edge->cell);
+                if (index == area->cells.count) {
+                    Append_l29be90(area->cells, index, edge->cell);
+                    u64 open_index = IndexOf_l29be90(open.count, open.data, edge->cell);
+                    if (open_index == open.count)
+                        Append_l29be90(open, open_index, edge->cell);
+                }
+            } else {
                 UnkNavArea_l29c4c0* met = AreaAt_l29be90(areas, other);
                 fn_710029c4c0(UnkNoArg(), area, id, side, met, edge->cell, edge->side);
-                continue;
             }
-            UnkNavMeshCell* next = fn_710027a33c(mesh, next_id);
-            if (fn_71002b00b4(cell, mesh, true) != fn_71002b00b4(next, mesh, true))
-                continue;
-            if (groups->count != 0 && GroupOf_l29be90(*groups, *cell->Id()) != GroupOf_l29be90(*groups, *next->Id()))
-                continue;
-            u64 at = IndexOf_l29be90(area->cells.data, area->cells.count, edge->cell);
-if (at != area->cells.count)
-continue;
-AppendAt_l29be90(area->cells, at, edge->cell);
-
-            u64 found = IndexOf_l29be90(open.data, open.count, edge->cell);
-if (found == open.count)
-AppendAt_l29be90(open, found, edge->cell);
-
         }
         ++i;
     }

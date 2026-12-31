@@ -28,63 +28,6 @@ using base::global::CStrId;
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// ---- fn_7100289128 ----
-using base::math::CVector2D;
-using base::math::CVector3D;
-
-struct UnkPolygon_b0228 {
-    CVector3D* points;  // 0x0
-    u32 count;  // 0x8
-};
-
-struct UnkEdgeCursor_b0228 {
-    UnkPolygon_b0228* first;  // 0x0
-    u32 first_index;          // 0x8
-    u8 pad_0xc[4];
-    UnkPolygon_b0228* second;  // 0x10
-    u32 second_index;          // 0x18
-    CVector2D first_fallback;  // 0x1c
-    CVector2D second_fallback;  // 0x24
-};
-
-// Two words copied one by one, as the original does.
-struct UnkPoint2_b0228 {
-    u32 x_bits, y_bits;
-    UnkPoint2_b0228() = default;
-    UnkPoint2_b0228(const CVector2D* v) {
-        const u32* w = reinterpret_cast<const u32*>(v);
-        x_bits = w[0];
-        y_bits = w[1];
-    }
-    operator const CVector2D&() const { return *reinterpret_cast<const CVector2D*>(this); }
-};
-
-static inline void EdgeOf(UnkSegment2D* seg, UnkPolygon_b0228* poly, u32 index) {
-    CVector3D* start = &poly->points[index];
-    CVector3D* next = poly->count - 1 == index ? poly->points : &poly->points[index + 1];
-    new (seg) UnkSegment2D(*reinterpret_cast<CVector2D*>(start), *reinterpret_cast<CVector2D*>(next));
-}
-
-UnkSegment2D fn_7100289128(UnkEdgeCursor_b0228* self) {
-    UnkSegment2D seg;
-    const CVector2D* src;
-    if (self->first) {
-        EdgeOf(&seg, self->first, self->first_index);
-        src = &seg.end;
-    } else {
-        src = &self->first_fallback;
-    }
-    UnkPoint2_b0228 a(src);
-    if (self->second) {
-        EdgeOf(&seg, self->second, self->second_index);
-        src = &seg.end;
-    } else {
-        src = &self->second_fallback;
-    }
-    UnkPoint2_b0228 b(src);
-    return UnkSegment2D(a, b);
-}
-
 // ---- fn_71002a6488 ----
 using base::global::CStrId;
 

@@ -2,15 +2,21 @@
 // the key (id and kind) it is reached through, adding the key to an existing link or a new link.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkIdKindKey.h"
+#include "base/UnkNoArg.h"
 #include "base/global/CRntVector.h"
 #include "types.h"
 
 using base::global::CRntVector;
 
+struct UnkNavLink_l29c4c0;
+
 struct UnkNavArea_l29c4c0 {
-    u8 pad_0x0[0x30];
-    CRntVector<struct UnkNavLink_l29c4c0> links;  // 0x30
+    u32 field_0x0;
+    CRntVector<u16> cells;                 // 0x8
+    CRntVector<UnkNavLink_l29c4c0> links;  // 0x30
+    u8 pad_0x58[0x8];
 };
+static_assert(sizeof(UnkNavArea_l29c4c0) == 0x60, "UnkNavArea_l29c4c0 layout");
 
 // Another area and the keys this one reaches it through.
 struct UnkNavLink_l29c4c0 {
@@ -55,7 +61,7 @@ inline void AddKey_l29c4c0(CRntVector<UnkIdKindKey>& keys, const UnkIdKindKey& k
     ++keys.count;
 }
 
-void fn_710029c4c0(void* self, UnkNavArea_l29c4c0* a, u16 a_id, u8 a_kind, UnkNavArea_l29c4c0* b, u16 b_id,
+void fn_710029c4c0(UnkNoArg, UnkNavArea_l29c4c0* a, u16 a_id, u8 a_kind, UnkNavArea_l29c4c0* b, u16 b_id,
                    u8 b_kind) {
     if (a == b)
         return;

@@ -14,6 +14,7 @@
 #include "game/UnkTU1501.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU811.h"
+#include "game/UnkTracker.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -81,11 +82,6 @@ struct UnkReach_l549bcc {
     UnkReachVtable_l549bcc* vtable;
 };
 
-struct UnkTrackerView_l549bcc {
-    u8 pad_0x0[0x30];
-    UnkReach_l549bcc* reach;  // 0x30
-};
-
 struct UnkTargetHolder_l549bcc {
     u8 pad_0x0[0x10];
     UnkActor* actor;  // 0x10
@@ -142,6 +138,7 @@ inline CVector3D Position_l549bcc(const UnkActor* actor) {
     return CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 
+// CLEANUP(steering): comparison: can_act > 0 keeps the flag's second test before the loop
 bool fn_7100549bcc(UnkEmmyAI_l549bcc* self) {
     UnkRequest_l549bcc* request = &self->request;
     if (request->active && request->id != -1 && request->slot != 0xff) {
@@ -166,15 +163,16 @@ bool fn_7100549bcc(UnkEmmyAI_l549bcc* self) {
         if (hang->group && hang->group->link)
             can_act = !IsBreakableTile_l549bcc(hang->group->link->object);
     }
-    if (can_act) {
+    bool result = can_act != 0;
+    if (can_act > 0) {
         for (CGameLink<void>& link : self->links) {
             void* source = Resolve_l549bcc(link);
             if (!source)
                 continue;
-            auto* tracker = reinterpret_cast<UnkTrackerView_l549bcc*>(fn_710028aca8(source));
+            UnkTracker* tracker = fn_710028aca8(source);
             if (!tracker)
                 continue;
-            UnkReach_l549bcc* reach = tracker->reach;
+            auto* reach = reinterpret_cast<UnkReach_l549bcc*>(tracker->field_0x30);
             if (!reach)
                 continue;
             CVector2D point;
@@ -183,10 +181,10 @@ bool fn_7100549bcc(UnkEmmyAI_l549bcc* self) {
                 fn_710007b430(&point, &position);
             }
             if (reach->vtable->vf_0x50(reach, &point)) {
-                can_act = 0;
+                result = false;
                 break;
             }
         }
     }
-    return can_act != 0;
+    return result;
 }

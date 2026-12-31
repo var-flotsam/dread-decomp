@@ -353,8 +353,10 @@ struct UnkKeyList_l292e20;
 void fn_7100292e20(UnkNoArg, UnkKeyList_l292e20* out);
 void fn_710029ccec(UnkNoArg, UnkMesh_l29e710* mesh, UnkZones_l29e710* zones, UnkKeys_l29e710* keys);
 bool fn_71002b00b4(UnkNavMeshCell* cell, UnkNavMesh* mesh, u32 flags);
-void fn_710029be90(void* self, UnkMesh_l29e710* mesh, u16 cell, UnkRegion_l29e710* region, UnkRegions_l29e710* regions,
-                   UnkZones_l29e710* zones);
+struct UnkNavArea_l29c4c0;
+struct UnkCellGroup_l29be90;
+void fn_710029be90(void* self, UnkNavMesh* mesh, u16 start, UnkNavArea_l29c4c0* area,
+                   CRntVector<UnkNavArea_l29c4c0>* areas, CRntVector<UnkCellGroup_l29be90>* groups);
 UnkNavMeshItem* fn_7100279dd4(base::global::CRntVector<UnkNavMeshItem>* self, u32 index);
 UnkNavRecord_l2a07a4* fn_71002a07a4(CRntVector<UnkNavRecord_l2a07a4>* self, u32 index);
 UnkKeyCtor_b0228* fn_71002a0a00(CRntVector<UnkKeyCtor_b0228>* self, u32 index);
@@ -569,7 +571,9 @@ void fn_710029e710(UnkNavGenerator_ovb0229* self, UnkNavMesh* nav_mesh) {
         region->index = regions.count - 1;
         region->cells.PushBack(id);
         region->flag = fn_71002b00b4(Cell(mesh, id), reinterpret_cast<UnkNavMesh*>(mesh), 1);
-        fn_710029be90(self, mesh, id, region, &regions, &zones);
+        fn_710029be90(self, AsMesh(mesh), id, reinterpret_cast<UnkNavArea_l29c4c0*>(region),
+                      reinterpret_cast<CRntVector<UnkNavArea_l29c4c0>*>(&regions),
+                      reinterpret_cast<CRntVector<UnkCellGroup_l29be90>*>(&zones));
     }
 
     if (regions.count == 0) {

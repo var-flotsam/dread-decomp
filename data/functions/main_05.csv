@@ -880,7 +880,7 @@ address,size,name,name_source,subsystem,status
 0x71005485ec,4568,fn_71005485ec,unknown,engine/reflection?,O
 0x71005497c4,564,fn_71005497c4,unknown,unknown,O
 0x71005499f8,468,fn_71005499f8,unknown,unknown,O
-0x7100549bcc,764,fn_7100549bcc,unknown,unknown,U
+0x7100549bcc,764,fn_7100549bcc,unknown,unknown,O
 0x7100549ec8,16,fn_7100549ec8,unknown,ai/behaviortree?,O
 0x7100549ed8,1012,fn_7100549ed8,unknown,unknown,O
 0x710054a2cc,220,fn_710054a2cc,unknown,game/components?,O
