@@ -5,10 +5,11 @@ How Corpius fights in 2.1.0. The code calls it **Scorpius**. The marks (**proven
 folder are in `src/game/CScorpiusAIComponent/`, and `CScorpiusAIComponent_` is left out of their names. An attack's
 files are in `src/game/<its class>/`; "L68", "L69" and so on are `src/lifted/lifted_068.cpp`, `lifted_069.cpp`.
 
-Six functions aren't proved, and what rests on them is marked unresolved. Three are drafts, in `drafts/game/`:
+The original review left six functions unresolved. The three drafts in `drafts/game/` were
 `fn_7100693a3c` (a stage's cutscene has ended), `fn_7100688810` (update of the moving gas), `fn_710068af10` (the spit's
-launch). Three are in `src/` but don't match yet: `fn_71006927ec` (start of the component), `fn_7100696984` (which head
-movement is playing), `fn_7100697834` (where the reach of an attack is measured from).
+launch). The three unmatched functions in `src/` were `fn_71006927ec` (start of the component), `fn_7100696984` (which head
+movement is playing) and `fn_7100697834` (where the reach of an attack is measured from). The start function now
+matches. Its initial weak-point count is checked below.
 
 An action, collider or landmark named here is a string of the code (its static initialisers, L68 and L69) or hashes to
 the number there (CRC-64, `StringCrc64`, `src/base/global/fn_7100001570.cpp`).
@@ -60,7 +61,7 @@ All **proven** by the reflection (`data/reflection_types.csv`). What an attack l
 |---|---|---|
 | Every update asks for the next stage. It starts if its preset exists and life is at or below the maximum less the preset's value. That value is `fLife`, or the tunable the preset names if `fLife` is negative; at 0 or less it never starts this way. Which value each stage has is data (unresolved) | proven | `fn_7101103aa8`, `src/game/UnkTU2702/UnkTU2702_Update_l103aa8.cpp`; `fn_71010ffa3c`; `fn_7100576a90`, `src/lifted/lifted_057.cpp` |
 | Stage 1 also ends when the weak point's count is used up and the boss isn't in a grab | proven | `fn_7100696f04`, `OnDamage_l696f04.cpp` |
-| The start stage is 0; `iInitialStage` 1 or 2 forces another | unresolved (not matched) | `fn_71006927ec`, `fn_71006927ec.cpp` |
+| The start stage is 0; `iInitialStage` 1 or 2 forces another | unresolved | `fn_71006927ec`, `fn_71006927ec.cpp` |
 | Entering `STAGE_2` or `STAGE_3` hands the stage's cutscene to the game's manager. Only if it isn't taken, the code goes on at once: title, and camouflage on (`STAGE_2`) or off (`STAGE_3`). After a cutscene the camouflage does the same (draft `fn_7100693a3c`: unresolved) | proven | `fn_7100693150`, `fn_7100693150.cpp` |
 | After the title both are moved to `LM_ScorpiusAfterCutscene` and `...Samus`; in stage 2 then to `LM_ScorpiusAfterDeactivateOCCutscene` and `...Samus`, with `maskregen-tail`, and `LE_ScorpiusMagnetLeft` and `Right` become breakable | proven | `fn_71006943c0`, `Cutscene_l6943c0.cpp` |
 
@@ -147,7 +148,7 @@ All **proven**, in `fn_7100696f04`, `OnDamage_l696f04.cpp`, in this order:
 | another part, 140 or nearer to the weak point's middle | as `weakpoint` |
 | another part, farther | damage times `fDamageMultiplayerInPhase2`, and refused |
 
-- **The count** starts at `fLifeScorpiusTail` (**unresolved**, not matched: `fn_71006927ec`) and is set to
+- **The count** starts at `fLifeScorpiusTail` (**proven** by `fn_71006927ec`) and is set to
   `fLifeScorpiusTailPhase3` when the tail defence starts (**proven**: `fn_7100697ce0`).
 - **At 0 or less**, outside a grab, the weak point is broken (+0x14cc0, `fn_7100696b48`, `Timeline_b59.cpp`), and stage
   1 becomes stage 2. It stays broken until the tail defence starts (**proven**: `fn_7100697ce0`).
@@ -165,7 +166,7 @@ type is `EForceOpticCamouflageMode`: every frame, `fn_710069554c` calls the firs
 |---|---|---|---|
 | on | entering `STAGE_2`, with no cutscene | proven | `fn_7100693150` |
 | on again | in stage 2, when an attack other than the two defences starts, or the mask is hit outside a grab, if the limit below is met. For a hit also: it doesn't come with the flag +0x28, any Corpius attack running has `CCharClassAttackCanBeAbortedTrack` (the moving gas must also be farther than `fDistanceToStopMoving` + 400 from its end), and the moving gas isn't running, or smash | proven | `fn_7100697ce0`; `fn_7100696f04`; `fn_71006869e8`, `src/clones/clones_02.cpp`; `fn_7100688d1c`, L68 |
-| off | at the start (unresolved: `fn_71006927ec` isn't matched); entering `STAGE_3`, with no cutscene; when `maskbreak_turn` ends on the track `Tail` during `CCharClassScorpiusRegeneratingMaskTrack`, but only if `maskregen-tail_taillayer` could then be started on that track | proven | `fn_7100693150`; `fn_710068d050`, `CScorpiusRegereratingMaskAction_Event_l68d050.cpp` |
+| off | at the start (unresolved, `fn_71006927ec`); entering `STAGE_3`, with no cutscene; when `maskbreak_turn` ends on the track `Tail` during `CCharClassScorpiusRegeneratingMaskTrack`, but only if `maskregen-tail_taillayer` could then be started on that track | proven | `fn_7100693150`; `fn_710068d050`, `CScorpiusRegereratingMaskAction_Event_l68d050.cpp` |
 
 **The limit** is on the boss's life left (`fCurrentLife`), by how often the tail defence has started (**proven**, in
 both functions). After 1: 1900 or less, or 750 or less if the last grab did more than 250 damage. After 2: only with 400
@@ -211,19 +212,20 @@ The **defaults** come from `src/reflection/`. To check an *observed (data)* valu
 (`.btunda`) from your own copy of 2.1.0. Under `Life` for the life component or `Scorpius` for AI and gas,
 find the tunable class in the first column and read the named field.
 
-The life lookup (`fn_71008bbc24`, `CCharClassLifeComponent`) applies no difficulty adjustment to Corpius's body.
+The actor's `sLife` names the field that `fn_71008bbc24` looks up in `CCharClassLifeComponent`. This lookup
+applies no difficulty adjustment to `fLifeScorpius`. Whether Corpius selects this field is **unresolved** in code.
 Damage to the player scales separately (`fn_7101166c6c`, `CPlayerLifeComponent`). Effective HP, weapon damage
 and gameplay timings were not measured.
 
 | From | Field, default and any observation |
 |---|---|
-| `CCharClassLifeComponent::CTunableCharClassLifeComponent` | `fLifeScorpius` defaults to 4000 HP. Base life *observed (data)* in 2.1.0 is 3800 HP (`fn_71008bbc24`). |
-| `CTunableCharClassLifeComponent` | `fLifeScorpiusTailPhase3` defaults to 400 damage points. The reset value *observed (data)* in 2.1.0 is 600 damage points. `fn_7100697ce0` resets the weak-point counter when tail defence starts. Its initial value remains unresolved. |
+| `CCharClassLifeComponent::CTunableCharClassLifeComponent` | `fLifeScorpius` defaults to 4000 HP. The configured value *observed (data)* in 2.1.0 is 3800 HP. This alone cannot establish the boss's starting HP. |
+| `CTunableCharClassLifeComponent` | `fLifeScorpiusTailPhase3` defaults to 400 damage points. The reset value *observed (data)* in 2.1.0 is 600 damage points. `fn_7100697ce0` resets the weak-point counter when tail defence starts. At startup `fn_71006927ec` reads the separate `fLifeScorpiusTail` field (default 600 damage points). |
 | `CTunableCharClassLifeComponent` | `fLifeScorpiusSpit` 100, `fLifeScorpiusStage1` 1000, `fLifeScorpiusTail` 600 |
 | `CCharClassAttackComponent::CTunableCharClassAttackComponent`, `fDamageScorpius...` | `DefensiveSpikeBallPrick`, `DragSpikeBall`, `PoisonousGas`, `PoisonousSpit`, `TailSmash`, `Whiplash` 50, `SpikeBallPrick` 100 |
 | `CTunableCharClassScorpiusAIComponent` | `fStartRegenerationWallDistance` defaults to 850 game units. The threshold *observed (data)* in 2.1.0 is 550 game units. `fn_710068d3b8` checks whether the distance to the end of the path is at or below it before the regeneration turn. |
-| `CTunableCharClassScorpiusAIComponent` | `fDamageToChangeHeadPos` defaults to 200 damage points. The threshold *observed (data)* in 2.1.0 is 75 damage points. `fn_7100696f04` accumulates accepted mask damage and `fn_7100696570` checks it as one condition for moving the head. |
-| `CTunableCharClassScorpiusAIComponent` | `fDamageMultiplayerInPhase2` defaults to 0.5×. The multiplier *observed (data)* in 2.1.0 is also 0.5×. For a qualifying phase 2 hit on another part too far from the weak point, `fn_7100696f04` scales the damage request and then refuses the hit. The multiplier alone cannot tell us how much HP is lost. |
+| `CTunableCharClassScorpiusAIComponent` | `fDamageToChangeHeadPos` defaults to 200 damage points. The threshold *observed (data)* in 2.1.0 is 75 damage points. Once the weapon check passes, `fn_7100696f04` adds mask damage to the count. The base class can still refuse the hit afterwards. `fn_7100696570` checks the count as one condition for moving the head. |
+| `CTunableCharClassScorpiusAIComponent` | `fDamageMultiplayerInPhase2` defaults to 0.5×. The multiplier *observed (data)* in 2.1.0 is also 0.5×. In any stage after stage 0 while Corpius is camouflaged, `fn_7100696f04` scales the damage request if the hit is on neither the mask nor the weak point and is more than 140 game units from the weak point's centre. It then refuses the hit. The multiplier alone does not establish HP loss. |
 | `CTunableCharClassScorpiusAIComponent` | `iInitialStage` 0, `fFrontMaxDistance` and `fBackMaxDistance` 1000, `iForceOpticCamouflageDisabledMode` 0 |
 | the same; no reader found | `fMaskLife` 1000, `fHeadPosInterpolationSpeed` 2, `fHeadPosChangeMinTime` 1.5, `fHeadPosChangeMaxTime` 3, `fRegenerationTime` 6, `fChaseMinDistance` 1200, `fChaseMaxDistance` 1400, `fTailDamageToActivateCamouflage` 300 |
 | `CCharClassScorpiusAIComponent` | `fTailMinTimeToChange` 3, `fTailMaxTimeToChange` 5, `fTailHeightInterpolationSpeed` 0.5, `fRegenTailMaxAnimSpeed` 5, `fTimeRegenTailSlowMovement` 1.7, `fTimeRegenTailFastMovement` 0.8, `fHeadMinSpeed` 0.8, `fHeadMaxSpeed` 1.2, each factor of `oGrabDamageSourceFactor` 1 |
