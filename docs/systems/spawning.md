@@ -7,8 +7,8 @@ game units, times are seconds. "2704" is `src/game/UnkTU2704/`, with `UnkTU2704_
 `src/game/CSpawnGroupComponent/`, with `CSpawnGroupComponent_` left out; "Holders" is `Holders_ovb0065.cpp` there;
 "L111" and so on are `src/lifted/lifted_111.cpp`. [`rooms.md`](rooms.md) has the layers and groups of a room.
 
-`fn_7100deba8c`, which finds an actor by name, isn't proved. Where a row needs an actor found by its name, the
-finding itself is unresolved.
+`fn_7100deba8c`, which finds an actor by name, and `fn_7100a166d4`, the Caterzilla's own test, aren't proved. Where a
+row needs an actor found by its name, the finding itself is unresolved.
 
 ## In short
 
@@ -219,12 +219,53 @@ the actors of all the group's points and enables one (**proven**: `fn_7100e15cec
 - a point is switched as saved; with nothing saved it stays as the room's file has it (`fn_710112688c`, 2704
   `LoadEnabled_l12688c.cpp`). Its count isn't saved.
 
+## The kinds
+
+What each changes against the plain point or group; its own fields with their **defaults**, the rest **proven** unless
+marked. "L0a1" is `src/lifted/lifted_0a1.cpp`; the others are in `src/game/<class>/`.
+
+| Class | Own fields | What it changes | Function |
+|---|---|---|---|
+| `CAutsharpSpawnPointComponent` | `eSpawnDir` `Both`, `wpSpawnShape` | after the tests: the player is in `wpSpawnShape` (**without one the game reads a null pointer**), on the side `eSpawnDir` asks for by twice the player's +0x37c and 50, without optic camouflage, `fn_7101053a7c` is false (what it means: unresolved), and the point is **on** screen. So it needs `bAllowSpawnInFrustum`: without it no spawn can pass | `fn_7100a141e8` |
+| `CAutsniperSpawnPointComponent` | `eSpawnDir` `Clockwise` | nothing. Reader of the field: unresolved | - |
+| `CCaterzillaSpawnPointComponent` | `eSpawnDir` `Front`, `eSpawnOrder` `InFrustrum`, `NumCaterzillas` 5, `bInOutSpawnPoint` false, `fTimeToGenerateNextWave` 10, `wpSpawnPointLinked`, `fTimeToRespawnAllCaterzillas` 30, `aHomeLandmarks` | waves. Two linked points take turns, and a death makes both waves smaller until all have to come back; a point without a link keeps its number. Its test, and with it that only one comes at a time: unresolved | `fn_7100a16300`, `fn_7100a16554`, `fn_7100a16abc`; `fn_7100a166d4` |
+| `CChozoZombieXSpawnPointComponent` | none | no test. It builds models on the ground under it as it starts; with no ground, ending reads a null pointer | `fn_7100a180e4`, `fn_7100a18e98` |
+| `CEmmySpawnPointComponent` | none; the function `AddPatrolShape` | nothing | - |
+| `CGobblerSpawnPointComponent` | `wpDoor`, `wpWeb` | after the spawn the web is switched on; when the Gobbler goes, its point is switched off | `fn_7100a1a57c`, L0a1; `fn_710058252c` |
+| `CRockDiverSpawnPointComponent` | `fTimeToSpawn` 5 | the player must be in `wpAreaOfInterest` and not too near (the distance is data), or have been and still be in `wpAreaOfInterestEnd`; no optic camouflage. **Without `wpAreaOfInterest` never.** `fTimeToSpawn` is the wait after one has died, not before the first and not after one taken away | `fn_7100a1b2e4`; `fn_7100a1b580`, L0a1 |
+| `CSabotoruSpawnPointComponent` | `wpDoor`, `wpHomeLandmark`, `bRightSideDoor` false | no test; after the spawn it works the door's shield. Its AI reads `wpDoor` without a test for null | `fn_7100a1c3c8`, L0a1; `fn_71006786ec` |
+| `CSlidleSpawnPointComponent` | `eDespawnDir` `ByDot` | **isn't a spawn point**: its base is `CComponent` | `src/reflection/CSlidleSpawnPointComponent.cpp` |
+| `CSlowNailongSpawnPointComponent` | none | nothing | - |
+| `CBossSpawnGroupComponent` | `sBossBattleLabel` | "all are dead" also needs as many deaths as points, exactly; deaths are counted only with `bAutomanaged` | `fn_7100a10f88` |
+| `CSwifterSpawnGroupComponent` | `eDirection` `Right`, `eMode` `Surface`, `fTimeToSpawn` 5 | moves its points to the nodes of its actor's model and switches them off; the event `CCharClassSwifterSpawnGroupSpawnEvent` switches one on. A wave ends when 3 live at once; the next comes `fTimeToSpawn` after the last of them is gone, **never if that is 0 or less**. With limits that let fewer than 3 live it doesn't end | `fn_7100a128f0`; `fn_7100a13064`, `fn_7100a13280`, L0a1; `CSwifterSpawnGroupComponent_Step_ovb0114.cpp` |
+| `CMassiveCaterzillaSpawnGroupComponent` | `iNumCaterzillas` 5, `fTimeToSpawn` 5, `fTimeToSpawnAfterDespawn` 1 | after `iNumCaterzillas` nothing until all are gone. No reader of the two times was found: unresolved | `fn_7100a11734`, `fn_7100a11764`, `fn_7100a117a4`, L0a1 |
+
+## What a new enemy in a new room needs
+
+Every "why" is **proven** by the function named, except where a row says so.
+
+| What | Why the code needs it | Without it |
+|---|---|---|
+| the actors of group, points and area in the room's `LogicEntityGroup` | only its actors are brought in (`fn_71011a32d8`) | they exist, but stay inactive |
+| each point in `vectSpawnPoints` of one group | the group asks its points (`fn_710111b31c`) | no group spawns it; only the script or the game's code can |
+| `sCharClass`, registered with `AddSpawneableCharClassInFINAL` by a script | test 3 (`fn_710112a3bc`) | never spawns, no message; only the four texts of test 3 do without |
+| the class loaded: see `sCharclassGroupId` in `rooms.md` | the factory looks the definition up (`fn_710119438c`) | no actor; with `EnableSpawnGroup` on a generator a null pointer is read |
+| the group on: `bAutoenabled`, a script, or the saved state; and its component enabled in the definition | `fn_710111b31c`; `fn_7100232d4c` | nothing spawns; or once only, and it isn't taken away |
+| an area: a logic shape on the group's actor, or `sLogicCollisionShapeID` | `fn_7101119fec` | the player is always inside: all comes at once, and goes only with the room |
+| `bAllowSpawnInFrustum` on points the player sees on entering | test 11; a plain group asks once | that point stays empty until the player comes in again |
+| for a generator, `fGenerateEvery` **and** `iMaxSimultaneous` above 0 | the timer (`fn_710111abb8`) | without the second only `iInitToGenerate` ever comes; without the first all points that pass spawn at every update, without end if no limit is set |
+| `iMaxToGenerate`, to make an enemy stay dead; `bAutomanaged`, to keep that when loading, with an area the player isn't in as the room is first switched on | `fn_710111f610`; `fn_7101119768` | it is back when the player comes in again |
+| colliders: nothing under or around the point is asked, except by `bCheckCollisions` for the player and enemies | `fn_710112a558` | an actor can come inside a wall |
+| a floor within 500 below the point, for a class with `bInPathMode`; else a point at the right height, or `bSpawnOnFloor` | `fn_710112b0c0` | it stays in the air where the point is |
+| the navigation mesh: **the plain point asks nothing of it** | neither its tests nor the placing read it, or the point's `wpNavigableShape` | what the enemy's own AI needs belongs to the page on the mesh |
+| not inside `LS_EmmyZone`, unless it may be missing while an E.M.M.I. is active | test 4 (`fn_7100daa560`) | refused while one is |
+
 ## Unresolved
 
 - Finding an actor by name (`fn_7100deba8c`): which actors a script reaches in rooms that are off, and the refusal of a
   name that exists.
 - When the reader of `.brfld` makes an actor, and whether it writes defaults for fields the file leaves out.
-- Which classes the game's own scripts register.
+- The Caterzilla's test (`fn_7100a166d4`, a draft), and which classes the game's own scripts register.
 - Readers of `bStartEnabled`, `sStartAnimation`, `sOnEntityDamaged` and `fDropAmmoProb`; the hit's flag at +0x30.
 - How many classes can be registered: `AddSpawneableCharClassInFINAL` adds without a test
   (`src/game/lua_bind/lua_bind_door_ovb0087.cpp`).
