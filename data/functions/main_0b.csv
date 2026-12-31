@@ -2147,7 +2147,7 @@ address,size,name,name_source,subsystem,status
 0x7100b71f0c,380,CScene3D_DescribeSetter_ManualZoomSpeed,inferred,gui?,O
 0x7100b72088,380,CScene3D_DescribeSetter_PitchInterpSpeed,inferred,gui?,O
 0x7100b72204,380,CScene3D_DescribeSetter_DepthInterpSpeed,inferred,gui?,O
-0x7100b72380,292,fn_7100b72380,unknown,gui?,M
+0x7100b72380,292,fn_7100b72380,unknown,gui?,O
 0x7100b724a4,484,fn_7100b724a4,unknown,gui?,O
 0x7100b72688,180,fn_7100b72688,unknown,gui?,O
 0x7100b7273c,100,fn_7100b7273c,unknown,gui?,O

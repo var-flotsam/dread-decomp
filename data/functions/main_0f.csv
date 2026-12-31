@@ -19,7 +19,7 @@ address,size,name,name_source,subsystem,status
 0x7100f02528,152,fn_7100f02528,unknown,unknown,O
 0x7100f025c0,152,fn_7100f025c0,unknown,unknown,O
 0x7100f02660,224,fn_7100f02660,unknown,unknown,O
-0x7100f02740,1348,fn_7100f02740,unknown,game?,m
+0x7100f02740,1348,fn_7100f02740,unknown,game?,O
 0x7100f02c84,340,fn_7100f02c84,unknown,unknown,O
 0x7100f02dd8,120,fn_7100f02dd8,unknown,unknown,O
 0x7100f02e50,488,fn_7100f02e50,unknown,unknown,O
@@ -4514,7 +4514,7 @@ address,size,name,name_source,subsystem,status
 0x7100faba64,764,fn_7100faba64,unknown,unknown,O
 0x7100fabd60,960,fn_7100fabd60,unknown,engine/reflection?,O
 0x7100fac120,436,fn_7100fac120,unknown,unknown,O
-0x7100fac2d4,1348,fn_7100fac2d4,unknown,game/world?,m
+0x7100fac2d4,1348,fn_7100fac2d4,unknown,game/world?,O
 0x7100fac818,12,fn_7100fac818,unknown,game/components?,O
 0x7100fac824,476,fn_7100fac824,unknown,unknown,O
 0x7100faca00,132,fn_7100faca00,unknown,unknown,O
@@ -4684,7 +4684,7 @@ address,size,name,name_source,subsystem,status
 0x7100fb1ae4,12,fn_7100fb1ae4,unknown,engine/reflection?,O
 0x7100fb1af0,204,fn_7100fb1af0,unknown,engine/reflection?,O
 0x7100fb1bbc,184,fn_7100fb1bbc,unknown,engine/reflection?,O
-0x7100fb1c80,3336,fn_7100fb1c80,unknown,engine/reflection?,m
+0x7100fb1c80,3336,fn_7100fb1c80,unknown,engine/reflection?,O
 0x7100fb2988,2284,fn_7100fb2988,unknown,engine/reflection?,O
 0x7100fb3274,372,CSubareaSetup::refl_InitClass,reflection,game,O
 0x7100fb33e8,380,fn_7100fb33e8,unknown,engine/reflection?,O
@@ -5087,7 +5087,7 @@ address,size,name,name_source,subsystem,status
 0x7100fc9e58,664,fn_7100fc9e58,unknown,audio?,O
 0x7100fca0f0,848,fn_7100fca0f0,unknown,audio?,O
 0x7100fca440,60,fn_7100fca440,unknown,audio?,O
-0x7100fca47c,212,fn_7100fca47c,unknown,audio?,M
+0x7100fca47c,212,fn_7100fca47c,unknown,audio?,O
 0x7100fca550,892,fn_7100fca550,unknown,audio?,O
 0x7100fca8cc,784,fn_7100fca8cc,unknown,audio?,O
 0x7100fcabdc,252,fn_7100fcabdc,unknown,audio?,O

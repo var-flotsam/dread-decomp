@@ -345,7 +345,7 @@ address,size,name,name_source,subsystem,status
 0x7100a0f964,556,fn_7100a0f964,unknown,game/components?,O
 0x7100a0fb90,72,fn_7100a0fb90,unknown,game/components?,O
 0x7100a0fbd8,236,fn_7100a0fbd8,unknown,game/components?,O
-0x7100a0fcc4,128,fn_7100a0fcc4,unknown,game/components?,M
+0x7100a0fcc4,128,fn_7100a0fcc4,unknown,game/components?,O
 0x7100a0fd44,28,CDemolitionBlockSonarTargetComponent::refl_GetDynamicClass,reflection,game/components,O
 0x7100a0fd60,132,fn_7100a0fd60,unknown,game/components?,O
 0x7100a0fde4,8,CDemolitionBlockSonarTargetComponent::refl_Equals,reflection,game/components,O
@@ -3619,7 +3619,7 @@ address,size,name,name_source,subsystem,status
 0x7100a920f0,820,fn_7100a920f0,unknown,unknown,U
 0x7100a92424,380,fn_7100a92424,unknown,unknown,O
 0x7100a925a0,364,fn_7100a925a0,unknown,unknown,O
-0x7100a9270c,296,fn_7100a9270c,unknown,unknown,m
+0x7100a9270c,296,fn_7100a9270c,unknown,unknown,O
 0x7100a92834,144,fn_7100a92834,unknown,game/components?,O
 0x7100a928c4,40,CThermalDeviceComponent_GetUseEndAction,inferred,game/components?,O
 0x7100a928ec,576,fn_7100a928ec,unknown,unknown,O
@@ -4288,7 +4288,7 @@ address,size,name,name_source,subsystem,status
 0x7100ab13c8,624,fn_7100ab13c8,unknown,game?,O
 0x7100ab1638,468,fn_7100ab1638,unknown,game?,O
 0x7100ab180c,196,fn_7100ab180c,unknown,game?,O
-0x7100ab18d0,432,fn_7100ab18d0,unknown,game?,M
+0x7100ab18d0,432,fn_7100ab18d0,unknown,game?,O
 0x7100ab1a80,204,fn_7100ab1a80,unknown,game?,O
 0x7100ab1b4c,32,fn_7100ab1b4c,unknown,game?,O
 0x7100ab1b6c,196,fn_7100ab1b6c,unknown,game?,O
@@ -4975,7 +4975,7 @@ address,size,name,name_source,subsystem,status
 0x7100ad1cc8,88,fn_7100ad1cc8,unknown,engine/reflection?,O
 0x7100ad1d20,16,fn_7100ad1d20,unknown,engine/reflection?,O
 0x7100ad1d30,16,fn_7100ad1d30,unknown,engine/reflection?,O
-0x7100ad1d40,152,fn_7100ad1d40,unknown,engine/reflection?,m
+0x7100ad1d40,152,fn_7100ad1d40,unknown,engine/reflection?,O
 0x7100ad1dd8,16,fn_7100ad1dd8,unknown,engine/reflection?,O
 0x7100ad1de8,36,fn_7100ad1de8,unknown,engine/reflection?,O
 0x7100ad1e0c,40,fn_7100ad1e0c,unknown,engine/reflection?,O
@@ -5074,7 +5074,7 @@ address,size,name,name_source,subsystem,status
 0x7100ad7db8,872,fn_7100ad7db8,unknown,engine/reflection?,O
 0x7100ad8120,280,fn_7100ad8120,unknown,engine/reflection?,O
 0x7100ad8238,792,fn_7100ad8238,unknown,engine/reflection?,O
-0x7100ad8550,788,fn_7100ad8550,unknown,engine/reflection?,M
+0x7100ad8550,788,fn_7100ad8550,unknown,engine/reflection?,O
 0x7100ad8864,396,fn_7100ad8864,unknown,engine/reflection?,O
 0x7100ad89f0,364,base::reflection::refl_InitType<gameeditor::CGameModelRoot*>,reflection,engine/reflection,O
 0x7100ad8b5c,88,fn_7100ad8b5c,unknown,engine/reflection?,O

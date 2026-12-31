@@ -2547,7 +2547,7 @@ address,size,name,name_source,subsystem,status
 0x71011b3840,336,fn_71011b3840,unknown,unknown,O
 0x71011b3990,5824,fn_71011b3990,unknown,unknown,O
 0x71011b5050,372,fn_71011b5050,unknown,unknown,O
-0x71011b51c4,980,fn_71011b51c4,unknown,gui?,m
+0x71011b51c4,980,fn_71011b51c4,unknown,gui?,O
 0x71011b5598,220,fn_71011b5598,unknown,unknown,O
 0x71011b5674,336,base::global::CRntVector<GUI::CDisplayObject*>::GrowAt,reflection,engine/base,O
 0x71011b57c4,736,fn_71011b57c4,unknown,unknown,O
@@ -2576,7 +2576,7 @@ address,size,name,name_source,subsystem,status
 0x71011b7c28,588,fn_71011b7c28,unknown,script/bindings?,O
 0x71011b7e74,8,fn_71011b7e74,unknown,gui?,O
 0x71011b7e7c,68,fn_71011b7e7c,unknown,gui?,O
-0x71011b7ec0,136,fn_71011b7ec0,unknown,gui?,m
+0x71011b7ec0,136,fn_71011b7ec0,unknown,gui?,O
 0x71011b7f48,64,fn_71011b7f48,unknown,gui?,O
 0x71011b7f88,64,fn_71011b7f88,unknown,gui?,O
 0x71011b7fc8,68,fn_71011b7fc8,unknown,gui?,O

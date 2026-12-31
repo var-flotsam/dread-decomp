@@ -445,7 +445,7 @@ address,size,name,name_source,subsystem,status
 0x7100e19954,492,fn_7100e19954,unknown,engine/reflection?,O
 0x7100e19b40,756,fn_7100e19b40,unknown,engine/reflection?,O
 0x7100e19e34,336,fn_7100e19e34,unknown,engine/reflection?,O
-0x7100e19f84,760,fn_7100e19f84,unknown,engine/reflection?,M
+0x7100e19f84,760,fn_7100e19f84,unknown,engine/reflection?,O
 0x7100e1a27c,4196,fn_7100e1a27c,unknown,engine/reflection?,O
 0x7100e1b2e0,744,fn_7100e1b2e0,unknown,engine/reflection?,O
 0x7100e1b5c8,12,fn_7100e1b5c8,unknown,engine/reflection?,O
@@ -491,7 +491,7 @@ address,size,name,name_source,subsystem,status
 0x7100e1c9d8,280,fn_7100e1c9d8,unknown,game/components?,O
 0x7100e1caf0,96,fn_7100e1caf0,unknown,game/components?,O
 0x7100e1cb50,140,fn_7100e1cb50,unknown,game/components?,O
-0x7100e1cbdc,148,fn_7100e1cbdc,unknown,game/components?,M
+0x7100e1cbdc,148,fn_7100e1cbdc,unknown,game/components?,O
 0x7100e1cc70,196,fn_7100e1cc70,unknown,game?,O
 0x7100e1cd34,380,fn_7100e1cd34,unknown,unknown,O
 0x7100e1ceb0,8,fn_7100e1ceb0,unknown,game/characters?,O
@@ -3259,7 +3259,7 @@ address,size,name,name_source,subsystem,status
 0x7100ec2fe4,132,fn_7100ec2fe4,unknown,unknown,O
 0x7100ec3068,372,fn_7100ec3068,unknown,unknown,O
 0x7100ec31e0,224,fn_7100ec31e0,unknown,unknown,O
-0x7100ec32c0,3968,fn_7100ec32c0,unknown,unknown,M
+0x7100ec32c0,3968,fn_7100ec32c0,unknown,unknown,O
 0x7100ec4240,532,fn_7100ec4240,unknown,game/components?,O
 0x7100ec4454,1096,fn_7100ec4454,unknown,unknown,O
 0x7100ec489c,572,fn_7100ec489c,unknown,unknown,O
@@ -3285,7 +3285,7 @@ address,size,name,name_source,subsystem,status
 0x7100ec6660,56,fn_7100ec6660,unknown,game?,O
 0x7100ec6698,124,fn_7100ec6698,unknown,game?,O
 0x7100ec6714,784,fn_7100ec6714,unknown,game?,O
-0x7100ec6a24,72,fn_7100ec6a24,unknown,game?,M
+0x7100ec6a24,72,fn_7100ec6a24,unknown,game?,O
 0x7100ec6a6c,464,fn_7100ec6a6c,unknown,game?,O
 0x7100ec6c3c,28,fn_7100ec6c3c,unknown,game?,O
 0x7100ec6c58,1796,fn_7100ec6c58,unknown,game?,O
@@ -3325,7 +3325,7 @@ address,size,name,name_source,subsystem,status
 0x7100ecab20,952,fn_7100ecab20,unknown,unknown,O
 0x7100ecaed8,208,fn_7100ecaed8,unknown,unknown,O
 0x7100ecafa8,100,fn_7100ecafa8,unknown,game/components?,O
-0x7100ecb00c,920,fn_7100ecb00c,unknown,unknown,m
+0x7100ecb00c,920,fn_7100ecb00c,unknown,unknown,O
 0x7100ecb3a4,264,fn_7100ecb3a4,unknown,unknown,O
 0x7100ecb4ac,300,fn_7100ecb4ac,unknown,unknown,O
 0x7100ecb5d8,476,fn_7100ecb5d8,unknown,unknown,O
