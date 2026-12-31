@@ -6285,6 +6285,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100f17064,unresolved,10,
 0x7100f42880,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/lanec15-20261224: byte matches whose only unchecked references are EnsureStringPool's s_holder and its guard, as 0x710009deb0"
 0x7100f42c44,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/lanec11-20261224: every instruction matches: EnsureStringPool's and EnsureFilePathPool's s_holder and guards, as in 0x7100197ef0, for 0x7100e1a27c the function's own six guarded statics and GameManagerIdTable's, as in 0x7100e68f44, and its own switch table, as in 0x71001421e0"
+0x7100f44fd8,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-31; why: written functions, the big ones: byte match whose only unchecked references are EnsureStringPool's holder and guard, as in its siblings 0x7100f42880 and 0x7100f42c44"
 0x7100f79844,unresolved,2,
 0x7100f798fc,unresolved,2,
 0x7100f799b0,unresolved,3,
