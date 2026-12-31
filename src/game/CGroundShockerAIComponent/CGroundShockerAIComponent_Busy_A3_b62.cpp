@@ -23,14 +23,13 @@ struct UnkShockerAI_b62a3 {
     f32 field_0x14738;
 };
 
-u32 fn_71005a4be8(UnkShockerAI_b62a3* self) {
+bool fn_71005a4be8(UnkShockerAI_b62a3* self) {
+    bool result = false;
     UnkAnimationComponent* animation = self->owner->animation;
     UnkFrostbiteComponent* frostbite = self->owner->frostbite;
-    if (animation) {
-        if (self->field_0x14738 > 0.001f || fn_710117b348(animation, fn_7100c368d8()))
-            return true;
-    }
-    if (frostbite)
-        return fn_71007f9f20(frostbite) && !fn_71007f9fd0(frostbite);
-    return false;
+    if (animation && (self->field_0x14738 > 0.001f || fn_710117b348(animation, fn_7100c368d8())))
+        result = true;
+    else if (frostbite && fn_71007f9f20(frostbite) && !fn_71007f9fd0(frostbite))
+        result = true;
+    return result;
 }

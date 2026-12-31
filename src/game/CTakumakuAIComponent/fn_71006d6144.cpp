@@ -16,8 +16,10 @@ struct UnkTakumaku_71006d6144 {
     bool flag_0x14746;
 };
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_71006d6144(UnkTakumaku_71006d6144* self) {
+    bool result = false;
     void* busy = self->owner->busy;
-    return busy && fn_7101136308(busy) && self->flag_0x14746;
+    if (busy && fn_7101136308(busy) && self->flag_0x14746)
+        result = true;
+    return result;
 }

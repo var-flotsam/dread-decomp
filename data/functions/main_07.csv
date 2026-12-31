@@ -15,7 +15,7 @@ address,size,name,name_source,subsystem,status
 0x71007011ac,80,fn_71007011ac,unknown,unknown,O
 0x71007011fc,868,fn_71007011fc,unknown,game/ai?,m
 0x7100701560,436,fn_7100701560,unknown,unknown,O
-0x7100701714,552,fn_7100701714,unknown,unknown,M
+0x7100701714,552,fn_7100701714,unknown,unknown,O
 0x710070193c,36,fn_710070193c,unknown,game/ai?,O
 0x7100701960,140,fn_7100701960,unknown,unknown,O
 0x71007019ec,4,CAIGotoPointNavigationState::STarget::refl_AddAttributes,reflection,game/ai,O
