@@ -28,11 +28,11 @@ void fn_710114ffb8(UnkRinkaControl_ruc*, u64 hash, bool on, bool start);  // an 
 void fn_710115372c(UnkWorld* world);
 char* fn_71011520a8(char* p0, u32 p1, char* p2, u32 p3);
 void CFXComponent_AddNamedEffect(UnkRinkaControl_ovb0090* self, UnkFxObject_ovb0041* fx, UnkRinkaEntry_ruc** table, void* a, u32 b);
-void fn_7101152c0c(UnkObject* self, void* effect, u32 on, u32 restart);
+void fn_7101152c0c(UnkObject* self, void* effect, bool on, bool restart);
 void fn_7101153c6c(void* object, void* effect);
 extern void* g_unk_7101cb38e8[];
 UnkPart* fn_7101152b90(UnkWorld* world, u64 hash);  // The part whose name has this hash, null when there is none.
-void fn_710114fe8c(UnkWorld* world, u64 hash, u32 a, u32 b);
+void fn_710114fe8c(UnkWorld* world, u64 hash, bool on, bool restart);
 bool fn_710114e668(UnkObject*, u8);
 bool fn_710115217c(void* object, void* effect, u32 a, u32 b, const base::global::CStrId* name, const base::math::CVector3D& offset, const base::math::CVector3D& rotation, void* extra);
 // fn_710115217c's counterpart for an effect whose place is not looked up by a name of its own.

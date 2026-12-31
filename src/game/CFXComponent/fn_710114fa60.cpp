@@ -17,14 +17,17 @@ static inline void Detach_l14fa60(void* effect, void* scene) {
     reinterpret_cast<void (*)(void*, void*)>(fn_710014580c)(effect, scene);
 }
 
-static inline bool IsKind4(const UnkFXKindEffect& e, const UnkFXKindEffect* p) { return e.kind == 4 && p != nullptr; }
-
 struct UnkFXEntry_l14fa60 {
-    UnkFXKindEffect* effect;
+    void* effect;
     u8 pad_0x8[2];
     bool refresh;  // 0xa
     u8 pad_0xb[0x15];
 };
+
+// The kind of the effect in `slot`, read through the slot as a pointer of the effect's own type.
+static inline u8 KindOf_l14fa60(void* const& slot) {
+    return reinterpret_cast<UnkFXKindEffect* const&>(slot)->kind;
+}
 
 struct UnkFXSceneHolder_l14fa60 {
     u8 pad_0x0[0x50];
@@ -50,12 +53,11 @@ struct UnkFXComponent_l14fa60 {
     UnkFXNodeObject_l14fa60* node_b;  // 0xe8
 };
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710114fa60(UnkFXComponent_l14fa60* self) {
     for (UnkFXEntry_l14fa60* it = self->entries; it != self->entries + self->count; ++it) {
         VCall_l14fa60<0x160>(it->effect);
-        UnkFXKindEffect* effect = it->effect;
-        if (IsKind4(*effect, effect)) {
+        if (KindOf_l14fa60(it->effect) == 4 && it->effect) {
+            void* effect = it->effect;
             void* scene = static_cast<UnkFXSceneHolder_l14fa60*>(self->owner->field_0x228)->scene;
             bool on = VCall_l14fa60<0x58, bool>(effect);
             if (scene && on)

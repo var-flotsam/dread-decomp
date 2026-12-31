@@ -252,7 +252,7 @@ struct UnkSlideState_l94d310;
 u32 fn_710094d310(UnkSlideMovement_l94d310* self, UnkSlideContact_l94d310* contact, UnkSlideHits_l94d310* hits, void* b,
                   UnkSlideFrom_l94d310* from, UnkSlidePath_l94d310* path, UnkSlideState_l94d310* state);
 bool fn_71009790e8(UnkCharacterMovementSlots_b45a2* self, UnkMovementLinkTarget_b45a2** link);
-bool fn_71010dcab0(void*, UnkArg_l0dcab0* arg);
+u32 fn_71010dcab0(void*, UnkArg_l0dcab0* arg);  // 0 or 1; the callers test bit 0
 bool fn_710094d5b4(UnkMorphBall_d5b4* self, UnkMorphBallHit_d5b4* hit);
 bool fn_710094d75c(UnkMorphBall_d75c* self, const UnkMorphBallHit_d75c* hit);
 void fn_7100979144(UnkCharacterMovement_ovb0021* self, UnkWeakTarget* target, f32 time);
@@ -335,7 +335,7 @@ bool fn_710094cad8(UnkMorphMovement_l94cad8* self, UnkHit_l94cad8* hit, void* hi
                       reinterpret_cast<UnkMovementLinkTarget_b45a2**>(hit)))
         return false;
     const UnkSurface_l94cad8 surface = self->vtable->vf_0x3d8(self, hit);
-    if (surface.ignored || fn_71010dcab0(self, reinterpret_cast<UnkArg_l0dcab0*>(hit)))
+    if (surface.ignored || reinterpret_cast<bool (*)(void*, UnkArg_l0dcab0*)>(fn_71010dcab0)(self, reinterpret_cast<UnkArg_l0dcab0*>(hit)))
         return false;
 
     if (self->mode == 3) {

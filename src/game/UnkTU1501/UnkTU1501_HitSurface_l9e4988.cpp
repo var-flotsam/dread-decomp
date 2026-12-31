@@ -173,7 +173,7 @@ struct UnkGrappleTunable_l9e4988 {
 };
 
 bool fn_71009790e8(UnkCharacterMovementSlots_b45a2* self, UnkMovementLinkTarget_b45a2** link);
-bool fn_71010dcab0(void*, UnkArg_l0dcab0* arg);
+u32 fn_71010dcab0(void*, UnkArg_l0dcab0* arg);  // 0 or 1; the callers test bit 0
 bool fn_71010dca80(UnkMovementOwner_b45a3* self, const void* arg);
 struct UnkMovement_l9e4f1c;
 struct UnkContactList_l9e4f1c;
@@ -237,7 +237,7 @@ bool fn_71009e4988(UnkMovement_l9e4988* self, UnkHit_l9e4988* hit, UnkHitGroup_l
                       reinterpret_cast<UnkMovementLinkTarget_b45a2**>(hit)))
         return false;
     const UnkSurface_l9e4988 surface = self->vtable->vf_0x3d8(self, hit);
-    if (surface.ignored || fn_71010dcab0(self, reinterpret_cast<UnkArg_l0dcab0*>(hit)))
+    if (surface.ignored || reinterpret_cast<bool (*)(void*, UnkArg_l0dcab0*)>(fn_71010dcab0)(self, reinterpret_cast<UnkArg_l0dcab0*>(hit)))
         return false;
 
     fn_71009e4f1c(reinterpret_cast<UnkMovement_l9e4f1c*>(self), reinterpret_cast<const UnkContactList_l9e4f1c*>(hits),

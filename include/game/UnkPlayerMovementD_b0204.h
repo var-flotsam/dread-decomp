@@ -58,7 +58,9 @@ struct UnkMoveState_l0da220 {
 
     UnkMoveState_l0da220& operator=(const UnkMoveState_l0da220& other) {
         field_0x0 = other.field_0x0;
-        field_0xc = other.field_0xc;
+        field_0xc.x = other.field_0xc.x;
+        field_0xc.y = other.field_0xc.y;
+        field_0xc.z = other.field_0xc.z;
         field_0x18 = other.field_0x18;
         field_0x20 = other.field_0x20;
         field_0x2c = other.field_0x2c;
@@ -99,11 +101,16 @@ struct UnkPlayerMovementD_b0204 {
     UnkMoveState_l0da220 saved;  // 0x338
     u8 pad_0x394[0x42c];
     UnkMovementIds_l0da220* ids;  // 0x7c0
-    u8 pad_0x7c8[0x10e8];
+    u8 pad_0x7c8[0x10dc];
+    bool field_0x18a4;
+    u8 pad_0x18a5[0x3];
+    f32 field_0x18a8;
+    f32 field_0x18ac;
     UnkHoldState_l0da220 hold;  // 0x18b0
     u8 pad_0x18d4[0x4];
     u8 item[0x8];  // 0x18d8
 };
 static_assert(__builtin_offsetof(UnkPlayerMovementD_b0204, saved) == 0x338, "layout");
+static_assert(__builtin_offsetof(UnkPlayerMovementD_b0204, field_0x18a4) == 0x18a4, "layout");
 static_assert(__builtin_offsetof(UnkPlayerMovementD_b0204, hold) == 0x18b0, "layout");
 static_assert(__builtin_offsetof(UnkPlayerMovementD_b0204, item) == 0x18d8, "layout");
