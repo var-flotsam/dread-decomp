@@ -4,61 +4,11 @@
 #include <math.h>
 #include "base/input/UnkHidVibration.h"
 #include "base/input/UnkRumbleModulations.h"
+#include "base/input/UnkRumblePlayer.h"
 #include "base/math/CVector.h"
 #include "types.h"
 
-#ifdef NNSDK
-namespace nn::hid {
-struct VibrationFileInfo {
-    u32 meta_data_size;
-    u16 format_id;
-    u16 sampling_rate;
-    u32 data_size;
-    s32 sample_length;
-    s32 loop_start_position;
-    s32 loop_end_position;
-    s32 loop_interval;
-};
-}  // namespace nn::hid
-#else
-#include <nn/hid.h>
-#endif
-
 using base::math::CVector3D;
-
-struct UnkRumblePlayer : nn::hid::VibrationPlayer {
-    nn::hid::VibrationNodeConnection connection_0xf0;
-    nn::hid::VibrationNodeConnection connection_0x128;
-    f32 strength;        // 0x160, fades from `from` to `to` over `duration`
-    f32 from;            // 0x164
-    f32 to;              // 0x168
-    f32 duration;        // 0x16c
-    f32 elapsed;         // 0x170
-    base::math::CVector3D source;  // 0x174, where the rumble comes from
-    f32 balance;         // 0x180, the share of the second connection
-    f32 gain;            // 0x184
-    f32 current;         // 0x188, the strength the modulations were last built from
-    f32 frequency;       // 0x18c
-    u8 pad_0x190[0x4];
-    f32 inner_radius;    // 0x194, all of the rumble reaches a listener inside it
-    f32 outer_radius;    // 0x198, and none of it one past this one
-    s32 position;        // 0x19c
-    bool play_pending;   // 0x1a0
-    bool stop_on_target; // 0x1a1, finish when the fade reaches its target
-    bool finished;       // 0x1a2
-    bool dirty;          // 0x1a3, the modulations need rebuilding
-    bool field_0x1a4;
-    u8 pad_0x1a5;
-    bool stopped;        // 0x1a6
-    u8 pad_0x1a7;
-    bool field_0x1a8;
-};
-static_assert(__builtin_offsetof(UnkRumblePlayer, field_0x1a8) == 0x1a8, "UnkRumblePlayer placeholder layout");
-
-// The two modulations, kept at +0xd0 and +0xe0 inside the SDK player's storage.
-static inline UnkRumbleModulation* Modulations(UnkRumblePlayer* self) {
-    return reinterpret_cast<UnkRumbleModulations*>(self)->modulation;
-}
 
 inline f32 Clamp01_l070c40(f32 v) {
     if (v <= 0.0f)
