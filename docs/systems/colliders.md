@@ -9,8 +9,8 @@ are game units. "CC" is `src/game/CCollisionComponent/`, with `CCollisionCompone
 
 Code this page touches that isn't proved, so what rests on it is marked unresolved: the drafts `fn_7100116de0` (a point
 in one polygon), `fn_7100d4c198` (a character's sweep), `fn_7100d4d924` and `fn_7100d53a50` (its contacts) and
-`fn_710012ce70` (a swept box against an edge); in `src/` but not matching, `fn_7100d51368` (overlap of two shapes) and
-`fn_710086697c` (a group of an actor's file).
+`fn_710012ce70` (a swept box against an edge); in `src/` but not matching, `fn_710086697c` (a group of an actor's
+file).
 
 ## In short
 
@@ -93,7 +93,7 @@ searched, and the constants in `src/lifted/`.
 |---|---|---|
 | 0 | `GENERIC` | every mover, and most lines of sight; see below |
 | 1 | `AI` | enemies' movement; E.M.M.I. sight (`fn_7100572908`, `src/game/UnkTU816/`) |
-| 2 | `CAMERA_RED` | the camera's bounds, see [`rooms.md`](rooms.md); a boss camera's free space (`fn_710074fd08`, `src/game/CBossCameraCtrl/`) |
+| 2 | `CAMERA_RED` | the camera's bounds, see [`rooms.md`](rooms.md); a boss camera's free space (`fn_710074fa64`, `src/game/CBossCameraCtrl/`) |
 | 3 | `PLAYER_COLLISIONS` | Samus's and the morph ball's movement |
 | 4 | `CHARACTER_PLAYER` | an enemy's body meeting Samus's (`fn_71010cb9c0`, `src/game/CEnemyMovement/`); triggers learn of her by it, in messages with bit 16 |
 | 5 | `HITTABLE_PLAYER` | what sees or hits her: the E.M.M.I. cone (`fn_7100573a60`, `src/game/UnkTU818/`) |
@@ -103,24 +103,24 @@ searched, and the constants in `src/lifted/`.
 | 9 | `CHARACTER_FROZEN` | Samus's and the ball's movement and floor, so she can stand on it; the ball in one mode damages it (`fn_710094cad8`, `src/game/UnkTU1428/`). That frozen enemies have it: only the name says so |
 | 10 | `HITTABLE_PROP` | shots and enemies' probes; the magnet husk (`fn_7100925698`, `src/game/CMagnetSurfaceHuskComponent_A5_b62.cpp`) |
 | 11 | `GRAPPLE_HELPER` | the Grapple Beam's line (`fn_7100819e90`, `src/game/CGrappleBeamComponent/`) |
-| 12 | `HITTABLE_ENEMY_NO_AUTOAIM` | shots; every query found asks for it together with bit 7. The aim refuses a point if the line to it meets this first (`fn_71003523bc`, `src/game/UnkTU437/`) |
-| 13 | `BREAKABLE_TILE_BLOCKER` | a broken tile doesn't come back into it (`fn_7100c9e2a8`, `src/game/CBreakableTileGroup.cpp`); a door doesn't close on it (`fn_71008d4e14`, `src/game/UnkTU1376/`) |
+| 12 | `HITTABLE_ENEMY_NO_AUTOAIM` | shots; every query found asks for it together with bit 7. When the gun's aim takes its point from a central unit, a line that meets this first doesn't reach the target (`fn_71003523bc`, `src/game/UnkTU437/`) |
+| 13 | `BREAKABLE_TILE_BLOCKER` | a broken tile doesn't come back into it; a tile of type 7 does for some actors (`fn_7100c9e2a8`, `src/game/CBreakableTileGroup.cpp`); a door doesn't close on it (`fn_71008d4e14`, `src/game/UnkTU1376/`) |
 | 14 | `LISTENER` | none found |
 | 15 | `ROTATING` | the morph ball changes its mode on such a floor (`fn_710094e2f0`, `src/game/UnkTU1428/`) |
 | 16 | `PLAYER_TRIGGER` | triggers, in messages with bit 4 (`fn_71008656d8`, CC `AddMaskItem_l8656d8.cpp`); the Shinespark's probe (`fn_7100329458`, `src/game/CAbilityShinespark/`) |
 | 17 | `MAGNET_SURFACE` | the Spider Magnet, see [`spider-magnet.md`](spider-magnet.md) |
 | 18 | `BREAKABLE_TILE_DESTROYER` | messages between it and bit 19, for the E.M.M.I. (`fn_710056a5fc`, `src/lifted/lifted_056.cpp`) |
 | 19 | `HITTABLE_BREAKABLE_TILE` | shots; a missile's tiles (`fn_7100abb000`, `src/game/CMissileMovement/`) |
-| 20 | `FLOOR_SLIDE_TUNNEL` | Samus can't stand up out of a slide in it (`fn_7100994570`, `src/game/CSamusFloorSlideMovementState/CParams/`); as bit 27 |
+| 20 | `FLOOR_SLIDE_TUNNEL` | Samus can't stand up out of a slide in it (`fn_7100994570`, `src/game/CSamusFloorSlideMovementState/CParams/`); an E.M.M.I. has it on colliders of its own, see [`emmi.md`](emmi.md); as bit 27 |
 | 21 | `NO_RUN_NEAR_WALL` | no animation of running up to this wall (`fn_71009ed9bc`, `src/game/UnkTU1501/`) |
 | 22 | `DAMAGE_ENEMY_TO_ENEMY` | messages between it and bit 7, for the E.M.M.I. (`fn_710056a5fc`) |
 | 23 | `MULTILOCKON` | what the multiple lock-on can take (`fn_710031acdc`, `src/game/CAbilityMultiLockon/`) |
 | 24 | `WIDEBEAM` | met by the middle of a Wide Beam shot, the side shots are fired even with a wall between them and the middle; whether they then end at once is unresolved (`fn_7100868f00`, `src/game/CWideBeamGun/`) |
 | 25 | `MISSILE` | none found |
 | 26 | `AVOID_SCREW_AND_SPIN` | what touches the gun's own collider is passed over (`fn_7100858818`, `src/game/CSamusGunComponent/`) |
-| 27 | `FLOOR_SLIDE_TUNNEL_ALT` | an E.M.M.I. doesn't grab Samus in a tunnel while she touches a collider of its own with this bit or bit 20; a room's doesn't count (`fn_7101134f04`, `src/game/CAIAttackComponent/`) |
+| 27 | `FLOOR_SLIDE_TUNNEL_ALT` | an enemy's attack doesn't count on Samus while she slides (movement state 3), is the morph ball or plays a `CCharClassIgnoreDamageInFloorSlideTunnelTrack`, and touches a collider of that enemy with this bit or bit 20; a room's doesn't count. Only with `bAllowFloorSlideTunnel` of the enemy's `CCharClassAIAttackComponent` (false, default) (`fn_7101134f04`, `src/game/CAIAttackComponent/`). The E.M.M.I.'s attack doesn't ask this for her (`fn_710056a8d0`, `src/game/UnkTU812/`) |
 | 28 | `DOOR_BLOCKER` | a door doesn't close on it (`fn_71008d4e14`) |
-| 29 | `IGNORE_GHOST_AURA` | left out by the Flash Shift's trail (`fn_710030d92c`, `src/game/CAbilityGhostAura/`) |
+| 29 | `IGNORE_GHOST_AURA` | left out of the box round an enemy's colliders with bit 8 that the Flash Shift's trail tests first; the test of the single colliders after it doesn't leave them out (`fn_710030d92c`, `src/game/CAbilityGhostAura/`) |
 | 30 | `MELEE_REACTION` | the melee attack, with bits 7 and 12 (`fn_710092b0f0`, `src/game/CMeleeComponent/`) |
 
 **What movers ask for** (**proven**; no code was found that changes these afterwards, and no field sets them):
@@ -154,10 +154,10 @@ be hurt. What +0x3c8 does in Samus's sweep: **unresolved** (`fn_7100d4c198`).
   lists that shares a kind with them, and a query looks through **only the first list that holds all its kinds**. So a
   still collider with none of the kinds in those lists is found by no query of the world and gets no messages (code that
   tests an actor's colliders directly still reaches it), and a query whose kinds aren't all in one list finds no still
-  collider at all (`fn_7100d59994`,
-  `src/game/QueryCollisionTreeForTransformedShapeOverlaps/QueryCollisionTreeForTransformedShapeOverlaps_AddActor_ld59994.cpp`;
-  `fn_7100d5c518`, `src/game_hi/fn_7100d5c518.cpp`). The lists: bits 0, 1, 3, 5, 7, 10, 11, 12, 19, 30 in one; 0, 1, 3,
-  4, 6, 9 in one; and one each for 8, 13, 16, 17, 20, 27, 22 and 28 (`fn_71011a1174`). **Proven**.
+  collider at all (`fn_7100d59994`, `QueryCollisionTreeForTransformedShapeOverlaps_AddActor_ld59994.cpp` in
+  `src/game/QueryCollisionTreeForTransformedShapeOverlaps/`; `fn_7100d5c518`, `src/game_hi/fn_7100d5c518.cpp`). The
+  lists: bits 0, 1, 3, 5, 7, 10, 11, 12, 19, 30 in one; 0, 1, 3, 4, 6, 9 in one; and one each for 8, 13, 16, 17, 20,
+  27, 22 and 28 (`fn_71011a1174`). **Proven**.
 - **A group** is one entry in those lists, with all the kinds of its colliders. Those that don't move are found only
   through it, so switching it off hides them; those that move are in the tree one by one as well, and stay. Each always
   needs its own switch and kinds. No rule was found that only one of a group is on (**proven**: `fn_7100d5a304`,
@@ -188,14 +188,14 @@ take a group apart into its colliders.
 |---|---|---|---|
 | 1 | the first collider is on, and has a kind that some component has asked to be told about | proven | `fn_7100d47a40`, 2506 `UpdateShapes_ld47a40.cpp` |
 | 2 | the other is on, has the kind that was paired with it, isn't the same one, and the pair isn't done yet in this frame. Pairs of kinds count both ways; two colliders of one actor aren't left out | proven | `fn_7100d498fc`, 2506 `TestPair_ld498fc.cpp`; `fn_7100d49144`, 2506 `Link_ld49144.cpp` |
-| 3 | they overlap; or, for a swept collider that has moved, met on the way | that it asks: proven; the overlap itself: unresolved | `fn_7100d498fc`; `fn_7100d51368` |
-| 4 | each side's listeners that asked for the other's kind are told in turn, until one returns 1: **1 means "stop here"**. The caller drops the result, so the pair counts as touching all the same | proven | `fn_7100d35cfc`, LC `CBroadphaseObject/fn_7100d35cfc.cpp`; `fn_7100d498fc` |
+| 3 | they overlap; or, for a swept collider that has moved, met on the way | proven | `fn_7100d498fc`; `fn_7100d51368`, see "Overlap" below |
+| 4 | each side's listeners that asked for the other's kind are told in turn, until one returns 1: **1 means "stop here"**. The caller drops the result, so the pair counts as touching all the same | proven | `fn_7100d35cfc` for a new touch, `fn_7100d35d98` for one that goes on, both LC `CBroadphaseObject/fn_7100d35cfc.cpp`; `fn_7100d498fc` |
 | 5 | a component's own listener returns 1, and asks none of its filters, when either actor's track ignores the other and that other isn't exempt: by a `CCharClassCollideAgainstIgnoredCollidersTrack`, or by having a collision component but no animation | proven | `fn_7100865d38` for a new touch, `fn_7100866034` for one that goes on |
 | 6 | else it asks its filters. A 1 ends only the current list of them, and the last answer is the result | proven | `fn_7100865d38` |
 
 When a touch ends, the listener looks at the kinds of its own collider instead, and nothing is exempt (**proven**:
-`fn_7100866330`, CC `Contact_l866330.cpp`). Of the code in `src/` and `drafts/`, only these three filters read the
-ignore track, so nothing found makes a character's movement heed it.
+`fn_7100866330`, CC `Contact_l866330.cpp`, called through `fn_7100d35e34`). Of the code in `src/` and `drafts/`, only
+these three filters read the ignore track, so nothing found makes a character's movement heed it.
 
 **A query** finds a collider that is on, shares a kind, and isn't the asking one (**proven**: 2510
 `Collision_ovb0175.cpp`). It visits them in the order of the tree, not by distance; whoever asks decides whether the
@@ -206,11 +206,21 @@ first, the nearest or all count, and can stop it. Asked about one collider direc
 |---|---|---|---|
 | Asks | does this shape, here, touch it | does it on the way by an offset; an offset of 0 finds nothing | does a point on the way from A to B |
 | Function, file | `fn_7100d5b484`; pairs: `fn_7100d51368`, `src/game/UnkCollisionContacts.cpp` | `fn_7100d5b720`, LC `UnkCollisionWorld.cpp`; pairs: `fn_7100d541c0`, `src/game_s7/fn_7100d541c0.cpp` | `fn_7100d5c518`; shapes: `fn_7100d56604`, `src/game_hi/fn_7100d56604.cpp` |
-| Takes | **unresolved** (not matched). Its code: every pair but two segments, two capsules, and anything with a compound | circle with any but a compound, though a turned box that moves never meets a circle; box with segment, box, capsule and polygons; capsule with polygons; turned box with segment. The rest never meet | any shape but a compound |
+| Takes | any two but two segments, two capsules, and anything with a compound | circle with any but a compound, though a turned box that moves never meets a circle; box with segment, box, capsule and polygons; capsule with polygons; turned box with segment. The rest never meet | any shape but a compound |
 | From behind an edge | meets it | doesn't | doesn't |
-| Mark | proven but for "Takes" | proven, but for the swept box, and with it the capsule, against an edge (`fn_710012ce70`) | proven |
+| Mark | proven | proven, but for the swept box, and with it the capsule, against an edge (`fn_710012ce70`) | proven |
 
-- **A compound** meets nothing in a sweep or a segment query, and has no case in the overlap's code either.
+- **A compound** meets nothing: none of the three has a case for it (**proven**: `fn_7100d51368`, `fn_7100d541c0`,
+  `fn_7100d56604`).
+- **One shape wholly inside another** overlaps it, polygons apart (see `bIsSolid` under "Edges"), unless the asker sets
+  option bit 0. Then only outlines that cross or touch count: so a change of the camera's bounds tests
+  (`fn_7100763fc0`, [`rooms.md`](rooms.md)), and Samus before she stands up (`fn_7100994570`). Messages don't set it
+  (`fn_7100d47a40`) (**proven**: `fn_7100d51368`).
+- **Shapes that only touch** overlap, as far as rounding lets them: a line or circle that is tangent to a circle, two
+  boxes side by side, a box's side that ends on an edge (**proven**: `fn_71001271d0`, `fn_7100127720`, `fn_710012b330`,
+  all `src/game/malloc/`; `fn_7100128510`, `src/engine/SystemStartup.cpp`). Two cases don't: a circle, or the round end
+  of a capsule, must reach into a box that isn't turned (`fn_7100126bf0`, `src/game/malloc/`); and a segment that lies
+  along an edge of a polygon doesn't meet that edge (`fn_7100d644d0`, LC `CPolygonCollectionShape.cpp`).
 - **A segment that starts inside** a box, circle or capsule doesn't meet it, in a query of the world on a single
   collider (**proven**: `fn_7100d5d0bc`, 2510 `Collision_ovb0175.cpp`, asks so; `fn_7100d56604`).
 - **A turned box** against a segment is reported to the asker, but the sweep's own answer stays "no hit" (**proven**:
@@ -236,15 +246,16 @@ first, the nearest or all count, and can stop it. Asked about one collider direc
   (true) says. It matters only for overlaps with polygons: a circle, box, capsule or segment wholly inside a closed
   polygon, touching no edge, meets it only if the polygons have this set, as code does for some it builds (**proven**:
   `fn_7100d5283c`, `fn_7100d5244c`, `fn_7100d52bd0`, `fn_7100d52fcc`, all `src/game/UnkTU2509/`; the point in a polygon:
-  unresolved, draft `fn_7100116de0`). A polygon whose first point is in the shape is met either way. A turned box must
-  cross an edge in every case: unresolved (`fn_7100d51368`).
+  unresolved, draft `fn_7100116de0`). A polygon whose first point is in the shape is met either way. Two shapes don't
+  ask for it: a polygon inside another closed one meets it always (**proven** but for the point in a polygon:
+  `fn_7100d64750`), and a turned box must cross an edge, so one wholly inside a polygon or round it doesn't meet it
+  (**proven**: `fn_710012c580`, `src/engine/SystemStartup.cpp`).
 - **A hit's two normals:** +0x2c is that of what was hit, for an edge its front; +0x20 belongs to the asker, for a
   segment the way it goes (**proven**: `fn_710012bcd0`). That an edge of a polygon arrives so: **unresolved** (draft
   `fn_7100d53a50`).
 
 ## Unresolved
 
-- What counts as an overlap of two shapes that only touch, and which pairs it takes (`fn_7100d51368`, not matched).
 - What a character's sweep does with a contact, and how a swept box or capsule meets an edge (drafts `fn_7100d4c198`,
   `fn_7100d4d924`, `fn_710012ce70`).
 - When a point is inside a polygon (draft `fn_7100116de0`), and how a contact with a polygon's edge is filled
