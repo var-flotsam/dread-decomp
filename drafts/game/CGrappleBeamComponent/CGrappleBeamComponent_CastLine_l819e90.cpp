@@ -333,6 +333,10 @@ bool Accepts(UnkBeam_l819e90* self, const UnkBeamHit_l819e90& hit) {
 
 }  // namespace
 
+static inline bool IsCloseBehind_l819e90(const UnkBeamHit_l819e90& hit, const UnkBeamHit_l819e90& best, f32 first, f32 length) {
+    return 40.0f / length + first + best.fraction >= hit.fraction;
+}
+
 static inline Vector3 Position_7100819e90(const UnkActor* actor) {
     return Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
@@ -351,6 +355,7 @@ void fn_7100819e90(UnkGrappleBeam_l8199a0* beam, const Vector3* __attribute__((n
     if (fn_7100d5c518(tree, 0x81c81, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
         const f32 first = query.hits.At(0).fraction;
         const f32 reach = sx / sy;
+        const f32 margin = 40.0f / sy + first;
         UnkBeamHit_l819e90 best;
         bool handled = false;     // best has been handled already
         bool found = false;       // best is a hit
@@ -369,20 +374,22 @@ void fn_7100819e90(UnkGrappleBeam_l8199a0* beam, const Vector3* __attribute__((n
                 } else {
                     const bool floor = kind == 0 && hit.normal.y < -0.9f && GoesThrough(hit);
                     through = floor;
-                    if (!best.HasObject() || (kind == 1 && 40.0f / sy + first + best.fraction >= hit.fraction)) {
+                    if (!best.HasObject() || (kind == 1 && margin + best.fraction >= hit.fraction)) {
                         if (kind != 0) {
                             best = hit;
                             found = true;
                             found_point = true;
-                        } else if (gives_way || floor) {
+                        } else if (!gives_way && !floor) {
+                            if (HandleHit(self, &from, &delta, &hit)) {
+                                best = hit;
+                                found = false;
+                                handled = true;
+                            } else {
+                                through = true;
+                            }
+                        } else {
                             best = hit;
                             found = true;
-                        } else if (HandleHit(self, &from, &delta, &hit)) {
-                            best = hit;
-                            found = false;
-                            handled = true;
-                        } else {
-                            through = true;
                         }
                     }
                 }

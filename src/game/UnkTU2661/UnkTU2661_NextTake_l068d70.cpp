@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 2661 (CCutscene::CTunableCutscene): while the cutscene plays, seeks just past the start of the take after
 // the current one (the first after the last), and starts the cutscene when that is past its end.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -63,7 +64,8 @@ static inline f32 SnapTo_l068d70(f32 value, f32 target, f32 margin) {
 }
 
 static inline f32 RoundToHundredths_l068d70(f32 value) {
-    return roundf(value * 100.0f) / 100.0f;
+    const f32 scaled = value * 100.0f;
+    return roundf(scaled) / 100.0f;
 }
 
 static inline bool IdIs_l068d70(const CStrId& id, const UnkTake_l068d70& take) {

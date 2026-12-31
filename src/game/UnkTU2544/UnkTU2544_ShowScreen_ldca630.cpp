@@ -119,12 +119,13 @@ static_assert(__builtin_offsetof(UnkRush_ldca630, scores) == 0x998, "layout");
 static_assert(__builtin_offsetof(UnkRush_ldca630, time) == 0xa38, "layout");
 static_assert(__builtin_offsetof(UnkRush_ldca630, shown_time) == 0x13e8, "layout");
 
-void fn_7100dcbf64(UnkRush_ldca630* self, u32 level, f32* life, f32* max_life);
+struct UnkSurvivalConfiguration_ldcbf64;
+void fn_7100dcbf64(UnkSurvivalConfiguration_ldcbf64* self, u32 stage, f32* damage, f32* life);
 
 // How far a run got.
 struct UnkRushResult_ldca630 {
-    f32 time = 0.0f;
-    s32 wins = 0;
+    f32 time;
+    s32 wins;
 };
 
 // What the player carries.
@@ -165,22 +166,24 @@ struct UnkScreenSettings_ldca630 {
     f32 bonus[3];
 
     UnkScreenSettings_ldca630() {
-        single = false;
-        failed = false;
-        penalty = 0.0f;
-        level_count = 12;
         runs = 0;
         total_time = 0.0f;
+        single = false;
+        failed = false;
+        level_count = 12;
+        penalty = 0.0f;
+        result.time = 0.0f;
+        result.wins = 0;
         level = 0;
         previous_time = 0.0f;
         first = false;
         best_time = -1.0f;
         survival = false;
-        bonus[0] = -1.0f;
-        bonus[1] = -1.0f;
-        bonus[2] = -1.0f;
         previous.Clear();
         current.Clear();
+        bonus[1] = -1.0f;
+        bonus[0] = -1.0f;
+        bonus[2] = -1.0f;
     }
 };
 static_assert(sizeof(UnkScreenSettings_ldca630) == 0x6c, "layout");
@@ -188,6 +191,10 @@ static_assert(sizeof(UnkScreenSettings_ldca630) == 0x6c, "layout");
 // Truncates toward zero.
 static inline f32 Trunc(f32 value) {
     return value > 0.0f ? __builtin_floorf(value) : __builtin_ceilf(value);
+}
+
+static inline void ReadLife(UnkRush_ldca630* self, u32 level, f32* life, f32* max_life) {
+    fn_7100dcbf64(reinterpret_cast<UnkSurvivalConfiguration_ldcbf64*>(self), level, life, max_life);
 }
 
 static inline f32 Positive(f32 value) {
@@ -277,7 +284,7 @@ void fn_7100dca630(UnkRush_ldca630* self, bool starting) {
         } else {
             u32 level = (s32)self->level > 1 ? self->level : 1;
             SetBombs(settings.current, self->levels[level]);
-            fn_7100dcbf64(self, level, &settings.current.life, &settings.current.max_life);
+            ReadLife(self, level, &settings.current.life, &settings.current.max_life);
             SetMissiles(settings.current, self, level);
         }
     } else {
@@ -285,7 +292,7 @@ void fn_7100dca630(UnkRush_ldca630* self, bool starting) {
         if (settings.survival) {
             if (settings.level == 12)
                 settings.level = 0;
-        } else if (settings.single) {
+        } else if (settings.failed) {
             --settings.level;
         }
         settings.previous_time = Positive(self->shown_time);
@@ -299,17 +306,17 @@ void fn_7100dca630(UnkRush_ldca630* self, bool starting) {
             ReadItem(blackboard, g_unk_717275a218, &settings.current.max_missiles);
             ReadItem(blackboard, g_unk_717275a118, &settings.current.life);
             ReadItem(blackboard, g_unk_717275a058, &settings.current.max_life);
-        } else if (settings.single) {
+        } else if (settings.failed) {
             u32 level = self->level;
             SetBombs(settings.current, self->levels[level]);
             f32 life;
-            fn_7100dcbf64(self, level, &life, &settings.current.max_life);
+            ReadLife(self, level, &life, &settings.current.max_life);
             settings.current.life = self->scores[level].life;
             SetMissiles(settings.current, self, level);
         } else {
             u32 level = self->level + 1;
             SetBombs(settings.current, self->levels[level]);
-            fn_7100dcbf64(self, level, &settings.current.life, &settings.current.max_life);
+            ReadLife(self, level, &settings.current.life, &settings.current.max_life);
             SetMissiles(settings.current, self, level);
         }
         settings.previous.Clear();

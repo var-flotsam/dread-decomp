@@ -217,17 +217,12 @@ static inline Vector3 AnglesOf(const UnkVec3& direction) {
     return reinterpret_cast<Vector3 (*)(const UnkVec3&)>(fn_710007a7f0)(direction);
 }
 
+// The actions of the states 1 to 3.
+static const CStrId* const s_state_actions_l49b920[3] asm("g_unk_7101a3d440") = {&g_unk_71726d1288, &g_unk_71726d1280,
+                                                                              &g_unk_71726d1290};
+
 static inline const CStrId& ActionOf(u32 state) {
-    switch (state) {
-    case 1:
-        return g_unk_71726d1288;
-    case 2:
-        return g_unk_71726d1280;
-    case 3:
-        return g_unk_71726d1290;
-    default:
-        return g_empty_str_id;
-    }
+    return state - 1 < 3 ? *s_state_actions_l49b920[static_cast<s32>(state - 1)] : g_empty_str_id;
 }
 
 static inline UnkMgr_0xf18* MusicManager() {
@@ -239,6 +234,7 @@ static inline UnkMgr_0xf18* MusicManager() {
     return g_unk_71726bc560;
 }
 
+// NON_MATCHING(minor): in the inlined state change, the enter flag is cleared after next = null, the original clears it before
 void fn_710049b920(UnkWarriorEventAI_l49b920* self) {
     UnkWarriorGrab_l49b920& grab = self->grab;
     self->timer = 0.0f;

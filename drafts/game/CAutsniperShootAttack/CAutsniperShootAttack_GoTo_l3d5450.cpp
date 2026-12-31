@@ -92,8 +92,8 @@ struct UnkGotoParams_l3d5450 {
         has_field_0x18 = false;
         direction.Clear();
         callback.Clear();
-        vtable = g_unk_7101a25b38 + 2;
         has_callback = false;
+        vtable = g_unk_7101a25b38 + 2;
         has_range = false;
         has_field_0x3d = false;
         has_field_0x3f = false;

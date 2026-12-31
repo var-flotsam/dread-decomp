@@ -6,6 +6,7 @@
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkKeyRequest_b0197.h"
 #include "game/UnkTU211.h"
@@ -32,7 +33,8 @@ struct UnkDefNode_l190178 {
     UnkDefNode_l190178* next;
 };
 
-struct UnkEmitterDef_l190178 {
+struct UnkEmitterDef_l190178;  // its first 0x78 bytes, as fn_710016eba0 reads them
+struct UnkEmitterTracks_l190178 {
     u8 pad_0x0[0x78];
     UnkDefNode_l190178<const UnkKeyRequest_b0197>* tracks;  // 0x78
     UnkDefNode_l190178<const UnkKeyRequest_b0197>* forces;  // 0x80
@@ -50,7 +52,7 @@ struct UnkDrawableDef_l190178 {
 
 struct UnkSpawnerDef_l190178 {
     u8 pad_0x0[0x48];
-    UnkEmitterDef_l190178* emitter;  // 0x48
+    UnkEmitterTracks_l190178* emitter;  // 0x48
 };
 
 struct UnkParameterDef_l190178 {
@@ -60,7 +62,7 @@ struct UnkParameterDef_l190178 {
 
 struct UnkSystemDef_l190178 {
     u32 period;
-    UnkDefNode_l190178<UnkEmitterDef_l190178>* emitters;    // 0x8
+    UnkDefNode_l190178<UnkEmitterTracks_l190178>* emitters;    // 0x8
     UnkDefNode_l190178<UnkMaterialDef_l190178>* materials;  // 0x10
     UnkDefNode_l190178<UnkDrawableDef_l190178>* drawables;  // 0x18
     UnkDefNode_l190178<UnkSpawnerDef_l190178>* spawners;    // 0x20
@@ -134,24 +136,26 @@ struct UnkSystem_l190178 {
 static_assert(__builtin_offsetof(UnkSystem_l190178, parameters) == 0x210, "layout");
 static_assert(__builtin_offsetof(UnkSystem_l190178, time_step_restricted) == 0x25a, "layout");
 
-void fn_710016eba0(void* self, const UnkEmitterDef_l190178* def, void* state);
+struct UnkEmitter_l16eba0;
+void fn_710016eba0(UnkEmitter_l16eba0* self, const UnkEmitterDef_l190178* def, const base::math::Matrix44* parent);
 void fn_710016f68c(void* self, u32 tracks, u32 forces);
 u64 fn_7100190a8c(UnkKeyPlayer_b0197* self, const UnkKeyRequest_b0197* request, UnkKeyTracks_b0197* tracks);
 void fn_710016f704(void* self, u64 track);
 void fn_710016f720(void* self, u64 force);
 void fn_7100170268(UnkEmitter_l170268* self);
-UnkMaterial_l190178* fn_7100190bb0(UnkSystem_l190178* self, UnkDefNode_l190178<UnkMaterialDef_l190178>* node);
+struct UnkDecalResource;
+struct UnkEffectSet_l190bb0;
+struct UnkMaterialSource_l190bb0;
+UnkDecalResource* fn_7100190bb0(UnkEffectSet_l190bb0* self, const UnkMaterialSource_l190bb0* source);
 void fn_7100196e64(UnkBillboardPart* self, UnkBillboardDrawable* drawable, void* a, void* b);
 void fn_710016e03c(UnkEmitter_b0253* self, UnkEmitterOwner_b0253* owner, const UnkEmitterParams_b0253* params);
 
-// The place in the definition's list of the emitter that a spawner feeds.
-inline u32 EmitterIndex(const UnkSystemDef_l190178* def, const UnkSpawnerDef_l190178* spawner) {
+// The place in a list, from `node` on, of the emitter that a spawner feeds.
+inline u32 IndexOf_l190178(const UnkDefNode_l190178<UnkEmitterTracks_l190178>* node,
+                           const UnkSpawnerDef_l190178* spawner) {
     u32 index = 0;
-    for (auto* node = def->emitters; node; node = node->next) {
-        if (node->item == spawner->emitter)
-            break;
+    for (; node && node->item != spawner->emitter; node = node->next)
         ++index;
-    }
     return index;
 }
 
@@ -159,7 +163,7 @@ void fn_7100190178(UnkSystem_l190178* self, const UnkSystemDef_l190178* def) {
     base::IAllocator* allocator = GetDefaultAllocator();
     self->period = def->period;
 
-    const UnkDefNode_l190178<UnkEmitterDef_l190178>* counted = def->emitters;
+    const UnkDefNode_l190178<UnkEmitterTracks_l190178>* counted = def->emitters;
     self->emitter_count = 0;
     while (counted) {
         counted = counted->next;
@@ -167,7 +171,7 @@ void fn_7100190178(UnkSystem_l190178* self, const UnkSystemDef_l190178* def) {
     }
     self->emitters = static_cast<UnkEmitter_l190178**>(
         allocator->Allocate(static_cast<u64>(self->emitter_count) * sizeof(void*), 8, 0x1a));
-    const UnkDefNode_l190178<UnkEmitterDef_l190178>* emitter_node = def->emitters;
+    const UnkDefNode_l190178<UnkEmitterTracks_l190178>* emitter_node = def->emitters;
     for (u32 i = 0; i < self->emitter_count; ++i) {
         if (!emitter_node) {
             self->emitters[i] = nullptr;
@@ -175,7 +179,9 @@ void fn_7100190178(UnkSystem_l190178* self, const UnkSystemDef_l190178* def) {
         }
         UnkEmitter_l190178* emitter =
             static_cast<UnkEmitter_l190178*>(AllocateObject(sizeof(UnkEmitter_l190178), 0x1a));
-        fn_710016eba0(emitter, emitter_node->item, self->state);
+        fn_710016eba0(reinterpret_cast<UnkEmitter_l16eba0*>(emitter),
+                      reinterpret_cast<const UnkEmitterDef_l190178*>(emitter_node->item),
+                      reinterpret_cast<const base::math::Matrix44*>(self->state));
         self->emitters[i] = emitter;
         u32 track_count = 0;
         for (auto* node = emitter_node->item->tracks; node; node = node->next)
@@ -214,7 +220,9 @@ void fn_7100190178(UnkSystem_l190178* self, const UnkSystemDef_l190178* def) {
             UnkMaterial_l190178* material =
                 reinterpret_cast<UnkMaterial_l190178*>(fn_710019ffe8(g_unk_716e352450, &id.id, false));
             if (!material)
-                material = fn_7100190bb0(self, material_node);
+                material = reinterpret_cast<UnkMaterial_l190178*>(
+                    fn_7100190bb0(reinterpret_cast<UnkEffectSet_l190bb0*>(self),
+                                  reinterpret_cast<const UnkMaterialSource_l190bb0*>(material_node)));
             self->materials[i] = material;
             material_node = material_node->next;
         }
@@ -254,8 +262,9 @@ void fn_7100190178(UnkSystem_l190178* self, const UnkSystemDef_l190178* def) {
     UnkDefNode_l190178<UnkSpawnerDef_l190178>* spawner_node = def->spawners;
     for (u32 i = 0; i < self->spawner_count; ++i) {
         if (spawner_node) {
+            const UnkDefNode_l190178<UnkEmitterTracks_l190178>* emitters = def->emitters;
             const UnkSpawnerDef_l190178* spawner_def = spawner_node->item;
-            u32 emitter = EmitterIndex(def, spawner_def);
+            u32 emitter = IndexOf_l190178(emitters, spawner_def);
             UnkSpawner_l190178* spawner =
                 static_cast<UnkSpawner_l190178*>(AllocateObject(sizeof(UnkSpawner_l190178), 0x1a));
             fn_710016e03c(reinterpret_cast<UnkEmitter_b0253*>(spawner),

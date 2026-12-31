@@ -20,7 +20,8 @@ struct UnkComponent_49b874 {
     base::CountedRef field_0x14a10;
 };
 
-void fn_710049b920(UnkComponent_49b874* self);
+struct UnkWarriorEventAI_l49b920;
+void fn_710049b920(UnkWarriorEventAI_l49b920* self);
 
 // `arg` (x1) reaches the base step untouched in the original (tools/forwarded_args.py).
 void fn_710049b874(UnkComponent_49b874* self, void* arg) {
@@ -35,5 +36,5 @@ void fn_710049b874(UnkComponent_49b874* self, void* arg) {
     }
     UnkTarget_49b874* target = static_cast<UnkTarget_49b874*>(self->field_0x14a10.ptr);
     if (target && target->field_0x10)
-        fn_710049b920(self);
+        fn_710049b920(reinterpret_cast<UnkWarriorEventAI_l49b920*>(self));
 }

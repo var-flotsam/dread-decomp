@@ -103,13 +103,18 @@ bool fn_710097db3c(UnkMotionPicker_l97db3c* self, base::global::CStrId* out_id, 
         UnkFlags_71007142e8 flags = UnkFlagsAll_71007142e8();
         fn_7100b8b3bc(timeline, &motion, tracks, &flags.bits, 0.0f, timeline->frame_count);
         const CVector3D offset = self->offset;
-        // The motion's move along the offset.
-        const CVector3D move = {along.x * motion.xform.m[2][3], along.y * motion.xform.m[1][3],
-                                along.z * motion.xform.m[0][3]};
-        const Vector3 scale(Ratio_l97db3c(offset.x * reach, move.x), Ratio_l97db3c(offset.y * reach, move.y),
-                            Ratio_l97db3c(offset.z * reach, move.z));
+        // Per axis: how far to go, and how far the motion goes.
+        const f32 want_x = offset.x * reach;
+        const f32 move_x = along.x * motion.xform.m[2][3];
+        const f32 want_y = offset.y * reach;
+        const f32 move_y = along.y * motion.xform.m[1][3];
+        const f32 want_z = offset.z * reach;
+        const f32 move_z = along.z * motion.xform.m[0][3];
+        const Vector3 scale(Ratio_l97db3c(want_x, move_x), Ratio_l97db3c(want_y, move_y), Ratio_l97db3c(want_z, move_z));
         f32 error = fabsf(1.0f - (scale.x * scale.x + scale.y * scale.y + scale.z * scale.z));
-        if (!best || error < best_error) {
+        const bool better = error < best_error;
+        const bool first = !best;
+        if (better || first) {
             best_scale = scale;
             best = id;
             best_error = error;
