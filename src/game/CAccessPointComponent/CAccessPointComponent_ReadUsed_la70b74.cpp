@@ -166,7 +166,7 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
 bool fn_7100a70b74(char* object, const void* stream) {
     auto* self = reinterpret_cast<UnkAccessPoint_la70b74*>(object);
     char text[128];
-    CRntFile_ReadFormat(const_cast<void*>(stream), "s", text);
+    CRntFile_ReadFormat(static_cast<base::global::CRntFile*>(const_cast<void*>(stream)), "s", text);
     CStrId id(text, true);
     if (self->loaded)
         return true;

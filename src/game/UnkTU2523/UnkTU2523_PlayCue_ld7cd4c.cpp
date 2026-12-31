@@ -19,7 +19,7 @@ struct UnkCueEntity;
 bool fn_7100d7cd4c(UnkCueEntity* self, void* stream) {
     f32 value;
     char buffer[128];
-    CRntFile_ReadFormat(stream, "sf", buffer, &value);
+    CRntFile_ReadFormat(static_cast<base::global::CRntFile*>(stream), "sf", buffer, &value);
     base::global::CFilePathStrId path(buffer, true);
     f32 amount = value;
     auto* entity = reinterpret_cast<UnkActor_7100d7cd4c*>(self);

@@ -3,6 +3,7 @@
 // another type's value (declared in base/reflection/UnkReflTypedPtr.h and
 // base/UnkCloneHelpers.h).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkCloneCalls.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/reflection/CClass.h"
@@ -38,25 +39,10 @@ base::reflection::UnkReflTypedPtr fn_710009d6d0(const base::reflection::CType* t
     return r;
 }
 
-namespace {
-// The conversions registered for a type (CType::m_conversions), searched with a 64-bit index.
-struct ConversionLookup {
-    base::reflection::TypeConverter** values;
-    u64* keys;
-    u32 count;
+// A type's registered conversions (CType::m_conversions), keyed by the hash of the source type's name.
+struct UnkTypeLinkTag;
+using UnkConversions = base::UnkKeyedArray<UnkTypeLinkTag, u64, base::reflection::TypeConverter*>;
 
-    base::reflection::TypeConverter** End() { return &values[count]; }
-    base::reflection::TypeConverter** Find(u64 key) {
-        for (u64 i = 0; i < count; ++i)
-            if (keys[i] == key)
-                return &values[i];
-        return End();
-    }
-};
-}  // namespace
-
-// NON_MATCHING(minor): same behaviour; the original tests the found slot against the end of the
-// array without folding the miss case and lays the equal-type branch out last (16%).
 bool fn_710009d7a8(const base::reflection::CType* type, base::reflection::UnkTypedRef* dst,
                    base::reflection::UnkTypedRef* src) {
     using namespace base::reflection;
@@ -64,16 +50,18 @@ bool fn_710009d7a8(const base::reflection::CType* type, base::reflection::UnkTyp
     if (t != type) {
         u64 key = type->sName.data->Key();
         do {
-            ConversionLookup a{t->m_conversions.values, t->m_conversions.keys, t->m_conversions.count};
-            TypeConverter** p = a.Find(key);
-            if (p != a.End()) {
-                if (!*p)
+            auto* conversions = reinterpret_cast<UnkConversions*>(
+                const_cast<base::global::CRntSmallDictionary<u64, TypeConverter*>*>(&t->m_conversions));
+            TypeConverter** slot = conversions->Find(key);
+            if (slot != conversions->End()) {
+                if (!*slot)
                     return false;
-                (*p)->convert(dst->ptr, src->ptr);
+                void* to = dst->ptr;
+                void* from = src->ptr;
+                (*slot)->convert(to, from);
                 return true;
             }
-            t = t->m_parent;
-        } while (t);
+        } while ((t = t->m_parent));
         return false;
     }
     if (type->m_copyAssign) {

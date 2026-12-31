@@ -11,7 +11,7 @@
 struct UnkFileReader;
 struct UnkStrPair_0x10;
 
-s64 CRntFile_ReadFormat(void* stream, const char* format, ...);
+s64 CRntFile_ReadFormat(base::global::CRntFile* file, const char* format, ...);
 s64 CRntFile_ReadCString(void*, const char**);  // The next string of the stream, in place.
 // Copy-constructs a file from another one (its contents copied into a block of its own).
 void fn_710007beac(base::global::CRntFile* self, const base::global::CRntFile* other, u32 flags, base::IAllocator* allocator);

@@ -51,6 +51,6 @@ u32 CPickableItemComponent_GetSetProperty(UnkPickableItem_9cf8f8* self, UnkProp*
         return CRntFile_WriteFormat(p->stream, "f", (f64)self->field_0xa8) != 0;
     }
     if (p->set && Is(p, GameManagerIdTable().field_0x1658))
-        return CRntFile_ReadFormat(p->stream, "f", &self->field_0x50) != 0;
+        return CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "f", &self->field_0x50) != 0;
     return fn_71009cd1b4(self, p);
 }

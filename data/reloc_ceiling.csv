@@ -5658,6 +5658,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100075240,unresolved,7,
 0x7100076020,section,1,
 0x710007cb4c,section,1,"classes: own-table 1; own-table compared: all 21 bytes of the compressed jump table equal the original's at 0x71016477d4, and the code that adds them to the same block address matches; by: Claude; on: 2026-12-29; why: rewrites 2, round 1: EnsureStringPool's holder and guard in 0x71002fe9c0; the format switch's own table in 0x710007cb4c"
+0x710007cf30,section,1,"classes: own-table 1; own-table compared: all 47 bytes of the compressed jump table equal the original's at 0x71016477e9, counted from the same address; by: Claude; on: 2026-12-31; why: claude/written2-20261230: byte matches whose only unchecked references are inline statics or the function's own statics and their guards"
 0x710007d788,section,1,"classes: own-table 1; own-table compared: all 47 bytes of the compressed jump table equal the original's at 0x7101647818, counted from the same address; by: Claude; on: 2026-12-29; why: rewrites 2, round 1: EnsureStringPool's holder and guard in 0x71002fe9c0; the format switch's own table in 0x710007d788"
 0x710007fdb4,unresolved,3,
 0x71000810cc,unresolved,1,

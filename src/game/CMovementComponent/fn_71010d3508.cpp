@@ -80,13 +80,13 @@ bool CMovementComponent_HasOppositeSignToNamedEntity(UnkObj_71010d3508* self, co
 
 u32 CMovementComponent_ReadWriteProperty(UnkObj_71010d3508* self, UnkProp* p) {
     if (p->set && Is(p, GameManagerIdTable().field_0x10b8))
-        return CRntFile_ReadFormat(p->stream, "f", &self->field_0x7c) != 0;
+        return CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "f", &self->field_0x7c) != 0;
     if (!p->set && Is(p, GameManagerIdTable().field_0x1528))
         return CRntFile_WriteFormat(p->stream, "b", self->field_0xf9) != 0;
     if (!p->set && Is(p, GameManagerIdTable().field_0x12c0))
         return CRntFile_WriteFormat(p->stream, "b", self->field_0x104) != 0;
     if (p->set && Is(p, GameManagerIdTable().field_0x12c0))
-        return CRntFile_ReadFormat(p->stream, "b", &self->field_0x104) != 0;
+        return CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "b", &self->field_0x104) != 0;
     const f32* m = self->actor->Matrix();
     f32 x = m[3], y = m[7], z = m[11];
     base::math::Vector3 pos;
@@ -99,7 +99,7 @@ u32 CMovementComponent_ReadWriteProperty(UnkObj_71010d3508* self, UnkProp* p) {
         return CRntFile_WriteFormat(p->stream, "o", &self->origin_pos) == 8;
     if (IsName(p, CRntString("OriginPos")) && p->set) {
         const base::math::Vector3* v;
-        if (CRntFile_ReadFormat(p->stream, "o", &v) != 8)
+        if (CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "o", &v) != 8)
             return false;
         self->origin_pos = *v;
         return true;
@@ -108,7 +108,7 @@ u32 CMovementComponent_ReadWriteProperty(UnkObj_71010d3508* self, UnkProp* p) {
         return CRntFile_WriteFormat(p->stream, "o", &self->origin_ang) == 8;
     if (IsName(p, CRntString("OriginAng")) && p->set) {
         const base::math::Vector3* v;
-        if (CRntFile_ReadFormat(p->stream, "o", &v) != 8)
+        if (CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "o", &v) != 8)
             return false;
         self->origin_ang = *v;
         return true;
@@ -116,19 +116,19 @@ u32 CMovementComponent_ReadWriteProperty(UnkObj_71010d3508* self, UnkProp* p) {
     if (!p->set && Is(p, GameManagerIdTable().field_0x15a0))
         return CRntFile_WriteFormat(p->stream, "f", (f64)self->field_0x100) != 0;
     if (p->set && Is(p, GameManagerIdTable().field_0x15a0))
-        return CRntFile_ReadFormat(p->stream, "f", &self->field_0x100) != 0;
+        return CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "f", &self->field_0x100) != 0;
     if (Is(p, GameManagerIdTable().field_0x1480) && p->set) {
         base::math::Vector3 v;
         v.x = 0.0f;
         v.y = 0.0f;
         v.z = 0.0f;
-        CRntFile_ReadFormat(p->stream, "fff", &v.x, &v.y, &v.z);
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "fff", &v.x, &v.y, &v.z);
         self->actor->vf_0xd8(&v, true);
         return true;
     }
     if (Is(p, GameManagerIdTable().field_0x2038)) {
         f32 a, b, c, d;
-        CRntFile_ReadFormat(p->stream, "ffff", &a, &b, &c, &d);
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "ffff", &a, &b, &c, &d);
         self->actor->SetField37c(a);
         self->actor->SetField388(b, c, d);
         return true;
@@ -143,12 +143,12 @@ u32 CMovementComponent_ReadWriteProperty(UnkObj_71010d3508* self, UnkProp* p) {
         return CRntFile_WriteFormat(p->stream, "f",
                              (f64)(self->actor ? self->actor->node.GetAngle().y : 0.0f)) != 0;
     if (p->set && Is(p, GameManagerIdTable().field_0xde0))
-        return CRntFile_ReadFormat(p->stream, "f", &self->field_0x40) != 0;
+        return CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "f", &self->field_0x40) != 0;
     if (p->set && Is(p, GameManagerIdTable().field_0x24b0))
-        return CRntFile_ReadFormat(p->stream, "f", &self->field_0x58) != 0;
+        return CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "f", &self->field_0x58) != 0;
     if (Is(p, GameManagerIdTable().field_0xc30) && !p->set) {
         char buf[0x80];
-        CRntFile_ReadFormat(p->stream, "s", buf);
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "s", buf);
         bool result = CMovementComponent_HasOppositeSignToNamedEntity(self, CRntString(buf));
         CRntFile_Seek(reinterpret_cast<CRntFile*>(p->stream), 0, 0);
         CRntFile_WriteFormat(p->stream, "b", result);

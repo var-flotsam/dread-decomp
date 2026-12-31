@@ -90,6 +90,6 @@ u32 fn_7101139e08(UnkScriptComponent_ovb0085* self, UnkProp* p) {
     if (!p->set && Is(p, GameManagerIdTable().field_0x16a0))
         return CRntFile_WriteFormat(p->stream, "s", Text(self->name_0x68)) != 0;
     if (p->set && Is(p, GameManagerIdTable().field_0x16a0))
-        return CRntFile_ReadFormat(p->stream, "s", Text(self->name_0x68)) != 0;
+        return CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "s", Text(self->name_0x68)) != 0;
     return fn_71010c4250(reinterpret_cast<UnkBaseComponent*>(self), reinterpret_cast<UnkComponentProp*>(p));
 }

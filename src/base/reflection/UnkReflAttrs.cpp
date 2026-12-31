@@ -34,84 +34,59 @@ struct UnkReflAttrInfo {
     const CType* type;
     u32 targets;
     bool refused;
-};
 
-// Attributes's layout: values and their keys' names side by side (CBlackboard.h's
-// UnkPropertyArrays), the type a value gets without a known attribute, and the target the element
-// is (an EAttributeTarget).
-struct UnkReflAttrsMap {
-    UnkReflValue* values;
-    CStrId* keys;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    u32 flags;
-    base::IAllocator* allocator;
-    const CType* default_type;
-    u32 target;
-
-    UnkReflValue* End() { return &values[count]; }
-    // The value named `key`, or End().
-    UnkReflValue* Find(const CStrId& key) {
-        for (u64 i = 0; i < count; ++i)
-            if (keys[i].data == key.data)
-                return &values[i];
-        return End();
-    }
+    bool IsRefused() const { return refused; }
+    bool AppliesTo(u32 target) const { return (targets & (1u << target)) != 0; }
 };
-static_assert(sizeof(UnkReflAttrsMap) == 0x38, "Attributes layout");
 
 // Whether a new value of `value`'s type may be added under `key`.
-static inline bool CanAdd(const UnkReflAttrsMap* attrs, const AttributeKey& key, const TypedValueRef& value,
+static inline bool CanAdd(const Attributes* attrs, const AttributeKey& key, const TypedValueRef& value,
                           const UnkReflAttrInfo* info, bool known) {
-    if (!g_unk_7101d4c8d0 && key.name.data == fn_710000d120().name.data)
+    if (!g_unk_7101d4c8d0 && key.name == fn_710000d120().name)
         return true;
     if (!known)
         return false;
-    bool ok;
-    if (info->refused)
-        ok = !info->refused;
+    u8 fits;
+    if (info->IsRefused())
+        fits = !info->refused;
     else
-        ok = !info->type || fn_710009d52c(value.type, info->type);
-    if (!ok)
-        return false;
-    return (info->targets & (1u << attrs->target)) != 0;
+        fits = !info->type || fn_710009d52c(value.type, info->type);
+    bool ok = fits;
+    if (fits & 1)
+        ok = info->AppliesTo(static_cast<u32>(attrs->target));
+    return ok;
 }
 
-// Adds an empty value under `key`; the new value (the first one when the count wraps).
-static inline UnkReflValue* Insert(UnkReflAttrsMap* attrs, const AttributeKey& key) {
-    UnkReflValue empty;
-    empty.data = nullptr;
-    empty.type = nullptr;
-    empty.alloc_flags = 2;
-    empty.by_reference = 1;
-    if (attrs->count == attrs->capacity)
-        fn_7100093dd0(reinterpret_cast<UnkPropertyArrays*>(attrs), attrs->step + attrs->count);
-    new (&attrs->keys[attrs->count]) CStrId(key.name);
-    fn_71000a179c(&attrs->values[attrs->count], &empty);
-    u32 n = ++attrs->count;
-    UnkReflValue* values = attrs->values;
-    fn_71000a1c60(&empty);
-    return &values[n ? n - 1 : 0];
+// Adds `value` under `key` at the end, growing both arrays by the step when full.
+static inline void Append(Attributes* attrs, const CStrId& key, const UnkReflValue* value) {
+    auto& map = attrs->values;
+    if (map.count == map.capacity)
+        fn_7100093dd0(reinterpret_cast<UnkPropertyArrays*>(&map), map.count + map.step);
+    new (&map.keys[map.count]) CStrId(key);
+    fn_71000a179c(&map.values[map.count], value);
+    ++map.count;
+}
+
+// Where the value is held: inline when it fits in 8 bytes, else through `data`.
+static inline const void* ValueData(const UnkReflValue& value) {
+    if (!value.type)
+        return nullptr;
+    return value.by_reference == 1 || value.type->m_size > 8 ? value.data : &value;
+}
+
+static inline void Replace(UnkReflValue* slot, const CType* type, const void* value) {
+    fn_71000a1c60(slot);
+    fn_71000a18d4(slot, type, value, false);
 }
 
 // Stores `value` in `slot`, converted to `type` when that differs and can be copied.
 static inline void SetValue(UnkReflValue* slot, const CType* type, const TypedValueRef& value) {
-    const CType* from = value.type;
-    if (type && from != type && type->m_copyConstruct) {
+    if (type && value.type != type && type->m_copyConstruct) {
         UnkReflValue converted = fn_71000a1774(&value, type);
-        const CType* t = converted.type;
-        const void* p = nullptr;
-        if (t)
-            p = converted.by_reference == 1 || t->m_size >= 9 ? converted.data : &converted;
-        fn_71000a1c60(slot);
-        fn_71000a18d4(slot, t, p, 0);
+        Replace(slot, converted.type, ValueData(converted));
         fn_71000a1c60(&converted);
     } else {
-        // Read before the destroy, which writes and frees the slot's data.
-        const void* p = value.value;
-        fn_71000a1c60(slot);
-        fn_71000a18d4(slot, from, p, 0);
+        Replace(slot, value.type, value.value);
     }
 }
 
@@ -119,25 +94,25 @@ static inline void SetValue(UnkReflValue* slot, const CType* type, const TypedVa
 // registry knows it, it accepts the value's type and applies to this element's target (without a
 // registry, "_EditorOnly" alone). The value is stored converted to the attribute's type when that
 // differs and can be copied.
-// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: block layout and registers: the original falls through to the new-key checks
-// after the lookup (here the existing-key path does), keeps the attributes in x21 and the type in
-// x20 (swapped here), and tests the "refused" byte as (byte ^ 1) where this tests it for nonzero
-// (the same for a bool); the same calls with the same arguments (752 B original, 708 B here).
-void SetAttribute(Attributes* attrs_, const AttributeKey& key, const TypedValueRef& value) {
-    auto* attrs = reinterpret_cast<UnkReflAttrsMap*>(attrs_);
-    UnkReflAttrInfo* info = nullptr;
-    bool known = false;
-    if (g_unk_7101d4c8d0) {
-        info = static_cast<UnkReflAttrInfo*>(base::refl_KeyedFind<UnkClone_fn_71000a53c0, 0xc0, 0x18>(
+void SetAttribute(Attributes* attrs, const AttributeKey& key, const TypedValueRef& value) {
+    const UnkReflAttrInfo* info = nullptr;
+    if (g_unk_7101d4c8d0)
+        info = static_cast<const UnkReflAttrInfo*>(base::refl_KeyedFind<UnkClone_fn_71000a53c0, 0xc0, 0x18>(
             reinterpret_cast<char*>(g_unk_7101d4c8d0), reinterpret_cast<const base::UnkStrIdMember*>(&key.name)));
-        known = info != nullptr;
-    }
+    const bool known = info != nullptr;
     const CType* type = known && info->type ? info->type : attrs->default_type;
-    UnkReflValue* slot = attrs->Find(key.name);
-    if (slot == attrs->End()) {
+    UnkReflValue* slot = attrs->values.Find(key.name);
+    if (slot == attrs->values.End()) {
         if (!CanAdd(attrs, key, value, info, known))
             return;
-        slot = Insert(attrs, key);
+        UnkReflValue empty = base::reflection::refl_EmptyValue();
+        Append(attrs, key.name, &empty);
+        // The value just added (the first one when the count wraps).
+        const u32 count = attrs->values.count;
+        slot = attrs->values.values;
+        if (count != 0)
+            slot = &slot[count] - 1;
+        fn_71000a1c60(&empty);
     }
     if (slot)
         SetValue(slot, type, value);

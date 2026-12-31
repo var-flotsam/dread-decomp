@@ -87,7 +87,7 @@ bool fn_7101144178(UnkInventory* self, void* stream) {
     char name[0x200] = {};
     f32 amount = 0.0f;
     bool flag = false;
-    CRntFile_ReadFormat(stream, "sfb", name, &amount, &flag);
+    CRntFile_ReadFormat(static_cast<base::global::CRntFile*>(stream), "sfb", name, &amount, &flag);
     fn_7101142a28(self, UnkInvItemId_ovb0094(CStrId(name, true)).item, amount, flag, true, true, 0.0f);
     return true;
 }

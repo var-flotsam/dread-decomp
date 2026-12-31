@@ -35,7 +35,7 @@ struct UnkUnit94Entry;
 struct UnkUnit94Holder;
 
 UnkUnit94Entry* fn_71000f0f38(UnkUnit94Holder* self, const CType* type);
-u64 fn_71000f01d0(void* call, UnkReflCallOwner* owner, void*, const UnkEnumType* callee, const UnkReflValue* key,
+u32 fn_71000f01d0(void* call, UnkReflCallOwner* owner, void*, const UnkEnumType* callee, const UnkReflValue* key,
                   UnkReflSelf* self);
 
 extern void* g_unk_7101a1b958[];  // the text writer's vtable
@@ -205,7 +205,7 @@ s32 fn_71000f1c94(UnkReadTarget* target, UnkReadFrame_0108f0* frame, const Typed
             UnkReflSelf* const element_type = context->element_type;
             UnkReflSelf* const dynamic_type = context->dynamic_type;
             UnkReflSelf* const argument_type = dynamic_type ? dynamic_type : element_type;
-            using BindFn = u64 (*)(void*, const CType*, UnkNoArg, void*, const UnkReflValue*, UnkReflSelf*);
+            using BindFn = u32 (*)(void*, const CType*, UnkNoArg, void*, const UnkReflValue*, UnkReflSelf*);
             child->bound_arguments = reinterpret_cast<BindFn>(&fn_71000f01d0)(
                 child->arguments, context->type, UnkNoArg(), context->create_element, &context->key,
                 argument_type);

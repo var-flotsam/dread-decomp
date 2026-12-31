@@ -83,7 +83,7 @@ s32 fn_7100873bf8(void* component, const void* file) {
     f32 duration = 0.0f;
     bool reset = true;
     char name[0x80];
-    CRntFile_ReadFormat(stream, "fsb", &duration, name, &reset);
+    CRntFile_ReadFormat(static_cast<base::global::CRntFile*>(stream), "fsb", &duration, name, &reset);
     if (duration > 0.0f && strlen(name) != 0) {
         if (stream->position < stream->size) {
             UnkInputValueList_l872690 values;

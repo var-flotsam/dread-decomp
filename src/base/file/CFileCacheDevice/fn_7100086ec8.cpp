@@ -43,17 +43,19 @@ struct UnkFileCacheDevice_l086ec8 {
 
 u64 fn_7100085610(char* p0, char* p1);
 
-// NON_MATCHING(functional): Operations differ from the original (registers of another width); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// The size the cache holds under `key`, null when there is none.
+static inline const s32* FindSize(UnkCacheSizes_l086ec8& sizes, u64 key) {
+    return reinterpret_cast<const s32*>(
+        fn_7100085610(reinterpret_cast<char*>(&sizes), reinterpret_cast<char*>(&key)));
+}
+
 u32 fn_7100086ec8(UnkFileCacheDevice_l086ec8* self, UnkCacheFile_l086ec8* file, UnkCacheResult_l086ec8* result,
                   const u32* wanted) {
     if (self->sizes.enabled) {
-        u64 key = file->path->hash;
-        const s32* size = reinterpret_cast<const s32*>(
-            fn_7100085610(reinterpret_cast<char*>(&self->sizes), reinterpret_cast<char*>(&key)));
-        u32 status = 1;
+        const s32* size = FindSize(self->sizes, file->path->hash);
         if (!size)
-            return status;
-        result->valid = status;
+            return 1;
+        result->valid = 1;
         if (*wanted & 1) {
             result->size = *size;
             result->flags |= 1;
