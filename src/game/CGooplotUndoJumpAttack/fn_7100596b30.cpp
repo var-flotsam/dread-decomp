@@ -35,17 +35,12 @@ static inline UnkGooplotAI_l596b30* GooplotAI(UnkActor* actor) {
     return nullptr;
 }
 
-// The jump attack's check; its answer is read as a byte's low bit here.
-static inline u8 CanStartJump(UnkGooplotUndoJump_l596b30* self, void* arg, u32 mode) {
-    auto* check = reinterpret_cast<u8 (*)(UnkGooplotJump_ovb0123*, void*, u32)>(CGooplotJumpAttack_CanStart);
-    return check(reinterpret_cast<UnkGooplotJump_ovb0123*>(self), arg, mode) & 1;
-}
-
 bool fn_7100596b30(UnkGooplotUndoJump_l596b30* self, void* arg, u32 mode) {
-    u8 ok = CanStartJump(self, arg, mode);
-    if (ok & 1) {
-        if (UnkGooplotAI_l596b30* ai = GooplotAI(self->owner))
-            return (ai->field_0x14808 != 0) & (ai->jumps > 0);
+    bool ok = CGooplotJumpAttack_CanStart(reinterpret_cast<UnkGooplotJump_ovb0123*>(self), arg, mode);
+    if (ok) {
+        UnkGooplotAI_l596b30* ai = GooplotAI(self->owner);
+        if (ai && !((ai->field_0x14808 != 0) & (ai->jumps > 0)))
+            ok = false;
     }
     return ok;
 }

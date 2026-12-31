@@ -7,5 +7,5 @@
 #include "types.h"
 
 struct UnkShockerAI_b62a3;
-u32 fn_71005a4be8(UnkShockerAI_b62a3* self);
+bool fn_71005a4be8(UnkShockerAI_b62a3* self);
 void fn_71005a50ec(base::reflection::ReflectedObject* ai);

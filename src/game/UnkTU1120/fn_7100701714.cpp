@@ -74,13 +74,12 @@ struct UnkUnit1120Object_l701714 {
 static_assert(__builtin_offsetof(UnkUnit1120Object_l701714, query) == 0x150, "layout");
 static_assert(__builtin_offsetof(UnkUnit1120Object_l701714, range_b) == 0x381a8, "layout");
 
-// Whether a pointer changed between two values, either of them possibly null.
+// Whether two pointers, either of them possibly null, are the same.
 template <typename T>
-static inline bool Changed(T* before, T* after) {
-    return (before != nullptr || after != nullptr) & (before != after);
+static inline bool Same(T* before, T* after) {
+    return (before == nullptr && after == nullptr) || before == after;
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100701714(UnkUnit1120Object_l701714* self, UnkParams_l701714* params, bool reset) {
     fn_71007038f4(self, params, reset);
     if (params->kind != 7 && params->kind != 0)
@@ -92,12 +91,16 @@ void fn_7100701714(UnkUnit1120Object_l701714* self, UnkParams_l701714* params, b
 
     void* target = self->params.target.ValueOr(nullptr);
     bool settled = self->params.restart_target.Settled();
-    if (Changed(old_target, target) || !settled)
+    if (!Same(old_target, target))
+        settled = false;
+    if (!settled)
         self->Restart();
 
     UnkObject_7100701560* source = self->params.source.ValueOr(nullptr);
     settled = self->params.restart_source.Settled();
-    if (Changed(old_source, source) || !settled)
+    if (!Same(old_source, source))
+        settled = false;
+    if (!settled)
         self->Restart();
 
     if (self->params.frame.has_value) {

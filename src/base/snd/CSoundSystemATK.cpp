@@ -1071,8 +1071,8 @@ inline const UnkMask& UnkNoGroups_l0f7800() {
 // and objects (the sound archive, its player and data manager, the listener, four effects), the
 // sound system's own tables and the async thread, and sets the output volumes (the TV at half).
 // False, with sound turned off (g_unk_7108b6ab60), when there is no output or the engine fails.
-// NON_MATCHING(major): the stores of the four arrays from +0x194 on come in another order, and the original stores
-// two of their elements (+0x1b4 and +0x208) apart from the merged pairs.
+// NON_MATCHING(major): only the stores of the four arrays from +0x194 on differ: the original keeps the elements at
+// +0x1b4 and +0x208 apart from the merged pairs, this text those at +0x1b4 and +0x210.
 bool fn_71000f7800(UnkSoundSystemMembers* self) {
     if (!CanOpenAudioOut()) {
         g_unk_7108b6ab60 = true;
@@ -1168,14 +1168,12 @@ bool fn_71000f7800(UnkSoundSystemMembers* self) {
             head_b->prev = a;
         }
         fn_7100104600(&self->field_0x278);
-        for (u64 i = 0; i < 8; ++i)
+        for (u64 i = 0; i < 8; ++i) {
             self->field_0x194[i] = 0.0f;
-        for (u64 i = 0; i < 8; ++i)
             self->field_0x1b4[i] = 2.0f;
-        for (u64 i = 0; i < 8; ++i)
             self->field_0x1d4[i] = 1.0f;
-        for (u64 i = 0; i < 8; ++i)
             self->field_0x1f4[i] = 1.0f;
+        }
 
         // The four effects, each with a buffer from the engine heap.
         u8* effect = listeners + 0xb8;
