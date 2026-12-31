@@ -79,12 +79,13 @@ struct UnkHandleSet {
     UnkHandle* owner;
 
     UnkHandleSet() {}
-    UnkHandleSet(UnkHandle* const& item, UnkHandle* owner_) : count(1), owner(owner_) { items[0] = item; }
-    // Keeps the non-null handles of a list.
-    UnkHandleSet(UnkHandle* const* list, u32 n, UnkHandle* owner_) : count(0), owner(owner_) {
-        for (u32 i = 0; i < n; i++) {
-            if (list[i])
-                items[count++] = list[i];
+    UnkHandleSet(UnkHandle* item, UnkHandle* owner_) : count(1), owner(owner_) { items[0] = item; }
+    explicit UnkHandleSet(UnkHandle* owner_) : count(0), owner(owner_) {}
+    // Keeps the handle when it is not null.
+    void Add(UnkHandle* item) {
+        if (item) {
+            items[count] = item;
+            ++count;
         }
     }
     UnkHandleSet& operator=(const UnkHandleSet& other) {
@@ -172,9 +173,6 @@ static inline void SetPresentInterval(s32 interval) {
     g_unk_7101a1d7bc = g_unk_716e29c24c > 0;
 }
 
-// NON_MATCHING(minor): in the render-target block the two format arguments are stored before the
-// size calls instead of after them, and the count of each filtered handle set is stored after its
-// null check instead of inside it, which shifts register allocation there. Same behaviour.
 bool fn_71001587f0() {
     fn_7100153790();
     u32 pool_count = fn_7100153d90();
@@ -324,17 +322,16 @@ bool fn_71001587f0() {
     fn_710015bde0();
 
     UnkHandle* depth;
-    s32 depth_format = 2;
-    fn_710015c1e0(&depth, static_cast<s32>(fn_7100132f80()), static_cast<s32>(fn_7100132f90()), 0xe, depth_format);
+    fn_710015c1e0(&depth, static_cast<s32>(fn_7100132f80()), static_cast<s32>(fn_7100132f90()), 0xe, 2);
     g_unk_716e29c180 = fn_71001611e0(depth->field_0x8);
     UnkHandle* colors[2];
     for (s32 i = 0; i < 2; i++) {
-        s32 color_format = 0x22;
-        fn_710015c1e0(&colors[i], static_cast<s32>(fn_7100132f80()), static_cast<s32>(fn_7100132f90()), 3,
-                      color_format);
+        fn_710015c1e0(&colors[i], static_cast<s32>(fn_7100132f80()), static_cast<s32>(fn_7100132f90()), 3, 0x22);
         g_unk_716e29c170[i] = static_cast<UnkHandle*>(fn_71001611e0(colors[i]->field_0x8));
         g_unk_716e29bf30[i] = UnkHandleSet(colors[i], depth);
-        g_unk_716e29c050[i] = UnkHandleSet(&colors[i], 1, depth);
+        UnkHandleSet set(depth);
+        set.Add(colors[i]);
+        g_unk_716e29c050[i] = set;
     }
     Call(g_unk_716e29ae48, g_unk_716e29c190, 2, g_unk_716e29c170);
     Call(g_unk_716e29ae90, g_unk_716e29c188, g_unk_716e29c190);

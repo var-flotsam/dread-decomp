@@ -1,39 +1,28 @@
-// Unit 308: initialises a record from a scale value and a 3-float vector, storing fixed-point copies.
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "game/UnkScaledRecord.h"
+// Unit 308: the constructor of a sphere (game/UnkSphere.h) from a radius and a position.
+#include "game/UnkSphere.h"
+#include "game/UnkTU308.h"
 #include "types.h"
 
 extern char g_unk_7101a20220[];
 
-// NON_MATCHING(minor): same instructions; scheduling and register choice differ (GOT load and int-to-float moves)
-void fn_710021688c(f32 scale, UnkScaledRecord* self, const u32* vec) {
-    char* vt = g_unk_7101a20220;
-    self->scale = scale;
-    self->field_0xc = 0;
-    self->field_0x10 = 0;
-    self->field_0x14 = 0;
-    self->vtable = vt + 0x10;
-    f32 x, y, z;
-    u32 xb = vec[0];
-    self->vec[0] = xb;
-    __builtin_memcpy(&x, &xb, 4);
-    u32 yb = vec[1];
-    self->vec[1] = yb;
-    u32 zb = vec[2];
-    __builtin_memcpy(&y, &yb, 4);
-    __builtin_memcpy(&z, &zb, 4);
-    self->vec[2] = zb;
-    if (scale >= 0.0f) {
+void fn_710021688c(f32 radius, UnkSphere* self, const base::math::Vector3* position) {
+    self->radius = radius;
+    self->vtable = g_unk_7101a20220 + 0x10;
+    self->offset = base::math::Vector3(0.0f, 0.0f, 0.0f);
+    self->pos = *position;
+    if (radius >= 0.0f) {
         self->field_0x24 = 0.0f;
-        self->field_0x28 = scale;
+        self->field_0x28 = radius;
         self->field_0x2c = 0.0f;
-        self->field_0x30 = scale;
+        self->base_radius = radius;
     }
-    s64 s = (s64)(scale * 10000.0f);
-    self->scaled = s;
-    self->isZero = s == 0;
-    self->fixed[0] = (s32)(x * 10.0f);
-    self->fixed[1] = (s32)(y * 10.0f);
-    self->fixed[2] = (s32)(z * 10.0f);
-    self->field_0x4d = 0;
+    const s64 fixed = (s64)(radius * 10000.0f);
+    self->cell[0] = (s32)(self->pos.x * 10.0f);
+    self->cell[1] = (s32)(self->pos.y * 10.0f);
+    self->cell[2] = (s32)(self->pos.z * 10.0f);
+    self->radius_fixed = fixed;
+    self->field_0x4c = fixed == 0;
+    self->field_0x4d = false;
 }
+
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

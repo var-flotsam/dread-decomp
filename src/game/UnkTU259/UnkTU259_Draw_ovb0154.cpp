@@ -645,35 +645,25 @@ struct __attribute__((packed)) UnkTargetInfo_b0154t {
 void fn_71001d8330(UnkTargetSet_b0154t* self) {
     self->field_0x8 = g_unk_710b372a98;
     self->vf_0x50();
-    alignas(8) s32 format_0;
-    alignas(8) s32 format_1;
-    alignas(8) s32 format_2;
-    alignas(8) s32 format_3;
-    alignas(8) s32 format_4;
     s32 width = fn_7100132f80();
     s32 height = fn_7100132f90();
     if (!g_unk_716e595ee8) {
-        format_0 = 0x12;
-        fn_710015c1e0(&g_unk_716e595ee8, width, height, 0xb, format_0);
+        fn_710015c1e0(&g_unk_716e595ee8, width, height, 0xb, 0x12);
         g_unk_716e595ef8.handle = g_unk_716e595ee8;
         g_unk_716e595ef8.flag = 1;
         g_unk_716e595ef8.field_0x88 = 0;
     }
     if (!g_unk_716e595ef0) {
-        format_1 = 0x12;
-        fn_710015c1e0(&g_unk_716e595ef0, width, height, 0xb, format_1);
+        fn_710015c1e0(&g_unk_716e595ef0, width, height, 0xb, 0x12);
     }
     if (!g_unk_716e595ed0) {
-        format_2 = 0x12;
-        fn_710015c1e0(&g_unk_716e595ed0, 0x320, 0x1c2, 0xb, format_2);
+        fn_710015c1e0(&g_unk_716e595ed0, 0x320, 0x1c2, 0xb, 0x12);
     }
     if (!g_unk_716e595ed8) {
-        format_3 = 0x12;
-        fn_710015c1e0(&g_unk_716e595ed8, 0x320, 0x1c2, 0xb, format_3);
+        fn_710015c1e0(&g_unk_716e595ed8, 0x320, 0x1c2, 0xb, 0x12);
     }
     if (!g_unk_716e595ee0) {
-        format_4 = 0x12;
-        fn_710015c1e0(&g_unk_716e595ee0, 0x320, 0x1c2, 0xb, format_4);
+        fn_710015c1e0(&g_unk_716e595ee0, 0x320, 0x1c2, 0xb, 0x12);
     }
     fn_710014e6fc(self->field_0x10);
     fn_710014dc5c(self->field_0xc20);

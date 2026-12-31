@@ -31,10 +31,10 @@ struct UnkColliderHit {
     UnkColliderRef_l354b34* collider;  // 0x10
 };
 
-struct UnkClassEntry {
+struct UnkClassEntry_l354b34 {
     const CClass* type;
 };
-using UnkClassList = base::UnkCountedArray<UnkClassEntry, 1>;
+using UnkClassList = base::UnkCountedArray<UnkClassEntry_l354b34, 1>;
 
 struct UnkAimFilter {
     u8 pad_0x0[0x10];
@@ -62,8 +62,8 @@ bool fn_7100354b34(UnkAimFilter* self, const UnkAimTarget* target) {
         return true;
     UnkAnimationComponent* animation = owner->animation;
     UnkClassList* list = self->ignored;
-    UnkClassEntry* it = list->begin();
-    UnkClassEntry* end = list->end();
+    UnkClassEntry_l354b34* it = list->begin();
+    UnkClassEntry_l354b34* end = list->end();
     if (list->count == 0)
         return true;
     do {

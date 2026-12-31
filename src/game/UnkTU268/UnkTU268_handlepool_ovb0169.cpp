@@ -95,11 +95,6 @@ void fn_71001e9e54(UnkHandlePool_b0169* self) {
     fn_71001e9f40(&self->pool_b);
 }
 
-struct UnkFormatArg_b0169 {
-    s32 value;
-    s32 unused;
-};
-
 struct UnkHandleSet4_b0169 {
     u8 pad_0x0[8];
     UnkHandle* slots[4];  // 0x8
@@ -115,9 +110,7 @@ void fn_71001e9b54(UnkHandleSet4_b0169* self) {
     u32 count = 0;
     for (int i = 0; i < 4; ++i) {
         UnkHandle* h;
-        UnkFormatArg_b0169 format;
-        format.value = 0x12;
-        fn_710015c1e0(&h, 0x800, 0x800, 0xc, format.value);
+        fn_710015c1e0(&h, 0x800, 0x800, 0xc, 0x12);
         if (h)
             self->slots[count++] = h;
     }
@@ -128,9 +121,7 @@ void fn_71001e9c44(UnkHandleSet10_b0169* self) {
     u32 count = 0;
     for (int i = 0; i < 10; ++i) {
         UnkHandle* h;
-        UnkFormatArg_b0169 format;
-        format.value = 0x12;
-        fn_710015c1e0(&h, 0x200, 0x200, 0xc, format.value);
+        fn_710015c1e0(&h, 0x200, 0x200, 0xc, 0x12);
         if (h)
             self->slots[count++] = h;
     }

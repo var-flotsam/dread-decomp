@@ -15,7 +15,7 @@ namespace base {
 // Inline here so that each of fn_7100082c38, fn_7100082cc8 and fn_7100082d1c below is one
 // function, as in the original.
 inline UnkDefaultAllocator::UnkDefaultAllocator() {
-    fn_71000668f8(&mutex);
+    mutex.Initialize();
     subs[0] = &sub0;
     subs[1] = &sub1;
     subs[2] = &sub2;
@@ -24,13 +24,11 @@ inline UnkDefaultAllocator::UnkDefaultAllocator() {
 }
 
 inline UnkDefaultAllocator::~UnkDefaultAllocator() {
-    fn_7100066918(&mutex);
+    fn_7100066918(&mutex.mutex);
 }
 
 }  // namespace base
 
-// NON_MATCHING(minor): register allocation; the original computes the mutex's address before
-// constructing the sub-allocators and keeps it in a callee-saved register.
 void fn_7100082c38(UnkDefaultAllocator* self) {
     new (self) UnkDefaultAllocator();
 }
@@ -72,7 +70,7 @@ u64 fn_7100082ea0(UnkDefaultAllocator* self, void* ptr) {
 
 // Slot 0x48: free.
 void fn_71000832d8(UnkDefaultAllocator* self, void* ptr) {
-    fn_710006691c(&self->mutex);
+    fn_710006691c(&self->mutex.mutex);
     if (ptr) {
         for (s32 i = self->last; i >= 0; --i) {
             UnkSubAllocator* s = self->subs[i];
@@ -82,7 +80,7 @@ void fn_71000832d8(UnkDefaultAllocator* self, void* ptr) {
             }
         }
     }
-    fn_7100066920(&self->mutex);
+    fn_7100066920(&self->mutex.mutex);
 }
 
 // Slot 0x88: the total over the sub-allocators.
@@ -101,25 +99,24 @@ bool fn_71000835a0(UnkDefaultAllocator* self, void* ptr) {
 
 // ---- BlockFreeList_Init: a block free list over a buffer (base/BlockFreeList.h) ----
 
+// Makes block `next` the one after block `index`.
+static inline void LinkBlock(BlockFreeList* list, u64 elem, u64 index, u64 next) {
+    *reinterpret_cast<u64*>(static_cast<char*>(list->buffer) + index * elem) = next;
+}
+
 // Sets the list up over `size` bytes of `buffer` in blocks of `elem` bytes: the buffer is cleared, the
 // first block is the first free one, and each block starts with the index of the block after it.
-// NON_MATCHING(minor): same behaviour; the original stores the count and buffer as a pair after
-// the clear word and the sizes (ours stores the buffer first), and keeps the next index in its own
-// register from 1 (ours adds 1 to a counter from 0); 104 bytes either way.
 void BlockFreeList_Init(BlockFreeList* list, void* buffer, u64 size, u64 elem) {
     list->first_free = 0;
     list->size = size;
     list->elem = elem;
-    list->count = size / elem;
     list->buffer = buffer;
+    list->count = size / elem;
     __builtin_memset(buffer, 0, size);
     if (list->count) {
-        u64 offset = 0;
-        u64 i = 1;
+        u64 next = 1;
         do {
-            // Stored bytewise: the list's count and buffer are reread for each block.
-            __builtin_memcpy(static_cast<char*>(list->buffer) + offset, &i, sizeof(i));
-            offset += elem;
-        } while (i++ < list->count);
+            LinkBlock(list, elem, next - 1, next);
+        } while (next++ < list->count);
     }
 }

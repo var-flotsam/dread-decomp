@@ -2365,7 +2365,7 @@ address,size,name,name_source,subsystem,status
 0x7100158110,20,fn_7100158110,unknown,unknown,O
 0x7100158130,1708,fn_7100158130,unknown,unknown,U
 0x71001587e0,4,fn_71001587e0,unknown,unknown,O
-0x71001587f0,3112,fn_71001587f0,unknown,unknown,m
+0x71001587f0,3112,fn_71001587f0,unknown,unknown,O
 0x7100159420,104,fn_7100159420,unknown,unknown,O
 0x7100159490,160,fn_7100159490,unknown,unknown,O
 0x7100159530,160,fn_7100159530,unknown,unknown,O
@@ -2394,7 +2394,7 @@ address,size,name,name_source,subsystem,status
 0x7100159f90,244,DrawIndexedFromCurrentState,inferred,unknown,O
 0x710015a090,80,fn_710015a090,unknown,unknown,O
 0x710015a0e0,372,fn_710015a0e0,unknown,unknown,O
-0x710015a260,384,fn_710015a260,unknown,unknown,m
+0x710015a260,384,fn_710015a260,unknown,unknown,O
 0x710015a3e0,276,fn_710015a3e0,unknown,msapi?,O
 0x710015a500,380,fn_710015a500,unknown,msapi?,O
 0x710015a680,216,fn_710015a680,unknown,msapi?,O
@@ -3384,7 +3384,7 @@ address,size,name,name_source,subsystem,status
 0x71001a6418,380,fn_71001a6418,unknown,msapi?,O
 0x71001a6594,36,fn_71001a6594,unknown,msapi?,O
 0x71001a65b8,140,fn_71001a65b8,unknown,msapi?,O
-0x71001a6644,860,fn_71001a6644,unknown,msapi?,m
+0x71001a6644,860,fn_71001a6644,unknown,msapi?,O
 0x71001a69a0,444,fn_71001a69a0,unknown,msapi?,O
 0x71001a6b5c,876,fn_71001a6b5c,unknown,msapi?,O
 0x71001a6ec8,140,fn_71001a6ec8,unknown,msapi?,O
@@ -3404,7 +3404,7 @@ address,size,name,name_source,subsystem,status
 0x71001a883c,340,fn_71001a883c,unknown,msapi?,O
 0x71001a8990,340,fn_71001a8990,unknown,msapi?,O
 0x71001a8ae4,340,fn_71001a8ae4,unknown,msapi?,O
-0x71001a8c38,256,fn_71001a8c38,unknown,msapi?,M
+0x71001a8c38,256,fn_71001a8c38,unknown,msapi?,O
 0x71001a8d38,472,fn_71001a8d38,unknown,msapi?,O
 0x71001a8f10,28,msapi::material::CMaterial::refl_GetDynamicClass,reflection,msapi,O
 0x71001a8f2c,28,msapi::material::STexture::refl_GetDynamicClass,reflection,msapi,O
@@ -4170,7 +4170,7 @@ address,size,name,name_source,subsystem,status
 0x71001e12dc,220,fn_71001e12dc,unknown,unknown,O
 0x71001e13b8,200,fn_71001e13b8,unknown,unknown,O
 0x71001e1480,36,fn_71001e1480,unknown,unknown,O
-0x71001e14a4,372,fn_71001e14a4,unknown,unknown,m
+0x71001e14a4,372,fn_71001e14a4,unknown,unknown,O
 0x71001e1618,108,fn_71001e1618,unknown,unknown,O
 0x71001e1684,260,fn_71001e1684,unknown,unknown,O
 0x71001e1788,436,fn_71001e1788,unknown,unknown,O

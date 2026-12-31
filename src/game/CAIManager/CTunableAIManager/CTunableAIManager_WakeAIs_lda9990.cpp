@@ -10,7 +10,7 @@
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/CAISmartObjectComponent.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkScaledRecord.h"
+#include "game/UnkSphere.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU2704.h"
 #include "game/UnkTU308.h"
@@ -79,10 +79,10 @@ struct UnkViewTunable_lda9990 {
 
 // The bounding sphere tested against the frustum.
 struct UnkViewSphere_lda9990 {
-    UnkScaledRecord record;
+    UnkSphere record;
 
     UnkViewSphere_lda9990(const CVector3D& center, f32 radius) {
-        fn_710021688c(radius, &record, reinterpret_cast<const u32*>(&center));
+        fn_710021688c(radius, &record, reinterpret_cast<const base::math::Vector3*>(&center));
     }
     ~UnkViewSphere_lda9990() { fn_7100216934(reinterpret_cast<char*>(&record)); }
 };
