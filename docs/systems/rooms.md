@@ -1,7 +1,7 @@
 # Rooms
 
 How a scenario and its sub-areas load, change and unload, how the camera's bounds tie in, and what a new room needs,
-from the code of 2.1.0. The marks (**proven**, **default**, **unresolved**) are defined in [`README.md`](README.md).
+in 2.1.0. The marks (**proven**, **default**, **observed**, **unresolved**) are defined in [`README.md`](README.md).
 Lengths are game units, times are seconds. "2577" is `src/game/UnkTU2577/`, with `UnkTU2577_` left out of its file
 names; "Mgr" is `src/game/UnkTU2577/UnkTU2577_SubAreaMgr_ovb0189.cpp`; "CSAM" is `src/game/CSubAreaManager.cpp`; "CBC"
 is `src/game/CCameraBoundaryCtrl/`; "L0ee" and so on are `src/lifted/lifted_0ee.cpp`.
@@ -108,6 +108,20 @@ All **proven** there unless the row says otherwise.
   `eg_ORPHANS_Default`, `sg_ORPHANS_Default` and `lg_ORPHANS_Default`. What switches those on wasn't found. The group
   `eg_GLOBAL_` is switched on right after (`fn_7100eecca0`, Mgr; its name: `fn_7100ee1840`,
   2577 `InitGroupNames_lee1840.cpp`).
+
+For Artaria in 2.1.0, open the scenario definition (`s010_cave.brfld`). Under `pScenario`, look up each
+group in its layer's `dctActorGroups` and count the stored actor links before the game gathers orphans.
+
+- `rEntitiesLayer`, `eg_ORPHANS_Default` has 0 links (*observed (data)*).
+- `rSoundsLayer`, `sg_ORPHANS_Default` has 0 links (*observed (data)*).
+- `rLightsLayer`, `lg_ORPHANS_Default` has 0 links (*observed (data)*).
+
+These entries describe membership before `fn_7100eebbd4` runs. Registration is a separate operation
+(`fn_71011a32d8`, `src/game/CScenario/CScenario_Register_l1a32d8.cpp`). A literal search for
+`ORPHANS_Default` in the named members of Artaria's main and global sub-area packages found only those
+dictionary keys. In Artaria's 2.1.0 sub-area definition (`.brsa`), a case-insensitive search of
+`pSubareaManager`, including the `asItemsIds` lists, found no literal `ORPHANS`. Neither search tests
+names built at runtime, indirect references or script execution. What activates the groups remains **unresolved**.
 
 ## Changing the sub-area
 
