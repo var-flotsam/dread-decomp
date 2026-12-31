@@ -8,6 +8,7 @@ the tests (the reviews of pull request #1206, cases A to S, J3 to J7, T1 to T3 a
 
 import contextlib
 import io
+import os
 import shutil
 import struct
 import subprocess
@@ -679,8 +680,9 @@ class Reuse(unittest.TestCase):
 
     def test_only_reuse_reuses(self):
         """The command line: --reuse takes the results again, another compiler's bytes or no --reuse does not."""
-        cxx = self.dir / "clang++"
-        cxx.write_text(f'#!/bin/sh\nexec "{CXX}" "$@"\n')
+        windows = os.name == "nt"   # (which runs no shell script, but a batch file)
+        cxx = self.dir / ("clang++.cmd" if windows else "clang++")
+        cxx.write_text(f'@"{CXX}" %*\n' if windows else f'#!/bin/sh\nexec "{CXX}" "$@"\n')
         cxx.chmod(0o755)
         past = time.time_ns() - 10**12   # (the inputs count as older than the run)
 
@@ -697,7 +699,7 @@ class Reuse(unittest.TestCase):
             return "1 sources reused" in out.getvalue()
         self.assertFalse(main("--reuse"))
         self.assertTrue(main("--reuse"))
-        cxx.write_text(cxx.read_text() + "# another build of it\n")
+        cxx.write_text(cxx.read_text() + ("@rem" if windows else "#") + " another build of it\n")
         self.assertFalse(main("--reuse"))
         self.assertTrue(main("--reuse"))
         self.assertFalse(main())

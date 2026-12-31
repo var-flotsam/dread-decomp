@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710082ac54,1112,drafts/game/CMovableGrapplePointComponent/CMovableGrapplePointComponent_IsPathClear_l82ac54.cpp,registers or order,98.6,4,lanea1,two fmul results in other registers (s0/s3 and s7/s2: FP load balancing colours)

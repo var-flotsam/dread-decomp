@@ -896,7 +896,7 @@ address,size,name,name_source,subsystem,status
 0x7101134408,24,fn_7101134408,unknown,game/ai?,O
 0x7101134420,552,fn_7101134420,unknown,game/ai?,O
 0x7101134648,208,fn_7101134648,unknown,game/ai?,O
-0x7101134718,1996,fn_7101134718,unknown,game/ai?,U
+0x7101134718,1996,fn_7101134718,unknown,game/ai?,O
 0x7101134ee4,16,fn_7101134ee4,unknown,game/ai?,O
 0x7101134ef4,16,fn_7101134ef4,unknown,game/ai?,O
 0x7101134f04,1328,fn_7101134f04,unknown,game/ai?,O
@@ -1621,7 +1621,7 @@ address,size,name,name_source,subsystem,status
 0x710116dc94,8,fn_710116dc94,unknown,game/components?,O
 0x710116dc9c,80,fn_710116dc9c,unknown,game/components?,O
 0x710116dcec,144,fn_710116dcec,unknown,game/components?,O
-0x710116dd7c,1844,fn_710116dd7c,unknown,game/components?,U
+0x710116dd7c,1844,fn_710116dd7c,unknown,game/components?,O
 0x710116e4b0,544,CInterpolationComponent_HandlePosAngProperty,inferred,game/components?,O
 0x710116e6d0,168,CInterpolationComponent_CopyMaskedPosAngFromXform,inferred,game/components?,O
 0x710116e778,132,fn_710116e778,unknown,game/components?,O
@@ -1681,7 +1681,7 @@ address,size,name,name_source,subsystem,status
 0x710117146c,132,fn_710117146c,unknown,game/components?,O
 0x71011714f0,60,fn_71011714f0,unknown,game/components?,O
 0x710117152c,164,fn_710117152c,unknown,game/components?,O
-0x71011715d0,1080,fn_71011715d0,unknown,game/components?,U
+0x71011715d0,1080,fn_71011715d0,unknown,game/components?,O
 0x7101171a08,1476,fn_7101171a08,unknown,game/components?,O
 0x7101171fcc,1944,fn_7101171fcc,unknown,game/components?,m
 0x7101172764,28,fn_7101172764,unknown,game/components?,O
@@ -1718,7 +1718,7 @@ address,size,name,name_source,subsystem,status
 0x7101173aa8,8,fn_7101173aa8,unknown,game/components?,O
 0x7101173ab0,24,fn_7101173ab0,unknown,game/components?,O
 0x7101173ac8,240,fn_7101173ac8,unknown,game/components?,O
-0x7101173bb8,120,fn_7101173bb8,unknown,game/components?,U
+0x7101173bb8,120,fn_7101173bb8,unknown,game/components?,O
 0x7101173c30,24,fn_7101173c30,unknown,game/components?,O
 0x7101173c48,24,fn_7101173c48,unknown,game/components?,O
 0x7101173c60,380,CModelUpdaterComponent_QueueProceduralNodeMove,inferred,game/components?,O

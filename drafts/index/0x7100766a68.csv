@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100766a68,1080,drafts/game/CCameraBoundaryCtrl/CCameraBoundaryCtrl_ChangeArea_l766a68.cpp,operations,96.7,9,lanec15,only the copy of the area's name differs: ours computes the name's address once before the copy
