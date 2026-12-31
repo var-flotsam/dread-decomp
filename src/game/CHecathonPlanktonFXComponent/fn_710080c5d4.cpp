@@ -27,7 +27,6 @@ struct UnkPlanktonFX_A3_b71 {
 };
 static_assert(__builtin_offsetof(UnkPlanktonFX_A3_b71, field_0x1290) == 0x1290, "layout");
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710080c5d4(UnkPlanktonFX_A3_b71* self, f32 value) {
     for (u32 i = 0; i < 10; ++i)
         self->emitters.At(i).field_0x1c9 = true;

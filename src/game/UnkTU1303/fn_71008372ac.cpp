@@ -3,7 +3,7 @@
 // minimum and 1 when that is below 1) with the spread across the entries, and the scale and extra
 // values to go with it.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/UnkSpreadEntry_ovb0262g.h"
 #include "types.h"
@@ -42,7 +42,13 @@ static inline f32 RandRange(f32 lo, f32 hi) {
     return lo + (hi - lo) * r;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
+inline CVector3D& operator+=(CVector3D& a, const CVector3D& b) {
+    a.x += b.x;
+    a.y += b.y;
+    a.z += b.z;
+    return a;
+}
+
 UnkSpreadEntry_ovb0262g fn_71008372ac(UnkSpread_ovb0262g* self, u32 index, const CVector3D* direction,
                                       const CVector3D* spread) {
     f32 range = g_tunable_ability_energy_wave.value;
@@ -57,24 +63,13 @@ UnkSpreadEntry_ovb0262g fn_71008372ac(UnkSpread_ovb0262g* self, u32 index, const
     f32 strength = self->strength;
     if (self->strength_min < 1.0f)
         strength *= RandRange(self->strength_min, 1.0f);
-    f32 x = strength * direction->x;
-    f32 y = strength * direction->y;
-    f32 z = strength * direction->z;
-    result.offset.x = x;
-    result.offset.y = y;
-    result.offset.z = z;
+    result.offset = *direction * strength;
     if (self->count < 2)
         return result;
     if (range > -range) {
         f32 step = (range + range) / (f32)(self->count - 1);
         f32 position = step * (f32)index - range;
-        f32 sx = spread->x, sy = spread->y, sz = spread->z;
-        f32 px = position * sx;
-        f32 py = position * sy;
-        f32 pz = position * sz;
-        result.offset.x = px + result.offset.x;
-        result.offset.y = py + result.offset.y;
-        result.offset.z = pz + result.offset.z;
+        result.offset += *spread * position;
         if (self->scale_min <= self->scale_max) {
             f32 t = (range + position) / (range + range);
             f32 u = !(t <= 0.0f) ? (!(t >= 1.0f) ? t : 1.0f) : 0.0f;
