@@ -39,7 +39,6 @@ s32 fn_7101239ba0(movie::Buffer* buffer);  // movie::Buffer::Offset
 // As its caller (src/game/media/CMovieStreamNx/CMovieStreamNx_Decode_ovb0003.cpp) declares it.
 struct UnkMovieStreamNx_ovb0003;
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 s32 fn_7100226104(UnkMovieStreamNx_ovb0003* stream, s32 index) {
     UnkMovieStream226104* self = reinterpret_cast<UnkMovieStream226104*>(stream);
     movie::Buffer buffer;
@@ -49,11 +48,9 @@ s32 fn_7100226104(UnkMovieStreamNx_ovb0003* stream, s32 index) {
         buffer.SetRange(0, 0);
         UnkMovieSource226104* src = self->shared->source;
         result = src->vt->fill(src, &buffer);
-        s32 last = 4;
-        if (result == 0) {
-            if (fn_7101239b20(&buffer) > 0) {
-                last = 0;
-            }
+        s32 last = 0;
+        if (result != 0 || fn_7101239b20(&buffer) <= 0) {
+            last = 4;
         }
         src = self->shared->source;
         src->vt->flags(src, &flags);

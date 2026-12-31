@@ -4,8 +4,8 @@
 
 struct UnkShiftBlock_l1b39c4 {
     u8 pad_0x0[0x20];
-    u64 field_0x20;
-    u64 field_0x28;
+    u8* field_0x20;
+    u8* field_0x28;
 };
 
 struct UnkShiftOwner_l1b39c4 {
@@ -13,16 +13,13 @@ struct UnkShiftOwner_l1b39c4 {
     UnkShiftBlock_l1b39c4* field_0x10;
 };
 
-struct UnkShiftOwner_l1b39c4;
-
-inline void Shift(u64& addr, u64 from, u64 to) {
-    if (from != to && addr != 0) {
-        addr += to - from;
+inline void Shift(u8*& addr, const u8* from, const u8* to) {
+    if (addr && from != to) {
+        addr = reinterpret_cast<u8*>(reinterpret_cast<u64>(addr) + (reinterpret_cast<u64>(to) - reinterpret_cast<u64>(from)));
     }
 }
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-bool fn_71001b39c4(UnkShiftOwner_l1b39c4* self, u64 from, u64 to) {
+bool fn_71001b39c4(UnkShiftOwner_l1b39c4* self, const u8* from, const u8* to) {
     if (self->field_0x10 == nullptr) {
         return false;
     }

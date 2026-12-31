@@ -151,33 +151,28 @@ bool fn_71001fc1c4(UnkSceneManager* self, const UnkSceneLayerDesc* desc);  // re
 void* fn_7100150ff0(u32 id, bool small, bool large, bool none);
 // Copy-assigns an entry array.
 
-// Registers a layer kind. The fields are set last to first (the closest order to the original's
-// stores).
-static inline void AddLayer(UnkSceneManager* self, u32 a, u32 b, u32 index, u32 mask, bool e0, bool e1, bool e2,
+// Registers a layer kind.
+static inline void AddLayer(UnkSceneManager* self, u32 a, u32 b, u32 index, u32 mask, const bool& e0, bool e1, bool e2,
                             bool e3, bool e4, bool e5, bool e6, bool e7) {
     UnkSceneLayerDesc desc;
-    desc.field_0x17 = e7;
-    desc.field_0x16 = e6;
-    desc.field_0x15 = e5;
-    desc.field_0x14 = e4;
-    desc.field_0x13 = e3;
+    desc.index = index;
     desc.field_0x12 = e2;
+    desc.field_0x13 = e3;
+    desc.field_0x14 = e4;
+    desc.field_0x17 = e7;
+    desc.field_0x15 = e5;
+    desc.field_0x16 = e6;
     desc.field_0x11 = e1;
     desc.field_0x10 = e0;
-    desc.mask = mask;
-    desc.index = index;
     desc.field_0x4 = b;
     desc.field_0x0 = a;
+    desc.mask = mask;
     fn_71001fc1c4(self, &desc);
 }
 
 // The constructor: the arrays, the drawer and the seven layer kinds (the first six take `flag`);
 // then the manager becomes the instance and its first array gets the entries 0, 6 and 2, each over
 // the whole display.
-// NON_MATCHING(minor): the stores that fill the layer descriptors and the entry (all to the stack,
-// before the call that reads them) come in another order, and the seventh descriptor's eight flag
-// bytes are one 8-byte store (paired with the mask and index) where the original writes them as
-// 4-, 1-, 2- and 1-byte stores; the same bytes reach every call (728 B original, 716 B here).
 void fn_71001fbeec(UnkSceneManager* self, bool flag) {
     new (self) UnkSceneManager;
     self->field_0x28 = static_cast<UnkSceneDrawer*>(fn_7100150ff0(0, false, false, true));
@@ -193,15 +188,15 @@ void fn_71001fbeec(UnkSceneManager* self, bool flag) {
     u32 height = fn_7100132f90();
     base::global::CRntVector<UnkSceneEntry> entries(0xf);
     UnkSceneEntry entry;
-    entry.item_id = 0;
     entry.field_0x8 = -1;
+    entry.field_0x24 = false;
     entry.rect.x = 0;
     entry.rect.y = 0;
     entry.rect.width = width;
     entry.rect.height = height;
     entry.rect.field_0x10 = 0.0f;
     entry.rect.field_0x14 = 1.0f;
-    entry.field_0x24 = false;
+    entry.item_id = 0;
     fn_71001fe390(&entries, &entry);
     entry.item_id = 6;
     fn_71001fe390(&entries, &entry);
