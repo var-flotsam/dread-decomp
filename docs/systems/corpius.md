@@ -1,6 +1,6 @@
 # Corpius
 
-How this boss fights, from the code of 2.1.0, which calls it **Scorpius**. The marks (**proven**, **default**,
+How Corpius fights in 2.1.0. The code calls it **Scorpius**. The marks (**proven**, **default**, **observed**,
 **unresolved**) are defined in [`README.md`](README.md). Lengths are game units, times are seconds. Files without a
 folder are in `src/game/CScorpiusAIComponent/`, and `CScorpiusAIComponent_` is left out of their names. An attack's
 files are in `src/game/<its class>/`; "L68", "L69" and so on are `src/lifted/lifted_068.cpp`, `lifted_069.cpp`.
@@ -207,22 +207,34 @@ calls it.
 
 ## Values
 
-Every one is a **default**, set in `src/reflection/`; what the game ships is **unresolved** here.
+The **defaults** come from `src/reflection/`. To check an *observed (data)* value, open the tunables file
+(`.btunda`) from your own copy of 2.1.0. Under `Life` for the life component or `Scorpius` for AI and gas,
+find the tunable class in the first column and read the named field.
 
-| From | Name and default |
+The life lookup (`fn_71008bbc24`, `CCharClassLifeComponent`) applies no difficulty adjustment to Corpius's body.
+Damage to the player scales separately (`fn_7101166c6c`, `CPlayerLifeComponent`). Effective HP, weapon damage
+and gameplay timings were not measured.
+
+| From | Field, default and any observation |
 |---|---|
-| `CCharClassLifeComponent::CTunableCharClassLifeComponent` | `fLifeScorpius` 4000, `fLifeScorpiusSpit` 100, `fLifeScorpiusStage1` 1000, `fLifeScorpiusTail` 600, `fLifeScorpiusTailPhase3` 400 |
+| `CCharClassLifeComponent::CTunableCharClassLifeComponent` | `fLifeScorpius` defaults to 4000 HP. Base life *observed (data)* in 2.1.0 is 3800 HP (`fn_71008bbc24`). |
+| `CTunableCharClassLifeComponent` | `fLifeScorpiusTailPhase3` defaults to 400 damage points. The reset value *observed (data)* in 2.1.0 is 600 damage points. `fn_7100697ce0` resets the weak-point counter when tail defence starts. Its initial value remains unresolved. |
+| `CTunableCharClassLifeComponent` | `fLifeScorpiusSpit` 100, `fLifeScorpiusStage1` 1000, `fLifeScorpiusTail` 600 |
 | `CCharClassAttackComponent::CTunableCharClassAttackComponent`, `fDamageScorpius...` | `DefensiveSpikeBallPrick`, `DragSpikeBall`, `PoisonousGas`, `PoisonousSpit`, `TailSmash`, `Whiplash` 50, `SpikeBallPrick` 100 |
-| `CTunableCharClassScorpiusAIComponent` | `iInitialStage` 0, `fStartRegenerationWallDistance` 850, `fDamageToChangeHeadPos` 200, `fFrontMaxDistance` and `fBackMaxDistance` 1000, `fDamageMultiplayerInPhase2` 0.5, `iForceOpticCamouflageDisabledMode` 0 |
+| `CTunableCharClassScorpiusAIComponent` | `fStartRegenerationWallDistance` defaults to 850 game units. The threshold *observed (data)* in 2.1.0 is 550 game units. `fn_710068d3b8` checks whether the distance to the end of the path is at or below it before the regeneration turn. |
+| `CTunableCharClassScorpiusAIComponent` | `fDamageToChangeHeadPos` defaults to 200 damage points. The threshold *observed (data)* in 2.1.0 is 75 damage points. `fn_7100696f04` accumulates accepted mask damage and `fn_7100696570` checks it as one condition for moving the head. |
+| `CTunableCharClassScorpiusAIComponent` | `fDamageMultiplayerInPhase2` defaults to 0.5×. The multiplier *observed (data)* in 2.1.0 is also 0.5×. For a qualifying phase 2 hit on another part too far from the weak point, `fn_7100696f04` scales the damage request and then refuses the hit. The multiplier alone cannot tell us how much HP is lost. |
+| `CTunableCharClassScorpiusAIComponent` | `iInitialStage` 0, `fFrontMaxDistance` and `fBackMaxDistance` 1000, `iForceOpticCamouflageDisabledMode` 0 |
 | the same; no reader found | `fMaskLife` 1000, `fHeadPosInterpolationSpeed` 2, `fHeadPosChangeMinTime` 1.5, `fHeadPosChangeMaxTime` 3, `fRegenerationTime` 6, `fChaseMinDistance` 1200, `fChaseMaxDistance` 1400, `fTailDamageToActivateCamouflage` 300 |
 | `CCharClassScorpiusAIComponent` | `fTailMinTimeToChange` 3, `fTailMaxTimeToChange` 5, `fTailHeightInterpolationSpeed` 0.5, `fRegenTailMaxAnimSpeed` 5, `fTimeRegenTailSlowMovement` 1.7, `fTimeRegenTailFastMovement` 0.8, `fHeadMinSpeed` 0.8, `fHeadMaxSpeed` 1.2, each factor of `oGrabDamageSourceFactor` 1 |
 | largest distance (`fMaxAttackDistance`) | Whiplash and spit 1200, TailSmash 1050, SpikeBallPrick, DraggedBallPrick and gas 500, tail defence 300; the least is -1, none. The moving gas has neither |
-| gas; moving gas | `fMinChargingTime` 1, `fAttackTime` 5, `fShockWaveLength` 900, `fShockWaveTimeGrowing` 0.5, `fShockWaveTimeAtMaxRadius` 6; `fTimeToMove` 5, `fDistanceToStopMoving` 300, `fTimeToSmash` 1 |
+| `CTunableCharClassScorpiusPoisonousGasAttack` | `fAttackTime` defaults to 5.0 s. The timer threshold *observed (data)* in 2.1.0 is 4.0 s. `fn_7100689f80` checks it when ending ordinary gas. The full attack and hazard durations remain unmeasured. |
+| gas; moving gas | `fMinChargingTime` 1, `fShockWaveLength` 900, `fShockWaveTimeGrowing` 0.5, `fShockWaveTimeAtMaxRadius` 6; `fTimeToMove` 5, `fDistanceToStopMoving` 300, `fTimeToSmash` 1 |
 | spit; stab; TailSmash | `fExplosionRadius` 150, `fTimeToReachExplosionRadius` and `fTimeToMaintainExplosionRadius` 0.1, `fTimeToDisapear` 0.4, `fPoisonDamage` 20, `fPoisonDamagePerSecond` 5; `fFrameToReleaseTail` 136; nothing that reads `fTimeToDisableAttackAfterMeleeSuccess` 50 or `fMinTimeToAttack` 2.5 was found |
 
 ## Unresolved
 
-- What each stage's preset asks for, which attack is chosen, which item is given, which tunables are replaced, when a
+- What each stage's preset asks for, which attack is chosen, which item is given, which other tunables are replaced, when a
   hitbox, counter window or warning starts and how long it lasts: in the data files.
 - `CCharClassScorpiusSpikeBallPrickFailEvent` starts a clock (+0x14cfc, `fn_7100bcf29c`, `src/lifted/lifted_0bc.cpp`),
   and the damage in all grabs is counted at +0x14ccc; nothing that reads either was found.
