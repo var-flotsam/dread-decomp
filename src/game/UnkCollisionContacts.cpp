@@ -22,13 +22,17 @@
 #include "game/UnkPlacement2D.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU54.h"
+#include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "game/malloc.h"
 #include "game/logic/collision/UnkColliderResult.h"
 #include "types.h"
 #include "UnkLeftoverReg.h"
 
+#include <utility>
+
 using base::math::CVector3D;
+using base::math::Vector3;
 
 // The empty result (game/logic/collision/UnkColliderResult.h; for a contact query bit 0 keeps a point and bit 1
 // stops the query).
@@ -53,17 +57,15 @@ struct UnkShapeTester_A5_b68;
 // One contact point (0x2c bytes): the position, two vectors that belong to the first and the
 // second shape of the pair (swapped when the pair is reported the other way round), and flags.
 struct UnkContactPoint {
-    CVector3D pos;
-    CVector3D field_0xc;
-    CVector3D field_0x18;
+    Vector3 pos;
+    Vector3 field_0xc;
+    Vector3 field_0x18;
     u32 field_0x24;
     u32 flags;
 
     UnkContactPoint() = default;
-    // Copied word by word (fn_7100d574c4 too).
     UnkContactPoint(const UnkContactPoint& o)
-        : pos{o.pos.x, o.pos.y, o.pos.z}, field_0xc{o.field_0xc.x, o.field_0xc.y, o.field_0xc.z},
-          field_0x18{o.field_0x18.x, o.field_0x18.y, o.field_0x18.z}, field_0x24(o.field_0x24), flags(o.flags) {}
+        : pos(o.pos), field_0xc(o.field_0xc), field_0x18(o.field_0x18), field_0x24(o.field_0x24), flags(o.flags) {}
 };
 static_assert(sizeof(UnkContactPoint) == 0x2c, "UnkContactPoint layout");
 
@@ -72,31 +74,13 @@ struct UnkContactSpan {
     u64 count;
 };
 
-// What the sink receives: a point moved by an offset, its flags with bit 3 set. Its own type, not
-// a point inside a struct: the original reads the whole point before writing the hit. Passed by
-// value; its copy is user-written, so it goes by reference on x86-64 too (as on AArch64).
-struct UnkContactHit {
-    s32 field_0x0;
-    CVector3D pos;
-    CVector3D field_0x10;
-    CVector3D field_0x1c;
-    u32 field_0x28;
-    u32 flags;
-
-    UnkContactHit() = default;
-    UnkContactHit(const UnkContactHit& o)
-        : field_0x0(o.field_0x0), pos(o.pos), field_0x10(o.field_0x10), field_0x1c(o.field_0x1c),
-          field_0x28(o.field_0x28), flags(o.flags) {}
-};
-static_assert(sizeof(UnkContactHit) == 0x30, "UnkContactHit layout");
-
 struct UnkShape;
 // A shape's filter for the points of a point set and its filter for a single point; both are
 // called with the shape (and its transform) first.
 typedef UnkColliderResult (*UnkPointFilter)(void* ctx, UnkShape* self, void* self_xf, UnkShape* other, void* other_xf,
                                      UnkContactPoint* point);
 typedef UnkColliderResult (*UnkSinglePointFilter)(void* ctx, UnkShape* self, void* self_xf, UnkShape* other, void* other_xf,
-                                           const UnkContactPoint* point, void* extra, const CVector3D* offset);
+                                           const UnkContactPoint* point, void* extra, const Vector3* offset);
 
 struct UnkShape {
     virtual void vf_0x0();
@@ -115,12 +99,12 @@ struct UnkShape {
 // CRntVector::PushBack over contact points, out of line.
 void fn_7100d574c4(base::global::CRntVector<UnkContactPoint>* self, const UnkContactPoint* value);
 
-UnkColliderResult fn_7100d53d24(const UnkContactSpan* points, const CVector3D* offset, u16 flags, UnkContactSink* sink);
+UnkColliderResult fn_7100d53d24(const UnkContactSpan* points, const Vector3* offset, u16 flags, UnkContactSink* sink);
 
 UnkColliderResult fn_7100d53b2c(UnkShapeTester_A5_b68* self, const UnkContactSpan* points, UnkShape* a, void* ta, UnkShape* b, void* tb,
-                         UnkContactSink* sink, const CVector3D* offset, u16 flags);
+                         UnkContactSink* sink, const Vector3* offset, u16 flags);
 UnkColliderResult fn_7100d54020(UnkNoContext, UnkContactPoint point, UnkShape* a, void* ta, UnkShape* b, void* tb,
-                         UnkContactSink* sink, const CVector3D* offset, void* extra, u16 flags);
+                         UnkContactSink* sink, const Vector3* offset, void* extra, u16 flags);
 
 // CVector3D is an aggregate; the original builds these through a constructor (the components are
 // all computed before any is stored).
@@ -130,10 +114,6 @@ static inline CVector3D MakeVec3(f32 x, f32 y, f32 z) {
     v.y = y;
     v.z = z;
     return v;
-}
-
-static inline CVector3D Translation(const Transform* m) {
-    return MakeVec3(m->m[0][3], m->m[1][3], m->m[2][3]);
 }
 
 static inline base::math::CVector2D Position2D(const Transform* m) {
@@ -198,7 +178,7 @@ UnkColliderResult fn_7100d5337c(UnkShapeTester_A5_b68* self, UnkOrientedShape* a
     buf.count = 0;
     fn_7100127bb0(reinterpret_cast<const UnkOrientedBox2D*>(&local), static_cast<const UnkSegment2D*>(Geometry(b)),
                   reinterpret_cast<UnkContactList2D*>(&buf), !(flags & 1));
-    CVector3D offset = Translation(xb);
+    Vector3 offset = xb->GetTranslation();
     offset.z = (xa->m[2][3] + xb->m[2][3]) * 0.5f;
     UnkContactSpan span = {buf.points, buf.count};
     return fn_7100d53b2c(self, &span, a, ta, b, tb, sink, &offset, flags);
@@ -217,7 +197,7 @@ UnkColliderResult fn_7100d534d0(UnkShapeTester_A5_b68* self, UnkOrientedShape* a
     UnkContactBuffer<8> buf;
     buf.count = 0;
     fn_7100127fc0(&local, Geometry(b), &buf, !(flags & 1));
-    CVector3D offset = Translation(xb);
+    Vector3 offset = xb->GetTranslation();
     offset.z = (xa->m[2][3] + xb->m[2][3]) * 0.5f;
     UnkContactSpan span = {buf.points, buf.count};
     return fn_7100d53b2c(self, &span, a, ta, b, tb, sink, &offset, flags);
@@ -236,7 +216,7 @@ UnkColliderResult fn_7100d53624(UnkShapeTester_A5_b68* self, UnkOrientedShape* a
     UnkContactBuffer<8> buf;
     buf.count = 0;
     fn_7100128da0(&local, CircleAtOrigin(*static_cast<const f32*>(Geometry(b))), &buf, !(flags & 1));
-    CVector3D offset = Translation(xb);
+    Vector3 offset = xb->GetTranslation();
     offset.z = (xa->m[2][3] + xb->m[2][3]) * 0.5f;
     UnkContactSpan span = {buf.points, buf.count};
     return fn_7100d53b2c(self, &span, a, ta, b, tb, sink, &offset, flags);
@@ -257,7 +237,7 @@ UnkColliderResult fn_7100d53784(UnkShapeTester_A5_b68* self, UnkOrientedShape* a
     UnkContactBuffer<8> buf;
     buf.count = 0;
     fn_7100128810(&local, static_cast<const UnkPlacement2D*>(geom), &buf, !(flags & 1));
-    CVector3D offset = Translation(xb);
+    Vector3 offset = xb->GetTranslation();
     offset.z = (xa->m[2][3] + xb->m[2][3]) * 0.5f;
     UnkContactSpan span = {buf.points, buf.count};
     return fn_7100d53b2c(self, &span, a, ta, b, tb, sink, &offset, flags);
@@ -276,14 +256,14 @@ UnkColliderResult fn_7100d538fc(UnkShapeTester_A5_b68* self, UnkOrientedShape* a
     UnkContactBuffer<8> buf;
     buf.count = 0;
     fn_7100129360(&local, Geometry(b), &buf, !(flags & 1));
-    CVector3D offset = Translation(xb);
+    Vector3 offset = xb->GetTranslation();
     offset.z = (xa->m[2][3] + xb->m[2][3]) * 0.5f;
     UnkContactSpan span = {buf.points, buf.count};
     return fn_7100d53b2c(self, &span, a, ta, b, tb, sink, &offset, flags);
 }
 
 UnkColliderResult fn_7100d53b2c(UnkShapeTester_A5_b68*, const UnkContactSpan* points, UnkShape* a, void* ta, UnkShape* b, void* tb,
-                         UnkContactSink* sink, const CVector3D* offset, u16 flags) {
+                         UnkContactSink* sink, const Vector3* offset, u16 flags) {
     base::global::CRntVector<UnkContactPoint> kept(0xf);
     u32 n = (u32)points->count;
     kept.Reserve(n);
@@ -305,52 +285,15 @@ UnkColliderResult fn_7100d53b2c(UnkShapeTester_A5_b68*, const UnkContactSpan* po
     return result;
 }
 
-// The two shape vectors are copied as raw words (the original selects them in integer registers).
-static inline u32 Bits(const f32* f) {
-    u32 v;
-    __builtin_memcpy(&v, f, 4);
-    return v;
-}
-static inline void SetBits(f32* f, u32 v) {
-    __builtin_memcpy(f, &v, 4);
-}
-static inline void CopySwapped(CVector3D* out_a, CVector3D* out_b, const CVector3D* a, const CVector3D* b,
-                               bool swapped) {
-    u32 ax = Bits(&a->x), ay = Bits(&a->y), az = Bits(&a->z);
-    u32 bx = Bits(&b->x), by = Bits(&b->y), bz = Bits(&b->z);
-    SetBits(&out_a->x, swapped ? bx : ax);
-    SetBits(&out_a->y, swapped ? by : ay);
-    SetBits(&out_a->z, swapped ? bz : az);
-    SetBits(&out_b->x, swapped ? ax : bx);
-    SetBits(&out_b->y, swapped ? ay : by);
-    SetBits(&out_b->z, swapped ? az : bz);
+// What the sink receives for a point: the point moved by the offset, its two vectors swapped when bit 1 of
+// `flags` is set, bit 3 set in its own flags.
+static inline UnkContactHit HitFor(UnkContactPoint point, const Vector3& offset, u16 flags) {
+    if (flags & 2)
+        std::swap(point.field_0xc, point.field_0x18);
+    return UnkContactHit(-1, point.pos + offset, point.field_0xc, point.field_0x18, point.field_0x24, point.flags | 8);
 }
 
-// The hit for a point: moved by the offset, the two shape vectors swapped when the pair is
-// reported the other way round.
-static inline void MakeHit(UnkContactHit* hit, const UnkContactPoint* p, const CVector3D* offset, bool swapped) {
-    hit->field_0x0 = -1;
-    hit->field_0x28 = p->field_0x24;
-    hit->flags = p->flags | 8;
-    CVector3D pos = p->pos;
-    hit->pos = MakeVec3(pos.x + offset->x, pos.y + offset->y, pos.z + offset->z);
-    CopySwapped(&hit->field_0x10, &hit->field_0x1c, &p->field_0xc, &p->field_0x18, swapped);
-}
-
-static inline UnkContactHit HitFor(const UnkContactPoint* p, const CVector3D* offset) {
-    UnkContactHit hit;
-    MakeHit(&hit, p, offset, false);
-    return hit;
-}
-
-// One point reported to the sink as it is (3 without a sink).
-static inline UnkColliderResult ReportPoint(UnkContactSink* sink, const UnkContactPoint* p, const CVector3D* offset) {
-    return sink ? sink->vf_0x10(HitFor(p, offset)) : MakeContact(3);
-}
-
-// NON_MATCHING(minor): the same instructions in another order: in both loop bodies the hit's word
-// copies and its flags are loaded and stored in another order.
-UnkColliderResult fn_7100d53d24(const UnkContactSpan* points, const CVector3D* offset, u16 flags, UnkContactSink* sink) {
+UnkColliderResult fn_7100d53d24(const UnkContactSpan* points, const Vector3* offset, u16 flags, UnkContactSink* sink) {
     UnkColliderResult result = NoContact();
     if (!sink) {
         if (points->count != 0)
@@ -358,18 +301,13 @@ UnkColliderResult fn_7100d53d24(const UnkContactSpan* points, const CVector3D* o
         return result;
     }
     for (u64 i = 0; !(result.bits & 2) && i < points->count; ++i) {
-        UnkContactHit hit;
-        MakeHit(&hit, &points->data[i], offset, flags & 2);
-        result.bits |= sink->vf_0x10(hit).bits;
+        result.bits |= sink->vf_0x10(HitFor(points->data[i], *offset, flags)).bits;
     }
     return result;
 }
 
-// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the filters' result temporary sits at sp+0x38 instead of sharing the hit's
-// slot at sp+8; the hit's loads, selects (csel on the inverse condition) and stores are scheduled in
-// another order, and the offset is added to the position with the fadd operands the other way round.
 UnkColliderResult fn_7100d54020(UnkNoContext, UnkContactPoint point, UnkShape* a, void* ta, UnkShape* b, void* tb,
-                         UnkContactSink* sink, const CVector3D* offset, void* extra, u16 flags) {
+                         UnkContactSink* sink, const Vector3* offset, void* extra, u16 flags) {
     UnkColliderResult result = MakeContact(1);
     if (!(flags & 4)) {
         if (a && a->field_0x70)
@@ -379,9 +317,7 @@ UnkColliderResult fn_7100d54020(UnkNoContext, UnkContactPoint point, UnkShape* a
         if (!(result.bits & 1))
             return result;
     }
-    UnkContactHit hit;
-    MakeHit(&hit, &point, offset, flags & 2);
-    result = sink ? sink->vf_0x10(hit) : MakeContact(3);
+    result = sink ? sink->vf_0x10(HitFor(point, *offset, flags)) : MakeContact(3);
     return result;
 }
 
@@ -463,8 +399,8 @@ static inline UnkColliderResult QueryCollection(UnkShapeTester_A5_b68* self, Unk
     UnkColliderResult result = NoContact();
     if (flag)
         result = Pair(self, b, tb, a, ta, x6, 6);
-    CVector3D pa = Translation(xa);
-    CVector3D pb = Translation(xb);
+    Vector3 pa = xa->GetTranslation();
+    Vector3 pb = xb->GetTranslation();
     G local = Placer::Placed(a, pa.x - pb.x, pa.y - pb.y);
     f32 dir_y = d->y;
     f32 dir_x = d->x;
@@ -487,7 +423,6 @@ UnkColliderResult fn_7100d54bc0(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
     return QueryCollection<UnkBox2D, UnkBox2D, fn_7100d52bd0, fn_7100d65200>(self, a, ta, b, tb, x5, x6, swapped, flag);
 }
 
-// NON_MATCHING(minor): the placed circle's radius is stored after its centre instead of before.
 UnkColliderResult fn_7100d54d78(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6,
                          bool swapped, bool flag) {
     const Transform* xa = static_cast<const Transform*>(ta);
@@ -496,9 +431,10 @@ UnkColliderResult fn_7100d54d78(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
     UnkColliderResult result = NoContact();
     if (flag)
         result = fn_7100d5283c(self, b, tb, a, ta, x6, 6);
-    CVector3D pa = Translation(xa);
-    CVector3D pb = Translation(xb);
-    UnkCircle2D local = UnkPlacedCircle::Placed(a, pa.x - pb.x, pa.y - pb.y);
+    Vector3 pa = xa->GetTranslation();
+    Vector3 pb = xb->GetTranslation();
+    UnkCircle2D local = CircleAtOrigin(*static_cast<const f32*>(Geometry(a)));
+    MoveBy(&local, pa.x - pb.x, pa.y - pb.y);
     f32 dir_y = d->y;
     f32 dir_x = d->x;
     CVector3D dir = MakeVec3(dir_x, dir_y, 0.0f);
@@ -519,13 +455,13 @@ bool fn_710012d6b0(const void* b, void* x5, const UnkBox2D* a, UnkContactPoint* 
 template <class G, class Placer, class SetTest>
 static inline UnkColliderResult TestSet(UnkShapeTester_A5_b68* self, UnkShape* a, const Transform* ta, UnkShape* b, const Transform* tb,
                                  UnkContactSink* sink, u16 flags, SetTest test) {
-    CVector3D pa = Translation(ta);
-    CVector3D pb = Translation(tb);
+    Vector3 pa = ta->GetTranslation();
+    Vector3 pb = tb->GetTranslation();
     G local = Placer::Placed(a, pa.x - pb.x, pa.y - pb.y);
     UnkContactBuffer<2> buf;
     buf.count = 0;
     test(&local, Geometry(b), &buf);
-    CVector3D offset = Translation(tb);
+    Vector3 offset = tb->GetTranslation();
     offset.z = (ta->m[2][3] + offset.z) * 0.5f;
     UnkContactSpan span = {buf.points, buf.count};
     return fn_7100d53b2c(self, &span, a, (void*)ta, b, (void*)tb, sink, &offset, flags);
@@ -543,21 +479,19 @@ static inline UnkColliderResult TestSingle(UnkShape* a, void* ta, UnkShape* b, v
     UnkColliderResult result = NoContact();
     if (flag)
         result = flag_set(xa, xb, sink);
-    CVector3D pa = Translation(xa);
-    CVector3D pb = Translation(xb);
+    Vector3 pa = xa->GetTranslation();
+    Vector3 pb = xb->GetTranslation();
     G local = Placer::Placed(a, pa.x - pb.x, pa.y - pb.y);
     UnkContactPoint point{};
     bool found = swapped ? test_reversed(Geometry(b), x5, &local, &point) : test(&local, x5, Geometry(b), &point);
     if (found) {
-        CVector3D offset = MakeVec3(xb->m[0][3], xb->m[1][3], (xa->m[2][3] + xb->m[2][3]) * 0.5f);
-        result = Merge(result, ReportPoint(sink, &point, &offset));
+        Vector3 offset(xb->m[0][3], xb->m[1][3], (xa->m[2][3] + xb->m[2][3]) * 0.5f);
+        result = Merge(result, sink ? sink->vf_0x10(HitFor(point, offset, 0)) : MakeContact(3));
     }
     return result;
 }
 
 // The circle `a` against the type-1 shape `b`; the flag pass places the circle at b's own position.
-// NON_MATCHING(minor): the same instructions in another order: the single point's hit is stored in
-// another order (its -1, word copies and flags).
 UnkColliderResult fn_7100d54f28(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6,
                          bool swapped, bool flag) {
     return TestSingle<UnkCircle2D, UnkPlacedCircle>(
@@ -572,8 +506,6 @@ UnkColliderResult fn_7100d54f28(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
 }
 
 // The box `a` against the type-1 shape `b`.
-// NON_MATCHING(minor): the same instructions in another order: the single point's hit is stored in
-// another order (its -1, word copies and flags).
 UnkColliderResult fn_7100d551c8(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6,
                          bool swapped, bool flag) {
     return TestSingle<UnkBox2D, UnkBox2D>(
@@ -596,10 +528,6 @@ bool fn_710012d960(const UnkSegment2D* segment, const base::math::CVector2D* del
 
 // The oriented shape `a` (type 0x40) against the type-1 shape `b`. The single contact point is
 // reported to the sink, but its result is dropped: only the flag pass's result is returned.
-// NON_MATCHING(major): the angles temporary shares the point's stack slot instead of the hit's, and
-// the hit is built in another order. tools/equiv_test.py --any-kind (2026-12-05) finds the same
-// behaviour on every input but cannot tell apart a mutant passing 0 for self to fn_7100d5337c, so
-// it gives no verdict.
 UnkColliderResult fn_7100d55484(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6,
                          bool swapped, bool flag) {
     const Transform* xa = static_cast<const Transform*>(ta);
@@ -615,17 +543,17 @@ UnkColliderResult fn_7100d55484(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
     local.center.x = dx + local.center.x;
     local.center.y = dy + local.center.y;
     SetOBox2DAngleAndRebuildAxes(&local, fn_7100076acc(xa).z + local.angle);
+    const UnkSegment2D* segment = static_cast<const UnkSegment2D*>(Geometry(b));
     UnkContactPoint point{};
     bool found = swapped
                      ? fn_710012d960(
-                           static_cast<const UnkSegment2D*>(Geometry(b)), static_cast<const base::math::CVector2D*>(x5),
+                           segment, static_cast<const base::math::CVector2D*>(x5),
                            reinterpret_cast<const UnkOrientedBox2D*>(&local), reinterpret_cast<UnkContact2D*>(&point))
-                     : fn_710012d770(&local, static_cast<const base::math::CVector2D*>(x5),
-                                     static_cast<const UnkSegment2D*>(Geometry(b)),
+                     : fn_710012d770(&local, static_cast<const base::math::CVector2D*>(x5), segment,
                                      reinterpret_cast<UnkContact2D*>(&point));
     if (found) {
-        CVector3D offset = MakeVec3(xb->m[0][3], xb->m[1][3], (xa->m[2][3] + xb->m[2][3]) * 0.5f);
-        UnkColliderResult dropped = sink ? sink->vf_0x10(HitFor(&point, &offset)) : MakeContact(3);
+        Vector3 offset(xb->m[0][3], xb->m[1][3], (xa->m[2][3] + xb->m[2][3]) * 0.5f);
+        UnkColliderResult dropped = sink ? sink->vf_0x10(HitFor(point, offset, 0)) : MakeContact(3);
         (void)dropped;
     }
     return result;
@@ -641,7 +569,7 @@ UnkColliderResult fn_7100d556d0(UnkNoContext, UnkShape* a, void* ta, UnkShape* b
     base::math::CVector2D pa = Position2D(xa);
     base::math::CVector2D pb = Position2D(xb);
     UnkBox2D local = UnkBox2D::Placed(a, pa.x - pb.x, pa.y - pb.y);
-    CVector3D offset = Translation(xb);
+    Vector3 offset = xb->GetTranslation();
     offset.z = (xa->m[2][3] + xb->m[2][3]) * 0.5f;
     if (flag) {
         UnkContactBuffer<4> buf;
@@ -669,7 +597,7 @@ UnkColliderResult fn_7100d55920(UnkNoContext, UnkShape* a, void* ta, UnkShape* b
     base::math::CVector2D pb = Position2D(xb);
     UnkCircle2D local = CircleAtOrigin(*static_cast<const f32*>(Geometry(a)));
     MoveBy(&local, pa.x - pb.x, pa.y - pb.y);
-    CVector3D offset = Translation(xb);
+    Vector3 offset = xb->GetTranslation();
     offset.z = (xa->m[2][3] + xb->m[2][3]) * 0.5f;
     if (flag) {
         UnkContactBuffer<2> buf;
@@ -699,7 +627,7 @@ UnkColliderResult fn_7100d55b80(UnkNoContext, UnkShape* a, void* ta, UnkShape* b
     base::math::CVector2D pb = Position2D(xb);
     UnkCircle2D local = CircleAtOrigin(*static_cast<const f32*>(Geometry(a)));
     MoveBy(&local, pa.x - pb.x, pa.y - pb.y);
-    CVector3D offset = Translation(xb);
+    Vector3 offset = xb->GetTranslation();
     offset.z = (xa->m[2][3] + xb->m[2][3]) * 0.5f;
     if (flag) {
         UnkContactBuffer<8> buf;
@@ -738,7 +666,7 @@ UnkColliderResult fn_7100d55df4(UnkNoContext, UnkShape* a, void* ta, UnkShape* b
     local.center.x = dx + local.center.x;
     local.center.y = dy + local.center.y;
     SetOBox2DAngleAndRebuildAxes(&local, fn_7100076acc(xa).z + local.angle);
-    CVector3D offset = Translation(xb);
+    Vector3 offset = xb->GetTranslation();
     offset.z = (xa->m[2][3] + xb->m[2][3]) * 0.5f;
     if (flag) {
         UnkContactBuffer<8> buf;
@@ -773,7 +701,7 @@ UnkColliderResult fn_7100d560bc(UnkNoContext, UnkShape* a, void* ta, UnkShape* b
     f32 dx = pa.x - pb.x;
     f32 dy = pa.y - pb.y;
     UnkShape8Geometry local = UnkShape8Geometry::Placed(a, dx, dy);
-    CVector3D offset = Translation(xb);
+    Vector3 offset = xb->GetTranslation();
     offset.z = (xa->m[2][3] + xb->m[2][3]) * 0.5f;
     if (flag) {
         UnkContactBuffer<4> buf;
@@ -811,7 +739,7 @@ UnkColliderResult fn_7100d5635c(UnkNoContext, UnkShape* a, void* ta, UnkShape* b
     f32 dx = pa.x - pb.x;
     f32 dy = pa.y - pb.y;
     UnkShape8Geometry local = UnkShape8Geometry::Placed(a, dx, dy);
-    CVector3D offset = Translation(xb);
+    Vector3 offset = xb->GetTranslation();
     offset.z = (xa->m[2][3] + xb->m[2][3]) * 0.5f;
     if (flag) {
         UnkContactBuffer<4> buf;
@@ -865,13 +793,13 @@ UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
         const Transform* tf = static_cast<const Transform*>(a->GetType() == 1 ? ta : tb);
         const Transform* ts = static_cast<const Transform*>(a->GetType() == 1 ? tb : ta);
         u32 f = flags | (a->GetType() != 1) << 1;
-        CVector3D ps = Translation(ts);
-        CVector3D pf = Translation(tf);
+        Vector3 ps = ts->GetTranslation();
+        Vector3 pf = tf->GetTranslation();
         UnkCircle2D local = UnkPlacedCircle::Placed(second, ps.x - pf.x, ps.y - pf.y);
         UnkContactBuffer<2> buf;
         buf.count = 0;
         fn_71001271d0(Geometry(first), &local, &buf, !(flags & 1));
-        CVector3D offset = Translation(tf);
+        Vector3 offset = tf->GetTranslation();
         offset.z = (offset.z + ts->m[2][3]) * 0.5f;
         UnkContactSpan span = {buf.points, buf.count};
         result = fn_7100d53b2c(self, &span, first, (void*)tf, second, (void*)ts, sink, &offset, f);
@@ -883,13 +811,13 @@ UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
         const Transform* tf = static_cast<const Transform*>(a->GetType() == 2 ? ta : tb);
         const Transform* ts = static_cast<const Transform*>(a->GetType() == 2 ? tb : ta);
         u32 f = flags | (a->GetType() != 2) << 1;
-        CVector3D pf = Translation(tf);
-        CVector3D ps = Translation(ts);
+        Vector3 pf = tf->GetTranslation();
+        Vector3 ps = ts->GetTranslation();
         UnkCircle2D local = UnkPlacedCircle::Placed(first, pf.x - ps.x, pf.y - ps.y);
         UnkContactBuffer<2> buf;
         buf.count = 0;
         fn_7100127720(&local, CircleAtOrigin(*static_cast<const f32*>(Geometry(second))), &buf, !(flags & 1));
-        CVector3D offset = Translation(ts);
+        Vector3 offset = ts->GetTranslation();
         offset.z = (offset.z + tf->m[2][3]) * 0.5f;
         UnkContactSpan span = {buf.points, buf.count};
         result = fn_7100d53b2c(self, &span, first, (void*)tf, second, (void*)ts, sink, &offset, f);
@@ -901,13 +829,13 @@ UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
         const Transform* tf = static_cast<const Transform*>(a->GetType() == 4 ? ta : tb);
         const Transform* ts = static_cast<const Transform*>(a->GetType() == 4 ? tb : ta);
         u32 f = flags | (a->GetType() != 4) << 1;
-        CVector3D pf = Translation(tf);
-        CVector3D ps = Translation(ts);
+        Vector3 pf = tf->GetTranslation();
+        Vector3 ps = ts->GetTranslation();
         UnkBox2D local = UnkBox2D::Placed(first, pf.x - ps.x, pf.y - ps.y);
         UnkContactBuffer<2> buf;
         buf.count = 0;
         fn_7100128510(&local, static_cast<const UnkSegment2D*>(Geometry(second)), &buf, !(flags & 1));
-        CVector3D offset = Translation(ts);
+        Vector3 offset = ts->GetTranslation();
         offset.z = (offset.z + tf->m[2][3]) * 0.5f;
         UnkContactSpan span = {buf.points, buf.count};
         result = fn_7100d53b2c(self, &span, first, (void*)tf, second, (void*)ts, sink, &offset, f);
@@ -919,13 +847,13 @@ UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
         const Transform* tf = static_cast<const Transform*>(a->GetType() == 4 ? ta : tb);
         const Transform* ts = static_cast<const Transform*>(a->GetType() == 4 ? tb : ta);
         u32 f = flags | (a->GetType() != 4) << 1;
-        CVector3D ps = Translation(ts);
-        CVector3D pf = Translation(tf);
+        Vector3 ps = ts->GetTranslation();
+        Vector3 pf = tf->GetTranslation();
         UnkCircle2D local = UnkPlacedCircle::Placed(second, ps.x - pf.x, ps.y - pf.y);
         UnkContactBuffer<8> buf;
         buf.count = 0;
         fn_7100126bf0(Geometry(first), &local, &buf, !(flags & 1));
-        CVector3D offset = Translation(tf);
+        Vector3 offset = tf->GetTranslation();
         offset.z = (offset.z + ts->m[2][3]) * 0.5f;
         UnkContactSpan span = {buf.points, buf.count};
         result = fn_7100d53b2c(self, &span, first, (void*)tf, second, (void*)ts, sink, &offset, f);
@@ -937,13 +865,13 @@ UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
         const Transform* tf = static_cast<const Transform*>(a->GetType() == 4 ? ta : tb);
         const Transform* ts = static_cast<const Transform*>(a->GetType() == 4 ? tb : ta);
         u32 f = flags | (a->GetType() != 4) << 1;
-        CVector3D pf = Translation(tf);
-        CVector3D ps = Translation(ts);
+        Vector3 pf = tf->GetTranslation();
+        Vector3 ps = ts->GetTranslation();
         UnkBox2D local = UnkBox2D::Placed(first, pf.x - ps.x, pf.y - ps.y);
         UnkContactBuffer<4> buf;
         buf.count = 0;
         fn_710012b330(&local, Geometry(second), &buf, !(flags & 1));
-        CVector3D offset = Translation(ts);
+        Vector3 offset = ts->GetTranslation();
         offset.z = (offset.z + tf->m[2][3]) * 0.5f;
         UnkContactSpan span = {buf.points, buf.count};
         result = fn_7100d53b2c(self, &span, first, (void*)tf, second, (void*)ts, sink, &offset, f);
@@ -955,13 +883,13 @@ UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
         const Transform* tf = static_cast<const Transform*>(a->GetType() == 8 ? ta : tb);
         const Transform* ts = static_cast<const Transform*>(a->GetType() == 8 ? tb : ta);
         u32 f = flags | (a->GetType() != 8) << 1;
-        CVector3D pf = Translation(tf);
-        CVector3D ps = Translation(ts);
+        Vector3 pf = tf->GetTranslation();
+        Vector3 ps = ts->GetTranslation();
         UnkShape8Geometry local = UnkShape8Geometry::Placed(first, pf.x - ps.x, pf.y - ps.y);
         UnkContactBuffer<4> buf;
         buf.count = 0;
         fn_7100129910(Geometry(second), &local, &buf, !(flags & 1));
-        CVector3D offset = Translation(ts);
+        Vector3 offset = ts->GetTranslation();
         offset.z = (offset.z + tf->m[2][3]) * 0.5f;
         UnkContactSpan span = {buf.points, buf.count};
         result = fn_7100d53b2c(self, &span, first, (void*)tf, second, (void*)ts, sink, &offset, f);
@@ -973,13 +901,13 @@ UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
         const Transform* tf = static_cast<const Transform*>(a->GetType() == 2 ? ta : tb);
         const Transform* ts = static_cast<const Transform*>(a->GetType() == 2 ? tb : ta);
         u32 f = flags | (a->GetType() != 2) << 1;
-        CVector3D pf = Translation(tf);
-        CVector3D ps = Translation(ts);
+        Vector3 pf = tf->GetTranslation();
+        Vector3 ps = ts->GetTranslation();
         UnkCircle2D local = UnkPlacedCircle::Placed(first, pf.x - ps.x, pf.y - ps.y);
         UnkContactBuffer<4> buf;
         buf.count = 0;
         fn_710012a9a0(&local, static_cast<const UnkShape8Geometry*>(Geometry(second)), &buf, !(flags & 1));
-        CVector3D offset = Translation(ts);
+        Vector3 offset = ts->GetTranslation();
         offset.z = (offset.z + tf->m[2][3]) * 0.5f;
         UnkContactSpan span = {buf.points, buf.count};
         result = fn_7100d53b2c(self, &span, first, (void*)tf, second, (void*)ts, sink, &offset, f);
@@ -991,13 +919,13 @@ UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
         const Transform* tf = static_cast<const Transform*>(a->GetType() == 4 ? ta : tb);
         const Transform* ts = static_cast<const Transform*>(a->GetType() == 4 ? tb : ta);
         u32 f = flags | (a->GetType() != 4) << 1;
-        CVector3D pf = Translation(tf);
-        CVector3D ps = Translation(ts);
+        Vector3 pf = tf->GetTranslation();
+        Vector3 ps = ts->GetTranslation();
         UnkBox2D local = UnkBox2D::Placed(first, pf.x - ps.x, pf.y - ps.y);
         UnkContactBuffer<4> buf;
         buf.count = 0;
         fn_7100129ff0(&local, static_cast<const UnkShape8Geometry*>(Geometry(second)), &buf, !(flags & 1));
-        CVector3D offset = Translation(ts);
+        Vector3 offset = ts->GetTranslation();
         offset.z = (offset.z + tf->m[2][3]) * 0.5f;
         UnkContactSpan span = {buf.points, buf.count};
         result = fn_7100d53b2c(self, &span, first, (void*)tf, second, (void*)ts, sink, &offset, f);
@@ -1104,7 +1032,7 @@ UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
         buf.count = 0;
         fn_710012c580(reinterpret_cast<const UnkOrientedBox2D*>(&local),
                       static_cast<const UnkPathSet2D*>(Geometry(second)), reinterpret_cast<UnkContactList2D*>(&buf));
-        CVector3D offset = Translation(ts);
+        Vector3 offset = ts->GetTranslation();
         offset.z = (offset.z + tf->m[2][3]) * 0.5f;
         UnkContactSpan span = {buf.points, buf.count};
         result = fn_7100d53d24(&span, &offset, f, sink);

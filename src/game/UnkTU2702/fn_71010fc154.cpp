@@ -11,16 +11,23 @@ static inline const base::math::CVector2D& Pt(const UnkPathOwnerPoint* p) {
     return *reinterpret_cast<const base::math::CVector2D*>(p);
 }
 
-// NON_MATCHING(functional): Conditions differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+static inline bool HasPoints(const UnkPathOwnerAI& ai) {
+    return ai.count != 0;
+}
+
+static inline bool IsClosed(const UnkPathOwnerAI& ai) {
+    return ai.closed != 0;
+}
+
 base::math::Vector3 fn_71010fc154(base::reflection::ReflectedObject* component) {
     UnkPathOwnerAI* self = reinterpret_cast<UnkPathOwnerAI*>(component);
-    u32 count = self->count;
-    u8 closed = self->closed;
-    u32 segments = count - ((count != 0) & (closed == 0));
+    const u32 segments = self->count - self->Open();
     if (segments == 0)
         return base::math::Vector3(0.0f, 0.0f, 0.0f);
-    UnkPathOwnerPoint* points = self->points;
-    UnkSegment2D seg(Pt(points + (segments - 1)), Pt(closed == 0 && count != 0 ? points + segments : points));
+    const u32 last = segments - 1;
+    const bool open = HasPoints(*self) && !IsClosed(*self);
+    const UnkPathOwnerPoint* points = self->points;
+    UnkSegment2D seg(Pt(&points[last]), open ? Pt(&points[segments]) : Pt(points));
     base::math::Vector3 result;
     result.z = self->owner->transform.m[11];
     result.x = seg.end.x;

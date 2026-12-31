@@ -21,17 +21,24 @@ static inline Vec3_d56604 Add(const Vec3_d56604& a, const Vec3_d56604& b) {
     return Vec3_d56604(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
-// The contact reported to the sink at `point`, for the whole shape.
-static inline UnkFlags_d56604 Report_d56b08(void* sink, const Vec3_d56604& point, const UnkSweepContact& contact) {
-    UnkFlags_d56604 reply = static_cast<UnkSweepSinkOf<UnkIdSweepContact>*>(sink)->vf_0x10(
-        UnkIdSweepContact(-1, point, contact));
-    return reply;
+// Reports the contact to the sink at `point`, for the whole shape, and keeps the reply in `result`.
+static inline void Report_d56b08(UnkFlags_d56604& result, void* sink, const Vec3_d56604& point,
+                                 const UnkSweepContact& contact) {
+    result = static_cast<UnkSweepSinkOf<UnkIdSweepContact>*>(sink)->vf_0x10(
+        UnkIdSweepContact(-1, point, contact, contact.flags | 8));
 }
 
 struct UnkBox_d56b08 {
     f32 min_x, min_y, max_x, max_y;
 
-    UnkBox_d56b08(f32 x0, f32 y0, f32 x1, f32 y1) : min_x(x0), min_y(y0), max_x(x1), max_y(y1) {}
+    UnkBox_d56b08(const UnkBox_d56b08& o) : min_x(o.min_x), min_y(o.min_y), max_x(o.max_x), max_y(o.max_y) {}
+
+    void Move(f32 dx, f32 dy) {
+        min_x = dx + min_x;
+        min_y = dy + min_y;
+        max_x = dx + max_x;
+        max_y = dy + max_y;
+    }
 };
 
 struct UnkShape4;
@@ -44,17 +51,15 @@ struct UnkBoxShape_d56b08 {
     void* filter_ctx;               // 0x58
     UnkShapeFilter_d56b08 filter;   // 0x60
     u8 pad_0x68[0x40];
-    f32 min_x, min_y;  // 0xa8
-    f32 max_x, max_y;  // 0xb0
+    UnkBox_d56b08 box;  // 0xa8
 };
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 UnkFlags_d56604 fn_7100d56b08(UnkWorld* self, const UnkQueryBox* box, UnkShape4* shape, const UnkMtx34* xf, void* arg,
                        u32 arg2) {
     UnkBoxShape_d56b08* s = reinterpret_cast<UnkBoxShape_d56b08*>(shape);
     UnkFlags_d56604 result = NoFlags_d56604();
-    const Vec3_d56604 t = xf->GetTranslation();
-    UnkBox_d56b08 placed(t.x + s->min_x, t.y + s->min_y, t.x + s->max_x, t.y + s->max_y);
+    UnkBox_d56b08 placed = s->box;
+    placed.Move(xf->m[3], xf->m[7]);
     UnkSweepContact contact;
     if (fn_710012b7f0(reinterpret_cast<const UnkSweep2D*>(box), reinterpret_cast<const UnkBox2D*>(&placed),
                       reinterpret_cast<UnkContact2D*>(&contact), arg2)) {
@@ -70,7 +75,7 @@ UnkFlags_d56604 fn_7100d56b08(UnkWorld* self, const UnkQueryBox* box, UnkShape4*
                     return result;
                 }
             }
-            result = Report_d56b08(arg, Add(hit.point, Vec3_d56604(0.0f, 0.0f, depth)), hit);
+            Report_d56b08(result, arg, Add(hit.point, Vec3_d56604(0.0f, 0.0f, depth)), hit);
         }
     }
     return result;

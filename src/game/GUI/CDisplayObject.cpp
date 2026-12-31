@@ -217,24 +217,23 @@ static inline void MarkPlaced(UnkGuiDisplayObject* self, const UnkGuiItemState* 
     f32 sx = p->scale_x;
     f32 eps = g_unk_7101647774;
     u32 bits;
-    if (sx - eps > 1.0f || sx + eps < 1.0f || p->scale_y - eps > 1.0f || eps + p->scale_y < 1.0f) {
-        if (!self->field_0x184) {
-            self->field_0x184 = true;
-            self->vf_0xa0();
-        }
-        bits = 0x11;
-    } else {
+    if (!(sx - eps > 1.0f || sx + eps < 1.0f || p->scale_y - eps > 1.0f || eps + p->scale_y < 1.0f)) {
         bits = 1;
         if (!self->field_0x184) {
             self->field_0x184 = true;
             self->vf_0xa0();
         }
+    } else {
+        if (!self->field_0x184) {
+            self->field_0x184 = true;
+            self->vf_0xa0();
+        }
+        bits = 0x11;
     }
     self->field_0x183 = true;
     self->field_0x144 |= bits;
 }
 
-// NON_MATCHING(minor): the first-change call laid out in other blocks; same behaviour.
 void fn_71011cde64(UnkGuiDisplayObject* self, const base::math::CVector2D* position, u32 h_mode, u32 v_mode) {
     UnkGuiItemState* p = &self->field_0x78;
     if (p->anchor.horizontal == h_mode && p->anchor.vertical == v_mode && position->x - p->anchor.offset.x == 0.0f &&
@@ -271,19 +270,13 @@ inline void SetY(f32 y, UnkGuiDisplayObject* self) {
     MarkPlaced(self, p);
 }
 
-// The eight setters (x or y, modes 0 to 3); those for mode 0, fn_71011cc65c and fn_71011cca3c, are in drafts/
-// since their verdicts under rules 14.
-// NON_MATCHING(minor): the first-change call laid out in other blocks; same behaviour.
+// The setters for x or y and modes 1 to 3; those for mode 0, fn_71011cc65c and fn_71011cca3c, are in
+// src/game/UnkTU2747/.
 void fn_71011cc940(UnkGuiDisplayObject* self, f32 x) { SetX<1>(x, self); }
-// NON_MATCHING(minor): the first-change call laid out in other blocks; same behaviour.
 void fn_71011cc748(f32 x, UnkGuiDisplayObject* self) { SetX<2>(x, self); }
-// NON_MATCHING(minor): the first-change call laid out in other blocks; same behaviour.
 void fn_71011cc844(UnkGuiDisplayObject* self, f32 x) { SetX<3>(x, self); }
-// NON_MATCHING(minor): the first-change call laid out in other blocks; same behaviour.
 void fn_71011ccd20(UnkGuiDisplayObject* self, f32 y) { SetY<1>(y, self); }
-// NON_MATCHING(minor): the first-change call laid out in other blocks; same behaviour.
 void fn_71011ccb28(UnkGuiDisplayObject* self, f32 y) { SetY<2>(y, self); }
-// NON_MATCHING(minor): the first-change call laid out in other blocks; same behaviour.
 void fn_71011ccc24(f32 y, UnkGuiDisplayObject* self) { SetY<3>(y, self); }
 
 // ---- fn_71011cd4b4: resetting the display state ----
@@ -332,22 +325,26 @@ void fn_71011cd4b4(UnkGuiDisplayObject* object) {
 
 // ---- fn_71011cee40: bringing the derived state up to date ----
 
-// The display state as src/game/UnkGuiItemState.cpp lays it out; its position has a user-written
-// copy constructor, so the state's copy constructor goes member by member.
-struct UnkGuiStateCopy {
+// The display state as src/game/UnkGuiItemState.cpp lays it out, in two parts that are copied one after
+// the other: the placement and colour, whose position, size and scale have a user-written copy
+// constructor (so it is copied member by member), and the key and flags after it.
+struct UnkGuiStateCopyBase {
     u32 horizontal;
     u32 vertical;
     UnkGuiPos offset;
     f32 angle;
-    f32 width;
-    f32 height;
-    f32 scale[2];
+    UnkGuiPos size;
+    UnkGuiPos scale;
     f32 depth;
     f32 color[4];
+};
+static_assert(sizeof(UnkGuiStateCopyBase) == 0x38, "UnkGuiStateCopyBase layout");
+
+struct UnkGuiStateCopy : UnkGuiStateCopyBase {
     s32 field_0x38;
     bool field_0x3c;
-    u8 field_0x3d;
-    u8 field_0x3e;
+    bool field_0x3d;
+    bool field_0x3e;
 };
 static_assert(sizeof(UnkGuiStateCopy) == 0x40, "UnkGuiStateCopy layout");
 
@@ -374,8 +371,6 @@ static inline UnkGuiItemState* AsState(UnkGuiStateCopy* s) { return reinterpret_
 // The derived state is the object's own without a parent; otherwise its own composed with the
 // parent's (brought up to date first). A placed parent (change bits 0x12, not anchored at the
 // top left) or a placed child that is not anchored there either moves the child (bit 0).
-// NON_MATCHING(minor): without a parent, the state's copy pairs its members differently (the
-// original copies the position's x on its own and pairs y with the angle); the rest matches.
 void fn_71011cee40(UnkGuiDisplayObject* object) {
     UnkGuiDerivedView* self = reinterpret_cast<UnkGuiDerivedView*>(object);
     UnkGuiDerivedView* parent = self->parent;

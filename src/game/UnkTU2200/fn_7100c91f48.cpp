@@ -5,6 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2200.h"
 #include "game/UnkTU2200Elem_lc91f48.h"
+#include "game/UnkArray_untyped.h"
 #include "types.h"
 
 static inline void EraseAt_lc91f48(base::global::CRntVector<UnkTU2200Elem_lc91f48>* self, u32 index) {
@@ -20,12 +21,9 @@ static inline void EraseAt_lc91f48(base::global::CRntVector<UnkTU2200Elem_lc91f4
     self->count = self->count - 1;
 }
 
-// NON_MATCHING(minor): order: the original loads the data pointer before the two shifts that widen the index, ours
-// after them.
+// The index is taken again from the element's address and the array's, held without a type.
 void fn_7100c91f48(base::global::CRntVector<UnkTU2200Elem_lc91f48>* self, const u32* index) {
-    // The index again, from the element's address less the base's: any base gives the same.
-    auto* base = reinterpret_cast<UnkTU2200Elem_lc91f48*>(self);
-    u64 offset = (u64)*index * sizeof(UnkTU2200Elem_lc91f48);
-    auto* p = reinterpret_cast<UnkTU2200Elem_lc91f48*>(reinterpret_cast<char*>(base) + offset);
-    EraseAt_lc91f48(self, (u32)(p - base));
+    const u8* begin = static_cast<const u8*>(reinterpret_cast<const UnkArray*>(self)->data);
+    const UnkTU2200Elem_lc91f48* element = reinterpret_cast<const UnkTU2200Elem_lc91f48*>(begin) + *index;
+    EraseAt_lc91f48(self, static_cast<u32>((reinterpret_cast<const u8*>(element) - begin) / sizeof(UnkTU2200Elem_lc91f48)));
 }

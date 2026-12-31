@@ -91,7 +91,20 @@ struct UnkMmArg2_b0199 {
     bool field_0x20;
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
+// The box around two points, `margin` to each side.
+static inline UnkMinimapRect BoxAround_le9d6f8(const f32* a, const f32* b, f32 margin) {
+    f32 min_x_a = a[0] - margin;
+    f32 min_y_a = a[1] - margin;
+    f32 min_x_b = b[0] - margin;
+    f32 min_y_b = b[1] - margin;
+    f32 max_x_a = a[0] + margin;
+    f32 max_y_a = a[1] + margin;
+    f32 max_x_b = b[0] + margin;
+    f32 max_y_b = b[1] + margin;
+    return UnkMinimapRect(min_x_a < min_x_b ? min_x_a : min_x_b, min_y_a < min_y_b ? min_y_a : min_y_b,
+                          max_x_a > max_x_b ? max_x_a : max_x_b, max_y_a > max_y_b ? max_y_a : max_y_b);
+}
+
 bool fn_7100e9d6f8(UnkMmOwner_b0199* self, UnkMmArg2_b0199* arg) {
     if (fn_7100deac04(g_unk_7101d47310))
         return false;
@@ -104,17 +117,7 @@ bool fn_7100e9d6f8(UnkMmOwner_b0199* self, UnkMmArg2_b0199* arg) {
         f32 d2 = p[8] - p[2];
         dist += d2 * d2;
         if (dist < 160000.0f) {
-            f32 m = self->margin;
-            f32 lo_x = p[6] - m;
-            f32 lo_y = p[7] - m;
-            f32 lo2_x = p[0] - m;
-            f32 lo2_y = p[1] - m;
-            f32 hi_x = p[6] + m;
-            f32 hi_y = p[7] + m;
-            f32 hi2_x = p[0] + m;
-            f32 hi2_y = p[1] + m;
-            UnkMinimapRect box(lo_x < lo2_x ? lo_x : lo2_x, lo_y < lo2_y ? lo_y : lo2_y,
-                               hi_x > hi2_x ? hi_x : hi2_x, hi_y > hi2_y ? hi_y : hi2_y);
+            const UnkMinimapRect box = BoxAround_le9d6f8(&p[6], &p[0], self->margin);
             fn_7100e796c4(((UnkMinimapManager_e9336c*)self)->field_0x118, (const UnkBox_e9bf60*)&box,
                           (const UnkBox_e9bf60*)&box);
         }

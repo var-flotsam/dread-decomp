@@ -10,57 +10,28 @@
 #include "game/UnkTU57.h"
 #include "types.h"
 
+using base::global::CStrId;
 using base::global::StrIdBase;
-using base::global::StringPoolEntry;
-using base::global::StringPool;
 
 using UnkString20 = UnkBufferString<0x20, g_unk_7101a1b5a0>;
-
-// A string id taking over another (CStrId's move-assignment).
-struct UnkAssignedStrId {
-    StringPoolEntry* data;
-
-    void operator=(base::UnkPooledString&& other) {
-        StringPool* pool = g_string_pool;
-        if (pool) {
-            if (data && data != &pool->empty) {
-                --data->ref_count;
-                if (data->ref_count == 0) {
-                    StringPool_Release(pool, data);
-                    pool = g_string_pool;
-                }
-            }
-        }
-        data = other.data;
-        other.data = &pool->empty;
-    }
-};
 
 extern u8 g_unk_71729cdad8[] __attribute__((visibility("hidden")));
 
 struct UnkNumberedIds {
     u32 field_0x0;
     u32 field_0x4;
-    UnkAssignedStrId field_0x8;
-    UnkAssignedStrId field_0x10;
+    CStrId field_0x8;
+    CStrId field_0x10;
 };
 
-struct UnkTempStrIdT : base::UnkPooledString {
-    UnkTempStrIdT(const UnkString20& str) {
-        CStrId_ConstructFromRntString(reinterpret_cast<StrIdBase*>(this), *str.Str(), true);
-    }
-};
-
-// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the original keeps the moved-from temporary's empty-string stores (it
-// outlives the string here), which ours drops as dead.
 void fn_7100ea56f0(UnkNumberedIds* self, u32 number) {
     self->field_0x4 = number;
     UnkString20 str;
     CRntString_AssignStrId(&str, g_unk_71729cdad8);
     fn_710007f634(&str, self->field_0x4);
-    self->field_0x8 = UnkTempStrIdT(str);
+    self->field_0x8.ReleaseAndTake(CStrId(*str.Str(), true));
     CRntString_AppendCString(&str, "_border");
-    self->field_0x10 = UnkTempStrIdT(str);
+    self->field_0x10.ReleaseAndTake(CStrId(*str.Str(), true));
 }
 
 // Builds a record's id from a string, with "[suffix]" appended when the suffix isn't empty, and

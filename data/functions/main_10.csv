@@ -2198,7 +2198,7 @@ address,size,name,name_source,subsystem,status
 0x710105dddc,96,fn_710105dddc,unknown,engine/reflection?,O
 0x710105de3c,16,fn_710105de3c,unknown,engine/reflection?,O
 0x710105de4c,16,fn_710105de4c,unknown,engine/reflection?,O
-0x710105de5c,200,fn_710105de5c,unknown,engine/reflection?,m
+0x710105de5c,200,fn_710105de5c,unknown,engine/reflection?,O
 0x710105df24,16,fn_710105df24,unknown,engine/reflection?,O
 0x710105df34,36,fn_710105df34,unknown,engine/reflection?,O
 0x710105df58,360,fn_710105df58,unknown,engine/reflection?,O
@@ -4878,7 +4878,7 @@ address,size,name,name_source,subsystem,status
 0x71010f9fe4,684,fn_71010f9fe4,unknown,engine/reflection?,O
 0x71010fa290,1092,fn_71010fa290,unknown,unknown,O
 0x71010fa6d4,188,fn_71010fa6d4,unknown,unknown,O
-0x71010fa790,152,fn_71010fa790,unknown,game/ai?,M
+0x71010fa790,152,fn_71010fa790,unknown,game/ai?,O
 0x71010fa828,280,fn_71010fa828,unknown,ai/behaviortree?,O
 0x71010fa940,284,fn_71010fa940,unknown,unknown,O
 0x71010faa5c,92,fn_71010faa5c,unknown,game/characters?,O
@@ -4891,9 +4891,9 @@ address,size,name,name_source,subsystem,status
 0x71010fb43c,3132,fn_71010fb43c,unknown,unknown,m
 0x71010fc078,24,fn_71010fc078,unknown,unknown,O
 0x71010fc090,196,fn_71010fc090,unknown,game/components?,O
-0x71010fc154,160,fn_71010fc154,unknown,game?,M
+0x71010fc154,160,fn_71010fc154,unknown,game?,O
 0x71010fc1f4,144,fn_71010fc1f4,unknown,game?,O
-0x71010fc284,152,fn_71010fc284,unknown,unknown,m
+0x71010fc284,152,fn_71010fc284,unknown,unknown,O
 0x71010fc31c,128,CAIComponent_GetPathFirstLegStartX,inferred,unknown,O
 0x71010fc39c,220,fn_71010fc39c,unknown,game/ai?,O
 0x71010fc478,220,fn_71010fc478,unknown,game/ai?,O

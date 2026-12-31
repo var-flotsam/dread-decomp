@@ -28,9 +28,9 @@ struct UnkMenu {
 };
 
 // vf_0x78 of a composition (called with -1500 and true by the variant below).
-static inline void CallVf78(void* composition, s32 a, bool b) {
-    void** vtable = *static_cast<void***>(composition);
-    reinterpret_cast<void (*)(void*, s32, bool)>(vtable[0x78 / 8])(composition, a, b);
+static inline void CallVf78(UnkGuiDisplayObjectContainer* composition, s32 a, bool b) {
+    void** vtable = *reinterpret_cast<void***>(composition);
+    reinterpret_cast<void (*)(UnkGuiDisplayObjectContainer*, s32, bool)>(vtable[0x78 / 8])(composition, a, b);
 }
 
 template <u32 Offset, s32 Value, bool Vf78 = false>
@@ -53,12 +53,8 @@ void fn_7100b2c6a0(UnkMenu<0x290>* self) { SetUp<0x290, -1>(self, "ConfigMenuCom
 void fn_7100b2c784(UnkMenu<0x2c8>* self) { SetUp<0x2c8, -1>(self, "ConfigMenuBossRush"); }
 void fn_7100b2c964(UnkMenu<0x2a0>* self) { SetUp<0x2a0, 0>(self, "SystemMenuComposition"); }
 void fn_7100b2cc40(UnkMenu<0x2c0>* self) { SetUp<0x2c0, -1>(self, "SamusMenuComposition"); }
-// NON_MATCHING(minor): the original loads the slot from the menu for the vf_0x78 call; ours loads it through
-// the slot's address register (x20). Same behaviour.
 void fn_7100b2c868(UnkMenu<0x298>* self) { SetUp<0x298, 0, true>(self, "GammaAdjustComposition"); }
-// NON_MATCHING(minor): as fn_7100b2c868.
 void fn_7100b2ca48(UnkMenu<0x2a8>* self) { SetUp<0x2a8, 0, true>(self, "AmiiboComposition"); }
-// NON_MATCHING(minor): as fn_7100b2c868.
 void fn_7100b2cb44(UnkMenu<0x2b0>* self) { SetUp<0x2b0, -1, true>(self, "ControlsMenuComposition"); }
 
 // The mission menu (0x490) and the power description (0x488) are kept as handles (assigned by
