@@ -730,7 +730,8 @@ struct UnkRecordArray_lc71740;
 struct UnkSideMover_lc70980;
 struct UnkPolygon2D;
 
-bool fn_7100c6e18c(UnkNoArg, UnkStruct_0x48* slot, u32 start, UnkNodes_lc66c60* nodes);
+struct UnkNodeList_lc6e18c;
+bool fn_7100c6e18c(UnkNoArg, UnkStruct_0x48* slot, u32 start, UnkNodeList_lc6e18c* nodes);
 bool fn_7100c6e8c4(const UnkSearch_lc66c60* self, UnkWorld_lc66c60* world, const UnkEdge_lc66c60* segment,
                    const UnkContact_lc66c60* contact, bool forward, bool whole, UnkVec2_lc66c60 offset, u32 first_node,
                    bool increasing, UnkNodes_lc66c60* nodes, UnkRecords_lc66c60* records, UnkPoints_lc66c60* points);
@@ -992,7 +993,7 @@ void fn_7100c66c60(const Vector3* center, const Vector3* axis_x, const Vector3* 
                     if (UnkWorld_lc66c60* world = AsKind(found, 0x10)) {
                         // An outline of a pool.
                         if (fn_7100c6e18c(UnkNoArg(), ResolveHandleToPoolSlot(world->Outlines(), hit.handle), i,
-                                          &nodes)) {
+                                          reinterpret_cast<UnkNodeList_lc6e18c*>(&nodes))) {
                             ++i;
                             continue;
                         }

@@ -4914,7 +4914,7 @@ address,size,name,name_source,subsystem,status
 0x7100fbd260,184,fn_7100fbd260,unknown,engine/reflection?,O
 0x7100fbd320,276,fn_7100fbd320,unknown,unknown,O
 0x7100fbd434,572,fn_7100fbd434,unknown,unknown,O
-0x7100fbd670,1964,fn_7100fbd670,unknown,unknown,U
+0x7100fbd670,1964,fn_7100fbd670,unknown,unknown,O
 0x7100fbde20,76,fn_7100fbde20,unknown,script/bindings?,O
 0x7100fbde70,96,fn_7100fbde70,unknown,script/bindings?,O
 0x7100fbded0,72,fn_7100fbded0,unknown,engine/reflection?,O

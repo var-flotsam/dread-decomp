@@ -198,12 +198,11 @@ struct UnkMapGrid {
     UnkMapCellRange CellsIn(const Rect& rect) const {
         UnkMapCellRange range;
         range.firstCol = ToMapCell(rect.min_x - origin.x + 1.0f, 0.0f, 649.0f);
-        range.lastCol = ToMapCell(rect.max_x - origin.x - 1.0f, static_cast<f32>(range.firstCol), 649.0f);
-        // The last row's distance comes before the first row's conversion, as the original computes them.
-        const f32 firstRow = ClampMapCoord((rect.min_y - origin.y + 50.0f) * 0.01f, 0.0f, 299.0f);
-        const f32 toY = rect.max_y - origin.y - 50.0f;
-        range.firstRow = static_cast<u32>(__builtin_floorf(firstRow));
-        range.lastRow = ToMapCell(toY, static_cast<f32>(range.firstRow), 299.0f);
+        const f32 firstCol = static_cast<f32>(range.firstCol);
+        range.lastCol = ToMapCell(rect.max_x - origin.x - 1.0f, firstCol, 649.0f);
+        range.firstRow = ToMapCell(rect.min_y - origin.y + 50.0f, 0.0f, 299.0f);
+        const f32 firstRow = static_cast<f32>(range.firstRow);
+        range.lastRow = ToMapCell(rect.max_y - origin.y - 50.0f, firstRow, 299.0f);
         return range;
     }
 
@@ -227,7 +226,10 @@ struct UnkMapRows : base::UnkCountedArray<u32, UnkMapGrid::Rows> {
         memcpy(storage, other.storage, other.count * sizeof(u32));
         count = other.count;
     }
-    void Add(u32 row) { begin()[count++] = row; }
+    void Add(u32 row) {
+        begin()[count] = row;
+        ++count;
+    }
 };
 
 // Writes the texts of the given rows into the game blackboard (reflection_StoreRowTexts_le785e4.cpp).

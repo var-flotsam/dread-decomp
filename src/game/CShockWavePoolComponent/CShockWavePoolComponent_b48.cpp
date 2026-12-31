@@ -15,7 +15,7 @@ struct UnkShockWavePoolMember;
 
 // A freshly constructed member (fn_71009f5730).
 struct UnkShockWavePoolFreshB48 : UnkShockWavePoolMember {
-    UnkShockWavePoolFreshB48() { fn_71009f5730(reinterpret_cast<char*>(this)); }
+    UnkShockWavePoolFreshB48() { fn_71009f5730(reinterpret_cast<UnkShockWavePool_l9f5730*>(this)); }
 };
 
 struct UnkShockWavePoolNodeB48 {

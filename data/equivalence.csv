@@ -368,14 +368,11 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x71009a0018,a3:218eb81884e899b72e1c76304ff2f304,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x71009aaa98,a3:d9ba9a450499fbd1eba458666aa7d05c,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x71009b3df0,a3:8a3afa42331310b41337cc973b7bf0b9,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
-0x71009ca9fc,a3:0a87e43a51fd5585253d2bca9f848c1d,behaves,13,8 of 8 mutants rejected; similarity 14.6%; operations; mutants 13 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
 0x71009ce17c,a3:2497026a9103cdc42844a2e1847777e8,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x71009d77cc,a3:d37d8351ff460a55121461c808172188,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x71009da110,a3:cb1ce757cae288bee39e1ddb34521cf0,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x71009eef24,a3:e75219bfc85a37d55b25cdd013d21656,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
-0x71009f35b0,a3:739ea83d7ccfaa90e9b1f1381974d060,behaves,13,8 of 9 mutants rejected; similarity 42.2%; operations; mutants 63 made; 9 tried; 8 rejected; 1 unjudged; 0 sam,,
 0x71009f3bf8,a3:7cf437b6aa7bdf828292df55323f7c0e,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
-0x71009f5730,a3:3df8138de883d35273020a29a56f5c0d,behaves,13,8 of 9 mutants rejected; similarity 36.2%; operations; mutants 64 made; 9 tried; 8 rejected; 1 unjudged; 0 sam,,
 0x71009f5d50,a3:1afb448fa0d491ee251f994c16b78b2e,proved,14,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc,walk,inconclusive
 0x71009ff36c,a3:f38e4e208edb0ed866fbd8aa658dc326,proved,14,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: pas,walk,pass
 0x7100a09bf8,a3:7a738c14076006a08cd12c2c7a7779a2,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
@@ -473,7 +470,6 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x7100e51c54,a3:a59db7e6f4ff7962d9465f10539cc916,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100e6e850,a3:77ca21920e6eefcf2e17cea707b90fec,proved,13,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x7100e71858,a3:50d00d81f69e544d8cf471c1f596930f,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
-0x7100e791dc,a3:625fab96d79d72f2326efca0a3d9681e,proved,14,symbolic: cross-check not completed (time limit; 300 s); every effect in an equivalent order and every value t,symbolic,not completed (time limit; 300 s)
 0x7100e79c64,a3:53ba73541cd887eab06fd7d90ebcaaa2,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100e79e1c,a3:a1507df0e9b79db5535fcbe1f1f238e4,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x7100e79fa4,a3:44b5890f22b513b2cfbf2c3f3dfca549,proved,14,symbolic: cross-check not completed (time limit; 300 s); every effect in an equivalent order and every value t,symbolic,not completed (time limit; 300 s)

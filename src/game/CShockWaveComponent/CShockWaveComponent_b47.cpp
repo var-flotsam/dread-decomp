@@ -15,7 +15,7 @@ struct UnkShockWaveMember;
 
 // A freshly constructed member (fn_71009f35b0).
 struct UnkShockWaveFreshB47 : UnkShockWaveMember {
-    UnkShockWaveFreshB47() { fn_71009f35b0(reinterpret_cast<char*>(this)); }
+    UnkShockWaveFreshB47() { fn_71009f35b0(reinterpret_cast<UnkShockWaveDesc_l4697e8*>(this)); }
 };
 
 struct UnkShockWaveNodeB47 {

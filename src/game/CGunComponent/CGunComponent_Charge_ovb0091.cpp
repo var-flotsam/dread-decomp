@@ -162,7 +162,8 @@ static inline R VCall(T* object, u32 offset, A... args) {
 
 const UnkChargeTimes_ovb0091* GetGunModeParamsFromTunable(s32 mode);
 bool fn_710113db74(void* object);
-void fn_710083a034(UnkGun_ovb0091* self, bool flag, bool now);
+struct UnkGun_l83a034;
+void fn_710083a034(UnkGun_l83a034* self, bool on, bool flag);
 void fn_710034f374(void* object);
 void fn_710083dd48(UnkGun_ovb0091* self, void* value);
 void fn_710083c17c(UnkGun_ovb0091* self);
@@ -368,7 +369,7 @@ void fn_710083ab50(UnkGun_ovb0091* self, void* object) {
             self->field_0x2b9 = other->field_0x2b9;
             UnkGunWeapon_ovb0091* weapon = self->main;
             bool flag = weapon && VCall<bool>(weapon, 0x30) ? !other->field_0x129 : false;
-            fn_710083a034(self, flag, false);
+            fn_710083a034(reinterpret_cast<UnkGun_l83a034*>(self), flag, false);
             UpdateMode(self);
             self->field_0x194 = other->field_0x194;
         }
@@ -615,7 +616,7 @@ void fn_7100839d70(UnkGun_ovb0091* self) {
     if (self->main)
         VCall<void>(self->main, 0x38);
     CGunComponent_CancelPendingIdOrPopQueuedId(self, GameManagerIdTable().field_0x1240);
-    fn_710083a034(self, false, false);
+    fn_710083a034(reinterpret_cast<UnkGun_l83a034*>(self), false, false);
     if (void* object = fn_710083a2ac(self->actor))
         fn_710093aad0(object);
 }
@@ -647,7 +648,7 @@ void fn_710083ae88(UnkGun_ovb0091* self, bool on) {
             self->field_0x18a = 0;
         return;
     }
-    fn_710083a034(self, false, true);
+    fn_710083a034(reinterpret_cast<UnkGun_l83a034*>(self), false, true);
     fn_710083f32c(reinterpret_cast<UnkSamusGunComponent_b50*>(self), &GameManagerIdTable().field_0x1640, false, false,
                   true);
     if (timeline) {

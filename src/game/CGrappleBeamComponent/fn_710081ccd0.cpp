@@ -100,9 +100,11 @@ struct UnkCmp_710081ccd0 {
         return (reinterpret_cast<UnkObj_710081ccd0*>(e.a.ptr->target)->vf_0x58() & mask.words[0]) != 0;
     }
     bool operator()(const UnkEntry_710081ccd0& a, const UnkEntry_710081ccd0& b) const {
-        CVector3D pb = {b.x, b.y, 0.0f};
+        const f32& yb = b.y;
+        CVector3D pb = {b.x, yb, 0.0f};
         f32 db = DistanceSq(pos, pb);
-        CVector3D pa = {a.x, a.y, 0.0f};
+        const f32& ya = a.y;
+        CVector3D pa = {a.x, ya, 0.0f};
         f32 da = DistanceSq(pos, pa);
         f32 dab = DistanceSq(pb, pa);
         if (Near_710081ccd0(dab, 0.0f)) {
@@ -129,7 +131,6 @@ template bool std::__insertion_sort_incomplete<C&, E*>(E*, E*, C&);
 template void std::__insertion_sort_3<C&, E*>(E*, E*, C&);
 
 extern "C" {
-// NON_MATCHING(minor): in the first comparison and in one loop the y of an entry is loaded before its x.
 void fn_710081ccd0(E*, E*, C&)
     __attribute__((alias("_ZNSt3__16__sortIRN12_GLOBAL__N_117UnkCmp_710081ccd0EPNS1_19UnkEntry_710081ccd0EEEvT0_S6_T_")));
 unsigned fn_710081e620(E*, E*, E*, C&)

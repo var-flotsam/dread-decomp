@@ -85,7 +85,7 @@ struct UnkPoolWaveDesc_l6ca5d4 {
     UnkSegment2D edge;  // 0x210
     u32 field_0x224;
 
-    UnkPoolWaveDesc_l6ca5d4() { fn_71009f5730(reinterpret_cast<char*>(this)); }
+    UnkPoolWaveDesc_l6ca5d4() { fn_71009f5730(reinterpret_cast<UnkShockWavePool_l9f5730*>(this)); }
     ~UnkPoolWaveDesc_l6ca5d4() { fn_71006c9404(reinterpret_cast<UnkShockWavePoolMember*>(this)); }
 
     CStrId& Effect() { return reinterpret_cast<CStrId&>(effect); }
