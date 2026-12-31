@@ -8,8 +8,7 @@ game units. Numbers such as "365" are `src/game/UnkTU365/` with `UnkTU365_` left
 **mover** is whoever asks for a way.
 
 Enemies have two kinds of path, and each row says which it means: the **search** goes from a start to a goal, the
-**walk** follows the sides under an enemy without a goal. This page has the search. The walk, following a path, and the
-list of what a room needs for its enemies to move come as a second part.
+**walk** follows the sides under an enemy without a goal.
 
 Code that isn't proved, so what rests on it is unresolved: `fn_71009bfda8` (changes a stage) is in `src/` but not
 matching; the drafts in the generator are listed under "The generator".
@@ -25,6 +24,8 @@ matching; the drafts in the generator are listed under "The generator".
 - **After a generation a search can read memory that isn't the mesh's:** the generation empties the list
   of door links, only doors put a part of it back, and every search reads it without a test. See "What is missing after
   a generation".
+- **An enemy walks along the sides only with `bInPathMode`, and follows a found path only with `bUseNavmeshPath`.** Both
+  are false by default, see "What a new room needs for its enemies to move".
 - **A navigation item's stage closes cells.** A stage lists the space that the object fills, not the space it frees.
 - **A search from a point in no open cell answers "found"** with a straight line to the goal, through walls. Callers
   learn only yes or no.
@@ -82,7 +83,8 @@ The rows on closed tiles and on the items' stages come from step 14, so they als
 | **Closed tiles.** For its links the generator opens the cells of all tiles but types 5, 6 and 9 (`POWERBOMB`, `SCREWATTACK`, `SPEEDBOOST`), and closes those. It doesn't put this back: it lasts until the tile's next event, or the scenario's start | proven | `fn_710029a3c0`, 365 `RebuildRecords_l29a3c0.cpp`; `fn_71002b3828`, `src/game_s2/fn_71002b3828.cpp` |
 | **Tables of forbidden sides** that items ask for (`tForbiddenEdgesSpawnPoints`): the items start while the manager knows no spawn point, so none is made. The scenario's start makes them | proven | `fn_71009c1180`, ITEM `Containers_ovb0100.cpp`; `fn_7100ec1278`, 2568 `Nav_ovb0241.cpp` |
 | **The items' stages.** Each item is left without a current stage | that it is asked for: proven; the change itself: unresolved | `fn_710029a3c0`; `fn_71009bfda8`, `src/game/CNavMeshItemComponent/fn_71009bfda8.cpp` |
-| Whether enemies drop the paths they hold. The mesh's listeners at +0x10 are told at the end; who they are wasn't found | unresolved | `fn_710027a314`, `src/lifted/lifted_027.cpp` |
+| **Paths that enemies hold** can't be used any more, and are searched for again, if the room has an unbroken tile or an item whose first stage closes a cell. The new cells are made open and closed after that, and each such change is told to every path | proven | `fn_7100297cd8`; `fn_710027a24c`, NM `CNavMesh/CNavMesh_Misc_ovb0018.cpp`; `fn_71002b3828`, `src/game_s2/fn_71002b3828.cpp`; `fn_71002b3aa0`; `fn_710027da54`; `fn_71002ae7dc`, L02a |
+| In a room without such tiles and items, nothing was found that tells the paths. The mesh does tell its listeners at +0x10 at the end; who they are wasn't found | unresolved | `fn_710027a314`, `src/lifted/lifted_027.cpp`; search for who registers there |
 
 **What a room can do about the door links** follows from that row and hasn't been tried: ship a `.bmsnav` with at least
 as many cells as the generated mesh gets, and generate in `InitScenario`, before a door has added a link. Then every
@@ -302,7 +304,7 @@ stay in the search: a caller gets only yes or no.
 | Who asks | On no | Mark | Function, file |
 |---|---|---|---|
 | go to a point; go to the target's last known place | sends no request. To a point it doesn't even ask when the mover moves neither along sides nor from cell to cell | proven | `fn_710037ff70`, `src/game/behaviortree/CGoToPointAction/`; `fn_710038eae4`, `src/game/behaviortree/CMoveToTargetLastKnownPositionAction/` |
-| go to the target | goes on as if it were yes | proven | `fn_71003817f0`, `src/game/behaviortree/CGoToTargetAction/` |
+| go to the target | the action fails, unless the AI's own search to the target found a way before. That one runs in the AI's update, only with `bUpdatePathToTarget` (false, default) and while the AI's flag +0x121e is on; one class of animation track and a test of the class's own can also stop it, and then the answer is no. With a yes the action starts, and the answer of its second search isn't looked at | proven | `fn_71003817f0`, `src/game/behaviortree/CGoToTargetAction/`; `fn_71011000e0`, `src/lifted/lifted_110.cpp` |
 | an enemy that follows a search while it moves | tries once more if its AI asks for that, then tells whoever wants to know | proven | `fn_7100706b10`, 1130 `FindPath_l706b10.cpp` |
 | swarms | no way; without a search if either point is in no open cell, or both are on the wrong side of the water and the caller doesn't allow either side | proven | `fn_710073cbe4`, `src/game/CFlockingSwarmControllerComponent/` |
 | a lock-on missile | flies to a point ahead of it, then straight at its target | proven | `fn_7100ab81bc`, `src/game/CCharClassLockOnMissileMovement/` |
@@ -310,10 +312,114 @@ stay in the search: a caller gets only yes or no.
 
 What a spawn asks of the mesh is in [`spawning.md`](spawning.md), and a player in no cell in [`rooms.md`](rooms.md).
 
+## Walking along the sides
+
+An enemy that stays on a surface gets its walk when it is reset, and moves on that. The functions are
+`fn_71010fab58` (2702 `RequestPath_l0fab58.cpp`: asks for it), `fn_71010fb43c` (2702 `FindPath_l0fb43c.cpp`: finds the
+side and joins both ways) and `fn_7100ebff90` (2568 `WalkSides_lebff90.cpp`: goes one way).
+
+| Step | What | Mark | Function |
+|---|---|---|---|
+| who gets one | an enemy whose movement has `bInPathMode` (false, default) and that has an AI. The AI can change the answer; the one class found to do so, `CChozoCommanderAIComponent`, only turns it off. The others move freely. `eNavigablePathType` doesn't decide it | proven, the search for classes aside | `fn_71010c8694`, `src/game/CEnemyMovement/CEnemyMovement_Reset_l0c8694.cpp`; `fn_7100453ddc`, `src/lifted/lifted_045.cpp` |
+| the first side | the first that stops a line from the enemy along its **own** down, 10 longer than from its position to the bottom of its shape. If there is none, a circle as wide as the enemy is moved the same way; if it meets a collider, "down" is turned towards that, if not, and the next line finds a side, the enemy counts as in the air. Either way the line is then tried again, 5000 long | proven | `fn_71010fb43c` |
+| the walk | forwards from that side, and backwards too unless forwards came all the way round. There is no limit of length | proven | `fn_71010fb43c`; `fn_71010fab58` |
+| no side, or no mesh | no path, and it is asked for again at each update. So an enemy in a room whose mesh is made later gets its walk then | proven | `fn_71010fab58`; `fn_7101103aa8`, 2702 `Update_l103aa8.cpp` |
+| put off | in the same way, while one of three things holds: the AI's flag +0x16e5, one class of animation track, one state of a link | proven | `fn_71010fab58` |
+| a cell opens or closes | the walk is made again at the next update, if the cell is one that it passes or one behind its sides, unless the class refuses. Only while the enemy's AI is active: what changes while it is off is missed | proven | `fn_71010f97ec`, 2702 `fn_71010f97ec.cpp`; `fn_71010f9a58`, 2702 `Disable_l0f9a58.cpp`; `fn_7101115f48`, `src/lifted/lifted_111.cpp`; `fn_710027da54` |
+| placed or landed | the walk is made again after the enemy was placed somewhere, unless it flies or falls, and when it lands | proven | `fn_71010fa940`, 2702 `ResetPath_l0fa940.cpp`; `fn_71011061bc`, `src/lifted/lifted_110.cpp` |
+| a generation | the cells it closes are told by their **new** numbers, and the walk holds the **old** ones. So the walk is made again only if a number happens to match. **Else the enemy keeps its old walk** until it is placed, lands or is reset | proven; that nothing else makes it again: unresolved, search for the slot +0x3d8 and for +0x16e4 | `fn_71010f97ec`; `fn_7101115f48`; `fn_71002b3aa0` |
+
+**What ends it**, in the order in which each side is tested, all **proven** by `fn_7100ebff90`:
+
+| End | The walk stops when | Setting |
+|---|---|---|
+| 13 | there is no next side: its size doesn't fit on, or the outline ends | `vNavigablePathCharacterSize` |
+| 14 | a test of its own says so; some special enemies have one | |
+| 1 | the side is too steep | `fMinYNormalInPath` |
+| 8 | the side could be crossed to the next cell, and that isn't wanted | `bNavigablePathCanStitchEdges` |
+| 3 | the cell's kind (tunnel, water) isn't that of the first cell, of those that count | `sNavMeshEnvironmentTypes` |
+| 9 to 12 | the cell, or the one behind the side, holds an item that is avoided: static, dynamic, destructible, tile. A dynamic one **in the cell itself** is passed if it is a door that `fn_71008d5e08` accepts; for the cell behind there is no such exception | `sForbiddenNavigateInside...`, `sForbiddenNavigateOver...`; `bGeneratePathInOpenDoors` |
+| 2 | such a door was accepted, but the next side is stopped by a dynamic item too, and its cell also has a door | `bGeneratePathInOpenDoors` |
+| 2, 4 on the first side | the next corner isn't one of the spawn point's navigable shape | `wpNavigableShape` |
+| 6, 7 on the first side | the side is forbidden for its spawn point | see "What changes the mesh while playing" |
+| 0 | its length is used up. An AI's walk has no such limit | |
+| 5 | it is back at the start: the path is closed | |
+
+An end 15 stands for a list of cells that is full: 2048, both ways together, with the cell behind each side counted too.
+**Then the path is a single point where the enemy stands, and it counts as found** (**proven**: `fn_71010fb43c`).
+
+**The settings**, all of `CCharClassAIComponent`. The defaults are from `fn_7100408c20`,
+`src/game/CCharClassAIComponent/fn_7100408c20.cpp`:
+
+| Setting | Default | What it does | Mark | Function |
+|---|---|---|---|---|
+| `eNavigablePathType` | `NONE` | `STICKY` measures the slope against the enemy's **own** up, so it can walk on walls and ceilings, and it doesn't fall at a reset. It also picks the test "is the target in reach": `GROUND` by the path and the height over it, `STICKY` by the path, then a circle or a box, **`NONE` says yes for any target** | proven | `fn_71003b286c`, `src/lifted/lifted_03b.cpp`; `fn_7100ebff90`; `fn_71010c8694`; `fn_7101106af8`, 2702 `InReach_l106af8.cpp` |
+| `fMinYNormalInPath` | 0.7, about 45.6 degrees | the least y of a side's normal; for `STICKY` the least cosine between normal and up | proven | `fn_7100ebff90` |
+| `vNavigablePathCharacterSize` | -1 | whole width and height, instead of the shape's, for each that is 0 or more | proven | `fn_71010fab58` |
+| `fNavigablePathCutDistance` | -1 | the distance that is cut off at both ends; below 0 it is half the width. `fCutDistanceClockwise` and `fCutDistanceCounterClockwise` of `CAIComponent` (-1, default) go before it, each for its end | proven | `fn_71010faa5c`, `src/game/CAIComponent/CAIComponent_ReachRadius.cpp`; `fn_71010fab58` |
+| `fNavigablePathCutDistanceInPathLimits` | -1 | the same, and goes before it if it is 0 or more | proven | `fn_71010fab58` |
+| `fNavigablePathCutDistanceWithWalls` | -1 | the same at an end where the path runs against a wall; below 0 there is no difference | proven | `fn_7100ec2b34`, 2568 `Walk_lec2b34.cpp` |
+| `eCutPathMode` | `ALWAYS` | `ONLY_IN_CLOSE_CORNERS` cuts only at a corner that opens upwards | proven | `fn_7100ec0884`, 2568 `WalkSide_lec0884.cpp` |
+| `bNavigablePathCanStitchEdges`, `bGeneratePathInOpenDoors` | true | see the ends 8 and 9 to 12 | proven | `fn_7100ebff90` |
+
+## Following a path
+
+`CAINavigationComponent` does nothing until a request has come. Then it runs one state for it at each update and hands
+the movement its place and speed. It stands still while the life state is 2, during
+`CCharClassIgnoreAINavigationTrack`, and while frozen (**proven**: `fn_71006f4668`,
+`src/game/CAINavigationComponent/CAINavigationComponent_Update_l6f4668.cpp`).
+
+**`bUseNavmeshPath` (false, default) decides whether a go-to follows the path that the search found.** Without it the
+path is thrown away, and the enemy heads for the point itself: along its walk if it has one, else straight. The search
+is then only a yes or no. The actions pass the setting on (**proven**: `fn_71007077c8`, 1130 `FollowPath_l7077c8.cpp`;
+`fn_7100702298`, `src/game/CAIGotoPointNavigationState/STarget/STarget_Update_l702298.cpp`; `fn_710037ff70`).
+
+| With the path | What happens | Mark | Function, file |
+|---|---|---|---|
+| where it goes | to the first point that is a link, else to the last. At a link it takes the link, and at the last point it is done | proven | `fn_71007077c8` |
+| moving freely | it steers for the point 150 further along the path than where it is | proven | `fn_7100704b8c`, `src/game/UnkTU1126/UnkTU1126_MoveToGoal_l704b8c.cpp` |
+| arrived, moving freely | within the range of the request, else of the class, of that point, **or of the point 150 ahead** while it has a usable path. So with a range near 150, or round a tight bend, it is done far from the goal, or takes a link early | proven | `fn_7100704a1c`, `src/game/UnkTU1126/UnkTU1126_InRange_ovb0260.cpp`; `fn_7100704b8c` |
+| arrived, on its walk | at a link within 10; elsewhere within that range, and near an end of the walk with the distance to the bottom of its shape added | proven | `fn_71007061e0`, `src/game/UnkTU1128/UnkTU1128_Steer_l7061e0.cpp` |
+| **it searches again** | at each update in which it has no usable path. A path stops being usable when **any** cell of the mesh opens or closes, on the way or not; when the target moves by more than 0.001; and when the link being taken isn't the path's last link any more | proven | `fn_71007077c8`; `fn_71002ad688`, NM `SNavMeshPath/fn_71002ad688.cpp`; `fn_71002ae7dc`, L02a; `fn_710070699c`, NM `UnkNavPathQuery_b41.cpp` |
+| where the search starts | on its walk: from its cell and side. Moving freely: from its place. Else from the first side within 10000 along its own down; an actor without a movement component looks up instead | proven | `fn_7100706b10`, 1130 `FindPath_l706b10.cpp` |
+| no way found | the place it steers to stays the last one, and it searches at each update. Where a flier then really goes: unresolved, it needs a run | proven for the rest | `fn_71007077c8` |
+
+**A path that is laid in the editor** is followed point by point. A search brings the enemy to its first point, unless
+the request says "directly" or it is there already; the test for that compares a squared distance with half the larger
+side of its shape, so it is a small distance. If the search finds nothing, it goes straight there. A point counts as
+reached within the distance of the request, else of the class, or once it is passed. A passed enemy is put onto the
+point, unless both +0x203 and +0x204 of the state are set (**proven**: `fn_71006fc7c4` and `fn_71006fda48`,
+`Start_l6fc7c4.cpp` and `HasReached_l6fda48.cpp` in `src/game/SetPoint2DFromSourceAndOffsetToOwner/`, with that name in
+front).
+
+The distances "of the class" are read from +0x64 and +0x78 of a definition. In `CCharClassAINavigationComponent` those
+are `fFollowPathTargetReachedDistance` (25, **default**) and `fGotoPointReachedDistance` (10, **default**). That the
+states get this very definition is **unresolved**: the code that gives it to them wasn't found.
+
+## What a new room needs for its enemies to move
+
+What a spawn needs is in [`spawning.md`](spawning.md), and what the room needs besides in [`rooms.md`](rooms.md). This
+table is about moving, and each row is **proven** by the function it names, unless it says otherwise:
+
+| Needed | Why | Without it | Function |
+|---|---|---|---|
+| **a mesh with cells**, from a file or made by a script | walk and search both read it | an enemy on a surface gets no walk and asks at each update. "Go to a point" and "last known place" do nothing. The swarms get no way. An enemy without a walk that has a target takes it for in reach. "Go to the target" fails | `fn_71010fab58`; `fn_710037ff70`; `fn_710038eae4`; `fn_710073cbe4`; `fn_7101106af8` |
+| **a side under the enemy**, along its own down, within 5000 | the walk starts there | as without a mesh | `fn_71010fb43c` |
+| `bInPathMode` on its movement | the reset asks for the walk | it moves freely | `fn_71010c8694` |
+| `eNavigablePathType` set, `STICKY` for walls and ceilings | the slope, and the reach | `NONE`: every target counts as in reach | `fn_7100ebff90`; `fn_7101106af8` |
+| slopes under 45 degrees, or a lower `fMinYNormalInPath` | a steeper side ends the walk | it turns there | `fn_7100ebff90` |
+| `bUseNavmeshPath` for one that has to go round things | a go-to then follows the search | it heads straight for the point | `fn_71007077c8` |
+| `bUpdatePathToTarget` for one that uses "go to the target" | the action starts only with that search's way, which is looked for while the AI's flag +0x121e is on (detection state 0 or 3; their meaning is unresolved) | the action fails | `fn_71011000e0`; `fn_71003817f0` |
+| **enemy and goal in open cells** | the search needs both | enemy outside: a straight line that nothing tests; goal outside: no way | `fn_71002811b4`; `fn_71002814e8` |
+| openings as large as the mover, see "Finding a way" | each step tests its size | no way, or the walk ends | `fn_71002814e8`; `fn_7100ebff90` |
+| a mesh that is made **before** the enemies are reset | they get their walk at a reset; one without a walk keeps asking | one that has a walk already may keep the old one, see "Walking along the sides" | `fn_71010fab58` |
+
 ## Unresolved
 
 - The generator's drafts: how tiles and items are outlined, how cuts are chosen, which cells a stage gets.
 - Which enemies have link groups, and which modes, sizes and kinds they use: in the data.
+- Which enemies keep an old walk after a generation, and what that looks like; and where a flier goes that finds no way:
+  a run in the game.
 - How a stage changes in full (`fn_71009bfda8`), what the groups `EMMY` and so on are for, and what `bConnectSubareas`
   of an item does: no code that reads it was found.
 
