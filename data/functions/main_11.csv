@@ -896,7 +896,7 @@ address,size,name,name_source,subsystem,status
 0x7101134408,24,fn_7101134408,unknown,game/ai?,O
 0x7101134420,552,fn_7101134420,unknown,game/ai?,O
 0x7101134648,208,fn_7101134648,unknown,game/ai?,O
-0x7101134718,1996,fn_7101134718,unknown,game/ai?,U
+0x7101134718,1996,fn_7101134718,unknown,game/ai?,O
 0x7101134ee4,16,fn_7101134ee4,unknown,game/ai?,O
 0x7101134ef4,16,fn_7101134ef4,unknown,game/ai?,O
 0x7101134f04,1328,fn_7101134f04,unknown,game/ai?,O
@@ -1234,9 +1234,9 @@ address,size,name,name_source,subsystem,status
 0x710114eeac,2060,CFXComponent_SwitchEffectsOnRecordChange,inferred,game/components?,O
 0x710114f6b8,200,fn_710114f6b8,unknown,game/components?,O
 0x710114f780,736,fn_710114f780,unknown,game/components?,U
-0x710114fa60,292,fn_710114fa60,unknown,game/components?,M
+0x710114fa60,292,fn_710114fa60,unknown,game/components?,O
 0x710114fb84,776,fn_710114fb84,unknown,game/components?,O
-0x710114fe8c,300,fn_710114fe8c,unknown,game/components?,m
+0x710114fe8c,300,fn_710114fe8c,unknown,game/components?,O
 0x710114ffb8,208,fn_710114ffb8,unknown,game/components?,O
 0x7101150088,248,fn_7101150088,unknown,game/components?,O
 0x7101150180,156,fn_7101150180,unknown,game/components?,O
@@ -1248,8 +1248,8 @@ address,size,name,name_source,subsystem,status
 0x710115217c,2060,fn_710115217c,unknown,game/components?,O
 0x7101152988,412,CFXComponent_AddNamedEffect,inferred,game/components?,O
 0x7101152b24,108,CFXComponent_FindEffectEntryByHash,inferred,game/components?,O
-0x7101152b90,124,fn_7101152b90,unknown,game/components?,m
-0x7101152c0c,188,fn_7101152c0c,unknown,game/components?,m
+0x7101152b90,124,fn_7101152b90,unknown,game/components?,O
+0x7101152c0c,188,fn_7101152c0c,unknown,game/components?,O
 0x7101152cc8,704,CFXComponent_OnPlayerChange,inferred,game/components?,O
 0x7101152f88,476,CFXComponent_AttachFirstOverlayModelForDuration,inferred,game/components?,O
 0x7101153164,104,fn_7101153164,unknown,game/components?,O
@@ -1621,7 +1621,7 @@ address,size,name,name_source,subsystem,status
 0x710116dc94,8,fn_710116dc94,unknown,game/components?,O
 0x710116dc9c,80,fn_710116dc9c,unknown,game/components?,O
 0x710116dcec,144,fn_710116dcec,unknown,game/components?,O
-0x710116dd7c,1844,fn_710116dd7c,unknown,game/components?,U
+0x710116dd7c,1844,fn_710116dd7c,unknown,game/components?,O
 0x710116e4b0,544,CInterpolationComponent_HandlePosAngProperty,inferred,game/components?,O
 0x710116e6d0,168,CInterpolationComponent_CopyMaskedPosAngFromXform,inferred,game/components?,O
 0x710116e778,132,fn_710116e778,unknown,game/components?,O
@@ -1681,7 +1681,7 @@ address,size,name,name_source,subsystem,status
 0x710117146c,132,fn_710117146c,unknown,game/components?,O
 0x71011714f0,60,fn_71011714f0,unknown,game/components?,O
 0x710117152c,164,fn_710117152c,unknown,game/components?,O
-0x71011715d0,1080,fn_71011715d0,unknown,game/components?,U
+0x71011715d0,1080,fn_71011715d0,unknown,game/components?,O
 0x7101171a08,1476,fn_7101171a08,unknown,game/components?,O
 0x7101171fcc,1944,fn_7101171fcc,unknown,game/components?,m
 0x7101172764,28,fn_7101172764,unknown,game/components?,O
@@ -1718,7 +1718,7 @@ address,size,name,name_source,subsystem,status
 0x7101173aa8,8,fn_7101173aa8,unknown,game/components?,O
 0x7101173ab0,24,fn_7101173ab0,unknown,game/components?,O
 0x7101173ac8,240,fn_7101173ac8,unknown,game/components?,O
-0x7101173bb8,120,fn_7101173bb8,unknown,game/components?,U
+0x7101173bb8,120,fn_7101173bb8,unknown,game/components?,O
 0x7101173c30,24,fn_7101173c30,unknown,game/components?,O
 0x7101173c48,24,fn_7101173c48,unknown,game/components?,O
 0x7101173c60,380,CModelUpdaterComponent_QueueProceduralNodeMove,inferred,game/components?,O
@@ -3508,7 +3508,7 @@ address,size,name,name_source,subsystem,status
 0x71011dfeb0,5460,CHUD_BindLayoutChildren,inferred,gui?,O
 0x71011e1404,340,fn_71011e1404,unknown,gui?,O
 0x71011e1558,2296,fn_71011e1558,unknown,unknown,O
-0x71011e1e50,268,fn_71011e1e50,unknown,script/bindings?,M
+0x71011e1e50,268,fn_71011e1e50,unknown,script/bindings?,O
 0x71011e1f5c,564,fn_71011e1f5c,unknown,unknown,O
 0x71011e2190,1316,fn_71011e2190,unknown,unknown,O
 0x71011e26b4,284,fn_71011e26b4,unknown,gui?,O
@@ -3522,9 +3522,9 @@ address,size,name,name_source,subsystem,status
 0x71011e2950,860,CHUD_UpdateMissileCounterOnItemChange,inferred,unknown,O
 0x71011e2cac,308,fn_71011e2cac,unknown,game/components?,O
 0x71011e2de0,640,fn_71011e2de0,unknown,unknown,O
-0x71011e3060,420,fn_71011e3060,unknown,unknown,m
+0x71011e3060,420,fn_71011e3060,unknown,unknown,O
 0x71011e3204,420,fn_71011e3204,unknown,unknown,O
-0x71011e33a8,188,fn_71011e33a8,unknown,game/components?,m
+0x71011e33a8,188,fn_71011e33a8,unknown,game/components?,O
 0x71011e3464,1728,fn_71011e3464,unknown,game/player?,U
 0x71011e3b24,1228,fn_71011e3b24,unknown,gui?,O
 0x71011e3ff0,732,fn_71011e3ff0,unknown,game/components?,O

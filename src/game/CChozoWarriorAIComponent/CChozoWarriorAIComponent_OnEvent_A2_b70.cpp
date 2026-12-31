@@ -3,8 +3,11 @@
 // with a fixed hash while the record at +0x149cc is armed (+0x4c), marks it (+0x4d); for the unit's static
 // id object instead, sets the record's state to 3 and runs fn_710049d190. Returns true.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/global/CStrId.h"
 #include "game/CChozoWarriorAIComponent.h"
 #include "types.h"
+
+using base::global::CStrId;
 
 struct UnkWarriorTurn_b58;
 
@@ -38,7 +41,7 @@ struct UnkWarriorAI_A2_b70 {
     UnkWarriorRecord_A2_b70 record;  // 0x149cc
 };
 
-extern UnkWarriorEventId_A2_b70* g_unk_71726d1288 __attribute__((visibility("hidden")));
+extern CStrId g_unk_71726d1288 __attribute__((visibility("hidden")));
 struct UnkWarriorLinkOwner_l49d190;  // the component as fn_710049d190 reads it
 void fn_710049d190(UnkWarriorLinkOwner_l49d190* self);
 
@@ -49,7 +52,7 @@ bool fn_710049cff0(UnkWarriorAI_A2_b70* self, UnkWarriorEvent_A2_b70* event) {
         UnkWarriorEventId_A2_b70* id = event->data->inner->id;
         if (id->hash == 0xd8aa1ffac09fb2fcull && record->armed) {
             record->hit = true;
-        } else if (id == g_unk_71726d1288) {
+        } else if (reinterpret_cast<void*>(id) == g_unk_71726d1288.data) {
             record->state = 3;
             fn_710049d190(reinterpret_cast<UnkWarriorLinkOwner_l49d190*>(self));
         }

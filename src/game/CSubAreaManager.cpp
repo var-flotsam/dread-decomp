@@ -38,6 +38,7 @@
 #include "game/UnkCameraCtrl.h"
 #include "base/input/UnkRumbleManager.h"
 #include "game/UnkCollisionFileReader.h"
+#include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkIdList.h"
@@ -68,6 +69,8 @@
 #include "game/UnkTU365.h"
 #include "game/UnkTU56.h"
 #include "game/UnkTU67.h"
+#include "game_s2/UnkRefPtr.h"
+#include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "UnkLeftoverReg.h"
 #include "base/UnkStrPair.h"
@@ -187,24 +190,9 @@ struct UnkNamedIdsPtr {
     }
 };
 
-// A list of collision objects (+0x8 of a node holds one at +0x10).
-struct UnkCollisionObject;
-struct UnkSubAreaColliderRef {
-    u8 pad_0x0[0x10];
-    UnkCollisionObject* field_0x10;
-};
-struct UnkSubAreaColliderNode {
-    u8 pad_0x0[0x8];
-    UnkSubAreaColliderRef* field_0x8;
-    UnkSubAreaColliderNode* next;
-};
-
-// The member at +0x8d8, emptied out of line (fn_7100d418c8): a container whose node list starts
-// at +0x40.
-struct UnkSubAreaColliders {
-    u8 pad_0x0[0x40];
-    UnkSubAreaColliderNode* head;
-};
+// The colliders by name, weakly referenced; the map's insert (src/game/logic/collision/CCollider/fn_7100d419c0.cpp).
+using UnkRefPtrMap = base::global::CRntDictionary<CStrId, UnkRefPtr>;
+UnkRefPtrMap::TNode* fn_7100d41b00(UnkRefPtrMap* self, const CStrId& key, const UnkRefPtr& value);
 
 // The manager (a placeholder for the fields used here).
 struct CSubAreaManager {
@@ -228,7 +216,7 @@ struct CSubAreaManager {
     base::global::CRntVector<UnkSubAreaRecord_0x188> field_0x860;
     base::global::CRntVector<UnkNamedIdsPtr> field_0x888;
     u8 pad_0x8b0[0x28];
-    UnkSubAreaColliders field_0x8d8;
+    UnkRefPtrMap field_0x8d8;
     u8 field_0x920[0x10];
     void* field_0x930;
     u8 pad_0x938[0x80];
@@ -291,6 +279,8 @@ void CSubAreaManager_LoadScenarioCollision(CSubAreaManager* self, const CRntStri
     fn_7100ee400c(self);
 }
 
+static inline void SetField0x181(UnkSubArea* area, bool value) { area->field_0x181 = value; }
+static inline const CStrId& Field0x50(const UnkSubArea* area) { return area->field_0x50; }
 // The sub-area's ids, the global empty id without one.
 static inline const CStrId& FirstId(const UnkSubArea* area) { return area ? area->field_0x0 : base::global::CStrId::Empty(); }
 static inline const CStrId& SecondId(const UnkSubArea* area) { return area ? area->field_0x50 : base::global::CStrId::Empty(); }
@@ -303,15 +293,12 @@ void CSubAreaManager_ChangeSubAreaResources(CSubAreaManager* self, UnkSubArea* p
 void fn_7100ee8ea4(CSubAreaManager* self, UnkIdSet* set);
 
 // Makes `area` the current sub-area (unless it already is and `force` is unset).
-// NON_MATCHING(minor): scheduling only: the flag's `and w, #1` is placed before the store of the
-// previous sub-area (another register), and the two csels picking the current sub-area's ids for
-// fn_7100eeaa48 are swapped.
 void CSubAreaManager_SetCurrentSubArea(CSubAreaManager* self, UnkSubArea* area, bool force, bool flag) {
     if (self->field_0x3f0 == area && !force)
         return;
     self->field_0x3f8 = self->field_0x3f0;
     self->field_0x3f0 = area;
-    area->field_0x181 = flag;
+    SetField0x181(area, flag);
     CStrId prev_a(FirstId(self->field_0x3f8));
     CStrId prev_b(SecondId(self->field_0x3f8));
     CStrId cur_a(FirstId(self->field_0x3f0));
@@ -324,17 +311,15 @@ void CSubAreaManager_SetCurrentSubArea(CSubAreaManager* self, UnkSubArea* area, 
             if (camera->field_0x20.data == id.data) {
                 fn_7100723120(holder);
                 camera = fn_71010e2080(holder);
-                if (!camera)
-                    goto update;
-                fn_71010e4168(holder, &camera->field_0x20, false);
+                if (camera)
+                    fn_71010e4168(holder, &camera->field_0x20, false);
             }
-            if (fn_7100023d00(camera, fn_71010e7f90()) && !force) {
+            if (camera && fn_7100023d00(camera, fn_71010e7f90()) && !force) {
                 fn_7100ee7134(&self->field_0x158);
                 cleared = true;
             }
         }
     }
-update:
     if (!cleared)
         CSubAreaManager_ChangeSubAreaResources(self, self->field_0x3f8, self->field_0x3f0, &self->field_0x158, false);
     UnkSubArea* prev = self->field_0x3f8;
@@ -353,7 +338,7 @@ update:
             fn_7100d59dd8(sub);
         }
         UnkSubArea* cur = self->field_0x3f0;
-        const CStrId& cur_b = SecondId(cur);
+        const CStrId& cur_b = cur ? Field0x50(cur) : base::global::CStrId::Empty();
         fn_7100eeaa48(self, FirstId(prev), SecondId(prev), FirstId(cur), cur_b, true);
     } else if (!self->field_0x158.IsEmpty() || self->field_0x108 == 2) {
         fn_7100ee6884(self);
@@ -417,6 +402,7 @@ struct UnkSoundMgr;
 
 void fn_7100ee48ec(CSubAreaManager* self);
 void fn_710109d0c0();
+struct UnkSubAreaColliders;
 void fn_7100d418c8(UnkSubAreaColliders* self);
 
 static inline UnkManager_7100863a8c* CollisionManager() {
@@ -428,8 +414,17 @@ static inline UnkManager_7100863a8c* CollisionManager() {
     return g_unk_71726a4788;
 }
 
-static inline UnkCollisionObject* ColliderOf(const UnkSubAreaColliderNode* n) {
-    return n->field_0x8 ? n->field_0x8->field_0x10 : nullptr;
+static inline UnkCollisionObject* ColliderOf(const UnkRefPtr& ref) {
+    WeakHandle* handle = static_cast<WeakHandle*>(ref.ptr);
+    return handle ? reinterpret_cast<UnkCollisionObject*>(handle->target) : nullptr;
+}
+
+// Takes the collision objects still alive off the collision manager.
+static inline void ReleaseColliders(const UnkRefPtrMap& colliders) {
+    for (UnkRefPtrMap::TNode* node = colliders.first; node; node = node->next) {
+        if (ColliderOf(node->value))
+            fn_7100d46c60(CollisionManager(), ColliderOf(node->value));
+    }
 }
 
 // Resets the main camera's controller when it is the CAnimatedCameraCtrl one.
@@ -455,12 +450,6 @@ static inline void ResetMainCameraCtrl() {
 // +0x858), resets the main camera's controller when it is the CAnimatedCameraCtrl one, handles the
 // queued requests, tells the GUI, the entities and the file device to drop the loaded ids, and
 // empties the arrays.
-// NON_MATCHING(minor): register allocation and block layout only: the collision manager's GOT
-// address is loaded inside the +0x930 branch and again before the collider loop instead of once
-// ahead of that branch (so the sound manager's and the file-path pool's GOT registers differ), the
-// collider loop loads the collider into a scratch register and reloads it for the call instead of
-// keeping it in x1 (8 bytes longer), and the clears of the two owned-pointer arrays (+0x830, +0x888)
-// reload the count at the end of the body instead of at the loop head.
 void CSubAreaManager_Reset(CSubAreaManager* self) {
     self->field_0x9b8 = false;
     self->field_0x9c0.Reset();
@@ -562,12 +551,9 @@ void CSubAreaManager_Reset(CSubAreaManager* self) {
     paths->Clear();
 
     fn_710109d0c0();
-    UnkSubAreaColliders& colliders = self->field_0x8d8;
-    for (UnkSubAreaColliderNode* n = colliders.head; n; n = n->next) {
-        if (ColliderOf(n))
-            fn_7100d46c60(CollisionManager(), ColliderOf(n));
-    }
-    fn_7100d418c8(&colliders);
+    UnkRefPtrMap& colliders = self->field_0x8d8;
+    ReleaseColliders(colliders);
+    fn_7100d418c8(reinterpret_cast<UnkSubAreaColliders*>(&colliders));
     self->field_0x830.Clear();
     self->field_0x860.Clear();
     self->field_0x360.Clear();
@@ -654,8 +640,6 @@ void SubArea_ApplyCameraSettings(UnkSubAreaTag, UnkSubArea* area, bool flag) {
 
 // ---- fn_7100ee2ebc: loading the scenario's collision file ----
 
-#include "game/UnkCollisionRecord.h"
-#include "game_s2/WeakHandle.h"
 
 // A collision object as the sub-area manager keeps it: weakly referenced, owned by the manager's
 // object at +0x920, and named by the id at +0x20.
@@ -666,14 +650,25 @@ struct UnkSubAreaCollision : UnkWeakTarget {
     CStrId name;  // 0x20
 };
 
-// The colliders' map insert (src/game/logic/collision/CCollider/fn_7100d419c0.cpp).
-using UnkRefPtrMap = base::global::CRntDictionary<CStrId, UnkRefPtr>;
-UnkRefPtrMap::TNode* fn_7100d41b00(UnkRefPtrMap* self, const CStrId& key, const UnkRefPtr& value);
+// The weak handle of `target`, created on first use (GetWeakHandle of game_s2/WeakHandle.h, the count cleared
+// before the vtable is set).
+static inline WeakHandle* WeakHandleOf(UnkWeakTarget* target) {
+    WeakHandle** slot = target->vf_0x28();
+    if (!slot)
+        return nullptr;
+    WeakHandle* handle = *slot;
+    if (!handle) {
+        handle = static_cast<WeakHandle*>(AllocateObject(0x18, 0x3e));
+        handle->ref_count = 0;
+        *reinterpret_cast<void***>(handle) = &g_unk_7101a209e0[2];
+        handle->target = target;
+        AssignRef(slot, handle);
+    }
+    return handle;
+}
 
 // Reads the collision objects of the file at `path` and adds each one, weakly referenced, to the
 // colliders under its name.
-// NON_MATCHING(minor): the weak handle's branches are laid out differently (the original stores the
-// empty reference in each of them and keeps a separate exit for each).
 void CSubAreaManager_LoadColliders(CSubAreaManager* self, const char* path) {
     UnkCollisionFileReader reader;
     fn_7100d45fc4(&reader, nullptr);
@@ -683,12 +678,13 @@ void CSubAreaManager_LoadColliders(CSubAreaManager* self, const char* path) {
         auto* object = reinterpret_cast<UnkSubAreaCollision*>(records.data[i].field_0x28);
         object->owner = self->field_0x920;
         const CStrId& name = object->name;
-        WeakHandle* handle = GetWeakHandle(object);
-        if (handle)
-            ++handle->ref_count;
+        WeakHandle* handle = WeakHandleOf(object);
         UnkRefPtr ref;
-        ref.ptr = handle;
-        fn_7100d41b00(reinterpret_cast<UnkRefPtrMap*>(&self->field_0x8d8), name, ref);
+        if (handle) {
+            ++handle->ref_count;
+            ref.ptr = handle;
+        }
+        fn_7100d41b00(&self->field_0x8d8, name, ref);
     }
     records.Free();
     fn_7100d45fd4(&reader);
@@ -714,12 +710,12 @@ void fn_7100ee8838(CSubAreaManager* self, void* prev, void* cur, UnkIdList* a, U
 static inline UnkResPathVec* AsPaths(UnkIdList* list) { return reinterpret_cast<UnkResPathVec*>(list); }
 
 // Appends a counted copy of `id` (PushBack's growth, including its hang).
-static inline void Append(UnkResPathVec* v, const CFilePathStrId& id) {
+inline void Append(UnkResPathVec* v, const CFilePathStrId& id) {
     u32 n = v->count;
     u32 c = v->capacity;
     if (c <= n && v->step != 0)
         c = (n / v->step + 1) * v->step;
-    if ((s32)c <= (s32)n)
+    if ((s32)n >= (s32)c)
         for (;;) {
         }
     fn_7100018450(v, c);
@@ -727,44 +723,33 @@ static inline void Append(UnkResPathVec* v, const CFilePathStrId& id) {
     ++v->count;
 }
 
-static inline bool Contains(const UnkResPathVec& v, const CFilePathStrId& id) {
-    for (u32 i = 0; i < v.count; ++i)
-        if (v.data[i].data == id.data)
-            return true;
-    return false;
+inline CFilePathStrId* Find(const UnkResPathVec& v, const CFilePathStrId& id) {
+    for (u64 i = 0; i < v.count; ++i)
+        if (v.data[i] == id)
+            return &v.data[i];
+    return &v.data[v.count];
 }
 
-static inline void Release(UnkResPathVec* v) {
+inline void Release_lee6d00(UnkResPathVec* v) {
     if (v->data) {
         for (u64 i = 0; i < v->count; ++i)
-            reinterpret_cast<CFilePathStrId*>(&v->data[i])->~CFilePathStrId();
+            v->data[i].~CFilePathStrId();
         v->count = 0;
         v->allocator->Free(v->data);
         v->capacity = 0;
     }
 }
 
-// The files the previous sub-area had and the current one does not go to the set's list at 0xa0
-// (to unload); those the current one has and the previous did not go to 0xc8 (to load). When the
-// current one has none, or everything is reloaded, the two lists are the whole of each.
-__attribute__((always_inline)) static inline void DiffFiles(UnkIdSet* set, UnkResPathVec& prev, UnkResPathVec& cur, bool all) {
-    if (cur.count != 0 && !all) {
-        for (u32 i = 0; i < prev.count; ++i)
-            if (!Contains(cur, prev.data[i]))
-                Append(AsPaths(&set->field_0xa0), prev.data[i]);
-        for (u32 i = 0; i < cur.count; ++i)
-            if (!Contains(prev, cur.data[i]))
-                Append(AsPaths(&set->field_0xc8), cur.data[i]);
-    } else {
-        fn_71000d0958(AsPaths(&set->field_0xa0), &prev);
-        fn_71000d0958(AsPaths(&set->field_0xc8), &cur);
-    }
-    Release(&prev);
-    Release(&cur);
+// The two lists are the whole of each: everything the previous one had and everything the current one has.
+inline void TakeAll(UnkIdSet* set, const UnkResPathVec& prev, const UnkResPathVec& cur) {
+    fn_71000d0958(AsPaths(&set->field_0xa0), &prev);
+    fn_71000d0958(AsPaths(&set->field_0xc8), &cur);
 }
 
-// What changes from sub-area `prev` to `cur` (either may be null): the id lists and the files.
-// NON_MATCHING(major): written from the original's behaviour, not compared instruction by instruction.
+// What changes from sub-area `prev` to `cur` (either may be null): the id lists and the files. The
+// files the previous sub-area had and the current one does not go to the set's list at 0xa0; those the
+// current one has and the previous did not go to 0xc8. When the current one has none, or everything is
+// reloaded, the two lists are the whole of each.
 void CSubAreaManager_ChangeSubAreaResources(CSubAreaManager* self, UnkSubArea* prev, UnkSubArea* cur, UnkIdSet* set, bool flag) {
     fn_7100ee7134(set);
     bool all = fn_7100ee7438(self, prev, cur, &set->field_0x28, set, false);
@@ -775,11 +760,25 @@ void CSubAreaManager_ChangeSubAreaResources(CSubAreaManager* self, UnkSubArea* p
     UnkResPathVec prev_files(0xf);
     if (prev)
         fn_7100ee7e74(prev->field_0x38, &prev_files);
-    DiffFiles(set, prev_files, cur_files, all);
+    if (cur_files.count == 0) {
+        TakeAll(set, prev_files, cur_files);
+    } else if (all) {
+        TakeAll(set, prev_files, cur_files);
+    } else {
+        for (CFilePathStrId* it = prev_files.data; it != prev_files.data + prev_files.count; ++it) {
+            if (Find(cur_files, *it) == &cur_files.data[cur_files.count])
+                Append(AsPaths(&set->field_0xa0), *it);
+        }
+        for (CFilePathStrId* it = cur_files.data; it != cur_files.data + cur_files.count; ++it) {
+            if (Find(prev_files, *it) == &prev_files.data[prev_files.count])
+                Append(AsPaths(&set->field_0xc8), *it);
+        }
+    }
+    Release_lee6d00(&prev_files);
+    Release_lee6d00(&cur_files);
 }
 
 // The same for two other file lists (`prev` and `cur` are the lists' owners themselves).
-// NON_MATCHING(major): written from the original's behaviour, not compared instruction by instruction.
 void fn_7100ee8044(CSubAreaManager* self, void* prev, void* cur, UnkIdSet* set) {
     fn_7100ee7134(set);
     bool all = fn_7100ee8470(self, prev, cur, &set->field_0x28, set, false);
@@ -788,5 +787,20 @@ void fn_7100ee8044(CSubAreaManager* self, void* prev, void* cur, UnkIdSet* set) 
     fn_7100ee7e74(cur, &cur_files);
     UnkResPathVec prev_files(0xf);
     fn_7100ee7e74(prev, &prev_files);
-    DiffFiles(set, prev_files, cur_files, all);
+    if (cur_files.count == 0) {
+        TakeAll(set, prev_files, cur_files);
+    } else if (all) {
+        TakeAll(set, prev_files, cur_files);
+    } else {
+        for (CFilePathStrId* it = prev_files.data; it != prev_files.data + prev_files.count; ++it) {
+            if (Find(cur_files, *it) == &cur_files.data[cur_files.count])
+                Append(AsPaths(&set->field_0xa0), *it);
+        }
+        for (CFilePathStrId* it = cur_files.data; it != cur_files.data + cur_files.count; ++it) {
+            if (Find(prev_files, *it) == &prev_files.data[prev_files.count])
+                Append(AsPaths(&set->field_0xc8), *it);
+        }
+    }
+    Release_lee6d00(&prev_files);
+    Release_lee6d00(&cur_files);
 }

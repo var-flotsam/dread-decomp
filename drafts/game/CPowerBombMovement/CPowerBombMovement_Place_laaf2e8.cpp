@@ -8,6 +8,8 @@
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkXformNode.h"
+#include "game/UnkSegmentHit_ld5b268.h"
+#include "reflected/CLineBombMovement/CTunableLineBombMovement.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -37,7 +39,7 @@ struct UnkRayRef_laaf2e8 {
     }
 };
 
-// What a collision cast reports.
+// What a collision cast reports: UnkHit_ld5b268, with the flags read as a byte and the normal copied word by word here.
 struct UnkRayHit_laaf2e8 {
     UnkRayRef_laaf2e8 collider;
     UnkRayRef_laaf2e8 shape;
@@ -58,18 +60,7 @@ struct UnkRayHit_laaf2e8 {
 };
 static_assert(__builtin_offsetof(UnkRayHit_laaf2e8, flags) == 0x3c, "layout");
 
-// Casts from `from` to `to` against the tracker's collision of layer mask `mask`.
-bool fn_7100d5b268(void* tracker, u32 mask, const base::math::Vector3* from, const base::math::Vector3* to, UnkRayHit_laaf2e8* hit,
-                   bool a, bool b);
-
-struct UnkPowerBombTuning_laaf2e8 {
-    u8 pad_0x0[0x30];
-    f32 reach;            // 0x30
-    u8 pad_0x34[0x2];
-    bool push_back;       // 0x36
-    bool tilt;            // 0x37
-};
-extern UnkPowerBombTuning_laaf2e8 g_tunable_line_bomb_movement;
+extern CLineBombMovement::CTunableLineBombMovement g_tunable_line_bomb_movement;
 
 struct UnkGroundSource_laaf2e8 {
     u8 pad_0x0[0x10];
@@ -105,6 +96,13 @@ static_assert(__builtin_offsetof(UnkPowerBombActor_laaf2e8, radius) == 0x37c, "l
 
 struct UnkPowerBombMovement_laaf2e8;
 
+// Casts from `from` to `to` against the tracker's collision of layer mask 9.
+static inline bool Cast_laaf2e8(UnkTree* tracker, const base::math::Vector3* from, const base::math::Vector3* to,
+                                UnkRayHit_laaf2e8* hit) {
+    return fn_7100d5b268(tracker, 9, reinterpret_cast<const CVector3D*>(from), reinterpret_cast<const CVector3D*>(to),
+                         reinterpret_cast<UnkHit_ld5b268*>(hit), true, true);
+}
+
 // Where the motion leads from `origin`, `reach` times its velocity.
 static inline base::math::Vector3 Ahead_laaf2e8(const base::math::Vector3& origin, const UnkMotion_laaf2e8& motion,
                                                 f32 reach) {
@@ -113,11 +111,9 @@ static inline base::math::Vector3 Ahead_laaf2e8(const base::math::Vector3& origi
     return base::math::Vector3(scaled.x + origin.x, scaled.y + origin.y, scaled.z + origin.z);
 }
 
-// The normal of the ground the actor stands on, or null.
-static inline const base::math::Vector3* GroundNormal_laaf2e8(const UnkGround_laaf2e8* ground) {
-    if (ground && !ground->field_0xf9 && ground->field_0x128 && ground->field_0x128->field_0x10)
-        return &ground->normal;
-    return nullptr;
+// Whether the actor stands on a ground whose normal is known.
+static inline bool OnGround_laaf2e8(const UnkGround_laaf2e8* ground) {
+    return ground && !ground->field_0xf9 && ground->field_0x128 && ground->field_0x128->field_0x10;
 }
 
 void fn_7100aaf2e8(UnkPowerBombMovement_laaf2e8* self, UnkPowerBombActor_laaf2e8* actor, base::math::Vector3* pos,
@@ -126,26 +122,27 @@ void fn_7100aaf2e8(UnkPowerBombMovement_laaf2e8* self, UnkPowerBombActor_laaf2e8
     *pos = origin;
     UnkGround_laaf2e8* ground = actor ? actor->ground : nullptr;
     UnkGameManagerSub_0x608* world = g_unk_7101d47310->field_0x608;
-    void* tracker = world ? world->field_0x820 : nullptr;
-    f32 reach = g_tunable_line_bomb_movement.reach;
+    UnkTree* tracker = world ? static_cast<UnkTree*>(world->field_0x820) : nullptr;
+    f32 reach = g_tunable_line_bomb_movement.fCheckDistance;
     UnkMotion_laaf2e8* motion = actor ? actor->motion : nullptr;
 
     base::math::Vector3 normal(0.0f, 1.0f, 0.0f);
     UnkRayHit_laaf2e8 hit;
-    const base::math::Vector3* contact = nullptr;
+    bool found = false;
+    bool ahead = false;
     // Along the actor's velocity first, then the ground the actor stands on.
     if (motion && (motion->velocity_x != 0.0f || motion->velocity_y != 0.0f)) {
         base::math::Vector3 to = Ahead_laaf2e8(origin, *motion, reach);
-        if (fn_7100d5b268(tracker, 9, pos, &to, &hit, true, true) && (hit.flags & 0x10))
-            contact = &hit.normal;
+        ahead = Cast_laaf2e8(tracker, pos, &to, &hit) && (hit.flags & 0x10);
     }
-    if (!contact)
-        contact = GroundNormal_laaf2e8(ground);
-    bool found = false;
-    if (contact) {
-        normal = *contact;
+    if (ahead) {
+        normal = hit.normal;
         found = true;
-    } else {
+    } else if (OnGround_laaf2e8(ground)) {
+        normal = ground->normal;
+        found = true;
+    }
+    if (!found) {
         // A short cast across, then one along, the actor's position.
         static const CVector3D s_across asm("g_unk_7172753e48") = {reach, 0.0f, 0.0f};
         static const CVector3D s_along asm("g_unk_7172753e54") = {0.0f, reach, 0.0f};
@@ -153,12 +150,12 @@ void fn_7100aaf2e8(UnkPowerBombMovement_laaf2e8* self, UnkPowerBombActor_laaf2e8
         {
             base::math::Vector3 from(pos->x - s_across.x, pos->y - s_across.y, pos->z - s_across.z);
             base::math::Vector3 to(pos->x + s_across.x, pos->y + s_across.y, pos->z + s_across.z);
-            cast = fn_7100d5b268(tracker, 9, &from, &to, &hit, true, true);
+            cast = Cast_laaf2e8(tracker, &from, &to, &hit);
         }
         if (!cast) {
             base::math::Vector3 from(pos->x - s_along.x, pos->y - s_along.y, pos->z - s_along.z);
             base::math::Vector3 to(pos->x + s_along.x, pos->y + s_along.y, pos->z + s_along.z);
-            cast = fn_7100d5b268(tracker, 9, &from, &to, &hit, true, true);
+            cast = Cast_laaf2e8(tracker, &from, &to, &hit);
         }
         if (cast && (hit.flags & 0x10)) {
             normal = hit.normal;
@@ -166,18 +163,18 @@ void fn_7100aaf2e8(UnkPowerBombMovement_laaf2e8* self, UnkPowerBombActor_laaf2e8
         }
     }
 
-    CBombMovement_ComputePositionNearActor(reinterpret_cast<UnkBombMovement_ovb0078*>(self), reinterpret_cast<UnkBombActor_ovb0078*>(actor),
-                  pos, rotation);
+    CBombMovement_ComputePositionNearActor(reinterpret_cast<UnkBombMovement_ovb0078*>(self),
+                                           reinterpret_cast<UnkBombActor_ovb0078*>(actor), pos, rotation);
     if (found) {
         const f32 back = actor->radius * 0.33f;
-        if (g_tunable_line_bomb_movement.push_back) {
+        if (g_tunable_line_bomb_movement.bStickyBomb) {
             pos->x = pos->x - normal.x * back;
             pos->y = pos->y - normal.y * back;
             pos->z = pos->z - normal.z * back;
         }
     }
 
-    if (g_tunable_line_bomb_movement.tilt) {
+    if (g_tunable_line_bomb_movement.bOrientateToClosestSurfaceNormal) {
         // The angle between the normal and up, signed by the normal's side.
         f32 inv = 1.0f / (sqrtf(normal.x * normal.x + normal.y * normal.y + normal.z * normal.z) + 0.0001f);
         f32 nx = normal.x * inv;

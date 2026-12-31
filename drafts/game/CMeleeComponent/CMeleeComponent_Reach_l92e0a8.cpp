@@ -108,7 +108,7 @@ bool fn_710092e0a8(UnkMelee2_ovb0041* melee, const CVector3D* pos, UnkMeleeVicti
     }
 
     // Otherwise the target must be moving against the owner's front.
-    if (target && !frontInReach && NearlyEqual(scale, 1.0f) && !IsStill(fn_7100d7be08(target))) {
+    if (!frontInReach && NearlyEqual(scale, 1.0f) && target && !IsStill(fn_7100d7be08(target))) {
         f32 dirX, dirY, dirZ;
         {
             UnkKraidCreatureVec moving = fn_7100d7be08(target);

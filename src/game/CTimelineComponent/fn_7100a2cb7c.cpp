@@ -42,8 +42,6 @@ static inline void AppendCopy(base::global::CRntVector<UnkPendingAdd>& a, const 
     ++a.count;
 }
 
-// NON_MATCHING(minor): the duplicate-id scan's two exit tests are merged into one conditional
-// compare; the original branches on each (3 instructions).
 void fn_7100a2cb7c(UnkTimelineComponent* self, const u64* id, const u32* layers, bool unique, f32 delay) {
     u64 key = *id;
     if (key == (u64)-1)
@@ -51,9 +49,14 @@ void fn_7100a2cb7c(UnkTimelineComponent* self, const u64* id, const u32* layers,
     bool zero = delay + -0.001f <= 0.0f && delay + 0.001f >= 0.0f;
     if (delay > 0.0f || zero) {
         if (unique) {
-            bool found = false;
-            for (UnkTimedEntry* e = self->timed_head; e && !found; e = e->next)
-                found = e->item.key == key;
+            u32 found = 0;
+            for (UnkTimedEntry* e = self->timed_head; e; e = e->next) {
+                const u64 entry_key = e->item.key;
+                if (entry_key == key) {
+                    found = 1;
+                    break;
+                }
+            }
             if (found)
                 return;
         }

@@ -2,7 +2,6 @@
 // husks unbreakable, enters the tuned mode, clears the attack state and tells the owner's animation about
 // the start.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "../../game_s2/UnkSpitSend.h"
 #include "../../game_s7/PropertyBagS7.h"
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"
@@ -11,6 +10,7 @@
 #include "game/CFXComponent.h"
 #include "game/CMagnetSurfaceHuskComponent.h"
 #include "game/CScorpiusAIComponent.h"
+#include "game/UnkActionSend.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkFadeColor.h"
 #include "game/UnkGameManager.h"
@@ -98,21 +98,22 @@ inline void TintGlow(UnkScorpiusAI_l6927ec* self) {
 
 // The husk the game manager knows by `name` stops being breakable.
 inline void MakeUnbreakable(const CStrId& name) {
-    u64 key = KeyOf(name);
     UnkGameManager* manager = g_unk_7101d47310;
-    u32 flags = g_unk_71727bebb8;
+    u32 value = g_unk_71727bebb8;
+    u64 hash = KeyOf(name);
+    u64 key = hash;
+    alignas(8) u32 flags = value;
     UnkWeakTarget* target = fn_7100debbc8(manager, &key, &flags);
     fn_7100925348(reinterpret_cast<UnkMagnetSurfaceHusk_b48*>(fn_7100692bb0(target)), false);
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71006927ec(UnkScorpiusAI_l6927ec* self) {
     fn_71003acb5c(reinterpret_cast<UnkCoreXAI_A2_b73*>(self));
     self->timer = reinterpret_cast<const UnkScorpiusTimes_l6927ec&>(g_tunable_char_class_life_component).start_time;
     TintGlow(self);
     fn_71003aff64(reinterpret_cast<UnkCoreXAI_A2_b73*>(self), 0, 1);
-    MakeUnbreakable(g_unk_7172704208[0]);
-    MakeUnbreakable(g_unk_7172704208[1]);
+    for (const CStrId& name : g_unk_7172704208)
+        MakeUnbreakable(name);
     fn_7100692c8c(reinterpret_cast<CScorpiusAIComponent*>(self), true, true);
     switch (reinterpret_cast<const UnkScorpiusTunables_l6927ec&>(g_tunable_char_class_scorpius_ai_component).mode) {
     case 1:
@@ -126,12 +127,8 @@ void fn_71006927ec(UnkScorpiusAI_l6927ec* self) {
     self->field_0x14cc8 = 0.0f;
     self->field_0x14ccc = 0.0f;
     if (UnkAnimationComponent* animation = self->owner->animation) {
-        base::reflection::UnkReflTypeIdArg mode;
-        mode.id = 0x82;
-        base::reflection::UnkReflTypeIdArg mask;
-        mask.id = base::global::timeline::AllLayers().bits;
-        CAnimationComponent_SendActionToTrack(animation, 0xea4b14555468f96aull, 0x722b01c64fe0ffe0ull, &mode, &g_action_blend_time_zero,
-                      &g_anim_time_ref_start, &mask);
+        UnkSendAction(animation, 0xea4b14555468f96aull, 0x722b01c64fe0ffe0ull, 0x82, g_action_blend_time_zero,
+                      g_anim_time_ref_start, base::global::timeline::AllLayers().bits);
         fn_710033187c(reinterpret_cast<PropertyBag*>(self->owner->animation->field_0x80),
                                     g_unk_7172704220, self->field_0x14d04);
     }

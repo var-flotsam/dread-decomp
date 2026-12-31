@@ -15,7 +15,7 @@
 #include "game/UnkTU1501.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkVec3_sm42.h"
-#include "game_s2/UnkRefObject.h"
+#include "game_s2/UnkRefPtr.h"
 #include "types.h"
 
 struct UnkFlagged;
@@ -29,21 +29,10 @@ struct UnkCharacterMovement;
 struct UnkCollisionHit;
 using base::math::CVector3D;
 
-// A counted reference that lets go of its object when it dies.
-struct UnkRelocateRef {
-    UnkRefObject* object;
-
-    UnkRelocateRef() : object(nullptr) {}
-    ~UnkRelocateRef() {
-        if (object && --object->ref_count == 0)
-            object->vf_0x10();
-    }
-};
-
 // A collision hit as fn_7100977e50 fills it (0x48 bytes).
 struct UnkRelocateHit {
-    UnkRelocateRef object;
-    UnkRelocateRef field_0x8;
+    UnkRefPtr object;
+    UnkRefPtr field_0x8;
     s32 id;
     UnkHitVec_l64b884 point;
     UnkHitVec_l64b884 field_0x20;
@@ -209,8 +198,6 @@ static inline bool FindGround(UnkShape* shape, f32 max_dot, f32 reach, u32 mask,
                          reinterpret_cast<UnkCollisionHit*>(hit), reinterpret_cast<const CVector3D*>(&dir));
 }
 
-// NON_MATCHING(minor): the block that zeroes the offset has the same five instructions in another order (the
-// original copies the zero into the two other registers before the two stores; here they alternate).
 void fn_7100df4610(UnkGameManager* manager) {
     UnkRelocateManager* self = reinterpret_cast<UnkRelocateManager*>(manager);
     self->field_0x29c0 = 1;
@@ -225,9 +212,9 @@ void fn_7100df4610(UnkGameManager* manager) {
                 abilities->vtable->vf_0x170(abilities);
             UnkRelocateSourceMovement* from = source->field_0x208;
 
-            UnkVec3_sm42 offset = LandsOnSpot(self, from)
-                                      ? UnkVec3_sm42(0.0f, 0.0f, 0.0f)
-                                      : fn_71009e83fc(reinterpret_cast<UnkSamusMovement_sm42*>(from));
+            UnkVec3_sm42 offset = !LandsOnSpot(self, from)
+                                      ? fn_71009e83fc(reinterpret_cast<UnkSamusMovement_sm42*>(from))
+                                      : UnkVec3_sm42(0.0f, 0.0f, 0.0f);
             UnkHitVec_l64b884 pos(source->field_0x44 + offset.x, source->field_0x54 + offset.y,
                                   source->field_0x64 + offset.z);
             fn_7100df492c(g_unk_7101d47310, actor, &pos, nullptr);

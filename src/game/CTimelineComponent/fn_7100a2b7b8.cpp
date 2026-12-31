@@ -39,13 +39,15 @@ static inline void AppendBitwise(base::global::CRntVector<T>& a, const T& value)
 
 UnkTableEntry* fn_7100a2d054(UnkKeyedTable* table, UnkTableEntry* entry);  // erase
 
-// NON_MATCHING(minor): register allocation in the two lookups (the original keeps the found
-// index and the count in different registers and materialises one more zero).
+static inline bool Contains(UnkKeyedTable* table, u64 key) {
+    return table->Find(key) != table->End();
+}
+
 void fn_7100a2b7b8(UnkTimelineComponent* self, const u64* id) {
     u64 key = *id;
     if (key == (u64)-1)
         return;
-    if (self->table.Find(key) == self->table.End())
+    if (!Contains(&self->table, key))
         return;
     if (self->locked) {
         AppendBitwise(self->pending_remove, *id);

@@ -42,12 +42,13 @@ struct UnkMultiModelUpdater_l938390 {
     ReflectedObject* char_class;  // 0x10
 };
 
-bool fn_71011715d0(UnkMultiModelUpdater_l938390* self);
+struct UnkModelUpdater_l1715d0;
+bool fn_71011715d0(UnkModelUpdater_l1715d0* self);
 // As src/game/CMultiModelUpdaterComponent/CMultiModelUpdaterComponent_AddModel_l93852c.cpp defines it.
 struct UnkMultiModel_l93852c;
 
 bool fn_7100938390(UnkMultiModelUpdater_l938390* self) {
-    if (!fn_71011715d0(self))
+    if (!fn_71011715d0(reinterpret_cast<UnkModelUpdater_l1715d0*>(self)))
         return false;
     ReflectedObject* object = self->char_class;
     if (object && fn_710009d50c(object->refl_GetDynamicClass(), fn_71007934a4())) {
