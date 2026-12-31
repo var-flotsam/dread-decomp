@@ -1,4 +1,4 @@
-// UnkTU811 (CEmmyAIComponent's unit): picks the E.M.M.I.'s next search action from the movement's direction
+// UnkTU811 (CEmmyAIComponent's unit): picks the E.M.M.I.'s transition into a chase from the movement's direction
 // (or a fixed one on a special cell) and plays it on the animation's main track when the AI lets it.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
