@@ -225,13 +225,7 @@ void fn_7100c96870(UnkUnit1134Player_b68a4* player, f32 dt, void* out) {
         bool looped = false;
         UnkPlaybackSegment* next = nullptr;
         if (reached >= end) {
-            if (self->field_0xa8) {
-                reached = ToSeconds_lc96870(self->def, self->segment->start);
-                const s32 left = static_cast<s32>(self->field_0xa8) - 1;
-                if (left >= 0)
-                    self->field_0xa8 = left;
-                repeated = true;
-            } else {
+            if (!self->field_0xa8) {
                 u32 laps = 0;  // how often it went back to the start
                 if (self->segment && Following_lc96870(self->segment)) {
                     reached = end;
@@ -249,6 +243,12 @@ void fn_7100c96870(UnkUnit1134Player_b68a4* player, f32 dt, void* out) {
                 }
                 next = NextSegment_lc96870(self, laps);
                 looped = laps != 0;
+            } else {
+                reached = ToSeconds_lc96870(self->def, self->segment->start);
+                const s32 left = static_cast<s32>(self->field_0xa8) - 1;
+                if (left >= 0)
+                    self->field_0xa8 = left;
+                repeated = true;
             }
         } else {
             end = reached;
