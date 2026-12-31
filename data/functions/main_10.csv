@@ -326,7 +326,7 @@ address,size,name,name_source,subsystem,status
 0x7101017d4c,380,CTunableMusicVolumeOverride_DescribeSetter_fJingleItemGetUnknown,inferred,audio?,O
 0x7101017ec8,380,CTunableMusicVolumeOverride_DescribeSetter_fJinglePowerUpGet,inferred,audio?,O
 0x7101018044,696,sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_RegisterTunable,reflection,audio?,O
-0x71010182fc,3676,fn_71010182fc,unknown,audio?,m
+0x71010182fc,3676,fn_71010182fc,unknown,audio?,O
 0x7101019158,4548,SetMusicStreamVolumeOverrideIfUnset,inferred,audio?,O
 0x710101a31c,28,sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_GetDynamicClass,reflection,audio,O
 0x710101a338,36,fn_710101a338,unknown,audio?,O
@@ -3413,7 +3413,7 @@ address,size,name,name_source,subsystem,status
 0x710109b1a0,540,lua_bind::AddEmmyMissionLogEntry,string,script/bindings,O
 0x710109b3c0,968,lua_bind::AddDialogMissionLogEntry,string,script/bindings,O
 0x710109b790,212,lua_bind::SetSamusMenuCompositionLuaCallbackOnClosed,string,script/bindings,O
-0x710109b870,188,fn_710109b870,unknown,script/bindings?,M
+0x710109b870,188,fn_710109b870,unknown,script/bindings?,O
 0x710109b92c,100,fn_710109b92c,unknown,script/bindings?,O
 0x710109b990,84,fn_710109b990,unknown,script/bindings?,O
 0x710109b9f0,1184,fn_710109b9f0,unknown,script/bindings?,O
@@ -3429,7 +3429,7 @@ address,size,name,name_source,subsystem,status
 0x710109c64c,132,fn_710109c64c,unknown,unknown,O
 0x710109c6d0,424,fn_710109c6d0,unknown,unknown,O
 0x710109c880,344,fn_710109c880,unknown,unknown,O
-0x710109c9e0,436,fn_710109c9e0,unknown,engine/reflection?,m
+0x710109c9e0,436,fn_710109c9e0,unknown,engine/reflection?,O
 0x710109cba0,172,fn_710109cba0,unknown,game/characters?,O
 0x710109cc50,280,fn_710109cc50,unknown,script/bindings?,O
 0x710109cd70,148,fn_710109cd70,unknown,unknown,O
@@ -3884,7 +3884,7 @@ address,size,name,name_source,subsystem,status
 0x71010befc0,28,fn_71010befc0,unknown,unknown,O
 0x71010befe0,620,fn_71010befe0,unknown,unknown,O
 0x71010bf250,428,fn_71010bf250,unknown,script/bindings?,O
-0x71010bf400,768,fn_71010bf400,unknown,unknown,m
+0x71010bf400,768,fn_71010bf400,unknown,unknown,O
 0x71010bf700,1748,fn_71010bf700,unknown,script/bindings?,O
 0x71010bfde0,1164,fn_71010bfde0,unknown,script/bindings?,O
 0x71010c0270,120,fn_71010c0270,unknown,script/bindings?,O
@@ -4279,7 +4279,7 @@ address,size,name,name_source,subsystem,status
 0x71010d1c9c,4,fn_71010d1c9c,unknown,game/components?,O
 0x71010d1ca0,4,fn_71010d1ca0,unknown,game/components?,O
 0x71010d1ca4,188,fn_71010d1ca4,unknown,game/components?,O
-0x71010d1d60,296,fn_71010d1d60,unknown,game/components?,M
+0x71010d1d60,296,fn_71010d1d60,unknown,game/components?,O
 0x71010d1e88,148,fn_71010d1e88,unknown,game/components?,O
 0x71010d1f1c,508,fn_71010d1f1c,unknown,game/components?,O
 0x71010d2118,684,fn_71010d2118,unknown,game/components?,O
@@ -4441,7 +4441,7 @@ address,size,name,name_source,subsystem,status
 0x71010df1cc,36,fn_71010df1cc,unknown,game?,O
 0x71010df1f0,12,fn_71010df1f0,unknown,game?,O
 0x71010df1fc,436,fn_71010df1fc,unknown,game?,O
-0x71010df3b0,88,fn_71010df3b0,unknown,game?,m
+0x71010df3b0,88,fn_71010df3b0,unknown,game?,O
 0x71010df408,212,fn_71010df408,unknown,game?,O
 0x71010df4dc,28,CSteeringMovement::refl_GetDynamicClass,reflection,game,O
 0x71010df4f8,132,fn_71010df4f8,unknown,game?,O
@@ -4647,7 +4647,7 @@ address,size,name,name_source,subsystem,status
 0x71010ed98c,984,fn_71010ed98c,unknown,game?,O
 0x71010edd64,304,fn_71010edd64,unknown,game?,O
 0x71010ede94,32,fn_71010ede94,unknown,game?,O
-0x71010edeb4,316,fn_71010edeb4,unknown,game?,m
+0x71010edeb4,316,fn_71010edeb4,unknown,game?,O
 0x71010edff0,88,fn_71010edff0,unknown,game?,O
 0x71010ee048,176,fn_71010ee048,unknown,game?,O
 0x71010ee0f8,132,fn_71010ee0f8,unknown,game?,O
