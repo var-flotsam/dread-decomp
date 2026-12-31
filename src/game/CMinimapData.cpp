@@ -40,7 +40,7 @@ void fn_7100e62e24(base::global::CRntVector<UnkMinimapEntry_0x138>* self, u32 n)
 static inline void Project(CVector2D* out, const UnkMinimapPathPoint& point) {
     fn_710007b430(out, &point.v);
 }
-void fn_7100ebda30(void* path, void* arg1, u32 arg2, f32 a, f32 b, f32 c, f32 d);
+void fn_7100ebda30(void* path, void* mesh, f32 width, bool arrows, f32 dash, f32 gap, f32 z);
 void fn_7100ebc7f0(const UnkSegment2D* seg, void* out, f32 a, f32 b);
 
 // A map marker (placeholder names): its kind, its path at +0x10, the flag that reverses its
@@ -67,7 +67,7 @@ static_assert(__builtin_offsetof(UnkMinimapMarker, field_0xd8) == 0xd8, "UnkMini
 // are laid out.
 // NON_MATCHING(minor): the same instructions in another order; proved equivalent by tools/equiv_test.py.
 void fn_7100e3da0c(UnkMinimapMarker* self) {
-    fn_7100ebda30(self->path, self->field_0x78, 0, 35.0f, 80.0f, 27.0f, 400.0f);
+    fn_7100ebda30(self->path, self->field_0x78, 35.0f, false, 80.0f, 27.0f, 400.0f);
     CVector2D p0, p1;
     Project(&p0, fn_71010596ac(self->path, 0, 0.0f));
     Project(&p1, fn_71010596ac(self->path, 1, 0.0f));
@@ -163,5 +163,5 @@ void fn_7100e3d8a8(UnkMinimapRect_CMinimapData* self) {
     f32 x = self->min.x + (self->max.x - self->min.x);
     p = {x, y, 0.0f};
     fn_71010592b0(&path, &p);
-    fn_7100ebda30(&path, self->mesh, 1, 300.0f, 200.0f, 100.0f, -100.0f);
+    fn_7100ebda30(&path, self->mesh, 300.0f, true, 200.0f, 100.0f, -100.0f);
 }

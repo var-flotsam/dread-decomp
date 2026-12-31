@@ -3,11 +3,13 @@
 // weak handle to each in its own slots: the global view and the custom markers (loaded through
 // the GUI registry), the crosshair and its "Crosshair-" children, the inspector, the four arrows,
 // the headers, the input labels, the item and EMMI counters and the navigation hints (each hint
-// moved right of its icon). Last it takes the two text styles of the unit (built by its
-// initialiser, src/game_s7/fn_7100b48ca0.cpp) and refreshes the text blocks they changed. The other
-// code of the map menu reads these slots (fn_7100b3e5ac uses the input labels).
+// moved right of its icon). Last it gives two of its curves their settings (built by
+// the unit's initialiser, src/game_s7/fn_7100b48ca0.cpp). The other code of the map menu reads these
+// slots (fn_7100b3e5ac uses the input labels).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "../../../game_s7/UnkStaticInitS7.h"
+#include <new>
+
+#include "base/UnkCountedArray.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -17,6 +19,8 @@
 #include "game/UnkGuiHandle.h"
 #include "game/UnkGuiPos.h"
 #include "game/UnkGuiRoot.h"
+#include "game/UnkHandleRef_lafc774.h"
+#include "game/UnkOnOffCurveArray.h"
 #include "game/UnkTU2567.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTU2755.h"
@@ -26,34 +30,24 @@
 using base::global::CRntString;
 using base::global::CStrId;
 using UnkGuiObj = UnkGuiDisplayObject;
-using unk_static_init::UnkBufferParam;
 
 struct UnkPanel_71011dfeb0;
 struct UnkGuiItemState;
 
-// The container's own set-up, before its flags (src/game/GUI/CHUD/fn_71011dfeb0.cpp calls it too).
-// The child at a dotted path ("Content.Navigation"), given as the path string's text.
-// The position of an item's anchor (src/game/UnkGuiAnchor.cpp).
 // Sets the object's x (src/game/GUI/CDisplayObject.cpp).
 void fn_71011cc748(f32 x, UnkGuiDisplayObject* self);
 
-// The unit's two text styles (src/game_s7/fn_7100b48ca0.cpp).
+// The settings of two of the unit's curves (src/game_s7/fn_7100b48ca0.cpp).
+namespace unk_static_init {
+struct UnkBufferParam;
+}
+using unk_static_init::UnkBufferParam;
 extern UnkBufferParam g_unk_7172763b78;
 extern UnkBufferParam g_unk_7172763bf8;
 
 namespace {
 
-// A string id's data as this function reads it: the text (+0x10, whose key at +0x30 is the hash
-// the lookups use) and the use count bumped on each read of the name (+0x44, not given back).
-struct UnkIdData {
-    u8 unk_0x0[0x10];
-    CRntString text;
-    u8 unk_0x40[0x4];
-    u32 use_count;
-};
-static_assert(__builtin_offsetof(UnkIdData, use_count) == 0x44, "UnkIdData placeholder layout");
-
-u64 Hash(const CStrId& id) {
+inline u64 Hash(const CStrId& id) {
     return id.data->Key();
 }
 
@@ -84,7 +78,7 @@ struct UnkMapWidget {
     u8 unk_0x78[0x4];
     u32 field_0x7c;
     u8 unk_0x80[0xb0];
-    UnkIdData* name;
+    CStrId name;
     u8 unk_0x138[0x98];
     UnkChildLink* children;
     u8 unk_0x1d8[0x58];
@@ -100,7 +94,7 @@ struct UnkChildLink {
     UnkChildLink* next;
 };
 
-UnkMapWidget* AsWidget(UnkGuiDisplayObject* object) {
+inline UnkMapWidget* AsWidget(UnkGuiDisplayObject* object) {
     return reinterpret_cast<UnkMapWidget*>(object);
 }
 
@@ -116,49 +110,21 @@ struct UnkWidgetSlot {
     UnkGuiDisplayObject* Target() const { return reinterpret_cast<UnkGuiDisplayObject*>(handle->target); }
     // Keeps the weak handle of `object` (nothing when it has no handle slot).
     void Set(UnkGuiDisplayObject* object) {
-        AssignRef(&handle, GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(object)));
+        AssignRef(&handle, WeakHandleOf(reinterpret_cast<UnkWeakTarget*>(object)));
     }
 };
 
-// The handle of a crosshair child, in a fixed array packed after its 32-bit count.
-struct __attribute__((packed)) UnkPackedHandle {
-    WeakHandle* handle;
-};
+using UnkCrosshairs = base::UnkCountedArray<UnkHandleRef_lafc774, 12>;
 
-// A text block refreshed when its style changes (+0x50 the style's numbers, +0x60 its font name,
-// +0xc8 its last word, +0xd5 whether it is in use).
-struct UnkTextBlock {
-    u8 unk_0x0[0x50];
-    f32 field_0x50;
-    f32 field_0x54;
-    f32 field_0x58;
-    u8 unk_0x5c[0x4];
-    CRntString font;
-    u8 unk_0x90[0x38];
-    u32 field_0xc8;
-    u8 unk_0xcc[0x9];
-    bool in_use;
-};
-static_assert(__builtin_offsetof(UnkTextBlock, font) == 0x60, "UnkTextBlock placeholder layout");
-static_assert(__builtin_offsetof(UnkTextBlock, field_0xc8) == 0xc8, "UnkTextBlock placeholder layout");
-static_assert(__builtin_offsetof(UnkTextBlock, in_use) == 0xd5, "UnkTextBlock placeholder layout");
+inline void Clear(UnkCrosshairs& refs) {
+    for (u64 i = 0; i < refs.count; ++i)
+        refs.begin()[i].~UnkHandleRef_lafc774();
+    refs.count = 0;
+}
 
-// Copies a style into a text block; refreshes the block when it is in use and the style changed
-// (its second number, its font name or its third number).
-void ApplyStyle(UnkTextBlock* block, const UnkBufferParam* style) {
-    const CRntString* font = reinterpret_cast<const CRntString*>(style->field_0x10);
-    bool changed;
-    if (style->field_0x4 == block->field_0x54 && !CRntString_KeysDiffer(font, &block->font))
-        changed = style->field_0x8 != block->field_0x58;
-    else
-        changed = true;
-    block->field_0x50 = style->field_0x0;
-    block->field_0x54 = style->field_0x4;
-    block->field_0x58 = style->field_0x8;
-    CRntString_Assign(&block->font, font);
-    block->field_0xc8 = style->field_0x78;
-    if (changed && block->in_use)
-        fn_7100eb7358(block, 0, 1);
+inline void PushBack(UnkCrosshairs& refs, const UnkHandleRef_lafc774& ref) {
+    new (&refs.begin()[refs.count]) UnkHandleRef_lafc774(ref);
+    ++refs.count;
 }
 
 }  // namespace
@@ -175,8 +141,7 @@ struct UnkMapMenuController_b39950 {
     UnkWidgetSlot inspector_label; // +0x258 "Inspector-Label" in it (a label)
     u8 unk_0x260[0x8];
     UnkWidgetSlot crosshair;       // +0x268 "CrosshairComposition"
-    u32 crosshair_count;           // +0x270
-    UnkPackedHandle crosshairs[12];  // +0x274 its "Crosshair-" children
+    UnkCrosshairs crosshairs;      // +0x270 its "Crosshair-" children
     u8 unk_0x2d4[0x4];
     UnkWidgetSlot arrows[4];       // +0x2d8 "Arrow_U", "Arrow_D", "Arrow_L", "Arrow_R"
     UnkWidgetSlot header_c_label;  // +0x2f8
@@ -200,49 +165,48 @@ struct UnkMapMenuController_b39950 {
     UnkWidgetSlot highlight_icons; // +0x388 "CLabelHighlightIcons"
     UnkWidgetSlot navigation;      // +0x390 "Content.Navigation" (a container)
     u8 unk_0x398[0x28];
-    UnkTextBlock text_b;           // +0x3c0, styled by g_unk_7172763bf8
+    UnkTimedOnOffCurve field_0x3c0;  // takes g_unk_7172763bf8
     u8 unk_0x498[0x180];
-    UnkTextBlock text_a;           // +0x618, styled by g_unk_7172763b78
+    UnkTimedOnOffCurve field_0x618;  // takes g_unk_7172763b78
 };
 static_assert(__builtin_offsetof(UnkMapMenuController_b39950, global_view) == 0x238, "map menu placeholder layout");
-static_assert(__builtin_offsetof(UnkMapMenuController_b39950, crosshair_count) == 0x270, "map menu placeholder layout");
-static_assert(__builtin_offsetof(UnkMapMenuController_b39950, crosshairs) == 0x274, "map menu placeholder layout");
+static_assert(__builtin_offsetof(UnkMapMenuController_b39950, crosshairs) == 0x270, "map menu placeholder layout");
 static_assert(__builtin_offsetof(UnkMapMenuController_b39950, arrows) == 0x2d8, "map menu placeholder layout");
 static_assert(__builtin_offsetof(UnkMapMenuController_b39950, global_map) == 0x330, "map menu placeholder layout");
 static_assert(__builtin_offsetof(UnkMapMenuController_b39950, navigation) == 0x390, "map menu placeholder layout");
-static_assert(__builtin_offsetof(UnkMapMenuController_b39950, text_b) == 0x3c0, "map menu placeholder layout");
-static_assert(__builtin_offsetof(UnkMapMenuController_b39950, text_a) == 0x618, "map menu placeholder layout");
+static_assert(__builtin_offsetof(UnkMapMenuController_b39950, field_0x3c0) == 0x3c0, "map menu placeholder layout");
+static_assert(__builtin_offsetof(UnkMapMenuController_b39950, field_0x618) == 0x618, "map menu placeholder layout");
 
 namespace {
 
-UnkGuiDisplayObjectContainer* AsObject(UnkMapMenuController_b39950* self) {
+inline UnkGuiDisplayObjectContainer* AsObject(UnkMapMenuController_b39950* self) {
     return reinterpret_cast<UnkGuiDisplayObjectContainer*>(self);
 }
 
 // `object` if it is a display-object container, else null.
-UnkGuiDisplayObject* IfContainer(UnkGuiDisplayObject* object) {
+inline UnkGuiDisplayObject* IfContainer(UnkGuiDisplayObject* object) {
     return fn_710009d50c(object->GetClass(), fn_71011d7b84()) ? object : nullptr;
 }
 
 // `object` if it is a label, else null.
-UnkGuiDisplayObject* IfLabel(UnkGuiDisplayObject* object) {
+inline UnkGuiDisplayObject* IfLabel(UnkGuiDisplayObject* object) {
     return fn_710009d50c(object->GetClass(), fn_71011e8dfc()) ? object : nullptr;
 }
 
 // The child of `container` with this name, if it is a label.
-UnkGuiDisplayObject* FindLabel(UnkGuiDisplayObject* container, const char* name) {
+inline UnkGuiDisplayObject* FindLabel(UnkGuiDisplayObject* container, const char* name) {
     CStrId id(name, true);
     UnkGuiDisplayObject* child = fn_71011d94d4(static_cast<UnkGuiDisplayObjectContainer*>(container), id);
     return child ? IfLabel(child) : nullptr;
 }
 
 // Keeps the child of `container` with this name hash in `slot`, if there is one.
-void BindChild(UnkWidgetSlot* slot, UnkGuiDisplayObjectContainer* container, const CStrId& name) {
+inline void BindChild(UnkWidgetSlot* slot, UnkGuiDisplayObjectContainer* container, const CStrId& name) {
     if (UnkGuiDisplayObject* child = fn_71011d98ec(container, Hash(name)))
         slot->Set(child);
 }
 
-void BindChild(UnkWidgetSlot* slot, UnkGuiDisplayObjectContainer* container, const char* name) {
+inline void BindChild(UnkWidgetSlot* slot, UnkGuiDisplayObjectContainer* container, const char* name) {
     UnkGuiDisplayObject* child;
     {
         CStrId id(name, true);
@@ -253,7 +217,7 @@ void BindChild(UnkWidgetSlot* slot, UnkGuiDisplayObjectContainer* container, con
 }
 
 // Keeps a navigation hint label and moves it right of its icon.
-void BindHint(UnkWidgetSlot* slot, UnkGuiDisplayObject* navigation, const char* name) {
+inline void BindHint(UnkWidgetSlot* slot, UnkGuiDisplayObject* navigation, const char* name) {
     UnkGuiDisplayObject* child;
     {
         CStrId id(name, true);
@@ -268,8 +232,14 @@ void BindHint(UnkWidgetSlot* slot, UnkGuiDisplayObject* navigation, const char* 
     fn_71011cc748(pos.x + 0.012f, reinterpret_cast<UnkGuiDisplayObject*>(label));
 }
 
+// Takes the settings; a curve that is on and whose settings change goes back to its off value.
+inline void Configure(UnkTimedOnOffCurve& curve, const UnkBufferParam& settings) {
+    if (curve.IsMovedBy(curve.Set(reinterpret_cast<const UnkCurveSettings&>(settings))))
+        fn_7100eb7358(&curve, 0, 1);
+}
+
 // Sets a numbered setting (vf_0x78) of the child with this name, if there is one.
-void SetChildSetting(UnkGuiDisplayObject* container, const char* name, s32 value) {
+inline void SetChildSetting(UnkGuiDisplayObject* container, const char* name, s32 value) {
     UnkGuiDisplayObject* child;
     {
         CStrId id(name, true);
@@ -279,18 +249,8 @@ void SetChildSetting(UnkGuiDisplayObject* container, const char* name, s32 value
         AsWidget(child)->vf_0x78(value, true);
 }
 
-// A composition loaded through the GUI registry, kept in `slot`.
-void Load(UnkWidgetSlot* slot, const char* name) {
-    UnkGuiRoot* root = g_unk_717271e8f8;
-    CRntString path(name);
-    UnkGuiHandle loaded = fn_71011b69d8(root, path);
-    slot->Set(loaded.ptr->target);
-}
-
 }  // namespace
 
-// NON_MATCHING(major): written for the port from the original's behaviour (12 KB); not compared
-// instruction by instruction.
 void fn_7100b39950(UnkMapMenuController_b39950* self) {
     UnkGuiDisplayObjectContainer* const me = AsObject(self);
     fn_71011d9b3c(reinterpret_cast<UnkPanel_71011dfeb0*>(self));
@@ -304,7 +264,7 @@ void fn_7100b39950(UnkMapMenuController_b39950* self) {
     SetChildSetting(me, "Vignette_B", 0x32);
 
     if (!self->global_view.Get()) {
-        Load(&self->global_view, "GlobalViewComposition");
+        self->global_view.Set(fn_71011b69d8(g_unk_717271e8f8, CRntString("GlobalViewComposition")).ptr->target);
         fn_71011cdce8(self->global_view.Get(), false);
         // The original reads the handle without testing it.
         AsWidget(self->global_view.Target())->vf_0x78(0, true);
@@ -313,7 +273,7 @@ void fn_7100b39950(UnkMapMenuController_b39950* self) {
         fn_71011d968c(me, AsWidget(self->global_view.Target())->field_0x230);
     }
     if (!self->custom_markers.Get()) {
-        Load(&self->custom_markers, "custommarkercomposition");
+        self->custom_markers.Set(fn_71011b69d8(g_unk_717271e8f8, CRntString("custommarkercomposition")).ptr->target);
         fn_71011cdce8(self->custom_markers.Get(), false);
         fn_71011cf2a4(self->custom_markers.Get(), false);
         fn_71011cf364(self->custom_markers.Get(), 0);
@@ -339,26 +299,13 @@ void fn_7100b39950(UnkMapMenuController_b39950* self) {
         }
         if (crosshair) {
             self->crosshair.Set(crosshair);
-            for (u32 i = 0; i < self->crosshair_count; ++i)
-                ResetRef(&self->crosshairs[i].handle);
-            self->crosshair_count = 0;
-            UnkMapWidget* parent = AsWidget(self->crosshair.Target());
-            for (UnkChildLink* l = parent->children; l; l = l->next) {
-                UnkIdData* name = l->child->name;
-                ++name->use_count;
-                if (l->child->name == reinterpret_cast<UnkIdData*>(&g_string_pool->empty))
-                    continue;
-                if (!CRntString_Contains(&l->child->name->text, "Crosshair-"))
-                    continue;
-                WeakHandle* h = GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(l->child));
-                UnkPackedHandle& item = self->crosshairs[self->crosshair_count];
-                item.handle = nullptr;
-                if (h) {
-                    WeakHandle* slot = nullptr;
-                    AssignRef(&slot, h);  // the pushed copy's reference
-                    item.handle = slot;
-                }
-                ++self->crosshair_count;
+            Clear(self->crosshairs);
+            for (UnkChildLink* link = AsWidget(self->crosshair.Target())->children; link; link = link->next) {
+                const CStrId& name = link->child->name;
+                ++name.data->reads;
+                if (name.data != &g_string_pool->empty && CRntString_Contains(&name.data->string, "Crosshair-"))
+                    PushBack(self->crosshairs,
+                             UnkHandleRef_lafc774(WeakHandleOf(reinterpret_cast<UnkWeakTarget*>(link->child))));
             }
         }
     }
@@ -451,6 +398,6 @@ void fn_7100b39950(UnkMapMenuController_b39950* self) {
 
     BindChild(&self->highlight_icons, me, "CLabelHighlightIcons");
 
-    ApplyStyle(&self->text_a, &g_unk_7172763b78);
-    ApplyStyle(&self->text_b, &g_unk_7172763bf8);
+    Configure(self->field_0x618, g_unk_7172763b78);
+    Configure(self->field_0x3c0, g_unk_7172763bf8);
 }

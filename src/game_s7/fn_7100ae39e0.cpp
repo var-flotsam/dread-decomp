@@ -63,9 +63,6 @@ void fn_7100ae2c9c(void* p);
 void fn_7100ae08d8(void* p);
 extern StrIdBase g_unk_717275b388;
 
-// NON_MATCHING(minor): register allocation only: from the first property on, the original keeps the id
-// constructor's flag (1) in w24 across calls where ours rematerialises it (5 more movs in
-// the original); the instructions are otherwise the same.
 void fn_7100ae39e0() {
     InitHeaderIds(&g_unk_717275b550.ids);
     InitPropertyEx(&g_unk_7172758b70, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "Version", TypeOf<base::reflection::ValueType<s32>>(), fn_71004fd2cc, fn_71004fa3b8);
@@ -126,16 +123,16 @@ void fn_7100ae39e0() {
     InitPropertyEx(&g_unk_7172759f98, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_NONE", TypeOf<base::reflection::ValueType<s32>>(), fn_71004fd2cc, fn_71004fa3b8);
     InitPropertyEx(&g_unk_7172759fd8, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_METROID_COUNT", TypeOf<base::reflection::ValueType<f32>>(), fn_71004fd2cc, fn_71004fa3b8);
     InitPropertyEx(&g_unk_717275a018, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_METROID_TOTAL_COUNT", TypeOf<base::reflection::ValueType<f32>>(), fn_71004fd2cc, fn_71004fa3b8);
-    InitPropertyEx(&g_unk_717275a058, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_MAX_LIFE", TypeOf<base::reflection::ValueType<f32>>(), fn_71004fd2cc, fn_71004fa3b8);
-    InitPropertyEx(&g_unk_717275a098, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_LIFE_SHARDS", TypeOf<base::reflection::ValueType<f32>>(), fn_71004fd2cc, fn_71004fa3b8);
-    InitPropertyEx(&g_unk_717275a0d8, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_TOTAL_LIFE_SHARDS", TypeOf<base::reflection::ValueType<f32>>(), fn_71004fd2cc, fn_71004fa3b8);
+    InitPropertyEx(&g_unk_717275a058, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_MAX_LIFE", TypeOf<base::reflection::ValueType<f32>>(), fn_71004fd2cc, fn_71004fa3b8, 1);
+    InitPropertyEx(&g_unk_717275a098, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_LIFE_SHARDS", TypeOf<base::reflection::ValueType<f32>>(), fn_71004fd2cc, fn_71004fa3b8, 1);
+    InitPropertyEx(&g_unk_717275a0d8, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_TOTAL_LIFE_SHARDS", TypeOf<base::reflection::ValueType<f32>>(), fn_71004fd2cc, fn_71004fa3b8, 1);
     InitPropertyEx(&g_unk_717275a118, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_CURRENT_LIFE", TypeOf<base::reflection::ValueType<f32>>(), fn_71004fd2cc, fn_71004fa3b8);
-    InitPropertyEx(&g_unk_717275a158, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_MAX_SPECIAL_ENERGY", TypeOf<base::reflection::ValueType<f32>>(), fn_71004fd2cc, fn_71004fa3b8);
+    InitPropertyEx(&g_unk_717275a158, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_MAX_SPECIAL_ENERGY", TypeOf<base::reflection::ValueType<f32>>(), fn_71004fd2cc, fn_71004fa3b8, 1);
     InitPropertyEx(&g_unk_717275a198, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_CURRENT_SPECIAL_ENERGY", TypeOf<base::reflection::ValueType<f32>>(), fn_71004fd2cc, fn_71004fa3b8);
     InitPropertyEx(&g_unk_717275a1d8, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_WEAPON_MISSILE_CURRENT", TypeOf<base::reflection::ValueType<f32>>(), fn_71004fd2cc, fn_71004fa3b8);
-    InitPropertyEx(&g_unk_717275a218, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_WEAPON_MISSILE_MAX", TypeOf<base::reflection::ValueType<f32>>(), fn_71004fd2cc, fn_71004fa3b8);
+    InitPropertyEx(&g_unk_717275a218, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_WEAPON_MISSILE_MAX", TypeOf<base::reflection::ValueType<f32>>(), fn_71004fd2cc, fn_71004fa3b8, 1);
     InitPropertyEx(&g_unk_717275a258, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_WEAPON_POWER_BOMB_CURRENT", TypeOf<base::reflection::ValueType<f32>>(), fn_71004fd2cc, fn_71004fa3b8);
-    InitPropertyEx(&g_unk_717275a298, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_WEAPON_POWER_BOMB_MAX", TypeOf<base::reflection::ValueType<f32>>(), fn_71004fd2cc, fn_71004fa3b8);
+    InitPropertyEx(&g_unk_717275a298, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_WEAPON_POWER_BOMB_MAX", TypeOf<base::reflection::ValueType<f32>>(), fn_71004fd2cc, fn_71004fa3b8, 1);
     InitPropertyEx(&g_unk_717275a2d8, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_ENERGY_TANK_SHARDS", TypeOf<base::reflection::ValueType<f32>>(), fn_71004fd2cc, fn_71004fa3b8);
     InitPropertyEx(&g_unk_717275a318, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_ENERGY_TANKS", TypeOf<base::reflection::ValueType<f32>>(), fn_71004fd2cc, fn_71004fa3b8);
     InitPropertyEx(&g_unk_717275a358, g_unk_7101a45fe8, g_unk_71726db788, g_unk_7101a45f90, fn_71002ef5bc, "ITEM_MISSILE_TANKS", TypeOf<base::reflection::ValueType<f32>>(), fn_71004fd2cc, fn_71004fa3b8);

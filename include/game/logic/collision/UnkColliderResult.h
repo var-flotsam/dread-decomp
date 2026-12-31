@@ -11,5 +11,5 @@ struct UnkColliderResult {
     u32 bits;
     UnkColliderResult() : bits(0) {}
     UnkColliderResult(u32 b) : bits(b) {}
-    UnkColliderResult(const UnkColliderResult& o) { bits = o.bits; }
+    UnkColliderResult(const UnkColliderResult& o) : bits(o.bits) {}
 };
