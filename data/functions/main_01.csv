@@ -451,7 +451,7 @@ address,size,name,name_source,subsystem,status
 0x7100116b10,220,fn_7100116b10,unknown,unknown,O
 0x7100116bec,500,base::reflection::refl_InitType<base::global::CRntVector<base::spatial::CEditorSegment>>,reflection,engine/reflection,O
 0x7100116de0,2312,fn_7100116de0,unknown,unknown,U
-0x71001176e8,960,fn_71001176e8,unknown,unknown,U
+0x71001176e8,960,fn_71001176e8,unknown,unknown,O
 0x7100117aa8,248,fn_7100117aa8,unknown,unknown,O
 0x7100117ba0,1016,fn_7100117ba0,unknown,unknown,m
 0x7100117f98,396,fn_7100117f98,unknown,ai/navmesh?,O

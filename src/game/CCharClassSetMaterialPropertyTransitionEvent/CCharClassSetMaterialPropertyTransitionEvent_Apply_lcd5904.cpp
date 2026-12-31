@@ -70,7 +70,9 @@ struct UnkMaterialEvent_lcd5904 {
     f32 fTime;                     // 0x34
 };
 
-void fn_7101173bb8(UnkActorSub_lcd5904* sub, UnkMaterialEvent_lcd5904* event);
+struct UnkModelUpdater_l173bb8;
+struct UnkColorMsg_l173bb8;
+void fn_7101173bb8(UnkModelUpdater_l173bb8* self, const UnkColorMsg_l173bb8* msg);
 
 // The table's key for a material slot of the model.
 static inline UnkKey MaterialKey(u32 index) {
@@ -103,7 +105,7 @@ void fn_7100cd5904(UnkMaterialEvent_lcd5904* self, UnkActorRef_lcd5904* ref) {
     UnkActorSub_lcd5904* sub = actor->field_0x228;
     if (!table || !sub) {
         if (sub)
-            fn_7101173bb8(sub, self);
+            fn_7101173bb8(reinterpret_cast<UnkModelUpdater_l173bb8*>(sub), reinterpret_cast<const UnkColorMsg_l173bb8*>(self));
         return;
     }
     UnkShape_lcd5904* shape = sub->shape;
