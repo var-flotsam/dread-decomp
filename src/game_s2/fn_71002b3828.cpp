@@ -4,6 +4,8 @@
 // reference to what it finds in the entry, and sets one of the flags at +0x1e8..+0x1ea from the kind
 // of the object's component.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkCountedArray.h"
+#include "base/global/CStrId.h"
 #include "game/CBTObserverComponent.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkEntryInfo.h"
@@ -12,30 +14,20 @@
 #include "game/UnkTU372.h"
 #include "game_s2/WeakHandle.h"
 
-struct UnkKeyed {
-    u8 pad_0x0[0x30];
-    u64 field_0x30;
-};
-
 struct UnkEntry_2b3828 {
-    u8 pad_0x0[0x128];
-    UnkKeyed* field_0x128;
-    WeakHandle* field_0x130;
-    u32 field_0x138;
+    base::global::CStrId key;
+    UnkWeakRef target;  // 0x8
+    u32 value;          // 0x10
 };
 
 struct UnkLinkList;
 
-struct UnkRecord_2b3828 {
-    u8 pad_0x0[0x124];
-    u32 field_0x124;
-};
-
 struct UnkOwner_71002b3828 {
-    u8 pad_0x0[0x1e8];
-    u8 field_0x1e8;
-    u8 field_0x1e9;
-    u8 field_0x1ea;
+    u8 pad_0x0[0x124];
+    base::UnkCountedArray<UnkEntry_2b3828, 8> entries;  // 0x124
+    bool field_0x1e8;
+    bool field_0x1e9;
+    bool field_0x1ea;
     u8 pad_0x1eb[0x1];
     u16 field_0x1ec;
     u8 field_0x1ee;
@@ -46,11 +38,32 @@ struct UnkOwner_71002b3828 {
 extern char g_unk_71726a4bc0[] __attribute__((visibility("hidden")));
 
 UnkLinkList* fn_7100ca7a64(void* manager, u32 id);
-void fn_71009c1130(void* component, u32 value, void* owner);
+void fn_71009c1130(void* component, u32 value, UnkOwner_71002b3828* owner);
 s32 fn_71009c0b8c(void* component);
 
-// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the entry loop is strength-reduced to a pointer induction here; the original keeps
-// a byte offset (and spills the weak handle vtable address). Same behaviour.
+// The object with this id, through fn_7100debbc8 (which takes the key and the flags by address).
+static inline UnkWeakTarget* FindTarget(UnkGameManager* manager, const base::global::CStrId& id, u32 flags_value) {
+    u64 key = id.data->Key();
+    alignas(8) u32 flags = flags_value;
+    return fn_7100debbc8(manager, &key, &flags);
+}
+
+// The object's weak handle, made when it has none yet.
+static inline WeakHandle* HandleOf(UnkWeakTarget* target) {
+    WeakHandle** slot = target->vf_0x28();
+    if (!slot)
+        return nullptr;
+    WeakHandle* handle = *slot;
+    if (!handle) {
+        handle = static_cast<WeakHandle*>(AllocateObject(0x18, 0x3e));
+        handle->ref_count = 0;
+        *reinterpret_cast<void***>(handle) = &g_unk_7101a209e0[2];
+        handle->target = target;
+        AssignRef(slot, handle);
+    }
+    return handle;
+}
+
 void fn_71002b3828(UnkOwner_71002b3828* self) {
     if (self->field_0x1ec) {
         void* entries = g_unk_7101d47310->field_0x1af8;
@@ -68,26 +81,21 @@ void fn_71002b3828(UnkOwner_71002b3828* self) {
             }
         }
     }
-    UnkRecord_2b3828* record = reinterpret_cast<UnkRecord_2b3828*>(self);
-    u64 size = (u64)record->field_0x124 * 24;
-    for (u64 offset = 0; offset != size; offset += 24) {
-        UnkEntry_2b3828* entry = reinterpret_cast<UnkEntry_2b3828*>(reinterpret_cast<char*>(record) + offset);
-        u64 key = entry->field_0x128->field_0x30;
-        u32 flags = g_unk_71727bebb8;
-        UnkWeakTarget* object = fn_7100debbc8(g_unk_7101d47310, &key, &flags);
+    for (UnkEntry_2b3828& entry : self->entries) {
+        UnkWeakTarget* object = FindTarget(g_unk_7101d47310, entry.key, g_unk_71727bebb8);
         if (!object)
             continue;
-        WeakHandle* handle = GetWeakHandle(object);
-        AssignRef(&entry->field_0x130, handle);
+        WeakHandle* handle = HandleOf(object);
+        AssignRef(&entry.target.handle, handle);
         void* component = fn_71002b3b84(object);
         if (!component)
             continue;
-        fn_71009c1130(component, entry->field_0x138, self);
+        fn_71009c1130(component, entry.value, self);
         if (fn_71009c0b8c(component) == 1)
-            self->field_0x1e9 = 1;
+            self->field_0x1e9 = true;
         else if (fn_71009c0b8c(component) == 2)
-            self->field_0x1ea = 1;
+            self->field_0x1ea = true;
         else if (fn_71009c0b8c(component) == 0)
-            self->field_0x1e8 = 1;
+            self->field_0x1e8 = true;
     }
 }

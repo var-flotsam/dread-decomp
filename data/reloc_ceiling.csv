@@ -5733,6 +5733,7 @@ generated:0x71012040c8,unresolved,3,
 0x7100214a20,unresolved,9,
 0x7100214f40,unresolved,11,
 0x7100215600,unresolved,13,
+0x7100219340,section,1,"classes: own-table 1; own-table compared: 0x7100219340: all 22 bytes of the switch's own jump table equal the original's at 0x7101648c10, counted from the same address; by: Claude; on: 2026-12-31; why: claude/written2-20261230: byte matches whose only unchecked references are inline statics or the function's own statics and their guards"
 0x710021ea60,unresolved,1,
 0x7100222ab4,section,1,
 0x7100224b00,unresolved,1,

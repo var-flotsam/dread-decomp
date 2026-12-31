@@ -11,18 +11,19 @@ static inline void SetEnabled(UnkToggle* self, bool on) {
     if (on != self->flag_0xf9) {
         self->flag_0xf9 = on;
         if (self->listener_0x8) {
-            fn_71001eef58(self->listener_0x8, self, on && self->flag_0xf8);
+            fn_71001eef58(self->listener_0x8, self, self->flag_0xf8 && on);
             fn_71001eef74(self->listener_0x8, self, self->flag_0xf9 && self->flag_0xf6);
         }
     }
 }
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+static inline void SetFlags(UnkToggleTarget_710020db44* target, bool on) {
+    target->field_0x70 = target->field_0x358 = on;
+}
+
 void fn_710020db44(char* item, bool on) {
     UnkToggle* self = reinterpret_cast<UnkToggle*>(item);
     SetEnabled(self, on);
-    if (self->flag_0xf6) {
-        auto* target = reinterpret_cast<UnkToggleTarget_710020db44*>(self->src_0x108);
-        target->field_0x358 = target->field_0x70 = on;
-    }
+    if (self->flag_0xf6)
+        SetFlags(reinterpret_cast<UnkToggleTarget_710020db44*>(self->src_0x108), on);
 }

@@ -5,12 +5,11 @@
 
 #include "base/math/Matrix44.h"
 #include "game/UnkTU54.h"
+#include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 struct UnkLookAtView;
-
-// The matrix rotating about `axis` by `angle`.
 
 struct UnkViewAxes_l1b7eb4 {
     u8 pad_0x0[0x90];
@@ -32,59 +31,24 @@ static_assert(__builtin_offsetof(UnkViewAxes_l1b7eb4, given_up) == 0x11c, "");
 static_assert(__builtin_offsetof(UnkViewAxes_l1b7eb4, field_0x27e) == 0x27e, "");
 static_assert(__builtin_offsetof(UnkViewAxes_l1b7eb4, has_given_up) == 0x2e0, "");
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_71001b7eb4(UnkLookAtView* view) {
     auto* self = reinterpret_cast<UnkViewAxes_l1b7eb4*>(view);
-    f32 ux, uy, uz;
     if (self->has_given_up) {
         self->up = self->given_up;
-        ux = self->up.x;
-        uy = self->up.y;
-        uz = self->up.z;
         // Nearly along the direction: use the z axis instead.
-        if (fabsf(self->dir.x * ux + self->dir.y * uy + self->dir.z * uz) > 0.999f) {
-            ux = 0.0f;
-            uy = 0.0f;
-            uz = 1.0f;
-            self->up.x = ux;
-            self->up.y = uy;
-            self->up.z = uz;
+        if (fabsf(Dot(self->up, self->dir)) > 0.999f) {
+            self->up = base::math::Vector3(0.0f, 0.0f, 1.0f);
         }
     } else {
-        ux = 0.0f;
-        uy = 1.0f;
-        uz = 0.0f;
-        self->up.x = ux;
-        self->up.y = uy;
-        self->up.z = uz;
+        self->up = base::math::Vector3(0.0f, 1.0f, 0.0f);
     }
 
     f32 roll = self->field_0x27e ? self->aim_roll : self->roll;
     if (fabsf(roll) > 0.001f) {
         base::math::Matrix44 rotation = fn_710007966c(&self->dir, -roll);
         self->up = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&rotation), &self->up);
-        ux = self->up.x;
-        uy = self->up.y;
-        uz = self->up.z;
     }
-
-    // right = dir x up, normalised.
-    f32 rx = self->dir.y * uz - self->dir.z * uy;
-    f32 ry = self->dir.z * ux - uz * self->dir.x;
-    f32 rz = uy * self->dir.x - self->dir.y * ux;
-    self->right.x = rx;
-    self->right.y = ry;
-    self->right.z = rz;
-    f32 inv = 1.0f / (sqrtf(rz * rz + (rx * rx + ry * ry)) + 0.0001f);
-    rx = self->right.x * inv;
-    ry = self->right.y * inv;
-    rz = inv * self->right.z;
-    self->right.x = rx;
-    self->right.y = ry;
-    self->right.z = rz;
-
-    // up = right x dir.
-    self->up.x = ry * self->dir.z - rz * self->dir.y;
-    self->up.y = rz * self->dir.x - self->dir.z * rx;
-    self->up.z = self->dir.y * rx - ry * self->dir.x;
+    self->right = Cross(self->dir, self->up);
+    self->right = Normalized(self->right);
+    self->up = Cross(self->right, self->dir);
 }
