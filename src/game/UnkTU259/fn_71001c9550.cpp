@@ -63,9 +63,7 @@ void fn_71001c9550(UnkGfxQ2_b0154* self, bool full) {
         fn_710015c250(cam->target);
         cam->target = nullptr;
     }
-    // The format has an 8-byte slot of its own in the original.
-    alignas(8) s32 format = 2;
-    fn_710015c1e0(&cam->target, target_w, target_h, 3, format);
+    fn_710015c1e0(&cam->target, target_w, target_h, 3, 2);
     UnkBoundTarget* target = reinterpret_cast<UnkBoundTarget*>(cam->target);
     zero_a = 0;
     zero_b = 0;

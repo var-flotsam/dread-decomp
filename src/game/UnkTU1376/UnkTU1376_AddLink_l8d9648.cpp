@@ -190,7 +190,7 @@ void fn_71008d9648(UnkLinker_l8d8a8c* linker, const UnkLink_l8d8a8c* from, bool 
     u16 from_cell = 0xffff;
     u8 from_side = 0xff;
     const bool from_moved = fn_710027c460(self->mesh, from_edge.cell, from_edge.side, from_towards != 0,
-                                          &g_unk_710164b0f0, 0, &from_cell, &from_side);
+                                          &g_unk_710164b0f0, 0, from_cell, from_side);
     if (from_moved) {
         from_edge.cell = from_cell;
         from_edge.side = from_side;
@@ -201,7 +201,7 @@ void fn_71008d9648(UnkLinker_l8d8a8c* linker, const UnkLink_l8d8a8c* from, bool 
     u16 to_cell = 0xffff;
     u8 to_side = 0xff;
     const bool to_moved = fn_710027c460(self->mesh, to_edge.cell, to_edge.side, to_towards != 0,
-                                        &g_unk_710164b0f0, 0, &to_cell, &to_side);
+                                        &g_unk_710164b0f0, 0, to_cell, to_side);
     if (to_moved) {
         to_edge.cell = to_cell;
         to_edge.side = to_side;

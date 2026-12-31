@@ -28,12 +28,12 @@
 #include "base/snd/UnkSoundVoiceDesc.h"
 #include "base/tunable/CTunable.h"
 #include "game/UnkAtkListNode.h"
+#include "game/UnkAudioGroupMasks.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkMutexLock.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
 #include "game/UnkSndChannelFade_l0ff4e4.h"
 #include "game/UnkSoundHandle_b46a1.h"
-#include "game/UnkStaticZero_71726b5354.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU104.h"
 #include "game/UnkTU27.h"
@@ -763,22 +763,13 @@ static inline void UnkInitWords(base::global::CRntVector<u64>* v, u32 step, u32 
 // Builds the sound system's maps (11 buckets each), arrays (four reserved: three for 32 words
 // growing by 16, one for 0x800 growing by 0x200, and one more of those at the end), the block free
 // list at 0x398 and the sub-object at 0x278, and sets its scalar members (1.0 scales, a 4).
-// NON_MATCHING(minor): the same stores and calls; the original addresses the arrays at 0x3c0-0x468
-// and the maps at 0x4b8 and 0x400788 through a register holding the member's address (and merges the
-// maps' zeroed words into other store pairs), so the instructions from 0x3c0's array on are scheduled
-// and registered differently.
-void fn_71000f68bc(UnkSoundSystemATK* object) {
-    UnkSoundSystemMembers* self = reinterpret_cast<UnkSoundSystemMembers*>(object);
+void fn_71000f68bc(UnkSoundSystemMembers* self) {
     new (&self->field_0x0) UnkChainedMap();
     self->field_0x0.ResizeBuckets(11);
-    for (u32 i = 0; i < 3; ++i)
-        self->field_0xa0[i] = 0.0f;
-    for (u32 i = 0; i < 3; ++i)
-        self->field_0xac[i] = 0.0f;
-    for (u32 i = 0; i < 3; ++i)
-        self->field_0xb8[i] = 0.0f;
-    for (u32 i = 0; i < 3; ++i)
-        self->field_0xc4[i] = 0.0f;
+    self->field_0xa0 = base::math::Vector3(0.0f, 0.0f, 0.0f);
+    self->field_0xac = base::math::Vector3(0.0f, 0.0f, 0.0f);
+    self->field_0xb8 = base::math::Vector3(0.0f, 0.0f, 0.0f);
+    self->field_0xc4 = base::math::Vector3(0.0f, 0.0f, 0.0f);
     self->field_0xd1 = true;
     self->field_0xd4 = 1.0f;
     self->field_0xd8 = 1.0f;
@@ -811,12 +802,9 @@ void fn_71000f68bc(UnkSoundSystemATK* object) {
     UnkInitWords(&self->field_0x440, 0x10, 0x20);
     UnkInitWords(&self->field_0x468, 0x200, 0x800);
     new (&self->field_0x490) base::global::CRntVector<u64>(0xf);
-    new (&self->field_0x4b8) UnkChainedMap();
-    self->field_0x4b8.ResizeBucketsPtrFirst(11);
-    new (&self->field_0x400788) UnkChainedMap();
-    self->field_0x400788.ResizeBucketsPtrFirst(11);
-    new (&self->field_0x4007d0) UnkChainedMap();
-    self->field_0x4007d0.ResizeBucketsPtrFirst(11);
+    new (&self->field_0x4b8) UnkSizedMap_l0f68bc(11);
+    new (&self->field_0x400788) UnkSizedMap_l0f68bc(11);
+    new (&self->field_0x4007d0) UnkSizedMap_l0f68bc(11);
     UnkInitWords(&self->field_0x400818, 0x200, 0x800);
     new (&self->field_0x400840) base::global::CRntVector<u64>(0xf);
     self->field_0x400870 = 0;
@@ -870,9 +858,19 @@ void fn_71000ffa68(UnkSoundSystemATK* self, UnkSoundHandle_0faac4* sound, bool i
 
 // ---- fn_71000f7800: setting up the sound system ----
 
+namespace nn::util::detail {
+extern const float SinCoefficients[5];
+extern const float CosCoefficients[5];
+extern const float FloatPiDivided2;
+extern const float Float1Divided2Pi;
+extern const float FloatPi;
+extern const float Float2Pi;
+}  // namespace nn::util::detail
+
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/global/StrIdInline.h"
+#include "base/math/UnkSimd.h"
 #include "base/math/UnkZeroVector3.h"
 
 // The audio output types the check at the start uses. The matching build's SDK headers have no
@@ -901,8 +899,8 @@ namespace nn::os {
 void DestroySystemEvent(SystemEventType* event);
 }  // namespace nn::os
 namespace nn::audio {
-s32 OpenDefaultAudioOut(AudioOut* out, nn::os::SystemEvent* event, const AudioOutParameter& parameter);
-s32 SetAudioDeviceOutputVolume(const AudioDeviceName* device, f32 volume);
+nn::Result OpenDefaultAudioOut(AudioOut* out, nn::os::SystemEvent* event, const AudioOutParameter& parameter);
+nn::Result SetAudioDeviceOutputVolume(const AudioDeviceName* device, f32 volume);
 }  // namespace nn::audio
 
 // An event the opener may set up, destroyed with the scope.
@@ -923,13 +921,57 @@ static inline bool CanOpenAudioOut() {
     nn::audio::InitializeAudioOutParameter(&parameter);
     parameter.sample_rate = 0;
     parameter.channel_count = 0;
-    s32 result = nn::audio::OpenDefaultAudioOut(&out, &event.event, parameter);
-    if (result == 0)
+    nn::Result result = nn::audio::OpenDefaultAudioOut(&out, &event.event, parameter);
+    if (result.IsSuccess())
         nn::audio::CloseAudioOut(&out);
-    return result == 0;
+    return result.IsSuccess();
+}
+
+// The estimated sine and cosine of `angle` (the SDK's nn::util::SinCosEst, whose constants these are): the angle
+// brought into [-pi, pi], then into the half where the two polynomials hold.
+static inline void SinCosEst(f32* out_sin, f32* out_cos, f32 angle) {
+    using namespace nn::util::detail;
+    f32 turns = angle * Float1Divided2Pi;
+    if (angle >= 0.0f)
+        turns = static_cast<f32>(static_cast<s32>(turns + 0.5f));
+    else
+        turns = static_cast<f32>(static_cast<s32>(turns - 0.5f));
+    f32 x = angle - Float2Pi * turns;
+    f32 sign;
+    if (x > FloatPiDivided2) {
+        x = FloatPi - x;
+        sign = -1.0f;
+    } else if (x < -FloatPiDivided2) {
+        x = -FloatPi - x;
+        sign = -1.0f;
+    } else {
+        sign = 1.0f;
+    }
+    const f32 x2 = x * x;
+    f32 s = -SinCoefficients[0] * x2 + SinCoefficients[1];
+    s = x2 * s - SinCoefficients[2];
+    s = SinCoefficients[3] + x2 * s;
+    s = x2 * s - SinCoefficients[4];
+    *out_sin = x * (x2 * s + 1.0f);
+    f32 c = -CosCoefficients[0] * x2 + CosCoefficients[1];
+    c = x2 * c - CosCoefficients[2];
+    c = CosCoefficients[3] + x2 * c;
+    c = x2 * c - CosCoefficients[4];
+    *out_cos = sign * (x2 * c + 1.0f);
 }
 
 static_assert(__builtin_offsetof(UnkAtkHeap, field_0x68) == 0x68, "UnkAtkHeap placeholder layout");
+
+// Sets a heap up over `size` bytes at `begin` (fn_7100103900 is the same, out of line).
+static inline void SetUp(UnkAtkHeap* heap, char* begin, u64 size) {
+    fn_7100081330(&heap->allocator, begin, begin + size, "ATKHeap", 0);
+    fn_710120b198(heap->heap, begin, size);
+    heap->field_0x60 = 0;
+    heap->field_0x68 = 0;
+    heap->last = nullptr;
+    heap->hook = nullptr;
+    heap->hook_arg = nullptr;
+}
 
 static inline void* Allocate(UnkAtkHeap* heap, u64 size, u64 align) {
     heap->last = fn_71000813e4(&heap->allocator, size, align, 0xb);
@@ -947,9 +989,7 @@ void fn_7100081500(base::UnkSubAllocator* self);  // shuts the sub-allocator dow
 
 // The nn::atk objects this sets up (static, in the library's data) and the library functions
 // used, all of them the statically linked library's (status L); names are placeholders.
-extern u8 g_unk_7108b6acf8[] __attribute__((visibility("hidden")));  // the listeners and effects
 extern u8 g_unk_7108b6ad30[] __attribute__((visibility("hidden")));  // the sound category's registry record
-extern u8 g_unk_7108b6b1c8[] __attribute__((visibility("hidden")));  // the async thread
 void fn_710120a2c0(void* params);
 u64 fn_710120a344(void* params);
 bool fn_710120ade0(void* params, void* buffer, u64 size);
@@ -1002,7 +1042,7 @@ struct UnkTunableSoundSystem_l0f8b30;
 void fn_71000f8b30(UnkTunableSoundSystem_l0f8b30* self);
 bool fn_71000f9450(UnkSoundSystemATK* self);
 void fn_7100104600(void* self);
-void fn_71000f95b0(void* arg);
+__attribute__((visibility("hidden"))) void fn_71000f95b0(void* arg);
 
 // The resource registry's entry the sound category is added with (as src/game/UnkActorDefFactory.cpp
 // lays it out: the category's record, no factory, three ids and two callbacks).
@@ -1021,25 +1061,19 @@ static_assert(sizeof(UnkSoundRegistryEntry) == 0x48, "UnkSoundRegistryEntry layo
 struct UnkRegistry_7100d92158;
 struct UnkEntry_7100d92158;
 
-// Two words set to zero on first use (header statics).
-inline UnkStaticZero_71726b5354& SoundZeroWordA() {
-    static UnkStaticZero_71726b5354 s_word;
-    return s_word;
-}
-inline UnkStaticZero_71726b5354& SoundZeroWordB() {
-    static UnkStaticZero_71726b5354 s_word;
-    return s_word;
+// An empty mask of its own, built on first use.
+inline const UnkMask& UnkNoGroups_l0f7800() {
+    static UnkMask s asm("g_unk_7108b6ab40");
+    return s;
 }
 
 // Sets up the sound system: checks that an audio output can be opened, creates the engine's heaps
 // and objects (the sound archive, its player and data manager, the listener, four effects), the
 // sound system's own tables and the async thread, and sets the output volumes (the TV at half).
 // False, with sound turned off (g_unk_7108b6ab60), when there is no output or the engine fails.
-// NON_MATCHING(major): written from the original's behaviour, not compared instruction by
-// instruction. The listener's direction is nn::util::SinCosEst of 0 inlined in the original; with
-// a zero angle its polynomial gives exactly 0 and 1, which are written here directly.
-bool fn_71000f7800(UnkSoundSystemATK* object) {
-    UnkSoundSystemMembers* self = reinterpret_cast<UnkSoundSystemMembers*>(object);
+// NON_MATCHING(major): the stores of the four arrays from +0x194 on come in another order, and the original stores
+// two of their elements (+0x1b4 and +0x208) apart from the merged pairs.
+bool fn_71000f7800(UnkSoundSystemMembers* self) {
     if (!CanOpenAudioOut()) {
         g_unk_7108b6ab60 = true;
         return false;
@@ -1054,21 +1088,8 @@ bool fn_71000f7800(UnkSoundSystemATK* object) {
         goto fail;
     {
         UnkAtkHeap* heap = &g_unk_7108b69038;
-        fn_7100081330(&heap->allocator, g_unk_7102369000, g_unk_7102369000 + 0x800000, "ATKHeap", 0);
-        fn_710120b198(heap->heap, g_unk_7102369000, 0x800000);
-        heap->field_0x60 = 0;
-        heap->field_0x68 = 0;
-        heap->hook_arg = nullptr;
-        heap->last = nullptr;
-        heap->hook = nullptr;
-        UnkAtkHeap* big = &g_unk_7108b690a8;
-        fn_7100081330(&big->allocator, g_unk_7102b69000, g_unk_7102b69000 + 0x6000000, "ATKHeap", 0);
-        fn_710120b198(big->heap, g_unk_7102b69000, 0x6000000);
-        big->last = nullptr;
-        big->field_0x60 = 0;
-        big->field_0x68 = 0;
-        big->hook = nullptr;
-        big->hook_arg = nullptr;
+        SetUp(heap, g_unk_7102369000, 0x800000);
+        SetUp(&g_unk_7108b690a8, g_unk_7102b69000, 0x6000000);
         for (u64 i = 0; i < 0x40; ++i) {
             void* block = Allocate(heap, 0x80, 8);
             fn_71000f36f8(block);
@@ -1078,18 +1099,13 @@ bool fn_71000f7800(UnkSoundSystemATK* object) {
         fn_7101229134(fn_7101228d6c(), fn_71000f6770, nullptr);
         fn_710120b108(fn_71000f6880, nullptr);
         fn_710120b148(fn_71000f6890, nullptr);
-        {
-            UnkSoundRegistryEntry entry{g_unk_7108b6ad30,
-                                        nullptr,
-                                        base::global::CStrId::Empty(),
-                                        g_empty_file_path_id,
-                                        base::global::CFilePathStrId(base::global::StrIdInline(), nullptr, true),
-                                        nullptr,
-                                        reinterpret_cast<void (*)()>(fn_71000204c4),
-                                        nullptr,
-                                        reinterpret_cast<void (*)()>(fn_71000204cc)};
-            fn_710002002c(g_unk_7101d4bbc0, *reinterpret_cast<const UnkEntry_7100d92158*>(&entry));
-        }
+        fn_710002002c(g_unk_7101d4bbc0,
+                      reinterpret_cast<const UnkEntry_7100d92158&>(
+                          static_cast<const UnkSoundRegistryEntry&>(UnkSoundRegistryEntry{
+                              g_unk_7108b6ad30, nullptr, base::global::CStrId::Empty(), g_empty_file_path_id,
+                              base::global::CFilePathStrId(), nullptr,
+                              reinterpret_cast<void (*)()>(fn_71000204c4), nullptr,
+                              reinterpret_cast<void (*)()>(fn_71000204cc)})));
         auto* archive = reinterpret_cast<UnkUnit2771Obj*>(g_unk_7108b6bd10);
         if (!fn_7101204810(archive, g_unk_7101a1bb18))
             goto fail;
@@ -1123,25 +1139,20 @@ bool fn_71000f7800(UnkSoundSystemATK* object) {
         manager->field_0x48 = 5.6666665f;
 
         // The listener: at (0, 0, -3), up (0, 1, 0), facing along -z.
-        self->field_0xa0[0] = 0.0f;
-        self->field_0xa0[1] = 1.0f;
-        self->field_0xa0[2] = 0.0f;
-        self->field_0xac[0] = 0.0f;
-        self->field_0xac[1] = 0.0f;
-        self->field_0xac[2] = -3.0f;
-        self->field_0xb8[1] = 0.0f;
-        self->field_0xb8[0] = -0.0f;  // -sin(0)
-        self->field_0xb8[2] = -1.0f;  // -cos(0)
-        self->field_0xc4[0] = g_unk_710164779c.x;
-        self->field_0xc4[1] = g_unk_710164779c.y;
-        self->field_0xc4[2] = g_unk_710164779c.z;
+        self->field_0xa0 = base::math::Vector3(0.0f, 1.0f, 0.0f);
+        self->field_0xac = base::math::Vector3(0.0f, 0.0f, -3.0f);
+        f32 sin, cos;
+        SinCosEst(&sin, &cos, 0.0f);
+        self->field_0xb8 = base::math::Vector3(-sin, 0.0f, -cos);
+        self->field_0xc4 = reinterpret_cast<const base::math::Vector3&>(g_unk_710164779c);
         self->field_0xd0 = true;
-        fn_71000f88b8(object);
-        u8* listeners = g_unk_7108b6acf8;
+        fn_71000f88b8(reinterpret_cast<UnkSoundSystemATK*>(self));
+        u8* listeners = block->field_0x108.manager + 0x28;
         u8* listener = listeners + 0x1c8;
         {
-            f32 position[4] = {self->field_0xc4[0], self->field_0xc4[1], self->field_0xc4[2], 0.0f};
-            fn_7101206010(listener, position);
+            base::math::simd::Vec4 position =
+                base::math::simd::Make3(self->field_0xc4.x, self->field_0xc4.y, self->field_0xc4.z);
+            fn_7101206010(listener, &position);
         }
         fn_710120602c(listener, 5.0f);
         fn_7101206034(listener, 5.0f);
@@ -1153,7 +1164,7 @@ bool fn_71000f7800(UnkSoundSystemATK* object) {
             UnkAtkListNode* a = head_a->prev;
             head_a->prev = head_b->prev;
             a->next = head_b;
-            head_a->prev->next = head_a;
+            head_b->prev->next = head_a;
             head_b->prev = a;
         }
         fn_7100104600(&self->field_0x278);
@@ -1198,30 +1209,41 @@ bool fn_71000f7800(UnkSoundSystemATK* object) {
         fn_7101234588(effect, 0);
         self->field_0x98 = Allocate(heap, fn_7101234068(effect), 0x40);
 
-        self->field_0x348 = SoundZeroWordA().value;
+        self->field_0x348 = UnkMutedNone_ldd6328().bits;
         for (u64 i = 0; i < 8; ++i)
             self->field_0x34c[i] = 0;
-        self->field_0xf0 = SoundZeroWordB().value;
-        for (u64 i = 0; i < 8; ++i) {
-            self->field_0xf4[i].current = 16000;
-            self->field_0xf4[i].from = 16000;
-            self->field_0xf4[i].to = 16000;
-        }
+        self->field_0xf0 = UnkNoGroups_l0f7800().bits;
+        for (UnkSndChannelFade_l0ff4e4& fade : self->field_0xf4)
+            fade.current = fade.from = fade.to = 16000;
         fn_71000f8b30(reinterpret_cast<UnkTunableSoundSystem_l0f8b30*>(self));
-        fn_71000f9450(object);
+        fn_71000f9450(reinterpret_cast<UnkSoundSystemATK*>(self));
 
         // The voice counts (the first eight handed to the player by sound kind), then zeroed tallies.
-        static const s32 kCounts[0x13] = {0x20, 6,    8,    0x10, 0x10, 8,    0x10, 0x10, 0x20, 0x10,
-                                          0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10};
+        s32* counts = self->field_0x2a8;
+        counts[0] = 0x20;
+        counts[1] = 6;
+        counts[2] = 8;
+        counts[3] = 0x10;
+        counts[4] = 0x10;
+        counts[5] = 8;
+        counts[6] = 0x10;
+        counts[7] = 0x10;
+        counts[8] = 0x20;
+        counts[9] = 0x10;
+        counts[10] = 0x10;
+        counts[11] = 0x10;
+        counts[12] = 0x10;
+        counts[13] = 0x10;
+        counts[14] = 0x10;
+        counts[15] = 0x10;
+        counts[16] = 0x10;
+        counts[17] = 0x10;
+        counts[18] = 0x10;
         for (u64 i = 0; i < 0x13; ++i)
-            self->field_0x278.field_0x30[i] = kCounts[i];
-        for (u64 i = 0; i < 8; ++i)
-            self->field_0x278.field_0x7c[i] = 0;
-        for (u64 i = 0; i < 11; ++i)
-            self->field_0x278.field_0x9c[i] = 0;
-        u8* sound_player = g_unk_7108b6b1c8 + 0x438;
+            self->field_0x2f4[i] = 0;
+        u8* sound_player = block->field_0x108.player;
         for (u32 i = 0; i < 8; ++i)
-            fn_710120a0ac(fn_710120806c(sound_player, 0x4000000 + i), self->field_0x278.field_0x30[i]);
+            fn_710120a0ac(fn_710120806c(sound_player, 0x4000000 + i), self->field_0x2a8[i]);
 
         fn_71000668f8(&self->field_0x400528);
         fn_71000668f8(&self->field_0x400548);
@@ -1236,8 +1258,9 @@ bool fn_71000f7800(UnkSoundSystemATK* object) {
         self->field_0x51c = 0;
         self->field_0x400520 = 0;
         self->field_0x400524 = 0xffffffff;
-        fn_7100066744(g_unk_7108b6b1c8, "Sound Async Thread", fn_71000f95b0, 1, 4, nullptr);
-        fn_7100066828(g_unk_7108b6b1c8, 0);
+        u8* thread = manager->field_0x3c0 + 0x138;
+        fn_7100066744(thread, "Sound Async Thread", fn_71000f95b0, 1, 4, nullptr);
+        fn_7100066828(thread, 0);
         self->field_0x347 = true;
         g_unk_7101d685c8 = reinterpret_cast<UnkIdMap*>(self);
 
@@ -1288,11 +1311,11 @@ void fn_71000f88b8(UnkSoundSystemATK* object) {
     UnkSoundSystemMembers* self = reinterpret_cast<UnkSoundSystemMembers*>(object);
     if (!self->field_0xd0)
         return;
-    Vec4 position = Make3(self->field_0xac[0] * 0.01f, self->field_0xac[1] * 0.01f,
-                          self->field_0xac[2] * 0.01f);
-    Vec4 up = Make3(self->field_0xa0[0], self->field_0xa0[1], self->field_0xa0[2]);
-    Vec4 target = Make3(self->field_0xb8[0] * 0.01f, self->field_0xb8[1] * 0.01f,
-                        self->field_0xb8[2] * 0.01f);
+    Vec4 position = Make3(self->field_0xac.x * 0.01f, self->field_0xac.y * 0.01f,
+                          self->field_0xac.z * 0.01f);
+    Vec4 up = Make3(self->field_0xa0.x, self->field_0xa0.y, self->field_0xa0.z);
+    Vec4 target = Make3(self->field_0xb8.x * 0.01f, self->field_0xb8.y * 0.01f,
+                        self->field_0xb8.z * 0.01f);
     up = Normalize(up);
     Vec4 neg_position = -position;
     Vec4 z = Normalize(position - target);

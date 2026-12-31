@@ -130,8 +130,8 @@ bool fn_71003b4c7c(CAttack* self_) {
             u32 flags = self->NavFlags();
             do {
                 if (fn_710027c460(self->mesh, cell, side, false,
-                                  &static_cast<const CVector2D&>(CVector2D{100.0f, 100.0f}), flags, &next_cell,
-                                  &next_side)) {
+                                  &static_cast<const CVector2D&>(CVector2D{100.0f, 100.0f}), flags, next_cell,
+                                  next_side)) {
                     side = next_side;
                     cell = next_cell;
                     {
@@ -169,8 +169,8 @@ bool fn_71003b4c7c(CAttack* self_) {
             u32 flags = self->NavFlags();
             do {
                 if (fn_710027c460(self->mesh, cell, side, true,
-                                  &static_cast<const CVector2D&>(CVector2D{100.0f, 100.0f}), flags, &next_cell,
-                                  &next_side)) {
+                                  &static_cast<const CVector2D&>(CVector2D{100.0f, 100.0f}), flags, next_cell,
+                                  next_side)) {
                     side = next_side;
                     cell = next_cell;
                     {

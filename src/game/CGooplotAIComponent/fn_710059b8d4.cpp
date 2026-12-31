@@ -53,7 +53,6 @@ struct UnkGooplotMessage_l59b8d4 {
 };
 
 // Untyped, as its caller in src/game/CGooshockerAIComponent/CGooshockerAIComponent_Message_b63a3.cpp declares it.
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 u32 fn_710059b8d4(void* ai, void* message) {
     UnkGooplotAI_l59b8d4* self = static_cast<UnkGooplotAI_l59b8d4*>(ai);
     UnkGooplotMessage_l59b8d4* msg = static_cast<UnkGooplotMessage_l59b8d4*>(message);
@@ -72,9 +71,9 @@ u32 fn_710059b8d4(void* ai, void* message) {
             params.field_0x28 = {};
             params.field_0x34 = false;
             params.vtable = g_unk_7101a2e208 + 2;
-            params.field_0x8 = 0;
             params.kind = 3;
             params.field_0x3c = 0;
+            params.field_0x8 = 0;
             params.field_0x3d = 1;
             params.field_0xc = 1;
             fn_71010c7e6c(sink, &params, 1);
@@ -95,7 +94,12 @@ u32 fn_710059b8d4(void* ai, void* message) {
             hash = 0xa04fe3218635d058;
         else
             hash = anim->field_0x2b8->hash;
-        UnkSpitSend(anim, hash, 0xf4061ff25a2163d6);
+        base::reflection::UnkReflTypeIdArg flags;
+        flags.id = 0;
+        base::reflection::UnkReflTypeIdArg mask;
+        mask.id = base::global::timeline::AllLayers().bits;
+        CAnimationComponent_SendActionToTrack(anim, hash, 0xf4061ff25a2163d6, &flags, &g_action_blend_time_default,
+                                              &g_anim_time_ref_start, &mask);
         break;
     }
     }

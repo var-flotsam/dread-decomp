@@ -19,24 +19,18 @@ void fn_7100216978(UnkSphere* self, const base::math::Vector3* position) {
 // Grows the range [*lo, *hi] to take in `value` (an empty range becomes just `value`); returns the
 // new upper bound.
 static inline f32 WidenRange(f32* lo, f32* hi, f32 value) {
-    f32* bound = nullptr;
-    f32 top = *hi;
-    if (!(*lo <= top)) {
-        bound = hi;
-        top = value;
+    if (*lo <= *hi) {
+        if (*lo > value)
+            *lo = value;
+        else if (*hi < value)
+            *hi = value;
+    } else {
         *lo = value;
-    } else if (*lo > value) {
-        bound = lo;
-    } else if (top < value) {
-        bound = hi;
-        top = value;
+        *hi = value;
     }
-    if (bound)
-        *bound = value;
-    return top;
+    return *hi;
 }
 
-// NON_MATCHING(minor): registers only; a register copy and the first range store swap places
 void fn_71002169e0(UnkSphere* self, const base::math::Vector3* point) {
     f32 dx = point->x - self->pos.x;
     f32 dy = point->y - self->pos.y;
@@ -51,20 +45,17 @@ void fn_71002169e0(UnkSphere* self, const base::math::Vector3* point) {
     self->field_0x4c = fixed == 0;
 }
 
-// NON_MATCHING(minor): registers only; the two x and y sums take their operands in the other order
 bool fn_7100216ca4(UnkSphere* self, const UnkSphere* other) {
-    f32 d = __builtin_fabsf(other->pos.x - self->pos.x) + other->radius;
-    f32 lo = self->field_0x24;
-    if (!(lo <= d))
+    const f32 dx = __builtin_fabsf(other->pos.x - self->pos.x);
+    const f32 dy = __builtin_fabsf(other->pos.y - self->pos.y);
+    const f32 dz = __builtin_fabsf(other->pos.z - self->pos.z);
+    const f32 x = dx + other->radius;
+    const f32 y = dy + other->radius;
+    if (!(self->field_0x24 <= x && self->field_0x28 >= x))
         return false;
-    f32 hi = self->field_0x28;
-    if (!(hi >= d))
+    if (!(self->field_0x24 <= y && self->field_0x28 >= y))
         return false;
-    d = __builtin_fabsf(other->pos.y - self->pos.y) + other->radius;
-    if (!(lo <= d && hi >= d))
+    if (!(self->field_0x24 <= dz + other->radius))
         return false;
-    d = other->radius + __builtin_fabsf(other->pos.z - self->pos.z);
-    if (!(lo <= d))
-        return false;
-    return hi >= d;
+    return self->field_0x28 >= dz + other->radius;
 }

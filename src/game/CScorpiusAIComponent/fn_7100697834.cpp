@@ -38,25 +38,36 @@ static inline const UnkScorpiusTunables_l697834* Tunables() {
     return reinterpret_cast<const UnkScorpiusTunables_l697834*>(&g_tunable_char_class_scorpius_ai_component);
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-bool fn_7100697834(UnkScorpiusAI_l697834* self, u32* outStart, u32* outEnd) {
-    u32 n = self->count;
-    u32 last = n - ((self->flag == 0) & (n != 0));
-    f32* out = self->range;
-    if (last == 0) {
-        *outStart = __builtin_bit_cast(u32, out[0]);
-    } else {
-        base::math::Vector3 end = self->points[last];
+// The index of the point the range ends at: the count, less one while the flag is clear and there are points.
+static inline u32 LastPoint(const UnkScorpiusAI_l697834* self) {
+    return self->count - ((self->flag == 0) & (self->count != 0));
+}
+
+static inline bool EndsAtFirstPoint(const UnkScorpiusAI_l697834* self) {
+    return LastPoint(self) == 0;
+}
+
+// The range from the first to that last point, widened by the two tunables; kept when they are the same point.
+static inline void UpdateRange(UnkScorpiusAI_l697834* self) {
+    if (!EndsAtFirstPoint(self)) {
+        f32* out = self->range;
+        base::math::Vector3 end = self->points[LastPoint(self)];
         base::math::Vector3 start = self->points[0];
+        f32 range_end;
         if (fn_710002614c(&self->owner->xform).m[2] > 0.0f) {
             out[0] = start.x + Tunables()->field_0x50;
-            out[1] = end.x - Tunables()->field_0x4c;
+            range_end = end.x - Tunables()->field_0x4c;
         } else {
             out[0] = end.x - Tunables()->field_0x50;
-            out[1] = start.x + Tunables()->field_0x4c;
+            range_end = start.x + Tunables()->field_0x4c;
         }
-        *outStart = __builtin_bit_cast(u32, out[0]);
+        out[1] = range_end;
     }
-    *outEnd = __builtin_bit_cast(u32, out[1]);
+}
+
+bool fn_7100697834(UnkScorpiusAI_l697834* self, f32* outStart, f32* outEnd) {
+    UpdateRange(self);
+    *outStart = self->range[0];
+    *outEnd = self->range[1];
     return true;
 }

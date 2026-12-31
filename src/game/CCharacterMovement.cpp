@@ -5,40 +5,20 @@
 // normal faces the direction closely enough.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkDestructors.h"
-#include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "base/math/UnkProjected2D.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkBox3.h"
 #include "game/UnkCollisionHit_ovb0198u.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHitSegment2D.h"
+#include "game/UnkNearestHitQuery.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "game/logic/collision/UnkCollisionShape_71009e4988.h"
 #include "types.h"
 
 using base::math::CVector3D;
-
-// The segment query's callback object: the closest hit so far and the segment's origin. The
-// vtables (reached through the GOT) are the callback's and its base's.
-struct UnkSegmentHitQuery {
-    void** vtable;
-    // A collision hit (0x48 bytes): the object hit and a second reference, an id, the point, the
-    // reversed normal and the normal, and flags.
-    UnkCollisionHit_ovb0198u hit;
-    bool field_0x50;
-    u32 field_0x54;
-    CVector3D origin;
-    u64 field_0x68;
-
-    explicit UnkSegmentHitQuery(const CVector3D& o) : field_0x50(false), field_0x68(0) {
-        vtable = g_unk_7101a20fa8 + 2;
-        origin.x = o.x;
-        origin.y = o.y;
-        origin.z = o.z;
-    }
-    ~UnkSegmentHitQuery() { vtable = g_unk_7101a20ed8 + 2; }
-};
 
 // The tree query (src/game_hi/fn_7100d5c518.cpp, whose names for the tree and the box these are).
 struct UnkTree;
@@ -51,40 +31,24 @@ struct UnkCharacterMovement {
 
 // Casts the probe and, on an accepted hit (dot(dir, normal) <= max_dot), copies it to out_hit and
 // its point, relative to the bottom of the bounding box, to out_point.
-// NON_MATCHING(minor): instruction scheduling and float register allocation of the probe geometry
-// (the original keeps back in s11 and step in s10, ours the other way round, and pairs the loads of
-// pos differently), of the reversed copy of the hit (stores paired otherwise) and of out_point (the
-// original stores x and y as a pair, ours y and z).
 bool fn_7100977e50(UnkCharacterMovement* self, f32 max_dot, f32 extra, f32 step, f32 back, u32 mask,
                    const CVector3D* pos, CVector3D* out_point, UnkCollisionHit* out_hit, const CVector3D* dir) {
     UnkGameManager* gm = g_unk_7101d47310;
     UnkTree* tree = gm->field_0x608 ? static_cast<UnkTree*>(gm->field_0x608->field_0x820) : nullptr;
 
     UnkBox3 bounds = self->shape->GetBounds(self->shape->transform);
-    f32 sum_x = bounds.min.x + bounds.max.x;
-    f32 sum_z = bounds.min.z + bounds.max.z;
-    f32 center_y = (bounds.min.y + bounds.max.y) * 0.5f;
-    f32 top = bounds.min.y + step;
-    f32 cx = sum_x * 0.5f;
-    f32 y = center_y < top ? center_y : top;
-    f32 px = pos->x;
-    f32 py = pos->y;
-    f32 cz = sum_z * 0.5f;
-    f32 bx = dir->x * back;
-    f32 by = dir->y * back;
-    f32 bz = dir->z * back;
-    f32 rise = y - bounds.min.y;
-    f32 sx = cx + px;
-    f32 sy = y + py;
-    f32 length = rise + extra;
-    f32 sz = cz + pos->z;
-    CVector3D start = {bx + sx, by + sy, bz + sz};
-    f32 dx = dir->x * length - bx;
-    f32 dy = dir->y * length - by;
-    f32 dz = dir->z * length - bz;
+    CVector3D center = (bounds.min + bounds.max) * 0.5f;
+    const f32 bottom = bounds.min.y;
+    const CVector3D offset = *dir * back;
+    const f32 top = bottom + step;
+    center.y = center.y < top ? center.y : top;
+    const CVector3D origin = center + *pos;
+    const f32 length = center.y - bottom + extra;
+    const CVector3D start = offset + origin;
+    const CVector3D delta = *dir * length - offset;
 
-    UnkSegmentHitQuery query(start);
-    UnkHitSegment2D segment(UnkProjected2D(start), UnkProjected2D(CVector3D{dx + start.x, dy + start.y, dz + start.z}));
+    UnkNearestHitQuery<UnkCollisionHit_ovb0198u> query(start);
+    UnkHitSegment2D segment(UnkProjected2D(start), UnkProjected2D(delta + start));
 
     bool result;
     if (tree == nullptr || !fn_7100d5c518(tree, mask, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
@@ -94,16 +58,14 @@ bool fn_7100977e50(UnkCharacterMovement* self, f32 max_dot, f32 extra, f32 step,
         // The hit as seen from the other side: the id kept only when flag 0 says it is set, the
         // second vector the reversed normal, flags 0x21 added.
         UnkCollisionHit_ovb0198u hit(query.hit, UnkCollisionHit_ovb0198u::Reversed());
-        f32 d = dir->x * hit.normal.x + dir->y * hit.normal.y + dir->z * hit.normal.z;
+        const CVector3D facing = *dir;
+        const f32 d = facing.x * hit.normal.x + facing.y * hit.normal.y + facing.z * hit.normal.z;
         result = d <= max_dot;
         if (result) {
             if (out != nullptr)
                 *out = hit;
-            if (out_point != nullptr) {
-                out_point->x = hit.point.x + 0.0f;
-                out_point->y = hit.point.y - bounds.min.y;
-                out_point->z = hit.point.z + 0.0f;
-            }
+            if (out_point != nullptr)
+                *out_point = reinterpret_cast<const CVector3D&>(hit.point) + CVector3D{0.0f, -bounds.min.y, 0.0f};
         }
     }
     return result;

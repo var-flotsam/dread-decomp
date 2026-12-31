@@ -8,7 +8,7 @@
 struct UnkGfxHeap;
 
 // Sets the colour write mask of render target `index` (the graphics device's callback).
-extern void (*g_unk_716e29b578)(void* target, s32 index, bool r, bool g, bool b, bool a);
+extern void (*g_unk_716e29b578)(void* target, s32 index, u8 r, u8 g, u8 b, u8 a);
 // An NVN C entry point, stored by the loader (its name is unknown).
 extern void (*g_unk_716e29ac78)(void* device, s32 name, s32* value);
 // NVN entry point the graphics start-up loads (inferred: the memory pool's finaliser).

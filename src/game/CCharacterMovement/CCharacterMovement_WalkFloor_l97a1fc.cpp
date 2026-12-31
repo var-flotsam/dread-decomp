@@ -138,7 +138,7 @@ static inline UnkNavWalk_l97a1fc WalkFloor(UnkNavMesh* mesh, const u16& start_ce
     const CVector2D& next_end = forward ? next_segment.end : next_segment.start;
     next_cell = 0xffff;
     next_side = 0xff;
-    while (fn_710027c460(mesh, walk.cell, walk.side, forward, &widths, 0, &next_cell, &next_side)) {
+    while (fn_710027c460(mesh, walk.cell, walk.side, forward, &widths, 0, next_cell, next_side)) {
         cell = view->Cell(next_cell);
         edge = EdgeOf(cell, &next_side);
         if (!edge->IsFloor()) {

@@ -3,8 +3,8 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
-struct UnkSoundSystemATK;
-void fn_71000f68bc(UnkSoundSystemATK* object);
+struct UnkSoundSystemMembers;
+void fn_71000f68bc(UnkSoundSystemMembers* self);
 
 extern char g_unk_7101a1bd38[];
 
@@ -35,7 +35,7 @@ static_assert(__builtin_offsetof(UnkSoundSystem_l10790c, mask_b) == 0x40091c, "l
 
 void fn_710010790c(UnkSoundSystem_l10790c* self) {
     self->vtable = g_unk_7101a1bd38 + 0x10;
-    fn_71000f68bc(reinterpret_cast<UnkSoundSystemATK*>(self->backend));
+    fn_71000f68bc(reinterpret_cast<UnkSoundSystemMembers*>(self->backend));
     for (u32 i = 4; i < 8; ++i) {
         self->volumes[i] = 1.0f;
     }

@@ -81,9 +81,9 @@ static inline UnkRollShape_l9433ac* AsCircle(UnkRollShape_l9433ac* shape) {
     return shape->vf_0x18() == 2 ? shape : nullptr;
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): the constant of the tangent's z and one addition are scheduled in another order in the last
+// block; proved equivalent by tools/equiv_test.py.
 f32 fn_71009433ac(UnkRollBall_l9433ac* self) {
-    f32 result = 0.0f;
     if (self->contact.link && self->contact.link->target) {
         base::math::Matrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(self->contact.link->target));
         f32 angle = atan2f(m.m[5], m.m[1]);
@@ -91,8 +91,7 @@ f32 fn_71009433ac(UnkRollBall_l9433ac* self) {
         self->angle = angle;
 
         base::math::Vector3 pos = self->owner->Position();
-        base::math::Vector3 offset = pos - Translation(m);
-        base::math::Vector3 dir = offset * (1.0f / (Length(offset) + 0.0001f));
+        base::math::Vector3 dir = Normalized(pos - Translation(m));
         f32 around = turn + atan2f(dir.y, dir.x);
         f32 c = cosf(around);
         f32 s = sinf(around);
@@ -112,16 +111,15 @@ f32 fn_71009433ac(UnkRollBall_l9433ac* self) {
             hit.tangent = -normal;
             hit.normal = normal;
             hit.flags |= 0x38;
-
             UnkRollHit_l9433ac& copy = self->previous;
-            copy.id = hit.id;
             copy.point = hit.point;
+            copy.id = hit.id;
             copy.tangent = hit.tangent;
             copy.normal = hit.normal;
             copy.field_0x38 = hit.field_0x38;
             copy.flags = hit.flags;
-            result = turn;
+            return turn;
         }
     }
-    return result;
+    return 0.0f;
 }

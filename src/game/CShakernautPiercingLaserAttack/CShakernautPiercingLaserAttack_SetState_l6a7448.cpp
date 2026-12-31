@@ -19,7 +19,7 @@
 #include "game/UnkFxObjectVtable_ovb0041.h"
 #include "game/UnkFxObject_ovb0041.h"
 #include "game/UnkModelManager.h"
-#include "game/UnkScaledRecord.h"
+#include "game/UnkSphere.h"
 #include "game/UnkShakernautAI_l6a6eac.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU134.h"
@@ -49,7 +49,7 @@ struct UnkShakernautLaserState_ovb0037;
 struct UnkShakernautAttack_b65a4;
 void fn_71006a7afc(UnkShakernautLaserState_ovb0037* self, CStrId id, bool flag);
 bool fn_71006a7dc8(UnkShakernautAttack_b65a4* self);
-void fn_7100209394(UnkXformNode* self, const UnkScaledRecord* record);
+void fn_7100209394(UnkXformNode* self, const UnkSphere* record);
 
 struct UnkLaserAttack_l6a7448 {
     void** vtable;
@@ -136,8 +136,8 @@ void fn_71006a7448(UnkShakernautLaserState_ovb0037* attack, s32 state) {
         if (!laser)
             break;
         {
-            UnkScaledRecord bounds;
-            fn_710021688c(20000.0f, &bounds, reinterpret_cast<const u32*>(&self->center));
+            UnkSphere bounds;
+            fn_710021688c(20000.0f, &bounds, &self->center);
             fn_7100209394(&laser->field_0x28, &bounds);
             fn_7100216934(reinterpret_cast<char*>(&bounds));
         }

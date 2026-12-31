@@ -29,7 +29,7 @@
 #include "game/UnkNearestHitQuery.h"
 #include "game/UnkPlasmaRef_l6b5c00.h"
 #include "game/UnkRenderManager.h"
-#include "game/UnkScaledRecord.h"
+#include "game/UnkSphere.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU127.h"
 #include "game/UnkTU2510.h"
@@ -84,10 +84,10 @@ static inline void SetAngle(UnkModel_ovb0032* model, const Vector3& angle) {
 
 // The sphere a model is culled by.
 struct UnkModelBounds_la180e4 {
-    UnkScaledRecord sphere;
+    UnkSphere sphere;
 
     UnkModelBounds_la180e4(const Vector3& center, f32 radius) {
-        fn_710021688c(radius, &sphere, reinterpret_cast<const u32*>(&center));
+        fn_710021688c(radius, &sphere, &center);
     }
     ~UnkModelBounds_la180e4() { fn_7100216934(reinterpret_cast<char*>(&sphere)); }
 };

@@ -1,11 +1,9 @@
 // CBigkranXSpitAttack: state 1's update. Reports whether the attack should go on to the next
-// state. The vector from the owner to the target is tested against the owner's facing (the third
-// column of its matrix): when the target is behind it, a timer (+0xe0) runs down and ends the
-// state when it is out; otherwise it is reloaded from the attack's data. The squared distance is
-// then compared with one of two ranges of the data, and when it is inside, further checks (an
-// owner query and a value of the owner's target against one of the data) decide. A true result
-// is cleared when the sub-object at +0x220 of the owner isn't a track that can be aborted.
+// state: when the target has been behind the owner for too long (the timer at +0xe0), when it is out of
+// range, or when the owner is not held (fn_7100d7bea0) and a value of its AI is above the data's; unless the
+// owner's current action doesn't let an attack be aborted.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/math/CVectorOps.h"
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkActor.h"
@@ -14,64 +12,71 @@
 #include "game_s2/UnkSpitAttack.h"
 #include "types.h"
 
+using base::math::CVector3D;
+
 struct UnkSpitOwnerTarget_3f28c8 {
     u8 pad_0x0[0x14f8];
     f32 field_0x14f8;
 };
 
-// NON_MATCHING(minor): same behaviour; the original reads the owner->target vector in another
-// order, tests the owner before the result at the end and shares that end between the paths.
+static inline CVector3D Pos_l3f28c8(const UnkActor& a) {
+    CVector3D p = {a.field_0x44, a.field_0x54, a.field_0x64};
+    return p;
+}
+
+static inline f32 Square_l3f28c8(const f32& v) {
+    return v * v;
+}
+
+// Whether the target is behind the owner, given how far ahead it is; the timer runs only while it is.
+static inline bool UpdateTimeBehind_l3f28c8(UnkSpitAttack* self, f32 ahead, f32 delta) {
+    if (ahead < -0.001f) {
+        if (self->field_0xe0 >= 0.001f)
+            self->field_0xe0 -= delta;
+        return true;
+    }
+    self->field_0xe0 = self->field_0x28->field_0xf0;
+    return false;
+}
+
+static inline const f32& RangeInFront_l3f28c8(const UnkSpitAttack* self) {
+    return self->field_0x28->field_0xf4;
+}
+
+static inline const f32& RangeBehind_l3f28c8(const UnkSpitAttack* self) {
+    return self->field_0x28->field_0xf8;
+}
+
+static inline bool IsAbove_l3f28c8(UnkSpitAttack* self) {
+    UnkSpitOwnerTarget_3f28c8* ai = static_cast<UnkSpitOwnerTarget_3f28c8*>(self->field_0x8->field_0x240);
+    return ai && ai->field_0x14f8 > self->field_0x28->field_0xfc;
+}
+
 bool fn_71003f28c8(UnkSpitAttack* self, f32 delta) {
-    UnkActor* owner = self->field_0x8;
-    if (!owner)
+    if (!self->field_0x8)
         return false;
-    UnkActor* target = fn_7100d7c990(owner);
-    if (!target)
+    UnkActor* target = fn_7100d7c990(self->field_0x8);
+    if (!target || !self->field_0x28)
         return false;
-    if (!self->field_0x28)
-        return false;
-    const base::math::Matrix44& matrix = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->field_0x8->field_0x38));
-    f32 facing_x = matrix.m[2];
-    f32 facing_y = matrix.m[6];
-    f32 facing_z = matrix.m[10];
-    owner = self->field_0x8;
-    f32 tx = target->field_0x44, ty = target->field_0x54, tz = target->field_0x64;
-    f32 ox = owner->field_0x44, oy = owner->field_0x54, oz = owner->field_0x64;
-    f32 dx = tx - ox;
-    f32 dy = ty - oy;
-    f32 dz = tz - oz;
-    const f32* range;
-    u32 result;
-    if (facing_x * dx + facing_y * dy + facing_z * dz < -0.001f) {
-        f32 timer = self->field_0xe0;
-        if (timer >= 0.001f) {
-            timer -= delta;
-            self->field_0xe0 = timer;
-        }
-        if (timer < 0.001f) {
-            self->field_0xe0 = 0;
-            result = true;
-            goto finish;
-        }
-        range = &self->field_0x28->field_0xf8;
-    } else {
-        self->field_0xe0 = self->field_0x28->field_0xf0;
-        range = &self->field_0x28->field_0xf4;
-    }
-    if (dx * dx + dy * dy + dz * dz > *range * *range) {
+    const base::math::Matrix44& m =
+        fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->field_0x8->field_0x38));
+    CVector3D forward = {m.m[2], m.m[6], m.m[10]};
+    CVector3D offset = Pos_l3f28c8(*target) - Pos_l3f28c8(*self->field_0x8);
+
+    const bool behind = UpdateTimeBehind_l3f28c8(self, Dot(forward, offset), delta);
+    u32 result = false;
+    if (behind && self->field_0xe0 < 0.001f) {
+        self->field_0xe0 = 0.0f;
         result = true;
-    } else {
-        bool busy = fn_7100d7bea0(owner, true);
-        owner = self->field_0x8;
-        result = !busy && owner->field_0x240 &&
-                 static_cast<UnkSpitOwnerTarget_3f28c8*>(owner->field_0x240)->field_0x14f8 > self->field_0x28->field_0xfc;
+    } else if (LengthSq(offset) > Square_l3f28c8(behind ? RangeBehind_l3f28c8(self) : RangeInFront_l3f28c8(self))) {
+        result = true;
     }
-finish:
-    if (owner && result) {
-        if (UnkAnimationComponent* track = static_cast<UnkAnimationComponent*>(owner->field_0x220)) {
-            if (!fn_710117b348(track, fn_7100c0ccc8()))
-                result = 0;
-        }
-    }
+    if (!result && !fn_7100d7bea0(self->field_0x8, true) && IsAbove_l3f28c8(self))
+        result = true;
+
+    UnkActor* owner = self->field_0x8;
+    auto* animation = owner ? static_cast<UnkAnimationComponent*>(owner->field_0x220) : nullptr;
+    if (result && animation && !fn_710117b348(animation, fn_7100c0ccc8()))
+        result = false;
     return result != 0;
 }

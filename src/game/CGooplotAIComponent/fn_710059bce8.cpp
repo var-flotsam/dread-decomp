@@ -33,18 +33,16 @@ struct UnkGooplotAI_l59bce8 {
 };
 static_assert(__builtin_offsetof(UnkGooplotAI_l59bce8, state) == 0x147f0, "state");
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 u32 fn_710059bce8(UnkGooplotAI_l59bce8* self, UnkGooplotEvent_l59bce8* event) {
     u32 result = fn_7101105e44(reinterpret_cast<UnkSluggerAI*>(self), reinterpret_cast<UnkSluggerEvent*>(event));
     switch (self->state->mode) {
     case 1: {
         void* movement = self->owner ? self->owner->field_0x218 : nullptr;
         if (self->field_0x146db) {
-            if (!(event->flags & 0x2018260))
-                return 2;
-        } else if (movement && fn_71010cc3a4(movement) != 3) {
-            self->field_0x146d9 = false;
+            return event->flags & 0x2018260 ? result : 2;
         }
+        if (movement && fn_71010cc3a4(movement) != 3)
+            self->field_0x146d9 = false;
         break;
     }
     case 0: {

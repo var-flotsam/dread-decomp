@@ -14,9 +14,6 @@
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "types.h"
 
-struct UnkList_l289ec0;
-struct UnkObj_l289ec0;
-struct UnkNameRef_l289ec0;
 struct UnkTileOutlines;
 
 // The collision manager, created on first use.
@@ -33,8 +30,7 @@ static inline UnkManager_7100863a8c* Manager() {
 // The collider the manager creates.
 static inline Unk2_7100a48de8* CreateCollider(UnkManager_7100863a8c* manager, void* owner,
                                               base::global::CStrId name) {
-    return reinterpret_cast<Unk2_7100a48de8*>(fn_7100289ec0(
-        reinterpret_cast<UnkList_l289ec0*>(manager), owner, reinterpret_cast<const UnkNameRef_l289ec0*>(&name)));
+    return reinterpret_cast<Unk2_7100a48de8*>(fn_7100289ec0(manager, owner, &name));
 }
 
 static inline UnkTileOutlines* NewPolygonCollectionShape() {

@@ -3,86 +3,59 @@
 // (+0x2a8), then clears the flag at +0x35c of the actor's +0x228 part.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbility.h"
+#include "game/CAbilityLayout.h"
 #include "game/CAbilityOpticCamouflage.h"
 #include "game/CGunComponent.h"
-#include "game/GunListener.h"
+#include "game/UnkActor.h"
+#include "game/UnkActorBlock_71006935a4.h"
+#include "game_s2/UnkRefPtr.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-struct UnkActor;
 struct UnkListener_b40;
 struct UnkSpeedBoosterEnd_ovb0088;
 
-struct UnkOpticState_l3239e0 {
-    u8 pad_0x0[0x10];
-    s32 kind;  // 0x10
+// Follows the gun component through the weak handle at +0x18.
+struct UnkOpticListener_l3239e0 {
+    u8 pad_0x0[0x18];
+    UnkRefPtr object;  // 0x18
+
+    // Unregisters from the gun component it follows now.
+    void Disconnect() {
+        if (UnkRefObject* handle = object.ptr) {
+            if (UnkWeakTarget* target = static_cast<WeakHandle*>(handle)->target)
+                fn_710083b0bc(target, reinterpret_cast<UnkListener_b40*>(this));
+            ResetRef(&object.ptr);
+        }
+    }
+
+    // Follows the gun component and registers with it.
+    void Connect(UnkWeakTarget* gun) {
+        WeakHandle** ref = reinterpret_cast<WeakHandle**>(&object);
+        fn_7100325184(gun, ref);
+        fn_710083b0b4(*ref ? (*ref)->target : nullptr, this);
+    }
 };
 
-struct UnkOpticFlags_l3239e0 {
-    u8 pad_0x0[0x35c];
-    bool field_0x35c;
-};
-
-struct UnkOpticPartInner_l3239e0 {
-    u8 pad_0x0[0x138];
-    UnkOpticFlags_l3239e0* flags;  // 0x138
-};
-
-struct UnkOpticPart_l3239e0 {
-    u8 pad_0x0[0x50];
-    UnkOpticPartInner_l3239e0* inner;  // 0x50
-};
-
-struct UnkOpticActor_l3239e0 {
-    u8 pad_0x0[0x228];
-    UnkOpticPart_l3239e0* part;  // 0x228
-    u8 pad_0x230[0x78];
-    UnkWeakTarget* gun;  // 0x2a8
-};
-
-struct UnkOpticOwner_l3239e0 {
-    u8 pad_0x0[0x30];
-    UnkOpticActor_l3239e0* actor;  // 0x30
-};
-
-struct UnkOpticAbility_l3239e0 {
-    u8 pad_0x0[0x20];
-    UnkOpticState_l3239e0* sub_state;  // 0x20
-    u8 pad_0x28[0x8c];
-    s32 state;  // 0xb4
-    u8 pad_0xb8[0x8];
-    UnkOpticOwner_l3239e0* owner;  // 0xc0
-    u8 pad_0xc8[0x2c8];
+struct UnkOpticAbility_l3239e0 : CAbility {
     s32 field_0x390;
-    u8 pad_0x394[0xc];
-    GunListener listener;  // 0x3a0
+    f32 phase;  // 0x394
+    u8 pad_0x398[0x8];
+    UnkOpticListener_l3239e0 listener;  // 0x3a0
 };
 static_assert(__builtin_offsetof(UnkOpticAbility_l3239e0, field_0x390) == 0x390, "layout");
 static_assert(__builtin_offsetof(UnkOpticAbility_l3239e0, listener) == 0x3a0, "layout");
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71003239e0(UnkOpticAbility_l3239e0* self, void* other) {
     fn_71002f9de8(reinterpret_cast<UnkSpeedBoosterEnd_ovb0088*>(self), static_cast<UnkActor*>(other));
     self->field_0x390 = 1;
-    s32 state = self->state;
-    if (state == 7) {
-        if (!self->sub_state)
-            return;
-        state = self->sub_state->kind;
-    }
-    if (state != 6)
+    if (self->State() != 6)
         return;
-    if (WeakHandle* handle = self->listener.gun) {
-        if (handle->target)
-            fn_710083b0bc(handle->target, reinterpret_cast<UnkListener_b40*>(&self->listener));
-        ResetRef(&self->listener.gun);
-    }
-    if (UnkWeakTarget* gun = self->owner->actor->gun) {
-        fn_7100325184(gun, &self->listener.gun);
-        fn_710083b0b4(self->listener.gun ? self->listener.gun->target : nullptr, &self->listener);
-    }
-    if (UnkOpticPart_l3239e0* part = self->owner->actor->part) {
-        if (UnkOpticPartInner_l3239e0* inner = part->inner)
-            inner->flags->field_0x35c = false;
+    self->listener.Disconnect();
+    if (UnkWeakTarget* gun = static_cast<UnkWeakTarget*>(OwnerOf<UnkActor>(self->component)->field_0x2a8))
+        self->listener.Connect(gun);
+    if (UnkPointerBlock_71006935a4* model = OwnerOf<UnkActorBlock_71006935a4>(self->component)->field_0x228) {
+        if (UnkInnerBlock_71006935a4* inner = model->field_0x50)
+            inner->field_0x138->field_0x35c = false;
     }
 }

@@ -109,8 +109,8 @@ bool fn_71006f19fc(UnkYamplotXAI_l6f19fc* self, u32 direction, UnkVec2Result pla
         u8 next_side;
         u16 next_cell;
         if (!fn_710027c460(manager->navmesh, cell, side, direction == 1,
-                           &static_cast<const CVector2D&>(CVector2D{100.0f, 100.0f}), flags, &next_cell,
-                           &next_side))
+                           &static_cast<const CVector2D&>(CVector2D{100.0f, 100.0f}), flags, next_cell,
+                           next_side))
             continue;
         side = next_side;
         cell = next_cell;

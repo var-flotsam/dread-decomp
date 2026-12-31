@@ -156,7 +156,7 @@ bool fn_71003b381c(UnkAutclastAction_l3b3e10* action, u32 index, const UnkPolygo
         while (length <= 300.0f) {
             {
                 CVector2D widths = {1.0f, 1.0f};
-                if (!fn_710027c460(mesh, cell, side, forward != 0, &widths, flags, &cell, &side))
+                if (!fn_710027c460(mesh, cell, side, forward != 0, &widths, flags, cell, side))
                     break;
             }
             ends = SideEnds_l3b381c(fn_710027a33c(mesh, cell), &side);

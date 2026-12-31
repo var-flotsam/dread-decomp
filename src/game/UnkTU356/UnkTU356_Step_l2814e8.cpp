@@ -108,13 +108,13 @@ static inline void Expand_71002814e8(UnkState_l2814e8* self, UnkNavPathNode* nod
             u16 next_cell = 0xffff;
             u8 next_side = 0xff;
             fn_710027c460(self->mesh, node->cell, node->side, true, AsVector_71002814e8(SizeAt_71002814e8(self, node)),
-                          self->query.cell_flags, &next_cell, &next_side);
+                          self->query.cell_flags, next_cell, next_side);
             Open_71002814e8(self, next_cell, next_side, node);
             u16 previous_cell = 0xffff;
             u8 previous_side = 0xff;
             fn_710027c460(self->mesh, node->cell, node->side, false,
-                          AsVector_71002814e8(SizeAt_71002814e8(self, node)), self->query.cell_flags, &previous_cell,
-                          &previous_side);
+                          AsVector_71002814e8(SizeAt_71002814e8(self, node)), self->query.cell_flags, previous_cell,
+                          previous_side);
             Open_71002814e8(self, previous_cell, previous_side, node);
             break;
         }

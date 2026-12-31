@@ -32,31 +32,23 @@ struct UnkNavMesh_710027a33c {
 // The reserve, declared as src/game/navmesh/CNavMesh.cpp does (its cells by their load layout).
 struct UnkNavLoadCell;
 
-// NON_MATCHING(minor): same behaviour; the original counts the new cells down from (key - count) + 1,
-// ours counts a negated counter up to zero (92%).
+// Reserves for an element at `index`, constructs the cells up to it and sets the count.
+static inline void Grow_710027a33c(UnkNavMeshCellArray* self, u32 index) {
+    u32 capacity = self->capacity;
+    if (capacity <= index && self->step != 0)
+        capacity = (index / self->step + 1) * self->step;
+    auto* vector = reinterpret_cast<base::global::CRntVector<UnkNavLoadCell>*>(self);
+    fn_7100279600(vector, capacity);
+    u32 n = index + 1;
+    fn_7100279600(vector, n);
+    for (u32 i = self->count; i < n; ++i)
+        fn_71002af630(&self->data[i].cell);
+    self->count = n;
+}
+
 UnkNavMeshCell* fn_710027a33c(UnkNavMesh* mesh, u16 key) {
     auto* cells = &reinterpret_cast<UnkNavMesh_710027a33c*>(mesh)->field_0x290;
-    if (cells->grow) {
-        u32 index = key;
-        if (cells->count <= index) {
-            u32 capacity = cells->capacity;
-            if (capacity <= index && cells->step != 0)
-                capacity = (index / cells->step + 1) * cells->step;
-            auto* vector = reinterpret_cast<base::global::CRntVector<UnkNavLoadCell>*>(cells);
-            fn_7100279600(vector, capacity);
-            fn_7100279600(vector, index + 1);
-            u32 count = cells->count;
-            if (count <= index) {
-                // Counted down from the number of new cells.
-                u32 n = index - count + 1;
-                u64 i = count;
-                do {
-                    fn_71002af630(&cells->data[i].cell);
-                    ++i;
-                } while (--n != 0);
-            }
-            cells->count = index + 1;
-        }
-    }
+    if (cells->grow && cells->count <= key)
+        Grow_710027a33c(cells, key);
     return &cells->data[key].cell;
 }

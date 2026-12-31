@@ -13,13 +13,14 @@ using base::global::CFilePathStrId;
 using base::global::StrIdInline;
 using base::snd::UnkSoundSystemATK;
 
-bool fn_71000f7800(UnkSoundSystemATK* self);
+struct UnkSoundSystemMembers;
+bool fn_71000f7800(UnkSoundSystemMembers* self);
 
 void fn_7100107a04(u8* self) {
     UnkSoundSystemPlayView_ovb0074* system = reinterpret_cast<UnkSoundSystemPlayView_ovb0074*>(self);
     fn_71000668f8(&system->mutex);
     UnkSoundSystemATK* atk = &system->member;
-    fn_71000f7800(atk);
+    fn_71000f7800(reinterpret_cast<UnkSoundSystemMembers*>(atk));
     CFilePathStrId package(StrIdInline(), "packs/system/system.pkg", true);
     fn_7100100804(atk, package);
 }

@@ -9,6 +9,7 @@
 #include "game/CAIAimAction.h"
 #include "game/CAnimationComponent.h"
 #include "game/CObsydomithonAttack.h"
+#include "game/CObsydomithonAttackStatics.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1730.h"
@@ -78,18 +79,6 @@ struct UnkAimTrack_l628720 {
     UnkAimTrackAnimation_l628720* animation;  // 0x38
 };
 
-struct UnkAimSampleBuffer_l628720 {
-    u8 data[0x28];
-};
-
-struct UnkAimGlobals_l628720 {
-    u8 done;  // bit 0
-    u8 pad_0x1[0x6f];
-    UnkAimSampleBuffer_l628720 closed;  // 0x70
-    UnkAimSampleBuffer_l628720 open;    // 0x98
-};
-
-__attribute__((visibility("hidden"))) extern UnkAimGlobals_l628720 g_unk_71726f8dc8;
 extern CStrId g_unk_71726f8e08 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71726f8e30 __attribute__((visibility("hidden")));
 extern u64 g_unk_710164a318;
@@ -116,7 +105,8 @@ static inline void LayerOn(UnkAnimationComponent* animation, UnkFlags_7101176ea8
 }
 
 // Samples the aim action over a full turn into `out`.
-static inline void SampleAim(UnkAttack_l628720* self, UnkAimAction_b8fb48* aim, UnkAimSampleBuffer_l628720* out) {
+static inline void SampleAim(UnkAttack_l628720* self, UnkAimAction_b8fb48* aim,
+                             base::global::CRntVector<UnkAimSample_b8fb48>* out) {
     fn_7100b8fb48(aim, &fn_710002614c(reinterpret_cast<const Matrix44*>(self->owner->transform)), &g_unk_710164a318,
                   reinterpret_cast<UnkAimSamples_b8fb48*>(out), 0.0f, 360.0f, 1.0f);
 }

@@ -2403,7 +2403,7 @@ address,size,name,name_source,subsystem,status
 0x71004743ec,4,fn_71004743ec,unknown,game/ai?,O
 0x71004743f0,108,fn_71004743f0,unknown,game/ai?,O
 0x710047445c,72,fn_710047445c,unknown,game/ai?,O
-0x71004744a4,260,fn_71004744a4,unknown,game/ai?,m
+0x71004744a4,260,fn_71004744a4,unknown,game/ai?,O
 0x71004745a8,440,fn_71004745a8,unknown,game/ai?,O
 0x7100474760,492,fn_7100474760,unknown,game/ai?,O
 0x710047494c,404,fn_710047494c,unknown,game/ai?,O
@@ -2412,7 +2412,7 @@ address,size,name,name_source,subsystem,status
 0x7100474c58,80,fn_7100474c58,unknown,game/ai?,O
 0x7100474ca8,136,fn_7100474ca8,unknown,game/ai?,O
 0x7100474d30,16,fn_7100474d30,unknown,game/ai?,O
-0x7100474d40,224,fn_7100474d40,unknown,game/ai?,M
+0x7100474d40,224,fn_7100474d40,unknown,game/ai?,O
 0x7100474e20,28,CChozoRobotSoldierAIComponent::refl_GetDynamicClass,reflection,game/ai,O
 0x7100474e3c,132,fn_7100474e3c,unknown,game/ai?,O
 0x7100474ec0,8,CChozoRobotSoldierAIComponent::refl_Equals,reflection,game/ai,O

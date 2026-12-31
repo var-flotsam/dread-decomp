@@ -113,10 +113,34 @@ void fn_71001a71b8(base::global::CRntVector<UnkMaterialPass>* passes, u32 n);  /
 void fn_71001a7310(UnkMaterial* self, CRntFile* file, base::global::CRntVector<u64>* list);
 void fn_71001a7410(UnkMaterial* self);
 
+// Adds a pass and returns it.
+static inline UnkMaterialPass& AddPass(base::global::CRntVector<UnkMaterialPass>* passes) {
+    const u32 n = passes->count + 1;
+    fn_71001a71b8(passes, n);
+    for (u32 k = passes->count; k < n; ++k) {
+        UnkMaterialPass* p = &passes->data[k];
+        fn_7100023838(p);
+        p->vtable = unk_7101a1e358 + 0x10;
+        new (&p->values) base::global::CRntVector<UnkMaterialValues>(0x35);
+        new (&p->field_0x38) base::global::CRntVector<u64>(0x35);
+    }
+    passes->count = n;
+    UnkMaterialPass* end = &passes->data[n];
+    return n ? end[-1] : *end;
+}
+
+// The steps after the read: empties the ids, then runs fn_71001a836c over each pass's second array
+// (as fn_71001a76cc does).
+static inline void Finish(UnkMaterial* self) {
+    for (u64 i = 0; i < self->ids.count; ++i)
+        self->ids.data[i].Reset();
+    self->ids.count = 0;
+    for (UnkMaterialPass* p = self->passes.data; p != self->passes.data + self->passes.count; ++p)
+        fn_71001a836c(self, &p->field_0x38);
+}
+
 // Reads the material from `file`: its header blocks (copied to their places), its values, then
 // each pass with its blocks, values and second array; then empties the ids.
-// NON_MATCHING(minor): the first argument of the block readers, which they do not read, is null
-// here; the original leaves x0 as the previous call returned it.
 void fn_71001a6644(UnkMaterial* self, CRntFile* file) {
     for (UnkMaterialValues*& block : self->field_0x2e0)
         block = nullptr;
@@ -144,25 +168,11 @@ void fn_71001a6644(UnkMaterial* self, CRntFile* file) {
     CRntFile_Read(file, &count, 4, 1);
     fn_71001a71b8(&self->passes, count);
     for (s32 i = 0; i < count; ++i) {
-        u32 n = self->passes.count + 1;
-        fn_71001a71b8(&self->passes, n);
-        for (u32 k = self->passes.count; k < n; ++k) {
-            UnkMaterialPass* p = &self->passes.data[k];
-            fn_7100023838(p);
-            p->vtable = unk_7101a1e358 + 0x10;
-            new (&p->values) base::global::CRntVector<UnkMaterialValues>(0x35);
-            new (&p->field_0x38) base::global::CRntVector<u64>(0x35);
-        }
-        self->passes.count = n;
-        UnkMaterialPass* pass = n ? &self->passes.data[n - 1] : self->passes.data;
+        UnkMaterialPass* pass = &AddPass(&self->passes);
         fn_71001a69a0(UnkNoArg(), file, pass);
         fn_71001a6f54(nullptr, file, nullptr, &pass->values);
         fn_71001a7310(self, file, &pass->field_0x38);
     }
     fn_71001a7410(self);
-    for (u64 i = 0; i < self->ids.count; ++i)
-        self->ids.data[i].Reset();
-    self->ids.count = 0;
-    for (UnkMaterialPass* p = self->passes.data; p != self->passes.data + self->passes.count; ++p)
-        fn_71001a836c(self, &p->field_0x38);
+    Finish(self);
 }

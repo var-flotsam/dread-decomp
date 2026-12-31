@@ -50,14 +50,12 @@ void fn_71011113d8(UnkTU2702Component* self) {
     target = CurrentTarget(navigation);
     if (target != nullptr && target->Get()->kind == 2) {
         UnkTU2702NavRequest request;
-        request.kind = 2;
         UnkTU2702Settings* settings = self->settings;
         request.field_0x18.Set(settings->field_0x4a8);
         request.field_0x3c[4].Set(settings->field_0x4ac);
         fn_71006f4b0c(navigation, &request, 0);
     } else {
         UnkTU2702NavRequest4 request;
-        request.kind = 4;
         UnkTU2702Settings* settings = self->settings;
         request.field_0x18.Set(settings->field_0x4a8);
         request.field_0x3c[4].Set(settings->field_0x4ac);

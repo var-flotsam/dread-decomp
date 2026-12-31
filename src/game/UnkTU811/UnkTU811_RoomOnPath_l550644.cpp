@@ -129,7 +129,7 @@ static inline UnkWalk_l550644 WalkSides(UnkNavMesh* mesh, const UnkNavMeshHit& f
             for (;;) {
                 u16 next_cell = 0xffff;
                 u8 next_side = 0xff;
-                if (!fn_710027c460(mesh, walk.cell, walk.side, forward, &widths, 0, &next_cell, &next_side))
+                if (!fn_710027c460(mesh, walk.cell, walk.side, forward, &widths, 0, next_cell, next_side))
                     break;
                 UnkNavMeshCell_0x70* next = UnkNavMeshCellAt(mesh, next_cell);
                 const UnkNavMeshEdge_71002afbe4* next_edge = next->Edge(next_side);

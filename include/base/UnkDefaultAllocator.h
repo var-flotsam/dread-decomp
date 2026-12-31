@@ -76,11 +76,20 @@ struct UnkSubAllocator {
     bool field_0x31 = false;
 };
 
+// The default allocator's mutex, whose own constructor does nothing: the allocator's constructor
+// initialises it and its destructor finalises it.
+struct UnkAllocatorMutex {
+    UnkAllocatorMutex() {}
+    bool Initialize() asm("_Z13fn_71000668f8PN2nn2os9MutexTypeE");
+
+    nn::os::MutexType mutex;
+};
+
 // Its slots are IAllocator's: the default allocator is what fn_7100083990 hands out as an IAllocator.
 // Vtable at 0x7101a1ac28 (via GOT 0x7101cbc2c8): 0x0/0x8 fn_7100082cc8/fn_7100082d1c (destructors), 0x10
 // fn_7100082d78, 0x40 fn_71000831a8, 0x48 fn_71000832d8, 0x50 fn_7100082ea0, 0x58 fn_71000835a0, 0x88
 // fn_7100083374.
-struct UnkDefaultAllocator {
+struct UnkDefaultAllocator {  // vtable g_unk_7101a1ac28
     UnkDefaultAllocator();   // fn_7100082c38
     ~UnkDefaultAllocator();  // fn_7100082cc8
 
@@ -101,7 +110,7 @@ struct UnkDefaultAllocator {
     u64 field_0x28;
     // The index vf_0x48 starts at, going down to 0, to find ptr's sub-allocator (2, so never sub3).
     s32 last = -1;
-    nn::os::MutexType mutex;  // +0x38
+    UnkAllocatorMutex mutex;  // +0x38
     UnkSubAllocator sub0;  // +0x58, "Main"
     UnkSubAllocator sub1;  // "Secondary"
     UnkSubAllocator sub2;  // "Extra"

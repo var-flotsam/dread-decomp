@@ -109,7 +109,7 @@ void fn_71000ff768(UnkSoundSystemATK* self, UnkSoundVoice_b56* voice, f32 time) 
         payload.pos[0] = voice->pos[0];
         payload.pos[1] = voice->pos[1];
         payload.pos[2] = voice->pos[2];
-        payload.volume = voice->volume * fn_7100105074(voice, reinterpret_cast<UnkSoundSystemMembers*>(self)->field_0xac);
+        payload.volume = voice->volume * fn_7100105074(voice, &reinterpret_cast<UnkSoundSystemMembers*>(self)->field_0xac.x);
         payload.field_0x28 = voice->field_0xe8;
         payload.field_0x2c = voice->field_0xe4;
         payload.field_0x30 = voice->field_0xf8;
