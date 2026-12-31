@@ -25,7 +25,8 @@ struct UnkLinked_l0dcab0;
 struct UnkMoverGround_l33d6e8;
 struct UnkPlatformSm_b61;
 UnkFrostbiteComponent* fn_710032bc90(UnkLinked_l0dcab0* linked);
-bool fn_71009ecd58(UnkMoverGround_l33d6e8* mover);
+struct UnkJumpMovement_l9b1e14;
+bool fn_71009ecd58(UnkJumpMovement_l9b1e14* movement);
 UnkPlatformSm_b61* fn_710033dc00(void* object);
 extern const UnkMovementVec_71010d08d4 g_unk_7101649038 __attribute__((visibility("hidden")));
 
@@ -225,7 +226,7 @@ void fn_710033d6e8(UnkSpeedBoosterContacts_l33d6e8* self, UnkContactList_l33d6e8
     }
     // While nothing holds the owner, the boost lasts until it has dropped further than the tunable allows.
     if ((actor->hold && !actor->hold->field_0xf9) || Tunable().field_0x3c <= 0.0f) {
-        if (mover && fn_71009ecd58(mover))
+        if (mover && fn_71009ecd58(reinterpret_cast<UnkJumpMovement_l9b1e14*>(mover)))
             return;
     } else if (self->tracking) {
         if (!(actor->height < self->start_height && self->start_height - actor->height > Tunable().field_0x3c))

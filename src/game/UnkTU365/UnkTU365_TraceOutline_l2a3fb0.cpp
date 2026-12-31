@@ -42,8 +42,23 @@ struct UnkNavEdge_l2a3fb0 {
 };
 static_assert(__builtin_offsetof(UnkNavEdge_l2a3fb0, point_a) == 0x1c, "UnkNavEdge_l2a3fb0 layout");
 
-UnkNavEdge_l2a3fb0* fn_71002a4e74(UnkNoArg, UnkPolygon_710028f12c* outline, u32 index, u32 next_index, CVector2D* prev,
-                                  CVector2D* next, void* context, UnkNavEdge_l2a3fb0* edge, bool flag);
+// UnkTU365_NextPortal_l2a4e74.cpp has these types for the outline, the portals and the edges.
+struct UnkPortalNode_l2a4e74;
+struct UnkPolygon_l2a554c;
+struct UnkPortalList_l2a4e74;
+struct UnkEdgePair_l2a554c;
+UnkPortalNode_l2a4e74* fn_71002a4e74(UnkNoArg, const UnkPolygon_l2a554c* polygon, u32 edge, u32 next_edge,
+                                     const CVector2D* from, const CVector2D* to, const UnkPortalList_l2a4e74* portals,
+                                     const UnkEdgePair_l2a554c* exclude, bool);
+
+inline UnkNavEdge_l2a3fb0* NextEdge_l2a3fb0(const UnkPolygon_710028f12c* outline, u32 index, u32 next_index,
+                                            const CVector2D& prev, const CVector2D& next,
+                                            const UnkPortalList_l28e928* portals, const UnkNavEdge_l2a3fb0* edge,
+                                            bool flag) {
+    return reinterpret_cast<UnkNavEdge_l2a3fb0*>(fn_71002a4e74(
+        UnkNoArg(), reinterpret_cast<const UnkPolygon_l2a554c*>(outline), index, next_index, &prev, &next,
+        reinterpret_cast<const UnkPortalList_l2a4e74*>(portals), reinterpret_cast<const UnkEdgePair_l2a554c*>(edge), flag));
+}
 
 // Whether v lies within a unit of target.
 inline bool Within_l2a3fb0(f32 v, f32 target) {
@@ -110,7 +125,7 @@ u32 fn_71002a3fb0(UnkNavGenerator_ovb0229* self, UnkPortalList_l28e928* portals,
         if (count == 0 || Far_l2a3fb0(outline->Position(count - 1), point))
             AddPoint_l2a3fb0(outline, point);
 
-        edge = fn_71002a4e74(UnkNoArg(), cur, cur_index, next_index, &prev, &next, portals, edge, flag);
+        edge = NextEdge_l2a3fb0(cur, cur_index, next_index, prev, next, portals, edge, flag);
 
         if (edge) {
             if (edge->IsA(cur, cur_index)) {

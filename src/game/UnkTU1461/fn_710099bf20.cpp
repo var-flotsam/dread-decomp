@@ -1,11 +1,11 @@
+// Unit 1461 (tools/tu_map.py): with `flag` set, gives the node its own angles with y negated, and the second node the
+// same; then sends the node's +0x220 the hash the holder keeps.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/timeline/TLayers.h"
-#include "base/reflection/UnkReflStatics.h"
+#include "game/UnkActionSend.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
-
-using base::reflection::UnkReflTypeIdArg;
 
 struct UnkHolder_bf20 {
     u8 pad_0x0[0x30];
@@ -42,25 +42,13 @@ struct UnkGrappleState_bf20 {
     UnkMirror_bf20* mirror;  // 0xb88
 };
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_710099bf20(UnkGrappleState_bf20* self, UnkHolderRef_bf20* ref, bool flag) {
-    base::math::Vector3 angle;
-    base::math::Vector3 flipped;
-    UnkReflTypeIdArg arg;
-    UnkReflTypeIdArg value;
     if (flag) {
-        UnkNode_bf20* node = self->node;
-        angle = node->xform.GetAngle();
-        flipped.x = angle.x;
-        flipped.y = -angle.y;
-        flipped.z = angle.z;
+        base::math::Vector3 flipped = self->node->xform.GetAngle();
+        flipped.y = -flipped.y;
         self->node->vf_0xd8(&flipped, true);
         if (UnkMirror_bf20* mirror = self->mirror)
             mirror->xform.SetAngle(flipped);
     }
-    void* props = self->node->props;
-    u64 hash = ref->holder->hash;
-    value.id = 9;
-    arg.id = base::global::timeline::AllLayers().bits;
-    return CAnimationComponent_SendActionToTrack(props, hash, 0xf4061ff25a2163d6, &value, &g_action_blend_time_default, &g_anim_time_ref_start, &arg);
+    return UnkSendAction(self->node->props, ref->holder->hash, 0xf4061ff25a2163d6, 9, base::global::timeline::AllLayers().bits);
 }

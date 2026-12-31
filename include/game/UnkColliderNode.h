@@ -6,6 +6,7 @@
 // game::logic::collision::CColliderGroup by its class getter's reflection), the groups a collider is in,
 // the colliders a group holds, a flag word the members' vf_0x58 adds to and two flags passed on.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "base/UnkCountedArray.h"
 #include "base/global/CStrId.h"
 #include "types.h"
 
@@ -21,15 +22,13 @@ struct UnkColliderNode {
     u8 pad_0x68[3];
     bool field_0x6b;
     u8 pad_0x6c[0xb8];
-    u32 child_count;  // 0x124
-    UnkColliderNode* children[7];  // 0x128
+    base::UnkCountedArray<UnkColliderNode*, 7> children;  // 0x124
     u32 pad_0x160;
-    u32 parent_count;  // 0x164 (in a collider)
-    UnkColliderNode* parents[1];   // 0x168
+    base::UnkCountedArray<UnkColliderNode*, 1> parents;  // 0x164 (in a collider)
 
     void vf_0x18() { reinterpret_cast<void (*)(UnkColliderNode*)>(vtable[0x18 / 8])(this); }
     u32 vf_0x58() { return reinterpret_cast<u32 (*)(UnkColliderNode*)>(vtable[0x58 / 8])(this); }
 };
 static_assert(__builtin_offsetof(UnkColliderNode, name) == 0x20, "UnkColliderNode placeholder layout");
-static_assert(__builtin_offsetof(UnkColliderNode, child_count) == 0x124, "UnkColliderNode placeholder layout");
-static_assert(__builtin_offsetof(UnkColliderNode, parent_count) == 0x164, "UnkColliderNode placeholder layout");
+static_assert(__builtin_offsetof(UnkColliderNode, children) == 0x124, "UnkColliderNode placeholder layout");
+static_assert(__builtin_offsetof(UnkColliderNode, parents) == 0x164, "UnkColliderNode placeholder layout");

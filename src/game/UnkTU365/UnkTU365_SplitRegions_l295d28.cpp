@@ -10,6 +10,7 @@
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/UnkPolygon2D.h"
+#include "game/UnkBigSlot_b0228.h"
 #include "game/UnkPolygonEdges.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU109.h"
@@ -21,14 +22,11 @@
 
 using base::math::CVector2D;
 
-struct UnkBigSlot_b0228;
 struct UnkEntryVector108_b67a1;
 struct UnkNavRegions_ovb0229;
-struct UnkShape_ovb0229;
 
 void ErasePolygonArrayElementAt(UnkEntryVector108_b67a1* v, u32 index);
 void fn_71002a9558(base::global::CRntVector<UnkBigSlot_b0228>* self, u32 capacity);
-void fn_71002a9710(UnkShape_ovb0229* self, UnkShape_ovb0229* other);
 
 // base::global::CRntVector's layout with plain members, so that the copy below can build it.
 struct UnkNavVertices_l295d28 {
@@ -271,7 +269,7 @@ struct UnkRegions_l295d28 {
             for (;;) {
             }
         fn_71002a9558(reinterpret_cast<base::global::CRntVector<UnkBigSlot_b0228>*>(this), new_capacity);
-        fn_71002a9710(reinterpret_cast<UnkShape_ovb0229*>(&data[count]), reinterpret_cast<UnkShape_ovb0229*>(&region));
+        new (&data[count]) UnkBigSlot_b0228(reinterpret_cast<UnkBigSlot_b0228&&>(region));
         ++count;
     }
     // The last region; the end when there is none.

@@ -31,7 +31,7 @@ struct FixedVector {
         u32 n = i + 1;
         if (n > count) {
             for (u32 j = count; j < n; ++j)
-                new (&items()[j]) T();
+                new (&reinterpret_cast<T*>(&storage)[j]) T();
             count = n;
         }
         return items()[i];
