@@ -82,9 +82,9 @@ with_registrations): when the call is checked, the destructor resolves to the or
 own matched definition in the tree, as an instance is; another address is a RELOC line of kind `destructor`), and the
 static and its guard pass the per-site checks of 2026-12-08 with one user as their only shortcoming, their references
 count as checked (kind `registered`); otherwise they stay unchecked. A function or virtual table our object defines
-that no name maps is compared whole with the original's at the address a reference encodes, and a variable of the
-unit's merged statics by its distance from a static whose address is known (tools/dread/own_copies.py; kind `block` for
-the latter). Other section-relative references (wide strings, local data, a jump table whose dispatch is not decoded),
+that no name maps is compared whole with the original's at the address a reference encodes (kind `copy`; a name every
+object shares must have that one address in the whole tree), and a variable of the unit's merged statics by its distance
+from a static that carries a global's name (kind `block`; tools/dread/own_copies.py). Other section-relative references (wide strings, local data, a jump table whose dispatch is not decoded),
 conditional branches and symbols that do not resolve are counted as unchecked, never as a mismatch, except a
 call to a constructor or destructor that the object does not define and whose address nothing names (kind
 `special`).
@@ -1127,6 +1127,34 @@ def verify_instances(entries: list[tuple[Path, dict]], skip: list[Path]) -> dict
         excluded |= wrong
 
 
+def shared_addresses(entries: list[tuple[Path, dict]]) -> dict[str, set[int]]:
+    """symbol -> every address the original gives it in the tree's matching functions: where an unresolved reference to
+    it leads (`shared`), what a comparison of an object's own copy rests on (`copies`), and where a definition of it
+    is."""
+    out: dict[str, set[int]] = {}
+    for _src, e in entries:
+        if e["matching"]:
+            for sym, address in [*e.get("shared", []), *(t for c in e.get("copies", []) for t in c[3])]:
+                out.setdefault(sym, set()).add(address)
+    for _src, e in entries:
+        if e["matching"] and e["symbol"] in out:
+            out[e["symbol"]].add(e["address"])
+    return out
+
+
+def with_copies(e: dict, addresses: dict[str, set[int]], checked: Counter, unchecked: Counter,
+                unresolved: list[list[str]]) -> None:
+    """Count as checked (kind `copy`) an entry's references to functions and tables its own object defines and whose
+    copy is what the original has at the address the reference encodes (own_copies.verified), when every shared name the
+    comparison rests on has that one address in the whole tree (`addresses`, shared_addresses). A name with two addresses
+    cannot be right for both, so its references stay unresolved."""
+    for _sym, use, name, rests_on in e.get("copies", []):
+        if [use, name] in unresolved and all(addresses.get(s) == {a} for s, a in rests_on):
+            unresolved.remove([use, name])
+            unchecked["unresolved"] -= 1
+            checked["copy"] += 1
+
+
 def exit_registrations_of(res: asmdiff.FunctionResult, rep: asmdiff.RelocReport, original: asmdiff.Original,
                           targets, full_names: dict[str, str]) -> tuple[list[list], list[list]]:
     """(registrations, destructors) of a matching function (`rep`, its relocation report) for with_registrations:
@@ -1511,15 +1539,17 @@ def tag_index_rows(entries: list[tuple[Path, dict]]) -> list[list]:
     address, tag (its full name when a tag gives the address, else None), full name, tag references ([[full name,
     address], ...])], then what tree_verdicts reads (INDEX_CHECKS: object_checks), [symbol, matching (0 or 1),
     mismatched (1 when it has a wrong relocation), its unresolved calls to template instances, its destructors,
-    its references to inline statics, its references to its object's own statics], each list as the entry has it
-    and empty for a function that does not match."""
+    its references to inline statics, its references to its object's own statics, the addresses of the shared names it
+    refers to, its references its object's own copy speaks for], each list as the entry has it and empty for a function
+    that does not match."""
     return [[repo_rel(src), e["address"], e.get("tag"), e.get("full") or e["name"], e.get("tag_refs", []),
              e.get("symbol"), int(bool(e.get("matching"))), int(bool(e.get("mismatches"))),
-             *(e.get(k, []) if e.get("matching") else [] for k in ("calls", "dtors", "statics", "owned"))]
+             *(e.get(k, []) if e.get("matching") else [] for k in ("calls", "dtors", "statics", "owned", "shared",
+                                                                                "copies"))]
             for src, e in entries]
 
 
-INDEX_CHECKS = 12   # the length of a tag index row that carries what tree_verdicts reads (tag_index_rows)
+INDEX_CHECKS = 14   # the length of a tag index row that carries what tree_verdicts reads (tag_index_rows)
 
 
 def index_entry(row: list) -> dict:
@@ -1527,9 +1557,9 @@ def index_entry(row: list) -> dict:
     path, address, tag, full, refs = row[:5]
     e = {"address": address, "tag": tag, "full": full, "name": full, "tag_refs": refs}
     if len(row) >= INDEX_CHECKS:
-        symbol, matching, mismatched, calls, dtors, statics, owned = row[5:INDEX_CHECKS]
+        symbol, matching, mismatched, calls, dtors, statics, owned, shared, copies = row[5:INDEX_CHECKS]
         e.update(symbol=symbol, matching=bool(matching), mismatches=[None] if mismatched else [], calls=calls,
-                 dtors=dtors, statics=statics, owned=owned)
+                 dtors=dtors, statics=statics, owned=owned, shared=shared, copies=copies)
     return e
 
 
@@ -1646,6 +1676,7 @@ def object_checks(src: Path, mine: list[dict], index: dict | None, skip: list[Pa
     rows = (index or {}).get("rows", [])
     compared = index is not None and all(len(r) >= INDEX_CHECKS for r in rows)
     used = {sym for e in mine for _o, sym, *_ in e.get("calls", []) + e.get("dtors", [])}
+    used |= {sym for e in mine for c in e.get("copies", []) for sym, _address in c[3]}
     if compared:
         used |= {sym for r in rows for _o, sym, *_ in r[8] + r[9]}
         others = other_entries(src, index, lambda r: any(r[8:INDEX_CHECKS]) or r[5] in used)
@@ -1716,16 +1747,11 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
     measured: dict[int, set[str]] = {}   # index -> its statics at our distance from a named one (own_copies.blocks)
     first = {i: asmdiff.check_relocs(res, original, targets) for i, res in enumerate(diffs)
              if res.matching and not no_reloc}
+    everywhere = own_copies.shared(functions)
     copies = own_copies.verified(functions, list(first.values()), original, targets)
-    if copies:
-        named = targets
-
-        def targets(sym: str) -> int | None:
-            hit = named(sym)
-            return copies.get(sym) if hit is None else hit
     for i, res in enumerate(diffs):
         if i in first:
-            rep = asmdiff.check_relocs(res, original, targets) if copies else first[i]
+            rep = first[i]
             measured[i] = own_copies.blocks(res, rep, targets)
             special = special_mismatches(res, original, targets, full_names, source, defined)
             if special:
@@ -1746,8 +1772,8 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
              "full": full_names.get(res.symbol, res.symbol), "tag": tag, "tag_refs": tag_refs,
              "static_values": values.get(i, [0, 0]),
              "matching": res.matching, "score": res.score, "checked": {}, "unchecked": {},
-             "unresolved": [], "statics": [], "owned": [], "split": [], "calls": [], "registrations": [],
-             "dtors": [], "mismatches": [], "reloc_lines": [], "notes": []}
+             "unresolved": [], "statics": [], "owned": [], "split": [], "calls": [], "shared": [], "copies": [],
+             "registrations": [], "dtors": [], "mismatches": [], "reloc_lines": [], "notes": []}
         if i in reports:
             rep = reports[i]
             # The references to the statics of a matching function of this object (inline_statics.owned).
@@ -1760,6 +1786,13 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
             e["unresolved"] = [[use, strip_params(full_names.get(sym, sym))] for sym, use in rep.unresolved]
             # The unresolved references to guards and inline-function statics, verified across the tree in run().
             e["statics"] = [[sym, use, where, strip_params(full_names.get(sym, sym))] for sym, use, where in rep.statics]
+            # The unresolved references to shared names, each with the original's address, and those our object's own
+            # copy says what is there for (own_copies.verified), verified across the tree in run() (with_copies).
+            e["shared"] = [[sym, where] for sym, where in sorted({
+                (sym, actual - addend) for off, sym, addend, _use, actual in rep.open
+                if sym in everywhere and not asmdiff.inline_static(res.relocs[off])})]
+            e["copies"] = [[sym, use, strip_params(full_names.get(sym, sym)), list(map(list, copies[sym][1]))]
+                           for _off, sym, _addend, use, _actual in rep.open if sym in copies]
             # The unresolved calls to template instances, verified across the tree in run() (with_instances).
             e["calls"] = calls.get(i, [])
             # Its calls to the exit-registration function and the unresolved destructors they pass, verified with
@@ -2565,8 +2598,9 @@ def with_statics(e: dict, verified: dict[str, int],
 @dataclasses.dataclass
 class TreeVerdicts:
     """What run() verifies across the tree before it judges each matching function (tree_verdicts): the guards' and
-    inline-function statics' references (inline_statics.verify), the statics of matched functions (verify_owned)
-    and the template instances' and destructors' matched definitions (verify_instances)."""
+    inline-function statics' references (inline_statics.verify), the statics of matched functions (verify_owned),
+    the addresses of the names every object shares (shared_addresses) and the template instances' and destructors'
+    matched definitions (verify_instances)."""
     statics_uses: list
     owned_found: list
     statics_ok: dict
@@ -2574,6 +2608,7 @@ class TreeVerdicts:
     statics_problems: list
     owned_ok: dict
     owned_problems: list
+    shared: dict
     instances: dict
 
     @functools.cached_property
@@ -2609,7 +2644,7 @@ def tree_verdicts(entries: list[tuple[Path, dict]], recorded: dict[str, int], re
                                                              others=owned_found)
     owned_ok, owned_problems = inline_statics.verify_owned(owned_found, region, names, statics_uses)
     return TreeVerdicts(statics_uses, owned_found, statics_ok, recordable, problems, owned_ok, owned_problems,
-                        verify_instances(entries, skip))
+                        shared_addresses(entries), verify_instances(entries, skip))
 
 
 @dataclasses.dataclass
@@ -2639,12 +2674,14 @@ def judge_entry(e: dict, tree: TreeVerdicts) -> EntryVerdict:
     # Statics registered for destruction at exit (owner, 2026-12-10; issue #1174): checked, not raised.
     dtor_wrong, dtors_ok = with_destructors(e, tree.instances, checked, unchecked, unresolved)
     wrong += dtor_wrong
-    # The own statics a registration or with_measured verified: their compared references are checked, so one still unresolved under the
-    # same name is another relocation, which nothing compared, and classify must find it in no list (class `other`).
+    # The own statics a registration or with_measured verified: their compared references are checked, so one still
+    # unresolved under the same name is another relocation, which nothing compared, and classify must find it in no list
+    # (class `other`).
     registered: set[str] = set()
     registrations = with_registrations(e, dtors_ok, tree.statics_ok, tree.owned_ok, tree.static_reasons,
                                        tree.statics_recordable, checked, unchecked, unresolved, registered)
     with_measured(e, tree.owned_ok, tree.static_reasons, checked, unchecked, unresolved, registered)
+    with_copies(e, tree.shared, checked, unchecked, unresolved)
     unchecked = +unchecked
     found, problems = Counter(), []
     if unchecked:   # what a raise of this scope's ceiling would allow (reloc_ceiling.classify)

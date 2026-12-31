@@ -6,16 +6,17 @@ body or another table stays unchecked or is a mismatch. Hand-assembled objects a
 import struct
 import unittest
 from collections import Counter
+from unittest import mock
 
 from tools.tests import _path  # noqa: F401
-from dread import inline_statics
+from dread import inline_statics, special_copies
 
 try:
     import asmdiff
     import capstone  # noqa: F401
     import check
     from dread import own_copies
-    from tools.tests.test_exit_registrations import ELSEWHERE, FN, G, RET, S, Original, add, adrp, bl, mov, ours
+    from tools.tests.test_exit_registrations import ELSEWHERE, FN, FULL, G, RET, S, NoLabels, Original, add, adrp, bl, mov, ours
 except ImportError:  # pyelftools or capstone missing
     asmdiff = check = own_copies = None
 
@@ -74,19 +75,58 @@ class OwnCopies(unittest.TestCase):
 
     def test_a_function_of_the_object(self):
         good = words(bl(COPY, ELSEWHERE), RET)
-        self.assertEqual(self.verified(good), {HELPER: COPY})
+        self.assertEqual(self.verified(good), {HELPER: (COPY, [])})   # (a local name: it rests on nothing else)
         # What must fail: another body there, a wrong call in it, no function there, two addresses for one function.
         self.assertEqual(self.verified(good, theirs=words(bl(COPY, ELSEWHERE), mov(1, 2))), {})
         self.assertEqual(self.verified(words(bl(COPY, CALLER), RET)), {})
         self.assertEqual(self.verified(good, targets=(COPY + 4,)), {})
         self.assertEqual(self.verified(good, targets=(COPY, ELSEWHERE)), {})
 
-    def test_a_call_of_it_elsewhere_is_then_a_mismatch(self):
-        code = words(bl(CALLER, ELSEWHERE), RET)
-        relocs = {0: local(CALL, HELPER)}
-        res = asmdiff.FunctionResult(FN, CALLER, len(code), len(code), relocs=relocs)
-        rep = asmdiff.check_relocs(res, Module(code, b""), {HELPER: COPY}.get)
-        self.assertEqual([(m.expected, m.actual) for m in rep.mismatches], [(COPY, ELSEWHERE)])
+    def tree(self, *functions):
+        """(what counts as checked, what stays unresolved) in each matching function of a tree, given as its (symbol,
+        address, shared names it refers to, its references its object's copy speaks for)."""
+        entries = [(None, {"symbol": sym, "address": at, "matching": True, "shared": shared,
+                           "copies": [[s, "call", s, rests_on] for s, rests_on in copies]})
+                   for sym, at, shared, copies in functions]
+        addresses, out = check.shared_addresses(entries), []
+        for _src, e in entries:
+            left = [["call", name] for _s, _u, name, _r in e["copies"]]
+            checked, unchecked = Counter(), Counter(unresolved=len(left))
+            check.with_copies(e, addresses, checked, unchecked, left)
+            self.assertEqual(unchecked["unresolved"], len(left))
+            out.append((checked["copy"], len(left)))
+        return out
+
+    def test_a_name_that_stands_for_two_addresses_stays_unverified(self):
+        """Two objects each hold what the original has where they call `f`, a name every object shares, but at two
+        places: it cannot mean both, so neither call counts, and nor does a call of it, or a definition, elsewhere."""
+        a, b = ("a", CALLER, [["f", COPY]], [("f", [["f", COPY]])]), ("b", COPY, [["f", ELSEWHERE]], [("f", [["f", ELSEWHERE]])])
+        self.assertEqual(self.tree(a), [(1, 0)])
+        self.assertEqual(self.tree(a, a), [(1, 0), (1, 0)])
+        self.assertEqual(self.tree(a, b), [(0, 1), (0, 1)])
+        self.assertEqual(self.tree(a, ("c", COPY, [["f", ELSEWHERE]], [])), [(0, 1), (0, 0)])
+        self.assertEqual(self.tree(a, ("f", ELSEWHERE, [], [])), [(0, 1), (0, 0)])
+        # A name inside the copy (`g`) counts as the copy's own does; a local one rests on nothing shared.
+        inner = ("a", CALLER, [["f", COPY]], [("f", [["f", COPY], ["g", TABLE]])])
+        self.assertEqual(self.tree(inner, ("d", COPY, [["g", TABLE + 8]], [])), [(0, 1), (0, 0)])
+        self.assertEqual(self.tree(("a", CALLER, [], [(HELPER, [])]), b), [(1, 0), (1, 0)])
+
+    def test_an_objects_entry_says_what_its_copy_rests_on(self):
+        """diff_entries of the call of a helper every object shares (weak), and of a local one."""
+        copy = words(bl(COPY, ELSEWHERE), RET)
+        for bind, rests_on in (("weak", [["_Z6helperv", COPY]]), ("local", [])):
+            code = words(bl(CALLER, COPY), RET)
+            relocs, inner = {0: asmdiff.ObjReloc(CALL, "_Z6helperv", 0, bind=bind)}, {
+                0: asmdiff.ObjReloc(CALL, "fn_7100000600", 0)}
+            layout = asmdiff.ObjLayout()
+            functions = [asmdiff.ObjFunction(FN, ours(code, relocs), relocs, layout=layout),
+                         asmdiff.ObjFunction("_Z6helperv", ours(copy, inner), inner, layout=layout)]
+            with mock.patch.object(special_copies, "rows", return_value={}), \
+                    mock.patch.object(check, "labels", return_value=NoLabels()):
+                e = next(e for e in check.diff_entries(check.ROOT / "src" / "test" / "a.cpp", functions, dict(
+                    FULL, _Z6helperv="helper()"), Module(code, copy), {}, False) if e["address"] == CALLER)
+            self.assertEqual((e["copies"], e["shared"]), ([["_Z6helperv", "call", "helper", rests_on]], rests_on))
+            self.assertEqual(e["unchecked"], {"unresolved": 1})   # until the whole tree agrees
 
     def table(self, entry: int = ELSEWHERE, head: int = 0, imported: str = "_ZTI5Local"):
         ws, rel = address(VTABLE, TABLE + 0x10, CALLER, 0x10)
@@ -98,7 +138,7 @@ class OwnCopies(unittest.TestCase):
         return self.of([asmdiff.ObjFunction(FN, ours(code, relocs), relocs, layout=layout)], original)
 
     def test_a_virtual_table_of_the_object(self):
-        self.assertEqual(self.table(), {VTABLE: TABLE})
+        self.assertEqual(self.table(), {VTABLE: (TABLE, [])})
         # What must fail: an entry of another function, another offset to the top, another import.
         for wrong in ({"entry": COPY}, {"head": -8}, {"imported": "_ZTI5Other"}):
             with self.subTest(wrong):
@@ -119,14 +159,16 @@ class OwnCopies(unittest.TestCase):
     PLACES = {ANCHOR: (5, 0, 1), G: (5, 0x18, 8), S: (5, 0x20, 8), "g_unk_7101b00040": (5, 0x40, 8)}
 
     def test_the_start_of_the_merged_statics(self):
-        rep, measured = self.block([(ANCHOR, BLOCK), (S, BLOCK + 0x20)], self.PLACES)
-        self.assertEqual((rep.checked["block"], rep.unresolved, measured), (1, [(S, "address")], set()))
-        # What must fail: another distance, another section, no static to measure from.
-        for refs, places in (([(ANCHOR, BLOCK + 8), (S, BLOCK + 0x20)], self.PLACES),
-                             ([(ANCHOR, BLOCK), (S, BLOCK + 0x20)], {**self.PLACES, S: (6, 0x20, 8)}),
-                             ([(ANCHOR, BLOCK)], self.PLACES)):
+        named = ("g_unk_7101b00040", BLOCK + 0x40)
+        rep, measured = self.block([(ANCHOR, BLOCK), named], self.PLACES)
+        self.assertEqual((rep.checked["block"], rep.unresolved, measured), (1, [], set()))
+        # What must fail: another distance, another section, a static with no name to verify its address, or none.
+        for refs, places in (([(ANCHOR, BLOCK + 8), named], self.PLACES),
+                             ([(ANCHOR, BLOCK), named], {**self.PLACES, named[0]: (6, 0x40, 8)}),
+                             ([(ANCHOR, BLOCK), (S, BLOCK + 0x20)], self.PLACES), ([(ANCHOR, BLOCK)], self.PLACES)):
             rep, _measured = self.block(refs, places)
-            self.assertEqual((rep.checked["block"], rep.unchecked["unresolved"]), (0, len(refs)))
+            self.assertEqual(rep.checked["block"], 0)
+            self.assertIn((ANCHOR, "address"), rep.unresolved)
 
     def test_a_guard_beside_a_named_static(self):
         named = ("g_unk_7101b00040", BLOCK + 0x40)

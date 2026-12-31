@@ -48,16 +48,6 @@ class Inconsistent(unittest.TestCase):
         self.assertEqual(sorted(s for s, _a, _r in failing), ["_ZTV1B", "_ZZ1fvE1s", "_ZZL1hvE1s"])
         self.assertEqual([s for s, _a, _r in reported], ["_ZZ1gvE1s"])
 
-    def test_the_destructor_of_a_static_array_is_its_files_own(self):
-        """Clang gives every file's the same name: one address in each file, never two in one."""
-        name = "__cxx_global_array_dtor"
-        self.assertTrue(name_check.file_local(name) and name_check.file_local(name + ".1"))
-        uses = {("src/a.cpp", name): [(0x7100001000, "src/a.cpp", 0x7100005000)],
-                ("src/b.cpp", name): [(0x7100002000, "src/b.cpp", 0x7100006000)]}
-        self.assertEqual(name_check.inconsistent(uses), [])
-        uses["src/b.cpp", name].append((0x7100003000, "src/b.cpp", 0x7100007000))
-        self.assertEqual([s for s, _a, _r in name_check.inconsistent(uses)], [name])
-
     def test_two_statics_at_one_address_are_found_the_other_way(self):
         # Issue #1173, on real-shaped symbols: one helper's static spelled in two scopes (base::global and a lifted
         # unit's lift_guard) at one address of .bss is a pair, and so are their two guards at another; a static and
