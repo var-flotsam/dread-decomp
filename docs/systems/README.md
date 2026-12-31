@@ -84,8 +84,8 @@ is finished first.
 2. Corpius: [`corpius.md`](corpius.md).
 3. Rooms, with the camera bounds: [`rooms.md`](rooms.md).
 4. E.M.M.I. senses and states: [`emmi.md`](emmi.md).
-5. Colliders: [`colliders.md`](colliders.md); movement surfaces; spawning: [`spawning.md`](spawning.md); then the
-   navigation mesh.
+5. Colliders: [`colliders.md`](colliders.md); movement surfaces: [`surfaces.md`](surfaces.md); spawning:
+   [`spawning.md`](spawning.md); then the navigation mesh.
 6. E.M.M.I. grab and counter, Omega Cannon.
 7. Player movement.
 8. Dropter, Kreep and RockDiver.
