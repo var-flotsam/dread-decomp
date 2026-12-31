@@ -15,6 +15,7 @@
 #include "game/CBlackboard.h"
 #include "game/CDoorEmmyFXComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkAnimationLink.h"
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game/behaviortree/CEmmyChaseAction.h"
@@ -52,21 +53,10 @@ static_assert(__builtin_offsetof(UnkEmmyAI_l511be4, blackboard) == 0x1260, "layo
 void fn_710054b44c(UnkEmmyAI_l511be4* self);
 void fn_7100546674(UnkEmmyAI_l511be4* self);
 
-struct UnkChaseDelegate_l511be4 {
-    UnkEmmyChaseAction_l511be4* object;
-    void (*function)(UnkEmmyChaseAction_l511be4*);
-};
-
 // The movement's callback, called with the old and the new state.
 struct UnkChaseStateDelegate_l511be4 {
     UnkEmmyChaseAction_l511be4* object;
     void (*function)(UnkEmmyChaseAction_l511be4*, s32 from, s32 to);
-};
-
-// What the action registers with the animation component: a link and the callback.
-struct UnkChaseListener_l511be4 {
-    void* field_0x0;
-    UnkChaseDelegate_l511be4 callback;  // 0x8
 };
 
 struct UnkEmmyMovement_l511be4 {
@@ -115,8 +105,7 @@ struct UnkEmmyChaseAction_l511be4 {
     f32 field_0x54;
     f32 field_0x58;
     f32 field_0x5c;
-    UnkChaseListener_l511be4 listener;  // 0x60
-    WeakHandle* animation;           // 0x78
+    UnkAnimationLink listener;  // 0x60
     bool field_0x80;
     u8 pad_0x81[0x3];
     u32 field_0x84;
@@ -129,7 +118,6 @@ struct UnkEmmyChaseAction_l511be4 {
 static_assert(__builtin_offsetof(UnkEmmyChaseAction_l511be4, listener) == 0x60, "layout");
 static_assert(__builtin_offsetof(UnkEmmyChaseAction_l511be4, movement_callback) == 0x98, "layout");
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100511be4(UnkEmmyChaseAction_l511be4* self) {
     fn_710051dae0(reinterpret_cast<UnkPatrolBase_ovb0118*>(self));
     UnkEmmyAI_l511be4* ai = self->owner->ai;
@@ -181,18 +169,9 @@ void fn_7100511be4(UnkEmmyChaseAction_l511be4* self) {
         }
     }
 
-    UnkChaseListener_l511be4* listener = &self->listener;
-    listener->callback = {self, fn_7100514074};
-    UnkWeakTarget* target = self->owner->animation;
-    if (WeakHandle* handle = self->animation) {
-        if (UnkWeakTarget* old = handle->target)
-            fn_710117b3f0(old, listener);
-        ResetRef(&self->animation);
-    }
-    if (target) {
-        fn_7100316018(target, reinterpret_cast<UnkWeakRef*>(&self->animation));
-        fn_710117b3e8(self->animation ? self->animation->target : nullptr, listener);
-    }
+    self->listener.context = self;
+    self->listener.callback = reinterpret_cast<void (*)()>(fn_7100514074);
+    self->listener.Attach(self->owner->animation);
 
     ReflectedObject* movement = self->owner->movement;
     if (movement)

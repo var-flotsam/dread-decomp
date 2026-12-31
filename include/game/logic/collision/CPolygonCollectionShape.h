@@ -10,7 +10,7 @@ struct UnkPolygonCollectionShape_b42a3;
 struct UnkTileOutline;
 struct UnkTileOutlines;
 void fn_7100d62bd8(void* p);
-void fn_7100d62ca8(void* self, const void* other);  // Copy assignment of a sub-record (two callers' records hold one).
+void* fn_7100d62ca8(void* self, const void* other);  // Copy assignment of a sub-record (two callers' records hold one).
 void fn_7100d62b04(UnkPolygonCollectionShape_b42a3* self);  // The POLYCOLLECTION2D shape's constructor.
 void fn_7100d62d40(UnkTileOutlines* self, UnkTileOutline* outline);
 void CPolygonCollectionShape_CopyConstruct(char*, const char*);

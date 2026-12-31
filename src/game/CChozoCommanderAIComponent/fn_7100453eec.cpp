@@ -19,6 +19,28 @@ struct UnkNode_453eec {
     UnkNode_453eec* field_0x18;
 };
 
+struct UnkNodeList_453eec {
+    void** vtable;
+    u32 count;              // 0x8
+    UnkNode_453eec* first;  // 0x10
+    UnkNode_453eec* last;   // 0x18
+    u8 pad_0x20[8];
+    base::IAllocator* allocator;  // 0x28
+
+    // Frees every node.
+    void Clear() {
+        UnkNode_453eec* node = first;
+        while (node) {
+            UnkNode_453eec* next = node->field_0x18;
+            allocator->Free(node);
+            node = next;
+        }
+        count = 0;
+        first = nullptr;
+        last = nullptr;
+    }
+};
+
 struct UnkEffectSink;
 struct UnkFlagTarget;
 
@@ -34,13 +56,8 @@ struct UnkRecord_453eec {
     UnkOwnerObject* field_0x30;
     u8 pad_0x38[0x1108];
     u32 field_0x1140;
-    u8 pad_0x1144[0x2c];
-    u32 field_0x1170;
-    u8 pad_0x1174[4];
-    UnkNode_453eec* field_0x1178;
-    u64 field_0x1180;
-    u8 pad_0x1188[0x8];
-    base::IAllocator* field_0x1190;
+    u8 pad_0x1144[0x24];
+    UnkNodeList_453eec list;  // 0x1168
     u8 pad_0x1198[0x14b78];
     u32 field_0x15d10;
 };
@@ -63,10 +80,9 @@ struct UnkParamsSmall {
     u8 field_0x14;
     u8 pad_0x15[3];
     base::math::CVector3D field_0x18;
-    u8 field_0x24;
-    u8 pad_0x25[3];
-    u8 field_0x28[13];
-    u8 pad_0x35[3];
+    bool field_0x24;
+    base::math::CVector3D field_0x28;
+    bool field_0x34;
     u32 field_0x38;
     u8 pad_0x3c;
     u8 field_0x3d;
@@ -80,10 +96,9 @@ struct UnkParamsLarge {
     u8 field_0x14;
     u8 pad_0x15[3];
     base::math::CVector3D field_0x18;
-    u8 field_0x24;
-    u8 pad_0x25[3];
-    u8 field_0x28[13];
-    u8 pad_0x35[3];
+    bool field_0x24;
+    base::math::CVector3D field_0x28;
+    bool field_0x34;
     u32 field_0x38;
     u8 pad_0x3c;
     u8 field_0x3d;
@@ -98,9 +113,7 @@ struct UnkParamsLarge {
     u8 field_0x52;
 };
 
-struct UnkModeFlags;
-extern UnkRound_ldca508* g_unk_7101a37310[];
-struct UnkTunable_71727bd078;
+extern const UnkRound_ldca508* const g_unk_7101a37310[3] __attribute__((visibility("hidden")));
 extern char g_unk_71016496c0[];
 extern char g_unk_71016496c8[];
 extern char g_unk_71016496d0[];
@@ -110,67 +123,30 @@ extern char g_unk_71016496e8[];
 
 void fn_7100dcdce4(UnkManager_7100453eec* manager, s32 value, f32 scale);
 
-// NON_MATCHING(minor): the original tests the state against 2 first and lays the state-1 path out ahead of the
-// state-2 one; here the compiler turns the two tests into a switch in the other order. Same behaviour.
+static inline const UnkRound_ldca508* RoundSettings(s32 round) {
+    if (static_cast<u32>(round) <= 2)
+        return g_unk_7101a37310[round];
+    return &reinterpret_cast<const UnkRushTunable_ldca508&>(g_unk_71727bd078).later_rounds;
+}
+
 void fn_7100453eec(UnkRecord_453eec* self) {
     if (!self->field_0x30)
         return;
-    for (UnkNode_453eec* node = self->field_0x1178; node;) {
-        UnkNode_453eec* next = node->field_0x18;
-        self->field_0x1190->Free(node);
-        node = next;
-    }
-    self->field_0x1170 = 0;
-    self->field_0x1178 = nullptr;
-    self->field_0x1180 = 0;
+    self->list.Clear();
     self->field_0x15d10 = 0;
-    UnkEffectSink* sink;
-    UnkManager_7100453eec* manager;
-    if (self->field_0x1140 == 2) {
-        UnkParamsLarge params;
-        params.field_0xc = 0;
-        params.field_0x14 = 0;
-        __builtin_memset(params.field_0x28, 0, 13);
-        params.field_0x18 = {};
-        params.field_0x24 = 0;
-        params.vtable = g_unk_7101a24db8 + 2;
-        params.field_0x3d = 0;
-        params.field_0x3f = 0;
-        params.field_0x41 = 0;
-        params.field_0x52 = 0;
-        params.field_0x44 = {};
-        params.field_0x50 = 0;
-        params.field_0x38 = 1;
-        sink = self->field_0x30->field_0x218;
-        fn_71010c7e6c(sink, &params, 1);
-        UnkFlagTarget* target = self->field_0x30->field_0x228;
-        if (target) {
-            fn_7101172780(target, g_unk_71016496c0);
-            fn_7101172764(self->field_0x30->field_0x228, g_unk_71016496c8);
-            fn_7101172780(self->field_0x30->field_0x228, g_unk_71016496d0);
-            fn_7101172764(self->field_0x30->field_0x228, g_unk_71016496d8);
-            fn_7101172780(self->field_0x30->field_0x228, g_unk_71016496e0);
-            fn_7101172764(self->field_0x30->field_0x228, g_unk_71016496e8);
-        }
-        fn_71010cc214(sink, 2);
-        manager = reinterpret_cast<UnkManager_7100453eec*>(g_unk_71726bc570);
-        if (!manager->field_0xb8 || !manager->field_0xbb)
-            return;
-        f32 value = (u32)manager->field_0xc0 <= 2 ? g_unk_7101a37310[manager->field_0xc0]->field_0x18
-                                                  : reinterpret_cast<UnkRushTunable_ldca508&>(g_unk_71727bd078)
-                                                        .later_rounds.field_0x18;
-        fn_7100dcdce4(manager, (s32)value, value);
-    } else if (self->field_0x1140 == 1) {
+    switch (self->field_0x1140) {
+    case 1: {
         UnkParamsSmall params;
         params.field_0xc = 0;
         params.field_0x14 = 0;
-        __builtin_memset(params.field_0x28, 0, 13);
         params.field_0x18 = {};
-        params.field_0x24 = 0;
+        params.field_0x24 = false;
+        params.field_0x28 = {};
+        params.field_0x34 = false;
         params.vtable = g_unk_7101a2e208 + 2;
-        params.field_0x38 = 3;
         params.field_0x3d = 0;
-        sink = self->field_0x30->field_0x218;
+        params.field_0x38 = 3;
+        UnkEffectSink* sink = self->field_0x30->field_0x218;
         fn_71010c7e6c(sink, &params, 1);
         fn_71010cc214(sink, 5);
         UnkFlagTarget* target = self->field_0x30->field_0x228;
@@ -182,12 +158,47 @@ void fn_7100453eec(UnkRecord_453eec* self) {
             fn_7101172764(self->field_0x30->field_0x228, g_unk_71016496e0);
             fn_7101172780(self->field_0x30->field_0x228, g_unk_71016496e8);
         }
-        manager = reinterpret_cast<UnkManager_7100453eec*>(g_unk_71726bc570);
-        if (!manager->field_0xb8 || !manager->field_0xbb)
-            return;
-        f32 value = (u32)manager->field_0xc0 <= 2 ? g_unk_7101a37310[manager->field_0xc0]->field_0x14
-                                                  : reinterpret_cast<UnkRushTunable_ldca508&>(g_unk_71727bd078)
-                                                        .later_rounds.field_0x14;
-        fn_7100dcdce4(manager, (s32)value, value);
+        UnkManager_7100453eec* manager = reinterpret_cast<UnkManager_7100453eec*>(g_unk_71726bc570);
+        if (manager->field_0xb8 && manager->field_0xbb) {
+            f32 value = RoundSettings(manager->field_0xc0)->field_0x14;
+            fn_7100dcdce4(manager, (s32)value, value);
+        }
+        break;
+    }
+    case 2: {
+        UnkParamsLarge params;
+        params.field_0xc = 0;
+        params.field_0x14 = 0;
+        params.field_0x18 = {};
+        params.field_0x24 = false;
+        params.field_0x28 = {};
+        params.field_0x34 = false;
+        params.vtable = g_unk_7101a24db8 + 2;
+        params.field_0x3d = 0;
+        params.field_0x3f = 0;
+        params.field_0x41 = 0;
+        params.field_0x52 = 0;
+        params.field_0x44 = {};
+        params.field_0x50 = 0;
+        params.field_0x38 = 1;
+        UnkEffectSink* sink = self->field_0x30->field_0x218;
+        fn_71010c7e6c(sink, &params, 1);
+        UnkFlagTarget* target = self->field_0x30->field_0x228;
+        if (target) {
+            fn_7101172780(target, g_unk_71016496c0);
+            fn_7101172764(self->field_0x30->field_0x228, g_unk_71016496c8);
+            fn_7101172780(self->field_0x30->field_0x228, g_unk_71016496d0);
+            fn_7101172764(self->field_0x30->field_0x228, g_unk_71016496d8);
+            fn_7101172780(self->field_0x30->field_0x228, g_unk_71016496e0);
+            fn_7101172764(self->field_0x30->field_0x228, g_unk_71016496e8);
+        }
+        fn_71010cc214(sink, 2);
+        UnkManager_7100453eec* manager = reinterpret_cast<UnkManager_7100453eec*>(g_unk_71726bc570);
+        if (manager->field_0xb8 && manager->field_0xbb) {
+            f32 value = RoundSettings(manager->field_0xc0)->field_0x18;
+            fn_7100dcdce4(manager, (s32)value, value);
+        }
+        break;
+    }
     }
 }

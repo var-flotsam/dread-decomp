@@ -27,12 +27,25 @@ struct UnkGooplotUndoJump_l596b30 {
     UnkActor* owner;
 };
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// The actor's AI component when it is a CGooplotAIComponent, otherwise null.
+static inline UnkGooplotAI_l596b30* GooplotAI(UnkActor* actor) {
+    UnkGooplotAI_l596b30* ai = static_cast<UnkGooplotAI_l596b30*>(actor->field_0x240);
+    if (ai && fn_710009d50c(ai->vf_0x0(), fn_71005996a0()))
+        return ai;
+    return nullptr;
+}
+
+// The jump attack's check; its answer is read as a byte's low bit here.
+static inline u8 CanStartJump(UnkGooplotUndoJump_l596b30* self, void* arg, u32 mode) {
+    auto* check = reinterpret_cast<u8 (*)(UnkGooplotJump_ovb0123*, void*, u32)>(CGooplotJumpAttack_CanStart);
+    return check(reinterpret_cast<UnkGooplotJump_ovb0123*>(self), arg, mode) & 1;
+}
+
 bool fn_7100596b30(UnkGooplotUndoJump_l596b30* self, void* arg, u32 mode) {
-    bool ok = CGooplotJumpAttack_CanStart(reinterpret_cast<UnkGooplotJump_ovb0123*>(self), arg, mode);
-    UnkGooplotAI_l596b30* ai;
-    if (ok && (ai = static_cast<UnkGooplotAI_l596b30*>(self->owner->field_0x240)) != nullptr &&
-        fn_710009d50c(ai->vf_0x0(), fn_71005996a0()))
-        ok = (ai->field_0x14808 != 0) & (ai->jumps > 0);
+    u8 ok = CanStartJump(self, arg, mode);
+    if (ok & 1) {
+        if (UnkGooplotAI_l596b30* ai = GooplotAI(self->owner))
+            return (ai->field_0x14808 != 0) & (ai->jumps > 0);
+    }
     return ok;
 }

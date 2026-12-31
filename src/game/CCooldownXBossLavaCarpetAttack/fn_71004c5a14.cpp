@@ -1,64 +1,52 @@
-// Copy assignment of a record: copies its plain fields from `other`, makes the weak reference at +0x88
-// refer to what the other one refers to (unless it is assigned to itself), copies more fields, assigns
-// the sub-records at +0xa0 (fn_7100d62ca8) and +0x1d8 (fn_71004c5c2c) and copies 11 bytes at +0x77c.
+// Copy assignment of a CCooldownXBossLavaCarpetAttack: member by member, the listener's weak reference
+// made to refer to what the other one refers to, the member at +0xa0 by fn_7100d62ca8 and the records at
+// +0x1d8 by fn_71004c5c2c.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include "game/UnkAnimationListener.h"
+#include "game/UnkCooldownXBossAttackData.h"
 #include "game/logic/collision/CPolygonCollectionShape.h"
-#include "game_s2/WeakHandle.h"
+#include "types.h"
 
-struct UnkRecord_4c5a14 {
-    u8 pad_0x0[0x8];
-    u8 field_0x8[32];
-    u64 field_0x28;
-    u32 field_0x30;
-    u32 field_0x34;
-    u32 field_0x38;
-    u32 field_0x3c;
-    u32 field_0x40;
-    u32 field_0x44;
-    u32 field_0x48;
-    u32 field_0x4c;
-    u32 field_0x50;
-    u32 field_0x54;
-    u8 field_0x58[9];
-    u8 pad_0x61[7];
-    u64 field_0x68;
-    u8 pad_0x70[8];
-    u8 field_0x78[16];
-    u8 pad_0x88[0];
-    WeakHandle* field_0x88;
-    u8 field_0x90[12];
-    u8 pad_0x9c[4];
-    u8 field_0xa0[0x120];
-    u8 field_0x1c0[24];
-    u8 field_0x1d8[0x5a4];
-    u8 field_0x77c[11];
+// Defined in CCooldownXBossLavaCarpetAttack_Copy_ovb0059.cpp.
+void* fn_71004c5c2c(void* self, const void* other);
+
+struct UnkLavaCarpetOutlines_4c5a14 {
+    u8 pad_0x0[0x120];
+    UnkLavaCarpetOutlines_4c5a14& operator=(const UnkLavaCarpetOutlines_4c5a14& other) {
+        fn_7100d62ca8(this, &other);
+        return *this;
+    }
 };
 
-void fn_71004c5c2c(void* self, const void* other);
+struct UnkLavaCarpetRecords_4c5a14 {
+    u8 pad_0x0[0x5a4];
+    UnkLavaCarpetRecords_4c5a14& operator=(const UnkLavaCarpetRecords_4c5a14& other) {
+        fn_71004c5c2c(this, &other);
+        return *this;
+    }
+};
 
-// NON_MATCHING(minor): the 24-byte copy at +0x1c0 and the 11-byte copy at +0x77c load and store in a different order
+struct UnkRecord_4c5a14 : UnkCooldownXBossAttackData {
+    ~UnkRecord_4c5a14() override;
+    u64 field_0x68;
+    UnkAnimationListener field_0x70;
+    u32 field_0x90;
+    u32 field_0x94;
+    u32 field_0x98;
+    alignas(8) UnkLavaCarpetOutlines_4c5a14 field_0xa0;
+    u32 field_0x1c0;
+    u32 field_0x1c4;
+    u64 field_0x1c8;
+    u64 field_0x1d0;
+    alignas(8) UnkLavaCarpetRecords_4c5a14 field_0x1d8;
+    f32 field_0x77c;
+    u32 field_0x780;
+    bool field_0x784;
+    bool field_0x785;
+    bool field_0x786;
+};
+
 UnkRecord_4c5a14* fn_71004c5a14(UnkRecord_4c5a14* self, const UnkRecord_4c5a14* other) {
-    __builtin_memcpy(self->field_0x8, other->field_0x8, 32);
-    self->field_0x28 = other->field_0x28;
-    self->field_0x30 = other->field_0x30;
-    self->field_0x34 = other->field_0x34;
-    self->field_0x38 = other->field_0x38;
-    self->field_0x3c = other->field_0x3c;
-    self->field_0x40 = other->field_0x40;
-    self->field_0x44 = other->field_0x44;
-    self->field_0x48 = other->field_0x48;
-    self->field_0x4c = other->field_0x4c;
-    self->field_0x54 = other->field_0x54;
-    self->field_0x50 = other->field_0x50;
-    __builtin_memcpy(self->field_0x58, other->field_0x58, 9);
-    self->field_0x68 = other->field_0x68;
-    __builtin_memcpy(self->field_0x78, other->field_0x78, 16);
-    if (self != other)
-        CopyWeakRef(&self->field_0x88, other->field_0x88);
-    __builtin_memcpy(self->field_0x90, other->field_0x90, 12);
-    fn_7100d62ca8(self->field_0xa0, other->field_0xa0);
-    __builtin_memcpy(self->field_0x1c0, other->field_0x1c0, 24);
-    fn_71004c5c2c(self->field_0x1d8, other->field_0x1d8);
-    __builtin_memcpy(self->field_0x77c, other->field_0x77c, 11);
+    *self = *other;
     return self;
 }
