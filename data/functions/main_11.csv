@@ -1234,9 +1234,9 @@ address,size,name,name_source,subsystem,status
 0x710114eeac,2060,CFXComponent_SwitchEffectsOnRecordChange,inferred,game/components?,O
 0x710114f6b8,200,fn_710114f6b8,unknown,game/components?,O
 0x710114f780,736,fn_710114f780,unknown,game/components?,U
-0x710114fa60,292,fn_710114fa60,unknown,game/components?,M
+0x710114fa60,292,fn_710114fa60,unknown,game/components?,O
 0x710114fb84,776,fn_710114fb84,unknown,game/components?,O
-0x710114fe8c,300,fn_710114fe8c,unknown,game/components?,m
+0x710114fe8c,300,fn_710114fe8c,unknown,game/components?,O
 0x710114ffb8,208,fn_710114ffb8,unknown,game/components?,O
 0x7101150088,248,fn_7101150088,unknown,game/components?,O
 0x7101150180,156,fn_7101150180,unknown,game/components?,O
@@ -1248,8 +1248,8 @@ address,size,name,name_source,subsystem,status
 0x710115217c,2060,fn_710115217c,unknown,game/components?,O
 0x7101152988,412,CFXComponent_AddNamedEffect,inferred,game/components?,O
 0x7101152b24,108,CFXComponent_FindEffectEntryByHash,inferred,game/components?,O
-0x7101152b90,124,fn_7101152b90,unknown,game/components?,m
-0x7101152c0c,188,fn_7101152c0c,unknown,game/components?,m
+0x7101152b90,124,fn_7101152b90,unknown,game/components?,O
+0x7101152c0c,188,fn_7101152c0c,unknown,game/components?,O
 0x7101152cc8,704,CFXComponent_OnPlayerChange,inferred,game/components?,O
 0x7101152f88,476,CFXComponent_AttachFirstOverlayModelForDuration,inferred,game/components?,O
 0x7101153164,104,fn_7101153164,unknown,game/components?,O

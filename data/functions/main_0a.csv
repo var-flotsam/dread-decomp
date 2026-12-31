@@ -4650,11 +4650,11 @@ address,size,name,name_source,subsystem,status
 0x7100ac43ec,184,fn_7100ac43ec,unknown,game?,O
 0x7100ac44a4,588,CProjectileMovement_SpawnCollisionFXAndCameraFX,inferred,game?,O
 0x7100ac46f0,372,fn_7100ac46f0,unknown,game?,O
-0x7100ac4864,928,fn_7100ac4864,unknown,game?,M
+0x7100ac4864,928,fn_7100ac4864,unknown,game?,O
 0x7100ac4c04,92,fn_7100ac4c04,unknown,game?,O
 0x7100ac4c60,356,fn_7100ac4c60,unknown,game?,m
 0x7100ac4dc4,252,CProjectileMovement_AddTimelineEntriesAndSetHitPos,inferred,game?,O
-0x7100ac4ec0,268,fn_7100ac4ec0,unknown,game?,M
+0x7100ac4ec0,268,fn_7100ac4ec0,unknown,game?,O
 0x7100ac4fcc,3008,fn_7100ac4fcc,unknown,game?,O
 0x7100ac5b8c,1852,fn_7100ac5b8c,unknown,game?,m
 0x7100ac62c8,216,fn_7100ac62c8,unknown,game?,O
@@ -4662,7 +4662,7 @@ address,size,name,name_source,subsystem,status
 0x7100ac63c4,264,fn_7100ac63c4,unknown,game?,O
 0x7100ac64cc,116,fn_7100ac64cc,unknown,game?,O
 0x7100ac6540,452,fn_7100ac6540,unknown,game?,O
-0x7100ac6704,332,fn_7100ac6704,unknown,game?,M
+0x7100ac6704,332,fn_7100ac6704,unknown,game?,O
 0x7100ac6850,240,fn_7100ac6850,unknown,game?,O
 0x7100ac6940,28,CProjectileMovement::refl_GetDynamicClass,reflection,game,O
 0x7100ac695c,132,fn_7100ac695c,unknown,game?,O
