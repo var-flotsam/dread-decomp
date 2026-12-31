@@ -10,15 +10,15 @@ game units. Numbers such as "365" are `src/game/UnkTU365/` with `UnkTU365_` left
 Enemies have two kinds of path, and each row says which it means: the **search** goes from a start to a goal, the
 **walk** follows the sides under an enemy without a goal.
 
-Code that isn't proved, so what rests on it is unresolved: `fn_71009bfda8` (changes a stage) is in `src/` but not
-matching; the drafts in the generator are listed under "The generator".
+Code that isn't proved, so what rests on it is unresolved: the drafts in the generator, listed under "The generator".
 
 ## In short
 
 - **The game can build a room's mesh itself.** Its generator is in the shipped code, and script functions start it. It
   makes the mesh from the level collider in use, the breakable tiles and the navigation items. **It saves nothing.**
 - **A generated mesh isn't all that a loaded one is.** After a generation the search is given no links made beforehand,
-  and most unbroken tiles count as open until their next change. See "What is missing after a generation".
+  most unbroken tiles count as open until their next change, and items such as closed doors are left without a stage.
+  See "What is missing after a generation".
 - **Four things hang or break the generator:** open outlines in the level collider that don't join up into a closed one
   (it never ends), no level collider in use, no current player, and a shape that it uses whose `pLogicShape` is empty.
 - **After a generation a search can read memory that isn't the mesh's:** the generation empties the list
@@ -83,7 +83,7 @@ The rows on closed tiles and on the items' stages come from step 14, so they als
 | **Fixed links** (`sNavMeshSmartLinksGroup`). A generation empties their table, and nothing was found that fills it again | the emptying: proven; the rest: unresolved, search for +0x338 | `fn_7100274df0` |
 | **Closed tiles.** For its links the generator opens the cells of all tiles but types 5, 6 and 9 (`POWERBOMB`, `SCREWATTACK`, `SPEEDBOOST`), and closes those. It doesn't put this back: it lasts until the tile's next event, or the scenario's start | proven | `fn_710029a3c0`, 365 `RebuildRecords_l29a3c0.cpp`; `fn_71002b3828`, `src/game_s2/fn_71002b3828.cpp` |
 | **Tables of forbidden sides** that items ask for (`tForbiddenEdgesSpawnPoints`): the items start while the manager knows no spawn point, so none is made. The scenario's start makes them | proven | `fn_71009c1180`, ITEM `Containers_ovb0100.cpp`; `fn_7100ec1278`, 2568 `Nav_ovb0241.cpp` |
-| **The items' stages.** Each item is left without a current stage | that it is asked for: proven; the change itself: unresolved | `fn_710029a3c0`; `fn_71009bfda8`, `src/game/CNavMeshItemComponent/fn_71009bfda8.cpp` |
+| **The items' stages.** Every item is left without a current stage, whatever stage it had. Step 14 first switches all of them off, then tries each stage of each item in turn, and ends with none. `_default` stays, but a zone that it shares with another stage of the same actor is left open, see "What changes the mesh while playing". **So the cells of a closed door stay open until something gives its item a stage.** Any of its names works then, also the one that it had before | proven | `fn_710029a3c0`, 365 `RebuildRecords_l29a3c0.cpp`; `fn_71009bfda8`, `src/game/CNavMeshItemComponent/fn_71009bfda8.cpp`; `fn_71009c0eb0`, `src/lifted/lifted_09c.cpp` |
 | **Paths that enemies hold** can't be used any more if the room has an unbroken tile or an item whose first stage closes a cell. The new cells are made open and closed after that, and each such change is told to every path. What the enemy does then: "Following a path" | proven | `fn_7100297cd8`; `fn_710027a24c`, NM `CNavMesh/CNavMesh_Misc_ovb0018.cpp`; `fn_71002b3828`, `src/game_s2/fn_71002b3828.cpp`; `fn_71002b3aa0`; `fn_710027da54`; `fn_71002ae7dc`, L02a |
 | In a room without such tiles and items, nothing was found that tells the paths. The mesh does tell its listeners at +0x10 at the end; who they are wasn't found | unresolved | `fn_710027a314`, `src/lifted/lifted_027.cpp`; search for who registers there |
 
@@ -214,8 +214,9 @@ go (**unresolved**: search of the functions on this page).
 | Every item has the stage `_default`. It is on from the item's start to its stop, beside the current stage. `AddDefaultCollider` gives it colliders | proven | `fn_71009bf928`; `fn_71009c1180`; `fn_71009c28b8`, `src/game/CNavMeshItemComponent/fn_71009c2d74.cpp` |
 | Scripts make more with `CreateStage(name)`, on the three other kinds `CreateAnimationStage`, `CreateLogicPathStage` and `CreateTriggerStage`, and add colliders with `AddStageCollider(stage, collider)`. A stage has room for 12 colliders, and nothing tests it: a 13th is written past its end. The mesh knows a stage by the actor's name and its number, so **the order and the number of stages must stay the same** as when the mesh was made | proven | `CNavMeshItemStage_AppendIdEntry`, `src/game/CNavMeshItemStage/CNavMeshItemStage_Ids_ovb0090.cpp`; `fn_71002b3828`; `fn_71009c1130`, `src/lifted/lifted_09c.cpp` |
 | **Going on:** its zones are held closed under the actor's name; its links are added, if the mesh knows as many stages as the item has; and, but for `_default`, each way into its cells from a neighbour is forbidden for the spawn points in `tForbiddenEdgesSpawnPoints`. Before the item has started nothing happens. Going off undoes the same. **The hold is one per name, not counted:** a zone that lies in `_default` and in another stage of the same actor opens when that stage goes off | proven | `fn_71009c5d6c`; `fn_71009c6220`; `fn_710002fd10`, `src/game/UnkTU39/UnkTU39_GuiKeys_ovb0250.cpp` |
-| **At the start** the stage is the one stored by `OverrideInitialStage`, else `sInitialStage` ("", default), else none beside `_default`; nothing, if a stage is current already | proven, but for the change itself | `fn_71009bfae8`, ITEM `Init_l9bfae8.cpp` |
-| `ChangeStage` and `SetStage` do the same: a name that is on already changes nothing, an unknown one gives no stage, `_default` is refused. They aren't kept over a load; **`OverrideInitialStage` is, but changes nothing now** | proven, but for the change itself (`fn_71009bfda8`) | `fn_71009c2c2c`, ITEM `Containers_ovb0100.cpp`; `fn_71009c2d74`, `fn_71009c2d74.cpp` beside it; `fn_71009c0fc8`, ITEM `b49.cpp` |
+| **A change of stage**, in order: the new stage counts as current, the old one goes off, the new one goes on, the entry for the map is stored again. Before the item has started the stage is only noted, and goes on at the start | proven | `fn_71009bfda8`, `src/game/CNavMeshItemComponent/fn_71009bfda8.cpp`; `fn_71009c1180` |
+| **At the start** the stage is the one stored by `OverrideInitialStage`, else `sInitialStage` ("", default), else none beside `_default`; nothing, if a stage is current already | proven | `fn_71009bfae8`, ITEM `Init_l9bfae8.cpp` |
+| `ChangeStage` and `SetStage` do the same: a name that is on already changes nothing. **An unknown one switches the old stage off and nothing on**, so its cells open. `_default` changes nothing: the old stage stays on. They aren't kept over a load; **`OverrideInitialStage` is, but changes nothing now** | proven | `fn_71009bfda8`; `fn_71009c2c2c`, ITEM `Containers_ovb0100.cpp`; `fn_71009c2d74`, `fn_71009c2d74.cpp` beside it; `fn_71009c0fc8`, ITEM `b49.cpp` |
 | **The blackboard** keeps `InitialStage` with the actor's name. It also keeps `NAVMESH_OCCLUDERS`, the colliders of the current stage and of `_default` (nothing without a current stage, while +0x1b8 is off, or for doors and door shields); the readers found are the minimap and the map's menu, so this is for the map | proven; that nothing else reads it: unresolved, by search | `fn_71009bffdc`, ITEM `StoreNavState_l9bffdc.cpp`; `fn_7100ea40b4`, 2566 `DrawOccluders_lea40b4.cpp` |
 | **Animation** kind: changes no stage by itself; it stores the colliders for the map again on every update while its animation plays, and once when it has finished | proven | `fn_71009b7ba8`, `src/game/CAnimationNavMeshItemComponent/CAnimationNavMeshItemComponent_Item_ovb0110.cpp`; `fn_71009b7b84`, `src/lifted/lifted_09b.cpp` |
 | **Logic path** kind: a stage's colliders are moved by the way from the path's first point to its last. The map uses that offset, and so does the generator when it cuts up the space | proven; for the cells that the stage then closes: unresolved (draft `fn_710029ccec`) | `fn_71009bd560`, `src/game/CLogicPathNavMeshItemStage/`; `fn_71009bffdc`; `fn_7100ea40b4`; `fn_71002919d4` |
@@ -446,13 +447,25 @@ table is about moving, and each row is **proven** by the function it names, unle
 ## Unresolved
 
 - The generator's drafts: where the regions are cut (`fn_710028b724`), how the outlines of overlapping tiles and items
-  are put together (`fn_7100293e30`, `fn_7100118ef0`), which cells a tile or a stage gets (`fn_710029ccec`), and the test
-  of a point in a polygon (`fn_7100116de0`). Also the grid's step.
+  are put together (`fn_7100293e30`, `fn_7100118ef0`), which cells a tile or a stage gets (`fn_710029ccec`), and the
+  test of a point in a polygon (`fn_7100116de0`). Also the grid's step.
 - Which enemies have link groups, and which modes, sizes and kinds they use: in the data.
 - Which enemies keep an old walk after a generation, and what that looks like; and where a flier goes that finds no way:
   a run in the game.
-- How a stage changes in full (`fn_71009bfda8`), what the groups `EMMY` and so on are for, and what `bConnectSubareas`
-  of an item does: no code that reads it was found.
+- What the groups `EMMY` and so on are for, and what `bConnectSubareas` of an item does: no code that reads it was
+  found, and the change of a stage doesn't.
+
+**Tests in the game** that would settle an open row. None has been made. Each needs a room of one's own, an enemy whose
+settings are known, and a script that starts the generator:
+
+| Open row | Set up | What to look for |
+|---|---|---|
+| the script functions' names | call `Game.GenerateNavMesh()` in `InitScenario` of a room without a `.bmsnav`, with one `GROUND` enemy that has `bInPathMode` | the enemy walks along the floor, or a script error |
+| the list of door links | the same room, with a flier that has `bUseNavmeshPath` and a target behind a corner; then once more with a `.bmsnav` of at least as many cells | the first crashes or finds odd ways, the second doesn't |
+| the old walk after a generation | a `GROUND` enemy that is walking; switch to a level collider with a gap in its floor and generate; no tile, no item | it walks over the gap as before, until it is placed or lands |
+| paths after a generation, in a room without unbroken tiles and closing items | a flier on its way round an obstacle; generate with another obstacle | it goes on by the old way, or turns at once |
+| a flier that finds no way | a flier with `bUseNavmeshPath` whose target moves into a closed chamber | it stays, goes to the last point, or towards the room's (0, 0, 0) |
+| an opening of several sides on a generated mesh | a flier 150 wide and an opening made of two broken tiles; once with the mesh from a file, once generated | it goes through the first time only |
 
 ## Check
 
