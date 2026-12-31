@@ -24,7 +24,7 @@ address,size,name,name_source,subsystem,status
 0x7100a030a0,56,fn_7100a030a0,unknown,game/components?,O
 0x7100a030d8,60,fn_7100a030d8,unknown,game/components?,O
 0x7100a03114,4,fn_7100a03114,unknown,game/components?,O
-0x7100a03118,1008,fn_7100a03118,unknown,game/components?,U
+0x7100a03118,1008,fn_7100a03118,unknown,game/components?,O
 0x7100a03508,4,fn_7100a03508,unknown,game/components?,O
 0x7100a0350c,644,fn_7100a0350c,unknown,game/components?,O
 0x7100a03790,644,fn_7100a03790,unknown,game/components?,O
@@ -3616,7 +3616,7 @@ address,size,name,name_source,subsystem,status
 0x7100a91d80,384,base::reflection::refl_InitType<CThermalDeviceComponent::EPipeGroup>,reflection,engine/reflection,O
 0x7100a91f00,460,fn_7100a91f00,unknown,game/components?,O
 0x7100a920cc,36,fn_7100a920cc,unknown,unknown,O
-0x7100a920f0,820,fn_7100a920f0,unknown,unknown,U
+0x7100a920f0,820,fn_7100a920f0,unknown,unknown,O
 0x7100a92424,380,fn_7100a92424,unknown,unknown,O
 0x7100a925a0,364,fn_7100a925a0,unknown,unknown,O
 0x7100a9270c,296,fn_7100a9270c,unknown,unknown,O
@@ -4411,7 +4411,7 @@ address,size,name,name_source,subsystem,status
 0x7100ab7234,396,fn_7100ab7234,unknown,game?,O
 0x7100ab73c0,884,fn_7100ab73c0,unknown,game?,O
 0x7100ab7734,64,fn_7100ab7734,unknown,game?,O
-0x7100ab7774,2160,fn_7100ab7774,unknown,game?,U
+0x7100ab7774,2160,fn_7100ab7774,unknown,game?,O
 0x7100ab7fe4,20,fn_7100ab7fe4,unknown,game?,O
 0x7100ab7ff8,4,fn_7100ab7ff8,unknown,game?,O
 0x7100ab7ffc,40,fn_7100ab7ffc,unknown,game?,O
