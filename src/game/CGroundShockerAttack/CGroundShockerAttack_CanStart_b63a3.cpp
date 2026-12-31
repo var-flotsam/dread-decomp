@@ -27,7 +27,7 @@ bool CGroundShockerAttack_CanStart(UnkGroundShockerAttack_b63a3* attack, void* a
     ok = ok & (fn_7100d7c990(self->owner) != nullptr);
     auto* shocker = reinterpret_cast<UnkShockerAI_b62a3*>(ai);
     if (ai && ok)
-        ok = !reinterpret_cast<bool (*)(UnkShockerAI_b62a3*)>(fn_71005a4be8)(shocker);
+        ok = !fn_71005a4be8(shocker);
     if (ai && ok)
         return fn_71005a4cf0(shocker);
     return ok;

@@ -38,7 +38,7 @@ u32 fn_71005a3a60(void* unused0, UnkShockerOwner_l5a3a60* owner, void* unused1, 
         if (inner)
             id = &reinterpret_cast<UnkColliderNode*>(inner)->name;
     }
-    if (comp && id->data != &g_string_pool->empty && __builtin_expect(fn_71005a4be8(reinterpret_cast<UnkShockerAI_b62a3*>(comp)) & 1, 1)) {
+    if (comp && id->data != &g_string_pool->empty && __builtin_expect(fn_71005a4be8(reinterpret_cast<UnkShockerAI_b62a3*>(comp)), 1)) {
         const UnkGameManagerIdTable& table = GameManagerIdTable();
         const UnkGameManagerIdTable* t = &table;
         // keeps the id table's address loaded before the id's data, as the original does
