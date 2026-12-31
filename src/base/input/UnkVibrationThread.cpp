@@ -2,7 +2,7 @@
 // loop, which runs the nn::hid vibration nodes' sampling once per sample interval until the thread
 // is told to stop. Holds fn_710006f390.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include <nn/nn_TimeSpan.h>
+#include <nn/os.h>
 
 #include "base/global/timeline/CEvent.h"
 #include "base/input/UnkHidVibration.h"
