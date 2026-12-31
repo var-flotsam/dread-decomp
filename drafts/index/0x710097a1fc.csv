@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710097a1fc,784,drafts/game/CCharacterMovement/CCharacterMovement_WalkFloor_l97a1fc.cpp,operations,74.5,49,laneb12,the draft's four slope stores end in one shared strb. The 10th attempt solved that: with the walk written as w

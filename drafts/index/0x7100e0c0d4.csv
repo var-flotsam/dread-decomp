@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100e0c0d4,384,drafts/game/CLightManager/CLightManager_FindOrAdd_le0c0d4.cpp,operations,70.8,28,lanec1,x19 and x20 swapped (key and node); and the new node's three null links are stored in another pairing (0xa0+0x

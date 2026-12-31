@@ -16,6 +16,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "base/snd/CSoundSystem.h"
+#include "game/CCubeMapComponent.h"
 #include "game/CElectricGeneratorComponent.h"
 #include "game/CHyperBeamGun.h"
 #include "game/UnkCameraCtrl.h"
@@ -46,10 +47,7 @@ using base::global::FilePathStrIdBase;
 using base::math::CVector3D;
 using base::reflection::ReflectedObject;
 
-struct UnkCubeMapLoader_l7a0428;
 struct UnkIngameMenu_l188c2c;
-void fn_71007a0068(UnkCubeMapLoader_l7a0428* self, const FilePathStrIdBase* path);
-void fn_710079fca8(UnkCubeMapLoader_l7a0428* self, const FilePathStrIdBase* path);
 void fn_710079fbe8(UnkCubeMapLoader_l7a0428* self, bool on);
 void fn_7100108be8(UnkSoundMgr* self, const u32* mask, f32 time);
 void fn_71011a2d94(UnkGameManagerSub_0x608* scenario);

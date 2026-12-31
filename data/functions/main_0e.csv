@@ -207,7 +207,7 @@ address,size,name,name_source,subsystem,status
 0x7100e0bc40,388,fn_7100e0bc40,unknown,game/components?,O
 0x7100e0bdc4,388,fn_7100e0bdc4,unknown,game/components?,O
 0x7100e0bf48,396,fn_7100e0bf48,unknown,game/components?,O
-0x7100e0c0d4,384,fn_7100e0c0d4,unknown,unknown,U
+0x7100e0c0d4,384,fn_7100e0c0d4,unknown,unknown,O
 0x7100e0c254,64,fn_7100e0c254,unknown,unknown,O
 0x7100e0c294,28,CLightManager::refl_GetDynamicClass,reflection,game,O
 0x7100e0c2b0,428,fn_7100e0c2b0,unknown,unknown,O

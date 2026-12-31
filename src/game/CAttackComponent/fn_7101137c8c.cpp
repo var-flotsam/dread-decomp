@@ -68,7 +68,7 @@ static inline UnkAttackOwner_l137c8c* Owner(UnkEmmyAttackComponent_A3_b64* self)
 }
 
 // NON_MATCHING(functional): Conditions differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-bool fn_7101137c8c(UnkEmmyAttackComponent_A3_b64* self, UnkTileHit_A3_b64* hit) {
+u8 fn_7101137c8c(UnkEmmyAttackComponent_A3_b64* self, UnkTileHit_A3_b64* hit) {
     ReflectedObject* component = hit->link->link->object;
     if (!component || !fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44()))
         return false;

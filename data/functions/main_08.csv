@@ -3162,7 +3162,7 @@ address,size,name,name_source,subsystem,status
 0x7100890754,456,fn_7100890754,unknown,game/components?,O
 0x710089091c,456,fn_710089091c,unknown,game/components?,O
 0x7100890ae4,960,fn_7100890ae4,unknown,game/components?,O
-0x7100890ea4,508,fn_7100890ea4,unknown,game/components?,U
+0x7100890ea4,508,fn_7100890ea4,unknown,game/components?,O
 0x71008910a0,1420,fn_71008910a0,unknown,game/components?,O
 0x710089162c,100,fn_710089162c,unknown,game/components?,O
 0x7100891690,308,fn_7100891690,unknown,game/components?,O
