@@ -5,7 +5,7 @@ address,size,name,name_source,subsystem,status
 0x7100900610,508,fn_7100900610,unknown,unknown,O
 0x710090080c,112,fn_710090080c,unknown,ai/navmesh?,O
 0x710090087c,172,fn_710090087c,unknown,game/components?,O
-0x7100900928,536,fn_7100900928,unknown,unknown,U
+0x7100900928,536,fn_7100900928,unknown,unknown,O
 0x7100900b40,204,fn_7100900b40,unknown,game/components?,O
 0x7100900c0c,56,fn_7100900c0c,unknown,unknown,O
 0x7100900c44,176,CCharClassLiquidPoolComponent_ResetLevelAndSurfaceBox,inferred,game/components?,O
@@ -2269,7 +2269,7 @@ address,size,name,name_source,subsystem,status
 0x7100979ecc,36,fn_7100979ecc,unknown,game/characters?,O
 0x7100979ef0,40,fn_7100979ef0,unknown,game/characters?,O
 0x7100979f18,740,fn_7100979f18,unknown,game/characters?,O
-0x710097a1fc,784,fn_710097a1fc,unknown,game/characters?,U
+0x710097a1fc,784,fn_710097a1fc,unknown,game/characters?,O
 0x710097a50c,88,fn_710097a50c,unknown,game/characters?,O
 0x710097a564,8,fn_710097a564,unknown,game/characters?,O
 0x710097a56c,32,fn_710097a56c,unknown,game/characters?,O
@@ -2512,7 +2512,7 @@ address,size,name,name_source,subsystem,status
 0x7100984d24,304,fn_7100984d24,unknown,engine/reflection?,O
 0x7100984e54,1340,fn_7100984e54,unknown,unknown,O
 0x7100985390,508,fn_7100985390,unknown,unknown,O
-0x710098558c,488,fn_710098558c,unknown,unknown,U
+0x710098558c,488,fn_710098558c,unknown,unknown,O
 0x7100985774,660,fn_7100985774,unknown,unknown,O
 0x7100985a08,384,IsCircleAtTargetPositionFreeOfCollision,inferred,unknown,O
 0x7100985b88,656,fn_7100985b88,unknown,unknown,O
@@ -4190,7 +4190,7 @@ address,size,name,name_source,subsystem,status
 0x71009da110,292,fn_71009da110,unknown,game/components?,m
 0x71009da234,304,fn_71009da234,unknown,game/components?,O
 0x71009da364,548,CRumbleComponent_UpdateRumblePositions,inferred,game/components?,O
-0x71009da588,684,fn_71009da588,unknown,game/components?,U
+0x71009da588,684,fn_71009da588,unknown,game/components?,O
 0x71009da834,192,fn_71009da834,unknown,game/components?,O
 0x71009da8f4,968,fn_71009da8f4,unknown,game/components?,O
 0x71009dacbc,480,fn_71009dacbc,unknown,game/components?,O

@@ -6,6 +6,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"
+#include "game/CCubeMapComponent.h"
 #include "game/UnkTU57.h"
 #include "types.h"
 
@@ -14,14 +15,6 @@
 using base::global::CRntString;
 using base::global::FilePathStrIdBase;
 using base::global::StringPool;
-
-struct UnkCubeMapLoader_l7a0428 {
-    u8 pad_0x0[0x88];
-    base::global::StringPoolEntry* resource;  // 0x88
-};
-
-void fn_71007a0068(UnkCubeMapLoader_l7a0428* self, const FilePathStrIdBase* path);
-void fn_710079fca8(UnkCubeMapLoader_l7a0428* self, const FilePathStrIdBase* path);
 
 // A file-path id that can be emptied and built again.
 struct UnkPathSlot_l7a0428 {

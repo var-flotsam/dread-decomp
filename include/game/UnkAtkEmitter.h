@@ -43,6 +43,8 @@ static_assert(sizeof(UnkAtkMixParams_l22d048) == 0x54, "mix size");
 
 struct UnkAtkEmitter_b0147 {
     enum DirtyFlag {
+        DirtyFlag_0x1 = 1 << 0,
+        DirtyFlag_0x2 = 1 << 1,
         DirtyFlag_Priority = 1 << 2,
         DirtyFlag_Mix = 1 << 3,
         DirtyFlag_LowPass = 1 << 4,
@@ -53,9 +55,13 @@ struct UnkAtkEmitter_b0147 {
     UnkAtkEmitterChannel_l22d048 channels[2];
     s32 field_0x1c0;
     s32 channel_count;  // 0x1c4
-    u8 pad_0x1c8[0x11];
+    u8 pad_0x1c8[0x10];
+    bool field_0x1d8;
     bool active;  // 0x1d9
-    u8 pad_0x1da[0xe];
+    bool field_0x1da;
+    bool field_0x1db;
+    bool field_0x1dc;
+    u8 pad_0x1dd[0xb];
     u16 dirty;  // 0x1e8
     u8 pad_0x1ea[0x2];
     f32 pitch;     // 0x1ec

@@ -131,20 +131,22 @@ void fn_710097762c(UnkContact_l9778e8* contact, void* contact_info, void*, void*
         case 2: {
             // One of the contacts that count faces away from the surface: the body is caught between them.
             UnkMotion_l97762c& motion = state->motion;
+            UnkContact_l97762c* other = state->contacts.begin();
+            UnkContact_l97762c* const end = state->contacts.end();
             if (ignored) {
-                for (const UnkContact_l97762c& other : state->contacts) {
-                    if (!other.IsIn(*ignored) && other.FacesAway(surface->normal)) {
+                for (; other != end; ++other) {
+                    if (!other->IsIn(*ignored) && other->FacesAway(surface->normal)) {
                         motion.Stop();
                         return;
                     }
                 }
-            } else {
-                for (const UnkContact_l97762c& other : state->contacts) {
-                    if (other.FacesAway(surface->normal)) {
+            } else if (other != end) {
+                do {
+                    if (other->FacesAway(surface->normal)) {
                         motion.Stop();
                         return;
                     }
-                }
+                } while (++other != end);
             }
             break;
         }

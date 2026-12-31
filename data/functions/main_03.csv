@@ -3113,7 +3113,7 @@ address,size,name,name_source,subsystem,status
 0x710039e218,388,behaviortree::CIsTargetInPathCondition::refl_InitClass,reflection,ai/behaviortree,O
 0x710039e39c,4,fn_710039e39c,unknown,ai/behaviortree?,O
 0x710039e3a0,36,fn_710039e3a0,unknown,ai/behaviortree?,O
-0x710039e3c4,720,fn_710039e3c4,unknown,ai/behaviortree?,U
+0x710039e3c4,720,fn_710039e3c4,unknown,ai/behaviortree?,O
 0x710039e694,28,behaviortree::CIsTargetInPathCondition::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x710039e6b0,8,behaviortree::CIsTargetInPathCondition::refl_Equals,reflection,ai/behaviortree,O
 0x710039e6b8,8,behaviortree::CIsTargetInPathCondition::refl_Hash,reflection,ai/behaviortree,O
@@ -4903,7 +4903,7 @@ address,size,name,name_source,subsystem,status
 0x71003e4d9c,40,fn_71003e4d9c,unknown,ai/behaviortree?,O
 0x71003e4dc4,260,CBigFistChaseAction_ComputeDesiredChaseDistance,inferred,ai/behaviortree?,O
 0x71003e4ec8,124,fn_71003e4ec8,unknown,ai/behaviortree?,O
-0x71003e4f44,768,fn_71003e4f44,unknown,ai/behaviortree?,U
+0x71003e4f44,768,fn_71003e4f44,unknown,ai/behaviortree?,O
 0x71003e5244,8,fn_71003e5244,unknown,ai/behaviortree?,O
 0x71003e524c,28,behaviortree::CBigFistChaseAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x71003e5268,36,fn_71003e5268,unknown,ai/behaviortree?,O
