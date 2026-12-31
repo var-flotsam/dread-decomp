@@ -8,7 +8,7 @@
 #include "game/UnkRumbleManagerState.h"
 #include "types.h"
 
-void fn_7100070a28(UnkRumblePlayer* self, void* arg, f32 dt, f32 scale);
+void fn_7100070a28(UnkRumblePlayer* self, f32 dt, f32 scale, void* arg);
 
 struct UnkRumbleTable_l06f914;
 void fn_710006f914(UnkRumbleTable_l06f914* self, UnkRumblePlayer_l06f914* player);
@@ -47,7 +47,7 @@ void fn_710006f680(UnkRumbleManagerState_l073af8* self, f32 dt, void* arg) {
 
     finished.count = 0;
     for (UnkRumblePlayer*& player : *self) {
-        fn_7100070a28(player, arg, dt, self->scale);
+        fn_7100070a28(player, dt, self->scale, arg);
         if (IsFinished(player))
             finished.PushBack(player);
     }

@@ -133,7 +133,7 @@ static void SendCreateFunctions(UnkSpawnedEntity* entity) {
             fn_7100233a38(entity, &message);
             if (message.stream.position < message.stream.size &&
                 Matches(StringOf(GameManagerIdTable().field_0x2058), StringOf(message.function)))
-                CRntFile_ReadFormat(stream, "s", text);
+                CRntFile_ReadFormat(static_cast<base::global::CRntFile*>(stream), "s", text);
         }
     }
 }

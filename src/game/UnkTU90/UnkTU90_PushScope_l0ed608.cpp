@@ -22,20 +22,18 @@ struct UnkScopeEntry_ed608 {
 };
 
 // The entries follow a 4-byte count, so they are only 4-aligned.
-#pragma pack(push, 4)
 struct UnkScopeList_ed608 {
     u32 count;
-    UnkScopeEntry_ed608 entries[1];
-};
-#pragma pack(pop)
+    u8 storage[sizeof(UnkScopeEntry_ed608)];
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+    UnkScopeEntry_ed608& At(u32 index) { return reinterpret_cast<UnkScopeEntry_ed608*>(storage)[index]; }
+};
+
 u32 fn_71000ed608(UnkScopeList_ed608* list, void* name, const CType* type) {
     if (type == &base::reflection::TypeObject<void>::object)
         return 2;
-    u32 count = list->count;
-    u64 prev = count ? list->entries[count - 1].field_0x8 : 0;
-    list->entries[count] = UnkScopeEntry_ed608(type, prev);
-    list->count = count + 1;
+    const UnkScopeEntry_ed608* top = list->count ? &list->At(list->count - 1) : nullptr;
+    list->At(list->count) = UnkScopeEntry_ed608(type, top ? top->field_0x8 : 0);
+    ++list->count;
     return 1;
 }

@@ -76,7 +76,7 @@ struct UnkCueEntity_b0220;
 
 bool fn_7100d7cc68(UnkCueEntity_b0220* self, void* stream) {
     char buffer[128];
-    CRntFile_ReadFormat(stream, "s", buffer);
+    CRntFile_ReadFormat(static_cast<base::global::CRntFile*>(stream), "s", buffer);
     base::global::CFilePathStrId path(buffer, true);
     auto* entity = reinterpret_cast<UnkActor_7100d7cd4c*>(self);
     for (;;) {

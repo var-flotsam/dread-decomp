@@ -21,7 +21,7 @@ struct UnkInterpolationProps_l16e4b0 {
 // Reads a vector from the property's stream into `out`: 1 when it read one, else 0.
 static inline u32 ReadVec(UnkProp* p, UnkSpitVec3_3f3e04* out) {
     UnkSpitVec3_3f3e04* value;
-    if (CRntFile_ReadFormat(p->stream, "o", &value) != 8)
+    if (CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "o", &value) != 8)
         return 0;
     *out = *value;
     return 1;

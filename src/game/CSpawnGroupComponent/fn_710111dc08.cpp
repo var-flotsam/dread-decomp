@@ -44,55 +44,55 @@ u32 fn_710111dc08(UnkObj_710111dc08* self, UnkProp* p) {
         return true;
     if (Is(p, GameManagerIdTable().field_0x1a88) && p->set) {
         char buf[0x80];
-        CRntFile_ReadFormat(p->stream, "s", buf);
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "s", buf);
         CRntString_AssignCString(&self->sOnBeforeGenerateEntity, buf);
         return true;
     }
     if (Is(p, GameManagerIdTable().field_0x1ad8) && p->set) {
         char buf[0x80];
-        CRntFile_ReadFormat(p->stream, "s", buf);
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "s", buf);
         CRntString_AssignCString(&self->sOnEntityGenerated, buf);
         return true;
     }
     if (Is(p, GameManagerIdTable().field_0x1aa8) && p->set) {
         char buf[0x80];
-        CRntFile_ReadFormat(p->stream, "s", buf);
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "s", buf);
         CRntString_AssignCString(&self->sOnEnable, buf);
         return true;
     }
     if (Is(p, GameManagerIdTable().field_0x1a98) && p->set) {
         char buf[0x80];
-        CRntFile_ReadFormat(p->stream, "s", buf);
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "s", buf);
         CRntString_AssignCString(&self->sOnDisable, buf);
         return true;
     }
     if (Is(p, GameManagerIdTable().field_0x1af8) && p->set) {
         char buf[0x80];
-        CRntFile_ReadFormat(p->stream, "s", buf);
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "s", buf);
         CRntString_AssignCString(&self->sOnMaxSimultaneous, buf);
         return true;
     }
     if (Is(p, GameManagerIdTable().field_0x1af0) && p->set) {
         char buf[0x80];
-        CRntFile_ReadFormat(p->stream, "s", buf);
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "s", buf);
         CRntString_AssignCString(&self->sOnMaxGenerated, buf);
         return true;
     }
     if (Is(p, GameManagerIdTable().field_0x1ad0) && p->set) {
         char buf[0x80];
-        CRntFile_ReadFormat(p->stream, "s", buf);
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "s", buf);
         CRntString_AssignCString(&self->sOnEntityDead, buf);
         return true;
     }
     if (Is(p, GameManagerIdTable().field_0x1ac8) && p->set) {
         char buf[0x80];
-        CRntFile_ReadFormat(p->stream, "s", buf);
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "s", buf);
         CRntString_AssignCString(&self->sOnEntityDamaged, buf);
         return true;
     }
     if (Is(p, GameManagerIdTable().field_0x1a68) && p->set) {
         char buf[0x80];
-        CRntFile_ReadFormat(p->stream, "s", buf);
+        CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "s", buf);
         CRntString_AssignCString(&self->sOnAllEntitiesDead, buf);
         return true;
     }
@@ -103,21 +103,21 @@ u32 fn_710111dc08(UnkObj_710111dc08* self, UnkProp* p) {
     if (!p->set && Is(p, GameManagerIdTable().field_0x1518))
         return CRntFile_WriteFormat(p->stream, "b", self->bIsGenerator) != 0;
     if (p->set && Is(p, GameManagerIdTable().field_0x1518))
-        return CRntFile_ReadFormat(p->stream, "b", &self->bIsGenerator) != 0;
+        return CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "b", &self->bIsGenerator) != 0;
     if (p->set && Is(p, GameManagerIdTable().field_0x1520))
-        return CRntFile_ReadFormat(p->stream, "b", &self->bIsInfinite) != 0;
+        return CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "b", &self->bIsInfinite) != 0;
     if (!p->set && Is(p, GameManagerIdTable().field_0x1758))
         return CRntFile_WriteFormat(p->stream, "i", self->iMaxToGenerate) != 0;
     if (p->set && Is(p, GameManagerIdTable().field_0x1758))
-        return CRntFile_ReadFormat(p->stream, "i", &self->iMaxToGenerate) != 0;
+        return CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "i", &self->iMaxToGenerate) != 0;
     if (!p->set && Is(p, GameManagerIdTable().field_0x19c0))
         return CRntFile_WriteFormat(p->stream, "i", self->field_0x194) != 0;
     if (p->set && Is(p, GameManagerIdTable().field_0x19c0))
-        return CRntFile_ReadFormat(p->stream, "i", &self->field_0x194) != 0;
+        return CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "i", &self->field_0x194) != 0;
     if (p->set && Is(p, GameManagerIdTable().field_0x1738))
-        return CRntFile_ReadFormat(p->stream, "i", &self->iMaxSimultaneous) != 0;
+        return CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "i", &self->iMaxSimultaneous) != 0;
     if (p->set && Is(p, GameManagerIdTable().field_0x1180))
-        return CRntFile_ReadFormat(p->stream, "i", &self->field_0x180) != 0;
+        return CRntFile_ReadFormat(reinterpret_cast<base::global::CRntFile*>(p->stream), "i", &self->field_0x180) != 0;
     if (Is(p, GameManagerIdTable().field_0x1f88)) {
         const char* value;
         const char* unused;

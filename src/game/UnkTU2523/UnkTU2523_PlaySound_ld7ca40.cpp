@@ -40,7 +40,7 @@ bool fn_7100d7ca40(char* entity_data, const void* stream) {
     f32 setting_0x40;
     f32 setting_0x44;
     bool flag;
-    CRntFile_ReadFormat(const_cast<void*>(stream), "sffffb", path, &setting_0x38, &setting_0x3c, &setting_0x40,
+    CRntFile_ReadFormat(static_cast<base::global::CRntFile*>(const_cast<void*>(stream)), "sffffb", path, &setting_0x38, &setting_0x3c, &setting_0x40,
                         &setting_0x44, &flag);
 
     static UnkSoundDesc s_desc;

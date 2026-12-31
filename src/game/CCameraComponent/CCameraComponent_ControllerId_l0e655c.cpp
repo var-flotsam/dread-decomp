@@ -21,7 +21,7 @@ struct UnkLogicCamera_l0e655c {
 
 s32 fn_71010e655c(void*, void* stream, UnkReflValue* out) {
     char name[0x80];
-    CRntFile_ReadFormat(stream, "s", name);
+    CRntFile_ReadFormat(static_cast<base::global::CRntFile*>(stream), "s", name);
     UnkGameManager* manager = g_unk_7101d47310;
     UnkLogicCamera_l0e655c* logic_camera;
     {

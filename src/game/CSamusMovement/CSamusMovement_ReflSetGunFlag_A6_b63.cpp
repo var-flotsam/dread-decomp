@@ -39,7 +39,7 @@ UnkReflValue fn_71009f0fc4(char* obj, UnkReflValue* const* args) {
     void* stream = ArgPtr_A6s_b63(args[0]);
     u8 value = 0;
     s32 one;
-    CRntFile_ReadFormat(stream, "b", &value);
+    CRntFile_ReadFormat(static_cast<base::global::CRntFile*>(stream), "b", &value);
     u8 flag = value;
     if (ReflectedObject* gun = self->owner->gun) {
         if (fn_710009d50c(gun->refl_GetDynamicClass(), reinterpret_cast<const CType*>(fn_7100857564())))

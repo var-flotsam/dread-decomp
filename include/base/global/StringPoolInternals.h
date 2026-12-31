@@ -37,7 +37,9 @@ struct UnkPoolIter {
 
 }  // namespace base::global
 
-char** fn_7100080824(char* set, u32 bucket);  // the address of a bucket
+// The address of a bucket.
+base::global::StringPoolNode** fn_7100080824(base::global::CRntVector<base::global::StringPoolNode*>* buckets,
+                                             u32 bucket);
 bool StringBuffer_Differs(char* buffer, const char* str);  // the buffer differs from str
 void fn_710007ecb4(char* buffer, const char* str, u32 length, s64 key);  // buffer constructor
 // The buffer's destructor is fn_710007ecd4 (base/global/CRntString.h): the buffer is a CRntString.
