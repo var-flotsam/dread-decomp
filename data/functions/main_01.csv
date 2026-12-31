@@ -3320,7 +3320,7 @@ address,size,name,name_source,subsystem,status
 0x710019e9d0,140,fn_710019e9d0,unknown,unknown,O
 0x710019ea5c,344,fn_710019ea5c,unknown,unknown,O
 0x710019ebb4,2320,fn_710019ebb4,unknown,unknown,O
-0x710019f4c4,876,fn_710019f4c4,unknown,unknown,U
+0x710019f4c4,876,fn_710019f4c4,unknown,unknown,O
 0x710019f830,564,fn_710019f830,unknown,engine/reflection?,O
 0x710019fa64,264,fn_710019fa64,unknown,unknown,O
 0x710019fb6c,176,fn_710019fb6c,unknown,unknown,O

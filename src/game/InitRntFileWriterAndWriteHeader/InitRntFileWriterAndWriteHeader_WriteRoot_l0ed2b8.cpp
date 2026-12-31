@@ -33,8 +33,6 @@ struct UnkWriterEntry_l0ed2b8 {
     u64 extra;  // 0x18
 
     UnkWriterEntry_l0ed2b8(const CType* type, u64 owner) : type(type), owner(owner), flag(false), extra(0) {}
-
-    void Set(UnkWriterEntry_l0ed2b8 entry) { *this = entry; }
 };
 
 // The entries follow a 4-byte count, so they are only 4-aligned.
@@ -43,13 +41,11 @@ struct UnkWriterList_l0ed2b8 {
     u32 count;
     UnkWriterEntry_l0ed2b8 entries[1];
 
-    // Appends an entry for `type`, owned as the last one is.
-    void Push(const CType* type) {
-        UnkWriterEntry_l0ed2b8* entry = &entries[count];
-        if (count != 0)
-            entry->Set(UnkWriterEntry_l0ed2b8(type, entries[count - 1].owner));
-        else
-            entry->Set(UnkWriterEntry_l0ed2b8(type, 0));
+    UnkWriterEntry_l0ed2b8& At(u32 index) { return entries[index]; }
+
+    // Appends an entry for `type` with the owner at `owner` (none when null).
+    void Push(const CType* type, const u64* owner) {
+        entries[count] = UnkWriterEntry_l0ed2b8(type, owner ? *owner : 0);
         ++count;
     }
 };
@@ -59,11 +55,17 @@ static inline void WriteName(base::global::CRntFile* file, CName name) {
     CRntFile_Write(file, &name, sizeof(name));
 }
 
+static inline void WriteValue(UnkWriter_b0202* self, const CName& name) {
+    TypedValueRef value = {base::reflection::ValueType<CName>(), &name};
+    fn_71000ed480(self, &value);
+}
+
 s32 fn_71000ed2b8(UnkVersionWriter_A1b71* writer, UnkVersionEntry* entry) {
     UnkWriter_b0202* self = reinterpret_cast<UnkWriter_b0202*>(writer);
     UnkWriterList_l0ed2b8* list = reinterpret_cast<UnkWriterList_l0ed2b8*>(writer);
     const CType* type = reinterpret_cast<const CType*>(entry);
-    list->Push(type);
+    const u64* owner = list->count ? &list->At(list->count - 1).owner : nullptr;
+    list->Push(type, owner);
 
     const CName root("Root");
     WriteName(self->file, root);
@@ -71,10 +73,7 @@ s32 fn_71000ed2b8(UnkVersionWriter_A1b71* writer, UnkVersionEntry* entry) {
     CStrId name = CStrId::Empty();
     if (fn_710009d760(reinterpret_cast<const ReflectedObject*>(entry), reinterpret_cast<const CType*>(fn_710009bedc())))
         name = type->sName;
-    if (name.data != &g_string_pool->empty) {
-        CName hashed(base::global::PrecomputedHash(), name.data->Key());
-        TypedValueRef value = {base::reflection::ValueType<CName>(), &hashed};
-        fn_71000ed480(self, &value);
-    }
+    if (name.data != &g_string_pool->empty)
+        WriteValue(self, CName(base::global::PrecomputedHash(), name.data->Key()));
     return 1;
 }

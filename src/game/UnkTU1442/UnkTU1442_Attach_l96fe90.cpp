@@ -275,6 +275,7 @@ static_assert(__builtin_offsetof(UnkWalker_l96fe90, corner) == 0x114, "UnkWalker
 static_assert(__builtin_offsetof(UnkWalker_l96fe90, behind) == 0x128, "UnkWalker_l96fe90 layout");
 static_assert(__builtin_offsetof(UnkWalker_l96fe90, probe_override) == 0xcc1, "UnkWalker_l96fe90 layout");
 
+// CLEANUP(steering): barrier: keeps the stores of position.x and position.y apart that the compiler would pair
 void fn_710096fe90(UnkWalker_l96fe90* self) {
     const UnkPolygon_l96fe90* polygon = &self->owner->ai->polygon;
     s32 edge = -1;
@@ -306,45 +307,46 @@ void fn_710096fe90(UnkWalker_l96fe90* self) {
         fn_7100117f98(reinterpret_cast<const UnkPolygon2D*>(polygon), &point, &edge, &t, &self->position, nullptr,
                       false, UnkPointFilter(), UnkEdgeVisitor());
     }
-    if (edge < 0) {
+    if (edge >= 0) {
+        self->edge = edge;
+        {
+            UnkSegment2D segment = polygon->Edge(edge);
+            fn_7100125b44(self->Segment(), &segment);
+        }
+        {
+            UnkVec2_l96fe90 normal = self->EdgeNormal();
+            self->normal.x = normal.x;
+            self->normal.y = normal.y;
+        }
+        Vector3 facing = self->movement->GetFacing();
+        self->UpdateDirection();
+
+        u32 side = SideOfEdge_l96fe90(polygon, self->edge, CVector2D{facing.x, facing.y});
+        self->reversed = side == 0 || side == 2;
+        self->start_offset = 0.0f;
+        f32 length = fn_710035e544(reinterpret_cast<const UnkPath442*>(polygon), self->edge);
+        if (!self->reversed) {
+            self->behind = 0.0f + length * t;
+            self->ahead = length - length * t;
+        } else {
+            self->behind = length - length * t;
+            self->ahead = 0.0f + length * t;
+        }
+        fn_710096dfb8(reinterpret_cast<char*>(self), false);
+
+        self->last_direction = ToVector3_l96fe90(self->direction);
+        self->field_0x13c = false;
+        if (!self->movement->stopped) {
+            UnkVec2_l96fe90 place = self->UpdatePosition();
+            self->owner->SetPosition(place);
+            // Counts as one instruction when the compiler decides whether to pair two neighbour stores; emits none.
+            asm("");
+        }
+    } else {
         UnkMovement_l96fe90* movement = self->movement;
         if (movement->stopped != 1) {
             movement->stopped = 1;
             movement->vf_0x260();
         }
-        return;
-    }
-
-    self->edge = edge;
-    {
-        UnkSegment2D segment = polygon->Edge(edge);
-        fn_7100125b44(self->Segment(), &segment);
-    }
-    {
-        UnkVec2_l96fe90 normal = self->EdgeNormal();
-        self->normal.x = normal.x;
-        self->normal.y = normal.y;
-    }
-    Vector3 facing = self->movement->GetFacing();
-    self->UpdateDirection();
-
-    u32 side = SideOfEdge_l96fe90(polygon, self->edge, CVector2D{facing.x, facing.y});
-    self->reversed = side == 0 || side == 2;
-    self->start_offset = 0.0f;
-    f32 length = fn_710035e544(reinterpret_cast<const UnkPath442*>(polygon), self->edge);
-    if (!self->reversed) {
-        self->behind = 0.0f + length * t;
-        self->ahead = length - length * t;
-    } else {
-        self->behind = length - length * t;
-        self->ahead = 0.0f + length * t;
-    }
-    fn_710096dfb8(reinterpret_cast<char*>(self), false);
-
-    self->last_direction = ToVector3_l96fe90(self->direction);
-    self->field_0x13c = false;
-    if (!self->movement->stopped) {
-        UnkVec2_l96fe90 place = self->UpdatePosition();
-        self->owner->SetPosition(place);
     }
 }

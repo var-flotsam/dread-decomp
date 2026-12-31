@@ -9,10 +9,13 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBossCameraCtrl.h"
+#include "game/UnkBox3.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "types.h"
+
+using base::math::CVector3D;
 
 struct UnkDropCameraVec3 {
     u32 x;
@@ -77,16 +80,11 @@ struct UnkPlayerView_l75012c {
 };
 static_assert(__builtin_offsetof(UnkPlayerView_l75012c, extra_height) == 0x394, "");
 
-struct UnkBox3_l74f2f0 {
-    base::math::CVector3D min;
-    base::math::CVector3D max;
-};
-
 struct UnkBox2_l74f2f0 {
     base::math::CVector2D min;
     base::math::CVector2D max;
 
-    explicit UnkBox2_l74f2f0(const UnkBox3_l74f2f0& box) {
+    explicit UnkBox2_l74f2f0(const UnkBox3& box) {
         fn_710007b430(&min, &box.min);
         fn_710007b430(&max, &box.max);
     }
@@ -95,9 +93,9 @@ struct UnkBox2_l74f2f0 {
 extern base::math::CVector2D g_unk_710164aa70;  // The margin around the box.
 __attribute__((visibility("hidden"))) extern const base::math::CVector3D g_unk_710164aa20;
 
-UnkBox3_l74f2f0 fn_710074fd08(UnkBossCameraCtrl_ovb0008* self);  // the box around the targets
+UnkBox3 fn_710074fd08(UnkBossCameraCtrl_ovb0008* self);  // the box around the targets
 // The margins to keep on the left and right of the player.
-void fn_710074fa64(void* self, const base::math::CVector3D* pos, const f32* width, f32* out_left, f32* out_right);
+void fn_710074fa64(void* self, const CVector3D* pos, const f32* width, f32* out_left, f32* out_right);
 void fn_71007654b0(const base::math::Vector3* pos, f32 fov, const base::math::Vector3* dir,
                    const base::math::Vector3* plane, base::math::Vector3* c0, base::math::Vector3* c1,
                    base::math::Vector3* c2, base::math::Vector3* c3, bool flat, bool inset);
@@ -179,7 +177,8 @@ void fn_710075012c(UnkBossCameraCtrl_ovb0008* ctrl) {
     UnkBox2_l74f2f0 box(fn_710074fd08(ctrl));
     SetOnPlane(&self->box_max, box.max);
     SetOnPlane(&self->box_min, box.min);
-    AsVector3(self->position) = base::math::Vector3((self->box_min.x + self->box_max.x) * 0.5f, (self->box_min.y + self->box_max.y) * 0.5f, player_z);
+    AsVector3(self->position) = base::math::Vector3((self->box_min.x + self->box_max.x) * 0.5f,
+                                                    (self->box_min.y + self->box_max.y) * 0.5f, player_z);
     f32 half_width = (box.max.x - box.min.x) * 0.5f;
     const f32 old_target = self->target_distance;
     base::math::CVector2D margin = g_unk_710164aa70;
@@ -196,11 +195,11 @@ void fn_710075012c(UnkBossCameraCtrl_ovb0008* ctrl) {
 
     f32 zoom = target;
     if (IsNearer(fit, target, distance, &zoom)) {
-        const base::math::CVector3D eye = base::math::CVector3D{0.0f, 0.0f, 1.0f} * zoom + self->position;
         bool check_right = true;
-        fn_71007654b0(&AsVector3(eye), self->field_0x8c, &AsVector3(g_unk_710164aa20), &AsVector3(self->position),
-                      &AsVector3(self->view_max), &AsVector3(self->field_0x2d4), &AsVector3(self->field_0x2e0),
-                      &AsVector3(self->view_min), true, true);
+        fn_71007654b0(&AsVector3(base::math::CVector3D{0.0f, 0.0f, 1.0f} * zoom + self->position), self->field_0x8c,
+                      &AsVector3(g_unk_710164aa20), &AsVector3(self->position), &AsVector3(self->view_max),
+                      &AsVector3(self->field_0x2d4), &AsVector3(self->field_0x2e0), &AsVector3(self->view_min), true,
+                      true);
 
         const f32 player_left = player_position.x - player_size.x * 0.5f;
         const f32 view_left = self->view_min.x;
@@ -209,9 +208,10 @@ void fn_710075012c(UnkBossCameraCtrl_ovb0008* ctrl) {
             self->position.x -= view_left - left;
             check_right = false;
         }
+        const f32 view_right = self->view_max.x;
         const f32 right = player_position.x + player_size.x * 0.5f + right_margin;
-        if (Both(check_right, right > self->view_max.x)) {
-            self->position.x = right - self->view_max.x + self->position.x;
+        if (Both(check_right, right > view_right)) {
+            self->position.x = right - view_right + self->position.x;
         }
 
         const f32 view_bottom = self->view_min.y;
@@ -233,15 +233,15 @@ void fn_710075012c(UnkBossCameraCtrl_ovb0008* ctrl) {
     const bool grows = self->target_distance >= old_target;
     if (grows) {
         if (old_target >= self->distance) {
-        const f32 speed = self->distance_speed * (extent / 10000.0f + 1.025f);
-        self->distance_speed = !(speed <= 1.0f) ? (!(speed >= 1000.0f) ? speed : 1000.0f) : 1.0f;
+            const f32 speed = self->distance_speed * (extent / 10000.0f + 1.025f);
+            self->distance_speed = !(speed <= 1.0f) ? (!(speed >= 1000.0f) ? speed : 1000.0f) : 1.0f;
             return;
         }
     }
     if (self->target_distance <= old_target) {
         if (old_target < self->distance) {
-        const f32 speed = self->distance_speed * 1.025f;
-        self->distance_speed = !(speed <= 1.0f) ? (!(speed >= 1000.0f) ? speed : 1000.0f) : 1.0f;
+            const f32 speed = self->distance_speed * 1.025f;
+            self->distance_speed = !(speed <= 1.0f) ? (!(speed >= 1000.0f) ? speed : 1000.0f) : 1.0f;
             return;
         }
     }

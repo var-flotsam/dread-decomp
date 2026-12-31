@@ -58,6 +58,15 @@ inline f32 Distance_l67ca84(const CVector2D& a, const CVector2D& b) {
     return sqrtf(dx * dx + dy * dy);
 }
 
+// A 2D value copied member by member.
+struct UnkSclawkPoint_l67ca84 {
+    f32 x;
+    f32 y;
+
+    explicit UnkSclawkPoint_l67ca84(const CVector2D& v) : x(v.x), y(v.y) {}
+    UnkSclawkPoint_l67ca84(const UnkSclawkPoint_l67ca84& o) : x(o.x), y(o.y) {}
+};
+
 static inline base::math::Vector3 PositionOf(const UnkActor* actor) {
     return base::math::Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
@@ -96,12 +105,11 @@ u32 fn_710067ca84(UnkSclawkAIComponent* self) {
         fn_710007b430(&facing, reinterpret_cast<const CVector3D*>(&axis));
         // At a right angle that turns against the way the enemy faces, close to the corner.
         if (IsNear(bend, 0.0f, 0.001f) && facing.x * nextNormal.x + facing.y * nextNormal.y < 0.0f) {
-            bool reversed = movement->IsReversed();
-            const f32 x = reversed ? ahead.end.x : ahead.start.x;
-            const f32 y = reversed ? ahead.end.y : ahead.start.y;
-            const UnkActor* owner = self->owner;
-            const base::math::Vector3 position = PositionOf(owner);
-            if ((x - position.x) * (x - position.x) + (y - position.y) * (y - position.y) + (0.0f - position.z) * (0.0f - position.z) < 10000.0f)
+            const UnkSclawkPoint_l67ca84 corner =
+                movement->IsReversed() ? UnkSclawkPoint_l67ca84(ahead.end) : UnkSclawkPoint_l67ca84(ahead.start);
+            const base::math::Vector3 position = PositionOf(self->owner);
+            if ((corner.x - position.x) * (corner.x - position.x) + (corner.y - position.y) * (corner.y - position.y) +
+                    (0.0f - position.z) * (0.0f - position.z) < 10000.0f)
                 return 1;
         }
     }
@@ -157,7 +165,8 @@ u32 fn_710067ca84(UnkSclawkAIComponent* self) {
         same = IsNear(normal.x, floor->normal.x, 0.1f) && IsNear(normal.y, floor->normal.y, 0.1f);
     }
     bool changed;
-    if (!same || (IsNear(g_unk_7101647780.x, floor->normal.x, 0.1f) && IsNear(g_unk_7101647780.y, floor->normal.y, 0.1f))) {
+    if (!same || (IsNear(g_unk_7101647780.x, floor->normal.x, 0.1f) &&
+                  IsNear(g_unk_7101647780.y, floor->normal.y, 0.1f))) {
         UnkVec2Result normal = fn_7100125e78(&seg);
         floor->normal.x = normal.x;
         floor->normal.y = normal.y;

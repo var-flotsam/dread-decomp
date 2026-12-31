@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // The CSamusFloorSlideMovementState::CParams unit: picks how the floor slide ends, 0 while it goes on. Sweeps the
 // slide's capsule ahead for a wall (2, or 1 when it is near) or a slope to stand on (4), checks whether there is
 // room to stand up past the slide's end (3), and otherwise ends it when the slide's distance has run out (1).
@@ -53,6 +54,10 @@ struct UnkCapsuleDims_l995c28 {
     f32 center_y;
     f32 half_height;
     f32 radius;
+
+    UnkCapsuleDims_l995c28() {}
+    UnkCapsuleDims_l995c28(const CVector2D& center, f32 half_height, f32 radius)
+        : center_x(center.x), center_y(center.y), half_height(half_height), radius(radius) {}
 };
 
 // A capsule collision shape (0xc0 bytes); slot 16 recomputes it after its dimensions change.
@@ -63,7 +68,7 @@ struct UnkSlideCapsule_l995c28 {
     u8 pad_0xb8[0x8];
 
     UnkSlideCapsule_l995c28() { fn_7100d5ff7c(this); }
-    explicit UnkSlideCapsule_l995c28(const UnkCapsuleDims_l995c28& dims) asm("fn_7100d5ffb4");
+    explicit UnkSlideCapsule_l995c28(const UnkCapsuleDims_l995c28& dims) { fn_7100d5ffb4(this, &dims); }
     ~UnkSlideCapsule_l995c28() { fn_7100d6006c(this); }
     void Update() { reinterpret_cast<void (*)(UnkSlideCapsule_l995c28*)>(vtable[16])(this); }
     void SetDims(const CVector2D& center, f32 half_height, f32 radius) {
@@ -163,14 +168,6 @@ struct UnkFloorSlide_l995c28 {
 };
 static_assert(__builtin_offsetof(UnkFloorSlide_l995c28, field_0x1d4) == 0x1d4, "layout");
 
-// The settings read here.
-struct UnkSlideSettings_l995c28 {
-    u8 pad_0x0[0x24];
-    f32 slide_length;        // 0x24
-    f32 slide_length_other;  // 0x28, in the player's other state
-    f32 ahead;               // 0x2c
-    f32 ahead_other;         // 0x30
-};
 
 // The game manager's bytes read here.
 struct UnkSlideGate_l995c28 {
@@ -195,10 +192,6 @@ struct UnkSlideGate_l995c28 {
 
 static inline const UnkSlideGate_l995c28* Gate() {
     return reinterpret_cast<const UnkSlideGate_l995c28*>(g_unk_7101d47310);
-}
-
-static inline const UnkSlideSettings_l995c28& Settings() {
-    return reinterpret_cast<const UnkSlideSettings_l995c28&>(g_tunable_samus_movement);
 }
 
 static inline bool IsPlayerInOtherState() {
@@ -233,16 +226,6 @@ static inline Vector3 Scaled(f32 scale, const Vector3& v) {
     return Vector3(scale * v.x, scale * v.y, scale * v.z);
 }
 
-static inline CVector3D ScaledC(f32 scale, const Vector3& v) {
-    return CVector3D{scale * v.x, scale * v.y, scale * v.z};
-}
-
-static inline void ScaleBy(CVector3D& v, f32 scale) {
-    v.x *= scale;
-    v.y *= scale;
-    v.z *= scale;
-}
-
 static inline Vector3 Forward(const base::math::Matrix44& xf) {
     return Vector3(xf.m[2], xf.m[6], xf.m[10]);
 }
@@ -268,6 +251,18 @@ static inline const Vec2* Delta(const CVector2D& delta) {
     return reinterpret_cast<const Vec2*>(&delta);
 }
 
+// Outside state 2 and without a track, neither the sweeps nor the check after them are made.
+enum UnkSweeps_l995c28 { kSweepsNone, kSweepsSkipped, kSweepsMade };
+
+static inline UnkSweeps_l995c28 SweepsFor(s32 state, const UnkTrackQuery& query) {
+    if (state != 2) {
+        if (!query.result)
+            return kSweepsNone;
+        return HasAction(query) ? kSweepsMade : kSweepsSkipped;
+    }
+    return !query.result || HasAction(query) ? kSweepsMade : kSweepsSkipped;
+}
+
 s32 fn_7100995c28(UnkFloorSlide_l992c0c* slide, s32) {
     UnkFloorSlide_l995c28* self = reinterpret_cast<UnkFloorSlide_l995c28*>(slide);
     if (self->state != 1 && self->state != 2)
@@ -282,7 +277,8 @@ s32 fn_7100995c28(UnkFloorSlide_l992c0c* slide, s32) {
     fn_710117b08c(self->owner->animation, &query);
 
     s32 result = 0;
-    if (self->state != 2 ? query.result && HasAction(query) : !query.result || HasAction(query)) {
+    UnkSweeps_l995c28 sweeps = SweepsFor(self->state, query);
+    if (sweeps == kSweepsMade) {
         if (fn_7100f0e228(reinterpret_cast<char*>(g_unk_7101d47310->field_0x38)) || Gate()->field_0x13c)
             return 1;
         UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
@@ -361,20 +357,23 @@ s32 fn_7100995c28(UnkFloorSlide_l992c0c* slide, s32) {
             }
         }
     }
-    if (result != 0 || query.result)
+    if (sweeps != kSweepsNone && (result != 0 || query.result))
         return result;
 
     if (self->field_0x1c4 && has_morph_ball && self->field_0x1b4 >= 0.0f) {
         f32 facing = self->owner->xform.GetMatrix().m[2];
-        f32 ahead = IsPlayerInOtherState() ? Settings().ahead_other : Settings().ahead;
-        f32 slid = IsPlayerInOtherState() ? Settings().slide_length_other - self->field_0x1d0 - self->field_0x1d4
-                                          : Settings().slide_length - self->field_0x1c8 - self->field_0x1cc;
+        const UnkSamusSettings& tunable = g_tunable_samus_movement;
+        f32 ahead = IsPlayerInOtherState() ? tunable.fFloorSlideSpeedBoosterMinTunnelDistanceToExit
+                                           : tunable.fFloorSlideMinTunnelDistanceToExit;
+        f32 slid = IsPlayerInOtherState()
+                       ? tunable.field_0x28 - self->field_0x1d0 - self->field_0x1d4
+                       : tunable.field_0x24 - self->field_0x1c8 - self->field_0x1cc;
         if (self->field_0x1b4 >= 0.0f)
             slid -= 50.0f;
-        f32 half_height = self->height * 0.5f;
         f32 left = self->distance - slid;
         Vector3 back = Vector3(1.0f, 0.0f, 0.0f) * left * Sign(facing);
-        UnkSlideCapsule_l995c28 capsule(UnkCapsuleDims_l995c28{0.0f, 0.0f, half_height, self->radius});
+        UnkSlideCapsule_l995c28 capsule(
+            UnkCapsuleDims_l995c28(CVector2D{0.0f, 0.0f}, self->height * 0.5f, self->radius));
         fn_7100d60184(&capsule, 0.999f);
         UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
         u32 mask = self->movement->mask;

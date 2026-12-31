@@ -10,6 +10,7 @@
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
+#include "game/UnkXParasiteAI.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -40,26 +41,9 @@ struct UnkXParasiteBody_l6e9aa8 {
 static_assert(__builtin_offsetof(UnkXParasiteBody_l6e9aa8, field_0x228) == 0x228, "layout");
 static_assert(__builtin_offsetof(UnkXParasiteBody_l6e9aa8, moved) == 0x3b0, "layout");
 
-// The X parasite AI component, as far as this source reaches.
-struct UnkXParasiteAI_l6e9aa8 {
-    u8 pad_0x0[0x30];
-    UnkXParasiteBody_l6e9aa8* owner;  // 0x30
-    u8 pad_0x38[0x146e4 - 0x38];
-    s32 field_0x146e4;
-    u8 pad_0x146e8[8];
-    base::math::Vector3 field_0x146f0;
-    f32 timer;  // 0x146fc
-    u8 pad_0x14700[0xc];
-    f32 field_0x1470c;
-    u8 pad_0x14710[4];
-    base::math::Vector3 point;  // 0x14714: where the prey is pulled from; zero when spent
-    bool field_0x14720;
-    u8 pad_0x14721[0x14790 - 0x14721];
-    WeakHandle* grabbed;  // 0x14790
-    WeakHandle* prey;     // 0x14798
-};
-static_assert(__builtin_offsetof(UnkXParasiteAI_l6e9aa8, timer) == 0x146fc, "layout");
-static_assert(__builtin_offsetof(UnkXParasiteAI_l6e9aa8, grabbed) == 0x14790, "layout");
+
+// The word at +0x146fc is a time here.
+static inline f32& Timer(UnkXParasiteAI* self) { return reinterpret_cast<f32&>(self->field_0x146fc); }
 
 static inline UnkXParasiteBody_l6e9aa8* Body(const WeakHandle* handle) {
     return reinterpret_cast<UnkXParasiteBody_l6e9aa8*>(handle->target);
@@ -108,10 +92,12 @@ static inline f32 DistanceSquared(const base::math::Vector3& a, const base::math
 }
 
 // Starts the state in which the prey is held at `point`.
-static inline void Hold(UnkXParasiteAI_l6e9aa8* self, const base::math::Vector3& point) {
+static inline void Hold(UnkXParasiteAI* self, const base::math::Vector3& point) {
     self->field_0x146e4 = 4;
-    self->point = point;
-    self->timer = 0.0f;
+    self->field_0x14714 = point.x;
+    self->field_0x14718 = point.y;
+    self->field_0x1471c = point.z;
+    Timer(self) = 0.0f;
     self->field_0x1470c = 0.7f;
 }
 
@@ -125,24 +111,26 @@ static inline const CStrId& AttachmentName(char* model) {
     return *reinterpret_cast<const CStrId*>(fn_710110f224(model));
 }
 
-void fn_71006e9aa8(UnkXParasiteAI_l6e9aa8* self) {
-    if (!IsAlive(self->prey))
+// CLEANUP(steering): barrier: keeps two float stores apart that the compiler would pair
+void fn_71006e9aa8(UnkXParasiteAI* self) {
+    if (!IsAlive(self->field_0x14798))
         return;
-    UnkXParasiteBody_l6e9aa8* prey = Body(self->prey);
-    f32 blend = Clamp(self->timer / 0.2f, 0.0f, 1.0f);
+    UnkXParasiteBody_l6e9aa8* prey = Body(self->field_0x14798);
+    f32 blend = Clamp(Timer(self) / 0.2f, 0.0f, 1.0f);
 
-    if (self->field_0x14720 && IsAlive(self->grabbed)) {
-        if (IsNonZero(self->point))
-            SetPosition(prey, Lerp(self->point, Body(self->grabbed)->transform.GetTranslation(), blend));
-        if (IsZero(self->point) && Body(self->grabbed)->field_0x1b2) {
-            const Transform& held = Body(self->prey)->transform;
+    if (self->field_0x14720 && IsAlive(self->link)) {
+        const base::math::Vector3& pull = reinterpret_cast<base::math::Vector3&>(self->field_0x14714);
+        if (IsNonZero(pull))
+            SetPosition(prey, Lerp(pull, Body(self->link)->transform.GetTranslation(), blend));
+        if (IsZero(pull) && Body(self->link)->field_0x1b2) {
+            const Transform& held = Body(self->field_0x14798)->transform;
             base::math::Vector3 pos(held.m[0][3], held.m[1][3], held.m[2][3]);
-            if (DistanceSquared(pos, Body(self->grabbed)->transform.GetTranslation()) <= 62500.0f)
+            if (DistanceSquared(pos, Body(self->link)->transform.GetTranslation()) <= 62500.0f)
                 Hold(self, pos);
         }
     }
 
-    UnkXParasiteBody_l6e9aa8* body = Body(self->prey);
+    UnkXParasiteBody_l6e9aa8* body = Body(self->field_0x14798);
     base::math::Vector3 pos = body->transform.GetTranslation();
     if (char* model = body->field_0x240) {
         UnkEntity* entity = body->field_0x228;
@@ -164,16 +152,18 @@ void fn_71006e9aa8(UnkXParasiteAI_l6e9aa8* self) {
                 f32 z = attachment.m[11];
                 // The attachment's offset turned by its rotation.
                 base::math::Vector3 offset = TransformPointByMatrixWithPerspectiveDivide(
-                    reinterpret_cast<const UnkMat4f*>(AddressOf(CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(&attachment)))),
+                    reinterpret_cast<const UnkMat4f*>(AddressOf(
+                        CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(&attachment)))),
                     reinterpret_cast<const base::math::Vector3*>(fn_710110f230(model)));
                 pos = base::math::Vector3(x + offset.x, y + offset.y, z + offset.z);
             }
         }
     }
 
-    UnkXParasiteBody_l6e9aa8* owner = self->owner;
+    UnkXParasiteBody_l6e9aa8* owner = reinterpret_cast<UnkXParasiteBody_l6e9aa8*>(self->owner);
     SetPosition(owner, Lerp(owner->transform.GetTranslation(), pos, blend));
-    self->field_0x146f0.x = 0.0f;
-    self->field_0x146f0.y = 0.0f;
-    self->field_0x146f0.z = 0.0f;
+    // Counts as one instruction when the compiler decides whether two neighbour stores may be paired; emits none.
+    asm("");
+    self->field_0x146f0 = 0;
+    self->field_0x146f8 = 0;
 }
