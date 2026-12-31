@@ -1,0 +1,320 @@
+# Navigation mesh
+
+What a navigation mesh holds, where it comes from, what changes it while playing, and how a way is found on it, from
+the code of 2.1.0. The marks (**proven**, **default**, **unresolved**) are defined in [`README.md`](README.md). Lengths
+are game units. Numbers such as "365" are `src/game/UnkTU365/` with `UnkTU365_` left out of the file names; "L02a" is
+`src/lifted/lifted_02a.cpp`; "NM" is `src/game/navmesh/`; "STAGE" is `src/game/CNavMeshItemStage/CNavMeshItemStage_`;
+"ITEM" is `src/game/CNavMeshItemComponent/CNavMeshItemComponent_`. The **mover** is whoever asks for a way.
+
+Enemies have two kinds of path, and each row says which it means: the **search** goes from a start to a goal, the
+**walk** follows the sides under an enemy without a goal. This page has the search. The walk, following a path, and the
+list of what a room needs for its enemies to move come as a second part.
+
+Code that isn't proved, so what rests on it is unresolved: `fn_71009bfda8` (changes a stage) is in `src/` but not
+matching; the drafts in the generator are listed under "The generator".
+
+## In short
+
+- **The game can build a room's mesh itself.** Its generator is in the shipped code, and script functions start it. It
+  makes the mesh from the level collider in use, the breakable tiles and the navigation items. **It saves nothing.**
+- **A generated mesh isn't all that a loaded one is.** After a generation the search is given no links made beforehand,
+  and most unbroken tiles count as open until their next change. See "What is missing after a generation".
+- **Three things hang or break the generator:** open outlines in the level collider that don't join up into a closed one
+  (it never ends), no level collider in use, and no current player.
+- **A generation empties the list of door links, which every search reads without a test** of its length. See "What is
+  missing after a generation".
+- **A navigation item's stage closes cells.** A stage lists the space that the object fills, not the space it frees.
+- **A search that starts in no open cell can answer "found"** with a straight line to the goal, through walls. Callers
+  learn only yes or no.
+
+## Building a mesh
+
+The functions are in the unit of the script table that is registered as `Game` (`fn_7101076ed0`,
+`src/lifted/lifted_107.cpp`), and their names are the game's own strings (`data/functions/`). The table's contents
+aren't in the repository, so that each is an entry of it, as `Game.GenerateNavMesh()`, is **unresolved**. All ignore
+their arguments and return nothing. All but the empty ones do nothing without a scenario. **Proven**
+(`src/lifted/lifted_109.cpp`, `src/lifted/lifted_0e0.cpp`):
+
+| Script function | What it runs | Function |
+|---|---|---|
+| `GenerateNavMesh` | the whole generator, on the scenario's mesh | `fn_7101093d30` |
+| `GenerateNavMeshAndSave` | the same; nothing is saved | `fn_7101093e70` |
+| `GenerateNavMeshZones` | step 9 below | `fn_7101093e30` |
+| `GenerateNavMeshLogicShapesValidPoints` | step 13 | `fn_7101093d60` |
+| `GenerateNavMeshDynamicSmartLinkRules` | step 14 | `fn_7101093d90` |
+| `GenerateNavMeshLogicShapesEdges` | step 10 | `fn_7101093dc0` |
+| `GenerateEnemiesNavMeshDataAndSave` | steps 13, 14 and 10, in that order; nothing is saved | `fn_7101093df0` |
+| `SaveNavMesh`, `GenerateAllNavMesh` | nothing: they are empty | `fn_7101093e60`, `fn_7101093ea0` |
+
+| What | Mark | Function, file |
+|---|---|---|
+| The old mesh is emptied first: cells, corners, lists of shapes, links, items | proven | `fn_7100297cd8`, 365 `Generate_l297cd8.cpp`; `fn_7100274df0`, NM `CNavMesh/CNavMesh_Clear_l274df0.cpp` |
+| Then `CurrentScenario.OnGenerateNavMesh` is called, once, without arguments, by the whole generator only. Of the room only the player's z has been read by then, so a script can still change the rest: the level collider in use, tiles, items, spawn points, shapes. If it is missing or fails, the generation goes on | proven | `fn_7100297cd8`; `fn_71010c0bb0`, 2677 `Script_ovb0187.cpp`; `fn_71010c0d80`, `src/base/UnkLuaCall_b52.cpp` |
+| A script function that adds a cell, a side or a link by hand: none found among the names of the script functions | unresolved | search of the `lua_bind::` names in `data/functions/` |
+| It needs a **current player**: it reads the player's z without a test | proven | `fn_7100297cd8`; `fn_7100dec788`, `src/lifted/lifted_0de.cpp` |
+| It needs a **level collider in use** (`.bmscd`): it reads it without a test, and takes no other. The setup of the sub-area chooses it, see [`rooms.md`](rooms.md) | proven | `fn_71002896f0`, 365 `BuildInitialCollider_l2896f0.cpp`; `fn_71011a2fd0`, `src/game/CScenario/CScenario_SetActiveCollider_l1a2fd0.cpp` |
+| It gives up, and leaves the mesh **empty**, when a part isn't convex, after the cutting (step 5) or the joining (step 7). Nothing tells the script | proven | `fn_7100297cd8`, which calls `fn_7100289344` (365 `TurnsOneWay_l289344.cpp`) after the joining; `fn_7100298590`, 365 `CutOutlines_l298590.cpp` |
+| The generator's byte +0x40, which all these functions set to 0, and +0x4c, 1 while it runs: no code that reads either was found, so nothing is known to change with them, and a second call isn't held back | unresolved | search of the offsets in unit 365, its drafts and `src/lifted/` |
+| Loading a room doesn't start the generator: no caller but the script functions was found | unresolved | search of `src/`, `drafts/` and the slot table for `fn_7100297cd8` and `fn_7100e02688` |
+| Nothing found writes a `.bmsnav` | unresolved | search for the extension |
+
+**When to call it.** A load reads, in order: script, `.bmscd`, environment, `.bmsnav`, `.brfld` (the actors), sub-areas.
+Then the player is put at the start, the sub-area there is made the current one, and `Scenario.InitScenario` is called
+(**proven**: `fn_7100df0544`, 2553 `LoadScenario_ldf0544.cpp`). Later the scenario starts, which looks up tiles and
+items again, and `Scenario.OnLoadScenarioFinished` follows (**proven**: `fn_7100e0203c`, 2553 `FinishLoad_le0203c.cpp`;
+`fn_71011a4050`, `src/game/CScenario.cpp`). So a generation in `InitScenario` has what it reads, and the start then
+mends the closed tiles and the tables of forbidden sides in the next table. That is read from the order of the calls; it
+hasn't been tried in the game.
+
+### What is missing after a generation
+
+The rows on closed tiles and on the items' stages come from step 14, so they also hold after
+`GenerateNavMeshDynamicSmartLinkRules` or `GenerateEnemiesNavMeshDataAndSave` alone.
+
+| What | Mark | Function, file |
+|---|---|---|
+| **Links made beforehand.** The manager copies them from the mesh before the generator has made them, and isn't told again. So the search finds none, until an item's stage adds its own. Links worked out during the search aren't touched, see "Links" | proven | `fn_7100297cd8`; `fn_7100ebf67c`, 2568 `SetMesh_lebf67c.cpp`; `fn_7100286c8c`, `src/game/UnkNavQuery.cpp` |
+| **The list of door links, one entry per cell.** The file's reader makes it; a generation empties it, and nothing was found that makes it again. The search reads it for every cell without a test. So on a generated mesh **a search can read memory that is freed or isn't its own**, unless a door link was added since in a cell with a high enough number. It hasn't been tried in the game | the reading and the emptying: proven; that nothing makes it again: unresolved, search for +0x3b0 and `fn_71002797bc` | `fn_7100283204`, 356 `Expand_l283204.cpp`; `fn_7100274df0`, NM `CNavMesh/CNavMesh_Clear_l274df0.cpp`; `fn_710027563c`, NM `CNavMesh.cpp`; `fn_710027e02c`, NM `CNavMesh/CNavMesh_Misc_ovb0018.cpp` |
+| **Fixed links** (`sNavMeshSmartLinksGroup`). A generation empties their table, and nothing was found that fills it again | the emptying: proven; the rest: unresolved, search for +0x338 | `fn_7100274df0` |
+| **Closed tiles.** For its links the generator opens the cells of all tiles but types 5, 6 and 9 (`POWERBOMB`, `SCREWATTACK`, `SPEEDBOOST`), and closes those. It doesn't put this back: it lasts until the tile's next event, or the scenario's start | proven | `fn_710029a3c0`, 365 `RebuildRecords_l29a3c0.cpp`; `fn_71002b3828`, `src/game_s2/fn_71002b3828.cpp` |
+| **Tables of forbidden sides** that items ask for (`tForbiddenEdgesSpawnPoints`): the items start while the manager knows no spawn point, so none is made. The scenario's start makes them | proven | `fn_71009c1180`, ITEM `Containers_ovb0100.cpp`; `fn_7100ec1278`, 2568 `Nav_ovb0241.cpp` |
+| **The items' stages.** Each item is left without a current stage | that it is asked for: proven; the change itself: unresolved | `fn_710029a3c0`; `fn_71009bfda8`, `src/game/CNavMeshItemComponent/fn_71009bfda8.cpp` |
+| Whether enemies drop the paths they hold. The mesh's listeners at +0x10 are told at the end; who they are wasn't found | unresolved | `fn_710027a314`, `src/lifted/lifted_027.cpp` |
+
+## Types
+
+| Type | What it is | Mark | Function, file |
+|---|---|---|---|
+| mesh, `navmesh::CNavMesh` (0x428) | cells +0x290, corners +0x2b8, links by name and cell +0x360, links of the items' stages +0x388, zones +0x3d8, search tree +0x400. It lies in the scenario at +0x3f8 | proven | `fn_71002747f8`, NM `CNavMesh/CNavMesh_Misc_ovb0018.cpp`; `fn_710119fe50`, `src/game/CScenario/CScenario_Construct_l19fe50.cpp` |
+| cell (0x70) | a polygon: number +0x0, corners +0x8, sides +0x30, **open** +0x60, zone +0x68 | proven | `fn_71002af630`, L02a; `fn_71002b0880`, `src/game/UnkNavMeshCellLoad.cpp` |
+| side (0x38) | from one corner to the next: number +0x0, the cell behind it +0x2 (0xffff: none), that cell's side +0x4 (0xff: none), length +0x8, direction along it +0xc | proven | `fn_71002afa48`, `src/game/UnkNavMeshCellLoad.cpp` |
+| corner | x and y; no height | proven | `fn_710027a410`, NM `CNavMesh/`; `fn_71002b0880` |
+| zone (0x208) | cells that open and close together: name +0x8, holds +0x18, cells +0xc8, links to other zones +0xf0, actors +0x124, kinds of item +0x1e8, tile group +0x1ec, tile +0x1ee | proven | `fn_71002b2f68`, NM `UnkNavMeshItem.cpp`; `fn_71002b3828` |
+| item, `CNavMeshItemComponent` | a component of an actor, with stages; each stage has a list of zones | proven | `fn_71009bf928`, ITEM `b36.cpp`; `fn_71009c5d6c`, STAGE `Enter_l9c5d6c.cpp` |
+| link | joins two cells, each end on a side or in the cell, with an action | proven | `fn_71002b63a0`, 376 `CanUseLink_l2b63a0.cpp` |
+| link group, `navmesh::CDynamicSmartLinkGroup` | `vLinkResources` +0x60, `bGenerateInNavMesh` +0x88 | proven | `src/reflection/navmesh_CDynamicSmartLinkGroup.cpp` |
+| link rules, `navmesh::CDynamicSmartLinkRules` | a list of `CFixedDynamicSmartLinkRule` | proven | `fn_710026ce78`, NM `CDynamicSmartLinkRules/CDynamicSmartLinkRules_Load_l26ce78.cpp` |
+| generator (0x50) | polygons +0x10 | proven | `fn_71002894e8`, `src/lifted/lifted_028.cpp`; `fn_7100297cd8` |
+| manager (0x62ec8) | one for the game, made when first asked for: the mesh in use +0x0, one search +0x8, the test between zones +0x5ddf8, per spawn point its forbidden sides and links +0x62e30 | proven | `fn_7100ebf278`, 2568 `UnkNavMeshManager.cpp` |
+| path of a search, `navmesh::SNavMeshPath` | points with their cells and links | proven | `fn_7100281a24`, 356 `BuildPath_l281a24.cpp` |
+
+## The files
+
+| What | Mark | Function, file |
+|---|---|---|
+| `<scenario>.bmsnav` is read into the new scenario's empty mesh, when the load asks for navigation | proven | `fn_7100df0544`; `fn_71011a21ec`, `src/lifted/lifted_11a.cpp` |
+| The reader gives no answer. The mesh goes to the manager in any case, so after such a load there is always a mesh, if perhaps one without cells | proven | `fn_71011a21ec` |
+| A file that can't be opened leaves the mesh as it was: empty, without cells | proven | `fn_710027563c`, NM `CNavMesh.cpp` |
+| The file, after 8 bytes that are skipped, in this order: corners; cells; the search tree, only if there are both; by name, lists of corners of navigable shapes; by name, forbidden sides as pairs of cell and side; by name, fixed links by cell (`sNavMeshSmartLinksGroup`); by spawn point and rules file, links made beforehand by cell; by item and stage, the links that the stage adds; zones, with their cells; the ways between zones | proven; what a list is for is read from its users | `fn_710027563c`; `fn_71002b3524`, 372 `Keys_ovb0246.cpp`; users: `fn_71010fab58`, 2702 `RequestPath_l0fab58.cpp`; `fn_71002a18ac`, 365 `Collect_l2a18ac.cpp`; `fn_7100ebf67c`; `fn_7100286798`; `fn_71009c5d6c` |
+| **A shipped mesh therefore brings its links.** A generated one makes those by rules anew, but the search isn't given them, see "What is missing after a generation" | proven | `fn_710027563c`; `fn_7100ebf67c` |
+| A cell in the file: a number of corners, the corners, a number of sides, and for each its number, the cell behind and that cell's side. Lengths and directions are worked out, and every cell starts open | proven | `fn_71002b0880` |
+| `.bmslgroup` is a link group. Each `sLinkResource` with ".bmslink" in its path is loaded; the others are passed over | proven | `fn_7100265e24`, NM `CDynamicSmartLinkGroup/CDynamicSmartLinkGroup_Load_l265e24.cpp` |
+| `.bmslink`: 8 bytes that are skipped, a byte, the kinds of cell that count (`Tunnel`, `Water`, `All`), a number, and for each rule its name, its class and its values. A rule of an unknown class is passed over but its values aren't, so the rest is misread | proven; what the byte does: unresolved | `fn_710026ce78`; `fn_710026d2e4`, `CDynamicSmartLinkRules_Kinds_ovb0137.cpp` beside it |
+
+## Cells and sides
+
+These rows read the finished mesh, so they hold for a file and for the generator alike.
+
+| What | Mark | Function, file |
+|---|---|---|
+| **The cell under a point** is the first one found that contains it. If that one isn't open for the mover the answer is "none", even if another cell lies there too. There is no tolerance | proven | `fn_710027a41c`, NM `CNavMesh/fn_710027a41c.cpp`; `fn_710027a5f0`, `CNavMesh_PointInCell_l27a5f0.cpp` beside it |
+| **Through a side** a mover gets if there is a cell behind it that is open for it. The cell it stands in isn't tested | proven | `fn_71002afcd8`, 367 `CanCrossEdge_l2afcd8.cpp` |
+| **The opening** must be as long as the mover's whole size there. A level or upright side counts with the crossable sides in line with it; a slanted one with the room that two lines along it find. A mover with no size fits everywhere | proven | `fn_710027c7c4`, `src/lifted/lifted_027.cpp`; `fn_710027d34c`, NM `CNavMesh/CNavMesh_MeasureOpening_l27d34c.cpp` |
+| **A zone's kind** is made as nothing or `Tunnel`, from a file and by the generator alike. No code was found that marks one `Water`; then `Water` in `sNavMeshEnvironmentTypes` does nothing, and a swarm that wants water finds no way unless its caller allows either side | how it is made: proven; the rest: unresolved, by search | `fn_71002b2f68`, NM `UnkNavMeshItem.cpp`; `fn_710027563c`; `fn_710029e710` |
+| The sides in line are found once, at the end of reading a file | proven | `fn_710027563c`; `fn_7100279fac` |
+| On a **generated** mesh nothing was found that does this. If nothing else does, an opening made of several sides is measured one side at a time | unresolved | search for users of `fn_7100279fac`; `fn_71002afa48` clears them |
+
+**What closes a cell or a side, and who gets through all the same.** The flags belong to the mover. For an enemy they
+are the class's +0x160: 0, but 0xe is added for an E.M.M.I. (**proven**: `fn_7100413084`,
+`src/game/CCharClassAIComponent/CCharClassAIComponent_Ctor_l413084.cpp`; `fn_710051eaa0`, `src/game/`
+`CCharClassEmmyAIComponent/CCharClassEmmyAIComponent_Ctor_b55.cpp`). Another class that sets them wasn't found
+(**unresolved**, search of the offset).
+
+| Owner | Where | Set by | Gets through | Mark | Function, file |
+|---|---|---|---|---|---|
+| the mesh's border | side +0x2 is 0xffff, or +0x4 is 0xff | the file or the generator | nobody | proven | `fn_71002afcd8` |
+| the cell's own flag | cell +0x60 is 0 | its zone, when the first hold comes and when the last one goes | flag 0x1: always. The others: the next rows | proven | `fn_71002af6fc`, 367 `IsRegionBlocked_l2af6fc.cpp`; `fn_71002b3aa0`, 372 `Keys_ovb0246.cpp` |
+| an item's stage | a hold with the actor's name | going on and off | as the next rows | proven | `fn_71009c5d6c`; `fn_71009c6220`, STAGE `Leave_l9c6220.cpp` |
+| a breakable tile | a hold named `BreakableTile` | there unless the tile is in state 2 | 0x2: `POWERBEAM`, 0x4: `WEIGHT`, 0x8: `BOMB`; for the others no flag was found | proven | `fn_71002b3828`; `fn_71002b44fc`, `src/lifted/lifted_02b.cpp`; `fn_71002af6fc` |
+| a door | no hold of its own: its item's stage closes the cells | the door, see "What changes the mesh" | 0x10: if any door of the zone passes `fn_71008d0db4`, which among other things refuses one with a shield left | proven; the names of its other tests: unresolved | `fn_71002af6fc`; `fn_71008d0db4`, `src/lifted/lifted_08d.cpp` |
+| a kind of item or tile that the class avoids | the zone's +0x1e8 and tile | `sForbiddenNavigateOver...` and `...Inside...LogicTypeFlags`, see below | nobody. It counts in open cells too | proven | `fn_71002b106c`, 368 `fn_71002b106c.cpp` |
+| a forbidden side | a count per side, kept for one spawn point | stages, triggers, central units, E.M.M.I.s | everyone whose spawn point is another; **and, from cell to cell, most searches**, see "Finding a way" | proven | `fn_71002882d0`, `src/flag_id/fn_71002885e8.cpp`; `fn_71002847a4`, 356 `CanStep_l2847a4.cpp` |
+
+**The two fields of kinds** take names joined by "|": `StaticItems`, `DynamicItems`, `DestructibleItems`,
+`BreakableTilesPowerBeam` and the other tiles, `All` (`fn_710041545c`, `UnkStrIdKindSetters_b43.cpp` in
+`src/game/CCharClassAIComponent/`). "Inside" is for the cell itself, "Over" for the one behind the side. By default
+"Over" is empty and "Inside" is `DynamicItems` (**default**, of the class description: `fn_7100408c20`,
+`src/game/CCharClassAIComponent/fn_7100408c20.cpp`; the constructor `fn_7100413084` leaves it empty). Three oddities,
+all **proven** by `fn_71002b106c` and `fn_71002b1270` (368 `MatchKind_l2b1270.cpp`): `StaticItems` in "Inside" avoids
+the **dynamic** items, so static ones can only be avoided with "Over"; a tile name in "Over" is compared with the names
+in "Inside", so it must stand in both; and of several tile names only one is compared, the first in the order
+`PowerBeam`, `Bomb`, `Missile`, `SuperMissile`, `PowerBomb`, `ScrewAttack`, `Weight`, `BabyHatchling`, `SpeedBooster`.
+
+## The generator
+
+The steps of `fn_7100297cd8` in order. In drafts, so named here and no more: `fn_710028ad84`, `fn_710028b724`,
+`fn_710028f954`, `fn_7100290b20`, `fn_71002919d4`, `fn_7100293e30`, `fn_710029be90`, `fn_710029ccec`, `fn_71002a7dcc`.
+
+| # | Step | Mark | Function, file (365) |
+|---|---|---|---|
+| 1 | empty the mesh, call the script | proven | `fn_7100297cd8` |
+| 2 | **Outlines** of the level collider in use, if its shape is a polygon collection; else there are none. Its kinds and its switch aren't looked at. Corners are snapped to a grid, and one within 1.0 of the last is dropped; beside the navigable shapes of some classes, edges get a corner every 100 units. An open outline is joined to others that start within 1.0 of its end; **if they don't close it, the loop never ends**, also for a single one whose own ends meet | proven; the grid's step and which classes: unresolved | `fn_71002896f0`; `fn_7100289fdc`, `SnapOutline_l289fdc.cpp` |
+| 3 | **Tiles and items** cut up the space | that it is cut: proven; which tiles and items are taken here, and their outlines: unresolved | `fn_7100294e9c`, `MergeItems_l294e9c.cpp`; draft `fn_71002919d4` |
+| 4 | the space is split into regions, an outline with what lies inside it, and the regions are cut | the regions: proven; where they are cut: unresolved | `fn_7100295d28`, `SplitRegions_l295d28.cpp`; `fn_710029668c`, `JoinPoints_l29668c.cpp`; draft `fn_710028b724` |
+| 5 | each region is cut until every part is convex. No part is too small: the limit is given as -1 | proven | `fn_7100297250`, `Containers_ovb0229.cpp`; `fn_7100298590`, `CutOutlines_l298590.cpp` |
+| 6 | **neighbours:** two parts are joined where a side of each has both ends within 1.0 of the other's. A long side against two short ones doesn't join | proven | `fn_7100298968`, `src/game/UnkTU365/fn_7100298968.cpp` |
+| 7 | parts that share a side become one, the longest side first, while the result stays convex | proven | `fn_7100298e08`, `JoinPolygons_l298e08.cpp` |
+| 8 | **cells:** one for each part, one side for each edge. No size of a mover is used in the proven steps, so one mesh serves all enemies | proven for the filling; for the drafts: unresolved | `fn_710029958c`, `FillMesh_l29958c.cpp` |
+| 9 | **zones:** cells of one tile or one item's stages are grouped, the rest become `Zone_000` and so on, and zones side by side are linked. A narrow zone is marked `Tunnel` | proven; which cells a stage gets: unresolved | `fn_710029e710`, `BuildZones_l29e710.cpp`; drafts `fn_710029ccec`, `fn_710029be90` |
+| 10 | **named sides:** those with an end in, or within 1.0 of, a shape, under the shape's name. The shapes are those of central units, of a trigger's `CForbiddenEdgesLogicAction` (`wpLogicShape`), and any with `bWantsToGenerateNavMeshEdges` (false, **default**) | proven, but for the test of a point in a polygon (draft `fn_7100116de0`) | `fn_71002a18ac`, `Collect_l2a18ac.cpp`; `fn_71002a1bbc`, `KeyList_l2a1bbc.cpp` |
+| 11 | the names of the spawn points that will have links, see "Links" | proven | `fn_710029b5dc`, `ListLinkRules_l29b5dc.cpp` |
+| 12 | tiles and items are looked up, the manager gets the mesh, central units forbid their sides again | proven | `fn_710027a24c`, NM `CNavMesh/CNavMesh_Misc_ovb0018.cpp`; `fn_7100ebf67c`; `fn_7100771064`, 1176 `Reapply_l771064.cpp` |
+| 13 | **corners of navigable shapes:** those in, or within 1.0 of, the `wpNavigableShape` of a spawn point | proven, as step 10 | `fn_7100299ec4`, `SpawnVertexLists_l299ec4.cpp` |
+| 14 | **links by rules**, for the whole mesh, then once more for each stage of each item but `_default`, in the cells within 1000 units each way of its actor (in all, if there are none) | proven | `fn_710029a3c0`; `fn_71002a0d14`, `BuildSmartLinks_l2a0d14.cpp` |
+
+## What changes the mesh while playing
+
+No code was found that changes the shape of a finished mesh: cells open and close, sides are forbidden, links come and
+go (**unresolved**: search of the functions on this page).
+
+**Items.** An actor with a `CNavMeshItemComponent` or one of its three kinds has named stages:
+
+| What | Mark | Function, file |
+|---|---|---|
+| Every item has the stage `_default`. It is on from the item's start to its stop, beside the current stage. `AddDefaultCollider` gives it colliders | proven | `fn_71009bf928`; `fn_71009c1180`; `fn_71009c28b8`, `src/game/CNavMeshItemComponent/fn_71009c2d74.cpp` |
+| Scripts make more with `CreateStage(name)` and `AddStageCollider(stage, collider)`. The mesh knows a stage by the actor's name and its number, so **the order and the number of stages must stay the same** as when the mesh was made | proven | `fn_71002b3828`; `fn_71009c1130`, `src/lifted/lifted_09c.cpp` |
+| **Going on:** its zones are held closed under the actor's name; its links are added, if the mesh knows as many stages as the item has; and, but for `_default`, each way into its cells from a neighbour is forbidden for the spawn points in `tForbiddenEdgesSpawnPoints`. Before the item has started nothing happens. Going off undoes the same | proven | `fn_71009c5d6c`; `fn_71009c6220` |
+| **At the start** the stage is the one stored by `OverrideInitialStage`, else `sInitialStage` ("", default), else none beside `_default` | proven | `fn_71009bfae8`, ITEM `Init_l9bfae8.cpp` |
+| `ChangeStage` and `SetStage` do the same: a name that is on already changes nothing, an unknown one gives no stage. They aren't kept over a load; **`OverrideInitialStage` is, but changes nothing now** | proven, but for the change itself (`fn_71009bfda8`) | `fn_71009c2c2c`, ITEM `Containers_ovb0100.cpp`; `fn_71009c2d74`, `fn_71009c2d74.cpp` beside it; `fn_71009c0fc8`, ITEM `b49.cpp` |
+| **The blackboard** keeps `InitialStage` with the actor's name. It also keeps `NAVMESH_OCCLUDERS`, the colliders of the stages that are on; the readers found are the minimap and the map's menu, so this is for the map | proven; that nothing else reads it: unresolved, by search | `fn_71009bffdc`, ITEM `StoreNavState_l9bffdc.cpp`; `fn_7100ea40b4`, 2566 `DrawOccluders_lea40b4.cpp` |
+| **Animation** kind: changes no stage by itself; it stores the colliders for the map again when its animation starts or stops | proven | `fn_71009b7ba8`, `src/game/CAnimationNavMeshItemComponent/CAnimationNavMeshItemComponent_Item_ovb0110.cpp`; `fn_71009b7b84`, `src/lifted/lifted_09b.cpp` |
+| **Logic path** kind: a stage's colliders are moved by the way from the path's first point to its last | proven for the offset; its use: unresolved (drafts) | `fn_71009bd560`, `src/game/CLogicPathNavMeshItemStage/` |
+| **Trigger** kind: a stage starts with one entry with an empty name; what reads it, and as which collider: unresolved | proven | `fn_71009c734c`, 1485 `AddEmptyEntry_l9c734c.cpp` |
+| `CChangeStageNavMeshItemComponent` sits beside an item, and sets `sStage` or `sRemovedStage` by the setup of its sub-area, after each change of a setup and on `RefreshNavMeshState` | proven | `fn_71009b9ee8`, `src/lifted/lifted_09b.cpp`; `fn_71009b9f6c`, `src/game/CChangeStageNavMeshItemComponent/` |
+
+**The game's objects change the stage of their own item by name**, so an item on one needs stages with these names; an
+unknown name leaves it without one, and its cells open. **Proven**, with the name as a string or as its hash. The list
+isn't complete: others use names whose text wasn't found.
+
+| Object | Stages | Function, file |
+|---|---|---|
+| door | `opened`, `closed` | `fn_71008d2690`, 1376 `Door_ovb0251.cpp` |
+| door shield; power bomb block | `destroyed` | `fn_71008de5a8`, `src/game/CDoorShieldLifeComponent/`; `fn_71008e3a28`, `src/game/CPowerBombBlockLifeComponent/` |
+| sensor door | `opened`, `closed` | `fn_71007b877c`, `fn_71007b8adc`, `src/game/CSensorDoorComponent/` |
+| action switcher; beam box; pullable grapple point; steam jet | `initial`, `finished` | `fn_7100875ed0`, `src/game/CActionSwitcherComponent/`; `fn_71008a6730`, `src/game/CBeamBoxComponent/`; `fn_710082cf08`, `src/game/CPullableGrapplePointComponent/`; `fn_710089aa8c` and `fn_7100899cb8`, `src/game/CCharClassSteamJetComponent/` |
+| multiple lock-on block; platform driven by weight | `finished` | `fn_71008831d8`, `src/game/CMultiLockOnBlockComponent/`; `fn_7100953638`, `src/game/CWeightActivableMovablePlatformComponent/` |
+| demolition block | `finished`; and `initial` on the items of the objects that it switches on, `finished` on those it switches off, if they have that stage | `fn_71007b0948`, `src/game/CDemolitionBlockComponent/` |
+| liquid pool | `solid`, `liquid` | `fn_7100902624`, `src/game/CCharClassLiquidPoolComponent/` |
+| water pool, only if the item has the stage | `move`, `move2`, `move3` and so on | `fn_7100909538`, `src/game/CCharClassWaterPoolComponent/` |
+| water platform, deeper than 0, 100 and 200 units | `2m`, `3m`, `4m` | `fn_7100aa5e84`, `src/game/CWaterPlatformUsableComponent/` |
+
+**Forbidden sides:**
+
+| What | Mark | Function, file |
+|---|---|---|
+| A table belongs to one **spawn point**, by its name, and has a count for each side: forbidding adds one (up to 255), allowing takes one, and above 0 the side is forbidden. Only enemies from that spawn point heed it | proven | `fn_7100288634`, 364 `Acquire_l288634.cpp`; `fn_7100288320`, 364 `Release_l288320.cpp`; `fn_7100286798`, `src/game_lo/fn_7100286798.cpp` |
+| A table is made for the spawn points in an item's `tForbiddenEdgesSpawnPoints`, and for a central unit's `wpEmmySpawnPoint`; no other maker was found. The mesh must have a list of links for that spawn point | proven; "no other": unresolved, by search | `fn_7100ec1278`; `fn_71009c1180`; `fn_7100771064` |
+| `CForbiddenEdgesLogicAction` forbids or allows (`eState`) the sides of `wpLogicShape` for `wpSpawnPoint`. It **does nothing, without a word,** if that spawn point has no table, which it doesn't make, or the mesh has no sides under the shape's name | proven | `fn_7100a4f1f0`, `src/game/CForbiddenEdgesLogicAction/CForbiddenEdgesLogicAction_Apply_la4f1f0.cpp` |
+| Its `eNavMeshGroup` (`DEFAULT`, `EMMY`, `EMMY_PROTO`, `EMMY_CAVE`, `EMMY_MAGMA`): the action doesn't read it, and no code that does was found | the action: proven; the rest: unresolved | `fn_7100a4f1f0`; search for the enum and the field |
+| `wpNavigableShape` limits where the spawn point's links start and what its enemies' search along sides may use. Without it there are no links made beforehand | proven | `fn_71002a0d14`; `fn_71002847a4`, 356 `CanStep_l2847a4.cpp` |
+| An E.M.M.I. adds and takes away forbidden sides and links of its own by the shapes it and Samus stand in | proven | `fn_710054d16c`, 811 `Update_l54d16c.cpp` |
+
+## Links
+
+A link joins two places that no side joins, such as the two ends of a jump. The search takes them from four sources:
+
+| Source | When it counts | Mark | Function, file |
+|---|---|---|---|
+| a table of the mesh with the name in the class's `sNavMeshSmartLinksGroup` | always; it comes with the file | proven | `fn_710027563c`; `fn_7100283204`, 356 `Expand_l283204.cpp`; `fn_7100286798` |
+| links that a door makes between the corners of its two sides, for classes with `OneWayDoor` in `sNavMeshGlobalSmartLinkTypes` | when switched on; what does that: unresolved | proven | `fn_71008d8a8c`, 1376 `BuildNavLinks_l8d8a8c.cpp`; `fn_71002b5708`, `src/lifted/lifted_02b.cpp` |
+| **made beforehand** by rules, kept in the mesh for a spawn point | only if the group's `bGenerateInNavMesh` is true. The generator makes them either way | proven | `fn_71002842e4`, 356 `OpenLinks_l2842e4.cpp` |
+| **worked out by the same rules during the search**, and not kept | only if it is false, which is the default | proven | `fn_71002842e4`; `fn_7100267254`, `src/navmesh/CDynamicSmartLinkGroup_RulesCtor_b58.cpp` |
+
+The class names its group in `sDynamicSmartLinkRulesFile`; `sDynamicNavigationRulesFile` serves the walk instead. Both
+are empty by default (**proven**: `fn_7100286798`; `fn_7100413084`). **For a generated mesh `bGenerateInNavMesh` should
+therefore be false:** then nothing that the generation leaves out is needed for these links.
+
+| Rules | Mark | Function, file |
+|---|---|---|
+| A rule describes runs of sides by direction, length and kind (solid, open, a hole and so on), where the link starts and ends on them, and the action that carries the enemy over | proven | `fn_710026ebe8`, NM `CFixedDynamicSmartLinkRule/CFixedDynamicSmartLinkRule_Values_ovb0112.cpp`; `fn_71002707c0`, `..._WalkSides_l2707c0.cpp` beside it |
+| It gives a link only if **the enemy has the action** (during a search this is tested first), the cell's kind (tunnel, water) fits, the start side isn't forbidden, faces the right way and is in a cell whose own flag is open, whatever the mover may pass, the runs of sides fit, neither the start side nor a side that the rule records is of a kind that is avoided, and the end isn't forbidden | proven | `fn_710026f690`, the same file; `fn_710026f790`, `..._Connect_l26f790.cpp`; `fn_71002842e4` |
+| Joins a side to a side, a side to a cell, or a cell to a side | proven | `fn_710026f790` |
+| **"Both ways" means mirrored left to right.** The way back needs a rule of its own | proven | `fn_710026f690` |
+| Made beforehand only for a spawn point with a `wpNavigableShape`, with the rules of the class it makes, under the spawn point's name. Of several `.bmslink` in the group the generator uses only the first; the search uses all | proven | `fn_71002a0d14`; `fn_71002842e4` |
+
+## Finding a way
+
+The whole search runs in one call: `fn_71002811b4` (356 `Query_ovb0202.cpp`). In order:
+
+| Step | What happens | Mark | Function, file |
+|---|---|---|---|
+| the two points | the start's cell must be open for everyone, the goal's for the mover. Neither is moved to a near cell. A mover along sides (`sNavMeshNavigationModes` with `Edge`) goes to sides instead: those that the AI gives, else those of the goal's cell, else the nearest that is found up to 1000 units down, 400 up and 700 to each side, else the nearest within 1000 each way | proven | `fn_7100286c8c` |
+| the first test | zones only: is there a chain of zones that the mover gets through. It looks at 512 zones at most; more is "no way". A cell without a zone is never reached | proven | `fn_7100282e88`, 356 `AskReachable_l282e88.cpp`; `fn_7100ec1644`, 2568 `Nav_ovb0241.cpp`; `fn_71002b497c`, `src/game/UnkUnit373/UnkTextParser_b47.cpp` |
+| the open list | the node with the least cost so far plus straight distance to the goal is next. A cell leads to its links and to each cell behind a side that is open and wide enough; a side leads to its links and the next side each way round. From cell to cell the **start's** own cell offers no links by rules | proven | `fn_71002814e8`, 356 `Step_l2814e8.cpp`; `fn_7100281838`, 356 `PopOpen_l281838.cpp` |
+| a step's cost | from cell to cell the straight distance between the points where it crosses; along sides the length of the side; onto a link, along sides the way to it and its length, from cell to cell the straight line to its far end. A link with an action adds its extra cost (50, default) on the step after it, along sides only, and not if that is a link again. The AI can change a cost, if the caller lets it: an E.M.M.I. and the Chozo Robot Soldier do | proven | `fn_7100284cac`, 356 `StepCost_l284cac.cpp`; `fn_71005571e0`, 811; `fn_7100474048`, `src/game/CChozoRobotSoldierAIComponent/` |
+| what refuses a step | in order: a forbidden link; a kind that is avoided; along sides, a forbidden side or one out of the navigable shape; another kind of cell (`sNavMeshEnvironmentTypes`: `Tunnel`, `Water`), but for links; a closed cell; one that is done; the AI, if the caller lets it; along sides, a slope that is too steep | proven | `fn_71002847a4` |
+| **forbidden sides from cell to cell** | the search doesn't test them; the AI's own test does. Going to the target passes that test to the search, and so does a path of the Chozo Robot Soldier's own; going to a point, to the last known place, an enemy that follows a search, swarms and missiles don't. So **in those searches only closed cells keep a flier out**. A link made beforehand is refused if one of its listed end sides is forbidden, and one worked out during the search is tested by its rule; a fixed link has no such list, so it isn't refused for this. Along sides the side it lands on is still tested | proven | `fn_71002847a4`; `fn_710110f3cc`, 2702 `SideCheck_l10f3cc.cpp`; `fn_7101103080`, `src/game/CAIComponent.cpp`; `fn_71003809ec` and `fn_710037ff70`, `src/game/behaviortree/CGoToPointAction/`; `fn_71002b63a0` |
+| the limit | 1200 nodes; more is "no way" | proven | `fn_710028340c`, NM `UnkNavMeshQueryState.cpp`; `fn_71002814e8` |
+| the path | the openings from goal to start are drawn in by the size and pulled taut, so every turn is at the end of an opening. There is room for 250 points, and nothing tests it; whether a real room gets there: unresolved | proven | `fn_7100281a24`; `fn_71002853a4`, 356 `Crossing_l2853a4.cpp`; `fn_7100285a58`, 356 `PullTaut_l285a58.cpp` |
+
+**The mover's size** is a whole width and height: those of its movement collider plus `vNavMeshAStarExtraSize` (0, 0,
+default). An AI without such a collider gets 0 by 0, so it fits everywhere; 100 by 100 is only for a query that nobody
+gives a size (**proven**: `fn_7100286a0c`, `src/game/UnkUnit357/UnkUnit357Size.cpp`;
+`fn_710110f254`, 2702 `Misc_ovb0143.cpp`). It counts in these places, all **proven**:
+
+| Where | Which size | Function |
+|---|---|---|
+| from cell to cell | whole **width** against a side steeper than 45 degrees, whole **height** against a flatter one. That is the other way round from what one expects, so make openings at least as large as the greater of the two | `fn_71002814e8` |
+| out of the start's cell | not at all, only that the side is open | `fn_7100283970`, 356 `Start_l283970.cpp` |
+| to the next side | whole height to go through a gap; a gap that has only room for the width ends that way | `fn_710027c460`, NM `CNavMesh.cpp` |
+| a link's ends, but not one worked out during the search | half the width is given and doubled: a link is **refused** if the mover fits through the side at either end | `fn_71002b63a0` |
+| drawing the openings in | half, off the ends that are corners | `fn_71002853a4` |
+
+**Results** (`fn_7100281290`, 356 `Start_l281290.cpp`; `fn_71002814e8`; `fn_71002811b4`), all **proven**. The numbers
+stay in the search: a caller gets only yes or no.
+
+| Result | When | The caller gets |
+|---|---|---|
+| 3, found | the goal is reached, or the start is there already | yes, with a path; from the start itself, two points |
+| 4, no way | the first test fails, the goal's cell is closed, or the list is empty or full | no |
+| 4, but **the start is in no open cell** | as above | **yes**, with a straight line from start to goal; what lies between isn't tested |
+| 5, no mesh | the manager has none | no |
+| 6, no start | none was given | no |
+
+| Who asks | On no | Mark | Function, file |
+|---|---|---|---|
+| go to a point; go to the target's last known place | sends no request. To a point it doesn't even ask when the mover moves neither along sides nor from cell to cell | proven | `fn_710037ff70`, `src/game/behaviortree/CGoToPointAction/`; `fn_710038eae4`, `src/game/behaviortree/CMoveToTargetLastKnownPositionAction/` |
+| go to the target | goes on as if it were yes | proven | `fn_71003817f0`, `src/game/behaviortree/CGoToTargetAction/` |
+| an enemy that follows a search while it moves | tries once more if its AI asks for that, then tells whoever wants to know | proven | `fn_7100706b10`, 1130 `FindPath_l706b10.cpp` |
+| swarms | no way; without a search if either point is in no open cell, or both are on the wrong side of the water and the caller doesn't allow either side | proven | `fn_710073cbe4`, `src/game/CFlockingSwarmControllerComponent/` |
+| a lock-on missile | flies to a point ahead of it, then straight at its target | proven | `fn_7100ab81bc`, `src/game/CCharClassLockOnMissileMovement/` |
+| an E.M.M.I. | see [`emmi.md`](emmi.md) | | |
+
+What a spawn asks of the mesh is in [`spawning.md`](spawning.md), and a player in no cell in [`rooms.md`](rooms.md).
+
+## Unresolved
+
+- The generator's drafts: how tiles and items are outlined, how cuts are chosen, which cells a stage gets.
+- Which enemies have link groups, and which modes, sizes and kinds they use: in the data.
+- How a stage changes in full (`fn_71009bfda8`), what the groups `EMMY` and so on are for, what switches a door's links
+  on, and what `bConnectSubareas` of an item does: no code that reads it was found.
+
+## Check
+
+[`path_corner.cpp`](path_corner.cpp) runs the matched code that pulls a path taut on a PC, without game files, and fails
+when this table is wrong. The way goes from (0, 0) to (1000, 0) through an opening at x = 500, y from 300 to 700:
+
+| Each end of the opening drawn in by | The path turns at | Its length |
+|---|---|---|
+| 0 | (500, 300) | 1166.2 |
+| 50 | (500, 350) | 1220.7 |
+| 100 | (500, 400) | 1280.6 |
+| 200 | (500, 500) | 1414.2 |
+
+It doesn't show how a mover's size becomes that distance: `fn_71002853a4` does that, and needs a whole mesh. From the
+repository's root:
+
+```
+clang++ -std=c++17 -w -Iinclude -o /tmp/corner docs/systems/path_corner.cpp \
+  src/game/UnkTU356/UnkTU356_PullTaut_l285a58.cpp && /tmp/corner
+```
