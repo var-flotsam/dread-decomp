@@ -114,7 +114,8 @@ struct UnkPropertyEx : UnkPropertyHead {
 template <class P, class Init>
 __attribute__((always_inline)) inline void InitPropertyEx(P* p, void** base_vtable, UnkPropertyHead*& head,
                                                           void** vtable, void (*member_ctor)(void*), const char* name,
-                                                          void* type, Init add_to_registry, void (*dtor)(void*)) {
+                                                          void* type, Init add_to_registry, void (*dtor)(void*),
+                                                          u32 field_0x38 = 0) {
     p->next = head;
     head = p;
     p->vtable = base_vtable + 2;
@@ -122,7 +123,7 @@ __attribute__((always_inline)) inline void InitPropertyEx(P* p, void** base_vtab
     p->vtable = vtable + 2;
     new (&p->name) base::global::StrIdBase(name, true);
     p->type = static_cast<const base::reflection::CType*>(type);
-    p->field_0x38 = 0;
+    p->field_0x38 = field_0x38;
     if (p->vf_0x10() && !p->vf_0x18())
         add_to_registry(p);
     fn_7100000250(dtor, p, g_unk_7101a19000);

@@ -197,8 +197,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 
-struct UnkWideStr_0x20;
-
 // A spacing command appended to a text: kind 9 inserts `count` units of space.
 struct UnkTextCommand {
     u32 kind;
@@ -212,17 +210,6 @@ struct UnkTextCommand {
 UnkLayoutText fn_7100067484(const UnkLayoutText* self, u32 start, u32 count);
 CRntString fn_710006c080(const char32_t* text);
 
-// A string id built from a string out of line (fn_7100000850), released as CStrId.
-struct UnkLabelStrId {
-    union {
-        CStrId id;
-    };
-
-    UnkLabelStrId() {}
-    void Build(const CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
-    ~UnkLabelStrId() { id.~CStrId(); }
-};
-
 // A glyph a line shows (0x30 bytes; CLabel.cpp's UnkLabelEntry): a font glyph (kind 1, by font and
 // code) or a sprite (kind 0, by id), 0x7fffffff while it is none, with where it is drawn and the
 // object made for it in a frame.
@@ -231,15 +218,14 @@ struct UnkLabelGlyph {
     CStrId id;
     u8 font;
     u16 code;
-    f32 x;
-    f32 y;
+    UnkLabelVec2 pos;
     u32 field_0x1c;
     f32 scale;
     s32 frame;
     void* object;
 
-    UnkLabelGlyph(f32 x, f32 y)
-        : kind(0x7fffffff), id("", true), font(0), code(0), x(x), y(y), field_0x1c(0), scale(1.0f),
+    UnkLabelGlyph()
+        : kind(0x7fffffff), id("", true), font(0), code(0), pos(0.0f, 0.0f), field_0x1c(0), scale(1.0f),
           frame(0x7fffffff), object(nullptr) {}
     UnkLabelGlyph(const UnkLabelGlyph& other) = default;
     ~UnkLabelGlyph() {
@@ -257,14 +243,20 @@ static_assert(sizeof(UnkLabelGlyph) == 0x30, "UnkLabelGlyph placeholder layout")
 struct UnkLabelLine {
     s32 frame;
     UnkLayoutText text;
-    f32 x;           // the pen, from the line's start
-    f32 field_0x2c;  // where the line starts
-    f32 y;
+    f32 x;             // the pen, from the line's start
+    UnkLabelVec2 pos;  // where the line starts
     u32 field_0x34;
     u32 field_0x38;
     u8 unk_0x3c[0x4];
     UnkGlyphVector glyphs;
     UnkLabelTextObject* object;
+
+    explicit UnkLabelLine(s32 frame)
+        : frame(frame), text(""), x(0.0f), pos(0.0f, 0.0f), field_0x34(0), field_0x38(0), glyphs(0xc) {
+        fn_71011f05d4(&glyphs, 10);
+        object = nullptr;
+        fn_71011bab10(g_unk_717271e8f8, &object, frame);
+    }
 };
 static_assert(sizeof(UnkLabelLine) == 0x70, "UnkLabelLine placeholder layout");
 
@@ -350,18 +342,50 @@ bool fn_71011b89dc(UnkGuiRoot* root, u8 font, const CStrId* font_id, u32 code, U
 // The language singleton (src/game/UnkLanguage.cpp) and its current language.
 struct UnkLanguage;
 static inline UnkLanguage* LabelLanguage() {
-    UnkLanguage* language = g_unk_7101d47358;
-    if (!language) {
-        language = static_cast<UnkLanguage*>(AllocateObject(0x2068, 0x3f));
-        fn_710119c020(language);
-        g_unk_7101d47358 = language;
-    }
+    if (g_unk_7101d47358)
+        return g_unk_7101d47358;
+    UnkLanguage* language = static_cast<UnkLanguage*>(AllocateObject(0x2068, 0x3f));
+    fn_710119c020(language);
+    g_unk_7101d47358 = language;
     return language;
+}
+
+static inline UnkGuiObjectState* State(UnkLabelLayout* self) {
+    return fn_71011cde14(reinterpret_cast<UnkGuiDisplayObject*>(self));
+}
+
+// The label's font, looked up once while the label has a frame and a font id.
+static inline void* Font(UnkLabelLayout* self) {
+    if (!self->font && State(self)->stage_key != 0x7fffffff && self->font_id.data != &g_string_pool->empty)
+        self->font = CGUIManager_GetOrLoadCachedByPath(g_unk_717271e8f8, &self->font_id);
+    return self->font;
+}
+
+// A text's length, its characters (never null) and whether it holds any.
+static inline u32 Length(const UnkLayoutText* text) { return text->chars ? text->count : 0; }
+static inline const char32_t* Chars(const UnkLayoutText* text) { return text->chars ? text->chars : U""; }
+static inline bool IsEmpty(const UnkLayoutText* text) { return !text->chars || text->chars[0] == 0; }
+static inline bool IsEmpty(const CRntString* text) { return !text->data || text->data[0] == 0; }
+
+// Where the character before a tag's '@' is, going back from `i` (0 when there is none).
+static inline u32 BeforeTag(const UnkLayoutText* text, u32 i) {
+    if (i != 0) {
+        const char32_t* chars = Chars(text);
+        do {
+            u32 c = chars[i];
+            --i;
+            if (c == '@')
+                return i;
+        } while (i != 0);
+    }
+    return i;
 }
 
 // Appends `count` units of space (the command's other fields as the default command, {32, 32, 0}).
 static inline void AppendSpace(UnkLayoutText* text, u32 count) {
-    UnkTextCommand command = {9, count & 0xff, 0};
+    UnkTextCommand command = {' ', ' ', 0};
+    command.count = count & 0xff;
+    command.kind = 9;
     fn_71000673e8(text, &command);
 }
 
@@ -371,41 +395,28 @@ static inline void AddGlyph(UnkGlyphVector* glyphs, const UnkLabelGlyph& glyph) 
     u32 capacity = glyphs->capacity;
     if (capacity <= n && glyphs->step != 0)
         capacity = glyphs->GrownCapacity(n);
-    if ((s32)n >= (s32)capacity)
+    if ((s32)n < (s32)capacity) {
+        fn_71011f05d4(glyphs, capacity);
+    } else {
         for (;;) {
         }
-    fn_71011f05d4(glyphs, capacity);
+    }
     new (&glyphs->data[glyphs->count]) UnkLabelGlyph(glyph);
     ++glyphs->count;
 }
 
-// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: written from the original's control flow; the registers, the stack slots and
-// the block order differ throughout, and one call site of fn_710119c9f4 replaces the original's two
-// (the same calls in the same order). As in the original, a font glyph tag without hex digits leaves
-// its code uninitialised.
+// NON_MATCHING(major): the same instructions in the same order but for one pair of moves where the character
+// loop starts (in_tag and after_colon cleared the other way round); the stack slots of `font` and `color`
+// are swapped. As in the original, a font glyph tag without hex digits leaves its code uninitialised.
 void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_enabled) {
-    UnkGuiRoot** root = &g_unk_717271e8f8;
-    UnkGuiDisplayObject* display = reinterpret_cast<UnkGuiDisplayObject*>(self);
     fn_71011ec314(self);
-    UnkGuiObjectState* state = fn_71011cde14(display);
+    UnkGuiObjectState* state = State(self);
     if (only_if_enabled && !(state->field_0x3c && state->field_0x3e)) {
         self->dirty = false;
         return;
     }
-    void* font = self->font;
-    if (!font) {
-        if (fn_71011cde14(display)->stage_key != 0x7fffffff && self->font_id.data != &g_string_pool->empty) {
-            font = CGUIManager_GetOrLoadCachedByPath(*root, &self->font_id);
-            self->font = font;
-        } else {
-            font = self->font;
-        }
-        if (!font) {
-            self->dirty = false;
-            return;
-        }
-    }
-    if (!self->localized_text.chars || self->localized_text.chars[0] == 0) {
+    void* font = Font(self);
+    if (!font || IsEmpty(&self->localized_text)) {
         self->dirty = false;
         return;
     }
@@ -416,68 +427,47 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_enabled) {
 
     f32 limit = self->max_width;
     if (!self->field_0x185) {
-        f32 width = fn_71011cde14(display)->field_0x14.x;
-        if (width < limit && width > 0.0f)
+        f32 width = State(self)->field_0x14.x;
+        if (width > 0.0f && width < limit)
             limit = width;
     }
     self->field_0x2f0 = 0;
     CRntString name(self->EmbeddedSpritesSuffix);
-    if (!name.data || name.data[0] == 0) {
-        CRntString found = fn_71011b8790(*root, &self->font_id);
+    if (IsEmpty(&name)) {
+        CRntString found = fn_71011b8790(g_unk_717271e8f8, &self->font_id);
         CRntString_Assign(&name, &found);
     }
-    CVector2D unit = {1.0f, 1.0f};
-    UnkLabelVec2 scale = fn_71011b7e7c(*root, state->stage_key, &unit);
-    f32 line_height = self->LineHeightOverride < 0 ? (f32)fn_71001479dc(font, ' ') : (f32)self->LineHeightOverride;
-    CVector2D line_size = {0.0f, line_height};
-    UnkLabelVec2 advance = fn_71011b7e7c(*root, state->stage_key, &line_size);
+    UnkLabelVec2 scale = fn_71011b7e7c(g_unk_717271e8f8, state->stage_key,
+                                       &static_cast<const CVector2D&>(CVector2D{1.0f, 1.0f}));
+    f32 line_height = self->LineHeightOverride >= 0 ? (f32)self->LineHeightOverride : (f32)fn_71001479dc(font, ' ');
+    UnkLabelVec2 advance = fn_71011b7e7c(g_unk_717271e8f8, state->stage_key,
+                                       &static_cast<const CVector2D&>(CVector2D{0.0f, line_height}));
 
-    f32 y = 0.0f;
-    f32 line_start = 0.0f;
-    UnkLabelPage* page = nullptr;
+    UnkLabelVec2 pos(0.0f, 0.0f);
     u32 i = 0;
+    UnkLabelPage* page = nullptr;
     bool new_page = true;
     u32 color = '0';
-    for (;;) {
-        if (i >= (self->localized_text.chars ? self->localized_text.count : 0))
-            break;
+    while (i < Length(&self->localized_text)) {
         if (new_page || page->lines.count >= self->MaxLinesPerPage) {
-            page = static_cast<UnkLabelPage*>(AllocateObject(sizeof(UnkLabelPage), 0xc));
-            page->lines.count = 0;
-            page->lines.head = nullptr;
-            page->lines.tail = nullptr;
+            page = new (AllocateObject(sizeof(UnkLabelPage), 0xc)) UnkLabelPage;
             page->width = 0.0f;
             page->height = 0.0f;
             page->lines.field_0x0 = reinterpret_cast<u64>(g_unk_7101cb65c8 + 0x10);
+            page->lines.count = 0;
+            page->lines.head = nullptr;
+            page->lines.tail = nullptr;
             page->lines.allocator = GetDefaultAllocator();
             page->lines.flags = 0x13;
             self->pages.PushBack(reinterpret_cast<u64>(page));
-            y = 0.0f;
-            line_start = 0.0f;
+            pos.x = 0.0f;
+            pos.y = 0.0f;
         }
 
         // The line: its text object takes the label's font, and the page's first line the colour '0'.
-        auto* line = static_cast<UnkLabelLine*>(AllocateObject(sizeof(UnkLabelLine), 0xc));
-        s32 frame = state->stage_key;
-        line->frame = frame;
-        fn_7100066b38(reinterpret_cast<UnkWideStr_0x20*>(&line->text), "");
-        line->x = 0.0f;
-        line->field_0x2c = 0.0f;
-        line->glyphs.count = 0;
-        line->glyphs.capacity = 0;
-        line->glyphs.data = nullptr;
-        line->y = 0.0f;
-        line->field_0x34 = 0;
-        line->field_0x38 = 0;
-        line->glyphs.step = 10;
-        line->glyphs.grow_on_access = true;
-        line->glyphs.flags = 0xc;
-        line->glyphs.allocator = GetDefaultAllocator();
-        fn_71011f05d4(&line->glyphs, 10);
-        line->object = nullptr;
-        fn_71011bab10(*root, &line->object, frame);
-        line->field_0x2c = line_start;
-        line->y = y;
+        UnkLabelLine* line = new (AllocateObject(sizeof(UnkLabelLine), 0xc)) UnkLabelLine(state->stage_key);
+        line->pos.x = pos.x;
+        line->pos.y = pos.y;
         UnkLabelTextObject* object = line->object;
         object->font = font;
         fn_71001c3ec0(object->node, &static_cast<UnkFrameOwner*>(font)->source);
@@ -493,131 +483,180 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_enabled) {
         UnkLayoutText saved_text(U"");
         UnkGlyphVector saved_glyphs(0xc);
         fn_71011f05d4(&saved_glyphs, 10);
-        f32 saved_x = 0.0f;
-        f32 pen = line_start;
-        bool in_tag = false;
+        s32 done = 0;
         bool after_colon = false;
+        f32 saved_x = 0.0f;
         u32 control = 0;
         s32 last_break = -1;
-        for (;;) {
-            const char32_t* chars = self->localized_text.chars;
-            if (i >= (chars ? self->localized_text.count : 0)) {
-                new_page = false;
-                break;
-            }
-            const char32_t* p = chars ? chars : U"";
-            u32 c = p[i];
-            if (c == '{') {
-                u32 n = chars ? self->localized_text.count : 0;
-                if (i + 4 <= n && p[i + 3] == '}') {
-                    u32 c1 = p[i + 1];
-                    if ((c1 | 0x20) == 'c') {
-                        u32 c2 = p[i + 2];
-                        if (c2 - '0' < 10) {
-                            CVector2D width = {0.0f, 0.0f};
-                            width.x += (f32)fn_7100147960(self->font, '{');
-                            width.x += (f32)fn_7100147960(self->font, c1);
-                            width.x += (f32)fn_7100147960(self->font, c2);
-                            width.x += (f32)fn_7100147960(self->font, '}');
-                            UnkLabelVec2 scaled = fn_71011b7e7c(*root, state->stage_key, &width);
-                            color = c2;
-                            line->x = line->x - scaled.x;
-                        }
+        f32 pen = pos.x;
+        bool end_page = false;
+        bool in_tag = false;
+        for (; done == 0 && i < Length(&self->localized_text); ++i) {
+            u32 c = Chars(&self->localized_text)[i];
+            if (c == '{' && i + 4 <= Length(&self->localized_text) && Chars(&self->localized_text)[i + 3] == '}') {
+                u32 c1 = Chars(&self->localized_text)[i + 1];
+                if ((c1 | 0x20) == 'c') {
+                    u32 c2 = Chars(&self->localized_text)[i + 2];
+                    if (c2 - '0' < 10) {
+                        CVector2D width = {0.0f, 0.0f};
+                        width.x += (f32)fn_7100147960(self->font, '{');
+                        width.x += (f32)fn_7100147960(self->font, c1);
+                        width.x += (f32)fn_7100147960(self->font, c2);
+                        width.x += (f32)fn_7100147960(self->font, '}');
+                        UnkLabelVec2 scaled = fn_71011b7e7c(g_unk_717271e8f8, state->stage_key, &width);
+                        color = c2;
+                        line->x -= scaled.x;
                     }
                 }
             }
 
-            bool glyph = false;
             if (in_tag) {
-                switch (c) {
-                case ':':
+                if (c == '|') {
+                    end_page = true;
+                    done = 1;
+                    continue;
+                }
+                if (c == '[')
+                    continue;
+                if (c == ':') {
                     after_colon = true;
-                    ++i;
                     continue;
-                case '[':
-                    ++i;
-                    continue;
-                case '@':
-                    glyph = true;
-                    break;
-                case ']':
-                    break;
-                default:
-                    if (c == '|') {
-                        ++i;
-                        new_page = true;
-                        goto end_line;
+                }
+                if (c == ']') {
+                    // The end of a tag.
+                    if (!IsEmpty(&tag_name)) {
+                        UnkLabelGlyph g;
+                        g.pos.x = pen;
+                        g.pos.y = pos.y;
+                        u8 width = 0;
+                        if (tag_name.chars[0] - '0' < 10) {
+                            // A font glyph: the font's digit and the code in hex.
+                            g.kind = 1;
+                            g.font = (u8)tag_name.chars[0] - '0';
+                            g.scale = -1.0f;
+                            u32 code;
+                            {
+                                UnkLayoutText hex = fn_7100067484(&tag_name, 1, (u32)-1);
+                                char32_scan_hex(Chars(&hex), &code);
+                            }
+                            g.code = (u16)code;
+                            UnkGlyphMetrics metrics = {};
+                            if (fn_71011b89dc(g_unk_717271e8f8, g.font, &self->font_id, code, &metrics))
+                                width = (u8)(s32)(metrics.advance + 0.5f);
+                        } else {
+                            // A sprite: by its name with the embedded sprites' suffix appended, else by its name.
+                            g.kind = 0;
+                            g.id.ReleaseAndTake(CStrId(fn_710006c080(tag_name.chars), true));
+                            g.scale = -1.0f;
+                            if (!IsEmpty(&tag_value))
+                                char32_scan_f32(tag_value.chars, &g.scale);
+                            UnkLabelSource* sprite = nullptr;
+                            if (!IsEmpty(&name)) {
+                                CStrId full(
+                                    CRntString_Concat(&static_cast<const CRntString&>(fn_710006c080(tag_name.chars)), &name), true);
+                                sprite = CGUIManager_FindInEntryListByKey(g_unk_717271e8f8, &full);
+                                if (sprite)
+                                    g.id = full;
+                            }
+                            if (!sprite)
+                                sprite = CGUIManager_FindInEntryListByKey(g_unk_717271e8f8, &g.id);
+                            if (sprite) {
+                                UnkLabelVec2 sprite_size = fn_7100b82b18(sprite, state->stage_key);
+                                UnkLabelVec2 scaled = fn_71011b800c(g_unk_717271e8f8, state->stage_key, &sprite_size);
+                                s32 w = (s32)scaled.x;
+                                width = (u8)(w < 0xff ? w : 0xff);
+                            } else {
+                                g.kind = 0x7fffffff;
+                            }
+                        }
+                        if (g.kind != 0x7fffffff) {
+                            f32 x = line->x + (f32)(s32)width * scale.x;
+                            if (x >= limit && (!IsEmpty(&line->text) || line->glyphs.count != 0)) {
+                                if (last_break >= 0) {
+                                    line->x = saved_x;
+                                    fn_7100066d4c(&line->text, &saved_text);
+                                    fn_71011ee3b4(&line->glyphs, &saved_glyphs);
+                                    i = (u32)last_break;
+                                    last_break = -1;
+                                } else {
+                                    i = BeforeTag(&self->localized_text, i);
+                                }
+                                done = 1;
+                            } else {
+                                AddGlyph(&line->glyphs, g);
+                                AppendSpace(&line->text, width);
+                                line->x = x;
+                                pen = x;
+                            }
+                        }
                     }
-                    if (after_colon)
+                    fn_7100066af0(&tag_unused, U"");
+                    fn_7100066af0(&tag_value, U"");
+                    fn_7100066af0(&tag_name, U"");
+                    in_tag = false;
+                    after_colon = false;
+                    continue;
+                }
+                if (c != '@') {
+                    if (after_colon) {
                         fn_7100067430(&tag_value, c);
-                    else
-                        fn_7100067430(&tag_name, c);
-                    ++i;
+                        continue;
+                    }
+                    fn_7100067430(&tag_name, c);
                     continue;
                 }
             } else {
-                bool special = control == 0 && self->tags;
-                if (c == '|' && special) {
-                    ++i;
-                    new_page = false;
-                    goto end_line;
+                bool special = self->tags && control == 0;
+                if (special && c == '|') {
+                    done = 1;
+                    continue;
                 }
-                if (c == '@' && special) {
-                    control = 0;
+                if (special && c == '@') {
                     in_tag = true;
-                    ++i;
+                    control = 0;
                     continue;
                 }
                 if (control == 0 && c == '\n') {
-                    ++i;
-                    new_page = false;
-                    goto end_line;
-                }
-                if (control == 0 && c - 1 < 9) {
-                    in_tag = false;
-                    control = c;
-                    ++i;
+                    done = 1;
                     continue;
                 }
-                glyph = true;
+                if (control == 0 && c - 1 < 9) {
+                    control = c;
+                    continue;
+                }
             }
 
-            if (glyph) {
-                // A character: its advance (MinCharWidth when larger) scaled into the frame.
-                f32 char_advance = (f32)fn_7100147960(font, c);
-                CVector2D size = {char_advance, (f32)fn_71001479dc(font, c)};
-                if (control == 0 && self->MinCharWidth >= 1) {
-                    s32 a = (s32)char_advance;
-                    size.x = (f32)(self->MinCharWidth > a ? self->MinCharWidth : a);
-                }
-                UnkLabelVec2 scaled = fn_71011b7e7c(*root, state->stage_key, &size);
-                f32 x = line->x + scaled.x;
-                if (x > limit && ((line->text.chars && line->text.chars[0] != 0) || line->glyphs.count != 0)) {
-                    // It doesn't fit: back to the last space (unless the language breaks anywhere), else
-                    // the character starts the next line (with its control character).
-                    s32 language = fn_710119c9f4(LabelLanguage());
-                    if (last_break >= 0 && !((u32)(language - 10) < 4)) {
-                        line->x = saved_x;
-                        fn_7100066d4c(&line->text, &saved_text);
-                        fn_71011ee3b4(&line->glyphs, &saved_glyphs);
-                        i = (u32)last_break + 1;
-                        last_break = -1;
-                    } else {
-                        if (i != 0) {
-                            u32 j = i - 1;
-                            if (j == 0) {
-                                i = 0;
-                            } else {
-                                const char32_t* q = self->localized_text.chars ? self->localized_text.chars : U"";
-                                i = q[j] - 1 < 9 ? i - 2 : j;
-                            }
-                        }
-                        ++i;
+            // A character: its advance (MinCharWidth when larger) scaled into the frame.
+            f32 char_advance = (f32)fn_7100147960(font, c);
+            f32 char_height = (f32)fn_71001479dc(font, c);
+            CVector2D size = {char_advance, char_height};
+            if (control == 0 && self->MinCharWidth >= 1) {
+                s32 a = (s32)char_advance;
+                size.x = (f32)(self->MinCharWidth > a ? self->MinCharWidth : a);
+            }
+            UnkLabelVec2 scaled = fn_71011b7e7c(g_unk_717271e8f8, state->stage_key, &size);
+            f32 x = line->x + scaled.x;
+            if (x > limit && (!IsEmpty(&line->text) || line->glyphs.count != 0)) {
+                // It doesn't fit: back to the last space (unless the language breaks anywhere), else
+                // the character starts the next line (with its control character).
+                s32 language = fn_710119c9f4(LabelLanguage());
+                if (last_break >= 0 && !((u32)(language - 10) < 4)) {
+                    line->x = saved_x;
+                    fn_7100066d4c(&line->text, &saved_text);
+                    fn_71011ee3b4(&line->glyphs, &saved_glyphs);
+                    i = (u32)last_break;
+                    last_break = -1;
+                } else {
+                    u32 last = i - 1;
+                    if (i != 0) {
+                        if (last == 0)
+                            i = 0;
+                        else
+                            i = Chars(&self->localized_text)[last] - 1 < 9 ? i - 2 : last;
                     }
-                    in_tag = false;
-                    new_page = false;
-                    goto end_line;
                 }
+                done = 1;
+            } else {
                 s32 pad_before = 0;
                 s32 pad_after = 0;
                 if (self->MinCharWidth >= 1) {
@@ -645,119 +684,16 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_enabled) {
                 line->x = x;
                 pen += scaled.x;
                 control = 0;
-                in_tag = false;
-                ++i;
-                continue;
             }
-
-            // ']': the end of a tag.
-            {
-                bool done = false;
-                s32 next_break = last_break;
-                f32 next_pen = pen;
-                if (tag_name.chars && tag_name.chars[0] != 0) {
-                    UnkLabelGlyph g(pen, y);
-                    u32 width = 0;
-                    bool place = true;
-                    if (tag_name.chars[0] - '0' < 10) {
-                        // A font glyph: the font's digit and the code in hex.
-                        g.kind = 1;
-                        g.font = (u8)tag_name.chars[0] - '0';
-                        g.scale = -1.0f;
-                        u32 code;
-                        {
-                            UnkLayoutText hex = fn_7100067484(&tag_name, 1, (u32)-1);
-                            char32_scan_hex(hex.chars ? hex.chars : U"", &code);
-                        }
-                        UnkGlyphMetrics metrics = {};
-                        g.code = (u16)code;
-                        if (fn_71011b89dc(*root, g.font, &self->font_id, code, &metrics))
-                            width = (u32)(s32)(metrics.advance + 0.5f);
-                    } else {
-                        // A sprite: by its name with the embedded sprites' suffix appended, else by its name.
-                        g.kind = 0;
-                        {
-                            CRntString str = fn_710006c080(tag_name.chars);
-                            g.id = CStrId(str, true);
-                        }
-                        g.scale = -1.0f;
-                        if (tag_value.chars && tag_value.chars[0] != 0)
-                            char32_scan_f32(tag_value.chars, &g.scale);
-                        UnkLabelSource* sprite = nullptr;
-                        if (name.data && name.data[0] != 0) {
-                            UnkLabelStrId full;
-                            {
-                                CRntString a = fn_710006c080(tag_name.chars);
-                                CRntString b = CRntString_Concat(&a, &name);
-                                full.Build(b);
-                            }
-                            sprite = CGUIManager_FindInEntryListByKey(*root, &full.id);
-                            if (sprite)
-                                g.id = full.id;
-                        }
-                        if (!sprite)
-                            sprite = CGUIManager_FindInEntryListByKey(*root, &g.id);
-                        if (sprite) {
-                            UnkLabelVec2 sprite_size = fn_7100b82b18(sprite, state->stage_key);
-                            UnkLabelVec2 scaled = fn_71011b800c(*root, state->stage_key, &sprite_size);
-                            s32 w = (s32)scaled.x;
-                            width = (u32)(w < 0xff ? w : 0xff);
-                        } else {
-                            g.kind = 0x7fffffff;
-                            place = false;
-                        }
-                    }
-                    if (place) {
-                        u32 count = width & 0xff;
-                        f32 x = line->x + scale.x * (f32)(s32)count;
-                        if (x >= limit && ((line->text.chars && line->text.chars[0] != 0) || line->glyphs.count != 0)) {
-                            if (last_break >= 0) {
-                                line->x = saved_x;
-                                fn_7100066d4c(&line->text, &saved_text);
-                                fn_71011ee3b4(&line->glyphs, &saved_glyphs);
-                                i = (u32)last_break;
-                                next_break = -1;
-                            } else if (i != 0) {
-                                // Back to before the tag's '@'.
-                                const char32_t* q = self->localized_text.chars ? self->localized_text.chars : U"";
-                                do {
-                                    u32 c2 = q[i];
-                                    --i;
-                                    if (c2 == '@')
-                                        break;
-                                } while (i != 0);
-                            }
-                            done = true;
-                        } else {
-                            AddGlyph(&line->glyphs, g);
-                            AppendSpace(&line->text, count);
-                            line->x = x;
-                            next_pen = x;
-                        }
-                    }
-                }
-                fn_7100066af0(&tag_unused, U"");
-                fn_7100066af0(&tag_value, U"");
-                fn_7100066af0(&tag_name, U"");
-                in_tag = false;
-                after_colon = false;
-                pen = next_pen;
-                last_break = next_break;
-                ++i;
-                if (done) {
-                    new_page = false;
-                    break;
-                }
-            }
+            in_tag = false;
         }
-    end_line:
-        y += advance.y;
-        f32 advance_x = advance.x;
+        new_page = end_page;
+        pos.x += advance.x;
+        pos.y += advance.y;
         page->width = page->width > line->x ? page->width : line->x;
-        page->width = advance_x + page->width;
-        page->height = advance.y + page->height;
+        page->width = advance.x + page->width;
+        page->height += advance.y;
         saved_glyphs.Free();
-        line_start += advance_x;
     }
     fn_71011ee5a8(reinterpret_cast<UnkLabel_CLabel*>(self));
     if (self->field_0x185)

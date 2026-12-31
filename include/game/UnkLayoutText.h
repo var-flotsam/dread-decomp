@@ -15,6 +15,7 @@ struct UnkLayoutText {
     u8 pad_0x14[0xc];
 
     explicit UnkLayoutText(const char32_t* text) { fn_7100066a50(this, text); }
+    explicit UnkLayoutText(const char* text) { fn_7100066b38(reinterpret_cast<UnkWideStr_0x20*>(this), text); }
     ~UnkLayoutText() { fn_7100066e44(this); }
 };
 static_assert(sizeof(UnkLayoutText) == 0x20, "UnkLayoutText layout");

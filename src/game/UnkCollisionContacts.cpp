@@ -20,6 +20,7 @@
 #include "game/UnkLocalQuery.h"
 #include "game/UnkNoContext.h"
 #include "game/UnkPlacement2D.h"
+#include "game/UnkSinkHolder_7101aa8870.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVec3fOps.h"
@@ -159,6 +160,383 @@ bool fn_7100127fc0(const UnkPlacement2D* a, const void* b, UnkContactBuffer<8>* 
 bool fn_7100128da0(const UnkPlacement2D* a, const UnkCircle2D& b, UnkContactBuffer<8>* out, bool flag);
 bool fn_7100128810(const UnkPlacement2D* a, const UnkPlacement2D* b, UnkContactBuffer<8>* out, bool flag);
 bool fn_7100129360(const UnkPlacement2D* a, const void* b, UnkContactBuffer<8>* out, bool flag);
+
+// The 2D geometry of a type-8 shape: a position and two more words.
+struct UnkShape8Geometry {
+    f32 x, y;
+    u32 field_0x8;
+    u32 field_0xc;
+    UnkShape8Geometry(const UnkShape8Geometry& o) : x(o.x), y(o.y), field_0x8(o.field_0x8), field_0xc(o.field_0xc) {}
+
+    // The geometry moved by (dx, dy).
+    static UnkShape8Geometry Placed(const UnkShape* s, f32 dx, f32 dy) {
+        UnkShape8Geometry local = *static_cast<const UnkShape8Geometry*>(Geometry(s));
+        local.x = dx + local.x;
+        local.y = dy + local.y;
+        return local;
+    }
+};
+
+// An axis-aligned box (type 4).
+struct UnkBox2D {
+    f32 min_x, min_y;
+    f32 max_x, max_y;
+
+    static UnkBox2D Make(f32 min_x, f32 min_y, f32 max_x, f32 max_y) {
+        UnkBox2D b;
+        b.min_x = min_x;
+        b.min_y = min_y;
+        b.max_x = max_x;
+        b.max_y = max_y;
+        return b;
+    }
+
+    static UnkBox2D Placed(const UnkShape* s, f32 dx, f32 dy) {
+        UnkBox2D local = *static_cast<const UnkBox2D*>(Geometry(s));
+        local.min_x = dx + local.min_x;
+        local.min_y = dy + local.min_y;
+        local.max_x = dx + local.max_x;
+        local.max_y = dy + local.max_y;
+        return local;
+    }
+};
+
+// Moves a circle by (dx, dy) in place.
+static inline void MoveBy(UnkCircle2D* c, f32 dx, f32 dy) {
+    c->x = dx + c->x;
+    c->y = dy + c->y;
+}
+
+// A circle shape (type 2) keeps only its radius; placed, it is centred on (dx, dy). Some callers
+// build the circle first and move it with MoveBy, so its offset is computed after the radius is read.
+struct UnkPlacedCircle : UnkCircle2D {
+    static UnkCircle2D Placed(const UnkShape* s, f32 dx, f32 dy) {
+        UnkCircle2D local = CircleAtOrigin(*static_cast<const f32*>(Geometry(s)));
+        MoveBy(&local, dx, dy);
+        return local;
+    }
+};
+
+bool fn_71001271d0(const void* b, const UnkCircle2D* a, UnkContactBuffer<2>* out, bool flag);
+bool fn_7100128510(const UnkBox2D* a, const UnkSegment2D* b, UnkContactBuffer<2>* out, bool flag);
+bool fn_7100129ff0(const UnkBox2D* b, const UnkShape8Geometry* a, UnkContactBuffer<4>* out, bool flag);
+bool fn_710012a9a0(const UnkCircle2D* b, const UnkShape8Geometry* a, UnkContactBuffer<4>* out, bool flag);
+UnkColliderResult fn_7100d5244c(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u16 options);
+UnkColliderResult fn_7100d52bd0(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u16 options);
+UnkColliderResult fn_7100d5283c(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u16 options);
+UnkColliderResult fn_7100d5337c(UnkShapeTester_A5_b68* self, UnkOrientedShape* a, void* ta, UnkShape* b, void* tb, UnkContactSink* sink,
+                         u16 flags);
+UnkColliderResult fn_7100d534d0(UnkShapeTester_A5_b68* self, UnkOrientedShape* a, void* ta, UnkShape* b, void* tb, UnkContactSink* sink,
+                         u16 flags);
+UnkColliderResult fn_7100d53624(UnkShapeTester_A5_b68* self, UnkOrientedShape* a, void* ta, UnkShape* b, void* tb, UnkContactSink* sink,
+                         u16 flags);
+UnkColliderResult fn_7100d53784(UnkShapeTester_A5_b68* self, UnkOrientedShape* a, void* ta, UnkShape* b, void* tb, UnkContactSink* sink,
+                         u16 flags);
+UnkColliderResult fn_7100d538fc(UnkShapeTester_A5_b68* self, UnkOrientedShape* a, void* ta, UnkShape* b, void* tb, UnkContactSink* sink,
+                         u16 flags);
+
+UnkColliderResult fn_7100d52fcc(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u16 options);
+bool fn_7100129910(const void* b, const UnkShape8Geometry* a, UnkContactBuffer<4>* out, bool flag);
+UnkColliderResult fn_7100d64750(const void* a, const void* b, const base::math::CVector2D* delta, bool flag,
+                         UnkLocalQuery* query);
+struct UnkPathSet2D;
+bool fn_710012c580(const UnkOrientedBox2D* box, const UnkPathSet2D* paths, UnkContactList2D* list, bool flag);
+
+// The point sets of the pairs below: one shape placed in the other's frame (moved by the difference of the
+// translations), the test `test` of the two, and the points found reported through fn_7100d53b2c at that frame's
+// translation, halfway between the two in z.
+// Here the shape `a` (a box or a type-8 shape) in b's frame.
+template <class G, u32 N, class SetTest>
+static inline UnkColliderResult ReportShape(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb,
+                                            UnkContactSink* sink, u32 flags, SetTest test) {
+    const Transform* xa = static_cast<const Transform*>(ta);
+    const Transform* xb = static_cast<const Transform*>(tb);
+    Vector3 pa = xa->GetTranslation();
+    Vector3 pb = xb->GetTranslation();
+    G local = G::Placed(a, pa.x - pb.x, pa.y - pb.y);
+    UnkContactBuffer<N> buf;
+    buf.count = 0;
+    test(&local, Geometry(b), &buf, !(flags & 1));
+    Vector3 offset = xb->GetTranslation();
+    offset.z = (offset.z + xa->m[2][3]) * 0.5f;
+    UnkContactSpan span = {buf.points, buf.count};
+    return fn_7100d53b2c(self, &span, a, ta, b, tb, sink, &offset, flags);
+}
+
+// The circle `a` in b's frame.
+template <u32 N, class SetTest>
+static inline UnkColliderResult ReportCircle(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb,
+                                             UnkContactSink* sink, u32 flags, SetTest test) {
+    const Transform* xa = static_cast<const Transform*>(ta);
+    const Transform* xb = static_cast<const Transform*>(tb);
+    Vector3 pa = xa->GetTranslation();
+    Vector3 pb = xb->GetTranslation();
+    UnkCircle2D local = CircleAtOrigin(*static_cast<const f32*>(Geometry(a)));
+    MoveBy(&local, pa.x - pb.x, pa.y - pb.y);
+    UnkContactBuffer<N> buf;
+    buf.count = 0;
+    test(&local, Geometry(b), &buf, !(flags & 1));
+    Vector3 offset = xb->GetTranslation();
+    offset.z = (offset.z + xa->m[2][3]) * 0.5f;
+    UnkContactSpan span = {buf.points, buf.count};
+    return fn_7100d53b2c(self, &span, a, ta, b, tb, sink, &offset, flags);
+}
+
+// The circle `b` in a's frame.
+template <u32 N, class SetTest>
+static inline UnkColliderResult ReportVsCircle(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb,
+                                               UnkContactSink* sink, u32 flags, SetTest test) {
+    const Transform* xa = static_cast<const Transform*>(ta);
+    const Transform* xb = static_cast<const Transform*>(tb);
+    Vector3 pb = xb->GetTranslation();
+    Vector3 pa = xa->GetTranslation();
+    UnkCircle2D local = CircleAtOrigin(*static_cast<const f32*>(Geometry(b)));
+    MoveBy(&local, pb.x - pa.x, pb.y - pa.y);
+    UnkContactBuffer<N> buf;
+    buf.count = 0;
+    test(Geometry(a), &local, &buf, !(flags & 1));
+    Vector3 offset = xa->GetTranslation();
+    offset.z = (offset.z + xb->m[2][3]) * 0.5f;
+    UnkContactSpan span = {buf.points, buf.count};
+    return fn_7100d53b2c(self, &span, a, ta, b, tb, sink, &offset, flags);
+}
+
+// The polygon collection `a`, moved by the difference of the translations, against the polygon collection `b`.
+static inline UnkColliderResult QueryCollections(UnkShape* a, void* ta, UnkShape* b, void* tb, UnkContactSink* sink,
+                                                 u32 flags) {
+    const Transform* xa = static_cast<const Transform*>(ta);
+    const Transform* xb = static_cast<const Transform*>(tb);
+    UnkColliderResult result = NoContact();
+    base::math::CVector2D pa = Position2D(xa);
+    base::math::CVector2D pb = Position2D(xb);
+    base::math::CVector2D delta;
+    delta.x = pa.x - pb.x;
+    delta.y = pa.y - pb.y;
+    const bool inside = !(flags & 1);
+    Vector3 origin = xa->GetTranslation();
+    origin.z = (origin.z + xb->m[2][3]) * 0.5f;
+    UnkSinkHolder_7101aa8870 query(origin, flags, Geometry(a), sink);
+    result = fn_7100d64750(Geometry(a), Geometry(b), &delta, inside, reinterpret_cast<UnkLocalQuery*>(&query));
+    return result;
+}
+
+// The oriented shape `a` against the polygon collection `b`.
+static inline UnkColliderResult ReportOrientedVsCollection(UnkOrientedShape* a, void* ta, UnkShape* b, void* tb,
+                                                           UnkContactSink* sink, u32 flags) {
+    const Transform* xa = static_cast<const Transform*>(ta);
+    const Transform* xb = static_cast<const Transform*>(tb);
+    base::math::CVector2D pa = Position2D(xa);
+    base::math::CVector2D pb = Position2D(xb);
+    f32 dx = pa.x - pb.x;
+    f32 dy = pa.y - pb.y;
+    UnkPlacement2D local = a->placement;
+    local.center.x = dx + local.center.x;
+    local.center.y = dy + local.center.y;
+    SetOBox2DAngleAndRebuildAxes(&local, fn_7100076acc(xa).z + local.angle);
+    UnkContactBuffer<16> buf;
+    buf.count = 0;
+    fn_710012c580(reinterpret_cast<const UnkOrientedBox2D*>(&local), static_cast<const UnkPathSet2D*>(Geometry(b)),
+                  reinterpret_cast<UnkContactList2D*>(&buf), !(flags & 1));
+    Vector3 offset = xb->GetTranslation();
+    offset.z = (offset.z + xa->m[2][3]) * 0.5f;
+    UnkContactSpan span = {buf.points, buf.count};
+    return fn_7100d53d24(&span, &offset, flags, sink);
+}
+
+// The pair dispatch of the contact stage (the point-set counterpart of fn_7100d541c0): by the sum
+// of the two shapes' types, the shape of type T goes first and the other second (the pair is
+// swapped when `a` is not of type T, bit 1 of the flags), and the pair's point set is computed and
+// reported. Most pairs place one shape in the other's frame, collect the points and report them
+// through fn_7100d53b2c at the frame's translation; the polygon collection and oriented pairs have
+// their own handlers. Unhandled pairs give an empty result.
+UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, UnkContactSink* sink,
+                         u32 flags) {
+    if (!a || !b)
+        return NoContact();
+    UnkColliderResult result = NoContact();
+    switch (a->GetType() + b->GetType()) {
+    case 3: {
+        UnkShape* first = a->GetType() == 1 ? a : b;
+        UnkShape* second = a->GetType() == 1 ? b : a;
+        void* tfirst = a->GetType() == 1 ? ta : tb;
+        void* tsecond = a->GetType() == 1 ? tb : ta;
+        result = ReportVsCircle<2>(self, first, tfirst, second, tsecond, sink,
+                                   flags | (a->GetType() != 1) << 1, fn_71001271d0);
+        break;
+    }
+    case 4: {
+        UnkShape* first = a->GetType() == 2 ? a : b;
+        UnkShape* second = a->GetType() == 2 ? b : a;
+        void* tfirst = a->GetType() == 2 ? ta : tb;
+        void* tsecond = a->GetType() == 2 ? tb : ta;
+        result = ReportCircle<2>(self, first, tfirst, second, tsecond, sink, flags | (a->GetType() != 2) << 1,
+            [](const UnkCircle2D* placed, const void* g, UnkContactBuffer<2>* out, bool flag) {
+                fn_7100127720(placed, CircleAtOrigin(*static_cast<const f32*>(g)), out, flag);
+            });
+        break;
+    }
+    case 5: {
+        UnkShape* first = a->GetType() == 4 ? a : b;
+        UnkShape* second = a->GetType() == 4 ? b : a;
+        void* tfirst = a->GetType() == 4 ? ta : tb;
+        void* tsecond = a->GetType() == 4 ? tb : ta;
+        result = ReportShape<UnkBox2D, 2>(self, first, tfirst, second, tsecond, sink,
+                                          flags | (a->GetType() != 4) << 1,
+            [](const UnkBox2D* placed, const void* g, UnkContactBuffer<2>* out, bool flag) {
+                fn_7100128510(placed, static_cast<const UnkSegment2D*>(g), out, flag);
+            });
+        break;
+    }
+    case 6: {
+        UnkShape* first = a->GetType() == 4 ? a : b;
+        UnkShape* second = a->GetType() == 4 ? b : a;
+        void* tfirst = a->GetType() == 4 ? ta : tb;
+        void* tsecond = a->GetType() == 4 ? tb : ta;
+        result = ReportVsCircle<8>(self, first, tfirst, second, tsecond, sink,
+                                   flags | (a->GetType() != 4) << 1, fn_7100126bf0);
+        break;
+    }
+    case 8: {
+        UnkShape* first = a->GetType() == 4 ? a : b;
+        UnkShape* second = a->GetType() == 4 ? b : a;
+        void* tfirst = a->GetType() == 4 ? ta : tb;
+        void* tsecond = a->GetType() == 4 ? tb : ta;
+        result = ReportShape<UnkBox2D, 4>(self, first, tfirst, second, tsecond, sink,
+                                          flags | (a->GetType() != 4) << 1, fn_710012b330);
+        break;
+    }
+    case 0x41: {
+        UnkShape* first = a->GetType() == 0x40 ? a : b;
+        UnkShape* second = a->GetType() == 0x40 ? b : a;
+        void* tfirst = a->GetType() == 0x40 ? ta : tb;
+        void* tsecond = a->GetType() == 0x40 ? tb : ta;
+        result = fn_7100d5337c(self, static_cast<UnkOrientedShape*>(first), tfirst, second, tsecond, sink,
+                               flags | (a->GetType() != 0x40) << 1);
+        break;
+    }
+    case 0x42: {
+        UnkShape* first = a->GetType() == 0x40 ? a : b;
+        UnkShape* second = a->GetType() == 0x40 ? b : a;
+        void* tfirst = a->GetType() == 0x40 ? ta : tb;
+        void* tsecond = a->GetType() == 0x40 ? tb : ta;
+        result = fn_7100d53624(self, static_cast<UnkOrientedShape*>(first), tfirst, second, tsecond, sink,
+                               flags | (a->GetType() != 0x40) << 1);
+        break;
+    }
+    case 0x44: {
+        UnkShape* first = a->GetType() == 0x40 ? a : b;
+        UnkShape* second = a->GetType() == 0x40 ? b : a;
+        void* tfirst = a->GetType() == 0x40 ? ta : tb;
+        void* tsecond = a->GetType() == 0x40 ? tb : ta;
+        result = fn_7100d534d0(self, static_cast<UnkOrientedShape*>(first), tfirst, second, tsecond, sink,
+                               flags | (a->GetType() != 0x40) << 1);
+        break;
+    }
+    case 0x48: {
+        UnkShape* first = a->GetType() == 0x40 ? a : b;
+        UnkShape* second = a->GetType() == 0x40 ? b : a;
+        void* tfirst = a->GetType() == 0x40 ? ta : tb;
+        void* tsecond = a->GetType() == 0x40 ? tb : ta;
+        result = fn_7100d538fc(self, static_cast<UnkOrientedShape*>(first), tfirst, second, tsecond, sink,
+                               flags | (a->GetType() != 0x40) << 1);
+        break;
+    }
+    case 0x50: {
+        UnkShape* first = a->GetType() == 0x40 ? a : b;
+        UnkShape* second = a->GetType() == 0x40 ? b : a;
+        void* tfirst = a->GetType() == 0x40 ? ta : tb;
+        void* tsecond = a->GetType() == 0x40 ? tb : ta;
+        result = ReportOrientedVsCollection(static_cast<UnkOrientedShape*>(first), tfirst, second, tsecond, sink,
+                                            flags | (a->GetType() != 0x40) << 1);
+        break;
+    }
+    case 0x80: {
+        UnkShape* first = a->GetType() == 0x40 ? a : b;
+        UnkShape* second = a->GetType() == 0x40 ? b : a;
+        void* tfirst = a->GetType() == 0x40 ? ta : tb;
+        void* tsecond = a->GetType() == 0x40 ? tb : ta;
+        result = fn_7100d53784(self, static_cast<UnkOrientedShape*>(first), tfirst, second, tsecond, sink,
+                               flags | (a->GetType() != 0x40) << 1);
+        break;
+    }
+    case 9: {
+        UnkShape* first = a->GetType() == 8 ? a : b;
+        UnkShape* second = a->GetType() == 8 ? b : a;
+        void* tfirst = a->GetType() == 8 ? ta : tb;
+        void* tsecond = a->GetType() == 8 ? tb : ta;
+        result = ReportShape<UnkShape8Geometry, 4>(self, first, tfirst, second, tsecond, sink,
+                                                   flags | (a->GetType() != 8) << 1,
+            [](const UnkShape8Geometry* placed, const void* g, UnkContactBuffer<4>* out, bool flag) {
+                fn_7100129910(g, placed, out, flag);
+            });
+        break;
+    }
+    case 10: {
+        UnkShape* first = a->GetType() == 2 ? a : b;
+        UnkShape* second = a->GetType() == 2 ? b : a;
+        void* tfirst = a->GetType() == 2 ? ta : tb;
+        void* tsecond = a->GetType() == 2 ? tb : ta;
+        result = ReportCircle<4>(self, first, tfirst, second, tsecond, sink, flags | (a->GetType() != 2) << 1,
+            [](const UnkCircle2D* placed, const void* g, UnkContactBuffer<4>* out, bool flag) {
+                fn_710012a9a0(placed, static_cast<const UnkShape8Geometry*>(g), out, flag);
+            });
+        break;
+    }
+    case 0xc: {
+        UnkShape* first = a->GetType() == 4 ? a : b;
+        UnkShape* second = a->GetType() == 4 ? b : a;
+        void* tfirst = a->GetType() == 4 ? ta : tb;
+        void* tsecond = a->GetType() == 4 ? tb : ta;
+        result = ReportShape<UnkBox2D, 4>(self, first, tfirst, second, tsecond, sink,
+                                          flags | (a->GetType() != 4) << 1,
+            [](const UnkBox2D* placed, const void* g, UnkContactBuffer<4>* out, bool flag) {
+                fn_7100129ff0(placed, static_cast<const UnkShape8Geometry*>(g), out, flag);
+            });
+        break;
+    }
+    case 0x11: {
+        UnkShape* first = a->GetType() == 0x10 ? a : b;
+        UnkShape* second = a->GetType() == 0x10 ? b : a;
+        void* tfirst = a->GetType() == 0x10 ? ta : tb;
+        void* tsecond = a->GetType() == 0x10 ? tb : ta;
+        result = fn_7100d52fcc(self, first, tfirst, second, tsecond, sink, flags | (a->GetType() != 0x10) << 1);
+        break;
+    }
+    case 0x12: {
+        UnkShape* first = a->GetType() == 0x10 ? a : b;
+        UnkShape* second = a->GetType() == 0x10 ? b : a;
+        void* tfirst = a->GetType() == 0x10 ? ta : tb;
+        void* tsecond = a->GetType() == 0x10 ? tb : ta;
+        result = fn_7100d5283c(self, first, tfirst, second, tsecond, sink, flags | (a->GetType() != 0x10) << 1);
+        break;
+    }
+    case 0x14: {
+        UnkShape* first = a->GetType() == 0x10 ? a : b;
+        UnkShape* second = a->GetType() == 0x10 ? b : a;
+        void* tfirst = a->GetType() == 0x10 ? ta : tb;
+        void* tsecond = a->GetType() == 0x10 ? tb : ta;
+        result = fn_7100d52bd0(self, first, tfirst, second, tsecond, sink, flags | (a->GetType() != 0x10) << 1);
+        break;
+    }
+    case 0x18: {
+        UnkShape* first = a->GetType() == 0x10 ? a : b;
+        UnkShape* second = a->GetType() == 0x10 ? b : a;
+        void* tfirst = a->GetType() == 0x10 ? ta : tb;
+        void* tsecond = a->GetType() == 0x10 ? tb : ta;
+        result = fn_7100d5244c(self, first, tfirst, second, tsecond, sink, flags | (a->GetType() != 0x10) << 1);
+        break;
+    }
+    case 0x20: {
+        UnkShape* first = a->GetType() == 0x10 ? a : b;
+        UnkShape* second = a->GetType() == 0x10 ? b : a;
+        void* tfirst = a->GetType() == 0x10 ? ta : tb;
+        void* tsecond = a->GetType() == 0x10 ? tb : ta;
+        result = QueryCollections(first, tfirst, second, tsecond, sink, flags | (a->GetType() != 0x10) << 1);
+        break;
+    }
+    }
+    return result;
+}
 
 // The oriented shape `a` placed in b's frame (moved by the difference of the translations and turned
 // by a's transform; fn_7100d53784 also turns it by b's), tested against b's geometry, and the points
@@ -321,67 +699,8 @@ UnkColliderResult fn_7100d54020(UnkNoContext, UnkContactPoint point, UnkShape* a
     return result;
 }
 
-// The 2D geometry of a type-8 shape: a position and two more words.
-struct UnkShape8Geometry {
-    f32 x, y;
-    u32 field_0x8;
-    u32 field_0xc;
-    UnkShape8Geometry(const UnkShape8Geometry& o) : x(o.x), y(o.y), field_0x8(o.field_0x8), field_0xc(o.field_0xc) {}
-
-    // The geometry moved by (dx, dy).
-    static UnkShape8Geometry Placed(const UnkShape* s, f32 dx, f32 dy) {
-        UnkShape8Geometry local = *static_cast<const UnkShape8Geometry*>(Geometry(s));
-        local.x = dx + local.x;
-        local.y = dy + local.y;
-        return local;
-    }
-};
-
-// An axis-aligned box (type 4).
-struct UnkBox2D {
-    f32 min_x, min_y;
-    f32 max_x, max_y;
-
-    static UnkBox2D Make(f32 min_x, f32 min_y, f32 max_x, f32 max_y) {
-        UnkBox2D b;
-        b.min_x = min_x;
-        b.min_y = min_y;
-        b.max_x = max_x;
-        b.max_y = max_y;
-        return b;
-    }
-
-    static UnkBox2D Placed(const UnkShape* s, f32 dx, f32 dy) {
-        UnkBox2D local = *static_cast<const UnkBox2D*>(Geometry(s));
-        local.min_x = dx + local.min_x;
-        local.min_y = dy + local.min_y;
-        local.max_x = dx + local.max_x;
-        local.max_y = dy + local.max_y;
-        return local;
-    }
-};
-
-// Moves a circle by (dx, dy) in place.
-static inline void MoveBy(UnkCircle2D* c, f32 dx, f32 dy) {
-    c->x = dx + c->x;
-    c->y = dy + c->y;
-}
-
-// A circle shape (type 2) keeps only its radius; placed, it is centred on (dx, dy). Some callers
-// build the circle first and move it with MoveBy, so its offset is computed after the radius is read.
-struct UnkPlacedCircle : UnkCircle2D {
-    static UnkCircle2D Placed(const UnkShape* s, f32 dx, f32 dy) {
-        UnkCircle2D local = CircleAtOrigin(*static_cast<const f32*>(Geometry(s)));
-        MoveBy(&local, dx, dy);
-        return local;
-    }
-};
-
 typedef UnkColliderResult (*UnkCollectionPairFn)(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink,
                                           u16 options);
-UnkColliderResult fn_7100d5244c(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u16 options);
-UnkColliderResult fn_7100d52bd0(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u16 options);
-UnkColliderResult fn_7100d5283c(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u16 options);
 UnkColliderResult fn_7100d656a0(UnkShape* self, const UnkShape8Geometry* shape, const CVector3D* dir, UnkLocalQuery* query);
 UnkColliderResult fn_7100d65200(UnkShape* self, const UnkBox2D* shape, const CVector3D* dir, UnkLocalQuery* query);
 UnkColliderResult fn_7100d64d3c(UnkShape* self, const UnkCircle2D* shape, const CVector3D* dir, UnkLocalQuery* query);
@@ -445,8 +764,6 @@ UnkColliderResult fn_7100d54d78(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
     return result;
 }
 
-bool fn_71001271d0(const void* b, const UnkCircle2D* a, UnkContactBuffer<2>* out, bool flag);
-bool fn_7100128510(const UnkBox2D* a, const UnkSegment2D* b, UnkContactBuffer<2>* out, bool flag);
 bool fn_710012f6a0(const void* b, void* x5, const UnkCircle2D* a, UnkContactPoint* out);
 bool fn_710012d6b0(const void* b, void* x5, const UnkBox2D* a, UnkContactPoint* out);
 
@@ -683,7 +1000,6 @@ UnkColliderResult fn_7100d55df4(UnkNoContext, UnkShape* a, void* ta, UnkShape* b
     return result;
 }
 
-bool fn_7100129ff0(const UnkBox2D* b, const UnkShape8Geometry* a, UnkContactBuffer<4>* out, bool flag);
 bool fn_710012ed30(const UnkShape8Geometry* a, void* x5, const void* b, UnkContactPoint* out);
 bool fn_710012efb0(const void* b, void* x5, const UnkShape8Geometry* a, UnkContactPoint* out);
 
@@ -722,7 +1038,6 @@ UnkColliderResult fn_7100d560bc(UnkNoContext, UnkShape* a, void* ta, UnkShape* b
     return result;
 }
 
-bool fn_710012a9a0(const UnkCircle2D* b, const UnkShape8Geometry* a, UnkContactBuffer<4>* out, bool flag);
 bool fn_710012eb40(const UnkShape8Geometry* a, void* x5, const UnkCircle2D& b, UnkContactPoint* out);
 bool fn_710012ec40(const UnkCircle2D& b, void* x5, const UnkShape8Geometry* a, UnkContactPoint* out);
 
@@ -758,295 +1073,5 @@ UnkColliderResult fn_7100d5635c(UnkNoContext, UnkShape* a, void* ta, UnkShape* b
                          : fn_710012eb40(&local, x5, CircleAtOrigin(*radius), &point);
     if (found)
         result = Merge(result, fn_7100d54020(UnkNoContext(), point, a, ta, b, tb, sink, &offset, x5, 0));
-    return result;
-}
-
-// The pair dispatch of the contact stage (the point-set counterpart of fn_7100d541c0): by the sum
-// of the two shapes' types, the shape of type T goes first and the other second (the pair is
-// swapped when `a` is not of type T, bit 1 of the flags), and the pair's point set is computed and
-// reported. Most pairs place one shape in the other's frame, collect the points and report them
-// through fn_7100d53b2c at the frame's translation; the polygon collection and oriented pairs have
-// their own handlers. Unhandled pairs give an empty result.
-UnkColliderResult fn_7100d52fcc(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u16 options);
-bool fn_7100129910(const void* b, const UnkShape8Geometry* a, UnkContactBuffer<4>* out, bool flag);
-UnkColliderResult fn_7100d64750(const void* a, const void* b, const base::math::CVector2D* delta, bool flag,
-                         UnkLocalQuery* query);
-struct UnkPathSet2D;
-bool fn_710012c580(const UnkOrientedBox2D* box, const UnkPathSet2D* paths, UnkContactList2D* list);
-
-// NON_MATCHING(minor): self and b swap callee-saved registers (x25/x26) and the result pointer is
-// kept in x27 instead of x20; the early return's store is merged into the common return block; the
-// frame slots are laid out in another order (the fn_7100d53b2c result temporary above the placed
-// shapes instead of below the point buffer, which moves both by 8 bytes); fn_710012c580 is called
-// without the dead fourth argument (w3 = !(flags & 1)) that its three-parameter definition ignores;
-// the fn_7100d64750 delta is stored as two words; loads and selects are scheduled in another order.
-// Same calls with the same arguments otherwise.
-UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, UnkContactSink* sink,
-                         u32 flags) {
-    if (!a || !b)
-        return NoContact();
-    UnkColliderResult result = NoContact();
-    switch (a->GetType() + b->GetType()) {
-    case 3: {
-        UnkShape* first = a->GetType() == 1 ? a : b;
-        UnkShape* second = a->GetType() == 1 ? b : a;
-        const Transform* tf = static_cast<const Transform*>(a->GetType() == 1 ? ta : tb);
-        const Transform* ts = static_cast<const Transform*>(a->GetType() == 1 ? tb : ta);
-        u32 f = flags | (a->GetType() != 1) << 1;
-        Vector3 ps = ts->GetTranslation();
-        Vector3 pf = tf->GetTranslation();
-        UnkCircle2D local = UnkPlacedCircle::Placed(second, ps.x - pf.x, ps.y - pf.y);
-        UnkContactBuffer<2> buf;
-        buf.count = 0;
-        fn_71001271d0(Geometry(first), &local, &buf, !(flags & 1));
-        Vector3 offset = tf->GetTranslation();
-        offset.z = (offset.z + ts->m[2][3]) * 0.5f;
-        UnkContactSpan span = {buf.points, buf.count};
-        result = fn_7100d53b2c(self, &span, first, (void*)tf, second, (void*)ts, sink, &offset, f);
-        break;
-    }
-    case 4: {
-        UnkShape* first = a->GetType() == 2 ? a : b;
-        UnkShape* second = a->GetType() == 2 ? b : a;
-        const Transform* tf = static_cast<const Transform*>(a->GetType() == 2 ? ta : tb);
-        const Transform* ts = static_cast<const Transform*>(a->GetType() == 2 ? tb : ta);
-        u32 f = flags | (a->GetType() != 2) << 1;
-        Vector3 pf = tf->GetTranslation();
-        Vector3 ps = ts->GetTranslation();
-        UnkCircle2D local = UnkPlacedCircle::Placed(first, pf.x - ps.x, pf.y - ps.y);
-        UnkContactBuffer<2> buf;
-        buf.count = 0;
-        fn_7100127720(&local, CircleAtOrigin(*static_cast<const f32*>(Geometry(second))), &buf, !(flags & 1));
-        Vector3 offset = ts->GetTranslation();
-        offset.z = (offset.z + tf->m[2][3]) * 0.5f;
-        UnkContactSpan span = {buf.points, buf.count};
-        result = fn_7100d53b2c(self, &span, first, (void*)tf, second, (void*)ts, sink, &offset, f);
-        break;
-    }
-    case 5: {
-        UnkShape* first = a->GetType() == 4 ? a : b;
-        UnkShape* second = a->GetType() == 4 ? b : a;
-        const Transform* tf = static_cast<const Transform*>(a->GetType() == 4 ? ta : tb);
-        const Transform* ts = static_cast<const Transform*>(a->GetType() == 4 ? tb : ta);
-        u32 f = flags | (a->GetType() != 4) << 1;
-        Vector3 pf = tf->GetTranslation();
-        Vector3 ps = ts->GetTranslation();
-        UnkBox2D local = UnkBox2D::Placed(first, pf.x - ps.x, pf.y - ps.y);
-        UnkContactBuffer<2> buf;
-        buf.count = 0;
-        fn_7100128510(&local, static_cast<const UnkSegment2D*>(Geometry(second)), &buf, !(flags & 1));
-        Vector3 offset = ts->GetTranslation();
-        offset.z = (offset.z + tf->m[2][3]) * 0.5f;
-        UnkContactSpan span = {buf.points, buf.count};
-        result = fn_7100d53b2c(self, &span, first, (void*)tf, second, (void*)ts, sink, &offset, f);
-        break;
-    }
-    case 6: {
-        UnkShape* first = a->GetType() == 4 ? a : b;
-        UnkShape* second = a->GetType() == 4 ? b : a;
-        const Transform* tf = static_cast<const Transform*>(a->GetType() == 4 ? ta : tb);
-        const Transform* ts = static_cast<const Transform*>(a->GetType() == 4 ? tb : ta);
-        u32 f = flags | (a->GetType() != 4) << 1;
-        Vector3 ps = ts->GetTranslation();
-        Vector3 pf = tf->GetTranslation();
-        UnkCircle2D local = UnkPlacedCircle::Placed(second, ps.x - pf.x, ps.y - pf.y);
-        UnkContactBuffer<8> buf;
-        buf.count = 0;
-        fn_7100126bf0(Geometry(first), &local, &buf, !(flags & 1));
-        Vector3 offset = tf->GetTranslation();
-        offset.z = (offset.z + ts->m[2][3]) * 0.5f;
-        UnkContactSpan span = {buf.points, buf.count};
-        result = fn_7100d53b2c(self, &span, first, (void*)tf, second, (void*)ts, sink, &offset, f);
-        break;
-    }
-    case 8: {
-        UnkShape* first = a->GetType() == 4 ? a : b;
-        UnkShape* second = a->GetType() == 4 ? b : a;
-        const Transform* tf = static_cast<const Transform*>(a->GetType() == 4 ? ta : tb);
-        const Transform* ts = static_cast<const Transform*>(a->GetType() == 4 ? tb : ta);
-        u32 f = flags | (a->GetType() != 4) << 1;
-        Vector3 pf = tf->GetTranslation();
-        Vector3 ps = ts->GetTranslation();
-        UnkBox2D local = UnkBox2D::Placed(first, pf.x - ps.x, pf.y - ps.y);
-        UnkContactBuffer<4> buf;
-        buf.count = 0;
-        fn_710012b330(&local, Geometry(second), &buf, !(flags & 1));
-        Vector3 offset = ts->GetTranslation();
-        offset.z = (offset.z + tf->m[2][3]) * 0.5f;
-        UnkContactSpan span = {buf.points, buf.count};
-        result = fn_7100d53b2c(self, &span, first, (void*)tf, second, (void*)ts, sink, &offset, f);
-        break;
-    }
-    case 9: {
-        UnkShape* first = a->GetType() == 8 ? a : b;
-        UnkShape* second = a->GetType() == 8 ? b : a;
-        const Transform* tf = static_cast<const Transform*>(a->GetType() == 8 ? ta : tb);
-        const Transform* ts = static_cast<const Transform*>(a->GetType() == 8 ? tb : ta);
-        u32 f = flags | (a->GetType() != 8) << 1;
-        Vector3 pf = tf->GetTranslation();
-        Vector3 ps = ts->GetTranslation();
-        UnkShape8Geometry local = UnkShape8Geometry::Placed(first, pf.x - ps.x, pf.y - ps.y);
-        UnkContactBuffer<4> buf;
-        buf.count = 0;
-        fn_7100129910(Geometry(second), &local, &buf, !(flags & 1));
-        Vector3 offset = ts->GetTranslation();
-        offset.z = (offset.z + tf->m[2][3]) * 0.5f;
-        UnkContactSpan span = {buf.points, buf.count};
-        result = fn_7100d53b2c(self, &span, first, (void*)tf, second, (void*)ts, sink, &offset, f);
-        break;
-    }
-    case 10: {
-        UnkShape* first = a->GetType() == 2 ? a : b;
-        UnkShape* second = a->GetType() == 2 ? b : a;
-        const Transform* tf = static_cast<const Transform*>(a->GetType() == 2 ? ta : tb);
-        const Transform* ts = static_cast<const Transform*>(a->GetType() == 2 ? tb : ta);
-        u32 f = flags | (a->GetType() != 2) << 1;
-        Vector3 pf = tf->GetTranslation();
-        Vector3 ps = ts->GetTranslation();
-        UnkCircle2D local = UnkPlacedCircle::Placed(first, pf.x - ps.x, pf.y - ps.y);
-        UnkContactBuffer<4> buf;
-        buf.count = 0;
-        fn_710012a9a0(&local, static_cast<const UnkShape8Geometry*>(Geometry(second)), &buf, !(flags & 1));
-        Vector3 offset = ts->GetTranslation();
-        offset.z = (offset.z + tf->m[2][3]) * 0.5f;
-        UnkContactSpan span = {buf.points, buf.count};
-        result = fn_7100d53b2c(self, &span, first, (void*)tf, second, (void*)ts, sink, &offset, f);
-        break;
-    }
-    case 0xc: {
-        UnkShape* first = a->GetType() == 4 ? a : b;
-        UnkShape* second = a->GetType() == 4 ? b : a;
-        const Transform* tf = static_cast<const Transform*>(a->GetType() == 4 ? ta : tb);
-        const Transform* ts = static_cast<const Transform*>(a->GetType() == 4 ? tb : ta);
-        u32 f = flags | (a->GetType() != 4) << 1;
-        Vector3 pf = tf->GetTranslation();
-        Vector3 ps = ts->GetTranslation();
-        UnkBox2D local = UnkBox2D::Placed(first, pf.x - ps.x, pf.y - ps.y);
-        UnkContactBuffer<4> buf;
-        buf.count = 0;
-        fn_7100129ff0(&local, static_cast<const UnkShape8Geometry*>(Geometry(second)), &buf, !(flags & 1));
-        Vector3 offset = ts->GetTranslation();
-        offset.z = (offset.z + tf->m[2][3]) * 0.5f;
-        UnkContactSpan span = {buf.points, buf.count};
-        result = fn_7100d53b2c(self, &span, first, (void*)tf, second, (void*)ts, sink, &offset, f);
-        break;
-    }
-    case 0x11: {
-        UnkShape* first = a->GetType() == 0x10 ? a : b;
-        UnkShape* second = a->GetType() == 0x10 ? b : a;
-        void* tf = a->GetType() == 0x10 ? ta : tb;
-        void* ts = a->GetType() == 0x10 ? tb : ta;
-        result = fn_7100d52fcc(self, first, tf, second, ts, sink, flags | (a->GetType() != 0x10) << 1);
-        break;
-    }
-    case 0x12: {
-        UnkShape* first = a->GetType() == 0x10 ? a : b;
-        UnkShape* second = a->GetType() == 0x10 ? b : a;
-        void* tf = a->GetType() == 0x10 ? ta : tb;
-        void* ts = a->GetType() == 0x10 ? tb : ta;
-        result = fn_7100d5283c(self, first, tf, second, ts, sink, flags | (a->GetType() != 0x10) << 1);
-        break;
-    }
-    case 0x14: {
-        UnkShape* first = a->GetType() == 0x10 ? a : b;
-        UnkShape* second = a->GetType() == 0x10 ? b : a;
-        void* tf = a->GetType() == 0x10 ? ta : tb;
-        void* ts = a->GetType() == 0x10 ? tb : ta;
-        result = fn_7100d52bd0(self, first, tf, second, ts, sink, flags | (a->GetType() != 0x10) << 1);
-        break;
-    }
-    case 0x18: {
-        UnkShape* first = a->GetType() == 0x10 ? a : b;
-        UnkShape* second = a->GetType() == 0x10 ? b : a;
-        void* tf = a->GetType() == 0x10 ? ta : tb;
-        void* ts = a->GetType() == 0x10 ? tb : ta;
-        result = fn_7100d5244c(self, first, tf, second, ts, sink, flags | (a->GetType() != 0x10) << 1);
-        break;
-    }
-    case 0x20: {
-        UnkShape* first = a->GetType() == 0x10 ? a : b;
-        UnkShape* second = a->GetType() == 0x10 ? b : a;
-        const Transform* tf = static_cast<const Transform*>(a->GetType() == 0x10 ? ta : tb);
-        const Transform* ts = static_cast<const Transform*>(a->GetType() == 0x10 ? tb : ta);
-        u32 f = flags | (a->GetType() != 0x10) << 1;
-        UnkColliderResult r = NoContact();
-        base::math::CVector2D delta;
-        delta.x = tf->m[0][3] - ts->m[0][3];
-        delta.y = tf->m[1][3] - ts->m[1][3];
-        UnkLocalQuery query(MakeVec3(tf->m[0][3], tf->m[1][3], (tf->m[2][3] + ts->m[2][3]) * 0.5f), Geometry(first),
-                            sink);
-        query.field_0x14 = f;
-        r = fn_7100d64750(Geometry(first), Geometry(second), &delta, !(flags & 1), &query);
-        result = r;
-        break;
-    }
-    case 0x41: {
-        UnkShape* first = a->GetType() == 0x40 ? a : b;
-        UnkShape* second = a->GetType() == 0x40 ? b : a;
-        void* tf = a->GetType() == 0x40 ? ta : tb;
-        void* ts = a->GetType() == 0x40 ? tb : ta;
-        result = fn_7100d5337c(self, static_cast<UnkOrientedShape*>(first), tf, second, ts, sink,
-                               flags | (a->GetType() != 0x40) << 1);
-        break;
-    }
-    case 0x42: {
-        UnkShape* first = a->GetType() == 0x40 ? a : b;
-        UnkShape* second = a->GetType() == 0x40 ? b : a;
-        void* tf = a->GetType() == 0x40 ? ta : tb;
-        void* ts = a->GetType() == 0x40 ? tb : ta;
-        result = fn_7100d53624(self, static_cast<UnkOrientedShape*>(first), tf, second, ts, sink,
-                               flags | (a->GetType() != 0x40) << 1);
-        break;
-    }
-    case 0x44: {
-        UnkShape* first = a->GetType() == 0x40 ? a : b;
-        UnkShape* second = a->GetType() == 0x40 ? b : a;
-        void* tf = a->GetType() == 0x40 ? ta : tb;
-        void* ts = a->GetType() == 0x40 ? tb : ta;
-        result = fn_7100d534d0(self, static_cast<UnkOrientedShape*>(first), tf, second, ts, sink,
-                               flags | (a->GetType() != 0x40) << 1);
-        break;
-    }
-    case 0x48: {
-        UnkShape* first = a->GetType() == 0x40 ? a : b;
-        UnkShape* second = a->GetType() == 0x40 ? b : a;
-        void* tf = a->GetType() == 0x40 ? ta : tb;
-        void* ts = a->GetType() == 0x40 ? tb : ta;
-        result = fn_7100d538fc(self, static_cast<UnkOrientedShape*>(first), tf, second, ts, sink,
-                               flags | (a->GetType() != 0x40) << 1);
-        break;
-    }
-    case 0x50: {
-        UnkShape* first = a->GetType() == 0x40 ? a : b;
-        UnkShape* second = a->GetType() == 0x40 ? b : a;
-        const Transform* tf = static_cast<const Transform*>(a->GetType() == 0x40 ? ta : tb);
-        const Transform* ts = static_cast<const Transform*>(a->GetType() == 0x40 ? tb : ta);
-        u32 f = flags | (a->GetType() != 0x40) << 1;
-        f32 dx = tf->m[0][3] - ts->m[0][3];
-        f32 dy = tf->m[1][3] - ts->m[1][3];
-        UnkPlacement2D local = static_cast<UnkOrientedShape*>(first)->placement;
-        local.center.x = dx + local.center.x;
-        local.center.y = dy + local.center.y;
-        SetOBox2DAngleAndRebuildAxes(&local, fn_7100076acc(tf).z + local.angle);
-        UnkContactBuffer<16> buf;
-        buf.count = 0;
-        fn_710012c580(reinterpret_cast<const UnkOrientedBox2D*>(&local),
-                      static_cast<const UnkPathSet2D*>(Geometry(second)), reinterpret_cast<UnkContactList2D*>(&buf));
-        Vector3 offset = ts->GetTranslation();
-        offset.z = (offset.z + tf->m[2][3]) * 0.5f;
-        UnkContactSpan span = {buf.points, buf.count};
-        result = fn_7100d53d24(&span, &offset, f, sink);
-        break;
-    }
-    case 0x80: {
-        UnkShape* first = a->GetType() == 0x40 ? a : b;
-        UnkShape* second = a->GetType() == 0x40 ? b : a;
-        void* tf = a->GetType() == 0x40 ? ta : tb;
-        void* ts = a->GetType() == 0x40 ? tb : ta;
-        result = fn_7100d53784(self, static_cast<UnkOrientedShape*>(first), tf, second, ts, sink,
-                               flags | (a->GetType() != 0x40) << 1);
-        break;
-    }
-    }
     return result;
 }

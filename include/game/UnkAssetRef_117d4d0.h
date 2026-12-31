@@ -18,10 +18,7 @@ struct UnkObj_0117d4d0 : base::core::CAsset {
 // fn_710001737c hand-written in that unit and its lifted copy pruned.
 struct UnkAssetRef_117d4d0 {
     UnkObj_0117d4d0* p;
-    UnkAssetRef_117d4d0(const UnkAssetRef_117d4d0& o) : p(o.p) {
-        if (p)
-            ++p->ref_count;
-    }
+    UnkAssetRef_117d4d0(const UnkAssetRef_117d4d0& o) : p(nullptr) { *this = o; }
     UnkAssetRef_117d4d0& operator=(const UnkAssetRef_117d4d0& o) {
         UnkObj_0117d4d0* np = o.p;
         if (p != np) {

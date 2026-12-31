@@ -577,7 +577,8 @@ bool fn_710012c3b0(const UnkSegment2D* seg, const UnkPathSet2D* paths, UnkContac
 
 // An oriented box's four edges (its corners from the half size scaled by the cosine and sine of
 // the box's angle) against a path set; whether any of them hit (all four are tested).
-bool fn_710012c580(const UnkOrientedBox2D* box, const UnkPathSet2D* paths, UnkContactList2D* list) {
+bool fn_710012c580(const UnkOrientedBox2D* box, const UnkPathSet2D* paths, UnkContactList2D* list,
+                   bool) {
     f32 hw = box->size.x * 0.5f;
     f32 hh = box->size.y * 0.5f;
     f32 cx = box->center.x;
