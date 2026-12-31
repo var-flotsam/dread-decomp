@@ -87,7 +87,7 @@ struct UnkEmmyAI_l54a798 {
 static_assert(__builtin_offsetof(UnkEmmyAI_l54a798, sense) == 0x14c14, "UnkEmmyAI_l54a798 layout");
 static_assert(__builtin_offsetof(UnkEmmyAI_l54a798, context) == 0x29ee0, "UnkEmmyAI_l54a798 layout");
 
-// Whether the player's morph state has run out.
+// Whether the player's fire component has just shot (its time since the last shot is 0).
 static inline bool IsMorphOver(UnkSensedPlayer_l54a798* player) {
     UnkMorphState_l54a798* morph = fn_710054aae8(player);
     return morph && morph->time <= 0.0f;

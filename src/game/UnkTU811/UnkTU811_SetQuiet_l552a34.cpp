@@ -1,5 +1,5 @@
-// UnkTU811 (CEmmyAIComponent): stores a flag, refreshes the reach and barrier state, ramps sound channel 6
-// by it, and resets a timer when the flag is cleared.
+// UnkTU811 (CEmmyAIComponent): stores whether the target is inside the zone, refreshes the reach state, ramps
+// sound channel 6 by it, and in phase 1 resets the kind of search (+0x29eec) when the target is outside.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/UnkSoundMgr.h"
 #include "game/UnkTU23.h"

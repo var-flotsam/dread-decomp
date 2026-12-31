@@ -1,7 +1,7 @@
 // behaviortree::CEmmyPatrolBaseAction's unit (tools/tu_map.py unit 803): the action's update. Counts down
 // the timer at +0x118 (setting +0x11c when it runs out), restarts the patrol (or stops the navigation
 // with a kind-5 block when that fails), lets the owner's CEmmyAIComponent react to the actor it has to act
-// against, then, in AI state 2 or 1, enters the matching state and writes it to the blackboard section
+// against, then, with a perception of kind 2 or 1, enters the matching state and writes it to the blackboard section
 // g_unk_71726b7cb8. Always returns 2 (running).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"

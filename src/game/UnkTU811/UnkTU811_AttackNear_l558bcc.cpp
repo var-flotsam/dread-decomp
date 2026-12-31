@@ -1,5 +1,5 @@
-// UnkTU811 (CEmmyAIComponent's unit): when the player is within reach of the EMMI, acts on them through a circle
-// shape sized for the EMMI's current state.
+// UnkTU811 (CEmmyAIComponent's unit): reports an event at a place to the EMMI. With the player in the circle of its
+// current state the place becomes an indirect perception; otherwise its listeners get the place.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVectorOps.h"
 #include "game/UnkActor.h"

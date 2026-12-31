@@ -1,5 +1,5 @@
-// CEmmyAIComponent's unit (tools/tu_map.py unit 811): stores the phase at +0x14b48 and enters it:
-// phase 1 calls vtable slot 249 with 0, phase 2 slot 248; other phases call slot 250.
+// CEmmyAIComponent's unit (tools/tu_map.py unit 811): stores the kind of perception at +0x14b48:
+// 1 (indirect) calls vtable slot 249 with 0, 2 (direct) slot 248; others call slot 250.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
