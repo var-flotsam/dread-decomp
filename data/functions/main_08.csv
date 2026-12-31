@@ -196,7 +196,7 @@ address,size,name,name_source,subsystem,status
 0x7100808574,36,fn_7100808574,unknown,game/components?,O
 0x7100808598,11976,fn_7100808598,unknown,game/components?,U
 0x710080b460,4468,fn_710080b460,unknown,game/components?,O
-0x710080c5d4,880,fn_710080c5d4,unknown,game/components?,M
+0x710080c5d4,880,fn_710080c5d4,unknown,game/components?,O
 0x710080c944,120,fn_710080c944,unknown,game/components?,O
 0x710080c9bc,112,CHecathonPlanktonFXComponent_ClearModelParam,inferred,game/components?,O
 0x710080ca2c,1444,fn_710080ca2c,unknown,game/components?,O
@@ -1314,7 +1314,7 @@ address,size,name,name_source,subsystem,status
 0x7100836e30,760,fn_7100836e30,unknown,game?,O
 0x7100837130,232,fn_7100837130,unknown,game?,O
 0x7100837220,140,GetGunModeParamsFromTunable,inferred,game/components?,O
-0x71008372ac,476,fn_71008372ac,unknown,game?,m
+0x71008372ac,476,fn_71008372ac,unknown,game?,O
 0x7100837490,140,fn_7100837490,unknown,unknown,O
 0x710083751c,4,CGunComponent::CTunableGunComponent::refl_AddAttributes,reflection,game/components,O
 0x7100837520,244,CGunComponent::CTunableGunComponent::refl_GetClass,reflection,game/components,O
@@ -1380,7 +1380,7 @@ address,size,name,name_source,subsystem,status
 0x710083eb28,48,fn_710083eb28,unknown,game/components?,O
 0x710083eb58,212,fn_710083eb58,unknown,game/components?,O
 0x710083ec2c,204,fn_710083ec2c,unknown,game/components?,O
-0x710083ecf8,64,fn_710083ecf8,unknown,game/components?,M
+0x710083ecf8,64,fn_710083ecf8,unknown,game/components?,O
 0x710083ed38,360,fn_710083ed38,unknown,game/components?,O
 0x710083eea0,76,fn_710083eea0,unknown,game/components?,O
 0x710083eeec,588,fn_710083eeec,unknown,game/components?,O
@@ -2163,7 +2163,7 @@ address,size,name,name_source,subsystem,status
 0x71008668ec,8,CCollisionComponent::refl_CopyAssign,reflection,game/components,O
 0x71008668f4,8,CCollisionComponent::refl_MoveAssign,reflection,game/components,O
 0x71008668fc,128,fn_71008668fc,unknown,game/components?,O
-0x710086697c,720,fn_710086697c,unknown,game/components?,M
+0x710086697c,720,fn_710086697c,unknown,game/components?,O
 0x7100866c4c,28,fn_7100866c4c,unknown,game/components?,O
 0x7100866c68,12,fn_7100866c68,unknown,game/components?,O
 0x7100866c74,292,fn_7100866c74,unknown,game/components?,O
@@ -2367,7 +2367,7 @@ address,size,name,name_source,subsystem,status
 0x71008711ac,388,CInputComponent::CTunableInputComponent::refl_InitClass,reflection,game/components,O
 0x7100871330,696,CInputComponent::CTunableInputComponent::refl_RegisterTunable,reflection,game/components?,O
 0x71008715e8,492,fn_71008715e8,unknown,game/components?,O
-0x71008717d4,1448,fn_71008717d4,unknown,game/components?,M
+0x71008717d4,1448,fn_71008717d4,unknown,game/components?,O
 0x7100871d7c,88,fn_7100871d7c,unknown,game/components?,O
 0x7100871dd4,536,fn_7100871dd4,unknown,game/components?,O
 0x7100871fec,100,fn_7100871fec,unknown,game/components?,O
@@ -2962,7 +2962,7 @@ address,size,name,name_source,subsystem,status
 0x7100886a00,528,fn_7100886a00,unknown,game/components?,O
 0x7100886c10,612,fn_7100886c10,unknown,game/components?,O
 0x7100886e74,512,fn_7100886e74,unknown,game/components?,O
-0x7100887074,668,fn_7100887074,unknown,game/components?,M
+0x7100887074,668,fn_7100887074,unknown,game/components?,O
 0x7100887310,324,fn_7100887310,unknown,game/components?,O
 0x7100887454,1788,fn_7100887454,unknown,game/components?,O
 0x7100887b50,224,fn_7100887b50,unknown,game/components?,O
@@ -4413,7 +4413,7 @@ address,size,name,name_source,subsystem,status
 0x71008da4f0,192,fn_71008da4f0,unknown,game/components?,O
 0x71008da5b0,4,fn_71008da5b0,unknown,game/components?,O
 0x71008da5c0,248,fn_71008da5c0,unknown,game/components?,O
-0x71008da6c0,2840,fn_71008da6c0,unknown,game/components?,m
+0x71008da6c0,2840,fn_71008da6c0,unknown,game/components?,O
 0x71008db1d8,116,fn_71008db1d8,unknown,unknown,O
 0x71008db24c,164,fn_71008db24c,unknown,unknown,O
 0x71008db2f0,336,fn_71008db2f0,unknown,unknown,O
@@ -5286,7 +5286,7 @@ address,size,name,name_source,subsystem,status
 0x71008fd4a0,8,CCharClassLavaPoolComponent::refl_CopyAssign,reflection,game/characters,O
 0x71008fd4a8,8,CCharClassLavaPoolComponent::refl_MoveAssign,reflection,game/characters,O
 0x71008fd4b0,256,fn_71008fd4b0,unknown,game/characters?,O
-0x71008fd5b0,612,fn_71008fd5b0,unknown,game/characters?,M
+0x71008fd5b0,612,fn_71008fd5b0,unknown,game/characters?,O
 0x71008fd814,28,CCharClassLavaPoolComponent::refl_GetDynamicClass,reflection,game/characters,O
 0x71008fd830,200,fn_71008fd830,unknown,unknown,O
 0x71008fd8f8,208,fn_71008fd8f8,unknown,unknown,O
