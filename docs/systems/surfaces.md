@@ -55,16 +55,17 @@ It refuses no angle: whether something is a floor is decided before, by the rows
 | Samus, probe below her | dot(down, N) ≤ -0.3 | floor to 72.54 | N | proven | `fn_71009e5330`, Samus `Ground_l9e5330.cpp`; `fn_7100977e50` |
 | Samus, a 45° floor that doesn't hold her | within 0.001 rad of 0.7853982, and under 100.001 wide | 45 | N | proven | `fn_71009e6684`, Samus `LedgeProbe_l9e6684.cpp` |
 | Samus, in the air | N.y > 0 and \|N.x\| within 0.001 of N.y, for every surface she touches | 45 | N | proven | `fn_71009e5330` |
-| Samus, pushed off a corner, when her probe finds no floor | the sweep's floor contact, or else one with I.y > -0.3 and < -0.15; only in a move's last step, with the step's +0x14 at 0, and with her upward speed at most 20 or N at 45°, to 0.001 rad | over 72.54, under 81.37 | I; N | proven | `fn_71009e6454`, Samus `SlopeSide_l9e6454.cpp` |
-| Samus, a ceiling | I.y > 0.1 | over 95.74 | I | proven | `fn_71009e4988`, Samus `HitSurface_l9e4988.cpp` |
-| Samus, a wall | \|N.x\| > 0.9 | over 64.16, under 115.84 | N | proven | `fn_71009e4988` |
+| Samus, pushed off a corner, when her probe finds no floor: sideways at `fImpulseOnPushOutOfCorner` (200, default) or more | the sweep's floor contact, or else one with I.y > -0.3 and < -0.15; only in a move's last step, with the step's +0x14 at 0, and with its upward speed at +0x24 at most 20 or N at 45°, to 0.001 rad | to 72.54 with a floor contact; else over 72.54, under 81.37 | I; N | proven | `fn_71009e6454`, Samus `SlopeSide_l9e6454.cpp` |
+| Samus, a ceiling: takes away one of the step's velocities (+0x14) | I.y > 0.1 | over 95.74 | I | proven | `fn_71009e4988`, Samus `HitSurface_l9e4988.cpp` |
+| Samus, a wall: the hit is kept as hers | \|N.x\| > 0.9 | over 64.16, under 115.84 | N | proven | `fn_71009e4988` |
+| Samus in the air (+0xf9), a floor too steep to steer up: for 0.05 her steering towards it does nothing | N.y > 0.001 and \|N.x\| > 0.85 | over 58.21, under 89.94 | N | proven | `fn_71009e4988`; `fn_7100989c80`, `src/game/CSamusAirMovementState/CParams/CParams_Steer_l989c80.cpp` |
 | Samus, a wall to jump from | N.y within 0.1 of 0, at two contacts or more | 84.26 to 95.74 | N | proven | `fn_7100989ef0`, `src/game/CSamusAirMovementState/CParams/CParams_CheckWallJump_l989ef0.cpp` |
 | **Floor slide**, the next floor | turns by over 0.1 rad from the present one, and is under 1.6707964 rad from the way she faces | over 5.73; rises by under 5.73 | N of both | proven | `fn_71009933dc`, Slide `ProbeSlope_l9933dc.cpp` |
 | Floor slide, onto or off a 45° slope | the turn is 0.78539819 rad, 0.1 either way | 39.27 to 50.73 | N of both | proven | `fn_71009933dc` |
 | Floor slide, off any other slope | \|N.x\| ≤ 0.1 | to 5.74 | N | proven | `fn_71009933dc` |
 | Floor slide, the wall that ends it | \|N.x\| > 0.98 and N.y ≥ -0.02, with a floor before it | over 78.52, to 91.15 | N | proven | `fn_7100995690`, Slide `FindEndWall_l995690.cpp` |
 | **Magnet**: a wall, a flat ceiling, a 45° ceiling | [`spider-magnet.md`](spider-magnet.md), "Attach" | | | | |
-| **Morph ball**, sweep and probe | the same dot ≤ `fMaxYCollisionNormalToBeFloor` of its definition (-0.3, default); in modes 2 to 5 ≤ the definition's +0x98 (1.0, default) | floor to 72.54; any | I in the sweep, N in the probe | proven | `fn_710094dcd0`, `src/lifted/lifted_094.cpp`; `fn_710094e2f0`, Ball `Contact_l94e2f0.cpp` |
+| **Morph ball**, sweep and probe | the same dot ≤ `fMaxYCollisionNormalToBeFloor` of its definition (-0.3, default); in modes 2 to 5 ≤ the definition's +0x98 (1.0, set by its constructor and in no class description: `include/reflected/CCharClassMorphBallMovement.h`) | floor to 72.54; any | I in the sweep, N in the probe | proven | `fn_710094dcd0`, `src/lifted/lifted_094.cpp`; `fn_710094e2f0`, Ball `Contact_l94e2f0.cpp` |
 | Morph ball, a slope that pulls it | "at 45", or over 0.7853982 and under 1.5707964 rad | 45, or over 45 and under 90 | N | proven | `fn_71009438e8`, Ball `CanTurn_l9438e8.cpp` |
 | **An enemy**, sweep | the same dot ≤ `fMaxYCollisionNormalToBeFloor` (-0.3, default) | floor to 72.54 | I | proven | `fn_7100977620`, `src/lifted/lifted_097.cpp`; `fn_7100d4d054` |
 | An enemy, probe that keeps it up | dot(down, N) ≤ -0.3, whatever its definition says | floor to 72.54 | N | proven | `fn_71010cb540`, EM `Ground_l0cb540.cpp` |
@@ -73,8 +74,9 @@ It refuses no angle: whether something is a floor is decided before, by the rows
 
 - **One edge can be two things.** From 64.16° to 72.54° it is both a floor and a wall to Samus, and from 66.42° to
   72.54° to an enemy.
-- **"Down"** is (0, -1, 0) for Samus and by default for an enemy (slot 0x1a8). In modes 2 to 5 the ball's probe with a
-  contact goes into the surface it holds; the one without goes straight down (**proven**: `fn_710094e2f0`).
+- **"Down"** is (0, -1, 0) for Samus and by default for an enemy (slot 0x1a8). The ball's probe with a
+  contact goes into the surface at its +0x128, if there is one, in mode 3, and in modes 2, 4 and 5 unless the time at
+  +0x2520 runs; else, and without a contact, it goes straight down (**proven**: `fn_710094e2f0`).
 - **Of several contacts** a sweep takes as floor either the nearest or the one that faces "up" most (**proven**:
   `fn_7100d4d054`). That it is the second in a move's last step and the nearest in those before is **unresolved** (draft
   `fn_7100d4c198`). Samus and enemies then drop it if its point lies outside the body's width; the ball doesn't
@@ -82,6 +84,12 @@ It refuses no angle: whether something is a floor is decided before, by the rows
 - **The placing probe** is a segment straight down, whose I is its own way, so its limit lets any edge through that the
   segment hits: **unresolved** for polygons, as above.
 - **Circles:** a floor that is a circle never counts as 45° or sloped, but the rows above still test its normal.
+- **Some states come first:** neither the push off a corner nor the 45° rules below run for Samus in movement state 13
+  (the Spider Magnet's), while her object at +0x35d0 is in its state 2, or in movement state 5 while that object is in
+  its state 3 and the one at +0x3c30 in 2 or 3 (**proven**: `fn_71009e5330`; `fn_710099cbe8`,
+  `src/lifted/lifted_099.cpp`; `fn_710097e3f4`, `src/lifted/lifted_097.cpp`).
+- **Not looked at:** the Shinespark's own limits. `fSlopeToSpeedBoosterTransitionAngleMin` and `...Max` are 0.43633232
+  and 0.7853982 rad (25° and 45°, **default**: `src/reflection/CAbilityShinespark.cpp`).
 
 ## Which side is solid
 
@@ -91,21 +99,16 @@ It refuses no angle: whether something is a floor is decided before, by the rows
 - **`bOutwardsNormal`**, set by code only, turns the points of a closed polygon round and so swaps its solid side.
   **`bIsSolid`**, set by code only, changes no floor or wall: it matters to overlaps alone, for a shape wholly inside a
   polygon (both: the same page).
-- **Shapes that exactly touch** overlap or not, by the pair (**proven**: `fn_7100d51368`,
-  `src/game/UnkCollisionContacts.cpp`, and the function named). They do: two boxes (`fn_710012b330`), two circles
-  (`fn_7100127720`), a circle and a capsule (`fn_710012a9a0`, `src/engine/SystemStartup.cpp`), an edge with a circle
-  (`fn_71001271d0`) or a capsule (`fn_7100129910`), and an edge lying on the top or bottom of a box. They don't: a
-  circle or a capsule with a box (`fn_710010d0e8`, `src/lifted/lifted_010.cpp`; `fn_7100129ff0`), and an upright edge
-  lying on the side of a box (`fn_7100128510`, `src/engine/SystemStartup.cpp`). Two edges that lie on one line never
-  cross (`fn_710012be70`). A turned box wasn't worked out.
-- **Pairs that never overlap:** two segments, two capsules, and anything with a compound (**proven**: `fn_7100d51368`).
+- **Shapes that only touch, turned boxes and pairs that never overlap:** [`colliders.md`](colliders.md), "Who meets
+  whom". One case more: an upright edge that lies along the side of a box doesn't meet it (**proven**: `fn_7100128510`,
+  `src/engine/SystemStartup.cpp`: the place along the edge is divided by its width, 0).
 
 ## Standing and leaving
 
 | | Samus | An enemy | The morph ball |
 |---|---|---|---|
-| How far below the feet a floor is looked for | 20, plus `fExtraDistance` of a `CCharClassCheckFloorHitExtraDistanceTrack`; 0.001 while she falls | `fSupportedOnFloorTolerance` (65, default); not at all while it falls | 20 with a contact, not at all if it holds a surface already; 40 without a contact, but not while it falls or in modes 2, 4 and 5 |
-| What lands it | that probe, if she isn't moving away from the floor and her body has room; or the animation's own rules | only a contact of its sweep | a contact: in mode 1 at once, else if the probe then finds a floor |
+| How far below the feet a floor is looked for | 20, plus `fExtraDistance` of a `CCharClassCheckFloorHitExtraDistanceTrack`; 0.001 while she falls; 10 more in movement state 3 | `fSupportedOnFloorTolerance` (65, default); not at all while it falls | 20 with a contact, not at all if it holds a surface already; 40 without a contact, but not while it falls or in modes 2, 4 and 5 |
+| What lands it | that probe, if she isn't moving away from the floor and her body has room; or the animation's own rules | only a contact of its sweep | a contact: in mode 1 it ends the fall at once; but it stands only if the probe then finds a floor or it holds a surface already |
 | What keeps it up | the probe hits, and the floor holds her ("Limits") | the probe hits and its +0x1c10 is set, as it is when made; or a `CCharClassIgnoreRelocateInPathTrack` plays. None of this runs during a `CCharClassFlyingTrack` | the probe hits, or it holds a surface already |
 | Mark | proven | proven | proven |
 | Function | `fn_71009e5330` | `fn_71010cb540` | `fn_710094e2f0` |
@@ -113,19 +116,23 @@ It refuses no angle: whether something is a floor is decided before, by the rows
 - **The probe is one line** under the middle of the body, and takes the nearest hit. Samus's starts at most 20 above her
   feet, the others' halfway up. If that one is too steep, no other is tried (**proven**: `fn_7100977e50`). So the floor
   must be under the middle, or the sweep must have a contact.
-- **Nothing found pulls a mover down onto the floor.** The probe only says "still standing", with a gap of up to its
-  length. A step down longer than that makes her fall (**proven** for the three functions above).
-- **Motion follows a slope** only while a `CCharClassProjectDisplacementOnFloorTrack` plays: `bX` and `bY` say which
-  part of the animation's motion is turned along the floor (**proven**: `fn_71010d23c4`, CM `AddMotion_l0d2118.cpp`).
+- **The probe doesn't pull a mover down.** It only says "still standing", with a gap of up to its length. A step down
+  longer than that makes it fall (**proven** for the three functions above). One thing found does put Samus down: while
+  a `CCharClassSetOnFloorTrack` plays and she stands, her collider is moved down until it meets something, from 5 above
+  her place and by up to 200 (**proven**: `fn_71009e5330`; `fn_71009e0ec8`, Samus `CastDown_l9e0ec8.cpp`).
+- **An animation's own motion** follows a slope only while a `CCharClassProjectDisplacementOnFloorTrack` plays: `bX` and
+  `bY` say which part of it is turned along the floor (**proven**: `fn_71010d23c4`, CM `AddMotion_l0d2118.cpp`).
 - **Gravity** pulls straight down, not along the slope, and not while a `CCharClassFlyingTrack` plays (**proven**:
   `fn_71010d17c0`, CM `Motion_ovb0048.cpp`). For a ball on a surface the part along the surface is taken away, so
   gravity doesn't roll it down; the pull below does (**proven**: `fn_7100945008`, Ball `BallGravity_l945008.cpp`;
   `fn_7100942550`, Ball `Step_l942550.cpp`).
-- **What a motion loses** when it meets a surface: **unresolved** (drafts `fn_710097762c`, `fn_7100d4d924`).
+- **What a motion loses** when it meets a surface: **unresolved** (drafts `fn_710097762c`, `fn_7100d4d924`), but for
+  Samus's own part, by I: the velocity loses what goes into the surface, unless the hit is at the edge of a corner
+  (**proven**: `fn_71009e4988`; what counts as such an edge: draft `fn_71010d8854`).
 
 **A 45° slope and Samus** (**proven**: `fn_71009e6684`, `fn_71009e5330`). The floor doesn't hold her when all of these
 hold. Her speed sideways becomes N.x times 600 (`fImpulseOnIgnoredSlopeSupport`, default), downhill, and her speed down
-at least 600:
+at least 600; and she falls:
 
 - it is at 45°, or the floor she took last was, and it belongs to a `POLYCOLLECTION2D`;
 - no grapple track and no `CCharClassIgnoreFloorSlide45Track` plays, she isn't in movement state 3, and the player isn't
@@ -144,8 +151,10 @@ The two settings belong to an actor's `CCharClassCollisionComponent`, so a room'
 | `bShouldIgnoreSlopeSupport` (+0xc8, false) | no 45° edge of the actor's polygons holds Samus, however wide. No other use found | proven; false: default | `fn_71009e6684` |
 | `bForceSlopeDirectionOnFloorHit` (+0xc9, false) | when the ball is pulled by a slope of the actor and touches the upper end of its edge, the pull goes the way the actor faces, not the way of N. An E.M.M.I. acts so without it. No other use found | proven; false: default | `fn_7100944ca0`, Ball `BallPush_l944ca0.cpp` |
 
-**The ball on a slope** of 45° or more is pulled downhill, harder with time: from `fSlopeMinImpulse` (5000) to
-`fSlopeMaxImpulse` (10000) over `fSlopeTimeToAccelerate` (1.0) (**proven**: `fn_7100944ca0`; the numbers: default).
+**The ball on a slope** of 45° up to under 90° is pulled downhill while it doesn't fall, unless a
+`CCharClassIgnoreFloorSlide45Track` plays or the player is in a state that `fn_7100df5874` or `fn_7100df5a4c` tells,
+harder with time: from `fSlopeMinImpulse` (5000) to `fSlopeMaxImpulse` (10000) over `fSlopeTimeToAccelerate` (1.0)
+(**proven**: `fn_71009438e8`, `fn_7100942550`, `fn_7100944ca0`; the numbers: default).
 
 ## Materials
 
@@ -166,10 +175,14 @@ A query puts the material into the hit, at +0x40, but only for a hit that says w
 |---|---|---|---|
 | Samus in the air | **`OIL` beside her takes the wall jump away**: she forgets the wall. A jump there plays an effect and a sound | proven | `fn_7100989ef0`; `fn_710098b7e8`, `src/game/CSamusAirMovementState/CParams/CParams_JumpInAir_l98b7e8.cpp` |
 | the morph ball, of a surface it hits | **`END_WORLD`**, but in mode 1: in modes 2, 4 and 5 its next contact stops it and locks an input for a time. `OIL` picks another effect | proven | `fn_710094de1c`, Ball `Impact_l94de1c.cpp`; `fn_710094e2f0` |
-| the morph ball, of the edge it holds (its +0x2480) | **`OIL` and `END_WORLD`**: only on these does `fn_7100946a9c` put it in mode 2 (N.y ≥ 0.7) or 4 (N.y ≥ -0.01). In modes 2, 4 and 5 it is pushed straight down, on these at 15000 without input, where others give 5000, and at 25000 with the input along its way, where others put it in mode 2. When a contact stops it on `OIL` that doesn't face down, it is thrown down at 400 | proven; that +0x2480 is that edge's material, and +0x2478 its N.y: unresolved (draft `fn_7100943f3c`) | `fn_7100946a9c`, Ball `ChooseMode_l946a9c.cpp`; `fn_71009453a0`, Ball `Drive_l9453a0.cpp`; `fn_710094e2f0` |
-| `CCollisionMaterialCacheComponent`, the Grapple Beam, projectiles | effects and sounds, as far as read: what guns but the power beam do with it wasn't | proven | `fn_7100798e98`, `src/game/CCollisionMaterialCacheComponent/`; `fn_710081bcd0`, `src/game/CGrappleBeamComponent/`; `fn_7100ac5b8c`, `src/game/CProjectileMovement/` |
+| the morph ball, of the edge it holds (its +0x2480) | **`OIL` and `END_WORLD`**: only on these does `fn_7100946a9c` put it in mode 2 (N.y ≥ 0.7) or 4 (N.y ≥ -0.01). In modes 2, 4 and 5 it is pushed straight down. If the hit at +0x178 has N.y > 0.7: at 15000 on these two, while others put it in mode 2. Else, with the input along its way: at 25000 on these, while others put it in mode 2; against its way: at 15000 on all; without input: at 15000 on these, at 5000 on others. When a contact stops it on `OIL` that doesn't face down, it is thrown down at 400 | proven; that +0x2480 is that edge's material, and +0x2478 its N.y: unresolved (draft `fn_7100943f3c`) | `fn_7100946a9c`, Ball `ChooseMode_l946a9c.cpp`; `fn_71009453a0`, Ball `Drive_l9453a0.cpp`; `fn_710094e2f0` |
+| `CCollisionMaterialCacheComponent`, the Grapple Beam | effects and sounds | proven | `fn_7100798e98`, `src/game/CCollisionMaterialCacheComponent/`; `fn_710081bcd0`, `src/game/CGrappleBeamComponent/` |
+| projectiles, for the gun that shot them | which sound the hit plays, for every gun: the two that do more there don't look at the material | proven | `fn_7100ac5b8c`, `src/game/CProjectileMovement/`; `fn_7100836340`, `src/game/CGun/CGun_Sound_A5_b66.cpp`; `fn_7100ed659c`, `src/game/CShotManager/`; `fn_7100853c14`, `src/game/CPowerBeamGun/`; `fn_7100867ee0`, `src/lifted/lifted_086.cpp` |
+| a melee hit on an actor | `METAL` picks other events for its animation or sound | unresolved: draft `fn_710092b970` | |
 
-No other use was found, by a search and not by reading everything: nothing found makes `ICE` slippery or `PUDDLE` slow.
+No other use was found. That comes from two searches of the sources and the drafts, for what reads a hit's +0x40, a
+shape's material (slot 0x90) or a copy of either, not from reading everything. So that `ICE` isn't slippery and `PUDDLE`
+doesn't slow is **unresolved**: no code that does it was found.
 
 ## What an authored surface needs
 

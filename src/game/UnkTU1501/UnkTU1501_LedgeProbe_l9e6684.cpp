@@ -1,6 +1,7 @@
 // UnkTU1501 (CSamusMovement): whether a floor at 45 degrees (or any, when the last floor was) fails to hold her:
 // it is a polygon collection's, and its collider ignores slope support or the slope, measured both ways along
-// the polygon, is less than 100.001 wide. Not in state 3, nor with a grapple or ignore-45 track.
+// the polygon, is less than 100.001 wide. Not in state 3, nor with a grapple or ignore-45 track, nor in the player state
+// that fn_7100df5874 tells.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
