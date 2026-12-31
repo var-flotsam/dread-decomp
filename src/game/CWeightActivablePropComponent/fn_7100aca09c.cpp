@@ -1,19 +1,21 @@
 // CWeightActivablePropComponent's unit (tools/tu_map.py): opens the prop. Gives the owner's weak target the
 // "opened" id, turns off the "collision_close" and "player_detector" colliders and, when the owner has its
-// animation object (+0x220), sends it a request (as src/game_s2/UnkSpitSend.h) after hooking a callback up
-// to it; without one it finishes at once.
+// animation object (+0x220), sends it a request (game/UnkActionSend.h) after hooking a callback up to it;
+// without one it finishes at once.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "../../game_s2/UnkSpitSend.h"
+#include "base/global/timeline/TLayers.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CActorComponent.h"
 #include "game/CAnimationComponent.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CWeightActivablePropComponent.h"
+#include "game/UnkActionSend.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU372.h"
+#include "game_s2/UnkRefPtr.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -35,10 +37,27 @@ struct UnkWeightPropParams_aca09c {
     bool hook;  // 0x58
 };
 
-struct UnkWeightPropLink_aca09c {
-    u8 pad_0x0[0x8];
-    void* context;
-    u32 (*callback)(char*, char*);
+// A listener that calls back into its owner, with the handle of what it is hooked up to.
+struct UnkWeightPropListener_aca09c {
+    void** vtable;
+    void* owner;                    // 0x8
+    u32 (*callback)(char*, char*);  // 0x10
+    UnkRefPtr track;                // 0x18
+
+    void Disconnect() {
+        if (UnkRefObject* h = track.ptr) {
+            if (UnkWeakTarget* target = static_cast<WeakHandle*>(h)->target)
+                fn_710117b3f0(target, this);
+            ResetRef(&track.ptr);
+        }
+    }
+
+    void Connect(UnkWeakTarget* target) {
+        Disconnect();
+        UnkWeakRef* ref = reinterpret_cast<UnkWeakRef*>(&track);
+        fn_7100316018(target, ref);
+        fn_710117b3e8(ref->handle ? ref->handle->target : nullptr, this);
+    }
 };
 
 struct UnkWeightProp_aca09c {
@@ -47,17 +66,11 @@ struct UnkWeightProp_aca09c {
     u8 pad_0x38[0x48 - 0x38];
     UnkWeightPropParams_aca09c* params;  // 0x48
     u8 pad_0x50[0x1e0 - 0x50];
-    UnkWeightPropLink_aca09c link;  // 0x1e0
-    WeakHandle* handle;          // 0x1f8
+    UnkWeightPropListener_aca09c listener;  // 0x1e0
 };
-static_assert(__builtin_offsetof(UnkWeightProp_aca09c, handle) == 0x1f8, "UnkWeightProp_aca09c layout");
+static_assert(__builtin_offsetof(UnkWeightProp_aca09c, listener) == 0x1e0, "UnkWeightProp_aca09c layout");
 
-// NON_MATCHING(functional): Calls differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100aca09c(UnkWeightProp_aca09c* self) {
-    base::reflection::UnkReflTypeIdArg idle_mode;
-    base::reflection::UnkReflTypeIdArg idle_mask;
-    base::reflection::UnkReflTypeIdArg open_mode;
-    base::reflection::UnkReflTypeIdArg open_mask;
     if (void* target = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner)))
         fn_71009c0f1c(target, g_unk_7172755ba8.data->Key());
     UnkCollisionContainer* collisions = self->owner->collisions;
@@ -74,24 +87,14 @@ void fn_7100aca09c(UnkWeightProp_aca09c* self) {
     const u64 hash = 0xa0e33be014f44bd7;
     const u64 kind = 0xf4061ff25a2163d6;
     if (!fn_710024fb2c(reinterpret_cast<UnkActivatable_b48*>(self))) {
-        idle_mode.id = 1;
-        idle_mask.id = base::global::timeline::AllLayers().bits;
-        CAnimationComponent_SendActionToTrack(animation, hash, kind, &idle_mode, &g_action_blend_time_default, &g_anim_time_ref_end, &idle_mask);
+        UnkSendAction(animation, hash, kind, 1, g_action_blend_time_default, g_anim_time_ref_end,
+                      base::global::timeline::AllLayers().bits);
         return;
     }
     if (self->params->hook) {
-        UnkWeightPropLink_aca09c* link = &self->link;
-        link->context = self;
-        link->callback = fn_7100acb254;
-        if (WeakHandle* handle = self->handle) {
-            if (UnkWeakTarget* target = handle->target)
-                fn_710117b3f0(target, link);
-            ResetRef(&self->handle);
-        }
-        fn_7100316018(animation, reinterpret_cast<UnkWeakRef*>(&self->handle));
-        fn_710117b3e8(self->handle ? self->handle->target : nullptr, link);
+        self->listener.owner = self;
+        self->listener.callback = fn_7100acb254;
+        self->listener.Connect(animation);
     }
-    open_mode.id = 1;
-    open_mask.id = base::global::timeline::AllLayers().bits;
-    CAnimationComponent_SendActionToTrack(animation, hash, kind, &open_mode, &g_action_blend_time_default, &g_anim_time_ref_start, &open_mask);
+    UnkSendAction(animation, hash, kind, 1, base::global::timeline::AllLayers().bits);
 }

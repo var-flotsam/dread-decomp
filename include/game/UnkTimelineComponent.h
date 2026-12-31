@@ -33,10 +33,11 @@ struct UnkKeyedTable {
     }
     UnkTableEntry* End() { return &values[count]; }
     u64 IndexOf(const u64& key) {
-        for (u64 i = 0; i < count; ++i)
+        u64 i = 0;
+        for (; i < count; ++i)
             if (keys[i] == key)
-                return i;
-        return count;
+                break;
+        return i;
     }
 };
 
