@@ -17,6 +17,7 @@
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CBehavior.h"
+#include "game/behaviortree/UnkHeldRef_l5a5b98.h"
 #include "game_s2/UnkItem50.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -185,20 +186,12 @@ struct UnkPathOwner_l3bf720 {
     UnkItem* item;  // 0x40
 };
 
-struct UnkPathHandle_l3bf720 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void Load();
-    u32 loaded;
-    UnkPathOwner_l3bf720* owner;  // 0x10
-};
-
 // The AI's path state.
 struct UnkAutoolPathState_l3bf720 {
     s32 node;           // 0x0
     Vector3 direction;  // 0x4
     u8 pad_0x10[0x88 - 0x10];
-    UnkPathHandle_l3bf720* path;  // 0x88
+    WeakHandle* path;  // 0x88
     u8 pad_0x90[0xb8 - 0x90];
     UnkPointList_l3bf720 list;  // 0xb8
     u8 pad_0xe0[0x108 - 0xb8 - sizeof(UnkPointList_l3bf720)];
@@ -250,6 +243,7 @@ static inline void SetList_l3bf720(UnkFollowPathRequest_l3bf720* request, UnkPoi
     request->field_0x100 = true;
 }
 
+// CLEANUP(steering): barrier: keeps the address of the owner member in a register across the calls
 void fn_71003bf720(UnkAutoolFollowPath_l3bf720* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
     ReflectedObject* component = self->owner->ai;
@@ -266,17 +260,21 @@ void fn_71003bf720(UnkAutoolFollowPath_l3bf720* self) {
     UnkAutoolPathState_l3bf720* state = &ai->state;
     UnkFollowPathRequest_l3bf720 request;
     request.kind = 2;
-    UnkPathHandle_l3bf720* handle = state->path;
-    if (!handle)
-        return;
-    bool loaded = handle->loaded != 0;
-    UnkPathOwner_l3bf720* path = handle->owner;
-    if (!loaded)
-        handle->Load();
-    if (!path)
+    UnkWeakTarget* target = nullptr;
+    {
+        UnkHeldRef_l5a5b98 held(state->path);
+        if (held.handle)
+            target = held.handle->target;
+    }
+    UnkPathOwner_l3bf720* path = nullptr;
+    if (target)
+        path = reinterpret_cast<UnkPathOwner_l3bf720*>(target);
+    if (!target || !path)
         return;
 
     UnkPathCopy_l3bf720 copy(*path->item);
+    // Keeps the owner member's address a value of its own across the calls.
+    asm("" : : "r"(&self->owner));
     s32 node = state->node;
     if (node == -1) {
         auto* shapes = reinterpret_cast<UnkPathShapes*>(path->path);
@@ -310,10 +308,11 @@ void fn_71003bf720(UnkAutoolFollowPath_l3bf720* self) {
     Vector3 forward = Forward_l3bf720(self->owner->xform.GetMatrix());
     Vector3 direction = state->direction;
     bool given = UNK_CHANGED(direction.x, 0.0f) || UNK_CHANGED(direction.y, 0.0f) || UNK_CHANGED(direction.z, 0.0f);
-    if (!given)
+    if (!given) {
         direction = forward;
-    if (!given && node != -1)
-        direction = copy.Points()[node].Position() - self->owner->xform.GetTranslation();
+        if (node != -1)
+            direction = copy.Points()[node].Position() - self->owner->xform.GetTranslation();
+    }
     request.direction.Set(direction);
     request.path.Set(reinterpret_cast<u64>(path->path));
     request.path_index.Set(ai->path_index);

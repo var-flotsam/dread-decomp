@@ -1,8 +1,6 @@
 // Unit 2509: forwards a shape query to the shape's handler, with the position moved by the shape's offset
 // and half the body's height, and the two contact groups exchanged when the shape is flipped.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include <utility>
-
 #include "base/math/CVectorOps.h"
 #include "types.h"
 
@@ -13,6 +11,7 @@ struct UnkContactGroup_ld53a50 {
     u32 field_0x4;
     u32 field_0x8;
 
+    UnkContactGroup_ld53a50() {}
     UnkContactGroup_ld53a50(const UnkContactGroup_ld53a50& other)
         : field_0x0(other.field_0x0), field_0x4(other.field_0x4), field_0x8(other.field_0x8) {}
     UnkContactGroup_ld53a50& operator=(const UnkContactGroup_ld53a50& other) {
@@ -31,6 +30,7 @@ struct UnkQueryDesc_ld53a50 {
     u32 field_0x28;
     u32 flags;  // 0x2c
 
+    UnkQueryDesc_ld53a50() {}
     UnkQueryDesc_ld53a50(const UnkQueryDesc_ld53a50& o)
         : kind(o.kind), position(o.position), own(o.own), other(o.other), field_0x28(o.field_0x28), flags(o.flags) {}
 };
@@ -68,27 +68,28 @@ struct UnkQueryShape_ld53a50 {
 };
 static_assert(__builtin_offsetof(UnkQueryShape_ld53a50, handler) == 0x20, "UnkQueryShape_ld53a50 layout");
 
-static inline void Swap_ld53a50(UnkQueryDesc_ld53a50& desc) {
-    const UnkContactGroup_ld53a50 own = desc.own;
-    desc.own = desc.other;
-    desc.other = own;
-}
-
-static inline void Swap2_ld53a50(UnkContactGroup_ld53a50& a, UnkContactGroup_ld53a50& b) {
-    const UnkContactGroup_ld53a50 c = a;
-    a = b;
-    b = c;
+// The same query with its two contact groups exchanged.
+static inline UnkQueryDesc_ld53a50 Flipped(const UnkQueryDesc_ld53a50& desc) {
+    UnkQueryDesc_ld53a50 flipped = desc;
+    flipped.own = desc.other;
+    flipped.other = desc.own;
+    return flipped;
 }
 
 UnkQueryResult_ld53a50 fn_7100d53a50(UnkQueryShape_ld53a50* shape, const UnkQuery_ld53a50* query) {
     if (UnkQueryHandler_ld53a50* handler = shape->handler) {
-        const UnkQueryBody_ld53a50* body = query->body;
         CVector3D position = query->desc.position;
         position = position + shape->offset;
-        UnkQueryDesc_ld53a50 desc = query->desc;
-        if (shape->flags & 2)
-            std::swap(desc.own, desc.other);
-        desc.position = position + CVector3D{0.0f, 0.0f, body->height * 0.5f};
+        UnkQueryDesc_ld53a50 desc;
+        desc.own = query->desc.own;
+        desc.other = query->desc.other;
+        desc.field_0x28 = query->desc.field_0x28;
+        desc.flags = query->desc.flags;
+        desc.kind = query->desc.kind;
+        const bool flipped = (shape->flags & 2) != 0;
+        desc.position = position + CVector3D{0.0f, 0.0f, query->body->height * 0.5f};
+        if (flipped)
+            desc = Flipped(desc);
         desc.flags |= 9;
         return handler->Query(desc);
     }

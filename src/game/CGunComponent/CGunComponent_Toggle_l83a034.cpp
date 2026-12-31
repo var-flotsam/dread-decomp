@@ -43,7 +43,7 @@ struct UnkGunAmmo_l83a034 {
     u8 field_0x691;  // 0x691
 };
 
-struct UnkPrimaryGun_l83a034 : UnkGunWeapon_l83a034 {};
+struct UnkHeldGun_l83a034 : UnkGunWeapon_l83a034 {};
 
 struct UnkComponent_l83a034;
 
@@ -113,8 +113,8 @@ struct UnkGun_l83a034 {
     u8 pad_0x38[0xb8];
     UnkGunWeaponList_l83a034* secondary_data;  // 0xf0
     u8 pad_0xf8[0x20];
-    UnkPrimaryGun_l83a034* alt;  // 0x118
-    UnkGunWeapon_l83a034* main;  // 0x120
+    UnkHeldGun_l83a034* alt;  // 0x118
+    UnkHeldGun_l83a034* main;  // 0x120
     bool use_alt;                // 0x128
     bool field_0x129;            // 0x129
     u8 pad_0x12a[0x57];
@@ -139,6 +139,12 @@ static inline bool HasMissiles_l83a034(UnkActor* actor) {
     UnkInventory* inventory = actor->field_0x270;
     return !inventory ||
         fn_7101142928(inventory, ItemId_l83a034(g_unk_717275a1d8)) != 0.0f;  // ITEM_WEAPON_MISSILE_CURRENT
+}
+
+// Whether there is a main weapon and the flag at +0x218 is clear.
+static inline bool IsFree(UnkGun_l83a034* self) {
+    UnkGunWeapon_l83a034* gun = self->main;
+    return gun && !self->field_0x218;
 }
 
 void fn_710083a034(UnkGun_l83a034* self, bool on, bool flag) {
@@ -175,7 +181,7 @@ void fn_710083a034(UnkGun_l83a034* self, bool on, bool flag) {
     self->field_0x129 = !on;
     const bool has_flag = self->alt->field_0x1871 != 0;
     const bool usable = self->main->vtable->vf_0x30(self->main);
-    if (!self->main || self->field_0x218 || has_flag != on || !self->alt || !usable)
+    if (!IsFree(self) || !self->main || has_flag != on || !self->alt || !usable)
         return;
 
     if (on) {

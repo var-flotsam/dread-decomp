@@ -91,10 +91,11 @@ static inline CVector3D Translation(const base::math::Matrix44& transform) {
     return translation;
 }
 
-// Marks the node at `start` and the first unused one from `first` that is on `slot` at `point`.
+// Marks the node at `start` and the first unused one from `first` that is on `slot` at `point`; `first` is below `count`.
 static inline bool JoinFrom(UnkNodeList_lc6e18c* nodes, u32 start, u32 first, u32 count, const UnkStruct_0x48* slot,
                             const CVector2D& point) {
-    for (u32 i = first; i < count; ++i) {
+    u32 i = first;
+    do {
         if (!nodes->At(i).used) {
             UnkWorld_lc6e18c* world = nodes->At(i).holder->owner->world;
             if ((world != nullptr) & (world->vf_0x18() == 0x10)) {
@@ -110,7 +111,7 @@ static inline bool JoinFrom(UnkNodeList_lc6e18c* nodes, u32 start, u32 first, u3
                 }
             }
         }
-    }
+    } while (++i < count);
     return false;
 }
 
@@ -125,5 +126,8 @@ bool fn_7100c6e18c(void* self, UnkStruct_0x48* slot, u32 start, UnkNodeList_lc6e
     point.x = offset.x + point.x;
     point.y = offset.y + point.y;
 
-    return JoinFrom(nodes, start, start + 1, count, slot, point);
+    u32 first = start + 1;
+    if (first >= count)
+        return false;
+    return JoinFrom(nodes, start, first, count, slot, point);
 }

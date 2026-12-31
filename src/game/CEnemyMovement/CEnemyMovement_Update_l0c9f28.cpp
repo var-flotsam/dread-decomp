@@ -38,6 +38,28 @@ struct UnkMoveState_l0c9f28 {
     void Update(f32 dt) { vf_0x48(dt); }
 };
 
+// The search of this machine's states: base::FindState's, with the list read as entries that hold a state.
+struct UnkMoveStateEntry_l0c9f28 {
+    UnkMoveState_l0c9f28* state;
+};
+
+static inline bool FindEntry(base::UnkCountedArray<UnkMoveState_l0c9f28*, 16>& states, u32 id,
+                             UnkMoveStateEntry_l0c9f28*& entry) {
+    UnkMoveStateEntry_l0c9f28* it = reinterpret_cast<UnkMoveStateEntry_l0c9f28*>(states.storage);
+    for (UnkMoveStateEntry_l0c9f28* end = it + states.count; it != end; ++it) {
+        if (it->state->id == id) {
+            entry = it;
+            return true;
+        }
+    }
+    return false;
+}
+
+static inline UnkMoveState_l0c9f28* FindState(base::UnkCountedArray<UnkMoveState_l0c9f28*, 16>& states, u32 id) {
+    UnkMoveStateEntry_l0c9f28* entry;
+    return FindEntry(states, id, entry) ? entry->state : nullptr;
+}
+
 static const u32 kLastState = 4;
 static const u32 kNoState = 5;
 
@@ -144,11 +166,9 @@ void fn_71010c9f28(UnkEnemyMovement_l0c9f28* self, f32 dt) {
     UnkMoveStates_l0c9f28* machine = &self->machine;
     machine->Move(dt);
     u32 state = machine->CurrentId();
-    u32 changes = 0;
-    u32 pending = machine->pending;
-    for (bool done = pending == kNoState; !done;) {
+    for (u32 changes = 0; machine->pending != kNoState && changes < 10; ++changes) {
         const u32 from = machine->CurrentId();
-        machine->Apply(pending);
+        machine->Apply(machine->pending);
         if (self->state_changed.fn && machine->CurrentId() != from)
             self->state_changed(from, machine->CurrentId());
 
@@ -163,11 +183,6 @@ void fn_71010c9f28(UnkEnemyMovement_l0c9f28* self, f32 dt) {
             }
         }
         state = machine->CurrentId();
-        done |= ++changes > 9;
-        if (!done) {
-            pending = machine->pending;
-            done = pending == kNoState;
-        }
     }
 
     if (fn_71010d0e38(reinterpret_cast<UnkMovement_71010d0e38*>(self))) {

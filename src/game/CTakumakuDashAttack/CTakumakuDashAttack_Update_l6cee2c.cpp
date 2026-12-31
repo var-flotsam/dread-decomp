@@ -59,12 +59,8 @@ static inline bool ShouldEnd(UnkTakumakuDash_l6cee2c* self, UnkActor* target, bo
     return ends;
 }
 
-bool fn_71006cee2c(UnkTakumakuDash_ovb0135* attack, f32 dt) {
-    auto* self = reinterpret_cast<UnkTakumakuDash_l6cee2c*>(attack);
-    if (self->delay > 0.001f) {
-        self->delay -= dt;
-        return false;
-    }
+// Whether the attack's action is to start: by the flag at +0x64 or by the target.
+static inline bool IsDue(UnkTakumakuDash_l6cee2c* self) {
     const bool forced = self->field_0x64 != 0;
     UnkActor* target = self->owner ? fn_7100d7c990(self->owner) : nullptr;
     if (!target) {
@@ -73,9 +69,27 @@ bool fn_71006cee2c(UnkTakumakuDash_ovb0135* attack, f32 dt) {
     } else if (!ShouldEnd(self, target, forced)) {
         return false;
     }
+    return true;
+}
+
+// Plays the attack's action on the owner.
+static inline bool Play(UnkTakumakuDash_l6cee2c* self) {
     void* animation = self->owner ? self->owner->field_0x220 : nullptr;
     if (!animation || !self->ai)
         return false;
     return UnkSendAction(animation, fn_71006d3e54(self->ai)->data->Key(), 0xf4061ff25a2163d6, 0,
                          base::global::timeline::AllLayers().bits);
+}
+
+bool fn_71006cee2c(UnkTakumakuDash_ovb0135* attack, f32 dt) {
+    auto* self = reinterpret_cast<UnkTakumakuDash_l6cee2c*>(attack);
+    if (self->delay > 0.001f) {
+        self->delay -= dt;
+        return false;
+    }
+    if (!IsDue(self))
+        return false;
+    if (!Play(self))
+        return false;
+    return true;
 }
