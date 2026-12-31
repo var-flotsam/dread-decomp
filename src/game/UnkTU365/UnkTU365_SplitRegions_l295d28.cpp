@@ -4,11 +4,13 @@
 #include <new>
 
 #include "base/UnkNoArg.h"
+#include "base/UnkPtrIter.h"
 #include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/UnkPolygon2D.h"
+#include "game/UnkBigSlot_b0228.h"
 #include "game/UnkPolygonEdges.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU109.h"
@@ -20,14 +22,11 @@
 
 using base::math::CVector2D;
 
-struct UnkBigSlot_b0228;
 struct UnkEntryVector108_b67a1;
 struct UnkNavRegions_ovb0229;
-struct UnkShape_ovb0229;
 
 void ErasePolygonArrayElementAt(UnkEntryVector108_b67a1* v, u32 index);
 void fn_71002a9558(base::global::CRntVector<UnkBigSlot_b0228>* self, u32 capacity);
-void fn_71002a9710(UnkShape_ovb0229* self, UnkShape_ovb0229* other);
 
 // base::global::CRntVector's layout with plain members, so that the copy below can build it.
 struct UnkNavVertices_l295d28 {
@@ -92,17 +91,11 @@ struct UnkNavPolygon_l295d28 {
 };
 static_assert(sizeof(UnkNavPolygon_l295d28) == 0x48, "layout");
 
-// A polygon as an array holds it: a class of its own over the polygon, which the selection of the outermost one
-// shows.
-struct UnkNavPolygonItem_l295d28 : UnkNavPolygon_l295d28 {
-    UnkNavPolygonItem_l295d28() {}
-    explicit UnkNavPolygonItem_l295d28(const UnkNavPolygon_l295d28& other) : UnkNavPolygon_l295d28(other) {}
-};
-static_assert(sizeof(UnkNavPolygonItem_l295d28) == 0x48, "layout");
-
 // base::global::CRntVector's layout over the polygons, its reserve out of line.
 struct UnkNavPolygonArray_l295d28 {
-    UnkNavPolygonItem_l295d28* data;
+    using Iterator = base::UnkPtrIter<UnkNavPolygon_l295d28>;
+
+    UnkNavPolygon_l295d28* data;
     u32 count;
     u32 capacity;
     u32 step;
@@ -114,7 +107,7 @@ struct UnkNavPolygonArray_l295d28 {
     void Reserve(u32 n) asm("fn_710011f1ec");
 
     // The polygon at `index`, growing a growable array to cover it first.
-    inline UnkNavPolygonItem_l295d28& At(u32 index) {
+    inline UnkNavPolygon_l295d28& At(u32 index) {
         if (field_0x14 && count <= index) {
             u32 new_capacity = capacity;
             if (new_capacity <= index && step != 0)
@@ -123,7 +116,7 @@ struct UnkNavPolygonArray_l295d28 {
             u32 n = index + 1;
             Reserve(n);
             for (u32 i = count; i < n; ++i)
-                new (&data[i]) UnkNavPolygonItem_l295d28();
+                new (&data[i]) UnkNavPolygon_l295d28();
             count = n;
         }
         return data[index];
@@ -139,18 +132,18 @@ struct UnkNavPolygonArray_l295d28 {
             for (;;) {
             }
         Reserve(new_capacity);
-        new (&data[count]) UnkNavPolygonItem_l295d28(value);
+        new (&data[count]) UnkNavPolygon_l295d28(value);
         ++count;
     }
     // Erases the polygon at `it`; returns the one that takes its place.
-    UnkNavPolygonItem_l295d28* Erase(const UnkNavPolygon_l295d28* it) {
-        u32 index = it - static_cast<const UnkNavPolygon_l295d28*>(data);
+    Iterator Erase(Iterator it) {
+        u32 index = it.ptr - data;
         ErasePolygonArrayElementAt(reinterpret_cast<UnkEntryVector108_b67a1*>(this), index);
-        return &data[index];
+        return {&data[index]};
     }
 
-    UnkNavPolygonItem_l295d28* begin() { return data; }
-    UnkNavPolygonItem_l295d28* end() { return data + count; }
+    Iterator begin() { return {data}; }
+    Iterator end() { return {data + count}; }
 };
 
 // A set of outlines (UnkTileOutlineList), built and destroyed out of line.
@@ -276,7 +269,7 @@ struct UnkRegions_l295d28 {
             for (;;) {
             }
         fn_71002a9558(reinterpret_cast<base::global::CRntVector<UnkBigSlot_b0228>*>(this), new_capacity);
-        fn_71002a9710(reinterpret_cast<UnkShape_ovb0229*>(&data[count]), reinterpret_cast<UnkShape_ovb0229*>(&region));
+        new (&data[count]) UnkBigSlot_b0228(reinterpret_cast<UnkBigSlot_b0228&&>(region));
         ++count;
     }
     // The last region; the end when there is none.
@@ -324,22 +317,19 @@ static inline bool Overlaps_l295d28(UnkNavPolygonArray_l295d28* outlines, UnkNav
 void fn_7100295d28(UnkNoArg, UnkPart_l291390* part, UnkNavRegions_ovb0229* out) {
     UnkNavPolygonArray_l295d28& outlines = reinterpret_cast<UnkOutlineSet_l295d28*>(part)->polygons;
     auto* regions = reinterpret_cast<UnkRegions_l295d28*>(out);
-    for (UnkNavPolygon_l295d28* outermost = &outlines.data[0]; outermost != outlines.end();
-         outermost = &outlines.data[0]) {
-        UnkNavPolygonItem_l295d28* it = static_cast<UnkNavPolygonItem_l295d28*>(outermost) + 1;
-        while (it != outlines.end()) {
-            UnkNavPolygon_l295d28* polygon = it;
-            if (Contains_l295d28(*polygon, *outermost))
-                outermost = polygon;
-            ++it;
+    while (outlines.count != 0) {
+        UnkNavPolygonArray_l295d28::Iterator outermost = outlines.begin();
+        UnkNavPolygonArray_l295d28::Iterator it = outermost;
+        while (++it != outlines.end()) {
+            if (Contains_l295d28(*it, *outermost))
+                outermost = it;
         }
-
         regions->PushBack(UnkRegion_l295d28());
         UnkOutlineSet_l295d28& region = regions->Last()->outline.Set();
         region.Add(*outermost);
         outlines.Erase(outermost);
         // The outlines inside it that have no edge of it turned round.
-        for (UnkNavPolygonItem_l295d28* it = outlines.begin(); outlines.end() != it;) {
+        for (UnkNavPolygonArray_l295d28::Iterator it = outlines.begin(); it != outlines.end();) {
             if (Overlaps_l295d28(&region.polygons, *it)) {
                 bool apart = true;
                 for (u32 i = 0; i < polygon_edges::EdgeCount(it->Polygon()); ++i) {

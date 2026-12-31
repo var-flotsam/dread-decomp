@@ -40,38 +40,44 @@ struct UnkCollisionComponentOwner {
     void* owner;
 };
 
-// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the same calls in the same order; the locals sit in other stack slots (the
-// frame is 0x10 bytes smaller) and the loops are scheduled differently.
+static inline UnkColliderNode* CreateGroup(UnkManager_7100863a8c* manager, void* owner, CStrId name) {
+    return fn_71008625a0(manager, owner, &name);
+}
+
+static inline bool HasName(const UnkCollisionRecord& record, CRntString name) {
+    const CStrId& id = reinterpret_cast<const CStrId&>(record.field_0x0);
+    return base::reflection::refl_RntStringOf(id).key == name.key;
+}
+
+static inline void Link(UnkColliderNode* group, UnkColliderNode* collider) {
+    group->children.begin()[group->children.count] = collider;
+    ++group->children.count;
+    collider->parents.begin()[collider->parents.count] = group;
+    ++collider->parents.count;
+}
+
 void fn_710086697c(UnkCollisionComponentOwner* self, base::global::CRntFile* stream,
                    base::global::CRntVector<UnkCollisionRecord>* records, base::global::CRntVector<UnkColliderNode*>* groups) {
     const char* name;
     CRntFile_ReadCString(stream, &name);
     UnkManager_7100863a8c* manager = GetManager();
-    UnkColliderNode* group;
-    {
-        CStrId id(name, true);
-        group = fn_71008625a0(manager, self->owner, &id);
-    }
+    UnkColliderNode* group = CreateGroup(manager, self->owner, CStrId(name, true));
     fn_7100d35a98(reinterpret_cast<UnkEntry*>(group), 1);
     u32 count = 0;
     CRntFile_Read(stream, &count, 4, 1);
     for (u32 i = 0; i < count; ++i) {
         const char* member;
         CRntFile_ReadCString(stream, &member);
-        for (UnkCollisionRecord* r = records->data, *end = r + records->count; r != end; ++r) {
-            s64 key;
-            {
-                CRntString text(member);
-                key = text.key;
-            }
-            const auto& id = *reinterpret_cast<const CStrId*>(&r->field_0x0);
-            if (base::reflection::refl_RntStringOf(id).key != key)
+        for (UnkCollisionRecord* r = records->begin(); r != records->end(); ++r) {
+            if (!HasName(*r, CRntString(member)))
                 continue;
             if (auto* collider = reinterpret_cast<UnkColliderNode*>(r->field_0x28)) {
-                group->children[group->child_count++] = collider;
-                collider->parents[collider->parent_count++] = group;
-                group->flags |= collider->vf_0x58();
-                group->field_0x6b = group->field_0x6b ? true : collider->field_0x6b;
+                Link(group, collider);
+                group->flags = group->flags | collider->vf_0x58();
+                bool flag = group->field_0x6b;
+                if (!flag)
+                    flag = collider->field_0x6b;
+                group->field_0x6b = flag;
                 group->field_0x28 = collider->field_0x28;
             }
             break;

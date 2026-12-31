@@ -6,4 +6,7 @@
 
 struct UnkStruct_71727313a4 {
     base::color::CColor4F colours[3];
+
+    UnkStruct_71727313a4(const base::color::CColor4F& a, const base::color::CColor4F& b, const base::color::CColor4F& c)
+        : colours{a, b, c} {}
 };
