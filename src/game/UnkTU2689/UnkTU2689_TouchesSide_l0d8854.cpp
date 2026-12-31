@@ -93,9 +93,9 @@ static inline bool IsNear(f32 value, f32 to, f32 tolerance) {
     return value - tolerance <= to && value + tolerance >= to;
 }
 
-// Not static, like TouchesSide_l0d8854: the compiler would pass a static one's vectors by value.
-inline bool AreNear_l0d8854(const CVector3D& a, const CVector3D& b) {
-    return IsNear(a.x - b.x, 0.0f, 0.001f) && IsNear(a.y - b.y, 0.0f, 0.001f) && IsNear(a.z - b.z, 0.0f, 0.001f);
+static inline bool AreNear_l0d8854(const CVector3D& a, const CVector3D& b) {
+    const CVector3D d = a - b;
+    return IsNear(d.x, 0.0f, 0.001f) && IsNear(d.y, 0.0f, 0.001f) && IsNear(d.z, 0.0f, 0.001f);
 }
 
 static inline bool IsWithin(f32 value, f32 max) {
@@ -194,9 +194,11 @@ static inline UnkPoint_l0d8854 ToWorld(const UnkCollider_l0d8854* collider, UnkC
     return corner;
 }
 
-bool fn_71010d8854(f32 tolerance, f32 max_dot, const CVector2D* center, const CVector2D* half_size,
-                   const CVector2D* move, const UnkContact_l0d8854* contact, const UnkContactSpan_l0d8854* contacts,
-                   CVector2D* out) {
+bool fn_71010d8854(const CVector2D* center, const CVector2D* half_size, const CVector2D* move, const void* hit,
+                   const void* hits, void* out_corner, f32 tolerance, f32 max_dot) {
+    auto* contact = static_cast<const UnkContact_l0d8854*>(hit);
+    auto* contacts = static_cast<const UnkContactSpan_l0d8854*>(hits);
+    auto* out = static_cast<CVector2D*>(out_corner);
     bool touches = false;
     for (const UnkContact_l0d8854* other = contacts->begin(); other != contacts->end(); ++other) {
         if (contact == other)

@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71010d8854,1820,drafts/game/UnkTU2689/UnkTU2689_TouchesSide_l0d8854.cpp,operations,99.3,3,close1,three loads go through another base register

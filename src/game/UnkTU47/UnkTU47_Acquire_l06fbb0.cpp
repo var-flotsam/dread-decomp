@@ -57,19 +57,13 @@ static inline UnkRumbleSlot_l06fbb0* FreeSlot(UnkRumbleOwner_l06fbb0* self) {
     return nullptr;
 }
 
-// CLEANUP(steering): barrier: gives the found path its own return, with the value loaded straight into x0
 UnkRumbleSlot_l06fbb0* fn_710006fbb0(UnkRumbleOwner_l06fbb0* self, const void* key) {
-    if (Has(self->by_key, key)) {
-        UnkRumbleSlot_l06fbb0* found = At(self->by_key, key);
-        // Keeps this way out a return of its own.
-        asm("" : "+r"(found));
-        return found;
-    }
-
-    UnkRumbleSlot_l06fbb0* slot = FreeSlot(self);
-    if (slot) {
+    if (Has(self->by_key, key))
+        return At(self->by_key, key);
+    if (UnkRumbleSlot_l06fbb0* slot = FreeSlot(self)) {
         Append(self->by_key, key, slot);
         fn_71000709bc(reinterpret_cast<UnkRumbleDefaults_A1_b73*>(slot));
+        return slot;
     }
-    return slot;
+    return nullptr;
 }

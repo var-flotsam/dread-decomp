@@ -22,7 +22,10 @@ bool fn_710092e5c0(const Vector3& origin, const Vector3& facing, const Vector3& 
     if (facing.y < 0.0f)
         side.x = -side.x;
     Vector3 swept = RotateVec3AboutZ(side, facing.y < 0.0f ? -2.07079649f : 2.07079649f);
-    f32 cosine = Dot(Normalized(swept), Vector3(0.0f, -0.9999f, 0.0f));
+    const Vector3 limit(0.0f, -0.9999f, 0.0f);
+    const Vector3 swept_dir = Normalized(swept);
+    const f32 along_x = swept_dir.x * limit.x;
+    f32 cosine = along_x + swept_dir.y * limit.y + swept_dir.z * limit.z;
     cosine = !(cosine >= 1.0f) ? cosine : 1.0f;
     Vector3 local = dir;
     cosine = !(cosine < -1.0f) ? cosine : -1.0f;

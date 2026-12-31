@@ -100,6 +100,20 @@ struct UnkEmmyOwner_l513898 {
     UnkAI_l513898* ai;  // 0x240
 };
 
+// The action again, as its override is read.
+struct UnkBlendOverride_l513898 {
+    u8 pad_0x0[0x48];
+    f32 blend;      // 0x48
+    u8 pad_0x4c[0x80 - 0x4c];
+    bool overridden;    // 0x80
+    f32 override_rate;  // 0x84
+    f32 override_end;   // 0x88
+    f32 override_from;  // 0x8c
+    f32 override_time;  // 0x90
+
+    bool IsOverridden() const { return overridden; }
+};
+
 struct UnkEmmyChaseAction_l513898 {
     u8 pad_0x0[0x18];
     UnkEmmyOwner_l513898* owner;  // 0x18
@@ -121,6 +135,7 @@ static inline UnkEmmyAI_l513898* AsEmmyAI(UnkAI_l513898* ai) {
     return fn_710009d50c(ai->refl_GetDynamicClass(), fn_710053b934()) ? static_cast<UnkEmmyAI_l513898*>(ai) : nullptr;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100513898(UnkEmmyChaseAction_l513898* self, bool snap, f32 dt) {
     UnkAI_l513898* component = self->owner->ai;
     UnkEmmyAI_l513898* ai = component ? AsEmmyAI(component) : nullptr;
@@ -141,21 +156,27 @@ void fn_7100513898(UnkEmmyChaseAction_l513898* self, bool snap, f32 dt) {
     // to the target scaled between the tunables' two distances.
     s32 now = AsEmmyAI(self->owner->ai)->state;
     f32& target = self->target;
-    f32 goal = 0.0f;
     bool idle = false;
     bool from_list = false;
-    if (now != 2) {
-        idle = true;
-    } else if (fn_710055b574(reinterpret_cast<UnkEmmyAILists_b46a1*>(ai), &target)) {
-        from_list = true;
+    f32 goal = 0.0f;
+    if (now == 2) {
+        idle = false;
+        if (fn_710055b574(reinterpret_cast<UnkEmmyAILists_b46a1*>(ai), &target)) {
+            from_list = true;
+        } else {
+            from_list = false;
+            f32 distance = __builtin_fabsf(own_x - target_x);
+            if (distance <= near)
+                goal = 0.0f;
+            else if (distance >= far)
+                goal = 1.0f;
+            else
+                goal = (distance - near) / (far - near);
+        }
     } else {
-        f32 distance = __builtin_fabsf(own_x - target_x);
-        if (distance <= near)
-            goal = 0.0f;
-        else if (distance >= far)
-            goal = 1.0f;
-        else
-            goal = (distance - near) / (far - near);
+        idle = true;
+        from_list = false;
+        goal = 0.0f;
     }
     if (!from_list)
         target = goal;
@@ -175,14 +196,14 @@ void fn_7100513898(UnkEmmyChaseAction_l513898* self, bool snap, f32 dt) {
         f32 end = self->target;
         if (blend < end) {
             bool waited;
-            if (self->direction == 1) {
-                f32 time = self->timer + dt;
-                waited = time >= 1.0f;
-                self->timer = time;
-            } else {
+            if (!(self->direction == 1)) {
                 self->direction = 1;
                 self->timer = 0.0f;
                 waited = false;
+            } else {
+                f32 time = self->timer + dt;
+                waited = time >= 1.0f;
+                self->timer = time;
             }
             waited = from_list || waited;
             if ((idle | waited) == true) {
@@ -225,8 +246,11 @@ void fn_7100513898(UnkEmmyChaseAction_l513898* self, bool snap, f32 dt) {
     query.result = nullptr;
     query.value = -1.0f;
     fn_710117b08c(animation, &query);
+    const UnkBlendOverride_l513898* override = reinterpret_cast<const UnkBlendOverride_l513898*>(self);
+    f32 value;
     if (!query.result) {
         self->overridden = false;
+        value = override->blend;
     } else {
         if (!self->overridden) {
             self->override_end = reinterpret_cast<UnkBlendTrack_l513898*>(query.result)->value;
@@ -240,14 +264,18 @@ void fn_7100513898(UnkEmmyChaseAction_l513898* self, bool snap, f32 dt) {
                 self->override_rate = (self->blend - self->override_end) / (static_cast<f32>(length) - start);
             }
         }
-        if (self->overridden) {
+        if (!override->IsOverridden()) {
+            value = self->blend;
+        } else {
             f32 time = fn_710070d89c(CAnimationComponent_FindTrackByNameHash(animation, kBlendTrack));
-            self->blend = self->override_from - (time - self->override_time) * self->override_rate;
-            if (self->blend <= self->override_end) {
-                self->blend = self->override_end;
+            value = self->override_from - (time - self->override_time) * self->override_rate;
+            self->blend = value;
+            if (value <= self->override_end) {
+                value = self->override_end;
+                self->blend = value;
                 self->overridden = false;
             }
         }
     }
-    fn_710033187c(reinterpret_cast<PropertyBag*>(animation->field_0x80), g_unk_71726dec08, self->blend);
+    fn_710033187c(reinterpret_cast<PropertyBag*>(animation->field_0x80), g_unk_71726dec08, value);
 }
