@@ -1,6 +1,6 @@
 // CAutsharpSpawnPointComponent unit (tools/tu_map.py unit 1525): whether the spawn point fires now. The base
 // check must pass, the player must stand inside the linked area and on the configured side of the owner (by
-// twice the player's radius plus 50), with fn_7100df5740 and fn_7101053a7c false and the owner on screen
+// twice the player's +0x37c plus 50), with fn_7100df5740 and fn_7101053a7c false and the owner on screen
 // (fn_7100d7bea0); then the owner's animation (+0x220), if any, is sent an action and +0x400 is set.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"

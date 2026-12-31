@@ -1,7 +1,10 @@
-// UnkTU2704 (CSpawnPointComponent's unit): whether the spawn point may spawn now. A pending request waits
-// until +0x180 seconds after the group's +0x184; otherwise the component and its owner must be enabled. Then the
-// class must be allowed, the activation time reached and, in a generator, the count under the limit, and, with
-// bCheckCollisions, the character class's collision box must be free at the spawn position.
+// UnkTU2704 (CSpawnPointComponent's unit): whether the spawn point may spawn now. A request (+0x330) refuses
+// until +0x180 seconds after the group's +0x184, or, with +0x331, stands in for the enabled test; one whose time is
+// over or unset is dropped. The component and its owner must be enabled, the class allowed (fn_710112a3bc),
+// fn_7100daa560 true, the activation time reached, in a generator the count under the limit, in another group the wait
+// after a death over, and an actor left in the class's pool; an "autector" also needs its tunable's +0x30. With
+// bCheckCollisions the character class's box must be free at the spawn position, and without bAllowSpawnInFrustum the
+// point must be off screen (fn_7100d7bea0).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -82,7 +85,7 @@ struct UnkSpawnOwner_l12a558 {
 
 struct UnkCharClassDef_l12a558 {
     u8 pad_0x0[0x148];
-    f32 field_0x148;  // half height
+    f32 field_0x148;  // the height of the box's middle
     f32 field_0x14c;
     f32 field_0x150;
 };

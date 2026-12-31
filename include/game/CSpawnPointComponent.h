@@ -63,7 +63,7 @@ struct CSpawnPointComponent : UnkBaseComponent {
     // The blackboard properties by name: the keys are the properties' name ids, each value's id the
     // property's (fn_71011269c0, fn_7101126af4).
     UnkOwnedStrIdTable field_0x290;
-    bool field_0x2b8;  // set when its actor dies (fn_710112bc00), cleared by a spawn (fn_7101129b08)
+    bool field_0x2b8;  // test 7 of fn_710112a558: set in fn_710112bc00, cleared by a spawn (fn_7101129b08)
     u8 pad_0x2b9[0x3];
     f32 fSpawnFromXCellProbability;            // 0x2bc
     f32 fSpawnFromXCellProbabilityAfterFirst;  // 0x2c0

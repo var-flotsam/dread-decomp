@@ -31,7 +31,7 @@ Two functions this page needs aren't proved, so what rests on them is marked unr
 |---|---|---|---|
 | `CScenario` | the scenario (0x930 bytes), held by the game manager at +0x608 | proven | `fn_7100df0544`, `src/game/UnkTU2553/UnkTU2553_LoadScenario_ldf0544.cpp` |
 | its layers, +0x20[3] | `rEntitiesLayer`, `rSoundsLayer`, `rLightsLayer`: each has groups, by id, of actors | names proven; order proven by the parts below | `src/reflection/CScenario.cpp`; `fn_7100facbe8`, `src/game/UnkSubareaSetupState.cpp` |
-| its lists, +0x2a0, +0x310, +0x380 | three lists the scenario clears with its layers; what each holds | unresolved | `fn_71011a19a4`, `src/game/CScenario/CScenario_ClearLayers_l1a19a4.cpp` |
+| its lists, +0x2a0, +0x310, +0x380 | the actors in the scenario; those still to be added; those still to be taken out. The last two fill only while +0x3f0 is set, which was found only while the first is being emptied, and are worked off afterwards. Emptying clears the first two | proven | `fn_71011a2770`, `fn_71011a2a24`, `src/game/CScenario/CScenario_Actors_ovb0032.cpp`; `fn_71011a2dac`, `fn_71011a2e1c`, L11a; `CScenario_ClearActorLists`, `src/game/CScenario/CScenario_Flush_l1a1e34.cpp` |
 | `CSubAreaManager` | one for the game; `vSubareaSetups` and `vCharclassGroups` are its fields in the file | proven | `fn_7100ee021c`, `src/reflection/registration_01.cpp` |
 | a setup, `vSubareaSetups` | an id (`sId`) and its sub-areas (`vSubareaConfigs`) | proven | `fn_7100fb2988`, `src/reflection/registration_02.cpp` |
 | `CSubareaInfo` | one sub-area in one setup, see below | proven | `fn_7100fa1254`, same file |
