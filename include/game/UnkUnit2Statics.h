@@ -16,8 +16,8 @@ struct UnkUnit2Statics {
     bool field_0x0;                // whether the player had the morph ball last frame
     u32 header;                    // 0x4: 6
     u32 field_0x8;                 // counts the frames
-    f32 field_0xc;                 // the time to the next periodic step
-    alignas(8) UnkFrameRate field_0x10;  // over the last second
+    f32 field_0xc;                 // adds up the frame times; at 0 or more it is cleared and fn_710109d0a0 runs
+    alignas(8) UnkFrameRate field_0x10;  // cleared once its time passes 1
     base::global::CStrId binaries;  // 0x18
     base::global::CStrId sources;   // 0x20
     f32 limits[2];                 // 0x28: -1

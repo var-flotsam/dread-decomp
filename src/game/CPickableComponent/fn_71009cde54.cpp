@@ -1,5 +1,6 @@
-// Runs a script chunk once per name: strips the spaces from the name, skips names already run (by
-// their hash), else loads the chunk and, when that fails, formats and reports the error message.
+// CPickableComponent unit (tools/tu_map.py): calls the script function `name` with the arguments `fmt` describes and
+// tells whether the call succeeded. The name's spaces are left out first. A name that is no script function is
+// remembered by its hash, and later calls with it do nothing.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <stdarg.h>
 
@@ -30,7 +31,7 @@ struct UnkScriptRunner {
     u8 pad_0x0[0x40];
     base::global::CRntVector<UnkNameHash_9cde54> field_0x40;
 
-    bool HasRun(u64 hash) const {
+    bool IsRemembered(u64 hash) const {
         for (u32 i = 0; i < field_0x40.count; ++i)
             if (field_0x40.data[i].value == hash)
                 return true;
@@ -57,7 +58,7 @@ bool fn_71009cde54(UnkScriptRunner* self, const char* name, const char* fmt, ...
     }
     u64 hash = str.Str()->key;
     bool result = false;
-    if (!self->HasRun(hash)) {
+    if (!self->IsRemembered(hash)) {
         if (fn_71010c0bb0(g_unk_7172a01d18, TextOf(str)) != 0) {
             va_list args;
             va_start(args, fmt);

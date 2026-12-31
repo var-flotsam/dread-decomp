@@ -356,8 +356,6 @@ void fn_7100083980(f32 dt);
 void fn_7100001a60(f32 dt);
 void fn_71000ebad0(UnkResRegistry* self);
 
-// The frame statistics: a counter, the time accumulated over the last second and its frame count,
-// the time to the next periodic step, and whether the player had the morph ball last frame.
 #include "game/UnkUnit2Statics.h"
 
 bool fn_7100000d40() {
