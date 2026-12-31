@@ -1,4 +1,4 @@
-// CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100eea334 requests the sub-area
+// CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100eea334 takes away the setup
 // named by an id: with no change running (+0x110 clear) it is handled at once (fn_7100ee4704), otherwise a
 // request (a copy of the id and three flags) is appended to the ring buffer of 64 at +0x420.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

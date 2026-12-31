@@ -1,9 +1,9 @@
 // CSubAreaManager's unit (tools/tu_map.py unit 2577): fn_7100eeaed0 enters the current sub-area. It marks the
-// change as running and the scenario's flag clear; in state 3 it stops the effect player's fade (starting a
+// change as running and the scenario's flag clear; in mode 3 (+0x108) it stops the effect player's fade (starting a
 // short one at the origin when none runs), disables the player's component and takes the player as the follow
 // actor, otherwise it hands the sub-area's settings to the environment manager and the camera and applies the
 // full mask to it; then it collects the sub-area's two render lists, steps the change once with no time and,
-// outside state 3, reports the previous and the current sub-area's ids. The manager's view is that of the
+// outside mode 3, reports the previous and the current sub-area's ids. The manager's view is that of the
 // unit's other files (src/game/UnkTU2577/UnkTU2577_Fade_ovb0190.cpp).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"

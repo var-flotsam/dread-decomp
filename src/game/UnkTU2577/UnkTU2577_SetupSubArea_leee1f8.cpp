@@ -64,7 +64,7 @@ inline Iter FindIf_leee1f8(Iter first, Iter last, const Pred& pred) {
     return first;
 }
 
-// The last sub-area object, other than `followed`, that holds the point and whose sub-area is not loaded.
+// The last sub-area object, other than `followed`, that holds the point and whose sub-area is not disabled.
 static inline UnkObjB_7100ee29a0* FindAreaObjectAt(UnkSubAreaMgr_b190* self, const base::math::CVector2D& point,
                                                    const UnkObjB_b189* followed) {
     UnkObjB_7100ee29a0* best = nullptr;
@@ -74,7 +74,7 @@ static inline UnkObjB_7100ee29a0* FindAreaObjectAt(UnkSubAreaMgr_b190* self, con
         u32 flags = object->vf_0x58();
         if (named != followed && (flags & 4) && object->Contains(&point)) {
             auto* area = reinterpret_cast<UnkSubArea_7100eee61c*>(fn_7100ee2aa0(self, &object->field_0x20));
-            if (area && !area->field_0x105)  // not loaded
+            if (area && !area->field_0x105)  // not disabled
                 best = object;
         }
     }
