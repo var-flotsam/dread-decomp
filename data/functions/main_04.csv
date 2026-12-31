@@ -4832,7 +4832,7 @@ address,size,name,name_source,subsystem,status
 0x71004c38d8,1220,fn_71004c38d8,unknown,game/ai?,O
 0x71004c3d9c,1016,fn_71004c3d9c,unknown,game/ai?,O
 0x71004c4194,1960,fn_71004c4194,unknown,game/ai?,O
-0x71004c493c,1648,fn_71004c493c,unknown,game/ai?,U
+0x71004c493c,1648,fn_71004c493c,unknown,game/ai?,O
 0x71004c4fac,568,fn_71004c4fac,unknown,game/ai?,O
 0x71004c51e4,236,fn_71004c51e4,unknown,game/ai?,O
 0x71004c52d0,4,fn_71004c52d0,unknown,game/ai?,O

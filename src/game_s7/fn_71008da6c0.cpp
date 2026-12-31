@@ -1,17 +1,21 @@
 // Static initialiser of the unit of CDoorLifeComponent::SState: the header ids, then the unit's
 // own statics and registrations (helpers in UnkStaticInitS7.h).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include <new>
+
 #include "UnkStaticInitS7.h"
+#include "base/color/CColor4F.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/ComponentKinds.h"
 #include "game/UnkDoorLifeTunable.h"
-#include "game/UnkStruct_71727313d4.h"
-#include "game/UnkStruct_7172731404.h"
+#include "game/UnkStruct_71727313a4.h"
 #include "game/UnkTU1376.h"
 #include "game/UnkTUProperty.h"
 #include "base/reflection/TypeObject.h"
 
 using namespace unk_static_init;
+using base::color::CColor4F;
 
 struct UnkStatics_71008da6c0 {
     HeaderIds ids;
@@ -48,10 +52,6 @@ void fn_71008cac70(void* p);
 namespace CDoorLifeComponent { enum class SState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object asm("g_type_CDoorLifeComponent_SState");
 extern UnkProperty g_unk_71727311b0;
-inline const CStrId& StaticName_71726a47a8() {
-    static CStrId s("LIFE", true);
-    return s;
-}
 extern TypeConverter g_unk_7172731320;
 extern TypeConverter g_unk_7172731340;
 void fn_71008dbb84(void* dst, const void* src) __attribute__((visibility("hidden")));
@@ -62,25 +62,9 @@ void fn_71008cace8();
 extern char g_unk_7172731360[];
 extern char g_unk_7172731361[];
 extern void* g_unk_7101a7eab0[];
-struct UnkStruct_71727313a4 {
-    f32 field_0x0;
-    f32 field_0x4;
-    f32 field_0x8;
-    f32 field_0xc;
-    f32 field_0x10;
-    f32 field_0x14;
-    u64 field_0x18;
-    f32 field_0x20;
-    f32 field_0x24;
-    f32 field_0x28;
-    f32 field_0x2c;
-};
 void fn_71008ce190(UnkStruct_7172731438* self);  // its constructor
 void fn_71008ce35c(void* self);  // its destructor, as registered
 
-// NON_MATCHING(minor): the three float objects' constant stores are scheduled differently (the
-// original builds 0.02f from 0.01f with an orr and stores some pairs as two words); the same
-// values are stored.
 void fn_71008da6c0() {
     InitHeaderIds(&g_unk_7172731708.ids);
     InitId(&g_unk_71727310b8, "DOOR");
@@ -99,7 +83,7 @@ void fn_71008da6c0() {
     InitPathId(&g_unk_7172731708.field_0x38, "actors/props/door/fx/doorchargecharge_heatopenfx.bcptl");
     InitId(&g_unk_7172731708.field_0x40, "areafx");
     InitId(&g_unk_7172731708.field_0x48, "areaopenfx");
-    InitClassIdFrom(&g_unk_7172731708.field_0x50, StaticName_71726a47a8());
+    InitClassIdFrom(&g_unk_7172731708.field_0x50, Kind_LIFE());
     InitId(&g_unk_7172731708.field_0x58, "sensor");
     InitId(&g_unk_7172731708.field_0x60, "sensorclose");
     InitId(&g_unk_7172731708.field_0x68, "sensorpresence");
@@ -117,40 +101,9 @@ void fn_71008da6c0() {
     fn_71008cd2c8();
     fn_710009ec00(g_unk_7172731361, g_unk_7172731708.field_0x528);
     InitTunable(&g_tunable_door_life_component, fn_7100136ecc, g_unk_7101a7eab0, fn_7100075104);
-    g_unk_71727313a4.field_0x0 = 1.0f;
-    g_unk_71727313a4.field_0x4 = 0.8f;
-    g_unk_71727313a4.field_0x8 = 0.05f;
-    g_unk_71727313a4.field_0xc = 1.0f;
-    g_unk_71727313a4.field_0x10 = 1.0f;
-    g_unk_71727313a4.field_0x14 = 0.0f;
-    g_unk_71727313a4.field_0x18 = 0;
-    g_unk_71727313a4.field_0x20 = 0.07f;
-    g_unk_71727313a4.field_0x24 = 0.02f;
-    g_unk_71727313a4.field_0x28 = 0.0f;
-    g_unk_71727313a4.field_0x2c = 1.0f;
-    g_unk_71727313d4.field_0x0 = 0.001f;
-    g_unk_71727313d4.field_0x4 = 0.001f;
-    g_unk_71727313d4.field_0x8 = 0.001f;
-    g_unk_71727313d4.field_0xc = 0.0f;
-    g_unk_71727313d4.field_0x10 = 1.0f;
-    g_unk_71727313d4.field_0x14 = 0.0f;
-    g_unk_71727313d4.field_0x18 = 0.0f;
-    g_unk_71727313d4.field_0x1c = 1.0f;
-    g_unk_71727313d4.field_0x20 = 0.003f;
-    g_unk_71727313d4.field_0x24 = 0.003f;
-    g_unk_71727313d4.field_0x28 = 0.003f;
-    g_unk_71727313d4.field_0x2c = 1.0f;
-    g_unk_7172731404.field_0x10 = 1.0f;
-    g_unk_7172731404.field_0x14 = 0.0f;
-    g_unk_7172731404.field_0x18 = 0;
-    g_unk_7172731404.field_0x0 = 0.01f;
-    g_unk_7172731404.field_0x4 = 0.01f;
-    g_unk_7172731404.field_0x8 = 0.01f;
-    g_unk_7172731404.field_0xc = 1.0f;
-    g_unk_7172731404.field_0x20 = 0.07f;
-    g_unk_7172731404.field_0x24 = 0.07f;
-    g_unk_7172731404.field_0x28 = 0.07f;
-    g_unk_7172731404.field_0x2c = 1.0f;
+    new (&g_unk_71727313a4) UnkStruct_71727313a4(CColor4F(1.0f, 0.8f, 0.05f, 1.0f), CColor4F(1.0f, 0.0f, 0.0f, 0.0f), CColor4F(0.07f, 0.02f, 0.0f, 1.0f));
+    new (&g_unk_71727313d4) UnkStruct_71727313a4(CColor4F(0.001f, 0.001f, 0.001f, 0.0f), CColor4F(1.0f, 0.0f, 0.0f, 1.0f), CColor4F(0.003f, 0.003f, 0.003f, 1.0f));
+    new (&g_unk_7172731404) UnkStruct_71727313a4(CColor4F(0.01f, 0.01f, 0.01f, 1.0f), CColor4F(1.0f, 0.0f, 0.0f, 0.0f), CColor4F(0.07f, 0.07f, 0.07f, 1.0f));
     fn_71008ce190(&g_unk_7172731438);
     __cxa_atexit(fn_71008ce35c, &g_unk_7172731438, g_unk_7101a19000);
 }

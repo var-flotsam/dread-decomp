@@ -463,8 +463,6 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
 - `CRodomithonXSuckAttack`'s recovered `sizeof` (0x40) is smaller than its parent's (0x190); treat it
   as unreliable. 42 reflected types have no identified descriptor kind.
 - Subsystems ending in `?` are guesses, and some `L` markings depend on them.
-- `fn_710083ecf8` needs `fmin` + `b.lt` where Clang emits `fminnm` + `b.mi`; it may be a shared
-  math helper.
 - `tools/gen_reflection.py` needs the project compiler (it verifies candidates by compiling them);
   its output is deterministic. Generated sources contain the string literals the original uses.
 - In the Windows Bash tool, heredocs can lose backslashes; write patches to Python sources with

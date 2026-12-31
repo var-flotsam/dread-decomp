@@ -6,6 +6,7 @@
 #include <float.h>
 #include <stdlib.h>
 
+#include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "game/CCharClassSteamJetComponent.h"
 #include "game/UnkCameraViewBox.h"
@@ -13,14 +14,8 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
+using base::math::CVector2D;
 using base::reflection::ReflectedObject;
-
-struct UnkLiquidVec2 {
-    f32 x, y;
-    UnkLiquidVec2(f32 x_, f32 y_) : x(x_), y(y_) {}
-};
-
-typedef f32 UnkLiquidHeight;
 
 // The component's placement as the liquid uses it: its size and its position.
 struct UnkLiquidVolume : ReflectedObject {
@@ -76,7 +71,7 @@ struct CLiquidSimulationComponent {
     u8 unk_0x0[0x30];
     void* owner;  // 0x30
     u8 unk_0x38[0x854 - 0x38];
-    UnkLiquidHeight heights[0x200];  // 0x854
+    f32 heights[0x200];  // 0x854
     u32 columnCount;     // 0x1054
     u8 unk_0x1058[4];
     f32 amplitude;  // 0x105c
@@ -86,13 +81,27 @@ struct CLiquidSimulationComponent {
 // One fixed simulation step.
 void fn_7100906110(CLiquidSimulationComponent* self, f32 dt);
 
+static inline f32 Random01() {
+    return static_cast<f32>((rand() & 0x7fff) * (1.0 / 32767.0));
+}
+
+// Adds half the disturbance to the column at `where` (0 to 1), and 0.3 of it to that column and the one before it.
+static inline void Disturb(CLiquidSimulationComponent* self, f32 where, f32 disturbance) {
+    if (self->columnCount != 0) {
+        if (where >= 0.0f && where <= 1.0f) {
+            u32 column = (u32)((f32)(self->columnCount - 1) * where);
+            self->heights[column] += disturbance * 0.5f;
+            for (s32 i = (s32)(column - 1); i < (s32)(column + 1); ++i) {
+                if (i < 0 || i > (s32)(self->columnCount - 1))
+                    continue;
+                self->heights[i] += disturbance * 0.3f;
+            }
+        }
+    }
+}
+
 // Unless the owner is out of view, disturbs a random column (and the one before it) and runs as
 // many 1/60 s steps as the accumulated time holds; false when there is no view or it has no bounds.
-// NON_MATCHING(minor): the original materialises 0.5 once and keeps it in s9 across the calls (it
-// saves d12 as well, so the saved-register slots and the FP register numbers differ), adds the
-// column's height and the disturbance with the fadd operands the other way round, and checks the
-// second neighbour's index against 0 on one merged path where ours splits it by the first check's
-// outcome (same conditions).
 bool fn_7100905e9c(CLiquidSimulationComponent* self, f32 dt) {
     CCameraComponent* camera = fn_7100defcec(g_unk_7101d47310);
     UnkCameraViewBox view;
@@ -100,36 +109,20 @@ bool fn_7100905e9c(CLiquidSimulationComponent* self, f32 dt) {
     view.minY = FLT_MAX;
     view.maxX = -FLT_MAX;
     view.maxY = -FLT_MAX;
-    if (!camera)
-        return false;
-    if (!fn_71010e53dc(camera, &view))
+    if (!camera || !fn_71010e53dc(camera, &view))
         return false;
     if (UnkLiquidVolume* volume = static_cast<UnkLiquidVolume*>(fn_7100899610(self->owner))) {
-        UnkLiquidVec2 size(volume->GetSize().x, volume->GetSize().y);
-        UnkLiquidVec2 pos(volume->GetPosition().x, volume->GetPosition().y);
-        if (!(pos.y - size.y * 0.5f <= view.maxY && size.x * 0.5f + pos.x >= view.minX &&
-              pos.x - size.x * 0.5f <= view.maxX && size.y * 0.5f + pos.y >= view.minY))
+        CVector2D size = {volume->GetSize().x, volume->GetSize().y};
+        CVector2D pos = {volume->GetPosition().x, volume->GetPosition().y};
+        if (!((pos.y - size.y * 0.5f <= view.maxY) & (size.x * 0.5f + pos.x >= view.minX) &
+              (pos.x - size.x * 0.5f <= view.maxX) & (size.y * 0.5f + pos.y >= view.minY)))
             return false;
     }
-    s32 r = rand();
-    if (self->columnCount != 0) {
-        f32 f = (f32)((r & 0x7fff) * (1.0 / 32767.0));
-        if (f >= 0.0f && f <= 1.0f) {
-            u32 column = (u32)((f32)(self->columnCount - 1) * f);
-            f32 a = self->amplitude * 0.5f;
-            self->heights[column] += a * 0.5f;
-            for (s32 i = (s32)(column - 1); i < (s32)(column + 1); ++i) {
-                if (i >= 0 && i <= (s32)(self->columnCount - 1))
-                    self->heights[i] = a * 0.3f + self->heights[i];
-            }
-        }
-    }
-    f32 t = self->time + dt;
-    self->time = t;
-    while (t > 0.016f) {
+    Disturb(self, Random01(), self->amplitude * 0.5f);
+    self->time += dt;
+    while (self->time > 0.016f) {
         fn_7100906110(self, 0.016f);
-        t = self->time - 0.016f;
-        self->time = t;
+        self->time -= 0.016f;
     }
     return true;
 }
