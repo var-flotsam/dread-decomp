@@ -36,14 +36,17 @@ struct UnkGoToSideAction_l380f34 {
     bool found;  // +0x39
 };
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-u32 fn_7100380f34(UnkGoToSideAction_l380f34* self) {
+static inline bool GoesToSide_7100380f34(UnkGoToSideAction_l380f34* self) {
     UnkGoToSideNavigation_l380f34* navigation = static_cast<UnkGoToSideNavigation_l380f34*>(self->actor->field_0x298);
-    if (!navigation || !self->found)
-        return 6;
+    if (!self->found || !navigation)
+        return false;
     UnkGoToSideRoute_l380f34* route = navigation->route;
     UnkGoToSidePathHandle_l380f34* handle = route->path;
     if (!handle || !handle->target || handle->target->kind != 6 || !route->goal)
-        return 6;
-    return fn_7100380e48(reinterpret_cast<UnkGoToSideAction_ovb0043*>(self)) ? 2 : 6;
+        return false;
+    return fn_7100380e48(reinterpret_cast<UnkGoToSideAction_ovb0043*>(self));
+}
+
+u32 fn_7100380f34(UnkGoToSideAction_l380f34* self) {
+    return GoesToSide_7100380f34(self) ? 2 : 6;
 }

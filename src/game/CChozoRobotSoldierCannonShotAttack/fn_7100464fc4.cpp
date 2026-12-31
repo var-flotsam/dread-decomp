@@ -85,14 +85,19 @@ struct UnkCannonShot_l464fc4 {
     u32 shot;  // 0x6c
 };
 
+// The owner as Back() reads it.
+struct UnkCannonShotOwner_l464fc4 {
+    u8 pad_0x0[0x38];
+    base::math::Matrix44 transform;  // 0x38
+};
+
 // The way the owner's z axis points back.
 static inline base::math::Vector3 Back(UnkCannonShot_l464fc4* self) {
     const base::math::Matrix44& m =
-        fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
+        fn_710002614c(&reinterpret_cast<const UnkCannonShotOwner_l464fc4*>(self->owner)->transform);
     return base::math::Vector3(-m.m[2], -m.m[6], -m.m[10]);
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100464fc4(UnkCannonShot_l464fc4* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     u32 count = self->def->shot_count;

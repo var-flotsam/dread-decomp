@@ -1,6 +1,6 @@
 // CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100ee29a0 finds the last
 // object of the manager's list at +0x930, other than `skipped`, whose flags have a bit of `mask`, whose
-// polygons contain `point` and whose id names a sub-area that is not loaded.
+// polygons contain `point` and whose id names a sub-area that is not disabled.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkObjBRefArray_7100ee29a0.h"
 #include "game/UnkObjB_7100ee29a0.h"

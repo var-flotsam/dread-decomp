@@ -51,19 +51,18 @@ struct UnkDaivoSwarm_l4e2000 {
     UnkDaivoTuning_l4e2000* tuning;  // 0x570
 };
 
+// The squared distance between two points.
+inline f32 DistanceSq(const UnkVec3Result& a, const UnkPoint_l4e2000& b) {
+    return (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y) + (a.z - b.z) * (a.z - b.z);
+}
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py (the symbolic proof finds the original's v2 holding, at a join, a value no register of ours holds there); passes its emulator test.
 void fn_71004e2000(UnkDaivoSwarm_l4e2000* self) {
     UnkSwarmTarget_l4e2000* target = reinterpret_cast<UnkSwarmTarget_l4e2000*>(
         fn_7100739c64(reinterpret_cast<UnkSwarmUpdate_b65a4*>(self)));
     UnkVec3Result pos = fn_710064fef8(reinterpret_cast<UnkSwarmHold_b66a4*>(self));
     if (self->path.count == 0)
         return;
-    const UnkPoint_l4e2000& last = self->path.points[self->path.count - 1].Position();
-    f32 dx = pos.x - last.x;
-    f32 dy = pos.y - last.y;
-    f32 dz = pos.z - last.z;
-    if (!(dx * dx + dy * dy + dz * dz < 40000.0f))
+    if (!(DistanceSq(pos, self->path.points[self->path.count - 1].Position()) < 40000.0f))
         return;
     f32 vx = target->velocity[0];
     s32 side = (vx > 0.0f) - (vx < 0.0f);

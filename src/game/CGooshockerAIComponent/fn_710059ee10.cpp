@@ -30,7 +30,13 @@ struct UnkGooshockerHit_l59ee10 {
     u16 flags;  // 0xb4
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
+static inline void Normalize(CVector3D& v) {
+    const f32 inv = InvLengthEps(v);
+    v.x *= inv;
+    v.y *= inv;
+    v.z *= inv;
+}
+
 void fn_710059ee10(UnkGooshockerAI_l59ee10* self, const UnkGooshockerHit_l59ee10* hit) {
     UnkActor* owner = self->owner;
     if (!owner || !owner->field_0x278)
@@ -45,7 +51,8 @@ void fn_710059ee10(UnkGooshockerAI_l59ee10* self, const UnkGooshockerHit_l59ee10
     CVector3D from = {owner->field_0x44, owner->field_0x54, owner->field_0x64};
     UnkActor* target = fn_7100d7c990(owner);
     CVector3D to = {target->field_0x44, target->field_0x54, target->field_0x64};
-    CVector3D dir = Normalized(from - to);
+    CVector3D dir = from - to;
+    Normalize(dir);
     self->field_0x148e0 = false;
     fn_710059b0c0(reinterpret_cast<UnkGooplotAI_l59b0c0*>(self), &dir, true, false);
 }

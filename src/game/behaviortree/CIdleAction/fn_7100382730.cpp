@@ -67,17 +67,15 @@ struct UnkQuery {
     }
 };
 
-// NON_MATCHING(minor): the two null tests after the query object lookup (the object, the position
-// object) are made in the other order (scheduling only)
 u32 fn_7100382730(UnkSelf_382730* self) {
     if (self->field_0x18) {
         UnkActor* target = fn_7100d7c990(self->field_0x18);
         UnkActor* owner = self->field_0x18;
         if (owner && owner->field_0x240) {
             UnkNavigation* object = fn_71010fccf8(static_cast<UnkAIComponent*>(owner->field_0x240));
-            if (target && object) {
+            if (object) {
                 owner = self->field_0x18;
-                if (owner) {
+                if (target && owner) {
                     UnkQuery query;
                     if (self->field_0x2c) {
                         f32 dx = target->field_0x44 - owner->field_0x44;

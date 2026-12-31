@@ -4,10 +4,11 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <new>
 
+#include "base/UnkLinkedList.h"
 #include "base/global/CRntVector.h"
 #include "types.h"
 
-struct UnkNode_71003aad48 {
+struct UnkNode_71003aad48 {  // vtable g_unk_7101a293d8
     virtual void vf_0x0();
     u32 state;
     void* key;
@@ -18,52 +19,11 @@ struct UnkNode_71003aad48 {
 
 struct UnkStruct_71003aad48 {
     u8 pad_0x0[0x20];
-    u32 count;
-    UnkNode_71003aad48* head;
-    UnkNode_71003aad48* tail;
-    base::IAllocator* allocator;
-    u32 flags;
-
-    void Remove(UnkNode_71003aad48* node) {
-        UnkNode_71003aad48* prev = nullptr;
-        for (UnkNode_71003aad48* cur = head; cur;) {
-            UnkNode_71003aad48* next = cur->next;
-            if (cur == node) {
-                if (prev) {
-                    prev->next = next;
-                    if (tail == node)
-                        tail = prev;
-                } else {
-                    head = next;
-                }
-                if (--count == 0) {
-                    head = nullptr;
-                    tail = nullptr;
-                }
-                allocator->Free(node);
-                return;
-            }
-            prev = cur;
-            cur = next;
-        }
-    }
-
-    void PushFront(UnkNode_71003aad48* node) {
-        if (count) {
-            node->next = head;
-            head = node;
-        } else {
-            head = node;
-            tail = node;
-        }
-        ++count;
-    }
+    base::UnkLinkedList<UnkNode_71003aad48> pending;  // 0x20
 };
 
-// NON_MATCHING(minor): when pushing onto a non-empty list, the count increment is scheduled
-// after the head store instead of before it.
 bool fn_71003aad48(UnkStruct_71003aad48* self, void* key) {
-    UnkNode_71003aad48* n = self->head;
+    UnkNode_71003aad48* n = self->pending.head;
     for (; n; n = n->next) {
         if (n->key == key)
             break;
@@ -71,12 +31,12 @@ bool fn_71003aad48(UnkStruct_71003aad48* self, void* key) {
     if (!n)
         return false;
     u32 state = n->state;
-    self->Remove(n);
+    self->pending.Remove(n);
     if (state == 1)
         return true;
-    void* mem = self->allocator->Allocate(sizeof(UnkNode_71003aad48), 8, self->flags);
+    void* mem = self->pending.allocator->Allocate(sizeof(UnkNode_71003aad48), 8, self->pending.flags);
     if (!mem)
         return false;
-    self->PushFront(new (mem) UnkNode_71003aad48(key, 3));
+    self->pending.PushFront(new (mem) UnkNode_71003aad48(key, 3));
     return false;
 }

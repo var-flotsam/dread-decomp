@@ -17,7 +17,7 @@ struct UnkBigFistAI_l3e60e4;
 struct UnkPlanePoint_l3e60e4;
 
 // Its first parameter, the component, is not read, and the call here leaves that register as it was.
-void* fn_71003e6530(void* owner, const UnkVec2* origin, const UnkVec2* dir, void* sink, f32 radius, f32 limit);
+void* fn_71003e6530(void* owner, const UnkVec2* origin, f32 radius, f32 limit, const UnkVec2* dir, void* sink);
 
 struct UnkBigFistFist_l3e69e4 {
     u8 pad_0x0[0x524];
@@ -52,8 +52,8 @@ static inline void AddPoint(UnkTileOutline* outline, UnkTilePoint* point) {
 }
 
 static inline void AddArc(const UnkVec2* origin, const UnkVec2* angle, UnkTileOutline* outline, f32 radius, f32 limit) {
-    using Fn = void* (*)(UnkNoArg, const UnkVec2*, const UnkVec2*, void*, f32, f32);
-    reinterpret_cast<Fn>(&fn_71003e6530)(UnkNoArg(), origin, angle, outline, radius, limit);
+    using Fn = void* (*)(UnkNoArg, const UnkVec2*, f32, f32, const UnkVec2*, void*);
+    reinterpret_cast<Fn>(&fn_71003e6530)(UnkNoArg(), origin, radius, limit, angle, outline);
 }
 
 void fn_71003e69e4(UnkBigFistAI_l3e60e4* component, f32 height, f32 near_reach, f32 extra,
