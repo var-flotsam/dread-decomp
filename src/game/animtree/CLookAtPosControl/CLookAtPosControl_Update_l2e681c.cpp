@@ -18,7 +18,7 @@ struct UnkNodeOwner_ovb0138;
 struct UnkLookAtPosControl_l2e681c;
 
 // The look-at matrix from `eye` toward `target`, the two axes chosen by `forward` and `up`.
-void fn_7100077ce8(base::math::Matrix44* out, const base::math::Vector3* eye, const base::math::Vector3* target, u32 forward, u32 up);
+void fn_7100077ce8(base::math::Matrix44* out, const base::math::Vector3* eye, const base::math::Vector3* target, s32 forward, s32 up);
 
 struct UnkLookAtOwner_l2e681c {
     u8 pad_0x0[0x38];

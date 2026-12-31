@@ -8,6 +8,9 @@
 
 struct UnkFreeCameraCallback_b0058;
 
-void fn_71009ca9fc(void*, const char*, u32);
+namespace base::input {
+struct InputListener;
+}
+void fn_71009ca9fc(base::input::InputListener* self, const char* name, u32 buttons);
 extern void* g_unk_7101a89018[];
 UnkFreeCameraCallback_b0058** fn_71009cb3e0(base::global::CRntVector<UnkFreeCameraCallback_b0058*>* self, u32 index);

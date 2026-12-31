@@ -118,7 +118,7 @@ struct UnkGuiProfile_l1b1f30 {
     u8 pad_0x0[0x34];
     bool enabled;
     u8 pad_0x35[0x96b];
-    UnkGuiProfile_l1b1f30() { fn_71009ca9fc(this, "GUIManager", 0x3f73fff); }
+    UnkGuiProfile_l1b1f30() { fn_71009ca9fc(reinterpret_cast<base::input::InputListener*>(this), "GUIManager", 0x3f73fff); }
 };
 
 struct UnkGuiManager_l1b1f30 {

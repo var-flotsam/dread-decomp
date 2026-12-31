@@ -154,7 +154,7 @@ struct UnkInput_lde4b98 {
     bool field_0x34;
     u8 pad_0x35[0x9a0 - 0x35];
 
-    UnkInput_lde4b98(const char* name, u32 buttons) { fn_71009ca9fc(this, name, buttons); }
+    UnkInput_lde4b98(const char* name, u32 buttons) { fn_71009ca9fc(reinterpret_cast<base::input::InputListener*>(this), name, buttons); }
 };
 
 struct UnkEntryMap_lde4b98 {

@@ -59,7 +59,7 @@ void CCreditsMode_Construct(UnkCreditsCtor_ovb0070* self) {
     self->tail = nullptr;
     self->allocator = GetDefaultAllocator();
     self->list_flags = 0x13;
-    fn_71009ca9fc(self->member, "CreditsMode", 0xc);
+    fn_71009ca9fc(reinterpret_cast<base::input::InputListener*>(self->member), "CreditsMode", 0xc);
     self->field_0xa70 = nullptr;
     self->field_0xa78 = nullptr;
     self->field_0xa80 = 0;

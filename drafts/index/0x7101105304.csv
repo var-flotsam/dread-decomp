@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7101105304,1100,drafts/game/UnkTU2702/UnkTU2702_CanFire_l105304.cpp,control flow,7.3,252,groups2,55;85;-3 edits; the same with -g. Left: a failed chance roll sets ok = 0 and joins the common return in the original; ours returns false directly; the alive block's place follows. InstCombine slices the byte phi; then SimplifyCFG. Tried the flag's types; places; reference helpers; scopes. Next: a second use of the flag at the end.

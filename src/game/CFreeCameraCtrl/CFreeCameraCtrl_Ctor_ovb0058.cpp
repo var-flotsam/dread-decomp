@@ -140,7 +140,7 @@ static inline void ConstructRest(T* self) {
     self->entries.allocator = GetDefaultAllocator();
     self->entries.flags = 0x13;
     self->field_0x248 = -1;
-    fn_71009ca9fc(self->member, "FreeCameraCtrl", 0x03f00f33);
+    fn_71009ca9fc(reinterpret_cast<base::input::InputListener*>(self->member), "FreeCameraCtrl", 0x03f00f33);
     self->state.field_0xbf0 = 0;
     self->state.field_0xbf1 = 0;
     self->state.field_0xbf2 = false;

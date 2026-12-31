@@ -1189,7 +1189,7 @@ address,size,name,name_source,subsystem,status
 0x71006286b4,12,fn_71006286b4,unknown,game/ai?,O
 0x71006286c0,96,fn_71006286c0,unknown,game/ai?,O
 0x7100628720,1260,fn_7100628720,unknown,game/ai?,O
-0x7100628c0c,1884,fn_7100628c0c,unknown,game/ai?,U
+0x7100628c0c,1884,fn_7100628c0c,unknown,game/ai?,O
 0x7100629368,664,fn_7100629368,unknown,game/ai?,O
 0x7100629600,724,fn_7100629600,unknown,game/ai?,O
 0x71006298d4,272,fn_71006298d4,unknown,game/ai?,O
@@ -2104,7 +2104,7 @@ address,size,name,name_source,subsystem,status
 0x71006572f0,336,fn_71006572f0,unknown,game/components?,O
 0x7100657440,56,fn_7100657440,unknown,game/components?,O
 0x7100657478,1420,fn_7100657478,unknown,game/components?,O
-0x7100657a04,1756,fn_7100657a04,unknown,game/components?,U
+0x7100657a04,1756,fn_7100657a04,unknown,game/components?,O
 0x71006580e0,560,fn_71006580e0,unknown,game/components?,O
 0x7100658310,336,fn_7100658310,unknown,game/components?,O
 0x7100658460,820,fn_7100658460,unknown,game/components?,O
@@ -5025,7 +5025,7 @@ address,size,name,name_source,subsystem,status
 0x71006ce824,492,fn_71006ce824,unknown,game/ai?,O
 0x71006cea10,648,fn_71006cea10,unknown,game/ai?,O
 0x71006cec98,404,CTakumakuDashAttack_UpdateTargetSideAndState,inferred,game/ai?,O
-0x71006cee2c,492,fn_71006cee2c,unknown,game/ai?,U
+0x71006cee2c,492,fn_71006cee2c,unknown,game/ai?,O
 0x71006cf018,1348,fn_71006cf018,unknown,game/ai?,O
 0x71006cf55c,1364,fn_71006cf55c,unknown,game/ai?,O
 0x71006cfab0,508,fn_71006cfab0,unknown,game/ai?,O

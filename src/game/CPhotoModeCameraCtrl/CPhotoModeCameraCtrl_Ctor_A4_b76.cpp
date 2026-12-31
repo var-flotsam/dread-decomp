@@ -44,7 +44,7 @@ void CPhotoModeCameraCtrl_Construct(UnkPhotoModeCameraCtrl_A4_b76* self) {
     self->field_0x200 = 1500.0f;
     self->field_0x204 = 1800.0f;
     self->field_0x208 = 0;
-    fn_71009ca9fc(self->member, g_unk_71015dca2c, 0x03f00f03);
+    fn_71009ca9fc(reinterpret_cast<base::input::InputListener*>(self->member), g_unk_71015dca2c, 0x03f00f03);
     self->field_0xbb0 = 0;
     self->field_0xbb8 = 0;
     self->field_0xbc0 = 0;

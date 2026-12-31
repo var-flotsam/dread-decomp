@@ -118,7 +118,7 @@ void fn_7101196284(UnkCutsceneManagerCtor* self) {
     self->white = nullptr;
     self->field_0x110 = 0;
     fn_710007e6c4(self->name);
-    fn_71009ca9fc(self->text, "CutsceneManager", 0xc03);
+    fn_71009ca9fc(reinterpret_cast<base::input::InputListener*>(self->text), "CutsceneManager", 0xc03);
     self->unplayed.data = nullptr;
     self->unplayed.count = 0;
     self->unplayed.capacity = 0;

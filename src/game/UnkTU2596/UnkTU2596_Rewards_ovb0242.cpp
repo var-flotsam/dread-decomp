@@ -363,7 +363,7 @@ void fn_7100f1641c(UnkRewardsMode_b0242* object) {
     self->field_0x80[1] = nullptr;
     self->field_0x80[2] = nullptr;
     self->field_0x80[3] = nullptr;
-    fn_71009ca9fc(self->pad_0xa0, "RewardsMode", 9);
+    fn_71009ca9fc(reinterpret_cast<base::input::InputListener*>(self->pad_0xa0), "RewardsMode", 9);
     self->field_0xa40 = 0;
     self->timer = 0;
     self->field_0xa48 = -1;
