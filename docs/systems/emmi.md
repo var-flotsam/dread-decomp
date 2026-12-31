@@ -10,7 +10,7 @@ field of `CEmmyConfiguration` and "tunable" one of `CTunableEmmyAIComponent`. Ev
 
 Code this page touches that isn't proved, so what rests on it is marked unresolved: the drafts `fn_7100513898` (chase),
 `fn_71005554a0` (the patrol's route), `fn_7100549bcc`, `fn_7100543888`, `fn_7100572130` and `fn_7100116de0` (a point in
-one polygon); in `src/` but not matching, `fn_7100511be4` (start of a chase).
+one polygon).
 
 ## In short
 
@@ -128,10 +128,10 @@ touches a circle around the E.M.M.I. Walls don't matter. Only patrol and search 
 | What | Where it goes | Function, file |
 |---|---|---|
 | a bomb goes off in the zone and in the state's circle (as drawn: it grows when a search starts) | the bomb | `fn_7100558ed8`, 811 `Track_l558ed8.cpp` |
-| an event at the central unit nearer than cfg `fDetectDoorOpenedDistance` 10000; by `iDetectDoorOpenedMode` all (2), some (1) or none. That it is a door opening rests on those names | its place, if the player is in the circle; else a patrol only walks there, without a change of state | `fn_7100558bcc`, 811 `AttackNear_l558bcc.cpp`; `fn_7100516248`, `CEmmyPatrolBaseAction_Reset_b54.cpp` |
+| an event at the central unit nearer than cfg `fDetectDoorOpenedDistance` 10000; by `iDetectDoorOpenedMode` all (2), some (1) or none. That it is a door opening rests on those names | its place, if the player is in the circle or it isn't on patrol. Else the patrol only walks there, without a change of state | `fn_7100558bcc`, 811 `AttackNear_l558bcc.cpp`; `fn_7100516248`, `CEmmyPatrolBaseAction_Reset_b54.cpp` |
 | a hit by the player or a missile, unless the kind is 2 | the player, at any distance, but only while the E.M.M.I. is on camera | `fn_71005542c0`, 811 `AnswerHit_l5542c0.cpp` |
 | `CCharClassCallEmmyEvent` with one E.M.M.I., the player in its zone, 1.0 (`fMinTimeSinceLastTargetPerception`) after the last notice of the same target, and not while the kind is 2 | the player | `fn_7100b9d9b8`, `src/game/CCharClassCallEmmyEvent/CCharClassCallEmmyEvent_Call_lb9d9b8.cpp` |
-| Forest, phase 1: the player in its second cone, the ice weapon's (tunables `fIceIceConeRadius` 1600, `fIceIceConeAperture` 10 degrees), with the tests of "Sight". Not in `CHASE`, nor while the kind is 2, nor on patrol unless `bIceUseInPatrol` (false); the cone is off from 0.3 to `fIceTimeBetweenFire` 3.0 of its timer. What two more tests of the player's movement (+0x18b0, +0x18b8) mean: unresolved | the player | `fn_71004f37bc`, `src/game/UnkTU785/UnkTU785_UpdateMarker_l4f37bc.cpp`; `fn_71005472d4`, L054 |
+| Forest, phase 1: the player in its second cone, the ice weapon's (tunables `fIceIceConeRadius` 1600, `fIceIceConeAperture` 10 degrees), with the tests of "Sight". Not in `CHASE`, nor while the kind is 2, nor on patrol unless `bIceUseInPatrol` (false), nor in water without `bIceUseInWater` (true); the cone is off from 0.3 to `fIceTimeBetweenFire` 3.0 of its timer. What its other tests, of the game manager and the player's movement (+0x18b0, +0x18b8), mean: unresolved | the player | `fn_71004f37bc`, `src/game/UnkTU785/UnkTU785_UpdateMarker_l4f37bc.cpp`; `fn_71005472d4`, L054 |
 | `AddLastTargetPerception`; Lua `ForceStartChase`; the central unit's `fn_7100774fc8`, not for Proto | any kind, any place; kind 2, the player; beside a certain actor | `CEmmyAIComponent_InvokeAddLastTargetPerception`, Emmy `CEmmyAIComponent_PropSetters_A3_b65.cpp`; `fn_710055b1e8`; `fn_7100558e14`, 811 `fn_7100558e14.cpp` |
 | **contact: its attack hits a living player: kind 2.** Only if the central unit's state is 2 or 6; the other conditions belong to the grab | the player | `fn_710056a8d0`, `src/game/UnkTU812/UnkTU812_Hit_l56a8d0.cpp` |
 
@@ -155,7 +155,7 @@ touches a circle around the E.M.M.I. Walls don't matter. Only patrol and search 
 |---|---|---|
 | the record: kind +0x14b48 (`ETargetPerceptionType`), time +0x14b4c, place +0x14b50, and the point to walk to, +0x14ba8 | proven | `fn_7100546d18`, 811 `Track_l546d18.cpp`; `fn_71005479a0`, 811 `Approach_l5479a0.cpp` |
 | a new notice replaces the old one, an indirect one a direct one too. An indirect one in the same place (0.001) is dropped during a `CCharClassEmmyStopAndSearchTrack` | proven | `fn_7100546a30`, 811 `Retarget_l546a30.cpp` |
-| **no notice while the player touches an E.M.M.I. door's collider** | proven | `fn_7100547428`, L054; `fn_710054782c` |
+| **no notice while the player touches an E.M.M.I. door's collider**, but by a bomb, an event at the central unit, `fn_7100774fc8` or `AddLastTargetPerception`, which don't ask | proven | `fn_7100547428`, L054; `fn_710054782c`; `fn_7100558ed8`; `fn_7100558bcc` |
 | it doesn't expire. It is cleared when a search arrives or ends, by the reset and by the state override | proven | `fn_7100541de4`, L054 |
 | a lost chase turns kind 2 into 1 and keeps the place, so the search starts there | proven | `fn_71005480dc`, Emmy `CEmmyAIComponent_SetPhase.cpp` |
 
@@ -168,12 +168,12 @@ touches a circle around the E.M.M.I. Walls don't matter. Only patrol and search 
 | 2. It has arrived when within 100, or when the place is in the cone at half its radius with nothing between, both only if nothing was noticed in this update, or with +0x29f25; or within 10 of the path's end; or on the link to the path's last cell when an uncloaked player is over 100 from the place. An uncloaked player must not be in the cone, nor in one of half the radius all round. Never with +0x29f24; +0x29f26, +0x29418, a grab and some links delay it | proven | `fn_7100517604`; `fn_710054b06c`, Emmy `CEmmyAIComponent_Near_A3_b64.cpp`; `fn_7100573918`, 818 `LineOfSightCheck_l573918.cpp` |
 | 3. The notice is cleared, and it may stop and look (cfg `bSetStopAndSearchAnimInLastPerception`, true, or when the route turns back) | proven | `fn_7100519048`, `CEmmySearchingAction_Begin_l519048.cpp`; `fn_71005193a0`, `CEmmySearchingAction_StartStop_l5193a0.cpp` |
 | 4. It plans **one route, to where the player really is now**, not to where they were noticed | proven | `fn_7100519cec`, `CEmmySearchingAction_FindPath_l519cec.cpp` |
-| 5. The route is then bent. One that turns back at once is made anew from its first step, if another way fits. Otherwise, with chance 1 - cfg `fTargetLostNavMeshFindProbability` (0.2), it is rebuilt straight on from the last junction before the player. A route kept as it is goes one node past the player | proven | `fn_710051a00c`; `fn_710051aaec` |
+| 5. The route is then bent. One that turns back at once is made anew from its first step, if another way fits. Otherwise, with chance 1 - cfg `fTargetLostNavMeshFindProbability` (0.2), it is rebuilt straight on from the last junction before the player; with cfg `fTargetLostRouteFindInternalNodeProbability` below 1.0 (its default) the junctions before that one can bend it too. A route kept as it is goes one node past the player | proven | `fn_710051a00c`; `fn_710051aaec` |
 | 6. It walks the route and goes back to patrol. There is no time limit | proven | `fn_7100517604`; `fn_710051857c`, `CEmmySearchingAction_Search_ovb0068.cpp` |
 
 It **ends** when the route is walked, fails or can't be made; or when the player has been outside the zone for more than
 tunable `fTimeTargetOutOfEmmyZoneToEndSearch` 4.0 while there is still a notice to follow (**proven**: `fn_7100517604`).
-Not while +0x29f24 or +0x29f25 is set (**proven**: `fn_710051857c`).
+Not while +0x29f24 or, but for Forest in phase 1, +0x29f25 is set (**proven**: `fn_710051857c`).
 
 ## Chase
 
@@ -181,8 +181,8 @@ Not while +0x29f24 or +0x29f25 is set (**proven**: `fn_710051857c`).
 bt `CEmmyChaseAction/fn_7100513174.cpp`):
 
 - The chase has lasted more than 5.0, fixed; for the Sanc one 7.5 while it hasn't been on camera in this chase. This
-  isn't asked when it can't perceive (`fn_710054aa5c`: detection off, a stagger, the ignore track). The limits are
-  proven; that the times start at 0 with the chase is unresolved (`fn_7100511be4`).
+  isn't asked when it can't perceive (`fn_710054aa5c`: detection off, a stagger, the ignore track). The times
+  start at 0 with the chase (`fn_7100511be4`, bt `CEmmyChaseAction/fn_7100511be4.cpp`).
 - No attack of its grab component runs, and the place isn't in an area of a kind that an E.M.M.I. without
   `bCanUseTunnels` gives up on (`fn_710054cfa4`).
 - **Either** the player's collider is outside the chase circle or it can't perceive, **or** the E.M.M.I. has been off
@@ -194,7 +194,7 @@ bt `CEmmyChaseAction/fn_7100513174.cpp`):
 | until then the record follows the player each update, if the central unit's state is 2 or 6 or it is the Proto one, and a flag of the player's movement (+0x7b9) is clear | proven; what these stand for: unresolved | `fn_7100512e60` |
 | out of the zone or out of reach: neither is asked for as such, but in phase 1 both turn detection off (not for Shipyard), which counts as outside the circle, with no minimum time | proven | `fn_710054b390`; `fn_7100544fb8` |
 | a player who stays in place, with cfg `bStallingDetectionEnabled`: it gets faster (`bStallingSpeedIncreaseEnabled`) or picks another place (`bTunnelStallingPreventionEnabled`); all three are false. The chase doesn't end | proven | `fn_7100542988`, 811 `WatchPlayer_l542988.cpp` |
-| a chase makes the next searches "search 2" | unresolved (`fn_7100511be4`) | `fn_710054b44c`, L054 |
+| a chase makes the next searches "search 2", from its start | proven | `fn_7100511be4`; `fn_710054b44c`, L054 |
 
 ## Speeds
 
@@ -210,8 +210,8 @@ with no state it is cfg `fPhaseDisplacementFactor` 1.0.
 | `CHASE` | phase 2, protector on; destroyed | `fPhase2ProtectorOnChaseSpeed` 0.8; `fPhase2ProtectorDestroyedChaseFarSpeed` 0.8 | proven |
 | `CHASE` | phase 2, destroyed, and the chase is in its mode for level ground to the target (`fn_710054c504`, 811 `CanWalkToTarget_l54c504.cpp`; Proto takes it without the test). It changes with a delay: `fn_710051270c`, bt `CEmmyChaseAction/CEmmyChaseAction_Chase_l51270c.cpp`; `fn_7100511f04`, `CEmmyChaseAction_SetState_l511f04.cpp` beside it | `fPhase2ProtectorDestroyedChase2FeetFarSpeed` 0.9; `...2FeetCloseSpeed` 0.3 nearer than `fPhase2ProtectorDestroyedFarDistance` 300 across | proven |
 
-The other two choices: **the protector** (+0x29ef0) is 0 on, 1 destroyed. **"Search 2"** (+0x29eec) is 1 after a chase
-(unresolved, as above) and 0 again when the player leaves the zone in phase 1, when phase 1 is set, or with the reset or
+The other two choices: **the protector** (+0x29ef0) is 0 on, 1 destroyed. **"Search 2"** (+0x29eec) is 1 from the start
+of a chase and 0 again when the player leaves the zone in phase 1, when phase 1 is set, or with the reset or
 Lua `ResetEmmyPhase1Mode` (**proven**: `fn_7100552a34`, `fn_71005447a0`, `fn_7100544a24`, L054).
 
 | On top, in this order | Mark | Function, file |
@@ -243,7 +243,7 @@ Only in code; each also has its own configuration. All **proven**; slots from th
 
 ## Unresolved
 
-- What starts `PATROL_SEARCHING`; the patrol's route (draft `fn_71005554a0`); the start of a chase (`fn_7100511be4`).
+- What starts `PATROL_SEARCHING`; the patrol's route (draft `fn_71005554a0`).
 - Which animations carry the noise, stop-and-search, ignore and cone tracks, and the values each E.M.M.I. ships with.
 - What sets +0x14be0, a time during which a player in a tunnel is forgotten: no code that raises it was found.
 
