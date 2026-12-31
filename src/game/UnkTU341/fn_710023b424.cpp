@@ -6,7 +6,6 @@
 
 // Appends a copy of `value`: the array grows first (its elements moved over), and the copy is
 // made by the value's own copy function, when it has one.
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_710023b424(ErasedValueVector* self, const ErasedValue* value) {
     u32 n = self->count;
     u32 capacity = self->capacity;
@@ -39,7 +38,7 @@ void fn_710023b424(ErasedValueVector* self, const ErasedValue* value) {
     const base::reflection::CType* type = value->type;
     if (type->m_copyConstruct) {
         p[n].type = type;
-        type->m_copyConstruct(&p[n], value);
+        type->m_copyConstruct(&p[n].storage, value);
     }
     ++self->count;
 }

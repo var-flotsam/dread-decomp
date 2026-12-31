@@ -4147,7 +4147,7 @@ address,size,name,name_source,subsystem,status
 0x71001dea8c,348,fn_71001dea8c,unknown,unknown,m
 0x71001debe8,380,fn_71001debe8,unknown,unknown,O
 0x71001ded64,504,fn_71001ded64,unknown,unknown,O
-0x71001def5c,3280,fn_71001def5c,unknown,unknown,m
+0x71001def5c,3280,fn_71001def5c,unknown,unknown,O
 0x71001dfc2c,12,fn_71001dfc2c,unknown,unknown,O
 0x71001dfc38,12,fn_71001dfc38,unknown,unknown,O
 0x71001dfc44,12,fn_71001dfc44,unknown,unknown,O
@@ -4269,7 +4269,7 @@ address,size,name,name_source,subsystem,status
 0x71001ea5f4,472,fn_71001ea5f4,unknown,unknown,m
 0x71001ea7d0,140,fn_71001ea7d0,unknown,unknown,O
 0x71001ea860,456,fn_71001ea860,unknown,unknown,O
-0x71001eaa28,640,fn_71001eaa28,unknown,engine/reflection?,m
+0x71001eaa28,640,fn_71001eaa28,unknown,engine/reflection?,O
 0x71001eaca8,268,fn_71001eaca8,unknown,unknown,O
 0x71001eadb4,36,fn_71001eadb4,unknown,unknown,O
 0x71001eadd8,76,fn_71001eadd8,unknown,engine/reflection?,O
@@ -4743,7 +4743,7 @@ address,size,name,name_source,subsystem,status
 0x71001fba88,460,fn_71001fba88,unknown,engine?,O
 0x71001fbc54,388,engine::scene::CSceneManager::refl_InitClass,reflection,engine,O
 0x71001fbde0,268,fn_71001fbde0,unknown,engine/reflection?,O
-0x71001fbeec,728,fn_71001fbeec,unknown,engine?,m
+0x71001fbeec,728,fn_71001fbeec,unknown,engine?,O
 0x71001fc1c4,636,fn_71001fc1c4,unknown,engine/reflection?,O
 0x71001fc440,268,fn_71001fc440,unknown,engine/reflection?,O
 0x71001fc54c,336,base::global::CRntVector<engine::scene::CSceneSlot*>::GrowAt,reflection,engine/base,O
