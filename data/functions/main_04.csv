@@ -3489,7 +3489,7 @@ address,size,name,name_source,subsystem,status
 0x710049b400,12,fn_710049b400,unknown,game/ai?,O
 0x710049b40c,1128,fn_710049b40c,unknown,game/ai?,O
 0x710049b874,172,fn_710049b874,unknown,game/ai?,O
-0x710049b920,2184,fn_710049b920,unknown,game/ai?,U
+0x710049b920,2184,fn_710049b920,unknown,game/ai?,m
 0x710049c1a8,244,fn_710049c1a8,unknown,game/ai?,O
 0x710049c29c,88,fn_710049c29c,unknown,game/ai?,O
 0x710049c2f4,680,fn_710049c2f4,unknown,game/ai?,O
@@ -5435,7 +5435,7 @@ address,size,name,name_source,subsystem,status
 0x71004e1f48,80,CDaivoSwarmControllerComponent_GetSpeedForMode,inferred,game/components?,O
 0x71004e1f98,104,fn_71004e1f98,unknown,game/components?,O
 0x71004e2000,260,fn_71004e2000,unknown,game/components?,m
-0x71004e2104,468,fn_71004e2104,unknown,game/components?,U
+0x71004e2104,468,fn_71004e2104,unknown,game/components?,O
 0x71004e22d8,292,fn_71004e22d8,unknown,game/components?,m
 0x71004e23fc,84,fn_71004e23fc,unknown,game/components?,O
 0x71004e2450,68,fn_71004e2450,unknown,game/components?,O
@@ -5542,7 +5542,7 @@ address,size,name,name_source,subsystem,status
 0x71004e490c,300,fn_71004e490c,unknown,game/ai?,M
 0x71004e4a38,2348,fn_71004e4a38,unknown,game/ai?,O
 0x71004e5364,228,fn_71004e5364,unknown,game/ai?,O
-0x71004e5448,1164,fn_71004e5448,unknown,game/ai?,U
+0x71004e5448,1164,fn_71004e5448,unknown,game/ai?,O
 0x71004e58d4,268,fn_71004e58d4,unknown,game/ai?,O
 0x71004e59e0,640,fn_71004e59e0,unknown,game/ai?,O
 0x71004e5c60,276,fn_71004e5c60,unknown,game/ai?,O
@@ -5673,8 +5673,8 @@ address,size,name,name_source,subsystem,status
 0x71004e8e50,80,fn_71004e8e50,unknown,game/ai?,O
 0x71004e8ea0,96,fn_71004e8ea0,unknown,game/ai?,O
 0x71004e8f00,132,fn_71004e8f00,unknown,game/ai?,O
-0x71004e8f84,1468,fn_71004e8f84,unknown,game/ai?,U
-0x71004e9540,1056,fn_71004e9540,unknown,game/ai?,U
+0x71004e8f84,1468,fn_71004e8f84,unknown,game/ai?,m
+0x71004e9540,1056,fn_71004e9540,unknown,game/ai?,O
 0x71004e9960,28,fn_71004e9960,unknown,game/ai?,O
 0x71004e997c,420,CDropterDiveAttack_StartAndRecordDirectionToTarget,inferred,game/ai?,O
 0x71004e9b20,1508,fn_71004e9b20,unknown,game/ai?,O
@@ -5682,7 +5682,7 @@ address,size,name,name_source,subsystem,status
 0x71004ea344,580,fn_71004ea344,unknown,game/ai?,m
 0x71004ea588,552,fn_71004ea588,unknown,game/ai?,O
 0x71004ea7b0,356,fn_71004ea7b0,unknown,game/ai?,m
-0x71004ea914,516,fn_71004ea914,unknown,game/ai?,U
+0x71004ea914,516,fn_71004ea914,unknown,game/ai?,O
 0x71004eab18,12,fn_71004eab18,unknown,game/ai?,O
 0x71004eab24,104,fn_71004eab24,unknown,game/ai?,O
 0x71004eab8c,28,CDropterDiveAttack::refl_GetDynamicClass,reflection,game/ai,O
@@ -5946,7 +5946,7 @@ address,size,name,name_source,subsystem,status
 0x71004f703c,36,fn_71004f703c,unknown,game/ai?,O
 0x71004f7060,120,fn_71004f7060,unknown,game/ai?,O
 0x71004f70d8,52,fn_71004f70d8,unknown,game/ai?,O
-0x71004f710c,1124,fn_71004f710c,unknown,game/ai?,U
+0x71004f710c,1124,fn_71004f710c,unknown,game/ai?,O
 0x71004f7570,1212,fn_71004f7570,unknown,game/ai?,O
 0x71004f7a2c,4,fn_71004f7a2c,unknown,game/ai?,O
 0x71004f7a30,472,CEmmyLabAIComponent_SendDefeatedMessageAndCallOnEmmyBaseLabDead,inferred,game/ai?,O

@@ -36,7 +36,7 @@ struct UnkBaseObject_b49a1 {
     virtual const CClass* vf_0x0() const;
 };
 
-void fn_71000239a8(void* dst, UnkBaseObject_b49a1* src, UnkClassField_b49a1* field, u32 flag);
+bool fn_71000239a8(void* dst, UnkBaseObject_b49a1* src, UnkClassField_b49a1* field, u32 flag);
 
 void* fn_71000238c8(UnkBaseObject_b49a1* self, u32 flags) {
     const UnkClassView_b49a1* cls = reinterpret_cast<const UnkClassView_b49a1*>(self->vf_0x0());

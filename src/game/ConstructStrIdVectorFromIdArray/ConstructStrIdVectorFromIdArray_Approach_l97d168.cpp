@@ -74,7 +74,9 @@ typedef base::math::Vector3 (*UnkPointFn_l97d168)(UnkPositionSource_b0249* self)
 bool fn_710099c184(UnkGrappleState_l97d168* self, UnkMoveData_l97d168* data);
 struct UnkTurnTarget_l983970;
 struct UnkParams_l983e00;
-void fn_710097d3f8(UnkApproach_l97d168* self, UnkMoveData_l97d168* data);
+struct UnkSelf_l97d3f8;
+struct UnkAim_l97d3f8;
+void fn_710097d3f8(UnkSelf_l97d3f8* self, const UnkAim_l97d3f8* aim);
 UnkGun_l97e088* fn_710097f1f8(UnkHandler_l97e088* self);
 UnkOwner_l97e088* fn_710097f1a8(UnkHandler_l97e088* self);
 
@@ -131,6 +133,6 @@ void fn_710097d168(UnkApproach_l97d168* self, UnkMoveData_l97d168* data) {
     } else {
         fn_710099c364(grapple, reinterpret_cast<UnkTurnTarget_l983970*>(data),
                       reinterpret_cast<const UnkParams_l983e00&>(setup), false);
-        fn_710097d3f8(self, data);
+        fn_710097d3f8(reinterpret_cast<UnkSelf_l97d3f8*>(self), reinterpret_cast<const UnkAim_l97d3f8*>(data));
     }
 }

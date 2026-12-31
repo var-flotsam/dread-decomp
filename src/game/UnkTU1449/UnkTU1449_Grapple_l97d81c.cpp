@@ -120,7 +120,9 @@ struct Unk_l97d81c {
 static_assert(__builtin_offsetof(Unk_l97d81c, weak) == 0x270, "layout");
 static_assert(__builtin_offsetof(Unk_l97d81c, machine.pending) == 0xd4, "layout");
 
-bool fn_710097db3c(Unk_l97d81c* self, CStrId* id, UnkPoint_l97d81c* point, bool* flag);
+struct UnkMotionPicker_l97db3c;
+bool fn_710097db3c(UnkMotionPicker_l97db3c* self, base::global::CStrId* out_id, base::math::Vector3* out_scale,
+                   bool* out_back);
 
 // Takes the link off the object the weak reference points at, if any, and drops the reference.
 static inline void Unhook_l97d81c(Unk_l97d81c* self, void* link) {
@@ -150,7 +152,8 @@ void fn_710097d81c(Unk_l97d81c* self) {
     CStrId id = g_empty_str_id;
     UnkPoint_l97d81c point;
     bool flag = false;
-    if (fn_710097db3c(self, &id, &point, &flag)) {
+    if (fn_710097db3c(reinterpret_cast<UnkMotionPicker_l97db3c*>(self), &id,
+                      reinterpret_cast<base::math::Vector3*>(&point), &flag)) {
         self->point.x = point.x;
         self->point.y = point.y;
         self->point.z = point.z;
