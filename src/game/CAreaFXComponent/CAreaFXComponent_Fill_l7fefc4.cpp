@@ -44,16 +44,6 @@ static inline void Spawn(UnkAreaFX_l7fefc4* self, UnkAreaFXColumn_l7fefc4 column
     fn_7100801344(reinterpret_cast<UnkAreaFXSpawner*>(self), &column.left, false);
 }
 
-struct UnkAreaFXVec_l7fefc4 {
-    f32 x;
-    f32 y;
-};
-
-static inline UnkAreaFXVec_l7fefc4 operator+(UnkAreaFXVec_l7fefc4 a, UnkAreaFXVec_l7fefc4 b) { return {a.x + b.x, a.y + b.y}; }
-static inline UnkAreaFXVec_l7fefc4 operator-(UnkAreaFXVec_l7fefc4 a, UnkAreaFXVec_l7fefc4 b) { return {a.x - b.x, a.y - b.y}; }
-static inline UnkAreaFXVec_l7fefc4 operator*(UnkAreaFXVec_l7fefc4 a, UnkAreaFXVec_l7fefc4 b) { return {a.x * b.x, a.y * b.y}; }
-static inline UnkAreaFXVec_l7fefc4 operator*(UnkAreaFXVec_l7fefc4 a, f32 s) { return {a.x * s, a.y * s}; }
-
 static inline void Assign(UnkAreaFXRecord_A5_b66* to, const UnkAreaFXRecord_A5_b66& from) {
     to->field_0x0 = from.field_0x0;
     to->field_0x4 = from.field_0x4;
@@ -73,22 +63,29 @@ UnkAreaFXRecord_A5_b66 fn_71007fefc4(UnkAreaFX_l7fefc4* self, UnkAreaFXRecord_A5
         fn_7100800d78(reinterpret_cast<UnkAreaFX_l80151c*>(self), rect, tree);
     }
 
-    // Five columns, each a fifth of the width, from the left edge to the right one.
-    UnkAreaFXVec_l7fefc4 low = {rect.field_0x0, rect.field_0x4};
-    UnkAreaFXVec_l7fefc4 high = {rect.field_0x8, rect.field_0xc};
-    UnkAreaFXVec_l7fefc4 center = (low + high) * 0.5f;
-    f32 half_column = (high.x - low.x) / 10.0f;
+    // Five columns, each a fifth of the width, from the left edge to the right one: the whole rectangle shrunk about
+    // its center, then moved to the left edge.
+    const f32 low[2] = {rect.field_0x0, rect.field_0x4};
+    const f32 high[2] = {rect.field_0x8, rect.field_0xc};
+    const f32 center[2] = {(low[0] + high[0]) * 0.5f, (low[1] + high[1]) * 0.5f};
+    const f32 half_column = (high[0] - low[0]) / 10.0f;
     const f32 step_x = half_column + half_column;
-    UnkAreaFXVec_l7fefc4 scale = {0.2f, 1.0f};
-    UnkAreaFXVec_l7fefc4 column_low = center + (low - center) * scale;
-    UnkAreaFXVec_l7fefc4 column_high = center + (high - center) * scale;
-    UnkAreaFXVec_l7fefc4 shift = {half_column + (low.x - center.x), 0.0f};
-    column_low = column_low + shift;
-    column_high = column_high + shift;
+    const f32 scale[2] = {0.2f, 1.0f};
+    f32 column_low[2];
+    f32 column_high[2];
+    for (u32 axis = 0; axis < 2; ++axis)
+        column_low[axis] = center[axis] + (low[axis] - center[axis]) * scale[axis];
+    for (u32 axis = 0; axis < 2; ++axis)
+        column_high[axis] = center[axis] + (high[axis] - center[axis]) * scale[axis];
+    const f32 shift[2] = {half_column + (low[0] - center[0]), 0.0f};
+    for (u32 axis = 0; axis < 2; ++axis)
+        column_low[axis] = column_low[axis] + shift[axis];
+    for (u32 axis = 0; axis < 2; ++axis)
+        column_high[axis] = column_high[axis] + shift[axis];
     for (u32 i = 0; i < 5; ++i) {
-        Spawn(self, UnkAreaFXColumn_l7fefc4(column_low.x, column_low.y, column_high.x, column_high.y));
-        column_low.x += step_x;
-        column_high.x += step_x;
+        Spawn(self, UnkAreaFXColumn_l7fefc4(column_low[0], column_low[1], column_high[0], column_high[1]));
+        column_low[0] += step_x;
+        column_high[0] += step_x;
     }
     return rect;
 }

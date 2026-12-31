@@ -5397,7 +5397,7 @@ address,size,name,name_source,subsystem,status
 0x71006de888,180,fn_71006de888,unknown,game?,O
 0x71006de93c,4,fn_71006de93c,unknown,game?,O
 0x71006de940,184,fn_71006de940,unknown,game?,O
-0x71006de9f8,808,fn_71006de9f8,unknown,game?,U
+0x71006de9f8,808,fn_71006de9f8,unknown,game?,O
 0x71006ded20,236,fn_71006ded20,unknown,game?,O
 0x71006dee0c,36,fn_71006dee0c,unknown,game?,O
 0x71006dee30,28,CVulkranAttackManager::CTunableVulkranAttackManager::refl_GetDynamicClass,reflection,game,O

@@ -4,15 +4,13 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <string.h>
 
-#include "base/reflection/ReflectedAttributes.h"
+#include "game/CAbilitySonar.h"
 #include "game/UnkTU101.h"
 #include "types.h"
 
-extern base::reflection::UnkTunable g_tunable_ability_sonar;
-
 struct UnkSonarTunable_l336128 {
     u8 pad_0x0[0x64];
-    f32 fade_time;  // 0x64
+    f32 field_0x64;
 };
 
 struct UnkSonarPos_l336128 {
@@ -85,8 +83,13 @@ static_assert(__builtin_offsetof(UnkAbilitySonar_l336128, pos) == 0x6e0, "layout
 static_assert(__builtin_offsetof(UnkAbilitySonar_l336128, reacting) == 0x758, "layout");
 static_assert(__builtin_offsetof(UnkAbilitySonar_l336128, sound_b) == 0x7a0, "layout");
 
-void fn_7100336128(UnkAbilitySonar_l336128* self, UnkSonarTargetSet_l336128* tracked,
-                   UnkSonarTargetSet_l336128* found) {
+struct UnkAbilitySonar_l335b58;
+struct UnkSonarPulses_l335b58;
+struct UnkSonarHits_l335b58;
+void fn_7100336128(UnkAbilitySonar_l335b58* sonar, UnkSonarPulses_l335b58* pulses, UnkSonarHits_l335b58* hits) {
+    UnkAbilitySonar_l336128* self = reinterpret_cast<UnkAbilitySonar_l336128*>(sonar);
+    UnkSonarTargetSet_l336128* tracked = reinterpret_cast<UnkSonarTargetSet_l336128*>(pulses);
+    UnkSonarTargetSet_l336128* found = reinterpret_cast<UnkSonarTargetSet_l336128*>(hits);
     const u32 tracked_before = tracked->count;
     bool still_found[64] = {};
 
@@ -118,24 +121,22 @@ void fn_7100336128(UnkAbilitySonar_l336128* self, UnkSonarTargetSet_l336128* tra
     for (u32 k = tracked->count; k < found->count; ++k)
         found->items()[k]->vf_0x28();
 
-    f32 fade = reinterpret_cast<const UnkSonarTunable_l336128*>(&g_tunable_ability_sonar)->fade_time;
+    f32 fade = reinterpret_cast<const UnkSonarTunable_l336128*>(&g_tunable_ability_sonar)->field_0x64;
     if (tracked->count == 0) {
         if (UnkPlayingSound_ovb0074* s = self->sound_a.Get())
             fn_7100105c9c(s, fade);
         if (UnkPlayingSound_ovb0074* s = self->sound_b.Get())
             fn_7100105c9c(s, fade);
-    } else if ((!self->reacting && tracked_before != 0) || reacting) {
-        if (reacting && !self->reacting) {
-            if (UnkPlayingSound_ovb0074* s = self->sound_a.Get())
-                fn_7100105cf0(s, fade);
-            if (UnkPlayingSound_ovb0074* s = self->sound_b.Get())
-                fn_7100105c9c(s, fade);
-        }
-    } else {
+    } else if ((self->reacting && !reacting) || (tracked_before == 0 && !reacting)) {
         if (UnkPlayingSound_ovb0074* s = self->sound_a.Get())
             fn_7100105c9c(s, fade);
         if (UnkPlayingSound_ovb0074* s = self->sound_b.Get())
             fn_7100105cf0(s, fade);
+    } else if (reacting && !self->reacting) {
+        if (UnkPlayingSound_ovb0074* s = self->sound_a.Get())
+            fn_7100105cf0(s, fade);
+        if (UnkPlayingSound_ovb0074* s = self->sound_b.Get())
+            fn_7100105c9c(s, fade);
     }
     self->reacting = reacting;
 }

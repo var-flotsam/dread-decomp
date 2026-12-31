@@ -32,7 +32,7 @@ using base::math::Vector3;
 struct UnkMelee3_ovb0041;
 struct UnkMeleeComponent_l92ab38;
 bool fn_710092ab38(UnkMeleeComponent_l92ab38* self);
-void fn_7100931fe4();
+u32 fn_7100931fe4();
 char* fn_710113f200(char* p0);
 char* fn_71003529e4(char* p0);
 char* fn_71009ed4ec(char* p0);
@@ -117,7 +117,7 @@ static_assert(__builtin_offsetof(UnkMeleeOwner_l929bbc, turned) == 0x3c0, "layou
 struct UnkMeleeTrackLink_l929bbc {
     u8 pad_0x0[0x8];
     void* context;
-    void (*callback)();
+    u32 (*callback)();
 };
 
 struct UnkMeleeStart_l929bbc {
@@ -184,12 +184,13 @@ static inline u32 MovementKind_l929bbc(UnkMeleeOwner_l929bbc* owner) {
 }
 
 // The movement's current state when it is the one a step belongs to.
-static inline UnkMeleeState_l929bbc* StepState_l929bbc(UnkMeleeMovement_l929bbc* movement) {
-    u32 id = fn_71009a60fc();
-    UnkMeleeState_l929bbc* state = nullptr;
-    if (id < 15)
-        state = base::FindState(movement->states, static_cast<s32>(id));
-    return state == movement->state ? state : nullptr;
+static inline UnkFootstepMode* StepState_l929bbc(UnkMeleeMovement_l929bbc* movement) {
+    const u32 id = fn_71009a60fc();
+    UnkMeleeState_l929bbc** slot;
+    UnkFootstepMode* state = nullptr;
+    if (id < 15 && base::FindStateSlot(movement->states.storage, movement->states.count, static_cast<s32>(id), slot))
+        state = reinterpret_cast<UnkFootstepMode*>(*slot);
+    return state == reinterpret_cast<UnkFootstepMode*>(movement->state) ? state : nullptr;
 }
 
 // Whether the movement lets the owner turn.
@@ -198,7 +199,7 @@ static inline bool CanTurn_l929bbc(UnkMeleeMovement_l929bbc* movement) {
         return true;
     if (!fn_71009e6434(reinterpret_cast<UnkHelper*>(movement)))
         return false;
-    return fn_71009ae798(reinterpret_cast<UnkFootstepMode*>(StepState_l929bbc(movement)));
+    return fn_71009ae798(StepState_l929bbc(movement));
 }
 
 // Takes the link off the object the handle refers to, if any, and drops the handle.
@@ -263,7 +264,8 @@ void fn_7100929bbc(UnkMelee3_ovb0041* self_) {
                 if (can_turn && side * yaw < 0.0f)
                     self->owner->SetAngle(Vector3(0.0f, Sign_l929bbc(side) * kHalfPi_l929bbc, 0.0f));
             } else if (UnkMeleeInput_l929bbc* input = self->owner->input) {
-                if (!fn_710117b348(animation, CCharClassTurnTrack::refl_GetClass()) && !(movement->state && movement->state->id == 3) && CanTurn_l929bbc(movement)) {
+                if (!fn_710117b348(animation, CCharClassTurnTrack::refl_GetClass()) &&
+                    !(movement->state && movement->state->id == 3) && CanTurn_l929bbc(movement)) {
                     const Vector3 stick = input->stick;
                     const f32 angle = StickAngle_l929bbc(stick);
                     if (angle <= g_tunable_aim.fFrontUpUp && angle >= g_tunable_aim.fFrontDownDown) {

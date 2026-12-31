@@ -19,6 +19,8 @@
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1645.h"
 #include "game/UnkTU2553.h"
+#include "reflected/CSamusGunComponent.h"
+#include "reflected/CSamusGunComponent/CTunableSamusGunComponent.h"
 #include "types.h"
 
 struct UnkInventory;
@@ -58,14 +60,10 @@ struct UnkEnergyWavePlayer_l304c84 {
 // The wave's timer, which the layout header hides in padding.
 struct UnkEnergyWaveTimer_l304c84 {
     u8 pad_0x0[0x3c8];
-    u32 field_0x3c8;
+    f32 field_0x3c8;
 };
 
-struct UnkWaveTunable_l304c84 {
-    u8 pad_0x0[0x28];
-    u32 field_0x28;
-};
-extern UnkWaveTunable_l304c84 g_tunable_samus_gun_component;
+extern CSamusGunComponent::CTunableSamusGunComponent g_tunable_samus_gun_component;
 
 extern base::global::CStrId g_unk_71726af0d0 __attribute__((visibility("hidden")));
 
@@ -129,5 +127,6 @@ void fn_7100304c84(CAbilityEnergyWave* self, s32 reason) {
             fn_710083f32c(gun,&g_unk_71726af0d0, false, true, false);
         }
     }
-    reinterpret_cast<UnkEnergyWaveTimer_l304c84*>(self)->field_0x3c8 = g_tunable_samus_gun_component.field_0x28;
+    reinterpret_cast<UnkEnergyWaveTimer_l304c84*>(self)->field_0x3c8 =
+        g_tunable_samus_gun_component.fBurstChargeBeamActiveTime;
 }

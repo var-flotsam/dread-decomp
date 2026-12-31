@@ -26,6 +26,7 @@
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/CScenario.h"
 #include "game/CTimelineComponent.h"
+#include "game/CWaterTriggerChangeComponent.h"
 #include "game/TimelineListener.h"
 #include "game/UnkActionSend.h"
 #include "game/UnkBroadphaseObject.h"
@@ -51,7 +52,6 @@ using base::global::StringPoolEntry;
 
 extern "C" int sprintf(char* buf, const char* fmt, ...);
 
-void fn_7100a68480(char* object, bool flag);
 u32 fn_71008c9050(char* p0, char* p1);
 u32 fn_71008c9068(char* p0, char* p1);
 
@@ -250,6 +250,21 @@ struct UnkDemolitionLife_l8c7e54 {
 static_assert(__builtin_offsetof(UnkDemolitionLife_l8c7e54, info) == 0x350, "layout");
 static_assert(__builtin_offsetof(UnkDemolitionLife_l8c7e54, link) == 0x3e0, "layout");
 
+// The two ids of a destruction: the animation's action and the timeline.
+struct UnkDemolitionIds_l8c7e54 {
+    const u64* action;
+    const u64* sequence;
+    UnkDemolitionIds_l8c7e54(const u64* action_id, const u64* sequence_id) : action(action_id), sequence(sequence_id) {}
+};
+
+// The second pair for a block that the object it is linked to destroyed, else the first.
+static inline UnkDemolitionIds_l8c7e54 ChooseIds_l8c7e54(UnkDemolitionLife_l8c7e54* self) {
+    UnkWeakTarget* linked = self->Linked();
+    if (linked && linked == self->HitSource())
+        return {&g_unk_710164b070, &g_unk_710164b068};
+    return {&g_unk_710164b008, &g_unk_710164b078};
+}
+
 // The sub-area manager, created on first use.
 static inline UnkManager* Manager_l8c7e54() {
     UnkManager* manager = g_unk_7101d47360;
@@ -273,7 +288,7 @@ void fn_71008c7e54(UnkDemolitionLife_l8c7e54* self, u32 kind, UnkHitInfo_A5_b63*
     }
 
     if (char* object = fn_71005c1008(reinterpret_cast<u64>(self->owner)))
-        fn_7100a68480(object, true);
+        fn_7100a68480(reinterpret_cast<UnkWaterTriggerChange_la68480*>(object), true);
     if (void* target = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner)))
         fn_71009c0f1c(target, g_unk_7172730d48.data->Key());
 
@@ -315,27 +330,18 @@ void fn_71008c7e54(UnkDemolitionLife_l8c7e54* self, u32 kind, UnkHitInfo_A5_b63*
     void* animation = self->owner->animation;
     if (timeline || animation) {
         self->info = info;
-        const u64* action;
-        const u64* sequence;
-        UnkWeakTarget* linked = self->Linked();
-        if (linked && linked == self->HitSource()) {
-            action = &g_unk_710164b070;
-            sequence = &g_unk_710164b068;
-        } else {
-            action = &g_unk_710164b008;
-            sequence = &g_unk_710164b078;
-        }
-        bool has_sequence = timeline && fn_7100a2c13c(timeline, sequence);
+        UnkDemolitionIds_l8c7e54 ids = ChooseIds_l8c7e54(self);
+        bool has_sequence = timeline && fn_7100a2c13c(timeline, ids.sequence);
         bool has_action = animation && fn_7101176e78(static_cast<UnkStruct_7101176ea8*>(animation),
-                                                     reinterpret_cast<void*>(*action), nullptr);
+                                                     reinterpret_cast<void*>(*ids.action), nullptr);
         if (has_sequence) {
-            PlaySequence_l8c7e54(timeline, sequence);
+            PlaySequence_l8c7e54(timeline, ids.sequence);
             self->timeline_listener.context = self;
             self->timeline_listener.callback = fn_71008c9050;
             self->timeline_listener.Attach(timeline);
         }
         if (has_action) {
-            UnkSendAction(animation, *action, 0xf4061ff25a2163d6, 1, base::global::timeline::AllLayers().bits);
+            UnkSendAction(animation, *ids.action, 0xf4061ff25a2163d6, 1, base::global::timeline::AllLayers().bits);
             if (!has_sequence) {
                 self->animation_listener.context = self;
                 self->animation_listener.callback = fn_71008c9068;

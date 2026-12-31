@@ -701,7 +701,7 @@ address,size,name,name_source,subsystem,status
 0x7100335ae0,120,fn_7100335ae0,unknown,game?,O
 0x7100335b58,864,fn_7100335b58,unknown,game?,O
 0x7100335eb8,624,fn_7100335eb8,unknown,game?,O
-0x7100336128,844,fn_7100336128,unknown,game?,U
+0x7100336128,844,fn_7100336128,unknown,game?,O
 0x7100336474,84,fn_7100336474,unknown,game?,O
 0x71003364c8,100,fn_71003364c8,unknown,game?,O
 0x710033652c,564,fn_710033652c,unknown,game?,O
@@ -2410,7 +2410,7 @@ address,size,name,name_source,subsystem,status
 0x7100388c9c,388,behaviortree::CInFuryPatrolAction::refl_InitClass,reflection,ai/behaviortree,O
 0x7100388e20,396,fn_7100388e20,unknown,ai/behaviortree?,O
 0x7100388fac,1072,fn_7100388fac,unknown,ai/behaviortree?,O
-0x71003893dc,1160,fn_71003893dc,unknown,ai/behaviortree?,U
+0x71003893dc,1160,fn_71003893dc,unknown,ai/behaviortree?,O
 0x7100389864,544,CInFuryPatrolAction_ClearFlagsAndReleaseListener,inferred,ai/behaviortree?,O
 0x7100389a84,584,fn_7100389a84,unknown,ai/behaviortree?,O
 0x7100389ccc,928,fn_7100389ccc,unknown,ai/behaviortree?,O
