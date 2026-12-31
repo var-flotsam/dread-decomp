@@ -259,8 +259,8 @@ def classify(unchecked: dict[str, int], unresolved: list, statics: list, owned: 
             if reason in REFUSED_INLINE:
                 problems.append(f"inline static {name}: {reason}")
     for key, use, name, reason in owned:
-        if take(use, name):
-            classes[OWN_STATIC] += 1
+        if use == "formed" or take(use, name):   # (formed from another's address: compared, never counted unresolved)
+            classes[OWN_STATIC] += use != "formed"
             if reason in REFUSED_OWN:
                 problems.append(f"own static {name}: {reason}")
             sym, _, owner = key.partition("@")
@@ -278,7 +278,7 @@ def classify(unchecked: dict[str, int], unresolved: list, statics: list, owned: 
     rest = sum(unchecked.values()) - len(unresolved) - len(sections)
     if rest > 0:   # kinds with no list (conditional branches, GOT cells) or a cache without the lists
         classes[OTHER] += rest
-    return classes, problems
+    return +classes, problems
 
 
 def refusals(classes: Counter, problems: list[str], named: set[str], table: dict[str, dict],

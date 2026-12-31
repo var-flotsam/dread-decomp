@@ -17,7 +17,7 @@ alignas(8) char unk_statics_4[0x8];
 alignas(8) char unk_statics_5[0x10];
 alignas(8) char unk_statics_6[0x60];
 alignas(8) char unk_statics_7[0x60];
-char unk_statics_anchor;
+char unk_statics_anchor asm("g_unk_717275c898");
 }  // namespace
 void refl_UnkStaticsUse_7100af550c(void** out) {
     out[0] = unk_statics_0;
@@ -33,7 +33,7 @@ void refl_UnkStaticsUse_7100af550c(void** out) {
 
 // CLEANUP(steering): padding: the unit's other statics ahead of the guard and the table
 const CStrId& fn_7100af550c(u32 boss) {
-    static CStrId s_boss_ids[] = {
+    static CStrId s_boss_ids[12] asm("g_unk_717275c9a0") = {
         CStrId("BOSSRUSH-BOSSES/CORPIUS", true),    CStrId("BOSSRUSH-BOSSES/KRAID", true),
         CStrId("BOSSRUSH-BOSSES/CU_ARTARIA", true), CStrId("BOSSRUSH-BOSSES/DROGYGA", true),
         CStrId("BOSSRUSH-BOSSES/RCS", true),        CStrId("BOSSRUSH-BOSSES/ESCUE", true),

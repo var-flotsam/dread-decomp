@@ -14,7 +14,7 @@ alignas(8) char unk_statics_0[0x8];
 alignas(8) char unk_statics_1[0x8];
 alignas(8) char unk_statics_2[0x8];
 alignas(8) char unk_statics_3[0x18];
-char unk_statics_anchor;
+char unk_statics_anchor asm("g_unk_717275c898");
 }  // namespace
 // CLEANUP(steering): padding: the unit's other statics before this function's guards and between them and its lists
 void refl_UnkStaticsUse_7100af4650(void** out) {
@@ -27,7 +27,7 @@ void refl_UnkStaticsUse_7100af4650(void** out) {
 
 // CLEANUP(steering): padding: the unit's other statics before this function's guards and between them and its lists
 const CStrId& fn_7100af4650(u32 boss, bool practice) {
-    static const CStrId s_names[] = {
+    static const CStrId s_names[12] asm("g_unk_717275c8e0") = {
         CStrId("#GUI_BOSSRUSH_BOSS_CORPIUS", true),
         CStrId("#GUI_BOSSRUSH_BOSS_KRAID", true),
         CStrId("#GUI_BOSSRUSH_BOSS_CU_ARTARIA", true),
@@ -41,7 +41,7 @@ const CStrId& fn_7100af4650(u32 boss, bool practice) {
         CStrId("#GUI_BOSSRUSH_BOSS_CU_FERENIA", true),
         CStrId("#GUI_BOSSRUSH_BOSS_RAVEN_BEAK", true),
     };
-    static const CStrId s_practice_names[] = {
+    static const CStrId s_practice_names[12] asm("g_unk_717275c940") = {
         CStrId("#GUI_BOSSRUSH_BOSS_CORPIUS", true),
         CStrId("#GUI_BOSSRUSH_BOSS_KRAID", true),
         CStrId("#GUI_BOSSRUSH_BOSS_CU_ARTARIA_PRACTICE", true),

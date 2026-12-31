@@ -1,7 +1,8 @@
-"""A page load whose later low halves name the same static (tools/dread/shared_page.py): the reference is compared
-with the function's others when every path back from it ends at the one page load, and stays unchecked otherwise.
+"""The addresses a function's registers hold (tools/dread/shared_page.py). A page load whose later low halves name the
+same static: the reference is compared with the function's others when every path to it carries the one page load, and
+stays unchecked otherwise. A static no relocation names, formed from another's address, is compared too.
 
-The function is an assignment to a counted member of a static registered at exit: the old value read through the page
+The function of most tests is an assignment to a counted member of a static registered at exit: the old value read through the page
 register, released, and the new one stored through it. Hand-assembled code and a made-up original; no game data."""
 
 import struct
@@ -31,6 +32,11 @@ def str_(rt: int, rn: int, offset: int) -> int:
 
 def b(pc: int, target: int) -> int:
     return 0x14000000 | ((target - pc) // 4) & 0x3FFFFFF
+
+
+def adr(rd: int, pc: int, target: int) -> int:
+    imm = target - pc
+    return 0x10000000 | (imm & 3) << 29 | ((imm >> 2) & 0x7FFFF) << 5 | rd
 
 
 def br(rn: int) -> int:
@@ -137,6 +143,36 @@ class SharedPage(unittest.TestCase):
         rep, _at = self.assert_compared(assignment(before_store=[again]))
         self.assertEqual(rep.mismatches, [])
 
+    def test_a_page_kept_in_a_copy(self):
+        """The store goes through a copy of the page register: compared, and wrong when it encodes another place."""
+        for store, wrong in ((STATIC + FIELD, set()), (STATIC + FIELD + 8, {"static"})):
+            code = Code().put(*page(), label="page").put(mov(9, PAGE_REG))
+            code.put(ldr(8, PAGE_REG, (STATIC + FIELD) & 0xFFF), ref(LDST))
+            code.put(ldr(8, PAGE_REG, (STATIC + FIELD) & 0xFFF), ref(LDST), "second")
+            built = code.put(str_(0, 9, store & 0xFFF), ref(LDST), "store").put(RET).build()
+            with self.subTest(hex(store)):
+                rep, at = self.assert_compared(built)
+                self.assertEqual({m.kind for m in rep.mismatches if m.offset == at["store"]}, wrong)
+
+    def test_a_function_that_registers_nothing(self):
+        rep, _at = self.assert_compared(assignment(atexit=False))
+        self.assertEqual(rep.mismatches, [])
+        rep, at = self.assert_compared(assignment(atexit=False, store=STATIC + FIELD + 8))
+        self.assertIn((at["store"], "static"), {(m.offset, m.kind) for m in rep.mismatches})
+
+    def test_a_guard(self):
+        rep, _at = self.assert_compared(assignment(symbol=G, store_symbol=G))
+        self.assertEqual(rep.mismatches, [])
+        rep, at = self.assert_compared(assignment(symbol=G, store_symbol=G, store=STATIC + FIELD + 8))
+        self.assertIn((at["store"], "static"), {(m.offset, m.kind) for m in rep.mismatches})
+
+    def test_a_call_in_tail_position(self):
+        """A `br` in a function with no jump table leaves the function, as a `ret` does."""
+        rep, _at = self.assert_compared(assignment(tail=[(br(9), None)]))
+        self.assertEqual(rep.mismatches, [])
+        rep, at = self.assert_compared(assignment(store=STATIC + FIELD + 8, tail=[(br(9), None)]))
+        self.assertIn((at["store"], "static"), {(m.offset, m.kind) for m in rep.mismatches})
+
     # What must fail: a reference to another place.
     def test_a_wrong_low_half_fails(self):
         built = assignment(store=STATIC + FIELD + 8)
@@ -218,7 +254,10 @@ class SharedPage(unittest.TestCase):
         self.assert_store_unchecked(assignment(before=second))
 
     def test_an_indirect_jump_anywhere(self):
-        self.assert_store_unchecked(assignment(tail=[(br(9), None)]))
+        """A `br` that may go to a place of the function: an `adr` of the code, or a table in read-only data."""
+        self.assert_store_unchecked(assignment(tail=[(lambda pc, at: adr(10, pc, at["store"]), None), (br(9), None)]))
+        table = asmdiff.ObjReloc(PAGE, ".rodata.fn", 0, section=True)
+        self.assert_store_unchecked(assignment(tail=[(lambda pc, _at: adrp(10, pc, ELSEWHERE), table), (br(9), None)]))
 
     def test_an_undecodable_instruction_anywhere(self):
         self.assert_store_unchecked(assignment(tail=[(0xFFFFFFFF, None)]))
@@ -233,13 +272,44 @@ class SharedPage(unittest.TestCase):
             with self.subTest(name):
                 self.assert_store_unchecked(assignment(tail=[call(ELSEWHERE, name)]))
 
-    def test_a_function_that_registers_nothing(self):
-        self.assert_store_unchecked(assignment(atexit=False))
+    def test_another_functions_static(self):
+        """Its address is known, but no function of the object says where the static is: still unresolved."""
+        rep, _compared, at = self.report(assignment(symbol=OTHER_FN_S, store_symbol=OTHER_FN_S))
+        self.assertIn(at["store"], rep.unresolved_at)
+        self.assertEqual((rep.unchecked["unresolved"], rep.checked["static"]), (3, 0))
 
-    def test_a_guard_and_another_functions_static(self):
-        for symbol in (G, OTHER_FN_S):
-            with self.subTest(symbol):
-                self.assert_store_unchecked(assignment(symbol=symbol, store_symbol=symbol))
+    # A static no relocation names.
+    def formed(self, imm: int, through_load: bool = False, layout=(0, 0x40)):
+        """The guard's address, then the static's as the guard's plus `imm`: our object has the guard at offset 0 and
+        the static 0x40 after it (`layout`)."""
+        code = Code().put(*page(8, G, STATIC, 0), label="page").put(add(8, 8, STATIC & 0xFFF), ref(LOW, G, 0))
+        code.put(ldr(9, 8, imm) if through_load else add(0, 8, imm), None, "sum").put(RET)
+        code, relocs, at = code.build()
+        res = asmdiff.FunctionResult(FN, CALLER, len(code), len(code), relocs=relocs, layout=asmdiff.ObjLayout(
+            {G: (3, layout[0], 8), S: (3, layout[1], 16)}))
+        return asmdiff.check_relocs(res, Original(code), TARGETS.get), at
+
+    def test_a_static_formed_from_its_guard(self):
+        for through_load in (False, True):
+            rep, at = self.formed(0x40, through_load)
+            self.assertIn((at["sum"], S, "formed", STATIC + 0x40), rep.owned)
+        rep, at = self.formed(0x48)     # inside the static: its start is 8 before
+        self.assertIn((at["sum"], S, "formed", STATIC + 0x40), rep.owned)
+        self.assertEqual(rep.unchecked["unresolved"], 1)   # the guard's own; a sum is never counted
+
+    def test_a_sum_outside_the_static_forms_nothing(self):
+        for imm in (0x38, 0x50):
+            rep, _at = self.formed(imm)
+            self.assertEqual([o for o in rep.owned if o[2] == "formed"], [])
+
+    def test_a_static_formed_at_two_addresses_is_a_mismatch(self):
+        """Two sums that name one static of ours but two places of the original (the second after another guard)."""
+        rep, at = self.formed(0x40)
+        res = asmdiff.FunctionResult(FN, CALLER, 16, 16)
+        rep.owned.append((12, S, "formed", STATIC + 0x60))
+        check.owned_statics([res], {0: rep}, {FN}, FULL)
+        self.assertEqual({(m.kind, m.symbol) for m in rep.mismatches}, {("static", S)})
+        self.assertEqual({m.offset for m in rep.mismatches}, {at["sum"], 12})
 
 
 if __name__ == "__main__":
