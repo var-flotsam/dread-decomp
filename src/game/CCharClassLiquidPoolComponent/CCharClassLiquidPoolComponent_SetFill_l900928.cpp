@@ -119,7 +119,6 @@ struct UnkLiquidPoolVt_l900928 {
     void (*SetEnabled)(UnkLiquidPool_l900928* self, bool enabled);
 };
 
-// The rectangle with its top `height` above its bottom.
 static inline bool IsNear(f32 value, f32 target) {
     return value - 0.001f <= target && value + 0.001f >= target;
 }

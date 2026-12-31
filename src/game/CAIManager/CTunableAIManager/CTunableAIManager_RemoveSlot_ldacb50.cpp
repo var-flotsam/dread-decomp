@@ -46,9 +46,9 @@ struct UnkSlotList_ldacb50 {
 
     CountedRef* items() { return reinterpret_cast<CountedRef*>(storage); }
 
-    // The slot holding `actor`, or the end.
     CountedRef* begin() { return items(); }
     CountedRef* end() { return items() + count; }
+    // The slot holding `actor`, or the end.
     CountedRef* Find(const UnkSlotActor_ldacb50* actor) {
         for (CountedRef* it = begin(); it != end(); ++it) {
             if (it->ptr && static_cast<UnkSlotRef_ldacb50*>(it->ptr)->actor == actor)

@@ -1,6 +1,7 @@
 // Unit 99 (base::snd::CSoundSystemATK): takes over the tunable volumes that changed since the last call, the
-// main one and the eight channels' (music, speech and so on; channels 6 and 7 repeat the sound effects' and the
-// environment streams'), and marks the volumes dirty (+0x347). Returns whether any changed.
+// main one and the channels' (music, speech and so on; channels 6 and 7 test the sound effects' and the environment
+// streams' again, which channels 0 and 5 have taken over by then), and marks the volumes dirty (+0x347). Returns
+// whether any changed.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/snd/UnkSoundSystemATK.h"
 #include "base/snd/UnkSoundSystemMembers.h"
