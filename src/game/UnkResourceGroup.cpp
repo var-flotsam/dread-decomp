@@ -81,7 +81,7 @@ static_assert(__builtin_offsetof(UnkResourceGroup, others) == 0x58, "UnkResource
 static_assert(__builtin_offsetof(UnkResourceGroup, files) == 0xa8, "UnkResourceGroup placeholder layout");
 static_assert(__builtin_offsetof(UnkResourceGroup, directory) == 0xd0, "UnkResourceGroup placeholder layout");
 
-// An iteration over the set, in bucket order.
+// An iteration over the set, in bucket order; it ends early once the set has changed.
 struct UnkResourceSetIter {
     UnkResourceSet* set;
     UnkResourceSetNode* node;
@@ -90,14 +90,20 @@ struct UnkResourceSetIter {
 
     explicit UnkResourceSetIter(UnkResourceSet* s)
         : set(s), node(s->first_node), bucket(s->first_bucket), changes(s->version) {}
-    bool Changed() const { return set->version != changes; }
     void Next() {
-        node = node->next;
-        while (!node) {
-            if (++bucket >= set->buckets.count)
-                return;
-            node = set->buckets.data[bucket];
+        if (set->version != changes) {
+            node = nullptr;
+            return;
         }
+        node = node->next;
+        if (node)
+            return;
+        while (++bucket < set->buckets.count) {
+            node = set->buckets.data[bucket];
+            if (node)
+                return;
+        }
+        node = nullptr;
     }
 };
 
@@ -108,16 +114,11 @@ void fn_7100ecb4ac(void* self);
 // Hands every scene object of the set back to the render manager's pool (stopping if that changes
 // the set), clears both containers, unloads the files and then the directory's files, and drops
 // the ids.
-// NON_MATCHING(minor): block layout of the first loop's entry: the original keeps the loop's null
-// test on its back edges (redundant there) and does not peel the first load of the body into the
-// preheader; the same loads, calls and exits.
 void fn_7100ecb00c(UnkResourceGroup* self) {
     for (UnkResourceSetIter it(&self->objects); it.node; it.Next()) {
         UnkModel* obj = it.node->value;
         fn_71002199d8(g_unk_7101d47300,
                       obj ? reinterpret_cast<UnkItemBase_71011a91c4*>(&obj->field_0x8) : nullptr, 0);
-        if (it.Changed())
-            break;
     }
     fn_7100ecb3a4(&self->objects);
     fn_7100ecb4ac(self->others);

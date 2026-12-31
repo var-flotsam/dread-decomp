@@ -9,7 +9,7 @@
 // string value, an integer value and a third word both constructors set to the float -1.0. Built out of line
 // from a key and a string id (fn_7100ec4240) or an integer (fn_71003afa88); both take the ids by value.
 struct UnkRecord_7101147868 {
-    base::global::CStrId field_0x0;
+    base::UnkStrIdMember field_0x0;
     base::UnkStrIdMember field_0x8;
     u64 field_0x10;
     u32 field_0x18;

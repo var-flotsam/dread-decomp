@@ -67,7 +67,6 @@ static inline void ReadFloat_le19f84(CBlackboard* blackboard, const CStrId& sect
         fn_7100395b34(s, &qid.id, out);
 }
 
-// NON_MATCHING(functional): Conditions differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 s32 fn_7100e19f84() {
     base::global::CRntVector<UnkListedItem*>* items = fn_7100552d7c();
     for (UnkListedItem **it = items->data, **end = items->data + items->count; it != end; ++it) {
@@ -110,6 +109,7 @@ s32 fn_7100e19f84() {
     }
 
     UnkCentralUnitList* units = fn_7100772c98();
+    s32 level = 0;
     for (UnkCentralUnitEntry **it = units->data, **end = units->data + units->count; it != end; ++it) {
         if (!*it)
             continue;
@@ -117,9 +117,10 @@ s32 fn_7100e19f84() {
         if (!object)
             continue;
         UnkCentralUnitState_le19f84* state = reinterpret_cast<UnkCentralUnit_le19f84*>(object)->field_0x40;
-        if (!state || (state->state != 3 && state->state != 4))
-            continue;
-        return fn_7100775348(reinterpret_cast<char*>(object)) ? 1 : 3;
+        if (state && (state->state == 3 || state->state == 4)) {
+            level = fn_7100775348(reinterpret_cast<char*>(object)) ? 1 : 3;
+            break;
+        }
     }
-    return 0;
+    return level;
 }

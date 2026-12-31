@@ -2,6 +2,8 @@
 // EnumClass<ESubAreaItem>::Count, ESubAreaItem>: the header ids, then the unit's own statics and
 // registrations (helpers in UnkStaticInitS7.h).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include <initializer_list>
+
 #include "UnkStaticInitS7.h"
 #include "base/reflection/UnkReflTypeDtors.h"
 #include "base/reflection/UnkReflTypeGlobals.h"
@@ -16,7 +18,7 @@ struct UnkStatics_7100fb1c80 {
 };
 extern UnkStatics_7100fb1c80 g_unk_71729eee48 __attribute__((visibility("hidden")));
 extern char g_unk_71729ee1b8[];
-void fn_7100fadb10(void* self, const StrIdBase* ids, u64 count);
+void fn_7100fadb10(void* self, std::initializer_list<CStrId> ids);
 extern char g_unk_71729ee200[];
 extern TypeConverter g_unk_71729ee368;
 extern TypeConverter g_unk_71729ee388;
@@ -55,39 +57,34 @@ UnkEnumType* fn_7100faf618();
 extern char g_unk_71729ee7e2[];
 UnkEnumType* fn_7100faf6f4();
 
-// NON_MATCHING(minor): register allocation only: the original keeps the lists' count (9) in w24
-// across the second list where ours rematerialises it, so it saves one more register; the
-// instructions are otherwise the same.
 void fn_7100fb1c80() {
     InitHeaderIds(&g_unk_71729eee48.ids);
     [] {
-        UnkIdElem ids[] = {
-            UnkIdElem(UnkEmptyIdTag()),
-            UnkIdElem("lg_", true),
-            UnkIdElem("ssg_", true),
-            UnkIdElem("sg_SubArea_", true),
-            UnkIdElem("eg_", true),
-            UnkIdElem("bg_SubArea_", true),
-            UnkIdElem(UnkEmptyIdTag()),
-            UnkIdElem(UnkEmptyIdTag()),
-            UnkIdElem(UnkEmptyIdTag()),
-        };
-        fn_7100fadb10(g_unk_71729ee1b8, (const StrIdBase*)ids, 9);
+        fn_7100fadb10(g_unk_71729ee1b8, {
+            CStrId(),
+            CStrId("lg_", true),
+            CStrId("ssg_", true),
+            CStrId("sg_SubArea_", true),
+            CStrId("eg_", true),
+            CStrId("bg_SubArea_", true),
+            CStrId(),
+            CStrId(),
+            CStrId(),
+        });
     }();
     __cxa_atexit(fn_7100ee1548, g_unk_71729ee1b8, g_unk_7101a19000);
     [] {
-        UnkIdElem ids[] = {
-            UnkIdElem("NO_SUBAREA_RUNTIME", true),
-            UnkIdElem("lg_NO_SUBAREA_RUNTIME", true),
-            UnkIdElem("ssg_NO_SUBAREA_RUNTIME", true),
-            UnkIdElem("sg_SubArea_NO_SUBAREA_RUNTIME", true),
-            UnkIdElem("eg_NO_SUBAREA_RUNTIME", true),
-            UnkIdElem("bg_SubArea_NO_SUBAREA_RUNTIME", true),
-            UnkIdElem("NO_SUBAREA_RUNTIME", true),
-            UnkIdElem("NO_SUBAREA_RUNTIME", true),
-            UnkIdElem("NO_SUBAREA_RUNTIME", true),
-        };
-        fn_7100fadb10(g_unk_71729ee200, (const StrIdBase*)ids, 9);
+        fn_7100fadb10(g_unk_71729ee200, {
+            CStrId("NO_SUBAREA_RUNTIME", true),
+            CStrId("lg_NO_SUBAREA_RUNTIME", true),
+            CStrId("ssg_NO_SUBAREA_RUNTIME", true),
+            CStrId("sg_SubArea_NO_SUBAREA_RUNTIME", true),
+            CStrId("eg_NO_SUBAREA_RUNTIME", true),
+            CStrId("bg_SubArea_NO_SUBAREA_RUNTIME", true),
+            CStrId("NO_SUBAREA_RUNTIME", true),
+            CStrId("NO_SUBAREA_RUNTIME", true),
+            CStrId("NO_SUBAREA_RUNTIME", true),
+        });
     }();
     __cxa_atexit(fn_7100ee1548, g_unk_71729ee200, g_unk_7101a19000);
     InitEnum(&base::reflection::TypeObject<ESubAreaItem, UnkEnumType>::object, "ESubAreaItem", fn_7100fae524, fn_7100fae138, g_unk_71729ee360, &g_unk_71729ee368, fn_7100faf7f0, &g_unk_71729ee388, fn_7100faf7fc);

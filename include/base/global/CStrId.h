@@ -22,8 +22,9 @@
 // maps each to the original's object (tools/rename_global.py).
 extern const char g_empty_text[] __attribute__((visibility("hidden")));
 
-// The global string pool (reached through the GOT): null until the first id is built.
-extern base::global::StringPool* g_string_pool;
+// The global string pool (reached through the GOT): null until the first id is built. Defined here, not only
+// declared: fn_7100ec32c0 keeps the loaded pool across a 12-byte copy, which takes knowing the pointer's size.
+inline base::global::StringPool* g_string_pool = nullptr;
 // CFilePathStrId's pool (base/global/CFilePathStrId.h).
 extern base::global::StringPool* g_file_path_pool;
 void StringPool_Release(base::global::StringPool* pool, base::global::StringPoolEntry* data);

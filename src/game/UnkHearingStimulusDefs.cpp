@@ -17,18 +17,17 @@ extern char g_unk_7101caa2a8[];  // CHearingStimulusDef's vtable
 
 // A definition's name: a string id that is copied from a CStrId and moved between definitions
 // (the moved-from one is left with the empty id).
-struct UnkStimulusId {
-    base::global::StringPoolEntry* data;
-
-    explicit UnkStimulusId(const CStrId& other) : data(other.data) {
+struct UnkStimulusId : base::global::StrIdBase {
+    explicit UnkStimulusId(const CStrId& other) : StrIdBase(other) {
         if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
-    UnkStimulusId(UnkStimulusId&& other) : data(other.data) { other.data = &g_string_pool->empty; }
+    UnkStimulusId(UnkStimulusId&& other) : StrIdBase(other) { other.data = &g_string_pool->empty; }
     ~UnkStimulusId() {
         if (base::global::StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
-                if (--data->ref_count == 0) {
+                --data->ref_count;
+                if (data->ref_count == 0) {
                     StringPool_Release(pool, data);
                     pool = g_string_pool;
                 }
@@ -59,31 +58,36 @@ struct UnkHearingStimulusNode {
 
     UnkHearingStimulusNode(const CStrId& key, CHearingStimulusDef&& def)
         : key(key), def(static_cast<CHearingStimulusDef&&>(def)), next(nullptr), prev(nullptr), chain(nullptr) {}
+
+    // From the table's allocator; null when it has no memory.
+    static void* operator new(size_t size, base::IAllocator* allocator, u32 flags) noexcept {
+        return allocator->Allocate(size, 8, flags);
+    }
 };
+static_assert(sizeof(UnkHearingStimulusNode) == 0x38, "UnkHearingStimulusNode layout");
 
 struct UnkHearingStimulusMap {
     base::IAllocator* allocator;
     u32 flags;
     u32 count;
-    UnkHearingStimulusNode** buckets;
-    u32 field_0x18;
-    u32 bucket_count;
-    u8 unk_0x20[0x18];
+    base::global::CRntVector<UnkHearingStimulusNode*> buckets;
     UnkHearingStimulusNode* tail;
     UnkHearingStimulusNode* head;
 
-    // Adds `def` under `key`, at the head of its bucket's chain (hashed by the definition's name) and
-    // the tail of the list.
+    // The bucket a key hashes to; null while there are none.
+    UnkHearingStimulusNode** Bucket(const CStrId& key) {
+        if (!buckets.count)
+            return nullptr;
+        u32 index = key.data->Hash() % buckets.capacity;
+        return buckets.data + index;
+    }
+
+    // Adds `def` under `key`, at the head of its bucket's chain and the tail of the list.
     CHearingStimulusDef* Add(const CStrId& key, CHearingStimulusDef&& def) {
-        UnkHearingStimulusNode** slot = nullptr;
-        if (field_0x18) {
-            u32 h = def.sId.data->Hash();
-            slot = buckets + h % bucket_count;
-        }
+        UnkHearingStimulusNode** slot = Bucket(key);
         UnkHearingStimulusNode* chain_head = *slot;
-        auto* n = static_cast<UnkHearingStimulusNode*>(allocator->Allocate(sizeof(UnkHearingStimulusNode), 8, flags));
-        if (n)
-            new (n) UnkHearingStimulusNode(key, static_cast<CHearingStimulusDef&&>(def));
+        auto* n = new (allocator, flags)
+            UnkHearingStimulusNode(key, static_cast<CHearingStimulusDef&&>(def));
         n->chain = chain_head;
         *slot = n;
         if (!head) {
@@ -94,10 +98,11 @@ struct UnkHearingStimulusMap {
         }
         tail = n;
         ++count;
-        return n == nullptr ? nullptr : &n->def;
+        if (!n)
+            return nullptr;
+        return &n->def;
     }
 };
-static_assert(sizeof(UnkHearingStimulusNode) == 0x38, "UnkHearingStimulusNode layout");
 
 struct UnkHearingStimulusDefs {
     const char* vtable;
@@ -109,11 +114,6 @@ static_assert(__builtin_offsetof(UnkHearingStimulusDefs, defs) == 0x58, "UnkHear
 void fn_7100f02c84(UnkHearingStimulusDefs* self);  // the base class's constructor
 
 // The constructor.
-// NON_MATCHING(minor): register allocation and scheduling (the moved-from name of each temporary
-// definition lives in x20 and is copied to x1 for its release, where the original computes it in x1;
-// the other values shift by one register; the bucket's modulo is scheduled differently) and block
-// layout (the original duplicates the list append of the third definition into the path without a
-// node); the same loads, stores and calls.
 void fn_7100f02740(UnkHearingStimulusDefs* self) {
     fn_7100f02c84(self);
     self->vtable = g_unk_7101caa248 + 0x10;

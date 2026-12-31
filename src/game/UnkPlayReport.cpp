@@ -4,6 +4,8 @@
 // function here fills the report's header: a profile id kept in the profile blackboard (made from
 // a new UUID the first time), two times, a count, a mode and the session id.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include <new>
+
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
@@ -55,17 +57,7 @@ static inline void Append(base::global::CRntVector<UnkRecord_7101147868>* v, Unk
         for (;;) {
         }
     fn_7100ec51e8(v, capacity);
-    UnkRecord_7101147868* dst = &v->data[v->count];
-    dst->field_0x0.data = record.field_0x0.data;
-    record.field_0x0.data = &g_string_pool->empty;
-    dst->field_0x8.data = record.field_0x8.data;
-    record.field_0x8.data = &g_string_pool->empty;
-    // The value and its kind, stored through plain pointers (the original reloads the count after
-    // them, not the pool).
-    u64* value = &dst->field_0x10;
-    u32* kind = &dst->field_0x18;
-    *kind = record.field_0x18;
-    *value = record.field_0x10;
+    new (&v->data[v->count]) UnkRecord_7101147868(static_cast<UnkRecord_7101147868&&>(record));
     ++v->count;
 }
 
@@ -135,13 +127,6 @@ static inline void SetStringValue(CBlackboard* blackboard, const CStrId& section
 
 // Appends the report's header records; false (nothing appended) when there is no profile id.
 // `fixed_mode` replaces the mode the game manager gives with 0x1b.
-// NON_MATCHING(major): after each append the original reloads the moved-from record's two ids from
-// the stack before destroying it (it keeps them without type-based alias information); here the
-// stored values are reused, so the string id's release test (its value is the pool's empty id) is
-// folded away and the key's test compares the stored value: 7 fewer (never taken) release calls,
-// and the blackboard and array pointers swap registers (x20/x21). tools/equiv_test.py --any-kind
-// (2026-12-05) finds no difference but gives no verdict: those release calls never run, so only 75%
-// of the original's instructions are covered.
 bool fn_7100ec32c0(UnkPlayReport* self, bool fixed_mode) {
     UnkGameManager* gm = g_unk_7101d47310;
     CBlackboard* profile = &gm->field_0x820;
@@ -187,10 +172,10 @@ bool fn_7100ec32c0(UnkPlayReport* self, bool fixed_mode) {
     Append(records, UnkRecord_7101147868(g_unk_71729ce0a0, CStrId(id.str.data, true)));
     Append(records, UnkRecord_7101147868(g_unk_71729ce0a8, (s64)time_a));
     Append(records, UnkRecord_7101147868(g_unk_71729ce0b0, (s64)time_b));
-    if (!fixed_mode)
-        Append(records, UnkRecord_7101147868(g_unk_71729ce0b8, fn_7101144a5c(fn_7100df55e4(g_unk_7101d47310))));
-    else
+    if (fixed_mode)
         Append(records, UnkRecord_7101147868(g_unk_71729ce0b8, (s64)0x1b));
+    else
+        Append(records, UnkRecord_7101147868(g_unk_71729ce0b8, fn_7101144a5c(fn_7100df55e4(g_unk_7101d47310))));
     Append(records, UnkRecord_7101147868(g_unk_71729ce0c0, (s64)count));
     Append(records, UnkRecord_7101147868(g_unk_71729ce0c8, CStrId(text, true)));
     return true;

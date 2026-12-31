@@ -57,12 +57,6 @@ static inline u64 IdHash(const CStrId& id) {
     return id.data->Key();
 }
 
-// The pool's empty entry formed from the pool's address as bytes (fn_7100fac2d4 compares an id
-// with it this way round).
-static inline const base::global::StringPoolEntry* EmptyData() {
-    return reinterpret_cast<const base::global::StringPoolEntry*>(reinterpret_cast<const char*>(g_string_pool) + 0x10);
-}
-
 u64 fn_71011a3714(UnkGameManagerSub_0x608* self, u32 kind, const CStrId& from, const CStrId& to, bool arg4);
 u64 fn_71011a3a5c(UnkGameManagerSub_0x608* self, u32 kind, const CStrId& from, const CStrId& to);
 void fn_7100219c8c(UnkRenderManager* self, bool enable, u64 from, u64 to, bool arg4);
@@ -83,11 +77,6 @@ static inline UnkSubAreaMgr_b190* SubAreaManager() {
     return static_cast<UnkSubAreaMgr_b190*>(instance);
 }
 
-// The kind's current id becomes `id` (the source is picked before the destination is formed).
-static inline void SetCurrent(UnkSubareaSetupState* self, u32 index, const CStrId* id) {
-    self->current[index] = *id;
-}
-
 // Marks the kind on or off. The empty-id path of kind 0 has its own copy, so that its load of the
 // mask is the one made at the start (the original's tail is shared).
 static inline void SetActive(UnkSubareaSetupState* self, u32 bit, bool enable) {
@@ -98,11 +87,6 @@ static inline void SetActive(UnkSubareaSetupState* self, u32 bit, bool enable) {
 // `force`) is locked: from the kind's id in `other` (when there is one) to this state's own, and
 // back. Kind 1 also does what kind 3 does (the original's case falls through). `arg5` goes to the
 // calls for kind 4. Kinds past 5 are left alone.
-// NON_MATCHING(minor): kind 4 tests the swap flag with cbz where the original has tbz #0 (the flag
-// is 0 or 1); in the inlined CStrId assignments the source is selected into x8 instead of x10, the
-// destination's and the source's data pointers are loaded in the other order (no store between
-// them), the source's is compared with the empty entry with the operands swapped (an equality
-// test), and the tail kinds 2 and 3 share starts at the select instead of the address add.
 void fn_7100fac2d4(UnkSubareaSetupState* self, u32 index, bool enable, bool force,
                    UnkSubareaSetupState* other, bool arg5) {
     if (!force && (self->field_0x178 & (1 << index)))
@@ -116,35 +100,12 @@ void fn_7100fac2d4(UnkSubareaSetupState* self, u32 index, bool enable, bool forc
     u64 their_hash = IdHash(theirs);
     switch (index) {
     case 0:
-        if (mine.data != EmptyData()) {
+        if (mine.data != &g_string_pool->empty) {
             fn_71011a2fd0(g_unk_7101d47310->field_0x608, mine, true);
             break;
         }
         SetActive(self, bit, enable);
         return;
-    case 1: {
-        UnkGameManagerSub_0x608* p = g_unk_7101d47310->field_0x608;
-        if (other) {
-            if (enable)
-                fn_71011a3714(p, 2, theirs, mine, false);
-            else
-                fn_71011a3a5c(p, 2, theirs, mine);
-        } else {
-            if (enable)
-                fn_71011a32d8(p, 2, mine, false);
-            else
-                fn_71011a3574(p, 2, mine);
-        }
-        SetCurrent(self, index, enable ? &mine : &g_empty_str_id);
-    }
-        // fall through
-    case 3:
-        if (other)
-            fn_7100219c8c(g_unk_7101d47300, enable, their_hash, mine_hash, false);
-        else
-            fn_7100219c6c(g_unk_7101d47300, enable, mine_hash, 0, false);
-        SetCurrent(self, index, enable ? &mine : &g_empty_str_id);
-        break;
     case 2: {
         UnkGameManagerSub_0x608* p = g_unk_7101d47310->field_0x608;
         if (other) {
@@ -158,7 +119,7 @@ void fn_7100fac2d4(UnkSubareaSetupState* self, u32 index, bool enable, bool forc
             else
                 fn_71011a3574(p, 1, mine);
         }
-        SetCurrent(self, index, enable ? &mine : &g_empty_str_id);
+        self->current[index] = enable ? mine : g_empty_str_id;
         break;
     }
     case 4: {
@@ -168,15 +129,15 @@ void fn_7100fac2d4(UnkSubareaSetupState* self, u32 index, bool enable, bool forc
             bool swap = manager->field_0x3f8 == manager->field_0x3f0 &&
                         reinterpret_cast<UnkSubareaSetupState*>(manager->field_0x3f0) == self;
             if (enable) {
-                if (swap)
-                    fn_71011a3714(p, 0, mine, theirs, arg5);
-                else
+                if (!swap)
                     fn_71011a3714(p, 0, theirs, mine, arg5);
-            } else {
-                if (swap)
-                    fn_71011a3a5c(p, 0, mine, theirs);
                 else
+                    fn_71011a3714(p, 0, mine, theirs, arg5);
+            } else {
+                if (!swap)
                     fn_71011a3a5c(p, 0, theirs, mine);
+                else
+                    fn_71011a3a5c(p, 0, mine, theirs);
             }
         } else {
             if (enable)
@@ -184,7 +145,7 @@ void fn_7100fac2d4(UnkSubareaSetupState* self, u32 index, bool enable, bool forc
             else
                 fn_71011a3574(p, 0, mine);
         }
-        SetCurrent(self, index, enable ? &mine : &g_empty_str_id);
+        self->current[index] = enable ? mine : g_empty_str_id;
         fn_71011a4944(g_unk_7101d47310->field_0x608);
         break;
     }
@@ -193,9 +154,32 @@ void fn_7100fac2d4(UnkSubareaSetupState* self, u32 index, bool enable, bool forc
             fn_7100ca7740(g_unk_7101d47310->field_0x1af8, theirs, mine, enable);
         else
             fn_7100ca76a0(g_unk_7101d47310->field_0x1af8, mine, enable);
-        SetCurrent(self, index, enable ? &mine : &g_empty_str_id);
+        self->current[index] = enable ? mine : g_empty_str_id;
         if (UnkGameManagerSub_0x608* p = g_unk_7101d47310->field_0x608)
             fn_71011a4954(p);
+        break;
+    case 1: {
+        UnkGameManagerSub_0x608* p = g_unk_7101d47310->field_0x608;
+        if (other) {
+            if (enable)
+                fn_71011a3714(p, 2, theirs, mine, false);
+            else
+                fn_71011a3a5c(p, 2, theirs, mine);
+        } else {
+            if (enable)
+                fn_71011a32d8(p, 2, mine, false);
+            else
+                fn_71011a3574(p, 2, mine);
+        }
+        self->current[index] = enable ? mine : g_empty_str_id;
+    }
+        // fall through
+    case 3:
+        if (other)
+            fn_7100219c8c(g_unk_7101d47300, enable, their_hash, mine_hash, false);
+        else
+            fn_7100219c6c(g_unk_7101d47300, enable, mine_hash, 0, false);
+        self->current[index] = enable ? mine : g_empty_str_id;
         break;
     default:
         return;
