@@ -321,7 +321,7 @@ address,size,name,name_source,subsystem,status
 0x71005136c4,8,fn_71005136c4,unknown,ai/behaviortree?,O
 0x71005136cc,272,fn_71005136cc,unknown,ai/behaviortree?,O
 0x71005137dc,188,fn_71005137dc,unknown,ai/behaviortree?,O
-0x7100513898,1112,fn_7100513898,unknown,ai/behaviortree?,U
+0x7100513898,1112,fn_7100513898,unknown,ai/behaviortree?,m
 0x7100513cf0,372,fn_7100513cf0,unknown,ai/behaviortree?,O
 0x7100513e64,28,behaviortree::CEmmyChaseAction::refl_GetDynamicClass,reflection,ai/behaviortree,O
 0x7100513e80,144,fn_7100513e80,unknown,ai/behaviortree?,O
@@ -3702,7 +3702,7 @@ address,size,name,name_source,subsystem,status
 0x71005c6384,76,fn_71005c6384,unknown,game/ai?,O
 0x71005c63d0,96,fn_71005c63d0,unknown,game/ai?,O
 0x71005c6430,40,fn_71005c6430,unknown,game/ai?,O
-0x71005c6458,1212,fn_71005c6458,unknown,game/ai?,U
+0x71005c6458,1212,fn_71005c6458,unknown,game/ai?,O
 0x71005c6914,532,fn_71005c6914,unknown,game/ai?,O
 0x71005c6b28,632,fn_71005c6b28,unknown,game/ai?,m
 0x71005c6da0,604,fn_71005c6da0,unknown,game/ai?,m

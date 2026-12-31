@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CMeleeComponent unit: whether the owner reaches a target with a melee hit: either of two points in reach
 // with a clear line to it, or the target moving towards the owner's front.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -69,7 +70,7 @@ static inline bool IsStill(const UnkKraidCreatureVec& v) {
 }
 
 bool fn_710092e0a8(UnkMelee2_ovb0041* melee, const CVector3D* pos, UnkMeleeVictim_ovb0041* victim, void* extra,
-                   bool meleeable, f32 scale) {
+                   bool only_in_front, f32 scale) {
     auto* self = reinterpret_cast<UnkMeleeComponent_l92e0a8*>(melee);
     auto* target = reinterpret_cast<UnkMeleeTarget_l92e0a8*>(victim);
     const Vector3& front = *reinterpret_cast<const Vector3*>(pos);
@@ -78,12 +79,8 @@ bool fn_710092e0a8(UnkMelee2_ovb0041* melee, const CVector3D* pos, UnkMeleeVicti
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
 
     // Either point counts when it is in reach and nothing is in the way.
-    Vector3 position = self->owner->transform.GetTranslation();
-    bool frontInReach;
-    {
-        Vector3 angle = self->owner->transform.GetAngle();
-        frontInReach = fn_710092e5c0(position, angle, front, meleeable, scale);
-    }
+    const bool frontInReach = fn_710092e5c0(self->owner->transform.GetTranslation(), self->owner->transform.GetAngle(),
+                                            front, only_in_front, scale);
     if (frontInReach) {
         if (!hasTarget)
             return true;
@@ -93,20 +90,18 @@ bool fn_710092e0a8(UnkMelee2_ovb0041* melee, const CVector3D* pos, UnkMeleeVicti
             return true;
     }
 
-    position = self->owner->transform.GetTranslation();
-    bool backInReach;
-    {
-        Vector3 angle = self->owner->transform.GetAngle();
-        backInReach = fn_710092e5c0(position, angle, back, meleeable, scale);
-    }
-    if (backInReach) {
-        if (!hasTarget)
+    if (fn_710092e5c0(self->owner->transform.GetTranslation(), self->owner->transform.GetAngle(), back, only_in_front,
+                      scale)) {
+        if (!hasTarget) {
             return true;
-        UnkMeleeSegment_l92e0a8 segment(self->owner->transform, back);
-        return !fn_7100d5c518(tree, self->owner->layer->collision_mask, reinterpret_cast<const UnkBox*>(&segment),
-                           nullptr, 2);
+        } else {
+            UnkMeleeSegment_l92e0a8 segment(self->owner->transform, back);
+            if (!fn_7100d5c518(tree, self->owner->layer->collision_mask, reinterpret_cast<const UnkBox*>(&segment),
+                           nullptr, 2))
+                return true;
+        }
+        return false;
     }
-
     // Otherwise the target must be moving against the owner's front.
     if (!frontInReach && NearlyEqual(scale, 1.0f) && target && !IsStill(fn_7100d7be08(target))) {
         f32 dirX, dirY, dirZ;

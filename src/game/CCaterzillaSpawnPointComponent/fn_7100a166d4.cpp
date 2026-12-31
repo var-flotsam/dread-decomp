@@ -7,6 +7,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CSpawnPointComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkCallbackSet_7101a20950.h"
 #include "game/UnkTU2523.h"
@@ -14,9 +15,6 @@
 #include "types.h"
 
 using base::reflection::ReflectedObject;
-
-struct UnkAutsharpSpawn_la141e8;
-bool fn_710112a558(UnkAutsharpSpawn_la141e8* self);
 
 // The resolved link's weak handle: the entity it holds at +0x10.
 struct UnkCaterzillaLinkHandle_la166d4 {
@@ -58,23 +56,38 @@ inline ReflectedObject* CaterzillaLinkEntity_la166d4(UnkCallbackSet_7101a20950& 
     return handle ? handle->entity : nullptr;
 }
 
-bool fn_7100a166d4(UnkCaterzillaSpawn_la166d4* self) {
-    if (!fn_710112a558(reinterpret_cast<UnkAutsharpSpawn_la141e8*>(self)))
+// Whether the linked spawn point settles the answer, and the answer.
+struct UnkCaterzillaAnswer_la166d4 {
+    bool decided;
+    bool value;
+};
+
+// With a linked spawn point, its owner or this one's has to be usable.
+static inline UnkCaterzillaAnswer_la166d4 LinkedAnswer_la166d4(UnkCaterzillaSpawn_la166d4* self) {
+    if (!self->linked || fn_7100d7bea0(self->owner, 0))
+        return {false, true};
+    bool usable = fn_7100d7bea0(self->linked->owner, 0);
+    return {!usable, usable};
+}
+
+bool fn_7100a166d4(UnkCaterzillaSpawn_la166d4* self, f32 time) {
+    if (!fn_710112a558(reinterpret_cast<CSpawnPointComponent*>(self), time))
         return false;
     bool enabled = self->field_0x3de && self->field_0x3dc && self->field_0x3d0;
-    bool pending = self->field_0x3cc != self->field_0x3c4 && self->field_0x3cc != 0;
-    bool result = enabled && pending;
-    if (pending || !enabled)
-        return result;
-    if (self->linked && !fn_7100d7bea0(self->owner, 0)) {
-        result = fn_7100d7bea0(self->linked->owner, 0);
-        if (!result)
-            return result;
+    if (self->field_0x3cc != self->field_0x3c4 && self->field_0x3cc != 0) {
+        if (enabled)
+            return true;
+        return false;
     }
+    if (!enabled)
+        return false;
+    UnkCaterzillaAnswer_la166d4 linked = LinkedAnswer_la166d4(self);
+    if (linked.decided)
+        return linked.value;
     if (self->links.count == 0 || fn_7100d7bea0(self->owner, 0))
         return true;
 
-    result = false;
+    bool result = false;
     for (UnkCallbackSet_7101a20950 *it = self->links.data, *end = it + self->links.count; it != end; ++it) {
         UnkCallbackSet_7101a20950 link(*it);
         ReflectedObject* entity = CaterzillaLinkEntity_la166d4(link);
@@ -86,3 +99,4 @@ bool fn_7100a166d4(UnkCaterzillaSpawn_la166d4* self) {
     }
     return result;
 }
+

@@ -1,7 +1,9 @@
+// build-flags: debug-info
 // CCharClassFanComponent's unit (1336): pushes the caught missiles. A slow one turns towards the fan's side and,
 // once turned, is blown away and dropped from the list; a fast one that left the area is released.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
+#include "base/global/timeline/TLayers.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkActionSend.h"
@@ -9,36 +11,6 @@
 #include "game/UnkVec3fOps.h"
 #include "types.h"
 #include <math.h>
-
-extern "C" int __cxa_guard_acquire(u64* guard);
-extern "C" void __cxa_guard_release(u64* guard);
-
-extern base::global::timeline::TLayers g_unk_7101d57cc8;  // no timeline layer, built on first use
-extern u64 g_unk_7101d57cd0;                              // its guard
-
-// NoLayers() and AllLayers() with their guards named, so that they and the id table's can be told apart.
-inline const base::global::timeline::TLayers& NoLayers_l87e648() {
-    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_7101d57cd0), __ATOMIC_ACQUIRE) & 1), 0)) {
-        if (__cxa_guard_acquire(&g_unk_7101d57cd0)) {
-            g_unk_7101d57cc8.bits = 0;
-            __cxa_guard_release(&g_unk_7101d57cd0);
-        }
-    }
-    return g_unk_7101d57cc8;
-}
-
-extern base::global::timeline::TLayers g_unk_7101d57cb8;  // every timeline layer, built on first use
-extern u64 g_unk_7101d57cc0;                              // its guard
-
-inline const base::global::timeline::TLayers& AllLayers_l87e648() {
-    if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_7101d57cc0), __ATOMIC_ACQUIRE) & 1), 0)) {
-        if (__cxa_guard_acquire(&g_unk_7101d57cc0)) {
-            g_unk_7101d57cb8.bits = u8(~NoLayers_l87e648().bits);
-            __cxa_guard_release(&g_unk_7101d57cc0);
-        }
-    }
-    return g_unk_7101d57cb8;
-}
 
 // As src/game/CCharClassFanComponent/CFanComponent_Update_A4_b74.cpp declares it.
 struct UnkFan_A4_b74;
@@ -292,6 +264,13 @@ static inline base::math::Vector3 TurnedAngle_l87e648(const base::math::Vector3&
     return to * t + left;
 }
 
+// Whether the area holds the position, taken flat.
+static inline bool Contains_l87e648(UnkFanArea_l87e648* area, const base::math::Vector3& position) {
+    base::math::CVector2D point;
+    fn_710007b430(&point, reinterpret_cast<const base::math::CVector3D*>(&position));
+    return area->vf_0x50(&point);
+}
+
 void fn_710087e648(UnkFan_A4_b74* fan, f32 dt) {
     UnkFan_l87e648* self = reinterpret_cast<UnkFan_l87e648*>(fan);
     if (!self->missiles.count || !self->shape)
@@ -316,23 +295,20 @@ void fn_710087e648(UnkFan_A4_b74* fan, f32 dt) {
             if (node->turn >= 1.0f) {
                 if (void* animation = owner->animation) {
                     if (UnkSendAction(animation, StringCrc64("blownaway", 9), 0xf4061ff25a2163d6, 0,
-                                      AllLayers_l87e648().bits)) {
+                                      base::global::timeline::AllLayers().bits)) {
                         fn_7101156a28(node->missile->owner->fx, false, false);
                         node->missile->BlowAway();
                     }
                 }
                 node = self->missiles.Erase(node);
-                continue;
+            } else {
+                node = node->next;
             }
+        } else if (!Contains_l87e648(area, position)) {
+            node->missile->caught = false;
+            node = self->missiles.Erase(node);
         } else {
-            base::math::CVector2D point;
-            fn_710007b430(&point, reinterpret_cast<const base::math::CVector3D*>(&position));
-            if (!area->vf_0x50(&point)) {
-                node->missile->caught = false;
-                node = self->missiles.Erase(node);
-                continue;
-            }
+            node = node->next;
         }
-        node = node->next;
     }
 }
