@@ -9,6 +9,7 @@
 #include "base/math/UnkZeroVector3.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/CBossAIComponent.h"
+#include "game/UnkHandle.h"
 #include "game/UnkTU23.h"
 #include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
@@ -27,23 +28,6 @@ struct UnkMusicMode {
 
 // What the music manager calls when the jingle ends.
 __attribute__((visibility("hidden"))) void fn_71009d3f54();
-
-// A handle to a playing rumble: current while the target's serial is the handle's.
-struct UnkHandleTarget_b0086 {
-    void* target;
-    u64 serial;
-};
-
-struct UnkHandle {
-    UnkHandleTarget_b0086* target;
-    u64 serial;
-
-    void* Get() const {
-        if (target && target->serial == serial && serial != ~0ull)
-            return target->target;
-        return nullptr;
-    }
-};
 
 // A file-path id (pool g_file_path_pool).
 struct UnkPickablePathId_l9d16c4 {

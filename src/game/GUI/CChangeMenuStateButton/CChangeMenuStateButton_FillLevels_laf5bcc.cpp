@@ -33,7 +33,7 @@ extern "C" int sprintf(char* buf, const char* fmt, ...);
 struct UnkWeakTarget;
 struct UnkButtonScreen_ovb0108;
 UnkGuiDisplayObject* fn_7100af59bc(UnkButtonScreen_ovb0108* self);  // Adds a button to the list.
-const CStrId& fn_7100af550c(s32 level);                             // The picture of a level's boss.
+const CStrId& fn_7100af550c(u32 level);                             // The picture of a level's boss.
 
 // The name hashes of a level button's children.
 static const u64 kNumberLabel = 0xddd09e3d6b488a5c;

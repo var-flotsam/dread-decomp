@@ -30,7 +30,7 @@ using base::global::CStrId;
 using base::reflection::CClass;
 using unk_gui::UnkColor;
 
-const CStrId& fn_7100af550c(s32 level);  // The picture of a level's boss.
+const CStrId& fn_7100af550c(u32 level);  // The picture of a level's boss.
 void fn_71011cfa34(UnkGuiDisplayObject* self, f32 red);
 void fn_71011cfab0(UnkGuiDisplayObject* self, f32 green);
 void fn_71011cfb2c(UnkGuiDisplayObject* self, f32 blue);
