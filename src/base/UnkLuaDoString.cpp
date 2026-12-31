@@ -11,60 +11,39 @@
 #include "../../lib/lua/lauxlib.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkLuaArrayStack.h"
 #include "game/UnkTU2668.h"
 #include "types.h"
 
-// An array of 8-byte elements (base::global::CRntVector's layout) on the stack below, which packs
-// its arrays after its count, so their words are only 4-byte aligned.
-struct __attribute__((packed, aligned(4))) UnkLuaArray {
-    u64* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u8 pad_0x15[3];
-    u32 flags;
-    u32 pad_0x1c;
-    base::IAllocator* allocator;
-
-    // The array as a new slot of the stack gets it: empty, with room for 400 elements.
-    void Init() {
-        data = nullptr;
-        count = 0;
-        capacity = 0;
-        step = 10;
-        field_0x14 = true;
-        flags = 6;
-        allocator = GetDefaultAllocator();
-        if (capacity < 400) {
-            u64* p = static_cast<u64*>(allocator->Allocate(400 * sizeof(u64), 8, flags));
-            if (data) {
-                memcpy(p, data, (u64)count * sizeof(u64));
-                allocator->Free(data);
-            }
-            data = p;
-            capacity = 400;
+// The array as a new slot of the stack gets it: empty, with room for 400 elements.
+static inline void InitArray(UnkLuaArray& array) {
+    array.data = nullptr;
+    array.count = 0;
+    array.capacity = 0;
+    array.step = 10;
+    array.field_0x14 = true;
+    array.flags = 6;
+    array.allocator = GetDefaultAllocator();
+    if (array.capacity < 400) {
+        u64* p = static_cast<u64*>(array.allocator->Allocate(400 * sizeof(u64), 8, array.flags));
+        if (array.data) {
+            memcpy(p, array.data, (u64)array.count * sizeof(u64));
+            array.allocator->Free(array.data);
         }
+        array.data = p;
+        array.capacity = 400;
     }
-
-    // Frees the array (the elements need no destruction).
-    void Free() {
-        if (data) {
-            count = 0;
-            allocator->Free(data);
-            capacity = 0;
-        }
-    }
-};
-static_assert(sizeof(UnkLuaArray) == 0x28, "UnkLuaArray layout");
-
-struct UnkLuaArrayStack {
-    u32 count;
-    UnkLuaArray entries[1];  // the real number is unknown
-};
+}
 
 // The error report: the message, then two words (both 2 here).
 typedef void (*UnkLuaReportFn)(const char* message, s32 a, s32 b);
+
+// The unit's statics as one block: the function below reaches the array stack through its start.
+struct UnkLuaStatics_7172a01d20 {
+    u8 pad_0x0[0x880];
+    UnkLuaArrayStack stack;  // 0x880
+};
+extern UnkLuaStatics_7172a01d20 g_unk_7172a01d20 __attribute__((visibility("hidden")));
 
 // Runs `str`; on an error, pops the error object and reports its message if there is a callback.
 void fn_710109c880(const char* str, UnkLuaReportFn report) {
@@ -99,27 +78,26 @@ void fn_710109c880(const char* str, UnkLuaReportFn report) {
     fn_710109c9e0();
 }
 
-// Releases the values in the array the last run pushed, then shrinks the stack by one, freeing the
-// array. The shrink is the stack's general resize, so a pop of an empty stack would build
-// 0xffffffff new slots, as in the original.
-// NON_MATCHING(minor): register allocation, addressing and loop layout: the original addresses the
-// slots through a second base (0x7172a01d20), keeps the slot pointer at the slot's data rather than
-// its count, so the offsets and registers differ, and lays the freeing loop out in another order.
-void fn_710109c9e0() {
-    UnkLuaArrayStack& stack = g_unk_7172a025a0;
-    UnkLuaArray& top = (stack.entries + stack.count)[-1];
-    for (u64* it = top.data, *end = top.data + top.count; it != end; ++it)
-        fn_71000a1c60(reinterpret_cast<base::reflection::UnkReflValue*>(*it));
-    u32 old_count = stack.count;
-    u32 new_count = old_count - 1;
-    if (old_count < new_count) {
-        for (u32 i = old_count; i != new_count; ++i)
-            stack.entries[i].Init();
+// Sets the number of arrays: new ones are made, those past the end are freed.
+static inline void Resize(UnkLuaArrayStack& stack, u32 new_count) {
+    if (stack.count < new_count) {
+        for (u32 i = stack.count; i < new_count; ++i)
+            InitArray(stack.entries[i]);
     } else {
         for (u64 i = new_count; i < stack.count; ++i)
             stack.entries[i].Free();
     }
     stack.count = new_count;
+}
+
+// Releases the values in the array the last run pushed, then shrinks the stack by one, freeing the
+// array. The shrink is the stack's general resize, so a pop of an empty stack would build
+// 0xffffffff new slots, as in the original.
+void fn_710109c9e0() {
+    UnkLuaArray& top = (g_unk_7172a01d20.stack.entries + g_unk_7172a01d20.stack.count)[-1];
+    for (u64* it = top.data, *end = top.data + top.count; it != end; ++it)
+        fn_71000a1c60(reinterpret_cast<base::reflection::UnkReflValue*>(*it));
+    Resize(g_unk_7172a01d20.stack, g_unk_7172a01d20.stack.count - 1);
 }
 
 // lua_pcall with an array pushed for the call's reflected values and popped after it, as

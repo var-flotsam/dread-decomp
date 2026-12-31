@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // GUI::CList unit: lays out the visible entries (first to last): shows each one and, for buttons,
 // places it, its background and its label, sizing them to an equal share of the list when the list's
 // bDebugBehaviour (+0x260) is set.
@@ -83,7 +84,6 @@ static inline void Place(UnkGuiDisplayObject* object, const CVector2D& position,
     fn_71011cde64(object, &position, h_mode, v_mode);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at the call to 0x71011cdc30 the two builds may differ in v5, which that callee's bound may read and its estimate does not, so the test is inconclusive.
 void fn_71012004ac(UnkList_ovb0059* self_) {
     auto* self = reinterpret_cast<UnkListLayout_l2004ac*>(self_);
     if (!self->field_0x261)
@@ -93,7 +93,8 @@ void fn_71012004ac(UnkList_ovb0059* self_) {
         return;
 
     f32 width = self->width * self->scale_x;
-    f32 entry_height = self->height * self->scale_y / (f32)(span + 1);
+    f32 height = self->height * self->scale_y;
+    f32 entry_height = height / (f32)(span + 1);
     f32 spacing_x = self->spacing_x;
     f32 spacing_y = self->spacing_y;
     CVector2D size = {width - spacing_x, entry_height - spacing_y};

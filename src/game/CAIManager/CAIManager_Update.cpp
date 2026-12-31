@@ -35,7 +35,7 @@ struct UnkItemBase_71011a91c4;
 // The objects fn_7100552d7c lists (as src/game/CBreakableTileGroup.cpp sees them): a component at +0x10.
 struct UnkListedItem {
     u8 pad_0x0[0x10];
-    ReflectedObject* field_0x10;
+    base::reflection::ReflectedObject* field_0x10;
 };
 
 // An AI's state (+0x1b8 of its component): two values the debug label shows, and its mode (2: the

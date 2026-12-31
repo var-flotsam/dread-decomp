@@ -3,8 +3,11 @@
 // the class's vtable, an empty segment (+0xa8, its length unset) assigned the source's (fn_7100125b44) and a
 // cleared flag (+0xbc).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include <new>
+
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/logic/collision/CShape.h"
 #include "game/malloc.h"
 #include "types.h"
 
@@ -23,29 +26,25 @@ struct UnkShapeSegment_ld69508 {
     }
 };
 
-// The shape base: its constructor from the source's transform is fn_7100d6c034.
-struct UnkShapeBase_ld69508 {
+struct UnkSegmentShape_ld69508 {  // vtable g_unk_7101aa8ce0
     virtual void vf_0x0();
 
-    explicit UnkShapeBase_ld69508(const void* source_transform) asm("fn_7100d6c034");
-
-    u8 transform[0xa0];  // 0x8
-};
-
-struct UnkSegmentShape_ld69508 : UnkShapeBase_ld69508 {  // vtable g_unk_7101aa8ce0
-    void vf_0x0() override;
-
-    UnkSegmentShape_ld69508(const u8* source_transform, const UnkShapeSegment_ld69508& source_segment)
-        : UnkShapeBase_ld69508(source_transform) {
+    // The shape base (its transform) is built already.
+    explicit UnkSegmentShape_ld69508(const UnkShapeSegment_ld69508& source_segment) {
         segment = source_segment;
         field_0xbc = false;
     }
 
+    u8 transform[0xa0];               // 0x8
     UnkShapeSegment_ld69508 segment;  // 0xa8
     bool field_0xbc;
 };
 static_assert(__builtin_offsetof(UnkSegmentShape_ld69508, field_0xbc) == 0xbc, "layout");
 
 UnkSegmentShape_ld69508* fn_7100d69508(const UnkSegmentShape_ld69508* other) {
-    return new UnkSegmentShape_ld69508(other->transform, other->segment);
+    void* self = __builtin_operator_new(sizeof(UnkSegmentShape_ld69508));
+    const u8* transform = other->transform;
+    const UnkShapeSegment_ld69508& segment = other->segment;
+    fn_7100d6c034(static_cast<UnkShape2D_b46a3*>(self), transform);
+    return new (self) UnkSegmentShape_ld69508(segment);
 }

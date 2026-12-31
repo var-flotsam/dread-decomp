@@ -67,7 +67,7 @@ static inline UnkAttackOwner_l137c8c* Owner(UnkEmmyAttackComponent_A3_b64* self)
     return reinterpret_cast<UnkAttackOwner_l137c8c*>(self->owner);
 }
 
-bool fn_7101137c8c(UnkEmmyAttackComponent_A3_b64* self, UnkTileHit_A3_b64* hit) {
+u8 fn_7101137c8c(UnkEmmyAttackComponent_A3_b64* self, UnkTileHit_A3_b64* hit) {
     ReflectedObject* component = hit->link->link->object;
     if (!component || !fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44()))
         return false;

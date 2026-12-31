@@ -8,19 +8,20 @@ struct UnkSet {
     void* vt;
     UnkTrackedEntry** slots;
     u32 count;
-
-    UnkIter<UnkTrackedEntry*> begin() { return {slots}; }
-    UnkIter<UnkTrackedEntry*> end() { return {slots + count}; }
-    UnkIter<UnkTrackedEntry*> Find(const void* key) {
-        for (UnkIter<UnkTrackedEntry*> it = begin(); it != end(); ++it)
-            if (*it && (*it)->key == key)
-                return it;
-        return end();
-    }
+    UnkIter<UnkTrackedEntry*> begin() { return UnkIter<UnkTrackedEntry*>{slots}; }
+    UnkIter<UnkTrackedEntry*> end() { return UnkIter<UnkTrackedEntry*>{slots + count}; }
 };
+
+// The record of `key` in the set, or the end.
+static inline UnkIter<UnkTrackedEntry*> FindRecord(UnkSet& set, void* const& key) {
+    for (UnkIter<UnkTrackedEntry*> it = set.begin(); it != set.end(); ++it)
+        if (*it && (*it)->key == key)
+            return it;
+    return set.end();
+}
 void fn_7100d5a9e4(UnkSet* self, UnkTrackedEntry** it);
 
 void fn_7100d5abfc(void* owner, UnkStruct_7100861148_Collider* collider) {
     UnkSet* self = static_cast<UnkSet*>(owner);
-    fn_7100d5a9e4(self, self->Find(collider).p);
+    fn_7100d5a9e4(self, FindRecord(*self, collider).p);
 }
