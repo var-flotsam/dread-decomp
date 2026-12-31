@@ -35,7 +35,7 @@ struct UnkFrameTimer_l545c8c {
     f32 time;  // 0x2c
 };
 
-// How long the E.M.M.I. keeps chasing once it lost its target.
+// The pulse times of the chase circle and, from 0x4c, the kind and time of the last perception.
 struct UnkChaseTimer_l545c8c {
     u32 kind;  // 0x0
     u8 pad_0x4[0x8];
