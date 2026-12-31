@@ -8,6 +8,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CComponent.h"
 #include "game/CSwarmControllerComponent.h"
+#include "game/UnkCallbackSet_7101a20950.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
@@ -16,18 +17,20 @@ struct UnkSwarmController_l7477f8;
 
 void fn_710074e588(UnkSwarmController_l7477f8* self);
 
-struct UnkSwarmCallbackSet_l7477f8 {
-    void** vtable;
-    base::global::CRntVector<void*> callables;
-    u32 field_0x30;
-    void* owner;
-    u64 field_0x40;
+struct UnkSwarmMerge_l7477f8 {
+    bool active;
+    s32 from;  // 0x4
+    s32 into;  // 0x8
+    f32 time;  // 0xc
+
+    UnkSwarmMerge_l7477f8() : active(false), from(0), into(0), time(0.0f) {}
 };
 
 struct UnkSwarmController_l7477f8 {
     void** vtable;
     u8 pad_0x8[0x38];
-    UnkSwarmCallbackSet_l7477f8 callbacks;  // 0x40
+    UnkCallbackSet_7101a20950 callbacks;  // 0x40
+    u64 field_0x80;
     u8 pad_0x88[0x8];
     base::global::CRntVector<void*> field_0x90;
     base::global::CRntVector<void*> field_0xb8;
@@ -44,12 +47,8 @@ struct UnkSwarmController_l7477f8 {
     bool field_0x19c;
     u8 pad_0x1a0[0x8];
     base::global::CRntVector<void*> field_0x1a8;
-    bool field_0x1d0;
-    u32 field_0x1d4;
-    u32 field_0x1d8;
-    u32 field_0x1dc;
-    u32 field_0x1e0;
-    u32 field_0x1e4;
+    UnkSwarmMerge_l7477f8 merge;  // 0x1d0
+    void* tunables;               // 0x1e0
     u8 pad_0x1e8[0xc];
     u32 field_0x1f4;
     u8 pad_0x1f8[0x4];
@@ -70,17 +69,12 @@ static_assert(__builtin_offsetof(UnkSwarmController_l7477f8, field_0x1fc) == 0x1
 static_assert(__builtin_offsetof(UnkSwarmController_l7477f8, field_0x278) == 0x278, "layout");
 static_assert(sizeof(UnkSwarmController_l7477f8) == 0x2a0, "layout");
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71007477f8(UnkSwarmCtrl_ovb0063* object) {
     auto* self = reinterpret_cast<UnkSwarmController_l7477f8*>(object);
     fn_71010c4148(reinterpret_cast<UnkStateObject*>(self));
     self->vtable = g_unk_7101a6dc58 + 2;
-    self->callbacks.vtable = g_unk_7101a20998 + 2;
-    new (&self->callbacks.callables) base::global::CRntVector<void*>(0xf);
-    self->callbacks.field_0x30 = 0;
-    self->callbacks.owner = nullptr;
-    self->callbacks.field_0x40 = 0;
-    self->callbacks.vtable = g_unk_7101a20950 + 2;
+    new (&self->callbacks) UnkCallbackSet_7101a20950;
+    self->field_0x80 = 0;
     new (&self->field_0x90) base::global::CRntVector<void*>(0xf);
     new (&self->field_0xb8) base::global::CRntVector<void*>(0xf);
     self->field_0xe0 = 0.2f;
@@ -95,12 +89,8 @@ void fn_71007477f8(UnkSwarmCtrl_ovb0063* object) {
     self->field_0x198 = 0;
     self->field_0x19c = false;
     new (&self->field_0x1a8) base::global::CRntVector<void*>(0xf);
-    self->field_0x1d0 = false;
-    self->field_0x1d4 = 0;
-    self->field_0x1d8 = 0;
-    self->field_0x1dc = 0;
-    self->field_0x1e0 = 0;
-    self->field_0x1e4 = 0;
+    new (&self->merge) UnkSwarmMerge_l7477f8;
+    self->tunables = nullptr;
     self->field_0x1f4 = 0;
     self->field_0x1fc = false;
     self->field_0x200 = 0;

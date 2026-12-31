@@ -2333,7 +2333,7 @@ address,size,name,name_source,subsystem,status
 0x710066193c,120,fn_710066193c,unknown,game/ai?,O
 0x71006619b4,68,fn_71006619b4,unknown,game/ai?,O
 0x71006619f8,1068,fn_71006619f8,unknown,game/ai?,O
-0x7100661e24,148,fn_7100661e24,unknown,game/ai?,M
+0x7100661e24,148,fn_7100661e24,unknown,game/ai?,O
 0x7100661eb8,240,fn_7100661eb8,unknown,game/ai?,O
 0x7100661fa8,360,fn_7100661fa8,unknown,game/ai?,O
 0x7100662110,384,fn_7100662110,unknown,game/ai?,O
@@ -3019,7 +3019,7 @@ address,size,name,name_source,subsystem,status
 0x7100677358,64,fn_7100677358,unknown,game/characters?,O
 0x7100677398,68,fn_7100677398,unknown,game/characters?,O
 0x71006773dc,8,fn_71006773dc,unknown,game/characters?,O
-0x71006773e4,152,fn_71006773e4,unknown,game/characters?,M
+0x71006773e4,152,fn_71006773e4,unknown,game/characters?,O
 0x710067747c,28,CCharClassSabotoruAIComponent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100677498,12,fn_7100677498,unknown,game/characters?,O
 0x71006774a4,12,fn_71006774a4,unknown,game/characters?,O
@@ -5023,7 +5023,7 @@ address,size,name,name_source,subsystem,status
 0x71006ce774,96,fn_71006ce774,unknown,game/ai?,O
 0x71006ce7d4,80,CTakumakuDashAttack_CheckBaseAndHasTarget,inferred,game/ai?,O
 0x71006ce824,492,fn_71006ce824,unknown,game/ai?,O
-0x71006cea10,648,fn_71006cea10,unknown,game/ai?,M
+0x71006cea10,648,fn_71006cea10,unknown,game/ai?,O
 0x71006cec98,404,CTakumakuDashAttack_UpdateTargetSideAndState,inferred,game/ai?,O
 0x71006cee2c,492,fn_71006cee2c,unknown,game/ai?,U
 0x71006cf018,1348,fn_71006cf018,unknown,game/ai?,O
@@ -5660,7 +5660,7 @@ address,size,name,name_source,subsystem,status
 0x71006eb1f0,220,fn_71006eb1f0,unknown,game/ai?,O
 0x71006eb2cc,220,fn_71006eb2cc,unknown,game/ai?,O
 0x71006eb3a8,220,fn_71006eb3a8,unknown,game/ai?,O
-0x71006eb484,268,fn_71006eb484,unknown,game/ai?,m
+0x71006eb484,268,fn_71006eb484,unknown,game/ai?,O
 0x71006eb590,152,fn_71006eb590,unknown,game/ai?,O
 0x71006eb628,212,CXParasiteAIComponent_SetBeingAttractedToPowerBombPos,inferred,game/ai?,O
 0x71006eb6fc,4,fn_71006eb6fc,unknown,game/ai?,O
@@ -5831,7 +5831,7 @@ address,size,name,name_source,subsystem,status
 0x71006efc80,408,fn_71006efc80,unknown,game/ai?,O
 0x71006efe18,384,fn_71006efe18,unknown,game/ai?,O
 0x71006eff98,2612,fn_71006eff98,unknown,game/ai?,O
-0x71006f09cc,232,fn_71006f09cc,unknown,game/ai?,M
+0x71006f09cc,232,fn_71006f09cc,unknown,game/ai?,O
 0x71006f0ab4,188,fn_71006f0ab4,unknown,game/ai?,O
 0x71006f0b70,80,fn_71006f0b70,unknown,game/ai?,O
 0x71006f0bc0,260,fn_71006f0bc0,unknown,game/ai?,O

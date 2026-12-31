@@ -24,7 +24,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-
 // A node of the swarm's node graph: its group and its index within it.
 struct UnkSwarmNodeKey_l73f888 {
     s32 group;
@@ -95,6 +94,12 @@ struct UnkSwarmMember_l73f888 {
     CVector3D heading;  // 0x88
     CVector3D side;  // 0x94
     u8 pad_0xa0[0xa8];
+
+    bool IsActive() const { return active; }
+    void SetNodes(UnkSwarmNodeKey_l73f888 from, UnkSwarmNodeKey_l73f888 to) {
+        node = from;
+        next_node = to;
+    }
 };
 static_assert(sizeof(UnkSwarmMember_l73f888) == 0x148, "member size");
 
@@ -103,6 +108,9 @@ struct UnkSwarm_l73f888 {
     UnkSwarmMember_l73f888* members;  // 0x50
     u8 pad_0x58[0xb8];
     s32 count;  // 0x110
+
+    // Whether there is a member `index`.
+    bool Has(s32 index) const { return index < count && members; }
 };
 
 struct UnkSwarmHolder_l73f888 {
@@ -133,9 +141,10 @@ struct UnkFlockingSwarm_l73f888 {
     UnkSwarmNodeKey_l73f888 target;  // 0x320
     UnkSwarmTunables_l73f888* tunables;  // 0x328
 
+    UnkSwarm_l73f888* Swarm() { return holder->swarm; }
     UnkSwarmMember_l73f888* Member(s32 index) {
-        UnkSwarm_l73f888* swarm = holder->swarm;
-        return index < swarm->count ? (swarm->members ? &swarm->members[index] : nullptr) : nullptr;
+        UnkSwarm_l73f888* swarm = Swarm();
+        return swarm->Has(index) ? &swarm->members[index] : nullptr;
     }
 };
 static_assert(__builtin_offsetof(UnkFlockingSwarm_l73f888, path) == 0x2c8, "layout");
@@ -143,12 +152,11 @@ static_assert(__builtin_offsetof(UnkFlockingSwarm_l73f888, target) == 0x320, "la
 
 struct UnkSwarmController_A5_b68;
 
-// Whether v is outside [-0.1, 0.1] (or not a number).
-static inline bool NotNearZero(f32 v) {
-    return !(v + 0.1f >= 0.0f) || !(v - 0.1f <= 0.0f);
+// Whether v is in [-0.1, 0.1].
+static inline bool IsNearZero(f32 v) {
+    return v - 0.1f <= 0.0f && v + 0.1f >= 0.0f;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py, whose emulator test ran only 26% of the original's instructions on the inputs it compared (inconclusive).
 void fn_710073f888(UnkFlockingSwarmController* controller) {
     // This function's view of the controller.
     UnkFlockingSwarm_l73f888* self = reinterpret_cast<UnkFlockingSwarm_l73f888*>(controller);
@@ -202,23 +210,19 @@ void fn_710073f888(UnkFlockingSwarmController* controller) {
     f32 dz = end.z - start.z;
     f32 len_sq = dx * dx + dy * dy + dz * dz;
     f32 inv = 1.0f / (sqrtf(len_sq) + 0.0001f);
-    CVector3D dir;
-    dir.z = dz * inv;
-    dir.x = dx * inv;
-    dir.y = dy * inv;
+    const base::math::Vector3 dir(dx * inv, dy * inv, dz * inv);
 
     s32 count = self->holder->swarm->count;
     for (s32 i = 0; i < count; ++i) {
         UnkSwarmMember_l73f888* member = self->Member(i);
-        if (!member->active)
+        if (!member->IsActive())
             continue;
         s32 old_group = member->node.group;
         if (first.group != old_group) {
             fn_7100748370(reinterpret_cast<UnkSwarmController_A5_b68*>(self), member, old_group);
             fn_710073912c(self, member, first.group);
         }
-        member->node = first;
-        member->next_node = second;
+        member->SetNodes(first, second);
         member->changing_group = second.group != first.group;
 
         UnkVec3Result at = fn_7100745e24(reinterpret_cast<UnkParent_71007455dc*>(member));
@@ -237,7 +241,7 @@ void fn_710073f888(UnkFlockingSwarmController* controller) {
         f32 oy = at.y - start.y;
         f32 oz = at.z - start.z;
         f32 lateral = 0.0f;
-        if (NotNearZero(ox) || NotNearZero(oy) || NotNearZero(oz)) {
+        if (!(IsNearZero(ox) && IsNearZero(oy) && IsNearZero(oz))) {
             f32 dot = dx * ox + dy * oy + dz * oz;
             f32 off_sq = ox * ox + oy * oy + oz * oz;
             f32 cos_angle = dot / (sqrtf(off_sq) * sqrtf(len_sq));
@@ -258,7 +262,7 @@ void fn_710073f888(UnkFlockingSwarmController* controller) {
         member->velocity = reinterpret_cast<const base::math::Vector3&>(g_unk_710164779c);
 
         CVector2D dir2;
-        fn_710007b430(&dir2, &dir);
+        fn_710007b430(&dir2, reinterpret_cast<const CVector3D*>(&dir));
         f32 turn = acosf(-dir2.x) / 6.28318531f;
         f32 facing = dir2.y > 0.0f ? 1.0f - turn : turn;
         member->field_0x68 = false;

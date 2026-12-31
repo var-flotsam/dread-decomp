@@ -13,15 +13,15 @@ void fn_71004dc590(UnkSelf_71004dc590* self, UnkWeakTarget* other) {
     AssignRef(&self->field_0x14890, handle);
 }
 
-// The same for the reference at 0x146d0 of another attack.
+// The same for the reference at 0x146d0 of another object, except that a null `other` changes nothing.
 struct UnkSelf_71006eb484 {
     u8 pad_0x0[0x146d0];
     WeakHandle* field_0x146d0;
 };
 
-// NON_MATCHING(minor): the original tests `other` before saving `self` and branches to a separate
-// block for null; same behaviour.
 void fn_71006eb484(UnkSelf_71006eb484* self, UnkWeakTarget* other) {
-    WeakHandle* handle = other ? GetWeakHandle(other) : nullptr;
-    AssignRef(&self->field_0x146d0, handle);
+    if (other) {
+        WeakHandle* handle = GetWeakHandle(other);
+        AssignRef(&self->field_0x146d0, handle);
+    }
 }

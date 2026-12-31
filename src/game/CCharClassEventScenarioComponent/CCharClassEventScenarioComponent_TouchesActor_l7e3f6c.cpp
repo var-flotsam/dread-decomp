@@ -22,7 +22,12 @@
 using base::global::CStrId;
 
 static inline bool Overlaps(const UnkScenarioBox_l7e3db8& a, const UnkScenarioBox_l7e3db8& b) {
-    return b.max_x >= a.min_x && ((b.min_y <= a.max_y) & (b.max_y >= a.min_y) & (b.min_x <= a.max_x));
+    if (!(b.max_x >= a.min_x))
+        return false;
+    const f32 top = b.max_y;
+    const f32 left = b.min_x;
+    const f32 bottom = b.min_y;
+    return (bottom <= a.max_y) & ((top >= a.min_y) & (left <= a.max_x));
 }
 
 // The manager's list of actors at +0x20.
@@ -76,7 +81,6 @@ static inline bool HasCollision(const UnkActor& actor) {
     return actor.field_0x240 && actor.field_0x2a0;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at a call to 0x71000839a0 the two builds may differ in v0, which that callee's bound may read and its estimate does not, so the test is inconclusive.
 bool fn_71007e3f6c(UnkScenarioComponent_l7e3f6c* self) {
     if (!self->check_actors)
         return false;

@@ -1,6 +1,6 @@
 address,size,name,name_source,subsystem,status
 0x71007003b4,480,fn_71007003b4,unknown,unknown,O
-0x7100700594,416,fn_7100700594,unknown,unknown,m
+0x7100700594,416,fn_7100700594,unknown,unknown,O
 0x7100700734,1572,fn_7100700734,unknown,game/components?,O
 0x7100700d58,192,fn_7100700d58,unknown,unknown,O
 0x7100700e18,104,fn_7100700e18,unknown,ai/behaviortree?,O
@@ -30,7 +30,7 @@ address,size,name,name_source,subsystem,status
 0x7100701ecc,244,CAIGotoPointNavigationState::SEntityTarget::refl_GetClass,reflection,game/ai,O
 0x7100701fc0,4,CAIGotoPointNavigationState::SEntityTarget::refl_AddFields,reflection,game/ai,O
 0x7100701fc4,380,CAIGotoPointNavigationState::SEntityTarget::refl_InitClass,reflection,game/ai,O
-0x7100702140,168,fn_7100702140,unknown,game/ai?,M
+0x7100702140,168,fn_7100702140,unknown,game/ai?,O
 0x71007021e8,80,fn_71007021e8,unknown,game/ai?,O
 0x7100702238,88,fn_7100702238,unknown,game/ai?,O
 0x7100702290,8,fn_7100702290,unknown,game/ai?,O
@@ -88,7 +88,7 @@ address,size,name,name_source,subsystem,status
 0x7100703600,140,fn_7100703600,unknown,game/ai?,O
 0x710070368c,4,fn_710070368c,unknown,game/ai?,O
 0x7100703690,388,CAINavigationState::SParams::refl_InitClass,reflection,game/ai,O
-0x7100703814,100,fn_7100703814,unknown,game/ai?,M
+0x7100703814,100,fn_7100703814,unknown,game/ai?,O
 0x7100703878,20,fn_7100703878,unknown,game/ai?,O
 0x710070388c,52,fn_710070388c,unknown,game/ai?,O
 0x71007038c0,48,fn_71007038c0,unknown,game/ai?,O
@@ -1026,7 +1026,7 @@ address,size,name,name_source,subsystem,status
 0x71007366f8,380,CCharClassSwarmControllerComponent_DescribeSetter_m_fTargetChangeProbability,inferred,game/characters?,O
 0x7100736874,380,CCharClassSwarmControllerComponent_DescribeSetter_m_fAttackPathOffset,inferred,game/characters?,O
 0x71007369f0,380,CCharClassSwarmControllerComponent_DescribeSetter_m_iMaxChangingTargetSimul,inferred,game/characters?,O
-0x7100736b6c,736,fn_7100736b6c,unknown,game/characters?,M
+0x7100736b6c,736,fn_7100736b6c,unknown,game/characters?,O
 0x7100736e4c,604,fn_7100736e4c,unknown,game/characters?,O
 0x71007370a8,36,fn_71007370a8,unknown,game/characters?,O
 0x71007370cc,900,fn_71007370cc,unknown,game/characters?,O
@@ -1095,7 +1095,7 @@ address,size,name,name_source,subsystem,status
 0x710073edd0,120,fn_710073edd0,unknown,game/components?,O
 0x710073ee48,2420,fn_710073ee48,unknown,game/components?,O
 0x710073f7bc,204,fn_710073f7bc,unknown,game/components?,O
-0x710073f888,1568,fn_710073f888,unknown,game/components?,m
+0x710073f888,1568,fn_710073f888,unknown,game/components?,O
 0x710073fea8,2040,fn_710073fea8,unknown,game/components?,O
 0x71007406a0,2408,fn_71007406a0,unknown,game/components?,O
 0x7100741008,156,fn_7100741008,unknown,game/components?,O
@@ -1201,7 +1201,7 @@ address,size,name,name_source,subsystem,status
 0x7100746f1c,1184,CSwarmControllerComponent::CTunableSwarmDamage::refl_AddFields,reflection,game/components,O
 0x71007473bc,388,CSwarmControllerComponent::CTunableSwarmDamage::refl_InitClass,reflection,game/components,O
 0x7100747540,696,CSwarmControllerComponent::CTunableSwarmDamage::refl_RegisterTunable,reflection,game/components?,O
-0x71007477f8,492,fn_71007477f8,unknown,game/components?,M
+0x71007477f8,492,fn_71007477f8,unknown,game/components?,O
 0x71007479e4,1176,fn_71007479e4,unknown,game/components?,O
 0x7100747e7c,36,fn_7100747e7c,unknown,game/components?,O
 0x7100747ea0,112,fn_7100747ea0,unknown,game/components?,O
@@ -3489,7 +3489,7 @@ address,size,name,name_source,subsystem,status
 0x71007b0e04,592,fn_71007b0e04,unknown,game/components?,O
 0x71007b1054,60,fn_71007b1054,unknown,game/components?,O
 0x71007b1090,4,fn_71007b1090,unknown,game/components?,O
-0x71007b1094,448,fn_71007b1094,unknown,game/components?,M
+0x71007b1094,448,fn_71007b1094,unknown,game/components?,O
 0x71007b1254,28,CDemolitionBlockComponent::refl_GetDynamicClass,reflection,game/components,O
 0x71007b1270,128,fn_71007b1270,unknown,game/components?,O
 0x71007b12f0,8,fn_71007b12f0,unknown,game/components?,O
@@ -4842,7 +4842,7 @@ address,size,name,name_source,subsystem,status
 0x71007e3b60,296,CCharClassEventScenarioComponent_DropRegistrationsAndRedrawRandoms,inferred,game/components?,O
 0x71007e3c88,304,fn_71007e3c88,unknown,game/components?,O
 0x71007e3db8,436,fn_71007e3db8,unknown,game/components?,O
-0x71007e3f6c,588,fn_71007e3f6c,unknown,game/components?,m
+0x71007e3f6c,588,fn_71007e3f6c,unknown,game/components?,O
 0x71007e41b8,368,fn_71007e41b8,unknown,game/components?,O
 0x71007e4328,400,fn_71007e4328,unknown,game/components?,O
 0x71007e44b8,292,fn_71007e44b8,unknown,game/components?,O
@@ -5441,7 +5441,7 @@ address,size,name,name_source,subsystem,status
 0x71007fee9c,296,CAreaFXComponent_CollectOwnerColliders,inferred,game/components?,O
 0x71007fefc4,588,fn_71007fefc4,unknown,game/components?,O
 0x71007ff210,328,fn_71007ff210,unknown,game/components?,O
-0x71007ff358,488,fn_71007ff358,unknown,game/components?,M
+0x71007ff358,488,fn_71007ff358,unknown,game/components?,O
 0x71007ff540,168,fn_71007ff540,unknown,game/components?,O
 0x71007ff5e8,64,fn_71007ff5e8,unknown,game/components?,O
 0x71007ff628,44,fn_71007ff628,unknown,game/components?,O
