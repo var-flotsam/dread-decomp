@@ -156,7 +156,8 @@ It multiplies the step by the selected rate while the track runs, otherwise by 1
 `CCharClassTweakAttackPlayRateTrack`, `CCharClassMeleeHitStopTrack`, the playing track's +0x164 (initially 1.0)
 and, for the player in water, `fn_710117a994`. Then `fn_710070d970`
 (`src/game/UnkUnit1134/UnkUnit1134_Update_b68a4.cpp`) passes the step to the action.
-Adding it to action time is **unresolved** (draft `fn_7100c96870`).
+The action adds it to its time (**proven**: `fn_7100c96870`,
+`src/game/CActionInstance/CActionInstance_Advance_lc96870.cpp`).
 
 For nominal vertical motion, multiply the change in root Y over the full clip by the rate and divide by the
 nominal duration. Using unrounded inputs gives about +235.31 animation units/s up and −702.09 down, before
@@ -260,7 +261,7 @@ These are settings. No gameplay timings were measured.
 
 ## Unresolved
 
-- Effective climbing speed and elapsed corner time in play, including how the action clock advances (see Speed).
+- Effective climbing speed and elapsed corner time in play: which of the other factors apply, and the edge correction.
 - How near a surface must be (the radius at +0x37c).
 - Which of the remaining tunables the game's file replaces.
 - The names of five actions, known only by hash: 0xac5125a8ec96858b and 0x9e113822e8f190c5 (entering a ceiling),
