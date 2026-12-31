@@ -112,8 +112,11 @@ struct UnkMissileActor_l84ec4c {
 };
 
 void CMissileBaseGun_ConsumeOneAmmo(UnkMissileGun_ovb0103* self);
-bool fn_710084f30c(UnkMissileGun_l84ec4c* self, const Vector3* position, const Vector3* direction,
-                   UnkBombEntity* missile, CMissileMovement* movement);
+struct UnkMissileGun_l84f30c;
+struct UnkMissileOwner_l84f30c;
+struct UnkCaster_l84f30c;
+bool fn_710084f30c(UnkMissileGun_l84f30c* self, const Vector3* pos, const Vector3* dir,
+                   UnkMissileOwner_l84f30c* owner, UnkCaster_l84f30c* caster);
 UnkAreaObject_b189* fn_7100eeb730(UnkAreaMgr_b189* self, const base::math::CVector2D* pos);
 
 // Leaves of the owner's velocity only what goes the way of a missile fired along `direction`.
@@ -250,7 +253,9 @@ bool fn_710084ec4c(UnkMissileGun_l84ec4c* self, UnkMissileShot_l84ec4c* shot) {
             KeepAlongAim(velocity, direction, aim);
         }
         reinterpret_cast<Vector3&>(movement->drift) = velocity;
-        if (fn_710084f30c(self, &position, &direction, entity, movement)) {
+        if (fn_710084f30c(reinterpret_cast<UnkMissileGun_l84f30c*>(self), &position, &direction,
+                          reinterpret_cast<UnkMissileOwner_l84f30c*>(entity),
+                          reinterpret_cast<UnkCaster_l84f30c*>(movement))) {
             if (auto* component = reinterpret_cast<UnkMissileActor_l84ec4c*>(entity)->field_0x2e8)
                 component->vf_0xb0(0.0f);
         }

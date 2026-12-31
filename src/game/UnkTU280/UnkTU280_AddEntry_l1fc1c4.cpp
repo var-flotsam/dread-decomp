@@ -19,7 +19,8 @@ struct UnkContent_l1fc1c4 {
 // The manager starts with its vector of entries (src/engine/scene/CSceneManager.cpp).
 struct UnkSceneManager;
 
-void fn_710021033c(void* self, u32 id, bool a, bool b);
+struct UnkContent_l21033c;
+void fn_710021033c(UnkContent_l21033c* self, u32 id, bool large, bool with_helpers);
 char* fn_710020e2fc(char* p0, u32 p1, bool p2);
 char* fn_710020dfbc(char* p0, u32 p1);
 char* fn_710020f13c(char* p0, u32 p1);
@@ -39,11 +40,11 @@ bool fn_71001fc1c4(UnkSceneManager* self, const UnkSceneLayerDesc* desc) {
     switch (desc->field_0x4) {
     case 0:
         content = static_cast<UnkContent_l1fc1c4*>(AllocateObject(0x138, 0x39));
-        fn_710021033c(content, desc->field_0x0,false, false);
+        fn_710021033c(reinterpret_cast<UnkContent_l21033c*>(content), desc->field_0x0, false, false);
         break;
     case 1:
         content = static_cast<UnkContent_l1fc1c4*>(AllocateObject(0x138, 0x39));
-        fn_710021033c(content, desc->field_0x0,true, true);
+        fn_710021033c(reinterpret_cast<UnkContent_l21033c*>(content), desc->field_0x0, true, true);
         break;
     case 2:
         content = static_cast<UnkContent_l1fc1c4*>(AllocateObject(0x78, 0x39));

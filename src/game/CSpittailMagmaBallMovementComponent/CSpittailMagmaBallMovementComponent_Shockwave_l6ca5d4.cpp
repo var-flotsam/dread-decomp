@@ -89,6 +89,7 @@ struct UnkPoolWaveDesc_l6ca5d4 {
     ~UnkPoolWaveDesc_l6ca5d4() { fn_71006c9404(reinterpret_cast<UnkShockWavePoolMember*>(this)); }
 
     CStrId& Effect() { return reinterpret_cast<CStrId&>(effect); }
+    void SetPosition(UnkPoint_l6ca5d4 p) { position = p; }
     CStrId& Name() { return reinterpret_cast<CStrId&>(name); }
     CFilePathStrId& Model() { return reinterpret_cast<CFilePathStrId&>(model); }
 };
@@ -115,11 +116,9 @@ struct UnkHitTarget_l6ca5d4 {
 };
 
 // The edge of `polygon` that starts at `vertex`; the last one ends at the first vertex.
-static inline UnkSegment2D EdgeFrom(const UnkPolygon2D* polygon, u32 vertex) {
+inline UnkSegment2D EdgeFrom(const UnkPolygon2D* polygon, u32 vertex) {
     const UnkPolygonVertex* vertices = polygon->vertices;
-    const UnkPolygonVertex& start = vertices[vertex];
-    const UnkPolygonVertex& next = vertices[vertex + 1];
-    return UnkSegment2D(start.pos, polygon->count - 1 == vertex ? vertices[0].pos : next.pos);
+    return UnkSegment2D(vertices[vertex].pos, polygon->count - 1 == vertex ? vertices[0].pos : vertices[vertex + 1].pos);
 }
 
 // What the ball hit: the thing hit, the edge's handle and the point.
@@ -207,13 +206,13 @@ void fn_71006ca5d4(UnkSpittailMagmaBallMovement* ball, void* hit_info) {
     UnkPoolWaveDesc_l6ca5d4 desc;
     AssignRef(&desc.owner, GetWeakHandle(self->owner));
     desc.Name() = reinterpret_cast<const UnkIdTableView_l6ca5d4&>(GameManagerIdTable()).shockwave_pool;
-    desc.position = hit->point;
+    desc.SetPosition(hit->point);
     desc.field_0x118 = false;
     desc.size = size;
-    desc.field_0x12c = 2.0f;
     desc.field_0x120 = self->def->field_0x13c;
     desc.field_0x128 = self->def->field_0x140;
     desc.field_0x130 = self->def->field_0x144;
+    desc.field_0x12c = 2.0f;
     fn_71008c1538(reinterpret_cast<UnkRequest*>(desc.damage), SetEffect(&desc));
     desc.field_0xbc = 0x10000000;
     desc.field_0x29 = true;
