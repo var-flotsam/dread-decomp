@@ -87,8 +87,8 @@ struct UnkElectrifyingArea_ov110 {
     UnkAreaConfig_ov110* config;  // 0x120
 };
 
-bool fn_71007d1b80(UnkElectrifyingArea_ov110* self, UnkAreaShape_ov110* shape, void* arg, void* data, f32 x, f32 y,
-                   f32 z);
+bool fn_71007d1b80(UnkElectrifyingArea_ov110* self, UnkAreaShape_ov110* shape, void* arg, f32 x, f32 y, f32 z,
+                   void* data);
 
 static inline UnkAreaEntry_ov110* Find_ov110(UnkAreaNavMesh_ov110* t, const u64& key) {
     for (u32 i = 0; i < t->count; ++i)
@@ -134,7 +134,7 @@ void fn_71007d1a74(UnkElectrifyingArea_ov110* self, void* arg, bool* inside, Unk
     f32 y = config->size_y;
     f32 z = config->size_z;
     if (config->use_fallback) {
-        *inside = fn_71007d1b80(self, shape, arg, self->field_0x118, -1.0f, -1.0f, -1.0f);
+        *inside = fn_71007d1b80(self, shape, arg, -1.0f, -1.0f, -1.0f, self->field_0x118);
         if (shape->outer.field_0x2d)
             fn_7100119b88(reinterpret_cast<UnkPolygon2D*>(shape));
         f32 size_x = shape->outer.bounds_max.x - shape->outer.bounds_min.x;
@@ -148,7 +148,7 @@ void fn_71007d1a74(UnkElectrifyingArea_ov110* self, void* arg, bool* inside, Unk
             return;
         }
     }
-    *inside = fn_71007d1b80(self, shape, arg, self->field_0x118, x, y, z);
+    *inside = fn_71007d1b80(self, shape, arg, x, y, z, self->field_0x118);
 }
 
 bool CElectrifyingAreaComponent_TestPositionAgainstAreaShape(UnkElectrifyingArea_ov110* self, const CVector3D* position, void* arg) {

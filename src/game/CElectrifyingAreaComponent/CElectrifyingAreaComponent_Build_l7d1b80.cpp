@@ -194,7 +194,7 @@ struct UnkAreaEdge_l7d1b80 : UnkNavMeshSideSegment {
 static_assert(sizeof(UnkAreaEdge_l7d1b80) == 0x14, "layout");
 
 // The edge from vertex i to the next one (the first after the last).
-static inline UnkAreaEdge_l7d1b80 EdgeAt_l7d1b80(const UnkPolygon2D& polygon, u32 i) {
+inline UnkAreaEdge_l7d1b80 EdgeAt_l7d1b80(const UnkPolygon2D& polygon, u32 i) {
     const CVector2D* from = &polygon.vertices[i].pos;
     const CVector2D* to = &polygon.vertices[0].pos;
     if (i != polygon.count - 1)
@@ -206,15 +206,20 @@ static inline bool IsClosed_l7d1b80(UnkPathState_l7d1b80& path) {
     return fn_710035e53c(reinterpret_cast<char*>(&path));
 }
 
-// The distance between two points, left unused.
-static inline void Measure_l7d1b80(const CVector2D& a, const CVector2D& b) {
-    const f32 y = a.y - b.y;
-    const f32 x = a.x - b.x;
-    (void)sqrtf(x * x + y * y);
+// The direction from `from` to `to` at unit length; a zero one stays as it is.
+static inline UnkVec2Result Direction_l7d1b80(const CVector2D& to, const CVector2D& from) {
+    UnkVec2Result v(to.x - from.x, to.y - from.y);
+    const f32 length = sqrtf(v.x * v.x + v.y * v.y);
+    if (length != 0.0f) {
+        const f32 inverse = 1.0f / length;
+        v.x *= inverse;
+        v.y *= inverse;
+    }
+    return v;
 }
 
-bool fn_71007d1b80(UnkElectrifyingArea_ov110* area, UnkAreaShape_ov110* area_shape, void* arg, void* data, f32 x, f32 y,
-                   f32 z) {
+bool fn_71007d1b80(UnkElectrifyingArea_ov110* area, UnkAreaShape_ov110* area_shape, void* arg, f32 x, f32 y, f32 z,
+                   void* data) {
     auto* self = reinterpret_cast<UnkArea_l7d1b80*>(area);
     auto* shape = reinterpret_cast<UnkAreaShape_l7d1b80*>(area_shape);
     shape->outer.Clear();
@@ -237,13 +242,13 @@ bool fn_71007d1b80(UnkElectrifyingArea_ov110* area, UnkAreaShape_ov110* area_sha
     if (!(fn_710035e544(reinterpret_cast<const UnkPath442*>(&path), 0) > 0.001f))
         return false;
 
-    // The original works out the lengths of an open line's end edges here and drops them.
+    // The outward directions at an open line's two ends are worked out too, and dropped.
     const UnkAreaEdge_l7d1b80 first_edge = EdgeAt_l7d1b80(ground, 0);
     if (!IsClosed_l7d1b80(path))
-        Measure_l7d1b80(first_edge.start, first_edge.end);
+        (void)Direction_l7d1b80(first_edge.start, first_edge.end);
     const UnkAreaEdge_l7d1b80 last_edge = EdgeAt_l7d1b80(ground, EdgeCount_l7d1b80(ground) - 1);
     if (!IsClosed_l7d1b80(path))
-        Measure_l7d1b80(last_edge.end, last_edge.start);
+        (void)Direction_l7d1b80(last_edge.end, last_edge.start);
 
     const u32 edges = EdgeCount_l7d1b80(ground);
     const f32 outer = self->config->outer_distance;

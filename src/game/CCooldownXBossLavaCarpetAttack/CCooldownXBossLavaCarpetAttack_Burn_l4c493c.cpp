@@ -5,6 +5,7 @@
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
+#include "base/math/IsNear.h"
 #include "base/math/Vector3.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -30,13 +31,13 @@ struct UnkRequest;
 struct UnkStruct_71008c0c74;
 struct UnkBase_71003cc474;
 struct UnkSlots;
-struct UnkLavaAttackOutlines_ovb0059;
+struct UnkLavaCarpet_l4c493c;
 struct UnkLavaOutlines_l4c493c;
 
 extern CStrId g_unk_71726d7b68 __attribute__((visibility("hidden")));  // the burn's damage id
 
 bool fn_7100d635fc(UnkLavaOutlines_l4c493c* outlines, const CVector2D* point, f32 margin);
-void fn_71004c51e4(UnkLavaAttackOutlines_ovb0059* self, const CVector3D* from, const CVector3D* to);
+void fn_71004c51e4(UnkLavaCarpet_l4c493c* self, const CVector3D* from, const CVector3D* to);
 
 // The damage request sent to the player's damage receiver.
 struct UnkLavaRequest_l4c493c {
@@ -195,13 +196,16 @@ static inline f32 NotNegative(f32 v) {
     return v <= 0.0f ? 0.0f : v;
 }
 
-// The colour with no component below zero.
-static inline CColor4F NotNegative(const CColor4F& v) {
-    return CColor4F(NotNegative(v.r), NotNegative(v.g), NotNegative(v.b), NotNegative(v.a));
+// Sets `out` to the colour with no component below zero.
+static inline void SetNotNegative(CColor4F* out, const CColor4F& color) {
+    out->r = NotNegative(color.r);
+    out->g = NotNegative(color.g);
+    out->b = NotNegative(color.b);
+    out->a = NotNegative(color.a);
 }
 
-static inline void SetSlot(UnkSlots* slots, u32 kind, const CColor4F& color) {
-    fn_71001c2a2c(slots, kind, &color, 0);
+static inline CVector3D PositionOf(const UnkActor* actor) {
+    return CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 
 void fn_71004c493c(UnkLavaCarpet_l4c493c* self, f32 dt) {
@@ -239,10 +243,8 @@ void fn_71004c493c(UnkLavaCarpet_l4c493c* self, f32 dt) {
 
     if (burning) {
         for (UnkLavaStretch_l4c493c& stretch : self->stretches) {
-            const CVector3D& from = stretch.from;
-            const CVector3D& to = stretch.to;
             if (stretch.active && stretch.visible && stretch.time > 0.0f && stretch.time >= 0.75f)
-                fn_71004c51e4(reinterpret_cast<UnkLavaAttackOutlines_ovb0059*>(self), &from, &to);
+                fn_71004c51e4(self, &stretch.from, &stretch.to);
         }
 
         if (UnkLavaMorph_l4c493c* morph = Player(self->owner)->morph) {
@@ -250,7 +252,7 @@ void fn_71004c493c(UnkLavaCarpet_l4c493c* self, f32 dt) {
             if (!morph->morphed) {
                 UnkLavaOutlines_l4c493c* outlines = reinterpret_cast<UnkLavaOutlines_l4c493c*>(self->outlines);
                 UnkActor* player = fn_7100d7c990(self->owner);
-                CVector3D position = {player->field_0x44, player->field_0x54, player->field_0x64};
+                const CVector3D position = PositionOf(player);
                 CVector2D point;
                 fn_710007b430(&point, &position);
                 on_carpet = fn_7100d635fc(outlines, &point, 0.0f);
@@ -261,8 +263,9 @@ void fn_71004c493c(UnkLavaCarpet_l4c493c* self, f32 dt) {
                     self->cooldown = self->def->damage_cooldown;
                     UnkLavaRequest_l4c493c request;
                     request.Id() = g_unk_71726d7b68;
-                    fn_71008c1538(reinterpret_cast<UnkRequest*>(&request),
-                                  reinterpret_cast<const UnkLavaTunable_l4c493c*>(&g_tunable_char_class_attack_component)->damage);
+                    const auto* tunable =
+                        reinterpret_cast<const UnkLavaTunable_l4c493c*>(&g_tunable_char_class_attack_component);
+                    fn_71008c1538(reinterpret_cast<UnkRequest*>(&request), tunable->damage);
                     request.flags = 0x10000000;
                     request.field_0x21 = true;
                     request.field_0x29 = true;
@@ -291,7 +294,7 @@ void fn_71004c493c(UnkLavaCarpet_l4c493c* self, f32 dt) {
         if (!stretch.Burning())
             continue;
         f32 left = stretch.time - stretch.duration;
-        if (!(left + 0.001f < 0.0f || left - 0.001f > 0.0f))
+        if (IsNear(left, 0.0f))
             continue;
         if (spans < 4) {
             starts[spans] = stretch.from.x < stretch.to.x ? stretch.from.x : stretch.to.x;
@@ -321,7 +324,19 @@ void fn_71004c493c(UnkLavaCarpet_l4c493c* self, f32 dt) {
     if (floor && !fn_710114e680(static_cast<UnkObject*>(world), floor->index))
         floor = nullptr;
 
-    SetSlot(floor->slots, 0, NotNegative(start_color));
-    SetSlot(floor->slots, 1, NotNegative(end_color));
-    SetSlot(floor->slots, 2, NotNegative(glow_color));
+    {
+        CColor4F color;
+        SetNotNegative(&color, start_color);
+        fn_71001c2a2c(floor->slots, 0, &color, 0);
+    }
+    {
+        CColor4F color;
+        SetNotNegative(&color, end_color);
+        fn_71001c2a2c(floor->slots, 1, &color, 0);
+    }
+    {
+        CColor4F color;
+        SetNotNegative(&color, glow_color);
+        fn_71001c2a2c(floor->slots, 2, &color, 0);
+    }
 }
