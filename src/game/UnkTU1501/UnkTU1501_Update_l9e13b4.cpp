@@ -22,7 +22,8 @@ struct UnkContact_ovb0048;
 struct UnkMovement_l9e244c;
 
 base::math::Vector3 fn_71010d252c(bool flag, const UnkContact_ovb0048* contact);
-void fn_71009e1714(UnkSamusMovement_l9e13b4* self, f32 dt);
+struct UnkMovement_l9e1714;
+void fn_71009e1714(UnkMovement_l9e1714* self, f32 dt);
 void fn_71009e244c(UnkMovement_l9e244c* self, f32 dt);
 f32 fn_71010db628(UnkSamusMovement_l9e13b4* self, f32 dt);
 void fn_71009e2778(UnkSamusMovement_l9e13b4* self, UnkBody_l9e13b4* body);
@@ -45,7 +46,7 @@ void fn_71009e13b4(UnkSamusMovement_l9e13b4* self, f32 dt) {
     if (self->field_0x51d0 > 0.0f)
         self->field_0x51d0 -= dt;
 
-    fn_71009e1714(self, dt);
+    fn_71009e1714(reinterpret_cast<UnkMovement_l9e1714*>(self), dt);
     if (!self->owner || !fn_710024fbc8(self))
         return;
     if (self->field_0x51cc)

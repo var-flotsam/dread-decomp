@@ -25,7 +25,7 @@ static inline void SetNegated_l077ce8(Vector3& out, const Vector3& v) {
     out.z = -v.z;
 }
 
-void fn_7100077ce8(base::math::Matrix44* out, const Vector3* from, const Vector3* to, s32 aimAxis, s32 upAxis) {
+void fn_7100077ce8(base::math::Matrix44* out, const base::math::Vector3* from, const base::math::Vector3* to, s32 aimAxis, s32 upAxis) {
     const Vector3 origin = *from;
     Vector3 dir = *to - origin;
     f32 length = Length(dir);

@@ -274,7 +274,7 @@ struct UnkTunedSwarm_l657a04 {
     const CCharClassRedenkiSwarmControllerComponent* tuning;  // 0x560
 };
 
-Vector3 RotateVec3AboutZ(const Vector3& v, f32 angle);
+base::math::Vector3 RotateVec3AboutZ(const base::math::Vector3& v, f32 angle);
 
 inline f32 Length_l657a04(const Vector3& v) {
     return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);

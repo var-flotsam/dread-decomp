@@ -32,7 +32,7 @@ using base::reflection::UnkTypedRef;
 const base::reflection::CType& fn_710000abbc();  // refl_GetType<float>
 
 // The methods' names, built by the unit's static initialiser.
-extern CStrId g_unk_71729efef0 __attribute__((visibility("hidden")));  // the count
+extern CStrId g_unk_71729efef0[7] __attribute__((visibility("hidden")));  // the count comes first
 extern CStrId g_unk_71729efef8 __attribute__((visibility("hidden")));  // the element at an index
 extern CStrId g_unk_71729eff00 __attribute__((visibility("hidden")));  // add
 extern CStrId g_unk_71729eff08 __attribute__((visibility("hidden")));  // remove
@@ -189,7 +189,7 @@ static inline s32 PushValue(void* state, const UnkReflValue* value, s32 arg0, s3
 int fn_7100fbebf0(lua_State* L, UnkGameObjectTyped_ovb0115* value, CStrId* name) {
     UnkCallArgs_lfbebf0* args = reinterpret_cast<UnkCallArgs_lfbebf0*>(fn_710109ead0(L, 2));
 
-    if (*name == g_unk_71729efef0) {
+    if (*name == g_unk_71729efef0[0]) {
         lua_pushinteger(L, CountOf_lfbebf0(value));
         return 1;
     }

@@ -44,9 +44,7 @@ struct UnkTypedPair_ovb0016 {
 };
 
 UnkReflValue fn_710009da40(const CType* type, const UnkTypedRef* src, const CType* to);
-void* fn_71000978e4(char* cls, const CStrId* name);
-bool fn_71000e74bc(base::reflection::CVariable* field);
-UnkReflTypedPtr GetReflectedFieldTypedPtr(base::reflection::CVariable* field, const UnkReflTypedPtr* obj);
+bool fn_71000e74bc(UnkReflField* field);
 int fn_7100fbf2c0(lua_State* L) __attribute__((visibility("hidden")));
 
 // The names of the methods every collection has.
@@ -218,8 +216,9 @@ int fn_7100fbd670(lua_State* L, UnkTypedPair_ovb0016* value, CStrId* name) {
         target.type = fn_710009dcd8(type, obj);
         target.ptr = obj;
         if (base::reflection::CVariable* field = FieldOrNull(cls, name->data->Key())) {
-            if (fn_71000e74bc(field)) {
-                UnkReflTypedPtr member = GetReflectedFieldTypedPtr(field, &target);
+            UnkReflField* member_field = reinterpret_cast<UnkReflField*>(field);
+            if (fn_71000e74bc(member_field)) {
+                UnkReflTypedPtr member = GetReflectedFieldTypedPtr(member_field, &target);
                 if (member.type && member.ptr) {
                     void* object = member.ptr;
                     UnkTypedPair_ovb0016 pair = {fn_710009dcd8(member.type, object), object};

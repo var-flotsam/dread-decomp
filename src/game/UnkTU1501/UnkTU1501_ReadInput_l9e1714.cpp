@@ -48,10 +48,10 @@ struct UnkStick_l9e1714 {
 };
 
 bool fn_71010dae64(void* movement);                                 // Whether a direction is forced on it.
-const UnkStickDir_l9e1714* fn_710006c578(void* forced);             // The forced direction.
+u64 fn_710006c578(char* p0);
 bool fn_71008723fc(void* input, u32 button);                        // Whether a button is held.
 bool fn_7100345180(void* gun, f32* high, f32* low);                 // The aim's own limits, when it has any.
-bool fn_71009e0db0(void* movement);
+u32 fn_71009e0db0(char* p0);
 void fn_71009eae2c(UnkMovement_l9eae2c* self);
 void fn_7100989ef0(UnkAirState_l989278* self, bool flag);
 UnkAbility* fn_7100df56c0(UnkPlayer* self);
@@ -273,7 +273,7 @@ static inline bool IsHeldBack(const UnkMovement_l9e1714* self) {
 static inline void SetMove(UnkMovement_l9e1714* self, const Vector3& wanted, const Vector3& facing, f32 speed) {
     if (fn_710024fbc8(self)) {
         self->wanted = wanted;
-        if (!fn_71009e0db0(self))
+        if (!(fn_71009e0db0(reinterpret_cast<char*>(self)) & 1))
             self->facing = facing;
         self->speed = speed;
     }
@@ -330,7 +330,7 @@ void fn_71009e1714(UnkMovement_l9e1714* self, f32 dt) {
 
     UnkSlideInput_l9e1714& slide = self->slide;
     if (fn_71010dae64(self)) {
-        stick = *fn_710006c578(self->forced);
+        stick = *reinterpret_cast<const UnkStickDir_l9e1714*>(fn_710006c578(reinterpret_cast<char*>(self->forced)));
         stick_length = stick.Length();
     }
 

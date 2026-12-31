@@ -55,7 +55,8 @@ static inline s64 DivideByMillion(s64 x) {
 }
 
 // CLEANUP(steering): integer address for jobIds: the original keeps the array's address in a register of its own
-void fn_710002d0d8(UnkJobWorker* self) {
+void fn_710002d0d8(void* argument) {
+    UnkJobWorker* self = static_cast<UnkJobWorker*>(argument);
     nn::os::WaitEvent(&self->startEvent);
     while (self->running) {
         nn::os::Tick start = nn::os::GetSystemTick();

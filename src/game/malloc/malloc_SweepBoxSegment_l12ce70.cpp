@@ -17,7 +17,7 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 // The outline of a box of `size` swept from `a` to `b`: up to six corners, written to `out`.
-void fn_710012d4f0(const CVector2D* size, const CVector2D* a, const CVector2D* b, CVector2D* out, s32* count);
+void fn_710012d4f0(const CVector2D* size, const CVector2D* a, const CVector2D* b, CVector2D* out, u32* count);
 
 static const f32 kSlop = 1.1920929e-05f;  // 100 float epsilons
 
@@ -128,7 +128,7 @@ bool fn_710012ce70(const UnkBox2D* box, const UnkVec2Result& step, const UnkSegm
     const f32 height = box->y1 - box->y0;
     const CVector2D size{width, height};
     CVector2D corners[6] = {};
-    s32 count = 0;
+    u32 count = 0;
     fn_710012d4f0(&size, &seg->start, &seg->end, corners, &count);
 
     const CVector2D center = CVector2D{box->x0 + box->x1, box->y0 + box->y1} * 0.5f;
@@ -138,11 +138,11 @@ bool fn_710012ce70(const UnkBox2D* box, const UnkVec2Result& step, const UnkSegm
     sweep.end = moved;
     sweep.delta = moved - center;
     UnkContact2D hit = {};
-    if (count <= 0)
+    if (static_cast<s32>(count) <= 0)
         return false;
     {
         CVector2D facing;
-        if (!SweepOutline(&sweep, corners, static_cast<u32>(count), &hit))
+        if (!SweepOutline(&sweep, corners, count, &hit))
             return false;
         // Only the segment's front stops the box.
         const UnkVec2Result normal = fn_7100125e78(seg);
