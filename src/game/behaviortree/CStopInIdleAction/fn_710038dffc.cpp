@@ -50,7 +50,7 @@ struct UnkStopInIdleAction_l38dffc {
     void* navigation;  // 0x30
     bool hit;          // 0x38
     bool field_0x39;
-    bool turning;  // 0x3a
+    bool turning;    // 0x3a
     bool play_anim;  // 0x3b
     f32 duration;    // 0x3c
     f32 elapsed;     // 0x40
@@ -63,52 +63,61 @@ struct UnkStopInIdleAction_l38dffc {
 struct UnkStringEqualsCondition_A2_b72;
 struct UnkInlineString_A2_b72;
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// The owner's components the action asks whether it is still busy.
+struct UnkIdleOwner_l38dffc {
+    u8 pad_0x0[0x218];
+    void* movement;                    // 0x218
+    UnkAnimationComponent* animation;  // 0x220
+};
+
 u32 fn_710038dffc(UnkStopInIdleAction_l38dffc* self, f32 dt) {
     if (self->turning || self->hit) {
         if (self->field_0x39) {
-            UnkIdleParams_l38dffc params;
             void* movement = self->owner->field_0x218;
-            if (!movement || fn_71010cc3a4(movement) == 4)
-                return 2;
-            self->hit = false;
-            self->field_0x39 = false;
+            if (movement && fn_71010cc3a4(movement) != 4) {
+                self->field_0x39 = false;
+                self->hit = false;
 
-            params.field_0x1c = false;
-            params.vtable = g_unk_7101a25b10 + 2;
-            params.field_0x8 = {};
-            params.field_0x14 = 0;
-            params.field_0x30 = false;
-            params.field_0x20 = nullptr;
-            params.field_0x28 = nullptr;
-            params.field_0x38 = true;
-            params.field_0x39 = true;
-            params.field_0x3a = true;
-            params.field_0x3b = true;
-            params.field_0x3d = false;
-            params.kind = 5;
-            fn_71006f4b0c(self->navigation, &params, 1);
+                UnkIdleParams_l38dffc params;
+                params.field_0x1c = false;
+                params.field_0x8 = {};
+                params.field_0x14 = 0;
+                params.field_0x30 = false;
+                params.field_0x20 = nullptr;
+                params.field_0x28 = nullptr;
+                params.vtable = g_unk_7101a25b10 + 2;
+                params.field_0x38 = true;
+                params.field_0x39 = true;
+                params.field_0x3a = true;
+                params.field_0x3b = true;
+                params.field_0x3d = false;
+                params.kind = 5;
+                fn_71006f4b0c(self->navigation, &params, 1);
 
-            UnkAnimNameText name(&self->anim);
-            if (self->anim_property.data != &g_string_pool->empty)
-                CBehavior_ReadStringProperty(reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self), &self->anim_property,
-                              reinterpret_cast<UnkInlineString_A2_b72*>(&name));
-            const char* str = name.Str()->data;
-            if (str && *str && self->owner) {
-                if (UnkAnimationComponent* target = static_cast<UnkAnimationComponent*>(self->owner->field_0x220)) {
-                    base::reflection::UnkReflTypeIdArg mode;
-                    mode.id = 1;
-                    u64 key = name.Str()->key;
-                    base::reflection::UnkReflTypeIdArg mask;
-                    mask.id = base::global::timeline::AllLayers().bits;
-                    CAnimationComponent_SendActionToTrack(target, key, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start,
-                                  &mask);
+                UnkAnimNameText name(&self->anim);
+                if (self->anim_property.data != &g_string_pool->empty)
+                    CBehavior_ReadStringProperty(reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self),
+                                                 &self->anim_property,
+                                                 reinterpret_cast<UnkInlineString_A2_b72*>(&name));
+                const char* str = name.Str()->data;
+                if (str && *str && self->owner) {
+                    if (UnkAnimationComponent* target = static_cast<UnkAnimationComponent*>(self->owner->field_0x220)) {
+                        base::reflection::UnkReflTypeIdArg mode;
+                        mode.id = 1;
+                        u64 key = name.Str()->key;
+                        base::reflection::UnkReflTypeIdArg mask;
+                        mask.id = base::global::timeline::AllLayers().bits;
+                        CAnimationComponent_SendActionToTrack(target, key, 0xf4061ff25a2163d6, &mode,
+                                                              &g_action_blend_time_default, &g_anim_time_ref_start,
+                                                              &mask);
+                    }
                 }
             }
             return 2;
         }
-        UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
-        void* movement = self->owner->field_0x218;
+        UnkIdleOwner_l38dffc* owner = reinterpret_cast<UnkIdleOwner_l38dffc*>(self->owner);
+        UnkAnimationComponent* animation = owner->animation;
+        void* movement = owner->movement;
         if (movement && fn_71010cc3a4(movement) == 4)
             return 2;
         if (animation && fn_710117b348(animation, fn_7100d2b3a8()))
@@ -120,7 +129,7 @@ u32 fn_710038dffc(UnkStopInIdleAction_l38dffc* self, f32 dt) {
         UnkAnimNameText name(&self->anim);
         if (self->anim_property.data != &g_string_pool->empty)
             CBehavior_ReadStringProperty(reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self), &self->anim_property,
-                          reinterpret_cast<UnkInlineString_A2_b72*>(&name));
+                                         reinterpret_cast<UnkInlineString_A2_b72*>(&name));
         u32 status = 5;
         if (self->owner) {
             if (UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220)) {

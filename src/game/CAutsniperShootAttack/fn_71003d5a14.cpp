@@ -20,17 +20,9 @@ struct UnkSelf_71003d5a14 {
     UnkVec3_71003d5a14 field_0x7c;
 };
 
-// NON_MATCHING(minor): the state range test is `cmp #3; b.hs` in the original, `cmp #2; b.hi` here.
-void fn_71003d5a14(UnkSelf_71003d5a14* self, bool force) {
+// Takes the pending mode and acts on it.
+static inline void ApplyMode(UnkSelf_71003d5a14* self) {
     UnkVec3_71003d5a14 v;
-    switch (self->state) {
-    case 4:
-    case 5:
-    case 6:
-        if (!force)
-            return;
-        break;
-    }
     u32 mode = self->mode;
     if (!mode)
         return;
@@ -43,4 +35,11 @@ void fn_71003d5a14(UnkSelf_71003d5a14* self, bool force) {
     v.y = self->field_0x7c.y;
     v.z = self->field_0x7c.z;
     fn_71003d5450(self, &v, 0);
+}
+
+void fn_71003d5a14(UnkSelf_71003d5a14* self, bool force) {
+    if (self->state < 4 || self->state > 6)
+        ApplyMode(self);
+    else if (force)
+        ApplyMode(self);
 }

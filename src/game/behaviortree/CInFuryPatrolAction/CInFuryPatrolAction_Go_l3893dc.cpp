@@ -233,6 +233,7 @@ bool fn_71003893dc(UnkPatrolAction_ovb0124* action, s32* state) {
     UnkPatrolPath_l3893dc* path = self->actor->Path();
     UnkPatrolAIDef_l3893dc* definition = DefinitionOf_l3893dc(self->ai);
     u32 flags = 1;
+    bool sent = false;
     if (path) {
         if (IsNull_l3893dc(self->ai) || IsNull_l3893dc(definition) || IsNull_l3893dc(self->navigation))
             return false;
@@ -240,12 +241,13 @@ bool fn_71003893dc(UnkPatrolAction_ovb0124* action, s32* state) {
         if (definition->end_mode == 2 && at_end) {
             UnkSideParams_l3893dc params;
             UnkPatrolPath_l3893dc* current = self->actor->Path();
-            if (!current)
-                return false;
-            params.side.Set(current->side);
-            params.field_0x18.Set(1.0f);
-            fn_71006f4b0c(self->navigation, &params, 1);
-            self->ai->field_0x13d2 = false;
+            if (current) {
+                params.side.Set(current->side);
+                params.field_0x18.Set(1.0f);
+                fn_71006f4b0c(self->navigation, &params, 1);
+                self->ai->field_0x13d2 = false;
+                sent = true;
+            }
         } else {
             if (self->ai->mode == self->ai->SettledMode())
                 return false;
@@ -271,6 +273,7 @@ bool fn_71003893dc(UnkPatrolAction_ovb0124* action, s32* state) {
             }
             fn_71006f4b0c(self->navigation, &params, 1);
             self->ai->field_0x13d2 = flags == 1;
+            sent = true;
         }
     } else {
         bool found = PickPoint_l3893dc(self->ai, *state, flags, self->point, 0.0f);
@@ -291,6 +294,7 @@ bool fn_71003893dc(UnkPatrolAction_ovb0124* action, s32* state) {
             params.field_0x18.Set(1.0f);
             fn_71006f4b0c(self->navigation, &params, 1);
             self->ai->field_0x13d2 = false;
+            sent = true;
         } else {
             UnkGotoParams_l3893dc params;
             params.SetOnEnd(self->on_end);
@@ -308,9 +312,12 @@ bool fn_71003893dc(UnkPatrolAction_ovb0124* action, s32* state) {
             }
             fn_71006f4b0c(self->navigation, &params, 1);
             self->ai->field_0x13d2 = flags == 1;
+            sent = true;
         }
     }
-    self->going = true;
-    self->state = 2;
-    return true;
+    if (sent) {
+        self->going = true;
+        self->state = 2;
+    }
+    return sent;
 }

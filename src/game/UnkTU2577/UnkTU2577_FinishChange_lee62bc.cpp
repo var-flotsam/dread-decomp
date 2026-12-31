@@ -1,4 +1,4 @@
-// CSubAreaManager's unit (tools/tu_map.py unit 2577): finishes a change of sub-area. In state 3 it first shows
+// CSubAreaManager's unit (tools/tu_map.py unit 2577): finishes a change of sub-area. In mode 3 (+0x108) it first shows
 // the new sub-area, hands it to the camera and the environment and tells everyone; then it hides the previous
 // one, restores the faded render items and runs the listeners.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

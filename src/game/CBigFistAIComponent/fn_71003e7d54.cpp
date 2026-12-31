@@ -16,7 +16,7 @@ using base::math::CVector2D;
 struct UnkVec2;
 struct UnkVec3_71003e6530;
 struct UnkPointSet_b61;
-void* fn_71003e6530(void* owner, const UnkVec2* origin, const UnkVec2* dir, void* sink, f32 radius, f32 limit);
+void* fn_71003e6530(void* owner, const UnkVec2* origin, f32 radius, f32 limit, const UnkVec2* dir, void* sink);
 
 static_assert(sizeof(UnkTileOutline) == 0x48, "UnkTileOutline placeholder layout");
 
@@ -124,15 +124,15 @@ bool fn_71003e7d54(UnkBigFistComponent_l3e7d54* self, UnkBigFistShape_l3e7d54* s
     UnkTileOutline arc;
     UnkTilePoint point;
     point = {0.0f, 1.5707964f, 0.0f};
-    fn_71003e6530(self, reinterpret_cast<const UnkVec2*>(&right), reinterpret_cast<const UnkVec2*>(&point), &arc,
-                  540.0f, right_limit);
+    fn_71003e6530(self, reinterpret_cast<const UnkVec2*>(&right), 540.0f, right_limit,
+                  reinterpret_cast<const UnkVec2*>(&point), &arc);
     for (s32 i = 0; i < (s32)arc.points.count; ++i)
         AddArcPoint(&outline, &arc, &point, i);
 
     ResetArc(&arc);
     point = {0.0f, -1.5707964f, 0.0f};
-    fn_71003e6530(self, reinterpret_cast<const UnkVec2*>(&left), reinterpret_cast<const UnkVec2*>(&point), &arc,
-                  540.0f, left_limit);
+    fn_71003e6530(self, reinterpret_cast<const UnkVec2*>(&left), 540.0f, left_limit,
+                  reinterpret_cast<const UnkVec2*>(&point), &arc);
     for (s32 i = arc.points.count; i > 0;) {
         --i;
         AddArcPoint(&outline, &arc, &point, i);

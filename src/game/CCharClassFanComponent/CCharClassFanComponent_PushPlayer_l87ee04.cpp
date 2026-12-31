@@ -45,37 +45,18 @@ struct UnkSoundProofTrigger_la2ffcc;
 void fn_7100a47124(UnkSoundProofTrigger_la2ffcc* self);
 void fn_7100f0e478(void* target, f32 strength);
 
-static inline f32 Min1_l87ee04(f32 v) {
-    return !(v >= 1.0f) ? v : 1.0f;
+static inline f32 Clamp_l87ee04(f32 v, f32 lo, f32 hi) {
+    if (v <= lo)
+        return lo;
+    if (v >= hi)
+        return hi;
+    return v;
 }
 
-inline CVector3D Position_l87ee04(const UnkActor* actor) {
-    return CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
-}
-
-inline CVector3D Position_l87ee04(const UnkFanPlayer_l87ee04* player) {
-    return CVector3D{player->x, player->y, player->z};
-}
-
-// The part of `v` that lies along `axis`.
-inline CVector3D Along_l87ee04(const CVector3D& v, const CVector3D& axis) {
-    return axis * (Dot(v, axis) / LengthSq(axis));
-}
-
-// Goes from `from` to `to` as `t` goes from 0 to 1.
-inline f32 Ramp_l87ee04(f32 t, f32 from, f32 to) {
-    f32 value = (1.0f - Min1_l87ee04(t)) * (from - to) + to;
-    if (t <= 0.0f)
-        value = from;
-    return value;
-}
-
-// Goes from 1 to 0 as `t` goes from 0 to 1.
-inline f32 Rest_l87ee04(f32 t) {
-    f32 value = 1.0f - Min1_l87ee04(t);
-    if (t <= 0.0f)
-        value = 1.0f;
-    return value;
+// Goes from `at_lo` to `at_hi` as `v` goes from `lo` to `hi`.
+static inline f32 Fade_l87ee04(f32 v, f32 lo, f32 hi, f32 at_lo, f32 at_hi) {
+    f32 t = Clamp_l87ee04((v - lo) / (hi - lo), 0.0f, 1.0f);
+    return (1.0f - t) * (at_lo - at_hi) + at_hi;
 }
 
 inline s32 Sign_l87ee04(f32 v) {
@@ -92,22 +73,23 @@ void fn_710087ee04(UnkFanComponent_l87ee04* self) {
         return;
     }
 
-    const CVector3D position = Position_l87ee04(player);
-    const CVector3D centre = Position_l87ee04(self->owner);
-    const f32 outer_radius = self->outer_radius;
-    const f32 outer_sq = outer_radius * outer_radius;
+    const CVector3D position = {player->x, player->y, player->z};
+    const CVector3D centre = {self->owner->field_0x44, self->owner->field_0x54, self->owner->field_0x64};
     const CVector3D& axis = self->axis;
     const CVector3D diff = position - centre;
     const CVector3D along = axis * (Dot(diff, axis) / LengthSq(axis));
-    const f32 max_sq = self->max_distance * self->max_distance;
-    const f32 inner_sq = self->inner_radius * self->inner_radius;
-    const f32 beyond = LengthSq(along) - inner_sq;
-    const f32 width = outer_sq - inner_sq;
-    const f32 near_speed = Ramp_l87ee04(LengthSq(along) / max_sq, 2100.0f, 1400.0f);
+    const f32 outer = self->outer_radius;
+    const f32 outer_sq = outer * outer;
+    const f32 inner = self->inner_radius;
+    const f32 inner_sq = inner * inner;
+    const f32 max = self->max_distance;
+    const f32 max_sq = max * max;
+    const f32 along_sq = LengthSq(along);
+    const f32 beyond = along_sq - inner_sq;
+    const f32 far = Clamp_l87ee04(beyond / (outer_sq - inner_sq), 0.0f, 1.0f);
+    const f32 near_speed = Fade_l87ee04(along_sq, 0.0f, max_sq, 2100.0f, 1400.0f);
     const f32 base = player->field_0x210 ? 840.0f : 1400.0f;
-    const f32 far = beyond / width;
-    const f32 rest = Rest_l87ee04(far);
-    const f32 far_speed = base * rest;
-    const f32 speed = LengthSq(along) <= max_sq ? near_speed : far_speed;
+    const f32 far_speed = base * (1.0f - far);
+    const f32 speed = along_sq <= max_sq ? near_speed : far_speed;
     fn_7100f0e478(g_unk_7101d47310->field_0x38, speed * Sign_l87ee04(self->axis.x));
 }

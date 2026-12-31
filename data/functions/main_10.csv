@@ -4356,7 +4356,7 @@ address,size,name,name_source,subsystem,status
 0x71010d8854,1820,fn_71010d8854,unknown,game/player?,U
 0x71010d8f70,92,fn_71010d8f70,unknown,game/player?,O
 0x71010d8fcc,140,fn_71010d8fcc,unknown,game/player?,O
-0x71010d9058,1180,fn_71010d9058,unknown,game/player?,U
+0x71010d9058,1180,fn_71010d9058,unknown,game/player?,O
 0x71010d94f4,120,fn_71010d94f4,unknown,game/player?,O
 0x71010d956c,204,fn_71010d956c,unknown,game/player?,O
 0x71010d9638,316,fn_71010d9638,unknown,game/player?,O

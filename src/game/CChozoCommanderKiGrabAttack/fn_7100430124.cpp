@@ -1,113 +1,106 @@
 // A constructor in CChozoCommanderKiGrabAttack's unit (652) for a sibling attack class: the base
-// attack's constructor, the two listeners, the property list, the timing fields, the seven property
-// entries (numbered 1 to 7) and two zeroed arrays of 2D vectors.
+// attack's constructor, the two listeners, the state machine, the timing fields, the seven states
+// (numbered 1 to 7) and two zeroed arrays of 2D vectors.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
-#include "base/math/CVector.h"
-#include "base/reflection/CTypedValue.h"
+#include <new>
+
+#include "base/UnkStateMachineFields.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CChozoCommanderKiGrabAttack.h"
-#include "game/UnkListener_7101a22d48.h"
 #include "types.h"
 
-extern void* g_unk_7101a35c40[];  // the entries' vtable
+extern void* g_unk_7101a35c40[];  // the states' vtable
 
 void fn_7100426700(void* self);  // the base attack's constructor
 
-static inline void Init(UnkListener_7101a22d48& listener) {
-    listener.field_0x10 = 0;
-    listener.field_0x18 = 0;
-    listener.vtable = g_unk_7101a22d48 + 2;
-    listener.field_0x8 = 0;
-}
-
-struct UnkKiGrabEntry_l430124 {
+struct UnkKiGrabListener_l430124 {
     void** vtable;
-    u64 field_0x8;
-    u32 index;
-    u32 pad_0x14;
-    base::reflection::CTypedValue value;
-    u64 block[8];
+    void* field_0x8;
+    void* field_0x10;
+    void* owner;
 
-    void Init(u32 i) {
-        field_0x8 = 0;
-        index = i;
-        value.data = nullptr;
-        value.type = nullptr;
-        value.alloc_flags = 2;
-        value.by_reference = 1;
-        vtable = g_unk_7101a35c40 + 2;
-        for (int k = 0; k < 8; k++)
-            block[k] = 0;
-    }
+    UnkKiGrabListener_l430124()
+        : vtable(g_unk_7101a22d48 + 2), field_0x8(nullptr), field_0x10(nullptr), owner(nullptr) {}
 };
 
-// The property list; its limit sits at its end.
-struct UnkKiGrabList_l430124 {
-    void** vtable;
-    u64 field_0x8;
-    u64 field_0x10;
-    u64 field_0x18;
-    u32 count;
-    u8 pad_0x24[0x80];
-    u32 limit;  // 0xa4
+struct UnkKiGrabPoint_l430124 {
+    f32 x;
+    f32 y;
 
-    void Init() {
-        vtable = g_unk_7101a35cf0 + 2;
-        field_0x8 = 0;
-        field_0x10 = 0;
-        field_0x18 = 0;
-        count = 0;
-        limit = 0x7fffffff;
-    }
+    UnkKiGrabPoint_l430124() : x(0.0f), y(0.0f) {}
+};
+
+struct UnkKiGrabPoints_l430124 {
+    u16 field_0x0;
+    UnkKiGrabPoint_l430124 points[12];  // 0x4
+    u32 point_count;                    // 0x64
+    f32 scale;                          // 0x68
+    UnkKiGrabPoint_l430124 extra[3];    // 0x6c
+    u32 extra_count;                    // 0x84
+
+    UnkKiGrabPoints_l430124() : field_0x0(0), point_count(0), scale(1.0f), extra_count(0) {}
 };
 
 struct UnkKiGrab_l430124 {
     void** vtable;
     u8 pad_0x8[0x40];
-    UnkListener_7101a22d48 listener_a;  // 0x48
-    UnkListener_7101a22d48 listener_b;  // 0x68
-    UnkKiGrabList_l430124 list;         // 0x88
-    u16 field_0x130;
-    u8 pad_0x132[0xe];
+    UnkKiGrabListener_l430124 listener_a;  // 0x48
+    UnkKiGrabListener_l430124 listener_b;  // 0x68
+    UnkStateMachineFields machine;         // 0x88
+    u8 pad_0x138[0x8];
     f32 field_0x140;
     f32 field_0x144;
     f32 field_0x148;
     f32 field_0x14c;
-    UnkKiGrabEntry_l430124 entries[7];  // 0x150
-    u16 field_0x460;
-    u8 pad_0x462[2];
-    base::math::CVector2D points[12];  // 0x464
-    u32 point_count;                   // 0x4c4
-    f32 scale;                         // 0x4c8
-    base::math::CVector2D extra[3];    // 0x4cc
-    u32 extra_count;                   // 0x4e4
+    UnkCallbackStateFields states[7];  // 0x150
+    UnkKiGrabPoints_l430124 tail;      // 0x460
 };
-static_assert(__builtin_offsetof(UnkKiGrab_l430124, field_0x130) == 0x130, "layout");
-static_assert(__builtin_offsetof(UnkKiGrab_l430124, entries) == 0x150, "layout");
-static_assert(__builtin_offsetof(UnkKiGrab_l430124, field_0x460) == 0x460, "layout");
-static_assert(__builtin_offsetof(UnkKiGrab_l430124, scale) == 0x4c8, "layout");
+static_assert(__builtin_offsetof(UnkKiGrab_l430124, field_0x140) == 0x140, "layout");
+static_assert(__builtin_offsetof(UnkKiGrab_l430124, states) == 0x150, "layout");
+static_assert(__builtin_offsetof(UnkKiGrab_l430124, tail) == 0x460, "layout");
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+static inline void InitState(UnkCallbackStateFields* state, u32 id) {
+    state->owner = nullptr;
+    state->id = id;
+    state->field_0x18 = 0;
+    state->field_0x20 = 0;
+    state->field_0x28 = 2;
+    state->field_0x2c = 1;
+    state->vtable = g_unk_7101a35c40 + 2;
+    state->field_0x30 = {nullptr, nullptr};
+    state->field_0x40 = {nullptr, nullptr};
+    state->field_0x50 = {nullptr, nullptr};
+    state->field_0x60 = 0;
+    state->field_0x68 = 0;
+}
+
 void fn_7100430124(UnkKiGrab_l430124* self) {
     fn_7100426700(self);
     self->vtable = g_unk_7101a35b28 + 2;
-    Init(self->listener_a);
-    Init(self->listener_b);
-    self->list.Init();
-    self->field_0x130 = 0;
+    new (&self->listener_a) UnkKiGrabListener_l430124();
+    new (&self->listener_b) UnkKiGrabListener_l430124();
+
+    UnkStateMachineFields& machine = self->machine;
+    machine.vtable = g_unk_7101a35cf0 + 2;
+    machine.field_0x8 = nullptr;
+    machine.field_0x10 = nullptr;
+    machine.field_0x18 = nullptr;
+    machine.field_0x20 = 0;
+    machine.field_0xa4 = 0x7fffffff;
+    machine.field_0xa8 = false;
+    machine.field_0xa9 = false;
+
     self->field_0x140 = 0.0f;
     self->field_0x144 = -1.0f;
     self->field_0x148 = -1.0f;
     self->field_0x14c = -1.0f;
-    for (int i = 0; i < 7; i++)
-        self->entries[i].Init(i + 1);
-    self->field_0x460 = 0;
-    const base::math::CVector2D zero = {0.0f, 0.0f};
-    for (int i = 0; i < 12; i++)
-        self->points[i] = zero;
-    self->point_count = 0;
-    self->scale = 1.0f;
-    for (int i = 0; i < 3; i++)
-        self->extra[i] = zero;
-    self->extra_count = 0;
+
+    InitState(&self->states[0], 1);
+    InitState(&self->states[1], 2);
+    InitState(&self->states[2], 3);
+    InitState(&self->states[3], 4);
+    InitState(&self->states[4], 5);
+    InitState(&self->states[5], 6);
+    InitState(&self->states[6], 7);
+    new (&self->tail) UnkKiGrabPoints_l430124();
 }

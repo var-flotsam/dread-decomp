@@ -57,7 +57,7 @@ struct UnkPatrolAction_ovb0124 {
 };
 static_assert(__builtin_offsetof(UnkPatrolAction_ovb0124, field_0xa9) == 0xa9, "layout");
 
-void fn_71003893dc(UnkPatrolAction_ovb0124* self, s32* state);
+bool fn_71003893dc(UnkPatrolAction_ovb0124* self, s32* state);
 
 void CInFuryPatrolAction_ClearFlagsAndReleaseListener(UnkPatrolAction_ovb0124* self) {
     fn_7100394bd4(self);

@@ -73,22 +73,17 @@ struct UnkBeamCollider_l819e90 : ReflectedObject {
     UnkBeamShape_l819e90* shape;  // 0x158
 };
 
+// The shape hit, which leads to its component.
 struct UnkBeamHitLink_l819e90 {
     u8 pad_0x0[0x10];
     UnkBeamCollider_l819e90* object;  // 0x10
-};
-
-struct UnkBeamHitShape_l819e90 {
-    u8 pad_0x0[0x158];
+    u8 pad_0x18[0x140];
     UnkBeamShape_l819e90* shape;  // 0x158
 };
 
-// What a hit's first reference counts: a handle on the shape hit, which leads to its component.
+// What a hit's first reference counts: a handle on the shape hit.
 struct UnkBeamHitObject_l819e90 : base::RefCounted {
-    union {
-        UnkBeamHitLink_l819e90* link;    // 0x10
-        UnkBeamHitShape_l819e90* shape;  // 0x10
-    };
+    UnkBeamHitLink_l819e90* link;  // 0x10
 };
 
 // A reference to a counted object, released when the count drops to zero; assigned out of line.
@@ -333,14 +328,11 @@ bool Accepts(UnkBeam_l819e90* self, const UnkBeamHit_l819e90& hit) {
 
 }  // namespace
 
-static inline bool IsCloseBehind_l819e90(const UnkBeamHit_l819e90& hit, const UnkBeamHit_l819e90& best, f32 first, f32 length) {
-    return 40.0f / length + first + best.fraction >= hit.fraction;
-}
-
 static inline Vector3 Position_7100819e90(const UnkActor* actor) {
     return Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
+// CLEANUP(steering): barrier: keeps gives_way in its register where a handled hit shows it false
 void fn_7100819e90(UnkGrappleBeam_l8199a0* beam, const Vector3* __attribute__((noescape)) end,
                    const Vector3* __attribute__((noescape)) origin, bool flag, f32 sx, f32 sy, f32 sz) {
     UnkBeam_l819e90* self = reinterpret_cast<UnkBeam_l819e90*>(beam);
@@ -361,10 +353,11 @@ void fn_7100819e90(UnkGrappleBeam_l8199a0* beam, const Vector3* __attribute__((n
         bool found = false;       // best is a hit
         bool found_point = false;  // on a grapple point
         bool through = true;
-        for (UnkBeamHit_l819e90* it = query.hits.items(); through && it != query.hits.items() + query.hits.count; ++it) {
+        for (UnkBeamHit_l819e90* it = query.hits.items();
+             through && it != query.hits.items() + query.hits.count; ++it) {
             through = false;
             UnkBeamHit_l819e90 hit(*it);
-            if (hit.object.ptr->shape->shape->vf_0x18() == 16)
+            if (hit.object.ptr->link->shape->vf_0x18() == 16)
                 hit.point.z = end->z;
             UnkGrappleTarget_l81bb50 target = fn_710081bb50(reinterpret_cast<UnkTargetHit_l81bb50*>(&hit));
             const u32 kind = reinterpret_cast<const UnkBeamStruck_l819e90&>(target).kind;
@@ -391,6 +384,8 @@ void fn_7100819e90(UnkGrappleBeam_l8199a0* beam, const Vector3* __attribute__((n
                             best = hit;
                             found = true;
                         }
+                        // Keeps the end of these arms a block of its own until the flags are worked out.
+                        asm("" : "+r"(beam));
                     }
                 }
             }
