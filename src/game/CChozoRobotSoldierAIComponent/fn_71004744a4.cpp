@@ -15,8 +15,12 @@ struct UnkEntity_4744a4 {
 
 extern char g_unk_71726cca00[] __attribute__((visibility("hidden")));
 
-// NON_MATCHING(minor): the height band test (+-10) is a conditional-compare chain with its two operands
-// swapped, and the two constants are materialised in the other order
+static inline bool IsNear_l4744a4(f32 value, f32 target, f32 tolerance) {
+    const f32 low = target - tolerance;
+    const f32 high = target + tolerance;
+    return (value <= high) & (value >= low);
+}
+
 bool fn_71004744a4(UnkEntity_4744a4* self) {
     UnkActor* target = fn_7100d7c990(self->field_0x30);
     if (!target)
@@ -28,11 +32,8 @@ bool fn_71004744a4(UnkEntity_4744a4* self) {
         if (other == self)
             continue;
         UnkActor* me = self->field_0x30;
-        f32 my_y = me->field_0x54;
-        f32 other_y = other->field_0x30->field_0x54;
-        f32 lo = my_y + -10.0f;
-        f32 hi = my_y + 10.0f;
-        if (!(lo <= other_y) || !(hi >= other_y))
+        const f32 my_y = me->field_0x54;
+        if (!IsNear_l4744a4(other->field_0x30->field_0x54, my_y, 10.0f))
             continue;
         f32 other_x = other->field_0x30->field_0x44;
         f32 my_x = me->field_0x44;

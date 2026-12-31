@@ -1028,10 +1028,6 @@ void fn_7101234470(void* effect, u32 value);
 void fn_710120a0ac(void* player, u32 count);
 void fn_7101214bd0(void* self, u32 mode, u32 x2);
 
-// The unit's static data (g_unk_7108b6abc8), under its complete type.
-extern UnkAtkStatics_7108b6abc8 g_sound_statics_l0f7800 asm("g_unk_7108b6abc8")
-    __attribute__((visibility("hidden")));
-
 // The engine's callbacks (game code) and the sound archive's path.
 void fn_71000f6770();
 void fn_71000f6880();
@@ -1113,7 +1109,7 @@ bool fn_71000f7800(UnkSoundSystemMembers* self) {
         auto* archive = reinterpret_cast<UnkUnit2771Obj*>(g_unk_7108b6bd10);
         if (!fn_7101204810(archive, g_unk_7101a1bb18))
             goto fail;
-        auto* block = &g_sound_statics_l0f7800;
+        auto* block = reinterpret_cast<UnkAtkStatics_7108b6abc8*>(g_unk_7108b6abc8);
         u32 archive_size = fn_710120fa40(archive->field_0x2a0);
         void* buffer = fn_71000813e4(&g_unk_7108b69000, archive_size, 0x1000, 0xb);
         self->field_0x58 = buffer;

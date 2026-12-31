@@ -12,8 +12,6 @@ using base::global::StrIdBase;
 
 extern CStrId g_unk_71726f8de8 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71726f8df0 __attribute__((visibility("hidden")));
-extern CStrId g_unk_71726f8df8 __attribute__((visibility("hidden")));
-extern CStrId g_unk_71726f8e00 __attribute__((visibility("hidden")));
 extern CStrId g_unk_71726f8e18 __attribute__((visibility("hidden")));
 
 struct UnkObsydomithonAttack_l6299e4 {
@@ -27,7 +25,6 @@ static inline UnkActor* Actor(UnkActor* owner) {
     return owner;
 }
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 const StrIdBase* fn_71006299e4(UnkObsydomithonAttack_l6299e4* self) {
     if (!self->owner->field_0x220 || !fn_7100d7c990(Actor(self->owner)) || !self->owner->field_0x1f0)
         return &g_empty_str_id;
@@ -36,15 +33,20 @@ const StrIdBase* fn_71006299e4(UnkObsydomithonAttack_l6299e4* self) {
     bool first =
         fn_710117ae38(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), 0x6596032ae6e891b5, false) ||
         fn_710117ae38(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), 0xdeb7707676ca4f15, false);
-    const StrIdBase* id = &g_empty_str_id;
-    if (fn_710117ae38(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), g_unk_71726f8de8.data->Key(),
+    // Three ids in a row.
+    const CStrId* ids = &g_unk_71726f8df0;
+    bool other =
+        fn_710117ae38(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), g_unk_71726f8de8.data->Key(),
                       false) ||
         fn_710117ae38(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), g_unk_71726f8e18.data->Key(),
-                      false))
-        id = &g_unk_71726f8df8;
+                      false);
+    bool no_stage = self->stage == 0;
+    const StrIdBase* id = &g_empty_str_id;
+    if (other)
+        id = ids + 1;
     if (first)
-        id = &g_unk_71726f8df0;
-    if (self->stage != 0)
-        id = &g_unk_71726f8e00;
+        id = ids;
+    if (!no_stage)
+        id = ids + 2;
     return id;
 }
