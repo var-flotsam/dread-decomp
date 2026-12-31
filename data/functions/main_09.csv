@@ -4802,7 +4802,7 @@ address,size,name,name_source,subsystem,status
 0x71009ffae4,388,CShotVariableSpeedLaunchConfig::refl_InitClass,reflection,game,O
 0x71009ffc68,4,fn_71009ffc68,unknown,game?,O
 0x71009ffc6c,36,fn_71009ffc6c,unknown,game?,O
-0x71009ffc90,428,fn_71009ffc90,unknown,game?,U
+0x71009ffc90,428,fn_71009ffc90,unknown,game?,O
 0x71009ffe3c,28,CShotVariableSpeedLaunchConfig::refl_GetDynamicClass,reflection,game,O
 0x71009ffe58,12,CShotVariableSpeedLaunchConfig::refl_Equals,reflection,game,O
 0x71009ffe64,8,CShotVariableSpeedLaunchConfig::refl_Hash,reflection,game,O
