@@ -27,15 +27,22 @@ struct UnkActor_l5a3b98 {
     UnkCollisionContainer* collision;  // 0x2a0
 };
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+static inline bool IsHitPart(const CStrId& id) {
+    for (u32 i = 0; i < 3; ++i) {
+        if (id == g_unk_71726e8618[i])
+            return true;
+    }
+    return false;
+}
+
 u32 fn_71005a3b98(void* self, UnkActor_l5a3b98* actor, void* arg, UnkHitInfo_l5a3b98* info) {
     UnkHitObject_l5a3b98* object = info ? info->object : nullptr;
     const CStrId* collisionId = &g_empty_str_id;
-    if (object && actor->collision)
+    if (actor->collision && object)
         collisionId = fn_7100864018(actor->collision, object);
     const CStrId* objectId = object ? &object->id : &g_empty_str_id;
-    if (*objectId == GameManagerIdTable().field_0xec8 || *collisionId == g_unk_71726e8618[0] ||
-        *collisionId == g_unk_71726e8618[1] || *collisionId == g_unk_71726e8618[2])
-        return 4;
-    return 1;
+    u32 result = 1;
+    if (*objectId == GameManagerIdTable().field_0xec8 || IsHitPart(*collisionId))
+        result = 4;
+    return result;
 }

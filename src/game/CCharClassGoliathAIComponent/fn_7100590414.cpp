@@ -20,11 +20,10 @@ static inline UnkGoliathAI_7100590414* GoliathAI(UnkActor* actor) {
     return nullptr;
 }
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 u32 fn_7100590414(void* self, UnkActor* actor, void* arg, UnkGoliathInfo_l590414* info) {
-    if (UnkGoliathAI_7100590414* ai = GoliathAI(actor)) {
-        if (!ai->vf_0x868(info->field_0x60))
-            return 5;
-    }
-    return 4;
+    UnkGoliathAI_7100590414* ai = GoliathAI(actor);
+    u32 result = 4;
+    if (ai && !ai->vf_0x868(info->field_0x60))
+        result = 5;
+    return result;
 }

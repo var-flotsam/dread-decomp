@@ -66,7 +66,20 @@ struct UnkDredhedDiveAttackStart {
 
 void fn_71004e4a38(UnkDredhedDiveAttackStart* self, u32 value);
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// The animation's flags as the two calls below take them: passed by value, by a copy constructor of their own.
+struct UnkAnimationFlags_l4e490c : UnkShakernautId_b53 {
+    explicit UnkAnimationFlags_l4e490c(u32 flags) { value = flags; }
+    UnkAnimationFlags_l4e490c(const UnkAnimationFlags_l4e490c& other) { value = other.value; }
+};
+
+static inline void SetFlags(UnkShakernautCtrl_b53* animation, UnkAnimationFlags_l4e490c flags) {
+    fn_7101178564(animation, &flags, true, false);
+}
+
+static inline void ClearFlags(UnkShakernautCtrl_b53* animation, UnkAnimationFlags_l4e490c flags) {
+    fn_71011785a8(animation, &flags, true, false);
+}
+
 void fn_71004e490c(UnkDredhedDiveAttackStart* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
     self->field_0x38 = -1.0f;
@@ -76,23 +89,19 @@ void fn_71004e490c(UnkDredhedDiveAttackStart* self) {
     self->field_0x50 = 0;
     self->field_0x58 = 0;
     UnkDredhedDiveTarget* target = reinterpret_cast<UnkDredhedDiveTarget*>(fn_7100d7c990(self->owner));
-    u8 blocked = target->field_0x1f0->field_0xf9;
     void* object = target->field_0x210;
+    u8 blocked = target->field_0x1f0->field_0xf9;
+    bool enabled = !blocked && object;
     self->field_0x54 = 0;
-    bool enabled = blocked == 0 && object != nullptr;
     self->field_0x34 = enabled;
     self->field_0x44 = enabled ? 0.0f : 1.0f;
     UnkShakernautCtrl_b53* animation = static_cast<UnkShakernautCtrl_b53*>(self->owner->field_0x220);
     UnkCollisionContainer* collision = self->owner->field_0x2a0;
-    if (object != nullptr && blocked == 0) {
-        UnkShakernautId_b53 id;
-        id.value = 0x200;
-        fn_7101178564(animation, &id, true, false);
+    if (object && !blocked) {
+        SetFlags(animation, UnkAnimationFlags_l4e490c(0x200));
         reinterpret_cast<UnkDredhedDiveCollider*>(fn_7100864194(collision, &g_unk_71726da328))->vf_0x60(0);
     } else {
-        UnkShakernautId_b53 id;
-        id.value = 0x200;
-        fn_71011785a8(animation, &id, true, false);
+        ClearFlags(animation, UnkAnimationFlags_l4e490c(0x200));
         reinterpret_cast<UnkDredhedDiveCollider*>(fn_7100864194(collision, &g_unk_71726da328))->vf_0x60(0x100000);
     }
     fn_710033187c(

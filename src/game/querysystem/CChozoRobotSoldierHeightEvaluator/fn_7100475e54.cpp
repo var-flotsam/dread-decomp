@@ -12,20 +12,16 @@ struct UnkChecked {
     f32 field_0x54;
 };
 
-// NON_MATCHING(minor): the failing and succeeding exits of the entry's scope (each destroys it) are laid out
-// in the other order, so three branches have the opposite polarity
 f32 fn_7100475e54(void* self, UnkActor* first, UnkChecked* second) {
-    f32 result = 0.0f;
     UnkActor* owner = fn_7100d7c990(first);
     if (owner && owner->field_0x1f8) {
-        bool above = false;
-        {
-            UnkNavMeshHit entry = static_cast<UnkNavMovementView*>(owner->field_0x1f8)->vf_0x2d8();
-            if (entry.IsValid() && second->field_0x54 > entry.point.y)
-                above = true;
+        UnkNavMeshHit entry = static_cast<UnkNavMovementView*>(owner->field_0x1f8)->vf_0x2d8();
+        if (entry.IsValid()) {
+            f32 height = second->field_0x54;
+            f32 limit = entry.point.y;
+            if (height > limit)
+                return 1.0f;
         }
-        if (above)
-            result = 1.0f;
     }
-    return result;
+    return 0.0f;
 }
