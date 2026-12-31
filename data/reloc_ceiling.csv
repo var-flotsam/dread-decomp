@@ -6377,6 +6377,7 @@ generated:0x71012040c8,unresolved,3,
 0x7101104d58,unresolved,20,
 0x7101109858,unresolved,4,classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/lane-a4-20261223: every instruction matches; EnsureStringPool's s_holder and its guard through the shared header
 0x7101120730,unresolved,5,
+0x71011258e4,unresolved,8,"classes: inline-static-dtor 8; by: Claude; on: 2026-12-31; why: every instruction matches; 0x71011258e4: the string pool helper's inline static and its guard; the two getters: their own class static, now also named by its matched constructor 0x7100c45f60, as in generated:0x7100bf1638"
 0x710112a558,unresolved,5,
 0x7101131b98,unresolved,1,
 0x7101131ea8,unresolved,1,
@@ -6396,8 +6397,6 @@ generated:0x71012040c8,unresolved,3,
 0x7101170da0,unresolved,10,
 0x71011757f4,unresolved,7,
 0x71011785ec,unresolved,12,
-0x710117dbf0,unresolved,1,
-0x710117e030,unresolved,1,
 0x71011807ec,unresolved,27,"classes: own-static 27; by: Claude; on: 2026-12-24; why: claude/lane-a5-20261224: every instruction matches; the functions' own statics and their guards, and in 0x7101136f2c EnsureStringPool's s_holder and its guard through the shared header"
 0x7101181094,unresolved,14,"classes: own-static 14; by: Claude; on: 2026-12-24; why: claude/lane-a5-20261224: every instruction matches; the functions' own statics and their guards, and in 0x7101136f2c EnsureStringPool's s_holder and its guard through the shared header"
 0x7101184028,unresolved,10,
