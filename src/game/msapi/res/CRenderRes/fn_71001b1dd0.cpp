@@ -70,6 +70,13 @@ static const CFilePathStrId& At(const UnkResPathVec& paths, s32 i) {
     return paths.data[i];
 }
 
+// Appends a copy of each of `source`'s ids to the record's list.
+static void AddPaths(UnkResPathVec* paths, const UnkResPathVec& source) {
+    s32 n = source.count;
+    for (s32 i = 0; i < n; i++)
+        PushBack(paths, At(source, i));
+}
+
 void fn_71000ea29c(UnkResRegistry* registry, UnkResDesc* desc);
 void fn_71001b2e44();
 void fn_71001b2e4c();
@@ -78,9 +85,6 @@ void fn_71001b2e54();
 extern UnkStatics_716e5543a0 g_unk_716e5543a0 __attribute__((visibility("hidden")));
 #define FACTORY reinterpret_cast<UnkResFactory*>(&g_unk_716e5543a0.field_0x38)
 
-// NON_MATCHING(minor): in the last type's copy loop the original keeps the vector's count in a
-// register across iterations (one load before the loop); ours reloads it with the capacity at the
-// top of each iteration (one instruction more there, one fewer before the loop).
 void fn_71001b1dd0() {
     UnkResRegistry* registry = g_unk_7101d472f8;
     {
@@ -144,9 +148,7 @@ void fn_71001b1dd0() {
     {
         fn_71001b122c();
         UnkResDesc desc(&g_unk_716e4540f8, FACTORY);
-        s32 n = g_unk_716e5543a0.paths.count;
-        for (s32 i = 0; i < n; i++)
-            PushBack(&desc.paths, At(g_unk_716e5543a0.paths, i));
+        AddPaths(&desc.paths, g_unk_716e5543a0.paths);
         desc.field_0x88 = g_unk_716e5543a0.field_0x0;
         desc.type = 0x14;
         desc.name = g_unk_716e4540f8.name;
