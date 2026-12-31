@@ -94,7 +94,7 @@ void* fn_7100282b3c(UnkNavQueryState_b0202* self, void* settings, UnkNavCellCall
         u16 cell = node->cell;
         if (cell == 0xffff)
             continue;
-        UnkNavMeshCell* mesh_cell = fn_710027a328(registry->navmesh, cell);
+        UnkNavMeshCell* mesh_cell = &fn_710027a328(registry->navmesh, cell);
         if (callback->fn) {
             if (void* r = callback->fn(callback->ctx, mesh_cell, query))
                 return r;

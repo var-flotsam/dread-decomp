@@ -159,7 +159,7 @@ bool fn_7100544198(UnkEmmyAI_l544198* self) {
                 UnkNavMesh* mesh = NavMeshManager_l544198()->navmesh;
                 UnkNavMeshSideSegment floor;
                 Clear(floor);
-                const UnkNavMeshCell* cell = fn_710027a328(mesh, result.cell);
+                const UnkNavMeshCell* cell = &fn_710027a328(mesh, result.cell);
                 u8 side = result.side;
                 if (!fn_71002afea8(cell, &side, &floor))
                     continue;

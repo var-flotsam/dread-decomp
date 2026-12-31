@@ -157,7 +157,7 @@ struct UnkOutlineShape_l438c40 {
     void** vtable;
     u8 body[0x118];
 
-    UnkOutlineShape_l438c40() { fn_7100d62b04(this); }
+    UnkOutlineShape_l438c40() { fn_7100d62b04(reinterpret_cast<UnkPolygonCollectionShape_b42a3*>(this)); }
     ~UnkOutlineShape_l438c40() { fn_7100d62bd8(this); }
 };
 static_assert(sizeof(UnkOutlineShape_l438c40) == 0x120, "layout");

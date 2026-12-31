@@ -190,9 +190,9 @@ u32 fn_7100ebff90(UnkNavMeshManager* self, const UnkPathSearch_l0fb43c& search) 
                 fn_7100ec0884(&settle);
                 return kWalkNoSide;
             }
-            UnkNavMeshCell* here = fn_710027a328(mesh, cell);
+            UnkNavMeshCell* here = &fn_710027a328(mesh, cell);
             UnkNavMeshEdge* edge = fn_71002afbe4(here, &side);
-            UnkNavMeshCell* last = fn_710027a328(mesh, last_cell);
+            UnkNavMeshCell* last = &fn_710027a328(mesh, last_cell);
             if (walk->passed) {
                 if (!Add(walk->passed, cell))
                     return kWalkNone;
@@ -291,7 +291,7 @@ u32 fn_7100ebff90(UnkNavMeshManager* self, const UnkPathSearch_l0fb43c& search) 
 
             fn_710027c460(mesh, cell, side, walk->forward, &walk->widths, walk->layer, next_cell, next_side);
             if (is_side(next_cell, next_side)) {
-                UnkNavMeshCell* next = fn_710027a328(mesh, next_cell);
+                UnkNavMeshCell* next = &fn_710027a328(mesh, next_cell);
                 if (walk->vertices && walk->vertices->count != 0) {
                     UnkNavMeshSidePair pair = fn_71002afe60(next, &next_side);
                     const u16 vertex = walk->forward ? pair.a : pair.b;

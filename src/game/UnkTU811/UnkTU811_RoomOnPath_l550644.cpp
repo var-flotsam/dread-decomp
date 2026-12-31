@@ -202,7 +202,7 @@ bool fn_7100550644(UnkEmmyAI_l550644* self, f32* distance, bool) {
         UnkNavMeshHit hit(entry, &movement->position);
         UnkNavMesh* mesh = NavMeshManager()->navmesh;
         UnkNavMeshCell_0x70* cell =
-            reinterpret_cast<UnkNavMeshCell_0x70*>(fn_710027a328(mesh, *reinterpret_cast<const u16*>(entry)));
+            reinterpret_cast<UnkNavMeshCell_0x70*>(&fn_710027a328(mesh, *reinterpret_cast<const u16*>(entry)));
         UnkNavMeshSideSegment side;
         side = {{0.0f, 0.0f}, {0.0f, 0.0f}, -1.0f};
         fn_71002afea8(cell->Get(), &hit.side, &side);

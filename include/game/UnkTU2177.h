@@ -21,7 +21,7 @@ extern base::global::CRntVector<UnkElem188> g_unk_7172791e48;
 struct UnkNodePoint_lc75684 : base::math::CVector2D {
     UnkNodePoint_lc75684() : base::math::CVector2D{0.0f, 0.0f} {}
     explicit UnkNodePoint_lc75684(const base::math::CVector3D& v) { fn_710007b430(this, &v); }
-    UnkNodePoint_lc75684(const UnkNodePoint_lc75684& o) : base::math::CVector2D{o.x, o.y} {}
+    UnkNodePoint_lc75684(const UnkNodePoint_lc75684& o) : UnkNodePoint_lc75684() { *this = o; }
     UnkNodePoint_lc75684& operator=(const UnkNodePoint_lc75684& o) {
         x = o.x;
         y = o.y;

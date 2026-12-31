@@ -64,7 +64,7 @@ void fn_7100a6ed50(UnkAccessPoint_la6ed50* self, f32 dt) {
     UnkAccessPointClass_la6ed50* char_class = self->char_class;
     void* music = MusicManager();
     ++char_class->music->reads;
-    const char* name = reinterpret_cast<const char*>(&char_class->music->string);
+    const auto* name = reinterpret_cast<const base::global::CRntString*>(&char_class->music->string);
     alignas(8) u32 mask = AllMusicLayers_la6ed50();
     if (fn_7100fd6f74(music, name, &mask)) {
         f32 wait = g_tunable_usable_component.music_wait;

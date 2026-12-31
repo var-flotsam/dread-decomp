@@ -81,7 +81,7 @@ void fn_7100e8fe8c(UnkMinimapManager_e9336c* self, f32 dt) {
         if (self->fades && !fn_710002fb70(self->timer))
             opacity *= self->fade;
     }
-    opacity *= fn_71000763c0(dt, &self->fade_curve);
+    opacity *= fn_71000763c0(&self->fade_curve, dt);
     fn_710019c564(self->viewport->view->color_target, 1.0f, 1.0f, 1.0f, opacity);
     fn_7100e90540(reinterpret_cast<UnkMinimapManager_le90540*>(self), dt);
 

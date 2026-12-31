@@ -21,7 +21,7 @@ void CCooldownXBossLavaCarpetAttack_Construct(UnkNode_71004c3590* self) {
     self->field_0x78 = 0;
     self->field_0x80 = 0;
     self->field_0x88 = 0;
-    fn_7100d62b04(self->field_0xa0);
+    fn_7100d62b04(reinterpret_cast<UnkPolygonCollectionShape_b42a3*>(self->field_0xa0));
     self->field_0x1c0 = 0xffffffff00000000ull;
     self->field_0x1d0 = 0;
     self->field_0x1d8 = 0;

@@ -65,7 +65,7 @@ void fn_710026f690(UnkSmartLinkRule_ovb0112* self, UnkTimeline* timeline, UnkNav
     if (UnkSmartLinkRuleFilter_ovb0112* filter = self->filter) {
         u32 mask = filter->mask;
         if (mask != 0) {
-            u32 kind = fn_71002b009c(fn_710027a328(mesh, cell)) & mask;
+            u32 kind = fn_71002b009c(&fn_710027a328(mesh, cell)) & mask;
             if (self->value != kind)
                 return;
         }

@@ -13,8 +13,6 @@
 
 using base::math::CVector2D;
 
-extern char g_unk_7101aa8ce0[];  // the class's vtable
-
 // The segment as the shape keeps it: its two points and the cached length (-1 until computed).
 struct UnkShapeSegment_ld69508 {
     CVector2D start;
@@ -28,32 +26,25 @@ struct UnkShapeSegment_ld69508 {
     }
 };
 
-// The shape base: its copy constructor is fn_7100d6c034 (from the source's transform).
-struct UnkShapeBase_ld69508 {
-    void* vtable;
-    u8 transform[0xa0];  // 0x8
+struct UnkSegmentShape_ld69508 {  // vtable g_unk_7101aa8ce0
+    virtual void vf_0x0();
 
-    explicit UnkShapeBase_ld69508(const u8* source_transform) {
-        fn_7100d6c034(reinterpret_cast<UnkShape2D_b46a3*>(this), source_transform);
-    }
-};
-
-struct UnkSegmentShape_ld69508 : UnkShapeBase_ld69508 {
-    UnkShapeSegment_ld69508 segment;  // 0xa8
-    bool field_0xbc;
-
-    UnkSegmentShape_ld69508(const u8* source_transform, const UnkShapeSegment_ld69508& source_segment)
-        : UnkShapeBase_ld69508(source_transform) {
-        vtable = g_unk_7101aa8ce0 + 0x10;
+    // The shape base (its transform) is built already.
+    explicit UnkSegmentShape_ld69508(const UnkShapeSegment_ld69508& source_segment) {
         segment = source_segment;
         field_0xbc = false;
     }
+
+    u8 transform[0xa0];               // 0x8
+    UnkShapeSegment_ld69508 segment;  // 0xa8
+    bool field_0xbc;
 };
 static_assert(__builtin_offsetof(UnkSegmentShape_ld69508, field_0xbc) == 0xbc, "layout");
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 UnkSegmentShape_ld69508* fn_7100d69508(const UnkSegmentShape_ld69508* other) {
-    auto* self = static_cast<UnkSegmentShape_ld69508*>(__builtin_operator_new(0xc0));
-    new (self) UnkSegmentShape_ld69508(other->transform, other->segment);
-    return self;
+    void* self = __builtin_operator_new(sizeof(UnkSegmentShape_ld69508));
+    const u8* transform = other->transform;
+    const UnkShapeSegment_ld69508& segment = other->segment;
+    fn_7100d6c034(static_cast<UnkShape2D_b46a3*>(self), transform);
+    return new (self) UnkSegmentShape_ld69508(segment);
 }

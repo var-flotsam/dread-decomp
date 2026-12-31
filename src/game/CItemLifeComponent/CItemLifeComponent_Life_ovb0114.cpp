@@ -47,7 +47,7 @@ struct UnkLifeComponent_A5_b71;
 // +0x318 (vtable g_unk_7101a22d48, a count of 1 at +0x340).
 void fn_71008e04e8(UnkLifeComponent_A5_b71* component) {
     UnkItemLifeCtor_ovb0114* self = reinterpret_cast<UnkItemLifeCtor_ovb0114*>(component);
-    fn_710115f7bc(self);
+    fn_710115f7bc(reinterpret_cast<CLifeComponent*>(self));
     self->vtable = &g_unk_7101a7f028[2];
     self->field_0x240 = 0;
     self->field_0x248 = 0;

@@ -77,7 +77,7 @@ bool fn_71002b3ccc(UnkNavCellSet_l2b3ccc* self, UnkNavMesh* mesh, u32 max_vertic
     *min = CVector2D{3.4028235e38f, 3.4028235e38f};
     *max = CVector2D{-3.4028235e38f, -3.4028235e38f};
     for (u16 c = 0; c < self->cell_count; ++c) {
-        UnkNavMeshCell* cell = fn_710027a328(mesh, self->cells[c]);
+        UnkNavMeshCell* cell = &fn_710027a328(mesh, self->cells[c]);
         if (cell->field_0x10 < 3)
             continue;
 

@@ -51,7 +51,7 @@ UnkHecathonFX_l5aa4b4* fn_71005aad7c(void* owner);  // refl_FindTyped of "HECATH
 struct UnkHecathonOutlines_l5aa4b4 {
     u8 data[0x120];
 
-    UnkHecathonOutlines_l5aa4b4() { fn_7100d62b04(this); }
+    UnkHecathonOutlines_l5aa4b4() { fn_7100d62b04(reinterpret_cast<UnkPolygonCollectionShape_b42a3*>(this)); }
     ~UnkHecathonOutlines_l5aa4b4() { fn_7100d62bd8(this); }
 };
 

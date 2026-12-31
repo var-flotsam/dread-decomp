@@ -127,7 +127,7 @@ static_assert(sizeof(UnkOverlapQuery_l63b7ac) == 0x70, "layout");
 struct UnkPolygonShape_l63b7ac {
     u8 storage[0x120];
 
-    UnkPolygonShape_l63b7ac() { fn_7100d62b04(this); }
+    UnkPolygonShape_l63b7ac() { fn_7100d62b04(reinterpret_cast<UnkPolygonCollectionShape_b42a3*>(this)); }
     ~UnkPolygonShape_l63b7ac() { fn_7100d62bd8(this); }
 };
 

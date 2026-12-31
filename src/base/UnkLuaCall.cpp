@@ -19,8 +19,6 @@ base::math::CVector3D* fn_71010c0ff0(lua_State* L);
 // Pushes one argument per character of `fmt` and returns how many it pushed: 'b' boolean (an int,
 // true when positive), 'd'/'f' number (a double, stored as float), 'i' integer (an int), 'o' object,
 // 's' string, 't' table, 'v' vector (a pointer to three floats, copied into a new userdata).
-// NON_MATCHING(minor): the six out-of-line va_arg register-area stubs at the end are laid out
-// with case 'o' third instead of last (same instructions, branch targets permuted to match).
 s32 fn_71010bf400(lua_State* L, const char* fmt, va_list args) {
     if (!fmt)
         return 0;
@@ -31,6 +29,8 @@ s32 fn_71010bf400(lua_State* L, const char* fmt, va_list args) {
             lua_pushboolean(L, va_arg(args, int) > 0);
             break;
         case 'd':
+            lua_pushnumber(L, (lua_Number)va_arg(args, double));
+            break;
         case 'f':
             lua_pushnumber(L, (lua_Number)va_arg(args, double));
             break;

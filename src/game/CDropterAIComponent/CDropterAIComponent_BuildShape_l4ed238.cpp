@@ -35,7 +35,7 @@ struct UnkDropterShape_l4ed238 {
     void* vtable;
     u64 pad_0x8[35];
 
-    UnkDropterShape_l4ed238() { fn_7100d62b04(this); }
+    UnkDropterShape_l4ed238() { fn_7100d62b04(reinterpret_cast<UnkPolygonCollectionShape_b42a3*>(this)); }
     ~UnkDropterShape_l4ed238() { fn_7100d62bd8(this); }
 };
 static_assert(sizeof(UnkDropterShape_l4ed238) == 0x120, "layout");

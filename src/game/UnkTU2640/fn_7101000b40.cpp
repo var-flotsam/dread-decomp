@@ -20,13 +20,12 @@ struct UnkTU2640Record_l000b40 {
     UnkTU2640Record_l000b40(UnkTU2640Record_l000b40&& other) = default;
 };
 
+using UnkIterValue_l000b40 = base::UnkIterValue<UnkTU2640Record_l000b40>;
+
 // The iterator value's move constructor (base/UnkCollectionIter.h) written out in the function: the record is too
 // large for it to be inlined otherwise.
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-void fn_7101000b40(void* dst, const void* src) {
-    using Value = base::UnkIterValue<UnkTU2640Record_l000b40>;
-    Value* out = static_cast<Value*>(dst);
-    Value* in = static_cast<Value*>(const_cast<void*>(src));
+void fn_7101000b40(UnkIterValue_l000b40* out, UnkIterValue_l000b40* in) {
+    using Value = UnkIterValue_l000b40;
     out->state = 0;
     if (in->state == 1) {
         out->state = 1;

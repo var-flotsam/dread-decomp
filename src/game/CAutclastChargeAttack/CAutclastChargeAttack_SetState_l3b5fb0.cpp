@@ -128,7 +128,7 @@ void fn_71003b5fb0(UnkAutclastChargeAttack_l3b6338* attack, u32 state) {
 
         u16 cell = *movement->Cell();
         u8 side = movement->Place().side;
-        fn_71002afe60(fn_710027a328(self->navmesh, cell), &side);
+        fn_71002afe60(&fn_710027a328(self->navmesh, cell), &side);
 
         params = movement->Params();
         self->field_0x88 = params->field_0xf4;

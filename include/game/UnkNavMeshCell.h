@@ -81,7 +81,7 @@ bool fn_71002b005c(UnkNavMeshCell* cell);
 struct UnkNavMesh;
 UnkNavMeshCell* fn_710027a33c(UnkNavMesh* mesh, u16 key);
 // The mesh's cell for a key, without growing anything (navmesh::CNavMesh; generated, src/lifted/).
-UnkNavMeshCell* fn_710027a328(UnkNavMesh* mesh, u16 cell);
+UnkNavMeshCell& fn_710027a328(UnkNavMesh* mesh, u16 cell);
 
 // The segment of a cell side: its two points and a word that starts at -1.
 struct UnkNavMeshSideSegment {

@@ -93,10 +93,15 @@ UnkGuiPos fn_71011f6344(const UnkGuiAnchor* self) {
     return fn_71011f6044(self, reinterpret_cast<const UnkGuiArea*>(&state));
 }
 
+// Copies a position component by component.
+static inline void UnkSetPos(UnkGuiPos* dst, const UnkGuiPos& src) {
+    dst->x = src.x;
+    dst->y = src.y;
+}
+
 // The state's position re-anchored by the modes `h` and `v` (as its own when they are its own):
 // anchored inside a unit area, then moved by the scaled size for modes 1 (half of it) and 3 (all of
 // it); modes 0 and 2 keep the anchored coordinate.
-// NON_MATCHING(functional): Control flow differ from the original (the original tests the vertical mode against 1 before 3); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 UnkGuiPos fn_71011f6240(const UnkGuiItemState* state, u32 h, u32 v) {
     UnkGuiPos r(0.0f, 0.0f);
     if (state->anchor.horizontal == h && state->anchor.vertical == v) {
@@ -104,25 +109,16 @@ UnkGuiPos fn_71011f6240(const UnkGuiItemState* state, u32 h, u32 v) {
         r.y = state->anchor.offset.y;
         return r;
     }
-    UnkGuiDefaultState area;
-    UnkGuiPos p = fn_71011f6044(&state->anchor, reinterpret_cast<const UnkGuiArea*>(&area));
-    r.x = p.x;
-    r.y = p.y;
-    f32 height = state->height;
-    f32 scale_y = state->scale_y;
-    f32 w = state->width * state->scale_x;
+    UnkSetPos(&r, fn_71011f6344(&state->anchor));
+    const f32 width = state->width * state->scale_x;
+    const f32 height = state->height * state->scale_y;
     if (h == 3)
-        r.x = w + p.x;
+        r.x += width;
     else if (h == 1)
-        r.x = w * 0.5f + p.x;
-    f32 hh = height * scale_y;
-    switch (v) {
-    case 1:
-        hh = hh * 0.5f;
-        [[fallthrough]];
-    case 3:
-        r.y = hh + p.y;
-        break;
-    }
+        r.x += width * 0.5f;
+    if (v == 3)
+        r.y += height;
+    else if (v == 1)
+        r.y += height * 0.5f;
     return r;
 }

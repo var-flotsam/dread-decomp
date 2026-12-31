@@ -3,6 +3,7 @@
 // destroyed by fn_7100c8a490, 0xa0-byte ones by fn_7100c886c0), and of an array of words.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkCollectionIter.h"
+#include "game/UnkArray_untyped.h"
 #include "game/UnkTU1629.h"
 #include "game/UnkTU2200.h"
 #include "types.h"
@@ -33,24 +34,26 @@ void fn_7100c8f61c(const base::global::CRntVector<UnkElementA0>* v, UnkElementA0
     *out = UnkElementA0Iter(v->count, v->data + v->count);
 }
 
-// Erase: destroys the element at the iterator's index and moves the later ones down.
+// Erase: destroys the element at the index and moves the later ones down.
 template <class T>
-static inline void Erase(base::global::CRntVector<T>* v, const base::UnkCollectionIter<T>* it) {
-    u32 index = it->index;
-    if (index < v->count) {
-        u64 i = index;
-        v->data[i].~T();
-        for (; i < (u32)(v->count - 1); ++i) {
-            new (&v->data[i]) T(static_cast<T&&>(v->data[i + 1]));
-            v->data[i + 1].~T();
-        }
-        v->count = v->count - 1;
+static inline void EraseAt(base::global::CRntVector<T>* v, u32 index) {
+    if (index >= v->count)
+        return;
+    v->data[index].~T();
+    for (u64 i = index; i < v->count - 1; ++i) {
+        T* src = &v->data[i] + 1;
+        new (src - 1) T(static_cast<T&&>(*src));
+        (&v->data[i] + 1)->~T();
     }
+    v->count = v->count - 1;
 }
 
-// NON_MATCHING(minor): the original keeps the index and a 57-bit masked copy of it (as from an
-// element offset divided by the size) in separate registers.
-void fn_7100ad1d40(base::global::CRntVector<UnkElement80>* v, const UnkElement80Iter* it) { Erase(v, it); }
+// The index is taken again from the element's address and the array's, held without a type.
+void fn_7100ad1d40(base::global::CRntVector<UnkElement80>* v, const UnkElement80Iter* it) {
+    const u8* begin = static_cast<const u8*>(reinterpret_cast<const UnkArray*>(v)->data);
+    const UnkElement80* element = reinterpret_cast<const UnkElement80*>(begin) + it->index;
+    EraseAt(v, static_cast<u32>((reinterpret_cast<const u8*>(element) - begin) / sizeof(UnkElement80)));
+}
 
 // The End of an array of words.
 using UnkWordIter = base::UnkCollectionIter<u32>;

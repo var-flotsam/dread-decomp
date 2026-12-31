@@ -5,13 +5,9 @@
 #include "game/UnkTU2562.h"
 #include "types.h"
 
-// The caller's names for the same dictionary and entry.
-struct UnkDroppedItems;
-struct UnkDroppedItem;
-
-UnkDroppedItem* fn_7100e2f398(UnkDroppedItems* items, UnkDroppedItem* item) {
+UnkDroppedItems::Iterator fn_7100e2f398(UnkDroppedItems* items, UnkDroppedItems::Iterator it) {
     UnkEntryArray_le2fa5c* self = reinterpret_cast<UnkEntryArray_le2fa5c*>(items);
-    UnkEntry_le2fa5c* pos = reinterpret_cast<UnkEntry_le2fa5c*>(item);
+    UnkEntry_le2fa5c* pos = reinterpret_cast<UnkEntry_le2fa5c*>(it.item);
     u32 index = static_cast<u32>(pos - self->values);
     self->values[index].pairs.~UnkIdPairs_le2fa5c();
     u32 last = self->count - 1;
@@ -38,5 +34,5 @@ UnkDroppedItem* fn_7100e2f398(UnkDroppedItems* items, UnkDroppedItem* item) {
         }
     }
     self->count = last;
-    return reinterpret_cast<UnkDroppedItem*>(&self->values[index]);
+    return {reinterpret_cast<UnkDroppedItem*>(&self->values[index])};
 }

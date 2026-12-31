@@ -56,15 +56,15 @@ static inline u32 CellAllows(UnkNavMeshCell* cell, u32 flags, u32* reason) {
 bool fn_71002b106c(UnkNavMesh* mesh, u16 cell_id, u8 side, u32 cell_flags, u32 neighbour_flags, u32* reason) {
     bool allowed = true;
     if (cell_flags)
-        allowed = CellAllows(fn_710027a328(mesh, cell_id), cell_flags, reason);
+        allowed = CellAllows(&fn_710027a328(mesh, cell_id), cell_flags, reason);
     if (!neighbour_flags || side == 0xff)
         return allowed;
 
     // The cell across the side (reasons 5 to 8).
-    UnkNavMeshEdge* edge = fn_71002afbe4(fn_710027a328(mesh, cell_id), &side);
+    UnkNavMeshEdge* edge = fn_71002afbe4(&fn_710027a328(mesh, cell_id), &side);
     if (edge->field_0x2 == 0xffff || edge->pad_0x4[0] == 0xff)
         return allowed;
-    UnkNavMeshCell* other = fn_710027a328(mesh, edge->field_0x2);
+    UnkNavMeshCell* other = &fn_710027a328(mesh, edge->field_0x2);
     if (!TileOf(other))
         return allowed;
     if ((neighbour_flags & 1) && TileOf(other)->field_0x1e8) {

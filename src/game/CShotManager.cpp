@@ -75,10 +75,6 @@ static inline void EraseAt(base::global::CRntVector<UnkShotWeakRef>* v, u32 i) {
 // The update: hides last frame's instances, updates the shots (live ones to the front of
 // field_0x58) and draws them, updates the effects, drops dead weak references, and on a pending
 // reset kills every shot and runs itself again with no time.
-// NON_MATCHING(minor): register allocation and scheduling only: the load of field_0x58's count is
-// placed after the empty-shots branch instead of before it, two spills are stored in the other
-// order, and the reset loop swaps the registers of its pointer and byte count (and the order of
-// their two independent updates).
 void fn_7100ed6c08(UnkShotManager* self, f32 dt) {
     if (!g_unk_7101d47310->field_0x608)
         return;
@@ -90,8 +86,8 @@ void fn_7100ed6c08(UnkShotManager* self, f32 dt) {
 
     UnkShot* shot = self->field_0x8.data;
     UnkShot* end = shot + self->field_0x8.count;
-    self->field_0x80 = 0;
     u32 back = self->field_0x58.count - 1;
+    self->field_0x80 = 0;
     u32 front = 0;
     for (; shot != end; ++shot) {
         if (shot->field_0x14a) {
@@ -151,8 +147,9 @@ void fn_7100ed6c08(UnkShotManager* self, f32 dt) {
 
     if (self->field_0x1270) {
         self->field_0x1270 = false;
-        for (UnkShot *shot = self->field_0x8.data, *end = shot + self->field_0x8.count; shot != end; ++shot)
-            shot->field_0x14a = false;
+        UnkShot *shot = self->field_0x8.data, *end = shot + self->field_0x8.count;
+        while (shot != end)
+            (shot++)->field_0x14a = false;
         ClearDrawCounts(self);
         fn_7100ed6c08(self, 0.0f);
         CShotManager_StopLiveEffects(self);
@@ -233,7 +230,6 @@ static_assert(__builtin_offsetof(UnkShotPresets, presets) == 0x6c8, "UnkShotPres
 
 // Reads system/snd/shotpresetdef.brspd and resolves every shot preset's audio preset: the part of
 // its name before the last '.', as "audiopreset:<name>".
-// NON_MATCHING(major): written from the original's behaviour, not compared instruction by instruction.
 void fn_7100ed5a04(UnkShotPresets* self) {
     for (u32 k = 0; k < 15; ++k)
         for (u32 j = 0; j < 8; ++j)
@@ -270,22 +266,20 @@ void fn_7100ed5a04(UnkShotPresets* self) {
         UnkReadEntry* end = target.entries + target.count;
         fn_710000f750(&ctx, target.count ? end[-1].field_0x0->field_0x10 : nullptr);
     }
-    for (u32 k = 0; k < 15; ++k) {
-        u32 kind = g_unk_710164bec0[k];
-        for (u32 j = 0; j < 8; ++j) {
-            u32 preset = g_unk_710164befc[j];
+    for (u32 kind : g_unk_710164bec0) {
+        for (u32 preset : g_unk_710164befc) {
             const base::global::CStrId& name = self->names[kind][preset];
             s32 dot = CRntString_FindLastChar(&base::reflection::refl_RntStringOf(name), '.', -1);
             if (dot <= 0)
                 continue;
             UnkPresetText text("audiopreset:");
             {
+                const char* chars = base::reflection::refl_RntStringOf(name).data;
                 UnkPresetText stem;
-                CRntString_AssignPrefix(stem.Str(), base::reflection::refl_RntStringOf(name).data, dot);
+                CRntString_AssignPrefix(stem.Str(), chars, dot);
                 CRntString_Append(text.Str(), stem.Str());
             }
-            UnkPathIdsFromText built(*text.Str());
-            fn_71000267f8(&self->presets[kind][preset], built.ids);
+            fn_71000267f8(&self->presets[kind][preset], UnkPathIdsFromText(*text.Str()).ids);
         }
     }
     for (u64 i = 0; i < target.count; ++i) {

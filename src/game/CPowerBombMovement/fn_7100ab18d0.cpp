@@ -13,6 +13,8 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2656.h"
 #include "game/UnkTimelineComponent.h"
+#include "game/UnkXformNode.h"
+#include "game_s2/UnkRefPtr.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -20,13 +22,9 @@ __attribute__((visibility("hidden"))) extern u8 g_unk_71727541a0[];  // the expl
 extern u64 g_unk_710164b848;                                         // the timeline id
 
 struct UnkPbOwner_lab18d0 {
-    u8 pad_0x0[0x44];
-    f32 x;  // 0x44, the transform's translation
-    u8 pad_0x48[0xc];
-    f32 y;  // 0x54
-    u8 pad_0x58[0xc];
-    f32 z;  // 0x64
-    u8 pad_0x68[0x178];
+    u8 pad_0x0[0x38];
+    Transform transform;  // 0x38
+    u8 pad_0x94[0x1e0 - 0x94];
     UnkScriptCaller* script;  // 0x1e0
     u8 pad_0x1e8[0x40];
     void* shape;  // 0x228
@@ -42,7 +40,23 @@ struct UnkPbListener_lab18d0 {
     void** vtable;
     UnkPowerBomb_lab18d0* context;               // 0x8
     void (*callback)(UnkPowerBomb_lab18d0*);     // 0x10
-    WeakHandle* link;                         // 0x18
+    UnkRefPtr track;                             // 0x18
+
+    // Stops listening to what the handle points at, and drops the handle.
+    void Detach() {
+        if (UnkRefObject* handle = track.ptr) {
+            if (UnkWeakTarget* target = static_cast<WeakHandle*>(handle)->target)
+                fn_7100a2d4d0(target, this);
+            ResetRef(&track.ptr);
+        }
+    }
+    // Listens to `timeline` instead.
+    void Attach(UnkTimelineComponent* timeline) {
+        Detach();
+        UnkWeakRef* ref = reinterpret_cast<UnkWeakRef*>(&track);
+        fn_710082efe8(timeline, &ref->handle);
+        fn_7100a2d4c8(ref->handle ? ref->handle->target : nullptr, this);
+    }
 };
 
 struct UnkPowerBomb_lab18d0 {
@@ -56,14 +70,13 @@ struct UnkPowerBomb_lab18d0 {
     UnkPbListener_lab18d0 listener;  // 0x4d0
 
     // vtable slot 0x2f8: starts a damage area at `position`.
-    void vf_0x2f8(u32 kind, const base::math::CVector3D* position, void* source, u32 a, bool b, u32 c, bool d,
+    void vf_0x2f8(u32 kind, const base::math::Vector3& position, void* source, u32 a, bool b, u32 c, bool d,
                   f32 radius) {
-        typedef void (*Fn)(UnkPowerBomb_lab18d0*, u32, const base::math::CVector3D*, void*, u32, bool, u32, bool, f32);
+        typedef void (*Fn)(UnkPowerBomb_lab18d0*, u32, const base::math::Vector3&, void*, u32, bool, u32, bool, f32);
         reinterpret_cast<Fn>(vtable[0x2f8 / 8])(this, kind, position, source, a, b, c, d, radius);
     }
 };
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100ab18d0(UnkPowerBomb_lab18d0* self) {
     {
         void* effects = reinterpret_cast<UnkGameManagerMembers*>(g_unk_7101d47310)->field_0x1078;  // the screen flash player
@@ -85,20 +98,11 @@ void fn_7100ab18d0(UnkPowerBomb_lab18d0* self) {
         fn_7100305088(script, "OnExplosion", g_empty_text);
     fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_710164b848, false);
     if (UnkTimelineComponent* timeline = self->owner->timeline) {
-        UnkPbListener_lab18d0* listener = &self->listener;
-        listener->context = self;
-        listener->callback = fn_7100ab2404;
-        if (listener->link) {
-            if (UnkWeakTarget* target = listener->link->target)
-                fn_7100a2d4d0(target, listener);
-            ResetRef(&listener->link);
-        }
-        fn_710082efe8(timeline, &listener->link);
-        fn_7100a2d4c8(listener->link ? listener->link->target : nullptr, listener);
+        self->listener.context = self;
+        self->listener.callback = fn_7100ab2404;
+        self->listener.Attach(timeline);
     }
-    UnkPbOwner_lab18d0* owner = self->owner;
-    base::math::CVector3D position = {owner->x, owner->y, owner->z};
-    self->vf_0x2f8(0x20, &position, nullptr, 0x2b8, true, 0x2b0, true, self->field_0x4bc);
+    self->vf_0x2f8(0x20, self->owner->transform.GetTranslation(), nullptr, 0x2b8, true, 0x2b0, true, self->field_0x4bc);
     if (void* shape = self->owner->shape)
         fn_71009f19b0(shape, false);
 }

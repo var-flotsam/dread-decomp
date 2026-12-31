@@ -16,12 +16,14 @@ struct UnkAttackComponent_l137bf8 {
     UnkActor* owner;  // 0x30
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
+inline bool PlayOnUsualTrack(u32 flags, UnkAnimComponent_ovb0009* animation, u64 id) {
+    alignas(8) u32 mode = flags;
+    return fn_7101178394(animation, 0xf4061ff25a2163d6, reinterpret_cast<void*>(id), &mode);
+}
+
 bool fn_7101137bf8(UnkAttackComponent_l137bf8* self, const CStrId* id, bool flag) {
     if (id->data != &g_string_pool->empty) {
-        alignas(8) u32 mode = flag;
-        if (!fn_7101178394(static_cast<UnkAnimComponent_ovb0009*>(self->owner->field_0x220), 0xf4061ff25a2163d6,
-                           reinterpret_cast<void*>(id->data->Key()), &mode))
+        if (!PlayOnUsualTrack(flag, static_cast<UnkAnimComponent_ovb0009*>(self->owner->field_0x220), id->data->Key()))
             return false;
     }
     return true;

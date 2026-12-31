@@ -7,23 +7,16 @@
 
 using base::global::CFilePathStrId;
 
-// A file-path id with a word and a half-word.
+// A file-path id with three words.
 struct UnkTU2640PathEntry_lffb1a4 {
     CFilePathStrId path;
-    u64 field_0x8;
-    u32 field_0x10;
+    u32 field_0x8[3];
 
-    UnkTU2640PathEntry_lffb1a4& operator=(UnkTU2640PathEntry_lffb1a4&& other) {
-        path = static_cast<CFilePathStrId&&>(other.path);
-        field_0x8 = other.field_0x8;
-        field_0x10 = other.field_0x10;
-        return *this;
-    }
+    UnkTU2640PathEntry_lffb1a4& operator=(UnkTU2640PathEntry_lffb1a4&& other) = default;
 };
 
 using UnkTU2640PathIterValue_lffb1a4 = base::UnkIterValue<UnkTU2640PathEntry_lffb1a4, u32>;
 
-// NON_MATCHING(functional): Calls differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 UnkTU2640PathIterValue_lffb1a4* fn_7100ffb1a4(UnkTU2640PathIterValue_lffb1a4* self,
                                               UnkTU2640PathIterValue_lffb1a4* other) {
     if (other->state == 1) {

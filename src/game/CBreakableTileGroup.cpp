@@ -6,6 +6,7 @@
 // fn_7100ca2978 (the tiles a shape touches).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
+#include "base/FixedVector.h"
 #include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -119,7 +120,7 @@ struct __attribute__((packed)) UnkHitList {
         count = 0;
     }
     UnkHitRecord* begin() { return items(); }
-    UnkHitRecord* end() { return reinterpret_cast<UnkHitRecord*>(storage + count * sizeof(UnkHitRecord)); }
+    UnkHitRecord* end() { return items() + count; }
 };
 
 // The objects fn_7100552d7c lists: a tile may not come back while one of them has a +0x1b8 whose
@@ -156,15 +157,15 @@ static inline void SetIdentity(base::math::Matrix44* m) {
     m->m[0] = 1.0f;
 }
 
+// Whether the hit is a collision component that fn_7100c9ff5c maps to something.
+static inline bool IsAllowedHit_7100c9e2a8(UnkHitRecord* it) {
+    UnkHitComponent* c = it->field_0x0->field_0x10->field_0x10;
+    return c && fn_710009d50c(c->refl_GetDynamicClass(), fn_710085fc44()) && fn_7100c9ff5c(c->field_0x30) != nullptr;
+}
+
 // Whether a broken tile may come back: nothing may overlap its square (for a type 7 tile, only
 // collision components that fn_7100c9ff5c maps to something), the player must not be inside or
 // just beside it, and none of fn_7100552d7c's objects may be in state 2.
-// NON_MATCHING(minor): the type 7 loop over the hits: the original tests the hits' byte size
-// (count * 0x48) for emptiness and leaves the loop through one ccmp of "result non-null and hits
-// left"; ours tests the count and leaves through two branches, which shifts the rest by 24 bytes
-// (the hit list's destructor loop is laid out in another block order). Also scheduling: ours keeps
-// the hit list's vtable pointer with its +0x10 added in one register (the original adds it at each
-// store) and orders the identity matrix's stores differently.
 bool fn_7100c9e2a8(UnkQueryObj* self) {
     UnkGameManager* gm = g_unk_7101d47310;
     if (gm->field_0x608) {
@@ -176,28 +177,19 @@ bool fn_7100c9e2a8(UnkQueryObj* self) {
                 UnkBox2D box(x, y, x + g_unk_710164ba70, y + g_unk_710164ba70);
                 fn_7100d5e1f8(&shape, &box);
             }
-            bool ok;
+            bool ok = true;
             {
                 UnkHitList hits;
                 base::math::Matrix44 identity;
                 SetIdentity(&identity);
-                if (!QueryCollisionTreeForTransformedShapeOverlaps(static_cast<UnkTree*>(tracker), 0x2000, reinterpret_cast<UnkShape*>(&shape),
+                if (QueryCollisionTreeForTransformedShapeOverlaps(static_cast<UnkTree*>(tracker), 0x2000, reinterpret_cast<UnkShape*>(&shape),
                                    reinterpret_cast<const UnkMtx44*>(&identity), &hits, 0)) {
-                    ok = true;
-                } else if (self->field_0x4 == 7) {
-                    ok = true;
-                    UnkHitRecord* it = hits.begin();
-                    UnkHitRecord* end = hits.end();
-                    while (ok && it != end) {
-                        UnkHitComponent* c = it->field_0x0->field_0x10->field_0x10;
-                        if (!c || !fn_710009d50c(c->refl_GetDynamicClass(), fn_710085fc44()))
-                            ok = false;
-                        else
-                            ok = fn_7100c9ff5c(c->field_0x30) != nullptr;
-                        ++it;
+                    if (self->field_0x4 == 7) {
+                        for (UnkHitRecord *it = hits.begin(), *end = hits.end(); ok & (it != end); ++it)
+                            ok = IsAllowedHit_7100c9e2a8(it);
+                    } else {
+                        ok = false;
                     }
-                } else {
-                    ok = false;
                 }
             }
             fn_7100d5e2c8(&shape);
@@ -448,71 +440,103 @@ static_assert(__builtin_offsetof(UnkTileGrid, field_0xd8) == 0xd8, "UnkTileGrid 
 
 static_assert(sizeof(UnkTileOutline) == 0x48, "UnkTileOutline placeholder layout");
 
-// The first cell of each region fn_7100ca2f9c accepted: a count and up to 100 cell positions;
-// reading past the count value-initialises up to the index.
-struct UnkTileSeeds {
-    u32 count;
-    base::math::CVector2D data[100];
-
-    base::math::CVector2D& At(u32 i) {
-        if (count <= i) {
-            __builtin_memset(&data[count], 0, (u64)(i - count) * sizeof(base::math::CVector2D) + sizeof(base::math::CVector2D));
-            count = i + 1;
-        }
-        return data[i];
-    }
-};
-
 struct UnkEntry;
 struct UnkVec3_71003e6530;
 #include "game/UnkBroadphaseObject.h"
 bool fn_7100ca2f9c(UnkTileGroup* self, bool* region, bool* visited, u32 x, u32 y, bool solid);
 
-// Whether the cell holds a tile that is not broken.
-static inline bool IsTileAt(const UnkTileGrid* g, s32 x, s32 y) {
-    if (x < 0 || x >= (s32)g->field_0x24 || y < 0 || y >= (s32)g->field_0x28)
-        return false;
+static inline bool IsInside(u32 width, u32 height, s32 x, s32 y) {
+    return x >= 0 && (s32)width > x && y >= 0 && (s32)height > y;
+}
+
+// The tile of the cell, null when it has none.
+static inline UnkQueryObj* TileOfCell(const UnkTileGrid* g, u32 cell) {
+    u32 i = g->field_0x58[cell];
+    return i < g->field_0x40 ? &g->field_0x48[i] : nullptr;
+}
+
+static inline UnkQueryObj* TileAt(const UnkTileGrid* g, s32 x, s32 y) {
+    if (!IsInside(g->field_0x24, g->field_0x28, x, y))
+        return nullptr;
     u32 i = g->field_0x58[x + y * g->field_0x24];
-    if (i >= g->field_0x40)
-        return false;
-    UnkQueryObj* tile = &g->field_0x48[i];
-    return tile && tile->state != 2;
+    return i < g->field_0x40 ? &g->field_0x48[i] : nullptr;
 }
 
-static inline bool IsTileAt(const UnkTileGrid* g, u32 x, u32 y) {
-    return x < g->field_0x24 && y < g->field_0x28 && IsTileAt(g, (s32)x, (s32)y);
+// Whether the tile is there and not broken.
+static inline bool IsWhole(const UnkQueryObj* tile) { return tile && tile->state != 2; }
+
+struct UnkTileCell {
+    u32 x, y;
+};
+
+inline UnkQueryObj* TileAt(const UnkTileGrid* g, const UnkTileCell& cell) {
+    if (cell.x < g->field_0x24 && cell.y < g->field_0x28)
+        return TileAt(g, (s32)cell.x, (s32)cell.y);
+    return nullptr;
 }
 
-// The cell beside (x, y) on the side `dir` turns towards: 0 -x, 1 +y, 2 +x, 3 -y.
-static inline void SideCell(s32 dir, u32 x, u32 y, u32* sx, u32* sy) {
+inline bool IsTileAt(const UnkTileGrid* g, const UnkTileCell& cell) { return IsWhole(TileAt(g, cell)); }
+
+static inline UnkTileCell Offset(const UnkTileCell& cell, s32 dx, s32 dy) {
+    return {cell.x + dx, cell.y + dy};
+}
+
+static inline base::math::CVector2D Position(const UnkTileCell& cell) { return {(f32)cell.x, (f32)cell.y}; }
+
+// The cell beside `cell` on the side `dir` turns towards: 0 -x, 1 +y, 2 +x, 3 -y.
+inline UnkTileCell SideCell_7100ca1180(s32 dir, const base::math::CVector2D& cell) {
+    UnkTileCell out;
     switch (dir) {
-    case 0: *sx = x - 1; *sy = y; break;
-    case 1: *sx = x; *sy = y + 1; break;
-    case 2: *sx = x + 1; *sy = y; break;
-    default: *sx = x; *sy = y - 1; break;
+    case 1: {
+        const UnkTileCell at = {(u32)cell.x, (u32)cell.y};
+        out.y = at.y + 1;
+        out.x = at.x;
+        break;
+    }
+    case 0: {
+        const UnkTileCell at = {(u32)cell.x, (u32)cell.y};
+        out.y = at.y;
+        out.x = at.x - 1;
+        break;
+    }
+    case 3: {
+        const UnkTileCell at = {(u32)cell.x, (u32)cell.y};
+        out.y = at.y - 1;
+        out.x = at.x;
+        break;
+    }
+    default: {
+        const UnkTileCell at = {(u32)cell.x, (u32)cell.y};
+        out.y = at.y;
+        out.x = at.x + 1;
+        break;
+    }
+    }
+    return out;
+}
+
+static inline bool IsBack(const base::math::CVector2D& a, const base::math::CVector2D& b) {
+    return __builtin_fabsf(a.x - b.x) < 0.1f && __builtin_fabsf(a.y - b.y) < 0.1f;
+}
+
+inline void StepRoundTiles_7100ca1180(s32 dir, const base::math::CVector2D& cell, UnkTileCell& out) {
+    switch (dir) {
+    case 0: out = Offset(UnkTileCell{(u32)cell.x, (u32)cell.y}, 0, 1); break;
+    case 1: out = Offset(UnkTileCell{(u32)cell.x, (u32)cell.y}, 1, 0); break;
+    case 3: out = Offset(UnkTileCell{(u32)cell.x, (u32)cell.y}, -1, 0); break;
+    default: out = Offset(UnkTileCell{(u32)cell.x, (u32)cell.y}, 0, -1); break;
     }
 }
 
-// A corner of the cell (x, y) in world units: k 0 lower left, 1 upper left, 2 upper right,
-// 3 lower right.
-static inline void CellCorner(const UnkTileGrid* g, f32 x, f32 y, s32 k, f32* px, f32* py) {
-    f32 cx = x * 100.0f + g->field_0x18;
-    f32 cy = y * 100.0f + g->field_0x1c;
-    if (k == 2 || k == 3)
-        cx = cx + 100.0f;
-    if (k == 1 || k == 2)
-        cy = cy + 100.0f;
-    *px = cx;
-    *py = cy;
-}
-
-static inline void AddCorner(UnkTileOutline* outline, f32 x, f32 y) {
-    UnkTilePoint point = {x, y, 0.0f};
-    fn_7100118b94(outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
-}
-
-static inline bool IsBack(f32 x, f32 y, f32 sx, f32 sy) {
-    return __builtin_fabsf(x - sx) < 0.1f && __builtin_fabsf(y - sy) < 0.1f;
+inline UnkTileCell StepRoundEmpty_7100ca1180(s32 dir, const base::math::CVector2D& cell) {
+    UnkTileCell out;
+    switch (dir) {
+    default: out.x = (u32)cell.x; out.y = (u32)cell.y + 1; break;
+    case 0: out.x = (u32)cell.x; out.y = (u32)cell.y - 1; break;
+    case 1: out.x = (u32)cell.x - 1; out.y = (u32)cell.y; break;
+    case 3: out.x = (u32)cell.x + 1; out.y = (u32)cell.y; break;
+    }
+    return out;
 }
 
 // Rebuilds the group's outlines: finds every region of tiles and every region of empty cells
@@ -520,34 +544,32 @@ static inline bool IsBack(f32 x, f32 y, f32 sx, f32 sy) {
 // border cell by cell, adding a corner at every turn, until it is back at the start; the tile
 // outlines go to fn_7100d62e04 and the empty ones (at the group's z) to fn_7100d62d40. Ends by
 // refreshing the collider.
-// NON_MATCHING(minor): same calls, conditions and float operations in the same order, laid out
-// differently (2280 bytes instead of 3108): the original unswitches the cell scan on the row's
-// sign, keeps the seed counts in registers and duplicates the corner and point code for each
-// direction; ours shares one corner computation and one point call per walk.
+// NON_MATCHING(minor): registers only: the first walk's beside-cell x and y are in each other's
+// registers (w10/w11), and three pairs of x and y copies are made in the other order.
 void fn_7100ca1180(UnkTileGroup* group) {
     UnkTileGrid* g = reinterpret_cast<UnkTileGrid*>(group);
     fn_7100d633ec(g->field_0xd8);
     bool visited[100] = {};
     UnkTileOutlineList list;
     fn_7100123eb4(&list);
-    UnkTileSeeds solids;
-    solids.count = 0;
-    UnkTileSeeds empties;
-    empties.count = 0;
+    base::FixedVector<base::math::CVector2D, 100> solids;
+    base::FixedVector<base::math::CVector2D, 100> empties;
     u32 solid_count = 0;
     u32 empty_count = 0;
     for (u32 y = 0; y < g->field_0x28; ++y) {
         for (u32 x = 0; x < g->field_0x24; ++x) {
-            if (visited[x + y * g->field_0x24])
+            const u32 cell = x + y * g->field_0x24;
+            if (visited[cell])
                 continue;
-            bool solid = IsTileAt(g, (s32)x, (s32)y);
+            UnkQueryObj* tile = IsInside(g->field_0x24, g->field_0x28, x, y) ? TileOfCell(g, cell) : nullptr;
             bool region[100] = {};
-            if (!fn_7100ca2f9c(group, region, visited, x, y, solid))
-                continue;
-            if (solid)
-                solids.At(solid_count++) = base::math::CVector2D{(f32)x, (f32)y};
-            else
-                empties.At(empty_count++) = base::math::CVector2D{(f32)x, (f32)y};
+            if (IsWhole(tile)) {
+                if (fn_7100ca2f9c(group, region, visited, x, y, true))
+                    solids.At(solid_count++) = base::math::CVector2D{(f32)x, (f32)y};
+            } else {
+                if (fn_7100ca2f9c(group, region, visited, x, y, false))
+                    empties.At(empty_count++) = base::math::CVector2D{(f32)x, (f32)y};
+            }
         }
     }
 
@@ -556,45 +578,89 @@ void fn_7100ca1180(UnkTileGroup* group) {
         UnkTileOutline outline;
         fn_7100119f98(&outline, 1);
         outline.field_0x28 = 0.0f;
-        base::math::CVector2D seed = solids.At(i);
-        f32 cx = seed.x;
-        f32 cy = seed.y;
-        f32 sx = g->field_0x18 + cx * 100.0f;
-        f32 sy = g->field_0x1c + cy * 100.0f;
-        f32 px = sx;
-        f32 py = sy;
+        base::math::CVector2D cell = solids.At(i);
+        const base::math::CVector2D start = {g->field_0x18 + cell.x * 100.0f, g->field_0x1c + cell.y * 100.0f};
+        base::math::CVector2D corner = start;
         s32 dir = 0;
         do {
-            do {
-                u32 nx = (u32)cx;
-                u32 ny = (u32)cy;
-                switch (dir) {
-                case 0: ny = ny + 1; break;
-                case 1: nx = nx + 1; break;
-                case 2: ny = ny - 1; break;
-                default: nx = nx - 1; break;
-                }
-                if (!IsTileAt(g, nx, ny)) {
-                    // Turn right round the corner of this cell.
-                    dir = (dir + 1) & 3;
-                    CellCorner(g, cx, cy, dir, &px, &py);
-                    AddCorner(&outline, px, py);
-                    continue;
-                }
-                cx = (f32)nx;
-                cy = (f32)ny;
-                u32 dx, dy;
-                SideCell(dir, (u32)cx, (u32)cy, &dx, &dy);
-                if (IsTileAt(g, dx, dy)) {
+            UnkTileCell next;
+            StepRoundTiles_7100ca1180(dir, cell, next);
+            const base::math::CVector2D from = cell;
+            if (IsTileAt(g, next)) {
+                const base::math::CVector2D to = {(f32)next.x, (f32)next.y};
+                cell = to;
+                const UnkTileCell side = SideCell_7100ca1180(dir, to);
+                UnkQueryObj* side_tile = TileAt(g, side);
+                const base::math::CVector2D beside = Position(side);
+                if (IsWhole(side_tile)) {
                     // Turn left round the corner of the cell moved into.
-                    CellCorner(g, cx, cy, dir, &px, &py);
-                    cx = (f32)dx;
-                    cy = (f32)dy;
-                    dir = (dir + 3) & 3;
-                    AddCorner(&outline, px, py);
+                    cell = beside;
+                    corner = base::math::CVector2D{to.x * 100.0f + g->field_0x18, to.y * 100.0f + g->field_0x1c};
+                    switch (dir) {
+                    case 0:
+                        {
+                            UnkTilePoint point = {corner.x, corner.y, 0.0f};
+                            fn_7100118b94(&outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
+                        }
+                        dir = 3;
+                        break;
+                    case 1:
+                        corner.y += 100.0f;
+                        {
+                            UnkTilePoint point = {corner.x, corner.y, 0.0f};
+                            fn_7100118b94(&outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
+                        }
+                        dir = 0;
+                        break;
+                    case 3:
+                        corner.x += 100.0f;
+                        {
+                            UnkTilePoint point = {corner.x, corner.y, 0.0f};
+                            fn_7100118b94(&outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
+                        }
+                        dir = 2;
+                        break;
+                    default:
+                        corner.x += 100.0f;
+                        corner.y += 100.0f;
+                        {
+                            UnkTilePoint point = {corner.x, corner.y, 0.0f};
+                            fn_7100118b94(&outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
+                        }
+                        dir = 1;
+                        break;
+                    }
                 }
-            } while (outline.points.count == 0);
-        } while (!IsBack(px, py, sx, sy));
+            } else {
+                // Turn right round the corner of this cell.
+                switch (dir) {
+                case 0:
+                    corner.x = from.x * 100.0f + g->field_0x18;
+                    corner.y = from.y * 100.0f + g->field_0x1c + 100.0f;
+                    dir = 1;
+                    break;
+                case 1:
+                    corner.x = from.x * 100.0f + g->field_0x18 + 100.0f;
+                    corner.y = from.y * 100.0f + g->field_0x1c + 100.0f;
+                    dir = 2;
+                    break;
+                case 3:
+                    corner.x = from.x * 100.0f + g->field_0x18;
+                    corner.y = from.y * 100.0f + g->field_0x1c;
+                    dir = 0;
+                    break;
+                default:
+                    corner.x = from.x * 100.0f + g->field_0x18 + 100.0f;
+                    corner.y = from.y * 100.0f + g->field_0x1c;
+                    dir = 3;
+                    break;
+                }
+                {
+                    UnkTilePoint point = {corner.x, corner.y, 0.0f};
+                    fn_7100118b94(&outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
+                }
+            }
+        } while (outline.points.count == 0 || !IsBack(corner, start));
         fn_7100d62e04(g->field_0xd8, &outline);
     }
 
@@ -603,48 +669,90 @@ void fn_7100ca1180(UnkTileGroup* group) {
         UnkTileOutline outline;
         fn_7100119f98(&outline, 1);
         outline.field_0x28 = g->field_0x20;
-        base::math::CVector2D seed = empties.At(i);
-        f32 cx = seed.x;
-        f32 cy = seed.y;
-        f32 sx = g->field_0x18 + cx * 100.0f;
-        f32 sy = g->field_0x1c + cy * 100.0f;
-        f32 px = sx;
-        f32 py = sy;
+        base::math::CVector2D cell = empties.At(i);
+        const base::math::CVector2D start = {g->field_0x18 + cell.x * 100.0f, g->field_0x1c + cell.y * 100.0f};
+        base::math::CVector2D corner = start;
         s32 dir = 3;
-        for (;;) {
-            u32 nx = (u32)cx;
-            u32 ny = (u32)cy;
-            switch (dir) {
-            case 0: ny = ny - 1; break;
-            case 1: nx = nx - 1; break;
-            case 2: ny = ny + 1; break;
-            default: nx = nx + 1; break;
-            }
-            if (IsTileAt(g, nx, ny)) {
+        do {
+            const UnkTileCell next = StepRoundEmpty_7100ca1180(dir, cell);
+            const base::math::CVector2D from = cell;
+            UnkQueryObj* tile = TileAt(g, next);
+            const base::math::CVector2D to = {(f32)next.x, (f32)next.y};
+            if (IsWhole(tile)) {
                 // Turn left round the corner of this cell.
-                CellCorner(g, cx, cy, dir, &px, &py);
-                dir = (dir + 3) & 3;
-                AddCorner(&outline, px, py);
+                switch (dir) {
+                case 3:
+                    corner = base::math::CVector2D{from.x * 100.0f + g->field_0x18, from.y * 100.0f + g->field_0x1c};
+                    corner.x += 100.0f;
+                    dir = 2;
+                    break;
+                case 0:
+                    corner = base::math::CVector2D{from.x * 100.0f + g->field_0x18, from.y * 100.0f + g->field_0x1c};
+                    dir = 3;
+                    break;
+                case 1:
+                    corner = base::math::CVector2D{from.x * 100.0f + g->field_0x18, from.y * 100.0f + g->field_0x1c};
+                    corner.y += 100.0f;
+                    dir = 0;
+                    break;
+                default:
+                    corner = base::math::CVector2D{from.x * 100.0f + g->field_0x18, from.y * 100.0f + g->field_0x1c};
+                    corner.x += 100.0f;
+                    corner.y += 100.0f;
+                    dir = 1;
+                    break;
+                }
+                {
+                    UnkTilePoint point = {corner.x, corner.y, 0.0f};
+                    fn_7100118b94(&outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
+                }
             } else {
-                f32 fx = (f32)nx;
-                f32 fy = (f32)ny;
-                u32 dx, dy;
-                SideCell(dir, (u32)fx, (u32)fy, &dx, &dy);
-                if (IsTileAt(g, dx, dy)) {
-                    cx = fx;
-                    cy = fy;
+                const UnkTileCell side = SideCell_7100ca1180(dir, to);
+                const base::math::CVector2D beside = {(f32)side.x, (f32)side.y};
+                UnkQueryObj* side_tile = TileAt(g, side);
+                cell = beside;
+                if (IsWhole(side_tile)) {
+                    cell = to;
                 } else {
                     // Turn right round the corner of the cell moved through.
-                    cx = (f32)dx;
-                    cy = (f32)dy;
-                    dir = (dir + 1) & 3;
-                    CellCorner(g, fx, fy, dir, &px, &py);
-                    AddCorner(&outline, px, py);
+                    corner = base::math::CVector2D{to.x * 100.0f + g->field_0x18, to.y * 100.0f + g->field_0x1c};
+                    switch (dir) {
+                    default:
+                        corner.x += 100.0f;
+                        {
+                            UnkTilePoint point = {corner.x, corner.y, 0.0f};
+                            fn_7100118b94(&outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
+                        }
+                        dir = 3;
+                        break;
+                    case 0:
+                        corner.y += 100.0f;
+                        {
+                            UnkTilePoint point = {corner.x, corner.y, 0.0f};
+                            fn_7100118b94(&outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
+                        }
+                        dir = 1;
+                        break;
+                    case 1:
+                        corner.x += 100.0f;
+                        corner.y += 100.0f;
+                        {
+                            UnkTilePoint point = {corner.x, corner.y, 0.0f};
+                            fn_7100118b94(&outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
+                        }
+                        dir = 2;
+                        break;
+                    case 3:
+                        {
+                            UnkTilePoint point = {corner.x, corner.y, 0.0f};
+                            fn_7100118b94(&outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
+                        }
+                        dir = 0;
+                        break;
+                    }
                 }
             }
-            if (outline.points.count != 0 && IsBack(px, py, sx, sy))
-                break;
-        }
+        } while (outline.points.count == 0 || !IsBack(corner, start));
         fn_7100d62d40(g->field_0xd8, &outline);
     }
 

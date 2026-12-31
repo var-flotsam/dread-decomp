@@ -614,7 +614,7 @@ struct UnkShape_lc66c60 {
     bool field_0x98;
     u8 pad_0x99[0x87];
 
-    UnkShape_lc66c60() { fn_7100d62b04(this); }
+    UnkShape_lc66c60() { fn_7100d62b04(reinterpret_cast<UnkPolygonCollectionShape_b42a3*>(this)); }
     UnkShape_lc66c60(const UnkShape_lc66c60& o) {
         CPolygonCollectionShape_CopyConstruct(reinterpret_cast<char*>(this), reinterpret_cast<const char*>(&o));
     }

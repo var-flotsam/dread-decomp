@@ -23,7 +23,7 @@ struct UnkFloatingProp_b50 {
 void fn_71007e664c(UnkFloatingProp_b50* self, f32 dt) {
     fn_71010c424c(reinterpret_cast<UnkParent*>(self));
     if (self->curve.delta != 0.0f) {
-        f32 value = fn_71000763c0(dt, &self->curve);
+        f32 value = fn_71000763c0(&self->curve, dt);
         reinterpret_cast<CFloatingPropActingComponent*>(self)->field_0x98 = value;
         auto* target = reinterpret_cast<UnkAnimationComponent*>(self->handle ? self->handle->target : nullptr);
         fn_710033187c(reinterpret_cast<PropertyBag*>(target->field_0x80),

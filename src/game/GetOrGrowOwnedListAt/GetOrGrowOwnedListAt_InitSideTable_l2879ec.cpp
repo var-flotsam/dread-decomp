@@ -33,8 +33,8 @@ void fn_71002879ec(UnkSideTable_l2879ec* self, UnkNavMesh* mesh) {
     self->cells.Reserve(fn_710027a320(mesh));
     for (u16 i = 0; i < fn_710027a320(mesh); ++i) {
         *self->Cell(i) = CRntVector<u8>(0x57);
-        self->Cell(i)->Reserve(fn_710027a328(mesh, i)->field_0x10);
-        for (u8 j = 0; j < fn_710027a328(mesh, i)->field_0x10; ++j)
+        self->Cell(i)->Reserve(fn_710027a328(mesh, i).field_0x10);
+        for (u8 j = 0; j < fn_710027a328(mesh, i).field_0x10; ++j)
             self->Cell(i)->GrowAt(j) = 0;
     }
 }

@@ -85,7 +85,7 @@ f32 fn_71005571e0(UnkEmmyAI_l5571e0* self, UnkOther_n* other, u32 cell, u8 side,
     if (side != 0xff && self->vf_0x7b8()) {
         UnkNavMeshManager* manager = NavManager();
         if (manager->navmesh) {
-            UnkNavMeshEdge* edge = fn_71002afbe4(fn_710027a328(manager->navmesh, cell), &side);
+            UnkNavMeshEdge* edge = fn_71002afbe4(&fn_710027a328(manager->navmesh, cell), &side);
             // The side's normal against the left direction.
             f32 facing = edge->field_0xc * -1.0f + edge->field_0x10 * -0.0f;
             if (facing > 0.1f)

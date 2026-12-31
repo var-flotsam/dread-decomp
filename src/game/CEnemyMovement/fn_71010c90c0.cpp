@@ -38,16 +38,12 @@ struct UnkEnemyMovement_l0c90c0 {
     bool started;  // 0x1c09
 };
 
-// Unregisters `link` from what `slot` refers to and drops the reference.
-static inline void DisconnectLink_l0c90c0(WeakHandle** slot, UnkCoreXLink_A2_b73* link) {
-    if (WeakHandle* handle = *slot) {
-        if (UnkWeakTarget* target = handle->target)
-            fn_710117b3f0(target, link);
-        ResetRef(slot);
-    }
+// Makes the movement's handle refer to `track` and registers `link` with it.
+static inline void AttachLink_l0c90c0(UnkEnemyMovement_l0c90c0* self, UnkWeakTarget* track, UnkCoreXLink_A2_b73* link) {
+    fn_7100316018(track, &self->handle);
+    fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71010c90c0(UnkEnemyMovement_l0c90c0* self) {
     fn_71009796dc(reinterpret_cast<UnkMove_b152*>(self));
     self->vtable->prepare(self);
@@ -56,17 +52,12 @@ void fn_71010c90c0(UnkEnemyMovement_l0c90c0* self) {
         UnkCoreXLink_A2_b73* link = &self->link;
         link->context = self;
         link->callback = fn_71010ce780;
-        if (self->handle.handle) {
-            if (self->handle.handle->target)
-                fn_710117b3f0(self->handle.handle->target, link);
-            if (self->handle.handle) {
-                if (--self->handle.handle->ref_count == 0)
-                    self->handle.handle->vf_0x10();
-                self->handle.handle = nullptr;
-            }
+        if (WeakHandle* handle = self->handle.handle) {
+            if (UnkWeakTarget* target = handle->target)
+                fn_710117b3f0(target, link);
+            ResetRef(&self->handle.handle);
         }
-        fn_7100316018(track, &self->handle);
-        fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
+        AttachLink_l0c90c0(self, track, link);
     }
     if (!fn_7100deabe4(g_unk_7101d47310) && !fn_7100deac04(g_unk_7101d47310)) {
         self->vtable->notify(self, self->started);

@@ -139,7 +139,7 @@ UnkMeshPlace_l54a3a8 fn_7100ec1e38(UnkNavMeshManager* self, u16 cell, u8 side, U
     UnkMeshPlace_l54a3a8 result(cell, side, from, 0.0f);
     if (cell != 0xffff) {
         UnkNavMesh* mesh = NavMeshManager()->navmesh;
-        UnkNavMeshCell* start = fn_710027a328(mesh, cell);
+        UnkNavMeshCell* start = &fn_710027a328(mesh, cell);
         UnkNavMeshSideSegment segment = {};
         segment.field_0x10 = -1.0f;
         fn_71002afea8(start, &side, &segment);
@@ -152,7 +152,7 @@ UnkMeshPlace_l54a3a8 fn_7100ec1e38(UnkNavMeshManager* self, u16 cell, u8 side, U
         UnkMeshPlace_l54a3a8 ahead =
             WalkSides(mesh, cell, side, along, 0.0f, forward, CVector2D{room, room}, 0,
                       [edge](CVector2D next) { return IsStraight_lec1e38(next, edge); });
-        if (!fn_71002b005c(fn_710027a328(mesh, ahead.cell)) && ahead.distance < distance) {
+        if (!fn_71002b005c(&fn_710027a328(mesh, ahead.cell)) && ahead.distance < distance) {
             result = WalkSides(mesh, cell, side, along, distance - ahead.distance, !forward, CVector2D{room, room}, 0,
                                [edge](CVector2D next) { return IsStraight_lec1e38(next, edge); });
             return result;
@@ -161,7 +161,7 @@ UnkMeshPlace_l54a3a8 fn_7100ec1e38(UnkNavMeshManager* self, u16 cell, u8 side, U
         UnkMeshPlace_l54a3a8 behind =
             WalkSides(mesh, cell, side, along, 0.0f, !forward, CVector2D{room, room}, 0,
                       [edge](CVector2D next) { return IsStraight_lec1e38(next, edge); });
-        if (!fn_71002b005c(fn_710027a328(mesh, behind.cell)) && behind.distance < distance) {
+        if (!fn_71002b005c(&fn_710027a328(mesh, behind.cell)) && behind.distance < distance) {
             result = WalkSides(mesh, cell, side, along, distance - behind.distance, forward, CVector2D{room, room}, 0,
                                [edge](CVector2D next) { return IsStraight_lec1e38(next, edge); });
             return result;

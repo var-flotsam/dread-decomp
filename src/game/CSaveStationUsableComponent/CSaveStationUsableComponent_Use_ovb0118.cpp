@@ -165,7 +165,7 @@ void CSaveStationUsableComponent_TickStartLevelMusicWait(UnkSaveStation2_ovb0118
     void* music = MusicManager();
     // Counted through an aliasing type: the original reloads the name after it.
     ++*reinterpret_cast<UnkAliasU32_ovb0118*>(&char_class->music->reads);
-    const char* name = reinterpret_cast<const char*>(&char_class->music->string);
+    const auto* name = reinterpret_cast<const base::global::CRntString*>(&char_class->music->string);
     alignas(8) u32 mask = AllMusicLayers_ovb0118();
     if (fn_7100fd6f74(music, name, &mask)) {
         f32 wait = g_tunable_usable_component.music_wait;

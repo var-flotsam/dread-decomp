@@ -13,10 +13,10 @@ struct UnkSteeringOwner_l0df3b0 {
 
     UnkUnit443Vec3 Translation() const { return UnkUnit443Vec3(xform.m[3], xform.m[7], xform.m[11]); }
     void SetTranslation(const UnkUnit443Vec3& t) {
-        xform_changed = true;
         xform.m[3] = t.x;
         xform.m[7] = t.y;
         xform.m[11] = t.z;
+        xform_changed = true;
     }
 };
 static_assert(__builtin_offsetof(UnkSteeringOwner_l0df3b0, xform_changed) == 0x3b0, "layout");
@@ -35,9 +35,7 @@ struct UnkSteeringMovement_l0df3b0 {
 };
 static_assert(__builtin_offsetof(UnkSteeringMovement_l0df3b0, speed) == 0x7c, "layout");
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_71010df3b0(UnkSteeringMovement_l0df3b0* self, f32 dt) {
-    UnkUnit443Vec3 step = self->Velocity() * dt;
     UnkSteeringOwner_l0df3b0* owner = self->owner;
-    owner->SetTranslation(owner->Translation() + step);
+    owner->SetTranslation(owner->Translation() + self->Velocity() * dt);
 }

@@ -282,7 +282,7 @@ static inline UnkFrameTimer* FrameTimer() {
 
 // Moves the curve on by the frame's time and returns its value there.
 static inline f32 StepCurve(UnkFrameTimer* timer, UnkTimedCurve* curve) {
-    return fn_71000763c0(fn_7100081020(timer), curve);
+    return fn_71000763c0(curve, fn_7100081020(timer));
 }
 
 // A set of channels, handed over by value.

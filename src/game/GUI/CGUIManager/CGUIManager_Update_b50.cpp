@@ -66,7 +66,8 @@ static_assert(__builtin_offsetof(UnkGuiManager_71011b3840, field_0xe30) == 0xe30
 
 void fn_71011b3990(UnkGuiManager_71011b3840* self, f32 dt);
 void fn_71011b5050(UnkGuiManager_71011b3840* self);
-void fn_71011b51c4(UnkGuiManager_71011b3840* self, f32 dt);
+struct UnkGuiRootObjects;  // the same object, as src/game/GUI/CGUIManager.cpp has it
+void fn_71011b51c4(UnkGuiRootObjects* self, f32 dt);
 
 void fn_71011b3840(UnkGuiManager_71011b3840* self, f32 dt) {
     char* gm = reinterpret_cast<char*>(g_unk_7101d47310);
@@ -102,5 +103,5 @@ done:
             self->field_0x68, &tmp);
         self->field_0xf0 = false;
     }
-    fn_71011b51c4(self, dt);
+    fn_71011b51c4(reinterpret_cast<UnkGuiRootObjects*>(self), dt);
 }

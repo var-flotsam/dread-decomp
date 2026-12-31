@@ -21,8 +21,6 @@ using UnkString80 = UnkBufferString<0x80, g_unk_7101a1b750>;
 
 struct lua_State;
 
-typedef s64 a_s64;
-
 // The original reloads the count after every key it stores (base/global/CRntVectorReloading.h).
 struct UnkKeyVector : base::global::CRntVectorReloading<s64> {
     // Appends a key, growing like base::global::CRntVector::PushBack but copying the old keys one at a time
@@ -40,8 +38,9 @@ struct UnkKeyVector : base::global::CRntVectorReloading<s64> {
         if (old_capacity < new_capacity) {
             p = static_cast<s64*>(allocator->Allocate((u64)new_capacity * sizeof(s64), 8, flags));
             if (s64* old = data) {
+                s64* to = p;
                 for (u32 i = 0; i < count; ++i)
-                    reinterpret_cast<a_s64*>(p)[i] = old[i];
+                    *to++ = *old++;
                 allocator->Free(data);
             }
             n = count;
@@ -64,9 +63,6 @@ struct UnkSpawnGroupScript {
 // Calls the script function `name` (spaces removed) with the arguments `fmt` describes, the
 // results going to `results`; whether the call returned 1. False for no name or a name already
 // known to be missing.
-// NON_MATCHING(minor): scheduling: the Lua state's GOT load comes after the empty-string address
-// (the original loads it first), the copy loop compares its counter in 64 bits (the original in
-// 32), and the result's clearing and the count's increment swap places.
 bool fn_710111c0fc(UnkSpawnGroupScript* self, PropertyBag* results, const char* name, const char* fmt, ...) {
     char buf[0x200];
     if (!name)
@@ -90,15 +86,14 @@ bool fn_710111c0fc(UnkSpawnGroupScript* self, PropertyBag* results, const char* 
         if (*it == key)
             return false;
     }
-    const char* s = str.Str()->data ? str.Str()->data : g_empty_text;
-    if (fn_71010c0bb0(g_unk_7172a01d18, s) == 0) {
-        self->missing.PushBack(key);
-        return false;
+    if (fn_71010c0bb0(g_unk_7172a01d18, str.Str()->data ? str.Str()->data : g_empty_text) != 0) {
+        va_list args;
+        va_start(args, fmt);
+        s32 r = fn_71010bf400(g_unk_7172a01d18, fmt, args);
+        bool result = fn_71010c0cd0(g_unk_7172a01d18, r, buf, 0x100, results) == 1;
+        va_end(args);
+        return result;
     }
-    va_list args;
-    va_start(args, fmt);
-    s32 r = fn_71010bf400(g_unk_7172a01d18, fmt, args);
-    bool result = fn_71010c0cd0(g_unk_7172a01d18, r, buf, 0x100, results) == 1;
-    va_end(args);
-    return result;
+    self->missing.PushBack(key);
+    return false;
 }

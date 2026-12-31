@@ -12,7 +12,7 @@
 
 using base::global::CRntString;
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// CLEANUP(steering): barrier: keeps the return of the userdata's target apart from the function's other return
 UnkGuiDisplayObject* fn_710109b870(lua_State* L, int index) {
     UnkGuiDisplayObject* object = nullptr;
     int type = lua_type(L, index);
@@ -23,8 +23,12 @@ UnkGuiDisplayObject* fn_710109b870(lua_State* L, int index) {
         object = CGUIManager_FindDisplayObjectByPath(root, reinterpret_cast<const char* const*>(&name));
     } else if (type == LUA_TUSERDATA) {
         WeakHandle** ud = static_cast<WeakHandle**>(luaL_checkudata(L, index, "__DisplayObjectType"));
-        if (ud != nullptr && *ud != nullptr)
-            return reinterpret_cast<UnkGuiDisplayObject*>((*ud)->target);
+        if (ud != nullptr && *ud != nullptr) {
+            UnkGuiDisplayObject* target = reinterpret_cast<UnkGuiDisplayObject*>((*ud)->target);
+            // Keeps this return apart from the one at the end.
+            asm("" : "+r"(target));
+            return target;
+        }
     }
     return object;
 }

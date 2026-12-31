@@ -124,7 +124,7 @@ static inline void SkipShortSides_lec0884(UnkWalkState_lec0884* state) {
         u8 side = *state->side;
         u16 next_cell = 0xffff;
         u8 next_side = 0xff;
-        const UnkSide_lec0884* first = SideOf_lec0884(fn_710027a328(state->mesh, cell), &side);
+        const UnkSide_lec0884* first = SideOf_lec0884(&fn_710027a328(state->mesh, cell), &side);
         f32 length = first->length;
         f32 min_length = state->walker->min_length;
         while (length < min_length) {
@@ -137,7 +137,7 @@ static inline void SkipShortSides_lec0884(UnkWalkState_lec0884* state) {
             prev_side = side;
             cell = next_cell;
             side = next_side;
-            const UnkSide_lec0884* next = SideOf_lec0884(fn_710027a328(state->mesh, cell), &side);
+            const UnkSide_lec0884* next = SideOf_lec0884(&fn_710027a328(state->mesh, cell), &side);
             f32 dot = first->direction.x * next->direction.x + first->direction.y * next->direction.y;
             bool straight = IsNear(dot, 1.0f);
             min_length = state->walker->min_length;
@@ -153,7 +153,7 @@ static inline void SkipShortSides_lec0884(UnkWalkState_lec0884* state) {
         *state->side = side;
         *state->walker->cell = *state->cell;
         *state->walker->side = *state->side;
-        UnkNavMeshCell* mesh_cell = fn_710027a328(state->mesh, *state->cell);
+        UnkNavMeshCell* mesh_cell = &fn_710027a328(state->mesh, *state->cell);
         UnkEmptySegment_lec0884 segment;
         GetSegment_lec0884(mesh_cell, state->side, &segment);
         *state->walker->pos = reinterpret_cast<const Vec2_lec0884&>(state->walker->reverse ? segment.end : segment.start);
@@ -167,7 +167,7 @@ void fn_7100ec0884(UnkSettle_lebff90* self) {
     if (!(state->walker->distance > 0.0f) || *state->cell == 0xffff || *state->side == 0xff)
         return;
 
-    UnkNavMeshCell* cell = fn_710027a328(state->mesh, *state->cell);
+    UnkNavMeshCell* cell = &fn_710027a328(state->mesh, *state->cell);
     UnkEmptySegment_lec0884 segment;
     GetSegment_lec0884(cell, state->side, &segment);
     const UnkSide_lec0884* side = SideOf_lec0884(cell, state->side);
@@ -176,7 +176,7 @@ void fn_7100ec0884(UnkSettle_lebff90* self) {
 
     UnkEmptySegment_lec0884 prev_segment;
     if (*state->prev_cell != 0xffff && *state->prev_side != 0xff)
-        GetSegment_lec0884(fn_710027a328(state->mesh, *state->prev_cell), state->prev_side, &prev_segment);
+        GetSegment_lec0884(&fn_710027a328(state->mesh, *state->prev_cell), state->prev_side, &prev_segment);
     Vec2_lec0884 prev_along =
         state->walker->reverse ? Direction_lec0884(prev_segment) : -Direction_lec0884(prev_segment);
 

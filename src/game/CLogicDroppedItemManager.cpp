@@ -13,6 +13,7 @@
 #include "base/math/UnkZeroVector3.h"
 #include "game/CLogicDroppedItemManager/CTunableDroppableBillboard.h"
 #include "game/UnkDroppableTunable.h"
+#include "game/UnkEntry_le2fa5c.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRecordArray_7101a70eb0.h"
 #include "game/UnkSegmentShape.h"
@@ -30,22 +31,6 @@ struct UnkDropEntry {
     u8 data[0x18];
 };
 
-struct UnkDroppedItem {
-    u8 pad_0x0[0xc];
-    u32 field_0xc;  // zero once the item is done
-    u8 pad_0x10[0x68];
-};
-static_assert(sizeof(UnkDroppedItem) == 0x78, "UnkDroppedItem placeholder layout");
-
-struct UnkDroppedItems {
-    UnkDroppedItem* data;
-    u64 field_0x8;
-    u32 count;
-
-    UnkDroppedItem* begin() { return data; }
-    UnkDroppedItem* end() { return data + count; }
-};
-
 struct UnkDroppedItemManager_71010247e4 {
     u8 pad_0x0[0xa010];
     base::math::CVector3D field_0xa010;  // the sum of this frame's positions
@@ -59,12 +44,7 @@ static_assert(__builtin_offsetof(UnkDroppedItemManager_71010247e4, field_0xa0c8)
 
 struct UnkPlayer;
 void fn_7100e2ae2c(UnkDroppedItem* self);
-UnkDroppedItem* fn_7100e2f398(UnkDroppedItems* self, UnkDroppedItem* item);
 
-// NON_MATCHING(functional): behaves the same on every input tools/equiv_test.py --any-kind tried, with
-// full coverage (2026-12-04); owes a match. Scheduling at the item loop's entry: the original loads the items' data
-// pointer (through a pre-indexed load from the manager) before testing the count; ours tests the
-// count first.
 void fn_7100e2d39c(UnkDroppedItemManager_71010247e4* self) {
     base::math::CVector3D& sum = self->field_0xa010;
     if (self->field_0xa01c != 0) {
@@ -86,8 +66,8 @@ void fn_7100e2d39c(UnkDroppedItemManager_71010247e4* self) {
         sum.z = g_unk_710164779c.z;
     }
     UnkDroppedItems& items = self->field_0xa0c8;
-    for (UnkDroppedItem* it = items.begin(); items.end() != it;) {
-        fn_7100e2ae2c(it);
+    for (UnkDroppedItems::Iterator it = items.begin(); items.end() != it;) {
+        fn_7100e2ae2c(&*it);
         if (it->field_0xc == 0)
             it = fn_7100e2f398(&items, it);
         else

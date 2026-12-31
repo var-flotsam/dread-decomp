@@ -37,7 +37,7 @@ struct UnkSabotoruSpawnPointComponent {
 };
 
 void fn_7100a1c52c(UnkSabotoruSpawnPointComponent* self) {
-    fn_71011258e4(self);
+    fn_71011258e4(reinterpret_cast<CSpawnPointComponent*>(self));
     self->vtable = g_unk_7101a8cc00 + 2;
     self->field_0x3b8 = g_unk_7101a20998 + 2;
     self->field_0x3c0 = 0;

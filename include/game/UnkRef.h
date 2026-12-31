@@ -29,21 +29,20 @@ struct UnkRef {
     UnkMediaObject* ptr;
 
     UnkRef() : ptr(nullptr) {}
-    UnkRef(const UnkRef& o) : ptr(o.ptr) {
-        if (ptr)
-            ptr->AddRef();
-    }
+    UnkRef(const UnkRef& o) : ptr(nullptr) { *this = o; }
     ~UnkRef() {
         if (ptr)
             ptr->Release();
     }
     UnkRef& operator=(const UnkRef& o) {
         UnkMediaObject* p = o.ptr;
-        if (p)
-            p->AddRef();
-        if (ptr)
-            ptr->Release();
-        ptr = p;
+        if (ptr != p) {
+            if (p)
+                p->AddRef();
+            if (ptr)
+                ptr->Release();
+            ptr = p;
+        }
         return *this;
     }
 };

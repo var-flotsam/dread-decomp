@@ -61,7 +61,7 @@ UnkPoint_l284cac fn_71002860bc(UnkNavMeshQueryState* state, u16 cell_id, u8 side
     UnkPoint_l284cac result(0.0f, 0.0f);
     UnkNavMesh* mesh = self->mesh;
     if (mesh != nullptr) {
-        UnkNavMeshCell* cell = fn_710027a328(mesh, cell_id);
+        UnkNavMeshCell* cell = &fn_710027a328(mesh, cell_id);
         const UnkEdgeView_l2860bc* edge = reinterpret_cast<const UnkEdgeView_l2860bc*>(fn_71002afbe4(cell, &side));
         UnkNavMeshSidePair ends = fn_71002afe60(cell, &side);
         const CVector2D from = Vertex_71002860bc(mesh, ends.a);

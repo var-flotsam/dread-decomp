@@ -12,12 +12,15 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"
+#include "base/global/CStrId.h"
 #include "base/reflection.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflObjectRead.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU56.h"
+#include "game/sound/CMusicManager.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
+#include "game/sound/UnkMusicBlock_7100fd73a4.h"
 #include "types.h"
 #include "base/UnkStrPair.h"
 #include "base/UnkFileReader.h"
@@ -79,73 +82,43 @@ void fn_7100fd51a0() {
 
 // ---- fn_7100fd6f74: whether a music request is already playing ----
 
-#include <new>
-
-#include "base/global/CStrId.h"
-#include "game/sound/CMusicManager.h"
-
-using base::global::CFilePathStrId;
+using base::global::CRntString;
 using base::global::CStrId;
 
-// A track of a music request: its file and two words (0x18 bytes).
-struct UnkMusicFile {
-    CFilePathStrId path;
-    u64 field_0x8;
-    u64 field_0x10;
-};
+// The manager's playing request `index` (read from the array each time).
+static inline const UnkMusicBlock_7100fd73a4& Playing(const UnkMusicManager* self, u32 index) {
+    return reinterpret_cast<const UnkMusicBlock_7100fd73a4*>(self->entries.data)[index];
+}
 
-// The files, released before the request's name.
-struct UnkMusicFiles : base::global::CRntVector<UnkMusicFile> {
-    explicit UnkMusicFiles(u32 flags) : base::global::CRntVector<UnkMusicFile>(flags) {}
-    ~UnkMusicFiles() { Free(); }
-};
-
-// A music request (0x60 bytes; the manager's request array at +0xb8 holds the playing ones): the
-// channel it plays on, volumes, its files and its name.
-struct UnkMusicRequest {
-    u32 channel = 0;
-    u32 field_0x4 = 1;
-    f32 field_0x8 = 1.0f;
-    u32 field_0xc = 0;
-    u32 field_0x10 = 0;
-    f32 field_0x14 = 1.0f;
-    u8 field_0x18[6] = {};
-    u16 field_0x1e = 0;
-    u8 field_0x20[6] = {};
-    bool field_0x26 = true;
-    UnkMusicFiles files{0xf};  // 0x28
-    u64 field_0x50 = 0;
-    CStrId name{"", true};  // 0x58
-};
-static_assert(sizeof(UnkMusicRequest) == 0x60, "UnkMusicRequest placeholder layout");
+// Whether `mask` has the bit of `channel`.
+inline bool HasChannel_7100fd6f74(const u32& mask, u32 channel) {
+    return (mask & (1u << channel)) != 0;
+}
 
 // Whether the music `name` stands for is already what plays (on the channels in `mask`).
-// NON_MATCHING(major): written from the original's behaviour, not compared instruction by instruction.
-bool fn_7100fd6f74(UnkMusicManager* self, const base::global::CRntString* name, const u32* mask) {
-    UnkMusicRequest first;
-    UnkMusicRequest second;
+bool fn_7100fd6f74(void* music, const CRntString* name, const u32* mask) {
+    auto* self = static_cast<UnkMusicManager*>(music);
+    UnkMusicBlock_7100fd73a4 requests[2];
     {
-        CStrId built(*name, true);
-        fn_7100fd73a4(self, &built, &first, &second);
+        CStrId id(*name, true);
+        fn_7100fd73a4(self, &id, reinterpret_cast<UnkMusicRequest*>(&requests[0]),
+                      reinterpret_cast<UnkMusicRequest*>(&requests[1]));
     }
-    if (first.files.count == 0 && second.files.count == 0)
+    if (requests[0].field_0x28.count == 0 && requests[1].field_0x28.count == 0)
         return false;
-    const UnkMusicRequest* playing = reinterpret_cast<const UnkMusicRequest*>(self->entries.data);
-    if (first.name.data != base::global::CStrId::Empty().data && first.name.data == playing[0].name.data)
-        return true;
     bool result = false;
-    if (first.files.count != 0 && playing[0].files.count != 0) {
-        if (first.files.data[0].path.data == &g_file_path_pool->empty || !(*mask & (1u << (playing[0].channel & 0x1f))) ||
-            playing[0].files.data[0].path.data != first.files.data[0].path.data)
-            return false;
-        result = true;
+    for (u32 i = 0; i < 2; ++i) {
+        const UnkMusicBlock_7100fd73a4& request = requests[i];
+        const UnkMusicBlock_7100fd73a4& playing = Playing(self, i);
+        if (request.field_0x58.data != g_empty_str_id.data && request.field_0x58.data == playing.field_0x58.data)
+            return true;
+        if (request.field_0x28.count != 0 && playing.field_0x28.count != 0) {
+            if (request.field_0x28.data[0].field_0x0.data == &g_file_path_pool->empty ||
+                !HasChannel_7100fd6f74(*mask, playing.field_0x0) ||
+                playing.field_0x28.data[0].field_0x0.data != request.field_0x28.data[0].field_0x0.data)
+                return false;
+            result = true;
+        }
     }
-    if (second.name.data != base::global::CStrId::Empty().data && second.name.data == playing[1].name.data)
-        return true;
-    if (second.files.count == 0 || playing[1].files.count == 0)
-        return result;
-    if (second.files.data[0].path.data == &g_file_path_pool->empty ||
-        !(*mask & (1u << (playing[1].channel & 0x1f))) || playing[1].files.data[0].path.data != second.files.data[0].path.data)
-        return false;
-    return true;
+    return result;
 }

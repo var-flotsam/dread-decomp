@@ -436,7 +436,7 @@ struct UnkClipPolygon_l3104e8 {
     u8 pad_0x99[0x120 - 0x99];
 
     explicit UnkClipPolygon_l3104e8(UnkTileOutline* outline) {
-        fn_7100d62b04(this);
+        fn_7100d62b04(reinterpret_cast<UnkPolygonCollectionShape_b42a3*>(this));
         fn_7100d62d40(reinterpret_cast<UnkTileOutlines*>(this), outline);
         field_0x98 = true;
     }

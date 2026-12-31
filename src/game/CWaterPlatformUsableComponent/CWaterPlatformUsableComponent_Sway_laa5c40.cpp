@@ -38,7 +38,7 @@ static inline UnkWaterEntry_b57* FindEntry_laa5c40(UnkWaterPlatformSway_laa5c40*
 }
 
 void fn_7100aa5c40(UnkWaterPlatformSway_laa5c40* self, f32 dt) {
-    self->weight = fn_71000763c0(dt, &self->weight_curve);
+    self->weight = fn_71000763c0(&self->weight_curve, dt);
     char* entry = reinterpret_cast<char*>(FindEntry_laa5c40(self));
     fn_71002d60c4(reinterpret_cast<UnkLegNode*>(entry), self->weight);
 

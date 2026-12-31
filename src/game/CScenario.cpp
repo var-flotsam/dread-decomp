@@ -305,6 +305,8 @@ void fn_71011a4050(UnkGameManagerSub_0x608* scenario) {
 
 #include <new>
 
+#include "game/UnkHandleRef_ea584.h"
+#include "game/UnkHandleSlot_ea584.h"
 #include "game/UnkCollisionRecord.h"
 #include "game_s2/WeakHandle.h"
 
@@ -328,26 +330,40 @@ struct UnkScenarioColliders {
     UnkSlotArray<UnkTag_71007ed25c> colliders;
 };
 
+// The weak handle of `target`, created on first use (GetWeakHandle with the count set before the
+// vtable, the order this unit stores them in).
+static inline WeakHandle* WeakHandleOf(UnkWeakTarget* target) {
+    WeakHandle** slot = target->vf_0x28();
+    if (!slot)
+        return nullptr;
+    WeakHandle* handle = *slot;
+    if (!handle) {
+        handle = static_cast<WeakHandle*>(AllocateObject(0x18, 0x3e));
+        handle->ref_count = 0;
+        *reinterpret_cast<void***>(handle) = &g_unk_7101a209e0[2];
+        handle->target = target;
+        AssignRef(slot, handle);
+    }
+    return handle;
+}
+
 // Appends a counted copy of `value` (PushBack's growth, including its hang).
-static inline void Append(UnkSlotArray<UnkTag_71007ed25c>* self, const UnkRefPtr& value) {
+static inline void Append(UnkSlotArray<UnkTag_71007ed25c>* self, const UnkHandleRef_ea584& value) {
     u32 n = self->count;
-    u32 c = self->capacity;
-    if (c <= n && self->step != 0)
-        c = (n / self->step + 1) * self->step;
-    if ((s32)c <= (s32)n)
+    u32 new_capacity = self->capacity;
+    if (new_capacity <= n && self->step != 0)
+        new_capacity = (n / self->step + 1) * self->step;
+    if ((s32)n >= (s32)new_capacity)
         for (;;) {
         }
-    fn_71007ed25c(self, c);
-    UnkRefPtr* slot = &self->data[self->count];
-    slot->ptr = nullptr;
-    AssignRef(&slot->ptr, value.ptr);
+    fn_71007ed25c(self, new_capacity);
+    UnkHandleSlot_ea584* slot = new (&self->data[self->count]) UnkHandleSlot_ea584();
+    slot->Assign(value.handle);
     ++self->count;
 }
 
 // Clears the scenario's collision objects, reads those of the file at `path` and keeps a weak
 // reference to each, then switches to the active collider (fn_71011a2500).
-// NON_MATCHING(minor): registers and scheduling (the original reloads the array's count before each
-// increment and keeps one more callee-saved register).
 void fn_71011a224c(UnkGameManagerSub_0x608* self, const char* path) {
     fn_71011a1d00(self);
     UnkCollisionFileReader reader;
@@ -355,13 +371,9 @@ void fn_71011a224c(UnkGameManagerSub_0x608* self, const char* path) {
     base::global::CRntVector<UnkCollisionRecord> records(7);
     fn_7100860830(&reader, path, &records, false, nullptr);
     auto* colliders = &reinterpret_cast<UnkScenarioColliders*>(self)->colliders;
-    for (u64 i = 0; i < records.count; ++i) {
+    for (u32 i = 0; i < records.count; ++i) {
         auto* object = reinterpret_cast<UnkWeakTarget*>(records.data[i].field_0x28);
-        UnkRefPtr ref;
-        WeakHandle* handle = GetWeakHandle(object);
-        if (handle)
-            ++handle->ref_count;
-        ref.ptr = handle;
+        UnkHandleRef_ea584 ref(WeakHandleOf(object));
         Append(colliders, ref);
     }
     fn_71011a2500(self);

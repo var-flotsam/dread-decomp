@@ -212,12 +212,9 @@ UnkWordMovedString* fn_7100b1a568(UnkWordStringVector* self, u32 index) {
 }
 
 // Insert of a moved record at `index` (base::global::CRntVector::Insert, written out).
-// NON_MATCHING(minor): the original computes the slot in each branch and jumps to the shared
-// move; ours joins first. The branches are laid out in a different order.
 void fn_7100b1b544(UnkWordStringVector* self, UnkWordMovedString* value, u32 index) {
-    u32 cap = self->capacity;
     u32 n = self->count;
-    UnkWordMovedString* p;
+    u32 cap = self->capacity;
     if (n == index) {
         u32 new_capacity = cap;
         if (cap <= n && self->step != 0)
@@ -225,14 +222,9 @@ void fn_7100b1b544(UnkWordStringVector* self, UnkWordMovedString* value, u32 ind
         if ((s32)new_capacity <= (s32)index)
             for (;;) {
             }
-        if (cap < new_capacity) {
-            p = MoveTo(self, new_capacity);
-            index = self->count;
-            self->data = p;
-            self->capacity = new_capacity;
-        } else {
-            p = self->data;
-        }
+        if (cap < new_capacity)
+            Reallocate(self, new_capacity);
+        new (&self->data[self->count]) UnkWordMovedString(static_cast<UnkWordMovedString&&>(*value));
     } else {
         if (cap <= n && self->step != 0) {
             u32 grown = self->GrownCapacity(n);
@@ -248,8 +240,7 @@ void fn_7100b1b544(UnkWordStringVector* self, UnkWordMovedString* value, u32 ind
             if (i == 0)
                 break;
         }
-        p = self->data;
+        new (&self->data[index]) UnkWordMovedString(static_cast<UnkWordMovedString&&>(*value));
     }
-    new (&p[index]) UnkWordMovedString(static_cast<UnkWordMovedString&&>(*value));
     ++self->count;
 }

@@ -2,9 +2,10 @@
 // replaces its file path, asks the player for an instance, names it, keeps it in the list of loaded ones
 // (+0x50) and marks the id as started. Returns false when disabled or when nothing could be loaded.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
+#include <new>
+
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "game/UnkKeyRefNodeOf.h"
 #include "game/UnkPathKey.h"
 #include "game/msapi/res/CRenderRes.h"
 #include "types.h"
@@ -12,34 +13,37 @@
 #include "game/UnkRef.h"
 #include "game/UnkTU322.h"
 
-struct UnkList_f00af4 : base::UnkLinkedList<UnkKeyRefNodeOf<UnkRef>> {
-    UnkKeyRefNodeOf<UnkRef>* Find(u32 key) {
-        for (UnkKeyRefNodeOf<UnkRef>* n = head; n; n = n->next)
-            if (n->key == key)
+namespace {
+
+struct MediaEntry {
+    u32 key;
+    UnkRef ref;
+
+    MediaEntry(u32 key, const UnkRef& ref) : key(key), ref(ref) {}
+};
+
+struct MediaNode {
+    MediaEntry entry;
+    MediaNode* next;
+
+    explicit MediaNode(const MediaEntry& entry) : entry(entry), next(nullptr) {}
+};
+
+struct MediaList : base::UnkLinkedList<MediaNode> {
+    MediaNode* Find(u32 key) {
+        for (MediaNode* n = head; n; n = n->next)
+            if (n->entry.key == key)
                 return n;
         return nullptr;
     }
-    void PushBack(u32 key, const UnkRef& value) {
-        UnkKeyRefNodeOf<UnkRef>* n = static_cast<UnkKeyRefNodeOf<UnkRef>*>(
-            allocator->Allocate(sizeof(UnkKeyRefNodeOf<UnkRef>), 8, flags));
-        if (n) {
-            n->key = key;
-            n->ref.ptr = nullptr;
-            n->ref = value;
-            n->next = nullptr;
-            if (count == 0) {
-                head = n;
-                tail = n;
-                count = 1;
-            } else {
-                tail->next = n;
-                n->next = nullptr;
-                tail = n;
-                ++count;
-            }
-        }
+    void Add(MediaEntry entry) {
+        void* mem = allocator->Allocate(sizeof(MediaNode), 8, flags);
+        if (mem)
+            PushBack(new (mem) MediaNode(entry));
     }
 };
+
+}  // namespace
 
 // A file-path string id (pool g_file_path_pool) with CStrId's copy-assignment.
 struct UnkPathId {
@@ -82,11 +86,11 @@ struct UnkVideoManager_f00af4 {
     u32 field_0x18;
     u32 bucket_count;
     u8 pad_0x20[0x30];
-    UnkList_f00af4 field_0x50;
+    MediaList field_0x50;
     u8 pad_0x78[0x8];
-    UnkList_f00af4 field_0x80;
+    MediaList field_0x80;
     u8 pad_0xa8[0x8];
-    UnkList_f00af4 field_0xb0;
+    MediaList field_0xb0;
     u8 pad_0xd8[0x4a];
     bool field_0x122;
 
@@ -104,18 +108,15 @@ struct UnkVideoManager_f00af4 {
     }
 
     bool IsActive(u32 id) {
-        UnkKeyRefNodeOf<UnkRef>* n = field_0x80.Find(id);
+        MediaNode* n = field_0x80.Find(id);
         if (!n)
             return false;
-        UnkRef ref = n->ref;
+        UnkRef ref = n->entry.ref;
         u32 state = ref.ptr->field_0x2c;
         return state != 0xa && state != 0xc;
     }
 };
 
-// NON_MATCHING(minor): when the started instance is null after the name release, the original
-// skips re-storing the (still null) node pointer and re-tests the null flag before the second
-// release; ours stores it anyway (stp) and threads the second test. Same behaviour.
 bool fn_7100f00af4(UnkVideoManager* manager, u32 id, UnkPathId* path, bool flag) {
     auto* self = reinterpret_cast<UnkVideoManager_f00af4*>(manager);
     if (!self->field_0x122)
@@ -136,9 +137,8 @@ bool fn_7100f00af4(UnkVideoManager* manager, u32 id, UnkPathId* path, bool flag)
         return false;
     ref.ptr->field_0x20 = h->field_0x10;
     {
-        UnkRef a = ref;
-        UnkRef b = a;
-        self->field_0x50.PushBack(id, b);
+        MediaEntry entry(id, ref);
+        self->field_0x50.Add(entry);
     }
     h->field_0x1b = true;
     return true;

@@ -476,9 +476,7 @@ UnkColliderResult fn_7100d658e0(UnkPolygonCollection2D* self, const UnkShape8Geo
 
 // ---- fn_7100d62b04: the shape's constructor ----
 
-// NON_MATCHING(functional): Operations differ from the original (the same stores, paired and ordered differently: the original stores the array pointer alone and the flag at +0xe8 among the array's fields); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-void fn_7100d62b04(void* block) {
-    UnkPolygonCollectionShape_b42a3* self = static_cast<UnkPolygonCollectionShape_b42a3*>(block);
+void fn_7100d62b04(UnkPolygonCollectionShape_b42a3* self) {
     fn_7100d6bfd8(self);
     self->vtable = g_unk_7101aa8b80 + 0x10;
     fn_7100123eb4(reinterpret_cast<UnkTileOutlineList*>(self->field_0xa8));
