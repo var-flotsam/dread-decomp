@@ -2,20 +2,12 @@
 // or crosses an open segment removes it, and the parts of both are reported instead.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
-// The original has several copies of libc++'s std::__throw_bad_function_call; this unit calls the one
-// at 0x71002a7bf0, so it is declared under that address before <functional> defines it.
-namespace std {
-inline namespace __1 {
-[[noreturn]] void __throw_bad_function_call() asm("fn_71002a7bf0");
-}  // namespace __1
-}  // namespace std
-#include <functional>
 #include <new>
 #include <utility>
 #include "base/UnkVtableList.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
-#include "base/math/CVector.h"
+#include "base/math/CVectorOps.h"
 #include "base/math/IsNear.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkTU365.h"
@@ -23,11 +15,17 @@ inline namespace __1 {
 #include "game/malloc.h"
 #include "types.h"
 
+// The unit's copy of libc++'s std::__throw_bad_function_call. UnkTU365_Report_l2a9170.cpp defines it, through
+// <functional>; this file only calls it, so it is declared outside std, where <functional> would define it again.
+namespace unit365 {
+[[noreturn]] void __throw_bad_function_call() asm("fn_71002a7bf0");
+}  // namespace unit365
+
 using base::global::CRntString;
 using base::math::CVector2D;
 
 extern const f32 g_unk_7101648c88;  // the size of a grid cell
-extern char g_unk_7101a21050[];
+extern void* g_unk_7101a21050[];
 
 struct UnkEntry;
 struct UnkVec4fE;
@@ -53,6 +51,31 @@ struct UnkSegNode_l2a7dcc {
 static_assert(sizeof(UnkSegNode_l2a7dcc) == 0x20, "UnkSegNode_l2a7dcc layout");
 
 struct UnkSegList_l2a7dcc : base::UnkVtableList<UnkSegNode_l2a7dcc> {
+    // Takes `node` out of the list and frees it (base::UnkLinkedList's Remove, written on the whole list).
+    void Erase(UnkSegNode_l2a7dcc* node) {
+        UnkSegNode_l2a7dcc* prev = nullptr;
+        for (UnkSegNode_l2a7dcc* it = head; it != nullptr;) {
+            UnkSegNode_l2a7dcc* next = it->next;
+            if (it == node) {
+                if (prev != nullptr) {
+                    prev->next = next;
+                    if (tail == node)
+                        tail = prev;
+                } else {
+                    head = next;
+                }
+                if (--count == 0) {
+                    head = nullptr;
+                    tail = nullptr;
+                }
+                allocator->Free(node);
+                return;
+            }
+            prev = it;
+            it = next;
+        }
+    }
+
     // Whether the list has the segment.
     bool Has(const UnkSegment2D& seg) const {
         for (UnkSegNode_l2a7dcc* node = head; node != nullptr; node = node->next)
@@ -87,9 +110,8 @@ struct UnkStackList_l2a7dcc : base::UnkVtableList<UnkStackNode_l2a7dcc<T, Vtable
         this->flags = 0x13;
     }
     ~UnkStackList_l2a7dcc() {
-        Node* node = this->head;
         SetVtable();
-        while (node != nullptr) {
+        for (Node* node = this->head; node != nullptr;) {
             Node* next = node->next;
             this->allocator->Free(node);
             node = next;
@@ -122,7 +144,28 @@ struct UnkPolygon_l2a7dcc {
     u8 data[0x48];
 };
 
-using UnkCallback_l2a7dcc = std::function<bool(const UnkSegment2D&, u32, CRntString)>;
+// What std::function calls through: a callable behind libc++'s __base vtable.
+struct UnkCallable_l2a7dcc {
+    virtual void vf_0x0();
+    virtual void vf_0x8();
+    virtual void vf_0x10();
+    virtual void vf_0x18();
+    virtual void vf_0x20();
+    virtual void vf_0x28();
+    virtual bool Call(const UnkSegment2D& segment, u32&& depth, CRntString&& indent);
+};
+
+// std::function<bool(const UnkSegment2D&, u32, CRntString)> as far as a call needs it.
+struct UnkCallback_l2a7dcc {
+    alignas(16) u8 buffer[0x20];
+    UnkCallable_l2a7dcc* callable;  // 0x20
+
+    bool operator()(const UnkSegment2D& segment, u32 depth, CRntString indent) const {
+        if (!callable)
+            unit365::__throw_bad_function_call();
+        return callable->Call(segment, static_cast<u32&&>(depth), static_cast<CRntString&&>(indent));
+    }
+};
 
 // What fn_71002a9170 reports a part with.
 struct UnkPartReporter_l2a7dcc {
@@ -156,42 +199,41 @@ struct UnkCutterFunc_l2a7dcc {
 
 static inline bool IsNearZero(f32 v, f32 tolerance) { return v - tolerance <= 0.0f && v + tolerance >= 0.0f; }
 
-inline bool IsNear(CVector2D a, const CVector2D& b) { return IsNear(a.x, b.x) && IsNear(a.y, b.y); }
+inline bool IsNear_l2a7dcc(CVector2D a, const CVector2D& b) { return IsNear(a.x, b.x) && IsNear(a.y, b.y); }
 
 // These are not `static`: that would load both coordinates before the first compare (base/math/CVectorOps.h).
 // Whether the points are the segment's ends, either way round.
-inline bool AreEnds(const UnkSegment2D& seg, CVector2D a, CVector2D b) {
-    return (IsNear(a, seg.start) && IsNear(b, seg.end)) || (IsNear(a, seg.end) && IsNear(b, seg.start));
+inline bool AreEnds_l2a7dcc(const UnkSegment2D& seg, CVector2D a, CVector2D b) {
+    return (IsNear_l2a7dcc(a, seg.start) && IsNear_l2a7dcc(b, seg.end)) ||
+           (IsNear_l2a7dcc(a, seg.end) && IsNear_l2a7dcc(b, seg.start));
 }
 
 // Whether the segments only touch: the first two points are one of them and the last two the other.
-inline bool AreJoined(const UnkSegment2D& first, const UnkSegment2D& second, CVector2D a, CVector2D b,
-                      CVector2D c) {
-    if (AreEnds(first, a, b))
-        return AreEnds(second, b, c);
-    return AreEnds(second, a, b) && AreEnds(first, b, c);
+inline bool AreJoined_l2a7dcc(const UnkSegment2D& first, const UnkSegment2D& second, CVector2D a, CVector2D b,
+                              CVector2D c) {
+    if (AreEnds_l2a7dcc(first, a, b))
+        return AreEnds_l2a7dcc(second, b, c);
+    return AreEnds_l2a7dcc(second, a, b) && AreEnds_l2a7dcc(first, b, c);
 }
 
 // A coordinate rounded to the nearest multiple of the grid cell, away from zero on a tie.
 static inline f32 Snap(f32 v) {
+    const f32 grid = g_unk_7101648c88;
     f32 a = __builtin_fabsf(v);
-    f32 s = g_unk_7101648c88 * (f32)(s32)(a / g_unk_7101648c88);
-    f32 r = a - s > g_unk_7101648c88 * 0.5f ? g_unk_7101648c88 + s : s;
+    f32 down = grid * (f32)(s32)(a / grid);
+    f32 r = a - down > grid * 0.5f ? grid + down : down;
     return r * (f32)((v > 0.0f) - (v < 0.0f));
 }
 
-static inline CVector2D Direction(const UnkSegment2D& seg) {
-    CVector2D d = {seg.end.x - seg.start.x, seg.end.y - seg.start.y};
-    f32 length = sqrtf(d.x * d.x + d.y * d.y);
-    if (length != 0.0f) {
-        f32 inv = 1.0f / length;
-        d.x *= inv;
-        d.y *= inv;
-    }
-    return d;
-}
+static inline CVector2D SnapPoint(const CVector2D& p) { return CVector2D{Snap(p.x), Snap(p.y)}; }
 
-static inline f32 Dot(const CVector2D& a, const CVector2D& b) { return a.x * b.x + a.y * b.y; }
+static inline CVector2D Direction(const UnkSegment2D& seg) {
+    CVector2D direction = seg.end - seg.start;
+    f32 length = Length(direction);
+    if (length != 0.0f)
+        return direction * (1.0f / length);
+    return direction;
+}
 
 static inline f32 DistanceSq(const UnkSegment2D& seg, const CVector2D& point, f32* t) {
     return fn_71001262e0(reinterpret_cast<const UnkSegment2D_71001262e0*>(&seg), &point, nullptr, t);
@@ -216,7 +258,7 @@ static inline bool CutSegment(const UnkCutter_l2a7dcc* self, const UnkSegment2D&
         CVector2D other_at = {0.0f, 0.0f};
         fn_7100126550(&seg, &other, &distance, &s, &t, &at, &other_at);
         if (IsNearZero(distance, 0.1f)) {
-            CVector2D snapped = {Snap(at.x), Snap(at.y)};
+            CVector2D snapped = SnapPoint(at);
             at = snapped;
             other_at = snapped;
 
@@ -250,23 +292,30 @@ static inline bool CutSegment(const UnkCutter_l2a7dcc* self, const UnkSegment2D&
                     CVector2D b = {point->value.x, point->value.y};
                     point = point->next;
                     CVector2D c = {point->value.x, point->value.y};
-                    joined = AreJoined(seg, other, a, b, c);
+                    joined = AreJoined_l2a7dcc(seg, other, a, b, c);
                 }
                 if (!joined && points.count >= 3) {
-                    self->open->Remove(node);
+                    self->open->Erase(node);
+                    // Each part between two neighbouring ends, once for each of the segments it lies on.
                     UnkPoints_l2a7dcc::Node* point = points.head;
                     UnkIds_l2a7dcc::Node* id = ids.head;
-                    while (point->next != nullptr && id->next != nullptr) {
-                        UnkPoints_l2a7dcc::Node* last_point = point;
-                        UnkIds_l2a7dcc::Node* last_id = id;
-                        point = point->next;
-                        id = id->next;
-                        if ((id->value & 1) && (last_id->value & 1)) {
-                            UnkSegment2D part(last_point->value, point->value);
+                    for (;;) {
+                        const u32& last_id = id->value;
+                        UnkPoints_l2a7dcc::Node* next_point = point->next;
+                        if (next_point == nullptr)
+                            break;
+                        UnkIds_l2a7dcc::Node* next_id = id->next;
+                        if (next_id == nullptr)
+                            break;
+                        const CVector2D& last_point = point->value;
+                        point = next_point;
+                        id = next_id;
+                        if ((id->value & 1) && (last_id & 1)) {
+                            UnkSegment2D part(last_point, point->value);
                             (*self->callback)(part, depth, CRntString_ConcatCString(&indent, "  "));
                         }
-                        if ((id->value & 2) && (last_id->value & 2)) {
-                            UnkSegment2D part(point->value, last_point->value);
+                        if ((id->value & 2) && (last_id & 2)) {
+                            UnkSegment2D part(point->value, last_point);
                             (*self->callback)(part, depth, CRntString_ConcatCString(&indent, "  "));
                         }
                     }
@@ -285,7 +334,7 @@ static inline bool CutSegment(const UnkCutter_l2a7dcc* self, const UnkSegment2D&
                 f32 other_after_length = fn_7100125fbc(&other_after);
                 if (!((IsNear(before_length, 0.0f) || IsNear(after_length, 0.0f)) &&
                       (IsNear(other_before_length, 0.0f) || IsNear(other_after_length, 0.0f)))) {
-                    self->open->Remove(node);
+                    self->open->Erase(node);
                     UnkPartReporter_l2a7dcc reporter = {self->callback,   self->segments, self->field_0x10,
                                                         self->polygons, &depth,         &indent};
                     bool cuts_other = !IsNear(other_before_length, 0.0f) && !IsNear(other_after_length, 0.0f);
