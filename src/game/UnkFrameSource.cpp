@@ -30,8 +30,6 @@ void ReadSevenU16RecordFieldsAtIndex(void* data, u32 frame, u16* a, u16* b, u16*
 // Takes `resource` (counted) and, when it is of kind 4, reads its frame data: the counts, and per
 // frame two pairs of 16-bit values, a pair scaled by the counts at +0x90 and +0x94, a signed pair
 // and one more value; the 16-bit count at +0x9c ends up the tallest extent.
-// NON_MATCHING(minor): register allocation only: where the frame's top is the new highest, its
-// height is loaded into w8 and copied to w9 (the original loads w9 and copies it to w8).
 void fn_71001bcdf0(UnkFrameSource* self, UnkFrameResource* resource) {
     if (self->field_0x80) {
         self->field_0x98 = 0;
@@ -72,21 +70,25 @@ void fn_71001bcdf0(UnkFrameSource* self, UnkFrameResource* resource) {
         s16 f = 0;
         u16 g = 0;
         ReadSevenU16RecordFieldsAtIndex(self->field_0x80, i, &a, &b, &c, &d, &e, &f, &g);
+        s16 extent;
+        u16 height;
         if (i == 0) {
             self->field_0x9e = f;
-            self->field_0x9c = d;
+            height = d;
+            self->field_0x9c = height;
         } else {
-            s16 extent;
             if (f > self->field_0x9e) {
                 self->field_0x9e = f;
-                extent = d;
+                height = d;
+                extent = height;
             } else {
-                extent = self->field_0x9e - f + d;
+                height = d;
+                extent = self->field_0x9e - f + height;
             }
             if (self->field_0x9c < extent)
                 self->field_0x9c = extent;
         }
-        *fn_710019cf9c(&self->field_0xa8, i) = UnkFramePair(c, d);
+        *fn_710019cf9c(&self->field_0xa8, i) = UnkFramePair(c, height);
         *fn_710019cf9c(&self->field_0xd0, i) =
             UnkFramePair((f32)a / (f32)self->field_0x90, (f32)b / (f32)self->field_0x94);
         *fn_710019cf9c(&self->field_0xf8, i) = UnkFramePair(e, f);

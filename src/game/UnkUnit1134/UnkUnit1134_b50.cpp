@@ -6,6 +6,7 @@
 // (fn_71007145f0).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU1134.h"
+#include "game/UnkTrackAction_b50.h"
 #include "types.h"
 
 struct UnkTrackClip_b50 {
@@ -36,16 +37,6 @@ struct UnkTrackListener_b50 {
     virtual void vf_0x0(UnkTrackEvent_b50* event);
 };
 
-struct UnkTrackAction_b50 {
-    u8 pad_0x0[0x10];
-    UnkTrackListener_b50* listener;
-    u8 pad_0x18[0x20];
-    u8 field_0x38[0x70];
-    u32 field_0xa8;
-    u8 pad_0xac[0xb4];
-    f32 start_time;  // 0x160
-};
-
 void fn_71007145f0(void* self, const u32* value);
 
 void fn_710070d8a8(UnkTrackAction_b50* self, UnkTrackStart_b50* start) {
@@ -71,5 +62,5 @@ void fn_710070d8a8(UnkTrackAction_b50* self, UnkTrackStart_b50* start) {
         fn_710070d970(self, time);
     }
     u32 zero = 0;
-    fn_71007145f0(self->field_0x38, &zero);
+    fn_71007145f0(&self->field_0x38, &zero);
 }

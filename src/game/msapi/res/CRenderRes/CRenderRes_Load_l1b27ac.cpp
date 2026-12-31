@@ -48,7 +48,7 @@ struct UnkResAt20_l1b27ac {
 struct UnkTexture_l1b27ac {
     u8 pad_0x0[0x8];
     UnkRenderRes_l1b27ac* owner;
-    u64 field_0x10;
+    u8* field_0x10;
 };
 
 struct UnkTextureHolder_l1b27ac {
@@ -90,7 +90,7 @@ void fn_71001b3694(void* self, void* source);
 struct UnkTrackedTarget_71001b387c;
 void fn_71001b387c(UnkTrackedTarget_71001b387c* self, void*);
 struct UnkShiftOwner_l1b39c4;
-bool fn_71001b39c4(UnkShiftOwner_l1b39c4* self, u64 from, u64 to);
+bool fn_71001b39c4(UnkShiftOwner_l1b39c4* self, const u8* from, const u8* to);
 void fn_71001aa3c0(void* self, void* source);
 void fn_71001aa410(void* self, UnkRenderResState_l1b27ac* state);
 void fn_71001aae68(void* self, void* source);
@@ -178,8 +178,8 @@ bool fn_71001b27ac(UnkRenderRes_l1b27ac* self, UnkResLoadRequest_l0e8fa8* reques
         self->data = data;
         if (self->field_0x88)
             self->size = self->field_0x88;
-        fn_71001b39c4(reinterpret_cast<UnkShiftOwner_l1b39c4*>(data), data->field_0x10, 0);
-        data->field_0x10 = 0;
+        fn_71001b39c4(reinterpret_cast<UnkShiftOwner_l1b39c4*>(data), data->field_0x10, nullptr);
+        data->field_0x10 = nullptr;
         if (self->stream) {
             delete self->stream;
             self->stream = nullptr;

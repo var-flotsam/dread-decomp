@@ -24,7 +24,6 @@ struct UnkSelector168 {
 
 void fn_7100151474(UnkSelector168* self, void* value);
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71001515ec(UnkSelector168* self, s32 index) {
     if (self->index == index)
         return;
@@ -33,13 +32,14 @@ void fn_71001515ec(UnkSelector168* self, s32 index) {
         return;
     UnkPtrListNode* node = list->head->next;
     s32 left = index;
-    while (left > 0) {
-        if (node == nullptr)
-            break;
+    bool at_end = node == nullptr;
+    while (left > 0 && !at_end) {
         node = node->next;
-        --left;
+        if (!at_end)
+            --left;
+        at_end = node == nullptr;
     }
     self->selected = node->value;
-    fn_7100151474(self, node->value);
+    fn_7100151474(self, self->selected);
     self->index = index;
 }
