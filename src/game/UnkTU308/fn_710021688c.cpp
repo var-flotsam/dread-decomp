@@ -1,4 +1,5 @@
 // Unit 308: the constructor of a sphere (game/UnkSphere.h) from a radius and a position.
+// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkSphere.h"
 #include "game/UnkTU308.h"
 #include "types.h"
@@ -24,5 +25,3 @@ void fn_710021688c(f32 radius, UnkSphere* self, const base::math::Vector3* posit
     self->field_0x4c = fixed == 0;
     self->field_0x4d = false;
 }
-
-// Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
