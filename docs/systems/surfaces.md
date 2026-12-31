@@ -128,7 +128,8 @@ It refuses no angle: whether something is a floor is decided before, by the rows
   `fn_7100942550`, Ball `Step_l942550.cpp`).
 - **What a motion loses** when it meets a surface: **unresolved** (drafts `fn_710097762c`, `fn_7100d4d924`), but for
   Samus's own part, by I: the velocity loses what goes into the surface, unless the hit is at the edge of a corner
-  (**proven**: `fn_71009e4988`; what counts as such an edge: draft `fn_71010d8854`).
+  (**proven**: `fn_71009e4988`; what counts as such an edge is in `fn_71010d8854`,
+  `src/game/UnkTU2689/UnkTU2689_TouchesSide_l0d8854.cpp`, and isn't described here).
 
 **A 45° slope and Samus** (**proven**: `fn_71009e6684`, `fn_71009e5330`). The floor doesn't hold her when all of these
 hold. Her speed sideways becomes N.x times 600 (`fImpulseOnIgnoredSlopeSupport`, default), downhill, and her speed down
