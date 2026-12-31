@@ -10,33 +10,47 @@
 #include "types.h"
 #include "game/UnkTU176.h"
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// The device's calls, through the pointers loaded for them.
+static inline u64 BufferAddress(void* buffer) {
+    return g_unk_716e29b088(buffer);
+}
+static inline void BindVertexBuffer(void* context, u32 binding, u64 address, u64 size) {
+    g_unk_716e29b818(context, binding, address, size);
+}
+static inline void BindAttribState(void* context, u32 count, void* attribs) {
+    g_unk_716e29b800(context, count, attribs);
+}
+static inline void BindStreamState(void* context, u32 count, void* streams) {
+    g_unk_716e29b808(context, count, streams);
+}
+
+// Binds each buffer in use of `layout` at the next binding index.
+static inline void BindBuffers(UnkVertexLayout_l161fd0* layout) {
+    u64 base = BufferAddress(layout->memory);
+    for (u32 i = 0; i < 16; ++i) {
+        UnkVertexElement_l161fd0* buffer = layout->elements[i];
+        if (buffer && fn_710015e950(i) >= 0) {
+            if (!(layout->flags & 4)) {
+                BindVertexBuffer(fn_7100153d50(), g_unk_716e34ae0c, base + buffer->offset, buffer->size);
+            } else {
+                u32 size = layout->total_size - buffer->offset;
+                BindVertexBuffer(fn_7100153d50(), g_unk_716e34ae0c, base + buffer->offset, size);
+            }
+            ++g_unk_716e34ae0c;
+        }
+    }
+}
+
 void fn_7100161800(void* object) {
     UnkVertexLayout_l161fd0* self = static_cast<UnkVertexLayout_l161fd0*>(object);
     if (self) {
-        if (g_unk_716e34ae10 == reinterpret_cast<u64>(self))
+        if (reinterpret_cast<UnkVertexLayout_l161fd0*>(g_unk_716e34ae10) == self)
             return;
         fn_7100161fd0(self);
         g_unk_716e34ae0c = 0;
-        u64 base = g_unk_716e29b088(self->memory);
-        for (u64 i = 0; i < 16; ++i) {
-            UnkVertexElement_l161fd0* buffer = self->elements[i];
-            if (buffer && fn_710015e950(i) >= 0) {
-                if (self->flags & 4) {
-                    u32 size = self->total_size - buffer->offset;
-                    void* context = fn_7100153d50();
-                    g_unk_716e29b818(context, g_unk_716e34ae0c, base + buffer->offset, size);
-                } else {
-                    void* context = fn_7100153d50();
-                    g_unk_716e29b818(context, g_unk_716e34ae0c, base + buffer->offset, buffer->size);
-                }
-                ++g_unk_716e34ae0c;
-            }
-        }
-        void* context = fn_7100153d50();
-        g_unk_716e29b800(context, self->max_location + 1, self->attribs);
-        context = fn_7100153d50();
-        g_unk_716e29b808(context, g_unk_716e34ae0c, self->streams);
+        BindBuffers(self);
+        BindAttribState(fn_7100153d50(), self->max_location + 1, self->attribs);
+        BindStreamState(fn_7100153d50(), g_unk_716e34ae0c, self->streams);
         g_unk_716e34ae10 = reinterpret_cast<u64>(self);
     } else {
         g_unk_716e34ae10 = 0;

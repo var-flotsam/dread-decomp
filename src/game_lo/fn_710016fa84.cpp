@@ -18,7 +18,7 @@ extern const CVector3D unk_71016481b0 __attribute__((visibility("hidden")));
 extern const CVector3D unk_71016481bc __attribute__((visibility("hidden")));
 
 void MakeZRotationMatrix(f32 angle, base::math::Matrix44* out);
-void fn_7100079584(const CVector3D* axis, base::math::Matrix44* out, f32 angle);
+void fn_7100079584(const CVector3D* axis, f32 angle, base::math::Matrix44* out);
 void fn_710007a620(const CVector3D* axis, const CVector3D* rot, CVector3D* out);
 
 static inline void Cross(CVector3D* out_, const CVector3D* a_, const CVector3D* b_) {
@@ -38,11 +38,11 @@ static inline bool BuildMatrix(const UnkOwner_710016fa84* self, const CVector3D*
         if (up->z < -0.8f)
             MakeZRotationMatrix(-angle, m);
         else
-            fn_7100079584(up, m, angle);
+            fn_7100079584(up, angle, m);
         return true;
     }
     if (self->field_0x439) {
-        fn_7100079584(up, m, rot->z);
+        fn_7100079584(up, rot->z, m);
         return true;
     }
     return false;
