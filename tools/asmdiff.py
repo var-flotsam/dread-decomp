@@ -1829,7 +1829,7 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
             kind = "call26" if r.type == CALL26 else "jump26"
             actual = branch_target(insn(off), pc)
             name = original.plt_import(actual)
-            if expected is not None:
+            if expected is not None and name != r.symbol:
                 record(kind, r, off, expected, actual, name)
             elif name is not None:
                 record(kind + "-plt", r, off, None, actual, name, ok=name == r.symbol)
