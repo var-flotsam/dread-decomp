@@ -1,6 +1,6 @@
 // UnkTU2704 (CSpawnPointComponent's unit): whether the spawn point may spawn now. A pending request waits
-// out the field_0x60 object's cooldown; otherwise the component and its owner must be enabled. Then the
-// spawn must be allowed, the activation time reached and the generated count under the limit, and, with
+// until +0x180 seconds after the group's +0x184; otherwise the component and its owner must be enabled. Then the
+// class must be allowed, the activation time reached and, in a generator, the count under the limit, and, with
 // bCheckCollisions, the character class's collision box must be free at the spawn position.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
@@ -59,14 +59,14 @@ struct UnkBox2D {
         : min_x(min_x_), min_y(min_y_), max_x(max_x_), max_y(max_y_) {}
 };
 
-// What the field_0x60 object gives (fn_71007c04f0): its cooldown and what a spawn resets.
+// What the field_0x60 object gives (fn_71007c04f0): the spawn group.
 struct UnkSpawnTarget_l12a558 {
     u8 pad_0x0[0x13a];
     bool field_0x13a;
     u8 pad_0x13b[0x17c - 0x13b];
     u32 field_0x17c;
-    f32 field_0x180;  // the cooldown
-    f32 field_0x184;  // when it started
+    f32 field_0x180;  // fGenerateEvery
+    f32 field_0x184;  // when the player left (fn_710111a458) or the group was switched off
 };
 
 // The base component's enabled flag (+0x20).

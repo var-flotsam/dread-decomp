@@ -1,5 +1,5 @@
 // CScenario unit: for the layer `index` of a scenario, finds the entry stored under `name`, walks its links
-// from the last to the first, resolves each pending link to an actor and registers or unregisters it with the
+// from the last to the first, resolves each pending link to an actor and registers it with the scenario and the
 // game manager.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
