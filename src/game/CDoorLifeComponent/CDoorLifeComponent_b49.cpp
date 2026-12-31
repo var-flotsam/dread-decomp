@@ -65,11 +65,10 @@ void fn_71008d30e4(UnkDoorEnable_b49* self, bool enabled) {
     if (manager->field_0x968.field_0xe8)
         return;
     CBlackboard* blackboard = &manager->field_0x968;
-    bool value;
     {
         CStrId section_id = fn_71011a2fbc(manager->field_0x608);
         UnkPropertyValue* name = self->Find(g_unk_71727310e8);
-        value = !enabled;
+        bool value = !enabled;
         SetSectionBool(blackboard, section_id, &name->name, &value);
     }
     if (!enabled)
@@ -81,8 +80,7 @@ void fn_71008d30e4(UnkDoorEnable_b49* self, bool enabled) {
     }
     if (!known)
         return;
-    if (self->field_0x418)
-        value = !self->state->field_0x128;
+    bool value = self->field_0x418 && !self->state->field_0x128;
     CStrId section_id = fn_71011a2fbc(g_unk_7101d47310->field_0x608);
     UnkPropertyValue* name = self->Find(g_unk_7172731110);
     SetSectionBool(blackboard, section_id, &name->name, &value);
