@@ -309,6 +309,24 @@ class ExitRegistrations(unittest.TestCase):
                 self.assertEqual({(o[1], o[2]) for o in e["owned"] if o[0].startswith(S)},
                                  {("formed", static)} if want else set())
 
+    def test_a_formed_object_agrees_with_the_references_to_the_static(self):
+        """x1 is the guard's address plus 8, where our object has the static; the function also names the static itself,
+        there or 0x10 further on in the original: then what it registers is not the static it uses, so the registration
+        verifies nothing."""
+        guard = STATIC
+        for static, want in ((STATIC + 8, S), (STATIC + 0x18, None)):
+            code, relocs = registration(static=guard, guard=static)   # (the last reference: the static's here)
+            relocs = {off: r if r.symbol not in (S, G) else reloc(r.type, G if r.symbol == S else S)
+                      for off, r in relocs.items()}
+            words = list(struct.unpack(f"<{len(code) // 4}I", code))
+            words[6] = add(1, 19, 8)
+            built = struct.pack(f"<{len(words)}I", *words)
+            layout = asmdiff.ObjLayout({G: (3, 0, 8), S: (3, 8, 8)})
+            fn = asmdiff.ObjFunction(FN, ours(built, relocs), relocs, layout=layout)
+            with self.subTest(hex(static)):
+                e, = self.entries([fn], Original(built))
+                self.assertEqual((e["matching"], e["registrations"][0][2]), (True, want))
+
     def test_a_supervisor_call_ends_the_trace_of_x0_to_x7(self):
         code, relocs = registration()
         words = list(struct.unpack(f"<{len(code) // 4}I", code))

@@ -1186,6 +1186,9 @@ def exit_registrations_of(res: asmdiff.FunctionResult, rep: asmdiff.RelocReport,
         x1 = known[1][reg.call // 4].get(1) if reg.object is None else None
         if x1 is not None and x1.whole:   # a sum, or copied on several paths
             static = static_at(res.layout, x1.symbol, x1.addend)
+            if any(where != x1.address for sym, where in [(sym, where) for _off, sym, _use, where in rep.owned]
+                   + [(sym, where) for sym, _use, where in rep.statics] if sym == static):
+                static, why = None, "x1 is not where the function's other references put the static"
         if reg.object is not None and static is None:
             why = f"x1 names {reg.object.symbol}+{reg.object.addend:#x}, not a function-local static"
         d = reg.destructor
