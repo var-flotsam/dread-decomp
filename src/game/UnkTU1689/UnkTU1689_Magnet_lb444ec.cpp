@@ -99,10 +99,6 @@ inline f32 EaseInOut_lb444ec(f32 t) {
     return t < 0.5f ? t * (t + t) : t * 4.0f + t * (t * -2.0f) + -1.0f;
 }
 
-static inline CVector2D Divided_lb444ec(const CVector2D& v, f32 s) {
-    return CVector2D{v.x / s, v.y / s};
-}
-
 void fn_7100b444ec(UnkMapMenuController_ovb0203* controller, f32* __attribute__((noescape)) stick_x,
                    f32* __attribute__((noescape)) stick_y) {
     UnkMapMenuMagnet_lb444ec* self = reinterpret_cast<UnkMapMenuMagnet_lb444ec*>(controller);
@@ -123,8 +119,8 @@ void fn_7100b444ec(UnkMapMenuController_ovb0203* controller, f32* __attribute__(
     u32 index = 0;
     {
         const CVector2D center = view.Center();
-        fn_7100b43414(reinterpret_cast<UnkMapMenu_lb3d508*>(self), reinterpret_cast<const UnkMapPoint_lb3d508*>(&center),
-                      &found, &index, range);
+        fn_7100b43414(reinterpret_cast<UnkMapMenu_lb3d508*>(self),
+                      reinterpret_cast<const UnkMapPoint_lb3d508*>(&center), &found, &index, range);
     }
     if (found.data != &g_string_pool->empty) {
         const UnkMapRecord_lb444ec* record = static_cast<const UnkMapRecord_lb444ec*>(
@@ -144,9 +140,7 @@ void fn_7100b444ec(UnkMapMenuController_ovb0203* controller, f32* __attribute__(
         }
         const CVector2D center = (min + max) * 0.5f;
         const CVector2D at = view.Center();
-        CVector2D offset;
-        offset.y = center.y - at.y;
-        offset.x = center.x - at.x;
+        const CVector2D offset = center - at;
         f32 distance;
         if (!IsApart_lb444ec(Length(offset) / range, &distance)) {
             self->target = found;
@@ -156,11 +150,9 @@ void fn_7100b444ec(UnkMapMenuController_ovb0203* controller, f32* __attribute__(
             g_unk_7172763d58 = 0;
         } else {
             const f32 pull = reinterpret_cast<const UnkMapTunable_lb444ec&>(g_tunable_minimap_manager).pull;
-            const f32 ease = EaseInOut_lb444ec(1.0f - distance * 0.5f);
-            const CVector2D nudge{Sign_lb444ec(offset.x) * 0.1f, Sign_lb444ec(offset.y) * 0.1f};
-            const f32 strength = ease * pull;
-            const CVector2D part = Divided_lb444ec(offset, range);
-            const CVector2D share = part + nudge;
+            const f32 strength = EaseInOut_lb444ec(1.0f - distance * 0.5f) * pull;
+            const CVector2D share{offset.x / range + Sign_lb444ec(offset.x) * 0.1f,
+                                  offset.y / range + Sign_lb444ec(offset.y) * 0.1f};
             *stick_x = (1.0f - fabsf(*stick_x)) * strength * Clamp_lb444ec(share.x, -1.0f, 1.0f);
             *stick_y = (1.0f - fabsf(*stick_y)) * strength * Clamp_lb444ec(share.y, -1.0f, 1.0f);
             if (!(g_unk_7172763d58 & 1) && self->id.data == &g_string_pool->empty) {

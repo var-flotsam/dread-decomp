@@ -38,7 +38,9 @@ using base::reflection::ReflectedObject;
 
 extern "C" float sqrtf(float);
 
-f32 fn_710063c10c(void* registry, UnkActor* actor);
+struct UnkNearestRegistry_A4_b71;
+struct UnkNearestActor_A4_b71;
+f32 fn_710063c10c(UnkNearestRegistry_A4_b71* self, const UnkNearestActor_A4_b71* from);
 
 struct UnkAttackBase;
 
@@ -139,7 +141,8 @@ bool fn_71006312bc(UnkPoisonFlyDive6_ovb0133* self, void* arg, u32 mode) {
         }
     }
     if (ok && fn_710063c2cc(registry, self->owner))
-        return fn_710063c10c(registry, self->owner) > reach * reach;
+        return fn_710063c10c(reinterpret_cast<UnkNearestRegistry_A4_b71*>(registry),
+                             reinterpret_cast<const UnkNearestActor_A4_b71*>(self->owner)) > reach * reach;
     return false;
 }
 
@@ -193,7 +196,8 @@ void fn_710063302c(UnkPoisonFlyDive_ovb0133* self_) {
         f32 reach = fn_7100977b20(self->owner->field_0x1f8);
         if (AiAgrees(self->owner->field_0x240)) {
             f32 r = reach * 1.5f;
-            if (fn_710063c10c(m->field_0x80, self->owner) > r * r) {
+            if (fn_710063c10c(reinterpret_cast<UnkNearestRegistry_A4_b71*>(m->field_0x80),
+                              reinterpret_cast<const UnkNearestActor_A4_b71*>(self->owner)) > r * r) {
                 fn_71006314b4(self_);
                 self->state = 3;
                 return;

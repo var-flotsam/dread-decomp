@@ -299,7 +299,7 @@ void fn_7100557ae4(UnkEmmyAI_l557ae4* self) {
         }
         const f32 extra = -1.0f;
         fn_71005084dc(self->owner, &spot, &spot.head.side_b, &spot.head.side_a, speed, player_speed, 300.0f, 100.0f,
-                      -250.0f, 2500.0f, false, &extra);
+                      -250.0f, false, 2500.0f, &extra);
         if (spot.head.found) {
             self->owner->vf_0xd0(reinterpret_cast<const base::math::Vector3*>(&spot.head.side_b), true);
             player->vf_0xd0(reinterpret_cast<const base::math::Vector3*>(&spot.head.side_a), true);

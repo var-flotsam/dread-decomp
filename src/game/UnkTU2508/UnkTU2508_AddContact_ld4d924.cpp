@@ -2,6 +2,7 @@
 // tracked position out along the hit normal when the hit lies within the cast distance.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CAbilityShinespark.h"
+#include "game/UnkUnusedArg_b49.h"
 #include "game/UnkVec3fOps.h"
 #include "types.h"
 
@@ -70,10 +71,18 @@ struct UnkContactResult_ld4d924 {
 };
 static_assert(__builtin_offsetof(UnkContactResult_ld4d924, contacts) == 0x58, "contacts");
 
+// As src/game/UnkTU2508/UnkTU2508_MoveAndCollide_ld4d054.cpp, which calls fn_7100d4d924, defines them.
+struct UnkMover_ld4d054;
+struct UnkStep_ld4d054;
+struct UnkMove_ld4d054;
+struct UnkHitSpan_ld4d054;
+struct UnkHit_ld4d054;
+struct UnkResult_ld4d054;
+
 struct UnkContactQuery_ld4d924;
-typedef u32 (*UnkContactFilter_ld4d924)(void* context, UnkContactHit_ld4d924* hit, void* shape,
-                                        UnkContactQuery_ld4d924* query, f32* scale,
-                                        UnkContactCast_ld4d924* cast, UnkContactResult_ld4d924* result);
+typedef u32 (*UnkContactFilter_ld4d924)(void* context, UnkContactHit_ld4d924* hit, const UnkHitSpan_ld4d054& hits,
+                                        const UnkContactQuery_ld4d924* query, const f32* scale,
+                                        const UnkContactCast_ld4d924* cast, UnkContactResult_ld4d924* result);
 
 struct UnkContactQuery_ld4d924 {
     u32 count;  // 0x0
@@ -85,13 +94,28 @@ struct UnkContactQuery_ld4d924 {
     u32 last_mask;  // 0x78
 };
 
-u32 fn_7100d4d924(void* self, UnkContactQuery_ld4d924* query, f32* scale, UnkContactCast_ld4d924* cast,
-                  void* shape, UnkContactHit_ld4d924* hit, UnkContactResult_ld4d924* result) {
+// How far along n the sum of a and b reaches.
+inline f32 SumAlong_ld4d924(const Vector3& a, const Vector3& b, const Vector3& n) {
+    const f32 x = a.x + b.x;
+    const f32 y = a.y + b.y;
+    const f32 along_x = x * n.x;
+    const f32 z = a.z + b.z;
+    return along_x + y * n.y + z * n.z;
+}
+
+u32 fn_7100d4d924(UnkUnusedArg_b49, const UnkMover_ld4d054* mover, const UnkStep_ld4d054* step_,
+                  const UnkMove_ld4d054* move, const UnkHitSpan_ld4d054& hits, UnkHit_ld4d054* hit_,
+                  UnkResult_ld4d054* result_) {
+    const UnkContactQuery_ld4d924* query = reinterpret_cast<const UnkContactQuery_ld4d924*>(mover);
+    const f32* scale = reinterpret_cast<const f32*>(step_);
+    const UnkContactCast_ld4d924* cast = reinterpret_cast<const UnkContactCast_ld4d924*>(move);
+    UnkContactHit_ld4d924* hit = reinterpret_cast<UnkContactHit_ld4d924*>(hit_);
+    UnkContactResult_ld4d924* result = reinterpret_cast<UnkContactResult_ld4d924*>(result_);
     u32 index = result->index;
     u32 count = query->count;
     u32 ret;
     if (!query->filter ||
-        (ret = query->filter(query->context, hit, shape, query, scale, cast, result)) == 1) {
+        (ret = query->filter(query->context, hit, hits, query, scale, cast, result)) == 1) {
         if (hit->distance < cast->distance) {
             u32 mask = index + 1 == count ? query->last_mask : query->mask;
             if (hit->owner->object->GetLayerMask() & mask) {
@@ -101,7 +125,7 @@ u32 fn_7100d4d924(void* self, UnkContactQuery_ld4d924* query, f32* scale, UnkCon
                 if (depth > 1e-5f) {
                     const Vector3 back = -hit->normal;
                     depth /= *scale;
-                    const f32 current = Dot(result->offset + result->position, back);
+                    const f32 current = SumAlong_ld4d924(result->offset, result->position, back);
                     if (depth > current + 1.1920929e-7f)
                         result->position = result->position + back * (depth - current);
                 }

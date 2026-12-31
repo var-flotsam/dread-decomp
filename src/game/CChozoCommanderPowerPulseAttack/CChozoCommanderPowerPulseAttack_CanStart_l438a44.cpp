@@ -6,14 +6,8 @@
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkCommanderList_ovb0073.h"
 #include "types.h"
-
-struct UnkCommanderEntry_ovb0073;
-
-struct UnkCommanderList_ovb0073 {
-    UnkCommanderEntry_ovb0073** data;
-    u32 count;
-};
 
 UnkCommanderList_ovb0073* fn_7100459f94();
 
@@ -35,11 +29,12 @@ bool fn_7100438a44(UnkPowerPulse_l438a44* self) {
     UnkActor* owner = self->owner;
     base::math::CVector3D toTarget = Pos_l438a44(target) - Pos_l438a44(owner);
     const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
-    f32 forwardX = m.m[2];
-    f32 forwardY = m.m[6];
-    f32 forwardZ = m.m[10];
-    bool ahead = toTarget.x * forwardX + toTarget.y * forwardY + toTarget.z * forwardZ >= 0.0f;
-    if (!ahead && !self->owner->field_0x218)
-        return false;
-    return (!ahead && fn_71010cab0c(self->owner->field_0x218)) || ahead;
+    base::math::CVector3D forward = {m.m[2], m.m[6], m.m[10]};
+    u8 can_start = false;
+    if (Dot(toTarget, forward) >= 0.0f)
+        can_start = true;
+    const bool asks_movement = !can_start;
+    if (asks_movement && self->owner->field_0x218)
+        can_start |= fn_71010cab0c(self->owner->field_0x218);
+    return can_start;
 }

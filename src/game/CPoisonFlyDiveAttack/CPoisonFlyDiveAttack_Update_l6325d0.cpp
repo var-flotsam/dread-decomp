@@ -94,7 +94,8 @@ struct UnkPoisonFlyDive_b61;
 struct UnkPoisonFlyDive_ovb0133;
 void CPoisonFlyDiveAttack_SetState(UnkPoisonFlyDive_b61* self, u32 state);
 void fn_71006314b4(UnkPoisonFlyDive_ovb0133* self);
-void fn_7100631650(UnkPoisonFlyDive_l6325d0* self);
+struct UnkPoisonFlyDive_l631650;
+void fn_7100631650(UnkPoisonFlyDive_l631650* self);
 struct UnkDiveAttack_l6328c0;
 bool fn_71006328c0(UnkDiveAttack_l6328c0* self);
 struct UnkPoisonFlyDiveAttack_l632aac;
@@ -129,7 +130,7 @@ void fn_71006325d0(UnkPoisonFlyDive_l6325d0* self, f32 dt) {
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);
     switch (self->state) {
     case 1: {
-        fn_7100631650(self);
+        fn_7100631650(reinterpret_cast<UnkPoisonFlyDive_l631650*>(self));
         UnkActor* target = fn_7100d7c990(self->owner);
         Face(self, Words(target->field_0x44 - self->owner->field_0x44 > 0.0f ? g_unk_710164a35c : g_unk_710164a368));
         SetState(self, 2);

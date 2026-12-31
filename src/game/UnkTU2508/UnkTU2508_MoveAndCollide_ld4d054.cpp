@@ -319,7 +319,7 @@ inline UnkHit_ld4d054* FindFurthest(const UnkHitSpan_ld4d054& hits, const Vector
 }
 
 void fn_7100d4d054(void* self, const UnkMover_ld4d054* mover, const UnkStep_ld4d054* step, const UnkMove_ld4d054* move,
-                   void* arg4, UnkResult_ld4d054* result) {
+                   UnkUnusedArg_b49, UnkResult_ld4d054* result) {
     UnkHitVisitor_ld4d054 visitor(move->sweep, 0.1f);
     if (step->field_0x0 >= kEpsilon && LengthSq(move->delta) >= kEpsilon) {
         UnkShape_ld4d054* shape = result->owner->shape;

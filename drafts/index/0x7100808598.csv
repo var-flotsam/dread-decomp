@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x7100808598,11976,drafts/game/CHecathonPlanktonFXComponent/CHecathonPlanktonFXComponent_Rebuild_l808598.cpp,registers or order,98.7,39,close1,39 of 2994 instructions differ: registers; one scheduled move; one commuted fadd
+0x7100808598,11976,drafts/game/CHecathonPlanktonFXComponent/CHecathonPlanktonFXComponent_Rebuild_l808598.cpp,registers or order,98.9,32,close-2,every instruction is the original's; some in another order; not proved

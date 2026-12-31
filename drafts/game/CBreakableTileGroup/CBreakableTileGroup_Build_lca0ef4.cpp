@@ -26,10 +26,10 @@ struct UnkTileEdge {
     f32 length;
 
     void Set(const UnkTilePoint& a, const UnkTilePoint& b) {
-        from.x = a.x;
-        from.y = a.y;
         to.x = b.x;
         to.y = b.y;
+        from.x = a.x;
+        from.y = a.y;
     }
 };
 
@@ -73,29 +73,30 @@ void fn_7100ca0ef4(UnkTileGroupBounds* group) {
     group->originX = minX;
     group->originY = minY;
     const UnkVec2Result lower = group->min;
-
     const u32 cellsX = (u32)((maxX - minX) / 100.0f) + 1;
     const u32 cellsY = (u32)((maxY - minY) / 100.0f) + 1;
-    group->cellsY = cellsY;
+    const UnkVec2Result upper(lower.x + (f32)cellsX * 100.0f, lower.y + (f32)cellsY * 100.0f);
     const CVector3D low = {lower.x, lower.y, group->originZ - 50.0f};
-    const CVector3D max1 = UnkPathBox::Max(CVector3D{-3.4028235e+38f, -3.4028235e+38f, -3.4028235e+38f}, low);
-    const CVector3D min1 = UnkPathBox::Min(CVector3D{3.4028235e+38f, 3.4028235e+38f, 3.4028235e+38f}, low);
-    group->edges[0].length = group->edges[1].length = group->edges[2].length = group->edges[3].length = -1.0f;
-    const UnkVec2Result upper((f32)cellsX * 100.0f + lower.x, (f32)cellsY * 100.0f + lower.y);
-    const CVector3D high = {upper.x, upper.y, low.z + 50.0f};
-    const CVector3D min2 = UnkPathBox::Min(min1, high);
-    const CVector3D max2 = UnkPathBox::Max(max1, high);
-    group->box.min = min2;
+    UnkPathBox box;
+    box.Reset();
+    const CVector3D high = {upper.x, upper.y, group->originZ - 50.0f + 50.0f};
+    box.Add(low, low);
+    box.Add(high, high);
+    group->box = box;
+    group->cellsX = cellsX;
+    group->cellsY = cellsY;
     const UnkTilePoint ll = {lower.x, lower.y};
-    const UnkTilePoint lu = {lower.x, upper.y};
     const UnkTilePoint uu = {upper.x, upper.y};
     const UnkTilePoint ul = {upper.x, lower.y};
-    group->edges[0].Set(lu, uu);
-    group->box.max = max2;
-    group->edges[1].Set(uu, ul);
+    const UnkTilePoint lu = {lower.x, upper.y};
     group->edges[2].Set(ul, ll);
-    group->cellsX = cellsX;
+    group->edges[1].Set(uu, ul);
     group->edges[3].Set(ll, lu);
+    group->edges[0].Set(lu, uu);
+    group->edges[2].length = -1.0f;
+    group->edges[1].length = -1.0f;
+    group->edges[0].length = -1.0f;
+    group->edges[3].length = -1.0f;
 
     const u32 cellCount = cellsX * cellsY;
     if (cellCount != 0) {
