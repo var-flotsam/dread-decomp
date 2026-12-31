@@ -11,7 +11,7 @@ struct UnkAIPath {
     UnkAIPathVertex* vertices;
     s32 count;
     u8 pad_0xc[0x20];
-    u8 closed;
+    bool closed;
     u8 pad_0x2d[0x1b];
     f32* lengths;
 

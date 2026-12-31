@@ -23,7 +23,6 @@ struct UnkBigFistOther_l3e8e28 {
     void* melee;  // 0x2f8
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 u32 fn_71003e8e28(void* self, UnkActor* actor, UnkBigFistOther_l3e8e28* other) {
     u32 result = fn_7100414160();
     if (result)
@@ -33,23 +32,25 @@ u32 fn_71003e8e28(void* self, UnkActor* actor, UnkBigFistOther_l3e8e28* other) {
     result = 4;
     if (other && other->melee && fn_710092b6f8(other->melee))
         result = 5;
-    if (!track)
-        return result;
-    if (!fn_710117b348(track, fn_7100ce9338())) {
-        if (fn_710117b348(track, fn_7100bfca98()))
-            return 1;
-        return result;
+    if (track) {
+        if (fn_710117b348(track, fn_7100ce9338())) {
+            f32 x = other->x;
+            f32 y = other->y;
+            f32 z = other->z;
+            UnkSluggerPos pos = fn_71011008a8(ai, 0);
+            f32 dx = x - pos.x;
+            f32 dy = y - pos.y;
+            f32 dz = z - pos.z;
+            const base::math::Matrix44& m =
+                fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
+            f32 fx = m.m[2];
+            f32 fy = m.m[6];
+            f32 fz = m.m[10];
+            if (dx * fx + dy * fy + dz * fz > 0.0f)
+                result = 2;
+        } else if (fn_710117b348(track, fn_7100bfca98())) {
+            result = 1;
+        }
     }
-    f32 x = other->x;
-    f32 y = other->y;
-    f32 z = other->z;
-    UnkSluggerPos pos = fn_71011008a8(ai, 0);
-    f32 dx = x - pos.x;
-    f32 dy = y - pos.y;
-    f32 dz = z - pos.z;
-    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
-    f32 fx = m.m[2];
-    f32 fy = m.m[6];
-    f32 fz = m.m[10];
-    return dx * fx + dy * fy + dz * fz > 0.0f ? 2 : result;
+    return result;
 }
