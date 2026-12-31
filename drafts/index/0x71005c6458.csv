@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71005c6458,1212,drafts/game/CInfesterShootAttack/CInfesterShootAttack_CanShoot_l5c6458.cpp,registers or order,98.7,4,laneb13,the off-wall result goes straight to w0 in the original and through w20 in ours (the on-wall result is merged

@@ -29,6 +29,7 @@ static inline f32 ClampCell(f32 cell, u32 cells) {
     return inside ? clamped : 0.0f;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_7100ca257c(void* where, void* filter, bool each_contact, u32 max, UnkHit* hits, u32* count, f32 f) {
     UnkHitTileGroup* self = static_cast<UnkHitTileGroup*>(where);
     const CVector2D* from = static_cast<const CVector2D*>(filter);
@@ -47,9 +48,8 @@ bool fn_7100ca257c(void* where, void* filter, bool each_contact, u32 max, UnkHit
     const UnkCircle2D circle{from->x, from->y, f};
     UnkContactBuffer<8> contacts;
     contacts.count = 0;
-    u64 i = 0;
     bool found = false;
-    for (; i < self->tile_count; i++) {
+    for (u32 i = 0; i < self->tile_count; i++) {
         UnkHitTile* tile = &self->tiles[i];
         if (tile->state == 2)
             continue;
@@ -82,7 +82,9 @@ bool fn_7100ca257c(void* where, void* filter, bool each_contact, u32 max, UnkHit
                 else
                     side = CVector3D{0.0f, d.y < 0.0f ? -1.0f : 1.0f, 0.0f};
 
-                point.normal_a = base::math::Normalized(CVector3D{point.point.x - from->x, point.point.y - from->y, 0.0f});
+                const f32 dx = point.point.x - from->x;
+                const f32 dy = point.point.y - from->y;
+                point.normal_a = base::math::Normalized(CVector3D{dx, dy, 0.0f});
                 point.normal_b = side;
                 point.flags |= 0x30;
 

@@ -62,14 +62,24 @@ struct UnkNavMeshStageOwner_l9b8910 {
 
 UnkAnimationNavMeshItem_ov110* fn_71009b8c78(UnkNavMeshStageOwner_l9b8910* owner);
 
-struct UnkNavMeshStageObject_l9b8910 {
+// The stage's component (CNavMeshItemComponent by reflection), under the two types it is read as.
+struct UnkNavMeshItemComponent_l9b8910 {
+    u8 pad_0x0[0x30];
+    UnkNavMeshStageOwner_l9b8910* owner;  // 0x30
+};
+
+struct UnkNavMeshStageComponent_l9b8910 {
     u8 pad_0x0[0x30];
     UnkNavMeshStageOwner_l9b8910* owner;  // 0x30
 };
 
 struct UnkNavMeshItemStage_l9b8910 {
     u8 pad_0x0[0x8];
-    UnkNavMeshStageObject_l9b8910* object;  // 0x8
+    UnkNavMeshItemComponent_l9b8910* component;  // 0x8
+
+    UnkNavMeshStageComponent_l9b8910* Component() const {
+        return reinterpret_cast<UnkNavMeshStageComponent_l9b8910*>(component);
+    }
 };
 
 // A matrix with its translation cleared.
@@ -95,18 +105,18 @@ struct UnkNavMeshEndPoint_l9b8910 : CVector2D {
     }
 };
 
-// Where the item's animation has moved to, turned as the owner is; returns how many points it wrote (none when nothing moves it).
+// Where the item's animation has moved to, turned as the owner is; returns how many points it wrote (none when
+// nothing moves it).
 static inline s32 AnimationEnd(UnkNavMeshItemStage_l9b8910* self, CVector2D* out) {
     CVector3D pos = g_unk_710164779c;
-    UnkNavMeshStageObject_l9b8910*& object = self->object;
-    if (!object || !object->owner)
+    if (!self->component || !self->component->owner)
         return 0;
     CStrId name(g_empty_str_id);
-    if (UnkAnimationNavMeshItem_ov110* item = fn_71009b8c78(object->owner)) {
+    if (UnkAnimationNavMeshItem_ov110* item = fn_71009b8c78(self->Component()->owner)) {
         UnkAnimId_ov110 id = CAnimationNavMeshItemComponent_GetAnimationId(item);
         name.ReleaseAndTake(reinterpret_cast<CStrId&>(id));
     }
-    UnkWeakTarget* target = fn_71007e4924(object->owner);
+    UnkWeakTarget* target = fn_71007e4924(self->component->owner);
     if (!target)
         return 0;
     u64 key = name.data->Key();
@@ -130,7 +140,7 @@ static inline s32 AnimationEnd(UnkNavMeshItemStage_l9b8910* self, CVector2D* out
         UnkFlags_71007142e8 flags = UnkFlagsAll_71007142e8();
         fn_7100b8b3bc(timeline, &motion, tracks, &flags.bits, 0.0f, timeline->frame_count);
     }
-    Matrix44 world = WithoutTranslation(fn_710002614c(&object->owner->transform));
+    Matrix44 world = WithoutTranslation(fn_710002614c(&self->Component()->owner->transform));
     if (!motion.mode)
         return 0;
     const Matrix44& m = fn_710002614c(reinterpret_cast<const Matrix44*>(&motion.xform));

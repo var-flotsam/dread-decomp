@@ -71,7 +71,8 @@ struct UnkInfesterShoot_A3_b73 {
     UnkActorTarget* anim;              // 0x58
 };
 
-bool fn_71005c6458(UnkInfesterShoot_A3_b73* self);
+struct UnkInfesterShoot_l5c6458;
+bool fn_71005c6458(UnkInfesterShoot_l5c6458* self);
 
 void fn_71005c6914(UnkInfesterShoot_A3_b73* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
@@ -116,7 +117,7 @@ void fn_71005c6914(UnkInfesterShoot_A3_b73* self) {
     params.field_0x3b = 0;
     params.field_0x3d = 0;
     params.field_0x34 = 5;
-    if (fn_71005c6458(self)) {
+    if (fn_71005c6458(reinterpret_cast<UnkInfesterShoot_l5c6458*>(self))) {
         UnkInfesterVec3_A3_b73 v = movement->vf_0x210();
         params.x = -v.x;
         params.y = -v.y;
