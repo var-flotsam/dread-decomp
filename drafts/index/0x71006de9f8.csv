@@ -1,2 +1,2 @@
 address,size,file,difference,similarity,differing_instructions,from,note
-0x71006de9f8,808,drafts/game/CVulkranAttackManager/CTunableVulkranAttackManager/CTunableVulkranAttackManager_RegisterAttacker_l6de9f8.cpp,control flow,59.9,78,anyu1222j,block placement of IndexOf exits: original puts the head-null 'index = -1' block right before the temp ref rel
+0x71006de9f8,808,drafts/game/CVulkranAttackManager/CTunableVulkranAttackManager/CTunableVulkranAttackManager_RegisterAttacker_l6de9f8.cpp,control flow,11.8,178,close1,the layout of the blocks after the list search

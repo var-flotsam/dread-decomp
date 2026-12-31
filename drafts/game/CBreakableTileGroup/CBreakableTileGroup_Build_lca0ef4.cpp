@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/CBreakableTileGroup.h"
+#include "game/UnkPathBox.h"
 #include "game/UnkQueryObj.h"
 #include "types.h"
 
@@ -16,38 +17,19 @@ struct UnkTilePoint {
     f32 y;
 };
 
+using base::math::CVector3D;
+
 // One side of the group's rectangle, with its length cached on first use (-1 until then).
 struct UnkTileEdge {
     UnkTilePoint from;
     UnkTilePoint to;
     f32 length;
 
-    void Set(f32 x0, f32 y0, f32 x1, f32 y1) {
-        from.x = x0;
-        from.y = y0;
-        to.x = x1;
-        to.y = y1;
-    }
-};
-
-struct UnkTileBox {
-    f32 minX, minY, minZ;
-    f32 maxX, maxY, maxZ;
-
-    static f32 Min(f32 a, f32 b) { return a < b ? a : b; }
-    static f32 Max(f32 a, f32 b) { return a > b ? a : b; }
-
-    void Reset() {
-        minX = minY = minZ = 3.4028235e+38f;
-        maxX = maxY = maxZ = -3.4028235e+38f;
-    }
-    void Add(f32 x, f32 y, f32 z) {
-        minX = Min(minX, x);
-        minY = Min(minY, y);
-        minZ = Min(minZ, z);
-        maxX = Max(maxX, x);
-        maxY = Max(maxY, y);
-        maxZ = Max(maxZ, z);
+    void Set(const UnkTilePoint& a, const UnkTilePoint& b) {
+        from.x = a.x;
+        from.y = a.y;
+        to.x = b.x;
+        to.y = b.y;
     }
 };
 
@@ -67,7 +49,7 @@ struct UnkTileGroupBounds {
     UnkQueryObj* tiles;
     UnkTilePoint* tilePositions;
     u32* cells;
-    UnkTileBox box;
+    UnkPathBox box;
     UnkTileEdge edges[4];
 };
 static_assert(__builtin_offsetof(UnkTileGroupBounds, box) == 0x60, "box");
@@ -90,25 +72,30 @@ void fn_7100ca0ef4(UnkTileGroupBounds* group) {
     group->min.y = minY;
     group->originX = minX;
     group->originY = minY;
+    const UnkVec2Result lower = group->min;
 
     const u32 cellsX = (u32)((maxX - minX) / 100.0f) + 1;
     const u32 cellsY = (u32)((maxY - minY) / 100.0f) + 1;
-    group->cellsX = cellsX;
     group->cellsY = cellsY;
-
+    const CVector3D low = {lower.x, lower.y, group->originZ - 50.0f};
+    const CVector3D max1 = UnkPathBox::Max(CVector3D{-3.4028235e+38f, -3.4028235e+38f, -3.4028235e+38f}, low);
+    const CVector3D min1 = UnkPathBox::Min(CVector3D{3.4028235e+38f, 3.4028235e+38f, 3.4028235e+38f}, low);
     group->edges[0].length = group->edges[1].length = group->edges[2].length = group->edges[3].length = -1.0f;
-
-    group->box.Reset();
-    const UnkVec2Result lower = group->min;
-    const f32 lowZ = group->originZ - 50.0f;
-    group->box.Add(lower.x, lower.y, lowZ);
     const UnkVec2Result upper((f32)cellsX * 100.0f + lower.x, (f32)cellsY * 100.0f + lower.y);
-    group->box.Add(upper.x, upper.y, lowZ + 50.0f);
-
-    group->edges[0].Set(lower.x, upper.y, upper.x, upper.y);
-    group->edges[1].Set(upper.x, upper.y, upper.x, lower.y);
-    group->edges[2].Set(upper.x, lower.y, lower.x, lower.y);
-    group->edges[3].Set(lower.x, lower.y, lower.x, upper.y);
+    const CVector3D high = {upper.x, upper.y, low.z + 50.0f};
+    const CVector3D min2 = UnkPathBox::Min(min1, high);
+    const CVector3D max2 = UnkPathBox::Max(max1, high);
+    group->box.min = min2;
+    const UnkTilePoint ll = {lower.x, lower.y};
+    const UnkTilePoint lu = {lower.x, upper.y};
+    const UnkTilePoint uu = {upper.x, upper.y};
+    const UnkTilePoint ul = {upper.x, lower.y};
+    group->edges[0].Set(lu, uu);
+    group->box.max = max2;
+    group->edges[1].Set(uu, ul);
+    group->edges[2].Set(ul, ll);
+    group->cellsX = cellsX;
+    group->edges[3].Set(ll, lu);
 
     const u32 cellCount = cellsX * cellsY;
     if (cellCount != 0) {

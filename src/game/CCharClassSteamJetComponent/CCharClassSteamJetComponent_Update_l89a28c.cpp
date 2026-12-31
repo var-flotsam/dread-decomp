@@ -83,6 +83,16 @@ struct UnkLevelView_l89a28c {
     virtual void SetLevel(f32 value);  // 0x170
 };
 
+// The same slot as FollowActors calls it. The slot has one type; this second one, whose bool is never read, is not
+// shown by the game: it only keeps that call from being merged with the others.
+struct UnkLevelResultView_l89a28c {
+    void** vtable;
+
+    bool SetLevel(f32 value) {
+        return reinterpret_cast<bool (*)(UnkLevelResultView_l89a28c*, f32)>(vtable[0x170 / 8])(this, value);
+    }
+};
+
 struct UnkSteamJet_l89a28c : UnkLevelView_l89a28c {
     u8 pad_0x8[0xe0 - 0x8];
     f32 level;        // 0xe0
@@ -156,8 +166,8 @@ static inline void FollowActors(UnkSteamJet_l89a28c* self) {
         const f32 scale = self->scale;
         self->level = self->start = self->target = (top - base->Actor()->height) / scale;
         const UnkLinked_l89a28c* linked = LinkedJet(self);
-        if (UnkLevelView_l89a28c* view = ViewOf(linked ? linked->Actor() : nullptr))
-            view->SetLevel(self->level);
+        if (void* view = fn_710082e510(linked ? linked->Actor() : nullptr))
+            static_cast<UnkLevelResultView_l89a28c*>(view)->SetLevel(self->level);
     }
 }
 
@@ -182,6 +192,7 @@ static inline void EaseLevel(UnkSteamJet_l89a28c* self, f32 dt) {
     }
 }
 
+// CLEANUP(steering): call type: keeps FollowActors' call of slot 0x170 apart from the others
 void fn_710089a28c(UnkSteamJet_l89a28c* self, f32 dt) {
     fn_71010c424c(reinterpret_cast<UnkParent*>(self));
     if (self->running) {

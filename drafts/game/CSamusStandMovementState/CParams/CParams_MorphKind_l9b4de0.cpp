@@ -91,18 +91,12 @@ inline void* AnimOf_l9b4de0(UnkStandMovement_l9b4de0* movement) {
 
 // The id table's slots 0xaf8 and 0xb00 lie inside a gap of its placeholder layout.
 inline const CStrId& StandId_l9b4de0(u32 index) {
-    return reinterpret_cast<const CStrId*>(GameManagerIdTable().pad_0xab0)[index];
-}
-
-inline void MoveBy_l9b4de0(Vector3& point, const Vector3& step) {
-    point.x += step.x;
-    point.y += step.y;
-    point.z += step.z;
+    return *reinterpret_cast<const CStrId*>(GameManagerIdTable().pad_0xab0 + index * 8);
 }
 
 // Whether the track takes the movement to its end without hitting anything, and where that end is.
 inline bool TrackEnd_l9b4de0(UnkStandMovement_l9b4de0* movement, const CStrId& track, void* anim,
-                                    const UnkStandState_ovb0103* self, const Vector3& position, Vector3& end) {
+                             const UnkStandState_ovb0103* self, const Vector3& position, Vector3& end) {
     const u64 key = track.data->Key();
     return fn_71009eaf78(reinterpret_cast<UnkSamusMovement_l9eaf78*>(movement), &key, anim,
                          self->movement->field_0x3d0, &position, &end);
@@ -110,9 +104,12 @@ inline bool TrackEnd_l9b4de0(UnkStandMovement_l9b4de0* movement, const CStrId& t
 
 // Whether the path to the target, less the movement's own offset, is clear.
 inline bool PathClear_l9b4de0(UnkStandMovement_l9b4de0* movement, const Vector3& target, u32 value,
-                                     void* anim) {
+                              void* anim) {
     return fn_7100976c94(reinterpret_cast<UnkGrappleTarget*>(movement), &target, value, anim, true, 0.1f);
 }
+
+inline Vector3 Sum_l9b4de0(const Vector3& a, const Vector3& b) { return Vector3(a.x + b.x, a.y + b.y, a.z + b.z); }
+inline Vector3 Less_l9b4de0(const Vector3& a, const UnkVec3_sm42& b) { return Vector3(a.x - b.x, a.y - b.y, a.z - b.z); }
 
 u32 fn_71009b4de0(UnkStandState_ovb0103* self, bool* out) {
     UnkStandMovement_l9b4de0* movement = self->movement;
@@ -137,9 +134,9 @@ u32 fn_71009b4de0(UnkStandState_ovb0103* self, bool* out) {
     } else {
         if (!TrackEnd_l9b4de0(self->movement, StandId_l9b4de0(10), player_anim, self, position, end))
             return 0;
-        const Vector3 ahead(velocity.x * 40.0f, 63.5f, 0.0f);
-        Vector3 probe = self->owner->Position();
-        MoveBy_l9b4de0(probe, ahead);
+        const f32 step = velocity.x * 40.0f;
+        const Vector3 ahead(step, 63.5f, 0.0f);
+        const Vector3 probe = Sum_l9b4de0(self->owner->Position(), ahead);
         if (!fn_71009eb240(reinterpret_cast<UnkHangMovement_l9a2a84*>(self->movement), probe, velocity, out_a, out_b,
                            out_c, &near_hit, &far_hit))
             return 0;
@@ -147,20 +144,18 @@ u32 fn_71009b4de0(UnkStandState_ovb0103* self, bool* out) {
     }
 
     UnkStandMovement_l9b4de0* current = self->movement;
-    void* anim = AnimOf_l9b4de0(current);
-    const f32 end_x = end.x;
-    const f32 start_x = self->owner->x;
+    void* anim = AnimOf_l9b4de0(self->movement);
+    const f32 half_width = (self->owner->x - end.x) * 0.5f;
     bool clear;
     {
-        const UnkVec3_sm42 offset = fn_71009e83fc(reinterpret_cast<UnkSamusMovement_sm42*>(current));
-        const Vector3 target(end.x - offset.x, end.y - offset.y, end.z - offset.z);
+        const Vector3 target = Less_l9b4de0(end, fn_71009e83fc(reinterpret_cast<UnkSamusMovement_sm42*>(current)));
         clear = PathClear_l9b4de0(current, target, self->movement->field_0x3d0, anim);
     }
     if (!clear) {
-        const f32 half = (start_x - end_x) * 0.5f;
         current = self->movement;
-        const UnkVec3_sm42 offset = fn_71009e83fc(reinterpret_cast<UnkSamusMovement_sm42*>(current));
-        const Vector3 middle(half + (end.x - offset.x), end.y - offset.y + 0.0f, end.z - offset.z + 0.0f);
+        const Vector3 half(half_width, 0.0f, 0.0f);
+        const Vector3 target = Less_l9b4de0(end, fn_71009e83fc(reinterpret_cast<UnkSamusMovement_sm42*>(current)));
+        const Vector3 middle = Sum_l9b4de0(target, half);
         if (!PathClear_l9b4de0(current, middle, self->movement->field_0x3c8, anim))
             return 0;
     }

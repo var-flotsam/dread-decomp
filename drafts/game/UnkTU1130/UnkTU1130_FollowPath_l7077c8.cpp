@@ -48,9 +48,10 @@ struct UnkFollowMovement {
 };
 
 struct UnkSpeedSource;
+struct UnkFollowOwner;
 struct UnkSpeedSourceVtbl {
     void* slots[0x16];
-    f32 (*GetSpeed)(UnkSpeedSource* self);  // +0xb0
+    f32 (*GetSpeed)(UnkSpeedSource* self, UnkFollowOwner* owner);  // +0xb0
 };
 struct UnkSpeedSource {
     const UnkSpeedSourceVtbl* vtable;
@@ -147,9 +148,9 @@ static_assert(__builtin_offsetof(UnkFollower, state) == 0x37fc8, "UnkFollower la
 static_assert(__builtin_offsetof(UnkFollower, runner) == 0x38020, "UnkFollower layout");
 
 void fn_7100706b10(UnkFollower* self, bool flag);
-void fn_71007072a4(UnkFollower* self);
+bool fn_71007072a4(UnkFollower* self);
 
-void fn_71007077c8(UnkFollower* self, f32 scale, f32 speed, bool step_flag, f32 dt, bool follow) {
+void fn_71007077c8(UnkFollower* self, f32 scale, f32 speed, f32 dt, bool step_flag, bool follow) {
     if (!self->owner || !self->field_0x10)
         return;
     UnkFollowState& state = self->state;
@@ -161,6 +162,7 @@ void fn_71007077c8(UnkFollower* self, f32 scale, f32 speed, bool step_flag, f32 
 
     UnkFollowEvent* event = movement->Event();
     UnkAnimationComponent* animation = self->owner->animation;
+
     if (event && animation && !event->field_0x203) {
         if (!fn_710117b348(animation, fn_7100c0f988()))
             return;
@@ -170,7 +172,7 @@ void fn_71007077c8(UnkFollower* self, f32 scale, f32 speed, bool step_flag, f32 
     state.speed = speed;
     UnkSpeedOwner* speed_owner = owner->speed;
     if (speed_owner && speed_owner->source) {
-        f32 source_speed = speed_owner->source->vtable->GetSpeed(speed_owner->source);
+        f32 source_speed = speed_owner->source->vtable->GetSpeed(speed_owner->source, self->owner);
         if (source_speed > 0.0f) {
             f32 reach = scale * speed;
             base::math::CVector2D from;

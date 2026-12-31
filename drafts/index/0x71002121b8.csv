@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71002121b8,256,drafts/game/UnkTU300/UnkTU300_ScaleBounds_l2121b8.cpp,registers or order,62.5,24,lanec14,same instructions; the max.x and scale loads and the two corners' subtractions are scheduled in another order;
