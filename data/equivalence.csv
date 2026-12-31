@@ -280,6 +280,7 @@ address,digest,verdict,rules,detail,proof,crosscheck
 0x71006f23c0,a3:829ba5a0f99b3061f944df24ad6aa6d5,proved,14,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: pas,walk,pass
 0x71006f4fc0,a3:47d4e2fa66b1bb9f61e4ffd9e1c9f231,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,pass
 0x71006f86c4,a3:d4a1f59702654567b70066651488b257,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
+0x71006fceb4,a3:455030e81f3a71ea0828d1477eef83ed,proved,14,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes,symbolic,inconclusive
 0x71007011fc,a3:9607c17bf341e3083363f788843a1e3d,proved,14,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc,walk,inconclusive
 0x7100701714,a3:164c52978adcdb43a58fb0e3771e7ef8,behaves,13,8 of 8 mutants rejected; similarity 79.7%; operations; mutants 43 made; 8 tried; 8 rejected; 0 unjudged; 0 sam,,
 0x7100703058,a3:a1f4c1c4c52ff11cda5d97f5ee1534d6,proved,14,walk: the same instructions under a consistent register renaming (tools/dread/renaming.py); emulator test: inc,walk,inconclusive
