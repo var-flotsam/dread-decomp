@@ -22,13 +22,12 @@ struct UnkSabotoruOwner_l6773e4 {
     UnkFrostbiteComponent* frostbite;
 };
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_71006773e4(void* self, UnkSabotoruOwner_l6773e4* owner) {
     UnkSabotoruAI_l6773e4* ai = owner->ai;
     UnkSabotoruAI_l6773e4* sabotoru = fn_710009d50c(ai->vf_0x0(), fn_7100677dd4()) ? ai : nullptr;
+    const s32 state = sabotoru->state;
     UnkFrostbiteComponent* frostbite = owner->frostbite;
-    bool busy = sabotoru->state == 1;
-    if (frostbite && busy && fn_71007f9f20(frostbite))
-        return fn_71007f9fd0(frostbite);
-    return busy;
+    if (state != 1 || frostbite == nullptr || !fn_71007f9f20(frostbite))
+        return state == 1;
+    return fn_71007f9fd0(frostbite);
 }

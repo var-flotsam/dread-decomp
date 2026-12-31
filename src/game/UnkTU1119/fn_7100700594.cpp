@@ -36,16 +36,18 @@ struct UnkVec2_b0197 {
 };
 
 // The unit direction of the two floats at v, read from memory again after the length is taken.
-static inline UnkVec2_b0197 Normalized(const f32* v) {
+static inline void Normalize(UnkVec2_b0197& out, const f32* v) {
     f32 len = sqrtf(v[0] * v[0] + v[1] * v[1]);
     if (len != 0.0f) {
         f32 inv = 1.0f / len;
-        return {inv * v[0], inv * v[1]};
+        out.x = inv * v[0];
+        out.y = inv * v[1];
+    } else {
+        out.x = v[0];
+        out.y = v[1];
     }
-    return {v[0], v[1]};
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 bool fn_7100700594(UnkAimOwner_b0197* self, f32 threshold) {
     UnkAim_b0197* aim = &self->aim_0x12cc0;
     if (!aim->flag_0x28)
@@ -58,9 +60,10 @@ bool fn_7100700594(UnkAimOwner_b0197* self, f32 threshold) {
     f32 reach = aim->use_radius_0x4 ? aim->radius_0x0 * 0.2f : 0.0f;
     if (target->vf_0x30(0)->vf_0x28() != 2)
         return false;
-    UnkVec2_b0197 b = Normalized(&aim->b_x_0x168);
-    UnkVec2_b0197 a = Normalized(&aim->a_x_0x160);
-    if (a.y * b.y + a.x * b.x < threshold)
+    UnkVec2_b0197 b, a;
+    Normalize(b, &aim->b_x_0x168);
+    Normalize(a, &aim->a_x_0x160);
+    if (a.x * b.x + a.y * b.y < threshold)
         return aim->a_x_0x160 * aim->a_x_0x160 + aim->a_y_0x164 * aim->a_y_0x164 > reach * reach;
     return false;
 }

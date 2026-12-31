@@ -171,7 +171,7 @@ address,size,name,name_source,subsystem,status
 0x7100806f1c,164,CChozombieFXComponent_Destroy,inferred,game/components?,O
 0x7100806fc0,172,CChozombieFXComponent_DestroyAndDelete,inferred,game/components?,O
 0x710080706c,336,CChozombieFXComponent_CreateModel,inferred,game/components?,O
-0x71008071bc,516,fn_71008071bc,unknown,game/components?,M
+0x71008071bc,516,fn_71008071bc,unknown,game/components?,O
 0x71008073c0,368,fn_71008073c0,unknown,game/components?,O
 0x7100807530,1128,fn_7100807530,unknown,game/components?,O
 0x7100807998,812,fn_7100807998,unknown,game/components?,O
