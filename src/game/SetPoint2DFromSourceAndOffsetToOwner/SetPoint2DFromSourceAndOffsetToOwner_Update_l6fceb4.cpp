@@ -10,6 +10,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CEnemyMovement.h"
+#include "game/SetPoint2DFromSourceAndOffsetToOwner.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1118.h"
@@ -25,7 +26,6 @@ struct UnkFollow_l6fdd9c;
 struct UnkReachState_l6fd70c;
 struct UnkTU1119_l6ff9c4;
 bool fn_71006fd70c(UnkReachState_l6fd70c* self);
-bool fn_71006fda48(UnkTU1119_l6ff9c4* self);
 void fn_71006fdd9c(UnkFollow_l6fdd9c* self);
 
 // A value that may be set.
@@ -60,7 +60,7 @@ struct UnkPath_l6fceb4 {
     virtual s32 GetCount();   // 0x28
     virtual UnkPath_l6fceb4* GetPart(s32 index);
 
-    // The part at `index`; asks for the count first.
+    // The part at `index`; asks for the count given.
     UnkPath_l6fceb4* At(s32 index) {
         GetCount();
         return GetPart(index);
@@ -162,6 +162,10 @@ static_assert(__builtin_offsetof(UnkFollowState_l6fceb4, straight) == 0x201, "la
 static_assert(__builtin_offsetof(UnkFollowState_l6fceb4, own_path) == 0x218, "layout");
 static_assert(__builtin_offsetof(UnkFollowState_l6fceb4, nearest) == 0x12ca0, "layout");
 
+static inline void SetWords(Vector3* out, const Vector3& v) {
+    *out = v;
+}
+
 static inline CVector3D PositionOf(const UnkActor* owner) {
     f32 px = owner->field_0x44;
     f32 py = owner->field_0x54;
@@ -172,14 +176,6 @@ static inline CVector3D PositionOf(const UnkActor* owner) {
 
 static inline bool IsNearZero(f32 v) {
     return v - 0.001f <= 0.0f && v + 0.001f >= 0.0f;
-}
-
-static inline bool IsNearZero(const Vector3& v) {
-    if (!IsNearZero(v.x))
-        return false;
-    if (!IsNearZero(v.y))
-        return false;
-    return IsNearZero(v.z);
 }
 
 inline f32 Dot_l6fceb4(const Vector3& a, const Vector3& b) {
@@ -224,51 +220,6 @@ static inline void EaseSpeed(UnkFollowState_l6fceb4* self, f32 wanted, UnkAnimat
     self->speed = self->current_speed;
 }
 
-// Points at the path's point, or where the given direction says, with the height difference limited by the settings.
-static inline void PickDirection(UnkFollowState_l6fceb4* self, const CVector2D& position) {
-    self->target.x = self->point.x;
-    self->target.y = self->point.y;
-    self->target.z = 0.0f;
-    u8 straight = self->straight.has ? self->straight.value : 0;
-    Vector3 given(0.0f, 0.0f, 0.0f);
-    self->given_direction.Get(&given);
-    if (IsNearZero(given)) {
-        self->direction = static_cast<UnkOwnerMovement_l6fceb4*>(self->owner->field_0x1f0)->direction;
-        if (straight) {
-            self->direction = Vector3(self->point.x - position.x, self->point.y - position.y, 0.0f);
-            Normalize(self->direction);
-        } else if (position.x < self->point.x) {
-            self->direction = Vector3(1.0f, 0.0f, 0.0f);
-        } else if (self->point.x < position.x) {
-            self->direction = Vector3(-1.0f, 0.0f, 0.0f);
-        }
-    } else {
-        self->direction = given;
-    }
-    if (UnkSettings_l6fceb4* settings = self->settings) {
-        s32 mode = ValueOr(self->mode, settings->mode);
-        if (mode != 0) {
-            f32 height = self->point.y - position.y;
-            f32 value = height;
-            switch (mode) {
-            case 2:
-                value = -height;
-                break;
-            case 3:
-                value = fabsf(height);
-                break;
-            case 4:
-                value = -fabsf(height);
-                break;
-            }
-            f32 range = ValueOr(self->range, settings->range);
-            f32 strength = ValueOr(self->strength, settings->strength);
-            f32 limited = value <= -range ? -range : (value >= range ? range : value);
-            self->direction.y = strength * (limited / range);
-            Normalize(self->direction);
-        }
-    }
-}
 
 // Whether the direction to the target may change: always, unless the state only lets it while the sink already heads
 // the way it goes.
@@ -277,6 +228,19 @@ static inline bool TakesNewDirection(UnkFollowState_l6fceb4* self) {
            Dot_l6fceb4(self->direction, static_cast<UnkSink_l6fceb4*>(self->owner->field_0x218)->GetDirection()) > 0.0f;
 }
 
+// The component of `v` along an axis.
+static inline f32 Component(Vector3 v, u32 axis) {
+    switch (axis) {
+    case 0:
+        return v.x;
+    case 1:
+        return v.y;
+    default:
+        return v.z;
+    }
+}
+
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71006fceb4(UnkFollowState_l6fceb4* self, f32 dt) {
     fn_71007038c0(reinterpret_cast<UnkTU1123_b257c*>(self));
     UnkPath_l6fceb4* path = self->path.has ? self->path.value : nullptr;
@@ -316,7 +280,51 @@ void fn_71006fceb4(UnkFollowState_l6fceb4* self, f32 dt) {
                 CVector3D owner_position = PositionOf(self->owner);
                 fn_710007b430(&position, &owner_position);
             }
-            PickDirection(self, position);
+            self->target.x = self->point.x;
+            self->target.y = self->point.y;
+            self->target.z = 0.0f;
+            u8 straight = self->straight.has ? self->straight.value : 0;
+            Vector3 given(0.0f, 0.0f, 0.0f);
+            self->given_direction.Get(&given);
+            bool none_given = true;
+            for (u32 axis = 0; axis < 3; ++axis)
+                none_given = none_given && IsNearZero(Component(given, axis));
+            if (none_given) {
+                self->direction = static_cast<UnkOwnerMovement_l6fceb4*>(self->owner->field_0x1f0)->direction;
+                if (straight) {
+                    self->direction = Vector3(self->point.x - position.x, self->point.y - position.y, 0.0f);
+                    Normalize(self->direction);
+                } else if (position.x < self->point.x) {
+                    self->direction = Vector3(1.0f, 0.0f, 0.0f);
+                } else if (self->point.x < position.x) {
+                    self->direction = Vector3(-1.0f, 0.0f, 0.0f);
+                }
+            } else {
+                self->direction = given;
+            }
+            if (UnkSettings_l6fceb4* settings = self->settings) {
+                s32 mode = ValueOr(self->mode, settings->mode);
+                if (mode != 0) {
+                    f32 height = self->point.y - position.y;
+                    f32 value = height;
+                    switch (mode) {
+                    case 2:
+                        value = -height;
+                        break;
+                    case 3:
+                        value = fabsf(height);
+                        break;
+                    case 4:
+                        value = -fabsf(height);
+                        break;
+                    }
+                    f32 range = ValueOr(self->range, settings->range);
+                    f32 strength = ValueOr(self->strength, settings->strength);
+                    f32 limited = value <= -range ? -range : (value >= range ? range : value);
+                    self->direction.y = strength * (limited / range);
+                    Normalize(self->direction);
+                }
+            }
         }
     }
 
@@ -339,8 +347,9 @@ void fn_71006fceb4(UnkFollowState_l6fceb4* self, f32 dt) {
             const CVector2D* point = part->GetPoint();
             CVector3D from = {point->x, point->y, position.z};
             CVector3D to = {self->path_point.x, self->path_point.y, position.z};
-            near_path = fn_71000764d0(reinterpret_cast<const UnkPoint3f*>(&from), reinterpret_cast<const UnkPoint3f*>(&to),
-                                      reinterpret_cast<const UnkPoint3f*>(&position), nullptr, nullptr, nullptr) < 400.0f;
+            near_path =
+                fn_71000764d0(reinterpret_cast<const UnkPoint3f*>(&from), reinterpret_cast<const UnkPoint3f*>(&to),
+                              reinterpret_cast<const UnkPoint3f*>(&position), nullptr, nullptr, nullptr) < 400.0f;
         }
         movement->near_path = near_path;
     }

@@ -1,5 +1,5 @@
-// CSpawnPointComponent's unit (tools/tu_map.py unit 2704): tests whether the component's name id is on the
-// id list or one of four fixed names.
+// CSpawnPointComponent's unit (tools/tu_map.py unit 2704): tests whether the id of the class to spawn
+// (+0x48) is on the id list or contains one of four fixed texts.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -26,7 +26,7 @@ struct UnkNamed_l12a3bc {
 static_assert(__builtin_offsetof(UnkNameData_l12a3bc, use_count) == 0x44, "UnkNameData_l12a3bc layout");
 static_assert(__builtin_offsetof(UnkNamed_l12a3bc, id) == 0x48, "UnkNamed_l12a3bc layout");
 
-// Whether the component's name contains `str`.
+// Whether the name of the class to spawn contains `str`.
 static inline bool NameContains(UnkNamed_l12a3bc* self, const char* str) {
     ++self->id->use_count;
     return self->id != reinterpret_cast<UnkNameData_l12a3bc*>(&g_string_pool->empty) && CRntString_Contains(&self->id->name, str);

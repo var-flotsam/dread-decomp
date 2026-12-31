@@ -269,7 +269,7 @@ static_assert(__builtin_offsetof(UnkSpawnGroupUpdate_ovb0065, field_0x1b8) == 0x
 bool fn_710111ad64(UnkSpawnGroupUpdate_ovb0065* self);
 void fn_710111a458(UnkSpawnGroupUpdate_ovb0065* self, bool value);
 
-// Collects the group's entries through fn_710111b230 when the flag at +0x13e is set and neither
+// Switches the group on through fn_710111b230 when the flag at +0x13e is set and neither
 // +0x138 nor +0x13c is, then updates the player-inside state (fn_710111a458) while there is a player.
 static inline void UpdateInside(UnkSpawnGroupUpdate_ovb0065* self) {
     if (!self->field_0x138 && self->bAutoenabled && !self->bAutomanaged) {
@@ -534,10 +534,10 @@ void fn_710111fd80(UnkSpawnHolderMoved_ovb0065* self, UnkSpawnHolderMoved_ovb006
     new (self) UnkSpawnHolderMoved_ovb0065(*other);
 }
 
-// CSpawnGroupComponent unit (tools/tu_map.py): fn_710111c56c handles one of the group's spawned
-// actors going away. While the group counts spawns (+0x194 above 0) and the actor's +0x1b8 is present
+// CSpawnGroupComponent unit (tools/tu_map.py): fn_710111c56c takes away one of the group's spawned
+// actors (one that dies goes to fn_710111bd1c). While spawns are counted (+0x194 above 0) and its +0x1b8 is present
 // and not in state 2, the object registered under the actor's id (fn_7100d7ba84; looked up with
-// fn_7100deba8c) has its counter (+0x388 of fn_7100360044's result) cleared, or decremented unless the
+// fn_7100deba8c) has its counter (+0x388 of fn_7100360044's result) decremented, or cleared if the
 // game manager's flag (+0x178) is set, and the group's two counters (+0x194, +0x198) drop by one
 // without going below 0. The actor's +0x240 is then told (vtable slot 0x170) and the actor handed to
 // fn_7100232c68. Names and layouts are placeholders.
