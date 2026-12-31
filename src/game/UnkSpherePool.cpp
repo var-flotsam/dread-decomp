@@ -29,7 +29,8 @@ struct UnkSpherePoolEntry {
     UnkPoolBox box;    // 0x98
     s32 cellMin[3];    // 0xb8
     s32 cellMax[3];    // 0xc4
-    s64 field_0xd0;
+    s32 field_0xd0;
+    s32 field_0xd4;
     u32 field_0xd8;
     u32 field_0xdc;
 };
@@ -86,19 +87,19 @@ static inline void InitEntry(UnkSpherePoolEntry* e) {
     e->field_0xdc = 0;
     e->field_0x0 = 0;
     e->field_0xd0 = -1;
+    e->field_0xd4 = -1;
+}
+
+static inline void InitEntries(UnkSpherePoolEntry* entries) {
+    for (u32 i = 0; i < kSpherePoolSize; ++i)
+        InitEntry(&entries[i]);
 }
 
 // The constructor: every entry gets an identity transform, a new sphere and an empty box (its
 // quantised corners from the box's own accessors), then the bookkeeping fields and the word buffer.
-// NON_MATCHING(minor): register allocation and scheduling of the loop preheader differ: the
-// loop-invariant field addresses are computed in another order and kept in other registers (the
-// original loads the box vtable's GetMin slot before storing the pool's vtable), and the stores of 0
-// at +0x0 and -1 at +0xd0 both use the entry base (one add) instead of a register-offset store and
-// the +0xdc address. Otherwise the loop body differs only in register numbers.
 void fn_71001eaa28(UnkSpherePool* self) {
     self->vtable = g_unk_7101a1eeb0 + 0x10;
-    for (u32 i = 0; i < kSpherePoolSize; ++i)
-        InitEntry(&self->entries[i]);
+    InitEntries(self->entries);
     self->field_0x5e9ac8 = nullptr;
     self->field_0x5e9b84 = 0;
     self->field_0x5e9b70 = 0;

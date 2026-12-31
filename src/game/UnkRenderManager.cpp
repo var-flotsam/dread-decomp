@@ -180,31 +180,43 @@ UnkRenderable* GetRenderable(const UnkSceneNode* node) {
     return r;
 }
 
-// Unlinks `node` and frees it; returns the node after it, or null when it isn't in the list.
-UnkPendingList::Node* Erase(UnkPendingList* list, UnkPendingList::Node* node) {
-    UnkPendingList::Node* prev = nullptr;
-    UnkPendingList::Node* it = list->head;
-    while (it) {
-        UnkPendingList::Node* cur = it;
-        it = it->next;
-        if (cur == node) {
-            if (!prev) {
-                list->head = it;
-            } else {
-                prev->next = it;
-                if (list->tail == node)
-                    list->tail = prev;
-            }
-            if (--list->count == 0) {
-                list->head = nullptr;
-                list->tail = nullptr;
-            }
-            list->allocator->Free(node);
-            return it;
-        }
-        prev = cur;
+// A place in the list: its node, or null past the end.
+struct UnkPendingIter {
+    UnkPendingList::Node* node;
+
+    explicit operator bool() const { return node != nullptr; }
+    UnkPendingIter& operator++() {
+        node = node->next;
+        return *this;
     }
-    return nullptr;
+};
+
+// Unlinks `at`'s node and frees it; returns the place after it, or the end when it isn't in the list.
+static UnkPendingIter Erase(UnkPendingList* list, UnkPendingIter at) {
+    UnkPendingList::Node* node = at.node;
+    UnkPendingList::Node* prev = nullptr;
+    UnkPendingList::Node* next = list->head;
+    UnkPendingList::Node* cur = nullptr;
+    do {
+        if (!next)
+            return UnkPendingIter{nullptr};
+        prev = cur;
+        cur = next;
+        next = cur->next;
+    } while (cur != node);
+    if (prev) {
+        prev->next = next;
+        if (list->tail == node)
+            list->tail = prev;
+    } else {
+        list->head = next;
+    }
+    if (--list->count == 0) {
+        list->head = nullptr;
+        list->tail = nullptr;
+    }
+    list->allocator->Free(node);
+    return UnkPendingIter{next};
 }
 
 }  // namespace
@@ -214,21 +226,18 @@ bool fn_710014239c(UnkKeyOwner_14239c* self, u64 key);
 
 // Releases the pending scene nodes whose renderable is no longer in use: takes each off its layer
 // (fn_7100219a34), hands it back to the pool and drops it from the list.
-// NON_MATCHING(minor): register allocation only: the next node of the skip path is loaded into x21
-// and copied to x20 (the original loads it into x20), and the search loop keeps its cursor in x9
-// with one more copy per step (the original reuses x21); 356 bytes instead of 348.
 void fn_7100219340(UnkRenderManager* self) {
     UnkRenderManagerData* view = reinterpret_cast<UnkRenderManagerData*>(self);
-    UnkPendingList::Node* n = view->field_0x228.head;
-    while (n) {
-        UnkSceneNode* node = reinterpret_cast<UnkSceneNode*>(n->value);
-        if (!GetRenderable(node)->field_0xfd) {
+    UnkPendingIter it{view->field_0x228.head};
+    while (it) {
+        UnkSceneNode* node = reinterpret_cast<UnkSceneNode*>(it.node->value);
+        if (GetRenderable(node)->field_0xfd) {
+            ++it;
+        } else {
             fn_7100219a34(self, node);
             // The original passes a third argument (0) that fn_710014239c doesn't read.
             reinterpret_cast<bool (*)(void*, UnkSceneNode*, u32)>(fn_710014239c)(view->field_0x218, node, 0);
-            n = Erase(&view->field_0x228, n);
-        } else {
-            n = n->next;
+            it = Erase(&view->field_0x228, it);
         }
     }
 }
