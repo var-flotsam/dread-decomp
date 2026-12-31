@@ -106,7 +106,7 @@ static inline u32 EdgeCount(const UnkPolygon2D* polygon) {
     return polygon->count - (!polygon->closed & (polygon->count != 0));
 }
 
-inline UnkSegment2D EdgeAt(const UnkPolygon2D* polygon, u32 i) {
+inline UnkSegment2D EdgeAt_l0d8854(const UnkPolygon2D* polygon, u32 i) {
     const UnkPolygonVertex* v = polygon->vertices;
     return UnkSegment2D(v[i].pos, (i == polygon->count - 1 ? v[0] : v[i + 1]).pos);
 }
@@ -114,16 +114,16 @@ inline UnkSegment2D EdgeAt(const UnkPolygon2D* polygon, u32 i) {
 // The edge after edge i; for the last edge of an open polygon, a zero-length one at its end.
 static inline UnkSegment2D NextEdge(const UnkPolygon2D* polygon, u32 i) {
     if (polygon->closed || i < EdgeCount(polygon) - 1)
-        return EdgeAt(polygon, i == EdgeCount(polygon) - 1 ? 0 : i + 1);
-    const UnkSegment2D last = EdgeAt(polygon, i);
+        return EdgeAt_l0d8854(polygon, i == EdgeCount(polygon) - 1 ? 0 : i + 1);
+    const UnkSegment2D last = EdgeAt_l0d8854(polygon, i);
     return UnkSegment2D(last.end, last.end);
 }
 
 // The edge before edge i; for the first edge of an open polygon, a zero-length one at its start.
 static inline UnkSegment2D PrevEdge(const UnkPolygon2D* polygon, u32 i) {
     if ((i != 0) | (polygon->closed != 0))
-        return EdgeAt(polygon, (i != 0 ? i : EdgeCount(polygon)) - 1);
-    const UnkSegment2D first = EdgeAt(polygon, 0);
+        return EdgeAt_l0d8854(polygon, (i != 0 ? i : EdgeCount(polygon)) - 1);
+    const UnkSegment2D first = EdgeAt_l0d8854(polygon, 0);
     return UnkSegment2D(first.start, first.start);
 }
 
@@ -225,7 +225,7 @@ bool fn_71010d8854(const CVector2D* center, const CVector2D* half_size, const CV
         return false;
 
     const u32 edge_index = static_cast<u16>(contact->polygon);
-    const UnkSegment2D edge = EdgeAt(polygon, edge_index);
+    const UnkSegment2D edge = EdgeAt_l0d8854(polygon, edge_index);
     const CVector2D along = edge.end - edge.start;
     const UnkVec2Result normal = fn_7100125e78(&edge);
 
