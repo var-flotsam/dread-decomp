@@ -29,7 +29,6 @@ struct UnkNailongHit_l621adc {
     UnkActor* Actor() { return owner; }
 };
 
-// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100621adc(UnkNailongHit_l621adc* self, UnkActor* actor) {
     fn_7101105c94(reinterpret_cast<UnkWarLotusAI*>(self));
     UnkAnimationComponent* animation =
@@ -58,14 +57,12 @@ void fn_7100621adc(UnkNailongHit_l621adc* self, UnkActor* actor) {
     const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
     CVector3D facing = {m.m[2], m.m[6], m.m[10]};
     f32 ahead = Dot(d, facing);
-    u64 track;
+    u64 track = 0x5588c587a9b3c8f4;
     if (ahead > 0.7f)
         track = 0x229f1ce86d703ce5;
     else if (ahead < -0.7f)
         track = 0xd897a70729369c78;
     else if (owner_pos.y < other_pos.y)
         track = 0xfbdb07f3edcf090e;
-    else
-        track = 0x5588c587a9b3c8f4;
     UnkSpitSend(animation, track, 0xf4061ff25a2163d6);
 }

@@ -12,9 +12,6 @@
 
 extern "C" int rand();
 
-// As src/game/UnkTU2702/UnkTU2702_Misc_ovb0143.cpp declares it: throws one drop.
-// As src/game/CKraidBouncingCreaturesAttack/CKraidBouncingCreaturesAttack_Launch_l5f31e4.cpp declares it.
-
 // The tuning the component reads.
 struct UnkCoreXSettings_l4da7dc {
     void** vtable;
@@ -97,7 +94,6 @@ inline void AddPush(UnkCoreXMovement_l4da7dc* movement, const base::math::Vector
     Push(movement, &total);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; not proved under rules 13 of tools/equiv_test.py: at the call to 0x71007c3a38 the two builds may differ in v1, which that callee's bound may read and its estimate does not, so the test is inconclusive.
 u32 fn_71004da7dc(UnkCoreXAI_l4da7dc* self, UnkCoreXHit_l4da7dc* hit) {
     if (u32 r = fn_71003adaf8(reinterpret_cast<UnkQuetzoaXAI_b58*>(self),
                               reinterpret_cast<UnkQuetzoaXMessage_b58*>(hit)))
@@ -110,7 +106,28 @@ u32 fn_71004da7dc(UnkCoreXAI_l4da7dc* self, UnkCoreXHit_l4da7dc* hit) {
     f32 distance;
     u32 result;
     bool drop;
-    if (flags & 0x2a00045e) {
+    if (!(flags & 0x2a00045e)) {
+        distance = 0.0f;
+        result = 2;
+        drop = false;
+        if (flags & 0x205001) {
+            drop = true;
+            UnkCoreXMovement_l4da7dc* movement =
+                static_cast<UnkCoreXMovement_l4da7dc*>(self->owner->field_0x218);
+            if (movement) {
+                base::math::Vector3 velocity = movement->velocity;
+                base::math::Vector3 heading = Normalized(velocity);
+                f32 ratio = Length(velocity) / self->settings->MaxSpeed(self->owner);
+                f32 t = (1.0f - Clamp01(ratio)) * Clamp01(Dot(heading, dir) + 1.0f);
+                if (t >= 1.0f)
+                    distance = 160.0f;
+                else if (t < 0.0f)
+                    distance = 50.0f;
+                else
+                    distance = (1.0f - t) * 50.0f + t * 160.0f;
+            }
+        }
+    } else {
         f32 push = self->settings->push;
         dir = -hit->normal;
         if (flags & 0x200) {
@@ -138,29 +155,8 @@ u32 fn_71004da7dc(UnkCoreXAI_l4da7dc* self, UnkCoreXHit_l4da7dc* hit) {
                     AddPush(movement, impulse);
                 }
             }
-            self->state = 1;
             result = 0;
-        }
-    } else {
-        distance = 0.0f;
-        result = 2;
-        drop = false;
-        if (flags & 0x205001) {
-            drop = true;
-            UnkCoreXMovement_l4da7dc* movement =
-                static_cast<UnkCoreXMovement_l4da7dc*>(self->owner->field_0x218);
-            if (movement) {
-                base::math::Vector3 velocity = movement->velocity;
-                base::math::Vector3 heading = Normalized(velocity);
-                f32 ratio = Length(velocity) / self->settings->MaxSpeed(self->owner);
-                f32 t = (1.0f - Clamp01(ratio)) * Clamp01(Dot(heading, dir) + 1.0f);
-                if (t >= 1.0f)
-                    distance = 160.0f;
-                else if (t < 0.0f)
-                    distance = 50.0f;
-                else
-                    distance = (1.0f - t) * 50.0f + t * 160.0f;
-            }
+            self->state = 1;
         }
     }
 
@@ -187,9 +183,7 @@ u32 fn_71004da7dc(UnkCoreXAI_l4da7dc* self, UnkCoreXHit_l4da7dc* hit) {
             base::math::Vector3 out = RotateVec3AboutZ(dir, -0.7853982f + step * (f32)i);
             f32 speed = Random01() * 300.0f + 300.0f;
             base::math::Vector3 velocity = out * speed;
-            UnkActor* from = self->owner;
-            base::math::Vector3 position(from->field_0x44 + distance * dir.x, from->field_0x54 + distance * dir.y,
-                              from->field_0x64 + distance * dir.z);
+            base::math::Vector3 position = Pos(self->owner) + dir * distance;
             fn_71007c3a38(reinterpret_cast<CDropComponent*>(dropper), nullptr, &position, &velocity, kind, false);
         }
     }

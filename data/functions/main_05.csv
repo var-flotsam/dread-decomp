@@ -310,7 +310,7 @@ address,size,name,name_source,subsystem,status
 0x7100511968,244,behaviortree::CEmmyChaseAction::refl_GetClass,reflection,ai/behaviortree,O
 0x7100511a5c,4,behaviortree::CEmmyChaseAction::refl_AddFields,reflection,ai/behaviortree,O
 0x7100511a60,388,behaviortree::CEmmyChaseAction::refl_InitClass,reflection,ai/behaviortree,O
-0x7100511be4,800,fn_7100511be4,unknown,ai/behaviortree?,M
+0x7100511be4,800,fn_7100511be4,unknown,ai/behaviortree?,O
 0x7100511f04,2056,fn_7100511f04,unknown,ai/behaviortree?,O
 0x710051270c,1160,fn_710051270c,unknown,ai/behaviortree?,O
 0x7100512b94,716,fn_7100512b94,unknown,ai/behaviortree?,O
@@ -2406,7 +2406,7 @@ address,size,name,name_source,subsystem,status
 0x710058fd58,640,CCharClassGoliathAIComponent::CTunableCharClassGoliathAIComponent::refl_AddFields,reflection,game/characters,O
 0x710058ffd8,388,CCharClassGoliathAIComponent::CTunableCharClassGoliathAIComponent::refl_InitClass,reflection,game/characters,O
 0x710059015c,696,CCharClassGoliathAIComponent::CTunableCharClassGoliathAIComponent::refl_RegisterTunable,reflection,game/characters?,O
-0x7100590414,136,fn_7100590414,unknown,game/characters?,M
+0x7100590414,136,fn_7100590414,unknown,game/characters?,O
 0x710059049c,168,fn_710059049c,unknown,game/characters?,O
 0x7100590544,28,fn_7100590544,unknown,game/characters?,O
 0x7100590560,128,fn_7100590560,unknown,game/characters?,O
@@ -2591,7 +2591,7 @@ address,size,name,name_source,subsystem,status
 0x7100596890,36,fn_7100596890,unknown,game/ai?,O
 0x71005968b4,96,fn_71005968b4,unknown,game/ai?,O
 0x7100596914,540,fn_7100596914,unknown,game/ai?,O
-0x7100596b30,160,fn_7100596b30,unknown,game/ai?,M
+0x7100596b30,160,fn_7100596b30,unknown,game/ai?,O
 0x7100596bd0,752,fn_7100596bd0,unknown,game/ai?,m
 0x7100596ec0,28,CGooplotUndoJumpAttack::refl_GetDynamicClass,reflection,game/ai,O
 0x7100596edc,12,CGooplotUndoJumpAttack::refl_Equals,reflection,game/ai,O
@@ -2743,7 +2743,7 @@ address,size,name,name_source,subsystem,status
 0x710059eae0,720,fn_710059eae0,unknown,game/ai?,O
 0x710059edb0,72,fn_710059edb0,unknown,game/ai?,O
 0x710059edf8,24,fn_710059edf8,unknown,game/ai?,O
-0x710059ee10,304,fn_710059ee10,unknown,game/ai?,m
+0x710059ee10,304,fn_710059ee10,unknown,game/ai?,O
 0x710059ef40,4,fn_710059ef40,unknown,game/ai?,O
 0x710059ef44,276,fn_710059ef44,unknown,game/ai?,O
 0x710059f058,88,fn_710059f058,unknown,game/ai?,O
@@ -2896,7 +2896,7 @@ address,size,name,name_source,subsystem,status
 0x71005a39f4,64,fn_71005a39f4,unknown,game/characters?,O
 0x71005a3a34,44,fn_71005a3a34,unknown,game/characters?,O
 0x71005a3a60,312,fn_71005a3a60,unknown,game/characters?,O
-0x71005a3b98,320,fn_71005a3b98,unknown,game/characters?,M
+0x71005a3b98,320,fn_71005a3b98,unknown,game/characters?,O
 0x71005a3cd8,92,fn_71005a3cd8,unknown,game/characters?,O
 0x71005a3d34,28,CCharClassGroundShockerAIComponent::refl_GetDynamicClass,reflection,game/characters,O
 0x71005a3d50,28,CCharClassGroundShockerAIComponent::CTunableCharClassGroundShockerAIComponent::refl_GetDynamicClass,reflection,game/characters,O
