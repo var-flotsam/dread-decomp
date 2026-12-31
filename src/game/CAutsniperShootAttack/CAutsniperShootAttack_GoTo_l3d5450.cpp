@@ -150,14 +150,36 @@ struct UnkAttack_l3d5450 {
 };
 static_assert(__builtin_offsetof(UnkAttack_l3d5450, use_max) == 0x12b58, "layout");
 
-static inline bool IsWithin(f32 a, f32 b, f32 range) {
+static inline bool IsWithin(const f32& a, const f32& b, f32 range) {
     return a - range <= b && a + range >= b;
 }
 
 // Whether the point lies within `range` of the owner on every axis.
 static inline bool IsAt(const UnkOwner_l3d5450* owner, const Vector3& point, f32 range) {
-    return IsWithin(owner->x, point.x, range) && IsWithin(owner->y, point.y, range) &&
-           IsWithin(owner->z, point.z, range);
+    const f32 x = owner->x;
+    const f32 y = owner->y;
+    const f32 z = owner->z;
+    return IsWithin(x, point.x, range) && IsWithin(y, point.y, range) &&
+           IsWithin(z, point.z, range);
+}
+
+// The three words of a point, copied as words.
+struct Words_l3d5450 {
+    a_u32 x, y, z;
+};
+
+static inline const Words_l3d5450& AsWords(const Vector3& v) { return reinterpret_cast<const Words_l3d5450&>(v); }
+
+// The first word or the second.
+static inline u32 PickWord(bool first, u32 a, u32 b) { return first ? a : b; }
+
+// The first point or the second, each word picked by itself.
+static inline Vector3 ChooseWords(bool first, const Vector3& a, const Vector3& b) {
+    const u32 z = PickWord(first, AsWords(a).z, AsWords(b).z);
+    const u32 y = PickWord(first, AsWords(a).y, AsWords(b).y);
+    const u32 x = PickWord(first, AsWords(a).x, AsWords(b).x);
+    const Words_l3d5450 words = {x, y, z};
+    return reinterpret_cast<const Vector3&>(words);
 }
 
 // The first point or the second.
@@ -192,7 +214,7 @@ void fn_71003d5450(UnkSelf_71003d5a14* attack, const UnkVec3_71003d5a14* __attri
         Vector3 min(0.0f, 0.0f, 0.0f);
         Vector3 max(0.0f, 0.0f, 0.0f);
         if (FindLimits(self->owner->ai, 2, &min, &max)) {
-            const Vector3 limit = Choose(!self->use_max, min, max);
+            const Vector3 limit = ChooseWords(!self->use_max, min, max);
             *point = IsAt(self->owner, limit, 65.0f) ? Choose(!self->use_max, max, min) : limit;
         }
         if (ReflectedObject* ai = CastTo(self->owner->ai, fn_71003da2e0))

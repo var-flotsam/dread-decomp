@@ -22,9 +22,8 @@ struct UnkAudioPlaceSound_l71ddac {
     u8 pad_0x3c[0x78 - 0x3c];
     base::snd::SoundHandle handle;  // 0x78
     u8 pad_0x88[0xc4 - 0x88];
-    bool field_0xc4_0 : 1;
-    bool restart : 1;  // 0xc4 bit 1
-    u8 pad_0xc5[0xd0 - 0xc5];
+    u32 flags;  // 0xc4; bit 1: the sound is to be placed
+    u8 pad_0xc8[0xd0 - 0xc8];
 };
 static_assert(sizeof(UnkAudioPlaceSound_l71ddac) == 0xd0, "UnkAudioPlaceSound_l71ddac layout");
 
@@ -59,8 +58,8 @@ static inline bool SameId(const A& a, const B& b) {
 }
 
 void fn_710071ddac(UnkAudioPlaceComponent_l71ddac* self) {
-    for (UnkAudioPlaceSound_l71ddac *it = self->sounds, *end = it + self->count; it < end; ++it) {
-        if (!it->restart)
+    for (UnkAudioPlaceSound_l71ddac *it = self->sounds, *end = it + self->count; it != end; ++it) {
+        if (!(it->flags & 2))
             continue;
         base::math::Vector3 point(0.0f, 0.0f, 0.0f);
         void* target = self->owner->field_0x228;

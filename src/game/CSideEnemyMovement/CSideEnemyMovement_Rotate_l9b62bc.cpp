@@ -58,42 +58,43 @@ void fn_71009b62bc(UnkSideEnemyMovement_l9b62bc* self, UnkRotation_l9b62bc* rota
     if (!self->tuning)
         return;
     UnkAnimationComponent* anim = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
-    if (anim) {
-        if (fn_710117b348(anim, CCharClassAllowInterpolationTurnTrack::refl_GetClass()))
-            return;
-        if (self->tuning->turns && !fn_710117b348(anim, CCharClassIgnoreRotateWhenMovingTrack::refl_GetClass())) {
-            f32 speed = CCharClassEnemyMovement_GetAngularSpeed(reinterpret_cast<UnkEnemyMovement_b45a2*>(self->tuning), self->owner);
-            const f32 facing = self->facing;
-            const UnkSideMovementTuning_l9b62bc* tuning = self->tuning;
-            const base::math::CVector3D& from = *reinterpret_cast<const base::math::CVector3D*>(rotation);
-
-            f32 y = from.y;
-            const f32 move = speed * dt;
-            const f32 max_y = tuning->max_angle_y;
-            const f32 step = move * Sign(facing);
-            if (fabsf(y) >= max_y) {
-                y += move * (y < 0.0f ? 1.0f : -1.0f);
-            } else {
-                y += step;
-                if (fabsf(y) >= max_y)
-                    y = max_y * Sign(y);
-            }
-
-            const f32 rest = tuning->rest_angle_z;
-            const f32 z = from.z;
-            const f32 turned = z - step;
-            if (NearZero(rest)) {
-                const f32 eased = Lerp(z, rest, speed * 0.5f * dt);
-                angles->z = NearZero(eased) ? rest : eased;
-            } else if (fabsf(turned) > rest) {
-                angles->z = rest * Sign(turned);
-            } else {
-                angles->z = turned;
-            }
-            angles->y = y;
-            angles->x = 0.0f;
-            return;
-        }
+    if (anim && fn_710117b348(anim, CCharClassAllowInterpolationTurnTrack::refl_GetClass()))
+        return;
+    if (!anim || !self->tuning->turns ||
+        fn_710117b348(anim, CCharClassIgnoreRotateWhenMovingTrack::refl_GetClass())) {
+        angles->y = 1.5707964f;
+        return;
     }
-    angles->y = 1.5707964f;
+
+    f32 speed =
+        CCharClassEnemyMovement_GetAngularSpeed(reinterpret_cast<UnkEnemyMovement_b45a2*>(self->tuning), self->owner);
+    const f32 facing = self->facing;
+    const UnkSideMovementTuning_l9b62bc* tuning = self->tuning;
+    const base::math::CVector3D& from = *reinterpret_cast<const base::math::CVector3D*>(rotation);
+
+    f32 y = from.y;
+    const f32 move = speed * dt;
+    const f32 max_y = tuning->max_angle_y;
+    const f32 step = move * Sign(facing);
+    if (!(fabsf(y) >= max_y)) {
+        y += step;
+        if (fabsf(y) >= max_y)
+            y = max_y * Sign(y);
+    } else {
+        y += move * (y < 0.0f ? 1.0f : -1.0f);
+    }
+
+    const f32 rest = tuning->rest_angle_z;
+    const f32 z = from.z;
+    const f32 turned = z - step;
+    if (NearZero(rest)) {
+        const f32 eased = Lerp(z, rest, speed * 0.5f * dt);
+        angles->z = NearZero(eased) ? rest : eased;
+    } else if (fabsf(turned) > rest) {
+        angles->z = rest * Sign(turned);
+    } else {
+        angles->z = turned;
+    }
+    angles->y = y;
+    angles->x = 0.0f;
 }

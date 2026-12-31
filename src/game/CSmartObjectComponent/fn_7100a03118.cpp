@@ -15,7 +15,7 @@ using base::global::CStrId;
 // The object a smart object's user is: its link back at +0xe0.
 struct UnkSmartObjectUser_a03118 : UnkWeakTarget {
     u8 pad_0x8[0xd8];
-    WeakHandle* field_0xe0;
+    UnkRefObject* field_0xe0;  // a weak handle, held as a counted object
 };
 
 struct UnkSmartObjectComponent_a03118 {
@@ -29,14 +29,11 @@ struct UnkSmartObjectComponent_a03118 {
 };
 static_assert(__builtin_offsetof(UnkSmartObjectComponent_a03118, user) == 0xb8, "layout");
 
-// A counted reference held for a scope.
+// A counted reference held for a scope: empty first, then given the handle.
 struct UnkHeldRef_a03118 {
-    WeakHandle* ptr;
+    WeakHandle* ptr = nullptr;
 
-    explicit UnkHeldRef_a03118(WeakHandle* p) : ptr(p) {
-        if (ptr)
-            ++ptr->ref_count;
-    }
+    explicit UnkHeldRef_a03118(WeakHandle* p) { AssignRef(&ptr, p); }
     ~UnkHeldRef_a03118() {
         if (ptr) {
             if (--ptr->ref_count == 0)
@@ -44,6 +41,12 @@ struct UnkHeldRef_a03118 {
         }
     }
 };
+
+// The weak handle, as a counted object, of what `ref` refers to (null when it refers to nothing).
+static inline UnkRefObject* HandleOf_a03118(const UnkHeldRef_a03118& ref) {
+    UnkWeakTarget* target = ref.ptr ? ref.ptr->target : nullptr;
+    return target ? GetWeakHandle(target) : nullptr;
+}
 
 // The object of `table` whose key is `key`.
 inline UnkWeakTarget* FindObject(UnkGameManagerSub_0x608* table, u64 key) {
@@ -64,8 +67,8 @@ bool fn_7100a03118(void* p) {
                     AssignRef(&self->user, user_handle);
                     auto* linked =
                         static_cast<UnkSmartObjectUser_a03118*>(user_handle ? user_handle->target : nullptr);
-                    UnkHeldRef_a03118 owner(fn_7100d78378(self->owner));
-                    CopyWeakRef(&linked->field_0xe0, owner.ptr);
+                    AssignRef(&linked->field_0xe0,
+                              HandleOf_a03118(UnkHeldRef_a03118(fn_7100d78378(self->owner))));
                 }
             }
         }

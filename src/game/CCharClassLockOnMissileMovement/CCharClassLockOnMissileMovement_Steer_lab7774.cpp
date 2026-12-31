@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CCharClassLockOnMissileMovement unit: one step of a missile along its path of points: pulls the position back to
 // the current segment and turns the velocity towards the next point, with a sideways swing.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -44,8 +45,8 @@ struct UnkLockOnMissileMover {
 };
 static_assert(__builtin_offsetof(UnkLockOnMissileMover, field_0x868) == 0x868, "layout");
 
-inline const Vector3& PathPoint_lab7774(UnkLockOnMissileMover* self, u32 index) {
-    return *reinterpret_cast<const Vector3*>(fn_71000cc374(&self->points, index));
+inline const Vector3& PathPoint_lab7774(void* points, u32 index) {
+    return *reinterpret_cast<const Vector3*>(fn_71000cc374(points, index));
 }
 
 inline bool IsNear_lab7774(f32 a, f32 b) {
@@ -69,15 +70,14 @@ inline Vector3 Blend_lab7774(const Vector3& from, const Vector3& to, f32 fractio
     return from * (1.0f - fraction) + to * fraction;
 }
 
-// NON_MATCHING(minor): order of the first loads, two spill slots exchanged, a few registers
-void fn_7100ab7774(UnkLockOnMissileMover* self, Vector3* pos, Vector3* vel, u32* index, f32* phase,
-                   f32 dt) {
+void fn_7100ab7774(UnkLockOnMissileMover* self, Vector3* pos, f32 dt, Vector3* vel, u32* index, f32* phase) {
     if (*index >= self->points.count) {
         *pos = *vel * dt + *pos;
         self->field_0x868 = true;
         return;
     }
 
+    void* const points = &self->points;
     const auto& tunable = reinterpret_cast<const CLockOnMissileMovement::CTunableLockOnMissileMovement&>(
         g_tunable_lock_on_missile_movement);
     f32 steeringSpeed = tunable.fSteeringSpeed;
@@ -88,14 +88,14 @@ void fn_7100ab7774(UnkLockOnMissileMover* self, Vector3* pos, Vector3* vel, u32*
     const f32 moveZ = vel->z * dt;
     Vector3 move(vel->x * dt, vel->y * dt, moveZ);
     Vector3 next = move + *pos;
-    const Vector3& end_point = PathPoint_lab7774(self, self->points.count - 1);
+    const Vector3& end_point = PathPoint_lab7774(points, self->points.count - 1);
     const Vector3 toTarget = end_point - self->field_0x644;
     Vector3 last = end_point;
     Vector3 velDir = Normalized(*vel);
     f32 speed = Length(*vel);
 
-    Vector3 from = PathPoint_lab7774(self, *index - 1);
-    Vector3 to = PathPoint_lab7774(self, *index);
+    Vector3 from = PathPoint_lab7774(points, *index - 1);
+    Vector3 to = PathPoint_lab7774(points, *index);
     if (IsNear_lab7774(from.x, to.x) && IsNear_lab7774(from.y, to.y) && IsNear_lab7774(from.z, to.z)) {
         ++*index;
         return;
@@ -115,10 +115,7 @@ void fn_7100ab7774(UnkLockOnMissileMover* self, Vector3* pos, Vector3* vel, u32*
 
     Vector3 dir;
     Vector3 end;
-    if (!(t >= 0.0f) || *index >= self->points.count) {
-        end = next;
-        dir = Blend_lab7774(velDir, segDir, gain * dt);
-    } else {
+    if (t >= 0.0f && *index < self->points.count) {
         Vector3 off = (from + seg * t) - flat;
         Vector3 offDir = Normalized(off);
         f32 edge = AtLeast_lab7774(maxDistance, 1.0f);
@@ -149,9 +146,12 @@ void fn_7100ab7774(UnkLockOnMissileMover* self, Vector3* pos, Vector3* vel, u32*
         Vector3 turned = Blend_lab7774(deltaDir, weave, turn * dt);
         end = next;
 
-        Vector3 point = PathPoint_lab7774(self, *index);
+        Vector3 point = PathPoint_lab7774(points, *index);
         Vector3 toPoint(point.x - next.x, point.y - next.y, 0.0f);
         dir = Blend_lab7774(turned, Normalized(toPoint), gain * dt);
+    } else {
+        end = next;
+        dir = Blend_lab7774(velDir, segDir, gain * dt);
     }
 
     *phase = frequency * dt + *phase;

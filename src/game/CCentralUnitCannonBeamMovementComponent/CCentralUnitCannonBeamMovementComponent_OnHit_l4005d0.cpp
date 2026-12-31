@@ -38,10 +38,16 @@ struct UnkCannonBeamMovement_l4005d0 {
 static_assert(__builtin_offsetof(UnkCannonBeamMovement_l4005d0, flags) == 0x3fc, "layout");
 static_assert(__builtin_offsetof(UnkCannonBeamMovement_l4005d0, area) == 0x5d8, "layout");
 
+// Whether the hit actor is one the movement does not answer (the same test as fn_7100ac4864's).
+static inline bool IgnoresActor_l4005d0(const UnkCannonBeamMovement_l4005d0* self,
+                                        const UnkCannonHitActor_l4005d0* actor) {
+    if (self->flags & 0xc)
+        return false;
+    return actor && (self->flags & 2) == 0 && actor->IsHeld();
+}
+
 s32 fn_71004005d0(UnkCannonBeamMovement_l4005d0* self, UnkCannonHitActor_l4005d0* other) {
-    u32 flags = self->flags;
-    bool can_be_held = ((flags & 0xc) == 0) & (other != nullptr) & ((flags & 2) == 0);
-    if (!can_be_held || !other->IsHeld()) {
+    if (!IgnoresActor_l4005d0(self, other)) {
         if (auto* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {
             // The event of the area, set to the mask of all timeline layers.
             switch (self->area) {

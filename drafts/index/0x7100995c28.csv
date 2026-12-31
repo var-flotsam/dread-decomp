@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100995c28,2476,drafts/game/CSamusFloorSlideMovementState/CParams/CParams_PickEnd_l995c28.cpp,registers or order,94.7,33,laneb7,33 instructions: one branch goes straight past the end tests (cbz to 7100996184); the small capsule's offset s

@@ -23,6 +23,7 @@
 #include "game/UnkTU54.h"
 #include "game/UnkTU55.h"
 #include "game/UnkTileOutline.h"
+#include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -138,15 +139,12 @@ struct UnkWavePoint_l9f6d40 : CVector2D {
         x = x_;
         y = y_;
     }
+    UnkWavePoint_l9f6d40() {}
     explicit UnkWavePoint_l9f6d40(const CVector3D& v) { fn_710007b430(this, &v); }
 };
 
 inline UnkWavePoint_l9f6d40 Sub_l9f6d40(const CVector2D& a, const CVector2D& b) {
     return UnkWavePoint_l9f6d40(a.x - b.x, a.y - b.y);
-}
-
-inline UnkWavePoint_l9f6d40 Add_l9f6d40(const CVector2D& a, const CVector2D& b) {
-    return UnkWavePoint_l9f6d40(a.x + b.x, a.y + b.y);
 }
 
 inline UnkWavePoint_l9f6d40 Scale_l9f6d40(const CVector2D& v, f32 s) {
@@ -308,8 +306,14 @@ void fn_71009f6d40(UnkShockWavePool_l9f6d40* self, f32 dt) {
         self->size = size < self->max_size ? size : self->max_size;
         const UnkWavePoint_l9f6d40 direction = Normalized_l9f6d40(self->line.Direction());
         const UnkWavePoint_l9f6d40 offset = Scale_l9f6d40(direction, self->size * 0.5f);
-        UnkWavePoint_l9f6d40 left = Sub_l9f6d40(self->center, offset);
-        UnkWavePoint_l9f6d40 right = Add_l9f6d40(self->center, offset);
+        // The two ends of the wave, one axis at a time.
+        const UnkWavePoint_l9f6d40 start = Sub_l9f6d40(self->center, offset);
+        UnkWavePoint_l9f6d40 left;
+        UnkWavePoint_l9f6d40 right;
+        left.x = start.x;
+        right.x = self->center.x + offset.x;
+        left.y = start.y;
+        right.y = self->center.y + offset.y;
         f32 left_scale = self->size / self->max_size;
         f32 right_scale = left_scale;
         if (self->has_right_limit) {
@@ -399,16 +403,15 @@ void fn_71009f6d40(UnkShockWavePool_l9f6d40* self, f32 dt) {
         Vector3 direction = self->GetDirection();
         s32 index = 0;
         for (f32 distance = 0.0f; distance <= self->size; distance += self->effect_step, ++index) {
-            if (index < self->effect_count)
-                continue;
             const Vector3 position = self->owner->transform.GetTranslation();
             const Vector3 offset(distance * direction.x, distance * direction.y, distance * direction.z);
+            const Vector3 place = position + offset;
+            if (index < self->effect_count)
+                continue;
             char* effect = fn_71011520a8(fx, 0, reinterpret_cast<char*>(&self->effect), 1);
             if (!effect)
                 continue;
-            PlaceEffect_l9f6d40(fx, effect,
-                                Vector3(position.x + offset.x, position.y + offset.y, position.z + offset.z),
-                                Vector3(0.0f, 0.0f, 0.0f));
+            PlaceEffect_l9f6d40(fx, effect, place, Vector3(0.0f, 0.0f, 0.0f));
             fn_710115596c(reinterpret_cast<UnkRinkaControl_ruc*>(fx), effect);
             auto* spawned = reinterpret_cast<UnkWaveEffect_l9f6d40*>(effect);
             spawned->SetRotation(&self->effect_rotation);

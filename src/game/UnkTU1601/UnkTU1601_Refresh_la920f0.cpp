@@ -25,7 +25,7 @@ struct UnkThermalDevice_A5_b73;
 struct UnkThermalDevice_b0279;
 void fn_7100a92424(UnkThermalDevice_b0279* self);
 
-__attribute__((visibility("hidden"))) extern f32* g_unk_7101a93290[8];
+extern f32* const g_unk_7101a93290[8] __attribute__((visibility("hidden")));
 
 struct UnkThermalConfig_la920f0 {
     u8 pad_0x0[0x30];
@@ -76,41 +76,48 @@ static inline void SetStateLight(s32 state, bool lit) {
 
 void fn_7100a920f0(UnkThermalRefresh_la920f0* self) {
     fn_7100a9f300(reinterpret_cast<UnkTeleporterSelf_b0233*>(self));
-    bool usable = false;
-    UnkGameManager* manager = g_unk_7101d47310;
-    CBlackboard* blackboard = &manager->field_0x968;
+    s32 previous;
+    bool lit;
     {
-        CStrId section_id = fn_71011a2fbc(manager->field_0x608);
-        u64 index = 0;
-        u32 count = self->key_count;
-        if (count) {
-            u64* keys = self->keys;
-            u64 key = (u64)reinterpret_cast<UnkProperty*>(g_unk_7172753148)->name.data;
-            for (; index != count; ++index) {
-                if (keys[index] == key)
-                    break;
+        bool usable = false;
+        UnkGameManager* manager = g_unk_7101d47310;
+        CBlackboard* blackboard = &manager->field_0x968;
+        {
+            CStrId section_id = fn_71011a2fbc(manager->field_0x608);
+            u64 index = 0;
+            u32 count = self->key_count;
+            if (count) {
+                u64* keys = self->keys;
+                u64 key = (u64)reinterpret_cast<UnkProperty*>(g_unk_7172753148)->name.data;
+                for (; index != count; ++index) {
+                    if (keys[index] == key)
+                        break;
+                }
             }
+            UnkThermalValue_la920f0* values = self->values;
+            if (CBlackboard::CSection* s = fn_7101047270(blackboard, section_id))
+                fn_710006d11c(s, reinterpret_cast<const CStrId*>(&values[index].name), &usable);
         }
-        UnkThermalValue_la920f0* values = self->values;
-        if (CBlackboard::CSection* s = fn_7101047270(blackboard, section_id))
-            fn_710006d11c(s, reinterpret_cast<const CStrId*>(&values[index].name), &usable);
-    }
-    self->usable = usable;
-    if (usable) {
-        fn_7100a925a0(reinterpret_cast<UnkThermalDevice_A5_b73*>(self));
-        void* cls = self->owner->field_0x220;
-        if (cls) {
-            u64 hash = self->vf_0x218()->config->hash;
-            UnkSendAction(cls, hash, 0xf4061ff25a2163d6, 0, base::global::timeline::AllLayers().bits);
+        self->usable = usable;
+        if (usable) {
+            fn_7100a925a0(reinterpret_cast<UnkThermalDevice_A5_b73*>(self));
+            void* cls = self->owner->field_0x220;
+            if (cls) {
+                u64 hash = self->vf_0x218()->config->hash;
+                UnkSendAction(cls, hash, 0xf4061ff25a2163d6, 0, base::global::timeline::AllLayers().bits);
+            }
+        } else {
+            fn_7100a92424(reinterpret_cast<UnkThermalDevice_b0279*>(self));
         }
-    } else {
-        fn_7100a92424(reinterpret_cast<UnkThermalDevice_b0279*>(self));
-    }
 
-    if (self->stateNow == self->statePrev) {
-        SetStateLight(self->stateNow, usable);
-    } else {
+        if (self->stateNow == self->statePrev) {
+            SetStateLight(self->stateNow, usable);
+            return;
+        }
         SetStateLight(self->stateNow, !usable);
-        SetStateLight(self->statePrev, usable);
+        previous = self->statePrev;
+        lit = usable;
     }
+    // Outside the scope of `usable`, on the copy.
+    SetStateLight(previous, lit);
 }
