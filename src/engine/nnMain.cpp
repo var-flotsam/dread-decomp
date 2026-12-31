@@ -12,7 +12,7 @@ void fn_71000005d0(s32 argc, char** argv);  // src/engine/HostArguments.cpp
 void fn_7100132d30(void (*main)());
 void fn_7100000610();
 void fn_7100000980();
-void fn_7100000d40();
+bool fn_7100000d40();
 void fn_7100000cf0();
 // Defined by src/lifted/ with these placeholder signatures; called here with the callback each one
 // takes.
@@ -23,6 +23,6 @@ extern "C" void nnMain() {
     fn_71000005d0(0, nullptr);
     fn_7100132d30(fn_7100000980);
     fn_7100000610();
-    reinterpret_cast<void (*)(void (*)())>(fn_7100132f40)(fn_7100000d40);
+    reinterpret_cast<void (*)(bool (*)())>(fn_7100132f40)(fn_7100000d40);
     fn_7100132e90(reinterpret_cast<char*>(fn_7100000cf0));
 }

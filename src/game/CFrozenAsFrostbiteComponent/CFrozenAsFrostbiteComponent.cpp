@@ -30,7 +30,7 @@ struct UnkFrozenAsFrostbiteComponent {
 };
 
 void fn_71007f5bf4(UnkFrozenAsFrostbiteComponent* self) {
-    fn_71007f8bc0(self);
+    fn_71007f8bc0(reinterpret_cast<UnkFrozenCtor_l7f8bc0*>(self));
     self->vtable = g_unk_7101a73e88 + 2;
     self->field_0x3b0 = 0;
     self->field_0x3b8 = 0;

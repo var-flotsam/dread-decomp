@@ -80,18 +80,12 @@ bool fn_7100004db0(UnkAnimResource_b49a1* self, UnkAnimLoadRequest_b49a1* reques
         UnkAnimData_b49a1* data = self->object->vf_0x38();
         self->data = data;
         if (data) {
-            UnkAnimSection_b49a1* found;
-            u32 i = 0;
-            for (;;) {
-                asm("" : "+r"(i));
-                if ((s32)i >= data->count) {
-                    found = nullptr;
-                    break;
-                }
-                UnkAnimSection_b49a1* s = &data->sections[i];
-                ++i;
-                if (s->key == 0x6c164c71ad4ccaf4) {
-                    found = s;
+            UnkAnimSection_b49a1* found = nullptr;
+            u32 i = -1;
+            while (static_cast<s32>(++i) < data->count) {
+                UnkAnimSection_b49a1* section = &data->sections[i];
+                if (section->key == 0x6c164c71ad4ccaf4) {
+                    found = section;
                     break;
                 }
             }

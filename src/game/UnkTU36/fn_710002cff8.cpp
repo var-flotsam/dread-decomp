@@ -21,14 +21,13 @@ extern u32 g_unk_7101d55000;
 extern u8 g_unk_7101d51000[];
 void fn_710002d0d8(void* self);
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710002cff8(UnkUnit36Static* self) {
     self->vtable = g_unk_7101a19f90 + 0x10;
     self->field_0x8 = true;
+    self->field_0x9 = false;
     self->field_0xc = 0;
     self->field_0x450 = 0;
     self->field_0x460 = 0;
-    self->field_0x9 = false;
     if (g_unk_7101d55000++ != 0)
         nn::diag::detail::AbortImpl(g_empty_text, g_empty_text, g_empty_text, 0);
     nn::os::InitializeEvent(&self->event, false, nn::os::EventClearMode_AutoClear);

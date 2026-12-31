@@ -169,7 +169,7 @@ struct UnkBlendSpace {
 };
 
 // Keeps the resource the lookup found when it is an asset.
-static inline void Resolve(UnkBlendSpaceAnim* a, UnkAssetResRef& found) {
+static inline void Resolve(UnkBlendSpaceAnim* a, const UnkAssetResRef& found) {
     // The resource, kept (counted) only when it is an asset.
     UnkAssetResRef kept{nullptr};
     if (base::core::CAsset* r = found.ptr) {
@@ -191,12 +191,13 @@ static inline void Resolve(UnkBlendSpaceAnim* a, UnkAssetResRef& found) {
     }
 }
 
+// The resource the registry finds for the ids.
+static inline UnkAssetResRef FindAsset(UnkRegistry_7100d92158* registry, const base::core::AssetID& ids) {
+    return MakeResourceFromRegistryFactory(registry, &ids, true, nullptr);
+}
+
 // Reads the blend space from its file, then resolves each animation in the registry (keeping it only
 // when it is an asset). False when the file could not be parsed.
-// NON_MATCHING(minor): same instructions, control flow and frame (two copies of the lookup with
-// their tails merged; the lookup's ids and result are this function's own locals, which puts them
-// below the read target as in the original), but the original loads the registry before the ids'
-// reference counts are raised, and two registers swap.
 bool fn_710000af7c(UnkBlendSpace* self) {
     UnkFileReader reader;
     {
@@ -236,15 +237,12 @@ bool fn_710000af7c(UnkBlendSpace* self) {
                 u64 len = strlen(name);
                 if (len < 4)
                     fn_710000ce00();
-                bool blend = __builtin_memcmp(name + len - 4, "mbls", 4) == 0;
-                if (blend) {
-                    base::core::AssetID ids{*reinterpret_cast<const CStrId*>(g_unk_7101d4c138), a->path};
-                    UnkAssetResRef found = MakeResourceFromRegistryFactory(g_unk_7101d4bbc0, &ids, true, nullptr);
-                    Resolve(a, found);
+                if (__builtin_memcmp(&name[len - 4], "mbls", 4) == 0) {
+                    const CStrId& category = *reinterpret_cast<const CStrId*>(g_unk_7101d4c138);
+                    Resolve(a, FindAsset(g_unk_7101d4bbc0, base::core::AssetID(category, a->path)));
                 } else {
-                    base::core::AssetID ids{*reinterpret_cast<const CStrId*>(g_unk_7101d4b418), a->path};
-                    UnkAssetResRef found = MakeResourceFromRegistryFactory(g_unk_7101d4bbc0, &ids, true, nullptr);
-                    Resolve(a, found);
+                    const CStrId& category = *reinterpret_cast<const CStrId*>(g_unk_7101d4b418);
+                    Resolve(a, FindAsset(g_unk_7101d4bbc0, base::core::AssetID(category, a->path)));
                 }
             }
             ok = true;
