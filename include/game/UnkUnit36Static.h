@@ -10,7 +10,7 @@
 
 struct UnkUnit36Static {
     char* vtable;  // +0x0
-    bool field_0x8;
+    volatile bool field_0x8;  // the worker thread runs while it is set
     bool field_0x9;
     u32 field_0xc;
     u8 pad_0x10[0x440];

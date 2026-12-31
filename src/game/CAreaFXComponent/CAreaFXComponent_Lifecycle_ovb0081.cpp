@@ -78,7 +78,7 @@ struct UnkAreaFXCtor_ovb0081 {
 static_assert(__builtin_offsetof(UnkAreaFXCtor_ovb0081, refs) == 0x438, "UnkAreaFXCtor_ovb0081 layout");
 
 void fn_71007fe1e4(UnkAreaFXCtor_ovb0081* self) {
-    fn_71007f8bc0(self);
+    fn_71007f8bc0(reinterpret_cast<UnkFrozenCtor_l7f8bc0*>(self));
     self->vtable = g_unk_7101a74498 + 2;
     self->field_0x3b0 = nullptr;
     self->field_0x3b8 = nullptr;

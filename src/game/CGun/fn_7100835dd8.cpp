@@ -23,25 +23,17 @@ inline const CRntString& IdString(const CStrId& id) {
     return id.data->String();
 }
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100835dd8(UnkGunIds_l835dd8* self, const CStrId* name) {
     if (name->data == &g_string_pool->empty)
         return;
 
-    // Room for the ids fn_7100000850 builds; each is handed on, leaving the empty id behind.
-    alignas(CStrId) u8 slot[sizeof(CStrId)];
-    CStrId* id = reinterpret_cast<CStrId*>(slot);
     const CRntString& text = IdString(*name);
     UnkBufferString<0x80, g_unk_7101a1b750> buffer;
     CRntString_Assign(buffer.Str(), &text);
     CRntString_AppendCString(buffer.Str(), "0");
-    CStrId_ConstructFromRntString(id, *buffer.Str(), true);
-    self->first.ReleaseAndTake(*id);
-    id->~CStrId();
+    self->first.ReleaseAndTake(CStrId(*buffer.Str(), true));
 
     CRntString_Assign(buffer.Str(), &IdString(*name));
     CRntString_AppendCString(buffer.Str(), "1");
-    CStrId_ConstructFromRntString(id, *buffer.Str(), true);
-    self->second.ReleaseAndTake(*id);
-    id->~CStrId();
+    self->second.ReleaseAndTake(CStrId(*buffer.Str(), true));
 }
