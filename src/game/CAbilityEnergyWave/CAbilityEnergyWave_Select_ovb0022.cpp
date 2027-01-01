@@ -233,10 +233,6 @@ void fn_71002fe5a0(CAbilityComponent* self) {
     reinterpret_cast<SetValueFn>(&fn_7100a1fa98)(energy, value, false, false);
 }
 
-struct UnkEnergyWaveTunables_ovb22 {
-    u8 pad_0x0[0x34];
-    f32 field_0x34;
-};
 bool fn_71002f8da8(CAbility* ability);
 void fn_710113f3fc(UnkEnergyWaveCompA_b49* comp);
 void fn_710113f378(UnkEnergyWaveCompA_b49* comp);

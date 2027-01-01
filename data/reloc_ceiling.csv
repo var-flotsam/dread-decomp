@@ -4314,6 +4314,7 @@ generated:0x71011fd7a0,unresolved,4,
 0x71005b42d4,unresolved,2,
 0x71005b675c,unresolved,1,
 0x71005b68c0,unresolved,1,
+0x71005c042c,unresolved,5,"classes: own-static 5; by: Claude; on: 2027-01-01; why: byte matches whose only unchecked references are the function's own local statics and their guards, each at the place the original's code encodes; the owner approved these three by address on 2027-01-01"
 0x71005c743c,unresolved,2,
 0x71005c7508,unresolved,2,
 0x71005d69b8,unresolved,4,
@@ -4427,6 +4428,7 @@ generated:0x71011fd7a0,unresolved,4,
 0x710091e260,unresolved,4,
 0x7100923d60,unresolved,7,
 0x7100928c0c,unresolved,8,
+0x710092b970,unresolved,21,"classes: own-static 21; by: Claude; on: 2027-01-01; why: byte matches whose only unchecked references are the function's own local statics and their guards, each at the place the original's code encodes; the owner approved these three by address on 2027-01-01"
 0x710093094c,unresolved,4,classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/lane-a4-20261223: every instruction matches; EnsureStringPool's s_holder and its guard through the shared header
 0x7100938ba0,unresolved,4,
 0x7100939804,unresolved,4,
@@ -4801,6 +4803,7 @@ generated:0x71011fd7a0,unresolved,4,
 0x71011cce1c,unresolved,4,
 0x71011cd5dc,unresolved,4,"classes: inline-static-dtor 4; by: Claude; on: 2026-12-24; why: claude/lanec12-20261224: every instruction matches; EnsureStringPool's s_holder and its guard, as in 0x7100197ef0"
 0x71011dfeb0,unresolved,18,
+0x71011e3464,unresolved,6,"classes: own-static 6; by: Claude; on: 2027-01-01; why: byte matches whose only unchecked references are the function's own local statics and their guards, each at the place the original's code encodes; the owner approved these three by address on 2027-01-01"
 0x71011ebdb4,unresolved,4,
 0x71011f3f88,unresolved,7,
 0x71011f8af4,unresolved,4,
