@@ -6,6 +6,9 @@
 #include "types.h"
 
 struct UnkBallStep_l942550;
+struct UnkEdgeHit_l943f3c;
+struct UnkEdgeMovement_l943f3c;
+struct UnkFloorMovement_l948e50;
 struct UnkMorphBallDamp;
 struct UnkMorphBall_l93f98c;
 struct UnkMorphBall_eb64;
@@ -20,3 +23,5 @@ void fn_710093efdc(UnkMorphBall_eb64* self, u32 a, u32 b, u32 c);
 void fn_710093fab8(UnkMorphBall_l93f98c* self, f32 dt, bool rolling);
 bool fn_71009438e8(UnkMorphBallDamp* self);  // whether the ball can turn
 void fn_7100942550(UnkBallStep_l942550* self, f32 dt);
+void fn_7100943f3c(UnkEdgeMovement_l943f3c* self, UnkEdgeHit_l943f3c* contact, bool follow);
+void fn_7100948e50(UnkFloorMovement_l948e50* self);

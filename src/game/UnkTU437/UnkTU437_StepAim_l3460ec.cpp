@@ -303,7 +303,6 @@ static inline UnkAimActor_l3460ec* OwnerOf_l3460ec(UnkAimCollider_l3460ec* colli
     return nullptr;
 }
 
-// NON_MATCHING(minor): the two instructions that zero the angle when there is no input are in the other order
 f32 fn_71003460ec(UnkAimUpdate_b49* self_, void* aim, u32 mode, f32 dt) {
     UnkAim_l3460ec* self = reinterpret_cast<UnkAim_l3460ec*>(self_);
     UnkAimFrame_l3460ec* frame = static_cast<UnkAimFrame_l3460ec*>(aim);
@@ -344,11 +343,7 @@ f32 fn_71003460ec(UnkAimUpdate_b49* self_, void* aim, u32 mode, f32 dt) {
         }
     }
 
-    if (!idle && (mode & 1)) {
-        LeaveBand_l3460ec(self, angle);
-        frame->direction = RotateVec3AboutZ(forward, angle.radians * Sign_l3460ec(forward.x));
-        fn_7100347a70(reinterpret_cast<UnkAimTurn_ovb0198g*>(self), &frame->offset, -1.0f, angle.radians, flag);
-    } else {
+    if (idle || !(mode & 1)) {
         f32 offset = frame->offset;
         f32 target = angle.radians + offset;
         f32 last = frame->angle.radians;
@@ -377,35 +372,39 @@ f32 fn_71003460ec(UnkAimUpdate_b49* self_, void* aim, u32 mode, f32 dt) {
             }
         }
         frame->direction = RotateVec3AboutZ(forward, angle.radians * Sign_l3460ec(forward.x));
-        UnkTree* tree;
-        if ((mode & 8) && idle && (tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820))) {
-            // Tests the way ahead and keeps what is hit, when its owner can be hit there.
-            fn_7100347bd8(reinterpret_cast<UnkAimTurn_ovb0198g*>(self), 0.0f, &frame->offset);
-            f32 facing = self->owner->xform.GetAngle().y;
-            UnkComponent_710035131c* gun = self->owner->gun;
-            // A wave beam is tested against fewer layers.
-            u32 mask = 0x1080;
-            if (gun) {
-                auto* beam = static_cast<base::reflection::ReflectedObject*>(fn_710083cd30(gun));
-                if (!beam || !fn_710009d50c(beam->refl_GetDynamicClass(), fn_7100866e88()))
-                    mask = 0x81489;
-            }
-            UnkSegmentHitQuery_l3460ec query(frame->origin);
-            UnkPlanePoint_l3460ec from(frame->origin);
-            CVector3D ahead = {facing > 0.0f ? 1.0f : -1.0f, 0.0f, 0.0f};
-            UnkHitSegment_l3460ec segment(from, UnkPlanePoint_l3460ec(frame->origin + ahead * self->tunable->length));
-            if (fn_7100d5c518(tree, mask, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
-                auto* object = reinterpret_cast<UnkAimHitObject_l3460ec*>(query.hit.object.ptr);
-                UnkAimCollider_l3460ec* collider = object ? object->collider : nullptr;
-                bool counts = fn_710033fe10(reinterpret_cast<UnkAimTarget_ovb0198f*>(collider));
-                if (collider && counts) {
-                    UnkAimActor_l3460ec* actor = OwnerOf_l3460ec(collider);
-                    if (actor && actor->life && actor->life->vf_0x178(collider)) {
-                        frame->hit_point = query.hit.point;
-                        frame->hit_name = collider->name;
-                        frame->hit_center = collider->Center();
-                        AssignRef(&frame->hit_owner, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(actor)));
-                    }
+    } else {
+        LeaveBand_l3460ec(self, angle);
+        frame->direction = RotateVec3AboutZ(forward, angle.radians * Sign_l3460ec(forward.x));
+        fn_7100347a70(reinterpret_cast<UnkAimTurn_ovb0198g*>(self), &frame->offset, -1.0f, angle.radians, flag);
+    }
+    UnkTree* tree;
+    if ((mode & 8) && idle && (tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820))) {
+        // Tests the way ahead and keeps what is hit, when its owner can be hit there.
+        fn_7100347bd8(reinterpret_cast<UnkAimTurn_ovb0198g*>(self), 0.0f, &frame->offset);
+        f32 facing = self->owner->xform.GetAngle().y;
+        UnkComponent_710035131c* gun = self->owner->gun;
+        // A wave beam is tested against fewer layers.
+        u32 mask = 0x1080;
+        if (gun) {
+            auto* beam = static_cast<base::reflection::ReflectedObject*>(fn_710083cd30(gun));
+            if (!beam || !fn_710009d50c(beam->refl_GetDynamicClass(), fn_7100866e88()))
+                mask = 0x81489;
+        }
+        UnkSegmentHitQuery_l3460ec query(frame->origin);
+        UnkPlanePoint_l3460ec from(frame->origin);
+        CVector3D ahead = {facing > 0.0f ? 1.0f : -1.0f, 0.0f, 0.0f};
+        UnkHitSegment_l3460ec segment(from, UnkPlanePoint_l3460ec(frame->origin + ahead * self->tunable->length));
+        if (fn_7100d5c518(tree, mask, reinterpret_cast<const UnkBox*>(&segment), &query, 2)) {
+            auto* object = reinterpret_cast<UnkAimHitObject_l3460ec*>(query.hit.object.ptr);
+            UnkAimCollider_l3460ec* collider = object ? object->collider : nullptr;
+            bool counts = fn_710033fe10(reinterpret_cast<UnkAimTarget_ovb0198f*>(collider));
+            if (collider && counts) {
+                UnkAimActor_l3460ec* actor = OwnerOf_l3460ec(collider);
+                if (actor && actor->life && actor->life->vf_0x178(collider)) {
+                    frame->hit_point = query.hit.point;
+                    frame->hit_name = collider->name;
+                    frame->hit_center = collider->Center();
+                    AssignRef(&frame->hit_owner, fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(actor)));
                 }
             }
         }

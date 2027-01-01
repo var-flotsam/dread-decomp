@@ -63,7 +63,6 @@ struct UnkMorphBall_l94dba0 {
     UnkAxis_l94dba0 axis;  // 0x248c
 };
 
-void fn_7100943f3c(UnkMorphBall_l94dba0* self, UnkContact_l94dba0* contact, bool a);
 // The base contact (as src/game/UnkTU1428/UnkTU1428_GroundProbe_l94b548.cpp declares it).
 struct UnkMorphBall_l94b548;
 struct UnkProbeHit_l94b548;
@@ -97,7 +96,8 @@ void fn_710094dba0(UnkMorphBall_l94dba0* self, UnkContact_l94dba0* contact) {
                 }
                 self->touched.element = element;
                 self->field_0x2438 = -1;
-                fn_7100943f3c(self, contact, true);
+                fn_7100943f3c(reinterpret_cast<UnkEdgeMovement_l943f3c*>(self),
+                              reinterpret_cast<UnkEdgeHit_l943f3c*>(contact), true);
             }
         } else {
             self->touched.shape = nullptr;

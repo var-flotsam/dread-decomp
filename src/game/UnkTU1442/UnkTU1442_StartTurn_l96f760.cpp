@@ -14,6 +14,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkPolygon2D_l96e728.h"
 #include "game/UnkPolygonEdgeQuery.h"
 #include "game/UnkTU1442.h"
 #include "game/UnkTU2523.h"
@@ -26,40 +27,33 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Vector3;
 
-struct UnkPolygonVertex_l96e728 {
-    CVector2D pos;
-    f32 field_0x8;
-};
-
-struct UnkPolygon2D_l96e728 {
-    UnkPolygonVertex_l96e728* vertices;
-    u32 count;
-    u8 unk_0xc[0x20];
-    u8 closed;  // 0x2c
-
-    u32 EdgeCount() const { return count - (!closed & (count != 0)); }
-    // Edge `i`: from its vertex to the next one, wrapping to the first.
-    UnkSegment2D Edge(u32 i) const {
-        return UnkSegment2D(vertices[i].pos, (i == count - 1 ? vertices : &vertices[i + 1])->pos);
+// The edge of `polygon` after `i`, or before it, wrapping at the ends.
+// CLEANUP(steering): three empty barriers on the `i != 0` path: an arm of its own there, so that the last `- 1`, the
+// store and the test after it are copied into both arms; three, as their number decides a store pair further up.
+static inline u32 Neighbour(const UnkPolygon2D_l96e728& polygon, u32 i, bool forward) {
+    if (forward)
+        return i == polygon.EdgeCount() - 1 ? 0 : i + 1;
+    u32 r = i;
+    if (i == 0) {
+        r = polygon.EdgeCount();
+    } else {
+        // An empty barrier: it keeps this arm a block of its own (see above).
+        __asm__("");
+        // The second of the three.
+        __asm__("");
+        // The third.
+        __asm__("");
     }
-    // The edge after `i`, or before it, wrapping at the ends.
-    u32 Neighbour(u32 i, bool forward) const {
-        if (forward)
-            return i == EdgeCount() - 1 ? 0 : i + 1;
-        if (i == 0)
-            return EdgeCount() - 1;
-        return i - 1;
-    }
-};
-
-UnkSegment2D fn_710096e728(const UnkPolygon2D_l96e728* polygon, u32 i, bool forward);
+    return r - 1;
+}
 
 struct UnkEdgeSelf_l96ac48;
+struct UnkEdgeSelf_l96db24;
 void fn_710096ac48(UnkEdgeSelf_l96ac48* self, bool* turned, f32* yaw);
 
-struct UnkTurnSelf_l96f760;
-void fn_710096e480(UnkTurnSelf_l96f760* self, f32 yaw);
-void fn_710096fe90(UnkTurnSelf_l96f760* self);
+struct UnkWalker_l96fe90;
+void fn_710096e480(UnkEdgeSelf_l96db24* self, f32 angle);
+void fn_710096fe90(UnkWalker_l96fe90* self);
 
 // The side of an edge a signed distance lies on: none within the tolerance.
 enum UnkEdgeSide_l96f760 : s32 { kFront = 1, kBack = 2, kNone = 3 };
@@ -259,7 +253,7 @@ void fn_710096f760(UnkTurnSelf_l96f760* self) {
             SetNormal(self->previous_normal, self->previous.Get());
             CVector2D back = Opposite(self->direction);
             side = SideOf(back.x * self->previous_normal.x + back.y * self->previous_normal.y);
-            self->edge = polygon->Neighbour(edge, WalksForward(!self->reversed, self->forward));
+            self->edge = Neighbour(*polygon, edge, WalksForward(!self->reversed, self->forward));
         } else {
             self->current = polygon->Edge(edge);
             self->TakeNormal();
@@ -277,7 +271,7 @@ void fn_710096f760(UnkTurnSelf_l96f760* self) {
             self->field_0x128.y = 0.0f;
             self->turn_corner.x = self->corner.x;
             self->turn_corner.y = self->corner.y;
-            fn_710096e480(self, self->yaw);
+            fn_710096e480(reinterpret_cast<UnkEdgeSelf_l96db24*>(self), self->yaw);
             self->turn_direction.x = self->direction.x;
             self->turn_direction.y = self->direction.y;
             self->turn_direction.z = 0.0f;
@@ -290,7 +284,7 @@ void fn_710096f760(UnkTurnSelf_l96f760* self) {
         self->listener.Attach(reinterpret_cast<UnkWeakTarget*>(self->owner->animation));
     }
     if (!started)
-        fn_710096fe90(self);
+        fn_710096fe90(reinterpret_cast<UnkWalker_l96fe90*>(self));
 
     fn_710096cdec(reinterpret_cast<char*>(self), false);
     if (UnkTurnAI_l96f760* ai = self->owner->ai)

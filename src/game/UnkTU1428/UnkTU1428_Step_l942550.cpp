@@ -22,13 +22,11 @@ using base::math::Vector3;
 
 struct UnkBallMovement_l944ca0;
 struct UnkBallTimers_l94360c;
-struct UnkContact_l94dba0;
 struct UnkContact_ovb0048;
 struct UnkDriveBall_l9453a0;
 struct UnkGravityBall_l945008;
 struct UnkMorphBallDamp;
 struct UnkMorphBallMovement_l949b7c;
-struct UnkMorphBall_l94dba0;
 struct UnkRollBall_l9433ac;
 struct UnkRollMovement_l9439dc;
 
@@ -39,7 +37,6 @@ void fn_710094360c(UnkBallTimers_l94360c* self, f32 dt);
 base::math::Vector3 fn_7100949b7c(UnkMorphBallMovement_l949b7c* self);
 base::math::Vector3 fn_71010d252c(bool flag, const UnkContact_ovb0048* contact);
 void fn_71009439dc(UnkRollMovement_l9439dc* self, const base::math::Vector3* dir, f32 dt);
-void fn_7100943f3c(UnkMorphBall_l94dba0* self, UnkContact_l94dba0* contact, bool a);
 void fn_7100944ca0(UnkBallMovement_l944ca0* self, const base::math::CVector3D* dir, f32 dt);
 void fn_7100945008(UnkGravityBall_l945008* self, const Vector3* normal);
 void CMorphBallMovement_DampVectorComponentAlongDir(UnkMorphBallDamp* self, const base::math::CVector3D* dir, f32 dt);
@@ -177,7 +174,7 @@ void fn_7100942550(UnkBallStep_l942550* self, f32 dt) {
         fn_71009439dc(reinterpret_cast<UnkRollMovement_l9439dc*>(self), &side, dt);
     self->field_0x248c = side * self->field_0x40;
     if (self->HoldsSurface())
-        fn_7100943f3c(reinterpret_cast<UnkMorphBall_l94dba0*>(self), nullptr, true);
+        fn_7100943f3c(reinterpret_cast<UnkEdgeMovement_l943f3c*>(self), nullptr, true);
     if (!self->airborne && fn_71009438e8(reinterpret_cast<UnkMorphBallDamp*>(self)))
         fn_7100944ca0(reinterpret_cast<UnkBallMovement_l944ca0*>(self),
                       reinterpret_cast<const base::math::CVector3D*>(&side), dt);

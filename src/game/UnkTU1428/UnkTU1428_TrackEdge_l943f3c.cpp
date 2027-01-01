@@ -11,6 +11,7 @@
 #include "base/math/Vector3.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU109.h"
+#include "game/UnkTU1428.h"
 #include "game/logic/collision/CCollider.h"
 #include "game/malloc.h"
 #include "types.h"
@@ -190,6 +191,7 @@ inline bool IsAt_l943f3c(CVector2D corner, f32 x, f32 y) {
     return fabsf(corner.x - x) < 0.1f && fabsf(corner.y - y) < 0.1f;
 }
 
+// CLEANUP(steering): goto: the pick of the third corner stays a branch and is not made a select
 void fn_7100943f3c(UnkEdgeMovement_l943f3c* self, UnkEdgeHit_l943f3c* contact, bool follow) {
     const UnkEdgeHit_l943f3c* hit = contact ? contact : &self->floor;
     if (!hit->object || !hit->object->collider) {
@@ -281,6 +283,7 @@ void fn_7100943f3c(UnkEdgeMovement_l943f3c* self, UnkEdgeHit_l943f3c* contact, b
     if (!fn_7100126018(self->segment.Segment(), &position, &closest, 0.0f) &&
         !IsAt_l943f3c(self->forward ? self->segment.end : self->segment.start, hit->point.x, hit->point.y)) {
         // The hit is at a corner of the edge before or of the next one.
+        const CVector2D* corner;
         UnkSegment2D left;
         left.start.x = self->segment.start.x;
         left.start.y = self->segment.start.y;
@@ -293,11 +296,33 @@ void fn_7100943f3c(UnkEdgeMovement_l943f3c* self, UnkEdgeHit_l943f3c* contact, b
             self->forward ? polygon->EdgeBefore(edge) : polygon->EdgeAfter(edge);
         other.start = offset + other.start;
         other.end = offset + other.end;
-        if (IsAt_l943f3c(self->forward ? other.end : other.start, hit->point.x, hit->point.y)) {
-            self->edge = self->touched.polygon->Neighbour(self->edge, !self->forward);
-            fn_7100125b44(self->segment.Segment(), &other);
-            fn_7100125b44(self->next_segment.Segment(), &left);
-        } else if (IsAt_l943f3c(self->forward ? self->next_segment.end : self->next_segment.start, hit->point.x, hit->point.y)) {
+        const CVector2D* at = &other.start;
+        if (self->forward)
+            at = &other.end;
+        const f32 x = hit->point.x;
+        const f32 y = hit->point.y;
+        if (fabsf(at->x - x) < 0.1f) {
+            if (fabsf(at->y - y) < 0.1f) {
+                self->edge = self->touched.polygon->Neighbour(self->edge, !self->forward);
+                fn_7100125b44(self->segment.Segment(), &other);
+                fn_7100125b44(self->next_segment.Segment(), &left);
+                // Past the third corner.
+                goto done;
+            }
+            // The third corner is picked from here too, so that the pick stays a branch.
+            if (self->forward)
+                goto end;
+            // As above.
+            goto start;
+        }
+        if (self->forward) {
+        end:
+            corner = &self->next_segment.end;
+        } else {
+        start:
+            corner = &self->next_segment.start;
+        }
+        if (IsAt_l943f3c(*corner, x, y)) {
             self->edge = self->touched.polygon->Neighbour(self->edge, self->forward);
             fn_7100125b44(self->segment.Segment(), self->next_segment.Segment());
             const UnkEdgePolygon_l943f3c* polygon = self->touched.polygon;
@@ -307,6 +332,7 @@ void fn_7100943f3c(UnkEdgeMovement_l943f3c* self, UnkEdgeHit_l943f3c* contact, b
             fn_7100125b44(self->next_segment.Segment(), &segment);
             self->next_segment.Move(offset);
         }
+    done:;
     }
 
     UnkVec2Result normal = fn_7100125e78(self->segment.Segment());

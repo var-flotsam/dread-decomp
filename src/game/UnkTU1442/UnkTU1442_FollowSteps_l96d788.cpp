@@ -30,6 +30,12 @@ struct UnkStep_l96d788 {
 };
 static_assert(sizeof(UnkStep_l96d788) == 0x100, "UnkStep_l96d788 layout");
 
+struct UnkLinkSteps_l96d788 {
+    u32 count;                  // 0x0
+    UnkStep_l96d788 items[11];  // 0x4
+    const UnkStep_l96d788& operator[](u64 i) const { return items[i]; }
+};
+
 struct UnkFollower_l96d788 {
     u8 pad_0x0[0x30];
     UnkActor* owner;                // 0x30
@@ -38,8 +44,7 @@ struct UnkFollower_l96d788 {
     f32 field_0x8c;  // the position followed from
     f32 field_0x90;
     u8 pad_0x94[0xac];
-    u32 count;                 // 0x140
-    UnkStep_l96d788 steps[11];  // 0x144
+    UnkLinkSteps_l96d788 steps;  // 0x140
     u8 pad_0xc44[0x3c];
     f32 time_left;  // 0xc80
     bool has_time;  // 0xc84
@@ -49,12 +54,14 @@ struct UnkFollower_l96d788 {
         time_left = time;
     }
 };
-static_assert(__builtin_offsetof(UnkFollower_l96d788, steps) == 0x144, "UnkFollower_l96d788 layout");
+static_assert(__builtin_offsetof(UnkFollower_l96d788, steps) == 0x140, "UnkFollower_l96d788 layout");
 static_assert(__builtin_offsetof(UnkFollower_l96d788, time_left) == 0xc80, "UnkFollower_l96d788 layout");
 
-// Whether a step is behind; wait receives the time it takes.
-bool fn_710096f05c(UnkFollower_l96d788* self, const UnkStep_l96d788* step, const CVector2D* position, bool last,
-                   f32* wait);
+struct UnkSelf_l96f05c;
+struct UnkTarget_l96f05c;
+// Whether a step is behind.
+bool fn_710096f05c(UnkSelf_l96f05c* self, UnkTarget_l96f05c* target, const CVector2D* from, bool near_only,
+                   f32* out_distance);
 
 // A 3D position or direction seen in the plane.
 struct UnkProjected_l96d788 : CVector2D {
@@ -84,7 +91,7 @@ void fn_710096d788(char* self, __attribute__((noescape)) u64* a, char* list, __a
     UnkFollower_l96d788* follower = reinterpret_cast<UnkFollower_l96d788*>(self);
     CVector2D* motion = reinterpret_cast<CVector2D*>(a);
     bool go_on = true;
-    for (u64 i = 0; i < follower->count && go_on; ++i) {
+    for (u64 i = 0; i < follower->steps.count; ++i) {
         const UnkStep_l96d788& step = follower->steps[i];
         CVector2D position = {follower->field_0x8c, follower->field_0x90};
         const UnkProjected_l96d788 owner_position(PositionOf(follower->owner));
@@ -92,36 +99,34 @@ void fn_710096d788(char* self, __attribute__((noescape)) u64* a, char* list, __a
         f32 distance_sq = LengthSq(position - step.position);
         f32 distance = sqrtf(distance_sq);
         f32 wait;
-        if (!fn_710096f05c(follower, &step, &position, i == follower->count - 1, &wait))
-            continue;
-        UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(follower->owner->field_0x220);
-        if (animation && fn_710117b348(animation, CCharClassIgnoreSmartLinkRulesTrack::refl_GetClass()))
-            continue;
+        if (fn_710096f05c(reinterpret_cast<UnkSelf_l96f05c*>(follower),
+                          reinterpret_cast<UnkTarget_l96f05c*>(const_cast<UnkStep_l96d788*>(&step)), &position,
+                          i == follower->steps.count - 1, &wait)) {
+            UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(follower->owner->field_0x220);
+            if (!animation ||
+                !fn_710117b348(animation, CCharClassIgnoreSmartLinkRulesTrack::refl_GetClass())) {
+                if (LengthSq(*motion) > distance_sq)
+                    *motion = *motion * (distance / Length(*motion));
 
-        if (LengthSq(*motion) > distance_sq)
-            *motion = *motion * (distance / Length(*motion));
-
-        CVector2D direction = step.position - position;
-        Normalize(direction);
-        const UnkProjected_l96d788 facing(follower->movement->Facing());
-        f32 facing_dot = Dot(direction, facing);
-        if (!IsNear(distance_sq, 0.0f, 0.1f)) {
-            // Not there yet: only a step close by, faced from behind, counts, and only if asked.
-            bool beyond = !(facing_dot + 0.1f >= -1.0f);
-            bool ahead = !(facing_dot - 0.1f <= -1.0f);
-            if ((ahead | beyond) || !flag)
-                continue;
-            if (!IsNear(distance, 0.0f, 10.0f))
-                continue;
+                CVector2D direction = step.position - position;
+                Normalize(direction);
+                const UnkProjected_l96d788 facing(follower->movement->Facing());
+                f32 facing_dot = Dot(direction, facing);
+                // There, or a step close by that is faced from behind, and that only if asked.
+                const bool behind = IsNear(facing_dot, -1.0f, 0.1f);
+                if (IsNear(distance_sq, 0.0f, 0.1f) || (behind && flag && IsNear(distance, 0.0f, 10.0f))) {
+                    *reinterpret_cast<bool*>(out) = true;
+                    go_on = false;
+                    if (!fn_71010cab0c(follower->movement)) {
+                        fn_71002b5c90(reinterpret_cast<UnkObject_0x100*>(list),
+                                      reinterpret_cast<const UnkObject_0x100*>(&step));
+                        if (follower->has_time && follower->time_left != 3.4028235e38f)
+                            follower->SetTimeLeft(Clamp(follower->time_left - wait, 0.0f, follower->time_left));
+                    }
+                }
+            }
         }
-
-        *reinterpret_cast<bool*>(out) = true;
-        go_on = false;
-        if (!fn_71010cab0c(follower->movement)) {
-            fn_71002b5c90(reinterpret_cast<UnkObject_0x100*>(list),
-                          reinterpret_cast<const UnkObject_0x100*>(&step));
-            if (follower->has_time && follower->time_left != 3.4028235e38f)
-                follower->SetTimeLeft(Clamp(follower->time_left - wait, 0.0f, follower->time_left));
-        }
+        if (!go_on)
+            break;
     }
 }

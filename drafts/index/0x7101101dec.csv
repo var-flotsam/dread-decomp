@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7101101dec,4028,drafts/game/UnkTU2702/UnkTU2702_StepState_l101dec.cpp,control flow,4.0,966,groups2,244;748;6 edits; the same with -g. Every check goes through one helper by value; whose load makes the condition longer than Jump Threading's limit. Left: the waiting block's and the area choice's place; and target; which the original keeps in x28 and ours spills. About 1600 texts tried. Next: free one long-lived register in the first half (g_unk_7101d47310's address).

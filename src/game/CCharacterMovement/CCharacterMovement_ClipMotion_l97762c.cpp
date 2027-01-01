@@ -120,31 +120,34 @@ void fn_710097762c(UnkContact_l9778e8* contact, void* contact_info, void*, void*
     auto* config = static_cast<const UnkMoveConfig_l97762c*>(move_config);
     auto* state = reinterpret_cast<UnkMoveState_l97762c*>(move_state);
     auto* ignored = static_cast<const UnkIgnoredBodies_l97762c*>(ignored_bodies);
+    UnkMotion_l97762c& motion = state->motion;
+    bool stop_filtered = false;
+    bool stop = false;
     if (state->frame + 1 == info->frame) {
         switch (info->kind) {
         case 1:
             if (surface->grip >= config->min_grip) {
-                state->motion.Stop();
+                state->motion.velocity = {0.0f, 0.0f, 0.0f};
+                state->motion.push = {0.0f, 0.0f, 0.0f};
                 return;
             }
             break;
         case 2: {
             // One of the contacts that count faces away from the surface: the body is caught between them.
-            UnkMotion_l97762c& motion = state->motion;
-            UnkContact_l97762c* other = state->contacts.begin();
-            UnkContact_l97762c* const end = state->contacts.end();
+            const UnkContact_l97762c* other = state->contacts.begin();
+            const UnkContact_l97762c* const end = state->contacts.end();
             if (ignored) {
                 for (; other != end; ++other) {
                     if (!other->IsIn(*ignored) && other->FacesAway(surface->normal)) {
-                        motion.Stop();
-                        return;
+                        stop_filtered = true;
+                        break;
                     }
                 }
             } else if (other != end) {
                 do {
                     if (other->FacesAway(surface->normal)) {
-                        motion.Stop();
-                        return;
+                        stop = true;
+                        break;
                     }
                 } while (++other != end);
             }
@@ -152,13 +155,20 @@ void fn_710097762c(UnkContact_l9778e8* contact, void* contact_info, void*, void*
         }
         }
     }
-
-    Clip(state->motion.velocity, surface->normal);
-    Clip(state->motion.push, surface->normal);
-    f32 friction = surface->friction;
-    if (friction < 0.0f) {
-        f32 damping = (friction + 1.0f) * 0.5f;
-        Subtract(state->motion.velocity, state->motion.velocity * damping);
-        Subtract(state->motion.push, state->motion.push * damping);
+    if (!stop_filtered) {
+        if (!stop) {
+            Clip(motion.velocity, surface->normal);
+            Clip(motion.push, surface->normal);
+            f32 friction = surface->friction;
+            if (friction < 0.0f) {
+                f32 damping = (friction + 1.0f) * 0.5f;
+                Subtract(motion.velocity, motion.velocity * damping);
+                Subtract(motion.push, motion.push * damping);
+            }
+        } else {
+            motion.Stop();
+        }
+    } else {
+        motion.Stop();
     }
 }

@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // Unit 257: lays out the glyphs of a UTF-32 text in a glyph batch: metrics from the font scaled by the
 // text scale, "{cN}" tags change the tint, control characters 1-9 escape the next character.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -12,18 +13,22 @@ using base::math::CVector2D;
 using base::math::CVector4D;
 
 struct UnkFrameSource;
+struct UnkPos2_A1b71;
+struct UnkUnit250Shorts_b65a1;
+struct UnkUnit250_A1b71;
+struct UnkWordPair_A1b71;
 struct UnkGlyphWords257 {
     u32 a;
     u32 b;
 };
 
 f32 fn_71001bd628(UnkFrameSource* self);
-f32 fn_71001bd59c(UnkFrameSource* self);
-f32 fn_71001bd634(UnkFrameSource* self);
-f32 fn_71001bd644(UnkFrameSource* self);
+f32 fn_71001bd59c(UnkUnit250Shorts_b65a1* self);
+f32 fn_71001bd634(UnkUnit250Shorts_b65a1* self);
+f32 fn_71001bd644(UnkUnit250Shorts_b65a1* self);
 void fn_71001bd4e8(UnkFrameSource* self, u32 frame, CVector2D* out);
 void fn_71001bd5a8(UnkFrameSource* self, u32 frame, CVector2D* out);
-void fn_71001bd454(UnkFrameSource* self, u32 frame, UnkGlyphWords257* words, CVector2D* pos);
+void fn_71001bd454(UnkUnit250_A1b71* self, u32 i, UnkWordPair_A1b71* pair, UnkPos2_A1b71* pos);
 
 __attribute__((visibility("hidden"))) extern const f32 g_unk_7101648a94[];
 __attribute__((visibility("hidden"))) extern const f32 g_unk_7101648ab0[];
@@ -80,8 +85,8 @@ struct UnkTint257 : CVector4D {
     // The colour of a tag's digit, 1 to 7; white for another.
     void SetFromDigit(u32 digit) {
         const u32 i = digit - '1';
-        f32 g = 1.0f;
         f32 r = 1.0f;
+        f32 g = 1.0f;
         f32 b = 1.0f;
         if (i < 7) {
             r = g_unk_7101648a94[static_cast<s32>(i)];
@@ -119,30 +124,33 @@ struct UnkTextBox257 {
         if (i + 4 > Length())
             return false;
         const u32* s = Text();
-        return s[i] == '{' && s[i + 3] == '}' && s[i + 2] - '0' <= 9 && (s[i + 1] | 0x20) == 'c';
+        return __builtin_expect(s[i] == '{' && s[i + 3] == '}', 1) && s[i + 2] - '0' <= 9 && (s[i + 1] | 0x20) == 'c';
     }
 };
 
+// CLEANUP(steering): __builtin_expect in IsColorTag: which values of the loop keep a register.
 void fn_71001c4070(UnkTextBox257* self) {
     const u32* s = self->Text();
     u32 n = self->text ? self->length : 0;
 
     {
-        const f32 height = fn_71001bd59c(self->font) * self->scale.y;
+        const f32 height = fn_71001bd59c(reinterpret_cast<UnkUnit250Shorts_b65a1*>(self->font)) * self->scale.y;
         const f32 base = fn_71001bd628(self->font) * self->scale.y;
         self->batch->Set4c(height);
         self->batch->Set50(fn_71000768f0(base));
     }
     {
-        const CVector2D cell = {fn_71001bd634(self->font) * self->scale.x, fn_71001bd644(self->font) * self->scale.y};
+        const CVector2D cell = {fn_71001bd634(reinterpret_cast<UnkUnit250Shorts_b65a1*>(self->font)) * self->scale.x,
+                                fn_71001bd644(reinterpret_cast<UnkUnit250Shorts_b65a1*>(self->font)) * self->scale.y};
         self->batch->Set54(cell.x);
         self->batch->Set58(cell.y);
     }
 
     UnkTint257 color;
     {
+        const u32 digit = self->tintDigit;
         UnkTint257 tint;
-        tint.SetFromDigit(self->tintDigit);
+        tint.SetFromDigit(digit);
         fn_710007b518(&color, &tint);
     }
 
@@ -155,8 +163,9 @@ void fn_71001c4070(UnkTextBox257* self) {
             continue;
         }
         if (self->IsColorTag(i)) {
+            const u32 digit = s[i + 2];
             UnkTint257 tint;
-            tint.SetFromDigit(s[i + 2]);
+            tint.SetFromDigit(digit);
             fn_710007b518(&color, &tint);
             i += 3;
             continue;
@@ -172,18 +181,21 @@ void fn_71001c4070(UnkTextBox257* self) {
         } else {
             u32 frame = fn_71001bd620(self->font, c);
             fn_71001bd5a8(self->font, frame, &size);
-            fn_71001bd454(self->font, frame, &words, &pos);
+            fn_71001bd454(reinterpret_cast<UnkUnit250_A1b71*>(self->font), frame,
+                          reinterpret_cast<UnkWordPair_A1b71*>(&words), reinterpret_cast<UnkPos2_A1b71*>(&pos));
             fn_71001bd548(self->font, frame, &width);
             fn_71001bd4e8(self->font, frame, &offset);
         }
         {
+            UnkGlyphBatch257* batch = self->batch;
             const CVector2D scaled_size = self->scale * size;
-            fn_710019d57c(self->batch, glyph, 0, &scaled_size);
+            fn_710019d57c(batch, glyph, 0, &scaled_size);
         }
         fn_710019d5e0(self->batch, glyph, 0, &words, &pos);
         {
+            UnkGlyphBatch257* batch = self->batch;
             const CVector2D scaled_offset = self->scale * offset;
-            fn_710019d660(self->batch, glyph, 0, &scaled_offset);
+            fn_710019d660(batch, glyph, 0, &scaled_offset);
         }
         fn_710019d6c4(self->batch, glyph, 0, width * self->scale.x);
         fn_710019d724(self->batch, glyph, 0, &color);

@@ -130,8 +130,11 @@ static inline bool IsWalkable(UnkNavMesh* mesh, const CVector2D& p) {
     return cell != 0xffff && fn_71002b005c(&fn_710027a328(mesh, cell));
 }
 
-// Whether the navigation mesh has a walkable cell behind the surface's point, or above or below that.
-static inline bool HasGround_l97be9c(UnkUnit1452_b56* unit, const UnkSurface_l97be9c* surface, const CVector3D& to_target) {
+// Whether the navigation mesh has a walkable cell behind the surface's point, or above or below that; remembers it
+// when it has.
+// CLEANUP(steering): `blocked & 1` before the last search: the flag kept in its register through that search.
+static inline bool HasGround_l97be9c(UnkSelf_l97be9c* self, UnkUnit1452_b56* unit, const UnkSurface_l97be9c* surface,
+                                     const CVector3D& to_target) {
     const CVector3D& along = surface->dir;
     const CVector3D up = {0.0f, 1.0f, 0.0f};
     CVector2D dir;
@@ -145,21 +148,28 @@ static inline bool HasGround_l97be9c(UnkUnit1452_b56* unit, const UnkSurface_l97
     UnkNavMesh* mesh = manager->navmesh;
     if (!mesh)
         return false;
-
     CVector2D behind;
     fn_710007b430(&behind, &surface->point);
     behind = behind - dir * 50.0f;
-    bool walkable = IsWalkable(mesh, behind);
-    u32 blocked = !walkable;
-    if (!walkable) {
-        f32 rise = Dot(to_target, up);
-        if (rise >= 0.0f && IsWalkable(mesh, Offset(behind, 0.0f, 100.0f)))
-            blocked = false;
-        if (rise <= 0.0f && blocked && IsWalkable(mesh, Offset(behind, 0.0f, -100.0f)))
-            blocked = false;
+    u32 blocked = !IsWalkable(mesh, behind);
+    if (blocked) {
+        const f32 rise = Dot(to_target, up);
+        if (rise >= 0.0f) {
+            CVector2D p = Offset(behind, 0.0f, 100.0f);
+            const u16 cell = CNavMesh_FindCellIndexAtPoint(mesh, &p, 0);
+            if (cell != 0xffff && fn_71002b005c(&fn_710027a328(mesh, cell)))
+                blocked = 0;
+        }
+        if (rise <= 0.0f && (blocked & 1)) {
+            CVector2D p = Offset(behind, 0.0f, -100.0f);
+            const u16 cell = CNavMesh_FindCellIndexAtPoint(mesh, &p, 0);
+            if (cell != 0xffff && fn_71002b005c(&fn_710027a328(mesh, cell)))
+                blocked = 0;
+        }
     }
     if (blocked)
         return false;
+    self->stepped = true;
     return true;
 }
 
@@ -174,12 +184,8 @@ bool fn_710097be9c(UnkSelf_l97be9c* self, const UnkSurface_l97be9c* surface) {
     CVector3D to_target = ToTarget(unit);
     const f32 facing = Dot(to_target, surface->normal);
     const f32 slope = Dot(along, up);
-    if (facing > 0.0f && !(slope > 0.0f)) {
-        if (!HasGround_l97be9c(unit, surface, to_target))
-            return false;
-        self->stepped = true;
-        return true;
-    }
+    if (facing > 0.0f && !(slope > 0.0f) && !HasGround_l97be9c(self, unit, surface, to_target))
+        return false;
     return true;
 }
 
