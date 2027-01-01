@@ -1,8 +1,8 @@
 // From unit 1728 of tools/tu_map.py (0x7100b892d4-0x7100b8bb94, no reflected class): an action's
-// timeline (the layout src/game/CCutscene.cpp reads: its frame count at +0x24 and its events at
+// timeline (the layout src/game/CCutscene.cpp reads: its frame count at +0x24 and its tracks at
 // +0x170) and the motion it applies between two times. The motion tracks each map a span of time
 // onto a span of their own and give a transform for it; the transforms are chained, their
-// translations scaled by the displacement and compute-delta events playing at the time, and the
+// translations scaled by the displacement and compute-delta tracks playing at the time, and the
 // result goes to fn_7100714700 with the seconds between the two times. Before it, the two conversions
 // between an animation's frames and seconds through its table of time keys, found by binary search:
 // fn_7100b8af0c, and fn_7100b8aff0 back, rounded to hundredths. Holds fn_7100b8af0c, fn_7100b8aff0 and

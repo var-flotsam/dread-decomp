@@ -1,7 +1,6 @@
-// CGunComponent unit (tools/tu_map.py unit 1304): plays the action a track asks for on the owner's animation.
-// With the owner's movement at hand, asks it for the walls to the left and right of the track's four action
-// names, picks the action for the near one (the far name past a threshold) and scales the movement by how much
-// of 64 units the action's motion covers.
+// Try the Forward or Backward pair for a border distance under 64 units. On the floor walk
+// this measures where the floor ends, including a drop. At 48 units or more use the
+// corresponding Short action if supplied. With two hits under 128 units, keep the original action.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
@@ -55,7 +54,7 @@ struct UnkGunWall_l83dd48 {
 };
 static_assert(sizeof(UnkGunWall_l83dd48) == 0x10, "");
 
-// The track the request is read from: its action, and four more (left near and far, right near and far).
+// After the main action the four alternatives are Forward, ForwardShort, Backward and BackwardShort.
 struct UnkGunTrack_l83dd48 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -103,7 +102,7 @@ inline bool IsEmpty_l83dd48(const CStrId& id) {
     return id.data == &g_string_pool->empty;
 }
 
-// The distance from which the far action is used.
+// The distance from which to prefer the corresponding Short action.
 static inline f32 FarDistance_l83dd48() {
     return 48.0f;
 }
@@ -132,7 +131,7 @@ void fn_710083dd48(UnkGun_ovb0091* gun, void* value) {
             movement->vf_0x2e8(has_right ? &right : nullptr, nullptr, has_left ? &left : nullptr, nullptr);
 
             static const f32 s_far = FarDistance_l83dd48();
-            // Between two walls there is nothing to pick.
+            // Keep the original action when both borders are within the cutoff.
             if (!(left.IsFound() && right.IsFound() && left.distance < 128.0f && right.distance < 128.0f)) {
                 f32 distance = 0.0f;
                 if (left.IsFound() && left.distance < 64.0f) {
@@ -148,7 +147,7 @@ void fn_710083dd48(UnkGun_ovb0091* gun, void* value) {
                     else
                         request.action = track->right_far.data->Key();
                 }
-                // Unless the wall is right here, scale the movement by how much of the room the motion covers.
+                // For a nonzero distance, check whether the action covers the remaining distance to 64.
                 if (distance != 0.0f) {
                     UnkTimeline* timeline = static_cast<UnkTimeline*>(
                         fn_7101176d34(static_cast<UnkStruct_7101176ea8*>(self->owner->field_0x220),

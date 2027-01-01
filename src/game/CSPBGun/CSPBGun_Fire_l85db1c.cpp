@@ -1,7 +1,8 @@
-// CSPBGun's unit (tools/tu_map.py unit 1317): firing. Keeps the shot (+0x18a0); once the gun's slot 0x48
-// allows it and the shot is live, fires a projectile (fn_710085ddb4) at each entry of the spread (+0x18a8)
-// around the owner's position along the animation's bone direction, steps the spread's cooldown and row,
-// then calls the script's "bb" hook.
+// After owner and +0x48 checks, a live shot tries valid offsets until fn_710085ddb4 fails.
+// A nonzero cooldown skips the offsets and counts down. At zero, reload it and advance the row.
+// The origin starts at the owner and direction at +x. Animation allows an aim query. If the
+// orientation track needs DC_Shot and the matrix is missing, that query leaves direction alone.
+// Both live and non-live shots reach the script call with format "bb" after the gates.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -1,9 +1,9 @@
 // Unit 1134 of tools/tu_map.py (no class name; the track actions of game/UnkAnimationComponent.h).
-// fn_710070d8a8 starts an action for a track: the listener at +0x10 hears of it (vtable slot 0),
-// a pending start time (+0x160, taken and cleared) is applied when the track asks for it (flag 0x100
-// at +0x10), clamped to just under the track's length (+0x28 of the track's +0x10) and at least 0
-// (fn_710070d970); else the action takes the track's value at +0x30 (+0xa8). Then +0x38 is reset
-// (fn_71007145f0).
+// fn_710070d8a8 notifies the listener, then takes and clears +0x160. With flag 0x100 and a nonnegative
+// time it calls fn_710070d970. With an instance and its definition, zero stays zero and positive time is
+// capped at action length minus 0.016666668 seconds. Otherwise (flag clear or time not nonnegative)
+// it copies the request's +0x30 to +0xa8.
+// On both paths fn_71007145f0 ORs zero into +0x94, leaving it unchanged.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/UnkTU1134.h"
 #include "game/UnkTrackAction_b50.h"

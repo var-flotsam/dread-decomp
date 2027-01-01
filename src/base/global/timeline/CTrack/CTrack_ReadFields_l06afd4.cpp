@@ -1,4 +1,4 @@
-// base::global::timeline::CTrack's unit: reads a track from a file: its two times (tenths of a second),
+// base::global::timeline::CTrack's unit: reads a track from a file: its start and end (tenths of a frame),
 // then a count of reflected fields, each given by its name's hash and set from a value read as the
 // field's type says.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -36,8 +36,8 @@ struct UnkTrack_06b6e4;
 struct UnkTrackBody_l06afd4 {
     virtual char* GetClass();
     u8 pad_0x8[0x8];
-    f32 field_0x10;  // seconds
-    f32 field_0x14;  // seconds
+    f32 field_0x10;  // start in frames
+    f32 field_0x14;  // end in frames
 };
 
 struct UnkColor3_l06afd4 {

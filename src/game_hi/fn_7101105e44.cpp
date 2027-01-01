@@ -1,6 +1,5 @@
-// Pre-filters an incoming damage event: clears a pending state, then checks the damage-source
-// and screw-attack tracks of the owner's character class (zeroing or blocking the damage), and
-// reports whether the owner's shield currently absorbs it (2) or not (0).
+// The damage-source mask can reject a hit before the feedback test. If the final check on
+// the owner's life component finds it invulnerable, the filter returns 2.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/global/UnkCopiedStrId.h"

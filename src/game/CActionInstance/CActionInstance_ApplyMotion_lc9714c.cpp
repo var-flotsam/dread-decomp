@@ -1,6 +1,6 @@
 // Unit 2206 (CActionInstance): applies an action instance's motion between two points of its span:
 // the motion player gives the transform, its translation is scaled by the timeline's displacement and
-// compute-delta events, and the result goes to fn_7100714700.
+// compute-delta tracks, and the result goes to fn_7100714700.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -45,7 +45,7 @@ struct UnkMotionPlayer {
     virtual bool vf_0x78(base::math::Matrix44* out, bool first, bool second);
 };
 
-// The timeline's event of class `cls` at `frame`, or null.
+// The timeline's track of class `cls` at `frame`, or null.
 inline UnkTimelineEvent* FindEvent(UnkTimeline* timeline, f32 frame, const base::reflection::CClass* cls) {
     return fn_710006bb80(frame, &timeline->events, cls, timeline->frame_count);
 }
