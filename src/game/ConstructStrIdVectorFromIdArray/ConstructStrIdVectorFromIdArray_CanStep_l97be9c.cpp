@@ -132,7 +132,6 @@ static inline bool IsWalkable(UnkNavMesh* mesh, const CVector2D& p) {
 
 // Whether the navigation mesh has a walkable cell behind the surface's point, or above or below that; remembers it
 // when it has.
-// CLEANUP(steering): `blocked & 1` before the last search: the flag kept in its register through that search.
 static inline bool HasGround_l97be9c(UnkSelf_l97be9c* self, UnkUnit1452_b56* unit, const UnkSurface_l97be9c* surface,
                                      const CVector3D& to_target) {
     const CVector3D& along = surface->dir;
@@ -173,6 +172,8 @@ static inline bool HasGround_l97be9c(UnkSelf_l97be9c* self, UnkUnit1452_b56* uni
     return true;
 }
 
+// CLEANUP(steering): `blocked & 1` before the last search (HasGround_l97be9c): the flag kept in its register through that
+// search.
 bool fn_710097be9c(UnkSelf_l97be9c* self, const UnkSurface_l97be9c* surface) {
     if (self->state && self->state->id == 3)
         return false;

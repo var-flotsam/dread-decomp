@@ -55,8 +55,10 @@ struct UnkHecathonOutlines_l5aa4b4 {
     ~UnkHecathonOutlines_l5aa4b4() { fn_7100d62bd8(this); }
 };
 
-void fn_7100808598(UnkHecathonFX_l5aa4b4* fx, const UnkHecathonOutlines_l5aa4b4* shape, const Vector3* from, bool flag,
-                   f32 value);
+struct UnkPlanktonFX_l808234;
+struct UnkPlanktonPolygons_l808598;
+void fn_7100808598(UnkPlanktonFX_l808234* self, UnkPlanktonPolygons_l808598* polygons,
+                   const base::math::CVector3D* position, bool instant, f32 t);
 
 struct UnkHecathonActor_l5aa4b4;
 struct UnkHecathonActorVt_l5aa4b4 {
@@ -200,7 +202,8 @@ static inline void Probe(UnkHecathonAI_l5aa4b4* self) {
     Vector3 position = self->owner->xform.GetTranslation();
     f32 value = fx->field_0x1284;
     Vector3 from(position.x, position.y + 200.0f, 0.0f);
-    fn_7100808598(fx, &shape, &from, true, value);
+    fn_7100808598(reinterpret_cast<UnkPlanktonFX_l808234*>(fx), reinterpret_cast<UnkPlanktonPolygons_l808598*>(&shape),
+                  reinterpret_cast<const base::math::CVector3D*>(&from), true, value);
 }
 
 // Whether the effect is on; one that is not stops probing (the original writes through a missing one too).

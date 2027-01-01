@@ -145,7 +145,7 @@ bool fn_71001247c8(const UnkPolygonList_d52fcc* list_, const UnkPoint2D_d52bd0* 
             if (IsNearPoint_l1247c8(*point, start) || IsNearPoint_l1247c8(*point, end))
                 return true;
             UnkContact2D contact = {};
-            if (!fn_710012be70(&ray, &segment, reinterpret_cast<UnkContact_710012be70*>(&contact), false, 0.0f))
+            if (!fn_710012be70(&ray, &segment, reinterpret_cast<UnkContact_710012be70*>(&contact), 0.0f, false))
                 continue;
             UnkPoint2_l1247c8 hit;
             fn_710007b430(reinterpret_cast<CVector2D*>(&hit), &contact.point);

@@ -170,7 +170,7 @@ static inline UnkScorpiusActor_l693a3c* FindLandmark(const char* name) {
     u32 value = g_unk_71727bebb8;
     u64 id = StringCrc64(name, __builtin_strlen(name));
     alignas(8) u32 flags = value;
-    return static_cast<UnkScorpiusActor_l693a3c*>(fn_7100deba8c(manager, &id, &flags));
+    return reinterpret_cast<UnkScorpiusActor_l693a3c*>(fn_7100deba8c(manager, &id, &flags));
 }
 
 inline void MakeBreakable(const CStrId& name) {

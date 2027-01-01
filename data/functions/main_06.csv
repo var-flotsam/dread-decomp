@@ -2084,7 +2084,7 @@ address,size,name,name_source,subsystem,status
 0x7100652288,452,CRedenkiSwarmControllerComponent_InitTimersAndBuildPath,inferred,game/components?,O
 0x710065244c,140,fn_710065244c,unknown,game/components?,O
 0x71006524d8,124,fn_71006524d8,unknown,game/components?,O
-0x7100652554,2204,fn_7100652554,unknown,game/components?,U
+0x7100652554,2204,fn_7100652554,unknown,game/components?,O
 0x7100652df0,428,fn_7100652df0,unknown,game/components?,m
 0x7100652f9c,1108,fn_7100652f9c,unknown,game/components?,O
 0x71006533f0,1548,fn_71006533f0,unknown,game/components?,O
@@ -4070,7 +4070,7 @@ address,size,name,name_source,subsystem,status
 0x71006a1304,24,fn_71006a1304,unknown,unknown,O
 0x71006a131c,4,fn_71006a131c,unknown,unknown,O
 0x71006a1320,4,operator.delete,symbol,unknown,O
-0x71006a1324,676,fn_71006a1324,unknown,game/ai?,U
+0x71006a1324,676,fn_71006a1324,unknown,game/ai?,O
 0x71006a15c8,560,fn_71006a15c8,unknown,unknown,O
 0x71006a1800,140,fn_71006a1800,unknown,unknown,O
 0x71006a188c,4,CScourgeLifeComponent::refl_AddAttributes,reflection,game/components,O

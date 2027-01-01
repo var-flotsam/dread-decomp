@@ -65,7 +65,8 @@ extern nn::mem::StandardAllocator g_unk_710ab70000 __attribute__((visibility("hi
 // The moving point against a circle (`mode` 2 at the corners).
 bool fn_710012c840(const UnkSweep2D* sweep, const UnkCircle2D* circle, UnkContact2D* out, s32 mode);
 bool fn_710012f750(const UnkShape8Geometry* shape, const UnkVec2Result& step, const UnkSegment2D* seg, UnkContactPoint* out);
-bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_710012be70* out, bool collinear, f32 tolerance);
+bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_710012be70* out, f32 tolerance,
+                   bool collinear);
 void fn_7100131020(void* shape, UnkBoundsRec_b0223* rec, void* v, bool flag);
 bool fn_7100125b70(const UnkVec4fE* a, const UnkVec4fE* b);
 UnkUnit110Vec2 fn_71001261e8(const UnkUnit110Segment* seg, const UnkUnit110Vec2* p);

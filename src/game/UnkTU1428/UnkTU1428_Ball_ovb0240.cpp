@@ -414,7 +414,7 @@ void fn_710093eb64(UnkMorphBall_eb64* self) {
     fn_71009796dc(reinterpret_cast<UnkMove_b152*>(self));
     fn_710093ed64(self);
     self->field_0x2489 = 1;
-    fn_710093efdc(self, 1, 0, 1);
+    fn_710093efdc(reinterpret_cast<UnkBallMode_l93efdc*>(self), 1, 0, 1);
     {
         UnkMorphBallEffect_eb64* effect = self->owner->field_0x228->field_0x50;
         u64 id = reinterpret_cast<UnkIdHolder_eb64*>(GameManagerIdTable().field_0xa00.data)->id;

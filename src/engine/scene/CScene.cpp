@@ -49,7 +49,7 @@ struct UnkSceneGroups {
 
 // Passes `flag` to every item of the group `*id` names; false when there is none. The bucket is the
 // id's halves xor-ed modulo the capacity (checked against the count, as RntVector's operator[]).
-bool fn_71001ef280(UnkScene* scene, bool flag, const u64* id) {
+bool fn_71001ef280(UnkScene* scene, bool flag, const u64* id, bool) {
     UnkSceneGroups* self = reinterpret_cast<UnkSceneGroups*>(scene);
     if (self->bucket_count == 0)
         return false;

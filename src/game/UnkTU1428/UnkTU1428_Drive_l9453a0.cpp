@@ -26,7 +26,7 @@ static_assert(__builtin_offsetof(UnkDriveBall_l9453a0, braking) == 0x254c, "layo
 
 inline void Stop(UnkDriveBall_l9453a0* self) {
     if (self->mode != 2)
-        fn_710093efdc(reinterpret_cast<UnkMorphBall_eb64*>(self), 2, 0, 1);
+        fn_710093efdc(reinterpret_cast<UnkBallMode_l93efdc*>(self), 2, 0, 1);
 }
 
 void fn_71009453a0(UnkDriveBall_l9453a0* self) {

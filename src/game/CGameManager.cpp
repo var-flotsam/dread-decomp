@@ -3,9 +3,11 @@
 #include "base/animation/CAnimationResource.h"
 #include "base/file/CPackManagerDevice.h"
 #include "base/file/IDevice.h"
+#include "base/global/CRntDictionary.h"
 #include "base/global/CRntString.h"
 #include "base/global/UnkInlineStorage256.h"
 #include "base/global/UnkTwoStepStrId.h"
+#include "base/reflection/CClass.h"
 #include "base/snd/CSoundSystem.h"
 #include "base/snd/UnkSoundMgr.h"
 #include "game/CAbilityShinespark.h"
@@ -60,7 +62,9 @@
 #include "reflected/base/snd/CSoundSystemATK/CTunableSoundSystemATK.h"
 #include "base/UnkVtableList.h"
 
+using base::global::CRntDictionary;
 using base::global::CStrId;
+using base::reflection::ReflectedObject;
 
 CStrId fn_7100dfbda4(UnkGameManager* self, const CStrId& id) {
     CStrId* it = self->field_0x1000.Find(id);
@@ -125,55 +129,82 @@ CCameraComponent* fn_7100defcec(UnkGameManager* self) {
     return target ? target->field_0x248 : nullptr;
 }
 
-static inline void* FindInMap(UnkGameManagerNode** buckets, u32 count, u32 capacity, u64 id) {
-    if (count) {
-        UnkGameManagerNode** bucket = buckets + (((u32)(id >> 32) ^ (u32)id) % capacity);
+// The registries the lookup reads (game/UnkGameManager.h gives their addresses in another form).
+struct UnkGameManagerRegistries {
+    u8 pad_0x0[0x25f8];
+    CRntDictionary<CStrId, UnkActor*> field_0x25f8;
+    CRntDictionary<CStrId, void*> field_0x2640;
+};
+static_assert(__builtin_offsetof(UnkGameManagerRegistries, field_0x2640) == 0x2640, "UnkGameManagerRegistries layout");
+
+// The value a dictionary holds under the string whose 64-bit hash is `key`, or null.
+template <class T>
+static inline T* const* FindByKey(const CRntDictionary<CStrId, T*>& map, u64 key) {
+    if (map.buckets.count) {
+        u32 index = ((u32)(key >> 32) ^ (u32)key) % map.buckets.capacity;
+        auto* bucket = map.buckets.data + index;
         if (bucket) {
-            for (UnkGameManagerNode* n = *bucket; n; n = n->next) {
-                if (n->key->id == id)
-                    return n->value;
+            for (auto* node = *bucket; node; node = node->bucket_next) {
+                if (node->key.data->Key() == key)
+                    return &node->value;
             }
         }
     }
     return nullptr;
 }
 
-// NON_MATCHING(minor): same behaviour; the original merges the two maps' hits before the checks of
-// the flags and schedules the loads of each map's capacity ahead of the hash (64 of 79 instructions
-// differ). The maps are read through byte offsets because a nested member access makes Clang compute
-// the capacity's address separately.
-void* fn_7100deba8c(UnkGameManager* self, const u64* id, const u32* flags) {
-    char* base = reinterpret_cast<char*>(self);
+static inline bool IsNull(const UnkActor* actor) { return actor == nullptr; }
+static inline bool IsNull(const ReflectedObject* object) { return object == nullptr; }
+
+// Whether `actor` is on the list.
+static inline bool IsListed(const UnkGameManagerListNode* node, const UnkActor* actor) {
+    for (; node; node = node->next) {
+        if (node->object == actor)
+            return true;
+    }
+    return false;
+}
+
+// CLEANUP(steering): the null test of `found` as a ReflectedObject*, though `actor` was just tested: the test kept before the flags are read
+// CLEANUP(steering): `found` set again to the same object, cast from `actor`, when the list doesn't hold it: the null test kept after the list
+// CLEANUP(steering): `found` set before the return in the second search: the flags read again after that search
+ReflectedObject* fn_7100deba8c(UnkGameManager* self, const u64* id, const u32* flags) {
     if (*id == (u64)-1)
         return nullptr;
-    {
-        void* found = FindInMap(*reinterpret_cast<UnkGameManagerNode***>(base + 0x2608), *reinterpret_cast<u32*>(base + 0x2610), *reinterpret_cast<u32*>(base + 0x2614), *id);
-        if (!found)
-            found = FindInMap(*reinterpret_cast<UnkGameManagerNode***>(base + 0x2650), *reinterpret_cast<u32*>(base + 0x2658), *reinterpret_cast<u32*>(base + 0x265c), *id);
-        if (found) {
-            if (!(*flags & 8)) {
-                for (UnkGameManagerListNode* n = self->field_0x2778; n; n = n->next) {
-                    if (n->object == found)
-                        goto fallback;
-                }
+    auto* registries = reinterpret_cast<const UnkGameManagerRegistries*>(self);
+    u64 key = *id;
+    UnkActor* actor = nullptr;
+    if (auto* value = FindByKey(registries->field_0x25f8, key))
+        actor = *value;
+    if (IsNull(actor)) {
+        if (auto* value = FindByKey(registries->field_0x2640, key))
+            actor = static_cast<UnkActor*>(*value);
+    }
+    void* found = nullptr;
+    if (actor) {
+        found = actor;
+        if (!IsNull(static_cast<ReflectedObject*>(found)) && !(*flags & 8)) {
+            if (const UnkGameManagerListNode* list = self->field_0x2778) {
+                if (IsListed(list, actor))
+                    found = nullptr;
+                else
+                    found = reinterpret_cast<ReflectedObject*>(actor);
             }
-            return found;
         }
-        if (*flags & 4) {
-            for (UnkGameManagerListNode* n = self->field_0x2698; n; n = n->next) {
-                if (n->object) {
-                    auto* entry = static_cast<UnkActor*>(n->object);
-                    if (reinterpret_cast<CStrId*>(entry->field_0x30)->data->Key() == *id)
-                        return entry;
+    } else if (*flags & 4) {
+        for (const UnkGameManagerListNode* node = self->field_0x2698; node; node = node->next) {
+            if (UnkActor* object = static_cast<UnkActor*>(node->object)) {
+                if (reinterpret_cast<CStrId*>(object->field_0x30)->data->Key() == key) {
+                    found = object;
+                    return static_cast<ReflectedObject*>(found);
                 }
             }
         }
     }
-fallback:
-    if (*flags & 2) {
-        if (self->field_0x608)
-            return fn_71011a3d74(self->field_0x608, id);
-    }
+    if (found)
+        return static_cast<ReflectedObject*>(found);
+    if ((*flags & 2) && self->field_0x608)
+        return static_cast<ReflectedObject*>(fn_71011a3d74(self->field_0x608, id));
     return nullptr;
 }
 

@@ -15,9 +15,11 @@ the original encodes with what our relocations name there: `symbol` + `addend`. 
 relocation, becomes whole at the low half of the same symbol and addend, and is carried by a plain 64-bit `mov`, by an
 `add` of an immediate and by the base a load or store of `[xN, #imm]!` writes back. Anything else that may write the
 register ends it (registrations._writes), a call when the register is not callee-saved, and an ARMv8.1 atomic (ATOMICS)
-ends them all. Nothing is known at the function's start or where nothing known leads, nor anywhere in a function with an
-indirect jump that may stay inside it (registrations.jumps_inside), an instruction capstone does not decode, or a
-reference to the C++ unwinder (its landing pads are entered from calls; the project compiles without exceptions).
+ends them all. A switch's `br` goes to every entry of its jump table, where the caller gives them (asmdiff.switch_jumps:
+the table equals the original's). Nothing is known at the function's start or where nothing known leads, nor anywhere in
+a function with another indirect jump that may stay inside it (registrations.jumps_inside), an instruction capstone does
+not decode, or a reference to the C++ unwinder (its landing pads are entered from calls; the project compiles without
+exceptions).
 
 The code read is the original's, which equals ours outside relocated fields; the relocations are ours. What a value
 gives is an address to compare, never a verdict: check.owned_statics compares a static's references with one another,
@@ -84,17 +86,21 @@ def _after(insn, off: int, word: int, base: int, held: dict[int, Value], r) -> d
     return out
 
 
-def at(code: bytes, base: int, relocs: dict) -> tuple[list, list[dict[int, Value]]]:
+def at(code: bytes, base: int, relocs: dict, jumps: dict[int, list[int]] | None = None) \
+        -> tuple[list, list[dict[int, Value]]]:
     """(the function's instructions, for each the general registers whose value is known just before it). `code` is the
-    original's function at `base`, `relocs` ours."""
+    original's function at `base`, `relocs` ours; `jumps` the offsets each switch's `br` may go to, by the `br`'s."""
     insns = registrations._decode(code, base)
-    n = len(insns)
-    if any(q.symbol.startswith(UNWINDER) for q in relocs.values()) or any(
-            i is None or i.mnemonic.startswith("bra") for i in insns) or registrations.jumps_inside(insns, relocs):
+    n, jumps = len(insns), jumps or {}
+    unknown = any(i is not None and i.mnemonic == "br" and 4 * k not in jumps for k, i in enumerate(insns))
+    if any(q.symbol.startswith(UNWINDER) for q in relocs.values()) \
+            or any(i is None or i.mnemonic.startswith("bra") for i in insns) \
+            or unknown and registrations.jumps_inside(insns, relocs):
         return insns, [{}] * n
     after = [[t // 4 for t in registrations._branch_targets([i], base) if 0 <= t < 4 * n] for i in insns]
-    for k, insn in enumerate(insns[:-1]):
-        if not registrations._ends_flow(insn):
+    for k, insn in enumerate(insns):
+        after[k] += [t // 4 for t in jumps.get(4 * k, ())]
+        if k + 1 < n and not registrations._ends_flow(insn):
             after[k].append(k + 1)
     reached = {t for ts in after for t in ts}
     held: list[dict | None] = [{} if k == 0 or k not in reached else None for k in range(n)]

@@ -12,26 +12,17 @@
 
 struct UnkTileGroup;
 
-struct UnkTilePoint {
-    f32 x;
-    f32 y;
-};
-
+using base::math::CVector2D;
 using base::math::CVector3D;
 
-// One side of the group's rectangle, with its length cached on first use (-1 until then).
-struct UnkTileEdge {
-    UnkTilePoint from;
-    UnkTilePoint to;
-    f32 length;
-
-    void Set(const UnkTilePoint& a, const UnkTilePoint& b) {
-        to.x = b.x;
-        to.y = b.y;
-        from.x = a.x;
-        from.y = a.y;
-    }
-};
+// Sets a side of the group's rectangle; its length is computed on first use (-1 until then).
+static inline void SetEdge(UnkSegment2D& edge, const CVector2D& start, const CVector2D& end) {
+    edge.start.x = start.x;
+    edge.start.y = start.y;
+    edge.end.x = end.x;
+    edge.end.y = end.y;
+    edge.field_0x10 = -1.0f;
+}
 
 // The group as this function sees it (UnkTileGroup with the bounds filled in).
 struct UnkTileGroupBounds {
@@ -47,10 +38,10 @@ struct UnkTileGroupBounds {
     u32 tileCount;  // 0x40
     u8 pad_0x44[0x4];
     UnkQueryObj* tiles;
-    UnkTilePoint* tilePositions;
+    CVector2D* tilePositions;
     u32* cells;
     UnkPathBox box;
-    UnkTileEdge edges[4];
+    UnkSegment2D edges[4];
 };
 static_assert(__builtin_offsetof(UnkTileGroupBounds, box) == 0x60, "box");
 static_assert(__builtin_offsetof(UnkTileGroupBounds, edges) == 0x78, "edges");
@@ -61,7 +52,8 @@ static inline f32 SnapToCell(f32 v) {
     return (f32)(s32)(v / 100.0f + 0.5f) * 100.0f;
 }
 
-void fn_7100ca0ef4(UnkTileGroupBounds* group) {
+void fn_7100ca0ef4(UnkTileGroup* self) {
+    UnkTileGroupBounds* group = reinterpret_cast<UnkTileGroupBounds*>(self);
     const f32 maxX = SnapToCell(group->max.x);
     const f32 maxY = SnapToCell(group->max.y);
     group->max.x = maxX;
@@ -75,29 +67,22 @@ void fn_7100ca0ef4(UnkTileGroupBounds* group) {
     const UnkVec2Result lower = group->min;
     const u32 cellsX = (u32)((maxX - minX) / 100.0f) + 1;
     const u32 cellsY = (u32)((maxY - minY) / 100.0f) + 1;
-    const UnkVec2Result upper(lower.x + (f32)cellsX * 100.0f, lower.y + (f32)cellsY * 100.0f);
-    const CVector3D low = {lower.x, lower.y, group->originZ - 50.0f};
-    UnkPathBox box;
-    box.Reset();
-    const CVector3D high = {upper.x, upper.y, group->originZ - 50.0f + 50.0f};
-    box.Add(low, low);
-    box.Add(high, high);
-    group->box = box;
     group->cellsX = cellsX;
     group->cellsY = cellsY;
-    const UnkTilePoint ll = {lower.x, lower.y};
-    const UnkTilePoint uu = {upper.x, upper.y};
-    const UnkTilePoint ul = {upper.x, lower.y};
-    const UnkTilePoint lu = {lower.x, upper.y};
-    group->edges[2].Set(ul, ll);
-    group->edges[1].Set(uu, ul);
-    group->edges[3].Set(ll, lu);
-    group->edges[0].Set(lu, uu);
-    group->edges[2].length = -1.0f;
-    group->edges[1].length = -1.0f;
-    group->edges[0].length = -1.0f;
-    group->edges[3].length = -1.0f;
-
+    const UnkVec2Result upper(lower.x + (f32)cellsX * 100.0f, lower.y + (f32)cellsY * 100.0f);
+    const CVector3D low = {lower.x, lower.y, group->originZ - 50.0f};
+    const CVector3D high = {upper.x, upper.y, group->originZ - 50.0f + 50.0f};
+    group->box.Reset();
+    group->box.Add(low, low);
+    group->box.Add(high, high);
+    const CVector2D ll = {lower.x, lower.y};
+    const CVector2D uu = {upper.x, upper.y};
+    const CVector2D ul = {upper.x, lower.y};
+    const CVector2D lu = {lower.x, upper.y};
+    SetEdge(group->edges[0], lu, uu);
+    SetEdge(group->edges[1], uu, ul);
+    SetEdge(group->edges[2], ul, ll);
+    SetEdge(group->edges[3], ll, lu);
     const u32 cellCount = cellsX * cellsY;
     if (cellCount != 0) {
         delete[] group->cells;
@@ -106,7 +91,7 @@ void fn_7100ca0ef4(UnkTileGroupBounds* group) {
 
         for (u32 i = 0; i < group->tileCount; i++) {
             UnkQueryObj* tile = &group->tiles[i];
-            const UnkTilePoint& pos = group->tilePositions[i];
+            const CVector2D& pos = group->tilePositions[i];
             const u32 cx = (u32)((pos.x - group->originX) / 100.0f + 0.5f);
             const u32 cy = (u32)((pos.y - group->originY) / 100.0f + 0.5f);
             tile->field_0x8 = cx;
@@ -122,5 +107,5 @@ void fn_7100ca0ef4(UnkTileGroupBounds* group) {
         delete[] group->tilePositions;
         group->tilePositions = nullptr;
     }
-    fn_7100ca1180((UnkTileGroup*)group);
+    fn_7100ca1180(self);
 }

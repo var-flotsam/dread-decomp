@@ -185,7 +185,7 @@ Vector3 fn_71003c4b58(UnkAutoolAI_l3c4b58* self, UnkSmartObject_l3c4b58* smart_o
         UnkSegment2D edge(UnkPlanePoint_l3c4b58(path.points.data[from].Position()),
                           UnkPlanePoint_l3c4b58(path.points.data[to].Position()));
         UnkContact2D contact = {};
-        if (!fn_710012be70(&ray, &edge, reinterpret_cast<UnkContact_710012be70*>(&contact), false, 0.0f))
+        if (!fn_710012be70(&ray, &edge, reinterpret_cast<UnkContact_710012be70*>(&contact), 0.0f, false))
             continue;
         f32 dx = pos.x - contact.point.x;
         f32 dy = pos.y - contact.point.y;

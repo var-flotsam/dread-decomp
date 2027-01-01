@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x71000f2444,1372,drafts/base/serialization/CTypedRefWriter/SBaseContext/fn_71000f2444.cpp,control flow,26.2,238,open1,Left: the null test of the value's type before the loop; which value propagation folds; the original keeps the pair twice in registers

@@ -114,5 +114,75 @@ struct UnkNodeSearch_lc75684 {
 static_assert(__builtin_offsetof(UnkNodeSearch_lc75684, path) == 0x305c, "path");
 static_assert(__builtin_offsetof(UnkNodeSearch_lc75684, target) == 0x5f40, "target");
 
+// A 2D vector whose copies are not trivial.
+struct UnkVec2_lc6e8c4 {
+    UnkVec2_lc6e8c4() {}
+    UnkVec2_lc6e8c4(f32 x_, f32 y_) : x(x_), y(y_) {}
+    UnkVec2_lc6e8c4(const UnkVec2_lc6e8c4& o) : x(o.x), y(o.y) {}
+    UnkVec2_lc6e8c4& operator=(const UnkVec2_lc6e8c4& o) {
+        x = o.x;
+        y = o.y;
+        return *this;
+    }
+
+    f32 x;
+    f32 y;
+};
+
+struct UnkOutline_lc72708;
+struct UnkScan_lc72708;
+
+struct UnkVec2_lc72708 {
+    UnkVec2_lc72708() {}
+    UnkVec2_lc72708(f32 x_, f32 y_) : x(x_), y(y_) {}
+    UnkVec2_lc72708(const UnkVec2_lc72708& o) : x(o.x), y(o.y) {}
+    UnkVec2_lc72708& operator=(const UnkVec2_lc72708& o) {
+        x = o.x;
+        y = o.y;
+        return *this;
+    }
+
+    f32 x;
+    f32 y;
+};
+
+struct UnkPlace_lc72708 {
+    UnkPlace_lc72708() : pos(0.0f, 0.0f), side(0), angle(0.0f), outline(nullptr), edge(0) {}
+    UnkPlace_lc72708(const UnkVec2_lc72708& p, u32 s, f32 a, const UnkOutline_lc72708* o, u32 e)
+        : pos(p), side(s), angle(a), outline(o), edge(e) {}
+    bool HasNextEdge() const;  // in UnkTU2177_JoinEvents_lc72708.cpp
+
+    UnkVec2_lc72708 pos;
+    u32 side;
+    f32 angle;
+    const UnkOutline_lc72708* outline;  // 0x10
+    u32 edge;                           // 0x18
+};
+
+struct UnkRecord_lc72708 : UnkPlace_lc72708 {
+    UnkRecord_lc72708() : field_0x1c(0.0f, 0.0f), used(false), valid(false) {}
+    UnkRecord_lc72708(const UnkVec2_lc72708& p, u32 s, f32 a, const UnkOutline_lc72708* o, u32 e, u8 is_used = 0,
+                      u8 is_valid = 1)
+        : UnkPlace_lc72708(p, s, a, o, e), field_0x1c(0.0f, 0.0f), used(is_used), valid(is_valid) {}
+
+    // Goes to a place on the outline it is on.
+    void MoveTo(const UnkVec2_lc72708& p, u32 s, f32 a, u32 e) {
+        pos = p;
+        side = s;
+        angle = a;
+        edge = e;
+        field_0x1c = UnkVec2_lc72708(0.0f, 0.0f);
+    }
+
+    UnkVec2_lc72708 field_0x1c;
+    u8 used;  // 0x24
+    u8 valid;
+};
+static_assert(sizeof(UnkRecord_lc72708) == 0x28, "UnkRecord_lc72708 layout");
+
+// The record is an UnkNode_lc75684, by value.
+bool fn_7100c72708(UnkScan_lc72708* self, UnkRecord_lc72708 cursor);
 UnkNode_lc75684 fn_7100c74e4c(UnkNodeSearch_lc75684* self, UnkNodePoint_lc75684 pos, void* owner, bool flag,
                               bool* found);
+void fn_7100c75684(UnkNodeSearch_lc75684* self, UnkNode_lc75684* nearest, UnkNode_lc75684* node,
+                   const UnkSegment2D* edge, const base::math::CVector2D* goal, f32 limit, f32 distance);

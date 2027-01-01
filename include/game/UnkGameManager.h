@@ -101,6 +101,10 @@ struct UnkGameManagerIdLists {
 
 class CCameraComponent;
 
+namespace base::reflection {
+struct ReflectedObject;
+}
+
 struct UnkGameManager {
     u8 pad_0x0[0x38];
     // An embedded object of unit 2592 (CPlayerInfo's by its reflection hint); its functions
@@ -297,8 +301,8 @@ CCameraComponent* fn_7100defcec(UnkGameManager* self);
 // Finds the object `*id` names (-1 names none): in the two maps, else, when bit 2 of `*flags` is set, in
 // the list at +0x2698. An object found in the maps is dropped for the fallback when it is on the list at
 // +0x2778 (unless bit 3 is set). The fallback, with bit 1 set, is fn_71011a3d74 on +0x608; else null
-// (src/game/CGameManager.cpp).
-void* fn_7100deba8c(UnkGameManager* self, const u64* id, const u32* flags);
+// (src/game/CGameManager.cpp). The result's type is a guess.
+base::reflection::ReflectedObject* fn_7100deba8c(UnkGameManager* self, const u64* id, const u32* flags);
 // Registers `object` under the string id `id` (compared with the ids of the array at +0x2458): appends
 // a weak handle to it (the one its vf_0x28 slot gives, created on first use) to the matching entry of
 // the array at +0x2450. The components pass themselves

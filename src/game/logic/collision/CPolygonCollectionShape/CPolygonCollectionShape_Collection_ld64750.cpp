@@ -129,7 +129,7 @@ UnkColliderResult fn_7100d64750(const void* first, const void* second, const CVe
                     if (!Meet(aEdgeBounds, bEdgeBounds, edgeBoxes))
                         continue;
                     UnkContact_710012be70 contact = {};
-                    if (!fn_710012be70(&aEdge, &bEdge, &contact, false, 0.0f))
+                    if (!fn_710012be70(&aEdge, &bEdge, &contact, 0.0f, false))
                         continue;
                     contact.point = contact.point - CVector3D{offset->x, offset->y, 0.0f};
                     contact.flags |= 8;

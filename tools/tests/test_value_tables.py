@@ -106,6 +106,27 @@ LLVM9 = [0x79401808, 0x12844009, 0x0B090108, 0x7100091F, 0x540000C8, 0x93403D08,
          0xB8687920, RET, 0x2A1F03E0, RET]
 LLVM9_PAGE, LLVM9_LO = 24, 28
 
+# A switch with holes (cases 1, 2, 3 and 5), as the project's LLVM 9.0.1 compiles it (Compiled below): the cases' mask
+# is tested after the compare, and the table is read in a block that only the test leads to; page at 40, low half at 44.
+HOLES = [
+    0xB9400008,              # 0  ldr  w8, [x0]
+    0x51000508,              # 4  sub  w8, w8, #1
+    0x7100151F,              # 8  cmp  w8, #5
+    0x540000A2,              # 12 b.hs 32
+    0x528002E9,              # 16 mov  w9, #0x17
+    0x1AC82529,              # 20 lsr  w9, w9, w8
+    0x37000089,              # 24 tbnz w9, #0, 40
+    NOP,                     # 28
+    0x2A1F03E0,              # 32 mov  w0, wzr
+    RET,                     # 36
+    adrp(9),                 # 40 adrp x9, table
+    add(9, 9, 0),            # 44 add  x9, x9, :lo12:table
+    0xB868D920,              # 48 ldr  w0, [x9, w8, sxtw #2]
+    RET,                     # 52
+]
+HOLES_PAGE, HOLES_LO = 40, 44
+HOLES_VALUES = struct.pack("<5I", 4, 3, 2, 4, 1)   # the fourth entry is the hole's
+
 
 def ours(words=DISPATCH, table=VALUES, users=1, table_relocs=None, symbol=".rodata", diff=(), page_off=PAGE_OFF,
          lo_off=LO_OFF):
@@ -267,6 +288,96 @@ class Decode(unittest.TestCase):
         self.assertIsNone(self.table(symbol=".rodata.str1.1"))
         self.assertIsNone(self.table(symbol=".data"))
         self.assertIsNone(self.table(diff=[1]))          # bytes that differ: equiv_test's to judge
+
+
+@unittest.skipUnless(asmdiff, "needs pyelftools")
+class Holes(unittest.TestCase):
+    """The dispatch of a switch with holes (asmdiff._hole_mask), and what no longer is one."""
+
+    def why(self, change=None, jumps=None, table=HOLES_VALUES):
+        words = list(HOLES)
+        for off, word in (change or {}).items():
+            words[off // 4] = word
+        res = ours(words, table, page_off=HOLES_PAGE, lo_off=HOLES_LO)
+        return asmdiff.value_table_why(res, code(words), HOLES_PAGE, HOLES_LO, jumps=jumps)
+
+    def report(self, table=HOLES_VALUES, words=HOLES, **kw):
+        original = ModuleOriginal(words, table, page_off=HOLES_PAGE, lo_off=HOLES_LO, **kw)
+        res = ours(words, HOLES_VALUES, page_off=HOLES_PAGE, lo_off=HOLES_LO)
+        return asmdiff.check_relocs(res, original, lambda sym: None)
+
+    def test_it_decodes(self):
+        t = self.why()
+        self.assertIsInstance(t, asmdiff.ValueTable, t)
+        self.assertEqual((t.width, t.count, t.load, t.data), (4, 5, 48, HOLES_VALUES))
+
+    def test_the_same_table_is_checked(self):
+        rep = self.report()
+        self.assertEqual((rep.checked["valuetable"], dict(rep.unchecked), rep.mismatches), (1, {}, []))
+
+    def test_every_different_entry_fails(self):
+        """The hole's entry too, which the function never reads."""
+        for i in range(5):
+            values = list(struct.unpack("<5I", HOLES_VALUES))
+            values[i] += 1
+            with self.subTest(i):
+                rep = self.report(struct.pack("<5I", *values))
+                self.assertEqual([m.kind for m in rep.mismatches], ["valuetable"])
+                self.assertIn(f"the original's entry {i} differs", asmdiff.format_mismatch(rep.mismatches[0]))
+
+    def test_a_table_something_else_reaches_stays_unchecked(self):
+        rep = self.report(others=[lambda at: [adrp(8, at, TABLE), ldr_w(0, 8, 0x20C), RET]])
+        self.assertEqual((rep.checked["valuetable"], dict(rep.unchecked), rep.mismatches), (0, {"section": 1}, []))
+
+    def test_another_test_is_not_one(self):
+        """Each change leaves the block behind something that is not the test of the compared index's case bit."""
+        nearest = "the nearest branch before the load is not a b.hi or b.hs"
+        for name, change in (("the mask shifted by another register", {20: 0x1AC72529}),
+                             ("another bit tested", {24: 0x37080089}),
+                             ("a hole goes to the table", {24: 0x36000089}),
+                             ("another register tested", {24: 0x3700008A}),
+                             ("another mask register shifted", {20: 0x1AC82549}),
+                             ("a mask not set just before", {16: NOP}),
+                             ("an arithmetic shift", {20: 0x1AC82929}),
+                             ("the mask shifted left", {20: 0x1AC82129})):
+            with self.subTest(name):
+                self.assertIn(nearest, self.why(change))
+
+    def test_another_way_into_the_block(self):
+        nearest = "the nearest branch before the load is not a b.hi or b.hs"
+        self.assertEqual(self.why({36: NOP}), nearest)                    # the default runs on into it
+        self.assertEqual(self.why({36: bl(100)}), nearest)                # so does a call's return
+        self.assertEqual(self.why({52: b(-3)}), nearest)                  # a second branch to it
+        lands = "a branch of the function lands between the compare and the load"
+        for target in (44, 48):                                           # into the middle of it
+            self.assertEqual(self.why({52: b((target - 52) // 4)}), lands)
+        for target in (12, 16, 20, 24):                                   # past the compare
+            self.assertEqual(self.why({52: b((target - 52) // 4)}), lands)
+
+    def test_the_compare_and_the_index_still_count(self):
+        self.assertIn("more than our table's 20 bytes", self.why({8: 0x7100191F}))   # cmp w8, #6
+        self.assertIn("does not follow a compare of the load's index", self.why({8: 0x7100153F}))   # cmp w9, #5
+        self.assertIn("is not a b.hi or b.hs", self.why({12: 0x540000A3}))           # b.lo
+        self.assertIn("past the entries the compare allows", self.why({16: 0x528006E9}))   # a mask of six bits
+        self.assertIn("the index is changed", self.why({20: 0x1AC82528, 24: 0x37000088}))   # the shift writes w8
+
+    def test_an_indirect_jump(self):
+        """A `br` is refused unless its targets are known, and a known target inside the dispatch is a way into it."""
+        unknown = "the function has an indirect jump (targets the code does not say)"
+        br = {52: 0xD61F0100}
+        self.assertIn("nearest branch", self.why(br))
+        self.assertIsInstance(self.why(br, {52: [0, 32]}), asmdiff.ValueTable)
+        self.assertIn("nearest branch", self.why(br, {52: [0, 40]}))
+        self.assertIn("lands between", self.why(br, {52: [0, 48]}))
+        self.assertIn("lands between", self.why(br, {52: [0, 20]}))
+        words = list(DISPATCH)
+        words[11] = 0xD61F0100                            # the plain dispatch, the same way
+        res = ours(words)
+        self.assertEqual(asmdiff.value_table_why(res, code(words), PAGE_OFF, LO_OFF), unknown)
+        self.assertEqual(asmdiff.value_table_why(res, code(words), PAGE_OFF, LO_OFF, jumps={40: [0]}), unknown)
+        self.assertIsInstance(asmdiff.value_table_why(res, code(words), PAGE_OFF, LO_OFF, jumps={44: [0, 40]}),
+                              asmdiff.ValueTable)
+        self.assertIn("lands between", asmdiff.value_table_why(res, code(words), PAGE_OFF, LO_OFF, jumps={44: [0, 28]}))
 
 
 @unittest.skipUnless(asmdiff, "needs pyelftools")
@@ -486,6 +597,19 @@ extern "C" int fn_7100000300(int x) {
     switch (x) { case 10: return 1; case 11: return -3; case 12: return 9; case 13: return 4; case 14: return 7;
                  case 15: return 2; default: return 5; }
 }
+extern "C" void fn_7100000900(int);
+extern "C" int fn_7100000a00(int);
+extern "C" int fn_7100000400(const int* p) {
+    int value;
+    switch (*p) {
+    case 1: value = 4; break;
+    case 2: value = 3; break;
+    case 3: value = 2; break;
+    case 5: value = 1; break;
+    default: fn_7100000900(7); return 0;
+    }
+    return fn_7100000a00(value);
+}
 """
 
 
@@ -533,6 +657,12 @@ class Compiled(unittest.TestCase):
             original.text, 0x7100000100, [(0x7100000100, 0x7100000100 + len(fn.code))], []).references_into(lo, hi, own)
         rep = asmdiff.check_relocs(res, original, lambda sym: None)
         self.assertEqual((rep.checked["valuetable"], rep.unchecked["section"], rep.mismatches), (1, 0, []))
+
+    def test_a_switch_with_holes_decodes(self):
+        fn, res, page_off, lo_off = self.decode("fn_7100000400")
+        table = asmdiff.value_table_why(res, fn.code, page_off, lo_off)
+        self.assertIsInstance(table, asmdiff.ValueTable, table)
+        self.assertEqual((table.width, table.count, table.data), (4, 5, HOLES_VALUES))
 
     def test_identical_tables_merged_into_one_are_shared(self):
         addends = set()

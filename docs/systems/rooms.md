@@ -6,9 +6,6 @@ Lengths are game units, times are seconds. "2577" is `src/game/UnkTU2577/`, with
 names; "Mgr" is `src/game/UnkTU2577/UnkTU2577_SubAreaMgr_ovb0189.cpp`; "CSAM" is `src/game/CSubAreaManager.cpp`; "CBC"
 is `src/game/CCameraBoundaryCtrl/`; "L0ee" and so on are `src/lifted/lifted_0ee.cpp`.
 
-One function this page needs isn't proved, so what rests on it is marked unresolved: `fn_7100116de0` (a point in one
-polygon), a draft.
-
 ## In short
 
 ```
@@ -187,7 +184,7 @@ On every update the boundary controller calls its virtual at +0x1b0 (`fn_7100764
 |---|---|---|
 | the point is the player's position, not the camera's. While an action has `CCharClassMetroidCameraFollowMorphBallDCCamTrack` it can be a point of the model instead | proven | |
 | a present object whose sub-area is gone or disabled doesn't keep her. Without any present object the camera first takes one of the current sub-area's that holds its own point | proven | `fn_7100eeb730`, Mgr |
-| while the present object holds the point: nothing. While a change runs (states 1 and 2) or something else holds the player (her component at +0x260): nothing | proven; the point in one polygon: unresolved (draft `fn_7100116de0`) | `fn_7100eef674` |
+| while the present object holds the point: nothing. While a change runs (states 1 and 2) or something else holds the player (her component at +0x260): nothing | proven | `fn_7100d65fb0`; `fn_7100eef674` |
 | with a locked object ("Ways a change can start"), that one is next, wherever the player is | proven | `fn_7100eeb244` |
 | otherwise the next is the last object of the group that holds the point, is `CAMERA_RED`, isn't the present one, and belongs to a sub-area that isn't disabled | proven | `fn_7100ee29a0` |
 | the camera remembers the old object as previous and takes the new one; the first entry that isn't disabled and lists its name becomes current | proven | `fn_7100eeb11c`; `fn_7100ee2d84`, 2577 `FindSubArea_lee2d84.cpp` |
@@ -222,7 +219,7 @@ On every update the boundary controller calls its virtual at +0x1b0 (`fn_7100764
 | each is kept under its name | proven | `fn_7100ee2ebc`, CSAM; `fn_7100ee2928` |
 | it counts as bounds only with the kind `CAMERA_RED` (bit 2, asked for as mask 4) | proven | `fn_7100d4bc00`, `src/game/UnkTU2507/UnkTU2507_ReadShapeKinds_ld4bc00.cpp`; `fn_7100ee29a0`, `fn_7100ee2bd8` |
 | its shape must be `POLYCOLLECTION2D`: every search reads polygons only | proven; with another shape they read through a null pointer | `fn_7100d462b4`, `src/game/logic/collision/UnkShapeFactory.cpp`; `fn_7100ee2bd8`, `fn_7100eeb730`, Mgr |
-| it holds a point when any of its polygons does | proven; the test of one polygon: unresolved (draft) | `fn_7100d65fb0`, `src/game/logic/collision/CPolygonCollectionShape/CPolygonCollectionShape_AnyHit_b46.cpp` |
+| it holds a point when any of its closed polygons does: the point is within 1.0 of an edge, or in front of the nearest one. So the points must run anticlockwise; a clockwise polygon holds what is outside it, in its box | proven | `fn_7100d65fb0`, `src/game/logic/collision/CPolygonCollectionShape/CPolygonCollectionShape_AnyHit_b46.cpp`; `fn_7100116de0`, `src/game/UnkTU108/UnkTU108_Contains_l116de0.cpp` |
 | the camera without a collision object isn't limited | proven | `fn_7100764a50` |
 | the view that is limited: what the camera sees at its target's depth, less 40 on the left and right and 24 above and below | proven | `fn_7100764a50` |
 | 8 rays run along the view, 4 upright and 4 level. Where they hit the shape the view is pushed back, then moved towards the player if it was pushed up or down, then checked upright once more | proven | `fn_71007659f8`, CBC `CCameraBoundaryCtrl_Probe_l7659f8.cpp`; `fn_7100764a50` |
@@ -254,11 +251,9 @@ row says so.
 
 ## Unresolved
 
-- How a point on the edge of a polygon counts (draft `fn_7100116de0`).
 - What sets the height at +0x274 of the camera's controller.
 - What switches on the `..._ORPHANS_Default` groups, and which kind of change the game's scripts choose first.
 
 ## Check
 
-None. The small pieces worth running are the point in a polygon and the choice of the object at a point; the first is
-only a draft, and the second calls it. A check would test the draft, not the game.
+None. The small pieces worth running are the point in a polygon and the choice of the object at a point.

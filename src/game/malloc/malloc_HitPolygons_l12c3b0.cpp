@@ -71,8 +71,8 @@ bool fn_710012c3b0(const UnkSegment2D* seg, const UnkPathSet2D* paths, UnkContac
         for (u32 j = 0; j < edges; ++j) {
             UnkPathContact contact = {};
             UnkSegment2D edge(polygon.vertices[j].pos, polygon.vertices[(j + 1) % points].pos);
-            bool edge_hit = fn_710012be70(seg, &edge, reinterpret_cast<UnkContact_710012be70*>(&contact), false,
-                                          0.0f);
+            bool edge_hit = fn_710012be70(seg, &edge, reinterpret_cast<UnkContact_710012be70*>(&contact), 0.0f,
+                                          false);
             hit |= edge_hit;
             if (edge_hit)
                 contacts->Add(contact);

@@ -40,7 +40,7 @@ bool fn_71002a3dbc(UnkNoArg, UnkEdgeCursor_b0228* edge, UnkEdgeList_2a3dbc* list
             IsNear_l2a3dbc(seg.end, other.start) || IsNear_l2a3dbc(seg.end, other.end))
             continue;
         UnkContact2D contact = {};
-        if (!fn_710012be70(&seg, &other, reinterpret_cast<UnkContact_710012be70*>(&contact), false, 0.0f))
+        if (!fn_710012be70(&seg, &other, reinterpret_cast<UnkContact_710012be70*>(&contact), 0.0f, false))
             continue;
         CVector2D point;
         fn_710007b430(&point, &contact.point);

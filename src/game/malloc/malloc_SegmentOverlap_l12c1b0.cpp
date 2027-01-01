@@ -63,7 +63,7 @@ bool fn_710012c1b0(const UnkSegment2D* a, const UnkSegment2D* b, UnkSegment2D* o
     }
 
     UnkContactPoint contact = {};
-    if (!fn_710012be70(a, b, reinterpret_cast<UnkContact_710012be70*>(&contact), false, 0.0f))
+    if (!fn_710012be70(a, b, reinterpret_cast<UnkContact_710012be70*>(&contact), 0.0f, false))
         return false;
     // Both ends at the crossing point (dropped to 2D).
     CVector2D point;

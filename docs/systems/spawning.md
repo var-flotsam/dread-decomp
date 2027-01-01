@@ -7,9 +7,10 @@ game units, times are seconds. "2704" is `src/game/UnkTU2704/`, with `UnkTU2704_
 `src/game/CSpawnGroupComponent/`, with `CSpawnGroupComponent_` left out; "Holders" is `Holders_ovb0065.cpp` there;
 "L111" and so on are `src/lifted/lifted_111.cpp`. [`rooms.md`](rooms.md) has the layers and groups of a room.
 
-`fn_7100deba8c`, which finds an actor by name, isn't proved. Where a row needs an actor found by its name, the finding
-itself is unresolved. As its source (`src/game/CGameManager.cpp`) reads, it looks among the actors registered with the
-game, then among those about to be, then in the scenario's layers, so also in rooms that are off.
+`fn_7100deba8c` finds an actor by its name (**proven**, `src/game/CGameManager.cpp`). It looks among the actors
+registered with the game, then among those about to be, then in the scenario's layers, so also in rooms that are off. An
+actor on its way out of the game is passed over in the first place, but the layers still give it if it belongs to a
+room.
 
 ## In short
 
@@ -43,7 +44,7 @@ game, then among those about to be, then in the scenario's layers, so also in ro
 | Step | What happens | Mark | Function, file |
 |---|---|---|---|
 | 1 | `.brfld` is read; a missing file reads nothing | proven | `fn_71011a2190`, `src/game/CScenario.cpp`; `fn_7101062398`, `src/game/UnkObjectFileRead.cpp` |
-| 2 | every actor of every room is made then, with its components, in the definition's order. One named `Samus`, `morphball` or `samuszero` isn't made, nor is one whose name exists already | making, and the three names: proven (`fn_7100de8e18`, `src/game/UnkTU2553/UnkTU2553_Manager_ovb0205.cpp`); when the reader calls it, and the test for a name that exists: unresolved | `fn_71002548c0`, `src/game/UnkTU344/UnkTU344_Spawn_l2548c0.cpp`; `fn_7100232160`, `src/game/UnkTU341/UnkTU341_Actor_ovb0226.cpp` |
+| 2 | every actor of every room is made then, with its components, in the definition's order. One named `Samus`, `morphball` or `samuszero` isn't made, nor is one whose name exists already | making, the three names, and the test for a name that exists (among registered actors, those about to be, and every layer): proven (`fn_7100de8e18`, `src/game/UnkTU2553/UnkTU2553_Manager_ovb0205.cpp`; `fn_7100deba8c`); when the reader calls it: unresolved | `fn_71002548c0`, `src/game/UnkTU344/UnkTU344_Spawn_l2548c0.cpp`; `fn_7100232160`, `src/game/UnkTU341/UnkTU341_Actor_ovb0226.cpp` |
 | 3 | each component is reset: its "enabled" (+0x20) becomes the definition's start value (triggers and smart objects take a flag of their own). A group has put that value into `bAutoenabled` when it was made, and takes it from there. Steps 2 and 3 are one call, so the room's file is read over the result | proven | `fn_7101193f88`; `fn_710023272c`, `UnkTU341_Actor_ovb0226.cpp`; `fn_7101119738`, L111; `fn_7100a11070`, L0a1; `fn_710024f918`, `src/game/CActorComponent/CActorComponent_KeyedMap_ovb0062.cpp` |
 | 4 | as the scenario starts, slot 0x88 of every component of every room's actors runs once: points restore what was saved, and a group links its points and makes its area | proven | `fn_71011a4050`, `src/game/CScenario.cpp`; `fn_7101126c34`, 2704; `fn_7101119fec` |
 | 5 | a room switched on brings in the actors of its group (`dctActorGroups`): the actor joins the scenario (+0x1a8), slot 0xf8 of every component runs, and slot 0x108 of the enabled ones if the actor is enabled. When a cutscene switches a room on, actors with a cutscene component are left out. An unknown group name does nothing; **an actor in no group isn't brought in by this** | proven | `fn_71011a32d8`, `src/game/CScenario/CScenario_Register_l1a32d8.cpp`; `fn_71011a2770`, `CScenario_Actors_ovb0032.cpp` beside it; `fn_71002337f4`, `UnkTU341_Actor_ovb0226.cpp`; the cutscene: `src/game/CCutsceneComponent/CCutsceneComponent_ActivateSubareas_l7a6e18.cpp` |
@@ -80,9 +81,9 @@ the sub-area manager's state +0x110 at 2; [`rooms.md`](rooms.md) has the two kin
 - An actor enabled while its room is off stays inactive until the room brings it in (**proven**: `fn_7100233f48`;
   `fn_7100d7b1f8`).
 - `DeleteEntity` on a room's actor takes it out of its layer: it isn't back until the scenario is loaded again
-  (**proven**: `fn_7100232c68`, L023; `fn_7100263608`, L026). Which rooms' actors the script functions find: unresolved
-  (`fn_7100deba8c`). The part that looks in the layers takes those of every room, on or off, but no removed one
-  (**proven**: `fn_71011a3d74`, `src/game/CScenario/fn_71011a3d74.cpp`; `fn_71002636b0`, L026).
+  (**proven**: `fn_7100232c68`, L023; `fn_7100263608`, L026). The script functions find the actors of every room, on or
+  off, but the layers give no removed one (**proven**: `fn_7100deba8c`; `fn_71011a3d74`,
+  `src/game/CScenario/fn_71011a3d74.cpp`; `fn_71002636b0`, L026).
 - No reader of the point's `bStartEnabled` (default true) was found: unresolved.
 
 ## A spawn point, before it spawns
@@ -182,8 +183,8 @@ does, or `bWantsEnabled` in the room's file (step 3 above).
 
 **The player inside**, +0x1b8 (**proven**: `fn_710111ad64`, SG `Touches_l11ad64.cpp`; `fn_7101119fec`): the player's
 collider overlaps the group's, tested at each update. A player wholly inside counts too; but in an area of polygons,
-touching no edge, only if the polygon is closed and `bIsSolid` is set ([`colliders.md`](colliders.md), "Edges"). That it
-counts then (`fn_7100116de0`, a draft), and what a logic shape of the room's file has there: unresolved.
+touching no edge, only if the polygon is closed and `bIsSolid` is set ([`colliders.md`](colliders.md), "Edges"). What
+`bIsSolid` is on a logic shape of the room's file: unresolved.
 The group's is the logic shape named by `sLogicCollisionShapeID`, or its own actor's if that is empty. **If there is
 none, a misspelt name included, the player is always inside.** Neither the camera nor the room is asked.
 
@@ -253,7 +254,7 @@ marked. "L0a1" is `src/lifted/lifted_0a1.cpp`; the others are in `src/game/<clas
 | `CEmmySpawnPointComponent` | none; the function `AddPatrolShape` | nothing. `AddPatrolShape` adds to a list (+0x3b8); its reader: unresolved | `fn_7100a199a0` |
 | `CGobblerSpawnPointComponent` | `wpDoor`, `wpWeb` | `wpWeb` is hidden and disabled as the point starts, and shown and enabled after the spawn. The Gobbler ties itself to one side of `wpDoor`, by the way it looks, and asks the door to close. When it dies, its point is switched off and the web plays a timeline, or is removed if it has none | `fn_7100a1a4d0`, `fn_7100a1a57c`, L0a1; `fn_7100581de0`, `CGobblerAIComponent_Face_l581de0.cpp`, and `fn_710058252c`, both in `src/game/CGobblerAIComponent/` |
 | `CRockDiverSpawnPointComponent` | `fTimeToSpawn` 5 | the player must be in `wpAreaOfInterest`, and not too near a place ahead of the point (as far ahead as the smallest distance allowed, a number in the game's program: unresolved). Once the test has passed, being in `wpAreaOfInterestEnd` is enough, until it is asked with the player too near or in neither area. No optic camouflage. **Without `wpAreaOfInterest` never.** `fTimeToSpawn` is the wait after one has died, not before the first and not after one taken away | `fn_7100a1b2e4`; `fn_7100a1b260`, `fn_7100a1b580`, L0a1 |
-| `CSabotoruSpawnPointComponent` | `wpDoor`, `wpHomeLandmark`, `bRightSideDoor` false | no test; after the spawn it shows the eggs of a nest on `wpDoor`, or its slime if the door is open, on the right side with `bRightSideDoor`, else on the left. Its AI reads `wpDoor` without a test for null | `fn_7100a1c3c8`, L0a1; `fn_71008db6c4`, `src/game/CDoorShieldLifeComponent/`; the two parts by the names they are given in `src/game_s7/fn_71008da6c0.cpp`, which isn't proved; `fn_71006786ec`, `src/game/CSabotoruAIComponent/` |
+| `CSabotoruSpawnPointComponent` | `wpDoor`, `wpHomeLandmark`, `bRightSideDoor` false | no test; after the spawn it shows the eggs of a nest on `wpDoor`, or its slime if the door is open, on the right side with `bRightSideDoor`, else on the left. Its AI reads `wpDoor` without a test for null | `fn_7100a1c3c8`, L0a1; `fn_71008db6c4`, `src/game/CDoorShieldLifeComponent/`; the two parts by the names they are given in `src/game_s7/fn_71008da6c0.cpp`; `fn_71006786ec`, `src/game/CSabotoruAIComponent/` |
 | `CSlidleSpawnPointComponent` | `eDespawnDir` `ByDot` | **isn't a spawn point**: its base is `CComponent` | `src/reflection/CSlidleSpawnPointComponent.cpp` |
 | `CSlowNailongSpawnPointComponent` | none | nothing of its own, but a Nailong that comes from it moves by the `fSlow...` values of `CCharClassNailongAIComponent` | `fn_7100622194`, L062; `fn_710060e308`, `src/game/behaviortree/CNailongFollowPathAction/`; `fn_7100615118`, `src/game/COffset/COffset.cpp` |
 | `CBossSpawnGroupComponent` | `sBossBattleLabel` | "all are dead" also needs as many deaths as points, exactly; deaths are counted only with `bAutomanaged` | `fn_7100a10f88` |
@@ -282,8 +283,6 @@ Every "why" is **proven** by the function named, except where a row says so.
 
 ## Unresolved
 
-- Finding an actor by name (`fn_7100deba8c`, in `src/` but neither matched nor proved): which actors a script reaches in
-  rooms that are off, and the refusal of a name that exists.
 - When the reader of `.brfld` makes an actor, and whether it writes defaults for fields the file leaves out
   (`bWantsEnabled`, true, would then replace the definition's start value).
 - Which classes the game's own scripts register.
