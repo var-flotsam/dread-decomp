@@ -242,6 +242,7 @@ static inline void* SoundOf(const SoundHandle& handle) {
 }
 
 // CLEANUP(steering): padding: the unit's unwritten statics between the sound's path, the description's guard and the description
+// CLEANUP(steering): goto: a second copy of `previous == 3` for modes 1 and 2, which keeps the compare of `previous` with the mode
 void fn_710093efdc(UnkBallMode_l93efdc* self, u32 mode, u32, u32) {
     fn_710093fab8(reinterpret_cast<UnkMorphBall_l93f98c*>(self), 0.0f, false);
     const u32 previous = self->mode;
@@ -279,7 +280,7 @@ void fn_710093efdc(UnkBallMode_l93efdc* self, u32 mode, u32, u32) {
                 self->air_time = self->max_air_time + 1e-05f;
             probe = true;
         }
-        break;
+        goto second_test;
     case 2:
         self->field_0x2520 = 0.0f;
         self->field_0x2544 = 0.0f;
@@ -295,7 +296,7 @@ void fn_710093efdc(UnkBallMode_l93efdc* self, u32 mode, u32, u32) {
             self->field_0x23d5 = true;
             probe = true;
         }
-        break;
+        goto second_test;
     case 3: {
         self->field_0x2541 = false;
         self->field_0x254c = false;
@@ -354,11 +355,19 @@ void fn_710093efdc(UnkBallMode_l93efdc* self, u32 mode, u32, u32) {
         break;
     }
 
-    if (previous == 3 && previous != self->mode) {
-        fn_710114fe8c(self->owner->world, self->climb_def->name_hash, 0, 0);
-        fn_7100d7c48c(self->owner, &g_unk_7172739498, 0.0f, 0.0f);
-        self->sound = g_unk_7108b6c460;
+    if (previous == 3)
+        goto leave;
+    goto done;
+second_test:
+    if (previous == 3) {
+    leave:
+        if (previous != self->mode) {
+            fn_710114fe8c(self->owner->world, self->climb_def->name_hash, 0, 0);
+            fn_7100d7c48c(self->owner, &g_unk_7172739498, 0.0f, 0.0f);
+            self->sound = g_unk_7108b6c460;
+        }
     }
+done:
     if (probe) {
         if (previous != self->mode)
             self->StopMoving();

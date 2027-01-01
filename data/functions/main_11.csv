@@ -9,7 +9,7 @@ address,size,name,name_source,subsystem,status
 0x7101100d0c,248,fn_7101100d0c,unknown,game/player?,O
 0x7101100e04,3648,fn_7101100e04,unknown,unknown,U
 0x7101101c44,424,fn_7101101c44,unknown,game/ai?,O
-0x7101101dec,4028,fn_7101101dec,unknown,unknown,U
+0x7101101dec,4028,fn_7101101dec,unknown,unknown,O
 0x7101102da8,372,fn_7101102da8,unknown,unknown,O
 0x7101102f1c,4,fn_7101102f1c,unknown,unknown,O
 0x7101102f20,28,fn_7101102f20,unknown,unknown,O
@@ -2371,7 +2371,7 @@ address,size,name,name_source,subsystem,status
 0x71011a6b0c,72,fn_71011a6b0c,unknown,game?,O
 0x71011a6b54,20,fn_71011a6b54,unknown,game?,O
 0x71011a6b68,88,fn_71011a6b68,unknown,game?,O
-0x71011a6bc0,220,fn_71011a6bc0,unknown,game?,U
+0x71011a6bc0,220,fn_71011a6bc0,unknown,game?,O
 0x71011a6c9c,180,CTeamManager_UpdateTargetDistances,inferred,game?,O
 0x71011a6d50,376,CTeamManager_RebuildSortedList,inferred,game?,O
 0x71011a6ec8,580,fn_71011a6ec8,unknown,game?,O

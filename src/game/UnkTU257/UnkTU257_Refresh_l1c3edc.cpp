@@ -10,6 +10,7 @@ struct UnkLabelTextNode;
 struct UnkScreenObject_710019c90c;
 struct UnkScreenObject_710019c9f4;
 struct UnkPos_710019c90c;
+struct UnkTextBox257;
 struct UnkUnit289Target_b50;
 
 void fn_710019c90c(UnkScreenObject_710019c90c* self, const UnkPos_710019c90c* pos);
@@ -17,7 +18,7 @@ void fn_710019c9f4(UnkScreenObject_710019c9f4* self, const base::math::Vector3* 
 void fn_710019cab0(UnkScreenObject_710019c9f4* self, u32 columns, u32 rows);
 char* fn_710019d7e4(char* p0);
 char* fn_71001bd618(char* p0);
-void fn_71001c4070(UnkLabelTextNode* node);
+void fn_71001c4070(UnkTextBox257* self);
 
 struct UnkScreen_l1c3edc {
     u8 pad_0x0[0x138];
@@ -84,11 +85,11 @@ void fn_71001c3edc(UnkUnit289Target_b50* target) {
             ++count;
         }
         fn_710019cab0(reinterpret_cast<UnkScreenObject_710019c9f4*>(self->layer), count, 1);
-        fn_71001c4070(reinterpret_cast<UnkLabelTextNode*>(self));
+        fn_71001c4070(reinterpret_cast<UnkTextBox257*>(self));
         self->text_changed = false;
     } else if (self->font_changed) {
         ApplyFont(self);
-        fn_71001c4070(reinterpret_cast<UnkLabelTextNode*>(self));
+        fn_71001c4070(reinterpret_cast<UnkTextBox257*>(self));
         self->font_changed = false;
     }
     if (self->field_0xe3)

@@ -17,11 +17,9 @@
 #include "types.h"
 
 struct UnkPlayer;
-struct UnkSpeedBall_l946804;
 struct UnkBallSelf_l94848c;
 struct UnkMorphBall_9970;
 
-void fn_7100948e50(UnkSpeedBall_l946804* self);
 void fn_71009482b0(UnkBallSelf_l94848c* self);
 void fn_7100949970(UnkMorphBall_9970* self);
 
@@ -151,7 +149,7 @@ static inline void HideBoostFx(UnkBoostBall_l946d58* self) {
 
 void fn_7100946d58(UnkBoostBall_l946d58* self, f32 dt) {
     self->time += dt;
-    fn_7100948e50(reinterpret_cast<UnkSpeedBall_l946804*>(self));
+    fn_7100948e50(reinterpret_cast<UnkFloorMovement_l948e50*>(self));
     fn_71009482b0(reinterpret_cast<UnkBallSelf_l94848c*>(self));
     if (!ShowBoostFx(self))
         HideBoostFx(self);

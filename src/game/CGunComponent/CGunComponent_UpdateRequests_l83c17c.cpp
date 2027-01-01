@@ -29,13 +29,14 @@ using base::global::CStrId;
 struct CAbilityComponent;
 struct UnkGunComponent_l83ce68;
 struct UnkGunComponent_ovb0091;
+struct UnkGun_l83a034;
 using UnkGun_ovb0091 = UnkGunComponent_ovb0091;
-void fn_710083a034(UnkGun_ovb0091* self, bool flag, bool now);
+void fn_710083a034(UnkGun_l83a034* self, bool on, bool flag);
 void fn_710083ae88(UnkGun_ovb0091* self, bool on);
 void fn_710083d8f4(UnkGun_ovb0091* self, bool on);
 void fn_710083ce68(UnkGunComponent_l83ce68* self, bool select);
 void fn_71003018f4(CAbilityComponent* self, const CStrId* id, bool on);
-bool fn_71008723fc(UnkInputComponent* self, EInputAction action);  // whether the action is kept away
+bool fn_71008723fc(void* self, u32 action);  // whether the action is kept away
 bool fn_710007fbf8(const base::global::CRntString* self, const char* str);  // whether the string starts with `str`
 
 struct UnkManager {
@@ -300,20 +301,21 @@ void UpdateMode(CGunComponent* self) {
     fn_7100839b00(reinterpret_cast<char*>(self), true);
 }
 
-void TurnSPB(CGunComponent* self, bool on) {
-    fn_71003018f4(OwnerOf(self)->abilities, &GameManagerIdTable().field_0xf18, on);
+void TurnSPB(CGunComponent* self) {
+    fn_71003018f4(OwnerOf(self)->abilities, &GameManagerIdTable().field_0xf18, true);
     UpdateMode(self);
 }
 
 }  // namespace
 
+// CLEANUP(steering): a flag: only the path with a rope without a state keeps the owner, the others read it again
 void fn_710083c17c(UnkGun_ovb0091* gun_component) {
     auto* self = reinterpret_cast<CGunComponent*>(gun_component);
     self->last_fire_held = self->fire_held;
     const UnkGunOwner_l83c17c* owner = OwnerOf(self);
     if (!owner || !owner->input || fn_710087238c(owner->input)) {
         if (Manager()->state != 2)
-            fn_710083a034(AsGun(self), false, true);
+            fn_710083a034(reinterpret_cast<UnkGun_l83a034*>(self), false, true);
         if ((OwnerOf(self)->field_0x310 && !self->instant_charge) || DropsCharge(self))
             EndCharge(self);
         self->instant_charge_from_melee = false;
@@ -350,7 +352,7 @@ void fn_710083c17c(UnkGun_ovb0091* gun_component) {
                 if (UnkGunModeLock_l83c17c* lock = OwnerOf(self)->mode_lock) {
                     if (!lock->IsLocked()) {
                         if (UnkInputComponent* input = OwnerOf(self)->input)
-                            switch_mode |= !fn_71008723fc(input, EInputAction::MoveX);
+                            switch_mode |= !fn_71008723fc(input, static_cast<u32>(EInputAction::MoveX));
                     }
                 } else {
                     switch_mode = true;
@@ -381,16 +383,23 @@ void fn_710083c17c(UnkGun_ovb0091* gun_component) {
 
     self->action_listener.count = 0;
     const bool aiming = self->aim_held;
-    if (aiming && !spb)
+    bool no_rope_state = false;
+    if (aiming && !spb) {
+        owner = OwnerOf(self);
+        no_rope_state = owner->rope && !owner->rope->state;
         spb = CanChargeSPB(self);
-    else if (!aiming)
+    } else if (!aiming) {
         spb = false;
+    }
     if (spb) {
         auto* ability = static_cast<UnkGunAbility_l83c17c*>(fn_7100df5460(g_unk_7101d47310));
         if (ability && ability->AllowsSPB())
-            TurnSPB(self, true);
+            TurnSPB(self);
     } else {
-        TurnSPB(self, false);
+        if (!no_rope_state)
+            owner = OwnerOf(self);
+        fn_71003018f4(owner->abilities, &GameManagerIdTable().field_0xf18, false);
+        UpdateMode(self);
     }
     fn_710083ce68(reinterpret_cast<UnkGunComponent_l83ce68*>(self), grapple);
 
@@ -412,7 +421,7 @@ void fn_710083c17c(UnkGun_ovb0091* gun_component) {
     }
     if (!self->want_primary && fn_710117b348(OwnerOf(self)->animation, CCharClassMaintainSPRTrack::refl_GetClass()))
         switch_mode = true;
-    fn_710083a034(AsGun(self), switch_mode, true);
+    fn_710083a034(reinterpret_cast<UnkGun_l83a034*>(self), switch_mode, true);
     if (fired == 1)
         fn_710083d27c(AsSamusGun(self), self->use_primary);
     fn_710083ae88(AsGun(self), !self->fire_held && switch_mode);

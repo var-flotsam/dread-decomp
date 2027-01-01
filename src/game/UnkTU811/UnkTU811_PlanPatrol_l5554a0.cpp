@@ -19,7 +19,8 @@ using base::global::CStrId;
 
 extern "C" int rand();
 
-struct UnkLuaDoorObj;
+struct UnkRegistered_l6fa9a0;
+struct UnkRegistry_l6fa9a0;
 struct UnkEmmyPatrol_ovb0118;
 struct UnkEmmyComp_b0275;
 struct UnkPathSearch_l560600;
@@ -34,8 +35,7 @@ void fn_710056041c(UnkOuterVec* self, const UnkInnerVec* value);                
 // An object of the patrol graph.
 struct UnkPatrolItem_l5554a0;
 // The object of the graph nearest to a point.
-UnkPatrolItem_l5554a0* fn_71006fa9a0(UnkLuaDoorObj* registry, const base::math::CVector2D* point, bool tunnels,
-                                     bool flag);
+UnkRegistered_l6fa9a0* fn_71006fa9a0(UnkRegistry_l6fa9a0* self, const base::math::CVector2D* point, bool force, u32 mode);
 
 // One list of object ids.
 struct UnkPatrolIds_l5554a0 {
@@ -95,7 +95,8 @@ struct UnkPatrolGraph_l5554a0 {
 
     UnkPatrolItem_l5554a0* Get(u32 id) { return index.Contains(id) ? index[id] : nullptr; }
     UnkPatrolItem_l5554a0* Nearest(const base::math::CVector2D* point, bool tunnels) {
-        return fn_71006fa9a0(reinterpret_cast<UnkLuaDoorObj*>(this), point, tunnels, true);
+        return reinterpret_cast<UnkPatrolItem_l5554a0*>(
+            fn_71006fa9a0(reinterpret_cast<UnkRegistry_l6fa9a0*>(this), point, tunnels, 1));
     }
 };
 static_assert(__builtin_offsetof(UnkPatrolGraph_l5554a0, keys) == 0x98, "UnkPatrolGraph_l5554a0 layout");
@@ -220,14 +221,12 @@ struct UnkPatrol_l5554a0 {
         if (keyIndex >= graph->keys.count)
             keyIndex = 0;
     }
-    // Makes the path the request asks for the route.
-    void Search(const UnkPatrolRequest_l5554a0& request);
 };
 
 static_assert(__builtin_offsetof(UnkPatrol_l5554a0, ai) == 0x88, "UnkPatrol_l5554a0 layout");
 
-inline void UnkPatrol_l5554a0::Search(const UnkPatrolRequest_l5554a0& request) {
-    UnkPatrolFinder_l5554a0* finder = ai->finder;
+// Makes the path the request asks for the route.
+static inline void Search(UnkPatrolFinder_l5554a0* finder, const UnkPatrolRequest_l5554a0& request, UnkRoute_l5554a0& route) {
     if (!finder)
         return;
     UnkPatrolSearch_l5554a0* search = &finder->search;
@@ -287,12 +286,13 @@ static inline void Follow(UnkPatrol_l5554a0* self, const base::math::CVector2D* 
                 UnkPatrolRequest_l5554a0 request(nearest, item);
                 request.tunnels = ai->tuning->bCanUseTunnels;
                 request.blocked = &ai->blocked;
-                self->Search(request);
+                Search(self->ai->finder, request, self->route);
             }
         }
     }
 }
 
+// CLEANUP(steering): asm("" ::: "memory") before the last ClearBlocked: self->ai is read again on every way there.
 void fn_71005554a0(UnkEmmyPatrol_ovb0118* patrol, const base::math::CVector2D* target, bool wander) {
     UnkPatrol_l5554a0* self = reinterpret_cast<UnkPatrol_l5554a0*>(patrol);
     if (!self->ai->tuning->plans_patrol_route)
@@ -323,7 +323,7 @@ void fn_71005554a0(UnkEmmyPatrol_ovb0118* patrol, const base::math::CVector2D* t
                     if (item && nearest) {
                         UnkPatrolRequest_l5554a0 request(nearest, item);
                         request.tunnels = self->ai->tuning->bCanUseTunnels;
-                        self->Search(request);
+                        Search(self->ai->finder, request, self->route);
                     }
                 }
             }
@@ -332,10 +332,15 @@ void fn_71005554a0(UnkEmmyPatrol_ovb0118* patrol, const base::math::CVector2D* t
                 if (self->repeats == 0 || --self->repeats == 0)
                     ++self->keyIndex;
             }
-            if (self->ai->blocked.count == 0 || self->route.count != 0)
+            if (self->ai->blocked.count == 0)
                 break;
+            if (self->route.count != 0) {
+                ClearBlocked(self->ai->blocked);
+                break;
+            }
         }
-        ClearBlocked(self->ai->blocked);
     }
+    // A memory barrier: self->ai is read again after it (see above the function).
+    asm("" ::: "memory");
     ClearBlocked(self->ai->blocked);
 }

@@ -19,6 +19,8 @@
 #include "base/math/CVector4D.h"
 #include "base/math/Matrix44.h"
 #include "base/math/Vector3.h"
+#include "game/UnkConditionList_b0235.h"
+#include "game/UnkCondition_b0235.h"
 #include "game/UnkTU251.h"
 #include "game/UnkTU253.h"
 #include "game/UnkTU54.h"
@@ -38,8 +40,6 @@ struct UnkScene;
 struct UnkUnit271Object;
 struct UnkMapOwnerC_A1b71;
 struct UnkMapEntry_A1b71;
-struct UnkConditionList_b0235;
-struct UnkCondition_b0235;
 struct UnkWidget_710020d0dc;
 struct UnkWidget_710020c38c;
 struct UnkWidgetArg;
@@ -138,9 +138,10 @@ struct UnkLightData_l2004f4 {
         specular = v;
         values->specular = v;
     }
+    void Show(const CVector4D& c) { fn_710007b518(&shown_colour, &c); }
     // Shows the light at its own colour and strength.
     void Restore() {
-        fn_710007b518(&shown_colour, &colour);
+        Show(colour);
         values->specular = specular;
         values->intensity = intensity;
     }
@@ -150,7 +151,7 @@ struct UnkLightData_l2004f4 {
     }
     void SetColour(const CVector4D& c) {
         fn_710007b518(&colour, &c);
-        fn_710007b518(&shown_colour, &c);
+        Show(c);
         Restore();
     }
     void SetAmbient(const Vector3& c) {
@@ -231,62 +232,96 @@ struct UnkLightNode_l2004f4 : UnkSceneNode_l2004f4 {
 };
 static_assert(sizeof(UnkLightNode_l2004f4) == 0x118, "layout");
 
-// A member of a group: a scene node or an instance of one, by id. The empty destructor makes the arrays move
-// their elements one by one.
-struct UnkMember_l2004f4 {
-    u64 id;
-    u64 file_id;  // 0x8, as the file gives it
-    u32 kind;     // 0x10
-    u32 field_0x14;
+// A group's member is a UnkCondition_b0235: `key` is the id of a scene node or of an instance of one,
+// `field_0x8` the id as the file gives it. Its empty destructor makes the arrays move their elements one by one.
 
-    UnkMember_l2004f4() : id(-1), file_id(-1), kind(4) {}
-    UnkMember_l2004f4(u64 id_, u64 file_id_, u32 kind_) : id(id_), file_id(file_id_), kind(kind_) {}
-    ~UnkMember_l2004f4() {}
-};
-
-struct UnkMembers_l2004f4 : CRntVector<UnkMember_l2004f4> {
-    // Adds an empty member at the end.
-    UnkMember_l2004f4& Add() {
-        u32 n = count + 1;
-        Reserve(n);
-        for (u32 i = count; i < n; ++i)
-            new (&data[i]) UnkMember_l2004f4();
-        count = n;
-        UnkMember_l2004f4* end = &data[n];
-        return n ? end[-1] : *end;
+// Adds an empty member at the end.
+static inline UnkCondition_b0235& AddMember(CRntVector<UnkCondition_b0235>& members) {
+    u32 n = members.count + 1;
+    members.Reserve(n);
+    for (u32 i = members.count; i < n; ++i) {
+        UnkCondition_b0235& member = members.data[i];
+        member.key = -1;
+        member.field_0x8 = -1;
+        member.kind = 4;
     }
-    // Removes the first member equal to `member`, shifting the later ones down.
-    void RemoveFirst(const UnkMember_l2004f4& member) {
-        u32 n = count;
-        for (u32 i = 0; i < n; ++i) {
-            if (data[i].kind == member.kind && data[i].id == member.id) {
-                u32 last = n - 1;
-                for (u32 j = i; j < last; ++j)
-                    data[j] = data[j + 1];
-                count = last;
-                return;
-            }
-        }
-    }
-};
+    members.count = n;
+    UnkCondition_b0235* end = &members.data[n];
+    return n ? end[-1] : *end;
+}
 
 // Reports a node no group of the file lists: nothing in this build.
-static inline void ReportUngrouped(const UnkMember_l2004f4&) {}
+static inline void ReportUngrouped(const UnkCondition_b0235&) {}
 
 struct UnkGroup_l2004f4 {
     void* vtable;
-    CStrId name;                  // 0x8
-    UnkMembers_l2004f4 members;  // 0x10
+    CStrId name;                             // 0x8
+    CRntVector<UnkCondition_b0235> members;  // 0x10
 };
 static_assert(sizeof(UnkGroup_l2004f4) == 0x38, "layout");
 
-// A local array, freed when it goes out of scope.
-struct UnkLocalMembers_l2004f4 : UnkMembers_l2004f4 {
+// The bytes of a member, as the local array holds them.
+struct UnkMemberSlot_l2004f4 {
+    alignas(UnkCondition_b0235) u8 raw[sizeof(UnkCondition_b0235)];
+
+    UnkCondition_b0235& Get() { return *reinterpret_cast<UnkCondition_b0235*>(raw); }
+};
+
+// A local array of members, freed when it goes out of scope.
+struct UnkLocalMembers_l2004f4 : CRntVector<UnkMemberSlot_l2004f4> {
     explicit UnkLocalMembers_l2004f4(u32 n) {
         flags = 0x39;
         Reserve(n);
     }
     ~UnkLocalMembers_l2004f4() { Free(); }
+    UnkCondition_b0235& At(u32 i) { return data[i].Get(); }
+    // CRntVector's Reserve, with the elements moved as members.
+    void Reserve(u32 n) {
+        if (capacity < n) {
+            UnkMemberSlot_l2004f4* p =
+                static_cast<UnkMemberSlot_l2004f4*>(allocator->Allocate((u64)n * sizeof(UnkMemberSlot_l2004f4), 8, flags));
+            if (data) {
+                UnkCondition_b0235* src = &data->Get();
+                UnkCondition_b0235* dst = &p->Get();
+                for (u32 i = 0; i < count; ++i, ++dst, ++src) {
+                    new (dst) UnkCondition_b0235(static_cast<UnkCondition_b0235&&>(*src));
+                    src->~UnkCondition_b0235();
+                }
+                allocator->Free(data);
+            }
+            data = p;
+            capacity = n;
+        }
+    }
+    // Adds a member, growing as CRntVector's PushBackCopy does.
+    void Add(u64 key, u64 file_id, u32 kind) {
+        u32 n = count;
+        u32 new_capacity = capacity;
+        if (new_capacity <= n && step != 0)
+            new_capacity = (n / step + 1) * step;
+        if ((s32)n >= (s32)new_capacity)
+            for (;;) {
+            }
+        Reserve(new_capacity);
+        UnkCondition_b0235& member = At(count);
+        member.key = key;
+        member.field_0x8 = file_id;
+        member.kind = kind;
+        ++count;
+    }
+    // Removes the first member equal to `member`, shifting the later ones down.
+    void RemoveFirst(const UnkCondition_b0235& member) {
+        u32 n = count;
+        for (u32 i = 0; i < n; ++i) {
+            if (At(i).kind == member.kind && At(i).key == member.key) {
+                u32 last = n - 1;
+                for (u32 j = i; j < last; ++j)
+                    At(j) = At(j + 1);
+                count = last;
+                return;
+            }
+        }
+    }
 };
 struct UnkLocalIds_l2004f4 : CRntVector<u64> {
     UnkLocalIds_l2004f4() : CRntVector<u64>(0x39) {}
@@ -368,6 +403,8 @@ static inline UnkLightNode_l2004f4* CreateLight(u32 kind, CStrId& id) {
     return light;
 }
 
+// CLEANUP(steering): raw storage for the local array's elements (UnkMemberSlot_l2004f4): the old array's pointer
+// stays one value for the null test, the move and the Free, which settles the registers of the whole function
 void* fn_71002004f4(UnkItem* item, void* arg1, void* arg2, void* arg3, bool) {
     UnkLayer_l2004f4* self = reinterpret_cast<UnkLayer_l2004f4*>(item);
     char* memory = static_cast<char*>(AllocateObject(0x160, 0x39));
@@ -440,7 +477,7 @@ void* fn_71002004f4(UnkItem* item, void* arg1, void* arg2, void* arg3, bool) {
                             if (!model->model->field_0x361)
                                 model->vf_0x70(false);
                             u64 id = model->Id();
-                            ungrouped.PushBackCopy(UnkMember_l2004f4(id, id, 0));
+                            ungrouped.Add(id, id, 0);
                         } else {
                             model->vf_0x18();
                             if (model)
@@ -493,7 +530,7 @@ void* fn_71002004f4(UnkItem* item, void* arg1, void* arg2, void* arg3, bool) {
                                     Matrix44 transform = fn_71000791a8(position, angles, scale);
                                     if (fn_71001eef90(scene, model->Data(), &transform, false, 0, &id)) {
                                         instances.PushBack(id);
-                                        ungrouped.PushBackCopy(UnkMember_l2004f4(id, id, 1));
+                                        ungrouped.Add(id, id, 1);
                                     }
                                 }
                             }
@@ -598,7 +635,7 @@ void* fn_71002004f4(UnkItem* item, void* arg1, void* arg2, void* arg3, bool) {
                         light->vf_0x20(0.0f);
                         light->vf_0x50(false);
                         u64 light_id = light->Id();
-                        ungrouped.PushBackCopy(UnkMember_l2004f4(light_id, light_id, 2));
+                        ungrouped.Add(light_id, light_id, 2);
                     }
                     if (n == 0 && self->fallback_light)
                         self->fallback_light->vf_0x50(true);
@@ -633,7 +670,7 @@ void* fn_71002004f4(UnkItem* item, void* arg1, void* arg2, void* arg3, bool) {
                                 for (s32 k = 0; k < count; ++k) {
                                     u64 value;
                                     CRntFile_Read(&file, &value, 8, 1);
-                                    UnkMember_l2004f4& member = group->members.Add();
+                                    UnkCondition_b0235& member = AddMember(group->members);
                                     // An instance is listed by its place in the file.
                                     const u64 file_id = value;
                                     u64 member_id = file_id;
@@ -641,19 +678,18 @@ void* fn_71002004f4(UnkItem* item, void* arg1, void* arg2, void* arg3, bool) {
                                         member_id = (u32)file_id < instances.count ? instances.GrowAt((u32)file_id) : -1;
                                     if (member_id != -1) {
                                         member.kind = member_kind;
-                                        member.id = member_id;
-                                        member.file_id = file_id;
+                                        member.key = member_id;
+                                        member.field_0x8 = file_id;
                                         ungrouped.RemoveFirst(member);
                                     } else {
-                                        fn_71001f9d74(reinterpret_cast<UnkConditionList_b0235*>(group),
-                                                      reinterpret_cast<const UnkCondition_b0235*>(&member));
+                                        fn_71001f9d74(reinterpret_cast<UnkConditionList_b0235*>(group), &member);
                                     }
                                 }
                             }
                         }
                     }
-                    for (const UnkMember_l2004f4& member : ungrouped)
-                        ReportUngrouped(member);
+                    for (UnkMemberSlot_l2004f4& slot : ungrouped)
+                        ReportUngrouped(slot.Get());
                     fn_71001ef280(scene, true, &g_unk_7101648bd0, false);
                     fn_71001ef9a4(reinterpret_cast<UnkUnit271Object*>(scene), false);
                 }

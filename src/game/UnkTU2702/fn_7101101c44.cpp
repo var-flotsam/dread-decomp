@@ -27,8 +27,8 @@ struct UnkAIActor_l101c44 {
     void* frozen;  // 0x2c8
 };
 
-struct UnkAI_l101c44;
-void fn_7101101dec(UnkAI_l101c44* self, const UnkAIStateParams_l101c44* params, bool flag, s32* state, f32 dt);
+struct UnkStepAI_l101dec;
+void fn_7101101dec(UnkStepAI_l101dec* self, const UnkAIStateParams_l101c44* params, f32 dt, bool flag, s32* state);
 
 struct UnkAI_l101c44 {
     void** vtable;
@@ -77,7 +77,7 @@ void fn_7101101c44(UnkAI_l101c44* self, f32 dt, bool flag) {
         params = &self->settings->alert;
     else
         params = &self->settings->resting;
-    fn_7101101dec(self, params, flag, &self->state, dt);
+    fn_7101101dec(reinterpret_cast<UnkStepAI_l101dec*>(self), params, dt, flag, &self->state);
     s32 now = self->state;
     self->idle = now == 0 || now == 3;
     self->field_0x1220 = self->field_0x11ee;

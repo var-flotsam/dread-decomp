@@ -249,6 +249,15 @@ struct UnkFloorMovement_l948e50 {
                              mask, reinterpret_cast<const CVector3D*>(&from), nullptr,
                              reinterpret_cast<UnkCollisionHit*>(hit), reinterpret_cast<const CVector3D*>(&into));
     }
+    // What both edges end in when the ball is not within its radius and 30 units.
+    void Helper_l948e50() {
+        if (mode == 1) {
+            if (landed)
+                landed = false;
+        } else {
+            fn_710093efdc(reinterpret_cast<UnkMorphBall_eb64*>(this), 1, 0, 0);
+        }
+    }
     // Takes the contact and the object's part for the floor hit, and copies them into the previous one.
     void SetFloor(UnkFloorContact_l948e50 contact, s32 id) {
         floor.id = id;
@@ -301,6 +310,8 @@ void fn_7100948e50(UnkFloorMovement_l948e50* self) {
                 self->actor->SetPosition(point + out * ball->radius);
                 return;
             }
+            self->Helper_l948e50();
+            return;
         } else if (fn_7100126018(self->wall_edge.Segment(), &pos, &closest, 0.0f)) {
             // Within the ball's radius and 30 units.
             if (LengthSq(pos - closest) < Square_l948e50(ball->radius + 30.0f)) {
@@ -317,6 +328,8 @@ void fn_7100948e50(UnkFloorMovement_l948e50* self) {
                 self->SetContact(contact, self->floor.id);
                 return;
             }
+            self->Helper_l948e50();
+            return;
         } else {
             // Off both edges: the nearer end of the first.
             UnkFloorContact_l948e50 contact = self->floor.contact;
@@ -340,15 +353,6 @@ void fn_7100948e50(UnkFloorMovement_l948e50* self) {
             self->on_floor = true;
             return;
         }
-
-        // Too far from the edge it was on.
-        if (self->mode == 1) {
-            if (self->landed)
-                self->landed = false;
-        } else {
-            fn_710093efdc(reinterpret_cast<UnkMorphBall_eb64*>(self), 1, 0, 0);
-        }
-        return;
     }
 
     UnkFloorHit_l948e50 hit;

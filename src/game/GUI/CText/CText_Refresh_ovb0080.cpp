@@ -23,7 +23,8 @@ using base::math::CVector2D;
 static_assert(__builtin_offsetof(UnkLabelTextObject, font) == 0x138, "layout");
 
 u32 fn_71001c4510(UnkLabelTextNode* node);
-f32 fn_71001bd59c(void* self);
+struct UnkUnit250Shorts_b65a1;
+f32 fn_71001bd59c(UnkUnit250Shorts_b65a1* self);
 
 struct UnkTextValue_b0080 {
     u8 unk_0x0[0x8];
@@ -72,7 +73,7 @@ void fn_7100b86de8(UnkText_b0080* self, void* font, const UnkTextValue_b0080* va
     object->field_0x11b = true;
     UnkGuiRoot* r = *root;
     f32 w = (f32)fn_71001c4510(self->object->node);
-    f32 h = (f32)(u32)fn_71001bd59c(self->object->node->field_0x80);
+    f32 h = (f32)(u32)fn_71001bd59c(reinterpret_cast<UnkUnit250Shorts_b65a1*>(self->object->node->field_0x80));
     CVector2D size = {w, h};
     SetSize(self, r, frame, &size);
 }
