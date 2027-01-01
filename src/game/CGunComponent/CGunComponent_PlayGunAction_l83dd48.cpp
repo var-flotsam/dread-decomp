@@ -1,4 +1,5 @@
-// Use the forward or backward action pair when a wall qualifies. At 48 units or more use the
+// Try the Forward or Backward pair for a border distance under 64 units. On the floor walk
+// this measures where the floor ends, including a drop. At 48 units or more use the
 // corresponding Short action if supplied. With two hits under 128 units, keep the original action.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
@@ -130,7 +131,7 @@ void fn_710083dd48(UnkGun_ovb0091* gun, void* value) {
             movement->vf_0x2e8(has_right ? &right : nullptr, nullptr, has_left ? &left : nullptr, nullptr);
 
             static const f32 s_far = FarDistance_l83dd48();
-            // Between two walls there is nothing to pick.
+            // Keep the original action when both borders are within the cutoff.
             if (!(left.IsFound() && right.IsFound() && left.distance < 128.0f && right.distance < 128.0f)) {
                 f32 distance = 0.0f;
                 if (left.IsFound() && left.distance < 64.0f) {
@@ -146,7 +147,7 @@ void fn_710083dd48(UnkGun_ovb0091* gun, void* value) {
                     else
                         request.action = track->right_far.data->Key();
                 }
-                // Unless the wall is right here, scale the movement by how much of the room the motion covers.
+                // For a nonzero distance, check whether the action covers the remaining distance to 64.
                 if (distance != 0.0f) {
                     UnkTimeline* timeline = static_cast<UnkTimeline*>(
                         fn_7101176d34(static_cast<UnkStruct_7101176ea8*>(self->owner->field_0x220),

@@ -20,12 +20,12 @@ struct UnkTimeKeys {
 // The key at `index` (out of line).
 UnkTimeKey* GetTimeKeyAtGrowingWithDefaults(UnkTimeKeys* self, u32 index);
 
-// A motion's timeline: its frame count and last frame, which motions it has, its time keys, its tracks
+// A motion's timeline: its frame count and duration, which motions it has, its time keys, its tracks
 // and its events. Names and layout are placeholders.
 struct UnkTimeline {
     u8 pad_0x0[0x24];
     s32 frame_count;
-    f32 last_frame;  // the frame at frame_count
+    f32 last_frame;  // length in seconds (+0x28)
     u8 pad_0x2c[0x8];
     u32 flags;  // bit 0: has a first motion, bit 1: has a second
     u8 pad_0x38[0x20];

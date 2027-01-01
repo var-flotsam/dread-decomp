@@ -36,8 +36,8 @@ struct UnkTrack_06b6e4;
 struct UnkTrackBody_l06afd4 {
     virtual char* GetClass();
     u8 pad_0x8[0x8];
-    f32 field_0x10;  // seconds
-    f32 field_0x14;  // seconds
+    f32 field_0x10;  // start in frames
+    f32 field_0x14;  // end in frames
 };
 
 struct UnkColor3_l06afd4 {
