@@ -110,7 +110,7 @@ static inline UnkWeakTarget* LinkTarget(UnkAccessLink_la6e354* link) {
     return handle ? handle->target : nullptr;
 }
 
-// Requests a forced lock under the given id without notification.
+// Requests a forced lock under the given id without storing NextState.
 static inline void CloseDoor(UnkDoorLock* door, CStrId id) {
     fn_71008d586c(door, true, false, &id);
 }

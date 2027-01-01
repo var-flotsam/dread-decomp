@@ -1,6 +1,6 @@
 // UnkTU1376 (CDoorLifeComponent's unit): after the state and safety checks, the optional animation
-// is "closed" or "close" (ID table +0xb10 or +0xb08). Both branches request state 2. Registration
-// depends on the flag at +0x128 of the definition.
+// is "closed" or "close" (ID table +0xb10 or +0xb08). Both branches request state 2. With definition +0x128 set,
+// fn_7100ddb6f8 passes the door to the active Central Units.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/StateMachine.h"
 #include "base/global/CRntVector.h"

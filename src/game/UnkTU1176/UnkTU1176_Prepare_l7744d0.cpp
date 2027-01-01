@@ -1,6 +1,7 @@
 // Unit 1176 (CCentralUnitComponent): sets the central unit up for a mode (other than 7): hooks its callbacks in,
 // binds the linked spawn point's entity and its Emmy AI, can place the entity at the tracked object,
-// reads a scenario flag and requests nonforced locks on resolved doors when the stored mode is 1.
+// reads a scenario flag and calls CurrentScenario.OnCentralUnitEmmyReady if present. In stored mode 1
+// it requests nonforced locks on resolved doors without storing NextState.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
