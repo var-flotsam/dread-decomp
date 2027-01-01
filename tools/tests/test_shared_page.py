@@ -100,6 +100,36 @@ def assignment(*, before=(), after_page=(), before_store=(), after_store=(), reg
     return code.build()
 
 
+JUMPS, LOAD_ENTRY = 0x7100300010, 0x38605960      # the switch's table in the original; ldrb w0, [x11, w0, uxtw]
+
+
+class WithTable(Original if asmdiff else object):
+    """The original with a switch's jump table of one-byte entries at JUMPS, in read-only data."""
+
+    def __init__(self, code: bytes, table: bytes):
+        super().__init__(code)
+        self.table = table
+
+    def data_at(self, address: int, size: int):
+        return self.table[address - JUMPS:address - JUMPS + size] if address >= JUMPS else None
+
+    def region(self, address: int, size: int = 1):
+        return "rodata" if JUMPS <= address < JUMPS + 0x100 else super().region(address, size)
+
+
+def switch(compare=0x7100041F, guard=0x54000008, between=()):
+    """`before` of assignment(): a switch on w0 with two cases, `cmp w0, #1; b.hi page`, whose first case goes round a
+    `mov` to the page load (the label "page") and whose second runs on into it."""
+    table = asmdiff.ObjReloc(PAGE, ".rodata." + FN, 0, section=True)
+    low = asmdiff.ObjReloc(LOW, ".rodata." + FN, 0, section=True)
+    return [(compare, None, "compare"), *between,
+            (lambda pc, at: guard | ((at["page"] - pc) // 4) << 5, None),
+            (lambda pc, _at: adrp(11, pc, JUMPS), table, "table"), (add(11, 11, JUMPS & 0xFFF), low, "low"),
+            (lambda pc, at: adr(10, pc, at["anchor"]), None), (LOAD_ENTRY, None),
+            (0x8B000000 | 0 << 16 | 2 << 10 | 10 << 5 | 10, None, "scale"), (br(10), None, "br"),
+            (mov(3, 4), None, "anchor"), (lambda pc, at: b(pc, at["page"]), None), (mov(3, 5), None, "two")]
+
+
 @unittest.skipIf(check is None, "pyelftools or capstone not installed")
 class SharedPage(unittest.TestCase):
     def report(self, built, function: str = FN):
@@ -258,6 +288,61 @@ class SharedPage(unittest.TestCase):
         self.assert_store_unchecked(assignment(tail=[(lambda pc, at: adr(10, pc, at["store"]), None), (br(9), None)]))
         table = asmdiff.ObjReloc(PAGE, ".rodata.fn", 0, section=True)
         self.assert_store_unchecked(assignment(tail=[(lambda pc, _at: adrp(10, pc, ELSEWHERE), table), (br(9), None)]))
+
+    # A switch whose jump table is the original's says where its `br` goes.
+    def switched(self, *, entries=("anchor", "two"), theirs=None, **kw):
+        """(report, compared offsets, labels) of the assignment after switch(); `entries` the labels our table's entries
+        lead to, `theirs` the original's table when it is another."""
+        code, relocs, at = assignment(**{"before": switch(), **kw})
+        ours = bytes((at[e] - at["anchor"]) // 4 for e in entries)
+        res = asmdiff.FunctionResult(FN, CALLER, len(code), len(code), relocs=relocs, section=".text." + FN,
+                                     rodata=(asmdiff.ObjData((at["table"],), ours, {}, 1),))
+        rep = asmdiff.check_relocs(res, WithTable(code, ours if theirs is None else theirs), TARGETS.get)
+        compared = {off for off, *_ in rep.owned}
+        check.owned_statics([res], {0: rep}, {FN}, FULL)
+        return rep, compared, at
+
+    def assert_switched(self, whole: bool, **kw):
+        rep, compared, at = self.switched(**kw)
+        self.assertEqual({at["second"], at["store"]} <= compared, whole)
+        if not whole:
+            self.assertNotIn(at["store"], compared)
+            self.assertIn(at["store"], rep.unresolved_at)
+        return rep, at
+
+    def test_a_switch_whose_table_is_the_originals(self):
+        rep, _at = self.assert_switched(True)
+        self.assertEqual((rep.checked["jumptable"], rep.mismatches), (1, []))
+
+    def test_a_wrong_low_half_after_a_switch_fails(self):
+        rep, at = self.assert_switched(True, store=STATIC + FIELD + 8)
+        self.assertIn((at["store"], "static"), {(m.offset, m.kind) for m in rep.mismatches})
+
+    def test_a_case_that_passes_by_the_page_load(self):
+        """One entry leads straight to the store, or to the low half before it: the page isn't on every path there."""
+        for label in ("store", "second"):
+            with self.subTest(label):
+                rep, _at = self.assert_switched(False, entries=("anchor", label))
+                self.assertEqual(rep.checked["jumptable"], 1)
+
+    def test_a_switch_whose_table_is_not_the_originals(self):
+        rep, _at = self.assert_switched(False, theirs=b"\x00\x01")
+        self.assertEqual([m.kind for m in rep.mismatches], ["jumptable"])
+
+    def test_a_second_indirect_jump(self):
+        self.assert_switched(False, tail=[(br(9), None)])
+
+    def test_a_switch_entered_past_its_compare(self):
+        for label in ("table", "low", "scale", "br"):
+            with self.subTest(label):
+                self.assert_switched(False, tail=[(lambda pc, at, t=label: b(pc, at[t]), None)])
+        self.assert_switched(True, after_store=[((lambda pc, at: cbz(9, pc, at["compare"])), None)], atexit=False)
+
+    def test_a_switch_without_its_compare(self):
+        self.assert_switched(False, before=switch(compare=0x7100043F))                   # cmp w1, #1
+        self.assert_switched(False, before=switch(guard=0x54000001))                     # b.ne
+        self.assert_switched(False, before=switch(between=[(0x7100083F, None)]))         # cmp w1, #2 sets them again
+        self.assert_switched(True, before=switch(between=[(str_(3, 4, 8), None)]))       # a store leaves them
 
     def test_an_undecodable_instruction_anywhere(self):
         self.assert_store_unchecked(assignment(tail=[(0xFFFFFFFF, None)]))

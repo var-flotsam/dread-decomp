@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x710034aa18,12916,drafts/game/UnkTU437/UnkTU437_UpdateLaser_l34aa18.cpp,calls,15.9,2713,rewrites-1,95.3% of the opcodes in order; every block now has the original's opcodes and field offsets but for four that build a static's address again and one split store pair; left: the greedy register allocator (the original spills tree and hit and keeps locking) and the copied tails that follow; 207 single changes and 230 combinations ruled out; not the debug build

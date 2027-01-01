@@ -129,7 +129,7 @@ void fn_71005f5c3c(UnkSplashAttack_l5f5c3c* self) {
     u32 flags_value = g_unk_71727bebb8;
     id = reinterpret_cast<UnkSplashName_l5f5c3c*>(g_unk_71726f3010.data)->id;
     flags = flags_value;
-    UnkActor* player = static_cast<UnkActor*>(fn_7100deba8c(manager, &id, &flags));
+    UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100deba8c(manager, &id, &flags));
     if (!player)
         return;
     const f32 cos45 = 0.70710677f;

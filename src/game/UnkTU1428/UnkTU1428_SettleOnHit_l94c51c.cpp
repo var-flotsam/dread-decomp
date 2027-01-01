@@ -224,7 +224,7 @@ void fn_710094c51c(UnkMorphBall_l94c19c* ball, UnkCollisionHit_l94c19c* new_hit,
     UnkCollisionHit_l94c51c* hit = reinterpret_cast<UnkCollisionHit_l94c51c*>(new_hit);
     u32 state = self->landed ? 2 : 1;
     if (self->state != state)
-        fn_710093efdc(reinterpret_cast<UnkMorphBall_eb64*>(self), state, 0, 1);
+        fn_710093efdc(reinterpret_cast<UnkBallMode_l93efdc*>(self), state, 0, 1);
 
     UnkRoundShape_l94c51c* shape = self->vf_0x2a8()->shape;
     u32 type = shape->vf_0x18();

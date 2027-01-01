@@ -9,6 +9,9 @@ struct UnkAtkAdpcmContext_l22ec90 {
     s16 history2;  // 0x4
 };
 
+// CLEANUP(steering): empty barrier on index_in_frame: with the two below, the order of the history loads and the nibble's select.
+// CLEANUP(steering): empty barrier on coef_index: with the other two, the same order.
+// CLEANUP(steering): empty barrier on coefs: with the other two, the same order.
 void fn_710122ec90(s64 position, UnkAtkAdpcmContext_l22ec90* context, const s16* coefs, const u8* data, u64 count,
                    s16* out) {
     if (count == 0)
@@ -24,12 +27,19 @@ void fn_710122ec90(s64 position, UnkAtkAdpcmContext_l22ec90* context, const s16*
             coef_index = context->header >> 4;
             scale = context->header & 0xf;
         }
+        // barrier: with the next two, the order of the loads and the select below
+        asm("" : "+r"(index_in_frame));
+        // barrier: as above
+        asm("" : "+r"(coef_index));
+        // barrier: as above
+        asm("" : "+r"(coefs));
         const s32 pair = coef_index * 2;
+        const s64 second = pair + 1;
         const u8 byte = frame[index_in_frame / 2 + 1];
         const s32 nibble = (index_in_frame & 1) != 0 ? byte : byte >> 4;
-        const s16& coef2 = coefs[pair + 1];
-        const s16& coef1 = coefs[pair];
         const s32 residual = static_cast<s16>(nibble << 12) / 2;
+        const s16 coef1 = coefs[pair];
+        const s16 coef2 = coefs[second];
         const s32 sum =
             coef1 * context->history1 + coef2 * context->history2 + static_cast<s16>(1 << scale) * residual;
         s32 sample = ((sum >> 10) + 1) >> 1;

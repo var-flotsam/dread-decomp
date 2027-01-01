@@ -332,7 +332,7 @@ s32 fn_710028f954(UnkNoArg, UnkCollisionObject* entry, base::UnkVtableList<UnkNo
                     continue;
 
                 UnkContact2D hit = {};
-                if (!fn_710012be70(&seg, &other, reinterpret_cast<UnkContact_710012be70*>(&hit), false, 0.0f))
+                if (!fn_710012be70(&seg, &other, reinterpret_cast<UnkContact_710012be70*>(&hit), 0.0f, false))
                     continue;
                 CVector2D crossing;
                 fn_710007b430(&crossing, &hit.point);

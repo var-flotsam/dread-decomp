@@ -67,7 +67,7 @@ static inline bool IsNear(const base::math::CVector3D& a, const base::math::CVec
 
 static inline void SetMode(UnkStepBall_l946a9c* self, s32 mode) {
     if (self->mode != mode)
-        fn_710093efdc(reinterpret_cast<UnkMorphBall_eb64*>(self), mode, 0, 1);
+        fn_710093efdc(reinterpret_cast<UnkBallMode_l93efdc*>(self), mode, 0, 1);
 }
 
 void fn_7100946a9c(UnkStepBall_l946a9c* self) {

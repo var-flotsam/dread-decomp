@@ -185,7 +185,7 @@ UnkColliderResult fn_7100d644d0(UnkPolygonCollection2D* self, const UnkSegment2D
         for (u32 i = 0; !(result.bits & 2) && i < EdgeCount(*p); ++i) {
             UnkSegment2D edge = EdgeAt(*p, i);
             UnkContact_710012be70 point = {};
-            if (fn_710012be70(seg, &edge, &point, false, 0.0f)) {
+            if (fn_710012be70(seg, &edge, &point, 0.0f, false)) {
                 if (query)
                     result.bits |= query->vf_0x10(UnkPolygonHit(p, base + i, point)).bits;
                 else

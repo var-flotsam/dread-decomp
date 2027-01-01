@@ -91,6 +91,10 @@ static inline f32 SquaredLength(const CVector2D& v) {
     return v.x * v.x + v.y * v.y;
 }
 
+static inline f32 SquaredDistance(const CVector2D& a, const CVector2D& b) {
+    return (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y);
+}
+
 static inline CVector2D Normalized(CVector2D v) {
     f32 length = sqrtf(SquaredLength(v));
     if (length != 0.0f)
@@ -107,6 +111,21 @@ inline bool SamePoint_l808598(const CVector2D* a, const CVector2D* b) {
 static inline bool SamePoint(const Vector3* a, const Vector3* b) {
     return a->x - 0.001f <= b->x && a->x + 0.001f >= b->x && a->y - 0.001f <= b->y && a->y + 0.001f >= b->y &&
            a->z - 0.001f <= b->z && a->z + 0.001f >= b->z;
+}
+
+// CRntVector::PushBackCopy, with the count read again after the array when the element is built.
+static inline void Append(base::global::CRntVector<Vector3>& list, const Vector3& value) {
+    u32 n = list.count;
+    u32 old_capacity = list.capacity;
+    u32 new_capacity = old_capacity;
+    if (old_capacity <= n && list.step != 0)
+        new_capacity = (n / list.step + 1) * list.step;
+    if ((s32)n >= (s32)new_capacity)
+        for (;;) {
+        }
+    list.Reserve(new_capacity);
+    new (&list.data[list.count]) Vector3(value);
+    ++list.count;
 }
 
 // The first corner like `point`, or the end.
@@ -198,7 +217,7 @@ void fn_7100808598(UnkPlanktonFX_l808234* self, UnkPlanktonPolygons_l808598* pol
         s32 found = -1;
         s32 index = 0;
         for (u32 j = 0; j < 10; ++j, ++index) {
-            u32 overlaps = fn_710012be70(&self->emitters.At(j).segment, &seg, nullptr, true, 0.0f);
+            u32 overlaps = fn_710012be70(&self->emitters.At(j).segment, &seg, nullptr, 0.0f, true);
             if (overlaps && (SamePoint_l808598(&self->emitters.At(j).segment.start, &seg.end) ||
                              SamePoint_l808598(&self->emitters.At(j).segment.end, &seg.start)))
                 overlaps = 0;
@@ -215,14 +234,15 @@ void fn_7100808598(UnkPlanktonFX_l808234* self, UnkPlanktonPolygons_l808598* pol
             emitter = &self->emitters.At(found);
         else if (free != -1)
             emitter = &self->emitters.At(free);
-        f32 length = SquaredLength(Sub(seg.end, seg.start));
+        f32 length = SquaredDistance(seg.end, seg.start);
         CVector2D step = Scaled(Normalized(Taken(seg.end, seg.start)), 100.0f);
         CVector2D half = Normalized(Taken(seg.end, seg.start));
         half.x *= 50.0f;
         half.y *= 50.0f;
         UnkVec2Result first(reinterpret_cast<const UnkVec2Result&>(seg.start));
+        const f32 y = first.y;
         first.x = TileMiddle(first.x);
-        CVector2D next = Plus(step, reinterpret_cast<const CVector2D&>(first));
+        CVector2D next = {step.x + first.x, step.y + y};
         CVector2D ahead = CVector2D{half.x + next.x, half.y + next.y};
         for (u32 axis = 0; axis < 2; ++axis)
             (&ahead.x)[axis] -= (&seg.start.x)[axis];
@@ -278,7 +298,7 @@ void fn_7100808598(UnkPlanktonFX_l808234* self, UnkPlanktonPolygons_l808598* pol
             seg.end.x = edge->end_x;
             seg.end.y = edge->end_y;
             seg.field_0x10 = -1.0f;
-            bool hit = fn_710012be70(&self->emitters.At(i).segment, &seg, nullptr, true, 0.0f);
+            bool hit = fn_710012be70(&self->emitters.At(i).segment, &seg, nullptr, 0.0f, true);
             unused &= !hit;
             if (hit)
                 break;
@@ -304,13 +324,13 @@ void fn_7100808598(UnkPlanktonFX_l808234* self, UnkPlanktonPolygons_l808598* pol
     base::global::CRntVector<Vector3> triangles(0xf);
     base::global::CRntVector<Vector3> outline(0xf);
     UnkSegment2D first_edge = polygon_edges::EdgeAt(polygon, 0);
-    outline.PushBackCopy(Vector3(first_edge.start.x, first_edge.start.y, 0.0f));
+    Append(outline, Vector3(first_edge.start.x, first_edge.start.y, 0.0f));
     for (u32 i = 0; i < polygon_edges::EdgeCount(polygon); ++i) {
         UnkSegment2D edge = polygon_edges::EdgeAt(polygon, i);
         UnkVec2Result end(reinterpret_cast<const UnkVec2Result&>(edge.end));
         Vector3 corner(end.x, end.y, 0.0f);
         if (Find(outline, corner) == outline.end())
-            outline.PushBackCopy(corner);
+            Append(outline, corner);
     }
 
     UnkSegment2D base(UnkFlatPoint_l808598(Corner(outline, 0)),
@@ -318,19 +338,18 @@ void fn_7100808598(UnkPlanktonFX_l808234* self, UnkPlanktonPolygons_l808598* pol
     for (u32 i = 0; i < outline.count - 1; ++i) {
         UnkSegment2D ray((UnkFlatPoint_l808598(position)), UnkFlatPoint_l808598(Corner(outline, i)));
         UnkContactPoint contact = {};
-        if (fn_710012be70(&base, &ray, reinterpret_cast<UnkContact_710012be70*>(&contact), false, 1.0f)) {
+        if (fn_710012be70(&base, &ray, reinterpret_cast<UnkContact_710012be70*>(&contact), 1.0f, false)) {
             Vector3 point(contact.point.x, contact.point.y, contact.point.z);
-            triangles.PushBackCopy(point);
-            triangles.PushBackCopy(outline.data[i + 1]);
-            triangles.PushBackCopy(outline.data[i]);
+            Append(triangles, point);
+            Append(triangles, outline.data[i + 1]);
+            Append(triangles, outline.data[i]);
             UnkSegment2D next_ray((UnkFlatPoint_l808598(position)), UnkFlatPoint_l808598(Corner(outline, i + 1)));
             UnkContactPoint next_contact = {};
-            if (fn_710012be70(&base, &next_ray, reinterpret_cast<UnkContact_710012be70*>(&next_contact), false,
-                              1.0f)) {
-                triangles.PushBackCopy(
-                    Vector3(next_contact.point.x, next_contact.point.y, next_contact.point.z));
-                triangles.PushBackCopy(outline.data[i + 1]);
-                triangles.PushBackCopy(point);
+            if (fn_710012be70(&base, &next_ray, reinterpret_cast<UnkContact_710012be70*>(&next_contact), 1.0f,
+                              false)) {
+                Append(triangles, Vector3(next_contact.point.x, next_contact.point.y, next_contact.point.z));
+                Append(triangles, outline.data[i + 1]);
+                Append(triangles, point);
             }
         }
     }

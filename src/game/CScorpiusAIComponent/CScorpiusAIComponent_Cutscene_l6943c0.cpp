@@ -77,7 +77,7 @@ inline UnkScorpiusActor_l6943c0* FindLandmark_l6943c0(const char* name) {
     u32 value = g_unk_71727bebb8;
     u64 id = StringCrc64(name, __builtin_strlen(name));
     alignas(8) u32 flags = value;
-    return static_cast<UnkScorpiusActor_l6943c0*>(fn_7100deba8c(manager, &id, &flags));
+    return reinterpret_cast<UnkScorpiusActor_l6943c0*>(fn_7100deba8c(manager, &id, &flags));
 }
 
 // The id of the action that follows a cutscene.

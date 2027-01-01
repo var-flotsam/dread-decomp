@@ -250,7 +250,7 @@ static void CutInside_l293148(const UnkSegment2D& edge, UnkPolygonCollection2D* 
             if (IsNear(__builtin_fabsf(Dot(Direction_l293148(edge), Direction_l293148(other))), 1.0f))
                 continue;
             UnkContact2D contact = {};
-            if (!fn_710012be70(&edge, &other, reinterpret_cast<UnkContact_710012be70*>(&contact), false, 0.0f))
+            if (!fn_710012be70(&edge, &other, reinterpret_cast<UnkContact_710012be70*>(&contact), 0.0f, false))
                 continue;
             CVector2D snapped;
             CVector2D point;

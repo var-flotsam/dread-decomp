@@ -107,6 +107,7 @@ struct UnkGuiDispatchRoot_l1b6e0c {
 };
 static_assert(__builtin_offsetof(UnkGuiDispatchRoot_l1b6e0c, path) == 0xdc0, "UnkGuiDispatchRoot_l1b6e0c layout");
 
+// CLEANUP(steering): an empty barrier ahead of the capture loop: the loop's head (the handle test) stays at its top
 void fn_71011b6e0c(UnkGuiRoot* root, UnkGuiEvent* message) {
     auto* event = reinterpret_cast<UnkGuiDispatchEvent_l1b6e0c*>(message);
     if (!event->Target())
@@ -119,9 +120,13 @@ void fn_71011b6e0c(UnkGuiRoot* root, UnkGuiEvent* message) {
 
     event->phase = 1;
     bool stopped = event->stopped;
-    for (UnkGuiPathNode_l1b6e0c* node = path.head; !stopped && event->Target() && node; node = node->next) {
-        node->value->HandleEvent(event);
-        stopped = event->stopped;
+    if (!stopped) {
+        // barrier: the loop's handle test stays at its top
+        asm("");
+        for (UnkGuiPathNode_l1b6e0c* node = path.head; !stopped && event->Target() && node; node = node->next) {
+            node->value->HandleEvent(event);
+            stopped = event->stopped;
+        }
     }
 
     if (event->Target() && !stopped) {

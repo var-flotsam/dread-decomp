@@ -16,7 +16,7 @@ void fn_710112c4d8(CSpawnPointComponent* self, UnkSpawnKey_ovb0171** key) {
     u32 flags_value = g_unk_71727bebb8;  // read before the id, stored after it
     u64 id = (*key)->id;
     alignas(8) u32 flags = flags_value;
-    UnkWeakTarget* target = static_cast<UnkWeakTarget*>(fn_7100deba8c(manager, &id, &flags));
+    UnkWeakTarget* target = reinterpret_cast<UnkWeakTarget*>(fn_7100deba8c(manager, &id, &flags));
     if (target)
         AssignRef(&self->field_0x380, GetWeakHandle(target));
     else

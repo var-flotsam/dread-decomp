@@ -5,6 +5,7 @@
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "types.h"
 
+struct UnkBallMode_l93efdc;
 struct UnkBallStep_l942550;
 struct UnkEdgeHit_l943f3c;
 struct UnkEdgeMovement_l943f3c;
@@ -19,7 +20,7 @@ void fn_710094f8f0(UnkEnergyWaveCompB_b49* comp, UnkEnergyWaveObject_b49* object
 void* fn_710094c9ac(UnkEventOwner_m_ovb0137* owner);
 void fn_710094b508(void* object);
 void fn_710093ed64(UnkMorphBall_eb64* self);
-void fn_710093efdc(UnkMorphBall_eb64* self, u32 a, u32 b, u32 c);
+void fn_710093efdc(UnkBallMode_l93efdc* self, u32 a, u32 b, u32 c);
 void fn_710093fab8(UnkMorphBall_l93f98c* self, f32 dt, bool rolling);
 bool fn_71009438e8(UnkMorphBallDamp* self);  // whether the ball can turn
 void fn_7100942550(UnkBallStep_l942550* self, f32 dt);

@@ -194,7 +194,7 @@ address,size,name,name_source,subsystem,status
 0x71008080b0,388,CHecathonPlanktonFXComponent::refl_InitClass,reflection,game/components,O
 0x7100808234,832,fn_7100808234,unknown,game/components?,O
 0x7100808574,36,fn_7100808574,unknown,game/components?,O
-0x7100808598,11976,fn_7100808598,unknown,game/components?,U
+0x7100808598,11976,fn_7100808598,unknown,game/components?,O
 0x710080b460,4468,fn_710080b460,unknown,game/components?,O
 0x710080c5d4,880,fn_710080c5d4,unknown,game/components?,O
 0x710080c944,120,fn_710080c944,unknown,game/components?,O

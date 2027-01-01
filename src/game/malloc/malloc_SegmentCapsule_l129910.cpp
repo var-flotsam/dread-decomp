@@ -103,7 +103,7 @@ static inline bool CrossesCircle(const UnkSegment2D* segment, const UnkCircle2D&
 }
 
 static inline bool CrossesSide(const UnkSegment2D* segment, const UnkSegment2D& side, UnkCapsuleContact* out) {
-    return fn_710012be70(segment, &side, reinterpret_cast<UnkContact_710012be70*>(out), false, 0.0f);
+    return fn_710012be70(segment, &side, reinterpret_cast<UnkContact_710012be70*>(out), 0.0f, false);
 }
 
 // CLEANUP(steering): noescape: the original's unit defines fn_71001271d0 and sees that it keeps no pointer to the list.

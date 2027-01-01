@@ -1,2 +1,0 @@
-address,size,file,difference,similarity,differing_instructions,from,note
-0x7100ca0ef4,652,drafts/game/CBreakableTileGroup/CBreakableTileGroup_Build_lca0ef4.cpp,registers or order,82.2,29,close-2,at the first delete[] the lower corner's x lives on in the original; the rest is order

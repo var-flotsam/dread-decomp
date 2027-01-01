@@ -220,7 +220,8 @@ void fn_71002028c4(UnkRectOwner_ovb0061* self, UnkRectValue_ovb0061* out, u32 i)
 void fn_71001fd700(void* item);
 void fn_71001ee6f8(void* view);
 void fn_71001eefb4(void* view);
-void fn_71001ef9a4(void* view, bool);
+struct UnkUnit271Object;
+void fn_71001ef9a4(UnkUnit271Object* self, bool flag);
 void fn_71001ee784(void* view);
 
 // The visitor handed to the view's root (vtable 0x7101a1f500).
@@ -240,7 +241,7 @@ void fn_710020002c(UnkRectOwner_ovb0061* self, UnkRectView_ovb0061** view) {
     if (self->context == *view)
         self->context = nullptr;
     (*view)->field_0x28 = nullptr;
-    fn_71001ef9a4(*view, 0);
+    fn_71001ef9a4(reinterpret_cast<UnkUnit271Object*>(*view), 0);
     UnkRectViewVisitor_ovb0061 visitor;
     visitor.vtable = g_unk_7101a1f500 + 2;
     (*view)->root->vf_0x78(&visitor);

@@ -43,7 +43,7 @@ static inline CVector2D UnkCopy(const CVector2D& v) {
 }
 
 bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_710012be70* out,
-                   bool collinear, f32 tolerance) {
+                   f32 tolerance, bool collinear) {
     const CVector2D s = UnkCopy(a->start);
     const CVector2D origin = {0.0f, 0.0f};
     const CVector2D da = a->end - s;

@@ -193,6 +193,7 @@ inline f32 Lerp_710073d9c0(f32 a, f32 b, f32 t) {
 // Moves a member along its way; `advance` takes the key on to the node after it, and tells whether there is one.
 template <class Advance>
 static inline void Move_710073d9c0(UnkFlocking_l73d9c0* self, UnkMember_l73d9c0* member, Advance advance) {
+    f32 distance;
     UnkVec3Result pos = fn_7100745e24(reinterpret_cast<UnkParent_71007455dc*>(member));
     UnkNodeKey_l73d9c0 next = member->next_node;
     UnkNode_l73d9c0* node = self->Node(&next);
@@ -201,8 +202,10 @@ static inline void Move_710073d9c0(UnkFlocking_l73d9c0* self, UnkMember_l73d9c0*
     Vector3 goal = *node->Pos();
     const CVector3D side = member->side;
     Vector3 before(side.y, -side.x, 0.0f);
-    Vector3 heading(goal.x - pos.x, goal.y - pos.y, goal.z - pos.z);
-    f32 distance = Length_710073d9c0(heading);
+    const f32 gx = goal.x;
+    const f32 gy = goal.y;
+    Vector3 heading(gx - pos.x, gy - pos.y, goal.z - pos.z);
+    distance = Length_710073d9c0(heading);
     bool reached;
     if (IsNearZero_710073d9c0(distance)) {
         reached = true;
@@ -297,7 +300,7 @@ static inline void Move_710073d9c0(UnkFlocking_l73d9c0* self, UnkMember_l73d9c0*
 }
 
 // The step from a node of a ring to its neighbour.
-inline s32 RingStep_710073d9c0(const UnkNodeKey_l73d9c0& from, const UnkNodeKey_l73d9c0& to) {
+inline s32 RingStep_710073d9c0(UnkNodeKey_l73d9c0 from, const UnkNodeKey_l73d9c0& to) {
     const u32 a = from.index;
     const u32 b = to.index;
     if (b != 1 && a == 0)
@@ -348,9 +351,9 @@ static inline void MoveLeader_710073d9c0(UnkFlocking_l73d9c0* self, UnkMember_l7
                     next.index += step;
                 }
             } else if (to.index == self->path_count - 1) {
+                next.group = self->path_end.group;
                 next.index = self->path_end.index;
                 Erase_710073d9c0(self->leaders, self->leaders.data + place);
-                next.group = self->path_end.group;
                 left = true;
             } else {
                 ++next.index;
@@ -379,6 +382,7 @@ static inline void MoveOther_710073d9c0(UnkFlocking_l73d9c0* self, UnkMember_l73
     });
 }
 
+// CLEANUP(steering): barrier: after the rank step, keeps the two stores of the heading in a leader's move a pair.
 void fn_710073d9c0(UnkFlocking_l73d9c0* self, f32 dt) {
     self->leader_timer -= dt;
     if (self->leader_timer < 0.0f && self->leaders.count == 0)
@@ -399,6 +403,8 @@ void fn_710073d9c0(UnkFlocking_l73d9c0* self, f32 dt) {
             bool left = false;
             MoveLeader_710073d9c0(self, member, left);
             rank += !left;
+            // barrier: the two stores of the heading in a leader's move stay a pair
+            __asm__ volatile("");
             leader = self->leaders.count > rank ? (*fn_710073ec80(&self->leaders, rank))->index : -1;
         } else {
             MoveOther_710073d9c0(self, member);

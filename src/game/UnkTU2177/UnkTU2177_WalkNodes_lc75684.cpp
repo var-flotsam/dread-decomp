@@ -32,7 +32,7 @@ void fn_7100c75684(UnkNodeSearch_lc75684* self, UnkNode_lc75684* nearest, UnkNod
     UnkNode_lc75684 farthest = *node;
     UnkContact_710012be70 contact = {};
     UnkSegment2D way(self->origin, node->pos);
-    bool hit = fn_710012be70(&way, edge, &contact, false, 1.0f);
+    bool hit = fn_710012be70(&way, edge, &contact, 1.0f, false);
     f32 current = distance;
     while (limit >= current) {
         if (!IsNear_lc75684(node->layer, layer, 0.001f))
@@ -52,7 +52,7 @@ void fn_7100c75684(UnkNodeSearch_lc75684* self, UnkNode_lc75684* nearest, UnkNod
             UnkSegment2D next(self->origin, node->pos);
             fn_7100125b44(&way, &next);
         }
-        hit = fn_710012be70(&way, edge, &contact, false, 1.0f);
+        hit = fn_710012be70(&way, edge, &contact, 1.0f, false);
         current = DistSq_lc75684(node->pos, self->origin);
     }
 

@@ -34,10 +34,10 @@ A switch's value lookup table (the constants a switch whose cases each yield one
 `.rodata` under the project's flags) is checked on the owner's three conditions of 2026-12-08 (value_table,
 compare_value_table, kind `valuetable`): it is the compiler's private table for the function (no symbol, no
 relocation of its own, no other section of our object points into it, and the dispatch that reads it is
-decoded: a compare and an out-of-range branch, then an indexed load from the adrp + add's register), the
-original's bytes at the address its instructions encode, in its read-only data, equal ours over every entry
-the compare allows, and nothing else of the original forms or holds an address in it (Original.reaches_into:
-every `adrp` to its page followed through its function, every `adr`, literal load and relocated data cell).
+decoded: a compare and an out-of-range branch, in a switch with holes a test of its cases' mask too, then an
+indexed load from the adrp + add's register), the original's bytes at the address its instructions encode, in its
+read-only data, equal ours over every entry the compare allows, and nothing else of the original forms or holds an
+address in it (Original.reaches_into: every `adrp` to its page followed through its function, every `adr`, literal load and relocated data cell).
 A table another part of the original reaches stays unchecked, as before, with why in RelocReport.notes (printed
 by -v and on check.py's UNCHECKED line); a different place or different bytes are a mismatch.
 Conditional branches, other section-relative references (a table whose dispatch is not decoded, wide
@@ -1061,13 +1061,16 @@ class JumpTable:
     """A switch's jump table as the dispatch after its adrp + add decodes it (jump_table): `data` is our table's
     bytes (ObjData.data: up to the next table or the end of the section), `width` the entry size the load reads,
     `anchor` the function offset of the `adr` the entries count from, `extend` the add's extend option (0-7, the
-    AArch64 encoding) applied before the entry is scaled by 4, and `bound` the entry count the compare before
-    the dispatch allows (None when it was not found)."""
+    AArch64 encoding) applied before the entry is scaled by 4, `bound` the entry count the compare before
+    the dispatch allows (None when it was not found), `compare` the function offset of that compare, and `jump`
+    the offset of the `br`."""
     data: bytes
     width: int
     anchor: int
     extend: int
     bound: int | None
+    compare: int | None = None
+    jump: int | None = None
 
     def entries(self) -> list[int]:
         """The table's entries as the dispatch reads them (every whole entry in `data`)."""
@@ -1165,16 +1168,17 @@ def jump_table(res: FunctionResult, code: bytes, page_off: int, lo_off: int, sca
             # The compare guards the index the load reads only if nothing between the adrp and the load sets it.
             between = [at(p) for p in range(page_off + 4, load[3], 4)]
             bound = None if any(b & 31 == load[2] for b in between) else _bound(code, page_off, load[2])
-            return JumpTable(ours.data, load[1], anchor[1], total[1], bound)
+            return JumpTable(ours.data, load[1], anchor[1], total[1], *(bound or (None, None)), jump=o)
         if w & _BRANCH_CLASS[0] == _BRANCH_CLASS[1] or _fields(w) & live():
             return None
     return None
 
 
-def _bound(code: bytes, page_off: int, index: int, scan: int = 8) -> int | None:
-    """The entry count the compare guarding a dispatch allows: `cmp wI, #n` then `b.hi` (n + 1 entries) or `b.hs`
-    (n) within `scan` instructions before the table's adrp, with nothing between them naming the index register
-    in its destination field. None when there is no such compare (the count is then the table's length)."""
+def _bound(code: bytes, page_off: int, index: int, scan: int = 8) -> tuple[int, int] | None:
+    """(the entry count the compare guarding a dispatch allows, that compare's offset): `cmp wI, #n` then `b.hi`
+    (n + 1 entries) or `b.hs` (n) within `scan` instructions before the table's adrp, with nothing between them naming
+    the index register in its destination field. None when there is no such compare (the count is then the table's
+    length)."""
     cond = None
     for o in range(page_off - 4, max(-4, page_off - 4 - 4 * scan), -4):
         w = struct.unpack_from("<I", code, o)[0]
@@ -1185,7 +1189,7 @@ def _bound(code: bytes, page_off: int, index: int, scan: int = 8) -> int | None:
             n = (w >> 10) & 0xFFF
             if w & 0x400000:
                 n <<= 12
-            return n + 1 if cond == 8 else n
+            return (n + 1 if cond == 8 else n), o
         if w == 0x2A0003E0 | index << 16 | index:   # mov wI, wI: zero-extends the compared value, keeps it
             continue
         if w & 31 == index or w & _BRANCH_CLASS[0] == _BRANCH_CLASS[1]:
@@ -1221,6 +1225,28 @@ def compare_jump_table(table: JumpTable, res: FunctionResult, original: Original
     if outside:
         return fail(f"entry {outside[0]} leads outside the function")
     return None
+
+
+def switch_jumps(res: FunctionResult, code: bytes, original: Original, pairs: dict[int, int]) -> dict[int, list[int]]:
+    """{the `br`'s offset: the offsets it may go to} of each switch of the function whose jump table says so. `pairs`
+    are its page loads and their low halves, `code` is the original's. The table must be one compare_jump_table finds
+    equal to the original's, the dispatch must be entered by its compare alone (the compare found, only loads and
+    stores, which leave the flags, between it and its `b.hi` or `b.hs`, and no branch or switch of the function landing
+    after the compare up to the `br`), and the offsets are every entry's. A `br` without all that is not listed: its
+    targets stay unknown."""
+    found: dict[int, tuple[JumpTable, list[int]]] = {}
+    for page_off, lo_off in pairs.items():
+        r = res.relocs[page_off]
+        table = jump_table(res, code, page_off, lo_off) if r.section and r.data is None else None
+        if table is None or table.compare is None or compare_jump_table(table, res, original, page_off, lo_off):
+            continue
+        after = (struct.unpack_from("<I", code, o)[0] for o in range(table.compare + 4, table.jump, 4))
+        if next((w for w in after if w & 0x0A000000 != 0x08000000), 0) & 0xFF00001F in (0x54000008, 0x54000002):
+            found[table.jump] = table, sorted({table.target(e) for e in table.entries()})
+    lands = {_direct_target(w, 4 * i) for i, (w,) in enumerate(struct.iter_unpack("<I", code[:len(code) // 4 * 4]))}
+    lands.update(t for _table, targets in found.values() for t in targets)
+    return {jump: targets for jump, (table, targets) in found.items()
+            if not any(t in lands for t in range(table.compare + 4, jump + 4, 4))}
 
 
 # ---- a switch's value lookup table (issue #1172; owner, 2026-12-08, class iv) ------------------------------------
@@ -1343,13 +1369,46 @@ class ValueTable:
     load: int
 
 
-def value_table(res: FunctionResult, code: bytes, page_off: int, lo_off: int, span: int = 12) -> ValueTable | None:
+def value_table(res: FunctionResult, code: bytes, page_off: int, lo_off: int, span: int = 12,
+                jumps: dict[int, list[int]] | None = None) -> ValueTable | None:
     """value_table_why's table, or None when it gives a reason instead."""
-    table = value_table_why(res, code, page_off, lo_off, span)
+    table = value_table_why(res, code, page_off, lo_off, span, jumps)
     return table if isinstance(table, ValueTable) else None
 
 
-def value_table_why(res: FunctionResult, code: bytes, page_off: int, lo_off: int, span: int = 12) -> ValueTable | str:
+def _hole_mask(words: tuple[int, ...], page: int, load: int, into: dict[int, list[int]]) -> tuple[int, int, int] | None:
+    """(the load's block's first instruction, the `tbnz` that leads there, the mask) when a switch with holes reads the
+    table at instruction `load` from a block of its own, which holds the adrp at `page`; else None. All of these are
+    instruction numbers; `into` lists what may jump to each one. The dispatch is
+
+        movz wM, #mask          (bit i set when the switch has a case for entry i)
+        lsr  wS, wM, wI         (I the load's index)
+        tbnz wS, #0, <block>
+
+    and nothing else may lead to the block: no other branch or switch lands on its first instruction, and the
+    instruction before it does not run on into it (a `b`, a `ret` or a `br`)."""
+    if any(_is_branch(w) for w in words[page:load]):
+        return None
+    head = page
+    while head not in into:
+        if head == 0 or _is_branch(words[head - 1]):
+            return None
+        head -= 1
+    if head == 0 or len(into[head]) != 1 or not (
+            words[head - 1] & 0xFC000000 == 0x14000000 or words[head - 1] & 0xFFFFFC1F in (0xD65F0000, 0xD61F0000)):
+        return None
+    test = into[head][0]
+    if test < 2 or words[test] & 0xFFF80000 != 0x37000000:                       # tbnz wS, #0
+        return None
+    mask, shift, index = words[test - 2], words[test - 1], (words[load] >> 16) & 31
+    if mask & 0xFFE00000 != 0x52800000 or shift & 0xFFE0FC00 != 0x1AC02400 or shift & 31 != words[test] & 31 \
+            or (shift >> 5) & 31 != mask & 31 or (shift >> 16) & 31 != index or mask & 31 in (index, 31):
+        return None
+    return head, test, (mask >> 5) & 0xFFFF
+
+
+def value_table_why(res: FunctionResult, code: bytes, page_off: int, lo_off: int, span: int = 12,
+                    jumps: dict[int, list[int]] | None = None) -> ValueTable | str:
     """The switch value lookup table that the adrp at `page_off` and the add at `lo_off` address, or, when the
     reference is not one this decodes, why not, in words (check_relocs keeps it for `asmdiff.py -v` and check.py's
     UNCHECKED line). `code` is the original's (check_relocs runs on functions whose bytes match).
@@ -1358,7 +1417,8 @@ def value_table_why(res: FunctionResult, code: bytes, page_off: int, lo_off: int
     symbol of the object covers it: a table the compiler made, with no source name), the range carry no relocation
     of its own (values, not addresses) and be pointed into by this function's section alone (ObjData.users), and
     the code must read it as one dispatch, in straight-line code with no instruction inside it a branch of the
-    function lands on (and no indirect jump in the function, whose targets the code does not say):
+    function lands on (and no indirect jump in the function whose targets the code does not say: `jumps` are the ones
+    it does say, switch_jumps):
 
         cmp  wI|xI, #k          (subs to the zero register)
         b.hi <out>  | b.hs     (taken when the index is out of range: k + 1 entries, or k)
@@ -1369,7 +1429,11 @@ def value_table_why(res: FunctionResult, code: bytes, page_off: int, lo_off: int
 
     where xT is the add's result from the adrp's page. A 64-bit index (lsl, sxtx) must be bounded in all 64 bits:
     a 64-bit compare, a 32-bit write of the index just before a 32-bit compare, or an `and` that clears the upper
-    half. Our table must hold the `count` entries the compare allows."""
+    half. Our table must hold the `count` entries the compare allows.
+
+    A switch with holes tests a mask of its cases after the compare and reads the table in a block only that test leads
+    to (_hole_mask). The dispatch is then the code up to the test and that block, read as one line; the mask may have
+    a bit for the entries the compare allows only. Every entry is compared, a hole's too."""
     if not res.section.startswith(".text.") or not res.bytes_match:
         return "not in a function section of its own, or its bytes differ"
     page, lo = res.relocs[page_off], res.relocs[lo_off]
@@ -1386,8 +1450,11 @@ def value_table_why(res: FunctionResult, code: bytes, page_off: int, lo_off: int
     if ours.users != 1:
         return f"{ours.users} sections of our object point into the table (a private table has one: the function's)"
 
+    words = struct.unpack(f"<{len(code) // 4}I", code[:len(code) // 4 * 4])
+    line = words
+
     def at(o: int) -> int:
-        return struct.unpack_from("<I", code, o)[0]
+        return line[o // 4]
     adrp, add = at(page_off), at(lo_off)
     if adrp & 0x9F000000 != 0x90000000 or add & 0xFFC00000 != 0x91000000 or (add >> 5) & 31 != adrp & 31:
         return "the pair is not an adrp and an add of its page"
@@ -1413,6 +1480,20 @@ def value_table_why(res: FunctionResult, code: bytes, page_off: int, lo_off: int
     if option not in (2, 3, 6, 7) or (width > 1 and not scaled) or index in (31, table_reg):
         return "the load's index is not scaled to the entry, or is the table register"
 
+    into: dict[int, list[int]] = {}   # instruction -> what may jump to it
+    unknown = False                   # an indirect jump whose targets the code does not say
+    for i, v in enumerate(words):
+        targets = (jumps or {}).get(4 * i) if _indirect_jump(v) else [_direct_target(v, 4 * i)]
+        unknown = unknown or targets is None
+        for t in targets or ():
+            if t is not None:
+                into.setdefault(t // 4, []).append(i)
+    real_load, hole = load_off, None if unknown else _hole_mask(words, page_off // 4, load_off // 4, into)
+    if hole is not None:              # one line: the code before the test, then the block
+        head, test, mask = hole
+        line = words[:test] + words[head:load_off // 4 + 1]
+        page_off, lo_off, load_off = (o + 4 * (test - head) for o in (page_off, lo_off, load_off))
+
     # The compare: the nearest `b.hi`/`b.hs` before the load, directly after a compare of the index.
     first = max(0, load_off - 4 * span)
     cond_off = next((o for o in range(load_off - 4, first - 4, -4) if _is_branch(at(o))), None)
@@ -1429,6 +1510,8 @@ def value_table_why(res: FunctionResult, code: bytes, page_off: int, lo_off: int
     if count < 1 or count * width > len(ours.data):
         return (f"the compare lets the load read {count} entries of {width} bytes, more than our table's "
                 f"{len(ours.data)} bytes")
+    if hole is not None and mask >> count:
+        return "the mask of the switch's cases has a bit past the entries the compare allows"
     # How far the index is bounded: its low 32 bits by any compare; all 64 by a 64-bit one, or by a 32-bit write of
     # the index directly before a 32-bit one (data processing with sf = 0 clears the upper half).
     full = bool(cmp >> 31)
@@ -1473,17 +1556,14 @@ def value_table_why(res: FunctionResult, code: bytes, page_off: int, lo_off: int
                         "sign extension")
     if option in (3, 7) and not full:
         return "a 64-bit index whose upper half nothing bounds"
-    landing = set()
-    for o in range(0, len(code) - 3, 4):
-        v = at(o)
-        if _indirect_jump(v):
-            return "the function has an indirect jump (targets the code does not say)"
-        t = _direct_target(v, o)
-        if t is not None:
-            landing.add(t)
-    if any(start < t <= load_off for t in landing):
+    if unknown:
+        return "the function has an indirect jump (targets the code does not say)"
+    inside = range(start // 4 + 1, load_off // 4 + 1)
+    if hole is not None:              # the test itself lands on the block's first instruction, and nothing else
+        inside = [*range(start // 4 + 1, test + 1), *range(head + 1, real_load // 4 + 1)]
+    if any(i in into for i in inside):
         return "a branch of the function lands between the compare and the load"
-    return ValueTable(ours.data[:count * width], width, count, load_off)
+    return ValueTable(ours.data[:count * width], width, count, real_load)
 
 
 def compare_value_table(table: ValueTable, res: FunctionResult, original: Original, page_off: int,
@@ -1753,6 +1833,13 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
                         paired.update((off, off2))
                         break
     rep.pairs = dict(partner)
+    jumps: dict[int, list[int]] | None = None   # switch_jumps(), once something needs it
+
+    def switches() -> dict[int, list[int]]:
+        nonlocal jumps
+        if jumps is None:
+            jumps = switch_jumps(res, orig, original, partner)
+        return jumps
 
     def record(kind: str, r: ObjReloc, off: int, expected: int | None, actual: int | None,
                name: str | None = None, ok: bool | None = None) -> None:
@@ -1809,7 +1896,7 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
                 else:
                     rep.mismatches.append(mismatch)
                 continue
-            values = value_table_why(res, orig, off, partner[off])
+            values = value_table_why(res, orig, off, partner[off], jumps=switches())
             if isinstance(values, ValueTable):
                 verdict = compare_value_table(values, res, original, off, partner[off])
                 if verdict is None:
@@ -1900,7 +1987,7 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
         elif expected is None:
             where = address_of(off) if r.type in ADRP_TYPES and off in partner else None
             if local_static(r) and r.type in LO12_SCALE:   # a later low half on the page load of a static
-                known = known or shared_page.at(orig, res.address, res.relocs)
+                known = known or shared_page.at(orig, res.address, res.relocs, switches())
                 page = shared_page.page_load(known, orig, res.relocs, off)
                 where = None if page is None else page + lo12_field(insn(off), r.type)
             unresolved(off, r, "address", where)
@@ -1934,7 +2021,7 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
             if inline_statics.is_guard(sym)}
     bare = {sym: at for sym, at in bare.items() if at is not None and sym not in named}
     if bare:
-        known = known or shared_page.at(orig, res.address, res.relocs)
+        known = known or shared_page.at(orig, res.address, res.relocs, switches())
         for off, sym, addend, where in shared_page.formed(known, res.relocs):
             section, start, _size = places.get(sym, (None, 0, 0))
             for static, (section2, start2, size2) in bare.items():

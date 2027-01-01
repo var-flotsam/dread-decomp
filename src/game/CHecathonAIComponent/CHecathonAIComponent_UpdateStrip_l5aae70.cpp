@@ -41,10 +41,9 @@ void fn_7100c66c60(const Vector3* center, const Vector3* axisA, const Vector3* a
                    f32 startAngle, f32 step, f32 radius, f32 offset, UnkTileOutlines* out,
                    u32 count);
 // Shows the strip along the outlines.
-struct UnkHecathonFX_l5aa4b4;
-struct UnkHecathonOutlines_l5aa4b4;
-void fn_7100808598(UnkHecathonFX_l5aa4b4* fx, const UnkHecathonOutlines_l5aa4b4* shape, const Vector3* from, bool flag,
-                   f32 value);
+struct UnkPlanktonPolygons_l808598;
+void fn_7100808598(UnkPlanktonFX_l808234* self, UnkPlanktonPolygons_l808598* polygons,
+                   const base::math::CVector3D* position, bool instant, f32 t);
 void fn_710080b460(UnkPlanktonFX_l808234* self, f32 size);
 
 static inline Vector3 operator-(const Vector3& v) {
@@ -57,8 +56,8 @@ static inline Vector3 PositionOf(const UnkActor* actor) {
 
 static inline void Show(UnkPlanktonFX_l808234* plankton, f32 strength, UnkTileOutlines* outlines,
                         Vector3 position, bool fading) {
-    fn_7100808598(reinterpret_cast<UnkHecathonFX_l5aa4b4*>(plankton),
-                  reinterpret_cast<const UnkHecathonOutlines_l5aa4b4*>(outlines), &position, fading, strength);
+    fn_7100808598(plankton, reinterpret_cast<UnkPlanktonPolygons_l808598*>(outlines),
+                  reinterpret_cast<const base::math::CVector3D*>(&position), fading, strength);
 }
 
 // Where the strip hangs: 200 above the actor.
