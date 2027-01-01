@@ -1,5 +1,5 @@
-// After fn_7101111dc8, message +0x20 set for Iceflea (definition +0x620) in AI state 0 sets state 3
-// and clears the timer. The collision, blackboard, motor, animation and timeline steps require owner +0x1d0.
+// Sub-area change path after fn_7101111dc8: with message +0x20 set, cancel preparation for Iceflea
+// in state 0. With enemy life present, try to clear bIsDying and request maximum life (+0x50) via +0x168.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

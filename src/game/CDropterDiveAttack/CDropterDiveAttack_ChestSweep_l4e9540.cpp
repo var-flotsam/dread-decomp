@@ -1,5 +1,5 @@
-// Sweeps along the flat direction to the rounded actor or chest position, using the 3D distance plus 50.
-// The hit collider must list the group returned by fn_71010d7a6c.
+// Sweep a radius-40 circle from the owner along the flat direction to the rounded actor or chest
+// position, using the 3D distance plus 50. The hit collider must list the group from fn_71010d7a6c.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 

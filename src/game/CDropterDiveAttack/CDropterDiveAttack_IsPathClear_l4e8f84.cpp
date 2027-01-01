@@ -1,5 +1,6 @@
-// The back sweep must miss. The forward sweep towards the rounded actor or chest position must hit
-// a collider whose groups include the result of fn_71010d7a6c.
+// Start a radius-40 circle just ahead of the owner and sweep back. Any hit blocks the dive.
+// From the owner sweep forward by the rounded target distance plus 50 along that direction.
+// The hit collider must list the group returned by fn_71010d7a6c.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 
