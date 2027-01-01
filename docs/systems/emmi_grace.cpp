@@ -1,6 +1,7 @@
 // Counter arithmetic in CEmmyGrabSamusAttack, with supplied draws and remaining seconds.
 // Start_l506370, Step_l50b19c and src/game_s2/fn_7100552d94.cpp, fn_7100552e3c.cpp.
 // Assume valid configuration, camera gate passed, T and life lock clear.
+#include <cmath>
 #include <cstdio>
 
 static bool passes(unsigned draw, float percent) {
@@ -14,6 +15,15 @@ static int early(int state, float left, bool rolled) {
     if (state == 6 || state == 8 || state == 9)
         return rolled && left <= 0.05f ? 13 : 11;
     return 0; // Outside this example.
+}
+
+// One ordinary 4 -> 5 tick with placement, no pause, no messages, no press and a repeat available.
+// Tick_l509960, Update_l50c698, Grab_ovb0014 and fn_710050ca38 in UnkStateMachineSetA3_b61.
+// Use the default first timer. The repeat takes the same scaled step, even on an exact boundary.
+static float firstWindowLeft(float prep, float step) {
+    if (prep - step > 0.0f)
+        return 0.0f; // No window yet.
+    return 0.1f - step;
 }
 
 int main() {
@@ -34,4 +44,10 @@ int main() {
         if (early(state, .05f, true) != 13 || early(state, .051f, true) != 11 || early(state, .05f, false) != 11)
             return 1;
     std::puts("early press boundaries passed");
+    const float step = .02f;
+    if (firstWindowLeft(.03f, step) != 0 ||
+        std::fabs(firstWindowLeft(.02f, step) - .08f) > 1e-6f ||
+        std::fabs(firstWindowLeft(.01f, step) - .08f) > 1e-6f)
+        return 1;
+    std::printf("state 5 after a %.2f s step: %.2f s left\n", step, firstWindowLeft(.01f, step));
 }
