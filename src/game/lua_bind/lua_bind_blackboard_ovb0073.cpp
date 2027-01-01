@@ -27,12 +27,12 @@ class UnkKeyedSlots_b48a3;
 void fn_7101048280(UnkKeyedSlots_b48a3* self, const u64* key);
 void fn_7101048940(void* groups, const CStrId& key);
 
-// The game manager's group table, after its blackboard.
+// The save data board at manager +0xbf8 owns the groups.
 static inline void* Groups_ovb0073(UnkGameManager* manager) {
     return manager->field_0xbf8;
 }
 
-// Removes the group named by the argument.
+// Selects the named group as the save board's fallback, creating it if needed.
 namespace lua_bind {
 int SetDefaultPackage(lua_State* L) {
     UnkGameManager* manager = g_unk_7101d47310;

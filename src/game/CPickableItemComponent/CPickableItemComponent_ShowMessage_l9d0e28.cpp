@@ -1,8 +1,6 @@
-// CPickableItemComponent's unit: the pickup message. Nothing happens for an item with no message. A tank (its
-// kind at +0x170 contains "tank") whose item the player already has, by the id its name gives without "_MAX"
-// and "_CURRENT" (else its own ids at +0x98 or +0xa0), shows the item's other message (+0x88); a life shard
-// adds one to the player's shards and shows the message for the shard count. The component's slot 0x1a8 is
-// told whether it was new and the message is shown.
+// CPickableItemComponent's unit. An empty base caption skips the message. In the inventory tank check,
+// a nonempty id that fails the positive amount test selects the unknown caption (+0x88). The shard
+// branch can replace the caption again and increments ITEM_TOTAL_LIFE_SHARDS with inventory present.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"

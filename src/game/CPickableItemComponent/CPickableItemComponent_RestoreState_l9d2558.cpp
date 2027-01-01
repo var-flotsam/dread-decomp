@@ -1,5 +1,5 @@
 // CPickableItemComponent unit (tools/tu_map.py unit 1493): fn_71009d2558 restores the pickable's state from a
-// blackboard (its "PickedUp" flags, the tank counter) and then hides it, or hooks it to the breakable
+// blackboard ("PickedUp", "Unveiled" and the tank maximum) and then hides it, or hooks it to the breakable
 // vignettes that cover it.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
@@ -189,7 +189,7 @@ static inline void ReadFlag_71009d2558(UnkPickable_l9d2558* self, CBlackboard* b
         fn_710006d11c(section, &values[index].id, out);
 }
 
-// Stores false under "PickedUp" when the section holds no value for it yet.
+// Stores false under "Unveiled" when the section holds no value for it yet.
 static inline void StoreNotPicked_71009d2558(UnkPickable_l9d2558* self, CBlackboard* blackboard,
                                                const CStrId& section_id) {
     u64 index = self->IndexOf(g_unk_717273fe08);
@@ -218,7 +218,7 @@ void fn_71009d2558(UnkPickableSpringBall_ov110* pickable, CBlackboard* blackboar
     ReadFlag_71009d2558(self, blackboard, section_id, g_unk_717273fe08, &self->picked);
     const CGameBBPropID& tank = Qid_71009d2558(g_unk_71727590f8);
     if (self->item.data == tank.id.data) {
-        // Counts one more tank picked up in the game's own blackboard.
+        // Adds one to NumTanksPickedUpMax in the current blackboard, even before testing PickedUp.
         UnkGameManager* manager = g_unk_7101d47310;
         s32 count = 0;
         CBlackboard* game_blackboard = &manager->field_0x968;

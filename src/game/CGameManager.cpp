@@ -799,7 +799,7 @@ static inline bool Equal(const CRntString* a, const CRntString* b) {
     return fn_710007f120(reinterpret_cast<const UnkCompared_0x30*>(a), reinterpret_cast<const UnkCompared_0x30*>(b));
 }
 
-// The game manager's members the load reads (game/UnkGameManager.h leaves them as padding).
+// The game manager's members the profile save reads (game/UnkGameManager.h leaves them as padding).
 struct UnkGameManagerLoad {
     u8 pad_0x0[0x478];
     UnkNamedObjectNode* field_0x478;
@@ -824,9 +824,9 @@ static_assert(__builtin_offsetof(UnkGameManagerLoad, field_0x7f0) == 0x7f0, "Unk
 static_assert(__builtin_offsetof(UnkGameManagerLoad, field_0xbf8) == 0xbf8, "UnkGameManagerLoad placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManagerLoad, field_0x2948) == 0x2948, "UnkGameManagerLoad placeholder layout");
 
-// Starts loading the scenario named at +0x7f0 (mode 2 first resets an int GAME_PROGRESS-style
-// property, runs the step callbacks and the blackboard's "profilesave" pass); without a name the
-// callback is told 5 and 0x7fffffff is returned.
+// Requests a profile save (kind 4) for the id at +0x7f0. Modes 1 and 2 include the game board after
+// the profile. Mode 2 also prepares the boards below. With no id, report 5 if a callback was supplied
+// and return 0x7fffffff.
 s32 fn_7100df99f8(UnkGameManager* self, u32 mode, const UnkProfileOpCallback* callback, bool flag) {
     auto* load = reinterpret_cast<UnkGameManagerLoad*>(self);
     fn_7101203768(Singleton<UnkUserDataOwner, 0x2b8, fn_710120320c>(g_unk_7101d47308));
