@@ -217,8 +217,8 @@ bool fn_71003b514c(UnkAutclastBody_ovb0088* body, const CVector2D* from, const C
                     u32 flags = fn_7100413fd0(reinterpret_cast<UnkSource_7100286798*>(ai));
                     bool found = false;
                     f32 climb_left = tunable.fMaxPropagationHeight;
-                    u8 next_side;
-                    u16 next_cell;
+                    u8 next_side;  // unset in the original (the search sets it)
+                    u16 next_cell;  // unset in the original (the search sets it)
                     while (climb_left > 0.0f &&
                            fn_710027c460(mesh, cells[i], sides[i], i == 1,
                                          &static_cast<const CVector2D&>(CVector2D{width, min_height}), flags,
