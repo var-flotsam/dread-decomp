@@ -1,5 +1,5 @@
-// Unit 2689: while the input's axis is outside +-0.001, adds the axis, weighted up to fn_7100f0e230 = 0.1 and times dt,
-// to the step's x values at +0x6c and +0x60, clearing what points the other way.
+// Unit 2689 applies wind to the step. Past the strength and side gates, the ramped wind displacement
+// replaces x at +0x6c and adds to x at +0x60. The side veto clears both.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "game/CPlayerInfo.h"
 #include "game/MovementStep.h"
