@@ -77,7 +77,9 @@ Read animation +530 using `include/reflected/EAimDirection.h` (None 0, Up 1, Fro
 M uses 0 without a matching Samus animation. Follow aim +358 to animation +530 via `fn_710034e490`,
 `UnkTU437_AimMode_l34e490.cpp`, `fn_710034a7b4`, `UnkTU437_TurnAim_l34a7b4.cpp`, `fn_710034f544` L034 and
 `fn_7100c9a818`, `CSamusAimAction_ChooseAnimation_lc9a818.cpp`.
-CRC64 keys below follow `fn_7100001570`, `src/base/global/fn_7100001570.cpp`.
+Both keys below match reflected CRC64 (ECMA polynomial 0xc96c5795d7870f42, all ones initially, no final XOR).
+See `StrIdHash` in `CAccessPointCommanderComponent/UnkStrIdHashedInit.h`. The table in `fn_7100001570`
+(`src/base/global/fn_7100001570.cpp`) is external. Its entries remain **unresolved** in this source.
 E's weights are clamped to [0,1]. Error means absolute difference before that interpolation.
 
 | Input | What it changes | Mark and source |
@@ -130,8 +132,8 @@ corresponding excess above and below. Actual aspect and screen visibility remain
 | 2250 | 1863.96 × 1048.48 | 1863.96 × 1019.76 | 1783.96 × 971.76 | 38.36 |
 | 2630 | 2178.76 × 1225.55 | 2178.76 × 1191.99 | 2098.76 × 1143.99 | 40.78 |
 
-[Check](camera_view.cpp) runs the flat corners and angle conversion with scale and math stand-ins.
-It also models opposing hits arithmetically. It does not run the collision system.
+[Check](camera_view.cpp) uses 16/9 and `tanf`/`atanf` stand-ins for flat corners and angles. It models opposing hits
+arithmetically. It skips raycasts, tilt, runtime aspect, scene matrices and rendering.
 
 ```sh
 g++ -std=c++17 -w -Iinclude -ffunction-sections -fdata-sections -Wl,--gc-sections \
@@ -196,7 +198,7 @@ from the class counts and function bodies. Animated has a separate confinement p
 | Autofocus aim | Needs an owner handle with a target and a change of enable flag. Enabling requests +868 unless current id matches, then calls `fn_7100723408`. Possession calls CurrentScenario.OnAimCameraPossess. | Disabling current autofocus starts blend-out (+240, elapsed 0). After elapsed/duration > 1 the blend step drops autofocus and requests METROID. Otherwise disabling calls class removal directly. | No +1a8 | proven, `fn_7100dae000`, `CTunableAIManager_SetAimCamera_ldae000.cpp`, `CAutofocusAimCameraCtrl_OnPossess`, `CAutofocusAimCameraCtrl_Possess_ovb0116.cpp`, `fn_7100723120`, `CAutofocusAimCameraCtrl_DropCameras_l723120.cpp`, `fn_7100723464` L072, `fn_7100722ab8`, `CAutofocusAimCameraCtrl_BlendView_l722ab8.cpp` |
 | Melee | The helper requires an actor with +1b8, valid target handle, target +240 melee, true flag and configuration. State 0, not busy, with holder and matching camera requests MELEE. State 2 sends FX and slow motion instead. | Block test below first. Otherwise needs player and one of missing aim, aim state 2, state 3 with +330 and gun present with +181 and +188 clear, or animation present without MeleeCameraAllowedTrack. | Conditional +1a8 | proven, `fn_7100352b14`, `UnkTU437_MeleeCamera_l352b14.cpp`, `fn_71003530d4`, `UnkTU437_DropCameras_l3530d4.cpp`, `fn_7100927954`, `CMeleeCameraCtrl_Allowed_ovb0088.cpp`, `fn_7100d18d48`, `data/functions/main_0d.csv` |
 | Death | With player and argument, destination position starts at player minus direction times capped node distance (fallback cap 1665.8074), with METROID or BOSS offset path | No player or player life state (+1b8 → +70) other than 2. | No +1a8 | proven step, `fn_71007af5cc`, `fn_71007af5cc.cpp`, `fn_71007af8e4` L07a |
-| Animated | Requires a bag and ANIMATED class match. If +34 is set, check replacement permission (fallback true). Call `fn_71010ea7cc`, then request activation with a separate flag (fallback false). | Lua StopCameraAnimation requests stop via class-checked lookup. Immediate removal unresolved. | conditional, below | proven, `fn_71010e560c`, `CCameraComponent_PlayAnimated_l0e560c.cpp`, `fn_7101087620`, `src/lifted/lifted_108.cpp`, `fn_71010e51e4`, `CCameraComponent_Target_ovb0005.cpp` |
+| Animated | Requires a bag and an ANIMATED class match. If +34 is set, replacement must be allowed (fallback true). A file registry miss clears the shot, sets state 2 and returns from play. The component still requests activation with a separate flag (fallback false). | Lua StopCameraAnimation checks the class. In states 0 or 1 the stop helper clears +599 and +59a, then calls the transition to state 2. Actual list removal remains unresolved without the +60 binding. | conditional, below | proven calls, `fn_71010e560c`, `CCameraComponent_PlayAnimated_l0e560c.cpp`, `fn_71010ea7cc`, `CAnimatedCameraCtrl_Play_l0ea7cc.cpp`, `fn_7100087850`, `src/base/UnkRegistry.cpp`, `fn_7101087620` L108, `fn_71010e51e4`, `CCameraComponent_Target_ovb0005.cpp`, `fn_71010ea4fc` L10e, `fn_71010e8ff8`, `CAnimatedCameraCtrl_Lifecycle_ovb0101.cpp` |
 | Synchronized block | Start requests a nonempty FX preset, saves player x and angle if available and calls base activation. Frame takes the larger axis fit, raised to a larger nonnegative minimum if supplied. | +10 clear or +2e8 set. Also when direction > 0 and player left of line facing negative yaw, or direction < 0 and player right of line facing positive yaw. Cleanup requests FX removal. | Conditional +1a8 | proven, `fn_7100a20e00`, `CSynchronizedBlockCameraCtrl_Start_ovb0129.cpp`, `fn_7100a21140`, `CSynchronizedBlockCameraCtrl_Frame_la21140.cpp`, `fn_7100a20f64`, `CSynchronizedBlockCameraCtrl_Start_ovb0129.cpp`, `fn_7100a214fc`, `fn_7100a214fc.cpp` |
 | E.M.M.I. floor slide | On a change to slide on, Proto requests +ee8 before the movement and input checks. Blend calls +48(false) then tests elapsed ≤ duration. | Off sets +1d8 on a matching controller and requests CAM_Default | No +1a8 | proven, `fn_71004fb4ec`, `CEmmyProtoAIComponent_SetFloorSlide_l4fb4ec.cpp`, `fn_71007d3504`, `CEmmyFloorSlideCameraCtrl_Blend_l7d3504.cpp` |
 
