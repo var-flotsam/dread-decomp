@@ -1,6 +1,5 @@
-// CDropterDiveAttack's unit (tools/tu_map.py unit 778): whether the dive has a clear way to the target. A circle
-// placed just ahead of the owner and swept back must hit nothing, and one swept from the owner to 50 units past
-// the target's "Chest001" collider must hit the target's own body.
+// The back sweep must miss. The forward sweep towards the rounded actor or chest position must hit
+// a collider whose groups include the result of fn_71010d7a6c.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <algorithm>
 

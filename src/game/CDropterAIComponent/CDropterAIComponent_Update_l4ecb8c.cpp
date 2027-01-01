@@ -1,6 +1,5 @@
-// CDropterAIComponent unit (tools/tu_map.py unit 780): the per-frame step. After the base step it runs the
-// dropter's phases (+0x1486c): waiting to drop (or settling after a hit), fading the first effect into the
-// second, fading the second out and finishing.
+// After the base step, AI state +0x14864 selects preparation, explosion or remnant (0, 1 or 2).
+// Entry to 1 calls fn_71004eddc8. Expiry of 2 returns the state to 3.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/math/CVector4D.h"
@@ -140,7 +139,7 @@ static inline void Release(UnkDropterEffect_l4ecb8c*& effect) {
     }
 }
 
-// Counts a step; every tenth runs fn_71004ed238 and starts the count again.
+// On 10 rebuild and reset to 1, then increment even on that call. The next regular rebuild is nine calls later.
 static inline void Count(UnkDropterAI_l4ecb8c* self, UnkDropterBlock_l4ecb8c* block) {
     block->counted = false;
     if (block->count == 10) {

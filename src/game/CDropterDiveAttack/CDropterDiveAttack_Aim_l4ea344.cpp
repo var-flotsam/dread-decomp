@@ -1,5 +1,5 @@
-// CDropterDiveAttack's unit (tools/tu_map.py unit 778): aims the dive at the target's "Chest001" collider,
-// reports the squared distance to it and, when asked and the attack is ready, the flat direction to it.
+// Measures squared distance from the recorded start to the rounded actor or chest position.
+// With aim requested, writes a direction only if the forward sweep passes.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
