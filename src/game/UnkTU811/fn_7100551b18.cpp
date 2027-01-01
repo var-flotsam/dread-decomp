@@ -1,6 +1,6 @@
-// UnkTU811 (CEmmyAIComponent's unit): fn_7100551b18 answers a message by its string id: for one id it
-// lets the grab object at +0x260 go (when the bumped-track check is armed, only for that class) and
-// returns 2; for another it tells whether the bumped-track check holds.
+// Head returns 1 with its flag set and BumpedTrack absent. Otherwise a live grab clears the flag
+// and returns 2, else 0. Body returns 1 with its flag set and BumpedTrack absent, else 0.
+// Any other ID returns 1.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
