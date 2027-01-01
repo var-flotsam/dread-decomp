@@ -1,7 +1,5 @@
-// CHeatableShieldComponent unit (unit 1322): heats the shield entries a hit reaches. Each enabled entry whose
-// condition tunable holds and whose targets include the hit's source starts heating and gains the hit's heat
-// (scaled by a tunable factor and the owner's modifier), capped at the hit's maximum; the first entry left
-// under 1 is switched off and 12 returned.
+// Skip broken or disabled entries. For a match below the hit's maximum, add maximum times rate
+// times factor, capped at that maximum. Stop at the first match left below 1 and return 12.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

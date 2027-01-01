@@ -91,7 +91,7 @@ struct UnkEmmyAI_l5542c0 {
 static_assert(__builtin_offsetof(UnkEmmyAI_l5542c0, patrolPending) == 0x27720, "UnkEmmyAI_l5542c0 layout");
 static_assert(__builtin_offsetof(UnkEmmyAI_l5542c0, field_0x29ef8) == 0x29ef8, "UnkEmmyAI_l5542c0 layout");
 
-// Whether the hit is of the grab-counter kind.
+// The ID at 0x71726e1f98 is initialized to collision_head in fn_7100536550.
 static inline bool IsCounterHit(const UnkDamageEvent_l5542c0* event) {
     return g_unk_71726e1f98->id == event->info->kind;
 }
