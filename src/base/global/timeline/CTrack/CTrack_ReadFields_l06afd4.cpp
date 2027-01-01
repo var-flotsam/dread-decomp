@@ -1,4 +1,4 @@
-// base::global::timeline::CTrack's unit: reads a track from a file: its two times (tenths of a second),
+// base::global::timeline::CTrack's unit: reads a track from a file: its start and end (tenths of a frame),
 // then a count of reflected fields, each given by its name's hash and set from a value read as the
 // field's type says.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

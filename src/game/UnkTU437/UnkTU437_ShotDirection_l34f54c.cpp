@@ -80,7 +80,7 @@ inline Vector3 XAxis(const base::math::Matrix44& m) {
     return Vector3(m.m[0], m.m[4], m.m[8]);
 }
 
-// Scales the vector to unit length in place.
+// Divides each component by the vector length plus 0.0001.
 static inline void Normalize(Vector3& v) {
     f32 inv = 1.0f / (__builtin_sqrtf(v.x * v.x + v.y * v.y + v.z * v.z) + 0.0001f);
     v.x *= inv;

@@ -1,4 +1,4 @@
-// CCharClassTweakPlayRateTrack's unit (tools/tu_map.py unit 2163): a float field of the track read by
+// CCharClassTweakPlayRateTrack's unit (tools/tu_map.py unit 2163): a float field of the tunable read by
 // name through reflection (the field of its class whose name hash matches).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/reflection/ReflectedAttributes.h"
@@ -73,7 +73,7 @@ struct UnkPlayRateName_ovb0106 {
     UnkPlayRateStrData_ovb0106* data;
 };
 
-// The value of the track's field the name names; the value at +0x24 when there is no such field.
+// The value of the tunable's field the name names; the value at +0x24 when there is no such field.
 f32 fn_7100c61474(UnkPlayRateTrack_ovb0106* self, const UnkPlayRateName_ovb0106* name) {
     f32 v = self->field_0x24;
     Get(self, name->data->key, &v);
