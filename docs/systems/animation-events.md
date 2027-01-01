@@ -122,8 +122,8 @@ List numbers are the four untimed lists in file order. L(k) is the first key ≥
 Each class row cites a particular use. A marker has no extra reflected fields. Values give reflection defaults.
 R means `refl_AddFields` in `src/reflection/<full class>.cpp` unless another file is given.
 For the class behind a getter see the getter column of `data/reflection_types.csv`.
-The rate tracks are above. In all, 77 of the 719 names ending in Event or Track at or below the two timeline
-bases are named here. 642 are omitted (follow the parent column, including each base in the denominator).
+The rate tracks are above. In all, 78 of the 719 names ending in Event or Track at or below the two timeline
+bases are named here. 641 are omitted (follow the parent column, including each base in the denominator).
 
 ### Hits, damage and counters
 
