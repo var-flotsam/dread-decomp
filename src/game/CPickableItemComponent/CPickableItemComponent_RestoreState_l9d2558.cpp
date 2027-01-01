@@ -1,6 +1,8 @@
-// CPickableItemComponent unit (tools/tu_map.py unit 1493): fn_71009d2558 restores the pickable's state from a
-// blackboard (its "PickedUp" flags, the tank counter) and then hides it, or hooks it to the breakable
-// vignettes that cover it.
+// CPickableItemComponent unit (tools/tu_map.py unit 1493). fn_71009d2558 reads PickedUp and Unveiled
+// from the supplied blackboard. Only for the NumTanksPickedUp key does it count this item toward
+// NumTanksPickedUpMax in the current board's scenario section, even if already collected.
+// With PickedUp clear, hide a tile-linked item if Unveiled is clear. If there is no tile, listen
+// to each breakable vignette covering the point 50 units above the owner.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/global/CRntSmallDictionary.h"
@@ -189,7 +191,7 @@ static inline void ReadFlag_71009d2558(UnkPickable_l9d2558* self, CBlackboard* b
         fn_710006d11c(section, &values[index].id, out);
 }
 
-// Stores false under "PickedUp" when the section holds no value for it yet.
+// Stores false under "Unveiled" when the section holds no value for it yet.
 static inline void StoreNotPicked_71009d2558(UnkPickable_l9d2558* self, CBlackboard* blackboard,
                                                const CStrId& section_id) {
     u64 index = self->IndexOf(g_unk_717273fe08);
@@ -218,7 +220,7 @@ void fn_71009d2558(UnkPickableSpringBall_ov110* pickable, CBlackboard* blackboar
     ReadFlag_71009d2558(self, blackboard, section_id, g_unk_717273fe08, &self->picked);
     const CGameBBPropID& tank = Qid_71009d2558(g_unk_71727590f8);
     if (self->item.data == tank.id.data) {
-        // Counts one more tank picked up in the game's own blackboard.
+        // Adds one to NumTanksPickedUpMax in the current blackboard, even before testing PickedUp.
         UnkGameManager* manager = g_unk_7101d47310;
         s32 count = 0;
         CBlackboard* game_blackboard = &manager->field_0x968;

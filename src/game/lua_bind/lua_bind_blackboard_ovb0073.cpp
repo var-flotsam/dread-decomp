@@ -1,6 +1,6 @@
 // lua_bind's unit (tools/tu_map.py): script bindings over the game manager's blackboards, with the
 // unit's argument reader (fn_71010c0270) and result pusher (fn_71010c0b40): whether a section or a
-// section's name exists (fn_7101074840, fn_7101074910), creating and removing a group of names
+// section's name exists (fn_7101074840, fn_7101074910), creating a group of names and selecting a default group
 // (fn_71010742f0, fn_7101074410) and selecting a slot of the blackboard named "savedata",
 // "checkpoint" or "current" (fn_71010750e0).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
@@ -27,12 +27,12 @@ class UnkKeyedSlots_b48a3;
 void fn_7101048280(UnkKeyedSlots_b48a3* self, const u64* key);
 void fn_7101048940(void* groups, const CStrId& key);
 
-// The game manager's group table, after its blackboard.
+// The save data board at manager +0xbf8 owns the groups.
 static inline void* Groups_ovb0073(UnkGameManager* manager) {
     return manager->field_0xbf8;
 }
 
-// Removes the group named by the argument.
+// Selects the named group as the save board's fallback, creating it if needed.
 namespace lua_bind {
 int SetDefaultPackage(lua_State* L) {
     UnkGameManager* manager = g_unk_7101d47310;

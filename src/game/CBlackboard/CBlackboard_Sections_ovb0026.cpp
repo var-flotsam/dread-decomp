@@ -178,7 +178,7 @@ public:
 };
 static_assert(__builtin_offsetof(UnkBlackboardView_b0026, field_0x78) == 0x78, "layout");
 
-// Adds the section to the group, and `key` to the group's names when it is new (not matched yet).
+// Adds the section to the group, and `key` to the group's names when it is new.
 void fn_71010467e8(UnkSectionGroup_b0026* self, const CStrId& key, CBlackboard::CSection* section);
 
 // Adds `section` under `key`, then to the first group that names `key` (the fallback group when

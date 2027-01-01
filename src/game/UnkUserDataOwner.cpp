@@ -1,8 +1,8 @@
 // Unit 2768 (tools/tu_map.py: 0x710120320c-0x710120391c, initialiser fn_7101203890): the user data's
 // owner (0x2b8 bytes, created on first use by src/game_aca57c/fn_7100dc8828.cpp and
-// src/game/CGameManager.cpp; its constructor is fn_710120320c), which starts scenario loads under
+// src/game/CGameManager.cpp; its constructor is fn_710120320c), which submits user data operations under
 // its mutex.
-// Holds fn_71012034b0 (start a load).
+// Holds fn_71012034b0 (submit an operation).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <nn/os.h>
 
@@ -16,7 +16,7 @@
 
 using base::global::CRntString;
 
-// The list of blackboards a load is given (src/game/CGameManager.cpp defines it).
+// The list of blackboards an operation is given (src/game/CGameManager.cpp defines it).
 struct UnkPtrList;
 
 struct UnkUserDataOwner {
@@ -50,12 +50,12 @@ void fn_710120320c(UnkUserDataOwner* self) {
     self->field_0x2b0 = nullptr;
 }
 
-// The load itself, run on the loader at +0x8, with the three strings this builds.
+// Prepare the pending request at +0x8 with the three strings built below.
 void fn_7100fc7920(void* loader, u32 kind, const CRntString* scenario, const CRntString* name,
                    UnkPtrList* blackboards, bool a, void (*fn)(), const CRntString* c, CRntString* project,
                    CRntString* s2, CRntString* s3);  // src/game/UnkScenarioLoadRequest.cpp
 
-// Starts a load of `kind` (for kinds 1 and 4 the first string passed on is "Project") and marks the
+// Submits an operation of `kind` (for kinds 1 and 4 the first string passed on is "Project") and marks the
 // owner as loading. Then, unless `b`, an owner with +0x48 set only signals its event and returns 3;
 // otherwise returns what fn_7101203620 does.
 s32 fn_71012034b0(UnkUserDataOwner* self, u32 kind, const CRntString* scenario, const CRntString* name,
