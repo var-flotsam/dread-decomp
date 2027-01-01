@@ -824,9 +824,11 @@ static_assert(__builtin_offsetof(UnkGameManagerLoad, field_0x7f0) == 0x7f0, "Unk
 static_assert(__builtin_offsetof(UnkGameManagerLoad, field_0xbf8) == 0xbf8, "UnkGameManagerLoad placeholder layout");
 static_assert(__builtin_offsetof(UnkGameManagerLoad, field_0x2948) == 0x2948, "UnkGameManagerLoad placeholder layout");
 
-// Requests a profile save (kind 4) for the id at +0x7f0. Modes 1 and 2 include the game board after
-// the profile. Mode 2 also prepares the boards below. With no id, report 5 if a callback was supplied
-// and return 0x7fffffff.
+// Request a profile save (kind 4) for the id at +0x7f0. Modes 1 and 2 put the savedata board (+0xbf8)
+// after the profile board (+0x820). Mode 2 requests UserID = 0 in GAME on the current board (+0x968).
+// With +0xb8 clear it runs callbacks and, with a scenario, merges +0x968 into the checkpoint (+0xab0).
+// Mode 2 then merges all of +0xab0 into +0xbf8 even if that first merge was skipped.
+// Without an id, report 5 to any callback and return 0x7fffffff.
 s32 fn_7100df99f8(UnkGameManager* self, u32 mode, const UnkProfileOpCallback* callback, bool flag) {
     auto* load = reinterpret_cast<UnkGameManagerLoad*>(self);
     fn_7101203768(Singleton<UnkUserDataOwner, 0x2b8, fn_710120320c>(g_unk_7101d47308));

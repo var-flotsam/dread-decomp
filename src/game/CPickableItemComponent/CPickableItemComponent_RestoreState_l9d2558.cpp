@@ -1,6 +1,6 @@
-// CPickableItemComponent unit (tools/tu_map.py unit 1493): fn_71009d2558 restores the pickable's state from a
-// blackboard ("PickedUp", "Unveiled" and the tank maximum) and then hides it, or hooks it to the breakable
-// vignettes that cover it.
+// CPickableItemComponent unit (tools/tu_map.py unit 1493). fn_71009d2558 reads PickedUp and Unveiled
+// from the supplied blackboard. Only for the NumTanksPickedUp key does it count this item toward
+// NumTanksPickedUpMax in the current board's scenario section, even if already collected.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/DeferredSet.h"
 #include "base/global/CRntSmallDictionary.h"

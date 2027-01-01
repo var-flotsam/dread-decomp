@@ -1,4 +1,4 @@
-// Unit 2553. Request a save of kind 1 with the game board followed by the profile board.
+// Unit 2553. Request a save of kind 1 with the savedata board (+0xbf8) followed by the profile board (+0x820).
 // Pass the profile id to slots.SetDirtyByProfileID after submitting the request.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CFilePathStrId.h"

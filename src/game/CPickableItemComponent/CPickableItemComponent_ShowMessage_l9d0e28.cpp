@@ -1,6 +1,7 @@
-// CPickableItemComponent's unit. An empty base caption skips the message. In the inventory tank check,
-// a nonempty id that fails the positive amount test selects the unknown caption (+0x88). The shard
-// branch can replace the caption again and increments ITEM_TOTAL_LIFE_SHARDS with inventory present.
+// CPickableItemComponent's unit. An empty base caption returns before the jingle request, shard count
+// or popup. In the inventory tank check a nonempty id that fails the positive amount test selects
+// the unknown caption (+0x88). The shard branch can replace the caption again and increments
+// ITEM_TOTAL_LIFE_SHARDS with inventory present.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkTunableLine.h"
 #include "base/global/CRntString.h"

@@ -1,6 +1,6 @@
 // lua_bind's unit (tools/tu_map.py): script bindings over the game manager's blackboards, with the
 // unit's argument reader (fn_71010c0270) and result pusher (fn_71010c0b40): whether a section or a
-// section's name exists (fn_7101074840, fn_7101074910), creating and removing a group of names
+// section's name exists (fn_7101074840, fn_7101074910), creating a group of names and selecting a default group
 // (fn_71010742f0, fn_7101074410) and selecting a slot of the blackboard named "savedata",
 // "checkpoint" or "current" (fn_71010750e0).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.

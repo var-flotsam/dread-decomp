@@ -1,7 +1,7 @@
 // CTriggerComponent unit (tools/tu_map.py): fn_7100a61790 stores a flag under the unit's property
-// (g_unk_717274d6c8) in the current scenario's blackboard section (fn_7100de9c30), while the component
-// is enabled (+0x278) and the blackboard is neither locked nor busy (fn_7100ded930); the property's
-// name is looked up in the key list at +0x298 (count +0x2a0, values +0x290) as in
+// (g_unk_717274d6c8) in the current section (fn_7100de9c30) when bPersistentState (+0x278) is set,
+// current board +0xe8 is clear and fn_7100ded930 returns false. Look up the property name
+// in the key list at +0x298 (count +0x2a0, values +0x290) as in
 // CCharClassActivatableComponent_b48.cpp.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
@@ -39,7 +39,7 @@ struct UnkTriggerSaved_ovb0067 {
 };
 
 // Stores the flag under the unit's property (g_unk_717274d6c8) in the current scenario's blackboard
-// section, while the object is enabled (+0x278) and the blackboard is neither locked nor busy.
+// section when persistence is on and both write guards pass.
 void CTriggerComponent_SaveEnabled(UnkTriggerSaved_ovb0067* self, bool flag) {
     bool value = flag;
     if (!self->field_0x278)
