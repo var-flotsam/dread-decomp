@@ -48,6 +48,9 @@ int main() {
         revealed({0, 50, 100, 51}, 0, 0, 1, &peak) && peak == 0,
         revealed({66000, 31000, 67000, 32000}, 0, 0, 1),
         !revealed({-300, -200, -100, -50}, 0, 0, 0.01f),
+        // Far from zero, sample the first column across two rows, then just the upper cell.
+        revealed({5000, -3000, 5100, -2800}, 5000, -3000, 0.5f, &peak) && peak == 9,
+        revealed({5000, -2900, 5100, -2800}, 5000, -3000, 1, &peak) && peak == 0,
     };
     unsigned passed = 0;
     for (bool ok : tests) {
