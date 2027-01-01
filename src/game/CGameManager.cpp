@@ -826,7 +826,8 @@ static_assert(__builtin_offsetof(UnkGameManagerLoad, field_0x2948) == 0x2948, "U
 
 // Request a profile save (kind 4) for the id at +0x7f0. Modes 1 and 2 put the savedata board (+0xbf8)
 // after the profile board (+0x820). Mode 2 requests UserID = 0 in GAME on the current board (+0x968).
-// With +0xb8 clear it runs callbacks and, with a scenario, merges +0x968 into the checkpoint (+0xab0).
+// With +0xb8 clear on the object at g_unk_71726bc570, mode 2 runs callbacks and, with a scenario,
+// merges +0x968 into the checkpoint (+0xab0).
 // Mode 2 then merges all of +0xab0 into +0xbf8 even if that first merge was skipped.
 // Without an id, report 5 to any callback and return 0x7fffffff.
 s32 fn_7100df99f8(UnkGameManager* self, u32 mode, const UnkProfileOpCallback* callback, bool flag) {
