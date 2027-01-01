@@ -66,12 +66,13 @@ inline Vector3 PointAhead(UnkKiSettings_l42eb58* const& settings, const UnkActor
     return position + forward * settings->reach;
 }
 
-// CLEANUP(steering): __builtin_constant_p (always false here; either arm gives the same sum with 0.0f): keeps the two corners'
-// equal z sums apart until code generation, so that the first Extend compares z once for the minimum and once for the maximum.
 static inline f32 KeepApart(f32 v) {
     return __builtin_constant_p(v) ? v + 0.0f : v;
 }
 
+// CLEANUP(steering): __builtin_constant_p in KeepApart (always false here; either arm gives the same sum with 0.0f): keeps the
+// two corners' equal z sums apart until code generation, so that the first Extend compares z once for the minimum and once for
+// the maximum.
 void fn_710042eb58(UnkPart665* part, void* arg) {
     if (part->field_0x58)
         return;
