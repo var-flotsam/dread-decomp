@@ -73,9 +73,31 @@ int main() {
     check("seek 0, reposition", w.seek(0, false, false), "");
     check("seek before 1", w.seek(1, true, false), "A");
     check("seek through 1", w.seek(1, true, true), "BC");
-    Walk silent;
-    check("inactive 0 -> 1", silent.advance(0, 1, false, false), "");
-    check("active 1 -> 3", silent.advance(1, 3), "D");
+    // Model the two gates separately (02df844, 02dfb6c, 02d2aa0). Assume the animated
+    // step, nonnegative global weights, no activation reset and no wrap here.
+    Walk node;
+    int frame = 0;
+    auto step = [&](int frames, float weight, float threshold = 0, bool launch = true) {
+        if (weight == 0)
+            return std::string{};
+        int from = frame;
+        frame += frames;
+        return node.advance(from, frame, false, launch && weight >= threshold);
+    };
+    check("zero weight", step(1, 0), "");
+    check("positive weight 0 -> 1", step(1, 0.25f), "ABC");
+    check("drop to zero", step(2, 0), "");
+    check("at threshold 1 -> 3", step(2, 0.5f, 0.5f), "D");
+    if (frame != 3)
+        ++errors;
+    node = Walk{};
+    frame = 0;
+    check("below threshold 0 -> 1", step(1, 0.25f, 0.5f), "");
+    check("dispatch on 1 -> 3", step(2, 1), "D");
+    node = Walk{};
+    frame = 0;
+    check("launch off 0 -> 1", step(1, 1, 0, false), "");
+    check("launch on 1 -> 3", step(2, 1), "D");
     if (!covers(1, 2, 1, 3) || covers(1, 2, 2, 3) || !covers(3, 3, 3, 3))
         ++errors;
     return errors ? 1 : 0;
