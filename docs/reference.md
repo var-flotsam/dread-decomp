@@ -371,7 +371,7 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
   exit whose registration verifies (`tools/dread/exit_registrations.py`, kind `registered`; "Decisions made",
   "Relocation ceilings"), vtables by class name, destructors referred to through the GOT,
   other names that are not address-based), lookup tables outside the constant pool that are not a function's
-  own switch value table verified as below, and other local data, wide
+  own switch value table or 32-bit text verified as below, and other local data, 16-bit
   strings, and conditional branches. So a callee
   declared under a made-up name is not verified. `__cxa_atexit` and `__dso_handle` resolve to main's own
   (`tools/dread/runtime_symbols.py`), and a member whose last name component is a function name unique in
@@ -414,7 +414,9 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
   table; code without an FDE is followed between the functions around it), and every `adr`, literal load and
   relocated data cell is compared. A table that fails a condition the tool cannot settle (shared in our object
   or the original, a dispatch it does not decode) stays unchecked in `other`, refused as before; `asmdiff.py -v`
-  and `check.py`'s `UNCHECKED` line say which condition (`not verified as a value table: ...`). `tools/dread/reloc_ceiling.py`'s `classify` sorts each unchecked reference and
+  and `check.py`'s `UNCHECKED` line say which condition (`not verified as a value table: ...`). A function's own 32-bit text in plain `.rodata`, a local array's or
+  struct's initial value, is verified whole on the same three conditions since 2026-12-31 (owner; kind `text`,
+  `asmdiff.plain_text`), where the code only loads from inside it. `tools/dread/reloc_ceiling.py`'s `classify` sorts each unchecked reference and
   runs the per-site checks it can make mechanically (the static's or guard's address problem from
   `inline_statics.py`: shared, named global, not writable data, guard order, a guard without its static); a raise
   whose references are not all in approved classes that `--reloc-class` names, or that fails a check, prints

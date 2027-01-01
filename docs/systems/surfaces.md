@@ -7,9 +7,8 @@ points up. "Samus" is `src/game/UnkTU1501/UnkTU1501_`, "Ball" is `src/game/UnkTU
 `src/game/CSamusFloorSlideMovementState/CParams/CParams_`, "CM" is `src/game/CMovementComponent/CMovementComponent_` and
 "EM" is `src/game/CEnemyMovement/CEnemyMovement_`.
 
-Code this page touches that isn't proved, so what rests on it is marked unresolved: the drafts `fn_7100d4c198` (the loop
-around a character's sweep), `fn_7100d4d924` (what it does with a contact), `fn_7100d53a50` (contacts with a polygon),
-`fn_710097762c` (what a motion loses at a contact) and `fn_71010d8854` (whether a box went past an edge).
+Code this page touches that isn't proved, so what rests on it is marked unresolved: the draft `fn_710092b970` (a melee
+hit).
 
 ## In short
 
@@ -26,10 +25,13 @@ around a character's sweep), `fn_7100d4d924` (what it does with a contact), `fn_
 A hit holds two (**proven**: `fn_710012bcd0`, `src/game/malloc/malloc_SweepSegment_l12bcd0.cpp`, for a point and an
 edge):
 
-- **N**, at +0x2c, is the surface's own and points out of it. Straight up is a flat floor.
+- **N**, at +0x2c, is the surface's own and points out of it. Straight up is a flat floor. For a swept box near an
+  edge's end it is straight up, down, left or right, whatever the edge's slope.
 - **I**, at +0x20, belongs to who asks. For a segment it is the way the segment goes; the floor probe replaces it with N
-  turned round, so it points into the surface (`fn_7100977e50`, `src/game/CCharacterMovement.cpp`). For a swept shape
-  this page takes it as pointing into the surface too: **unresolved** for polygons (draft `fn_7100d53a50`).
+  turned round, so it points into the surface (`fn_7100977e50`, `src/game/CCharacterMovement.cpp`). For a swept box it
+  is N turned round. For a swept circle it points from its middle to where it touches, which is N turned round except at
+  the end of an edge (**proven**: `fn_710012ce70`, `fn_710012f260`, both `src/game/malloc/`; `fn_7100d53a50`,
+  `src/game/UnkTU2509/`).
 
 The angles below are from a flat floor: 0° floor, 90° wall, 180° ceiling. "Up to" includes the limit; "over" and "under"
 don't.
@@ -77,12 +79,12 @@ It refuses no angle: whether something is a floor is decided before, by the rows
 - **"Down"** is (0, -1, 0) for Samus and by default for an enemy (slot 0x1a8). The ball's probe with a
   contact goes into the surface at its +0x128, if there is one, in mode 3, and in modes 2, 4 and 5 unless the time at
   +0x2520 runs; else, and without a contact, it goes straight down (**proven**: `fn_710094e2f0`).
-- **Of several contacts** a sweep takes as floor either the nearest or the one that faces "up" most (**proven**:
-  `fn_7100d4d054`). That it is the second in a move's last step and the nearest in those before is **unresolved** (draft
-  `fn_7100d4c198`). Samus and enemies then drop it if its point lies outside the body's width; the ball doesn't
-  (**proven**).
+- **Of several contacts** a sweep takes as floor the nearest in the steps before a move's last, if its slope passes, and
+  in the last step the one that faces "up" most of those that pass. Samus and the ball have 3 steps, an enemy
+  `iNumScenarioCollisionSteps` (2, default) (**proven**: `fn_7100d4d054`, `fn_7100d4c198`, both `src/game/UnkTU2508/`).
+  Samus and enemies then drop it if its point lies outside the body's width; the ball doesn't (**proven**).
 - **The placing probe** is a segment straight down, whose I is its own way, so its limit lets any edge through that the
-  segment hits: **unresolved** for polygons, as above.
+  segment hits (**proven**: `fn_710012bcd0`, `fn_7100d53a50`).
 - **Circles:** a floor that is a circle never counts as 45° or sloped, but the rows above still test its normal.
 - **Some states come first:** neither the push off a corner nor the 45° rules below run for Samus in movement state 13
   (the Spider Magnet's), while her object at +0x35d0 is in its state 2, or in movement state 5 while that object is in
@@ -126,10 +128,19 @@ It refuses no angle: whether something is a floor is decided before, by the rows
   `fn_71010d17c0`, CM `Motion_ovb0048.cpp`). For a ball on a surface the part along the surface is taken away, so
   gravity doesn't roll it down; the pull below does (**proven**: `fn_7100945008`, Ball `BallGravity_l945008.cpp`;
   `fn_7100942550`, Ball `Step_l942550.cpp`).
-- **What a motion loses** when it meets a surface: **unresolved** (drafts `fn_710097762c`, `fn_7100d4d924`), but for
-  Samus's own part, by I: the velocity loses what goes into the surface, unless the hit is at the edge of a corner
-  (**proven**: `fn_71009e4988`; what counts as such an edge is in `fn_71010d8854`,
-  `src/game/UnkTU2689/UnkTU2689_TouchesSide_l0d8854.cpp`, and isn't described here).
+- **What a motion loses** when it meets a surface: the move's two velocities lose what goes into it, by I. If N points
+  down they also lose (1 + N.y) / 2 of the rest: nothing at a flat ceiling, nearly half at a wall that barely overhangs.
+  In a move's last step they become 0 if an earlier contact pushes against this one; for an enemy with
+  `bOnLastCollisionStepHitResetTickVelocities` (false, default) instead at any surface that it didn't already reach into
+  (**proven**: `fn_710097762c`, `src/game/CCharacterMovement/`). A body that already reaches into a surface is pushed
+  out within the step (**proven**: `fn_7100d4d924`).
+- **The velocity that is kept** loses what goes into the surface too (**proven**: `fn_71009778e8`, `fn_71009e4988`). At
+  the edge of a corner Samus loses only the upright part beyond one step of gravity, and that only on a floor or when
+  her own speed sideways goes into the surface.
+- **The edge of a corner** is where the surface ends ahead of her at an upright or level edge, and her body's side is
+  within +0x37c of that end; or where her only contact, on a level or upright surface, is under 0.5 from her side
+  (**proven**: `fn_71010d8854`, `src/game/UnkTU2689/UnkTU2689_TouchesSide_l0d8854.cpp`; `fn_71010d87a0`). What +0x37c is
+  worth: **unresolved**.
 
 **A 45° slope and Samus** (**proven**: `fn_71009e6684`, `fn_71009e5330`). The floor doesn't hold her when all of these
 hold. Her speed sideways becomes N.x times 600 (`fImpulseOnIgnoredSlopeSupport`, default), downhill, and her speed down
@@ -176,7 +187,7 @@ A query puts the material into the hit, at +0x40, but only for a hit that says w
 |---|---|---|---|
 | Samus in the air | **`OIL` beside her takes the wall jump away**: she forgets the wall. A jump there plays an effect and a sound | proven | `fn_7100989ef0`; `fn_710098b7e8`, `src/game/CSamusAirMovementState/CParams/CParams_JumpInAir_l98b7e8.cpp` |
 | the morph ball, of a surface it hits | **`END_WORLD`**, but in mode 1: in modes 2, 4 and 5 its next contact stops it and locks an input for a time. `OIL` picks another effect | proven | `fn_710094de1c`, Ball `Impact_l94de1c.cpp`; `fn_710094e2f0` |
-| the morph ball, of the edge it holds (its +0x2480) | **`OIL` and `END_WORLD`**: only on these does `fn_7100946a9c` put it in mode 2 (N.y ≥ 0.7) or 4 (N.y ≥ -0.01). In modes 2, 4 and 5 it is pushed straight down. If the hit at +0x178 has N.y > 0.7: at 15000 on these two, while others put it in mode 2. Else, with the input along its way: at 25000 on these, while others put it in mode 2; against its way: at 15000 on all; without input: at 15000 on these, at 5000 on others. When a contact stops it on `OIL` that doesn't face down, it is thrown down at 400 | proven; that +0x2480 is that edge's material, and +0x2478 its N.y: unresolved (draft `fn_7100943f3c`) | `fn_7100946a9c`, Ball `ChooseMode_l946a9c.cpp`; `fn_71009453a0`, Ball `Drive_l9453a0.cpp`; `fn_710094e2f0` |
+| the morph ball, of the edge it holds (its +0x2480) | **`OIL` and `END_WORLD`**: only on these does `fn_7100946a9c` put it in mode 2 (N.y ≥ 0.7) or 4 (N.y ≥ -0.01). In modes 2, 4 and 5 it is pushed straight down. If the hit at +0x178 has N.y > 0.7: at 15000 on these two, while others put it in mode 2. Else, with the input along its way: at 25000 on these, while others put it in mode 2; against its way: at 15000 on all; without input: at 15000 on these, at 5000 on others. When a contact stops it on `OIL` that doesn't face down, it is thrown down at 400 | proven; whether the ball ever gets into modes 2 to 5: unresolved, see "Unresolved" | `fn_7100946a9c`, Ball `ChooseMode_l946a9c.cpp`; `fn_7100943f3c`, Ball `TrackEdge_l943f3c.cpp`; `fn_71009453a0`, Ball `Drive_l9453a0.cpp`; `fn_710094e2f0` |
 | `CCollisionMaterialCacheComponent`, the Grapple Beam | effects and sounds | proven | `fn_7100798e98`, `src/game/CCollisionMaterialCacheComponent/`; `fn_710081bcd0`, `src/game/CGrappleBeamComponent/` |
 | projectiles, for the gun that shot them | which sound the hit plays, for every gun: the two that do more there don't look at the material | proven | `fn_7100ac5b8c`, `src/game/CProjectileMovement/`; `fn_7100836340`, `src/game/CGun/CGun_Sound_A5_b66.cpp`; `fn_7100ed659c`, `src/game/CShotManager/`; `fn_7100853c14`, `src/game/CPowerBeamGun/`; `fn_7100867ee0`, `src/lifted/lifted_086.cpp` |
 | a melee hit on an actor | `METAL` picks other events for its animation or sound | unresolved: draft `fn_710092b970` | |
@@ -201,9 +212,9 @@ doesn't slow is **unresolved**: no code that does it was found.
 
 ## Unresolved
 
-- What a character's motion loses at a contact, and what happens on the edge of a corner (the drafts at the top).
-- That I is exactly N turned round for a swept shape that meets a polygon (draft `fn_7100d53a50`).
-- What the ball's modes are called, and how it comes to hold a surface (drafts `fn_7100948e50`, `fn_7100943f3c`).
+- Whether the ball ever holds a surface. Modes 2, 4 and 5 run at `fSpiderRunningSpeedX` (350, default) and mode 3 at
+  `fSpiderImpulseSpeedX` (4000, default) (**proven**: `fn_71009403c4`, Ball `SpeedLimit_l9403c4.cpp`). They need the
+  byte +0x2538, and no code that turns it on was found: search of `src/` and `drafts/` for the offset.
 - The rules of Samus's movement modes that answer a contact themselves (slots 0x80 and 0x88 of the mode).
 - Which limits, tolerances and materials the game's own files use: in the data.
 
