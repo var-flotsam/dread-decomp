@@ -274,7 +274,7 @@ inline bool CanStand(UnkNavQuery_l5093d4* query, UnkNavMeshCell* cell, const Unk
     return fn_71005091d4(reinterpret_cast<UnkNavQuery_ovb0014*>(query), cell, side);
 }
 
-// The crossing flags for a tile kind: 5, 6 and 9 can be climbed.
+// The crossing flags for a tile kind.
 inline u32 CrossingOfKind(u32 kind) {
     switch (kind) {
     case 5:

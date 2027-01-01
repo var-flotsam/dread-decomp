@@ -731,6 +731,7 @@ void refl_UnkStaticsUse_710092b970(void** out) {
 }
 
 // CLEANUP(steering): padding: the statics of a unit that has unwritten ones beside them
+// CLEANUP(steering): union: UnkMeleeNamedAction_l92b970 holds its request and name in two, so a call builds them and its destructor ends the name
 s32 fn_710092b970(UnkMelee_l92b738* melee, UnkMeleeActor_l92b738* target, UnkWeakTarget* other,
                   UnkMeleeRequest_l92b738* hit_request, UnkMeleeHit_l92b738* hit) {
     auto* self = reinterpret_cast<UnkMelee_l92b970*>(melee);
