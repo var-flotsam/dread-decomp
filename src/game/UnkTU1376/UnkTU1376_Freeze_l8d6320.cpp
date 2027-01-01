@@ -1,6 +1,6 @@
-// UnkTU1376 (CDoorLifeComponent's unit): switches the door's frozen state. Freezing plays the shield track and
-// marks the door frozen; thawing opens the door if the scenario's blackboard says it was opened, undoes the
-// fade, lets the light know and releases the door's two linked objects.
+// CDoorLifeComponent's unit. Clear +0x41f first. On the true branch the wet-door test and
+// presence detection can set it. On the false branch class +0x12d and a successful true Opened
+// read request opening unless already open.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"

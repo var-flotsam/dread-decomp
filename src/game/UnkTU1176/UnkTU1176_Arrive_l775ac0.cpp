@@ -106,7 +106,7 @@ static inline void ActorRotate_l775ac0(UnkOwnerActor_l775ac0* actor, base::math:
     (*reinterpret_cast<Fn**>(actor))[0xd8 / 8](actor, v, true);
 }
 
-// Unlocks a door, the id taken by value.
+// Requests a nonforced lock without storing NextState, taking the id by value.
 static inline void LockDoor_l775ac0(UnkDoorLock* lock, base::global::CStrId id) {
     fn_71008d586c(lock, false, false, &id);
 }

@@ -3,7 +3,8 @@
 // game manager's list for the id g_unk_7172731758; fn_71008cdf84 refreshes the door's cue (fn_71008d1944), its
 // light parts and the scenario blackboard; fn_71008cec30 builds four groups of three arrays; fn_71008d5c1c
 // whether the player is outside the door's range; fn_71008d1c50 drops the light handles that point at an
-// object; fn_71008d2690 plays the cue of the door's state; fn_71008d564c opens a door that is closing.
+// object. From +0x40c, fn_71008d2690 requests open, close or lock and asks the navmesh item to switch stages.
+// In state 3 with no keys left, fn_71008d564c starts a 0.6 s delay.
 // Names and layouts are placeholders (see src/game/CDoorLifeComponent.cpp for the unit's other functions).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>

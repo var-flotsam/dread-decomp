@@ -128,7 +128,7 @@ void fn_71003ad174(UnkCameraOwner* owner, u32 arg) {
                 [](UnkDoorLock* door, const CStrId* id) { fn_71008d564c(door, 0, id); });
 }
 
-// Locks or unlocks every linked door lock, in the owner's name.
+// Requests a lock with the owner's id. The argument controls force. Release uses fn_71008d564c above.
 void CBossAIComponent_LockDoors(UnkBossDoorAI_ovb0102* self, bool locked) {
     ForEachDoor(self, [locked](UnkDoorLock* door, CStrId* id) { fn_71008d586c(door, locked, 0, id); });
 }
