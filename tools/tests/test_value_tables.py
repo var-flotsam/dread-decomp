@@ -144,7 +144,7 @@ class ModuleOriginal:
     at RODATA holding `table` at TABLE. `cells` are relocated data cells: (address held, cell's address)."""
 
     def __init__(self, words=DISPATCH, table=VALUES, others=(), cells=(), part="rodata", reach=True,
-                 page_off=PAGE_OFF, lo_off=LO_OFF):
+                 page_off=PAGE_OFF, lo_off=LO_OFF, other_tables=()):
         words = list(words)
         words[page_off // 4] = adrp(9, TEXT + page_off, TABLE)
         words[lo_off // 4] = add(9, 9, TABLE & 0xFFF)
@@ -158,6 +158,9 @@ class ModuleOriginal:
         self.text = b"".join(blobs)
         page = bytearray(0x1000)
         page[TABLE - RODATA:TABLE - RODATA + len(table)] = table
+        for where, data in other_tables:             # other functions' jump tables, for Reach to read
+            page[where:where + len(data)] = data
+        self.reads = bool(other_tables)
         self.page, self.part, self.cells = bytes(page), part, sorted(cells)
         if not reach:
             self.references_into = self.reaches_into = None
@@ -178,7 +181,8 @@ class ModuleOriginal:
 
     def reaches_into(self, lo: int, hi: int, own=(0, 0)):
         functions = sorted((a, a + n) for a, n in self.sizes.items())
-        return asmdiff.Reach(self.text, TEXT, functions, self.cells).reaches_into(lo, hi, own)
+        rodata = self.data_at if getattr(self, "reads", False) else None
+        return asmdiff.Reach(self.text, TEXT, functions, self.cells, rodata).reaches_into(lo, hi, own)
 
     def references_into(self, lo: int, hi: int, own=(0, 0)):
         return [a for a, _why in self.reaches_into(lo, hi, own)]
@@ -515,6 +519,197 @@ class Compare(unittest.TestCase):
         reach = asmdiff.Reach(original.text, TEXT, functions, [])
         self.assertEqual(reach.references_into(TABLE, TABLE + 12), [TEXT + PAGE_OFF])
         self.assertEqual(reach.references_into(TABLE, TABLE + 12, (TEXT, TEXT + 48)), [])
+
+
+def step(op: str, rd: int, rn: int, imm: int) -> int:     # add, sub, adds or subs xD, xN, #imm
+    return {"add": 0x91000000, "sub": 0xD1000000, "adds": 0xB1000000, "subs": 0xF1000000}[op] | imm << 10 | rn << 5 | rd
+
+
+def b_cond(cond: int, off_words: int) -> int:
+    return 0x54000000 | (off_words & 0x7FFFF) << 5 | cond
+
+
+EQ, NE, HS, LO, HI = 0, 1, 2, 3, 8
+
+
+@unittest.skipUnless(asmdiff, "needs pyelftools")
+class Loops(unittest.TestCase):
+    """Another function's loop over an array that ends eight bytes before our table: it runs its own number of
+    rounds."""
+
+    def verdict(self, *others, **kw):
+        rep = asmdiff.check_relocs(ours(), ModuleOriginal(others=others, **kw), lambda sym: None)
+        self.assertEqual(rep.mismatches, [])
+        self.assertEqual(rep.checked["valuetable"] + rep.unchecked["section"], 1)
+        return bool(rep.checked["valuetable"])
+
+    ARRAY = (TABLE & 0xFFF) - 40                          # four entries of eight bytes
+
+    def up(self, at, rounds=4, init=movz_w(9, 0), test=None, body=NOP, before=NOP, counter=9):
+        # x9 counts up; x8 walks the array; the load is at the loop's head
+        return [before, adrp(8, at + 4, TABLE), add(8, 8, self.ARRAY), init,
+                ldr_w(0, 8, 0), body, step("add", counter, counter, 1), step("add", 8, 8, 8),
+                *(test or [step("subs", 31, counter, rounds), b_cond(NE, -5)]), RET]
+
+    def test_a_counted_loop_ends_with_its_array(self):
+        self.assertTrue(self.verdict(self.up))
+
+    def test_one_round_more_reads_the_table(self):
+        self.assertFalse(self.verdict(lambda at: self.up(at, rounds=5)))
+
+    def test_every_form_of_the_last_test(self):
+        for cond, last in ((NE, 4), (LO, 4), (LO, 3), (9, 3), (11, 4), (13, 3)):    # b.ls, b.lt, b.le
+            test = [step("subs", 31, 9, last), b_cond(cond, -5)]
+            self.assertTrue(self.verdict(lambda at, t=test: self.up(at, test=t)), (cond, last))
+            test = [step("subs", 31, 9, last + 1), b_cond(cond, -5)]
+            self.assertEqual(self.verdict(lambda at, t=test: self.up(at, test=t)), (cond, last) == (LO, 3), (cond, last))
+        # the exit taken in the middle, and a load between the compare and the branch
+        leave = [step("subs", 31, 9, 4), ldr_w(1, 2, 0), b_cond(HS, 2), b(-7)]
+        self.assertTrue(self.verdict(lambda at: self.up(at, test=leave)))
+        leave[0] = step("subs", 31, 9, 5)
+        self.assertFalse(self.verdict(lambda at: self.up(at, test=leave)))
+
+    def test_a_loop_that_counts_down(self):
+        def down(at, rounds=4, last=None):
+            last = last or [step("subs", 9, 9, 1), b_cond(NE, -3)]
+            return [adrp(8, at, TABLE), add(8, 8, self.ARRAY), movz_w(9, rounds),
+                    ldr_w(0, 8, 0), step("add", 8, 8, 8), *last, RET]
+        zero = [step("sub", 9, 9, 1), 0xB5000000 | (-3 & 0x7FFFF) << 5 | 9]                 # cbnz x9
+        for last in (None, zero):
+            self.assertTrue(self.verdict(lambda at, t=last: down(at, last=t)))
+            self.assertFalse(self.verdict(lambda at, t=last: down(at, 5, last=t)))
+
+    def test_the_count_may_start_before_the_page(self):
+        early = lambda at: self.up(at, init=NOP, before=movz_w(9, 0))
+        zero = lambda at: self.up(at, init=NOP, before=0xAA1F03E9)                          # mov x9, xzr
+        later = lambda at: self.up(at, init=NOP, before=movz_w(9, 1), rounds=4)
+        self.assertTrue(self.verdict(early))
+        self.assertTrue(self.verdict(zero))
+        self.assertTrue(self.verdict(later))
+        self.assertFalse(self.verdict(lambda at: self.up(at, init=NOP, before=movz_w(9, 1), rounds=6)))
+        # nothing sets it, a branch lands after it is set, or a call stands between
+        self.assertFalse(self.verdict(lambda at: self.up(at, init=NOP)))
+        lands = lambda at: [cbz_w(0, 2), *early(at + 4)]
+        self.assertFalse(self.verdict(lands))
+        call = lambda at: [movz_w(9, 0), bl(-100), *self.up(at + 8, init=NOP)]
+        self.assertFalse(self.verdict(call))
+        changed = lambda at: [movz_w(9, 0), *self.up(at + 4, init=NOP, before=ldr_w(9, 1, 0))]
+        self.assertFalse(self.verdict(changed))
+
+    def test_a_counter_something_else_sets_is_not_known(self):
+        loaded = lambda at: self.up(at, init=ldr_w(9, 1, 0))
+        written = lambda at: self.up(at, body=ldr_w(9, 1, 0))
+        called = lambda at: self.up(at, body=bl(-100))                 # x9 (and x8) do not survive a call
+        self.assertFalse(self.verdict(loaded))
+        self.assertFalse(self.verdict(written))
+        self.assertTrue(self.verdict(called))
+
+        def kept(at, counter):                                        # the array's address survives the call
+            return [adrp(19, at, TABLE), add(19, 19, self.ARRAY), movz_w(counter, 0), ldr_w(0, 19, 0), bl(-100),
+                    step("add", counter, counter, 1), step("add", 19, 19, 8), step("subs", 31, counter, 4),
+                    b_cond(NE, -5), RET]
+        self.assertTrue(self.verdict(lambda at: kept(at, 20)))
+        self.assertFalse(self.verdict(lambda at: kept(at, 9)))
+
+    def test_a_loop_nothing_ends(self):
+        # compared with another register, or its flags set by something else before the branch
+        other = [0xEB0A013F, b_cond(NE, -5)]                                                # cmp x9, x10
+        between = [step("subs", 31, 9, 4), 0xEB0A017F, b_cond(NE, -6)]                       # cmp x9, #4; cmp x11, x10
+        self.assertFalse(self.verdict(lambda at: self.up(at, test=other)))
+        self.assertFalse(self.verdict(lambda at: self.up(at, test=between)))
+
+    def test_another_loop_nothing_ends_does_not_hide_the_counted_one(self):
+        def both(at):
+            loop = [movz_w(10, 0), step("add", 10, 10, 1), 0xEB0B015F, b_cond(NE, -2)]      # cmp x10, x11
+            return [adrp(8, at, TABLE), add(8, 8, self.ARRAY), movz_w(9, 0), ldr_w(0, 8, 0), *loop,
+                    step("add", 9, 9, 1), step("add", 8, 8, 8), step("subs", 31, 9, 4), b_cond(NE, -8), RET]
+        self.assertTrue(self.verdict(both))
+
+    def test_a_branch_into_the_test_does_not_know_the_flags(self):
+        # the b.ne is also reached by a branch round the compare: there it may go either way
+        def around(at):
+            return [adrp(8, at, TABLE), add(8, 8, self.ARRAY), movz_w(9, 0), ldr_w(0, 8, 0), step("add", 9, 9, 1),
+                    step("add", 8, 8, 8), cbz_w(0, 2), step("subs", 31, 9, 4), b_cond(NE, -5), RET]
+        self.assertFalse(self.verdict(around))
+
+    def test_the_flags_and_conditions(self):
+        signed = lambda v, n: v - (1 << n) if v >> (n - 1) else v
+        for bits, sf in ((32, 0), (64, 1 << 31)):
+            top, edge = (1 << bits) - 1, 1 << (bits - 1)
+            for a in (0, 1, 2, 4095, edge - 1, edge, edge + 1, top - 1, top):
+                for imm in (0, 1, 2, 4095):
+                    out, flags = asmdiff._add_immediate(step("subs", 31, 9, imm) & 0x7FFFFFFF | sf, a)
+                    self.assertEqual(out, (a - imm) & top)
+                    want = (a == imm, a >= imm, signed(out, bits) < 0, None, a > imm,
+                            signed(a, bits) >= imm, signed(a, bits) > imm, True)
+                    for half, holds in enumerate(want):
+                        if holds is not None:
+                            self.assertEqual(asmdiff._condition(2 * half, flags), holds, (bits, a, imm, half))
+                            self.assertEqual(asmdiff._condition(2 * half + 1, flags), not holds or half == 7)
+                    out, flags = asmdiff._add_immediate(step("adds", 31, 9, imm) & 0x7FFFFFFF | sf, a)
+                    total = signed(a, bits) + imm
+                    self.assertEqual((out, flags), ((a + imm) & top, (signed(out, bits) < 0) << 3 | (out == 0) << 2
+                                                    | (a + imm > top) << 1 | (total >= edge)))
+        self.assertEqual(asmdiff._add_immediate(0x71400400 | 31, 0x3000)[0], 0x2000)        # subs w, #1, lsl #12
+        self.assertEqual(asmdiff._constant(0x12800009), (9, 0xFFFFFFFF))                    # mov w9, #-1
+        self.assertEqual(asmdiff._constant(0xD2A00029), (9, 0x10000))                       # mov x9, #0x10000
+        self.assertEqual(asmdiff._constant(0x2A1F03E9), (9, 0))
+        self.assertIsNone(asmdiff._constant(0x2A0A03E9))                                    # mov w9, w10
+        self.assertIsNone(asmdiff._constant(0x72800029))                                    # movk w9, #1
+
+
+@unittest.skipUnless(asmdiff, "needs pyelftools")
+class Jumps(unittest.TestCase):
+    """Another function's switch whose jump table stands on the same page: the jump goes where its table says."""
+    WHERE, BASE = 0x100, 0x100
+
+    def switch(self, at, first=ldr_w(0, 9, 0x10C), second=movz_w(0, 2), copied=False, extra=ldr_w(3, 2, 0), tail=RET):
+        # cmp w1, #1; b.hi out; (mov w8, w1); the table's base in x9; adr; ldrb; add; br; two cases, then `out`
+        index, copy = (8, 0x2A0103E8) if copied else (1, movz_w(12, 0))
+        return [0x7100043F, extra, b_cond(HI, 11), copy, adrp(9, at + 16, TABLE), add(9, 9, self.BASE),
+                adr(10, at + 24, at + 36), 0x3860692B | index << 16,                        # ldrb w11, [x9, xI]
+                0x8B0B094A, 0xD61F0140,                                                     # add x10, x10, x11, lsl 2; br
+                first, RET, second, tail]
+
+    def verdict(self, entries, **kw):
+        # entries count from the br at word 9: 1 is the first case, 3 the second
+        original = ModuleOriginal(others=[lambda at: self.switch(at, **kw)],
+                                  other_tables=[(self.WHERE, bytes(entries))])
+        rep = asmdiff.check_relocs(ours(), original, lambda sym: None)
+        self.assertEqual(rep.mismatches, [])
+        return bool(rep.checked["valuetable"])
+
+    def test_a_case_no_entry_leads_to_is_not_followed(self):
+        # the first case would load from our table with the base still in its register
+        self.assertFalse(self.verdict([1, 3]))
+        self.assertFalse(self.verdict([3, 1]))
+        self.assertTrue(self.verdict([3, 3]))
+        self.assertFalse(self.verdict([1, 3], first=NOP, second=ldr_w(0, 9, 0x10C)))
+
+    def test_a_case_that_sets_the_register_first(self):
+        # the shape of 0x71004ec714: the base's register is given another page before the load
+        self.assertTrue(self.verdict([3, 3], first=NOP, second=movz_w(9, 1), tail=ldr_w(0, 9, 0x10C)))
+        self.assertFalse(self.verdict([3, 3], first=NOP, second=NOP, tail=ldr_w(0, 9, 0x10C)))
+
+    def test_the_index_may_be_a_copy(self):
+        self.assertTrue(self.verdict([3, 3], copied=True))
+        self.assertFalse(self.verdict([1, 3], copied=True))
+        self.assertTrue(self.verdict([3, 3], copied=True, extra=0xB9000441))               # str w1, [x2, #4]
+        self.assertFalse(self.verdict([3, 3], copied=True, extra=0x0B010042))              # add w2, w2, w1
+
+    def test_only_the_entries_the_compare_allows(self):
+        self.assertTrue(self.verdict([3, 3, 1]))
+
+    def test_a_jump_that_does_not_decode_may_land_anywhere(self):
+        self.assertFalse(self.verdict([3, 90]))                                            # an entry past the function
+        self.assertFalse(self.verdict([3, 3], tail=0xD61F0040))                            # a second jump, br x2
+        self.assertFalse(self.verdict([3, 3], tail=b(-9)))                                 # a branch into the dispatch
+        self.assertFalse(self.verdict([3, 3], extra=movz_w(12, 1)))                        # other code before its b.hi
+
+    def test_without_the_data_no_jump_is_known(self):
+        original = ModuleOriginal(others=[self.switch])
+        rep = asmdiff.check_relocs(ours(), original, lambda sym: None)
+        self.assertIn("an address live at an indirect jump may reach the table", rep.notes[0][1])
 
 
 @unittest.skipUnless(asmdiff, "needs pyelftools")

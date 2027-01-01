@@ -408,11 +408,13 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
   original's bytes at the address its instructions encode, in its read-only data, equal ours over every entry the
   compare allows (else a `RELOC ... valuetable` line); and nothing else of the original forms or holds an address
   in it: every `adrp` to its page in another function is followed through that function's code until the page
-  register is overwritten (an address formed in the table, any other use of the page itself, the page as an
-  argument or live at an indirect jump all count; an address formed elsewhere on the page and live at an
-  indirect jump counts when an instruction of that function adds to it or accesses at an offset from it into the
-  table; code without an FDE is followed between the functions around it), and every `adr`, literal load and
-  relocated data cell is compared. A table that fails a condition the tool cannot settle (shared in our object
+  register is overwritten (an address formed in the table, any other use of the page itself, or the page as an
+  argument counts; code without an FDE is followed between the functions around it), and every `adr`, literal load
+  and relocated data cell is compared. Since 2027-01-01 (owner: "Yes, teach it") a loop there runs the number of
+  rounds that its counter says, when a constant starts it and adds or subtracts of immediates step it, and a switch
+  goes where its jump table in the original says (`asmdiff.Reach`). Where a counter is not known, both ways of a
+  branch count. Where a jump's table does not decode, the page live at it counts, and so does another address live at
+  it when an instruction of that function adds to it or accesses at an offset from it into the table. A table that fails a condition the tool cannot settle (shared in our object
   or the original, a dispatch it does not decode) stays unchecked in `other`, refused as before; `asmdiff.py -v`
   and `check.py`'s `UNCHECKED` line say which condition (`not verified as a value table: ...`). A function's own 32-bit text in plain `.rodata`, a local array's or
   struct's initial value, is verified whole on the same three conditions since 2026-12-31 (owner; kind `text`,
