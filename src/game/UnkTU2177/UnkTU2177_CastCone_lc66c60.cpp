@@ -723,7 +723,6 @@ struct UnkAngleOrder_lc66c60 {
 
 // ---- The unit's other functions ----
 
-struct UnkNodeSearch_lc71edc;
 struct UnkNodeSearch_lc71c04;
 struct UnkNodeList_lc71c04;
 struct UnkRecordArray_lc71740;
@@ -732,9 +731,26 @@ struct UnkPolygon2D;
 
 struct UnkNodeList_lc6e18c;
 bool fn_7100c6e18c(UnkNoArg, UnkStruct_0x48* slot, u32 start, UnkNodeList_lc6e18c* nodes);
-bool fn_7100c6e8c4(const UnkSearch_lc66c60* self, UnkWorld_lc66c60* world, const UnkEdge_lc66c60* segment,
-                   const UnkContact_lc66c60* contact, bool forward, bool whole, UnkVec2_lc66c60 offset, u32 first_node,
-                   bool increasing, UnkNodes_lc66c60* nodes, UnkRecords_lc66c60* records, UnkPoints_lc66c60* points);
+struct UnkScan_lc6e8c4;
+struct UnkWorld_lc6e8c4;
+struct UnkEdge_lc6e8c4;
+struct UnkContact_lc6e8c4;
+struct UnkVec2_lc6e8c4;
+struct UnkNode_lc6e8c4;
+struct UnkRecord_lc6e8c4;
+template <class T, u32 N>
+struct UnkInPlaceArray_lc6e8c4;
+using UnkRecords_lc6e8c4 = UnkInPlaceArray_lc6e8c4<UnkRecord_lc6e8c4, 100>;
+using UnkPoints_lc6e8c4 = UnkInPlaceArray_lc6e8c4<UnkVec2_lc6e8c4, 100>;
+using UnkNodes_lc6e8c4 = UnkInPlaceArray_lc6e8c4<UnkNode_lc6e8c4, 16>;
+bool fn_7100c6e8c4(const UnkScan_lc6e8c4* self, UnkWorld_lc6e8c4* world, const UnkEdge_lc6e8c4* segment,
+                   const UnkContact_lc6e8c4* contact, bool forward, bool whole, UnkVec2_lc6e8c4 offset, u32 first_node,
+                   bool increasing, UnkNodes_lc6e8c4* nodes, UnkRecords_lc6e8c4* records, UnkPoints_lc6e8c4* points);
+// fn_7100c6e8c4 with the types of this file.
+using UnkCollectArc_lc66c60 = bool (*)(const UnkSearch_lc66c60* self, UnkWorld_lc66c60* world,
+                                       const UnkEdge_lc66c60* segment, const UnkContact_lc66c60* contact, bool forward,
+                                       bool whole, UnkVec2_lc66c60 offset, u32 first_node, bool increasing,
+                                       UnkNodes_lc66c60* nodes, UnkRecords_lc66c60* records, UnkPoints_lc66c60* points);
 bool fn_7100c70980(UnkSideMover_lc70980* self, bool reversed, UnkPolygon2D* path, u32 index, f32 v, f32 a, f32 b, f32 c,
                    f32 d, f32 e, f32 f, f32 g, f32 h, f32 k, bool* out_a, bool* out_b);
 bool fn_7100c713d4(UnkNodeSearch_lc75684* self, UnkNodeList_lc75684* list, const UnkNode_lc75684* given, s32* out);
@@ -747,7 +763,7 @@ bool fn_7100c71894(UnkNoArg, const UnkSegment2D* edge, UnkNoArg, u32 start, UnkT
 // The original's unit defines it, so the compiler knows it doesn't keep `out`; noescape says so here.
 void fn_7100c71c04(UnkNodeSearch_lc71c04* self, UnkNodeList_lc71c04* nodes, u32 index,
                    UnkNodeList_lc71c04* __attribute__((noescape)) out);
-bool fn_7100c71edc(UnkNodeSearch_lc71edc* self);
+bool fn_7100c71edc(UnkNodeSearch_lc75684* self);
 struct UnkUnit2177;
 void fn_7100c72140(UnkUnit2177* self, void* tracker);
 // Sorts the records (std::sort with the order above).
@@ -1009,8 +1025,8 @@ void fn_7100c66c60(const Vector3* center, const Vector3* axis_x, const Vector3* 
                             // The cone holds the whole outline.
                             records.Clear();
                             points.Clear();
-                            fn_7100c6e8c4(&search, world, &edge, &hit, true, true, offset, i, false, &nodes, &records,
-                                          &points);
+                            reinterpret_cast<UnkCollectArc_lc66c60>(fn_7100c6e8c4)(
+                                &search, world, &edge, &hit, true, true, offset, i, false, &nodes, &records, &points);
                             SortByAngle(records, origin, UnkVec2_lc66c60(*axis_x));
                             UnkOutline_lc66c60 outline;
                             u32 index = 0;
@@ -1086,8 +1102,9 @@ void fn_7100c66c60(const Vector3* center, const Vector3* axis_x, const Vector3* 
                                 records.Clear();
                                 points.Clear();
                                 points.Add(pos);
-                                if (!fn_7100c6e8c4(&search, world, &edge, &hit, true, false, offset, i, cosine <= 0.0f,
-                                                   &nodes, &records, &points)) {
+                                if (!reinterpret_cast<UnkCollectArc_lc66c60>(fn_7100c6e8c4)(
+                                        &search, world, &edge, &hit, true, false, offset, i, cosine <= 0.0f, &nodes,
+                                        &records, &points)) {
                                     nodes.MarkUsed(i);
                                     ++i;
                                     continue;
@@ -1109,8 +1126,9 @@ void fn_7100c66c60(const Vector3* center, const Vector3* axis_x, const Vector3* 
                             } else if (side_b) {
                                 records.Clear();
                                 points.Clear();
-                                if (!fn_7100c6e8c4(&search, world, &edge, &hit, false, false, offset, i, cosine <= 0.0f,
-                                                   &nodes, &records, &points)) {
+                                if (!reinterpret_cast<UnkCollectArc_lc66c60>(fn_7100c6e8c4)(
+                                        &search, world, &edge, &hit, false, false, offset, i, cosine <= 0.0f, &nodes,
+                                        &records, &points)) {
                                     nodes.MarkUsed(i);
                                     ++i;
                                     continue;
@@ -1453,7 +1471,7 @@ void fn_7100c66c60(const Vector3* center, const Vector3* axis_x, const Vector3* 
                     *reinterpret_cast<UnkShape_lc66c60*>(out) = shape;
                     return;
                 }
-                if (!fn_7100c71edc(reinterpret_cast<UnkNodeSearch_lc71edc*>(&search)))
+                if (!fn_7100c71edc(reinterpret_cast<UnkNodeSearch_lc75684*>(&search)))
                     return;
             }
             // Starts and ends the path where the cone's middle line meets it.

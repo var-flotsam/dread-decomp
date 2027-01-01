@@ -114,5 +114,11 @@ struct UnkNodeSearch_lc75684 {
 static_assert(__builtin_offsetof(UnkNodeSearch_lc75684, path) == 0x305c, "path");
 static_assert(__builtin_offsetof(UnkNodeSearch_lc75684, target) == 0x5f40, "target");
 
+struct UnkScan_lc72708;
+struct UnkRecord_lc72708;
+// The record is an UnkNode_lc75684, by value.
+bool fn_7100c72708(UnkScan_lc72708* self, UnkRecord_lc72708 cursor);
 UnkNode_lc75684 fn_7100c74e4c(UnkNodeSearch_lc75684* self, UnkNodePoint_lc75684 pos, void* owner, bool flag,
                               bool* found);
+void fn_7100c75684(UnkNodeSearch_lc75684* self, UnkNode_lc75684* nearest, UnkNode_lc75684* node,
+                   const UnkSegment2D* edge, const base::math::CVector2D* goal, f32 limit, f32 distance);

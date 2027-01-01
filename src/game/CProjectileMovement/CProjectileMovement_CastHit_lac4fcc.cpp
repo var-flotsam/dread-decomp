@@ -236,7 +236,7 @@ bool fn_7100ac4fcc(UnkCastMovement_lac4fcc* self, const Vector3* from, const Vec
         UnkSegment2D line(reach + limit, limit - reach);
         UnkSegment2D path(start, end);
         UnkContact2D contact = {};
-        if (fn_710012be70(&line, &path, reinterpret_cast<UnkContact_710012be70*>(&contact), false, 0.0f))
+        if (fn_710012be70(&line, &path, reinterpret_cast<UnkContact_710012be70*>(&contact), 0.0f, false))
             fn_710007b444(&start, reinterpret_cast<const UnkVec3*>(&contact.point));
     }
 

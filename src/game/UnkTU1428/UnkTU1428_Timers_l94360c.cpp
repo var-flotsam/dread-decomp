@@ -83,7 +83,7 @@ void fn_710094360c(UnkBallTimers_l94360c* self, f32 dt) {
         if (self->state_time < 0.0f) {
             self->state_time = 0.0f;
             if (self->state != 2)
-                fn_710093efdc(reinterpret_cast<UnkMorphBall_eb64*>(self), 2, 0, 1);
+                fn_710093efdc(reinterpret_cast<UnkBallMode_l93efdc*>(self), 2, 0, 1);
         }
     }
     CountDown(self->field_0x2520, dt);

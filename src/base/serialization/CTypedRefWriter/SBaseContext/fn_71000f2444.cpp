@@ -16,6 +16,8 @@
 #include "game/UnkTypedRefEntry_f29a0.h"
 #include "types.h"
 
+#include <new>
+
 using base::global::CRntVector;
 using base::reflection::CPointerType;
 using base::reflection::CType;
@@ -25,7 +27,7 @@ using base::reflection::UnkReflValue;
 struct UnkUnit94Entry;
 struct UnkUnit94Holder;
 
-UnkReflTypedPtr fn_710009d6d0(const CType* type, u32 flags);
+base::reflection::UnkReflTypedPtr fn_710009d6d0(const base::reflection::CType* type, u32 flags);
 UnkUnit94Entry* fn_71000f0f38(UnkUnit94Holder* self, const CType* type);
 
 static_assert(sizeof(UnkTypedRefEntry_f29a0) == 0xd8, "entry layout");
@@ -95,13 +97,11 @@ static inline void SetCount(UnkPointerWriter_l0f2444* self, u32 count) {
 // An object with its type, as the pointer types' accessors return and take it: UnkReflTypedPtr's layout, but copied
 // type first, which this function's code follows more closely.
 struct UnkPointerRef_l0f2444 {
-    char* type;
+    const CType* type;
     void* ptr;
 
     UnkPointerRef_l0f2444() {}
-    UnkPointerRef_l0f2444(char* type, void* ptr) : type(type), ptr(ptr) {}
-    UnkPointerRef_l0f2444(const CType* type, void* ptr)
-        : type(const_cast<char*>(reinterpret_cast<const char*>(type))), ptr(ptr) {}
+    UnkPointerRef_l0f2444(const CType* type, void* ptr) : type(type), ptr(ptr) {}
     UnkPointerRef_l0f2444(const UnkPointerRef_l0f2444& other) : type(other.type), ptr(other.ptr) {}
     UnkPointerRef_l0f2444& operator=(const UnkPointerRef_l0f2444& other) {
         type = other.type;
@@ -109,23 +109,29 @@ struct UnkPointerRef_l0f2444 {
         return *this;
     }
 
-    const CType* Type() const { return reinterpret_cast<const CType*>(type); }
-    bool IsValid() const { return type && ptr; }
-    // The object as its dynamic type.
-    UnkPointerRef_l0f2444 Dynamic() const { return {fn_710009dcd8(type, ptr), ptr}; }
+    // The type read as a pointer type.
+    const CPointerType* const& PointerType() const { return *reinterpret_cast<const CPointerType* const*>(&type); }
 };
 
 typedef UnkPointerRef_l0f2444 (*UnkGetPointee_l0f2444)(void* data);
 typedef void (*UnkSetPointee_l0f2444)(void* data, const UnkPointerRef_l0f2444* object);
 typedef UnkPointerRef_l0f2444 (*UnkMakeObject_l0f2444)(const CType* type, u32 flags);
 
-// Where a reflected value's data is, with its type: inline when it fits in 8 bytes, else through `data`.
-static inline UnkPointerRef_l0f2444 RefTo(UnkReflValue& value) {
+// Where a reflected value's data is: inline when it fits in 8 bytes, else through `data`; null without a type.
+static inline void* ValueAddress(UnkReflValue& value) {
     if (!value.type)
-        return {static_cast<const CType*>(nullptr), nullptr};
+        return nullptr;
     if (value.by_reference == 1 || value.type->m_size > 8)
-        return {value.type, value.data};
-    return {value.type, &value};
+        return value.data;
+    return &value;
+}
+
+// A reflected value's data with its type.
+static inline UnkPointerRef_l0f2444 RefTo(UnkReflValue& value) {
+    UnkPointerRef_l0f2444 ref;
+    ref.type = value.type;
+    ref.ptr = ValueAddress(value);
+    return ref;
 }
 
 // `type` as a pointer type, or null when it is none.
@@ -135,9 +141,25 @@ static inline const CPointerType* AsPointerType(const CType* type) {
     return static_cast<const CPointerType*>(type);
 }
 
+// Rebuilds a value as a reference to an object of type `type`.
+static inline void SetReference(UnkReflValue* value, const CType* type, const void* object) {
+    fn_71000a1c60(value);
+    fn_71000a18d4(value, type, object, true);
+}
+
 // The object that the pointer `ref` names points to; empty when `ref` is not of the type `pointer`.
 static inline UnkPointerRef_l0f2444 PointeeOf(const CPointerType* pointer, const UnkPointerRef_l0f2444& ref) {
-    if (pointer->m_get && ref.type == reinterpret_cast<const char*>(pointer))
+    if (pointer->m_get && ref.type == pointer)
+        return reinterpret_cast<UnkGetPointee_l0f2444>(pointer->m_get)(ref.ptr);
+    UnkPointerRef_l0f2444 none;
+    none.type = nullptr;
+    none.ptr = nullptr;
+    return none;
+}
+
+// The same for a `ref` whose type was just looked up.
+static inline UnkPointerRef_l0f2444 PointeeOfDynamic(const CPointerType* pointer, const UnkPointerRef_l0f2444& ref) {
+    if (pointer->m_get && reinterpret_cast<const char*>(ref.type) == reinterpret_cast<const char*>(pointer))
         return reinterpret_cast<UnkGetPointee_l0f2444>(pointer->m_get)(ref.ptr);
     UnkPointerRef_l0f2444 none;
     none.type = nullptr;
@@ -148,10 +170,14 @@ static inline UnkPointerRef_l0f2444 PointeeOf(const CPointerType* pointer, const
 // Points the pointer that `ref` names at `object`.
 static inline void SetPointee(const CPointerType* pointer, const UnkPointerRef_l0f2444& ref,
                               const UnkPointerRef_l0f2444& object) {
-    if (ref.type == reinterpret_cast<const char*>(pointer) && pointer->m_set)
+    if (ref.type == pointer && pointer->m_set)
         reinterpret_cast<UnkSetPointee_l0f2444>(pointer->m_set)(ref.ptr, &object);
 }
 
+// CLEANUP(steering): placement new into `pointee`, declared ahead of the loop: no lifetime markers at the loop's exits
+// CLEANUP(steering): the type read as another pointer type (PointerType): the tested pair stays apart from `object`
+// CLEANUP(steering): an empty barrier where a created pointee is missing: this exit keeps a block of its own
+// CLEANUP(steering): __builtin_expect on that test: the place of the block after the loop
 s32 fn_71000f2444(UnkReadTarget* target, const CType* pointer_type, const CType* dynamic_type, bool create) {
     auto* self = reinterpret_cast<UnkPointerWriter_l0f2444*>(target);
     auto* context = static_cast<UnkContextBase_l0f2444*>(self->entries()[self->count - 1].context);
@@ -178,40 +204,45 @@ s32 fn_71000f2444(UnkReadTarget* target, const CType* pointer_type, const CType*
         return 1;
     }
 
-    if (context->value.type) {
-        // Follows the pointer until it reaches an object of `type` or no pointer. With `create`, a pointer that owns
-        // its object and has none of that type is given a new one.
+    UnkPointerRef_l0f2444 pointee;
+    if (RefTo(context->value).type) {
         UnkPointerRef_l0f2444 value = RefTo(context->value);
         UnkPointerRef_l0f2444 object = value;
-        const CType* current = value.Type();
+        const CType* current = value.type;
         const CPointerType* pointer = AsPointerType(current);
-        while (type != current && pointer) {
-            UnkPointerRef_l0f2444 pointee = PointeeOf(pointer, object.Dynamic());
-            if (create && !(pointee.Type() == type && pointee.IsValid())) {
-                if (type->m_flags & 1) {
-                    // An abstract type has no object to make.
-                    object.type = nullptr;
-                    object.ptr = nullptr;
-                } else if (pointer->m_owned) {
-                    SetPointee(pointer, value,
-                               reinterpret_cast<UnkMakeObject_l0f2444>(&fn_710009d6d0)(type, self->allocation_flags));
-                    pointee = PointeeOf(pointer, value);
+        while (current != type && pointer) {
+            const UnkPointerRef_l0f2444 dynamic(reinterpret_cast<const CType*>(fn_710009dcd8(
+                                                    const_cast<char*>(reinterpret_cast<const char*>(object.type)), object.ptr)),
+                                                object.ptr);
+            new (&pointee) UnkPointerRef_l0f2444(PointeeOfDynamic(pointer, dynamic));
+            if (create) {
+                const CPointerType* seen = pointee.PointerType();
+                if (!(pointee.type == type && seen && pointee.ptr)) {
+                    if (type->m_flags & 1) {
+                        object.type = nullptr;
+                        object.ptr = nullptr;
+                    } else if (pointer->m_owned) {
+                        SetPointee(pointer, value,
+                                   reinterpret_cast<UnkMakeObject_l0f2444>(&fn_710009d6d0)(
+                                       type, self->allocation_flags));
+                        pointee = PointeeOf(pointer, value);
+                    }
                 }
-            }
-            const UnkPointerRef_l0f2444 next = pointee;
-            if (!next.IsValid())
+                if (__builtin_expect(!(pointee.PointerType() && pointee.ptr), false)) {
+                    // barrier: this exit keeps a block of its own
+                    asm("");
+                    break;
+                }
+            } else if (!(pointee.PointerType() && pointee.ptr)) {
                 break;
-            object = next;
+            }
+            object = pointee;
             current = pointer->m_pointee;
             pointer = AsPointerType(current);
         }
-        if (object.type) {
-            UnkReflValue* child_value = &child->value;
-            if (object.ptr) {
-                fn_71000a1c60(child_value);
-                fn_71000a18d4(child_value, object.Type(), object.ptr, true);
-                return 1;
-            }
+        if (object.type && object.ptr) {
+            SetReference(&child->value, object.type, object.ptr);
+            return 1;
         }
     }
     SetCount(self, self->count - 1);

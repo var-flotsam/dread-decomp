@@ -49,21 +49,27 @@ inline Vector3 Position(const UnkActor* actor) {
     return Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
-inline const Matrix44& Transform(const UnkActor* actor) {
-    return fn_710002614c(reinterpret_cast<const Matrix44*>(actor->field_0x38));
+inline const Matrix44* Transform(const UnkActor* actor) {
+    return reinterpret_cast<const Matrix44*>(actor->field_0x38);
 }
 
-// The horizontal part of the actor's forward axis: which way it faces.
-inline f32 Facing(const UnkActor* actor) {
-    return Transform(actor).m[2];
+// The horizontal part of a transform's forward axis: which way it faces.
+inline f32 Facing(const Matrix44* transform) {
+    return fn_710002614c(transform).m[2];
 }
 
 // The point the counter attack reaches ahead of its owner.
 inline Vector3 PointAhead(UnkKiSettings_l42eb58* const& settings, const UnkActor* owner) {
     const Vector3 position = Position(owner);
-    const Matrix44& m = Transform(owner);
+    const Matrix44& m = fn_710002614c(Transform(owner));
     const Vector3 forward(m.m[2], m.m[6], m.m[10]);
     return position + forward * settings->reach;
+}
+
+// CLEANUP(steering): __builtin_constant_p (always false here; either arm gives the same sum with 0.0f): keeps the two corners'
+// equal z sums apart until code generation, so that the first Extend compares z once for the minimum and once for the maximum.
+static inline f32 KeepApart(f32 v) {
+    return __builtin_constant_p(v) ? v + 0.0f : v;
 }
 
 void fn_710042eb58(UnkPart665* part, void* arg) {
@@ -75,25 +81,27 @@ void fn_710042eb58(UnkPart665* part, void* arg) {
         UnkActor* player = fn_7100d7c990(part->owner);
         if (!player)
             return;
-        UnkKiBox_l42eb58 area(Position(part->owner) + Vector3(-100.0f, -210.0f, 0.0f),
-                              Position(part->owner) + Vector3(100.0f, 270.0f, 0.0f));
+        const Vector3 at = Position(part->owner);
+        UnkKiBox_l42eb58 area(at + Vector3(-100.0f, -210.0f, 0.0f),
+                              Vector3(at.x, at.y, KeepApart(at.z)) + Vector3(100.0f, 270.0f, 0.0f));
+        const Matrix44* transform = Transform(player);
         Vector3 front;
         if (static_cast<UnkKiMovement_l42eb58*>(player->field_0x1f0)->speed > 0.0f) {
             front = Position(player);
-            front.x += Facing(player) * 450.0f;
+            front.x += Facing(transform) * 450.0f;
             front.y += 250.0f;
-            if (IsNear(Facing(part->owner), Facing(player))) {
+            if (IsNear(Facing(Transform(part->owner)), Facing(transform))) {
                 Vector3 behind = Position(part->owner);
-                behind.x += Facing(player) * -300.0f;
+                behind.x += Facing(transform) * -300.0f;
                 area.Extend(behind);
             }
         } else {
             front = Position(player);
-            front.x += Facing(player) * 100.0f;
+            front.x += Facing(transform) * 100.0f;
             front.y += 250.0f;
         }
         Vector3 back = Position(player);
-        back.x += Facing(player) * -100.0f;
+        back.x += Facing(transform) * -100.0f;
         back.y += -127.0f;
         area.Extend(front);
         area.Extend(back);

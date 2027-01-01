@@ -101,7 +101,7 @@ static inline void ClearLanded(UnkMorphBall_l94c19c* self) {
 static inline bool IsRolling(u32 state) { return state == 2 || state == 4 || state == 5; }
 
 static inline void Stop(UnkMorphBall_l94c19c* self) {
-    fn_710093efdc(reinterpret_cast<UnkMorphBall_eb64*>(self), 1, 1, 1);
+    fn_710093efdc(reinterpret_cast<UnkBallMode_l93efdc*>(self), 1, 1, 1);
 }
 
 // Whether the shape placed by `xf` and swept by `step` hits anything in `tree` on the layers of `mask`.

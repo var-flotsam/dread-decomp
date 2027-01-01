@@ -931,7 +931,7 @@ address,size,name,name_source,subsystem,status
 0x7100349f28,584,TurnAimAngleTowardTargetWithBandSpeed,inferred,game/components?,O
 0x710034a170,1604,fn_710034a170,unknown,game/components?,O
 0x710034a7b4,612,fn_710034a7b4,unknown,game/components?,O
-0x710034aa18,12916,fn_710034aa18,unknown,game/components?,U
+0x710034aa18,12916,fn_710034aa18,unknown,game/components?,O
 0x710034dc8c,200,fn_710034dc8c,unknown,game/components?,O
 0x710034dd54,220,fn_710034dd54,unknown,game/components?,O
 0x710034de30,220,fn_710034de30,unknown,game/components?,O

@@ -2564,7 +2564,7 @@ address,size,name,name_source,subsystem,status
 0x71011b69d8,388,fn_71011b69d8,unknown,gui?,O
 0x71011b6b5c,96,fn_71011b6b5c,unknown,unknown,O
 0x71011b6bbc,592,fn_71011b6bbc,unknown,gui?,O
-0x71011b6e0c,476,fn_71011b6e0c,unknown,unknown,U
+0x71011b6e0c,476,fn_71011b6e0c,unknown,unknown,O
 0x71011b6fe8,836,fn_71011b6fe8,unknown,script/bindings?,O
 0x71011b732c,472,fn_71011b732c,unknown,unknown,O
 0x71011b7504,16,fn_71011b7504,unknown,unknown,O

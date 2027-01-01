@@ -255,7 +255,7 @@ struct UnkFloorMovement_l948e50 {
             if (landed)
                 landed = false;
         } else {
-            fn_710093efdc(reinterpret_cast<UnkMorphBall_eb64*>(this), 1, 0, 0);
+            fn_710093efdc(reinterpret_cast<UnkBallMode_l93efdc*>(this), 1, 0, 0);
         }
     }
     // Takes the contact and the object's part for the floor hit, and copies them into the previous one.

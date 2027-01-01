@@ -65,7 +65,7 @@ void fn_710093f98c(UnkMorphBall_l93f98c* self) {
         if (self->roll.active)
             self->roll.active = false;
     } else {
-        fn_710093efdc(reinterpret_cast<UnkMorphBall_eb64*>(self), 1, 0, 1);
+        fn_710093efdc(reinterpret_cast<UnkBallMode_l93efdc*>(self), 1, 0, 1);
     }
     self->vf_0x2b0(self->vf_0x2a8());
     self->velocity[0] = 0.0f;

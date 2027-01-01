@@ -347,12 +347,12 @@ struct UnkBallMovement_l94e2f0 {
             if (landed)
                 landed = false;
         } else {
-            fn_710093efdc(reinterpret_cast<UnkMorphBall_eb64*>(this), 1, 1, 1);
+            fn_710093efdc(reinterpret_cast<UnkBallMode_l93efdc*>(this), 1, 1, 1);
         }
     }
     inline void SetMode(s32 value) {
         if (mode != value)
-            fn_710093efdc(reinterpret_cast<UnkMorphBall_eb64*>(this), value, 0, 1);
+            fn_710093efdc(reinterpret_cast<UnkBallMode_l93efdc*>(this), value, 0, 1);
     }
 
 };

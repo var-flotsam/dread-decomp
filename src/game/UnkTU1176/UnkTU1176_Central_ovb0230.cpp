@@ -522,7 +522,7 @@ void fn_7100775358(UnkCentralUnit_b49* unit) {
             u32 flags_value = g_unk_71727bebb8;
             key = id.data->Key();
             flags = flags_value;
-            found = static_cast<UnkWeakTarget*>(fn_7100deba8c(manager, &key, &flags));
+            found = reinterpret_cast<UnkWeakTarget*>(fn_7100deba8c(manager, &key, &flags));
         }
         if (found) {
             if (UnkDoorLock* door = fn_71002af860(found))

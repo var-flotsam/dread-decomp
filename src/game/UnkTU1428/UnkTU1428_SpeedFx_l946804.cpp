@@ -157,5 +157,5 @@ void fn_7100946804(UnkSpeedBall_l946804* self) {
     if (!ShowSpeedFx(self))
         HideSpeedFx(self);
     if (!self->field_0x2538 && self->mode != 1)
-        fn_710093efdc(reinterpret_cast<UnkMorphBall_eb64*>(self), 1, 0, 1);
+        fn_710093efdc(reinterpret_cast<UnkBallMode_l93efdc*>(self), 1, 0, 1);
 }

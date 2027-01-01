@@ -5562,7 +5562,7 @@ address,size,name,name_source,subsystem,status
 0x7100deb7a8,136,fn_7100deb7a8,unknown,script/bindings?,O
 0x7100deb830,228,fn_7100deb830,unknown,unknown,O
 0x7100deb914,376,fn_7100deb914,unknown,unknown,O
-0x7100deba8c,316,fn_7100deba8c,unknown,unknown,m
+0x7100deba8c,316,fn_7100deba8c,unknown,unknown,O
 0x7100debbc8,96,fn_7100debbc8,unknown,unknown,O
 0x7100debc28,788,fn_7100debc28,unknown,unknown,O
 0x7100debf3c,332,fn_7100debf3c,unknown,unknown,O

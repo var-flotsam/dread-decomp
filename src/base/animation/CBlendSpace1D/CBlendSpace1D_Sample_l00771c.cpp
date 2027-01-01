@@ -57,6 +57,9 @@ struct UnkBlendShare_l00771c {
     f32 weight = 0.0f;
 };
 
+// CLEANUP(steering): empty barrier after the shares for a position at or before the first entry: that case keeps a block of its own, with its own zero.
+// CLEANUP(steering): empty barrier after the shares for a position at or past the last entry: that case keeps a block of its own, with its own zero.
+// CLEANUP(steering): empty barrier on low.entry after the search: the null test of low.entry stays.
 void fn_710000771c(UnkAimBlendSpace_b8fb48* blend, f32 position, UnkAimPose_b8fb48* out) {
     const UnkBlendSpace_l00771c* self = reinterpret_cast<const UnkBlendSpace_l00771c*>(blend);
     UnkBlendPose13* pose = reinterpret_cast<UnkBlendPose13*>(out);
@@ -77,23 +80,36 @@ void fn_710000771c(UnkAimBlendSpace_b8fb48* blend, f32 position, UnkAimPose_b8fb
             high.weight = 0.0f;
             low.entry = first;
             low.weight = 1.0f;
-        } else if (first[lastIndex].position <= position) {
-            high.entry = nullptr;
-            high.weight = 0.0f;
-            low.entry = &first[lastIndex];
-            low.weight = 1.0f;
+            // barrier: this case keeps a block of its own
+            asm volatile("");
         } else {
-            low.entry = first;
-            high.entry = &first[lastIndex];
-            for (u64 i = 1; i != lastIndex; ++i) {
-                if (!(first[i].position <= position)) {
-                    high.entry = &first[i];
-                    break;
+            UnkBlendEntry_l00771c* last = first + lastIndex;
+            if (!(last->position <= position)) {
+                low.entry = first;
+                high.entry = last;
+                if (last != first + 1) {
+                    UnkBlendEntry_l00771c* next = first + 1;
+                    do {
+                        if (!(next->position <= position)) {
+                            high.entry = next;
+                            break;
+                        }
+                        low.entry = next;
+                        ++next;
+                    } while (next != last);
                 }
-                low.entry = &first[i];
+                high.weight = (position - low.entry->position) / (high.entry->position - low.entry->position);
+                low.weight = 1.0f - high.weight;
+                // barrier: the null test of low.entry stays
+                asm("" : "+r"(low.entry));
+            } else {
+                high.entry = nullptr;
+                high.weight = 0.0f;
+                low.entry = last;
+                low.weight = 1.0f;
+                // barrier: this case keeps a block of its own
+                asm volatile("");
             }
-            high.weight = (position - low.entry->position) / (high.entry->position - low.entry->position);
-            low.weight = 1.0f - high.weight;
         }
     }
     if (low.weight > 0.0f) {

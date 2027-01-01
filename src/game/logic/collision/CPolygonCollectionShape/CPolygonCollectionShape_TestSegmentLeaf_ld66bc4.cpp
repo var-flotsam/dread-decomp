@@ -44,8 +44,8 @@ struct UnkContactList_ld66bc4 {
     }
 };
 
-bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_710012be70* out, bool collinear,
-                   f32 tolerance);
+bool fn_710012be70(const UnkSegment2D* a, const UnkSegment2D* b, UnkContact_710012be70* out, f32 tolerance,
+                   bool collinear);
 
 struct UnkTreeNode_d636d8;
 
@@ -62,7 +62,7 @@ static inline u32 Report(UnkLocalQuery* query, const UnkPolygonHit& hit) { retur
 // Intersects two segments, adding the contact to the list.
 inline bool TestSegments(const UnkSegment2D& a, const UnkSegment2D& b, UnkContactList_ld66bc4& found) {
     UnkContact_710012be70 contact = {};
-    if (!fn_710012be70(&a, &b, &contact, false, 0.0f))
+    if (!fn_710012be70(&a, &b, &contact, 0.0f, false))
         return false;
     found.Set(contact);
     return true;

@@ -159,8 +159,8 @@ bool fn_71003b3288(UnkAutclastAction_ovb0088* action) {
             for (u32 e = 0; e < polygon_edges::EdgeCount(path); e++) {
                 UnkSegment2D edge = polygon_edges::EdgeAt(path, e);
                 UnkContact2D contact = {};
-                if (!fn_710012be70(&edge, &probe, reinterpret_cast<UnkContact_710012be70*>(&contact), false,
-                                   0.0f))
+                if (!fn_710012be70(&edge, &probe, reinterpret_cast<UnkContact_710012be70*>(&contact), 0.0f,
+                                   false))
                     continue;
                 CVector2D point;
                 fn_710007b430(&point, &contact.point);

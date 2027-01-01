@@ -179,7 +179,7 @@ static inline UnkTeleportEntity_l07e3f0* FindByName(UnkGameManager* manager, con
                                                       u32 flags_value) {
     u64 hash = StringCrc64(name, __builtin_strlen(name));
     alignas(8) u32 flags = flags_value;
-    return static_cast<UnkTeleportEntity_l07e3f0*>(fn_7100deba8c(manager, &hash, &flags));
+    return reinterpret_cast<UnkTeleportEntity_l07e3f0*>(fn_7100deba8c(manager, &hash, &flags));
 }
 
 int fn_710107e3f0(lua_State* L) {

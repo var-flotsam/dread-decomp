@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // UnkTU437 (the CAimComponent unit): updates the aim laser. Decides whether it shows, casts it from the gun to
 // what it hits, locks on to the target or the grapple point there, sets the laser's place, length and colours,
 // and collects what the sweep since the last frame passes over.
@@ -19,6 +20,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAbilityLayout.h"
+#include "game/CAbilityMultiLockon.h"
 #include "game/CAnimationComponent.h"
 #include "game/CFXComponent.h"
 #include "game/CGrappleBeamGun.h"
@@ -69,10 +71,6 @@ using base::reflection::ReflectedObject;
 extern void* g_unk_7101a23e48[];
 extern u64 g_unk_71016490f0;
 
-struct UnkLockonTunable_l34aa18;
-extern UnkLockonTunable_l34aa18 g_tunable_ability_multi_lockon;
-// The unit's header declares it by a partial view (UnkAimTunable); this is the same object by its reflected class.
-extern CAimComponent::CTunableAim g_tunable_aim_l34aa18 asm("g_tunable_aim");
 
 struct UnkPlayer;
 struct UnkMultiLockon_l304c84;
@@ -328,7 +326,7 @@ struct UnkLaserPolygon_l34aa18 {
     bool field_0x98;
     u8 pad_0x99[0x120 - 0x99];
 
-    UnkLaserPolygon_l34aa18() { fn_7100d62b04(this); }
+    UnkLaserPolygon_l34aa18() { fn_7100d62b04(reinterpret_cast<UnkPolygonCollectionShape_b42a3*>(this)); }
     ~UnkLaserPolygon_l34aa18() { fn_7100d62bd8(this); }
 };
 
@@ -515,16 +513,6 @@ static_assert(__builtin_offsetof(UnkLaserSelf_l34aa18, inner_colors) == 0x6a4, "
 static_assert(__builtin_offsetof(UnkLaserSelf_l34aa18, weapon_flags) == 0x94c, "layout");
 static_assert(__builtin_offsetof(UnkLaserSelf_l34aa18, moving_time) == 0x980, "layout");
 
-// CAbilityMultiLockon::CTunableAbilityMultiLockon's fields (src/reflection/CAbilityMultiLockon.cpp).
-struct UnkLockonTunable_l34aa18 {
-    u8 pad_0x0[0x24];
-    CVector3D vColorLocked0;    // 0x24
-    CVector3D vColorUnLocked0;  // 0x30
-    CVector3D vColorLocked2;    // 0x3c
-    CVector3D vColorUnLocked2;  // 0x48
-    u8 pad_0x54[0x20];
-};
-
 struct UnkLaserGrappleGun_l34aa18 {
     void** vtable;
     u8 pad_0x8[0x1869];
@@ -583,7 +571,7 @@ struct UnkLaserColor_l34aa18 : base::color::CColor4F {
     }
 };
 
-static inline base::color::CColor4F WithAlpha(CVector3D rgb, f32 alpha) {
+static inline base::color::CColor4F WithAlpha(const CVector3D& rgb, f32 alpha) {
     return base::color::CColor4F(rgb.x, rgb.y, rgb.z, alpha);
 }
 
@@ -683,10 +671,6 @@ static inline bool IsGrappleArmed(UnkLaserSelf_l34aa18* self, const UnkLaserGrap
     using Mode = CGrappleBeamGun::ESelectionMode;
     using Input = CGrappleBeamGun::ESelectionInput;
     switch (static_cast<Mode>(GrappleTunable().iSelectionMode)) {
-        case Mode::AIM_MANUAL_SELECT_HOLDING_INPUT:
-        case Mode::NO_AIM_SELECT_HOLDING_INPUT:
-        case Mode::NO_AIM_TOGGLE_PRESSING_INPUT:
-            return gun->charged;
         case Mode::AIM_AUTOMATIC_DESELECT_HOLDING_INPUT:
             switch (static_cast<Input>(GrappleTunable().iSelectionInput)) {
                 case Input::LS:
@@ -698,6 +682,10 @@ static inline bool IsGrappleArmed(UnkLaserSelf_l34aa18* self, const UnkLaserGrap
                 default:
                     return false;
             }
+        case Mode::AIM_MANUAL_SELECT_HOLDING_INPUT:
+        case Mode::NO_AIM_SELECT_HOLDING_INPUT:
+        case Mode::NO_AIM_TOGGLE_PRESSING_INPUT:
+            return gun->charged;
         default:
             return true;
     }
@@ -733,6 +721,30 @@ static inline bool IsNearer(const Vector3& from, const Vector3& a, const Vector3
     const f32 to_b = DistanceSq(from, b);
     return DistanceSq(from, a) < to_b;
 }
+
+// Whether the hit of `query` passes CanGrapple and InGrappleReach, or else whether `grapple_query` finds one on the
+// segment that does, nearer to `start` than that hit or less than 1 from it; `hit` is then the second.
+static inline bool Helper1_l34aa18(UnkLaserSelf_l34aa18* self, CGrappleBeamComponent* beam, UnkTree* tree,
+                               const UnkHitSegment2D& segment, const Vector3& start,
+                               UnkLaserFilteredQuery_l34aa18& query, UnkLaserQuery_l34aa18& grapple_query,
+                               UnkLaserHit_l34aa18*& hit) {
+    if (IsCollisionBody(query.hit.object.ptr->target->body) && CanGrapple(beam, &query.hit) &&
+        InGrappleReach(self, beam, query.hit))
+        return true;
+    if (!(fn_7100d5c518(tree, 0x20000, reinterpret_cast<const UnkBox*>(&segment), &grapple_query, 2) &&
+          InGrappleReach(self, beam, grapple_query.hit) && CanGrapple(beam, &grapple_query.hit)))
+        return false;
+    if (DistanceSq(query.hit.point, grapple_query.hit.point) < 1.0f) {
+        hit = &grapple_query.hit;
+        return true;
+    }
+    if (IsNearer(start, grapple_query.hit.point, query.hit.point)) {
+        hit = &grapple_query.hit;
+        return true;
+    }
+    return false;
+}
+
 static inline void AddPoint(UnkTileOutline& outline, const CVector2D& p) {
     UnkTilePoint point = {p.x, p.y, 0.0f};
     fn_7100118b94(&outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
@@ -748,7 +760,8 @@ static inline bool Contains(const UnkLaserRefs_l34aa18& refs, const UnkLaserEnti
         bool same;
         {
             UnkLaserEntityRef_l34aa18 other(*p);
-            same = TargetOf(ref) == TargetOf(other);
+            UnkLaserEntity_l34aa18* wanted = TargetOf(ref);
+            same = TargetOf(other) == wanted;
             found |= same;
         }
         if (same)
@@ -757,9 +770,17 @@ static inline bool Contains(const UnkLaserRefs_l34aa18& refs, const UnkLaserEnti
     return found;
 }
 
+static inline CVector2D Helper2_l34aa18(CVector2D v, f32 s) {
+    return CVector2D{v.x * s, v.y * s};
+}
+
 struct UnkLaserPoint_l34aa18 : CVector2D {
     explicit UnkLaserPoint_l34aa18(const Vector3& v) { fn_710007b430(this, reinterpret_cast<const CVector3D*>(&v)); }
 };
+
+static inline void Helper3_l34aa18(UnkLaserModel_l34aa18* laser, const Vector3& at) {
+    fn_7100145f28(reinterpret_cast<UnkSwitchObject*>(laser), &at);
+}
 
 static inline f32 Sign(f32 value) {
     return (value > 0.0f) - (value < 0.0f);
@@ -783,8 +804,6 @@ static inline void CheckAccepts(const UnkLaserFrame_l34aa18& frame, bool& accept
         accepted = life->Accepts(reinterpret_cast<UnkLaserCollider_l34aa18*>(fn_71008640a4(collision, &frame.name)));
 }
 
-// NON_MATCHING: register allocation (which of `tree`, `locking` and `hit` keep a register) and the block
-// layout that follows from it
 void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
     UnkAnimationComponent* animation = self->owner->animation;
     UnkEntity* entity = self->owner->entity;
@@ -928,20 +947,11 @@ void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
                 bool armed = IsGrappleArmed(self, grapple_gun);
                 bool boss = fn_7100df5b00(g_unk_7101d47310);
                 if (armed & !boss) {
-                    if (IsCollisionBody(query.hit.object.ptr->target->body) && CanGrapple(beam, &query.hit) &&
-                        InGrappleReach(self, beam, query.hit)) {
-                        grapple = true;
-                    } else if (fn_7100d5c518(tree, 0x20000, reinterpret_cast<const UnkBox*>(&segment), &grapple_query,
-                                             2) &&
-                               InGrappleReach(self, beam, grapple_query.hit) && CanGrapple(beam, &grapple_query.hit)) {
-                        if (DistanceSq(query.hit.point, grapple_query.hit.point) < 1.0f ||
-                            IsNearer(start, grapple_query.hit.point, query.hit.point)) {
-                            grapple = true;
-                            hit = &grapple_query.hit;
-                        }
-                    }
+                    UnkLaserHit_l34aa18* new_hit = hit;
+                    grapple = Helper1_l34aa18(self, beam, tree, segment, start, query, grapple_query, new_hit);
+                    hit = new_hit;
                 }
-                if (g_tunable_aim_l34aa18.bAutoLockOnForceAutoGrapple && IsInState(self, 3)) {
+                if (g_tunable_aim.bAutoLockOnForceAutoGrapple && IsInState(self, 3)) {
                     if (auto* point = static_cast<UnkGrapplePoint_l34aa18*>(
                             fn_710034de30(self->frame.target.ptr ? self->frame.target.ptr->target : nullptr))) {
                         UnkLaserAI_l34aa18* ai = self->frame.target.ptr->target->ai;
@@ -1129,7 +1139,7 @@ void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
                 }
             }
 
-            const CAimComponent::CTunableAim& tunable = g_tunable_aim_l34aa18;
+            const CAimComponent::CTunableAim& tunable = g_tunable_aim;
             const Vector3 to(end.x, end.y, start.z);
             const f32 length = Length(to - start);
             const f32 width = lock ? tunable.fLaserLockedScale : tunable.fLaserUnlockedScale;
@@ -1156,7 +1166,7 @@ void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
             } else {
                 const CVector3D& color0 = on_target ? tunable.vLaserLockedColor0 : tunable.vLaserUnlockedColor0;
                 const f32 alpha0 = on_target ? tunable.fLaserLockedAlpha0 : tunable.fLaserUnlockedAlpha0;
-                const CVector3D color2 = on_target ? tunable.vLaserLockedColor2 : tunable.vLaserUnlockedColor2;
+                const CVector3D& color2 = on_target ? tunable.vLaserLockedColor2 : tunable.vLaserUnlockedColor2;
                 inner = UnkLaserColor_l34aa18(color0, alpha0);
                 outer = UnkLaserColor_l34aa18(color2, 1.0f);
             }
@@ -1184,10 +1194,7 @@ void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
                 const Vector3 flat = Normalized(Vector3(heading.x, heading.y, 0.0f));
                 angles.y = -(acosf(Dot(heading, flat)) * Sign(heading.z));
             }
-            {
-                Vector3 at = position - heading * 30.0f;
-                fn_7100145f28(reinterpret_cast<UnkSwitchObject*>(self->laser), &at);
-            }
+            Helper3_l34aa18(self->laser, position - heading * 30.0f);
             fn_7100145f3c(reinterpret_cast<UnkSwitchObject*>(self->laser), &angles);
             self->laser->SetScale(Vector3((visible_length - 30.0f) * 0.999f, width, width));
             self->laser->SetColor(0, inner, true);
@@ -1206,7 +1213,7 @@ void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
                 UnkTileOutline outline;
                 UnkLaserPoint_l34aa18 last_from(self->last_from);
                 UnkLaserPoint_l34aa18 last_to(self->last_from + (self->last_to - self->last_from) * 1.3f);
-                const CVector2D corner = UnkLaserPoint_l34aa18(self->to - self->from) * 1.3f + last_to;
+                const CVector2D corner = Helper2_l34aa18(UnkLaserPoint_l34aa18(self->to - self->from), 1.3f) + last_to;
                 UnkLaserPoint_l34aa18 to(self->from + (self->to - self->from) * 1.3f);
                 UnkLaserPoint_l34aa18 from(self->from);
                 AddPoint(outline, last_from);
@@ -1243,8 +1250,8 @@ void fn_710034aa18(UnkLaserSelf_l34aa18* self, f32 dt) {
                             continue;
 
                         // Something else in the way hides it.
-                        UnkHitSegment2D segment(CVector2D{self->from.x, self->from.y},
-                                                CVector2D{it->point.x, it->point.y});
+                        UnkHitSegment2D segment(reinterpret_cast<const CVector2D&>(self->from),
+                                                reinterpret_cast<const CVector2D&>(it->point));
                         UnkLaserQuery_l34aa18 query(self->from);
                         if (fn_7100d5c518(tree, 0x80481, reinterpret_cast<const UnkBox*>(&segment), &query, 2) &&
                             ColliderOf(query.hit) != ColliderOf(*it)) {

@@ -94,22 +94,17 @@ struct UnkClipOwner_l6a1324 {
 
 // A piece of a segment, empty unless set.
 struct UnkPiece_l6a1324 {
-    CVector2D start;
     CVector2D end;
+    CVector2D start;
 
-    UnkPiece_l6a1324() : start{0.0f, 0.0f}, end{0.0f, 0.0f} {}    f32 LengthSq() const {
+    UnkPiece_l6a1324() : end{0.0f, 0.0f}, start{0.0f, 0.0f} {}
+
+    f32 LengthSq() const {
         const f32 dx = end.x - start.x;
         const f32 dy = end.y - start.y;
         return dx * dx + dy * dy;
     }
 };
-
-// Moves the segment; the cached length is stale then.
-static inline void SetEnds(UnkSegment2D* seg, const CVector2D& start, const CVector2D& end) {
-    seg->start = start;
-    seg->end = end;
-    seg->field_0x10 = -1.0f;
-}
 
 static inline const UnkActorManager_l6a1324& Manager() {
     UnkManager_71726af468* manager = g_unk_71726af468;
@@ -121,6 +116,7 @@ static inline const UnkActorManager_l6a1324& Manager() {
     return *reinterpret_cast<const UnkActorManager_l6a1324*>(manager);
 }
 
+// CLEANUP(steering): __builtin_assume_aligned between the picks of start and end: each pick becomes two selects
 void fn_71006a1324(UnkClipOwner_l6a1324* self, UnkSegment2D* seg) {
     UnkActorRefList_l6a1324 actors(Manager().actors);
     for (UnkActorRefNode_l6a1324* node = actors.head; node; node = node->next) {
@@ -141,19 +137,30 @@ void fn_71006a1324(UnkClipOwner_l6a1324* self, UnkSegment2D* seg) {
         UnkPiece_l6a1324 before;
         if (lower > 0.001f) {
             before.start = seg->start;
-            before.end.x = dx * lower + seg->start.x;
-            before.end.y = dy * lower + seg->start.y;
+            const f32 offset_x = dx * lower;
+            const f32 offset_y = dy * lower;
+            before.end.x = offset_x + seg->start.x;
+            before.end.y = offset_y + seg->start.y;
         }
         UnkPiece_l6a1324 after;
         if (upper < 0.999f) {
-            after.start.x = dx * upper + seg->start.x;
-            after.start.y = dy * upper + seg->start.y;
+            const f32 offset_x = dx * upper;
+            const f32 offset_y = dy * upper;
+            after.start.x = offset_x + seg->start.x;
+            after.start.y = offset_y + seg->start.y;
             after.end = seg->end;
         }
-        // Keep the longer piece.
-        if (before.LengthSq() > after.LengthSq())
-            SetEnds(seg, before.start, before.end);
+        // Keep the longer piece; the cached length is stale then.
+        const bool keep_before = before.LengthSq() > after.LengthSq();
+        if (keep_before)
+            seg->start = before.start;
         else
-            SetEnds(seg, after.start, after.end);
+            seg->start = after.start;
+        seg = static_cast<UnkSegment2D*>(__builtin_assume_aligned(seg, alignof(UnkSegment2D)));
+        if (keep_before)
+            seg->end = before.end;
+        else
+            seg->end = after.end;
+        seg->field_0x10 = -1.0f;
     }
 }

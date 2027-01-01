@@ -15,7 +15,10 @@
 
 struct UnkTaggedSubArg;
 
-void fn_710020c38c(void* sub, UnkTaggedSubArg* arg);  // the sub-object's constructor
+struct UnkWidget_710020c38c;
+struct UnkWidget_710020d0dc;
+struct UnkWidgetArg;
+void fn_710020c38c(UnkWidget_710020c38c* self, UnkWidgetArg* arg);  // the sub-object's constructor
 void fn_710020c46c(void* sub, u32 mode);
 
 struct UnkTaggedSubObject {
@@ -36,7 +39,7 @@ static inline void ConstructTagged(UnkTaggedSubObject* self, UnkTaggedSubArg* ar
     self->flags = 0xff09f000;
     self->tag = 0x600d600d;
     self->vtable = Vtable + 0x10;
-    fn_710020c38c(self->sub, arg);
+    fn_710020c38c(reinterpret_cast<UnkWidget_710020c38c*>(self->sub), reinterpret_cast<UnkWidgetArg*>(arg));
     self->field_0x138 = 0;
     self->self = self;
     self->flags = (self->flags & 0xfffffe) | (Kind << 24) | 1;
@@ -50,7 +53,7 @@ void fn_7100144bac(UnkTaggedSubObject* self, UnkTaggedSubArg* arg) { ConstructTa
 
 // ---- the same with a member at +0x140/+0x148 that registers with the object (units 127, 129) ----
 
-void fn_710020d0dc(void* sub, UnkTaggedSubArg* arg);
+void fn_710020d0dc(UnkWidget_710020d0dc* self, UnkWidgetArg* arg);
 
 // Unit 127: one base, its own sub-object constructor, kind 0x11.
 struct UnkTaggedSubObject127 {
@@ -71,7 +74,7 @@ void fn_710014333c(UnkTaggedSubObject127* self, UnkTaggedSubArg* arg) {
     self->flags = 0xff09f000;
     self->tag = 0x600d600d;
     self->vtable = g_unk_7101a1c170 + 0x10;
-    fn_710020d0dc(self->sub, arg);
+    fn_710020d0dc(reinterpret_cast<UnkWidget_710020d0dc*>(self->sub), reinterpret_cast<UnkWidgetArg*>(arg));
     self->field_0x138 = 0;
     fn_71000255c4(self->member);
     self->self = self;
@@ -102,7 +105,7 @@ void fn_710014419c(UnkTaggedSubObject129* self, UnkTaggedSubArg* arg) {
     self->resource = nullptr;
     self->vtable = g_unk_7101a1c2f8 + 0x10;
     self->vtable2 = g_unk_7101a1c2f8 + 0x178;
-    fn_710020c38c(self->sub, arg);
+    fn_710020c38c(reinterpret_cast<UnkWidget_710020c38c*>(self->sub), reinterpret_cast<UnkWidgetArg*>(arg));
     self->field_0x140 = 0;
     fn_71000255c4(self->member);
     self->self = self;

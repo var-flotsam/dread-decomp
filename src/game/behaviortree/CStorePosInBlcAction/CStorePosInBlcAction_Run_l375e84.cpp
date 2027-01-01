@@ -60,7 +60,7 @@ s32 CStorePosInBlcAction_StoreEntityPositionInProp(UnkStorePosInBlc_l375e84* sel
             u32 flagsValue = g_unk_71727bebb8;
             key = built.data->Key();
             flags = flagsValue;
-            found = static_cast<UnkActor*>(fn_7100deba8c(manager, &key, &flags));
+            found = reinterpret_cast<UnkActor*>(fn_7100deba8c(manager, &key, &flags));
         }
         if (found)
             actor = found;

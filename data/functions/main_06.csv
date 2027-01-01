@@ -4070,7 +4070,7 @@ address,size,name,name_source,subsystem,status
 0x71006a1304,24,fn_71006a1304,unknown,unknown,O
 0x71006a131c,4,fn_71006a131c,unknown,unknown,O
 0x71006a1320,4,operator.delete,symbol,unknown,O
-0x71006a1324,676,fn_71006a1324,unknown,game/ai?,U
+0x71006a1324,676,fn_71006a1324,unknown,game/ai?,O
 0x71006a15c8,560,fn_71006a15c8,unknown,unknown,O
 0x71006a1800,140,fn_71006a1800,unknown,unknown,O
 0x71006a188c,4,CScourgeLifeComponent::refl_AddAttributes,reflection,game/components,O

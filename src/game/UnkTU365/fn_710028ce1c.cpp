@@ -192,8 +192,8 @@ void fn_710028ce1c(UnkNoArg, const UnkEdge_l28ce1c* edge, UnkEdgeList_l28ce1c* l
             UnkSegment2D other_seg(other.start.pos, other.end.pos);
             UnkSegment2D piece_seg(piece.start.pos, piece.end.pos);
             UnkContact_l28ce1c contact = {};
-            if (fn_710012be70(&piece_seg, &other_seg, reinterpret_cast<UnkContact_710012be70*>(&contact), false,
-                              0.0f)) {
+            if (fn_710012be70(&piece_seg, &other_seg, reinterpret_cast<UnkContact_710012be70*>(&contact), 0.0f,
+                              false)) {
                 CVector2D cross;
                 fn_710007b430(&cross, &contact.point);
                 // A crossing at an end of either edge splits nothing.
