@@ -54,7 +54,7 @@ inline const Matrix44* Transform(const UnkActor* actor) {
 }
 
 // The horizontal part of a transform's forward axis: which way it faces.
-inline f32 Facing(const Matrix44* transform) {
+inline f32 Facing_l42eb58(const Matrix44* transform) {
     return fn_710002614c(transform).m[2];
 }
 
@@ -89,20 +89,20 @@ void fn_710042eb58(UnkPart665* part, void* arg) {
         Vector3 front;
         if (static_cast<UnkKiMovement_l42eb58*>(player->field_0x1f0)->speed > 0.0f) {
             front = Position(player);
-            front.x += Facing(transform) * 450.0f;
+            front.x += Facing_l42eb58(transform) * 450.0f;
             front.y += 250.0f;
-            if (IsNear(Facing(Transform(part->owner)), Facing(transform))) {
+            if (IsNear(Facing_l42eb58(Transform(part->owner)), Facing_l42eb58(transform))) {
                 Vector3 behind = Position(part->owner);
-                behind.x += Facing(transform) * -300.0f;
+                behind.x += Facing_l42eb58(transform) * -300.0f;
                 area.Extend(behind);
             }
         } else {
             front = Position(player);
-            front.x += Facing(transform) * 100.0f;
+            front.x += Facing_l42eb58(transform) * 100.0f;
             front.y += 250.0f;
         }
         Vector3 back = Position(player);
-        back.x += Facing(transform) * -100.0f;
+        back.x += Facing_l42eb58(transform) * -100.0f;
         back.y += -127.0f;
         area.Extend(front);
         area.Extend(back);

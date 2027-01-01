@@ -10,23 +10,9 @@
 #include "base/math/UnkScaleTolerance.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkTU109.h"
+#include "game/UnkTU2177.h"
 #include "game/malloc.h"
 #include "types.h"
-
-// A 2D vector whose copies are not trivial.
-struct UnkVec2_lc6e8c4 {
-    UnkVec2_lc6e8c4() {}
-    UnkVec2_lc6e8c4(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkVec2_lc6e8c4(const UnkVec2_lc6e8c4& o) : x(o.x), y(o.y) {}
-    UnkVec2_lc6e8c4& operator=(const UnkVec2_lc6e8c4& o) {
-        x = o.x;
-        y = o.y;
-        return *this;
-    }
-
-    f32 x;
-    f32 y;
-};
 
 static inline bool operator==(const UnkVec2_lc6e8c4& a, const UnkVec2_lc6e8c4& b) {
     return a.x - g_unk_7101647774 <= b.x && a.x + g_unk_7101647774 >= b.x && a.y - g_unk_7101647774 <= b.y &&

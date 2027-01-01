@@ -24,20 +24,6 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::Matrix44;
 
-struct UnkVec2_lc72708 {
-    UnkVec2_lc72708() {}
-    UnkVec2_lc72708(f32 x_, f32 y_) : x(x_), y(y_) {}
-    UnkVec2_lc72708(const UnkVec2_lc72708& o) : x(o.x), y(o.y) {}
-    UnkVec2_lc72708& operator=(const UnkVec2_lc72708& o) {
-        x = o.x;
-        y = o.y;
-        return *this;
-    }
-
-    f32 x;
-    f32 y;
-};
-
 inline bool IsApart(f32 a, f32 b, f32 tolerance) {
     return a - tolerance > b || a + tolerance < b;
 }
@@ -121,39 +107,9 @@ inline UnkEdge_lc72708 EdgeAfter(const UnkOutline_lc72708* outline, u32 i) {
     return UnkEdge_lc72708(edge.end, edge.end);
 }
 
-struct UnkPlace_lc72708 {
-    UnkPlace_lc72708() : pos(0.0f, 0.0f), side(0), angle(0.0f), outline(nullptr), edge(0) {}
-    UnkPlace_lc72708(const UnkVec2_lc72708& p, u32 s, f32 a, const UnkOutline_lc72708* o, u32 e)
-        : pos(p), side(s), angle(a), outline(o), edge(e) {}
-    bool HasNextEdge() const { return edge < outline->LastEdge(); }
-
-    UnkVec2_lc72708 pos;
-    u32 side;
-    f32 angle;
-    const UnkOutline_lc72708* outline;  // 0x10
-    u32 edge;                           // 0x18
-};
-
-struct UnkRecord_lc72708 : UnkPlace_lc72708 {
-    UnkRecord_lc72708() : field_0x1c(0.0f, 0.0f), used(false), valid(false) {}
-    UnkRecord_lc72708(const UnkVec2_lc72708& p, u32 s, f32 a, const UnkOutline_lc72708* o, u32 e, u8 is_used = 0,
-                      u8 is_valid = 1)
-        : UnkPlace_lc72708(p, s, a, o, e), field_0x1c(0.0f, 0.0f), used(is_used), valid(is_valid) {}
-
-    // Goes to a place on the outline it is on.
-    void MoveTo(const UnkVec2_lc72708& p, u32 s, f32 a, u32 e) {
-        pos = p;
-        side = s;
-        angle = a;
-        edge = e;
-        field_0x1c = UnkVec2_lc72708(0.0f, 0.0f);
-    }
-
-    UnkVec2_lc72708 field_0x1c;
-    u8 used;  // 0x24
-    u8 valid;
-};
-static_assert(sizeof(UnkRecord_lc72708) == 0x28, "UnkRecord_lc72708 layout");
+inline bool UnkPlace_lc72708::HasNextEdge() const {
+    return edge < outline->LastEdge();
+}
 
 inline bool operator==(const UnkRecord_lc72708& a, const UnkRecord_lc72708& b) {
     return IsNear(a.pos, b.pos, 1.0f) && a.angle == b.angle && a.outline == b.outline;
@@ -235,7 +191,7 @@ inline f32 RoundToInteger(f32 v) {
 }
 
 // A cosine to three places, or to six near the ends of its range, where it changes slowly.
-inline f32 RoundCosine(f32 v) {
+inline f32 RoundCosine_lc72708(f32 v) {
     if (v > 0.97f || v < -0.97f)
         v = RoundToInteger(v * 1000000.0f) * 0.000001f;
     else
@@ -404,8 +360,8 @@ bool fn_7100c72708(UnkScan_lc72708* self, UnkRecord_lc72708 cursor) {
 
         UnkVec2_lc72708 end(segment.end);
         UnkVec2_lc72708 to_end = Direction(self->center, end);
-        f32 facing = RoundCosine(Dot(to_end, segment.Normal()));
-        f32 angle = RoundCosine(self->CosineOf(to_end));
+        f32 facing = RoundCosine_lc72708(Dot(to_end, segment.Normal()));
+        f32 angle = RoundCosine_lc72708(self->CosineOf(to_end));
 
         bool level = IsNear(facing, 0.0f, 0.01f);
         if (facing < 0.0f || level) {
