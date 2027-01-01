@@ -1,5 +1,6 @@
-// For head, the armed flag and a missing BumpedTrack give 1. Otherwise a live grab clears the
-// flag and gives 2. The body test uses its own flag and animation check.
+// Head returns 1 with its flag set and BumpedTrack absent. Otherwise a live grab clears the flag
+// and returns 2, else 0. Body returns 1 with its flag set and BumpedTrack absent, else 0.
+// Any other ID returns 1.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"

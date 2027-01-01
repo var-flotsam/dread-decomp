@@ -1,5 +1,6 @@
 // Charge at +0x3d8 can build in effective state 6. Failing the aim or permission test alone
-// leaves the current charge in place. The reset byte, state and action checks can clear it.
+// leaves it in place. Reset, state and action checks can clear it, as can using the primary gun
+// without MaintainSPRTrack.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CFilePathStrId.h"

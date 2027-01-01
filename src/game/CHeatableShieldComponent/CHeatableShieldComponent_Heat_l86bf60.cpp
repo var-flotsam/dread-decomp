@@ -1,5 +1,5 @@
-// For a matching enabled entry below the hit's maximum, add maximum times rate times factor,
-// capped at that maximum. The first entry left below 1 clears its broken flag and returns 12.
+// Skip broken or disabled entries. For a match below the hit's maximum, add maximum times rate
+// times factor, capped at that maximum. Stop at the first match left below 1 and return 12.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
