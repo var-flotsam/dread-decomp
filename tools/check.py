@@ -38,13 +38,14 @@ same address is a RELOC line, and so is a plain reference (adrp + add or a load,
 the GOT (kind `got-direct`; tools/name_check.py lists targets read through two cells, GOT-SLOTS). An object our object defines that a reference resolves to
 must lie in the same part of the original (asmdiff.REGIONS): the segment map tells only the read-only segment from
 the writable one (whose initialized part holds .data.rel.ro, .got, .init_array and .data alike) and its zero-filled
-rest. The content of a string literal and of a constant-pool entry (a floating-point or vector constant, a switch's
-lookup table) must equal the original's at the address its instructions encode, in its read-only segment (the same
+rest. The content of a string literal (of one-byte or 32-bit characters) and of a constant-pool entry (a floating-point
+or vector constant, a switch's lookup table) must equal the original's at the address its instructions encode, in its read-only segment (the same
 bytes in the writable segment are another object), and so must a
 switch's jump table in the function's own read-only section, with every entry inside the function
 (kind `jumptable`; asmdiff.jump_table), and a switch's value lookup table in plain .rodata on the owner's three
 conditions (kind `valuetable`; asmdiff.value_table: the compiler's private table for the function, the original's
-bytes equal over every entry the compare allows, and nothing else of the original reaching it). A reference to a guard variable or a function-local static of an
+bytes equal over every entry the compare allows, and nothing else of the original reaching it), and a function's own
+32-bit text there on the same three, whole (kind `text`; asmdiff.plain_text, owner, 2026-12-31). A reference to a guard variable or a function-local static of an
 inline function (weak in every unit that inlines it, so no name can carry its address) is verified across
 the tree instead (tools/dread/inline_statics.py, kind `static`): the original's address is in writable data
 (a guard in .bss), every matching function naming the symbol encodes the same address, it agrees with
@@ -84,7 +85,7 @@ static and its guard pass the per-site checks of 2026-12-08 with one user as the
 count as checked (kind `registered`); otherwise they stay unchecked. A function or virtual table our object defines
 that no name maps is compared whole with the original's at the address a reference encodes (kind `copy`; a name every
 object shares must have that one address in the whole tree), and a variable of the unit's merged statics by its distance
-from a static that carries a global's name (kind `block`; tools/dread/own_copies.py). Other section-relative references (wide strings, local data, a jump table whose dispatch is not decoded),
+from a static that carries a global's name (kind `block`; tools/dread/own_copies.py). Other section-relative references (16-bit strings, local data, a jump table whose dispatch is not decoded),
 conditional branches and symbols that do not resolve are counted as unchecked, never as a mismatch, except a
 call to a constructor or destructor that the object does not define and whose address nothing names (kind
 `special`).

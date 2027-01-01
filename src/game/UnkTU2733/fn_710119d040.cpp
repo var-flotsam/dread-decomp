@@ -1,5 +1,5 @@
 // The language singleton's unit (tools/tu_map.py, unit 2733): the localized text for a key, looked up
-// as given and then in upper case; a missing one reads "[<key>]", and an empty text while the language
+// as given and then in upper case; a missing one reads "[!:<key>]", and an empty text while the language
 // is not loaded (fn_710119d040).
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/UnkTunableLine.h"
@@ -102,7 +102,7 @@ UnkDialogText fn_710119d040(UnkLanguage* language, const CStrId& key) {
     wchar_t chars[0x100];
     ++key.data->reads;
     fn_710006c000(&key.data->String(), chars, 0x100);
-    fn_7100066a50(&text, U"[");
+    fn_7100066a50(&text, U"[!:");
     Append_l19d040(&text, chars);
     Append_l19d040(&text, U"]");
     return text;

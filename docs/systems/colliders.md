@@ -7,10 +7,6 @@ are game units. "CC" is `src/game/CCollisionComponent/`, with `CCollisionCompone
 `src/game/logic/collision/`; "2510" and other numbers are `src/game/UnkTU2510/` and so on, with `UnkTU2510_` left out;
 "L086" is `src/lifted/lifted_086.cpp`. "Kinds" are the bits of a collider's mask, "Masks" below.
 
-Code this page touches that isn't proved, so what rests on it is marked unresolved: the drafts `fn_7100116de0` (a point
-in one polygon), `fn_7100d4c198` (a character's sweep), `fn_7100d4d924` and `fn_7100d53a50` (its contacts) and
-`fn_710012ce70` (a swept box against an edge).
-
 ## In short
 
 - **Three things decide whether a query can find a collider:** its component is registered with the world, its own
@@ -133,7 +129,8 @@ searched, and the constants in `src/lifted/`.
 Samus and the ball sweep with the second column, or with the third during invulnerability and the ghost time of the
 Flash Shift (`fn_71010d32b8`, `src/lifted/lifted_10d.cpp`). An enemy first makes a sweep of its own against bit 4, if it
 has a collider named `CharacterPlayerCollision`, no `CCharClassIgnoreCharacterPlayerCollisionTrack` runs and Samus can
-be hurt. What +0x3c8 does in Samus's sweep: **unresolved** (`fn_7100d4c198`).
+be hurt. +0x3c8 picks, in the last step of a move, which colliders push a body out that already reaches into them
+(**proven**: `fn_7100d4d924`, `src/game/UnkTU2508/UnkTU2508_AddContact_ld4d924.cpp`).
 
 ## Selection
 
@@ -207,7 +204,7 @@ first, the nearest or all count, and can stop it. Asked about one collider direc
 | Function, file | `fn_7100d5b484`; pairs: `fn_7100d51368`, `src/game/UnkCollisionContacts.cpp` | `fn_7100d5b720`, LC `UnkCollisionWorld.cpp`; pairs: `fn_7100d541c0`, `src/game_s7/fn_7100d541c0.cpp` | `fn_7100d5c518`; shapes: `fn_7100d56604`, `src/game_hi/fn_7100d56604.cpp` |
 | Takes | any two but two segments, two capsules, and anything with a compound | circle with any but a compound, though a turned box that moves never meets a circle; box with segment, box, capsule and polygons; capsule with polygons; turned box with segment. The rest never meet | any shape but a compound |
 | From behind an edge | meets it | doesn't | doesn't |
-| Mark | proven | proven, but for the swept box, and with it the capsule, against an edge (`fn_710012ce70`) | proven |
+| Mark | proven | proven | proven |
 
 - **A compound** meets nothing: none of the three has a case for it (**proven**: `fn_7100d51368`, `fn_7100d541c0`,
   `fn_7100d56604`).
@@ -242,23 +239,32 @@ first, the nearest or all count, and can stop it. Asked about one collider direc
   circles and capsules it is only stored: no test that reads it was found (**proven**: `fn_7100d635c8`, L0d6;
   `fn_7100125338`, `src/engine/render/anim/CSkeletalAnimTree/fn_710014be78.cpp`).
 - **`bIsSolid`** isn't in the file either, and is false on every shape that is loaded, whatever the reflection's default
-  (true) says. It matters only for overlaps with polygons: a circle, box, capsule or segment wholly inside a closed
-  polygon, touching no edge, meets it only if the polygons have this set, as code does for some it builds (**proven**:
-  `fn_7100d5283c`, `fn_7100d5244c`, `fn_7100d52bd0`, `fn_7100d52fcc`, all `src/game/UnkTU2509/`; the point in a polygon:
-  unresolved, draft `fn_7100116de0`). A polygon whose first point is in the shape is met either way. Two shapes don't
-  ask for it: a polygon inside another closed one meets it always (**proven** but for the point in a polygon:
-  `fn_7100d64750`), and a turned box must cross an edge, so one wholly inside a polygon or round it doesn't meet it
-  (**proven**: `fn_710012c580`, `src/engine/SystemStartup.cpp`).
-- **A hit's two normals:** +0x2c is that of what was hit, for an edge its front; +0x20 belongs to the asker, for a
-  segment the way it goes (**proven**: `fn_710012bcd0`). That an edge of a polygon arrives so: **unresolved** (draft
-  `fn_7100d53a50`).
+  (true) says. It matters only for overlaps with polygons: a circle, box or capsule wholly inside a closed polygon,
+  touching no edge, meets it only if the polygons have this set, as code does for some it builds. For a segment the
+  polygon's points must run anticlockwise as well (**proven**: `fn_7100d5283c`, `fn_7100d5244c`, `fn_7100d52bd0`,
+  `fn_7100d52fcc`, all `src/game/UnkTU2509/`; `fn_7100116de0`, `src/game/UnkTU108/`; `fn_71001247c8`,
+  `src/base/spatial/CPolygonCollection2D/`). A polygon whose first point is in the shape is met either way. Two shapes
+  don't ask for it: a polygon inside another closed one meets it always (**proven**: `fn_7100d64750`), and a turned box
+  must cross an edge, so one wholly inside a polygon or round it doesn't meet it (**proven**: `fn_710012c580`,
+  `src/engine/SystemStartup.cpp`).
+- **A hit's two normals:** +0x2c is that of what was hit, +0x20 belongs to the asker. For a segment they are the edge's
+  front and the way the segment goes. For a swept box +0x20 is +0x2c turned round, and near an edge's end +0x2c is
+  straight up, down, left or right, not the edge's. For a swept circle +0x2c is the edge's front, and +0x20 points from
+  its middle to where it touches (**proven**: `fn_710012bcd0`, `fn_710012ce70`, `fn_710012f260`, all `src/game/malloc/`;
+  `fn_7100d53a50`, `src/game/UnkTU2509/`).
+- **A swept box** is stopped only by an edge's front, and not by an edge that it already reaches over, moves along, or
+  only passes flush with the end of. **A swept capsule** meets an edge with its straight side only when the hit is
+  level, else with its upper and then its lower round end (**proven**: `fn_710012ce70`, `fn_710012f750`, both
+  `src/game/malloc/`).
+- **At the end of an edge** a swept shape's hit counts only if its direction lies between the normals of the two edges
+  that meet there, 0.1 either way (**proven**: `fn_71001244ac`).
+- **A point in a polygon** is asked in two ways, and an open polygon never holds one. One counts crossings, whatever the
+  order of the points: of an upright box the left side and the bottom belong to it, the right side and the top don't.
+  The other takes every point within a given distance of an edge, and else asks whether the point is in front of the
+  nearest edge, so the polygon's points must run anticlockwise (**proven**: `fn_7100116de0`).
 
 ## Unresolved
 
-- What a character's sweep does with a contact, and how a swept box or capsule meets an edge (drafts `fn_7100d4c198`,
-  `fn_7100d4d924`, `fn_710012ce70`).
-- When a point is inside a polygon (draft `fn_7100116de0`), and how a contact with a polygon's edge is filled
-  (draft `fn_7100d53a50`).
 - The events `CCharClassEnableCollidersEvent` and `CCharClassDisableCollidersEvent`: no code that uses them was found
   but the reflection.
 - What the 8 bytes at the start are for, and which kinds, labels and tracks the game's files

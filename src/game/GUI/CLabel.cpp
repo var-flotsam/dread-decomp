@@ -405,9 +405,7 @@ static inline void AddGlyph(UnkGlyphVector* glyphs, const UnkLabelGlyph& glyph) 
     ++glyphs->count;
 }
 
-// NON_MATCHING(major): the same instructions in the same order but for one pair of moves where the character
-// loop starts (in_tag and after_colon cleared the other way round); the stack slots of `font` and `color`
-// are swapped. As in the original, a font glyph tag without hex digits leaves its code uninitialised.
+// As in the original, a font glyph tag without hex digits leaves its code uninitialised.
 void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_enabled) {
     fn_71011ec314(self);
     UnkGuiObjectState* state = State(self);
@@ -484,29 +482,30 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_enabled) {
         UnkGlyphVector saved_glyphs(0xc);
         fn_71011f05d4(&saved_glyphs, 10);
         s32 done = 0;
+        bool in_tag = false;
         bool after_colon = false;
         f32 saved_x = 0.0f;
         u32 control = 0;
         s32 last_break = -1;
         f32 pen = pos.x;
         bool end_page = false;
-        bool in_tag = false;
-        for (; done == 0 && i < Length(&self->localized_text); ++i) {
+        bool unk_flag = false;
+        for (; done == 0 && i < Length(&self->localized_text); ++i, in_tag = unk_flag) {
+            unk_flag = in_tag;
             u32 c = Chars(&self->localized_text)[i];
-            if (c == '{' && i + 4 <= Length(&self->localized_text) && Chars(&self->localized_text)[i + 3] == '}') {
+            if (c == '{' && i + 4 <= Length(&self->localized_text)) {
+                u32 c3 = Chars(&self->localized_text)[i + 3];
                 u32 c1 = Chars(&self->localized_text)[i + 1];
-                if ((c1 | 0x20) == 'c') {
-                    u32 c2 = Chars(&self->localized_text)[i + 2];
-                    if (c2 - '0' < 10) {
-                        CVector2D width = {0.0f, 0.0f};
-                        width.x += (f32)fn_7100147960(self->font, '{');
-                        width.x += (f32)fn_7100147960(self->font, c1);
-                        width.x += (f32)fn_7100147960(self->font, c2);
-                        width.x += (f32)fn_7100147960(self->font, '}');
-                        UnkLabelVec2 scaled = fn_71011b7e7c(g_unk_717271e8f8, state->stage_key, &width);
-                        color = c2;
-                        line->x -= scaled.x;
-                    }
+                u32 c2 = Chars(&self->localized_text)[i + 2];
+                if (c3 == '}' && (c1 | 0x20) == 'c' && c2 - '0' < 10) {
+                    CVector2D width = {0.0f, 0.0f};
+                    width.x += (f32)fn_7100147960(self->font, '{');
+                    width.x += (f32)fn_7100147960(self->font, c1);
+                    width.x += (f32)fn_7100147960(self->font, c2);
+                    width.x += (f32)fn_7100147960(self->font, '}');
+                    UnkLabelVec2 scaled = fn_71011b7e7c(g_unk_717271e8f8, state->stage_key, &width);
+                    color = c2;
+                    line->x -= scaled.x;
                 }
             }
 
@@ -593,7 +592,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_enabled) {
                     fn_7100066af0(&tag_unused, U"");
                     fn_7100066af0(&tag_value, U"");
                     fn_7100066af0(&tag_name, U"");
-                    in_tag = false;
+                    unk_flag = false;
                     after_colon = false;
                     continue;
                 }
@@ -612,7 +611,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_enabled) {
                     continue;
                 }
                 if (special && c == '@') {
-                    in_tag = true;
+                    unk_flag = true;
                     control = 0;
                     continue;
                 }
@@ -685,7 +684,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_enabled) {
                 pen += scaled.x;
                 control = 0;
             }
-            in_tag = false;
+            unk_flag = false;
         }
         new_page = end_page;
         pos.x += advance.x;

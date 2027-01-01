@@ -8,8 +8,8 @@ times in seconds. "811" is `src/game/UnkTU811/`, with `UnkTU811_` left out of it
 field of `CEmmyConfiguration` and "tunable" one of `CTunableEmmyAIComponent`. Values are **defaults** unless observed.
 Each E.M.M.I. has its own configuration, and the data files may replace all of it.
 
-Code this page touches that isn't proved, so what rests on it is marked unresolved: the drafts `fn_71005554a0` (the
-patrol's route), `fn_7100543888`, `fn_7100572130` and `fn_7100116de0` (a point in one polygon).
+Code this page touches that isn't proved, so what rests on it is marked unresolved: the drafts `fn_7100543888` and
+`fn_7100572130`.
 
 ## In short
 
@@ -47,8 +47,9 @@ that reads them was found, nor any that makes or asks a hearing sensor.
 `SetEmmyPhase1` and `SetEmmyPhase2`, `fn_7101080380`, `fn_71010804f0`, L108). It starts as phase 2. The central unit
 sets it too: phase 1 in the modes `Default`, `Cave` and `Shipyard`, phase 2 in `Decayed` (`fn_71007749d4`,
 `src/game/UnkTU1176/UnkTU1176_Central_ovb0230.cpp`) and in `fn_7100775ac0`, `UnkTU1176_Arrive_l775ac0.cpp` beside it.
-**In the zone** (+0x14c35) means that the player's place is in the polygons of the E.M.M.I.'s zone. That this is asked
-is proven; the test of one polygon is unresolved (draft `fn_7100116de0`, through `fn_71005528fc`, `src/game_s2/`).
+**In the zone** (+0x14c35) means that the player's place is in one of the closed polygons of the E.M.M.I.'s zone, or
+within 1.0 of its edges. Its points must run anticlockwise: a clockwise one holds what is outside it, in its box
+(**proven**: `fn_71005528fc`, `src/game_s2/`; `fn_7100116de0`, `src/game/UnkTU108/UnkTU108_Contains_l116de0.cpp`).
 
 ## States
 
@@ -279,11 +280,12 @@ Only in code; each also has its own configuration. All **proven**; slots from th
 | Lab | out of water, speeds of its own: tunables `fSpeedBooster...` 0.8 in `PATROL`, 2.1 in `PATROL_SEARCHING`, `SEARCHING` and a phase 1 `CHASE`; the other rows have fields too, with much the same defaults. The tunnel's factor and the link's ratio don't apply to them | `fn_71004f7ca4`, `src/game/CEmmyLabAIComponent/CEmmyLabAIComponent_Speed_l4f7ca4.cpp`; `fn_71004f710c` |
 | Forest | in phase 1 it never starts a chase from what it notices, only searches; its cone isn't drawn. On patrol it sees all the same; while searching it only listens, and has its second cone | `fn_71004f2f34`, L04f; `fn_7100515904` |
 | Sanc | hears at any distance (15000); the 7.5 above (definition +0x603); 0.5 instead of 2.5 off camera with `bZipLine004Behavior` | `fn_71005001f4`; `fn_71004fe700`, L04f; `fn_71004ffc1c`, L04f |
-| Shipyard | always counts the player as reachable (+0x601), hears through the cloak (+0x602), plans no patrol route (+0x600: unresolved, draft) | `fn_7100503f10`; `fn_7100544fb8`; `fn_710054a798` |
+| Shipyard | always counts the player as reachable (+0x601), hears through the cloak (+0x602), its patrol plans no route (+0x600 off; on for the others) | `fn_7100503f10`; `fn_7100544fb8`; `fn_710054a798`; `fn_71005554a0`, 811 `PlanPatrol_l5554a0.cpp` |
 
 ## Unresolved
 
-- What starts `PATROL_SEARCHING`; the patrol's route (draft `fn_71005554a0`).
+- What starts `PATROL_SEARCHING`; which nodes each patrol has: in the scripts; what the Shipyard one does without a
+  route.
 - Which other animations carry the noise, stop-and-search, ignore and cone tracks. Other configuration values.
 - What sets +0x14be0, a time during which a player in a tunnel is forgotten: no code that raises it was found.
 
