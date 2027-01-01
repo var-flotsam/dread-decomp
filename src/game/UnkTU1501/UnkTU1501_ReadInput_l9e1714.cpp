@@ -49,7 +49,7 @@ struct UnkStick_l9e1714 {
 
 bool fn_71010dae64(void* movement);                                 // Whether a direction is forced on it.
 u64 fn_710006c578(char* p0);
-bool fn_71008723fc(void* input, u32 button);                        // Whether a button is held.
+bool fn_71008723fc(void* input, u32 button);                        // Whether the track or block list blocks this action.
 bool fn_7100345180(void* gun, f32* high, f32* low);                 // The aim's own limits, when it has any.
 u32 fn_71009e0db0(char* p0);
 void fn_71009eae2c(UnkMovement_l9eae2c* self);
