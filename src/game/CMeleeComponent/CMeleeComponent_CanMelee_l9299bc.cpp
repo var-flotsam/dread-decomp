@@ -49,10 +49,6 @@ struct UnkMeleeTunables_l9299bc {
     u8 pad_0x0[0x30];
     f32 field_0x30;
 };
-struct UnkEnergyWaveTunables_ovb22 {
-    u8 pad_0x0[0x34];
-    f32 field_0x34;
-};
 struct UnkMelee3_ovb0041;
 
 struct UnkMeleeTrack_l9299bc {

@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CEmmyGrabSamusAttack's unit (tools/tu_map.py unit 800): looks for a stretch of floor wide enough for two bodies side
 // by side, below the spot's point: drops onto the navigation mesh, walks along its sides both ways to the nearest one
 // that can be stood on, and places the two bodies there.
@@ -40,8 +41,9 @@ using base::reflection::ReflectedObject;
 
 struct UnkNavQuery_ovb0014;
 struct UnkComponent_7100286798;
+struct UnkMove_b152;
 
-f32 fn_71009e5114(void* component);
+f32 fn_71009e5114(UnkMove_b152* self);
 bool fn_71005091d4(UnkNavQuery_ovb0014* query, UnkNavMeshCell* cell, const UnkNavMeshEdge* side);
 
 // Whether a side can be stood on: what fn_71005091d4 asks with.
@@ -77,7 +79,7 @@ struct HitRef {
     }
 };
 
-struct CollisionHit {
+struct SweepHit {
     HitRef object;
     HitRef field_0x8;
     s32 id;
@@ -88,14 +90,14 @@ struct CollisionHit {
     u32 flags;
     u32 field_0x40;
 
-    CollisionHit()
+    SweepHit()
         : id(-1), point(0.0f, 0.0f, 0.0f), field_0x20(0.0f, 0.0f, 0.0f), normal(0.0f, 0.0f, 0.0f), fraction(0.0f),
           flags(0), field_0x40(0) {}
 };
 
 struct SweepQuery {
     void** vtable;
-    CollisionHit hit;
+    SweepHit hit;
     bool field_0x50;
     u32 field_0x54;
     Vector3 origin;
@@ -272,7 +274,7 @@ inline bool CanStand(UnkNavQuery_l5093d4* query, UnkNavMeshCell* cell, const Unk
     return fn_71005091d4(reinterpret_cast<UnkNavQuery_ovb0014*>(query), cell, side);
 }
 
-// The crossing flags for a tile kind: 5, 6 and 9 can be climbed.
+// The crossing flags for a tile kind.
 inline u32 CrossingOfKind(u32 kind) {
     switch (kind) {
     case 5:
@@ -298,13 +300,15 @@ inline u32 CrossingFlags(UnkNavMesh* mesh, const UnkNavMeshEdge* side) {
 }
 
 // Walks from side to side until one can be stood on, no further than `limit`.
-static inline bool FindSide(UnkNavMesh* mesh, u16 cell, const u8& side, f32 fraction, bool forward, f32 limit, f32 width,
-                     u32 flags, UnkNavQuery_l5093d4 query, u16* found_cell, u8* found_side, f32* found_distance) {
+// `rest` is what `fraction` leaves of the first side.
+static inline bool FindSide(UnkNavMesh* mesh, u16 cell, const u8& side, f32 fraction, f32 rest, bool forward, f32 limit,
+                            f32 width, u32 flags, UnkNavQuery_l5093d4 query, u16* found_cell, u8* found_side,
+                            f32* found_distance) {
     if (cell == 0xffff || side == 0xff)
         return false;
     UnkNavMeshCell* at = CellAt(mesh, cell);
     const UnkNavMeshEdge* edge = fn_71002afbe4(at, &side);
-    f32 distance = LengthOf(edge) * (forward ? 1.0f - fraction : fraction);
+    f32 distance = LengthOf(edge) * (forward ? rest : fraction);
     u8 current = side;
     bool found = CanStand(&query, at, edge);
     while (!found && distance < limit) {
@@ -331,14 +335,20 @@ static inline bool FindSide(UnkNavMesh* mesh, u16 cell, const u8& side, f32 frac
 }
 
 // The same, noting the point where that side is entered.
-inline void Walk(UnkNavMesh* mesh, u16 cell, const u8& side, f32 fraction, bool forward, f32 limit, f32 width, u32 flags,
-                 UnkNavQuery_l5093d4 query, u16* at_cell, u8* at_side, UnkNavMeshSideSegment* segment,
+inline void Walk(UnkNavMesh* mesh, u16 cell, const u8& side, f32 fraction, f32 rest, bool forward, f32 limit,
+                 f32 width, u32 flags, UnkNavQuery_l5093d4 query, u16* at_cell, u8* at_side, UnkNavMeshSideSegment* segment,
                  WalkResult* result) {
-    if (FindSide(mesh, cell, side, fraction, forward, limit, width, flags, query, &result->cell, &result->side,
-                 &result->distance)) {
-        *at_cell = result->cell;
-        *at_side = result->side;
+    u16 found_cell;
+    u8 found_side;
+    f32 distance;
+    if (FindSide(mesh, cell, side, fraction, rest, forward, limit, width, flags, query, &found_cell, &found_side,
+                 &distance)) {
+        *at_cell = found_cell;
+        *at_side = found_side;
         result->fraction = forward ? 0.0f : 1.0f;
+        result->cell = found_cell;
+        result->side = found_side;
+        result->distance = distance;
         fn_71002afea8(&fn_710027a328(mesh, *at_cell), at_side, segment);
         const CVector2D& point = forward ? segment->start : segment->end;
         result->point.x = point.x;
@@ -350,6 +360,11 @@ inline void Walk(UnkNavMesh* mesh, u16 cell, const u8& side, f32 fraction, bool 
 
 }  // namespace
 
+// CLEANUP(steering): noescape on fn_71005093d4's `cell`: the cell isn't read again after the call
+// CLEANUP(steering): `while (!done)` of one round: the last store of at_cell sits only on the path that gives up
+// CLEANUP(steering): empty barrier, the first of two after the walks: the block there stays one block
+// CLEANUP(steering): empty barrier, the second of two after the walks: which later stores are paired
+// CLEANUP(steering): empty barrier at the round's end: which later stores are paired
 void fn_71005084dc(UnkActor* owner, UnkGrabSpot* grab_spot, UnkGrabSide* first_side, UnkGrabSide* second_side,
                    f32 first_height, f32 second_height, f32 before, f32 after, f32 gap, bool flag, f32 range,
                    const f32* extra) {
@@ -359,7 +374,7 @@ void fn_71005084dc(UnkActor* owner, UnkGrabSpot* grab_spot, UnkGrabSide* first_s
     UnkActor* target = fn_7100d7c990(owner);
     Movement* movement = reinterpret_cast<Movement*>(target->field_0x200);
     UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100defcd4(g_unk_7101d47310));
-    void* body = player->field_0x208;
+    UnkMove_b152* body = static_cast<UnkMove_b152*>(player->field_0x208);
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     spot->position = spot->target;
     if (flag) {
@@ -459,21 +474,32 @@ void fn_71005084dc(UnkActor* owner, UnkGrabSpot* grab_spot, UnkGrabSide* first_s
         u32 flags = CrossingFlags(mesh, edge);
         WalkResult ahead;
         WalkResult behind;
-        {
+        const f32 rest = 1.0f - fraction;
+        bool done = false;
+        while (!done) {
             for (s32 way = 0; way < 2; ++way) {
                 const u16 hit_cell = hit.cell;
                 const u8 hit_side = hit.side;
-                Walk(mesh, hit_cell, hit_side, fraction, way == 0 ? forward : !forward, range, widest, flags,
+                Walk(mesh, hit_cell, hit_side, fraction, rest, way == 0 ? forward : !forward, range, widest, flags,
                      UnkNavQuery_l5093d4{component, mesh}, &at_cell, &at_side, &segment, &(way == 0 ? ahead : behind));
             }
-            if (!ahead.found && !behind.found)
-                return;
-            if (!ahead.found || (behind.distance < ahead.distance && behind.found))
+            // Keeps the block after the second walk one block.
+            asm("");
+            // With the one at the round's end, decides which later stores are paired.
+            asm("");
+            const bool use_behind = !ahead.found || (behind.found && behind.distance < ahead.distance);
+            if (use_behind) {
+                if (!ahead.found && !behind.found)
+                    break;
                 ahead = behind;
+            }
             at_side = ahead.side;
             at_cell = ahead.cell;
             spot->edge = ahead.point;
             fraction = ahead.fraction;
+            // Decides, with the one above, which later stores are paired.
+            asm("");
+            done = true;
         }
         if (!ahead.found)
             return;
@@ -509,13 +535,13 @@ void fn_71005084dc(UnkActor* owner, UnkGrabSpot* grab_spot, UnkGrabSide* first_s
             way = sign;
         }
         f32 shift = step * way;
+        spot->side_b.position.x += shift;
         spot->side_a.position.x += shift;
+        spot->back = back + shift * sign;
+        spot->front = front - shift * sign;
         const f32 box_x = spot->side_a.position.x;
         Vector3 low(box_x + sign * 50.0f, spot->edge.y, 0.0f);
-        spot->side_b.position.x += shift;
-        spot->back = back + shift * sign;
         Vector3 high(box_x - sign * 350.0f, spot->edge.y + 300.0f, 0.0f);
-        spot->front = front - shift * sign;
         if (high.x < low.x) {
             const f32 x = low.x;
             low.x = high.x;

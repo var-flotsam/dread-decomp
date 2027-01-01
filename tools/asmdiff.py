@@ -552,7 +552,8 @@ class Original:
                         target, _name = self.got_slot(BASE + off)
                         if target is not None:
                             cells.append((target, BASE + off))
-                self._reach = Reach(text, BASE + mod.text.mem_offset, functions, sorted(cells))
+                self._reach = Reach(text, BASE + mod.text.mem_offset, functions, sorted(cells),
+                                    lambda a, n: self.data_at(a, n) if self.region(a, n) == "rodata" else None)
         return self._reach.reaches_into(lo, hi, own)
 
     def plt_import(self, address: int) -> str | None:
@@ -1196,9 +1197,9 @@ def jump_table(res: FunctionResult, code: bytes, page_off: int, lo_off: int, sca
 
 def _bound(code: bytes, page_off: int, index: int, scan: int = 8) -> tuple[int, int] | None:
     """(the entry count the compare guarding a dispatch allows, that compare's offset): `cmp wI, #n` then `b.hi`
-    (n + 1 entries) or `b.hs` (n) within `scan` instructions before the table's adrp, with nothing between them naming
-    the index register in its destination field. None when there is no such compare (the count is then the table's
-    length)."""
+    (n + 1 entries) or `b.hs` (n) within `scan` instructions before the table's adrp, with nothing between them that
+    writes the index register but a `mov wI, wJ` of the register then compared. None when there is no such compare (the
+    count is then the table's length)."""
     cond = None
     for o in range(page_off - 4, max(-4, page_off - 4 - 4 * scan), -4):
         w = struct.unpack_from("<I", code, o)[0]
@@ -1210,9 +1211,10 @@ def _bound(code: bytes, page_off: int, index: int, scan: int = 8) -> tuple[int, 
             if w & 0x400000:
                 n <<= 12
             return (n + 1 if cond == 8 else n), o
-        if w == 0x2A0003E0 | index << 16 | index:   # mov wI, wI: zero-extends the compared value, keeps it
+        if w & 0xFFE0FFFF == 0x2A0003E0 | index and (w >> 16) & 31 != 31:   # mov wI, wJ: wJ's value, zero-extended
+            index = (w >> 16) & 31
             continue
-        if w & 31 == index or w & _BRANCH_CLASS[0] == _BRANCH_CLASS[1]:
+        if index in _writes(w) or w & _BRANCH_CLASS[0] == _BRANCH_CLASS[1]:
             return None
     return None
 
@@ -1768,14 +1770,47 @@ def compare_plain_text(text: bytes, res: FunctionResult, original: Original, pag
     return f"{len(others)} other place(s) of the original may reach its text" if others else None
 
 
+def _constant(w: int) -> tuple[int, int] | None:
+    """(register, value) of an instruction that sets a register to a constant: MOVZ, MOVN, or a move of the zero
+    register; else None."""
+    if w & 0x7F800000 in (0x52800000, 0x12800000):                      # MOVZ, MOVN
+        v = ((w >> 5) & 0xFFFF) << 16 * ((w >> 21) & 3)
+        return w & 31, v if w & 0x40000000 else ~v & (1 << (64 if w >> 31 else 32)) - 1
+    if w & 0x7FFFFFE0 == 0x2A1F03E0:                                    # MOV wD|xD, wzr|xzr
+        return w & 31, 0
+    return None
+
+
+def _add_immediate(w: int, value: int) -> tuple[int, int]:
+    """(result, NZCV) of an ADD, ADDS, SUB or SUBS of an immediate to a register holding `value`."""
+    bits = 64 if w >> 31 else 32
+    mask, imm = (1 << bits) - 1, ((w >> 10) & 0xFFF) << (12 if w & 0x400000 else 0)
+    a, b, carry = (value & mask, ~imm & mask, 1) if w & 0x40000000 else (value & mask, imm, 0)
+    total = a + b + carry
+    out = total & mask
+    top = bits - 1
+    return out, (out >> top) << 3 | (not out) << 2 | (total >> bits) << 1 | ((a ^ out) & (b ^ out)) >> top
+
+
+def _condition(cond: int, nzcv: int) -> bool:
+    """Whether an AArch64 condition code holds for the flags NZCV."""
+    n, z, c, v = nzcv >> 3 & 1, nzcv >> 2 & 1, nzcv >> 1 & 1, nzcv & 1
+    holds = (z, c, n, v, c and not z, n == v, n == v and not z, True)[cond >> 1]
+    return bool(holds) != bool(cond & 1 and cond != 15)
+
+
 class Reach:
     """What in a module forms or holds an address (Original.reaches_into, for a value table's third condition): an
     index of its code, built once: every `adrp` by the page it computes, every `adr` and literal load by its target;
     and every relocated cell of its data by the address it holds. `text` is the code segment's bytes at absolute
     address `text_base`; `functions` the (start, end) of each known function, sorted; `cells` (address the cell
-    holds, cell's address) of each relocated cell, sorted."""
+    holds, cell's address) of each relocated cell, sorted; `rodata` gives `size` bytes of its read-only data at an
+    address, None outside it (jump tables are read there; without it no indirect jump's targets are known)."""
 
-    def __init__(self, text: bytes, text_base: int, functions: list[tuple[int, int]], cells: list[tuple[int, int]]):
+    def __init__(self, text: bytes, text_base: int, functions: list[tuple[int, int]], cells: list[tuple[int, int]],
+                 rodata=None):
+        self.rodata = rodata
+        self._flows: dict[tuple[int, int], tuple[dict[int, list[int]] | None, set[int], set[int]]] = {}
         words = array("I")
         words.frombytes(text[:len(text) // 4 * 4])
         if sys.byteorder != "little":
@@ -1837,8 +1872,85 @@ class Reach:
                     out.append((pc, why))
         return sorted(out)
 
-    def _page_reaches(self, pc: int, fn: tuple[int, int], page: int, lo: int, hi: int,
-                      limit: int = 200000) -> str | None:
+    def _flow(self, fn: tuple[int, int]) -> tuple[dict[int, list[int]] | None, set[int], set[int]]:
+        """What following `fn` needs: {the offset of each indirect jump: the offsets it may go to}, or None when it has
+        one whose jump table does not decode; every offset a branch or such a jump may land on; and its counters, the
+        registers that an add or subtract of an immediate steps in place.
+
+        A jump is read as our own function's is (jump_table, over the original's bytes): the table's place is the one
+        its adrp and add encode, in read-only data, its length the count the compare before the dispatch allows. As in
+        switch_jumps, only loads and stores may stand between that compare and its `b.hi` or `b.hs`, nothing of the
+        function may land after the compare up to the `br`, and every entry must lead inside the function."""
+        if fn in self._flows:
+            return self._flows[fn]
+        start, size = fn[0], fn[1] - fn[0]
+        words = self.words[(start - self.base) // 4:(fn[1] - self.base) // 4]
+        code = struct.pack(f"<{len(words)}I", *words)
+        counters = {w & 31 for w in words if w & 0x1F800000 == 0x11000000 and w & 31 == (w >> 5) & 31 != 31}
+        lands = {t for i, w in enumerate(words) if (t := _direct_target(w, 4 * i)) is not None}
+        found: dict[int, tuple[JumpTable, list[int]]] = {}
+        wanted = {4 * i for i, w in enumerate(words) if _indirect_jump(w)}
+        for page_off in range(0, size - 7, 4) if wanted and self.rodata else ():
+            adrp = words[page_off // 4]
+            if adrp & 0x9F000000 != 0x90000000:
+                continue
+            lo_off = next((o for o in range(page_off + 4, min(size, page_off + 36), 4)
+                           if words[o // 4] & 0xFFC003E0 == 0x91000000 | (adrp & 31) << 5), None)
+            if lo_off is None or any(adrp & 31 in _writes(words[o // 4]) for o in range(page_off + 4, lo_off, 4)):
+                continue
+            def table(data: bytes) -> JumpTable | None:
+                own = ".rodata.original"
+                return jump_table(FunctionResult("original", start, size, size, [],
+                                                 {page_off: ObjReloc(275, own, 0, section=True),
+                                                  lo_off: ObjReloc(277, own, 0, section=True)},
+                                                 (ObjData((page_off,), data, {}, 1),), ".text.original"),
+                                  code, page_off, lo_off)
+            t = table(b"\0")
+            if t is None or t.compare is None or not t.bound:
+                continue
+            where = adrp_target(adrp, start + page_off) + lo12_field(words[lo_off // 4], 277)
+            data = self.rodata(where, t.bound * t.width)
+            t = table(data) if data else None
+            if t is None:
+                continue
+            after = (words[o // 4] for o in range(t.compare + 4, t.jump, 4))
+            targets = sorted({t.target(e) for e in t.entries()})
+            if next((w for w in after if w & 0x0A000000 != 0x08000000), 0) & 0xFF00001F in (0x54000008, 0x54000002) \
+                    and all(0 <= o < size for o in targets):
+                found[t.jump] = t, targets
+        lands.update(o for _t, targets in found.values() for o in targets)
+        known = set(found) == wanted and not any(o in lands for t, _targets in found.values()
+                                                 for o in range(t.compare + 4, t.jump + 4, 4))
+        flow = {o: targets for o, (_t, targets) in found.items()} if known else None, lands, counters
+        self._flows[fn] = flow
+        return flow
+
+    def _counts_at(self, off: int, fn: tuple[int, int]) -> dict[int, int]:
+        """The counters of `fn` (_flow) whose value at offset `off` the straight-line code before it sets: no branch or
+        call stands in that code, and nothing lands in it."""
+        jumps, lands, counters = self._flow(fn)
+        out: dict[int, int] = {}
+        open_ = set(counters)
+        while jumps is not None and open_ and off >= 4 and off not in lands:
+            off -= 4
+            w = self.word(fn[0] + off)
+            if _is_branch(w):
+                break
+            constant = _constant(w)
+            if constant is not None and constant[0] in open_:
+                out[constant[0]] = constant[1]
+            open_ -= _writes(w)
+        return out
+
+    def _page_reaches(self, pc: int, fn: tuple[int, int], page: int, lo: int, hi: int) -> str | None:
+        """Why the page the adrp at `pc` sets may reach [lo, hi), or None (_follow). Code that seems to reach it is
+        followed once more with its counters' values, so that a loop over an array runs its own number of rounds and
+        not on past the array's end."""
+        why = self._follow(pc, fn, page, lo, hi, False)
+        return None if why is None or self._follow(pc, fn, page, lo, hi, True) is None else why
+
+    def _follow(self, pc: int, fn: tuple[int, int], page: int, lo: int, hi: int, counted: bool,
+                limit: int = 200000) -> str | None:
         """Why the page the adrp at `pc` sets may reach [lo, hi), or None: it is followed through the code of `fn`
         (its function, or the stretch of code without known bounds it lies in) from there, by fall-through and by
         direct branches inside `fn`, each instruction once for each set of values known.
@@ -1849,9 +1961,16 @@ class Reach:
         a store of it, an argument (x0-x7) at a call, a return or a branch out of `fn`, or the page live at an
         indirect jump. Another use of an address formed outside the range does not: what indexes from an object
         stays in that object (an object of the original that a register index or a callee ran past into the table
-        would be read past its end). An address live at an indirect jump (a jump table's base, say) counts when any
-        instruction of `fn`, where the jump may land, adds to its register, or loads or stores at an offset from it,
-        into the range; past `fn` it is an argument like any other."""
+        would be read past its end). An indirect jump goes where its jump table says, when that decodes (_flow).
+        Otherwise an address live at it (a jump table's base, say) counts when any instruction of `fn`, where the jump
+        may land, adds to its register, or loads or stores at an offset from it, into the range; past `fn` it is an
+        argument like any other.
+
+        With `counted`, the values of the function's counters (_flow) are followed too, from a constant through each
+        add or subtract of an immediate. A conditional branch right after a compare or a step of a known counter (loads
+        and stores between them leave the flags), and a CBZ or CBNZ of one, then goes the one way its value says. A
+        counter that anything else writes, that a call may change, or that one instruction has stepped to more than 256
+        values (a loop nothing known ends) is not known any more, and its branches go both ways."""
         reg = self.word(pc) & 31
         if reg == 31:
             return None                                                 # adrp to the zero register
@@ -1860,15 +1979,20 @@ class Reach:
         def inside(address: int, width: int = 1) -> bool:
             return address < hi and lo < address + width
 
-        todo = [(pc + 4 - base, ((reg, "page", page),))]
+        jumps, _lands, counters = self._flow(fn)
+        start = self._counts_at(pc - base, fn) if counted else {}
+        start.pop(reg, None)
+        todo = [(pc + 4 - base, ((reg, "page", page),), tuple(start.items()))]
         seen: set = set()
         spread: set = set()
+        rounds: dict[tuple[int, int], set[int]] = {}
         steps = 0
         while todo:
-            off, frozen = todo.pop()
+            off, frozen, held = todo.pop()
             values = {r: (kind, v) for r, kind, v in frozen}
+            counts, flags = dict(held), None
             while values and 0 <= off < size:
-                key = (off, tuple(sorted((r, k, v) for r, (k, v) in values.items())))
+                key = (off, tuple(sorted((r, k, v) for r, (k, v) in values.items())), tuple(sorted(counts.items())), flags)
                 if key in seen:
                     break
                 seen.add(key)
@@ -1903,6 +2027,10 @@ class Reach:
                 if w & 0xFE000000 == 0xD6000000:                        # BR, BLR, RET
                     opc = (w >> 21) & 0xF
                     if opc in (0, 8):                                   # an indirect jump
+                        if jumps is not None:                           # its table says where it goes
+                            todo += [(t, tuple((r, k, v) for r, (k, v) in values.items()), tuple(counts.items()))
+                                     for t in jumps[off]]
+                            break
                         if any(k == "page" for k, _v in values.values()):
                             return "the page is live at an indirect jump"
                         for r, (_k, v) in values.items():               # it may land anywhere in fn
@@ -1919,6 +2047,7 @@ class Reach:
                         return "passes the page to a call" if opc in (1, 9) else "returns the page"
                     if opc in (1, 9):                                   # a call: x0-x18 and x30 do not survive
                         values = {r: v for r, v in values.items() if 19 <= r <= 28}
+                        counts, flags = {r: v for r, v in counts.items() if 19 <= r <= 28}, None
                         off += 4
                         continue
                     break                                               # a return
@@ -1926,19 +2055,39 @@ class Reach:
                     if page_args:
                         return "passes the page to a call"
                     values = {r: v for r, v in values.items() if 19 <= r <= 28}
+                    counts, flags = {r: v for r, v in counts.items() if 19 <= r <= 28}, None
                     off += 4
                     continue
+                taken = None                                            # a branch whose way the counters say
+                if flags is not None and w & 0xFF000010 == 0x54000000:
+                    taken = _condition(w & 15, flags)
+                elif w & 0x7E000000 == 0x34000000 and rd in counts:     # CBZ, CBNZ
+                    taken = (counts[rd] & (1 << (64 if w >> 31 else 32)) - 1 == 0) != bool(w & 0x01000000)
+                step = None
+                if counts and w & 0x1F800000 == 0x11000000 and rn in counts:      # ADD, SUB, ADDS, SUBS (immediate)
+                    step = _add_immediate(w, counts[rn])
+                if w & 0x0A000000 != 0x08000000:                        # (loads and stores leave the flags)
+                    flags = step[1] if step is not None and w & 0x20000000 else None
+                constant = _constant(w) if counted else None
                 for r in writes:
                     values.pop(r, None)
+                    counts.pop(r, None)
                 values.update(formed)
+                if constant is not None and constant[0] in counters:
+                    counts[constant[0]] = constant[1]
+                if step is not None and rd in counters:
+                    at = rounds.setdefault((off, rd), set())
+                    at.add(step[0])
+                    if len(at) <= 256:
+                        counts[rd] = step[0]
                 target = _direct_target(w, off)
-                if target is not None:                                  # B, B.cond, CBZ/CBNZ, TBZ/TBNZ
+                if target is not None and taken is not False:           # B, B.cond, CBZ/CBNZ, TBZ/TBNZ
                     if not 0 <= target < size:
                         if page_args:
                             return "passes the page on by a branch out of its function"
                     elif values:
-                        todo.append((target, tuple((r, k, v) for r, (k, v) in values.items())))
-                    if w & 0xFC000000 == 0x14000000:                    # B: no fall-through
+                        todo.append((target, tuple((r, k, v) for r, (k, v) in values.items()), tuple(counts.items())))
+                    if w & 0xFC000000 == 0x14000000 or taken:           # no fall-through
                         break
                 off += 4
         return None

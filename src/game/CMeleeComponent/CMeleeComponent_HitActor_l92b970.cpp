@@ -1,3 +1,4 @@
+// build-flags: debug-info
 // CMeleeComponent's unit (unit 1421): a melee hit reaches an actor. Asks the actor's own components in turn how it takes the
 // hit, damages it, starts the hit effect and the attacker's follow-up action, and sets up the camera. Returns the reaction.
 #include <float.h>
@@ -34,6 +35,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkAIComponent.h"
+#include "game/UnkActionInsertRequest_71007121e0.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkCollisionRecord.h"
@@ -45,6 +47,7 @@
 #include "game/UnkGunGroups.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkModelManager.h"
+#include "game/UnkMotionMode.h"
 #include "game/UnkMovementVec_71010d08d4.h"
 #include "game/UnkSluggerPos.h"
 #include "game/UnkSplitInsertRequest.h"
@@ -92,10 +95,15 @@ struct UnkMeleeFailOther_l9306cc;
 bool fn_71009306cc(UnkMeleeFailComponent_l9306cc* self, UnkMeleeFailOther_l9306cc* other, u64 arg);
 struct UnkMeleeBlocker_l92faa4;
 bool fn_710092faa4(UnkMeleeBlocker_l92faa4* self, UnkActor* actor, void* object);
-void fn_7100929298(UnkMeleeComponent* self, u32 mode);
+struct UnkMeleeTarget_b53;
+void fn_7100929298(UnkMeleeTarget_b53* self, u32 mode);
 void fn_71008c0e30(UnkStruct_71008c0c74* self);
-void fn_710092a3ac(UnkMelee_l92b738* self, UnkMeleeActor_l92b738* actor);
-void fn_710093094c(UnkMelee_l92b738* self, UnkMeleeActor_l92b738* actor, UnkMeleeRequest_l92b738* request);
+struct UnkMelee_l92a3ac;
+bool fn_710092a3ac(UnkMelee_l92a3ac* self, UnkActor* actor);
+struct UnkReactMelee_l93094c;
+struct UnkReactOwner_l93094c;
+struct UnkReactHit_l93094c;
+bool fn_710093094c(UnkReactMelee_l93094c* self, UnkReactOwner_l93094c* actor, UnkReactHit_l93094c* hit);
 struct UnkMelee;
 UnkGroupedGun* fn_7100931408(UnkGunGroupsOwner* self, const base::global::CStrId* id);
 struct UnkSyncBlockCameraTarget;
@@ -113,17 +121,7 @@ base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7
 
 static const u64 kFullBodyTrack = 0xf4061ff25a2163d6;
 
-// Which motions were applied (bit 1: the first, bit 2: the second). Passed by value in memory.
-struct UnkMotionMode {
-    u32 bits;
-
-    explicit UnkMotionMode(u32 b) : bits(b) {}
-    UnkMotionMode(const UnkMotionMode& other) : bits(other.bits) {}
-};
-void fn_7100714700(f32 frames, void* target, const base::math::Matrix44* motion, const UnkMotionMode* mode);
-static inline void ApplyMotion(f32 frames, void* target, const base::math::Matrix44* motion, UnkMotionMode mode) {
-    fn_7100714700(frames, target, motion, &mode);
-}
+void fn_7100714700(f32 frames, void* target, const base::math::Matrix44* motion, UnkMotionMode mode);
 
 // The speed that takes a point to another over a motion's time.
 struct UnkBlendStep_ovb0048 {
@@ -150,31 +148,34 @@ UnkBlendStep_ovb0048 fn_71010d432c(UnkBlender_ovb0048* self, f32 max_time, const
 // ---- The animation request with a name ----
 
 // A request's flags. Passed by value in memory.
-struct UnkAltFlags_ovb0115 {
-    u32 value;
-    UnkAltFlags_ovb0115() { value = 0; }
-    UnkAltFlags_ovb0115(const UnkAltFlags_ovb0115& other) : value(other.value) {}
+struct UnkMeleeFlags_l92b970 : UnkAltFlags_ovb0115 {
+    UnkMeleeFlags_l92b970() {}
+    UnkMeleeFlags_l92b970(const UnkMeleeFlags_l92b970& other) { value = other.value; }
 };
 
-struct UnkAltNamedRequest_ovb0115;
-void fn_71007121e0(UnkAltNamedRequest_ovb0115* self, const CStrId& name, const UnkAltFlags_ovb0115& flags,
-                   ActionBlendTime time, AnimTimeRef start);
+// An ActionInsertRequest followed by the name of the action; fn_71007121e0 fills it in.
+struct UnkMeleeNamedAction_l92b970 {
+    union {
+        UnkSplitInsertRequest request;  // 0x0
+    };
+    union {
+        CStrId name;  // 0x30
+    };
 
-// An ActionInsertRequest followed by the name of the action; fn_71007121e0 is its constructor.
-struct UnkMeleeNamedRequest_l92b970 : UnkSplitInsertRequest {
-    CStrId name;  // 0x30
+    UnkMeleeNamedAction_l92b970(CStrId id, UnkMeleeFlags_l92b970 flags, ActionBlendTime blend, AnimTimeRef from) {
+        fn_71007121e0(reinterpret_cast<UnkAltNamedRequest_ovb0115*>(this), id, flags, blend, from);
+    }
+    ~UnkMeleeNamedAction_l92b970() { name.~CStrId(); }
 
-    UnkMeleeNamedRequest_l92b970(const CStrId& id, const UnkAltFlags_ovb0115& flags, ActionBlendTime blend,
-                                 AnimTimeRef from) asm("fn_71007121e0");
-};
-
-struct UnkMeleeNamedAction_l92b970 : UnkMeleeNamedRequest_l92b970 {
-    UnkMeleeNamedAction_l92b970(CStrId id, UnkAltFlags_ovb0115 flags, ActionBlendTime blend, AnimTimeRef from)
-        : UnkMeleeNamedRequest_l92b970(id, flags, blend, from) {}
+    UnkMeleeNamedAction_l92b970& operator=(const UnkMeleeNamedAction_l92b970& other) {
+        request = other.request;
+        name = other.name;
+        return *this;
+    }
 
     void SetName(const CStrId& id) {
         name = id;
-        action = id.data->Key();
+        request.action = id.data->Key();
     }
     bool IsEmpty() const { return name.data == &g_string_pool->empty; }
 };
@@ -246,8 +247,11 @@ struct UnkMeleeDamage_l92b970 {
     u32 flags;  // 0xb4
     u8 pad_0xb8[0x100 - 0xb8];
 
-    UnkMeleeDamage_l92b970() asm("fn_71008c0c74");
-    ~UnkMeleeDamage_l92b970() asm("fn_71008c1558");
+    // It lives until the program ends, where fn_71008c1558 ends it.
+    UnkMeleeDamage_l92b970() {
+        fn_71008c0c74(reinterpret_cast<UnkStruct_71008c0c74*>(this));
+        __cxa_atexit(reinterpret_cast<void (*)(void*)>(fn_71008c1558), this, g_unk_7101a19000);
+    }
 };
 static_assert(__builtin_offsetof(UnkMeleeDamage_l92b970, flags) == 0xb4, "layout");
 
@@ -466,17 +470,6 @@ struct UnkMeleeWeapon_l92b970 {
     void Refresh() { reinterpret_cast<void (*)(UnkMeleeWeapon_l92b970*)>(vtable[0x98 / 8])(this); }
 };
 
-// CAbilityComponent's tunables, as the melee reads them.
-struct UnkEnergyWaveTunables_ovb22 {
-    u8 pad_0x0[0x40];
-    bool field_0x40;
-    u8 pad_0x41[0x48 - 0x41];
-    f32 field_0x48;
-    f32 field_0x4c;
-    f32 field_0x50;
-    bool field_0x54;
-};
-
 struct UnkFrameTimer_l92b970 {
     u8 pad_0x0[0x30];
     f32 step;
@@ -642,6 +635,11 @@ static inline CVector3D Forward(UnkMeleeFighter_l92b970* actor) {
     return CVector3D{m.m[2], m.m[6], m.m[10]};
 }
 
+static inline CVector3D Scaled(const CVector3D& v, f32 s) {
+    CVector3D r = {v.x * s, v.y * s, v.z * s};
+    return r;
+}
+
 static inline f32 Sign(f32 value) {
     return (f32)((value > 0.0f) - (value < 0.0f));
 }
@@ -718,7 +716,7 @@ static inline AnimTimeRef StartOf(const UnkMeleeActionTrack_l92b970* track) {
 // Takes the action and its start from the track found.
 static inline void Follow(UnkMeleeNamedAction_l92b970& action, const UnkTrackQuery& query) {
     action.SetName(ActionTrack(query)->action);
-    action.start = StartOf(ActionTrack(query));
+    action.request.start = StartOf(ActionTrack(query));
 }
 
 // Statics of this unit that aren't reconstructed: padding that puts the damage message at its original offset.
@@ -733,6 +731,7 @@ void refl_UnkStaticsUse_710092b970(void** out) {
 }
 
 // CLEANUP(steering): padding: the statics of a unit that has unwritten ones beside them
+// CLEANUP(steering): union: UnkMeleeNamedAction_l92b970 holds its request and name in two, so a call builds them and its destructor ends the name
 s32 fn_710092b970(UnkMelee_l92b738* melee, UnkMeleeActor_l92b738* target, UnkWeakTarget* other,
                   UnkMeleeRequest_l92b738* hit_request, UnkMeleeHit_l92b738* hit) {
     auto* self = reinterpret_cast<UnkMelee_l92b970*>(melee);
@@ -841,7 +840,7 @@ s32 fn_710092b970(UnkMelee_l92b738* melee, UnkMeleeActor_l92b738* target, UnkWea
                 fn_710092fff4(reinterpret_cast<UnkMeleeComponent_l92fff4*>(self),
                               reinterpret_cast<UnkMeleeActor_l92fff4*>(actor),
                               reinterpret_cast<const UnkMeleeHit_ovb0041*>(request));
-                fn_7100929298(reinterpret_cast<UnkMeleeComponent*>(self), 0);
+                fn_7100929298(reinterpret_cast<UnkMeleeTarget_b53*>(self), 0);
             }
             break;
         case kBlocked:
@@ -853,7 +852,7 @@ s32 fn_710092b970(UnkMelee_l92b738* melee, UnkMeleeActor_l92b738* target, UnkWea
             }
             break;
         case kReaction6:
-            fn_710092a3ac(melee, target);
+            fn_710092a3ac(reinterpret_cast<UnkMelee_l92a3ac*>(self), reinterpret_cast<UnkActor*>(actor));
             break;
         case kReaction7:
             fn_71009304b8(reinterpret_cast<UnkMeleeComponent_l9304b8*>(self),
@@ -915,11 +914,12 @@ s32 fn_710092b970(UnkMelee_l92b738* melee, UnkMeleeActor_l92b738* target, UnkWea
                 fn_7100305088(self->owner->script, "OnMeleeAttackBlocked", "b", IsFrozenHard(frozen));
                 fn_71009306cc(reinterpret_cast<UnkMeleeFailComponent_l9306cc*>(self),
                               reinterpret_cast<UnkMeleeFailOther_l9306cc*>(actor), reinterpret_cast<u64>(request));
-                fn_7100929298(reinterpret_cast<UnkMeleeComponent*>(self), 0);
+                fn_7100929298(reinterpret_cast<UnkMeleeTarget_b53*>(self), 0);
             }
             if (is_1_or_2) {
                 if (reaction == kReaction2)
-                    fn_710093094c(melee, target, hit_request);
+                    fn_710093094c(reinterpret_cast<UnkReactMelee_l93094c*>(self), reinterpret_cast<UnkReactOwner_l93094c*>(actor),
+                                  reinterpret_cast<UnkReactHit_l93094c*>(request));
                 else if (actor->ai)
                     actor->ai->OnMeleeHit(self->owner);
 
@@ -934,7 +934,7 @@ s32 fn_710092b970(UnkMelee_l92b738* melee, UnkMeleeActor_l92b738* target, UnkWea
                 }
                 if (weapon && radius > 0.0f) {
                     Vector3 swing = own_movement->velocity;
-                    CVector3D place = dir * radius + Position(self->owner);
+                    CVector3D place = Scaled(dir, radius) + Position(self->owner);
                     Vector3 aim(place.x, place.y, place.z);
                     Vector3 position(place.x, place.y, place.z);
                     Vector3 rotation(0.0f, 0.0f, atan2f(dir.y, dir.x));
@@ -982,7 +982,7 @@ s32 fn_710092b970(UnkMelee_l92b738* melee, UnkMeleeActor_l92b738* target, UnkWea
                               swing.x * pushed.x + swing.y * pushed.y + swing.z * pushed.z < 0.0f)) {
                             UnkStruct_71007142e8 motion;
                             fn_71007142e8(&motion);
-                            ApplyMotion(0.01f, &motion, &g_unk_7101a1a680, UnkMotionMode(2));
+                            fn_7100714700(0.01f, &motion, &g_unk_7101a1a680, UnkMotionMode(2));
                             UnkBlendStep_ovb0048 step = StepTo(collider, motion, actor->transform.GetTranslation(), aim);
                             if (step.time > 1.1920929e-07f) {
                                 step.scale.x = 0.0f;
@@ -1028,9 +1028,9 @@ s32 fn_710092b970(UnkMelee_l92b738* melee, UnkMeleeActor_l92b738* target, UnkWea
                     fn_710117b08c(own_animation, &success);
                     fn_710117b08c(own_animation, &success_big);
                 }
-                UnkMeleeNamedAction_l92b970 action(CStrId(CStrId::Empty()), UnkAltFlags_ovb0115(),
+                UnkMeleeNamedAction_l92b970 action(CStrId(CStrId::Empty()), UnkMeleeFlags_l92b970(),
                                                    g_action_blend_time_default, g_anim_time_ref_start);
-                action.insertFlags.bits |= 1;
+                action.request.insertFlags.bits |= 1;
                 const bool use_big = big && success_big.result;
                 if (use_big)
                     Follow(action, success_big);
@@ -1038,7 +1038,7 @@ s32 fn_710092b970(UnkMelee_l92b738* melee, UnkMeleeActor_l92b738* target, UnkWea
                     Follow(action, success);
                 if (!action.IsEmpty()) {
                     UnkMeleeAI_l92b970* ai = actor->ai;
-                    UnkMeleeNamedAction_l92b970 own_action(CStrId(CStrId::Empty()), UnkAltFlags_ovb0115(),
+                    UnkMeleeNamedAction_l92b970 own_action(CStrId(CStrId::Empty()), UnkMeleeFlags_l92b970(),
                                                            g_action_blend_time_default, g_anim_time_ref_start);
                     bool exclusive = false;
                     UnkMeleePlayerMovement_l92b970* player = self->owner->player_movement;
