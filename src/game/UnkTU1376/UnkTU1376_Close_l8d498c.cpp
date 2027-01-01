@@ -1,5 +1,6 @@
-// UnkTU1376 (CDoorLifeComponent's unit): unless the door is already in state 2, sends the owner's animation
-// component the open or close action, requests state 2 and registers the door.
+// UnkTU1376 (CDoorLifeComponent's unit): after the state and safety checks, the optional animation
+// is "closed" or "close" (ID table +0xb10 or +0xb08). Both branches request state 2. Registration
+// depends on the flag at +0x128 of the definition.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/StateMachine.h"
 #include "base/global/CRntVector.h"

@@ -1,6 +1,5 @@
-// CAccessPointComponent unit: the doors linked to the access point are opened, or closed until its user's animation
-// ends (fn_7100a6e05c), when the name given is its user's; the reflected setter that reads the current entry's name
-// from the stream (fn_7100a70b74) and an event callback (fn_7100a73c74) use it.
+// CAccessPointComponent unit. fn_7100a6e05c attempts to close or lock linked doors
+// when the given name matches the user’s name.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/CountedRef.h"
 #include "base/global/CRntDictionary.h"
@@ -111,13 +110,13 @@ static inline UnkWeakTarget* LinkTarget(UnkAccessLink_la6e354* link) {
     return handle ? handle->target : nullptr;
 }
 
-// Closes the door under `id`.
+// Requests a forced lock under the given id without notification.
 static inline void CloseDoor(UnkDoorLock* door, CStrId id) {
     fn_71008d586c(door, true, false, &id);
 }
 
-// When `name` is the user's: opens each linked door that can be opened and closes the others, listening once to
-// the first door animation that is not already playing.
+// When the name matches, class +0x12d selects a close attempt and a write of 2 to +0x40c.
+// Otherwise request a forced lock with an empty id.
 bool fn_7100a6e05c(UnkAccessPoint_la70b74* self, CStrId name) {
     if (!(self->user->name == name))
         return false;

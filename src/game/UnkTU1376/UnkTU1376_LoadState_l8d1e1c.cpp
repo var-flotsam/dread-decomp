@@ -127,8 +127,8 @@ static inline u64 IndexOf(UnkDoorLife_l8d1e1c* self, const UnkProperty& property
     return i;
 }
 
-// Closes the door again after its flags are restored, at once when one of `mask` is set. A door with no flag
-// set stays as it is unless fn_71008d89b0 says otherwise.
+// Restores the tint with target 0 for a mask hit or 0.3 otherwise. Without a mask hit or bit 0
+// on either side, skip it unless fn_71008d89b0 passes. This helper requests no door state.
 static inline void CloseRestored(UnkDoorLife_l8d1e1c* self, u32 mask) {
     u32 a = self->flags_a;
     u32 b = self->flags_b;

@@ -1,7 +1,5 @@
-// CDoorLifeComponent's unit (tools/tu_map.py unit 1376; the name is a hint): the door's reaction to being
-// touched. Unless it is locked, it hands the touch to the component's own handlers; otherwise, for a touch
-// from the right side (flag 0x20), plays the door's "cannot" or "blackout off" sound and adjusts the door's
-// colours and cue.
+// CDoorLifeComponent's unit. After the initial gates, slot +0x1d8 selects +0x1e0 or +0x1e8.
+// After +0x1e8 the hit's +0x94 bit 0x20 gates the state, power and direction tests below.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "../../../src/game/UnkSmRequest_A5_b73.h"
 #include "base/UnkAtExit.h"
