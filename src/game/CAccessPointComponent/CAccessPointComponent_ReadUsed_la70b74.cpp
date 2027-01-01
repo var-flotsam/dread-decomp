@@ -115,8 +115,8 @@ static inline void CloseDoor(UnkDoorLock* door, CStrId id) {
     fn_71008d586c(door, true, false, &id);
 }
 
-// When the name matches, class +0x12d selects a close attempt and a write of 2 to +0x40c.
-// Otherwise request a forced lock with an empty id.
+// Return immediately unless the user's name matches. For each resolved door, class +0x12d set
+// selects a close attempt and a write of 2 to +0x40c. With it clear, request a forced lock with an empty id.
 bool fn_7100a6e05c(UnkAccessPoint_la70b74* self, CStrId name) {
     if (!(self->user->name == name))
         return false;
