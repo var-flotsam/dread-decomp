@@ -1,7 +1,5 @@
-// CGunComponent unit (tools/tu_map.py unit 1304): plays the action a track asks for on the owner's animation.
-// With the owner's movement at hand, asks it for the walls to the left and right of the track's four action
-// names, picks the action for the near one (the far name past a threshold) and scales the movement by how much
-// of 64 units the action's motion covers.
+// Use the forward or backward action pair when a wall qualifies. At 48 units or more use the
+// corresponding Short action if supplied. With two hits under 128 units, keep the original action.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 
@@ -55,7 +53,7 @@ struct UnkGunWall_l83dd48 {
 };
 static_assert(sizeof(UnkGunWall_l83dd48) == 0x10, "");
 
-// The track the request is read from: its action, and four more (left near and far, right near and far).
+// After the main action the four alternatives are Forward, ForwardShort, Backward and BackwardShort.
 struct UnkGunTrack_l83dd48 {
     virtual void vf_0x0();
     virtual void vf_0x8();
@@ -103,7 +101,7 @@ inline bool IsEmpty_l83dd48(const CStrId& id) {
     return id.data == &g_string_pool->empty;
 }
 
-// The distance from which the far action is used.
+// The distance from which to prefer the corresponding Short action.
 static inline f32 FarDistance_l83dd48() {
     return 48.0f;
 }

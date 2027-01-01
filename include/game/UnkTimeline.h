@@ -6,7 +6,8 @@
 
 struct UnkMotionTracks;
 
-// A time key: the frame at `time`, and the time one frame lasts from there.
+// In the conversions fn_7100b8af0c and fn_7100b8aff0, frame holds seconds, time holds the
+// frame number and frame_time holds frames per second.
 struct UnkTimeKey {
     f32 frame;
     f32 time;

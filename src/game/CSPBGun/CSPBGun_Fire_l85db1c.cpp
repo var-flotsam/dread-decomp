@@ -1,7 +1,8 @@
-// CSPBGun's unit (tools/tu_map.py unit 1317): keeps the shot. With an owner and slot 0x48 allowing it,
-// a live shot tries the enabled spread entries until fn_710085ddb4 fails, then steps the spread cooldown
-// or row. A bone lookup can replace the owner's position. Aim supplies the direction when animation is
-// present. Both live and non-live shots reach the script call with argument format "bb" after the gates.
+// After owner and +0x48 checks, a live shot tries valid offsets until fn_710085ddb4 fails.
+// A nonzero cooldown skips the offsets and counts down. At zero, reload it and advance the row.
+// The origin starts at the owner and direction at +x. Animation allows an aim query. If the
+// orientation track needs DC_Shot and the matrix is missing, that query leaves direction alone.
+// Both live and non-live shots reach the script call with format "bb" after the gates.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
