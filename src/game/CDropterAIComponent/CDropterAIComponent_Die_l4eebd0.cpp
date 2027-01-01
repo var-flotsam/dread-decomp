@@ -1,10 +1,5 @@
-// CDropterAIComponent unit (tools/tu_map.py unit 780): a message handler override. After the base handler
-// (fn_7101111dc8), a message with its flag at +0x20 set, while the block's object (+0x14738) is in state 2
-// and the block's own state is 0, starts the death: state 3, a fixed effect hash on the owner's effect list
-// (+0x280), and, when the owner has its motor (+0x1d0), the collision (+0x2a0) refreshed, "bIsDying" stored
-// in the blackboard section g_unk_71726b7cb8 (false), the motor switched on at its own speed, a death
-// request sent to the animation (+0x220) and the timeline (+0x2e8) id g_unk_7101649ce0 set to the
-// mask of all timeline layers.
+// Sub-area change path after fn_7101111dc8: with message +0x20 set, cancel preparation for Iceflea
+// in state 0. With enemy life present, try to clear bIsDying and request maximum life (+0x50) via +0x168.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"

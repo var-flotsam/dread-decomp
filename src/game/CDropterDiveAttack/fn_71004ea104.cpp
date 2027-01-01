@@ -1,7 +1,6 @@
-// CDropterDiveAttack's unit (tools/tu_map.py unit 778): the dive's update. After the base update, state 0
-// waits for a dive direction and point (fn_71004ea344), then sends the owner's navigation the direction
-// with its vertical part held to 0.7, normalised (a kind-5 parameter block); state 1 flies to the point and,
-// once there, or when a check hits, moves on to state 2.
+// State 0 updates squared reach and can send a direction with y limited before normalisation.
+// In 1 compare squared displacement from the owner's position recorded on entry against that reach.
+// Exceeding it selects 2 regardless of the segment result. Otherwise three tests can end the dive early.
 // Names, layouts and comments are guesses unless the game or a library gives them, or (checked #N) marks them.
 #include <math.h>
 

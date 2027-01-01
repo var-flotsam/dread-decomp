@@ -12,7 +12,7 @@ struct UnkDropterDive_ovb0132 {
     UnkActor* owner;  // 0x8
     u8 pad_0x10[0x20];
     f32 reach;                    // 0x30: the squared distance that counts as there
-    f32 point[3];                 // 0x34: where the dive goes
+    f32 point[3];                 // 0x34: owner position on entering dive state 1
     base::math::CVector3D start;  // 0x40: the owner's position when the dive started
     f32 dive_dir[3];              // 0x4c: the dive's direction
     base::math::CVector3D dir;    // 0x58: the flat direction to the target when the dive started

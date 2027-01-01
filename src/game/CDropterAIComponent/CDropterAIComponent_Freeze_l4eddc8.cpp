@@ -1,6 +1,5 @@
-// CDropterAIComponent's unit (tools/tu_map.py): the freezing impact. Every registered actor of the current
-// sub-area inside the impact's region freezes, or is stunned when it cannot; the player there, unless
-// boosting, takes a frozen-impact hit and is slowed.
+// The actor loop filters by AI type, sub-area and region, requesting state 2 on +0x2c8 or calling
+// slot +0x180 on +0x1d0 when present instead. The separate player test can request an impact and a hold.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
